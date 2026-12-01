@@ -119,7 +119,7 @@ Theo bản mẫu cũ. Lời đề từ: lùi 28% về bên phải, nghiêng, c�
 
 Mục lục và nút chuyển bài nằm thẳng với cột chữ. **Mục lục** (gập ở đầu bài, đóng sẵn; chủ dự án chọn ngày 01/12/2026): dòng "Mục lục" chữ hoa màu nhấn có dấu cộng, trừ; bên trong chữ cỡ 0,82, tên chương nghiêng, bài đang đọc màu nhấn đậm 600. Màn hình cảm ứng thì mỗi liên kết cao ít nhất 44px. **Chuyển bài:** đường kẻ mảnh phía trên; "← Bài trước", "Bài sau →" chữ hoa nhỏ màu phụ, tên bài màu nhấn; không tô nền.
 
-**Đường về trang sách** (bản rà soát M2, F1; chờ chủ dự án kiểm và chọn): phương án 1 là liên kết "Trang sách" ở hàng đầu trang, trước "Mục lục"; phương án 2 là tên sách làm dòng đầu trong mục lục. Trang cuối cuốn có "Về trang sách" ở chỗ "Bài sau". Cao ít nhất 44px.
+**Đường về trang sách** (bản rà soát M2, F1; chủ dự án xác nhận đạt và chọn ngày 01/12/2026): liên kết "Trang sách" ở hàng đầu trang, trước "Mục lục", cùng kiểu chữ với "Mục lục". Trang cuối cuốn có "Về trang sách" ở chỗ "Bài sau". Cao ít nhất 44px. Ở điện thoại, hàng đầu trang thành hai dòng.
 
 ## Tùy chọn đọc (M2 nhóm 2, chủ dự án xác nhận đạt ngày 01/12/2026)
 

@@ -89,11 +89,6 @@ export function BookToc(props: BookTocProps & { bookHref?: string }) {
       <nav data-block="toc" aria-label="Mục lục">
         <details>
           <summary data-part="summary">Mục lục</summary>
-          {bookHref !== undefined ? (
-            <p data-part="book-line">
-              <Link href={bookHref}>{book.title}</Link>
-            </p>
-          ) : null}
           <DoneCount bookId={book.id} lessonIds={bookLessons(book).map((item) => item.id)} />
           <ChapterList {...props} />
         </details>

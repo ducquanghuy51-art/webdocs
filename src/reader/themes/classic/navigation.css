@@ -494,33 +494,7 @@
   text-decoration: underline;
 }
 
-[data-style="classic"] [data-part="book-line"] {
-  margin: 0.4em 0;
-  text-align: center;
-}
-
-[data-style="classic"] [data-block="toc"] [data-part="book-line"] > a {
-  display: inline-block;
-  min-height: 44px;
-  align-content: center;
-  color: var(--accent);
-}
-
-[data-style="classic"] :is([data-block="book-link"] > a, [data-part="book-line"] > a):focus-visible {
+[data-style="classic"] [data-block="book-link"] > a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-/* Hai phương án để so: 1 đặt ở hàng đầu trang (mặc định); 2 đặt trong mục lục, khi khung
-   ngoài có data-book-link="toc". */
-[data-style="classic"] [data-part="book-line"] {
-  display: none;
-}
-
-[data-style="classic"] [data-book-link="toc"] [data-part="book-line"] {
-  display: block;
-}
-
-[data-style="classic"] [data-book-link="toc"] [data-nav="book"] {
-  display: none;
 }

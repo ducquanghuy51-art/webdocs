@@ -33,7 +33,7 @@ const toBook = (markup: string) => hrefs(markup).filter((href) => href === bookH
 
 describe("không đưa địa chỉ trang sách", () => {
   it("mục lục không thêm gì", () => {
-    expect(toc()).not.toMatch(/book-link|book-line|Trang sách/);
+    expect(toc()).not.toMatch(/book-link|Trang sách/);
   });
 
   it("trang cuối chỉ còn Bài trước", () => {
@@ -68,16 +68,16 @@ describe("có địa chỉ trang sách", () => {
     expect(nav(FULL, "khong-co", { bookHref })).toBe("");
   });
 
-  it("mục lục: một liên kết ở hàng đầu và một ở dòng đầu trong mục lục, chữ đúng như kế hoạch", () => {
+  it("hàng đầu trang có đúng một liên kết, đứng trước mục lục", () => {
     const markup = toc({ bookHref });
-    expect(toBook(markup)).toBe(2);
+    expect(toBook(markup)).toBe(1);
     expect(markup).toMatch(/data-block="book-link"[^>]*><a href="\/sach-nay">Trang sách<\/a>/);
-    expect(markup).toMatch(/<summary[^>]*>Mục lục<\/summary><p data-part="book-line"><a href="\/sach-nay">Tên cuốn sách<\/a>/);
+    expect(markup.indexOf('data-block="book-link"')).toBeLessThan(markup.indexOf('data-block="toc"'));
   });
 
   it("dùng thành phần liên kết web đưa vào", () => {
     const markup = nav(FULL, "cuoi", { bookHref, linkComponent: WebLink }) + toc({ bookHref, linkComponent: WebLink });
-    expect(markup.match(/<web-link href="\/sach-nay"/g)).toHaveLength(3);
+    expect(markup.match(/<web-link href="\/sach-nay"/g)).toHaveLength(2);
     expect(markup).not.toContain('<a href="/sach-nay"');
   });
 });

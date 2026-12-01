@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. M2 nhóm 3 (xem nhanh dẫn chiếu) đã **Đạt**. M2 nhóm 4 (bìa và ảnh) đã **Đạt**. M2 nhóm 5 (đầu và cuối sách) đã **Đạt**. M2 nhóm 6 (lệnh tạo mẫu) đã **Đạt**. Cả 6 nhóm M2 đã đạt; M2 chưa đóng. Xem tổng thể M2 **chờ bạn kiểm**.
-- **Đang chờ chủ dự án:** kiểm sửa F1 và chọn một trong hai phương án đường về trang sách.
-- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm F1 ([kế hoạch](../reviews/2026-12-01-m2-overall.md)); đạt thì quyết định đóng M2.
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. M2 nhóm 3 (xem nhanh dẫn chiếu) đã **Đạt**. M2 nhóm 4 (bìa và ảnh) đã **Đạt**. M2 nhóm 5 (đầu và cuối sách) đã **Đạt**. M2 nhóm 6 (lệnh tạo mẫu) đã **Đạt**. Cả 6 nhóm M2 đã đạt; M2 chưa đóng. Xem tổng thể M2: F1 đã sửa và **Đạt**; đóng mốc **chờ bạn kiểm**.
+- **Đang chờ chủ dự án:** quyết định đóng mốc M2.
+- **Việc tiếp theo theo lộ trình:** đóng M2 khi chủ dự án xác nhận; sau đó bàn phần vận hành đăng sách trước khi làm M3.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -40,6 +40,14 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: F1 đạt; chốt đường về ở đầu trang
+
+- **Đã làm:** ghi F1 **Đạt**; chủ dự án chọn phương án 1. Gỡ phương án trong mục lục: dòng tên sách trong `BookToc`, CSS của nó, hai nút so sánh và khung chọn kiểu ở web xem trước. **Test:** trường hợp kiểm hai liên kết trong mục lục nay đòi đúng một liên kết, đứng trước mục lục; số liên kết đếm ở trường hợp thành phần liên kết giảm từ 3 xuống 2 (vẫn 510 test). Gói 0.18.1. Chủ dự án không báo riêng kết quả từng dòng tự kiểm.
+- **Cách xem:** `npm run dev`, mở một bài: "Trang sách" ở đầu trang; ngoài khung chỉ còn nút cỡ khung.
+- **Đã kiểm:** `npm run check` đạt (kiểm kiểu, 510 test, build); trên trình duyệt trong ứng dụng, bài cuối của "Đạo hàm" có đúng hai đường về (đầu trang, cuối sách), không cuộn ngang, không lỗi console. Dự án thử dựng được với gói 0.18.1.
+- **Chưa kiểm:** chưa mở lại dự án thử trên trình duyệt với gói 0.18.1 (đường về thử ở 0.18.0); không đo lại các cỡ màn hình sau khi gỡ.
+- **Tiếp theo:** chờ chủ dự án quyết định đóng M2.
 
 ### 01/12/2026: sửa F1, đường về trang sách
 

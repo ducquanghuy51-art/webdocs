@@ -7,7 +7,7 @@ import { ReaderToolbar } from "../../../../../src/reader/reader-toolbar";
 import { AutoRefresh } from "../../../../components/auto-refresh";
 import { DemoPreview } from "../../../../components/demo-preview";
 import { ErrorBox } from "../../../../components/error-box";
-import { DemoBookLinkStyle, ThemedArea } from "../../../../components/theme-choice";
+import { ThemedArea } from "../../../../components/theme-choice";
 import { demoAssetUrl } from "../../../../lib/asset-url";
 import { loadLesson } from "../../../../lib/books";
 
@@ -32,7 +32,6 @@ export default async function LessonFramePage({
         <AutoRefresh version={version} />
         {entry && !entry.ok ? <ErrorBox problem={entry.problem} /> : null}
         {document && bookData ? (
-          <DemoBookLinkStyle>
           <DemoPreview book={bookPath}>
             <ReaderToolbar>
               <BookToc
@@ -52,7 +51,6 @@ export default async function LessonFramePage({
               bookHref={`/frame/${bookPath}`}
             />
           </DemoPreview>
-          </DemoBookLinkStyle>
         ) : null}
         {!entry || (entry.ok && !document) ? (
           <p>Không tìm thấy bài này. Có thể id của bài hoặc thư mục sách đã đổi.</p>
