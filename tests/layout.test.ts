@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { CompileError } from "../src/compiler/errors";
 import { compileBook } from "../src/compiler/read-book";
-import type { InlineNode, LessonDocument } from "../src/core/document";
+import { FORMAT_VERSION, type InlineNode, type LessonDocument } from "../src/core/document";
 import { romanNumeral } from "../src/reader/lesson-header";
 import { LessonView } from "../src/reader/lesson-view";
 
@@ -110,8 +110,6 @@ describe("chú thích", () => {
   });
 
   it.each([
-    ["bảng", "| a | b |\n|---|---|\n| 1 | 2 |", /Bảng chưa/],
-    ["bảng không có vạch đầu dòng", "a | b\n--|--\n1 | 2", /Bảng chưa/],
     ["gạch ngang chữ", "Chữ ~~bỏ~~.", /Gạch ngang chữ/],
     ["ô đánh dấu", "- [ ] việc", /Ô đánh dấu/],
   ])("thứ remark-gfm đọc được nhưng chưa hỗ trợ (%s) vẫn báo lỗi", (_name, body, message) => {
@@ -123,9 +121,9 @@ describe("dữ liệu chương", () => {
   it("bài mang tên chương và vị trí trong chương", () => {
     const lessons = build([["A.", "B."], ["C."]]);
     expect(lessons.map((l) => [l.formatVersion, l.chapterNumber, l.chapterTitle, l.lessonIndex])).toEqual([
-      [2, 1, "Chương thử 1", 1],
-      [2, 1, "Chương thử 1", 2],
-      [2, 2, "Chương thử 2", 1],
+      [FORMAT_VERSION, 1, "Chương thử 1", 1],
+      [FORMAT_VERSION, 1, "Chương thử 1", 2],
+      [FORMAT_VERSION, 2, "Chương thử 2", 1],
     ]);
   });
 

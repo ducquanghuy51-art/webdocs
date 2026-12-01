@@ -1,6 +1,6 @@
 {
   "name": "mdx-books",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -48,6 +48,7 @@
     "remark-math": "6.0.0",
     "remark-mdx": "3.1.1",
     "remark-parse": "11.0.0",
+    "shiki": "4.6.0",
     "unified": "11.0.5",
     "yaml": "2.9.1"
   },

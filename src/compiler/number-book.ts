@@ -22,7 +22,9 @@ type Target =
   | { kind: "chapter" };
 
 function referenceText(block: ContentBlock): string {
-  return block.number ? `${block.label} ${block.number}` : block.label;
+  if (!block.number) return block.label;
+  // Công thức được gọi bằng số trong ngoặc, như trong sách in.
+  return block.tag === "Equation" ? `(${block.number})` : `${block.label} ${block.number}`;
 }
 
 /** Sửa trực tiếp cây dữ liệu của các bài. Thứ tự mảng là thứ tự đọc. */
@@ -38,7 +40,12 @@ export function numberBook(chapters: ChapterSource[]): void {
 
   chapters.forEach((chapter, index) => {
     const chapterNumber = index + 1;
-    const counters: Record<CounterName, number> = { statement: 0, exercise: 0 };
+    const counters: Record<CounterName, number> = {
+      statement: 0,
+      exercise: 0,
+      equation: 0,
+      table: 0,
+    };
     register(chapter.id, { kind: "chapter" }, chapter.file);
 
     for (const { file, parsed } of chapter.lessons) {

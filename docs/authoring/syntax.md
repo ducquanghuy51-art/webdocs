@@ -1,6 +1,6 @@
 # Cú pháp soạn bài
 
-**Đã được chủ dự án duyệt.** Công cụ **mới hỗ trợ một phần**: phần đầu bài, tiêu đề, đoạn văn, chữ đậm và nghiêng, mã trong dòng, liên kết, danh sách, chú thích, công thức, và các thẻ `Objectives`, `Definition`, `Theorem`, `Proof`, `Ref`, `Exercise`, `Solution`. Phần còn lại bị báo "chưa được hỗ trợ". Trong các ví dụ, mới bài mẫu ở mục 10 được chạy thử. Bảng lỗi ở mục 12 là yêu cầu đầy đủ; những lỗi liên quan đến thẻ chưa hỗ trợ (bài tập có gợi ý, `Solutions`, `Table`, hình) chưa có kiểm tra riêng, công cụ chỉ báo "chưa được hỗ trợ". Mỗi cuốn chỉ báo lỗi đầu tiên; một phần chi tiết còn tiếng Anh. Với lỗi thiếu thẻ đóng, vị trí báo có thể là nơi mở thẻ.
+**Đã được chủ dự án duyệt.** Công cụ **mới hỗ trợ một phần**: phần đầu bài, tiêu đề, đoạn văn, chữ đậm và nghiêng, mã trong dòng, liên kết, danh sách, chú thích, công thức, bảng, đoạn mã, và các thẻ `Objectives`, `Definition`, `Theorem`, `Proof`, `Example`, `Equation`, `Table`, `Ref`, `Exercise`, `Solution`. Sách thử các khối nền: `books/block-samples/`. Phần còn lại bị báo "chưa được hỗ trợ". Trong các ví dụ, mới bài mẫu ở mục 10 được chạy thử. Bảng lỗi ở mục 12 là yêu cầu đầy đủ; những lỗi liên quan đến thẻ chưa hỗ trợ (bài tập có gợi ý, `Solutions`, `Table`, hình) chưa có kiểm tra riêng, công cụ chỉ báo "chưa được hỗ trợ". Mỗi cuốn chỉ báo lỗi đầu tiên; một phần chi tiết còn tiếng Anh. Với lỗi thiếu thẻ đóng, vị trí báo có thể là nơi mở thẻ.
 
 Cấu trúc thư mục, `book.yaml` và `chapter.yaml` ở [book-structure.md](book-structure.md). Các điểm bổ sung đã duyệt được tóm tắt ở [mục 13](#13-điểm-bổ-sung-đã-duyệt).
 
@@ -39,7 +39,7 @@ title: Tiếp tuyến và đạo hàm
 | Bảng | Bảng Markdown. Cần đánh số thì bọc trong `Table` (mục 9) |
 | Liên kết ra ngoài | `[chữ](https://...)` |
 | Chú thích | `Nội dung.[^note]` và dòng `[^note]: Lời chú thích.` Xem "Chú thích" bên dưới |
-| Đoạn mã | Khối ba dấu huyền, ghi tên ngôn ngữ, ví dụ `python` |
+| Đoạn mã | Khối ba dấu huyền, **bắt buộc** ghi tên ngôn ngữ, ví dụ `python`. Xem "Đoạn mã" bên dưới |
 
 Trong chữ thường, dấu `<` và `{` có ý nghĩa riêng với MDX: viết `\<` và `\{`. Trong công thức và đoạn mã thì viết bình thường. (Cần kiểm chứng trong M0.)
 
@@ -53,7 +53,17 @@ Chú thích hiện thành **ghi chú ở lề** trên màn hình rộng, và n�
 - Mỗi chú thích dùng **đúng một lần** (các quy tắc chú thích này được duyệt ngày 01/12/2026). Thiếu định nghĩa, định nghĩa không được dùng, định nghĩa trùng tên: build báo lỗi.
 - Không đặt chú thích trong thuộc tính `title`.
 
-Ba thứ viết được trong Markdown mở rộng nhưng **chưa hỗ trợ**, và bị báo lỗi: bảng, gạch ngang chữ `~~...~~`, ô đánh dấu `- [ ]`.
+Hai thứ viết được trong Markdown mở rộng nhưng **chưa hỗ trợ**, và bị báo lỗi: gạch ngang chữ `~~...~~`, ô đánh dấu `- [ ]`.
+
+### Đoạn mã
+
+- Sau ba dấu huyền **bắt buộc ghi tên ngôn ngữ**; không tô màu thì ghi `text`. Không ghi thêm gì sau tên.
+- Tên dùng được: `text`, `python`, `cpp`, `c`, `java`, `pascal`, `javascript`, `typescript`, `html`, `css`, `sql`, `json`, `bash`. Cần ngôn ngữ khác thì bổ sung vào công cụ.
+- Tô màu tiết chế: chỉ chuỗi, số và tên hàm. Chưa có tên file, số dòng, nút sao chép.
+
+### Bảng Markdown
+
+Hàng đầu là tiêu đề cột. Căn cột bằng dấu `:` ở hàng gạch (`:--`, `:-:`, `--:`). Hàng thiếu ô được để trống; hàng **thừa ô** so với tiêu đề thì báo lỗi.
 
 ## 4. Công thức
 

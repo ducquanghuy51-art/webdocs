@@ -1,9 +1,18 @@
 // Dạng dữ liệu JSON mà compiler tạo ra và reader hiển thị.
 
 import type { BlockTag } from "./blocks.ts";
+import type { CodeLanguage } from "./languages.ts";
 
 /** Tăng số này khi dạng dữ liệu thay đổi không tương thích. */
-export const FORMAT_VERSION = 2;
+export const FORMAT_VERSION = 3;
+
+/** Một mẩu mã. `kind` chỉ có ở phần được tô màu. */
+export interface CodeToken {
+  text: string;
+  kind?: "string" | "number" | "function";
+}
+
+export type ColumnAlign = "left" | "center" | "right" | null;
 
 export type InlineNode =
   | { type: "text"; value: string }
@@ -34,6 +43,9 @@ export type BlockNode =
   | { type: "paragraph"; children: InlineNode[] }
   | { type: "list"; ordered: boolean; start: number; items: BlockNode[][] }
   | { type: "math"; tex: string; html: string }
+  | { type: "table"; align: ColumnAlign[]; header: InlineNode[][]; rows: InlineNode[][][] }
+  /** Mỗi phần tử của `lines` là một dòng, gồm các mẩu mã. */
+  | { type: "code"; language: CodeLanguage; lines: CodeToken[][] }
   | ContentBlock;
 
 export interface LessonDocument {

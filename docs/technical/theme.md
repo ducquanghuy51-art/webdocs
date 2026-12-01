@@ -19,7 +19,7 @@ Web quyết định vùng áp theme lớn đến đâu; muốn nền phủ cả 
 
 - Kiểu dáng bám vào `data-style="classic"`, `data-theme`, và `data-block`, `data-part` do trình đọc đặt.
 - Component không ghi cứng màu, phông; chỉ dùng biến CSS.
-- CSS nằm ở `src/reader/themes/classic/`: `theme.css` (màu, chữ), `layout.css` (bố cục), `fonts.css` (phông).
+- CSS nằm ở `src/reader/themes/classic/`: `theme.css` (màu, chữ), `layout.css` (bố cục), `blocks.css` (khối), `fonts.css` (phông).
 
 ## 3. Ba chủ đề
 
@@ -58,6 +58,23 @@ Bảng màu là C1 "Son" của bản mẫu cũ. Các biến còn lại (`--muted
 - **Ghi chú:** chú thích `[^ten]` thành `data-part="note"`, đánh số lại từ 1 ở mỗi bài. Nội dung đứng ngay sau số trong HTML, nên trình đọc màn hình đọc tại chỗ.
 - **Chuyển động:** chỉ ở đầu trang, chạy một lần, xong trong 950ms; không chạy khi in hoặc khi người đọc chọn giảm chuyển động. Chủ đề, cột và thân bài không có hiệu ứng. Thẻ trình duyệt đang chạy ngầm có thể tạm dừng hiệu ứng cho tới khi được xem.
 - Công thức quá rộng cuộn trong chỗ của nó. Trên màn hình rộng, **đoạn có ghi chú không cuộn riêng** được, nên một công thức trong dòng rất dài ở đoạn đó có thể tràn khỏi cột.
+
+## Khối nền (`blocks.css`, M1 nhóm 3, đang chờ chủ dự án kiểm)
+
+Kiểu "vạch lề" của bản mẫu cũ.
+
+| Thành phần | Kiểu dáng |
+|---|---|
+| Nhãn khối | Chữ hoa, cỡ 0,8, đậm 600, màu nhấn; tên khối nghiêng, ngoặc do CSS thêm (bảng không có ngoặc) |
+| Định nghĩa, định lý | Vạch trái 1px và 4px; thân định lý nghiêng |
+| Ví dụ | Không vạch, lùi 1,6em, cỡ 0,92 |
+| Chứng minh | Thẻ `details` mở sẵn; dấu cộng, trừ; ∎ cuối dòng cuối |
+| Công thức đánh số | Số ở bên phải, nằm ngoài vùng cuộn |
+| Danh sách | Dấu đầu dòng màu nhấn; không số thì dùng gạch ngang |
+| Bảng | Chỉ kẻ ngang; tiêu đề cột nghiêng, không đậm; cuộn trong vùng riêng, nhận tiêu điểm bàn phím |
+| Đoạn mã | Nền `--code-bg`, vạch trái; chuỗi, số, tên hàm màu `--accent-2` |
+
+`Objectives`, `Exercise`, `Solution` **chưa có kiểu**; web xem trước tạm kẻ viền chấm cho chúng (`demo/app/preview.css`, không theo gói).
 
 ## 5. Công thức
 

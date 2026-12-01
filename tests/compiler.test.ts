@@ -167,8 +167,7 @@ describe("chữ tiếng Việt trong công thức", () => {
 describe("không âm thầm bỏ qua nội dung sai", () => {
   const cases: [string, string, RegExp][] = [
     ["thẻ không tồn tại", block("Theorm"), /không tồn tại/],
-    ["thẻ chưa hỗ trợ", block("Example"), /chưa được hỗ trợ/],
-    ["bảng chưa hỗ trợ", "| a | b |\n|---|---|\n| 1 | 2 |", /Bảng chưa/],
+    ["thẻ chưa hỗ trợ", block("Lemma"), /chưa được hỗ trợ/],
     ["chú thích chưa hỗ trợ", "Chữ.[^1]", /Chú thích/],
     ["thiếu thẻ đóng", "<Proof>\n\nNội dung.", /Thiếu thẻ đóng cho <Proof>/],
     ["thiếu id bài tập", block("Exercise"), /bắt buộc "id"/],

@@ -8,17 +8,58 @@ interface BlockViewProps {
   children: ReactNode;
 }
 
-/** Khung chung của một khối. Kiểu dáng do theme quyết, bám vào data-block và data-part. */
-export function BlockView({ block, title, children }: BlockViewProps) {
+const heading = (block: ContentBlock) =>
+  block.number ? `${block.label} ${block.number}` : block.label;
+
+/** Nhãn, tên và mức độ. Ngoặc quanh tên do theme thêm. */
+function headParts(block: ContentBlock, title: ReactNode) {
   return (
-    <section id={block.id} data-block={block.tag.toLowerCase()}>
-      <div data-part="header">
-        <strong data-part="label">
-          {block.number ? `${block.label} ${block.number}` : block.label}
-        </strong>
-        {block.title ? <span data-part="title"> ({title})</span> : null}
-        {block.levelLabel ? <span data-part="level"> · {block.levelLabel}</span> : null}
+    <>
+      <span data-part="label">{heading(block)}</span>
+      {/* Dấu cách nằm ngoài phần tên, để ngoặc do theme thêm ôm sát tên. */}
+      {block.title ? (
+        <>
+          {" "}
+          <span data-part="title">{title}</span>
+        </>
+      ) : null}
+      {block.levelLabel ? <span data-part="level"> · {block.levelLabel}</span> : null}
+    </>
+  );
+}
+
+/** Khung của một khối. Kiểu dáng do theme quyết, bám vào data-block và data-part. */
+export function BlockView({ block, title, children }: BlockViewProps) {
+  const kind = block.tag.toLowerCase();
+
+  // Chứng minh thu gọn được, mở sẵn; trình duyệt lo bàn phím và trạng thái đóng mở.
+  if (block.tag === "Proof") {
+    return (
+      <details id={block.id} data-block={kind} open>
+        <summary data-part="summary">{headParts(block, title)}</summary>
+        <div data-part="body">{children}</div>
+      </details>
+    );
+  }
+  if (block.tag === "Equation") {
+    return (
+      <div id={block.id} data-block={kind}>
+        <div data-part="body">{children}</div>
+        <span data-part="number">({block.number})</span>
       </div>
+    );
+  }
+  if (block.tag === "Table") {
+    return (
+      <figure id={block.id} data-block={kind}>
+        <figcaption data-part="head">{headParts(block, title)}</figcaption>
+        <div data-part="body">{children}</div>
+      </figure>
+    );
+  }
+  return (
+    <section id={block.id} data-block={kind}>
+      <div data-part="head">{headParts(block, title)}</div>
       <div data-part="body">{children}</div>
     </section>
   );

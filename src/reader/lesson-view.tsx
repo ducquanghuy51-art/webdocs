@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from "react";
 
 import type { BlockNode, InlineNode, LessonDocument } from "../core/document.ts";
 import { BlockView } from "./block-view.tsx";
+import { CodeView } from "./code-view.tsx";
 import { LessonHeader } from "./lesson-header.tsx";
 
 // dangerouslySetInnerHTML chỉ dùng cho HTML công thức do compiler tạo bằng KaTeX.
@@ -79,6 +80,35 @@ function renderBlocks(nodes: BlockNode[], lessonId: string): ReactNode {
       }
       case "math":
         return <div key={index} data-part="math" dangerouslySetInnerHTML={{ __html: node.html }} />;
+      case "table": {
+        const cells = (row: InlineNode[][], Cell: "th" | "td") =>
+          row.map((cell, column) => (
+            <Cell
+              key={column}
+              scope={Cell === "th" ? "col" : undefined}
+              style={node.align[column] ? { textAlign: node.align[column] } : undefined}
+            >
+              {renderInline(cell, lessonId)}
+            </Cell>
+          ));
+        return (
+          // Bảng rộng cuộn trong khung riêng, cuộn được bằng bàn phím.
+          <div key={index} data-part="table-scroll" role="region" aria-label="Bảng" tabIndex={0}>
+            <table>
+              <thead>
+                <tr>{cells(node.header, "th")}</tr>
+              </thead>
+              <tbody>
+                {node.rows.map((row, i) => (
+                  <tr key={i}>{cells(row, "td")}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      }
+      case "code":
+        return <CodeView key={index} node={node} />;
       case "block":
         return (
           <BlockView

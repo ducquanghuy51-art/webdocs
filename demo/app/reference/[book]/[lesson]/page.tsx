@@ -5,6 +5,7 @@ import { ReferenceView } from "../../../../components/reference-view";
 import { loadLesson } from "../../../../lib/books";
 
 import "../../original-co-dien.css";
+import "../../original-blocks.css";
 
 export const dynamic = "force-dynamic";
 

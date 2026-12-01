@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1 và 2 đã **Đạt**. Nhóm 3 (khối nền) chưa làm.
-- **Đang chờ chủ dự án:** duyệt đề xuất M1 nhóm 3 ở plan.md và cho phép làm.
-- **Việc tiếp theo theo lộ trình:** M1 nhóm 3.
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1 và 2 đã **Đạt**. Nhóm 3 (khối nền), AI đã làm xong phần mình.
+- **Đang chờ chủ dự án:** tự kiểm nhóm 3 theo bảng ở plan.md.
+- **Việc tiếp theo theo lộ trình:** đóng M1 nhóm 3; sau đó chuẩn bị nhóm 4 (khối bổ trợ).
 - **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
 
 ## Bảng tổng quan
@@ -21,7 +21,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M0.4 Đóng gói và cài thử | **Đạt** | 01/12/2026 | `ace757b` |
 | M1.1 Chữ và màu | **Đạt** | 01/12/2026 | `047a060` |
 | M1.2 Bố cục | **Đạt** | 01/12/2026 | `4a91e11` |
-| M1.3 Khối nền | Đang làm | | |
+| M1.3 Khối nền | Chờ bạn kiểm | | Xem nhật ký |
 | M1.4 Khối bổ trợ | Chưa làm | | |
 | M1.5 Bài tập | Chưa làm | | |
 | M1.6 Hình | Chưa làm | | |
@@ -33,6 +33,31 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M1 nhóm 3, khối nền
+
+**Đã làm:** cài `shiki` 4.6.0; thẻ `Example`, `Equation`, `Table`, bảng, đoạn mã; JSON phiên bản 3; `blocks.css`; chứng minh thu gọn được; trang đối chiếu dùng thêm CSS mẫu cũ của khối; sách thử `books/block-samples/`; gói 0.7.0, cài lại ở dự án thử. Khác danh sách đã duyệt: thêm `src/core/languages.ts`, `src/reader/code-view.tsx`; sửa `demo/next.config.ts`.
+
+**Sự cố:** build web xem trước lỗi `failed to create junction point` do ổ exFAT (rủi ro đã ghi từ M0). Khắc phục bằng `transpilePackages: ["shiki"]`. Máy chủ xem trước đang chạy sẵn cần khởi động lại nếu không tự nạp cấu hình mới.
+
+**Chủ dự án tự kiểm:** `npm run dev`, mở "Sách thử khối", theo bảng "M1 nhóm 3" ở plan.md. Xem lại phần toán trong sách thử vì do AI viết.
+
+**AI đã kiểm:**
+- `npm run check` đạt (số test ghi ở mốc git).
+- Cửa sổ 1280: vị trí, bề rộng, cỡ chữ, độ dày vạch, kiểu nghiêng của định nghĩa, định lý, ví dụ, nhãn, tên khối, bảng trùng với trang đối chiếu khi đo; độ rộng một cột bảng lệch 6px.
+- Chứng minh đóng mở bằng Enter và phím cách; đóng thì ghi chú bên trong cũng ẩn (xem bằng ảnh chụp).
+- Ghi chú trong định nghĩa, chứng minh, ví dụ cùng một mép ở lề.
+- Khung 375 với công thức đánh số dài, bảng 16 cột, dòng mã dài: mỗi thứ cuộn riêng, số công thức vẫn thấy, trang không cuộn ngang.
+- Chủ đề Đêm xem bằng ảnh; không lỗi console ở thẻ mới. Đã hoàn tác nội dung thử.
+- Dự án thử build đạt; lệnh đã cài biên dịch được sách thử khối, có tô màu.
+
+**Lỗi AI phát hiện và đã sửa:** tên khối hiện thành "( Tên)"; lời gọi hàm tự viết trong Python không được tô màu.
+
+**Đổi test:** bỏ các trường hợp đòi báo "bảng chưa hỗ trợ"; trường hợp "thẻ chưa hỗ trợ" đổi từ `Example` sang `Lemma`; một kỳ vọng về dấu cách quanh tên khối do AI viết sai đã sửa.
+
+**Chưa kiểm:** bấm chuột vào dẫn chiếu để nhảy tới đích (mới kiểm đích có tồn tại); bảng, mã ở chủ đề Sepia; chứng minh kết thúc bằng công thức trên trang; trang dự án thử bằng trình duyệt ở bản 0.7.0; điện thoại thật; Firefox, Safari; trình đọc màn hình; bản in.
+
+**Tiếp theo:** chủ dự án kiểm nhóm 3.
 
 ### 01/12/2026: Nhóm 2 đạt; đề xuất nhóm 3
 

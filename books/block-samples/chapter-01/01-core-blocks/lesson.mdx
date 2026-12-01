@@ -1,0 +1,94 @@
+---
+id: core-blocks
+title: Khái niệm và công thức
+---
+
+Bài này dùng để thử cách hiển thị các khối nền. Giá trị của dãy mẫu được cho ở
+<Ref to="tbl-terms" />, còn tổng được tính theo <Ref to="eq-sum" />.
+
+<Definition id="def-arithmetic" title="Cấp số cộng">
+
+Dãy số $(u_n)$ là **cấp số cộng** nếu có số $d$ không đổi sao cho
+$u_{n+1} = u_n + d$ với mọi $n \ge 1$. Số $d$ gọi là *công sai*.
+
+</Definition>
+
+<Theorem id="thm-general-term" title="Số hạng tổng quát">
+
+Nếu cấp số cộng $(u_n)$ có số hạng đầu $u_1$ và công sai $d$ thì với mọi $n \ge 1$:
+
+$$
+u_n = u_1 + (n - 1)d.
+$$
+
+</Theorem>
+
+<Proof>
+
+Ta chứng minh bằng quy nạp. Với $n = 1$, đẳng thức đúng.
+
+Giả sử $u_k = u_1 + (k - 1)d$. Khi đó
+$u_{k+1} = u_k + d = u_1 + kd$, nên đẳng thức đúng với $n = k + 1$.
+
+</Proof>
+
+<Example id="ex-fifth-term">
+
+Cấp số cộng có $u_1 = 2$ và $d = 3$ thì $u_5 = 2 + 4 \cdot 3 = 14$.
+
+</Example>
+
+## Tổng các số hạng đầu
+
+Tổng $n$ số hạng đầu của cấp số cộng được tính như sau.
+
+<Equation id="eq-sum">
+
+$$
+S_n = \frac{n(u_1 + u_n)}{2}
+$$
+
+</Equation>
+
+<Table id="tbl-terms" title="Năm số hạng đầu khi $u_1 = 2$, $d = 3$">
+
+| $n$ | 1 | 2 | 3 | 4 | 5 |
+|:---|---:|---:|---:|---:|---:|
+| $u_n$ | 2 | 5 | 8 | 11 | 14 |
+
+</Table>
+
+Theo <Ref to="eq-sum" />, tổng năm số hạng là $S_5 = \dfrac{5(2 + 14)}{2} = 40$.
+
+## Danh sách, bảng thường và mã
+
+Cách kiểm tra một dãy có phải cấp số cộng:
+
+1. Tính hiệu của hai số hạng liên tiếp.
+2. Xem hiệu đó có không đổi không:
+   - không đổi thì là cấp số cộng;
+   - thay đổi thì không phải.
+
+| Dãy | Công sai |
+|---|---|
+| $2, 5, 8, \ldots$ | $3$ |
+| $10, 8, 6, \ldots$ | $-2$ |
+
+Chương trình dưới đây tính tổng bằng cách cộng từng số hạng.
+
+```python
+def tong(u1, d, n):
+    s = 0
+    for k in range(n):
+        s += u1 + k * d  # số hạng thứ k + 1
+    return s
+
+
+print("S5 =", tong(2, 3, 5))
+```
+
+Kết quả in ra:
+
+```text
+S5 = 40
+```

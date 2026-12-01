@@ -49,6 +49,7 @@ mdx-book/
       parse-lesson.ts         đọc một bài MDX, kiểm thẻ và thuộc tính
       number-book.ts          kiểm id trùng, đánh số, điền chữ cho Ref
       render-math.ts          dựng công thức
+      highlight-code.ts [M1]  tô màu mã lúc build (shiki)
       vietnamese-text.ts [M1] cho KaTeX biết chữ Việt và chiều cao của chúng
       errors.ts               lỗi nội dung kèm file, dòng, cột
       mdx-errors.ts     [B3]  chuyển lỗi của bộ đọc MDX sang tiếng Việt
@@ -58,7 +59,8 @@ mdx-book/
       lesson-view.tsx         hiện một bài từ JSON
       block-view.tsx          khung của một khối
       lesson-header.tsx [M1]  đầu trang bài, số La Mã
-      themes/classic/   [M1]  theme.css, layout.css, fonts.css, theme-root.tsx (xem theme.md)
+      code-view.tsx     [M1]  hiện đoạn mã
+      themes/classic/   [M1]  theme.css, layout.css, blocks.css, fonts.css, theme-root.tsx (xem theme.md)
     server/             [M3]  nguồn sách, quyền đọc, tìm kiếm
 
   books/                [B2]  sách mẫu và sách thử, mỗi cuốn một thư mục
@@ -133,7 +135,17 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 - Bài hiện trong `iframe` để dàn trang theo đúng bề rộng khung. Cửa sổ hẹp hơn khung thì vùng chứa khung cuộn ngang.
 - Mỗi cuốn chỉ báo lỗi đầu tiên. Hai cuốn trùng `id` thì cả hai đều không mở được.
 
-## Dữ liệu JSON (phiên bản định dạng 2)
+## Ổ exFAT và Next.js
+
+Ổ exFAT không tạo được liên kết. Next.js mặc định để một số gói (trong đó có `shiki`) ngoài bản build và tạo liên kết thư mục tới chúng, nên **build báo `failed to create junction point`**. Cách đã dùng: `transpilePackages: ["shiki"]` trong `demo/next.config.ts`.
+
+- Web dùng thư viện **chỉ nhập `mdx-books/reader`** thì không đụng tới `shiki` (đã thử ở dự án thử).
+- Web nhập `mdx-books/compiler` trong mã chạy bởi Next.js trên ổ exFAT thì cần dòng cấu hình trên. Trên ổ NTFS hay máy chủ Linux, theo hiểu biết hiện tại không gặp lỗi này, **chưa thử**.
+- Thêm gói mới vào compiler có thể gặp lại lỗi tương tự.
+
+## Dữ liệu JSON (phiên bản định dạng 3)
+
+Phiên bản 3 (M1 nhóm 3) thêm nội dung `table`, `code` và các khối `Example`, `Equation`, `Table`; mã được lưu thành từng mẩu kèm loại, không lưu HTML.
 
 Phiên bản 2 (M1 nhóm 2) thêm `chapterTitle`, `lessonIndex` vào mỗi bài và loại nội dung `note` (chú thích). JSON cũ phải build lại.
 

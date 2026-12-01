@@ -1,7 +1,7 @@
 // Quy ước về các thẻ được hỗ trợ. Nguồn: docs/authoring/syntax.md.
 
 /** Tên dãy số. Các thẻ cùng dãy đếm chung trong một chương. */
-export type CounterName = "statement" | "exercise";
+export type CounterName = "statement" | "exercise" | "equation" | "table";
 
 export interface BlockSpec {
   /** Chữ người đọc nhìn thấy. */
@@ -13,6 +13,11 @@ export interface BlockSpec {
   allowedChildren: readonly string[];
   /** Chỉ được đặt bên trong thẻ này. */
   onlyInside?: string;
+  /**
+   * Thẻ bọc đúng một nội dung loại này (công thức riêng dòng, bảng). Thẻ loại này được
+   * coi là nội dung thường: đặt được trong mọi khối, và không chứa khối nào.
+   */
+  wraps?: "math" | "table";
 }
 
 // M0 bước 2 mới hỗ trợ một phần số thẻ; thẻ khác bị báo "chưa hỗ trợ".
@@ -43,6 +48,29 @@ export const BLOCKS = {
     optionalAttributes: ["id", "title"],
     allowedChildren: [],
   },
+  Example: {
+    label: "Ví dụ",
+    counter: "statement",
+    requiredAttributes: [],
+    optionalAttributes: ["id", "title"],
+    allowedChildren: [],
+  },
+  Equation: {
+    label: "Công thức",
+    counter: "equation",
+    requiredAttributes: [],
+    optionalAttributes: ["id"],
+    allowedChildren: [],
+    wraps: "math",
+  },
+  Table: {
+    label: "Bảng",
+    counter: "table",
+    requiredAttributes: [],
+    optionalAttributes: ["id", "title"],
+    allowedChildren: [],
+    wraps: "table",
+  },
   Exercise: {
     label: "Bài tập",
     counter: "exercise",
@@ -71,9 +99,9 @@ export function blockSpec(tag: BlockTag): BlockSpec {
 
 /** Thẻ có trong tài liệu cú pháp nhưng chưa được hỗ trợ. */
 export const PLANNED_TAGS: readonly string[] = [
-  "Example", "Intuition", "KeyIdea", "Analysis", "Note", "Pitfall", "EdgeCase",
+  "Intuition", "KeyIdea", "Analysis", "Note", "Pitfall", "EdgeCase",
   "Counterexample", "Method", "Summary", "Lemma", "Corollary", "Remark",
-  "Solutions", "Way", "Steps", "Step", "Hint", "Table", "Figure", "Equation",
+  "Solutions", "Way", "Steps", "Step", "Hint", "Figure",
 ];
 
 export interface Level {

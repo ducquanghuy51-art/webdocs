@@ -537,7 +537,7 @@ Bảng này cụ thể hóa dòng "3. Khối nền". Kiểu dáng lấy từ b�
 
 | Rủi ro | Mốc thử |
 |---|---|
-| Next.js có thể lỗi trên ổ exFAT. Dự án tối giản đã chạy đạt (M0 bước 1); còn theo dõi khi dự án lớn dần. Nếu lỗi, cần quyết định chuyển sang ổ NTFS | Theo dõi |
+| Next.js có thể lỗi trên ổ exFAT. **Đã xảy ra ở M1 nhóm 3** (không tạo được liên kết tới `shiki`); đã khắc phục bằng một dòng cấu hình, xem `architecture.md`. Có thể gặp lại khi thêm gói; nếu không khắc phục được, cần quyết định chuyển sang ổ NTFS | Theo dõi |
 | Đóng gói và cài `.tgz`: đã thử cài lần đầu trên cùng máy (M0 bước 4); cập nhật gói và cài trên Vercel chưa thử | Khi làm web bán sách |
 | CSS theme cũ có thể gắn chặt với HTML của pipeline cũ | M1 |
 | Màu của hình `fast*` không đổi theo chủ đề | M1 |

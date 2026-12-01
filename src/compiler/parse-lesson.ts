@@ -15,8 +15,10 @@ import {
   type BlockTag,
   type Level,
 } from "../core/blocks.ts";
-import type { BlockNode, ContentBlock, InlineNode } from "../core/document.ts";
+import type { BlockNode, ColumnAlign, ContentBlock, InlineNode } from "../core/document.ts";
+import { CODE_LANGUAGES, isCodeLanguage } from "../core/languages.ts";
 import { CompileError } from "./errors.ts";
+import { highlightCode } from "./highlight-code.ts";
 import { mdxError } from "./mdx-errors.ts";
 import { renderMath } from "./render-math.ts";
 
@@ -35,6 +37,11 @@ interface SyntaxNode {
   identifier?: string;
   /** Ô đánh dấu của một mục danh sách; null nếu là mục thường. */
   checked?: boolean | null;
+  /** Căn cột của bảng. */
+  align?: ColumnAlign[] | null;
+  /** Tên ngôn ngữ và phần ghi thêm sau ba dấu huyền. */
+  lang?: string | null;
+  meta?: string | null;
   position?: { start: { line: number; column: number } };
 }
 
@@ -254,8 +261,12 @@ export function parseLesson(source: string, file: string, levels: readonly Level
     if (spec.onlyInside && parent !== spec.onlyInside) {
       fail(node, `<${tag}> chỉ được đặt bên trong <${spec.onlyInside}>.`);
     }
-    if (parent && !blockSpec(parent).allowedChildren.includes(tag)) {
-      fail(node, `Không được đặt <${tag}> bên trong <${parent}>.`);
+    if (parent) {
+      const outer = blockSpec(parent);
+      const ordinary = Boolean(spec.wraps) && !outer.wraps;
+      if (!ordinary && !outer.allowedChildren.includes(tag)) {
+        fail(node, `Không được đặt <${tag}> bên trong <${parent}>.`);
+      }
     }
 
     const attributes = attributesOf(
@@ -292,6 +303,14 @@ export function parseLesson(source: string, file: string, levels: readonly Level
     const children = (node.children ?? []).filter(isContent);
     block.children = children.map((child) => blockNode(child, tag));
     if (block.children.length === 0) fail(node, `<${tag}> không có nội dung.`);
+    if (spec.wraps && (block.children.length !== 1 || block.children[0]?.type !== spec.wraps)) {
+      fail(
+        node,
+        spec.wraps === "math"
+          ? `<${tag}> phải chứa đúng một công thức riêng dòng: $$ ở một dòng, công thức, rồi $$ ở một dòng.`
+          : `<${tag}> phải chứa đúng một bảng, không kèm nội dung khác.`,
+      );
+    }
     if (tag === "Exercise") checkExerciseOrder(node, block);
     return block;
   }
@@ -309,8 +328,33 @@ export function parseLesson(source: string, file: string, levels: readonly Level
     switch (node.type) {
       case "paragraph":
         return { type: "paragraph", children: inlineList(node.children) };
-      case "table":
-        return fail(node, "Bảng chưa được hỗ trợ ở bước này.");
+      case "table": {
+        // Hàng đầu là tiêu đề cột. Ô thiếu ở hàng ngắn được để trống cho đủ cột.
+        const [head, ...body] = (node.children ?? []).map((row) =>
+          (row.children ?? []).map((cell) => inlineList(cell.children)),
+        );
+        const header = head ?? [];
+        if (body.some((row) => row.length > header.length)) {
+          fail(node, "Có hàng của bảng nhiều ô hơn hàng tiêu đề, nên ô thừa sẽ bị mất.");
+        }
+        return {
+          type: "table",
+          align: header.map((_, column) => node.align?.[column] ?? null),
+          header,
+          rows: body.map((row) => header.map((_, column) => row[column] ?? [])),
+        };
+      }
+      case "code": {
+        const language = node.lang ?? "";
+        if (!language) {
+          fail(node, "Đoạn mã phải ghi tên ngôn ngữ sau ba dấu huyền; không tô màu thì ghi text.");
+        }
+        if (!isCodeLanguage(language)) {
+          return fail(node, `Ngôn ngữ "${language}" chưa được hỗ trợ. Các tên dùng được: ${CODE_LANGUAGES.join(", ")}.`);
+        }
+        if (node.meta) fail(node, `Sau tên ngôn ngữ không ghi thêm gì ("${node.meta}").`);
+        return { type: "code", language, lines: highlightCode(String(node.value ?? ""), language) };
+      }
       case "heading": {
         if (parent) fail(node, "Không đặt tiêu đề bên trong khối.");
         if (node.depth !== 2 && node.depth !== 3) {

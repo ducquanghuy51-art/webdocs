@@ -11,7 +11,8 @@ export function ReferenceArea({ children }: { children: ReactNode }) {
   const [theme] = useThemeChoice();
   return (
     <div
-      className={`design-a theme-${OLD_NAMES[theme]}`}
+      // "v1 khoi k2": kiểu khối "vạch lề" mà chủ dự án đã chọn trong bản mẫu cũ.
+      className={`design-a v1 khoi k2 theme-${OLD_NAMES[theme]}`}
       style={{ background: "var(--bg)", color: "var(--text)", minHeight: "100vh" }}
     >
       {children}
