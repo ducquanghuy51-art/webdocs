@@ -480,6 +480,8 @@ Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS m�
 
 ### M1: xem tổng thể (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
+**Kết quả: mốc M1 đóng ngày 01/12/2026**, chủ dự án xác nhận đạt, gồm chỗ sửa R2. R1, R3, R4 giữ nguyên.
+
 Bảng này cụ thể hóa tiêu chí đóng mốc: "Chương mẫu được duyệt trên 3 cỡ màn hình, 3 chủ đề". Chương mẫu là bài `03-dao-ham.mdx` của dự án cũ (mục 7).
 
 **Việc làm:** chép bài vào một sách mới `books/derivative-showcase/` rồi chuyển cú pháp **trên bản chép**; không sửa bản gốc, không tự sửa nội dung chuyên môn. `books/derivative/` giữ nguyên.
