@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from "react";
 
 import type { BlockNode, InlineNode, LessonDocument } from "../core/document.ts";
 import { BlockView } from "./block-view.tsx";
+import { LessonHeader, type HeaderStyle } from "./lesson-header.tsx";
 
 // dangerouslySetInnerHTML chỉ dùng cho HTML công thức do compiler tạo bằng KaTeX.
 
@@ -26,6 +27,22 @@ function renderInline(nodes: InlineNode[], lessonId: string): ReactNode {
         );
       case "break":
         return <br key={index} />;
+      case "note":
+        // Nội dung đứng ngay sau số, để trình đọc màn hình đọc đúng chỗ. CSS đưa ra lề
+        // trên màn hình rộng. Chỉ dùng thẻ span vì chú thích nằm trong đoạn văn.
+        return (
+          <Fragment key={index}>
+            <sup data-part="note-ref">{node.number}</sup>
+            <span data-part="note" role="note">
+              <sup data-part="note-number">{node.number}</sup>{" "}
+              {node.paragraphs.map((paragraph, i) => (
+                <span key={i} data-part="note-paragraph">
+                  {renderInline(paragraph, lessonId)}
+                </span>
+              ))}
+            </span>
+          </Fragment>
+        );
       case "ref":
         // Chuyển sang bài khác thuộc M2; hiện mới liên kết trong cùng bài.
         return node.targetLesson === lessonId && node.target !== lessonId ? (
@@ -76,11 +93,19 @@ function renderBlocks(nodes: BlockNode[], lessonId: string): ReactNode {
   });
 }
 
-export function LessonView({ lesson }: { lesson: LessonDocument }) {
+export function LessonView({
+  lesson,
+  headerStyle = "A",
+}: {
+  lesson: LessonDocument;
+  headerStyle?: HeaderStyle;
+}) {
   return (
-    <article data-part="lesson">
-      <h1>{lesson.title}</h1>
-      {renderBlocks(lesson.blocks, lesson.id)}
-    </article>
+    <div data-part="shell">
+      <article data-part="lesson">
+        <LessonHeader lesson={lesson} style={headerStyle} />
+        {renderBlocks(lesson.blocks, lesson.id)}
+      </article>
+    </div>
   );
 }

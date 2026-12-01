@@ -190,12 +190,14 @@ export function compileBook(bookFolder: string): CompiledBook {
         lessons: source.lessons.map(({ parsed }) => ({ id: parsed.id, title: parsed.title })),
       })),
     },
-    lessons: chapters.flatMap(({ source }, index) =>
-      source.lessons.map(({ parsed }) => ({
+    lessons: chapters.flatMap(({ source, title: chapterTitle }, index) =>
+      source.lessons.map(({ parsed }, lessonPosition) => ({
         formatVersion: FORMAT_VERSION,
         bookId,
         chapterId: source.id,
         chapterNumber: index + 1,
+        chapterTitle,
+        lessonIndex: lessonPosition + 1,
         id: parsed.id,
         title: parsed.title,
         blocks: parsed.blocks,

@@ -37,25 +37,17 @@ body {
   overflow-wrap: break-word;
 }
 
-main {
+/* Trang bài do theme dàn; chỉ các trang danh sách và thông báo lỗi dùng khung này. */
+main:not(:has([data-part="shell"])) {
   max-width: 720px;
   margin: 0 auto;
   padding: 24px 16px;
 }
 
-[data-block] {
-  margin: 16px 0;
-  padding: 4px 12px;
+/* Viền tạm để nhận ra khối, cho tới nhóm 3. Chỉ lề trái, để ghi chú ở lề thẳng hàng. */
+[data-block]:not([data-block="chapter"]) {
+  padding: 4px 0 4px 12px;
   border-left: 3px solid currentColor;
-}
-
-/* Công thức hoặc đoạn mã quá rộng được cuộn trong chỗ của nó, không đẩy cả trang. */
-/* Không áp cho li: sẽ làm mất dấu đầu dòng. Chữ trong li nằm trong p nên vẫn được áp. */
-[data-part="lesson"] p,
-[data-part="math"] {
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
 }
 
 [data-part="error"] {

@@ -1,0 +1,219 @@
+/* Bố cục "lề sách" (M1 nhóm 2). Giá trị lấy từ bản mẫu cũ co-dien. */
+
+/* ---------- Cột đọc ---------- */
+
+[data-style="classic"] [data-part="shell"] {
+  /* Giữ lề trên của đầu trang ở trong vùng theme; nếu không, lề tràn ra ngoài và hở
+     một dải màu nền của trang bên ngoài. */
+  display: flow-root;
+  max-width: calc(29em + 32px);
+  margin: 0 auto;
+  padding: 0 16px 96px;
+}
+
+[data-style="classic"] [data-part="lesson"] {
+  max-width: 29em;
+  margin: 0 auto;
+}
+
+/* Khoảng trắng dọc mức "Vừa". Viền, nhãn của khối thuộc nhóm 3. */
+[data-style="classic"] [data-block]:not([data-block="chapter"]) {
+  margin: 1.8em 0;
+}
+
+/* Công thức quá rộng được cuộn trong chỗ của nó, không đẩy cả trang.
+   Không áp cho li: sẽ làm mất dấu đầu dòng. Chữ trong li nằm trong p nên vẫn được áp. */
+[data-style="classic"] [data-part="math"],
+[data-style="classic"] [data-part="lesson"] p {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ---------- Ghi chú ---------- */
+
+[data-style="classic"] [data-part="note-ref"],
+[data-style="classic"] [data-part="note-number"] {
+  color: var(--accent);
+  font-style: normal;
+  line-height: 0;
+}
+
+/* Màn hình hẹp: ghi chú nằm trong dòng, thụt vào. */
+[data-style="classic"] [data-part="note"] {
+  display: block;
+  margin: 1em 0 1em 1.6em;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: calc(var(--font-size) * 0.78);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.55;
+  text-align: left;
+  text-indent: 0;
+  text-transform: none;
+}
+
+[data-style="classic"] [data-part="note-paragraph"] + [data-part="note-paragraph"] {
+  display: block;
+  margin-top: 0.4em;
+}
+
+/* Màn hình rộng: cột chữ lệch trái; cột chữ cùng lề ghi chú làm thành một khối
+   canh giữa trang. */
+@media (min-width: 960px) {
+  [data-style="classic"] [data-part="shell"] {
+    box-sizing: content-box;
+    width: calc(29em + 300px);
+    max-width: none;
+    padding: 0 16px 96px;
+  }
+
+  [data-style="classic"] [data-part="lesson"] {
+    margin: 0;
+  }
+
+  [data-style="classic"] [data-part="note"] {
+    float: right;
+    clear: right;
+    width: 220px;
+    margin: 0.3em -260px 1em 0;
+  }
+
+  /* Đoạn có ghi chú không được cuộn riêng, nếu không ghi chú ở lề sẽ bị cắt mất. */
+  [data-style="classic"] [data-part="lesson"] p:has([data-part="note"]) {
+    max-width: none;
+    overflow: visible;
+  }
+}
+
+/* ---------- Đầu trang bài ---------- */
+
+[data-style="classic"] [data-block="chapter"] {
+  margin: 72px 0 48px;
+  text-align: center;
+}
+
+[data-style="classic"] [data-block="chapter"] p {
+  margin: 0;
+}
+
+/* Kiểu nhãn: chữ hoa thật, cỡ nhỏ, giãn chữ. Chỉ dùng cho nhãn ngắn. */
+[data-style="classic"] [data-part="kicker"] {
+  color: var(--muted);
+  font-size: 0.8em;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] [data-part="kicker"] > span:first-child {
+  display: block;
+}
+
+[data-style="classic"] [data-part="chapter-number"] {
+  display: block;
+  color: var(--accent);
+  font-size: 5.25em;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+
+[data-style="classic"] [data-part="chapter-line"] {
+  color: var(--muted);
+  font-size: 0.88em;
+  font-style: italic;
+}
+
+[data-style="classic"] [data-block="chapter"] h1 {
+  margin: 0.1em 0;
+}
+
+/* Bài đầu chương (kiểu A): tên chương là dòng lớn nhất, tên bài nhỏ hơn ở dưới. */
+[data-style="classic"] [data-variant="opening"] [data-part="chapter-title"] {
+  font-size: 2.7em;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+[data-style="classic"] [data-variant="opening"] h1 {
+  margin-top: 1.2em;
+  font-size: 1.7em;
+}
+
+[data-style="classic"] [data-variant="banner"] [data-part="chapter-title"] {
+  color: var(--muted);
+  font-style: italic;
+}
+
+[data-style="classic"] [data-part="ornament"] {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  margin: 22px auto 0;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.1;
+}
+
+[data-style="classic"] [data-part="ornament"] circle,
+[data-style="classic"] [data-part="ornament-fill"] {
+  fill: var(--accent);
+  stroke: none;
+}
+
+/* ---------- Mở bài: hiện dần một lần, dưới một giây, không chặn đọc ---------- */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-style="classic"] [data-block="chapter"] > :not(svg) {
+    animation: classic-appear 0.5s ease-out both;
+  }
+
+  [data-style="classic"] [data-block="chapter"] > :nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  [data-style="classic"] [data-block="chapter"] > :nth-child(n + 3) {
+    animation-delay: 0.2s;
+  }
+
+  [data-style="classic"] [data-part="ornament"] path[pathLength] {
+    stroke-dasharray: 1;
+    animation: classic-draw 0.55s 0.3s ease-out both;
+  }
+
+  [data-style="classic"] [data-part="ornament"] :is(circle, [data-part="ornament-fill"]) {
+    animation: classic-fade 0.3s 0.65s ease-out both;
+  }
+}
+
+@keyframes classic-appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes classic-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes classic-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

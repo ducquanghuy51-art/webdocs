@@ -45,6 +45,7 @@ describe("gói mdx-books", () => {
   it("có đủ CSS của theme, và gói phông được khai là phụ thuộc", () => {
     expect(packed).toContain("dist/reader/themes/classic/theme.css");
     expect(packed).toContain("dist/reader/themes/classic/fonts.css");
+    expect(packed).toContain("dist/reader/themes/classic/layout.css");
     const fonts = readFileSync("src/reader/themes/classic/fonts.css", "utf8");
     const used = [...fonts.matchAll(/@fontsource\/[a-z0-9-]+/g)].map((m) => m[0]);
     for (const name of new Set(used)) expect(Object.keys(manifest.dependencies)).toContain(name);

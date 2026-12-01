@@ -1,5 +1,6 @@
 // Đọc một bài MDX, kiểm thẻ và thuộc tính, tạo cây dữ liệu chưa đánh số.
 import remarkFrontmatter from "remark-frontmatter";
+import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import remarkMdx from "remark-mdx";
 import remarkParse from "remark-parse";
@@ -30,6 +31,10 @@ interface SyntaxNode {
   ordered?: boolean | null;
   start?: number | null;
   url?: string;
+  /** Tên chú thích, ở nơi dùng và nơi định nghĩa. */
+  identifier?: string;
+  /** Ô đánh dấu của một mục danh sách; null nếu là mục thường. */
+  checked?: boolean | null;
   position?: { start: { line: number; column: number } };
 }
 
@@ -63,9 +68,18 @@ function positionOf(node: SyntaxNode): SourcePosition {
   return { line: node.position?.start.line, column: node.position?.start.column };
 }
 
+// remark-gfm cần cho chú thích. Nó cũng đọc bảng, gạch ngang chữ và ô đánh dấu;
+// những thứ đó chưa được hỗ trợ nên bị báo lỗi bên dưới.
 function createProcessor() {
-  return unified().use(remarkParse).use(remarkFrontmatter).use(remarkMath).use(remarkMdx);
+  return unified()
+    .use(remarkParse)
+    .use(remarkFrontmatter)
+    .use(remarkGfm)
+    .use(remarkMath)
+    .use(remarkMdx);
 }
+
+const isContent = (node: SyntaxNode) => node.type !== "footnoteDefinition";
 
 export function parseLesson(source: string, file: string, levels: readonly Level[]): ParsedLesson {
   const ids: IdEntry[] = [];
@@ -90,6 +104,41 @@ export function parseLesson(source: string, file: string, levels: readonly Level
     fail(front, "Thiếu phần đầu bài (--- id, title ---) ở đầu file.");
   }
   const meta = readFrontMatter(String(front?.value ?? ""), file);
+
+  // Phần định nghĩa chú thích được phép đặt ở bất kỳ đâu trong bài, nên gom trước.
+  const definitions = new Map<string, SyntaxNode>();
+  const usedNotes = new Set<string>();
+  let noteCount = 0;
+  let insideNote = false;
+  (function collect(node: SyntaxNode) {
+    if (node.type === "footnoteDefinition") {
+      const name = node.identifier ?? "";
+      if (definitions.has(name)) fail(node, `Chú thích [^${name}] được định nghĩa hai lần.`);
+      definitions.set(name, node);
+    }
+    node.children?.forEach(collect);
+  })(tree);
+
+  function footnote(node: SyntaxNode): InlineNode {
+    const name = node.identifier ?? "";
+    const definition = definitions.get(name);
+    if (insideNote) fail(node, "Không đặt chú thích bên trong chú thích.");
+    if (!definition) return fail(node, `Chú thích [^${name}] không có phần định nghĩa.`);
+    if (usedNotes.has(name)) fail(node, `Chú thích [^${name}] được dùng hai lần; mỗi chú thích dùng một lần.`);
+    usedNotes.add(name);
+    noteCount += 1;
+    const number = noteCount;
+    insideNote = true;
+    const paragraphs = (definition.children ?? []).map((child) => {
+      if (child.type !== "paragraph") {
+        fail(child, "Chú thích chỉ gồm đoạn văn (được có công thức và <Ref />).");
+      }
+      return inlineList(child.children);
+    });
+    insideNote = false;
+    if (paragraphs.length === 0) fail(definition, `Chú thích [^${name}] không có nội dung.`);
+    return { type: "note", number, paragraphs };
+  }
 
   function attributesOf(node: SyntaxNode, allowed: readonly string[], required: readonly string[]) {
     const result = new Map<string, string>();
@@ -141,9 +190,15 @@ export function parseLesson(source: string, file: string, levels: readonly Level
     switch (node.type) {
       case "text": {
         const value = String(node.value);
-        if (/\[\^[^\]]+\]/.test(value)) fail(node, "Chú thích cuối trang chưa được hỗ trợ.");
+        // Chú thích thiếu phần định nghĩa bị đọc thành chữ thường.
+        const missing = /\[\^[^\]]+\]/.exec(value)?.[0];
+        if (missing) fail(node, `Chú thích ${missing} không có phần định nghĩa.`);
         return { type: "text", value };
       }
+      case "footnoteReference":
+        return footnote(node);
+      case "delete":
+        return fail(node, "Gạch ngang chữ (~~chữ~~) chưa được hỗ trợ.");
       case "emphasis":
         return { type: "emphasis", children: inlineList(node.children) };
       case "strong":
@@ -234,7 +289,7 @@ export function parseLesson(source: string, file: string, levels: readonly Level
     // Ghi nhận trước khi xử lý bên trong để số đi đúng thứ tự xuất hiện.
     if (spec.counter) numbered.push(block);
 
-    const children = node.children ?? [];
+    const children = (node.children ?? []).filter(isContent);
     block.children = children.map((child) => blockNode(child, tag));
     if (block.children.length === 0) fail(node, `<${tag}> không có nội dung.`);
     if (tag === "Exercise") checkExerciseOrder(node, block);
@@ -252,14 +307,10 @@ export function parseLesson(source: string, file: string, levels: readonly Level
 
   function blockNode(node: SyntaxNode, parent: BlockTag | undefined): BlockNode {
     switch (node.type) {
-      case "paragraph": {
-        const text = source.split(/\r?\n/)[(node.position?.start.line ?? 1) - 1] ?? "";
-        const next = source.split(/\r?\n/)[node.position?.start.line ?? 1] ?? "";
-        if (text.trim().startsWith("|") && /^[\s|:-]+$/.test(next) && next.includes("-")) {
-          fail(node, "Bảng chưa được hỗ trợ ở bước này.");
-        }
+      case "paragraph":
         return { type: "paragraph", children: inlineList(node.children) };
-      }
+      case "table":
+        return fail(node, "Bảng chưa được hỗ trợ ở bước này.");
       case "heading": {
         if (parent) fail(node, "Không đặt tiêu đề bên trong khối.");
         if (node.depth !== 2 && node.depth !== 3) {
@@ -272,9 +323,12 @@ export function parseLesson(source: string, file: string, levels: readonly Level
           type: "list",
           ordered: Boolean(node.ordered),
           start: node.start ?? 1,
-          items: (node.children ?? []).map((item) =>
-            (item.children ?? []).map((child) => blockNode(child, parent)),
-          ),
+          items: (node.children ?? []).map((item) => {
+            if (typeof item.checked === "boolean") {
+              fail(item, "Ô đánh dấu trong danh sách (- [ ]) chưa được hỗ trợ.");
+            }
+            return (item.children ?? []).filter(isContent).map((child) => blockNode(child, parent));
+          }),
         };
       case "math": {
         const tex = String(node.value);
@@ -294,7 +348,14 @@ export function parseLesson(source: string, file: string, levels: readonly Level
     }
   }
 
-  const blocks = topNodes.slice(1).map((node) => blockNode(node, undefined));
+  const blocks = topNodes
+    .slice(1)
+    .filter(isContent)
+    .map((node) => blockNode(node, undefined));
+  // Định nghĩa không được dùng sẽ biến mất khỏi trang, nên phải báo.
+  for (const [name, definition] of definitions) {
+    if (!usedNotes.has(name)) fail(definition, `Chú thích [^${name}] được định nghĩa nhưng không được dùng.`);
+  }
   return { ...meta, blocks, ids, refs, numbered };
 }
 

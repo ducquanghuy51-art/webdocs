@@ -1,0 +1,38 @@
+---
+id: derivative-rules
+title: Quy tắc tính đạo hàm
+---
+
+<Theorem id="thm-sum-rule" title="Đạo hàm của tổng">
+
+Nếu $u$ và $v$ có đạo hàm tại $x_0$ thì $u + v$ có đạo hàm tại $x_0$ và
+$(u + v)'(x_0) = u'(x_0) + v'(x_0)$.
+
+</Theorem>
+
+<Proof>
+
+Với $x \neq x_0$, tỉ số của $u + v$ bằng tổng hai tỉ số:
+
+$$
+\frac{(u+v)(x) - (u+v)(x_0)}{x - x_0}
+= \frac{u(x) - u(x_0)}{x - x_0} + \frac{v(x) - v(x_0)}{x - x_0}.
+$$
+
+Cho $x \to x_0$, vế phải dần về $u'(x_0) + v'(x_0)$.
+
+</Proof>
+
+## Luyện tập
+
+<Exercise id="exr-sum-at-1" level="basic">
+
+Tính đạo hàm của $f(x) = x^2 + 3x$ tại $x_0 = 1$.
+
+<Solution>
+
+$f'(x) = 2x + 3$, nên $f'(1) = 5$.
+
+</Solution>
+
+</Exercise>

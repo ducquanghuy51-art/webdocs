@@ -3,7 +3,7 @@
 import type { BlockTag } from "./blocks.ts";
 
 /** Tăng số này khi dạng dữ liệu thay đổi không tương thích. */
-export const FORMAT_VERSION = 1;
+export const FORMAT_VERSION = 2;
 
 export type InlineNode =
   | { type: "text"; value: string }
@@ -13,7 +13,9 @@ export type InlineNode =
   | { type: "inlineMath"; tex: string; html: string }
   | { type: "link"; url: string; children: InlineNode[] }
   | { type: "break" }
-  | { type: "ref"; target: string; targetLesson: string; text: string };
+  | { type: "ref"; target: string; targetLesson: string; text: string }
+  /** Chú thích, hiện ở lề. Đánh số lại từ 1 ở mỗi bài, theo thứ tự đọc. */
+  | { type: "note"; number: number; paragraphs: InlineNode[][] };
 
 export interface ContentBlock {
   type: "block";
@@ -39,6 +41,9 @@ export interface LessonDocument {
   bookId: string;
   chapterId: string;
   chapterNumber: number;
+  chapterTitle: string;
+  /** Vị trí của bài trong chương, bắt đầu từ 1. */
+  lessonIndex: number;
   id: string;
   title: string;
   blocks: BlockNode[];

@@ -19,7 +19,7 @@ Web quyết định vùng áp theme lớn đến đâu; muốn nền phủ cả 
 
 - Kiểu dáng bám vào `data-style="classic"`, `data-theme`, và `data-block`, `data-part` do trình đọc đặt.
 - Component không ghi cứng màu, phông; chỉ dùng biến CSS.
-- CSS nằm ở `src/reader/themes/classic/`: `theme.css` (màu, chữ), `fonts.css` (phông).
+- CSS nằm ở `src/reader/themes/classic/`: `theme.css` (màu, chữ), `layout.css` (bố cục), `fonts.css` (phông).
 
 ## 3. Ba chủ đề
 
@@ -44,6 +44,20 @@ Bảng màu là C1 "Son" của bản mẫu cũ. Các biến còn lại (`--muted
 - Tiêu đề không in đậm.
 - Đoạn thân bài canh đều, đoạn nối tiếp thụt đầu dòng; màn hình hẹp hơn 600px canh trái.
 - Phông đi kèm gói, giấy phép OFL-1.1.
+
+## Bố cục "lề sách" (`layout.css`, M1 nhóm 2, đang chờ chủ dự án kiểm)
+
+`LessonView` tự dàn trang, nên **web dùng thư viện không giới hạn bề rộng vùng chứa bài**; giới hạn hẹp hơn khoảng 941px trên màn hình rộng sẽ làm ghi chú ở lề tràn ra.
+
+| Màn hình | Bố cục |
+|---|---|
+| Từ 960px | Cột chữ 29em lệch trái, lề phải cho ghi chú rộng 220px; cả khối canh giữa trang |
+| Hẹp hơn | Một cột canh giữa; ghi chú nằm trong dòng, thụt vào |
+
+- **Đầu trang bài** (`data-block="chapter"`, `data-variant`): ba kiểu A, B, C qua thuộc tính `headerStyle` của `LessonView`, mặc định A. **Chờ chủ dự án chọn**; chọn xong chỉ giữ một. Mô tả ở [plan.md](../project/plan.md).
+- **Ghi chú:** chú thích `[^ten]` thành `data-part="note"`, đánh số lại từ 1 ở mỗi bài. Nội dung đứng ngay sau số trong HTML, nên trình đọc màn hình đọc tại chỗ.
+- **Chuyển động:** chỉ ở đầu trang, chạy một lần, xong trong 950ms; không chạy khi in hoặc khi người đọc chọn giảm chuyển động. Chủ đề, cột và thân bài không có hiệu ứng. Thẻ trình duyệt đang chạy ngầm có thể tạm dừng hiệu ứng cho tới khi được xem.
+- Công thức quá rộng cuộn trong chỗ của nó. Trên màn hình rộng, **đoạn có ghi chú không cuộn riêng** được, nên một công thức trong dòng rất dài ở đoạn đó có thể tràn khỏi cột.
 
 ## 5. Công thức
 

@@ -1,6 +1,6 @@
 # Cú pháp soạn bài
 
-**Đã được chủ dự án duyệt.** Công cụ **mới hỗ trợ một phần** (M0 bước 2): phần đầu bài, tiêu đề, đoạn văn, chữ đậm và nghiêng, mã trong dòng, liên kết, danh sách, công thức, và các thẻ `Objectives`, `Definition`, `Theorem`, `Proof`, `Ref`, `Exercise`, `Solution`. Phần còn lại bị báo "chưa được hỗ trợ". Trong các ví dụ, mới bài mẫu ở mục 10 được chạy thử. Bảng lỗi ở mục 12 là yêu cầu đầy đủ; những lỗi liên quan đến thẻ chưa hỗ trợ (bài tập có gợi ý, `Solutions`, `Table`, hình) chưa có kiểm tra riêng, công cụ chỉ báo "chưa được hỗ trợ". Mỗi cuốn chỉ báo lỗi đầu tiên; một phần chi tiết còn tiếng Anh. Với lỗi thiếu thẻ đóng, vị trí báo có thể là nơi mở thẻ.
+**Đã được chủ dự án duyệt.** Công cụ **mới hỗ trợ một phần**: phần đầu bài, tiêu đề, đoạn văn, chữ đậm và nghiêng, mã trong dòng, liên kết, danh sách, chú thích, công thức, và các thẻ `Objectives`, `Definition`, `Theorem`, `Proof`, `Ref`, `Exercise`, `Solution`. Phần còn lại bị báo "chưa được hỗ trợ". Trong các ví dụ, mới bài mẫu ở mục 10 được chạy thử. Bảng lỗi ở mục 12 là yêu cầu đầy đủ; những lỗi liên quan đến thẻ chưa hỗ trợ (bài tập có gợi ý, `Solutions`, `Table`, hình) chưa có kiểm tra riêng, công cụ chỉ báo "chưa được hỗ trợ". Mỗi cuốn chỉ báo lỗi đầu tiên; một phần chi tiết còn tiếng Anh. Với lỗi thiếu thẻ đóng, vị trí báo có thể là nơi mở thẻ.
 
 Cấu trúc thư mục, `book.yaml` và `chapter.yaml` ở [book-structure.md](book-structure.md). Các điểm bổ sung đã duyệt được tóm tắt ở [mục 13](#13-điểm-bổ-sung-đã-duyệt).
 
@@ -38,10 +38,22 @@ title: Tiếp tuyến và đạo hàm
 | Danh sách | `- mục` hoặc `1. mục` |
 | Bảng | Bảng Markdown. Cần đánh số thì bọc trong `Table` (mục 9) |
 | Liên kết ra ngoài | `[chữ](https://...)` |
-| Chú thích | `Nội dung.[^note]` và dòng `[^note]: Lời chú thích.` |
+| Chú thích | `Nội dung.[^note]` và dòng `[^note]: Lời chú thích.` Xem "Chú thích" bên dưới |
 | Đoạn mã | Khối ba dấu huyền, ghi tên ngôn ngữ, ví dụ `python` |
 
 Trong chữ thường, dấu `<` và `{` có ý nghĩa riêng với MDX: viết `\<` và `\{`. Trong công thức và đoạn mã thì viết bình thường. (Cần kiểm chứng trong M0.)
+
+### Chú thích
+
+Chú thích hiện thành **ghi chú ở lề** trên màn hình rộng, và nằm trong dòng trên màn hình hẹp.
+
+- Dòng định nghĩa `[^ten]: ...` đặt ở đâu trong file bài cũng được, ví dụ cuối file.
+- Số hiện ra đếm theo **thứ tự đọc**, lại từ 1 ở mỗi bài. `ten` chỉ để nối chỗ dùng với định nghĩa.
+- Nội dung gồm đoạn văn, được có công thức trong dòng và `<Ref />`. Không có danh sách, khối, hay chú thích lồng nhau.
+- Mỗi chú thích dùng **đúng một lần**. Thiếu định nghĩa, định nghĩa không được dùng, định nghĩa trùng tên: build báo lỗi.
+- Không đặt chú thích trong thuộc tính `title`.
+
+Ba thứ viết được trong Markdown mở rộng nhưng **chưa hỗ trợ**, và bị báo lỗi: bảng, gạch ngang chữ `~~...~~`, ô đánh dấu `- [ ]`.
 
 ## 4. Công thức
 

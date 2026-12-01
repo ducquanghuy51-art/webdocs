@@ -1,13 +1,16 @@
-/* Theme "classic": chữ và màu (M1 nhóm 1). Bố cục thuộc nhóm 2, các khối thuộc nhóm 3.
+/* Theme "classic": chữ và màu. Bố cục ở layout.css; kiểu dáng các khối thuộc nhóm 3.
    Giá trị lấy từ bản mẫu cũ co-dien: bảng màu C1 "Son", chữ 21px, giãn dòng 1,65. */
 @import "katex/dist/katex.min.css";
 @import "./fonts.css";
+@import "./layout.css";
 
 [data-style="classic"] {
   --font-body: "EB Garamond", "Palatino Linotype", Georgia, serif;
   --font-heading: var(--font-body);
   --font-ui: var(--font-body);
   --font-code: "Source Code Pro", ui-monospace, monospace;
+
+  --font-size: 21px;
 
   background: var(--bg);
   color: var(--text);

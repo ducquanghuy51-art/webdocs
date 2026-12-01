@@ -57,7 +57,8 @@ mdx-book/
     reader/             [B2]
       lesson-view.tsx         hiện một bài từ JSON
       block-view.tsx          khung của một khối
-      themes/classic/   [M1]  theme.css, fonts.css, theme-root.tsx (xem theme.md)
+      lesson-header.tsx [M1]  đầu trang bài (ba kiểu đang chờ chọn), số La Mã
+      themes/classic/   [M1]  theme.css, layout.css, fonts.css, theme-root.tsx (xem theme.md)
     server/             [M3]  nguồn sách, quyền đọc, tìm kiếm
 
   books/                [B2]  sách mẫu và sách thử, mỗi cuốn một thư mục
@@ -117,7 +118,7 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 
 - Trong `src/`, dòng `import` giữa các file phải ghi đuôi `.ts` hoặc `.tsx`. Khi dựng, TypeScript đổi thành `.js` (`rewriteRelativeImportExtensions`). Thiếu đuôi thì `build:lib` báo lỗi.
 - Gói gồm `dist/`, `package.json`, `README.md`. Lối vào: `mdx-books/core`, `mdx-books/compiler` (chỉ chạy trên Node), `mdx-books/reader`. Lệnh: `mdx-books build <thư mục sách>`, ghi JSON vào `.mdx-books/` tại thư mục đang đứng.
-- Dự án dùng thư viện tự cài `react` 19, nạp `mdx-books/themes/classic.css` và bọc bài trong `ClassicTheme`. CSS của KaTeX đã được CSS theme nạp sẵn. Thư viện yêu cầu **Node 22.12 trở lên**, vì bộ dựng công thức nạp file số đo của KaTeX theo cách bản Node cũ hơn không tự nhận ra. Theme mới có chữ và màu; viền khối đang thấy ở web xem trước là kiểu tạm trong `demo/`, không theo gói.
+- Dự án dùng thư viện tự cài `react` 19, nạp `mdx-books/themes/classic.css` và bọc bài trong `ClassicTheme`. CSS của KaTeX đã được CSS theme nạp sẵn. Thư viện yêu cầu **Node 22.12 trở lên**, vì bộ dựng công thức nạp file số đo của KaTeX theo cách bản Node cũ hơn không tự nhận ra. Theme mới có chữ, màu và bố cục; viền khối đang thấy ở web xem trước là kiểu tạm trong `demo/`, không theo gói. Web dùng thư viện **không giới hạn bề rộng** vùng chứa bài, vì `LessonView` tự dàn cột và lề.
 - `build:lib` chép thêm các file `.css` của theme vào `dist/`. Phông là phụ thuộc của gói.
 - `"private": true` để không lỡ đăng lên npm.
 - Thư viện **chưa khai phụ thuộc vào `fast*`**. Ở phép thử, dự án ngoài tự cài `fastcalc.js` từ `.tgz`. Cách khai phụ thuộc quyết khi làm thẻ `Figure`.
@@ -132,7 +133,9 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 - Bài hiện trong `iframe` để dàn trang theo đúng bề rộng khung. Cửa sổ hẹp hơn khung thì vùng chứa khung cuộn ngang.
 - Mỗi cuốn chỉ báo lỗi đầu tiên. Hai cuốn trùng `id` thì cả hai đều không mở được.
 
-## Dữ liệu JSON (phiên bản định dạng 1)
+## Dữ liệu JSON (phiên bản định dạng 2)
+
+Phiên bản 2 (M1 nhóm 2) thêm `chapterTitle`, `lessonIndex` vào mỗi bài và loại nội dung `note` (chú thích). JSON cũ phải build lại.
 
 ```
 .mdx-books/<id sách>/

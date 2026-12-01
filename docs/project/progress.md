@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1 (chữ và màu) đã đạt; nhóm 2 chưa làm.
-- **Đang chờ chủ dự án:** M1 nhóm 1 đã **Đạt**. Duyệt đề xuất M1 nhóm 2 (bố cục) ở plan.md và cho phép làm.
-- **Việc tiếp theo theo lộ trình:** M1 nhóm 2.
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1 đã đạt. Nhóm 2 (bố cục), AI đã làm xong phần mình.
+- **Đang chờ chủ dự án:** tự kiểm nhóm 2, **chọn kiểu đầu trang** (A, B hoặc C), và xem lại các quy tắc chú thích mới trong `syntax.md`.
+- **Việc tiếp theo theo lộ trình:** áp dụng kiểu đầu trang được chọn, đóng nhóm 2; sau đó chuẩn bị M1 nhóm 3 (khối nền).
 - **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
 
 ## Bảng tổng quan
@@ -20,7 +20,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M0.3 Xem trước và báo lỗi | **Đạt** | 01/12/2026 | `845f6b8` |
 | M0.4 Đóng gói và cài thử | **Đạt** | 01/12/2026 | `ace757b` |
 | M1.1 Chữ và màu | **Đạt** | 01/12/2026 | `047a060` |
-| M1.2 Bố cục | Đang làm | | |
+| M1.2 Bố cục | Chờ bạn kiểm | | Xem nhật ký |
 | M1.3 Khối nền | Chưa làm | | |
 | M1.4 Khối bổ trợ | Chưa làm | | |
 | M1.5 Bài tập | Chưa làm | | |
@@ -33,6 +33,30 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M1 nhóm 2, bố cục
+
+**Đã làm:** cài `remark-gfm` 4.0.1; chú thích thành ghi chú lề; JSON phiên bản 2; ba kiểu đầu trang; `layout.css`; nút đổi kiểu đầu trang và khung 1280; trang đối chiếu có đầu chương; sách mẫu thêm bài 2 của chương 1 và chương 2; gói 0.5.0, cài lại ở dự án thử và **bỏ giới hạn bề rộng 720px** trong `page.tsx` của dự án đó.
+
+**Quy tắc cú pháp AI đặt thêm, cần chủ dự án xem:** mỗi chú thích dùng đúng một lần; định nghĩa không được dùng thì báo lỗi; chú thích chỉ gồm đoạn văn, không lồng nhau.
+
+**Chủ dự án tự kiểm:** `npm run dev`, theo bảng "M1 nhóm 2" ở plan.md. Nút "Đầu trang A/B/C" và "Máy tính rộng (1280)" ở trang xem bài.
+
+**AI đã kiểm:**
+- `npm run check` đạt, 103 test.
+- Cửa sổ 1280: cột 609px; bốn ghi chú (có một trong khối định lý, ba sát nhau) cùng mép trái, rộng 220px, không đè nhau; các dòng đầy 67–73 ký tự. Cột, số chương, tiêu đề, họa tiết, ghi chú **trùng vị trí và cỡ** với trang đối chiếu khi đo.
+- Cửa sổ 960, 768, 375: không cuộn ngang toàn trang. Ở 768 cột canh giữa, ghi chú thụt trong dòng.
+- Ba kiểu đầu trang đúng thành phần ở bài thứ hai; chương 2 hiện số II, khối đầu là 2.1.
+- Hiệu ứng kết thúc sau 950ms trên thẻ đang hiển thị, mọi phần hiện rõ.
+- Trang xem bài, trang đối chiếu và trang dự án thử không có lỗi console khi mở ở thẻ mới. Đã hoàn tác phần chú thích thử.
+
+**Lỗi AI phát hiện và đã sửa:** lề trên của đầu chương tràn ra ngoài vùng theme, hở một dải màu khác ở đầu trang.
+
+**Hạn chế đã biết:** trên màn hình rộng, đoạn có ghi chú không cuộn riêng, nên công thức trong dòng rất dài ở đoạn đó có thể tràn khỏi cột.
+
+**Chưa kiểm:** bật "giảm chuyển động" thật (mới kiểm bằng test CSS); ghi chú rất dài so với đoạn văn ngắn liên tiếp; ghi chú trong danh sách trên trang (mới kiểm bằng test dữ liệu); điện thoại thật; Firefox, Safari; trình đọc màn hình; bản in.
+
+**Tiếp theo:** chủ dự án kiểm và chọn kiểu đầu trang.
 
 ### 01/12/2026: Nhóm 1 đạt; đề xuất nhóm 2
 
