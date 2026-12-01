@@ -18,7 +18,7 @@ File này áp dụng cho mọi công cụ AI làm việc trong dự án.
 - Chỉ nêu việc ngoài bước hiện tại khi nó đang chặn công việc, hoặc nếu bỏ qua sẽ gây lỗi, mất dữ liệu, lộ nội dung. Nói ngắn, kèm lý do.
 - Chủ dự án hỏi sang chuyện khác: trả lời đúng câu hỏi, rồi quay lại bước đang làm.
 - Muốn đổi lộ trình thì phải được chủ dự án đồng ý.
-- Cuối mỗi báo cáo, nói rõ đang ở bước nào và bước kế tiếp theo lộ trình.
+- **Cuối mỗi phiên làm việc và mỗi báo cáo, tự khuyến nghị việc làm tiếp, không đợi hỏi.** Khuyến nghị gồm: đang ở bước nào; **một** việc kế tiếp lấy đúng từ lộ trình trong `KE_HOACH.md`; chủ dự án cần làm hoặc quyết gì (nếu có). Không kèm danh sách việc phụ, sửa vặt hay ý tưởng ngoài lộ trình. Bước hiện tại chưa xong thì việc kế tiếp là hoàn thành nó.
 
 ## 1. Phạm vi
 
