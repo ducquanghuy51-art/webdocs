@@ -405,6 +405,64 @@ Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lư�
 | 5. Đầu, cuối sách | Lời nói đầu, bảng ký hiệu, thuật ngữ, danh sách định lý, tài liệu tham khảo (phụ lục tra cứu) | Có cú pháp **chưa thiết kế**, phải thiết kế và duyệt riêng |
 | 6. Lệnh tạo mẫu | Lệnh tạo sách, chương, bài mới | Làm sau cùng, khi cấu trúc sách đã đủ |
 
+### M2 nhóm 6: lệnh tạo mẫu (đề xuất ngày 01/12/2026, **chưa duyệt**)
+
+Bảng này cụ thể hóa dòng "6. Lệnh tạo mẫu": lệnh tạo sách, chương, bài mới.
+
+**Đạt được:** một lệnh tạo ra đúng thư mục, đúng file và ghi tên vào danh sách đọc, để cuốn sách **build được ngay**, thay cho ba bước làm tay ở `book-structure.md`.
+
+**Cách gõ (cần duyệt):**
+
+| Cách | Được | Mất |
+|---|---|---|
+| **A. Một dòng lệnh có đủ thông tin (đề xuất)** | Nhanh; chép lại, ghi vào tài liệu được; công cụ AI dùng được; kiểm thử chắc chắn | Phải nhớ thứ tự các phần của lệnh (gõ thiếu thì lệnh in cách dùng) |
+| B. Lệnh hỏi từng câu | Không phải nhớ thứ tự | Gõ chậm hơn; khó chép lại; thêm mã, khó kiểm thử hơn |
+
+Theo cách A, ở dự án này:
+
+```
+npm run book:new -- book books/graph-theory "Lý thuyết đồ thị"
+npm run book:new -- chapter books/graph-theory euler-paths "Đường đi Euler"
+npm run book:new -- lesson books/graph-theory/chapter-01 vertex-degree "Bậc của đỉnh"
+```
+
+Dự án khác dùng gói: `mdx-books new book|chapter|lesson ...` với cùng các phần. Tên tiếng Việt đặt trong dấu nháy và là phần cuối lệnh; lệnh không dùng tùy chọn dạng `--tên`, để tránh việc PowerShell và npm đọc nhầm.
+
+| Lệnh | Tạo ra |
+|---|---|
+| `book <thư mục> "Tên sách"` | `book.yaml`, `chapter-01/chapter.yaml`, `chapter-01/01-introduction/lesson.mdx`. `id` sách là tên thư mục cuối |
+| `chapter <thư mục sách> <id> "Tên chương"` | Thư mục `chapter-NN` (số kế tiếp) có `chapter.yaml` và **một bài đầu** (`01-<id>-intro`, tên "Mở đầu"), vì chương rỗng không build được; ghi vào `chapters` của `book.yaml` |
+| `lesson <thư mục chương> <id> "Tên bài"` | Thư mục `NN-<id>` (số kế tiếp) có `lesson.mdx`; ghi vào cuối `lessons` của `chapter.yaml` |
+
+- Sách mới có chương `id` là `<id sách>-part-one` và bài `id` là `introduction`; chương mới có bài `id` là `<id chương>-intro`. Lệnh nhắc **đổi các `id` này cho đúng nghĩa trước khi đăng**, vì đăng rồi thì không đổi.
+- Bài mẫu chỉ có phần đầu bài và một câu "Viết nội dung bài ở đây."
+
+**An toàn:**
+
+- **Không ghi đè:** thư mục đích đã có thì dừng.
+- Kiểm hết rồi mới ghi; lỗi thì **không tạo, không sửa file nào**.
+- Trong file YAML có sẵn, **chỉ thêm đúng một dòng** vào cuối danh sách; chú thích, thứ tự, khoảng trắng còn lại giữ nguyên. Danh sách viết kiểu `[a, b]` hoặc kiểu công cụ không sửa chắc được thì dừng và bảo thêm tay.
+- Tên và `id` sai dạng (chữ hoa, dấu tiếng Việt, khoảng trắng) hoặc `id` đã dùng trong sách thì dừng.
+- Thêm chương, bài vào sách **đang lỗi** thì dừng và báo lỗi đó, để bảo đảm sau khi tạo sách vẫn build được.
+
+**Chưa có:** lệnh tạo trang phụ, hình, ảnh; chèn vào giữa danh sách; đổi tên, xóa, đổi thứ tự; chế độ hỏi từng câu; đăng sách (M3).
+
+**Không thêm gói npm.** Dữ liệu JSON không đổi. Gói tăng lên 0.17.0.
+
+**File dự kiến:** `src/compiler/` (lệnh `new`), `package.json` (lệnh `book:new`), test, tài liệu. Không đổi phần hiển thị.
+
+| Chủ dự án tự kiểm | Phải thấy |
+|---|---|
+| Gõ lệnh tạo sách mới, rồi build và mở web xem trước | Build được ngay; sách hiện ở web xem trước, có trang sách |
+| Thêm một chương và hai bài, rồi xem thay đổi của file YAML | Thứ tự đọc đúng; mỗi lần chỉ thêm một dòng; chú thích tự viết trong YAML còn nguyên |
+| Đặt tên có dấu tiếng Việt, dấu hai chấm, ví dụ `"Euler: đường đi & chu trình"` | Tên hiện đúng từng ký tự |
+| Chạy lại đúng lệnh vừa chạy | Dừng, báo đã có, không đổi file nào |
+| Gõ `id` có dấu hoặc khoảng trắng, hoặc `id` đã dùng | Dừng, báo bằng tiếng Việt, không tạo gì |
+| Ở dự án thử, dùng lệnh từ gói đã cài | Chạy được như ở dự án này |
+
+Sau khi kiểm, chủ dự án xóa cuốn thử; AI không đưa cuốn thử vào git. **Không kiểm được trong nhóm này:** macOS, Linux.
+
+Xong nhóm này thì còn **lần xem tổng thể M2** (đọc trọn một sách mẫu nhiều chương) trước khi đóng mốc.
 ### M2 nhóm 5: đầu và cuối sách (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
 **Ghi chú khi làm (01/12/2026):** đề xuất có hai chỗ trái nhau: một dòng nói trang phụ "được có `images/` riêng", trong khi `Figure` bị cấm (khối được đánh số) và mục "Chưa có" ghi trang phụ chưa có hình. AI làm theo phía chặt hơn: **trang phụ chưa có hình**. Chủ dự án đồng ý khi xác nhận đạt. Chữ trong đề xuất bên dưới giữ nguyên.
