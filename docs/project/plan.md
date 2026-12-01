@@ -392,6 +392,85 @@ Mỗi nhóm hiện trên trang xem trước. Duyệt theo ba mức; cả M1 ch�
 
 Tiêu chí chi tiết của M2 đến M5 được viết và duyệt **trước khi bắt đầu từng mốc**.
 
+### Các nhóm trong M2 (đề xuất, chờ duyệt)
+
+Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lượt; không thêm, không bớt việc. Mỗi nhóm có tiêu chí riêng, duyệt trước khi làm. Cuối M2 có lần xem tổng thể: **đọc trọn một sách mẫu nhiều chương**.
+
+| Nhóm | Đạt được | Lý do đặt ở vị trí này |
+|---|---|---|
+| 1. Đi lại trong sách | Mục lục, chuyển bài, dẫn chiếu sang bài khác | Là nền để đọc trọn một cuốn; các nhóm sau dựa vào |
+| 2. Tùy chọn đọc | Đổi cỡ chữ, đổi chủ đề, đánh dấu bài đã học | Cần có khung đi lại trước |
+| 3. Xem nhanh | Ô xem nhanh tại chỗ khi bấm dẫn chiếu, có nút đi tới | Dựa trên dẫn chiếu liên bài của nhóm 1 |
+| 4. Bìa và ảnh | Trang bìa, trang sách; hình là ảnh có sẵn trong `Figure` | Cùng chung cách đưa file ảnh tới trang đọc |
+| 5. Đầu, cuối sách | Lời nói đầu, bảng ký hiệu, thuật ngữ, danh sách định lý, tài liệu tham khảo (phụ lục tra cứu) | Có cú pháp **chưa thiết kế**, phải thiết kế và duyệt riêng |
+| 6. Lệnh tạo mẫu | Lệnh tạo sách, chương, bài mới | Làm sau cùng, khi cấu trúc sách đã đủ |
+
+### M2 nhóm 1: đi lại trong sách (đề xuất, chờ duyệt)
+
+**Đạt được:**
+
+- **Dẫn chiếu sang bài khác** trong cùng cuốn thành liên kết, tới đúng khối. Hiện mới là chữ thường.
+- **Mục lục** của cả cuốn: chương (số La Mã, tên) và các bài; bài đang đọc được đánh dấu, kèm các mục `##`, `###` của bài đó.
+- **Chuyển bài:** bài trước, bài sau, đi qua cả ranh giới chương; bài đầu và bài cuối chỉ có một phía.
+
+**Cách thư viện làm việc với web bán sách (cần duyệt).** Web tự quyết địa chỉ trang, nên thư viện không tự đặt địa chỉ. Web đưa vào một hàm "từ `id` bài ra địa chỉ"; thư viện đưa ra ba thành phần rời:
+
+```tsx
+const lessonHref = (lessonId: string) => `/sach/giai-tich/${lessonId}`;
+
+<BookToc book={book} lesson={lesson} lessonHref={lessonHref} />
+<LessonView lesson={lesson} lessonHref={lessonHref} />
+<LessonNav book={book} lessonId={lesson.id} lessonHref={lessonHref} />
+```
+
+- Ba thành phần **không cần mã chạy trên trình duyệt**; không tắt JavaScript nào làm mất đường đi lại.
+- Liên kết mặc định là thẻ `<a>` thường. Web được đưa thành phần liên kết riêng (ví dụ `Link` của Next.js) qua `linkComponent`, để chuyển bài không phải tải lại cả trang.
+- Không đưa `lessonHref` thì `LessonView` giữ cách hiện nay.
+
+**Giao diện mục lục** (chi tiết nổi bật, dựng 2 phương án để chọn bằng mắt; bản mẫu cũ đặt mục lục ở đầu trang, canh giữa):
+
+| Phương án | Cách trình bày |
+|---|---|
+| **1. Gập ở đầu bài** (tạm dùng) | Dòng "Mục lục" trên đầu trang, mở ra ngay tại chỗ; đóng sẵn. Theo bản mẫu cũ |
+| **2. Trang mục lục riêng** | Đầu bài chỉ có liên kết "Mục lục" dẫn sang một trang liệt kê cả cuốn |
+
+Nút chuyển bài: đường kẻ mảnh phía trên; hai liên kết chữ ở hai đầu, ghi tên bài; không tô nền, theo tinh thần `classic`.
+
+**Sách mẫu:** chép sách `mau-toan` của dự án cũ (2 chương, dẫn chiếu liên chương) vào `books/calculus-intro/` rồi chuyển cú pháp **trên bản chép**. Mỗi chương cũ là một bài.
+
+| Trong bản gốc | Trong bản chuyển | Cái mất hoặc đổi |
+|---|---|---|
+| Phụ đề chương | Tên bài, như ở chương mẫu M1 | Phụ đề hiện thành tiêu đề bài |
+| Nhãn "Phần I · Nền tảng" | Bỏ | Mất nhãn phần |
+| `Sidenote` | Chú thích `[^...]` | Có thêm số chú thích |
+| Hình SVG viết trong bài | File `*.fig.ts` trả về đúng các nét đó, đổi màu sang bảng màu | Không mất nét |
+| `Callout` "Ghi chú chế độ đọc" (hướng dẫn thử tính năng của dự án cũ, không phải nội dung sách) | Bỏ | Mất đoạn này |
+| `Ref`, `EqRef`, `TheoremRef` | `<Ref to="..." />` | Chữ dẫn chiếu theo cách đánh số mới |
+| `id` tiếng Việt không dấu | `id` tiếng Anh | Không ảnh hưởng người đọc |
+| Đoạn mã có tên file | Không tên file | Mất tên file |
+| Công thức `tex="..."`; trường `access` | `Equation` bọc `$$`; bỏ `access` | Quyền đọc thuộc M3 |
+
+`books/derivative/` (chương 1 có 2 bài) dùng để kiểm chuyển bài trong cùng chương.
+
+**Chưa có:** cỡ chữ, chủ đề, đánh dấu đã học (nhóm 2); xem nhanh (nhóm 3); trang bìa (nhóm 4); khóa bài theo quyền đọc (M3); tìm kiếm (M4); lật trang. Các ghi nhận R1, R3, R4 không thuộc nhóm này.
+
+**Không thêm gói npm.** Dữ liệu JSON không đổi dạng. Gói tăng lên 0.12.0.
+
+**File dự kiến:** `src/reader/` (`lesson-view.tsx`, mục lục, chuyển bài, `blocks.css` hoặc file CSS mới); `demo/` (đưa địa chỉ vào thư viện, trang mục lục cho phương án 2); `books/calculus-intro/`; test; tài liệu.
+
+| Chủ dự án tự kiểm | Phải thấy |
+|---|---|
+| Mở sách "Giải tích nhập môn", đọc từ bài đầu tới bài cuối chỉ bằng nút chuyển bài | Đúng thứ tự; bài đầu không có "bài trước", bài cuối không có "bài sau" |
+| Bấm dẫn chiếu trỏ sang chương khác | Sang đúng bài, tới đúng khối; nút lùi của trình duyệt quay về chỗ cũ |
+| Mở mục lục, bấm một bài, một mục trong bài | Tới đúng chỗ; bài đang đọc được đánh dấu |
+| Bấm hai phương án mục lục, đủ 3 chủ đề và 3 cỡ khung | Chọn được; không cuộn ngang |
+| Chỉ dùng bàn phím | Mở mục lục, đi tới bài khác, thấy rõ tiêu điểm |
+| Tắt JavaScript | Vẫn đi lại được bằng mục lục và nút chuyển bài |
+| Đối chiếu bản chuyển với bản gốc | Mọi chỗ khác nằm trong bảng trên |
+| Ở dự án thử `D:\mdx-books-test` | Đọc trọn cuốn bằng địa chỉ do dự án đó đặt; dùng `Link` của Next.js thì chuyển bài không tải lại cả trang |
+
+**Không kiểm được trong nhóm này:** Firefox, Safari, trình đọc màn hình, bản in; điện thoại thật chỉ khi chủ dự án tự thử.
+
 ### M1 nhóm 1: chữ và màu (đã duyệt ngày 01/12/2026)
 
 Bảng này cụ thể hóa dòng "1. Chữ và màu" ở trên.

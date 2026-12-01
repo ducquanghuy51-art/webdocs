@@ -5,8 +5,8 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 ## Hiện tại
 
 - **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 chưa làm.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** chuẩn bị M2.
+- **Đang chờ chủ dự án:** duyệt cách chia 6 nhóm của M2 và đề xuất nhóm 1 ở plan.md.
+- **Việc tiếp theo theo lộ trình:** M2 nhóm 1 (đi lại trong sách).
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -41,6 +41,8 @@ Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn fi
 - **Mốc git:** `db96bd5`. Gói 0.11.1.
 - **Mốc này không bao gồm:** Firefox, Safari, trình đọc màn hình, bản in; điện thoại thật chỉ tính phần chủ dự án tự thử.
 - **Tiếp theo:** chuẩn bị M2.
+
+**Cùng ngày, chuẩn bị M2:** đọc sách `mau-toan`, mã khung đọc và CSS mục lục của dự án cũ (chỉ đọc, đọc một phần); viết đề xuất chia 6 nhóm và tiêu chí nhóm 1 vào `plan.md`. Chưa viết mã, chưa chép sách mẫu.
 
 ### 01/12/2026: Sửa R2, dấu câu sau công thức
 
