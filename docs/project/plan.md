@@ -405,6 +405,67 @@ Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lư�
 | 5. Đầu, cuối sách | Lời nói đầu, bảng ký hiệu, thuật ngữ, danh sách định lý, tài liệu tham khảo (phụ lục tra cứu) | Có cú pháp **chưa thiết kế**, phải thiết kế và duyệt riêng |
 | 6. Lệnh tạo mẫu | Lệnh tạo sách, chương, bài mới | Làm sau cùng, khi cấu trúc sách đã đủ |
 
+### M2 nhóm 4: bìa và ảnh (đề xuất ngày 01/12/2026, **chưa duyệt**)
+
+Bảng này cụ thể hóa dòng "4. Bìa và ảnh".
+
+**Đạt được:**
+
+1. `Figure` nhận **ảnh có sẵn**, ví dụ `src="./images/graph.png"`; số hình, chú thích, dẫn chiếu, xem nhanh như hình vẽ.
+2. **Trang sách:** bìa, tên sách, phụ đề, tác giả, lời giới thiệu, mục lục, nút "Bắt đầu đọc" (đã đánh dấu đã học thì là "Đọc tiếp", tới bài chưa học đầu tiên).
+3. Sách không khai `cover` thì có **bìa chữ** dựng từ tên sách và tác giả theo theme.
+
+**Ảnh tới trang đọc bằng đường nào (cần duyệt).** Ảnh của bài khóa phải được giữ kín như chữ của bài (mục 3.8).
+
+| Cách | Được | Mất |
+|---|---|---|
+| A. Nhét ảnh vào JSON của bài | Ảnh tự được bảo vệ cùng bài; web không phải làm gì thêm | JSON và trang to thêm khoảng một phần ba dung lượng ảnh; trình duyệt không lưu đệm riêng từng ảnh, không tải dần được; sách nhiều ảnh sẽ chậm |
+| **B. Để ảnh thành file riêng (đề xuất)** | Trang nhẹ, ảnh tải dần, lưu đệm được; khớp cách dùng đường dẫn có thời hạn đã chốt cho M3 | Web phải làm một đường trả ảnh có kiểm quyền. Web làm sai (ví dụ đặt ảnh vào thư mục công khai) thì ảnh bài khóa bị lộ |
+
+Theo cách B:
+
+- Build chép ảnh vào `.mdx-books/<id sách>/assets/<id bài>/`, đặt tên theo mã tính từ nội dung ảnh; ảnh bìa ở `assets/` riêng. Chia theo bài để web biết ảnh thuộc bài nào mà kiểm quyền.
+- Thư viện **không đặt địa chỉ ảnh**. Web đưa vào hàm `assetUrl` (như `lessonHref`); không đưa thì chỗ ảnh hiện dòng báo thiếu cùng chữ `alt`.
+- Ảnh bìa **công khai** (người chưa mua cũng thấy). Ảnh trong bài theo quyền đọc của bài.
+- Tên file khó đoán **không phải** lớp bảo vệ. Phân quyền thật thuộc M3; nhóm này thử bằng giả lập.
+
+**Quy tắc ảnh:**
+
+| Mục | Đề xuất |
+|---|---|
+| Định dạng | PNG, JPG, WebP; build kiểm nội dung file đúng với đuôi file |
+| File `.svg` có sẵn | **Chưa nhận.** SVG chứa được mã lệnh; mở thẳng địa chỉ ảnh trên tên miền của web thì mã có thể chạy. Ghi chú cũ ở M1 nhóm 6 có nhắc `.svg`, nên đây là thu hẹp, cần bạn đồng ý. Hình vẽ `*.fig.ts` vẫn dùng như cũ |
+| Vị trí | Trong `images/` của bài; ảnh bìa tính từ thư mục sách |
+| Dung lượng | Trên 500 KB thì cảnh báo; trên 5 MB thì dừng build. Công cụ **không** tự nén hay đổi cỡ ảnh |
+| Hiển thị | Không phóng quá cỡ gốc, không rộng quá cột chữ; build ghi sẵn kích thước để trang không giật khi ảnh tải; không đổi màu ảnh theo chủ đề |
+
+**Thêm vào `book.yaml` (đổi cú pháp, cần duyệt):** trường không bắt buộc `description` là lời giới thiệu bằng chữ trơn, dòng trống ngăn đoạn, không định dạng, không công thức. `cover`, `subtitle`, `authors` đã có sẵn trong cú pháp.
+
+**Trang sách:** web đặt địa chỉ; thư viện đưa ra thành phần. Đây là chi tiết nổi bật, dựng **2 phương án** để chọn bằng mắt:
+
+| Phương án | Cách trình bày |
+|---|---|
+| **1. Trang tựa sách** (tạm dùng) | Một cột canh giữa như trang đầu sách in: bìa, tên, tác giả, nút đọc, lời giới thiệu, mục lục |
+| **2. Bìa bên cạnh** | Màn rộng: bìa bên trái; tên, tác giả, nút đọc bên phải; lời giới thiệu, mục lục ở dưới. Điện thoại: xếp một cột |
+
+**Chưa có:** giá bán, nút mua, đánh dấu bài đọc thử, màn hình khóa (M3); bấm phóng to ảnh; nhiều ảnh cho chủ đề sáng, tối; tự nén ảnh; video; ảnh chèn giữa dòng chữ; lời nói đầu và phụ lục (nhóm 5).
+
+**Không thêm gói npm.** Dữ liệu JSON lên phiên bản 8, sách đã build phải build lại. Gói tăng lên 0.15.0.
+
+**Ảnh mẫu:** AI tự tạo vài ảnh nhỏ (mỗi ảnh dưới 100 KB) cho sách thử khối và một ảnh bìa; một cuốn để không có bìa. Không lấy ảnh từ nguồn ngoài.
+
+**File dự kiến:** `src/core/`, `src/compiler/` (đọc và chép ảnh, thông tin trang sách), `src/reader/` (ảnh, trang sách, bìa chữ), CSS của theme, `demo/`, `books/`, test, tài liệu.
+
+| Chủ dự án tự kiểm | Phải thấy |
+|---|---|
+| Mở sách thử khối, bài "Hình" | Ảnh hiện đúng, có số hình, chú thích; dẫn chiếu và xem nhanh tới hình có ảnh chạy được |
+| Mở trang sách của một cuốn có bìa và một cuốn không bìa | Đủ thông tin đã khai; cuốn không bìa có bìa chữ |
+| Bấm "Bắt đầu đọc"; đánh dấu đã học rồi quay lại | Tới bài đầu; sau đó nút là "Đọc tiếp", tới bài chưa học đầu tiên |
+| Hai phương án trang sách, đủ 3 chủ đề, 3 cỡ khung, cỡ chữ Rất lớn | Không cuộn ngang; ảnh và bìa không tràn |
+| Trong bài, đổi `src` thành file không có, file `.svg`, hoặc file chữ đổi đuôi thành `.png` | Build dừng, báo đúng `tệp:dòng:cột` bằng tiếng Việt |
+| Ở dự án thử, khóa giả lập một bài có ảnh; xem dữ liệu trình duyệt nhận được và mở thẳng địa chỉ ảnh | Không nhận được ảnh của bài khóa; địa chỉ ảnh trả về từ chối; ảnh bìa vẫn xem được |
+
+**Không kiểm được trong nhóm này:** quyền đọc thật, đường dẫn có thời hạn, kho lưu trữ thật (M3); Firefox, Safari, trình đọc màn hình, bản in; điện thoại thật chỉ khi chủ dự án tự thử.
 ### M2 nhóm 3: xem nhanh dẫn chiếu (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
 **Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026 và chọn **phương án 1** (ô nổi). Phương án mở dưới đoạn văn đã gỡ; bảng phương án và dòng kiểm "Hai phương án" bên dưới giữ lại làm ghi chép lúc duyệt.
