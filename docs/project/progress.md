@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Nhóm 6 (hình) chưa làm.
-- **Đang chờ chủ dự án:** duyệt đề xuất M1 nhóm 6 ở plan.md, gồm cách viết file hình và việc chuyển ảnh có sẵn sang M2.
-- **Việc tiếp theo theo lộ trình:** M1 nhóm 6.
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Nhóm 6 (hình) đang làm, chủ dự án duyệt ngày 01/12/2026.
+- **Đang chờ chủ dự án:** chưa có.
+- **Việc tiếp theo theo lộ trình:** làm xong M1 nhóm 6.
 - **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
 
 ## Bảng tổng quan
@@ -24,7 +24,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M1.3 Khối nền | **Đạt** | 01/12/2026 | `a5017e7` |
 | M1.4 Khối bổ trợ | **Đạt** | 01/12/2026 | `4a78b37` |
 | M1.5 Bài tập | **Đạt** | 01/12/2026 | `ee7f777` |
-| M1.6 Hình | Chưa làm | | |
+| M1.6 Hình | Đang làm | | |
 | M2 Trình đọc và sách | Chưa làm | | |
 | M3 Xuất bản và quyền đọc | Chưa làm | | |
 | M4 Tìm kiếm | Chưa làm | | |

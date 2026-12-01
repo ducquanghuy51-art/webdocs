@@ -210,7 +210,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 |---|---|---|
 | **M0. Thấy được trang** | (1) Thử Next.js trên exFAT; git. (2) Đưa một bài mẫu lên màn hình, còn thô. (3) Xem trước tự cập nhật, lỗi kèm số dòng, có nút chuyển khung điện thoại, máy tính bảng, máy tính; trang chọn sách đơn giản cho nhiều cuốn trong `books/`. (4) Thử đóng gói và cài `.tgz` (thư viện và một `fast*`) | Sửa bài và lưu thì trang trên máy đổi theo |
 | **M1. Hiển thị đẹp** | Các nhóm bên dưới | Chương mẫu được duyệt trên 3 cỡ màn hình, 3 chủ đề |
-| **M2. Trình đọc và sách** | Mục lục, chuyển bài, cỡ chữ, đánh dấu đã học, dẫn chiếu có xem nhanh, bìa và trang sách, phụ lục, lệnh tạo mẫu | Đọc trọn một sách mẫu nhiều chương |
+| **M2. Trình đọc và sách** | Mục lục, chuyển bài, cỡ chữ, đánh dấu đã học, dẫn chiếu có xem nhanh, bìa và trang sách, phụ lục, lệnh tạo mẫu, hình là ảnh có sẵn trong `Figure` (chuyển từ M1 nhóm 6, duyệt ngày 01/12/2026) | Đọc trọn một sách mẫu nhiều chương |
 | **M3. Xuất bản và quyền đọc** | `publish` theo phiên bản, quay lại bản cũ, Supabase, đọc thử, màn hình khóa, thử iframe | Sửa sách không cần deploy; người chưa mua không lấy được bài khóa bằng bất kỳ đường nào |
 | **M4. Tìm kiếm** | Tìm tiếng Việt có dấu và không dấu | Kết quả đúng đoạn, không lộ nội dung khóa |
 | **M5. Tương tác** | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng | Mỗi loại có ví dụ trong sách mẫu |
@@ -478,7 +478,7 @@ Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS m�
 
 **Không kiểm được trong nhóm này:** điện thoại thật, Firefox, Safari, bản in.
 
-### M1 nhóm 6: hình (đề xuất, chờ duyệt)
+### M1 nhóm 6: hình (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
 Bảng này cụ thể hóa dòng "6. Hình".
 
