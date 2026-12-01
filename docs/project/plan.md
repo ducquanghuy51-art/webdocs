@@ -523,6 +523,7 @@ Chủ dự án được chọn một phương án cho tất cả, hoặc ghép t
 | Tắt JavaScript của trình duyệt, tải lại bài | Mọi cách giải đều đọc được |
 | Đặt ghi chú trong tab và trong bước | Màn rộng: ghi chú ở lề, đúng chỗ; ghi chú của tab đang ẩn thì ẩn theo |
 | Khung điện thoại, nhiều tab có tên dài | Tab xuống dòng, trang không cuộn ngang |
+| Ở dự án thử `D:\mdx-books-test` (cài từ gói `.tgz`), đổi tab | Đổi được như ở web xem trước |
 | Gõ sai: `Solutions` một `Way`; `Way` thiếu `title`; `Step` ngoài `Steps`; `Theorem` trong `Note` | Báo lỗi kèm dòng |
 | Tự gõ một đoạn từ sách thật | Hiện đúng ý |
 
