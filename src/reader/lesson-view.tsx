@@ -4,6 +4,7 @@ import type { BlockNode, InlineNode, LessonDocument } from "../core/document.ts"
 import { BlockView } from "./block-view.tsx";
 import { CodeView } from "./code-view.tsx";
 import { LessonHeader } from "./lesson-header.tsx";
+import { SolutionsTabs } from "./solutions-tabs.tsx";
 
 // dangerouslySetInnerHTML chỉ dùng cho HTML công thức do compiler tạo bằng KaTeX.
 
@@ -110,6 +111,25 @@ function renderBlocks(nodes: BlockNode[], lessonId: string): ReactNode {
       case "code":
         return <CodeView key={index} node={node} />;
       case "block":
+        // Mỗi Way là một tab, nên Solutions tự dàn các con của nó.
+        if (node.tag === "Solutions") {
+          return (
+            <SolutionsTabs
+              key={index}
+              label={node.label}
+              tabs={node.children.flatMap((way) =>
+                way.type === "block"
+                  ? [
+                      {
+                        title: renderInline(way.title ?? [], lessonId),
+                        content: renderBlocks(way.children, lessonId),
+                      },
+                    ]
+                  : [],
+              )}
+            />
+          );
+        }
         return (
           <BlockView
             key={index}

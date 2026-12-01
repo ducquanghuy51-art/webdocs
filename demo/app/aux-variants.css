@@ -1,0 +1,57 @@
+/* Phương án 2 và 3 cho các khối bổ trợ mà bản mẫu cũ chưa thiết kế (M1 nhóm 4).
+   Chỉ có ở web xem trước, để chủ dự án chọn. Phương án 1 (thuần chữ) nằm sẵn trong
+   theme. Chọn xong thì phần được chọn chuyển vào theme và file này được gỡ. */
+
+/* ---------- 2. Dấu đầu nhãn: mỗi nhóm một ký hiệu ---------- */
+
+/* Mở đầu và tổng kết. */
+[data-aux="marks"]
+  :is([data-block="objectives"], [data-block="summary"])
+  > [data-part="head"]
+  > [data-part="label"]::before {
+  content: "◆\2002" / "";
+}
+
+/* Cách nghĩ. */
+[data-aux="marks"]
+  :is([data-block="intuition"], [data-block="keyidea"], [data-block="analysis"])
+  > [data-part="head"]
+  > [data-part="label"]::before {
+  content: "✻\2002" / "";
+}
+
+/* Chỗ cần để ý. */
+[data-aux="marks"]
+  :is([data-block="note"], [data-block="edgecase"], [data-block="counterexample"])
+  > [data-part="head"]
+  > [data-part="label"]::before {
+  content: "▲\2002" / "";
+}
+
+/* Phương pháp. */
+[data-aux="marks"] [data-block="method"] > [data-part="head"] > [data-part="label"]::before {
+  content: "▸\2002" / "";
+}
+
+/* Bình luận thêm. */
+[data-aux="marks"] [data-block="remark"] > [data-part="head"] > [data-part="label"]::before {
+  content: "※\2002" / "";
+}
+
+/* ---------- 3. Kẻ ngang cho mở đầu và tổng kết; khối khác lùi vào ---------- */
+
+[data-style="classic"] [data-aux="rules"] :is([data-block="objectives"], [data-block="summary"]) {
+  padding: 0.7em 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+[data-style="classic"]
+  [data-aux="rules"]
+  :is(
+    [data-block="intuition"], [data-block="keyidea"], [data-block="analysis"], [data-block="note"],
+    [data-block="edgecase"], [data-block="counterexample"], [data-block="method"],
+    [data-block="remark"]
+  ) {
+  margin-left: 1.6em;
+}

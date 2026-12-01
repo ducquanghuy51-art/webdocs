@@ -18,9 +18,11 @@ export interface BlockSpec {
    * coi là nội dung thường: đặt được trong mọi khối, và không chứa khối nào.
    */
   wraps?: "math" | "table";
+  /** Khối chỉ chứa các thẻ con này, ít nhất `min` thẻ, không có nội dung thường. */
+  onlyChildren?: { tag: string; min: number };
 }
 
-// M0 bước 2 mới hỗ trợ một phần số thẻ; thẻ khác bị báo "chưa hỗ trợ".
+// Mới hỗ trợ một phần số thẻ; thẻ khác bị báo "chưa hỗ trợ".
 export const BLOCKS = {
   Objectives: {
     label: "Mục tiêu bài học",
@@ -46,14 +48,117 @@ export const BLOCKS = {
     label: "Chứng minh",
     requiredAttributes: [],
     optionalAttributes: ["id", "title"],
-    allowedChildren: [],
+    allowedChildren: ["Steps"],
   },
   Example: {
     label: "Ví dụ",
     counter: "statement",
     requiredAttributes: [],
     optionalAttributes: ["id", "title"],
+    allowedChildren: ["Solutions", "Steps"],
+  },
+  Lemma: {
+    label: "Bổ đề",
+    counter: "statement",
+    requiredAttributes: [],
+    optionalAttributes: ["id", "title"],
     allowedChildren: [],
+  },
+  Corollary: {
+    label: "Hệ quả",
+    counter: "statement",
+    requiredAttributes: [],
+    optionalAttributes: ["id", "title"],
+    allowedChildren: [],
+  },
+  Method: {
+    label: "Dạng toán và phương pháp",
+    counter: "statement",
+    requiredAttributes: [],
+    optionalAttributes: ["id", "title"],
+    allowedChildren: ["Steps"],
+  },
+  Remark: {
+    label: "Nhận xét",
+    requiredAttributes: [],
+    optionalAttributes: ["id", "title"],
+    allowedChildren: [],
+  },
+  Intuition: {
+    label: "Trực giác cốt lõi",
+    requiredAttributes: [],
+    optionalAttributes: ["id", "title"],
+    allowedChildren: [],
+  },
+  KeyIdea: {
+    label: "Ý tưởng chìa khóa",
+    requiredAttributes: [],
+    optionalAttributes: ["id", "title"],
+    allowedChildren: [],
+  },
+  Analysis: {
+    label: "Phân tích tìm hướng giải",
+    requiredAttributes: [],
+    optionalAttributes: ["id", "title"],
+    allowedChildren: [],
+  },
+  Note: {
+    label: "Lưu ý",
+    requiredAttributes: [],
+    optionalAttributes: ["id", "title"],
+    allowedChildren: [],
+  },
+  Pitfall: {
+    label: "Cạm bẫy",
+    requiredAttributes: [],
+    optionalAttributes: ["id", "title"],
+    allowedChildren: [],
+  },
+  EdgeCase: {
+    label: "Trường hợp biên",
+    requiredAttributes: [],
+    optionalAttributes: ["id", "title"],
+    allowedChildren: [],
+  },
+  Counterexample: {
+    label: "Phản ví dụ",
+    requiredAttributes: [],
+    optionalAttributes: ["id", "title"],
+    allowedChildren: [],
+  },
+  Summary: {
+    label: "Tổng kết",
+    requiredAttributes: [],
+    optionalAttributes: ["id", "title"],
+    allowedChildren: [],
+  },
+  Solutions: {
+    label: "Các cách giải",
+    requiredAttributes: [],
+    optionalAttributes: [],
+    allowedChildren: ["Way"],
+    onlyChildren: { tag: "Way", min: 2 },
+  },
+  Way: {
+    label: "Cách giải",
+    requiredAttributes: ["title"],
+    optionalAttributes: [],
+    allowedChildren: ["Steps"],
+    onlyInside: "Solutions",
+  },
+  Steps: {
+    label: "Các bước",
+    requiredAttributes: [],
+    optionalAttributes: ["title"],
+    allowedChildren: ["Step"],
+    onlyChildren: { tag: "Step", min: 1 },
+  },
+  Step: {
+    label: "Bước",
+    requiredAttributes: [],
+    optionalAttributes: [],
+    allowedChildren: [],
+    onlyInside: "Steps",
   },
   Equation: {
     label: "Công thức",
@@ -82,7 +187,7 @@ export const BLOCKS = {
     label: "Lời giải",
     requiredAttributes: [],
     optionalAttributes: ["title"],
-    allowedChildren: [],
+    allowedChildren: ["Steps"],
     onlyInside: "Exercise",
   },
 } as const satisfies Record<string, BlockSpec>;
@@ -98,11 +203,7 @@ export function blockSpec(tag: BlockTag): BlockSpec {
 }
 
 /** Thẻ có trong tài liệu cú pháp nhưng chưa được hỗ trợ. */
-export const PLANNED_TAGS: readonly string[] = [
-  "Intuition", "KeyIdea", "Analysis", "Note", "Pitfall", "EdgeCase",
-  "Counterexample", "Method", "Summary", "Lemma", "Corollary", "Remark",
-  "Solutions", "Way", "Steps", "Step", "Hint", "Figure",
-];
+export const PLANNED_TAGS: readonly string[] = ["Hint", "Figure"];
 
 export interface Level {
   id: string;

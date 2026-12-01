@@ -49,6 +49,26 @@ export function BlockView({ block, title, children }: BlockViewProps) {
       </div>
     );
   }
+  // Thuật toán từng bước là danh sách có thứ tự; số bước do trình duyệt đánh.
+  if (block.tag === "Steps") {
+    return (
+      <div data-block={kind}>
+        {block.title ? (
+          <div data-part="head">
+            <span data-part="title">{title}</span>
+          </div>
+        ) : null}
+        <ol data-part="body">{children}</ol>
+      </div>
+    );
+  }
+  if (block.tag === "Step") {
+    return (
+      <li data-block={kind}>
+        <div data-part="body">{children}</div>
+      </li>
+    );
+  }
   if (block.tag === "Table") {
     return (
       <figure id={block.id} data-block={kind}>

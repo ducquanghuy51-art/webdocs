@@ -74,7 +74,19 @@ Kiểu "vạch lề" của bản mẫu cũ.
 | Bảng | Chỉ kẻ ngang; tiêu đề cột nghiêng, không đậm; cuộn trong vùng riêng, nhận tiêu điểm bàn phím |
 | Đoạn mã | Nền `--code-bg`, vạch trái; chuỗi, số, tên hàm màu `--accent-2` |
 
-`Objectives`, `Exercise`, `Solution` **chưa có kiểu**; web xem trước tạm kẻ viền chấm cho chúng (`demo/app/preview.css`, không theo gói).
+`Exercise`, `Solution` **chưa có kiểu**; web xem trước tạm kẻ viền chấm cho chúng (`demo/app/preview.css`, không theo gói).
+
+## Khối bổ trợ (M1 nhóm 4, đang chờ chủ dự án kiểm)
+
+| Thành phần | Kiểu dáng |
+|---|---|
+| Bổ đề, hệ quả | Như định lý: vạch đậm, thân nghiêng |
+| Cạm bẫy | Vạch đôi 4px, dấu ☞ trước nhãn |
+| Mục tiêu, trực giác, ý tưởng chìa khóa, phân tích, lưu ý, trường hợp biên, phản ví dụ, nhận xét, phương pháp, tổng kết | Theme hiện có phương án 1: chỉ nhãn chữ hoa. Phương án 2, 3 nằm ở `demo/app/aux-variants.css`, **chờ chọn** |
+| Thuật toán từng bước | Danh sách đánh số, số màu nhấn; tên (nếu có) nghiêng, không ngoặc |
+| Nhiều cách giải | Hàng tab trên một đường kẻ mảnh; tab đang chọn màu nhấn, gạch chân, đậm 600; hẹp thì tab xuống dòng |
+
+**Đổi tab:** chuột; bàn phím: `Tab` vào hàng tab, phím mũi tên trái, phải, `Home`, `End`. Khi mã chưa chạy trên trình duyệt, mọi cách hiện lần lượt kèm tên; vì vậy lúc mới tải trang có thể thấy đủ mọi cách trong chốc lát rồi mới thu thành tab. Dẫn chiếu tới thứ nằm trong tab ẩn thì mở tab đó. **Bản in chưa xử lý.**
 
 ## 5. Công thức
 

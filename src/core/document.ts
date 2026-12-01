@@ -4,7 +4,7 @@ import type { BlockTag } from "./blocks.ts";
 import type { CodeLanguage } from "./languages.ts";
 
 /** Tăng số này khi dạng dữ liệu thay đổi không tương thích. */
-export const FORMAT_VERSION = 3;
+export const FORMAT_VERSION = 4;
 
 /** Một mẩu mã. `kind` chỉ có ở phần được tô màu. */
 export interface CodeToken {

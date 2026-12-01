@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đang làm, chủ dự án duyệt ngày 01/12/2026.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** làm xong M1 nhóm 4.
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ), AI đã làm xong phần mình.
+- **Đang chờ chủ dự án:** tự kiểm nhóm 4 theo bảng ở plan.md; chọn phương án trình bày khối bổ trợ.
+- **Việc tiếp theo theo lộ trình:** đóng M1 nhóm 4; sau đó chuẩn bị nhóm 5 (bài tập).
 - **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
 
 ## Bảng tổng quan
@@ -22,7 +22,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M1.1 Chữ và màu | **Đạt** | 01/12/2026 | `047a060` |
 | M1.2 Bố cục | **Đạt** | 01/12/2026 | `4a91e11` |
 | M1.3 Khối nền | **Đạt** | 01/12/2026 | `a5017e7` |
-| M1.4 Khối bổ trợ | Đang làm | | |
+| M1.4 Khối bổ trợ | Chờ bạn kiểm | | |
 | M1.5 Bài tập | Chưa làm | | |
 | M1.6 Hình | Chưa làm | | |
 | M2 Trình đọc và sách | Chưa làm | | |
@@ -33,6 +33,24 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M1 nhóm 4, khối bổ trợ
+
+**Đã làm:** thêm 13 thẻ khối và `Way`, `Step`; kiểu cho `Objectives`; quy tắc lồng khối và số lượng thẻ con; tab nhiều cách giải (`solutions-tabs.tsx`); thuật toán từng bước; JSON phiên bản 4; ba phương án trình bày ở web xem trước; bài thử "Khối bổ trợ" trong `books/block-samples/`; gói 0.8.0. Chỉ còn `Hint`, `Figure` chưa hỗ trợ. Không thêm gói npm.
+
+**Khác danh sách file đã duyệt:** thêm `demo/app/aux-variants.css`; sửa `tsconfig.build.json` (khai thêm `dom`, nếu không thì không dựng được thư viện); sửa một dòng ở `tests/compiler.test.ts`: ví dụ "thẻ chưa hỗ trợ" đổi từ `Lemma` (nay đã hỗ trợ) sang `Hint`.
+
+**Lỗi gặp khi làm:** test mới của AI bắt nhầm `aria-hidden` của KaTeX (đã sửa cách so); bản dựng thư viện báo thiếu kiểu `window`, `document` (đã sửa).
+
+**Dự án thử `D:\mdx-books-test`:** cài gói 0.8.0, chép thêm `books/block-samples`, thêm trang `/blocks`, thêm lệnh biên dịch cuốn này vào `package.json`.
+
+**Cách xem:** `npm run dev`, mở "Sách thử khối", bài "Khối bổ trợ". Ở dự án thử: `npm run dev`, mở `http://localhost:3100/blocks`.
+
+**Đã kiểm:** `npm run check` đạt (kiểm kiểu, 187 test, build). Trên trình duyệt trong ứng dụng: nhãn và số các khối; đổi tab bằng chuột và phím mũi tên (vòng về đầu), `Tab` vào vùng nội dung có viền tiêu điểm; ghi chú trong tab ẩn thì ẩn, trong bước thì ở lề; dẫn chiếu vào tab ẩn mở đúng tab (bấm, bấm lại, mở thẳng địa chỉ có `#`); khung 375px không cuộn ngang, tab dài xuống dòng; ba phương án đổi được; chủ đề Đêm ở phần tab; HTML máy chủ gửi về có đủ mọi cách giải, không có thuộc tính ẩn; không có lỗi trên console. Ở dự án thử, bản build chính thức: đổi tab và dẫn chiếu chạy.
+
+**Chưa kiểm:** tắt hẳn JavaScript trên trình duyệt thật (mới xem HTML máy chủ gửi về); phím `Home`, `End`; chủ đề Sepia; ba phương án ở chủ đề Đêm và khung điện thoại; điện thoại thật, Firefox, Safari, trình đọc màn hình, bản in. Nội dung toán của bài thử do AI viết, **cần chủ dự án xem lại**.
+
+**Hạn chế đã biết:** lúc mới tải, có thể thấy đủ mọi cách giải trong chốc lát rồi mới thu thành tab. Nhãn "Dạng toán và phương pháp" (lấy theo `syntax.md`) khá dài khi hiện trong dẫn chiếu.
 
 ### 01/12/2026: Nhóm 3 đạt; đề xuất nhóm 4
 

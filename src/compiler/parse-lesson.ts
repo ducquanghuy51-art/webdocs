@@ -301,6 +301,14 @@ export function parseLesson(source: string, file: string, levels: readonly Level
     if (spec.counter) numbered.push(block);
 
     const children = (node.children ?? []).filter(isContent);
+    const only = spec.onlyChildren;
+    if (only) {
+      const other = children.find((child) => child.type !== "mdxJsxFlowElement" || child.name !== only.tag);
+      if (other) fail(other, `Trong <${tag}> chỉ được đặt các thẻ <${only.tag}>.`);
+      if (children.length < only.min) {
+        fail(node, `<${tag}> phải có ít nhất ${only.min} thẻ <${only.tag}>.`);
+      }
+    }
     block.children = children.map((child) => blockNode(child, tag));
     if (block.children.length === 0) fail(node, `<${tag}> không có nội dung.`);
     if (spec.wraps && (block.children.length !== 1 || block.children[0]?.type !== spec.wraps)) {

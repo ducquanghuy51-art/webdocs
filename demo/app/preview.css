@@ -44,9 +44,9 @@ main:not(:has([data-part="shell"])) {
   padding: 24px 16px;
 }
 
-/* Viền tạm cho những khối theme chưa làm (nhóm 4, 5). Chỉ lề trái, để ghi chú ở lề
+/* Viền tạm cho những khối theme chưa làm (nhóm 5). Chỉ lề trái, để ghi chú ở lề
    thẳng hàng. */
-[data-style] :is([data-block="objectives"], [data-block="exercise"], [data-block="solution"]) {
+[data-style] :is([data-block="exercise"], [data-block="solution"]) {
   padding: 4px 0 4px 12px;
   border-left: 3px dotted currentColor;
 }

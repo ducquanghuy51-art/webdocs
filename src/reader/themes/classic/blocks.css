@@ -1,5 +1,5 @@
-/* Khối nền (M1 nhóm 3): kiểu "vạch lề" của bản mẫu cũ co-dien. Khối bổ trợ thuộc
-   nhóm 4, bài tập thuộc nhóm 5. */
+/* Khối nền và khối bổ trợ (M1 nhóm 3, 4): kiểu "vạch lề" của bản mẫu cũ co-dien.
+   Bài tập thuộc nhóm 5. */
 
 /* ---------- Đầu khối ---------- */
 
@@ -13,7 +13,13 @@
 
 /* Nhãn ngắn: chữ hoa thật, cỡ nhỏ, giãn nhẹ. */
 [data-style="classic"]
-  :is([data-block="definition"], [data-block="theorem"], [data-block="example"], [data-block="table"])
+  :is(
+    [data-block="definition"], [data-block="theorem"], [data-block="lemma"], [data-block="corollary"],
+    [data-block="example"], [data-block="table"], [data-block="pitfall"], [data-block="objectives"],
+    [data-block="intuition"], [data-block="keyidea"], [data-block="analysis"], [data-block="note"],
+    [data-block="edgecase"], [data-block="counterexample"], [data-block="method"],
+    [data-block="remark"], [data-block="summary"]
+  )
   > [data-part="head"]
   > [data-part="label"] {
   color: var(--accent);
@@ -27,12 +33,12 @@
   font-style: italic;
 }
 
-/* Tên khối đặt trong ngoặc, trừ tên bảng. */
-[data-style="classic"] [data-block]:not([data-block="table"]) > * > [data-part="title"]::before {
+/* Tên khối đặt trong ngoặc, trừ tên bảng và tên thuật toán. */
+[data-style="classic"] [data-block]:not([data-block="table"], [data-block="steps"]) > * > [data-part="title"]::before {
   content: "(";
 }
 
-[data-style="classic"] [data-block]:not([data-block="table"]) > * > [data-part="title"]::after {
+[data-style="classic"] [data-block]:not([data-block="table"], [data-block="steps"]) > * > [data-part="title"]::after {
   content: ")";
 }
 
@@ -44,23 +50,41 @@
   margin-bottom: 0;
 }
 
-/* ---------- Định nghĩa, định lý, ví dụ ---------- */
+/* ---------- Định nghĩa, định lý, bổ đề, hệ quả, ví dụ ---------- */
 
-[data-style="classic"] :is([data-block="definition"], [data-block="theorem"]) {
+[data-style="classic"]
+  :is([data-block="definition"], [data-block="theorem"], [data-block="lemma"], [data-block="corollary"]) {
   padding-left: 1em;
   border-left: 1px solid var(--accent);
 }
 
-[data-style="classic"] [data-block="theorem"] {
+[data-style="classic"] :is([data-block="theorem"], [data-block="lemma"], [data-block="corollary"]) {
   border-left-width: 4px;
 }
 
-[data-style="classic"] [data-block="theorem"] > [data-part="body"] {
+[data-style="classic"]
+  :is([data-block="theorem"], [data-block="lemma"], [data-block="corollary"])
+  > [data-part="body"] {
   font-style: italic;
 }
 
-[data-style="classic"] [data-block="theorem"] > [data-part="body"] em {
+[data-style="classic"]
+  :is([data-block="theorem"], [data-block="lemma"], [data-block="corollary"])
+  > [data-part="body"]
+  em {
   font-style: normal;
+}
+
+/* ---------- Cạm bẫy: vạch đôi và dấu chỉ tay ---------- */
+
+[data-style="classic"] [data-block="pitfall"] {
+  padding-left: 1em;
+  border-left: 4px double var(--accent);
+}
+
+/* Dấu chỉ là trang trí; loại khối đã có ở nhãn chữ. */
+[data-style="classic"] [data-block="pitfall"] > [data-part="head"] > [data-part="label"]::before {
+  content: "☞\2002" / "";
 }
 
 /* Cần thắng quy tắc khoảng cách chung ở layout.css để giữ được phần lùi vào. */
@@ -227,6 +251,64 @@
 
 /* Đưa tiêu điểm vào vùng cuộn thì phải nhìn thấy. */
 [data-style="classic"] :is([data-part="table-scroll"], [data-block="code"] > [data-part="body"]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Thuật toán từng bước ---------- */
+
+[data-style="classic"] [data-block="steps"] > [data-part="body"] {
+  margin: 0;
+}
+
+[data-style="classic"] [data-block="step"]:not([data-block="chapter"]) {
+  margin: 0.5em 0;
+}
+
+/* ---------- Nhiều cách giải ---------- */
+
+[data-style="classic"] [data-part="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4em;
+  margin-bottom: 0.7em;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Không đóng hộp: tab đang chọn được gạch chân bằng màu nhấn và in đậm. */
+[data-style="classic"] [data-part="tab"] {
+  max-width: 100%;
+  padding: 0.2em 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+[data-style="classic"] [data-part="tab"][aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+[data-style="classic"] [data-block="way"]:not([data-block="chapter"]) {
+  margin: 0;
+}
+
+/* Khi chưa có tab, các cách giải đứng lần lượt, mỗi cách có tên riêng. */
+[data-style="classic"] [data-block="way"] + [data-block="way"]:not([hidden]):has(> [data-part="way-title"]) {
+  margin-top: 1em;
+}
+
+[data-style="classic"] [data-part="way-title"] {
+  color: var(--accent);
+  font-style: italic;
+}
+
+[data-style="classic"] :is([data-part="tab"], [data-block="way"]):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
