@@ -81,6 +81,12 @@ Cuối mỗi mốc có một lần xem tổng thể. Mốc chỉ đóng khi ch�
 - Đáp án mong đợi trong test lấy từ nguồn độc lập, không chép từ kết quả của chính đoạn mã đang kiểm.
 - Không sửa hay tắt test, không bỏ qua kiểm tra trước khi lưu để cho qua.
 
+### Nghiệm thu từng bước
+
+- **Trước khi làm** một bước hay một mốc, phải ghi trong `PLAN.md`: đạt được gì, chưa có gì, chủ dự án tự kiểm bằng thao tác nào và phải thấy gì. Chủ dự án đồng ý rồi mới làm.
+- Không nới hay đổi tiêu chí sau khi đã làm để cho đạt. Muốn đổi thì nêu lý do và xin đồng ý.
+- Báo cáo cuối bước gồm: đã làm gì; lệnh thật để tự kiểm; kết quả phải thấy; AI đã tự kiểm gì; phần chưa kiểm.
+
 ## 7. Git và nhiều công cụ
 
 - Sau mỗi bước chạy được (hoặc sau mỗi đợt sửa tài liệu), **tự commit trên máy, không hỏi**. Không commit khóa bí mật.

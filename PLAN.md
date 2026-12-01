@@ -237,14 +237,87 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
 
+### Nghiệm thu M0 (chờ duyệt)
+
+**Trong M0, AI dừng sau mỗi bước.** Chỉ làm bước kế tiếp khi chủ dự án đã tự kiểm và báo đạt. Một mục không đạt thì bước đó chưa xong. Lệnh và đường dẫn dưới đây là dự kiến; báo cáo mỗi bước ghi lệnh thật.
+
+#### Bước 1: Next.js chạy trên ổ D
+
+**Đạt được:** một trang tối giản chạy trên máy; lệnh `npm run check` đầu tiên (kiểm kiểu và build). Chưa có gì về sách.
+
+| Chủ dự án tự làm | Phải thấy |
+|---|---|
+| Chạy `npm run dev`, mở `http://localhost:3000` | Trang hiện ra, có chữ tiếng Việt đúng dấu |
+| Sửa dòng chữ trong file được chỉ ra, lưu | Trang đổi theo, không phải chạy lại lệnh |
+| Tắt `npm run dev`, chạy `npm run check` | Kết thúc không lỗi |
+| Cố ý gõ sai một dòng mã được chỉ ra, chạy lại `npm run check` | Báo lỗi. Hoàn tác thì hết lỗi |
+
+#### Bước 2: bài mẫu hiện trên trang (còn thô)
+
+**Đạt được:** bài mẫu ở `docs/syntax.md` mục 10 được biên dịch thành JSON và hiện trên trang. Hỗ trợ: phần đầu bài, tiêu đề, đoạn văn, công thức, `Objectives`, `Definition`, `Theorem`, `Proof`, `Ref`, `Exercise`, `Solution`. **Chưa** có theme, chưa mở lần lượt, chưa xem nhanh.
+
+Kết quả mong đợi đã ghi trong tài liệu **trước khi viết mã**.
+
+| Chủ dự án tự làm | Phải thấy |
+|---|---|
+| Đặt trang cạnh bài mẫu | Đủ nội dung, đúng thứ tự, không còn lộ thẻ hay ký hiệu `$` |
+| Xem số khối | Định nghĩa 1.1, Định lý 1.2, Bài tập 1.1 |
+| Xem chỗ dẫn chiếu | Hiện chữ "Định nghĩa 1.1" |
+| Chép khối `Definition` thành khối thứ hai (đổi `id`), đặt trước `Theorem`; chạy lại lệnh được chỉ ra | Định nghĩa mới là 1.2, định lý thành 1.3 |
+| Tự gõ thêm một đoạn có công thức của mình | Hiện đúng |
+| Mở file JSON được chỉ ra | Thấy nội dung vừa sửa |
+
+#### Bước 3: xem trước tự cập nhật và báo lỗi
+
+**Đạt được:** lưu file bài thì trang tự đổi; viết sai thì có thông báo tiếng Việt; có nút xem khung điện thoại (rộng 375), máy tính bảng (768), máy tính.
+
+| Chủ dự án tự làm | Phải thấy |
+|---|---|
+| Sửa `lesson.mdx`, lưu | Trang đổi trong khoảng 3 giây, không chạy lại lệnh |
+| Đổi `<Theorem>` thành `<Theorm>` (cả thẻ đóng) | Báo thẻ không tồn tại |
+| Xóa `</Proof>` | Báo thiếu thẻ đóng |
+| Xóa `id` của `Exercise` | Báo thiếu thuộc tính bắt buộc |
+| Cho hai khối cùng `id` | Báo `id` trùng |
+| Cho `Ref` trỏ tới `id` không có | Báo dẫn chiếu hỏng |
+| Viết sai một công thức | Báo lỗi công thức |
+| Với mỗi lỗi trên | Có tên file, số dòng, số cột; số dòng khớp trình soạn thảo (lỗi thiếu thẻ đóng có thể chỉ vào thẻ mở, thông báo phải nói rõ) |
+| Sửa lại cho đúng, lưu | Trang hiện lại, không phải chạy lại lệnh |
+| Bấm ba nút khung | Bề rộng đổi; trang không bị cuộn ngang |
+| Tự gõ sai theo kiểu của mình | Không được âm thầm hiện trang như đúng |
+
+#### Bước 4: đóng gói và cài thử
+
+**Đạt được:** file `mdx-books-<phiên bản>.tgz`, cài được vào một dự án trống nằm **ngoài** thư mục `mdx-book` (đề xuất `D:\mdx-books-test`; việc tạo thư mục này cần được đồng ý, và là ngoại lệ của quy tắc chỉ sửa trong dự án). Dự án đó dùng thêm một thư viện `fast*`.
+
+| Chủ dự án tự làm | Phải thấy |
+|---|---|
+| Mở thư mục thử, chạy lệnh được chỉ ra | Trang hiện bài mẫu bằng thư viện đã cài |
+| Xem `package.json` của dự án thử | Thư viện trỏ tới file `.tgz`, không trỏ vào thư mục mã nguồn |
+| Xem trang | Có một hình do `fast*` vẽ |
+| Chạy `npm run build` ở dự án thử | Không lỗi |
+
+Bước này chỉ thử cài và gọi `fast*`, chưa định cách viết file `*.fig.ts`.
+
 ### Các nhóm trong M1
 
-1. Chữ và màu: phông tiếng Việt, 3 chủ đề.
-2. Bố cục: đầu chương, cột đọc, lề, 3 cỡ màn hình.
-3. Khối nền: định nghĩa, định lý, chứng minh, ví dụ, công thức, bảng, mã.
-4. Khối bổ trợ: 4 nhóm ở mục 4.
-5. Bài tập: mức độ, mở lần lượt.
-6. Hình: một hình vẽ bằng `fast*`, đổi màu theo chủ đề.
+Mỗi nhóm hiện trên trang xem trước. Duyệt theo ba mức; cả M1 chỉ đóng khi chủ dự án duyệt.
+
+| Nhóm | Đạt được | Chủ dự án tự kiểm |
+|---|---|---|
+| 1. Chữ và màu | Phông tiếng Việt, 3 chủ đề | Đặt cạnh bản cũ ở cả 3 chủ đề; xem chữ có dấu chồng như "Ễ", "Ữ" |
+| 2. Bố cục | Đầu chương, cột đọc, lề | Xem 3 cỡ khung; công thức và bảng rộng không làm vỡ trang |
+| 3. Khối nền | Định nghĩa, định lý, chứng minh, ví dụ, công thức, bảng, mã | So với bản cũ; đúng nhãn, số |
+| 4. Khối bổ trợ | 4 nhóm ở mục 4 | Trang mẫu có đủ từng thẻ trong `docs/syntax.md`; đếm đối chiếu |
+| 5. Bài tập | Mức độ, mở lần lượt, nhiều lời giải | Gợi ý mở đúng thứ tự, lời giải sau cùng, chuyển tab được; thử bằng chuột, chạm và bàn phím |
+| 6. Hình | Một hình `fast*` | Đổi 3 chủ đề, chữ và nét trong hình vẫn đọc rõ |
+
+Tiêu chí chi tiết của M2 đến M5 được viết và duyệt **trước khi bắt đầu từng mốc**.
+
+### Giới hạn của việc kiểm chứng
+
+- Test tự động do chính AI viết, nên `npm run check` đạt **chưa đủ** chứng minh đúng. Các bảng trên là phần chủ dự án kiểm độc lập.
+- Các bảng trên không đánh giá được chất lượng mã bên trong. Muốn có ý kiến khác, có thể nhờ một công cụ AI khác đọc và nhận xét (chỉ đọc, không sửa).
+- Bước không đạt: AI sửa trong phạm vi bước đó. Nếu cần bỏ, dùng git quay về mốc của bước trước.
 
 ## 6. Rủi ro cần thử sớm
 
