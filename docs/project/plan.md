@@ -454,6 +454,8 @@ Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS m�
 | **B** | Mỗi bài một đầu trang lớn: số La Mã, tên bài, tên chương, họa tiết | Giống bài đầu |
 | **C** | Mọi bài giống nhau, gọn: dòng nhỏ ghi chương, tên bài, họa tiết | Giống bài đầu |
 
+**Đã chốt ngày 01/12/2026: kiểu A.** Mã của B, C và nút đổi kiểu đã gỡ. Trong bảng tự kiểm bên dưới, dòng đầu đổi thành: bài đầu chương và bài thứ hai hiện đúng như hàng A.
+
 **Công cụ thêm từ npm:** `remark-gfm` 4.0.1 (MIT, tra ngày 01/12/2026, chưa cài) để đọc chú thích. Gói này còn bật bảng, gạch ngang chữ, ô đánh dấu; những thứ chưa hỗ trợ **vẫn phải bị báo lỗi**. Bảng thuộc nhóm 3.
 
 **Thay đổi dữ liệu:** JSON của bài thêm tên chương và vị trí bài trong chương, nên số phiên bản định dạng tăng từ 1 lên 2.
@@ -464,7 +466,7 @@ Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS m�
 
 | Chủ dự án tự kiểm | Phải thấy |
 |---|---|
-| Mở bài đầu chương, bấm ba phương án đầu trang, rồi mở bài thứ hai | Mỗi phương án đúng như bảng trên; chọn một |
+| Mở bài đầu chương, rồi mở bài thứ hai | Đúng như hàng A của bảng trên (đã chốt A) |
 | Mở bài ở chương 2 | Số La Mã **II**; khối đầu tiên đánh số **2.1** |
 | Đặt cạnh trang đối chiếu, ở cửa sổ rộng | Bề rộng cột, vị trí ghi chú, đầu chương và khoảng cách giống bản mẫu (khối còn khác) |
 | Thêm một chú thích vào đoạn thường và một chú thích trong khối `Definition` | Cửa sổ rộng: cả hai nằm ở lề phải, thẳng hàng, không đè nhau. Hẹp: nằm trong dòng, thụt vào |

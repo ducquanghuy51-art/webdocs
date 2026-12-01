@@ -5,8 +5,8 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 ## Hiện tại
 
 - **Giai đoạn:** M0 đã đóng. M1 nhóm 1 đã đạt. Nhóm 2 (bố cục), AI đã làm xong phần mình.
-- **Đang chờ chủ dự án:** tự kiểm nhóm 2, **chọn kiểu đầu trang** (A, B hoặc C), và xem lại các quy tắc chú thích mới trong `syntax.md`.
-- **Việc tiếp theo theo lộ trình:** áp dụng kiểu đầu trang được chọn, đóng nhóm 2; sau đó chuẩn bị M1 nhóm 3 (khối nền).
+- **Đang chờ chủ dự án:** đã chọn đầu trang kiểu A. Còn xác nhận nhóm 2 đạt và đồng ý (hoặc chỉnh) các quy tắc chú thích mới trong `syntax.md`.
+- **Việc tiếp theo theo lộ trình:** đóng M1 nhóm 2; sau đó chuẩn bị M1 nhóm 3 (khối nền).
 - **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
 
 ## Bảng tổng quan
@@ -33,6 +33,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: Chốt đầu trang kiểu A
+
+- **Đã làm:** giữ kiểu A, gỡ kiểu B, C, thuộc tính `headerStyle`, nút đổi kiểu và `lesson-preview.tsx`; sửa test đầu trang. Gói 0.6.0, cài lại ở dự án thử. Cập nhật `plan.md`, `theme.md`, `ui-choices.md`, `architecture.md`.
+- **Đã kiểm:** `npm run check` đạt, 99 test (giảm từ 103 vì bỏ trường hợp của B, C). Dự án thử build đạt. Trên web xem trước (máy chủ đã chạy sẵn, AI không tắt): bài đầu chương và bài thứ hai đúng kiểu A, không còn nút đổi kiểu, không lỗi console ở thẻ mới.
+- **Chưa kiểm:** trang dự án thử bằng trình duyệt ở bản 0.6.0; các mục của bảng nhóm 2 do chủ dự án tự làm.
+- **Tiếp theo:** chủ dự án xác nhận nhóm 2.
 
 ### 01/12/2026: M1 nhóm 2, bố cục
 

@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 
 import type { BlockNode, InlineNode, LessonDocument } from "../core/document.ts";
 import { BlockView } from "./block-view.tsx";
-import { LessonHeader, type HeaderStyle } from "./lesson-header.tsx";
+import { LessonHeader } from "./lesson-header.tsx";
 
 // dangerouslySetInnerHTML chỉ dùng cho HTML công thức do compiler tạo bằng KaTeX.
 
@@ -93,17 +93,11 @@ function renderBlocks(nodes: BlockNode[], lessonId: string): ReactNode {
   });
 }
 
-export function LessonView({
-  lesson,
-  headerStyle = "A",
-}: {
-  lesson: LessonDocument;
-  headerStyle?: HeaderStyle;
-}) {
+export function LessonView({ lesson }: { lesson: LessonDocument }) {
   return (
     <div data-part="shell">
       <article data-part="lesson">
-        <LessonHeader lesson={lesson} style={headerStyle} />
+        <LessonHeader lesson={lesson} />
         {renderBlocks(lesson.blocks, lesson.id)}
       </article>
     </div>

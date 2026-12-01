@@ -2,7 +2,6 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 
-import type { HeaderStyle } from "../../src/reader/lesson-header";
 import {
   CLASSIC_THEMES,
   ClassicTheme,
@@ -51,46 +50,6 @@ export function useThemeChoice() {
   return useStoredChoice<ClassicThemeId>("mdx-books.theme", isClassicThemeId, "paper");
 }
 
-export const HEADER_STYLES: { id: HeaderStyle; label: string }[] = [
-  { id: "A", label: "Đầu trang A" },
-  { id: "B", label: "Đầu trang B" },
-  { id: "C", label: "Đầu trang C" },
-];
-
-const isHeaderStyle = (value: unknown): value is HeaderStyle =>
-  HEADER_STYLES.some((item) => item.id === value);
-
-export function useHeaderChoice() {
-  return useStoredChoice<HeaderStyle>("mdx-books.header", isHeaderStyle, "A");
-}
-
-export function ChoiceButtons<T extends string>({
-  name,
-  items,
-  selected,
-  onChoose,
-}: {
-  name: string;
-  items: readonly { id: T; label: string }[];
-  selected: T;
-  onChoose: (value: T) => void;
-}) {
-  return (
-    <div data-part="toolbar" role="group" aria-label={name}>
-      {items.map((item) => (
-        <button
-          key={item.id}
-          type="button"
-          aria-pressed={item.id === selected}
-          onClick={() => onChoose(item.id)}
-        >
-          {item.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 export function ThemeButtons({
   theme,
   onChoose,
@@ -99,7 +58,18 @@ export function ThemeButtons({
   onChoose: (theme: ClassicThemeId) => void;
 }) {
   return (
-    <ChoiceButtons name="Chủ đề màu" items={CLASSIC_THEMES} selected={theme} onChoose={onChoose} />
+    <div data-part="toolbar" role="group" aria-label="Chủ đề màu">
+      {CLASSIC_THEMES.map((item) => (
+        <button
+          key={item.id}
+          type="button"
+          aria-pressed={item.id === theme}
+          onClick={() => onChoose(item.id)}
+        >
+          {item.label}
+        </button>
+      ))}
+    </div>
   );
 }
 

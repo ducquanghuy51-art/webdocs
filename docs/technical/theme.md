@@ -54,7 +54,7 @@ Bảng màu là C1 "Son" của bản mẫu cũ. Các biến còn lại (`--muted
 | Từ 960px | Cột chữ 29em lệch trái, lề phải cho ghi chú rộng 220px; cả khối canh giữa trang |
 | Hẹp hơn | Một cột canh giữa; ghi chú nằm trong dòng, thụt vào |
 
-- **Đầu trang bài** (`data-block="chapter"`, `data-variant`): ba kiểu A, B, C qua thuộc tính `headerStyle` của `LessonView`, mặc định A. **Chờ chủ dự án chọn**; chọn xong chỉ giữ một. Mô tả ở [plan.md](../project/plan.md).
+- **Đầu trang bài** (`data-block="chapter"`), kiểu A chủ dự án chọn ngày 01/12/2026. Bài đầu chương (`data-variant="opening"`): chữ "Chương", số La Mã lớn, tên chương, họa tiết, rồi tên bài. Các bài sau (`continued`): một dòng nhỏ "Chương I · tên chương", rồi tên bài.
 - **Ghi chú:** chú thích `[^ten]` thành `data-part="note"`, đánh số lại từ 1 ở mỗi bài. Nội dung đứng ngay sau số trong HTML, nên trình đọc màn hình đọc tại chỗ.
 - **Chuyển động:** chỉ ở đầu trang, chạy một lần, xong trong 950ms; không chạy khi in hoặc khi người đọc chọn giảm chuyển động. Chủ đề, cột và thân bài không có hiệu ứng. Thẻ trình duyệt đang chạy ngầm có thể tạm dừng hiệu ứng cho tới khi được xem.
 - Công thức quá rộng cuộn trong chỗ của nó. Trên màn hình rộng, **đoạn có ghi chú không cuộn riêng** được, nên một công thức trong dòng rất dài ở đoạn đó có thể tràn khỏi cột.

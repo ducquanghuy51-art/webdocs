@@ -57,7 +57,7 @@ mdx-book/
     reader/             [B2]
       lesson-view.tsx         hiện một bài từ JSON
       block-view.tsx          khung của một khối
-      lesson-header.tsx [M1]  đầu trang bài (ba kiểu đang chờ chọn), số La Mã
+      lesson-header.tsx [M1]  đầu trang bài, số La Mã
       themes/classic/   [M1]  theme.css, layout.css, fonts.css, theme-root.tsx (xem theme.md)
     server/             [M3]  nguồn sách, quyền đọc, tìm kiếm
 

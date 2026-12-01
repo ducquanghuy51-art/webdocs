@@ -1,6 +1,6 @@
+import { LessonView } from "../../../../../src/reader/lesson-view";
 import { AutoRefresh } from "../../../../components/auto-refresh";
 import { ErrorBox } from "../../../../components/error-box";
-import { LessonPreview } from "../../../../components/lesson-preview";
 import { ThemedArea } from "../../../../components/theme-choice";
 import { loadLesson } from "../../../../lib/books";
 
@@ -19,7 +19,7 @@ export default async function LessonFramePage({
       <main>
         <AutoRefresh version={version} />
         {entry && !entry.ok ? <ErrorBox problem={entry.problem} /> : null}
-        {document ? <LessonPreview lesson={document} /> : null}
+        {document ? <LessonView lesson={document} /> : null}
         {!entry || (entry.ok && !document) ? (
           <p>Không tìm thấy bài này. Có thể id của bài hoặc thư mục sách đã đổi.</p>
         ) : null}

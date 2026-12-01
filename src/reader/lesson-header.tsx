@@ -1,11 +1,5 @@
 import type { LessonDocument } from "../core/document.ts";
 
-/**
- * Ba kiểu đầu trang đang chờ chủ dự án chọn (plan.md, M1 nhóm 2). Chọn xong thì chỉ
- * giữ một kiểu.
- */
-export type HeaderStyle = "A" | "B" | "C";
-
 const ROMAN: [number, string][] = [
   [1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"],
   [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"],
@@ -36,43 +30,20 @@ function Ornament() {
   );
 }
 
-export function LessonHeader({ lesson, style }: { lesson: LessonDocument; style: HeaderStyle }) {
+/**
+ * Bài đầu chương có đầu chương đầy đủ (số La Mã, tên chương, họa tiết) rồi đến tên bài.
+ * Các bài sau chỉ có một dòng nhỏ ghi chương.
+ */
+export function LessonHeader({ lesson }: { lesson: LessonDocument }) {
   const roman = romanNumeral(lesson.chapterNumber);
-  const kicker = (
-    <p data-part="kicker">
-      <span>Chương</span> <span data-part="chapter-number">{roman}</span>
-    </p>
-  );
-  const chapterLine = (
-    <p data-part="chapter-line">
-      Chương {roman} · {lesson.chapterTitle}
-    </p>
-  );
   const heading = <h1 data-part="lesson-title">{lesson.title}</h1>;
 
-  if (style === "B") {
-    return (
-      <header data-block="chapter" data-variant="banner">
-        {kicker}
-        {heading}
-        <p data-part="chapter-title">{lesson.chapterTitle}</p>
-        <Ornament />
-      </header>
-    );
-  }
-  if (style === "C") {
-    return (
-      <header data-block="chapter" data-variant="compact">
-        {chapterLine}
-        {heading}
-        <Ornament />
-      </header>
-    );
-  }
   if (lesson.lessonIndex === 1) {
     return (
       <header data-block="chapter" data-variant="opening">
-        {kicker}
+        <p data-part="kicker">
+          <span>Chương</span> <span data-part="chapter-number">{roman}</span>
+        </p>
         <p data-part="chapter-title">{lesson.chapterTitle}</p>
         <Ornament />
         {heading}
@@ -81,7 +52,9 @@ export function LessonHeader({ lesson, style }: { lesson: LessonDocument; style:
   }
   return (
     <header data-block="chapter" data-variant="continued">
-      {chapterLine}
+      <p data-part="chapter-line">
+        Chương {roman} · {lesson.chapterTitle}
+      </p>
       {heading}
     </header>
   );

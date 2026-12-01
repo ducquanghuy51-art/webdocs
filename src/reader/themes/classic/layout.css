@@ -130,7 +130,7 @@
   margin: 0.1em 0;
 }
 
-/* Bài đầu chương (kiểu A): tên chương là dòng lớn nhất, tên bài nhỏ hơn ở dưới. */
+/* Bài đầu chương: tên chương là dòng lớn nhất, tên bài nhỏ hơn ở dưới. */
 [data-style="classic"] [data-variant="opening"] [data-part="chapter-title"] {
   font-size: 2.7em;
   letter-spacing: 0.04em;
@@ -141,11 +141,6 @@
 [data-style="classic"] [data-variant="opening"] h1 {
   margin-top: 1.2em;
   font-size: 1.7em;
-}
-
-[data-style="classic"] [data-variant="banner"] [data-part="chapter-title"] {
-  color: var(--muted);
-  font-style: italic;
 }
 
 [data-style="classic"] [data-part="ornament"] {

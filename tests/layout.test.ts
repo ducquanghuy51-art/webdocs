@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { CompileError } from "../src/compiler/errors";
 import { compileBook } from "../src/compiler/read-book";
 import type { InlineNode, LessonDocument } from "../src/core/document";
-import { romanNumeral, type HeaderStyle } from "../src/reader/lesson-header";
+import { romanNumeral } from "../src/reader/lesson-header";
 import { LessonView } from "../src/reader/lesson-view";
 
 const created: string[] = [];
@@ -136,30 +136,22 @@ describe("dữ liệu chương", () => {
   });
 });
 
-// Bảng ba phương án trong plan.md.
-describe("kiểu đầu trang", () => {
-  const html = (index: number, style: HeaderStyle) => {
-    const lesson = build([["A.", "B."]])[index]!;
-    return renderToStaticMarkup(createElement(LessonView, { lesson, headerStyle: style }));
-  };
-  const parts = (markup: string) => ({
-    bigNumber: markup.includes('data-part="chapter-number"'),
-    smallLine: markup.includes('data-part="chapter-line"'),
-    ornament: markup.includes('data-part="ornament"'),
-  });
-
+// Phương án A trong bảng ở plan.md, chủ dự án đã chọn.
+describe("đầu trang bài", () => {
   it.each([
-    ["A", 0, { bigNumber: true, smallLine: false, ornament: true }],
-    ["A", 1, { bigNumber: false, smallLine: true, ornament: false }],
-    ["B", 0, { bigNumber: true, smallLine: false, ornament: true }],
-    ["B", 1, { bigNumber: true, smallLine: false, ornament: true }],
-    ["C", 0, { bigNumber: false, smallLine: true, ornament: true }],
-    ["C", 1, { bigNumber: false, smallLine: true, ornament: true }],
-  ] as const)("kiểu %s, bài thứ %i", (style, index, expected) => {
-    const markup = html(index, style);
-    expect(parts(markup)).toEqual(expected);
+    ["bài đầu chương", 0, { bigNumber: true, smallLine: false, ornament: true }],
+    ["bài sau", 1, { bigNumber: false, smallLine: true, ornament: false }],
+  ] as const)("%s", (_name, index, expected) => {
+    const lesson = build([["A.", "B."]])[index]!;
+    const markup = renderToStaticMarkup(createElement(LessonView, { lesson }));
+    expect({
+      bigNumber: markup.includes('data-part="chapter-number"'),
+      smallLine: markup.includes('data-part="chapter-line"'),
+      ornament: markup.includes('data-part="ornament"'),
+    }).toEqual(expected);
     expect(markup.match(/<h1\b/g)).toHaveLength(1);
     expect(markup).toContain(`Tên bài 1.${index + 1}</h1>`);
+    expect(markup).toContain("Chương thử 1");
   });
 });
 
