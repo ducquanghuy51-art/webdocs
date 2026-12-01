@@ -59,7 +59,7 @@ Bảng màu là C1 "Son" của bản mẫu cũ. Các biến còn lại (`--muted
 - **Chuyển động:** chỉ ở đầu trang, chạy một lần, xong trong 950ms; không chạy khi in hoặc khi người đọc chọn giảm chuyển động. Chủ đề, cột và thân bài không có hiệu ứng. Thẻ trình duyệt đang chạy ngầm có thể tạm dừng hiệu ứng cho tới khi được xem.
 - Công thức quá rộng cuộn trong chỗ của nó. Trên màn hình rộng, **đoạn có ghi chú không cuộn riêng** được, nên một công thức trong dòng rất dài ở đoạn đó có thể tràn khỏi cột.
 
-## Khối nền (`blocks.css`, M1 nhóm 3, đang chờ chủ dự án kiểm)
+## Khối nền (`blocks.css`, M1 nhóm 3, chủ dự án xác nhận đạt ngày 01/12/2026)
 
 Kiểu "vạch lề" của bản mẫu cũ.
 

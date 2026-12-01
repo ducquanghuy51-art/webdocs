@@ -17,7 +17,7 @@ Theo quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Lựa chọn nhỏ chưa
 | 01/12/2026 | Màn hình hẹp hơn 600px: đoạn thân bài canh trái | Bản mẫu cho phép canh trái nếu canh đều làm giãn chữ xấu; chọn mốc 600px | Khung điện thoại | Đã áp dụng |
 | 01/12/2026 | Mã chương trình: cỡ 0,82 lần, nền `--code-bg` | Chữ đơn cách trông to hơn chữ thân bài; bài mẫu chưa có mã nên **chưa xem trên trang** | Bài có mã | Đã áp dụng |
 | 01/12/2026 | Tiêu đề cột bảng: nghiêng, không đậm (thay cho đậm 600 chọn tạm ở nhóm 1) | Theo bản mẫu cũ | Sách thử khối | Đã áp dụng |
-| 01/12/2026 | Chữ mã 0,67 lần chữ thân bài (14px), như bản mẫu cũ | Giữ đúng bản mẫu; trông khá nhỏ so với thân bài | Sách thử khối, mục mã | Đã áp dụng, **nên xem lại** |
+| 01/12/2026 | Chữ mã 0,67 lần chữ thân bài (14px), như bản mẫu cũ | Giữ đúng bản mẫu; trông khá nhỏ so với thân bài | Sách thử khối, mục mã | Đã áp dụng. AI đã nêu để xem lại; chủ dự án xác nhận nhóm 3 đạt và không yêu cầu đổi |
 | 01/12/2026 | Dấu kết thúc chứng minh dùng ký tự ∎; chữ đang dùng hiện nó thành ô vuông đặc | Theo bản mẫu cũ | Cuối chứng minh | Đã áp dụng |
 | 01/12/2026 | Chứng minh kết thúc bằng công thức hoặc danh sách: dấu ∎ ở dòng riêng | Không chèn được vào cuối dòng chữ | Chứng minh dạng đó | Đã áp dụng, **chưa xem trên trang** |
 | 01/12/2026 | Tên khối đặt trong ngoặc kể cả ở khối chưa tạo kiểu; riêng bảng không ngoặc | Bản mẫu cũ đặt tên khối trong ngoặc | Khối có tên | Đã áp dụng |

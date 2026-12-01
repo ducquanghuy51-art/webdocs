@@ -478,6 +478,56 @@ Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS m�
 
 **Không kiểm được trong nhóm này:** điện thoại thật, Firefox, Safari, bản in.
 
+### M1 nhóm 4: khối bổ trợ (đề xuất, chờ duyệt)
+
+Bảng này cụ thể hóa dòng "4. Khối bổ trợ".
+
+**Hỗ trợ thêm** (đã có trong cú pháp, hiện bị báo "chưa hỗ trợ"): `Intuition`, `KeyIdea`, `Analysis`, `Note`, `Pitfall`, `EdgeCase`, `Counterexample`, `Method`, `Summary`, `Lemma`, `Corollary`, `Remark`, `Solutions` và `Way`, `Steps` và `Step`. Kèm kiểu cho `Objectives` (đã đọc được, chưa có kiểu). Quy tắc lồng khối, đánh số, số lượng `Way`, `Step` theo `syntax.md`.
+
+**Phần đã có hướng sẵn**, dựng một kiểu:
+
+| Thành phần | Kiểu dáng | Nguồn |
+|---|---|---|
+| Bổ đề | Như định lý: vạch đậm, thân nghiêng | Bản mẫu cũ |
+| Hệ quả | Như bổ đề | Đề xuất: cùng loại kết quả; bản mẫu cũ không có |
+| Cạm bẫy | Vạch đôi, dấu ☞ trước nhãn | Bản mẫu cũ |
+| Nhiều cách giải | Các tab chọn từng cách; đổi tab bằng chuột hoặc phím mũi tên; tab đang chọn đậm 600. Khi chưa chạy được mã trên trình duyệt, **mọi cách hiện lần lượt**, không mất nội dung | Bản mẫu cũ có tab; kiểu viền theo tinh thần `classic` (không đóng hộp) |
+| Thuật toán từng bước | Danh sách bước đánh số, số màu nhấn; **mọi bước hiện sẵn** | Đề xuất; bản mẫu cũ không có |
+
+**Phần bản mẫu cũ chưa thiết kế** (Mục tiêu, Trực giác, Ý tưởng chìa khóa, Phân tích, Lưu ý, Trường hợp biên, Phản ví dụ, Nhận xét, Dạng toán và phương pháp, Tổng kết): dựng **3 phương án** trên cùng một trang để chọn bằng mắt. Mọi phương án giữ tinh thần `classic`: không hộp, không nền, và vẫn nhận ra khối bằng chữ khi bỏ hết đường nét.
+
+| Phương án | Cách trình bày |
+|---|---|
+| **1. Thuần chữ** (tạm dùng) | Chỉ nhãn chữ hoa; không vạch, không kẻ |
+| **2. Dấu đầu nhãn** | Như 1, thêm một ký hiệu nhỏ trước nhãn, mỗi nhóm một ký hiệu |
+| **3. Kẻ ngang** | `Mục tiêu` và `Tổng kết` có đường kẻ mảnh trên, dưới; các khối còn lại như 1 và lùi vào |
+
+Chủ dự án được chọn một phương án cho tất cả, hoặc ghép theo từng loại khối. Chốt xong thì gỡ các phương án còn lại.
+
+**Chưa có:** bài tập, mở lần lượt (nhóm 5); hình (nhóm 6).
+
+**Không thêm gói npm.** Đây là lần đầu trình đọc có phần chạy trên trình duyệt (đổi tab); các khối khác vẫn chỉ là HTML và CSS.
+
+**Thay đổi dữ liệu:** thêm loại khối mới, phiên bản định dạng tăng từ 3 lên 4.
+
+**Sách mẫu:** thêm vào `books/block-samples/` một bài có đủ từng thẻ ở trên. Nội dung do AI viết, chủ dự án cần xem lại.
+
+**File dự kiến:** `src/core/blocks.ts`; `src/compiler/parse-lesson.ts` (lồng khối, số lượng con); `src/reader/` (tab, từng bước); `src/reader/themes/classic/blocks.css`; `demo/` (nút đổi phương án, CSS của phương án 2 và 3 cho tới khi chốt); test; tài liệu.
+
+| Chủ dự án tự kiểm | Phải thấy |
+|---|---|
+| Mở bài thử khối bổ trợ, đếm đối chiếu với bảng thẻ trong `syntax.md` | Đủ từng thẻ, đúng nhãn tiếng Việt |
+| Bấm ba phương án, đủ 3 chủ đề | Khác nhau đúng như bảng; chọn được |
+| Xem số | Bổ đề, hệ quả, phương pháp đếm chung dãy với định lý; khối khác không có số |
+| Đổi tab bằng chuột; bằng bàn phím (Tab, rồi phím mũi tên) | Mỗi lần hiện đúng một cách; thấy được tiêu điểm |
+| Tắt JavaScript của trình duyệt, tải lại bài | Mọi cách giải đều đọc được |
+| Đặt ghi chú trong tab và trong bước | Màn rộng: ghi chú ở lề, đúng chỗ; ghi chú của tab đang ẩn thì ẩn theo |
+| Khung điện thoại, nhiều tab có tên dài | Tab xuống dòng, trang không cuộn ngang |
+| Gõ sai: `Solutions` một `Way`; `Way` thiếu `title`; `Step` ngoài `Steps`; `Theorem` trong `Note` | Báo lỗi kèm dòng |
+| Tự gõ một đoạn từ sách thật | Hiện đúng ý |
+
+**Không kiểm được trong nhóm này:** điện thoại thật, Firefox, Safari, trình đọc màn hình, bản in.
+
 ### M1 nhóm 3: khối nền (đã duyệt ngày 01/12/2026)
 
 Bảng này cụ thể hóa dòng "3. Khối nền". Kiểu dáng lấy từ bản mẫu cũ, phương án "vạch lề" mà chủ dự án đã chọn ở dự án cũ.

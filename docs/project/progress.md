@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1 và 2 đã **Đạt**. Nhóm 3 (khối nền), AI đã làm xong phần mình.
-- **Đang chờ chủ dự án:** tự kiểm nhóm 3 theo bảng ở plan.md.
-- **Việc tiếp theo theo lộ trình:** đóng M1 nhóm 3; sau đó chuẩn bị nhóm 4 (khối bổ trợ).
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) chưa làm.
+- **Đang chờ chủ dự án:** duyệt đề xuất M1 nhóm 4 ở plan.md và cho phép làm.
+- **Việc tiếp theo theo lộ trình:** M1 nhóm 4.
 - **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
 
 ## Bảng tổng quan
@@ -21,7 +21,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M0.4 Đóng gói và cài thử | **Đạt** | 01/12/2026 | `ace757b` |
 | M1.1 Chữ và màu | **Đạt** | 01/12/2026 | `047a060` |
 | M1.2 Bố cục | **Đạt** | 01/12/2026 | `4a91e11` |
-| M1.3 Khối nền | Chờ bạn kiểm | | Xem nhật ký |
+| M1.3 Khối nền | **Đạt** | 01/12/2026 | `a5017e7` |
 | M1.4 Khối bổ trợ | Chưa làm | | |
 | M1.5 Bài tập | Chưa làm | | |
 | M1.6 Hình | Chưa làm | | |
@@ -33,6 +33,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: Nhóm 3 đạt; đề xuất nhóm 4
+
+- **Đã làm:** ghi M1 nhóm 3 **Đạt** theo xác nhận của chủ dự án. Xem bản mẫu cũ đã thiết kế những khối bổ trợ nào (chỉ đọc). Viết đề xuất nhóm 4 vào `plan.md`. Chưa viết mã.
+- **Cách xem:** `plan.md`, mục "M1 nhóm 4: khối bổ trợ".
+- **Chưa kiểm:** ba phương án và phần đổi tab chưa dựng. Việc rà bản mẫu cũ chỉ ở hai file CSS (`co-dien/index.css`, `chung/khoi.css`) và tài liệu phong cách.
+- **Tiếp theo:** M1 nhóm 4, khi được cho phép.
 
 ### 01/12/2026: M1 nhóm 3, khối nền
 
