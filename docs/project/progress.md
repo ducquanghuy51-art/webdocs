@@ -5,8 +5,8 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 ## Hiện tại
 
 - **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. Nhóm 3 chưa làm.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** chuẩn bị M2 nhóm 3 (xem nhanh dẫn chiếu).
+- **Đang chờ chủ dự án:** duyệt đề xuất M2 nhóm 3 ở plan.md.
+- **Việc tiếp theo theo lộ trình:** M2 nhóm 3 (xem nhanh dẫn chiếu).
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -46,6 +46,8 @@ Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn fi
 - **Cách xem:** `npm run dev`, mở một sách: ngoài khung chỉ còn nút cỡ khung.
 - **Đã kiểm:** `npm run check` đạt (kiểm kiểu, 342 test, build); trên trình duyệt trong ứng dụng, mục "Tùy chọn đọc" đủ ba chủ đề, bốn cỡ, không lỗi console; dự án thử dựng được với gói 0.13.1 (chưa mở xem lại trên trình duyệt).
 - **Tiếp theo:** chuẩn bị M2 nhóm 3.
+
+**Cùng ngày, chuẩn bị nhóm 3:** xem phần dẫn chiếu của dự án cũ (chỉ đọc; không thấy phần xem nhanh trong gói giao diện đã tìm), viết đề xuất vào `plan.md`. Chưa viết mã.
 
 ### 01/12/2026: M2 nhóm 2, tùy chọn đọc
 

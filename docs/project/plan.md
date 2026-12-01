@@ -405,6 +405,59 @@ Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lư�
 | 5. Đầu, cuối sách | Lời nói đầu, bảng ký hiệu, thuật ngữ, danh sách định lý, tài liệu tham khảo (phụ lục tra cứu) | Có cú pháp **chưa thiết kế**, phải thiết kế và duyệt riêng |
 | 6. Lệnh tạo mẫu | Lệnh tạo sách, chương, bài mới | Làm sau cùng, khi cấu trúc sách đã đủ |
 
+### M2 nhóm 3: xem nhanh dẫn chiếu (đề xuất, chờ duyệt)
+
+Bảng này cụ thể hóa dòng "3. Xem nhanh". Yêu cầu đã chốt: xem nội dung tại chỗ, có nút đi tới, **không lộ nội dung bài khóa** (mục 3.8).
+
+**Đạt được:** bấm một dẫn chiếu thì nội dung đích hiện ngay tại chỗ, không rời bài. Ô xem nhanh có nút **Đi tới** và nút đóng; đóng bằng phím `Esc` hoặc bấm ra ngoài; đóng rồi thì tiêu điểm trở về dẫn chiếu. Bấm kèm `Ctrl`, hoặc bấm nút giữa chuột, vẫn mở liên kết như thường.
+
+| Đích | Ô xem nhanh hiện |
+|---|---|
+| Định nghĩa, định lý, bổ đề, hệ quả, ví dụ, phương pháp và các khối khác | Cả khối |
+| Công thức, bảng, hình | Công thức, bảng, hình kèm số |
+| Bài tập | **Chỉ đề bài**; không kèm gợi ý, lời giải |
+| Cả một bài | Tên chương, tên bài, và khối "Mục tiêu bài học" nếu có |
+| Thứ nằm trong gợi ý, lời giải của bài tập | Không xem nhanh; chỉ có nút "Đi tới", để không lộ đáp án |
+
+Trong ô: ghi chú hiện ngay trong dòng; dẫn chiếu chỉ là chữ (không mở ô chồng ô); khối thu gọn được thì hiện sẵn.
+
+**Nội dung lấy từ đâu (cần duyệt).** Nội dung đích có thể thuộc bài khác, kể cả bài người đọc **chưa mua**. Vì vậy nó **không được nhét sẵn vào dữ liệu của bài đang đọc**.
+
+- Web đưa vào một hàm "lấy nội dung xem nhanh theo `id` bài và `id` đích", qua một thành phần chạy trên trình duyệt (như kho tiến độ ở nhóm 2).
+- Máy chủ của web **tự kiểm quyền đọc**, rồi mới dùng hàm có sẵn của thư viện để cắt đúng phần đích ra khỏi bài. Câu trả lời là một trong ba: nội dung; **đã khóa** (ô chỉ ghi "Nội dung thuộc bài chưa mở khóa"); hoặc lỗi (ô ghi "Chưa tải được"). Cả ba vẫn có nút "Đi tới".
+- Web không đưa hàm này thì dẫn chiếu hoạt động như hiện nay: bấm là đi tới.
+- Phân quyền thật thuộc M3. Nhóm này chỉ dựng đường đi, và thử trường hợp "đã khóa" bằng giả lập.
+
+**Khi mã chưa chạy trên trình duyệt:** dẫn chiếu là liên kết thường, bấm là đi tới.
+
+**Cách trình bày** (chi tiết nổi bật, dựng 2 phương án để chọn bằng mắt):
+
+| Phương án | Cách trình bày |
+|---|---|
+| **1. Ô nổi** (tạm dùng) | Màn rộng: ô nhỏ nổi gần dẫn chiếu. Điện thoại: tấm hiện từ mép dưới. Bài phía sau giữ nguyên vị trí |
+| **2. Mở ngay dưới đoạn văn** | Nội dung chen vào ngay sau đoạn chứa dẫn chiếu, đẩy phần sau xuống |
+
+Cả hai theo tinh thần `classic`: nền của chủ đề, đường kẻ mảnh, không bóng đổ đậm. Ô dài thì cuộn bên trong.
+
+**Chưa có:** xem nhanh khi rê chuột; xem nhanh trong mục lục; dẫn chiếu sang cuốn khác; phân quyền thật (M3).
+
+**Không thêm gói npm.** Dữ liệu JSON của bài không đổi dạng. Gói tăng lên 0.14.0.
+
+**File dự kiến:** `src/core/` (hàm cắt phần đích); `src/reader/` (ô xem nhanh); CSS của theme; `demo/` (đường lấy nội dung, nút so phương án); test; tài liệu.
+
+| Chủ dự án tự kiểm | Phải thấy |
+|---|---|
+| Ở "Giải tích nhập môn", bấm dẫn chiếu trong cùng bài và sang chương khác | Ô hiện đúng nội dung; bài không bị cuộn đi |
+| Bấm "Đi tới" | Tới đúng khối; nút lùi quay về chỗ cũ |
+| Bấm dẫn chiếu tới bài tập có lời giải | Chỉ thấy đề bài |
+| Chỉ dùng bàn phím: `Enter` mở, `Tab` trong ô, `Esc` đóng | Làm được; tiêu điểm trở về đúng dẫn chiếu |
+| Hai phương án, đủ 3 chủ đề, 3 cỡ khung, cỡ chữ Rất lớn | Không cuộn ngang cả trang; ô không tràn khỏi màn hình |
+| Tắt JavaScript | Dẫn chiếu vẫn đi tới được |
+| Ở dự án thử, giả lập một bài **đã khóa** rồi xem dữ liệu trình duyệt nhận được | Ô báo đã khóa; **không có chữ nào của nội dung khóa** trong trang hay trong dữ liệu tải về |
+| Ở dự án thử, giả lập lỗi mạng | Ô báo chưa tải được, vẫn đi tới được |
+
+**Không kiểm được trong nhóm này:** quyền đọc thật; Firefox, Safari, trình đọc màn hình, bản in; điện thoại thật chỉ khi chủ dự án tự thử.
+
 ### M2 nhóm 2: tùy chọn đọc (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
 **Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026 và chọn **phương án 1** (gập cạnh mục lục). Phương án hàng nút luôn hiện đã gỡ; bảng phương án và dòng kiểm "So hai phương án" bên dưới giữ lại làm ghi chép lúc duyệt.
