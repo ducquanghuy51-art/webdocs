@@ -69,6 +69,8 @@ Cập nhật ngày 01/12/2026, bản 4. Mục 1 là các quyết định đã ch
 | Kiểm duyệt | Mức độ vừa phải, không làm chậm phát triển. Trước đó đã chọn duyệt sau từng nhóm nhỏ; cách áp dụng cụ thể đang chờ chốt (mục 9) |
 | Nơi xem | Trên máy tính, trang xem trước phải có chế độ xem kiểu điện thoại và máy tính bảng |
 | Git | AI tự commit trên máy sau mỗi bước chạy được, không hỏi lại |
+| Lựa chọn nhỏ | AI tự chọn, ghi lại, làm tiếp; chi tiết nổi bật thì dựng 2–3 phương án cạnh nhau để chọn sau |
+| Lộ trình | **Bám lộ trình**, không đề xuất lặt vặt làm đi lạc |
 | Trước khi viết mã | Thảo luận đủ về cấu trúc, vận hành, quy tắc |
 
 **Chưa làm:** lật trang, ghi chú và tô sáng, chấm điểm, in, đọc offline, trình soạn trên web, công cụ chuyển đổi sách cũ, snippet VS Code, tiếng Anh.
@@ -260,6 +262,7 @@ Thêm dần khi có phần mã tương ứng. **Chưa lớp nào được cài.*
 ## 9. Đang chờ thảo luận
 
 1. **Ba mức duyệt** trong [AGENTS.md](AGENTS.md): đồng ý không, có chuyển việc nào sang mức khác không?
-2. **Lựa chọn nhỏ chưa rõ** (khoảng cách, cỡ chữ theme cũ không quy định): tự chọn và ghi lại, hay dừng hỏi?
-3. **Cú pháp soạn bài:** các câu hỏi cuối [docs/cu-phap.md](docs/cu-phap.md).
-4. **Vận hành còn lại:** quy trình soạn → kiểm → đăng, sửa lỗi sách đã bán, sao lưu.
+2. **Cú pháp soạn bài:** các câu hỏi cuối [docs/cu-phap.md](docs/cu-phap.md).
+3. **Duyệt `AGENTS.md`.**
+
+Xong 3 việc này và khi chủ dự án yêu cầu thì bắt đầu M0. Vận hành phần đăng sách (đăng, sửa lỗi sách đã bán, sao lưu) bàn trước khi làm M3.

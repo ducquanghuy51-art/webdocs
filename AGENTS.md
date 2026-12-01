@@ -11,9 +11,18 @@ File này áp dụng cho mọi công cụ AI làm việc trong dự án.
 - Khi cần chủ dự án chọn: giải thích kỹ vấn đề và hậu quả của từng cách trước, rồi mới đưa lựa chọn.
 - Giai đoạn hiện tại là thảo luận: **không viết mã khi chủ dự án chưa yêu cầu bắt đầu.**
 
+## Bám lộ trình (quy tắc quan trọng)
+
+- Làm và bàn đúng thứ tự trong `KE_HOACH.md`: đang ở bước nào thì chỉ làm bước đó.
+- **Không đề xuất lặt vặt, không rẽ sang việc ngoài bước hiện tại.** Ý tưởng chưa cần thì không nêu giữa chừng.
+- Chỉ nêu việc ngoài bước hiện tại khi nó đang chặn công việc, hoặc nếu bỏ qua sẽ gây lỗi, mất dữ liệu, lộ nội dung. Nói ngắn, kèm lý do.
+- Chủ dự án hỏi sang chuyện khác: trả lời đúng câu hỏi, rồi quay lại bước đang làm.
+- Muốn đổi lộ trình thì phải được chủ dự án đồng ý.
+- Cuối mỗi báo cáo, nói rõ đang ở bước nào và bước kế tiếp theo lộ trình.
+
 ## 1. Phạm vi
 
-- Chỉ làm việc được yêu cầu và thứ mà sách đang soạn cần. Ý tưởng thêm thì đề xuất, không tự làm.
+- Chỉ làm việc được yêu cầu và thứ mà sách đang soạn cần. Không tự làm ý tưởng thêm.
 - Danh sách "Chưa làm" trong `KE_HOACH.md` không được tự đưa vào.
 - Chỉ sửa file trong thư mục dự án này.
 - Các thư mục sau **chỉ đọc, không sửa**: `D:\0. Web Development`, `D:\1. mdx-books`, `D:\0. CSDL_Giao_Duc\Toán học\Sách mdx-books để bán`. Muốn dùng nội dung thì chép vào dự án rồi sửa bản chép.
@@ -25,6 +34,15 @@ File này áp dụng cho mọi công cụ AI làm việc trong dự án.
 - Ưu tiên có kết quả nhìn thấy sớm, dù còn thô, rồi làm đẹp dần.
 - Chia việc thành bước nhỏ. Sau mỗi bước, nói ngắn: đã đổi gì, mở đâu để xem.
 - Đóng gói, đăng sách, phân quyền không được làm chậm phần hiển thị, trừ việc thử rủi ro mà `KE_HOACH.md` yêu cầu làm trước.
+
+### Lựa chọn nhỏ chưa rõ
+
+Áp dụng cho chi tiết giao diện mà theme và các quyết định đã chốt chưa quy định.
+
+- **Chi tiết phụ** (khoảng cách, cỡ chữ phụ...): tự chọn theo tinh thần theme `co-dien`, làm tiếp.
+- **Chi tiết nổi bật** (kiểu của khối mới, đầu chương...): dựng 2–3 phương án đặt cạnh nhau trên trang xem trước, tạm dùng một phương án và làm tiếp; chủ dự án chọn khi rảnh.
+- Mỗi lựa chọn ghi một dòng vào `docs/lua-chon.md` (tạo khi có lựa chọn đầu tiên): chọn gì, vì sao, xem ở đâu.
+- Đổi cú pháp soạn bài, thêm thư viện, đổi phạm vi hay cấu trúc lớn **không phải** lựa chọn nhỏ: phải hỏi trước.
 
 ## 3. Kiểm duyệt `[Đề xuất]`
 
