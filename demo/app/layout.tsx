@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import "katex/dist/katex.min.css";
+import "../../src/reader/themes/classic/theme.css";
 import "./preview.css";
 
 export const metadata: Metadata = {

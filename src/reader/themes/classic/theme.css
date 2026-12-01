@@ -1,0 +1,145 @@
+/* Theme "classic": chữ và màu (M1 nhóm 1). Bố cục thuộc nhóm 2, các khối thuộc nhóm 3.
+   Giá trị lấy từ bản mẫu cũ co-dien: bảng màu C1 "Son", chữ 21px, giãn dòng 1,65. */
+@import "./fonts.css";
+
+[data-style="classic"] {
+  --font-body: "EB Garamond", "Palatino Linotype", Georgia, serif;
+  --font-heading: var(--font-body);
+  --font-ui: var(--font-body);
+  --font-code: "Source Code Pro", ui-monospace, monospace;
+  --font-math: "classic Math", "STIX Two Math", "Cambria Math", math;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 21px;
+  line-height: 1.65;
+  font-synthesis: none;
+}
+
+[data-style="classic"][data-theme="paper"] {
+  color-scheme: light;
+  --bg: #f7f2e6;
+  --surface: #f7f2e6;
+  --code-bg: #efe7d4;
+  --text: #2a231a;
+  --muted: #6a5d49;
+  --line: #d8ccb0;
+  --control: #8a7a5c;
+  --accent: #8a2a1f;
+  --on-accent: #fff8ec;
+  --accent-2: #2f5560;
+  --highlight: #f7eac8;
+  --tone-definition: var(--accent);
+  --tone-theorem: var(--accent);
+  --tone-pitfall: var(--accent);
+}
+
+[data-style="classic"][data-theme="sepia"] {
+  color-scheme: light;
+  --bg: #ecdcbc;
+  --surface: #ecdcbc;
+  --code-bg: #e3d0aa;
+  --text: #33261a;
+  --muted: #5f4a31;
+  --line: #c9ae80;
+  --control: #7d6540;
+  --accent: #7a2418;
+  --on-accent: #fbefd6;
+  --accent-2: #244a54;
+  --highlight: #e6d0a1;
+  --tone-definition: var(--accent);
+  --tone-theorem: var(--accent);
+  --tone-pitfall: var(--accent);
+}
+
+[data-style="classic"][data-theme="night"] {
+  color-scheme: dark;
+  --bg: #17140f;
+  --surface: #17140f;
+  --code-bg: #211c14;
+  --text: #ddd3c0;
+  --muted: #a39780;
+  --line: #3d3527;
+  --control: #7a6e58;
+  --accent: #e08b72;
+  --on-accent: #1b130c;
+  --accent-2: #8fbdc4;
+  --highlight: #302819;
+  --tone-definition: var(--accent);
+  --tone-theorem: var(--accent);
+  --tone-pitfall: var(--accent);
+}
+
+[data-style="classic"] :is(h1, h2, h3) {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+[data-style="classic"] h1 {
+  font-size: 2.7em;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+[data-style="classic"] h2 {
+  font-size: 1.32em;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-align: center;
+  margin: 2.6em 0 1.1em;
+}
+
+[data-style="classic"] h3 {
+  font-size: 1.1em;
+  font-style: italic;
+  line-height: 1.4;
+  margin: 2em 0 0.8em;
+}
+
+[data-style="classic"] :is(strong, b, th) {
+  font-weight: 600;
+}
+
+[data-style="classic"] a {
+  color: var(--accent);
+}
+
+[data-style="classic"] :is(code, pre, kbd, samp) {
+  font-family: var(--font-code);
+  font-size: 0.82em;
+  background: var(--code-bg);
+  font-variant-ligatures: none;
+}
+
+[data-style="classic"] math {
+  font-family: var(--font-math);
+}
+
+/* \textbf, \textit trong công thức: trình duyệt bỏ qua mathvariant trên mtext. */
+[data-style="classic"] mtext[mathvariant="bold"] {
+  font-weight: 600;
+}
+
+[data-style="classic"] mtext[mathvariant="italic"] {
+  font-style: italic;
+}
+
+/* Đoạn thân bài: canh đều; đoạn nối tiếp thụt đầu dòng thay vì cách đoạn. */
+[data-style="classic"] [data-part="lesson"] > p {
+  margin: 0 0 0.2em;
+  text-align: justify;
+  hyphens: manual;
+}
+
+[data-style="classic"] [data-part="lesson"] > p + p {
+  text-indent: 1.6em;
+}
+
+/* Màn hình hẹp: canh đều làm khoảng trắng giữa các từ giãn xấu. */
+@media (max-width: 599px) {
+  [data-style="classic"] [data-part="lesson"] > p {
+    text-align: left;
+  }
+}

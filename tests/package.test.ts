@@ -9,7 +9,8 @@ const manifest = JSON.parse(readFileSync("package.json", "utf8")) as {
   private: boolean;
   dependencies: Record<string, string>;
   peerDependencies: Record<string, string>;
-  exports: Record<string, { types: string; default: string }>;
+  /** Lối vào CSS không có khai báo kiểu. */
+  exports: Record<string, { types?: string; default: string }>;
   bin: Record<string, string>;
 };
 
@@ -33,10 +34,20 @@ describe("gói mdx-books", () => {
 
   it("mọi lối vào và lệnh đã khai đều có file trong gói", () => {
     const declared = [
-      ...Object.values(manifest.exports).flatMap((entry) => [entry.types, entry.default]),
+      ...Object.values(manifest.exports).flatMap((entry) =>
+        entry.types ? [entry.types, entry.default] : [entry.default],
+      ),
       ...Object.values(manifest.bin),
     ];
     for (const file of declared) expect(packed).toContain(file.replace(/^\.\//, ""));
+  });
+
+  it("có đủ CSS của theme, và gói phông được khai là phụ thuộc", () => {
+    expect(packed).toContain("dist/reader/themes/classic/theme.css");
+    expect(packed).toContain("dist/reader/themes/classic/fonts.css");
+    const fonts = readFileSync("src/reader/themes/classic/fonts.css", "utf8");
+    const used = [...fonts.matchAll(/@fontsource\/[a-z0-9-]+/g)].map((m) => m[0]);
+    for (const name of new Set(used)) expect(Object.keys(manifest.dependencies)).toContain(name);
   });
 
   it("không bắt dự án dùng thư viện tải thứ chỉ web xem trước cần", () => {

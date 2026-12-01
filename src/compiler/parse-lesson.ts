@@ -17,7 +17,7 @@ import {
 import type { BlockNode, ContentBlock, InlineNode } from "../core/document.ts";
 import { CompileError } from "./errors.ts";
 import { mdxError } from "./mdx-errors.ts";
-import { renderMath } from "./render-math.ts";
+import { mathmlLimitation, renderMath } from "./render-math.ts";
 
 // Cây cú pháp do remark trả về; chỉ khai những trường được dùng.
 interface SyntaxNode {
@@ -113,11 +113,14 @@ export function parseLesson(source: string, file: string, levels: readonly Level
   }
 
   function mathHtml(node: SyntaxNode, tex: string, display: boolean): string {
+    let html: string;
     try {
-      return renderMath(tex, display);
+      html = renderMath(tex, display);
     } catch (error) {
       return fail(node, `Công thức sai: ${(error as Error).message}`);
     }
+    const limitation = mathmlLimitation(html);
+    return limitation ? fail(node, limitation) : html;
   }
 
   function inlineList(nodes: SyntaxNode[] | undefined): InlineNode[] {

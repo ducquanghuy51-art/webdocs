@@ -51,7 +51,9 @@ Trong chữ thường, dấu `<` và `{` có ý nghĩa riêng với MDX: viết 
 | Riêng dòng, không đánh số | `$$` ở một dòng, công thức, rồi `$$` ở một dòng |
 | Hóa học | `$\ce{2H2 + O2 -> 2H2O}$` |
 
-**Chữ tiếng Việt trong công thức** phải đặt trong `\text{...}`, ví dụ `$y = 1 \quad \text{nếu } x > 0$`; viết ngoài thì bị báo lỗi. Hạn chế hiện tại: một số chữ có dấu chồng (như "ễ") trong công thức hiển thị lệch dấu, sẽ xử lý ở M1.
+**Chữ tiếng Việt trong công thức** phải đặt trong `\text{...}`, ví dụ `$y = 1 \quad \text{nếu } x > 0$`; viết ngoài thì bị báo lỗi.
+
+**Giới hạn tạm thời:** cách hiển thị công thức đang tạm dùng chưa vẽ được nét gạch bỏ, đóng khung (`\cancel`, `\boxed`) và đường kẻ trong `array` (`|`, `\hline`); gặp những lệnh này, build dừng và báo lỗi. Căn cột trong `aligned`, `cases` có thể khác bản in thông thường. Cách hiển thị còn đang chờ chọn, xem [theme.md](../technical/theme.md) mục 5.
 
 ### `Equation`: công thức được đánh số
 

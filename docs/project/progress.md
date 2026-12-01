@@ -4,10 +4,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** **M0 đã đóng** (cả 4 bước Đạt ngày 01/12/2026). M1 chưa làm.
-- **Đang chờ chủ dự án:** duyệt đề xuất M1 nhóm 1, chữ và màu (plan.md mục 5), và cho phép làm.
-- **Việc tiếp theo theo lộ trình:** M1 nhóm 1.
-- **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: một số chữ Việt có dấu chồng trong công thức hiển thị lệch; đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1 (chữ và màu), AI đã làm xong phần mình.
+- **Đang chờ chủ dự án:** tự kiểm nhóm 1 và **chọn cách hiển thị công thức** (A hoặc B).
+- **Việc tiếp theo theo lộ trình:** áp dụng lựa chọn công thức và đóng nhóm 1; sau đó M1 nhóm 2 (bố cục).
+- **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: cách A chưa vẽ được gạch bỏ, đóng khung, đường kẻ bảng (build chặn) và căn cột khác chuẩn; cách B lệch dấu ở một số chữ Việt; đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
 
 ## Bảng tổng quan
 
@@ -19,7 +19,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M0.2 Bài mẫu lên trang | **Đạt** | 01/12/2026 | `5e184a5` |
 | M0.3 Xem trước và báo lỗi | **Đạt** | 01/12/2026 | `845f6b8` |
 | M0.4 Đóng gói và cài thử | **Đạt** | 01/12/2026 | `ace757b` |
-| M1.1 Chữ và màu | Đang làm | | |
+| M1.1 Chữ và màu | Chờ bạn kiểm | | Xem nhật ký |
 | M1.2 Bố cục | Chưa làm | | |
 | M1.3 Khối nền | Chưa làm | | |
 | M1.4 Khối bổ trợ | Chưa làm | | |
@@ -33,6 +33,33 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M1 nhóm 1, chữ và màu
+
+**Đã làm:** cài ba gói phông đã duyệt; theme `classic` (phông, ba chủ đề, chữ); công thức dạng MathML có phần sửa lỗi; nút chủ đề; trang đối chiếu; trang so sánh công thức; đưa theme vào gói (phiên bản 0.2.0) và cài lại ở `D:\mdx-books-test` (đã sửa `layout.tsx`, `page.tsx` ở đó). Tạo `theme.md`, `ui-choices.md`.
+
+**Khác danh sách đã duyệt:** không sửa `lesson-view.tsx`, thay bằng `theme-root.tsx`; thêm các component trong `demo/`; thêm `layout.tsx`, `preview.css`.
+
+**Chủ dự án tự kiểm** (`npm run dev`, mở bài "Đạo hàm"): theo bảng "M1 nhóm 1" ở plan.md. Liên kết "Đối chiếu bản cũ" và "So hai cách hiển thị công thức" nằm đầu trang xem bài. Dự án thử: `Set-Location D:\mdx-books-test`, `npm run dev`, mở `http://localhost:3100`.
+
+**AI đã kiểm:**
+- `npm run check` đạt, 87 test.
+- Ba chủ đề: màu nền, màu chữ, cỡ chữ của bản mới và trang đối chiếu trùng nhau khi đo; màu nhấn trùng. Phông thân bài và phông công thức được nạp.
+- Chữ "Ễ Ữ Ặ Ợ ỷ" ở chữ thường, nghiêng, đậm, đậm nghiêng, tiêu đề và `\text` (cách A): không thấy lệch trong ảnh chụp. Đã hoàn tác bài thử.
+- Khung điện thoại, chủ đề Đêm: bài không cuộn ngang, đoạn canh trái.
+- Trang không gọi địa chỉ nào ngoài máy chủ của nó; dự án thử cũng vậy, có đủ phông và màu.
+
+**Phát hiện về cách A** (kế hoạch đã duyệt là tạm dùng A):
+- `\mathbb{R}` và các kiểu chữ toán bị hiện thành chữ thường. Đã sửa bằng cách đổi sang ký tự Unicode.
+- `\cancel`, `\boxed`, đường kẻ `array` bị mất mà không báo. **Chưa sửa được cách vẽ**; đã cho build dừng và báo lỗi.
+- Căn cột `aligned`, `cases` khác cách B. Chưa sửa.
+- Cách B hiện đủ các mẫu trên nhưng lệch dấu chữ Việt.
+
+**Đổi test:** test công thức hóa học trước đòi JSON có chữ "katex", nay đòi có thẻ `<math` vì dạng đầu ra đã đổi. Test khoảng trắng trong `\text` ban đầu viết sai kỳ vọng (KaTeX dùng khoảng trắng không ngắt), đã sửa ở phần chuẩn bị dữ liệu của test.
+
+**Chưa kiểm:** ngắt mạng thật rồi tải lại; điện thoại thật; Firefox, Safari; trình đọc màn hình; tương phản màu; công thức ngoài các mẫu đã thử.
+
+**Tiếp theo:** chủ dự án kiểm và chọn A hoặc B. Chưa làm nhóm 2.
 
 ### 01/12/2026: Đóng M0; đề xuất M1 nhóm 1
 

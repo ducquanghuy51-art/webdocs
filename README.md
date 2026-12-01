@@ -11,6 +11,8 @@ Thư viện cá nhân hiển thị sách giáo dục, khoa học kỹ thuật th
 | Viết bài: thẻ, công thức, bài tập, hình | [Cú pháp soạn bài](docs/authoring/syntax.md) |
 | Tạo sách, thêm chương, thêm bài | [Cấu trúc sách](docs/authoring/book-structure.md) |
 | Hiểu cấu trúc thư mục và mã | [Kiến trúc](docs/technical/architecture.md) |
+| Xem quy tắc giao diện `classic`: màu, phông, công thức | [Theme](docs/technical/theme.md) |
+| Xem các lựa chọn nhỏ AI đã tự quyết | [Lựa chọn giao diện](docs/technical/ui-choices.md) |
 | Xem lại đánh giá và kế hoạch sửa | [Đánh giá và kế hoạch sửa](docs/reviews/README.md) |
 | Xem quy tắc AI phải theo | [AGENTS.md](AGENTS.md) |
 

@@ -2,9 +2,32 @@
 import katex from "katex";
 import "katex/contrib/mhchem";
 
+import { fixMathml } from "./mathml-fixes.ts";
+
+/**
+ * "mathml": trình duyệt dàn công thức bằng phông của theme.
+ * "katex-html": KaTeX dàn bằng phông riêng; chỉ còn dùng cho trang so sánh cho tới khi
+ * chủ dự án chọn xong.
+ */
+export type MathStyle = "mathml" | "katex-html";
+
+/**
+ * Những thứ trình duyệt theo chuẩn MathML Core không vẽ, làm mất nội dung mà không báo gì.
+ * Trả về lời giải thích nếu công thức có dùng.
+ */
+export function mathmlLimitation(mathml: string): string | undefined {
+  if (mathml.includes("<menclose")) {
+    return "Cách hiển thị công thức hiện tại chưa vẽ được nét gạch bỏ và đóng khung (\\cancel, \\boxed...).";
+  }
+  if (/<mtable[^>]*\s(columnlines|rowlines)="[^"]*(solid|dashed)/.test(mathml)) {
+    return "Cách hiển thị công thức hiện tại chưa vẽ được đường kẻ trong bảng (| hoặc \\hline).";
+  }
+  return undefined;
+}
+
 /** Trả về HTML của công thức. Công thức sai thì ném lỗi. */
-export function renderMath(tex: string, displayMode: boolean): string {
-  return katex.renderToString(tex, {
+export function renderMath(tex: string, displayMode: boolean, style: MathStyle = "mathml"): string {
+  const html = katex.renderToString(tex, {
     displayMode,
     throwOnError: true,
     // Không cho phép các lệnh chèn liên kết hay HTML.
@@ -14,6 +37,11 @@ export function renderMath(tex: string, displayMode: boolean): string {
     // "unicodeTextInMathMode".
     strict: (errorCode: string) =>
       errorCode === "unknownSymbol" || errorCode === "symbolNotInFont" ? "ignore" : "error",
-    output: "htmlAndMathml",
+    output: style === "mathml" ? "mathml" : "htmlAndMathml",
   });
+  if (style === "katex-html") return html;
+  // Bỏ lớp bọc "katex" của KaTeX, để kiểu chữ chỉ do theme quyết.
+  const math = /<math[\s\S]*<\/math>/.exec(html)?.[0];
+  if (!math) throw new Error("KaTeX không trả về MathML.");
+  return fixMathml(math);
 }

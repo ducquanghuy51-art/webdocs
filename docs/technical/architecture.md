@@ -31,7 +31,10 @@ mdx-book/
       books/[book]/[lesson]/page.tsx  [B3]  xem bài, có ba nút khung
       frame/[book]/[lesson]/page.tsx  [B3]  nội dung bài bên trong khung
       api/version/route.ts            [B3]  báo file sách có đổi không
-    components/         [B3]
+    app/ thêm ở M1:
+      compare/, reference/    trang đối chiếu với CSS mẫu cũ
+      math/                   so hai cách hiển thị công thức (bỏ sau khi chọn)
+    components/         [B3]  (M1 thêm theme-choice, reference-view, reference-area, compare-frames)
       auto-refresh.tsx        tự cập nhật trang
       device-frame.tsx        ba nút và khung thiết bị
       error-box.tsx           hiện lỗi sách
@@ -47,6 +50,7 @@ mdx-book/
       parse-lesson.ts         đọc một bài MDX, kiểm thẻ và thuộc tính
       number-book.ts          kiểm id trùng, đánh số, điền chữ cho Ref
       render-math.ts          dựng công thức
+      mathml-fixes.ts   [M1]  sửa MathML của KaTeX
       errors.ts               lỗi nội dung kèm file, dòng, cột
       mdx-errors.ts     [B3]  chuyển lỗi của bộ đọc MDX sang tiếng Việt
       read-library.ts   [B3]  quét nhiều sách; dấu vân tay thư mục để phát hiện thay đổi
@@ -54,7 +58,7 @@ mdx-book/
     reader/             [B2]
       lesson-view.tsx         hiện một bài từ JSON
       block-view.tsx          khung của một khối
-      themes/classic/   [M1]
+      themes/classic/   [M1]  theme.css, fonts.css, theme-root.tsx (xem theme.md)
     server/             [M3]  nguồn sách, quyền đọc, tìm kiếm
 
   books/                [B2]  sách mẫu và sách thử, mỗi cuốn một thư mục
@@ -73,8 +77,8 @@ mdx-book/
       book-structure.md       cấu trúc một cuốn sách
     technical/                phát triển, vận hành
       architecture.md         file này
-      theme.md          [M1]
-      ui-choices.md           khi có lựa chọn nhỏ đầu tiên
+      theme.md          [M1]  quy tắc theme classic
+      ui-choices.md     [M1]  lựa chọn nhỏ AI đã tự quyết
       operations.md           trước M3
     reviews/                  đánh giá và kế hoạch sửa, mỗi chủ đề một file
       README.md               danh sách và mẫu
@@ -114,7 +118,8 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 
 - Trong `src/`, dòng `import` giữa các file phải ghi đuôi `.ts` hoặc `.tsx`. Khi dựng, TypeScript đổi thành `.js` (`rewriteRelativeImportExtensions`). Thiếu đuôi thì `build:lib` báo lỗi.
 - Gói gồm `dist/`, `package.json`, `README.md`. Lối vào: `mdx-books/core`, `mdx-books/compiler` (chỉ chạy trên Node), `mdx-books/reader`. Lệnh: `mdx-books build <thư mục sách>`, ghi JSON vào `.mdx-books/` tại thư mục đang đứng.
-- Dự án dùng thư viện tự cài `react` 19 và phải nạp `katex/dist/katex.min.css`. Trình đọc **chưa có CSS riêng**: kiểu tạm đang thấy ở web xem trước nằm trong `demo/`, không theo gói.
+- Dự án dùng thư viện tự cài `react` 19, nạp `mdx-books/themes/classic.css` và bọc bài trong `ClassicTheme`. Không cần CSS của KaTeX khi dùng cách hiển thị công thức hiện tại. Theme mới có chữ và màu; viền khối đang thấy ở web xem trước là kiểu tạm trong `demo/`, không theo gói.
+- `build:lib` chép thêm các file `.css` của theme vào `dist/`. Phông là phụ thuộc của gói.
 - `"private": true` để không lỡ đăng lên npm.
 - Thư viện **chưa khai phụ thuộc vào `fast*`**. Ở phép thử, dự án ngoài tự cài `fastcalc.js` từ `.tgz`. Cách khai phụ thuộc quyết khi làm thẻ `Figure`.
 - Đóng gói `fast*`: `npm pack <thư mục gốc> --pack-destination vendor --ignore-scripts`. Lệnh lấy `dist/` có sẵn, không dựng lại.
@@ -138,7 +143,7 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 
 Dạng chính xác nằm ở `src/core/document.ts`. Một bài gồm danh sách khối: tiêu đề, đoạn văn, danh sách, công thức, hoặc khối nội dung (`type: "block"` với `tag`, `label`, `number`, `id`, `children`). Công thức đã dựng sẵn thành HTML. `Ref` đã được điền chữ. Đổi dạng dữ liệu không tương thích thì tăng `FORMAT_VERSION`.
 
-`reader` chèn trực tiếp HTML **chỉ cho công thức** do compiler tạo (KaTeX với `trust: false`). Nguồn JSON phải là do compiler của dự án tạo ra.
+Công thức hiện được lưu dạng MathML. `reader` chèn trực tiếp HTML **chỉ cho công thức** do compiler tạo (KaTeX với `trust: false`). Nguồn JSON phải là do compiler của dự án tạo ra.
 
 ## Thêm một loại khối
 

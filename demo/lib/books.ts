@@ -20,6 +20,16 @@ export function loadLibrary(): { version: string; entries: LibraryEntry[] } {
   return { version, entries: readLibrary(booksRoot()) };
 }
 
+/** Một bài để hiển thị trong khung. Thiếu `document` khi sách lỗi hoặc không có bài. */
+export function loadLesson(bookParam: string, lessonParam: string) {
+  const { version, entries } = loadLibrary();
+  const entry = findBook(entries, bookParam);
+  const document = entry?.ok
+    ? entry.compiled.lessons.find((item) => item.id === decodeURIComponent(lessonParam))
+    : undefined;
+  return { version, entry, document };
+}
+
 export function findBook(entries: LibraryEntry[], param: string): LibraryEntry | undefined {
   const folder = decodeURIComponent(param);
   // Chỉ nhận tên có trong danh sách quét được, không ghép tham số thành đường dẫn.

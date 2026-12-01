@@ -144,7 +144,7 @@ describe("công thức", () => {
   it("dựng được công thức toán và hóa học", () => {
     const { lessons } = compileBook(makeBook([[lesson("a", "$\\ce{2H2 + O2 -> 2H2O}$\n\n$$\nx^2\n$$")]]));
     const [chemistry, display] = lessons[0]!.blocks;
-    expect(JSON.stringify(chemistry)).toContain("katex");
+    expect(JSON.stringify(chemistry)).toContain("<math");
     expect(display?.type).toBe("math");
   });
 });
