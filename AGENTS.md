@@ -1,6 +1,6 @@
 # Quy tắc làm việc của dự án mdx-books
 
-**Bản nháp, cả file chờ chủ dự án duyệt.** Mục gắn `[Đề xuất]` là điểm còn đang thảo luận. Các mục không gắn thẻ gồm cả quyết định đã chốt (xem `PLAN.md` mục 1) và quy tắc do AI soạn thêm, chưa được bàn riêng từng điểm. Khi một mục `[Đề xuất]` chưa chốt, chọn cách thận trọng hơn: **hỏi trước khi làm**.
+**Đã được chủ dự án duyệt.** Gặp tình huống chưa có quy tắc rõ, chọn cách thận trọng hơn: **hỏi trước khi làm** (riêng lựa chọn nhỏ về giao diện làm theo mục 2).
 
 File này áp dụng cho mọi công cụ AI làm việc trong dự án.
 
@@ -72,7 +72,7 @@ Cuối mỗi mốc có một lần xem tổng thể. Mốc chỉ đóng khi ch�
 - Khóa bí mật không đưa vào mã, không đưa vào git, không đưa xuống trình duyệt.
 - Nội dung bài khóa không được gửi xuống máy người đọc chưa có quyền, qua bất kỳ đường nào.
 - **Tên file và thư mục bằng tiếng Anh**, không dùng tiếng Việt không dấu; chữ thường, nối bằng gạch ngang. Áp dụng cho tài liệu, mã, theme và thư mục sách. Ngoại lệ về chữ hoa: `AGENTS.md`, `CLAUDE.md`, `PLAN.md`. Nội dung bên trong vẫn viết tiếng Việt. Đường dẫn của thư mục bên ngoài giữ nguyên.
-- `[Đề xuất]` Tên biến, hàm trong mã bằng tiếng Anh; chú thích và thông báo lỗi cho người soạn bằng tiếng Việt.
+- Tên biến, hàm trong mã bằng tiếng Anh; chú thích và thông báo lỗi cho người soạn bằng tiếng Việt.
 
 ## 6. Kiểm tra và báo cáo
 
@@ -86,7 +86,7 @@ Cuối mỗi mốc có một lần xem tổng thể. Mốc chỉ đóng khi ch�
 - Sau mỗi bước chạy được (hoặc sau mỗi đợt sửa tài liệu), **tự commit trên máy, không hỏi**. Không commit khóa bí mật.
 - Không đưa mã lên mạng (push), không đăng sách, không deploy khi chưa được yêu cầu.
 - Không dùng lệnh git làm mất lịch sử hoặc mất thay đổi chưa lưu.
-- `[Đề xuất]` Mỗi thời điểm chỉ một công cụ sửa mã. Thấy thay đổi không phải của mình thì dừng và báo, không ghi đè.
+- Mỗi thời điểm chỉ một công cụ sửa mã. Thấy thay đổi không phải của mình thì dừng và báo, không ghi đè.
 - Kết thúc phiên làm việc, cập nhật mục "Trạng thái hiện tại" trong `PLAN.md` để công cụ sau làm tiếp được.
 
 ## 8. Thay đổi quy tắc

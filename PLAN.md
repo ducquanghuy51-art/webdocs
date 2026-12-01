@@ -4,11 +4,11 @@ Cập nhật ngày 01/12/2026, bản 4. Mục 1 là các quyết định đã ch
 
 ## Trạng thái hiện tại
 
-- **Giai đoạn:** đang thảo luận. **Chưa viết mã.** Chỉ bắt đầu viết mã khi chủ dự án yêu cầu.
-- **Đã có:** `PLAN.md`, `AGENTS.md` (nháp), `CLAUDE.md`, `docs/syntax.md` và `docs/book-structure.md` (đã duyệt).
+- **Giai đoạn:** đã thảo luận xong phần cần trước M0. **Chưa viết mã.** Chỉ bắt đầu viết mã khi chủ dự án yêu cầu.
+- **Đã có:** `PLAN.md`, `AGENTS.md` (đã duyệt), `CLAUDE.md`, `docs/syntax.md` và `docs/book-structure.md` (đã duyệt).
 - **Git:** đã dùng, chỉ lưu trên máy này (chưa có bản sao ở nơi khác).
 - **Chưa có:** mã nguồn, các lớp kiểm tra tự động.
-- **Việc tiếp theo:** duyệt `AGENTS.md` (mục 9).
+- **Việc tiếp theo:** M0 bước (1), thử Next.js trên ổ D (exFAT), khi chủ dự án yêu cầu bắt đầu.
 
 ## 1. Quyết định đã chốt
 
@@ -276,8 +276,7 @@ Thêm dần khi có phần mã tương ứng. **Chưa lớp nào được cài.*
 | Chỉ báo xong khi chạy được | `npm run check`, git chạy trước khi lưu | Có thể bị bỏ qua |
 | Không tự mở rộng phạm vi | Không tự động hóa được | Dựa vào quy tắc và việc kiểm duyệt |
 
-## 9. Đang chờ thảo luận
+## 9. Đang chờ
 
-1. **Duyệt `AGENTS.md`.**
-
-Xong việc này và khi chủ dự án yêu cầu thì bắt đầu M0. Vận hành phần đăng sách (đăng, sửa lỗi sách đã bán, sao lưu) bàn trước khi làm M3.
+- **Lệnh bắt đầu M0** từ chủ dự án.
+- Vận hành phần đăng sách (đăng, sửa lỗi sách đã bán, sao lưu): bàn trước khi làm M3.
