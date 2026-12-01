@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 bước 1 và 2 đã **Đạt**. Bước 3, AI đã làm xong phần mình: chọn sách, xem trước tự cập nhật, báo lỗi, ba cỡ khung.
-- **Đang chờ chủ dự án:** tự kiểm theo bảng "Bước 3" ở plan.md mục 5 (cách làm ở nhật ký).
-- **Việc tiếp theo theo lộ trình:** M0 bước 4, chỉ sau khi bước 3 được xác nhận đạt và được cho phép.
+- **Giai đoạn:** M0 bước 1, 2, 3 đã **Đạt**. Có trang chọn sách và xem trước tự cập nhật. Bước 4 chưa làm.
+- **Đang chờ chủ dự án:** duyệt cách làm của bước 4 (plan.md mục 5) và cho phép làm.
+- **Việc tiếp theo theo lộ trình:** M0 bước 4, bước cuối của M0.
 - **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: một số chữ Việt có dấu chồng trong công thức hiển thị lệch.
 
 ## Bảng tổng quan
@@ -17,7 +17,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 |---|---|---|---|
 | M0.1 Next.js trên ổ D | **Đạt** | 01/12/2026 | `37504a6` |
 | M0.2 Bài mẫu lên trang | **Đạt** | 01/12/2026 | `5e184a5` |
-| M0.3 Xem trước và báo lỗi | Chờ bạn kiểm | | Xem nhật ký |
+| M0.3 Xem trước và báo lỗi | **Đạt** | 01/12/2026 | `845f6b8` |
 | M0.4 Đóng gói và cài thử | Chưa làm | | |
 | M1.1 Chữ và màu | Chưa làm | | |
 | M1.2 Bố cục | Chưa làm | | |
@@ -33,6 +33,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: Bước 3 đạt; đề xuất bước 4
+
+- **Đã làm:** ghi M0 bước 3 **Đạt** theo xác nhận của chủ dự án. Đọc `package.json` của 4 thư viện `fast*` (chỉ đọc); chạy đóng gói ở chế độ xem trước (không ghi file) cho `fastcalc.js` và `fastgeo`. Viết đề xuất bước 4 vào `plan.md`. Chưa viết mã, chưa tạo thư mục thử.
+- **Cách xem:** `plan.md` mục 5, "Cách làm và file của bước 4".
+- **Chưa kiểm:** cách dựng thư viện đề xuất; `dist/` của `fastcalc.js` có khớp mã nguồn không; việc cài hai gói vào dự án ngoài.
+- **Tiếp theo:** M0 bước 4, khi được cho phép.
 
 ### 01/12/2026: M0 bước 3, xem trước và báo lỗi
 

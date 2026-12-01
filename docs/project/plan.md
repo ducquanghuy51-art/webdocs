@@ -360,6 +360,22 @@ Tên file có thể thay đổi nhỏ khi làm; mọi khác biệt phải ghi tr
 
 Bước này chỉ thử cài và gọi `fast*`, chưa định cách viết file `*.fig.ts`.
 
+##### Cách làm và file của bước 4 (đề xuất, chờ duyệt)
+
+**Hiện trạng:** `package.json` chưa đóng gói được: mã còn là TypeScript, chưa khai lối vào, và đang xếp `next` (chỉ web demo cần) vào phần người cài thư viện cũng phải tải.
+
+**Cách làm:**
+
+1. **Dựng thư viện** từ `src/` ra `dist/` (JavaScript và khai báo kiểu) bằng `typescript` đã có, không thêm công cụ đóng gói. Để chạy được, các dòng `import` giữa file trong `src/` phải ghi thêm đuôi `.ts`, `.tsx`; khi dựng, TypeScript đổi thành `.js`. **Chưa kiểm chứng** cách này với web demo và test; nếu không ổn, AI dừng lại hỏi trước khi chọn cách khác.
+2. **Sắp lại `package.json`:** lối vào `mdx-books/core`, `mdx-books/compiler`, `mdx-books/reader`; lệnh `mdx-books build`; chỉ đóng gói `dist/`; `react`, `react-dom` để dự án dùng thư viện tự cài; `next` chỉ dùng khi phát triển. Giữ `"private": true` để không lỡ đăng công khai.
+3. **Đóng gói** bằng `npm run pack:lib`, ra file `.tgz` trong `.pack/` (không đưa vào git).
+4. **Thư viện `fast*` dùng thử: `fastcalc.js` 1.0.0** (giải tích, xuất được SVG; hợp với bài đạo hàm). Đóng gói từ thư mục gốc của nó, ghi kết quả vào `vendor/`, **không sửa, không build lại** thư mục gốc, không chạy lệnh đi kèm của nó (`--ignore-scripts`). Thử ngày 01/12/2026 chỉ ở chế độ xem trước: gói gồm 42 file, khoảng 260 KB. Gói lấy từ `dist/` có sẵn; **chưa kiểm** `dist/` có khớp mã nguồn mới nhất không. File `.tgz` này được đưa vào git.
+5. **Dự án thử `D:\mdx-books-test`** (ngoài thư mục dự án; chỉ tạo mới, nếu đã tồn tại thì dừng lại hỏi): dự án Next.js nhỏ, cài hai file `.tgz`, chép sách mẫu vào, biên dịch bằng lệnh của thư viện đã cài, hiện bài bằng trình đọc đã cài. Một đoạn mã trong dự án thử gọi `fastcalc.js` vẽ đồ thị `y = x²` thành SVG và hiện dưới bài. Dự án thử không lưu vào git; tải lại từ npm `next`, `react`, `react-dom`, `typescript` và các gói thư viện cần.
+
+**File dự kiến** trong dự án: sửa `package.json`, `.gitignore`, `demo/tsconfig.json`, các dòng `import` trong `src/`; thêm `tsconfig.build.json`, `vendor/fastcalc.js-1.0.0.tgz`; thêm `tests/package.test.ts` để kiểm nội dung gói.
+
+**Chưa thuộc bước này:** cách viết file `*.fig.ts`, chèn hình `fast*` bằng thẻ `Figure`, phần `server`, đăng sách, theme.
+
 ### Các nhóm trong M1
 
 Mỗi nhóm hiện trên trang xem trước. Duyệt theo ba mức; cả M1 chỉ đóng khi chủ dự án duyệt.
