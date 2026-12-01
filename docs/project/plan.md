@@ -436,6 +436,8 @@ Bảng này cụ thể hóa tiêu chí đóng mốc: "Đọc trọn một sách 
 | (Tự chọn) Đọc trên điện thoại thật bằng `npm run preview:lan` | Đọc được, chạm được các nút |
 | Đọc bản rà soát của AI | Chọn mã nào sửa trước khi đóng mốc, mã nào để sau |
 
+**Trước khi đóng mốc (chủ dự án quyết ngày 01/12/2026):** sửa F1 theo kế hoạch ở [bản rà soát M2](../reviews/2026-12-01-m2-overall.md).
+
 **Đóng mốc M2** khi chủ dự án xác nhận. **Mốc này không bao gồm:** quyền đọc thật, đăng sách, deploy (M3); tìm kiếm (M4); tương tác (M5); Firefox, Safari, trình đọc màn hình, bản in; điện thoại thật chỉ được tính nếu chủ dự án tự thử. Các ghi nhận R1, R3, R4 của M1 giữ nguyên.
 
 **Không thêm gói npm, không đổi cú pháp, không đổi dữ liệu JSON.**
