@@ -1,0 +1,172 @@
+# Cấu trúc một cuốn sách
+
+**Chờ chủ dự án duyệt.** Chưa có công cụ nào đọc cấu trúc này, nên ví dụ **chưa chạy thử**. Cách viết nội dung bài ở [syntax.md](syntax.md).
+
+## 1. Thư mục
+
+Sách gồm **chương**, chương gồm **bài**, mỗi bài là một trang. Công cụ phải đọc được sách ở thư mục bất kỳ; trong dự án này chỉ để sách mẫu, ở `books/`.
+
+```
+books/derivative/
+  book.yaml
+  images/
+    cover.jpg
+  chapter-01/
+    chapter.yaml
+    01-tangent-line/
+      lesson.mdx
+      secant.fig.ts
+      images/
+        graph.png
+    02-rules/
+      lesson.mdx
+  chapter-02/
+    chapter.yaml
+    01-monotonicity/
+      lesson.mdx
+```
+
+| Thành phần | Bắt buộc | Ghi chú |
+|---|---|---|
+| `book.yaml` | Có | Ở gốc thư mục sách |
+| Thư mục chương | Có ít nhất một | Chứa `chapter.yaml` và các thư mục bài |
+| Thư mục bài | Mỗi chương có ít nhất một | Chứa đúng một `lesson.mdx` |
+| `*.fig.ts` | Không | Mỗi file một hình, đặt cạnh `lesson.mdx` |
+| `images/` | Không | Ảnh của bài; `images/` ở gốc chứa ảnh bìa |
+
+**Tên file và thư mục:** tiếng Anh, chữ thường, nối bằng gạch ngang. Số đầu tên (`01-`) chỉ để dễ nhìn. **Thứ tự thật lấy từ `book.yaml` và `chapter.yaml`**, nên chèn bài mới không bắt buộc đổi tên thư mục cũ.
+
+## 2. `book.yaml`
+
+```yaml
+id: derivative
+title: Đạo hàm
+subtitle: Toán trung học phổ thông
+authors:
+  - Tên tác giả
+theme: classic
+cover: ./images/cover.jpg
+chapters:
+  - chapter-01
+  - chapter-02
+preview:
+  - tangent-line
+```
+
+| Trường | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `id` | Có | Mã cuốn sách, không trùng giữa các cuốn; đã đăng thì không đổi |
+| `title` | Có | Tên sách |
+| `subtitle` | Không | Phụ đề |
+| `authors` | Không | Danh sách tác giả |
+| `theme` | Có | Bản đầu chỉ có `classic` |
+| `cover` | Không | Ảnh bìa, đường dẫn tính từ thư mục sách |
+| `chapters` | Có | **Tên thư mục** chương, theo thứ tự đọc |
+| `preview` | Không | `id` của chương hoặc bài được đọc thử |
+| `levels` | Không | Bộ mức độ bài tập riêng |
+
+**Đọc thử:** ghi `id` chương thì mọi bài trong chương được đọc thử. Không có `preview` thì không bài nào được đọc thử. Danh sách chỉ nói phần nào miễn phí; việc ai đã mua do web bán sách quyết định.
+
+Giá bán **không** ghi trong sách; web bán sách quản lý.
+
+### `levels`: mức độ bài tập
+
+Không khai `levels` thì dùng bộ mặc định:
+
+| `id` | Nhãn hiển thị |
+|---|---|
+| `basic` | Cơ bản |
+| `applied` | Vận dụng |
+| `advanced` | Nâng cao |
+
+Khai `levels` thì bộ riêng **thay toàn bộ** bộ mặc định. Thứ tự khai là thứ tự từ dễ đến khó.
+
+```yaml
+levels:
+  - id: warm-up
+    label: Khởi động
+  - id: basic
+    label: Cơ bản
+  - id: olympiad
+    label: Olympic
+```
+
+## 3. `chapter.yaml`
+
+```yaml
+id: derivative-concept
+title: Khái niệm đạo hàm
+lessons:
+  - 01-tangent-line
+  - 02-rules
+```
+
+| Trường | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `id` | Có | Mã chương, đã đăng thì không đổi |
+| `title` | Có | Tên chương, **không ghi** "Chương 1" |
+| `lessons` | Có | **Tên thư mục** bài, theo thứ tự đọc |
+
+**Số chương** là vị trí trong `chapters` của `book.yaml`. Số này đứng đầu số của khối, ví dụ Định lý **1**.2. Đổi thứ tự chương thì số đổi theo.
+
+## 4. Đầu file bài
+
+```mdx
+---
+id: tangent-line
+title: Tiếp tuyến và đạo hàm
+---
+```
+
+Cả hai trường bắt buộc, xem [syntax.md](syntax.md) mục 2.
+
+## 5. Tên thư mục và `id`
+
+Hai thứ khác nhau:
+
+| | Dùng để | Đổi được không |
+|---|---|---|
+| **Tên thư mục** | Công cụ tìm file; liệt kê trong `chapters`, `lessons` | Được, nhớ sửa danh sách tương ứng |
+| **`id`** | Dẫn chiếu, đọc thử, tiến độ của người đọc | **Không**, sau khi đã đăng |
+
+`id` theo quy ước ở [syntax.md](syntax.md) mục 11. `id` chương, bài và khối **không trùng nhau** trong cả cuốn.
+
+## 6. Thêm một bài mới
+
+1. Tạo thư mục bài trong thư mục chương.
+2. Tạo `lesson.mdx` với `id` và `title`.
+3. Thêm tên thư mục vào `lessons` trong `chapter.yaml`, đúng vị trí.
+
+Thêm chương: tạo thư mục có `chapter.yaml`, rồi thêm tên thư mục vào `chapters` trong `book.yaml`. Lệnh tạo mẫu để làm tự động các bước này thuộc M2.
+
+## 7. Lỗi công cụ phải báo
+
+| Lỗi | Mức |
+|---|---|
+| Thiếu `book.yaml`, `chapter.yaml` hoặc `lesson.mdx` | Dừng build |
+| Thiếu trường bắt buộc, có trường lạ, YAML sai cú pháp | Dừng build |
+| Danh sách trỏ tới thư mục không tồn tại, hoặc liệt kê hai lần | Dừng build |
+| `chapters` hoặc `lessons` rỗng | Dừng build |
+| `id` trùng hoặc sai dạng | Dừng build |
+| `preview` chứa `id` không phải chương hay bài | Dừng build |
+| `cover` trỏ tới file không có | Dừng build |
+| Thư mục chương hoặc bài không được liệt kê | **Cảnh báo**, không đưa vào sách (dùng cho bài đang soạn dở) |
+
+## 8. Điểm bổ sung cần duyệt
+
+Đã chốt trước: Chương → Bài, mỗi bài một trang, đọc thử theo chương hoặc bài, mức độ khai theo từng sách, tên tiếng Anh. Tài liệu này **bổ sung**:
+
+1. Thứ tự đọc lấy từ danh sách trong file YAML, không lấy theo tên thư mục.
+2. Phần đọc thử khai một chỗ trong `book.yaml`.
+3. Tên các trường trong `book.yaml` và `chapter.yaml`.
+4. `levels` riêng thay toàn bộ bộ mặc định.
+5. Thư mục không được liệt kê chỉ bị cảnh báo.
+
+## 9. Chưa thiết kế
+
+| Phần | Khi nào |
+|---|---|
+| Lời nói đầu, bảng ký hiệu, thuật ngữ, tài liệu tham khảo, phụ lục | M2 |
+| Nội dung trang bìa và trang sách (mô tả, giới thiệu) | M2 |
+| Mô phỏng riêng đi kèm sách | M3, M5 |
+| Phiên bản khi đăng sách (do công cụ quản lý, không khai trong YAML) | M3 |

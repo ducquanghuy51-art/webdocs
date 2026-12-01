@@ -1,42 +1,66 @@
 # Cú pháp soạn bài
 
-**Bản nháp để thảo luận, chưa được duyệt.** Chưa có công cụ nào đọc cú pháp này, nên các ví dụ chưa được chạy thử.
+**Chờ chủ dự án duyệt.** Chưa có công cụ nào đọc cú pháp này: các ví dụ **chưa chạy thử**, thông báo lỗi là yêu cầu đặt ra cho công cụ. Sẽ đối chiếu và cập nhật trong M0.
 
-Phần đã chốt: viết bằng MDX, khối dùng thẻ thành phần, đánh số tự động theo chương, bài tập viết trong bài, gợi ý và lời giải mở lần lượt, mỗi hình `fast*` một file. **Tên thẻ và thuộc tính bên dưới đều là đề xuất.**
+Cấu trúc thư mục, `book.yaml` và `chapter.yaml` ở [book-structure.md](book-structure.md). Các điểm tài liệu này bổ sung, chưa được bàn trước, nằm ở [mục 13](#13-điểm-bổ-sung-cần-duyệt).
 
 ## 1. Nguyên tắc
 
-- Bài chỉ ghi nội dung, không ghi màu sắc hay bố cục.
-- Không viết `import`, `export`, biểu thức JavaScript. Thuộc tính luôn là chuỗi trong dấu nháy.
-- Không tự đánh số. Công cụ đánh số khi build.
-- Để một dòng trống sau thẻ mở và trước thẻ đóng.
+- Bài chỉ ghi **nội dung là gì**, không ghi màu sắc, cỡ chữ, bố cục.
+- Tên thẻ, thuộc tính, `id` và giá trị dùng **tiếng Anh**. Nội dung viết tiếng Việt. Chữ người đọc thấy ("Định lý", "Gợi ý") do trình đọc tự điền.
+- Chỉ dùng các thẻ trong tài liệu này. Không dùng thẻ HTML, `import`, `export`, biểu thức `{...}`.
+- Thuộc tính luôn là chuỗi trong dấu nháy kép: `id="thm-continuity"`.
+- Không tự đánh số trong chữ.
+- Thẻ mở và thẻ đóng đứng riêng một dòng; để một dòng trống sau thẻ mở và trước thẻ đóng. Ngoại lệ: `<Ref />` viết trong dòng.
 
-## 2. Đầu bài
+## 2. File bài
+
+Mỗi bài là một file `lesson.mdx`, mở đầu bằng:
 
 ```mdx
 ---
-id: dao-ham-tiep-tuyen
+id: tangent-line
 title: Tiếp tuyến và đạo hàm
 ---
 ```
 
-`id` của bài giữ nguyên dù đổi tên thư mục hay tiêu đề.
+| Trường | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `id` | Có | Mã của bài, giữ nguyên dù đổi tên thư mục hay tiêu đề |
+| `title` | Có | Tiêu đề hiển thị. Nếu chứa dấu `:` thì đặt trong dấu nháy kép |
 
 ## 3. Viết thông thường
 
-Dùng Markdown: `##` mục, `###` tiểu mục, danh sách, bảng, `**đậm**`, `*nghiêng*`, chú thích `[^1]`. Tiêu đề bài lấy từ `title`, không viết `#` trong bài.
-
 | Nội dung | Cách viết |
 |---|---|
-| Công thức trong dòng | `$f'(x_0)$` |
-| Công thức riêng dòng | `$$ ... $$` |
-| Phương trình hóa học | `$\ce{2H2 + O2 -> 2H2O}$` |
-| Mã chương trình | Khối ba dấu huyền, ghi tên ngôn ngữ |
+| Mục, tiểu mục | `## Tên mục`, `### Tên tiểu mục`. Không dùng `#`: tiêu đề bài lấy từ `title` |
+| Đậm, nghiêng | `**đậm**`, `*nghiêng*` |
+| Danh sách | `- mục` hoặc `1. mục` |
+| Bảng | Bảng Markdown. Bảng chưa được đánh số |
+| Liên kết ra ngoài | `[chữ](https://...)` |
+| Chú thích | `Nội dung.[^note]` và dòng `[^note]: Lời chú thích.` |
+| Đoạn mã | Khối ba dấu huyền, ghi tên ngôn ngữ, ví dụ `python` |
 
-Công thức cần đánh số và dẫn chiếu:
+Trong chữ thường, dấu `<` và `{` có ý nghĩa riêng với MDX: viết `\<` và `\{`. Trong công thức và đoạn mã thì viết bình thường. (Cần kiểm chứng trong M0.)
+
+## 4. Công thức
+
+| Loại | Cách viết |
+|---|---|
+| Trong dòng | `$f'(x_0)$` |
+| Riêng dòng, không đánh số | `$$` ở một dòng, công thức, rồi `$$` ở một dòng |
+| Hóa học | `$\ce{2H2 + O2 -> 2H2O}$` |
+
+### `Equation`: công thức được đánh số
+
+| Thuộc tính | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `id` | Không; cần khi muốn dẫn chiếu | Mã công thức |
+
+Chứa **đúng một** công thức riêng dòng. Đánh số theo dãy riêng: (1.1), (1.2).
 
 ```mdx
-<Equation id="eq-dinh-nghia-dao-ham">
+<Equation id="eq-derivative">
 
 $$
 f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0}
@@ -45,78 +69,301 @@ $$
 </Equation>
 ```
 
-## 4. Các khối
+## 5. Quy định chung cho các khối
 
-Thuộc tính chung: `id` (cần khi muốn dẫn chiếu), `title` (tên khối, không bắt buộc).
+### Thuộc tính
+
+| Thuộc tính | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `id` | Không (trừ `Exercise`); cần khi muốn dẫn chiếu | Mã khối, xem mục 11 |
+| `title` | Không | Tên riêng của khối, được chứa công thức `$...$` |
+
+Áp dụng cho mọi thẻ ở mục 6. Thẻ ở mục 7, 8, 9 có bảng thuộc tính riêng.
+
+### Bên trong khối được viết gì
+
+**Nội dung thường** gồm: đoạn văn, danh sách, bảng, đoạn mã, chú thích, công thức, `Equation`, `Figure`, `Ref`.
+
+- Mọi khối đều chứa được nội dung thường, trừ `Solutions` và `Steps` (chỉ chứa thẻ con của chúng).
+- Không đặt tiêu đề `##`, `###` trong khối.
+- Khối **không lồng nhau**, trừ các trường hợp sau:
+
+| Khối ngoài | Được chứa thêm |
+|---|---|
+| `Example`, `Solution` | `Solutions`, `Steps` |
+| `Proof`, `Method` | `Steps` |
+| `Way` | `Steps` |
+| `Exercise` | `Hint`, `Solution` |
+| `Solutions` | Chỉ `Way` |
+| `Steps` | Chỉ `Step` |
+
+### Đánh số
+
+Số có dạng **chương.thứ tự**, đếm lại từ 1 ở mỗi chương và chạy liên tục qua các bài trong chương.
+
+| Dãy số | Gồm | Ví dụ |
+|---|---|---|
+| Chung | `Definition`, `Theorem`, `Lemma`, `Corollary`, `Example`, `Method` | Định nghĩa 1.1, Định lý 1.2, Ví dụ 1.3 |
+| Bài tập | `Exercise` | Bài tập 1.1 |
+| Hình | `Figure` | Hình 1.1 |
+| Công thức | `Equation` | (1.1) |
+
+Khối thuộc các dãy này được đánh số kể cả khi không có `id`. Các khối còn lại không đánh số.
+
+## 6. Các khối nội dung
+
+### 6.1. Nền sư phạm
+
+#### `Definition`: Định nghĩa
+Dùng khi đặt ra một khái niệm. Có đánh số.
 
 ```mdx
-<Definition id="dn-dao-ham" title="Đạo hàm tại một điểm">
+<Definition id="def-derivative" title="Đạo hàm tại một điểm">
 
 Cho hàm số $f$ xác định trên khoảng $(a; b)$ và $x_0 \in (a; b)$. Nếu giới hạn
 $\lim_{x \to x_0} \dfrac{f(x) - f(x_0)}{x - x_0}$ tồn tại hữu hạn thì giới hạn đó
 gọi là đạo hàm của $f$ tại $x_0$.
 
 </Definition>
+```
 
-<Theorem id="dl-lien-tuc" title="Đạo hàm và liên tục">
+#### `Theorem`: Định lý
+Dùng cho kết quả chính. Có đánh số. Chứng minh viết ở khối `Proof` ngay sau, không đặt bên trong.
+
+```mdx
+<Theorem id="thm-continuity" title="Đạo hàm và tính liên tục">
 
 Nếu $f$ có đạo hàm tại $x_0$ thì $f$ liên tục tại $x_0$.
 
 </Theorem>
+```
 
+#### `Proof`: Chứng minh
+Chứng minh cho định lý, bổ đề, hệ quả. Không đánh số.
+
+```mdx
 <Proof>
 
 Với $x \neq x_0$, ta có $f(x) - f(x_0) = \dfrac{f(x) - f(x_0)}{x - x_0}\,(x - x_0)$.
 Cho $x \to x_0$, vế phải dần về $f'(x_0) \cdot 0 = 0$.
 
 </Proof>
+```
 
+#### `Example`: Ví dụ
+Minh họa có lời giải xem được ngay. Nếu muốn người đọc tự làm trước, dùng `Exercise`. Có đánh số.
+
+```mdx
+<Example id="ex-square">
+
+Tính đạo hàm của $f(x) = x^2$ tại $x_0 = 1$.
+
+Với $x \neq 1$: $\dfrac{x^2 - 1}{x - 1} = x + 1 \to 2$ khi $x \to 1$. Vậy $f'(1) = 2$.
+
+</Example>
+```
+
+### 6.2. Trực giác, ý tưởng
+
+Cả ba không đánh số.
+
+#### `Intuition`: Trực giác cốt lõi
+Giải thích bằng hình ảnh dễ hiểu, trước hoặc sau phần chặt chẽ.
+
+```mdx
+<Intuition>
+
+Đạo hàm tại một điểm là hệ số góc của tiếp tuyến tại điểm đó.
+
+</Intuition>
+```
+
+#### `KeyIdea`: Ý tưởng chìa khóa
+Mấu chốt để giải một bài hay chứng minh một kết quả.
+
+```mdx
+<KeyIdea>
+
+Làm xuất hiện thừa số $x - x_0$ ở tử để rút gọn với mẫu.
+
+</KeyIdea>
+```
+
+#### `Analysis`: Phân tích tìm hướng giải
+Trình bày cách nghĩ để tìm ra lời giải.
+
+```mdx
+<Analysis>
+
+Tỉ số có dạng $\dfrac{0}{0}$ khi $x \to x_0$, nên cần biến đổi trước khi lấy giới hạn.
+
+</Analysis>
+```
+
+### 6.3. Lưu ý, sai lầm
+
+Cả bốn không đánh số. Cách chọn:
+
+| Thẻ | Khi nào dùng |
+|---|---|
+| `Note` | Điều cần để ý |
+| `Pitfall` | Lỗi người học hay mắc |
+| `EdgeCase` | Trường hợp đặc biệt ở ranh giới của kết quả |
+| `Counterexample` | Ví dụ chứng tỏ một mệnh đề là sai |
+
+#### `Note`: Lưu ý
+
+```mdx
+<Note>
+
+$f'(x_0)$ là một số, còn $f'$ là một hàm số.
+
+</Note>
+```
+
+#### `Pitfall`: Cạm bẫy
+
+```mdx
+<Pitfall>
+
+Đạo hàm của tích **không** bằng tích các đạo hàm: $(uv)' = u'v + uv'$.
+
+</Pitfall>
+```
+
+#### `EdgeCase`: Trường hợp biên
+
+```mdx
+<EdgeCase>
+
+Hàm $f(x) = \sqrt[3]{x}$ có tiếp tuyến thẳng đứng tại $0$. Tỉ số
+$\dfrac{f(x) - f(0)}{x}$ dần ra $+\infty$, nên $f$ không có đạo hàm tại $0$.
+
+</EdgeCase>
+```
+
+#### `Counterexample`: Phản ví dụ
+
+```mdx
 <Counterexample>
 
-Chiều ngược lại sai: $f(x) = |x|$ liên tục tại $0$ nhưng không có đạo hàm tại $0$.
+Hàm liên tục chưa chắc có đạo hàm: $f(x) = |x|$ liên tục tại $0$ nhưng không có đạo hàm tại $0$.
 
 </Counterexample>
 ```
 
-| Nhóm | Thẻ | Hiển thị | Đánh số |
-|---|---|---|---|
-| Nền | `Definition` | Định nghĩa | Có |
-| | `Theorem` | Định lý | Có |
-| | `Proof` | Chứng minh | Không |
-| | `Example` | Ví dụ | Có |
-| Trực giác, ý tưởng | `Intuition` | Trực giác cốt lõi | Không |
-| | `KeyIdea` | Ý tưởng chìa khóa | Không |
-| | `Analysis` | Phân tích tìm hướng giải | Không |
-| Lưu ý, sai lầm | `Note` | Lưu ý | Không |
-| | `Pitfall` | Cạm bẫy | Không |
-| | `EdgeCase` | Trường hợp biên | Không |
-| | `Counterexample` | Phản ví dụ | Không |
-| Phương pháp, tóm tắt | `Objectives` | Mục tiêu bài học | Không |
-| | `Method` | Dạng toán và phương pháp | Có |
-| | `Summary` | Bảng tổng kết | Không |
-| Bổ trợ | `Lemma` | Bổ đề | Có |
-| | `Corollary` | Hệ quả | Có |
-| | `Remark` | Nhận xét | Không |
+### 6.4. Phương pháp, tóm tắt
 
-## 5. Nhiều cách giải và thuật toán
+#### `Objectives`: Mục tiêu bài học
+Thường đặt đầu bài. Không đánh số.
+
+```mdx
+<Objectives>
+
+- Phát biểu được định nghĩa đạo hàm.
+- Tính được đạo hàm bằng định nghĩa.
+
+</Objectives>
+```
+
+#### `Method`: Dạng toán và phương pháp
+Nêu một dạng bài và cách giải chung. Có đánh số.
+
+```mdx
+<Method id="method-by-definition" title="Tính đạo hàm bằng định nghĩa">
+
+Lập tỉ số $\dfrac{f(x) - f(x_0)}{x - x_0}$, rút gọn, rồi lấy giới hạn khi $x \to x_0$.
+
+</Method>
+```
+
+#### `Summary`: Tổng kết
+Bảng hoặc danh sách tóm tắt, thường đặt cuối bài. Không đánh số.
+
+```mdx
+<Summary title="Đạo hàm thường gặp">
+
+| Hàm số | Đạo hàm | Điều kiện |
+|---|---|---|
+| $x^n$ | $n x^{n-1}$ | $n \in \mathbb{N},\ n \ge 2$ |
+| $\dfrac{1}{x}$ | $-\dfrac{1}{x^2}$ | $x \neq 0$ |
+| $\sqrt{x}$ | $\dfrac{1}{2\sqrt{x}}$ | $x > 0$ |
+
+</Summary>
+```
+
+### 6.5. Bổ trợ
+
+#### `Lemma`: Bổ đề
+Kết quả phụ dùng để chứng minh kết quả khác. Có đánh số.
+
+```mdx
+<Lemma id="lem-limit">
+
+Nếu $f$ có đạo hàm tại $x_0$ thì $\lim_{x \to x_0} \big(f(x) - f(x_0)\big) = 0$.
+
+</Lemma>
+```
+
+#### `Corollary`: Hệ quả
+Kết quả suy ra ngay từ kết quả trước. Có đánh số.
+
+```mdx
+<Corollary id="cor-discontinuity">
+
+Nếu $f$ không liên tục tại $x_0$ thì $f$ không có đạo hàm tại $x_0$.
+
+</Corollary>
+```
+
+#### `Remark`: Nhận xét
+Bình luận thêm về một kết quả. Không đánh số. Khác `Note` ở chỗ `Note` nhắc người đọc cẩn thận.
+
+```mdx
+<Remark>
+
+Hàm hằng có đạo hàm bằng $0$ tại mọi điểm.
+
+</Remark>
+```
+
+## 7. Nhiều cách giải và thuật toán
+
+### `Solutions` và `Way`: nhiều cách giải
+Hiển thị dạng tab. `Solutions` chứa **ít nhất hai** `Way`. Không đánh số.
+
+| Thẻ | Thuộc tính | Bắt buộc |
+|---|---|---|
+| `Solutions` | Không có | |
+| `Way` | `title`: tên tab | Có |
 
 ```mdx
 <Solutions>
 
-<Way title="Dùng định nghĩa">
+<Way title="Khai triển">
 
-Nội dung cách 1.
+$(x^2 + 1)^2 = x^4 + 2x^2 + 1$, nên đạo hàm là $4x^3 + 4x$.
 
 </Way>
 
-<Way title="Dùng công thức">
+<Way title="Hàm hợp">
 
-Nội dung cách 2.
+Đạo hàm là $2(x^2 + 1) \cdot 2x = 4x(x^2 + 1)$.
 
 </Way>
 
 </Solutions>
+```
 
+### `Steps` và `Step`: thuật toán từng bước
+`Steps` chứa **ít nhất một** `Step`. Bước được đánh số 1, 2, 3 trong khối. Không dẫn chiếu được tới từng bước.
+
+| Thẻ | Thuộc tính | Bắt buộc |
+|---|---|---|
+| `Steps` | `title` | Không |
+| `Step` | Không có | |
+
+```mdx
 <Steps title="Tính đạo hàm bằng định nghĩa">
 
 <Step>
@@ -134,10 +381,26 @@ Tìm giới hạn của tỉ số khi $x \to x_0$.
 </Steps>
 ```
 
-## 6. Bài tập
+## 8. Bài tập
+
+### `Exercise`, `Hint`, `Solution`
+
+| Thẻ | Thuộc tính | Bắt buộc | Ý nghĩa |
+|---|---|---|---|
+| `Exercise` | `id` | **Có** | Mã bài tập, để sau này tách được sang cơ sở dữ liệu |
+| | `level` | Không | Một mức đã khai cho cuốn sách |
+| | `title` | Không | Tên bài |
+| `Hint` | Không có | | Một gợi ý |
+| `Solution` | Không có | | Lời giải |
+
+**Thứ tự bên trong `Exercise`:** đề bài (bắt buộc), rồi các `Hint` (số lượng tùy ý, có thể không có), rồi tối đa một `Solution`.
+
+**Khi đọc:** gợi ý và lời giải mở lần lượt theo thứ tự viết. Không chấm điểm.
+
+**Mức độ:** mặc định có `basic` (Cơ bản), `applied` (Vận dụng), `advanced` (Nâng cao). Mỗi cuốn có thể khai bộ mức riêng, xem [book-structure.md](book-structure.md). Không ghi `level` thì không hiện nhãn.
 
 ```mdx
-<Exercise id="bt-dao-ham-01" level="co-ban">
+<Exercise id="exr-square-at-3" level="basic">
 
 Dùng định nghĩa, tính đạo hàm của $f(x) = x^2$ tại $x_0 = 3$.
 
@@ -155,54 +418,155 @@ Rút gọn thừa số $x - 3$ trước khi lấy giới hạn.
 
 <Solution>
 
-Với $x \neq 3$: $\dfrac{x^2 - 9}{x - 3} = x + 3$. Vậy $f'(3) = 6$.
+Với $x \neq 3$: $\dfrac{x^2 - 9}{x - 3} = x + 3 \to 6$ khi $x \to 3$. Vậy $f'(3) = 6$.
 
 </Solution>
 
 </Exercise>
 ```
 
-- `id` bắt buộc, để sau này tách được sang cơ sở dữ liệu bài tập.
-- `level`: `co-ban`, `van-dung`, `nang-cao`.
-- Thứ tự mở: các gợi ý theo thứ tự viết, rồi đến lời giải.
-- Lời giải có nhiều cách thì đặt `Solutions` bên trong `Solution`.
+## 9. Hình và dẫn chiếu
 
-## 7. Hình
+### `Figure`: hình có chú thích
+Mọi hình và ảnh đều dùng thẻ này, không dùng cú pháp ảnh `![...]()` của Markdown. Đánh số theo dãy riêng.
+
+| Thuộc tính | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `src` | Có | Đường dẫn bắt đầu bằng `./`, trỏ tới file trong thư mục bài: ảnh (trong `images/`) hoặc file vẽ `*.fig.ts` |
+| `alt` | Có | Mô tả hình bằng chữ, cho trình đọc màn hình và khi hình không tải được |
+| `id` | Không; cần khi muốn dẫn chiếu | Mã hình |
+
+Phần bên trong thẻ là chú thích, có thể để trống. Khi đó viết `<Figure ... />`.
 
 ```mdx
-<Figure id="hinh-cat-tuyen" src="./secant.fig.ts">
+<Figure id="fig-secant" src="./secant.fig.ts" alt="Đồ thị hàm số cùng một cát tuyến và tiếp tuyến">
 
-Cát tuyến $MN$ quay quanh $M$ và dần đến tiếp tuyến.
+Cát tuyến $MN$ dần đến tiếp tuyến khi $N$ tiến về $M$.
 
 </Figure>
 ```
 
-`src` là file mã vẽ hình hoặc file ảnh trong thư mục bài. Phần bên trong thẻ là chú thích. Cách viết bên trong file `.fig.ts` sẽ được định khi thử `fast*`.
+Cách viết bên trong file `*.fig.ts` **chưa định**; sẽ quyết khi thử `fast*` và được chủ dự án duyệt.
 
-## 8. Dẫn chiếu
+### `Ref`: dẫn chiếu
+
+| Thuộc tính | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `to` | Có | `id` của khối, công thức, hình, bài tập hoặc bài trong cùng cuốn sách |
 
 ```mdx
-Theo <Ref to="dl-lien-tuc" />, hàm số liên tục tại điểm có đạo hàm.
+Theo <Ref to="thm-continuity" />, hàm số liên tục tại điểm có đạo hàm.
 ```
 
-Công cụ tự điền chữ, ví dụ "Định lý 1.1". Dẫn tới `id` không tồn tại thì build báo lỗi.
+- Công cụ tự điền chữ: "Định lý 1.2", "Hình 1.1", "(1.1)". Dẫn tới bài thì hiện tiêu đề bài.
+- Người đọc xem nhanh nội dung tại chỗ và có nút đi tới. Nội dung bài khóa không bị lộ.
+- Chỉ dẫn được tới thứ có `id`. Chưa dẫn chiếu được sang cuốn khác.
 
-## 9. Quy ước đặt `id`
+## 10. Bài mẫu ghép lại
 
-- Chữ thường, không dấu, nối bằng gạch ngang.
-- **Không trùng trong toàn cuốn sách.**
-- Tiền tố gợi ý: `dn-`, `dl-`, `bd-`, `vd-`, `bt-`, `hinh-`, `eq-`.
-- Đã đăng thì không đổi.
+```mdx
+---
+id: tangent-line
+title: Tiếp tuyến và đạo hàm
+---
 
-## 10. Chưa thiết kế
+<Objectives>
 
-Video, âm thanh, mô phỏng, 3D, cấu tạo phân tử (M5); lời nói đầu, bảng ký hiệu, thuật ngữ, tài liệu tham khảo (M2).
+- Hiểu ý nghĩa hình học của đạo hàm.
 
-## 11. Câu hỏi cần chốt
+</Objectives>
 
-1. **Tên thẻ:** tiếng Anh như trên (gần với dự án cũ), hay tiếng Việt không dấu (`DinhLy`, `ViDu`, `BaiTap`)?
-2. **Cách đếm.** Chọn một:
-   - **a.** Mỗi loại một dãy số riêng: Định nghĩa 1.1, Định lý 1.1, Ví dụ 1.1.
-   - **b.** Dùng chung một dãy: Định nghĩa 1.1, Định lý 1.2, Ví dụ 1.3.
-3. **Mức độ bài tập:** 3 mức như trên đủ chưa, hay bạn dùng tên và số mức khác?
-4. **Khối trong bảng ở mục 4:** loại nào đánh số chưa đúng ý, thiếu loại nào?
+## Đạo hàm tại một điểm
+
+<Definition id="def-derivative">
+
+Đạo hàm của $f$ tại $x_0$ là giới hạn hữu hạn (nếu có)
+$f'(x_0) = \lim_{x \to x_0} \dfrac{f(x) - f(x_0)}{x - x_0}$.
+
+</Definition>
+
+Từ <Ref to="def-derivative" /> suy ra kết quả sau.
+
+<Theorem id="thm-continuity">
+
+Nếu $f$ có đạo hàm tại $x_0$ thì $f$ liên tục tại $x_0$.
+
+</Theorem>
+
+## Luyện tập
+
+<Exercise id="exr-square-at-3" level="basic">
+
+Tính đạo hàm của $f(x) = x^2$ tại $x_0 = 3$.
+
+<Solution>
+
+$f'(3) = 6$.
+
+</Solution>
+
+</Exercise>
+```
+
+Nếu đây là chương 1 và bài đầu tiên, người đọc thấy: Định nghĩa 1.1, Định lý 1.2, Bài tập 1.1.
+
+## 11. Quy ước đặt `id`
+
+- Tiếng Anh, chữ thường, chữ số, nối bằng gạch ngang; bắt đầu bằng chữ cái.
+- **Không trùng trong toàn cuốn sách**, tính chung cả `id` chương, bài, khối.
+- **Đã đăng thì không đổi** và không dùng lại cho nội dung khác: tiến độ và dẫn chiếu dựa vào `id`.
+- Đặt theo nội dung, không theo số thứ tự hiển thị, vì số thay đổi khi chèn khối mới.
+
+Tiền tố nên dùng (công cụ không bắt buộc):
+
+| Loại | Tiền tố | Loại | Tiền tố |
+|---|---|---|---|
+| `Definition` | `def-` | `Method` | `method-` |
+| `Theorem` | `thm-` | `Exercise` | `exr-` |
+| `Lemma` | `lem-` | `Figure` | `fig-` |
+| `Corollary` | `cor-` | `Equation` | `eq-` |
+| `Example` | `ex-` | | |
+
+## 12. Lỗi thường gặp
+
+Công cụ phải **dừng build** và báo `tệp:dòng:cột` kèm lời giải thích tiếng Việt.
+
+| Viết sai | Ví dụ | Cách sửa |
+|---|---|---|
+| Thẻ không tồn tại | `<DinhLy>`, `<theorem>` | Dùng đúng tên, phân biệt chữ hoa |
+| Thiếu thẻ đóng | Có `<Proof>`, không có `</Proof>` | Thêm thẻ đóng |
+| Thuộc tính lạ | `color="red"` | Bỏ; màu do theme quyết |
+| Thiếu thuộc tính bắt buộc | `Exercise` không có `id`; `Figure` không có `alt` | Bổ sung |
+| Giá trị không phải chuỗi | `level={1}` | `level="basic"` |
+| `id` trùng hoặc sai dạng | `id="Định lý 1"` | Đổi theo mục 11 |
+| `level` chưa khai | `level="hard"` | Dùng mức đã khai |
+| Lồng khối không cho phép | `Proof` trong `Theorem` | Đặt `Proof` ngay sau `Theorem` |
+| `Hint`, `Solution` đặt ngoài `Exercise` | | Đưa vào `Exercise` hoặc dùng khối khác |
+| Sai thứ tự trong bài tập | `Hint` sau `Solution` | Đề bài, gợi ý, lời giải |
+| `Solutions` chỉ có một `Way` | | Thêm cách giải hoặc bỏ `Solutions` |
+| Dẫn chiếu hỏng | `to` trỏ tới `id` không có | Sửa `id` |
+| File hình không có | `src` sai đường dẫn | Sửa đường dẫn |
+| Công thức sai cú pháp | `$\frac{1}{$` | Sửa công thức |
+| `import`, `export`, `{...}`, HTML | `<br>`, `{1 + 1}` | Bỏ |
+| Dùng `#` hoặc đặt tiêu đề trong khối | | Dùng `##` ngoài khối |
+
+## 13. Điểm bổ sung cần duyệt
+
+Đã chốt trước: MDX, thẻ tiếng Anh, danh sách khối, dãy số chung cho các khối kiểu định lý, mức độ khai theo từng sách, bài tập viết trong bài, mở lần lượt, mỗi hình `fast*` một file.
+
+Tài liệu này **bổ sung** các điểm sau:
+
+1. `alt` bắt buộc cho mọi hình; cấm cú pháp ảnh của Markdown.
+2. Cấm thẻ HTML.
+3. Quy tắc lồng khối ở mục 5; `Proof` đặt sau `Theorem`.
+4. `Solutions` cần ít nhất hai `Way`; mỗi bài tập tối đa một `Solution`.
+5. Số công thức viết dạng (chương.thứ tự); bảng chưa đánh số.
+6. `id` không trùng trong cả cuốn, kể cả `id` chương và bài.
+
+## 14. Chưa thiết kế
+
+| Phần | Khi nào |
+|---|---|
+| Cách viết file `*.fig.ts` | Khi thử `fast*` |
+| Lời nói đầu, bảng ký hiệu, thuật ngữ, tài liệu tham khảo, trích dẫn | M2 |
+| Video, âm thanh, mô phỏng, 3D, cấu tạo phân tử | M5 |
