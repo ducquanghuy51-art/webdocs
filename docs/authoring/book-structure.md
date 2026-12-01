@@ -4,7 +4,23 @@
 
 ## 1. Thư mục
 
-Sách gồm **chương**, chương gồm **bài**, mỗi bài là một trang. Công cụ phải đọc được sách ở thư mục bất kỳ; trong dự án này chỉ để sách mẫu, ở `books/`.
+Sách gồm **chương**, chương gồm **bài**, mỗi bài là một trang. Công cụ phải đọc được sách ở thư mục bất kỳ; trong dự án này chỉ để sách mẫu và sách thử, ở `books/`.
+
+Có nhiều cuốn thì để **ngang hàng**, mỗi cuốn một thư mục tự chứa:
+
+```
+books/
+  derivative/
+    book.yaml
+    ...
+  graph-theory/
+    book.yaml
+    ...
+```
+
+(Tên cuốn là ví dụ.) `id` trong `book.yaml` không trùng giữa các cuốn, nên đặt giống tên thư mục. Quy ước "`id` không trùng" cho chương, bài, khối chỉ tính trong từng cuốn, nên hai cuốn được dùng `id` bài giống nhau. Sách trong `books/` được lưu vào git, nên chỉ đưa vào file thật sự cần, nhất là với ảnh lớn và video.
+
+Dưới đây là bên trong một cuốn:
 
 ```
 books/derivative/

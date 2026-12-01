@@ -64,6 +64,16 @@ Cuối mỗi mốc có một lần xem tổng thể. Mốc chỉ đóng khi ch�
 - Không tự sửa nội dung chuyên môn. Thấy chỗ nghi sai thì báo.
 - Loại khối mới phải có đủ: nhu cầu từ sách thật, cú pháp được duyệt, ví dụ, test.
 
+### Sách thử nghiệm
+
+- Sách mẫu và sách thử để trong `books/`, các cuốn ngang hàng, mỗi cuốn một thư mục tự chứa bài, hình, ảnh, theo `docs/authoring/book-structure.md`. `books/` không dành cho sách thật; nơi để sách thật chưa quyết.
+- `id` trong `book.yaml` không trùng giữa các cuốn; nên giống tên thư mục.
+- Công cụ phải đọc được sách ở thư mục bất kỳ: **không ghi cứng** tên cuốn sách hay đường dẫn `books/` vào phần xử lý của thư viện. Thêm, bớt một cuốn không được đòi sửa mã.
+- Lỗi ở một cuốn không được làm các cuốn khác không mở được trên web demo.
+- Lấy nội dung từ thư mục bên ngoài thì chép vào `books/` rồi chuyển cú pháp trên bản chép.
+- Sách trong `books/` được lưu vào git: chỉ đưa file thật sự cần; **hỏi trước** khi đưa vào video hoặc file dung lượng lớn.
+- AI không tự thêm sách mới khi chưa được yêu cầu; sách mẫu mà tiêu chí của bước đang làm cần đến thì được tạo.
+
 ## 5. Mã nguồn
 
 - Một `package.json`, dùng npm, không dùng workspaces.
@@ -122,6 +132,19 @@ Cuối mỗi mốc có một lần xem tổng thể. Mốc chỉ đóng khi ch�
 - Ghi đúng thực tế, gồm cả việc làm lỗi hoặc dở dang.
 - Trạng thái chỉ là: Chưa làm, Đang làm, Chờ bạn kiểm, Đạt. **Chỉ ghi "Đạt" khi chủ dự án xác nhận**, AI không tự ghi.
 
-## 8. Thay đổi quy tắc
+## 8. Thay đổi quyết định và quy tắc
+
+**Khi chủ dự án đồng ý một thay đổi, cập nhật trong cùng đợt mọi file liên quan**, không đợi nhắc:
+
+| File | Cập nhật khi |
+|---|---|
+| `AGENTS.md` | Thay đổi đặt ra hoặc đổi cách AI phải làm |
+| `docs/project/plan.md` | Đổi quyết định, lộ trình, tiêu chí nghiệm thu |
+| `docs/project/progress.md` | Luôn luôn, khi có file thay đổi |
+| `docs/authoring/` | Đổi cú pháp hoặc cấu trúc sách |
+| `docs/technical/` | Đổi cấu trúc, kiến trúc, giao diện, vận hành |
+| `README.md` | Thêm, đổi tên, chuyển tài liệu |
+
+Rà các chỗ nhắc tới nội dung bị đổi, kiểm tra liên kết, và báo rõ đã sửa file nào. File không liên quan thì không sửa cho có.
 
 AI được đề xuất, **không được tự sửa** file này khi chủ dự án chưa đồng ý. Nếu quy tắc cản trở công việc, nêu ra để bàn, không tự bỏ qua.

@@ -34,6 +34,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
 
+### 01/12/2026: Nhiều sách thử và trang chọn sách (trước M0)
+
+- **Đã làm:** chủ dự án duyệt thêm trang chọn sách vào M0 bước 3. Cập nhật `plan.md` (quyết định, lộ trình, tiêu chí bước 3), `AGENTS.md` (quy tắc "Sách thử nghiệm"; quy tắc cập nhật mọi file liên quan), `book-structure.md`, `architecture.md`. `README.md` không đổi vì không thêm hay chuyển tài liệu.
+- **Cách xem:** `plan.md` mục 5, bảng "Bước 3"; `AGENTS.md` mục 4 và 8.
+- **Chưa kiểm:** chưa có mã và chưa có `books/`, nên trang chọn sách chưa tồn tại.
+- **Tiếp theo:** M0 bước 1, khi chủ dự án cho phép.
+
 ### 01/12/2026: Gộp kế hoạch sửa vào file đánh giá (trước M0)
 
 - **Đã làm:** chủ dự án duyệt cách "một chủ đề, một file"; cập nhật mẫu và danh sách trong `docs/reviews/README.md`; đổi quy tắc thành "Đánh giá và kế hoạch sửa" trong `AGENTS.md`; cập nhật mô tả ở `README.md`, `architecture.md`. Không tạo thư mục mới.

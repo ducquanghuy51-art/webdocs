@@ -32,7 +32,8 @@ mdx-book/
       themes/classic/   [M1]
     server/             [M3]  nguồn sách, quyền đọc, tìm kiếm
 
-  books/                [B2]  sách mẫu, theo book-structure.md
+  books/                [B2]  sách mẫu và sách thử, mỗi cuốn một thư mục
+                              (trang chọn sách trên demo: B3)
   tests/                [B2]  kiểm tra tự động
   vendor/               [B4]  gói fast*.tgz
   dist/                 [B4]  bản dựng để đóng gói

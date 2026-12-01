@@ -38,6 +38,7 @@ Cập nhật ngày 01/12/2026, bản 4. Mục 1 là các quyết định đã ch
 | Hình `fast*` | Mỗi hình một file mã cạnh bài; bài gọi tên |
 | Công cụ soạn | Xem trước tức thì (lỗi kèm số dòng), lệnh tạo mẫu |
 | Nơi để sách thật | Chưa cần quyết định; hiện chỉ phát triển |
+| Sách thử nghiệm | Nhiều cuốn trong `books/`, mỗi cuốn một thư mục; web demo có trang chọn sách (M0 bước 3) |
 
 ### Trải nghiệm đọc
 
@@ -114,7 +115,7 @@ Vì web là dự án riêng, M0 phải thử cài `mdx-books.tgz` vào một d�
 
 ### 3.4. Cách đặt một cuốn sách
 
-Công cụ phải đọc được sách ở thư mục bất kỳ. Trong dự án chỉ để sách mẫu.
+Công cụ phải đọc được sách ở thư mục bất kỳ. Trong dự án chỉ để sách mẫu và sách thử, ở `books/`.
 
 ```
 books/derivative/
@@ -206,7 +207,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 
 | Mốc | Nội dung, theo thứ tự làm | Hoàn thành khi |
 |---|---|---|
-| **M0. Thấy được trang** | (1) Thử Next.js trên exFAT; git. (2) Đưa một bài mẫu lên màn hình, còn thô. (3) Xem trước tự cập nhật, lỗi kèm số dòng, có nút chuyển khung điện thoại, máy tính bảng, máy tính. (4) Thử đóng gói và cài `.tgz` (thư viện và một `fast*`) | Sửa bài và lưu thì trang trên máy đổi theo |
+| **M0. Thấy được trang** | (1) Thử Next.js trên exFAT; git. (2) Đưa một bài mẫu lên màn hình, còn thô. (3) Xem trước tự cập nhật, lỗi kèm số dòng, có nút chuyển khung điện thoại, máy tính bảng, máy tính; trang chọn sách đơn giản cho nhiều cuốn trong `books/`. (4) Thử đóng gói và cài `.tgz` (thư viện và một `fast*`) | Sửa bài và lưu thì trang trên máy đổi theo |
 | **M1. Hiển thị đẹp** | Các nhóm bên dưới | Chương mẫu được duyệt trên 3 cỡ màn hình, 3 chủ đề |
 | **M2. Trình đọc và sách** | Mục lục, chuyển bài, cỡ chữ, đánh dấu đã học, dẫn chiếu có xem nhanh, bìa và trang sách, phụ lục, lệnh tạo mẫu | Đọc trọn một sách mẫu nhiều chương |
 | **M3. Xuất bản và quyền đọc** | `publish` theo phiên bản, quay lại bản cũ, Supabase, đọc thử, màn hình khóa, thử iframe | Sửa sách không cần deploy; người chưa mua không lấy được bài khóa bằng bất kỳ đường nào |
@@ -249,7 +250,9 @@ Kết quả mong đợi đã ghi trong tài liệu **trước khi viết mã**.
 
 #### Bước 3: xem trước tự cập nhật và báo lỗi
 
-**Đạt được:** lưu file bài thì trang tự đổi; viết sai thì có thông báo tiếng Việt; có nút xem khung điện thoại (rộng 375), máy tính bảng (768), máy tính.
+**Đạt được:** lưu file bài thì trang tự đổi; viết sai thì có thông báo tiếng Việt; có nút xem khung điện thoại (rộng 375), máy tính bảng (768), máy tính; **trang chọn sách** tự liệt kê các cuốn trong `books/`, bấm vào một cuốn thấy danh sách bài theo thứ tự trong `book.yaml` và `chapter.yaml`, bấm vào bài thì mở bài đó.
+
+**Chưa có:** trang bìa, mục lục đẹp, nút chuyển bài (M2). Trang chọn sách còn thô. Bài chỉ dùng được các thẻ đã hỗ trợ ở bước 2.
 
 | Chủ dự án tự làm | Phải thấy |
 |---|---|
@@ -264,6 +267,11 @@ Kết quả mong đợi đã ghi trong tài liệu **trước khi viết mã**.
 | Sửa lại cho đúng, lưu | Trang hiện lại, không phải chạy lại lệnh |
 | Bấm ba nút khung | Bề rộng đổi; trang không bị cuộn ngang |
 | Tự gõ sai theo kiểu của mình | Không được âm thầm hiện trang như đúng |
+| Chép một cuốn trong `books/` thành thư mục tên mới, đổi `id` và `title` trong `book.yaml`, tải lại trang chọn sách | Thấy cuốn mới; không sửa mã, không chạy lại lệnh |
+| Mở cuốn mới, bấm từng bài | Danh sách đúng thứ tự trong file YAML; mở đúng bài |
+| Trong `chapter.yaml`, thêm tên một thư mục bài không tồn tại | Cuốn đó báo lỗi, chỉ rõ file; **các cuốn khác vẫn mở được**. Sửa lại thì hết lỗi |
+| Cho hai cuốn cùng `id` | Báo trùng `id` sách, nêu cả hai thư mục |
+| Xóa thư mục cuốn vừa chép, tải lại trang | Cuốn đó không còn trong danh sách |
 
 #### Bước 4: đóng gói và cài thử
 
