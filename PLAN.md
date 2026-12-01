@@ -106,23 +106,8 @@ Khi phát triển, web demo đọc sách ngay từ thư mục trên máy, chưa 
 
 Ổ D là exFAT, không tạo được liên kết: **dùng npm, một `package.json`, không dùng workspaces**.
 
-```
-mdx-book/
-  package.json     package mdx-books, có exports; đóng gói được thành .tgz
-  src/
-    core/          quy ước: có những loại khối nào, mỗi khối gồm gì (kiểu dữ liệu, schema)
-    compiler/      đọc bài, báo lỗi, đánh số, tạo JSON; các lệnh CLI
-    reader/        trình đọc React: biến JSON thành trang sách; component, theme
-    server/        đọc sách, kiểm tra quyền, tìm kiếm (từ M3)
-  app/             web demo Next.js, cũng là trang xem trước
-  books/           sách mẫu
-  vendor/          fast*-<phiên bản>.tgz
-  tests/           kiểm tra tự động
-  docs/            cú pháp soạn bài và tài liệu cần thiết
-```
+Cây thư mục đến mức file, quy tắc phụ thuộc giữa 4 phần mã và những chỗ chưa xác định: xem [docs/architecture.md](docs/architecture.md) (**đã duyệt**). Tóm tắt: `src/` là mã thư viện (`core`, `compiler`, `reader`, `server`), `demo/` là web xem trước, `books/` là sách mẫu.
 
-- `compiler`, `reader`, `server` chỉ phụ thuộc `core`, không gọi lẫn nhau.
-- Mỗi loại khối gồm 4 phần: khai báo (`core`), xử lý lúc build (`compiler`), vẽ ra trang (`reader`), kiểu dáng (theme).
 - Các lệnh dự kiến: `new`, `dev`, `check`, `build`, `publish`, `rollback`.
 
 Vì web là dự án riêng, M0 phải thử cài `mdx-books.tgz` vào một dự án trống. Một gói `.tgz` không mang theo được các `.tgz` khác qua đường dẫn tương đối. Phương án dự kiến: khai `fast*` là `peerDependencies`, web chép và cài các file này. **Chưa kiểm chứng.**
@@ -210,7 +195,7 @@ Tên thẻ và thuộc tính ở [docs/syntax.md](docs/syntax.md); cấu trúc s
 |---|---|---|
 | `docs/syntax.md` | Cú pháp soạn bài | Trước M0 (đã viết) |
 | `docs/book-structure.md` | Thư mục sách và các file cấu hình | Trước M0 (đã viết) |
-| `docs/architecture.md` | 4 phần mã, định dạng JSON, cách thêm loại khối | Trong M0 |
+| `docs/architecture.md` | Cấu trúc dự án, 4 phần mã, định dạng JSON, cách thêm loại khối | Phần cấu trúc đã viết; phần còn lại trong M0 |
 | `docs/theme.md` | Quy tắc theme `classic` | M1 |
 | `docs/ui-choices.md` | Lựa chọn nhỏ AI đã tự quyết | Khi có lựa chọn đầu tiên |
 | `docs/operations.md` | Đăng sách, quay lại bản cũ, sao lưu | Trước M3 |
@@ -237,12 +222,13 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 
 #### Bước 1: Next.js chạy trên ổ D
 
-**Đạt được:** một trang tối giản chạy trên máy; lệnh `npm run check` đầu tiên (kiểm kiểu và build). Chưa có gì về sách.
+**Đạt được:** một trang tối giản chạy trên máy; lệnh `npm run check` đầu tiên (kiểm kiểu và build). Trang trong `demo/` hiện một dòng chữ lấy từ file thử `src/core/probe.ts`, để biết `demo/` dùng được mã trong `src/`. Chưa có gì về sách.
 
 | Chủ dự án tự làm | Phải thấy |
 |---|---|
 | Chạy `npm run dev`, mở `http://localhost:3000` | Trang hiện ra, có chữ tiếng Việt đúng dấu |
 | Sửa dòng chữ trong file được chỉ ra, lưu | Trang đổi theo, không phải chạy lại lệnh |
+| Sửa dòng chữ trong `src/core/probe.ts`, lưu | Dòng chữ tương ứng trên trang đổi theo |
 | Tắt `npm run dev`, chạy `npm run check` | Kết thúc không lỗi |
 | Cố ý gõ sai một dòng mã được chỉ ra, chạy lại `npm run check` | Báo lỗi. Hoàn tác thì hết lỗi |
 

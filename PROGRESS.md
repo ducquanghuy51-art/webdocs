@@ -34,6 +34,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 Mục mới nhất nằm trên.
 
+### 01/12/2026: Chốt cấu trúc dự án (trước M0)
+
+- **Đã làm:** chủ dự án duyệt cấu trúc; viết `docs/architecture.md`; đổi thư mục web xem trước từ `app/` thành `demo/`; thay sơ đồ trong `PLAN.md` bằng dẫn chiếu; thêm phép thử `demo/` dùng mã trong `src/` vào tiêu chí M0 bước 1. Chỉ sửa tài liệu.
+- **Cách xem:** mở `docs/architecture.md`; xem `PLAN.md` mục 3.3 và bảng "Bước 1" ở mục 5.
+- **Chưa kiểm:** Next.js trên exFAT; `demo/` dùng mã trong `src/`.
+- **Tiếp theo:** M0 bước 1, khi chủ dự án cho phép.
+
 ### 01/12/2026: Tạo file theo dõi tiến độ
 
 - **Đã làm:** tạo `PROGRESS.md`; thêm quy tắc cập nhật vào `AGENTS.md`; chuyển trạng thái hiện tại từ `PLAN.md` sang đây.
