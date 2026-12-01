@@ -5,12 +5,10 @@ import type { BlockNode, InlineNode } from "../core/document.ts";
 import { BlockView } from "./block-view.tsx";
 import { CodeView } from "./code-view.tsx";
 import { ExerciseView } from "./exercise-view.tsx";
-import { PreviewParagraph } from "./preview-paragraph.tsx";
 import { renderInline, type InlineContext } from "./render-inline.tsx";
 import { SolutionsTabs } from "./solutions-tabs.tsx";
 
-const hasReference = (nodes: InlineNode[]): boolean =>
-  nodes.some((node) => node.type === "ref" || ("children" in node && hasReference(node.children)));
+
 // dangerouslySetInnerHTML ở đây chỉ dùng cho HTML công thức do compiler tạo bằng KaTeX.
 
 export interface BlockContext extends InlineContext {
@@ -28,15 +26,8 @@ export function renderBlocks(nodes: BlockNode[], context: BlockContext): ReactNo
           </Heading>
         );
       }
-      case "paragraph": {
-        const content = renderInline(node.children, context);
-        // Đoạn có dẫn chiếu có thể được ô xem nhanh chèn vào ngay bên dưới.
-        return !context.textOnly && !context.preview && hasReference(node.children) ? (
-          <PreviewParagraph key={index}>{content}</PreviewParagraph>
-        ) : (
-          <p key={index}>{content}</p>
-        );
-      }
+      case "paragraph":
+        return <p key={index}>{renderInline(node.children, context)}</p>;
       case "list": {
         const items = node.items.map((item, i) => <li key={i}>{renderBlocks(item, context)}</li>);
         return node.ordered ? (

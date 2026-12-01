@@ -68,8 +68,6 @@ mdx-book/
       render-inline.tsx [M2]  vẽ nội dung trong dòng, dẫn chiếu
       preview.tsx       [M2]  ô xem nhanh (chạy trên trình duyệt)
       preview-content.tsx [M2] nội dung trong ô, bỏ mã trùng (chạy trên trình duyệt)
-      preview-paragraph.tsx [M2] đoạn văn có chỗ mở ô bên dưới (chạy trên trình duyệt)
-      preview-context.ts [M2] nối đoạn văn với ô (chạy trên trình duyệt)
       preview-position.ts [M2] tính chỗ đặt ô nổi
       links.ts          [M2]  kiểu LessonHref, LinkComponent
       sections.ts       [M2]  mã neo của các mục trong bài
@@ -218,13 +216,12 @@ return content
 
 `canRead` là hàm của web (phân quyền thật thuộc M3).
 
-**Ở trình duyệt:** một thành phần `"use client"` của web tạo hàm `load(lessonId, targetId)` gọi đường trên, rồi bọc bài trong `<PreviewProvider load={load}>`. `layout` nhận `popup` (mặc định) hoặc `inline`. Không bọc thì dẫn chiếu là liên kết thường. Hàm `load` ném lỗi thì ô báo chưa tải được.
+**Ở trình duyệt:** một thành phần `"use client"` của web tạo hàm `load(lessonId, targetId)` gọi đường trên, rồi bọc bài trong `<PreviewProvider load={load}>`. Không bọc thì dẫn chiếu là liên kết thường. Hàm `load` ném lỗi thì ô báo chưa tải được.
 
 - Bài tập: `findPreview` bỏ gợi ý, lời giải. Đích nằm trong gợi ý, lời giải thì không trả nội dung.
 - Nội dung trong ô được bỏ `id`; mã bên trong hình được đổi tên, để trang không có hai phần tử trùng mã.
-- "Đi tới" bấm lại chính dẫn chiếu gốc sau khi ô đã gỡ, nên giữ cách chuyển trang của web (`linkComponent`).
-- Bấm ra ngoài thì ô đóng **sau khi cú bấm xong**, và chỗ vừa bấm được giữ đứng yên. Đóng ngay lúc nhấn chuột làm phần dưới ô `inline` dịch đi trước khi nhả chuột.
-- `inline` chỉ áp cho dẫn chiếu trong **đoạn văn**; dẫn chiếu ở chỗ khác (ví dụ trong mục danh sách không bọc đoạn) hiện ô nổi.
+- "Đi tới" bấm lại chính dẫn chiếu gốc, nên giữ cách chuyển trang của web (`linkComponent`).
+- Bấm ra ngoài thì ô đóng khi cú bấm xong, nên vuốt để cuộn trang trên màn cảm ứng không đóng ô (**chưa thử trên máy cảm ứng thật**). Kéo chọn chữ từ trong ô ra ngoài cũng không đóng.
 - Ô nổi dùng `popover` của trình duyệt (theo hiểu biết hiện tại: Chrome, Edge 114; Safari 17; Firefox 125). Trình duyệt cũ hơn **chưa thử**.
 - **Việc của web khi khóa bài:** trang của bài khóa cũng không được đọc nội dung bài. `next/link` ở bản build chính thức **tải trước** dữ liệu trang được liên kết tới, nên khóa riêng đường xem nhanh là chưa đủ.
 - Đã thử ở dự án thử, gói 0.14.0, khóa giả lập bằng biến môi trường `LOCKED_LESSON`.

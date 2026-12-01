@@ -367,7 +367,7 @@
 }
 
 /* Ô nổi. */
-[data-style="classic"] [data-block="ref-preview"][data-variant="popup"]:not([data-block="chapter"]) {
+[data-style="classic"] [data-block="ref-preview"][popover]:not([data-block="chapter"]) {
   position: fixed;
   inset: auto;
   top: 12px;
@@ -380,7 +380,7 @@
 
 /* Màn hình hẹp: tấm hiện từ mép dưới. Cùng mốc với preview-position.ts. */
 @media (max-width: 599px) {
-  [data-style="classic"] [data-block="ref-preview"][data-variant="popup"]:not([data-block="chapter"]) {
+  [data-style="classic"] [data-block="ref-preview"][popover]:not([data-block="chapter"]) {
     top: auto;
     bottom: 0;
     left: 0;
@@ -388,12 +388,6 @@
     max-height: 70vh;
     border-width: 2px 0 0;
   }
-}
-
-/* Mở ngay dưới đoạn văn. */
-[data-style="classic"] [data-block="ref-preview"][data-variant="inline"]:not([data-block="chapter"]) {
-  max-height: 60vh;
-  margin: 0.8em 0 1.4em;
 }
 
 /* Hàng nút đứng yên ở trên khi cuộn nội dung dài. */

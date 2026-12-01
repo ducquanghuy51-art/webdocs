@@ -50,34 +50,6 @@ export function useThemeChoice() {
   return useStoredChoice<ClassicThemeId>("mdx-books.theme", isClassicThemeId, "paper");
 }
 
-/** Phương án trình bày ô xem nhanh, để chủ dự án so và chọn (M2 nhóm 3). */
-export const PREVIEW_STYLES = [
-  { id: "popup", label: "Xem nhanh: 1. Ô nổi" },
-  { id: "inline", label: "2. Dưới đoạn văn" },
-] as const;
-
-export type PreviewStyleId = (typeof PREVIEW_STYLES)[number]["id"];
-
-const isPreviewStyleId = (value: unknown): value is PreviewStyleId =>
-  PREVIEW_STYLES.some((item) => item.id === value);
-
-export function usePreviewStyle() {
-  return useStoredChoice<PreviewStyleId>("mdx-books.preview-style", isPreviewStyleId, "popup");
-}
-
-export function PreviewStyleButtons() {
-  const [style, choose] = usePreviewStyle();
-  return (
-    <div data-part="toolbar" role="group" aria-label="Phương án xem nhanh">
-      {PREVIEW_STYLES.map((item) => (
-        <button key={item.id} type="button" aria-pressed={item.id === style} onClick={() => choose(item.id)}>
-          {item.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 export function ThemeButtons({
   theme,
   onChoose,

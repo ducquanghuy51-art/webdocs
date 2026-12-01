@@ -407,6 +407,8 @@ Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lư�
 
 ### M2 nhóm 3: xem nhanh dẫn chiếu (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
+**Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026 và chọn **phương án 1** (ô nổi). Phương án mở dưới đoạn văn đã gỡ; bảng phương án và dòng kiểm "Hai phương án" bên dưới giữ lại làm ghi chép lúc duyệt.
+
 Bảng này cụ thể hóa dòng "3. Xem nhanh". Yêu cầu đã chốt: xem nội dung tại chỗ, có nút đi tới, **không lộ nội dung bài khóa** (mục 3.8).
 
 **Đạt được:** bấm một dẫn chiếu thì nội dung đích hiện ngay tại chỗ, không rời bài. Ô xem nhanh có nút **Đi tới** và nút đóng; đóng bằng phím `Esc` hoặc bấm ra ngoài; đóng rồi thì tiêu điểm trở về dẫn chiếu. Bấm kèm `Ctrl`, hoặc bấm nút giữa chuột, vẫn mở liên kết như thường.

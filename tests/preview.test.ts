@@ -130,10 +130,6 @@ describe("trang bài", () => {
     expect(refs(markup)[0]).toBe('<a href="#def-a" data-part="ref" data-lesson="bai" data-target="def-a">');
   });
 
-  it("không bật xem nhanh thì đoạn văn không có gì thêm", () => {
-    expect(renderToStaticMarkup(createElement(LessonView, { lesson }))).not.toContain("data-preview-slot");
-  });
-
   it("bật xem nhanh: chưa bấm thì không có ô, không có nội dung lấy thêm", () => {
     let calls = 0;
     const markup = renderToStaticMarkup(
@@ -143,7 +139,6 @@ describe("trang bài", () => {
       ),
     );
     expect(markup).not.toContain('data-block="ref-preview"');
-    expect(markup).toContain("data-preview-slot");
     expect(calls).toBe(0);
   });
 });
@@ -175,7 +170,7 @@ describe("vị trí ô nổi", () => {
 });
 
 describe("chạy trên trình duyệt", () => {
-  it.each(["preview.tsx", "preview-content.tsx", "preview-paragraph.tsx", "preview-context.ts"])("%s", (name) => {
+  it.each(["preview.tsx", "preview-content.tsx"])("%s", (name) => {
     expect(readFileSync(path.join("src/reader", name), "utf8").startsWith('"use client";')).toBe(true);
   });
 
