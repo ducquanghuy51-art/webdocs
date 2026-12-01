@@ -111,7 +111,7 @@ Cây thư mục đến mức file, quy tắc phụ thuộc giữa 4 phần mã v
 
 - Các lệnh dự kiến: `new`, `dev`, `check`, `build`, `publish`, `rollback`.
 
-Vì web là dự án riêng, M0 phải thử cài `mdx-books.tgz` vào một dự án trống. Một gói `.tgz` không mang theo được các `.tgz` khác qua đường dẫn tương đối. Phương án dự kiến: khai `fast*` là `peerDependencies`, web chép và cài các file này. **Chưa kiểm chứng.**
+Vì web là dự án riêng, M0 phải thử cài `mdx-books.tgz` vào một dự án trống. Một gói `.tgz` không mang theo được các `.tgz` khác qua đường dẫn tương đối. Phương án dự kiến: khai `fast*` là `peerDependencies`, web chép và cài các file này. M0 bước 4 đã thử cài hai gói riêng vào một dự án ngoài; **việc khai `peerDependencies` cho `fast*` chưa làm, chưa kiểm chứng.**
 
 ### 3.4. Cách đặt một cuốn sách
 
@@ -137,7 +137,7 @@ books/derivative/
 | fastgraph.js | `@fastgraph/core` 2.1.0 | Lý thuyết đồ thị, hình học rời rạc |
 | faststat.js | `faststats-js` 1.0.0 | Thống kê |
 
-Mã gốc ở `D:\0. Web Development`. Theo tài liệu và `package.json`: ESM, không khai phụ thuộc ngoài, chạy trên Node và trình duyệt, xuất được SVG. **Chưa chạy thử.**
+Mã gốc ở `D:\0. Web Development`. Theo tài liệu và `package.json`: ESM, không khai phụ thuộc ngoài, chạy trên Node và trình duyệt, xuất được SVG. Mới chạy thử `fastcalc.js` với một đồ thị (M0 bước 4); ba thư viện còn lại **chưa chạy thử**.
 
 | Đường | Dùng cho | Cách làm | Cần deploy web |
 |---|---|---|---|
@@ -402,7 +402,7 @@ Tiêu chí chi tiết của M2 đến M5 được viết và duyệt **trước 
 | Rủi ro | Mốc thử |
 |---|---|
 | Next.js có thể lỗi trên ổ exFAT. Dự án tối giản đã chạy đạt (M0 bước 1); còn theo dõi khi dự án lớn dần. Nếu lỗi, cần quyết định chuyển sang ổ NTFS | Theo dõi |
-| Đóng gói và cài `.tgz` (thư viện và `fast*`) chưa chạy thử | M0 |
+| Đóng gói và cài `.tgz`: đã thử cài lần đầu trên cùng máy (M0 bước 4); cập nhật gói và cài trên Vercel chưa thử | Khi làm web bán sách |
 | CSS theme cũ có thể gắn chặt với HTML của pipeline cũ | M1 |
 | Màu của hình `fast*` không đổi theo chủ đề | M1 |
 | Phục vụ mô phỏng iframe qua Supabase | M3 |

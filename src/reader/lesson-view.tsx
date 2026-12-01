@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 
-import type { BlockNode, InlineNode, LessonDocument } from "../core/document";
-import { BlockView } from "./block-view";
+import type { BlockNode, InlineNode, LessonDocument } from "../core/document.ts";
+import { BlockView } from "./block-view.tsx";
 
 // dangerouslySetInnerHTML chỉ dùng cho HTML công thức do compiler tạo bằng KaTeX.
 

@@ -3,11 +3,11 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { LineCounter, parseDocument } from "yaml";
 
-import { DEFAULT_LEVELS, ID_PATTERN, type Level } from "../core/blocks";
-import { FORMAT_VERSION, type BookDocument, type LessonDocument } from "../core/document";
-import { CompileError } from "./errors";
-import { numberBook, type ChapterSource } from "./number-book";
-import { parseLesson } from "./parse-lesson";
+import { DEFAULT_LEVELS, ID_PATTERN, type Level } from "../core/blocks.ts";
+import { FORMAT_VERSION, type BookDocument, type LessonDocument } from "../core/document.ts";
+import { CompileError } from "./errors.ts";
+import { numberBook, type ChapterSource } from "./number-book.ts";
+import { parseLesson } from "./parse-lesson.ts";
 
 export interface CompiledBook {
   book: BookDocument;

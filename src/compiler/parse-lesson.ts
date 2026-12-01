@@ -13,11 +13,11 @@ import {
   PLANNED_TAGS,
   type BlockTag,
   type Level,
-} from "../core/blocks";
-import type { BlockNode, ContentBlock, InlineNode } from "../core/document";
-import { CompileError } from "./errors";
-import { mdxError } from "./mdx-errors";
-import { renderMath } from "./render-math";
+} from "../core/blocks.ts";
+import type { BlockNode, ContentBlock, InlineNode } from "../core/document.ts";
+import { CompileError } from "./errors.ts";
+import { mdxError } from "./mdx-errors.ts";
+import { renderMath } from "./render-math.ts";
 
 // Cây cú pháp do remark trả về; chỉ khai những trường được dùng.
 interface SyntaxNode {

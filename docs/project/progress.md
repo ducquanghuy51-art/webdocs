@@ -4,10 +4,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 bước 1, 2, 3 đã **Đạt**. Có trang chọn sách và xem trước tự cập nhật. Bước 4 chưa làm.
-- **Đang chờ chủ dự án:** duyệt cách làm của bước 4 (plan.md mục 5) và cho phép làm.
-- **Việc tiếp theo theo lộ trình:** M0 bước 4, bước cuối của M0.
-- **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: một số chữ Việt có dấu chồng trong công thức hiển thị lệch.
+- **Giai đoạn:** M0 bước 1, 2, 3 đã **Đạt**. Bước 4 (bước cuối của M0), AI đã làm xong phần mình.
+- **Đang chờ chủ dự án:** tự kiểm theo bảng "Bước 4" ở plan.md mục 5 (cách làm ở nhật ký).
+- **Việc tiếp theo theo lộ trình:** đóng M0 khi bước 4 được xác nhận đạt; sau đó chuẩn bị M1 nhóm 1 (chữ và màu).
+- **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: một số chữ Việt có dấu chồng trong công thức hiển thị lệch; đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
 
 ## Bảng tổng quan
 
@@ -18,7 +18,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M0.1 Next.js trên ổ D | **Đạt** | 01/12/2026 | `37504a6` |
 | M0.2 Bài mẫu lên trang | **Đạt** | 01/12/2026 | `5e184a5` |
 | M0.3 Xem trước và báo lỗi | **Đạt** | 01/12/2026 | `845f6b8` |
-| M0.4 Đóng gói và cài thử | Đang làm | | |
+| M0.4 Đóng gói và cài thử | Chờ bạn kiểm | | Xem nhật ký |
 | M1.1 Chữ và màu | Chưa làm | | |
 | M1.2 Bố cục | Chưa làm | | |
 | M1.3 Khối nền | Chưa làm | | |
@@ -33,6 +33,28 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M0 bước 4, đóng gói và cài thử
+
+**Đã làm:** thêm đuôi file vào `import` trong `src/`; thêm cấu hình dựng, ba lối vào `index.ts`, lệnh `build:lib`, `pack:lib`; sắp lại `package.json` (phiên bản 0.1.0); đóng gói `mdx-books` (khoảng 14 KB) và `fastcalc.js` (khoảng 260 KB, trong `vendor/`); tạo dự án thử `D:\mdx-books-test`. Khác danh sách đã duyệt: thêm ba file `index.ts`; sửa dòng đầu và câu hướng dẫn của `cli.ts`.
+
+**Chủ dự án tự kiểm:**
+1. Mở PowerShell tại `D:\mdx-books-test`, chạy `npm run dev`, mở `http://localhost:3100`: thấy bài mẫu.
+2. Mở `D:\mdx-books-test\package.json`: `mdx-books` và `fastcalc.js` trỏ tới `file:packages/...tgz`.
+3. Cuối trang: có đồ thị `y = x²`.
+4. Tắt máy chủ (`Ctrl+C`), chạy `npm run build`: không lỗi.
+
+**AI đã kiểm:** `npm run check` ở dự án chính đạt, 49 test. Ở dự án thử: cài được, `mdx-books` là bản chép chứ không phải liên kết, `npm run build` đạt, trang hiện đủ khối và công thức, có đồ thị, không có lỗi console. Thư mục gốc `fastcalc.js` không đổi file nào sau khi đóng gói (so 706 file, không tính `node_modules`, `.git`). Đã tắt máy chủ thử.
+
+**Phát hiện:**
+- Gọi `plot` với đoạn [-3, 3], `fastcalc.js` tự chọn khung nhìn x ∈ [-2,45; 2,45], y ∈ [-0,6; 6,6], nên đồ thị bị cắt trước x = ±3 (nơi y = 9). AI chưa tìm hiểu thư viện có tùy chọn đổi khung nhìn không. Không sửa, không viết lại phần này.
+- Cấu hình soi toàn bộ khai báo kiểu AI đặt ban đầu ở dự án thử làm build lỗi ở file của Next.js; đã đổi về mặc định (xem `architecture.md`).
+- Dự án thử: `npm audit` báo 4 mục mức thấp, cùng nguồn KaTeX cũ qua `remark-math`.
+- Trang dự án thử không có viền khối: trình đọc chưa có CSS.
+
+**Chưa kiểm:** `dist/` của `fastcalc.js` có khớp mã nguồn mới nhất không; cập nhật gói đã cài; cài trên máy khác hay Vercel; chủ dự án tự chạy.
+
+**Tiếp theo:** chủ dự án kiểm.
 
 ### 01/12/2026: Bước 3 đạt; đề xuất bước 4
 

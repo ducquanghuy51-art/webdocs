@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { ContentBlock } from "../core/document";
+import type { ContentBlock } from "../core/document.ts";
 
 interface BlockViewProps {
   block: ContentBlock;

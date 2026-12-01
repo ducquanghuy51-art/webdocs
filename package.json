@@ -1,14 +1,36 @@
 {
   "name": "mdx-books",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=20.9.0"
   },
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "mdx-books": "dist/compiler/cli.js"
+  },
+  "exports": {
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./compiler": {
+      "types": "./dist/compiler/index.d.ts",
+      "default": "./dist/compiler/index.js"
+    },
+    "./reader": {
+      "types": "./dist/reader/index.d.ts",
+      "default": "./dist/reader/index.js"
+    }
+  },
   "scripts": {
     "dev": "next dev demo -H localhost",
     "build": "next build demo",
+    "build:lib": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "pack:lib": "npm run build:lib && node -e \"fs.mkdirSync('.pack',{recursive:true})\" && npm pack --pack-destination .pack",
     "typecheck": "tsc --noEmit -p demo/tsconfig.json",
     "test": "vitest run --dir tests",
     "book:build": "tsx src/compiler/cli.ts build",
@@ -16,9 +38,6 @@
   },
   "dependencies": {
     "katex": "0.19.1",
-    "next": "16.4.6",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
     "remark-frontmatter": "5.0.0",
     "remark-math": "6.0.0",
     "remark-mdx": "3.1.1",
@@ -26,10 +45,16 @@
     "unified": "11.0.5",
     "yaml": "2.9.1"
   },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
   "devDependencies": {
     "@types/node": "22.20.7",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vitest": "5.1.2"

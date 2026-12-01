@@ -1,8 +1,8 @@
 // Kiểm id trùng, đánh số theo chương, điền chữ cho Ref.
-import { blockSpec, type CounterName } from "../core/blocks";
-import type { ContentBlock } from "../core/document";
-import { CompileError } from "./errors";
-import type { ParsedLesson } from "./parse-lesson";
+import { blockSpec, type CounterName } from "../core/blocks.ts";
+import type { ContentBlock } from "../core/document.ts";
+import { CompileError } from "./errors.ts";
+import type { ParsedLesson } from "./parse-lesson.ts";
 
 export interface LessonSource {
   file: string;

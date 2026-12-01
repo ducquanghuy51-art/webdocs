@@ -18,6 +18,7 @@ mdx-book/
   package-lock.json     [B1]  khóa phiên bản thư viện (npm tự tạo)
   .gitignore            [B1]  những thứ không đưa vào git
   .claude/launch.json   [B1]  để ứng dụng Claude chạy trang xem trước
+  tsconfig.build.json   [B4]  cấu hình dựng thư viện
 
   demo/                 [B1]  web xem trước (dự án Next.js)
     tsconfig.json             cũng là cấu hình kiểm kiểu cho src/ và tests/
@@ -38,7 +39,7 @@ mdx-book/
       books.ts          [B3]  nơi duy nhất trong demo biết thư mục sách
 
   src/                        mã thư viện
-    core/               [B2]
+    core/               [B2]  (mỗi thư mục core, compiler, reader có index.ts là lối vào, thêm ở B4)
       blocks.ts               thẻ được hỗ trợ, thuộc tính, dãy số, mức độ
       document.ts             dạng dữ liệu JSON, số phiên bản
     compiler/           [B2]
@@ -59,8 +60,9 @@ mdx-book/
   books/                [B2]  sách mẫu và sách thử, mỗi cuốn một thư mục
                               (trang chọn sách trên demo: B3)
   tests/                [B2]  kiểm tra tự động
-  vendor/               [B4]  gói fast*.tgz
-  dist/                 [B4]  bản dựng để đóng gói
+  vendor/               [B4]  gói fast*.tgz (hiện có fastcalc.js)
+  dist/                 [B4]  bản dựng để đóng gói, không đưa vào git
+  .pack/                [B4]  gói mdx-books.tgz, không đưa vào git
 
   docs/
     project/                  quản lý dự án
@@ -104,7 +106,19 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 | `npm run book:build -- <thư mục sách>` | Biên dịch một cuốn thành JSON. Sai thì dừng, không ghi file mới |
 | `npm run dev` | Chạy web xem trước ở `http://localhost:3000` |
 | `npm test` | Chạy test |
-| `npm run check` | Kiểm kiểu, test, build |
+| `npm run check` | Kiểm kiểu, test (gồm cả dựng thư viện và kiểm nội dung gói), build web xem trước |
+| `npm run build:lib` | Dựng thư viện từ `src/` ra `dist/` |
+| `npm run pack:lib` | Dựng rồi đóng gói vào `.pack/` |
+
+## Đóng gói
+
+- Trong `src/`, dòng `import` giữa các file phải ghi đuôi `.ts` hoặc `.tsx`. Khi dựng, TypeScript đổi thành `.js` (`rewriteRelativeImportExtensions`). Thiếu đuôi thì `build:lib` báo lỗi.
+- Gói gồm `dist/`, `package.json`, `README.md`. Lối vào: `mdx-books/core`, `mdx-books/compiler` (chỉ chạy trên Node), `mdx-books/reader`. Lệnh: `mdx-books build <thư mục sách>`, ghi JSON vào `.mdx-books/` tại thư mục đang đứng.
+- Dự án dùng thư viện tự cài `react` 19 và phải nạp `katex/dist/katex.min.css`. Trình đọc **chưa có CSS riêng**: kiểu tạm đang thấy ở web xem trước nằm trong `demo/`, không theo gói.
+- `"private": true` để không lỡ đăng lên npm.
+- Thư viện **chưa khai phụ thuộc vào `fast*`**. Ở phép thử, dự án ngoài tự cài `fastcalc.js` từ `.tgz`. Cách khai phụ thuộc quyết khi làm thẻ `Figure`.
+- Đóng gói `fast*`: `npm pack <thư mục gốc> --pack-destination vendor --ignore-scripts`. Lệnh lấy `dist/` có sẵn, không dựng lại.
+- Dựng lại gói mà giữ nguyên số phiên bản thì ở dự án dùng gói phải chạy lại lệnh cài file `.tgz` đó. **Chưa thử** trường hợp cập nhật này.
 
 ## Xem trước
 
@@ -137,7 +151,7 @@ Dạng chính xác nằm ở `src/core/document.ts`. Một bài gồm danh sách
 
 | Phần | Khi nào quyết |
 |---|---|
-| Công cụ đóng gói; cách dựng và xuất gói trong `dist/` | Trước M0 bước 4 |
+| Cách thư viện khai phụ thuộc vào `fast*`; cách viết file `*.fig.ts` | Khi làm thẻ `Figure` |
 | File trong `server/` | Trước M3 |
 
 ## 4. Chưa kiểm chứng
@@ -150,7 +164,8 @@ Dạng chính xác nằm ở `src/core/document.ts`. Một bài gồm danh sách
 Còn chưa kiểm chứng:
 
 - Chạy ổn định trên exFAT khi dự án lớn dần.
-- Đóng gói và cài `.tgz` (M0 bước 4).
+- Cài gói trên máy khác, trên Vercel, hoặc cập nhật gói đã cài. Mới thử cài lần đầu vào một dự án Next.js trên cùng máy (M0 bước 4, AI thử).
+- Soi toàn bộ khai báo kiểu (`skipLibCheck: false`) ở dự án thử báo 7 lỗi, không lỗi nào thuộc `mdx-books`, `fastcalc.js` hay mã dự án thử theo phép lọc theo đường dẫn; các lỗi được in ra nằm trong file của Next.js. Dự án thử dùng mặc định `skipLibCheck: true`.
 - `npm audit` báo 3 mục mức thấp: `remark-math` kéo theo KaTeX 0.16.47 qua `micromark-extension-math`. Dự án dựng công thức bằng KaTeX 0.19.1; theo hiểu biết hiện tại bản cũ không được gọi để dựng, **chưa kiểm chứng bằng công cụ**. Không dùng `npm audit fix --force` vì sẽ hạ `remark-math` về bản cũ.
 
 Ở M0 bước 2, AI đã thử: mã trong `src/` dùng thư viện ngoài, chạy được qua cả lệnh và web demo.

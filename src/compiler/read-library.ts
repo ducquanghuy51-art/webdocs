@@ -4,8 +4,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 
-import { CompileError } from "./errors";
-import { compileBook, type CompiledBook } from "./read-book";
+import { CompileError } from "./errors.ts";
+import { compileBook, type CompiledBook } from "./read-book.ts";
 
 export interface BookProblem {
   file: string;

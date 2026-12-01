@@ -1,6 +1,6 @@
 // Dạng dữ liệu JSON mà compiler tạo ra và reader hiển thị.
 
-import type { BlockTag } from "./blocks";
+import type { BlockTag } from "./blocks.ts";
 
 /** Tăng số này khi dạng dữ liệu thay đổi không tương thích. */
 export const FORMAT_VERSION = 1;

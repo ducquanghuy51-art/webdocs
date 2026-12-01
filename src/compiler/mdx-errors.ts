@@ -1,5 +1,5 @@
 // Chuyển lỗi của bộ đọc MDX sang tiếng Việt, kèm dòng và cột.
-import { CompileError } from "./errors";
+import { CompileError } from "./errors.ts";
 
 interface ParserError {
   reason?: string;

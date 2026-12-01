@@ -1,16 +1,17 @@
-// Lệnh: tsx src/compiler/cli.ts build <thư mục sách>
+#!/usr/bin/env node
+// Lệnh: mdx-books build <thư mục sách> (trong dự án này: npm run book:build -- <thư mục sách>)
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { CompileError } from "./errors";
-import { compileBook } from "./read-book";
+import { CompileError } from "./errors.ts";
+import { compileBook } from "./read-book.ts";
 
 const OUTPUT_ROOT = ".mdx-books";
 
 function main(): number {
   const [command, folder] = process.argv.slice(2);
   if (command !== "build" || !folder) {
-    console.error("Cách dùng: npm run book:build -- <thư mục sách>");
+    console.error("Cách dùng: mdx-books build <thư mục sách>");
     return 1;
   }
 
