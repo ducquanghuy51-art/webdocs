@@ -1,5 +1,5 @@
-// Chuyển sang bài trước, bài sau, đi qua cả ranh giới chương (M2 nhóm 1).
-import type { BookDocument } from "../core/document.ts";
+// Chuyển sang bài trước, bài sau, đi qua cả ranh giới chương (M2 nhóm 1) và trang phụ.
+import { readingOrder, type BookDocument } from "../core/document.ts";
 import type { LessonHref, LinkComponent } from "./links.ts";
 
 interface LessonNavProps {
@@ -12,8 +12,7 @@ interface LessonNavProps {
 
 export function LessonNav({ book, lessonId, lessonHref, linkComponent }: LessonNavProps) {
   const Link = linkComponent ?? "a";
-  // Thứ tự đọc: lần lượt các chương, trong mỗi chương lần lượt các bài.
-  const lessons = book.chapters.flatMap((chapter) => chapter.lessons);
+  const lessons = readingOrder(book);
   const position = lessons.findIndex((lesson) => lesson.id === lessonId);
   const previous = position > 0 ? lessons[position - 1] : undefined;
   const next = position >= 0 ? lessons[position + 1] : undefined;

@@ -31,12 +31,20 @@ function Ornament() {
 }
 
 /**
- * Bài đầu chương có đầu chương đầy đủ (số La Mã, tên chương, họa tiết) rồi đến tên bài.
+ * Trang phụ chỉ có tiêu đề. Bài đầu chương có đầu chương đầy đủ (số La Mã, tên chương, họa tiết) rồi đến tên bài.
  * Các bài sau chỉ có một dòng nhỏ ghi chương.
  */
 export function LessonHeader({ lesson }: { lesson: LessonDocument }) {
   const roman = romanNumeral(lesson.chapterNumber);
   const heading = <h1 data-part="lesson-title">{lesson.title}</h1>;
+
+  if (lesson.part) {
+    return (
+      <header data-block="chapter" data-variant="page">
+        {heading}
+      </header>
+    );
+  }
 
   if (lesson.lessonIndex === 1) {
     return (

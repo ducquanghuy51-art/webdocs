@@ -160,6 +160,38 @@ Hai thứ khác nhau:
 
 Thêm chương: tạo thư mục có `chapter.yaml`, rồi thêm tên thư mục vào `chapters` trong `book.yaml`. Lệnh tạo mẫu để làm tự động các bước này thuộc M2.
 
+### Trang phụ đầu và cuối sách
+
+```
+books/<sách>/
+  front-matter/
+    preface/page.mdx
+    notation/page.mdx
+  back-matter/
+    glossary/page.mdx
+    references/page.mdx
+```
+
+```yaml
+front:
+  - preface
+  - notation
+back:
+  - glossary
+  - references
+theorem-list: true
+```
+
+| Trường | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `front` | Không | **Tên thư mục** trong `front-matter/`, theo thứ tự đọc; đứng trước các chương |
+| `back` | Không | **Tên thư mục** trong `back-matter/`, theo thứ tự đọc; đứng sau các chương |
+| `theorem-list` | Không | `true` thì thêm trang "Danh sách định lý" **ở đầu phần cuối sách**. Trang này có `id` là `theorem-list`, nên không đặt `id` đó cho thứ khác |
+
+`id` trang phụ không trùng với `id` chương, bài, khối. Thư mục trang phụ không được liệt kê chỉ bị cảnh báo. Trang phụ được ghi vào `preview` như một bài. Cú pháp trong trang ở [syntax.md](syntax.md), mục "Trang phụ đầu và cuối sách".
+
+**Lưu ý về quyền đọc:** trang phụ được kiểm quyền như một bài. Bảng tra cứu soạn tay mà chép phát biểu định lý thì ai mở được trang đó cũng đọc được các phát biểu, nên đừng cho đọc thử nếu chúng thuộc bài trả phí.
+
 ## 7. Lỗi công cụ phải báo
 
 | Lỗi | Mức |
@@ -169,7 +201,9 @@ Thêm chương: tạo thư mục có `chapter.yaml`, rồi thêm tên thư mục
 | Danh sách trỏ tới thư mục không tồn tại, hoặc liệt kê hai lần | Dừng build |
 | `chapters` hoặc `lessons` rỗng | Dừng build |
 | `id` trùng hoặc sai dạng | Dừng build |
-| `preview` chứa `id` không phải chương hay bài | Dừng build |
+| `preview` chứa `id` không phải chương, bài hay trang phụ | Dừng build |
+| `front`, `back` không phải danh sách hoặc rỗng; thiếu `page.mdx`; `theorem-list` không phải `true`, `false` | Dừng build |
+| `theorem-list: true` nhưng sách chưa có định lý, bổ đề, hệ quả | **Cảnh báo**, không lập trang |
 | `cover` trỏ tới file không có, nằm ngoài thư mục sách, sai định dạng hoặc trên 5 MB | Dừng build |
 | `subtitle`, `description` không phải chữ; `authors` không phải danh sách | Dừng build |
 | Ảnh trên 500 KB | **Cảnh báo** |
@@ -187,6 +221,6 @@ Thêm chương: tạo thư mục có `chapter.yaml`, rồi thêm tên thư mục
 
 | Phần | Khi nào |
 |---|---|
-| Lời nói đầu, bảng ký hiệu, thuật ngữ, tài liệu tham khảo, phụ lục | M2 |
+| Phụ lục có khối đánh số riêng (hiện đặt thành một chương thường) | Chưa xếp lịch |
 | Mô phỏng riêng đi kèm sách | M3, M5 |
 | Phiên bản khi đăng sách (do công cụ quản lý, không khai trong YAML) | M3 |

@@ -1,6 +1,6 @@
 // Trang sách (M2 nhóm 4): bìa, tên sách, tác giả, lời giới thiệu, nút đọc và mục lục.
 // Web đặt địa chỉ trang này; thư viện chỉ đưa ra thành phần.
-import type { BookDocument } from "../core/document.ts";
+import { readingOrder, type BookDocument } from "../core/document.ts";
 import { BookImage } from "./book-image.tsx";
 import { bookLessons, ChapterList } from "./book-toc.tsx";
 import type { AssetUrl, LessonHref, LinkComponent } from "./links.ts";
@@ -43,6 +43,8 @@ interface BookPageProps {
 export function BookPage({ book, lessonHref, linkComponent, assetUrl }: BookPageProps) {
   const Link = linkComponent ?? "a";
   const lessons = bookLessons(book);
+  // "Bắt đầu đọc" tới trang đầu tiên, kể cả trang phụ; "Đọc tiếp" chỉ xét các bài.
+  const [first] = readingOrder(book);
   const readLink = (lessonId: string, label: string) => (
     <Link key={lessonId} href={lessonHref(lessonId)} data-part="start">
       {label}
@@ -57,12 +59,12 @@ export function BookPage({ book, lessonHref, linkComponent, assetUrl }: BookPage
             <h1 data-part="book-title">{book.title}</h1>
             {book.subtitle ? <p data-part="subtitle">{book.subtitle}</p> : null}
             {book.authors ? <p data-part="authors">{book.authors.join(", ")}</p> : null}
-            {lessons[0] ? (
+            {first ? (
               <StartReading
                 bookId={book.id}
                 lessonIds={lessons.map((lesson) => lesson.id)}
                 // Liên kết dựng sẵn ở máy chủ, nên web đưa thành phần liên kết nào cũng được.
-                start={readLink(lessons[0].id, "Bắt đầu đọc")}
+                start={readLink(first.id, "Bắt đầu đọc")}
                 resume={lessons.map((lesson) => readLink(lesson.id, "Đọc tiếp"))}
               />
             ) : null}

@@ -34,7 +34,9 @@ function main(): number {
       writeFileSync(file, asset.bytes);
     }
 
-    console.log(`Đã build "${book.title}": ${lessons.length} bài, ghi vào ${output.replaceAll("\\", "/")}/`);
+    const extra = lessons.filter((lesson) => lesson.part).length;
+    const count = `${lessons.length - extra} bài${extra ? `, ${extra} trang phụ` : ""}`;
+    console.log(`Đã build "${book.title}": ${count}, ghi vào ${output.replaceAll("\\", "/")}/`);
     return 0;
   } catch (error) {
     if (error instanceof CompileError) {

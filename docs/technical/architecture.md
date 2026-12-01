@@ -56,6 +56,7 @@ mdx-book/
       read-book.ts            đọc book.yaml, chapter.yaml, các bài
       parse-lesson.ts         đọc một bài MDX, kiểm thẻ và thuộc tính
       number-book.ts          kiểm id trùng, đánh số, điền chữ cho Ref
+      statement-list.ts [M2]  lập trang "Danh sách định lý"
       render-math.ts          dựng công thức
       highlight-code.ts [M1]  tô màu mã lúc build (shiki)
       run-figure.ts     [M1]  chạy file *.fig.ts trong tiến trình Node riêng
@@ -75,6 +76,7 @@ mdx-book/
       preview-content.tsx [M2] nội dung trong ô, bỏ mã trùng (chạy trên trình duyệt)
       preview-position.ts [M2] tính chỗ đặt ô nổi
       book-page.tsx     [M2]  trang sách và bìa
+      statement-list.tsx [M2] hiện danh sách định lý
       book-image.tsx    [M2]  hiện ảnh có sẵn
       resume.ts         [M2]  chọn "Bắt đầu đọc" hay "Đọc tiếp"
       links.ts          [M2]  kiểu LessonHref, LinkComponent
@@ -257,6 +259,16 @@ Tên file tính từ nội dung ảnh. Dự án gọi thẳng `compileBook` thì
 
 **Trang sách:** web đặt địa chỉ, dùng `<BookPage book={book} lessonHref={...} linkComponent={Link} assetUrl={assetUrl} />`, trong cùng `ClassicTheme` và `ProgressProvider` như trang bài. `BookCover` dùng riêng được, ví dụ ở danh sách sách. Liên kết đọc được dựng ở máy chủ; khi mã chưa chạy nút là "Bắt đầu đọc".
 
+## Trang phụ và danh sách định lý (M2 nhóm 5)
+
+Trang phụ và trang danh sách định lý **là bài**: mỗi trang có một file `lessons/<id>.json`, thêm trường `part` (`front` hoặc `back`), `chapterNumber` là 0. `book.json` liệt kê chúng ở `front`, `back`. `LessonView`, mục lục, chuyển bài, trang sách và xem nhanh tự xử lý.
+
+**Web dùng thư viện phải làm** (đã làm ở dự án thử, gói 0.16.0):
+
+- Lấy danh sách trang bằng `readingOrder(book)` từ `mdx-books/core`, không chỉ duyệt `chapters`. Áp cho việc dựng trang, đường xem nhanh và đường trả ảnh; nếu chỉ duyệt chương thì trang phụ báo không tồn tại.
+- **Không đặt `<LessonDone>` ở trang có `part`.**
+- Kiểm quyền trang phụ theo `id` như một bài. Trang `theorem-list` chỉ có số và tên nên được hiện cả mục của bài khóa; bấm vào thì trang bài vẫn tự kiểm quyền.
+
 ## Xem trước
 
 - Web demo đọc thẳng file nguồn và biên dịch mỗi lần tải trang; không cần `book:build`.
@@ -285,7 +297,9 @@ Tiến trình riêng **không phải hộp cách ly**: file hình có quyền nh
 
 Web xem trước biên dịch lại mỗi lần tải trang, nên mỗi hình chạy lại một lần; **chưa đo** với sách nhiều hình, và chưa lưu đệm.
 
-## Dữ liệu JSON (phiên bản định dạng 8)
+## Dữ liệu JSON (phiên bản định dạng 9)
+
+Phiên bản 9 (M2 nhóm 5): bài có thể có `part`; `book.json` thêm `front`, `back`; thêm khối `Reference` và nội dung `statements` của trang danh sách định lý. JSON cũ phải build lại.
 
 Phiên bản 8 (M2 nhóm 4): khối `Figure` dùng ảnh có sẵn có trường `image` (`lessonId`, `file`, `alt`, `width`, `height`) thay cho `figure`; `book.json` thêm `subtitle`, `authors`, `description`, `cover` khi sách có khai. JSON cũ phải build lại.
 

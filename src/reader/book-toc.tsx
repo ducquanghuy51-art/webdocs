@@ -1,6 +1,6 @@
 // Mục lục của cả cuốn (M2 nhóm 1). Không cần mã chạy trên trình duyệt: đóng mở là việc
 // của thẻ details, đi lại là việc của liên kết.
-import type { BookDocument, LessonDocument } from "../core/document.ts";
+import type { BookDocument, LessonDocument, PageLink } from "../core/document.ts";
 import { romanNumeral } from "./lesson-header.tsx";
 import type { LessonHref, LinkComponent } from "./links.ts";
 import { renderInline } from "./render-inline.tsx";
@@ -20,49 +20,58 @@ export function ChapterList({ book, lesson, lessonHref, linkComponent }: BookToc
   const Link = linkComponent ?? "a";
   const sections = lesson ? lessonSections(lesson) : [];
 
+  /** Một trang trong mục lục; trang đang đọc kèm các mục bên trong. Trang phụ không có dấu đã học. */
+  const page = (item: PageLink, markable: boolean) => {
+    const current = item.id === lesson?.id;
+    return (
+      <li key={item.id}>
+        <Link
+          href={lessonHref(item.id)}
+          data-part="lesson-link"
+          aria-current={current ? "page" : undefined}
+        >
+          {item.title}
+          {markable ? <DoneMark bookId={book.id} lessonId={item.id} /> : null}
+        </Link>
+        {current && sections.length ? (
+          <ul data-part="sections">
+            {sections.map(({ anchor, heading }) => {
+              const text = renderInline(heading.children, {
+                lessonId: item.id,
+                Link,
+                textOnly: true,
+              });
+              return (
+                <li key={anchor} data-level={heading.depth}>
+                  {/* Mục của bài đang đọc nằm ngay trong trang. */}
+                  <a href={`#${anchor}`}>{text}</a>
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
+      </li>
+    );
+  };
+  const extra = (part: "front" | "back") =>
+    book[part] ? (
+      <li key={part} data-matter={part}>
+        <ol data-part="lessons">{book[part].map((item) => page(item, false))}</ol>
+      </li>
+    ) : null;
+
   return (
     <ol data-part="chapters">
+      {extra("front")}
       {book.chapters.map((chapter) => (
         <li key={chapter.id}>
           <span data-part="chapter">
             Chương {romanNumeral(chapter.number)} · {chapter.title}
           </span>
-          <ol data-part="lessons">
-            {chapter.lessons.map((item) => {
-              const current = item.id === lesson?.id;
-              return (
-                <li key={item.id}>
-                  <Link
-                    href={lessonHref(item.id)}
-                    data-part="lesson-link"
-                    aria-current={current ? "page" : undefined}
-                  >
-                    {item.title}
-                    <DoneMark bookId={book.id} lessonId={item.id} />
-                  </Link>
-                  {current && sections.length ? (
-                    <ul data-part="sections">
-                      {sections.map(({ anchor, heading }) => {
-                        const text = renderInline(heading.children, {
-                          lessonId: item.id,
-                          Link,
-                          textOnly: true,
-                        });
-                        return (
-                          <li key={anchor} data-level={heading.depth}>
-                            {/* Mục của bài đang đọc nằm ngay trong trang. */}
-                            <a href={`#${anchor}`}>{text}</a>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ol>
+          <ol data-part="lessons">{chapter.lessons.map((item) => page(item, true))}</ol>
         </li>
       ))}
+      {extra("back")}
     </ol>
   );
 }

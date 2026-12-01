@@ -5,12 +5,19 @@ import { LineCounter, parseDocument } from "yaml";
 
 import { assetPath, type ImageFile } from "../core/assets.ts";
 import { DEFAULT_LEVELS, ID_PATTERN, type Level } from "../core/blocks.ts";
-import { FORMAT_VERSION, type BookDocument, type LessonDocument } from "../core/document.ts";
+import {
+  FORMAT_VERSION,
+  type BookDocument,
+  type LessonDocument,
+  type PageLink,
+  type PagePart,
+} from "../core/document.ts";
 import { CompileError } from "./errors.ts";
-import { numberBook, type ChapterSource } from "./number-book.ts";
+import { numberBook, type ChapterSource, type LessonSource } from "./number-book.ts";
 import { parseLesson, type LoadedFigure } from "./parse-lesson.ts";
 import { isInside, readImage, type LoadedImage } from "./read-image.ts";
 import { figurePath, isImageSource, runFigure } from "./run-figure.ts";
+import { emptyStatementPage, fillStatementPage, hasStatements } from "./statement-list.ts";
 
 export interface CompiledBook {
   book: BookDocument;
@@ -153,7 +160,7 @@ export function compileBook(bookFolder: string): CompiledBook {
   const meta = readYaml(
     bookFile,
     ["id", "title", "theme", "chapters"],
-    ["subtitle", "authors", "description", "cover", "preview", "levels"],
+    ["subtitle", "authors", "description", "cover", "preview", "levels", "front", "back", "theorem-list"],
   );
   const bookId = identifier(bookFile, meta);
   const bookTitle = text(bookFile, meta, "title");
@@ -223,18 +230,72 @@ export function compileBook(bookFolder: string): CompiledBook {
     return { source, title: text(chapterFile, data, "title") };
   });
 
-  numberBook(chapters.map((chapter) => chapter.source));
+  /** Đọc các trang phụ của một phần: `front-matter/<tên>/page.mdx`. */
+  const readPages = (part: PagePart): LessonSource[] => {
+    const folder = path.join(root, `${part}-matter`);
+    const names = meta[part] === undefined ? [] : stringList(bookFile, meta, part);
+    if (names.length || existsSync(folder)) {
+      checkFolders(bookFile, folder, names, "page.mdx", warnings);
+    }
+    return names.map((name) => {
+      const file = path.join(folder, name, "page.mdx");
+      // Trang phụ không có Figure, nên không có hình hay ảnh để đọc.
+      const noFigure = (): never => {
+        throw new Error("Trang phụ chưa nhận hình.");
+      };
+      return {
+        file: display(file),
+        parsed: parseLesson(readText(file), display(file), levels, noFigure, "page"),
+      };
+    });
+  };
+  const front = readPages("front");
+  const back = readPages("back");
+
+  const listed = meta["theorem-list"];
+  if (listed !== undefined && typeof listed !== "boolean") {
+    throw new CompileError(display(bookFile), "theorem-list chỉ nhận true hoặc false.");
+  }
+  const sources = chapters.map((chapter) => chapter.source);
+  let statementPage: LessonSource | undefined;
+  if (listed && hasStatements(sources)) {
+    statementPage = emptyStatementPage(display(bookFile));
+    // Đứng đầu phần cuối sách.
+    back.unshift(statementPage);
+  } else if (listed) {
+    warnings.push(`${display(bookFile)}: sách chưa có định lý, bổ đề, hệ quả nào, nên không lập danh sách.`);
+  }
+
+  numberBook(sources, front, back);
+  if (statementPage) fillStatementPage(statementPage, chapters, warnings);
 
   if (meta.preview !== undefined) {
-    const allowed = new Set(
-      chapters.flatMap((c) => [c.source.id, ...c.source.lessons.map((l) => l.parsed.id)]),
-    );
+    const allowed = new Set([
+      ...chapters.flatMap((c) => [c.source.id, ...c.source.lessons.map((l) => l.parsed.id)]),
+      ...[...front, ...back].map((page) => page.parsed.id),
+    ]);
     for (const id of stringList(bookFile, meta, "preview")) {
       if (!allowed.has(id)) {
-        throw new CompileError(display(bookFile), `preview có "${id}" không phải id chương hay bài.`);
+        throw new CompileError(display(bookFile), `preview có "${id}" không phải id chương, bài hay trang phụ.`);
       }
     }
   }
+
+  const links = (pages: LessonSource[]): PageLink[] =>
+    pages.map(({ parsed }) => ({ id: parsed.id, title: parsed.title }));
+  const pageDocuments = (part: PagePart, pages: LessonSource[]): LessonDocument[] =>
+    pages.map(({ parsed }, index) => ({
+      formatVersion: FORMAT_VERSION,
+      bookId,
+      part,
+      chapterId: "",
+      chapterNumber: 0,
+      chapterTitle: "",
+      lessonIndex: index + 1,
+      id: parsed.id,
+      title: parsed.title,
+      blocks: parsed.blocks,
+    }));
 
   return {
     warnings,
@@ -245,6 +306,8 @@ export function compileBook(bookFolder: string): CompiledBook {
       title: bookTitle,
       ...details,
       ...(cover ? { cover } : {}),
+      ...(front.length ? { front: links(front) } : {}),
+      ...(back.length ? { back: links(back) } : {}),
       chapters: chapters.map(({ source, title }, index) => ({
         id: source.id,
         title,
@@ -252,18 +315,23 @@ export function compileBook(bookFolder: string): CompiledBook {
         lessons: source.lessons.map(({ parsed }) => ({ id: parsed.id, title: parsed.title })),
       })),
     },
-    lessons: chapters.flatMap(({ source, title: chapterTitle }, index) =>
-      source.lessons.map(({ parsed }, lessonPosition) => ({
-        formatVersion: FORMAT_VERSION,
-        bookId,
-        chapterId: source.id,
-        chapterNumber: index + 1,
-        chapterTitle,
-        lessonIndex: lessonPosition + 1,
-        id: parsed.id,
-        title: parsed.title,
-        blocks: parsed.blocks,
-      })),
-    ),
+    // Theo thứ tự đọc, gồm cả trang phụ.
+    lessons: [
+      ...pageDocuments("front", front),
+      ...chapters.flatMap(({ source, title: chapterTitle }, index) =>
+        source.lessons.map(({ parsed }, lessonPosition): LessonDocument => ({
+          formatVersion: FORMAT_VERSION,
+          bookId,
+          chapterId: source.id,
+          chapterNumber: index + 1,
+          chapterTitle,
+          lessonIndex: lessonPosition + 1,
+          id: parsed.id,
+          title: parsed.title,
+          blocks: parsed.blocks,
+        })),
+      ),
+      ...pageDocuments("back", back),
+    ],
   };
 }

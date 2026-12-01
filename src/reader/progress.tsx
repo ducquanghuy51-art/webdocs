@@ -25,7 +25,7 @@ function useProgress(bookId: string) {
   return { ...snapshot, setDone: state.setDone };
 }
 
-/** Nút ở cuối bài. */
+/** Nút ở cuối bài. Web không đặt nút này ở trang phụ (bài có trường `part`). */
 export function LessonDone({ bookId, lessonId }: { bookId: string; lessonId: string }) {
   const { done, error, setDone } = useProgress(bookId);
   if (!done) return null;

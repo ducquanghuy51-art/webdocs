@@ -607,15 +607,47 @@ Nên khai đủ `xMin`, `xMax`, `yMin`, `yMax` và `yClip`; để thư viện t�
 
 | Thuộc tính | Bắt buộc | Ý nghĩa |
 |---|---|---|
-| `to` | Có | `id` của khối, công thức, bảng, hình, bài tập hoặc bài trong cùng cuốn sách |
+| `to` | Có | `id` của khối, công thức, bảng, hình, bài tập, tài liệu tham khảo, bài hoặc trang phụ trong cùng cuốn sách |
 
 ```mdx
 Theo <Ref to="thm-continuity" />, hàm số liên tục tại điểm có đạo hàm.
 ```
 
-- Công cụ tự điền chữ: "Định lý 1.2", "Hình 1.1", "(1.1)". Dẫn tới bài thì hiện tiêu đề bài.
+- Công cụ tự điền chữ: "Định lý 1.2", "Hình 1.1", "(1.1)", "[1]" (tài liệu tham khảo). Dẫn tới bài hay trang phụ thì hiện tiêu đề.
 - Người đọc xem nhanh nội dung tại chỗ và có nút đi tới. Nội dung bài khóa không bị lộ.
 - Chỉ dẫn được tới thứ có `id`. Chưa dẫn chiếu được sang cuốn khác.
+
+### Trang phụ đầu và cuối sách
+
+Lời nói đầu, lộ trình học, bảng ký hiệu, bảng thuật ngữ, tài liệu tham khảo là **trang phụ**. Mỗi trang là một file `page.mdx` (cách khai ở [book-structure.md](book-structure.md)), mở đầu bằng `id` và `title`, soạn bằng đúng cú pháp của bài.
+
+**Không dùng khối được đánh số** trong trang phụ: `Definition`, `Theorem`, `Lemma`, `Corollary`, `Example`, `Method`, `Exercise`, `Equation`, `Table`, `Figure`. Trang phụ không thuộc chương nào để đánh số. Bảng và công thức viết kiểu thường vẫn dùng được; **trang phụ chưa có hình**.
+
+Bảng ký hiệu và bảng thuật ngữ **soạn tay** bằng bảng Markdown; công cụ không tự gom và không kiểm chúng.
+
+### `Reference`: tài liệu tham khảo
+
+Mỗi thẻ là một tài liệu. **Chỉ đặt trong trang phụ**, không đặt trong khối khác; bên trong chỉ viết đoạn văn.
+
+| Thuộc tính | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `id` | Có | Mã tài liệu, nên bắt đầu bằng `ref-` |
+
+```mdx
+<Reference id="ref-sample-book">
+
+Tên tác giả, *Tên sách*, nhà xuất bản, năm.
+
+</Reference>
+```
+
+Số 1, 2, 3 đánh chung cả cuốn theo thứ tự đọc. Trong bài, dẫn tới bằng `<Ref to="ref-sample-book" />`, hiện thành `[1]`. Chưa có trích dẫn kèm số trang.
+
+### Danh sách định lý
+
+Không soạn. Khai `theorem-list: true` trong `book.yaml` thì công cụ lập trang gồm mọi **Định lý, Bổ đề, Hệ quả**, chia theo chương, chỉ có số và tên (không có phát biểu). Nên đặt `id` cho các khối này; khối không có `id` thì danh sách chỉ dẫn tới đầu bài và build cảnh báo.
+
+Ví dụ chạy thật: `books/calculus-intro/`.
 
 ## 10. Bài mẫu ghép lại
 
@@ -713,6 +745,8 @@ Công cụ phải **dừng build** và báo `tệp:dòng:cột` kèm lời giả
 | Công thức sai cú pháp | `$\frac{1}{$` | Sửa công thức |
 | `import`, `export`, `{...}`, HTML | `<br>`, `{1 + 1}` | Bỏ |
 | Dùng `#` hoặc đặt tiêu đề trong khối | | Dùng `##` ngoài khối |
+| Khối được đánh số trong trang phụ | `Theorem` trong lời nói đầu | Chuyển vào bài, hoặc viết thành chữ thường |
+| `Reference` đặt trong bài | | Đưa vào trang phụ |
 
 ## 13. Điểm bổ sung đã duyệt
 
@@ -729,5 +763,5 @@ Thay đổi cú pháp về sau phải được chủ dự án duyệt.
 
 | Phần | Khi nào |
 |---|---|
-| Lời nói đầu, bảng ký hiệu, thuật ngữ, tài liệu tham khảo, trích dẫn | M2 |
+| Trích dẫn kèm số trang; chỉ mục theo từ khóa; thuật ngữ, ký hiệu tự gom; phụ lục có khối đánh số riêng; hình trong trang phụ | Chưa xếp lịch |
 | Video, âm thanh, mô phỏng, 3D, cấu tạo phân tử | M5 |

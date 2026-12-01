@@ -1,7 +1,7 @@
 // Quy ước về các thẻ được hỗ trợ. Nguồn: docs/authoring/syntax.md.
 
 /** Tên dãy số. Các thẻ cùng dãy đếm chung trong một chương. */
-export type CounterName = "statement" | "exercise" | "equation" | "table" | "figure";
+export type CounterName = "statement" | "exercise" | "equation" | "table" | "figure" | "reference";
 
 export interface BlockSpec {
   /** Chữ người đọc nhìn thấy. */
@@ -205,6 +205,15 @@ export const BLOCKS = {
     ordinary: true,
     mayBeEmpty: true,
   },
+  /** Một tài liệu tham khảo. Chỉ đặt trong trang phụ; đánh số chung cả cuốn. */
+  Reference: {
+    label: "Tài liệu",
+    counter: "reference",
+    requiredAttributes: ["id"],
+    optionalAttributes: [],
+    allowedChildren: [],
+    paragraphsOnly: true,
+  },
   Exercise: {
     label: "Bài tập",
     counter: "exercise",
@@ -251,5 +260,8 @@ export const DEFAULT_LEVELS: readonly Level[] = [
   { id: "applied", label: "Vận dụng" },
   { id: "advanced", label: "Nâng cao" },
 ];
+
+/** Các khối vào trang "Danh sách định lý" do công cụ tự lập. */
+export const LISTED_STATEMENTS: readonly BlockTag[] = ["Theorem", "Lemma", "Corollary"];
 
 export const ID_PATTERN = /^[a-z][a-z0-9-]*$/;

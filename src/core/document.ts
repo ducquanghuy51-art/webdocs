@@ -5,7 +5,7 @@ import type { BlockTag } from "./blocks.ts";
 import type { CodeLanguage } from "./languages.ts";
 
 /** Tăng số này khi dạng dữ liệu thay đổi không tương thích. */
-export const FORMAT_VERSION = 8;
+export const FORMAT_VERSION = 9;
 
 /** Một mẩu mã. `kind` chỉ có ở phần được tô màu. */
 export interface CodeToken {
@@ -62,19 +62,57 @@ export type BlockNode =
   | { type: "table"; align: ColumnAlign[]; header: InlineNode[][]; rows: InlineNode[][][] }
   /** Mỗi phần tử của `lines` là một dòng, gồm các mẩu mã. */
   | { type: "code"; language: CodeLanguage; lines: CodeToken[][] }
+  /** Chỉ có ở trang "Danh sách định lý": số và tên, **không có phát biểu**. */
+  | { type: "statements"; chapters: StatementGroup[] }
   | ContentBlock;
+
+export interface StatementGroup {
+  number: number;
+  title: string;
+  items: StatementEntry[];
+}
+
+export interface StatementEntry {
+  lessonId: string;
+  /** `id` của khối; không có thì liên kết chỉ tới đầu bài. */
+  target?: string;
+  label: string;
+  number: string;
+  title?: InlineNode[];
+}
+
+export type PagePart = "front" | "back";
+
+export interface PageLink {
+  id: string;
+  title: string;
+}
 
 export interface LessonDocument {
   formatVersion: number;
   bookId: string;
+  /**
+   * Chỉ có ở trang phụ đầu hoặc cuối sách. Trang phụ không thuộc chương nào: `chapterId`,
+   * `chapterTitle` rỗng, `chapterNumber` là 0.
+   */
+  part?: PagePart;
   chapterId: string;
   chapterNumber: number;
   chapterTitle: string;
-  /** Vị trí của bài trong chương, bắt đầu từ 1. */
+  /** Vị trí của bài trong chương (hoặc của trang phụ trong phần của nó), bắt đầu từ 1. */
   lessonIndex: number;
   id: string;
   title: string;
   blocks: BlockNode[];
+}
+
+/** Mọi trang theo thứ tự đọc: trang đầu sách, các bài theo chương, trang cuối sách. */
+export function readingOrder(book: BookDocument): PageLink[] {
+  return [
+    ...(book.front ?? []),
+    ...book.chapters.flatMap((chapter) => chapter.lessons),
+    ...(book.back ?? []),
+  ];
 }
 
 export interface BookDocument {
@@ -87,6 +125,10 @@ export interface BookDocument {
   description?: string[];
   /** Ảnh bìa. Ai cũng xem được, kể cả người chưa mua. */
   cover?: ImageFile;
+  /** Trang phụ đầu sách, theo thứ tự đọc. */
+  front?: PageLink[];
+  /** Trang phụ cuối sách, theo thứ tự đọc. */
+  back?: PageLink[];
   chapters: {
     id: string;
     title: string;

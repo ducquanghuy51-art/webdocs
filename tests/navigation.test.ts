@@ -146,7 +146,8 @@ describe("đi lại không cần mã chạy trên trình duyệt", () => {
 
 describe("sách mẫu nhiều chương", () => {
   it("dẫn chiếu qua lại giữa hai chương đều tới được", () => {
-    const { lessons } = compileBook("books/calculus-intro");
+    const { lessons: all } = compileBook("books/calculus-intro");
+    const lessons = all.filter((l) => !l.part);
     expect(lessons.map((l) => [l.id, l.chapterNumber])).toEqual([
       ["limit-idea", 1],
       ["difference-quotient", 2],
@@ -155,11 +156,17 @@ describe("sách mẫu nhiều chương", () => {
     // Bài gốc có một dẫn chiếu xuôi (chương 1 sang 2) và một dẫn chiếu ngược.
     expect(anchors(first!)).toContain("/doc/difference-quotient#def-point-derivative");
     expect(anchors(second!)).toContain("/doc/limit-idea#def-limit");
-    // Mọi đích đều có thật trong trang đích.
-    for (const target of [...anchors(first!), ...anchors(second!)]) {
+    // Mọi đích đều có thật trong đúng trang đích, kể cả trang phụ.
+    const pages = new Map(
+      all.map((lesson) => [href(lesson.id), render(createElement(LessonView, { lesson, lessonHref: href }))]),
+    );
+    let checked = 0;
+    for (const target of [...pages.values()].flatMap(anchors)) {
       const [page, anchor] = target!.split("#");
-      const html = page === "" ? null : page!.endsWith("limit-idea") ? first! : second!;
-      if (html && anchor) expect(html).toContain(`id="${anchor}"`);
+      if (page === "" || !anchor) continue;
+      expect(pages.get(page!), target).toContain(`id="${anchor}"`);
+      checked += 1;
     }
+    expect(checked).toBeGreaterThanOrEqual(2);
   }, 60_000);
 });

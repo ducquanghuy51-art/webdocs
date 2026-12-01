@@ -8,6 +8,7 @@ import { ExerciseView } from "./exercise-view.tsx";
 import type { AssetUrl } from "./links.ts";
 import { renderInline, type InlineContext } from "./render-inline.tsx";
 import { SolutionsTabs } from "./solutions-tabs.tsx";
+import { StatementList } from "./statement-list.tsx";
 
 
 // dangerouslySetInnerHTML ở đây chỉ dùng cho HTML công thức do compiler tạo bằng KaTeX.
@@ -71,6 +72,8 @@ export function renderBlocks(nodes: BlockNode[], context: BlockContext): ReactNo
       }
       case "code":
         return <CodeView key={index} node={node} />;
+      case "statements":
+        return <StatementList key={index} chapters={node.chapters} context={context} />;
       case "block":
         if (node.tag === "Exercise") {
           return (

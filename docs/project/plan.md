@@ -407,6 +407,8 @@ Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lư�
 
 ### M2 nhóm 5: đầu và cuối sách (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
+**Ghi chú khi làm (01/12/2026):** đề xuất có hai chỗ trái nhau: một dòng nói trang phụ "được có `images/` riêng", trong khi `Figure` bị cấm (khối được đánh số) và mục "Chưa có" ghi trang phụ chưa có hình. AI làm theo phía chặt hơn: **trang phụ chưa có hình**. Chờ chủ dự án xác nhận khi kiểm. Chữ trong đề xuất bên dưới giữ nguyên.
+
 Bảng này cụ thể hóa dòng "5. Đầu, cuối sách": lời nói đầu, bảng ký hiệu, thuật ngữ, danh sách định lý, tài liệu tham khảo.
 
 **Nhu cầu từ sách thật.** AI đã xem (chỉ đọc) cuốn lý thuyết đồ thị trong thư mục sách để bán. Đầu sách có lời nói đầu (văn xuôi, tiêu đề, danh sách), lộ trình học (bảng) và bảng ký hiệu (bảng có công thức). Cuối sách có bảng tra cứu định lý và thuật ngữ Việt – Anh (hai bảng soạn tay) và tài liệu tham khảo (danh sách chia nhóm). Chỉ xem các trang đã dựng sẵn của **một cuốn**.

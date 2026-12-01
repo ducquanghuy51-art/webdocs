@@ -40,9 +40,12 @@ export function PreviewBody({ content, assetUrl }: { content: PreviewContent; as
   if (content.kind === "lesson") {
     return (
       <>
-        <p data-part="chapter-line">
-          Chương {romanNumeral(content.chapterNumber)} · {content.chapterTitle}
-        </p>
+        {/* Trang phụ không thuộc chương nào. */}
+        {content.chapterNumber > 0 ? (
+          <p data-part="chapter-line">
+            Chương {romanNumeral(content.chapterNumber)} · {content.chapterTitle}
+          </p>
+        ) : null}
         <p data-part="lesson-name">{content.title}</p>
         {content.objectives ? renderBlocks([withoutIds(content.objectives)], context) : null}
       </>

@@ -205,3 +205,128 @@
 [data-style="classic"] [data-nav="top"]:has(~ [data-part="book-shell"]) > [data-part="toolbar-row"] {
   margin: 0 auto;
 }
+
+/* ---------- Trang phụ đầu, cuối sách (M2 nhóm 5) ---------- */
+
+/* Đầu trang chỉ có tiêu đề. */
+[data-style="classic"] [data-block="chapter"][data-variant="page"] {
+  margin: 2.4em 0 1.8em;
+  text-align: center;
+}
+
+/* Trong mục lục, trang phụ đứng sát lề như tên chương và cách phần bên cạnh bằng đường kẻ. */
+[data-style="classic"] :is([data-block="toc"], [data-part="contents"]) li[data-matter] > [data-part="lessons"] {
+  padding-left: 0;
+}
+
+[data-style="classic"] :is([data-block="toc"], [data-part="contents"]) li[data-matter="front"] {
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid var(--line);
+}
+
+[data-style="classic"] :is([data-block="toc"], [data-part="contents"]) li[data-matter="back"] {
+  margin-top: 0.8em;
+  padding-top: 0.4em;
+  border-top: 1px solid var(--line);
+}
+
+/* Tài liệu tham khảo: số bên trái, nội dung thẳng một cột. */
+[data-style="classic"] [data-block="reference"]:not([data-block="chapter"]) {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr);
+  margin: 0.6em 0;
+  overflow-wrap: break-word;
+}
+
+[data-style="classic"] [data-block="reference"] > [data-part="number"] {
+  color: var(--accent);
+}
+
+[data-style="classic"] [data-block="reference"] > [data-part="body"] p {
+  margin: 0 0 0.4em;
+  text-align: left;
+  text-indent: 0;
+}
+
+/* ---------- Danh sách định lý ---------- */
+
+[data-style="classic"] [data-part="statements"] h2 {
+  font-size: 1.1em;
+  font-style: italic;
+}
+
+[data-style="classic"] [data-part="statements"] ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Phương án 1: mỗi mục một dòng chữ. */
+[data-style="classic"] [data-part="statements"] [data-part="statement"] {
+  display: block;
+  padding: 0.3em 0 0.3em 1.2em;
+  color: inherit;
+  overflow-wrap: break-word;
+  text-decoration: none;
+}
+
+[data-style="classic"] [data-part="statements"] [data-part="statement"] > [data-part="label"] {
+  color: var(--accent);
+}
+
+[data-style="classic"] [data-part="statements"] [data-part="statement"] > [data-part="title"] {
+  margin-left: 0.3em;
+}
+
+[data-style="classic"] [data-part="statements"] [data-part="statement"] > [data-part="title"]::before {
+  content: "(";
+}
+
+[data-style="classic"] [data-part="statements"] [data-part="statement"] > [data-part="title"]::after {
+  content: ")";
+}
+
+[data-style="classic"] [data-part="statements"] a[data-part="statement"]:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+@media (pointer: coarse) {
+  [data-style="classic"] [data-part="statements"] [data-part="statement"] {
+    min-height: 44px;
+    align-content: center;
+  }
+}
+
+/* Phương án 2: bảng hai cột. Khung ngoài đặt data-list-style="table". */
+[data-style="classic"] [data-list-style="table"] [data-part="statements"] ul {
+  border-top: 1px solid var(--control);
+  border-bottom: 1px solid var(--control);
+}
+
+[data-style="classic"] [data-list-style="table"] [data-part="statements"] li + li {
+  border-top: 1px solid var(--line);
+}
+
+[data-style="classic"] [data-list-style="table"] [data-part="statements"] [data-part="statement"] {
+  display: grid;
+  grid-template-columns: minmax(0, 8em) minmax(0, 1fr);
+  gap: 0 1em;
+  align-items: baseline;
+  padding: 0.4em 0.4em;
+}
+
+[data-style="classic"] [data-list-style="table"] [data-part="statements"] [data-part="title"] {
+  margin: 0;
+}
+
+[data-style="classic"] [data-list-style="table"] [data-part="statements"] [data-part="title"]::before,
+[data-style="classic"] [data-list-style="table"] [data-part="statements"] [data-part="title"]::after {
+  content: none;
+}
+
+/* Khung hẹp so với cỡ chữ: cột tên sẽ bị ép còn mỗi dòng một chữ, nên tên xuống dưới số. */
+@container mdx-reader (max-width: 30em) {
+  [data-style="classic"] [data-list-style="table"] [data-part="statements"] [data-part="statement"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

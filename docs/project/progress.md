@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. M2 nhóm 3 (xem nhanh dẫn chiếu) đã **Đạt**. M2 nhóm 4 (bìa và ảnh) đã **Đạt**. Nhóm 5 (đầu và cuối sách) đang làm.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** làm xong M2 nhóm 5.
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. M2 nhóm 3 (xem nhanh dẫn chiếu) đã **Đạt**. M2 nhóm 4 (bìa và ảnh) đã **Đạt**. Nhóm 5 (đầu và cuối sách) **chờ bạn kiểm**.
+- **Đang chờ chủ dự án:** kiểm M2 nhóm 5, chọn một trong hai phương án danh sách định lý, xác nhận việc trang phụ chưa có hình.
+- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm M2 nhóm 5; đạt thì chuẩn bị nhóm 6 (lệnh tạo mẫu).
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -30,7 +30,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M2.2 Tùy chọn đọc | **Đạt** | 01/12/2026 | `e310e06` |
 | M2.3 Xem nhanh | **Đạt** | 01/12/2026 | `626f3cd` |
 | M2.4 Bìa và ảnh | **Đạt** | 01/12/2026 | `76903d2` |
-| M2.5 Đầu, cuối sách | Đang làm | | |
+| M2.5 Đầu, cuối sách | Chờ bạn kiểm | | |
 | M2.6 Lệnh tạo mẫu | Chưa làm | | |
 | M3 Xuất bản và quyền đọc | Chưa làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
@@ -39,6 +39,30 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M2 nhóm 5, đầu và cuối sách
+
+**Đã làm:** trang phụ đầu, cuối sách (`front`, `back`); thẻ `Reference` đánh số cả cuốn, `Ref` tới nó hiện `[1]`; `theorem-list` tự lập danh sách Định lý, Bổ đề, Hệ quả (chỉ số và tên); mục lục, chuyển bài, trang sách đi qua trang phụ; hai phương án danh sách; gói 0.16.0; JSON phiên bản 9 (sách đã build phải build lại). Lệnh build nay ghi riêng số bài và số trang phụ. Không thêm gói npm.
+
+**Nội dung mẫu mới** ở "Giải tích nhập môn": lời nói đầu, bảng ký hiệu, trang tài liệu tham khảo (hai mục ghi rõ là giữ chỗ), bật danh sách định lý, và **một câu thêm cuối bài 1** để thử `[1]`.
+
+**Lỗi trong đề xuất:** hai chỗ trái nhau về hình trong trang phụ; đã làm theo phía chặt hơn (chưa có hình), ghi ở `plan.md`, chờ chủ dự án xác nhận.
+
+**Lỗi tự tìm thấy và đã sửa:** phương án bảng ở khung điện thoại, chữ Rất lớn, ép cột tên còn mỗi dòng một chữ. Phép đo tràn ngang không bắt được lỗi này; thấy qua ảnh chụp.
+
+**Sửa test:** một test trong `tests/navigation.test.ts` đòi sách mẫu có đúng hai trang và chỉ kiểm đích ở hai trang đó; nay lọc lấy hai bài trong chương, và kiểm mỗi dẫn chiếu ở **đúng trang đích** (kể cả trang phụ). Test mới ở `tests/extra-pages.test.ts`.
+
+**Cách xem:** `npm run dev`, mở "Giải tích nhập môn"; ở trang "Danh sách định lý" có hai nút "Danh sách" ngoài khung. Bài khóa ở dự án thử (PowerShell, tại `D:\mdx-books-test`): `$env:LOCKED_LESSON="difference-quotient"; npm run build; npx next start -H localhost -p 3100`, mở `http://localhost:3100/sach/theorem-list`. Xong thì tắt máy chủ, chạy `$env:LOCKED_LESSON=$null; npm run build`.
+
+**Dự án thử:** cài gói 0.16.0; chép lại sách mẫu (giữ ảnh thử khóa ở bài 2 của bản chép); trang `/sach/[lesson]`, đường xem nhanh và đường trả ảnh dùng `readingOrder`; trang phụ không có nút đã học. Cuối phiên đã dựng không khóa và tắt máy chủ.
+
+**Đã kiểm:** `npm run check` đạt (kiểm kiểu, test, build). Trên trình duyệt trong ứng dụng:
+- Trang sách: mục lục đúng thứ tự; "Bắt đầu đọc" tới lời nói đầu; bấm "Bài sau" đi qua đủ sáu trang; chỉ hai bài có nút đã học, số đếm là x/2.
+- Bấm một mục trong danh sách tới đúng khối. Bấm `[1]` hiện tài liệu 1, trang không cuộn; "Đi tới" tới trang tài liệu, mục đích nằm trong màn hình.
+- Không cuộn ngang, không phần nào tràn (ba chủ đề, cỡ Vừa và Rất lớn): danh sách định lý cả hai phương án ở 375, 753, 1085px; bảng ký hiệu và trang tài liệu ở 375px, trang tài liệu thêm ở 785px. Phương án bảng hai cột ở 768px với cỡ Nhỏ, Vừa, Lớn; một cột ở cỡ Rất lớn. Bảng ký hiệu ở 375px, chữ Rất lớn: các cột chật nhưng đọc được.
+- Dự án thử khóa bài 2: trang, dữ liệu chuyển trang của sáu trang, tệp mã trình duyệt và 48 file dựng sẵn (gồm 18 đoạn tải trước) không có chuỗi nào trong 11 chuỗi lấy từ nội dung bài khóa; cùng các chuỗi đó đều có trong JSON gốc. Danh sách định lý vẫn có tên và liên kết của mục thuộc bài khóa; bấm vào ra màn hình khóa; xem nhanh định lý bài khóa trả "đã khóa".
+
+**Chưa kiểm:** quyền đọc thật; tắt hẳn JavaScript; thử gây lỗi build bằng tay trong sách (đã kiểm bằng test, có dòng, cột); dữ liệu Next.js tải trước **không đọc được trực tiếp trên trình duyệt** (thay bằng dò file dựng sẵn); danh sách định lý của sách có rất nhiều mục; Firefox, Safari, điện thoại thật, trình đọc màn hình, bản in.
 
 ### 01/12/2026: M2 nhóm 4 đạt; chốt phương án 1
 

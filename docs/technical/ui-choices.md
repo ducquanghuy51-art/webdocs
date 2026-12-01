@@ -52,3 +52,7 @@ Theo quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Lựa chọn nhỏ chưa
 | 01/12/2026 | Bìa chữ vẫn lặp tên sách dù tên đã có ngay bên cạnh | Giống bìa và trang tựa của sách in | Cùng trang | Đã áp dụng |
 | 01/12/2026 | Đã học hết thì nút trở lại "Bắt đầu đọc" | Không còn bài chưa học để đọc tiếp | Trang sách | Đã áp dụng |
 | 01/12/2026 | Hàng "Tùy chọn đọc" ở trang sách đứng giữa, thẳng với cột trang | Trang sách không có lề ghi chú | Trang sách, màn rộng | Đã áp dụng |
+| 01/12/2026 | Danh sách định lý: hai phương án (dòng chữ, bảng) | Chi tiết nổi bật, cần chọn bằng mắt | Trang "Danh sách định lý" của "Giải tích nhập môn"; hai nút "Danh sách" ở ngoài khung | **Chờ chủ dự án chọn**; tạm dùng phương án 1 |
+| 01/12/2026 | Phương án bảng: khung hẹp hơn 30em thì tên xuống dưới số | Hai cột làm tên bị ép còn mỗi dòng một chữ ở điện thoại, chữ Rất lớn | Cùng trang | Đã áp dụng |
+| 01/12/2026 | Nút chuyển trang ở trang phụ vẫn ghi "Bài trước", "Bài sau" | Một cách gọi cho cả sách | Trang phụ | Đã áp dụng; muốn đổi thành chữ khác thì nêu |
+| 01/12/2026 | Trong mục lục, trang phụ sát lề, ngăn với chương bằng đường kẻ mảnh, không đặt nhãn "Đầu sách", "Cuối sách" | Tên trang đã đủ rõ | Mục lục, trang sách | Đã áp dụng |

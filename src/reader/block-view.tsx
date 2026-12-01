@@ -123,6 +123,15 @@ export function BlockView({ block, title, children, after, assetUrl }: BlockView
       </figure>
     );
   }
+  // Tài liệu tham khảo: số trong ngoặc vuông đứng bên trái.
+  if (block.tag === "Reference") {
+    return (
+      <div id={block.id} data-block={kind}>
+        <span data-part="number">[{block.number}]</span>
+        <div data-part="body">{children}</div>
+      </div>
+    );
+  }
   if (block.tag === "Table") {
     return (
       <figure id={block.id} data-block={kind}>

@@ -101,6 +101,8 @@ export function parseLesson(
   file: string,
   levels: readonly Level[],
   loadFigure: FigureLoader,
+  /** `page`: trang phụ đầu hoặc cuối sách. */
+  kind: "lesson" | "page" = "lesson",
 ): ParsedLesson {
   let figureCount = 0;
   const ids: IdEntry[] = [];
@@ -272,6 +274,12 @@ export function parseLesson(
 
   function contentBlock(node: SyntaxNode, tag: BlockTag, parent: BlockTag | undefined): ContentBlock {
     const spec = blockSpec(tag);
+    if (tag === "Reference" && kind !== "page") {
+      fail(node, "<Reference> chỉ được đặt trong trang phụ (front-matter, back-matter).");
+    }
+    if (kind === "page" && spec.counter && tag !== "Reference") {
+      fail(node, `Trang phụ không thuộc chương nào nên không dùng khối được đánh số <${tag}>.`);
+    }
     if (spec.onlyInside && parent !== spec.onlyInside) {
       fail(node, `<${tag}> chỉ được đặt bên trong <${spec.onlyInside}>.`);
     }
