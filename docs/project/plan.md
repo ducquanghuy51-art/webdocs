@@ -407,6 +407,8 @@ Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lư�
 
 ### M2 nhóm 6: lệnh tạo mẫu (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
+**Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026.
+
 Bảng này cụ thể hóa dòng "6. Lệnh tạo mẫu": lệnh tạo sách, chương, bài mới.
 
 **Đạt được:** một lệnh tạo ra đúng thư mục, đúng file và ghi tên vào danh sách đọc, để cuốn sách **build được ngay**, thay cho ba bước làm tay ở `book-structure.md`.
