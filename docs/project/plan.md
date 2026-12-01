@@ -405,6 +405,69 @@ Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lư�
 | 5. Đầu, cuối sách | Lời nói đầu, bảng ký hiệu, thuật ngữ, danh sách định lý, tài liệu tham khảo (phụ lục tra cứu) | Có cú pháp **chưa thiết kế**, phải thiết kế và duyệt riêng |
 | 6. Lệnh tạo mẫu | Lệnh tạo sách, chương, bài mới | Làm sau cùng, khi cấu trúc sách đã đủ |
 
+### M2 nhóm 2: tùy chọn đọc (đề xuất, chờ duyệt)
+
+Bảng này cụ thể hóa dòng "2. Tùy chọn đọc".
+
+**Đạt được:**
+
+- **Chủ đề:** người đọc đổi giữa Giấy, Sepia, Đêm ngay trên trang đọc. Hiện các nút này chỉ có ở web xem trước.
+- **Cỡ chữ**, bốn mức; cả bài phóng theo, gồm tiêu đề, công thức, ghi chú, mã:
+
+| Mức | Cỡ chữ thân bài |
+|---|---|
+| Nhỏ | 18px |
+| Vừa (mặc định, như hiện nay) | 21px |
+| Lớn | 24px |
+| Rất lớn | 27px |
+
+- **Đánh dấu đã học:** nút ở cuối bài, bấm lần nữa để bỏ. Mục lục đánh dấu ✓ bên bài đã học và ghi "Đã học 1/2 bài". Không tự đoán tiến độ theo việc cuộn trang.
+- Lựa chọn được **nhớ** khi chuyển bài và khi mở lại.
+
+**Điều phải giải quyết cho cỡ chữ:** cột chữ rộng theo cỡ chữ, còn bố cục có ghi chú ở lề đang bật từ mốc cố định 960px. Chữ lớn hơn thì mốc này phải lớn theo; cửa sổ không đủ rộng thì ghi chú nằm trong dòng. Cách làm cụ thể là việc kỹ thuật, kiểm bằng tiêu chí "không cuộn ngang" bên dưới.
+
+**Lưu ở đâu (cần duyệt):**
+
+| Dữ liệu | Mặc định | Web bán sách |
+|---|---|---|
+| Chủ đề, cỡ chữ | Lưu trong trình duyệt của máy đang đọc | Dùng mặc định: đây là lựa chọn theo từng máy |
+| Bài đã học | Lưu trong trình duyệt | Được thay bằng nơi lưu riêng (cơ sở dữ liệu) qua một "kho tiến độ" gồm hai việc: lấy danh sách bài đã học, và ghi một bài là đã học hoặc bỏ |
+
+Lưu trong trình duyệt nghĩa là đổi máy, đổi trình duyệt hoặc xóa dữ liệu duyệt web thì **mất**. Đồng bộ giữa các máy là việc của web bán sách khi có tài khoản. Vì kho riêng gồm các hàm, web dùng Next.js phải đưa nó vào từ một thành phần chạy trên trình duyệt (`"use client"`).
+
+**Không chớp màu:** người chọn chủ đề Đêm hoặc cỡ chữ khác tải lại trang thì không thấy nền sáng hay cỡ chữ cũ lóe lên. Chuyển bài cũng vậy.
+
+**Khi mã chưa chạy trên trình duyệt:** các nút tùy chọn và đánh dấu **không hiện**, vì chúng không làm được gì; bài vẫn đọc được ở chủ đề và cỡ chữ mặc định, đi lại như nhóm 1.
+
+**Chỗ đặt nút chủ đề, cỡ chữ** (chi tiết nổi bật, dựng 2 phương án để chọn bằng mắt; bản mẫu cũ không có nút cỡ chữ):
+
+| Phương án | Cách trình bày |
+|---|---|
+| **1. Gập cạnh mục lục** (tạm dùng) | Đầu trang có hai dòng cạnh nhau, "Mục lục" và "Tùy chọn đọc"; mở ra ngay tại chỗ |
+| **2. Hàng nút luôn hiện** | Một hàng chữ nhỏ ở đầu trang: ba chủ đề, nút giảm và tăng cỡ chữ |
+
+Cả hai theo tinh thần `classic`: chữ, đường kẻ mảnh, không tô nền.
+
+**Chưa có:** đánh dấu trang (bookmark), tiến độ theo phần trăm, nhớ chỗ đang đọc dở, đổi giãn dòng, đổi phông, tự đổi chủ đề theo hệ thống; xem nhanh (nhóm 3).
+
+**Không thêm gói npm.** Dữ liệu JSON không đổi dạng. Gói tăng lên 0.13.0.
+
+**File dự kiến:** `src/reader/` (tùy chọn đọc, đánh dấu đã học, `book-toc.tsx`), CSS của theme; `demo/` (dùng tùy chọn của thư viện thay cho nút riêng, thêm nút so hai phương án); test; tài liệu.
+
+| Chủ dự án tự kiểm | Phải thấy |
+|---|---|
+| Đổi chủ đề, cỡ chữ ngay trên trang đọc, rồi chuyển bài và tải lại trang | Lựa chọn còn nguyên |
+| Chọn Đêm, tải lại trang vài lần và chuyển bài | Không lóe nền sáng |
+| **Bốn cỡ chữ**, ở cửa sổ rộng 375, 768, 960, 1024 và 1280px | Không cuộn ngang cả trang; ghi chú không đè chữ, không bị cắt |
+| Cửa sổ rộng, cỡ Vừa | Giống hệt trước nhóm này |
+| Đánh dấu một bài đã học, mở mục lục | Có ✓ và số đếm đúng; bỏ đánh dấu thì mất; tải lại vẫn đúng |
+| Mở hai thẻ trình duyệt cùng cuốn sách, đánh dấu ở thẻ này | Thẻ kia cập nhật theo |
+| Chỉ dùng bàn phím | Đổi được chủ đề, cỡ chữ, đánh dấu; thấy rõ tiêu điểm |
+| Tắt JavaScript | Không có nút tùy chọn và đánh dấu; bài đọc và đi lại bình thường |
+| Ở dự án thử, thay kho tiến độ bằng một kho riêng | Đánh dấu được ghi vào kho riêng, không ghi vào nơi mặc định |
+
+**Không kiểm được trong nhóm này:** Firefox, Safari, trình đọc màn hình, bản in; điện thoại thật chỉ khi chủ dự án tự thử.
+
 ### M2 nhóm 1: đi lại trong sách (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
 **Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026 và chọn **phương án 1** (mục lục gập ở đầu bài). Phương án trang riêng đã gỡ, gồm cả tùy chọn `collapsible` của `BookToc`; bảng phương án và dòng kiểm "Bấm hai phương án mục lục" bên dưới giữ lại làm ghi chép lúc duyệt.
