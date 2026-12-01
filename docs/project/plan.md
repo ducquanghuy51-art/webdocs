@@ -541,6 +541,8 @@ Cả hai không đánh số, không nhận `id`, `title`, không chứa khối k
 | Mở chương mẫu ở khung điện thoại, mở lời giải bài tập | Dấu chấm sau số 9 không đứng một mình một dòng |
 | Kéo hẹp, rộng dần cửa sổ trình duyệt trên bài có nhiều công thức | Không dấu câu nào đứng đầu dòng sau công thức |
 
+**R2: AI đã sửa ngày 01/12/2026**, chờ chủ dự án kiểm. Khác dự kiến "không đổi gì ngoài dấu câu": theme chừa thêm 2px ở mép phải đoạn văn, để sửa chỗ KaTeX thò ra khi chỉ số dưới nằm sát mép. Không có phần này thì một bài hiện thêm một thanh cuộn thừa.
+
 ### M1 nhóm 6: hình (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
 **Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026.

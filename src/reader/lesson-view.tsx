@@ -10,19 +10,52 @@ import { SolutionsTabs } from "./solutions-tabs.tsx";
 // dangerouslySetInnerHTML chỉ dùng cho nội dung do compiler tạo: HTML công thức của KaTeX
 // (ở đây) và SVG hình đã kiểm (block-view.tsx).
 
+/** Dấu câu, ngoặc và nháy đóng viết liền ngay sau công thức. */
+const CLOSING_PUNCTUATION = /^[.,;:!?)\]}"'\u201d\u2019\u00bb\u2026]+/;
+
+/** Phần dấu câu ở đầu nút chữ đứng ngay sau công thức trong dòng. */
+function gluedPunctuation(node: InlineNode | undefined, next: InlineNode | undefined): string {
+  if (node?.type !== "inlineMath" || next?.type !== "text") return "";
+  return CLOSING_PUNCTUATION.exec(next.value)?.[0] ?? "";
+}
+
+const KATEX_PART = '<span class="katex-base">';
+const BREAK_POINT = '<span data-part="math-break">\u200b</span>';
+
+/** Đặt chỗ được ngắt dòng giữa các phần của công thức (KaTeX chia sẵn tại dấu =, +...). */
+function withBreakPoints(html: string): string {
+  let seen = 0;
+  // Không đặt trước phần đầu tiên.
+  return html.replaceAll(KATEX_PART, () => (seen++ ? BREAK_POINT + KATEX_PART : KATEX_PART));
+}
 function renderInline(nodes: InlineNode[], lessonId: string): ReactNode {
   return nodes.map((node, index) => {
     switch (node.type) {
-      case "text":
-        return <Fragment key={index}>{node.value}</Fragment>;
+      case "text": {
+        // Dấu câu đã được đưa vào khung của công thức đứng trước.
+        const taken = gluedPunctuation(nodes[index - 1], node).length;
+        return <Fragment key={index}>{node.value.slice(taken)}</Fragment>;
+      }
       case "emphasis":
         return <em key={index}>{renderInline(node.children, lessonId)}</em>;
       case "strong":
         return <strong key={index}>{renderInline(node.children, lessonId)}</strong>;
       case "inlineCode":
         return <code key={index}>{node.value}</code>;
-      case "inlineMath":
-        return <span key={index} dangerouslySetInnerHTML={{ __html: node.html }} />;
+      case "inlineMath": {
+        const punctuation = gluedPunctuation(node, nodes[index + 1]);
+        if (!punctuation) {
+          return <span key={index} dangerouslySetInnerHTML={{ __html: node.html }} />;
+        }
+        // Trình duyệt được phép ngắt dòng ngay sau công thức, làm dấu câu rớt xuống một
+        // mình. Khung này không cho ngắt, trừ tại các chỗ đặt sẵn bên trong công thức.
+        return (
+          <span key={index} data-part="math-glue">
+            <span dangerouslySetInnerHTML={{ __html: withBreakPoints(node.html) }} />
+            {punctuation}
+          </span>
+        );
+      }
       case "link":
         return (
           <a key={index} href={node.url} rel="noreferrer">

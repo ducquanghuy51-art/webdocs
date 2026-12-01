@@ -121,6 +121,14 @@ Theo bản mẫu cũ. Lời đề từ: lùi 28% về bên phải, nghiêng, c�
 
 **Vì sao không dùng MathML với STIX Two Math như bản mẫu cũ:** khi thử trên trình duyệt trong ứng dụng Claude (nhân Chromium), cách đó làm mất nét gạch bỏ, khung và đường kẻ bảng mà không báo gì, và căn cột `aligned`, `cases` khác đi. Mã của cách đó đã được gỡ; còn xem được trong lịch sử git (mốc `208fb11`). Vì vậy ký hiệu toán **không dùng phông STIX Two Math** của bản mẫu cũ.
 
+### Dấu câu sau công thức
+
+Trình duyệt được phép ngắt dòng ngay sau công thức trong dòng, làm dấu câu rớt xuống một mình. Trình đọc bọc công thức và dấu câu liền sau (`. , ; : ! ?`, ngoặc và nháy đóng, `…`) trong `data-part="math-glue"` không ngắt dòng, và đặt `data-part="math-break"` giữa các phần KaTeX chia sẵn để công thức dài vẫn ngắt được. **Chỉ cấm ngắt ở mối nối là không đủ** (đã thử trên nhân Chromium), cả chữ nối từ U+2060 cũng không có tác dụng. Cách chèn chỗ ngắt dựa vào lớp `katex-base` của KaTeX; nâng cấp KaTeX thì chạy lại test và nhìn lại trên trang.
+
+Đoạn văn chừa 2px ở mép phải: khung chỉ số dưới của KaTeX thò ra 2px khi nằm sát mép, đủ làm hiện thanh cuộn.
+
+**Chưa xử lý:** ngoặc **mở** đứng ngay trước công thức, dấu câu đứng sau một chú thích.
+
 ### Chữ Việt trong công thức (`src/compiler/vietnamese-text.ts`)
 
 KaTeX không có sẵn chữ Việt. Mã này:

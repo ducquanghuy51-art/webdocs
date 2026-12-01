@@ -5,7 +5,7 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 ## Hiện tại
 
 - **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Cả 6 nhóm của M1 đã **Đạt**. Mốc M1 chưa đóng: còn lần xem tổng thể.
-- **Đang chờ chủ dự án:** xem tổng thể chương mẫu theo bảng "M1: xem tổng thể" ở plan.md; quyết các ghi nhận R1 đến R4.
+- **Đang chờ chủ dự án:** xem tổng thể chương mẫu theo bảng "M1: xem tổng thể" ở plan.md, gồm kiểm chỗ sửa R2.
 - **Việc tiếp theo theo lộ trình:** đóng mốc M1.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -33,6 +33,18 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: Sửa R2, dấu câu sau công thức
+
+**Đã làm:** chủ dự án chọn sửa R2 trước khi đóng M1; R1, R3, R4 giữ nguyên. Sửa ở `lesson-view.tsx` và `layout.css`; thêm `tests/math-punctuation.test.ts`; gói 0.11.1, cài lại ở dự án thử.
+
+**Làm lỗi giữa chừng:** cách đầu (chỉ CSS) không có tác dụng vì giả định sai cách trình duyệt chọn chỗ ngắt; cách thêm ký tự nối từ cũng không được; một cách khác làm mất phần lớn chỗ ngắt trong công thức. Cách dùng được: cấm ngắt cả khung và đặt chỗ ngắt giữa các phần công thức. Sau đó phép đo thấy thêm một thanh cuộn thừa 2px do KaTeX, nên chừa 2px ở đoạn văn.
+
+**Cách xem:** `npm run dev`, mở chương mẫu "Giải tích" ở khung điện thoại, mở lời giải.
+
+**Đã kiểm:** `npm run check` đạt (kiểm kiểu, 308 test, build). Đo trên trình duyệt trong ứng dụng, cột chữ từ 220 đến 610px mỗi nấc 1px, bốn bài (chương mẫu; khối nền, khối bổ trợ, bài tập của sách thử): trước sửa 64, 44, 127, 111 lượt dấu câu rớt dòng, sau sửa 0; lượt đoạn văn phải cuộn ngang (trừ đoạn có ghi chú) từ 6, 0, 3, 1 xuống 0. Mỗi "lượt" là một chỗ ở một bề rộng. Công thức vẫn ngắt được bên trong. Chương mẫu ở 375px: dấu chấm đi cùng số 9. Dự án thử, bản build chính thức: chương mẫu 0 lượt rớt, 0 lượt cuộn; không lỗi console.
+
+**Chưa kiểm:** Firefox, Safari, điện thoại thật; chép chữ từ công thức đã chèn chỗ ngắt (có thể kèm ký tự rỗng); trình đọc màn hình. Chưa xử lý ngoặc mở trước công thức.
 
 ### 01/12/2026: Chương mẫu cho lần xem tổng thể M1
 

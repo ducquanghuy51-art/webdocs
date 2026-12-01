@@ -30,6 +30,23 @@
   overflow-y: hidden;
 }
 
+/* Chỉ số dưới của KaTeX nằm sát mép phải làm khung trong của nó thò ra 2px, đủ để đoạn
+   văn hiện thanh cuộn. Chừa sẵn 2px. */
+[data-style="classic"] [data-part="lesson"] p {
+  padding-right: 2px;
+}
+
+/* Dấu câu đi cùng phần cuối công thức: cả khung không ngắt dòng, trừ tại các điểm trình
+   đọc đặt giữa các phần của công thức. Chỉ cấm ngắt riêng mối nối là không đủ: Chromium
+   vẫn ngắt ở đó (đã thử). */
+[data-style="classic"] [data-part="math-glue"] {
+  white-space: nowrap;
+}
+
+[data-style="classic"] [data-part="math-break"] {
+  white-space: normal;
+}
+
 /* ---------- Ghi chú ---------- */
 
 [data-style="classic"] [data-part="note-ref"],
