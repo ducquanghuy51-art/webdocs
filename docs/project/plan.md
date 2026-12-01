@@ -478,7 +478,7 @@ Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS m�
 
 **Không kiểm được trong nhóm này:** điện thoại thật, Firefox, Safari, bản in.
 
-### M1 nhóm 5: bài tập (đề xuất, chờ duyệt)
+### M1 nhóm 5: bài tập (đã duyệt ngày 01/12/2026, gồm cách thử chạm)
 
 Bảng này cụ thể hóa dòng "5. Bài tập". Quy tắc viết và thứ tự mở lấy theo `syntax.md` mục 8.
 
