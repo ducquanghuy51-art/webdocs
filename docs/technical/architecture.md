@@ -1,6 +1,6 @@
 # Kiến trúc dự án
 
-Phần **cấu trúc dự án** đã được chủ dự án duyệt ngày 01/12/2026. Định dạng JSON và cách thêm một loại khối sẽ được viết trong M0.
+Phần **cấu trúc dự án** đã được chủ dự án duyệt ngày 01/12/2026.
 
 File nào đã có thật, bước nào đã xong: xem [progress.md](../project/progress.md).
 
@@ -164,7 +164,7 @@ Dạng chính xác nằm ở `src/core/document.ts`. Một bài gồm danh sách
 Còn chưa kiểm chứng:
 
 - Chạy ổn định trên exFAT khi dự án lớn dần.
-- Cài gói trên máy khác, trên Vercel, hoặc cập nhật gói đã cài. Mới thử cài lần đầu vào một dự án Next.js trên cùng máy (M0 bước 4, AI thử).
+- Cài gói trên máy khác, trên Vercel, hoặc cập nhật gói đã cài. Mới thử cài lần đầu vào một dự án Next.js trên cùng máy (M0 bước 4, chủ dự án xác nhận đạt).
 - Soi toàn bộ khai báo kiểu (`skipLibCheck: false`) ở dự án thử báo 7 lỗi, không lỗi nào thuộc `mdx-books`, `fastcalc.js` hay mã dự án thử theo phép lọc theo đường dẫn; các lỗi được in ra nằm trong file của Next.js. Dự án thử dùng mặc định `skipLibCheck: true`.
 - `npm audit` báo 3 mục mức thấp: `remark-math` kéo theo KaTeX 0.16.47 qua `micromark-extension-math`. Dự án dựng công thức bằng KaTeX 0.19.1; theo hiểu biết hiện tại bản cũ không được gọi để dựng, **chưa kiểm chứng bằng công cụ**. Không dùng `npm audit fix --force` vì sẽ hạ `remark-math` về bản cũ.
 

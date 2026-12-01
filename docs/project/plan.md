@@ -391,6 +391,45 @@ Mỗi nhóm hiện trên trang xem trước. Duyệt theo ba mức; cả M1 ch�
 
 Tiêu chí chi tiết của M2 đến M5 được viết và duyệt **trước khi bắt đầu từng mốc**.
 
+### M1 nhóm 1: chữ và màu (đề xuất, chờ duyệt)
+
+Bảng này cụ thể hóa dòng "1. Chữ và màu" ở trên.
+
+**Đạt được:** bài mẫu mang phông và màu của `classic`, có 3 chủ đề **Giấy, Sepia, Đêm** (tên trong mã: `paper`, `sepia`, `night`), bấm nút để đổi trên web xem trước. Giá trị lấy từ bản mẫu cũ đã được chủ dự án chọn: bảng màu "Son", chữ thân bài 21px, giãn dòng 1,65; chỉ dùng độ đậm 400 và 600; tiêu đề không in đậm; đoạn nối tiếp thụt đầu dòng, canh đều (màn hình hẹp canh trái nếu khoảng trắng giãn xấu).
+
+**Chưa có:** bề rộng cột, đầu chương, lề (nhóm 2); kiểu dáng các khối, gồm nhãn chữ hoa và vạch lề (nhóm 3); nút đổi cỡ chữ (M2).
+
+**Phông thêm từ npm** (giấy phép OFL-1.1, tra ngày 01/12/2026, chưa cài); phông đi kèm gói, không tải từ dịch vụ ngoài:
+
+| Gói | Phiên bản | Dùng cho |
+|---|---|---|
+| `@fontsource/eb-garamond` | 5.3.0 | Chữ thân bài và tiêu đề |
+| `@fontsource/source-code-pro` | 5.3.1 | Mã chương trình |
+| `@fontsource/stix-two-math` | 5.3.0 | Công thức (cách A bên dưới) |
+
+**Công thức: dựng cả hai cách để chủ dự án chọn bằng mắt:**
+
+- **A. MathML với STIX Two Math**, như bản cũ. Viết lại phần sửa ba lỗi mà dự án cũ đã gặp: chữ Việt trong `\text` bị tách dấu, dấu đạo hàm bị đẩy cao, tên hàm dính vào biến. Trình duyệt tự dàn công thức, nên **kết quả có thể khác nhau giữa các trình duyệt**; công thức hóa học cần kiểm riêng.
+- **B. HTML và phông của KaTeX**, như hiện nay. Giống nhau hơn giữa các trình duyệt, nhưng không dùng phông đã chọn ở bản cũ và đang lệch một số chữ như "ễ".
+
+Trong nhóm này, A và B đặt cạnh nhau trên một trang so sánh. Tạm dùng A; chọn xong thì bỏ cách còn lại.
+
+**Bản đối chiếu:** trang mẫu cũ cần máy chủ phát triển của dự án cũ mới hiện được. Để không chạy gì trong thư mục cũ, chép CSS mẫu gốc (`co-dien/phong-cach.css`) và đoạn nội dung mẫu vào một trang đối chiếu trong `demo/`. Trang này là **bản dựng lại từ CSS gốc**, không phải trang cũ đang chạy.
+
+**File dự kiến:** `src/reader/themes/classic/` (CSS phông, màu, chữ); sửa `lesson-view.tsx`, `render-math.ts`, `package.json` (xuất `mdx-books/themes/classic.css`, chép CSS khi dựng); thêm `src/compiler/mathml-fixes.ts`; trong `demo/`: nút chủ đề, trang đối chiếu, trang so sánh công thức; thêm test; viết `docs/technical/theme.md`.
+
+| Chủ dự án tự kiểm | Phải thấy |
+|---|---|
+| Mở bài mẫu, bấm ba nút chủ đề | Nền và chữ đổi ngay; chữ đọc rõ ở cả ba |
+| Đặt cạnh trang đối chiếu, từng chủ đề | Phông, cỡ chữ, màu nền, màu chữ, màu nhấn trông giống nhau |
+| Gõ "Ễ Ữ Ặ Ợ ỷ" vào chữ thường, chữ nghiêng, chữ đậm, tiêu đề và `\text{...}` trong công thức (với cách được chọn) | Dấu không lệch, không chồng, không đổi sang phông khác giữa chừng |
+| Mở trang so sánh công thức | Thấy A và B cạnh nhau với cùng công thức: đạo hàm, phân số, giới hạn, căn, ma trận, hóa học, chữ Việt |
+| Ở khung điện thoại, chủ đề Đêm | Đọc được; bài không cuộn ngang |
+| Tắt mạng Internet, tải lại trang | Phông vẫn đúng |
+| Cài lại gói ở `D:\mdx-books-test`, nạp CSS theme (theo lệnh được chỉ ra) | Dự án thử cũng có phông và màu như web xem trước |
+
+**Không kiểm được trong nhóm này:** điện thoại thật; AI chỉ xem được bằng trình duyệt trong ứng dụng, nên Firefox, Safari phải do chủ dự án thử nếu cần.
+
 ### Giới hạn của việc kiểm chứng
 
 - Test tự động do chính AI viết, nên `npm run check` đạt **chưa đủ** chứng minh đúng. Các bảng trên là phần chủ dự án kiểm độc lập.

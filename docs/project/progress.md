@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 bước 1, 2, 3 đã **Đạt**. Bước 4 (bước cuối của M0), AI đã làm xong phần mình.
-- **Đang chờ chủ dự án:** tự kiểm theo bảng "Bước 4" ở plan.md mục 5 (cách làm ở nhật ký).
-- **Việc tiếp theo theo lộ trình:** đóng M0 khi bước 4 được xác nhận đạt; sau đó chuẩn bị M1 nhóm 1 (chữ và màu).
+- **Giai đoạn:** **M0 đã đóng** (cả 4 bước Đạt ngày 01/12/2026). M1 chưa làm.
+- **Đang chờ chủ dự án:** duyệt đề xuất M1 nhóm 1, chữ và màu (plan.md mục 5), và cho phép làm.
+- **Việc tiếp theo theo lộ trình:** M1 nhóm 1.
 - **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: một số chữ Việt có dấu chồng trong công thức hiển thị lệch; đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
 
 ## Bảng tổng quan
@@ -18,7 +18,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M0.1 Next.js trên ổ D | **Đạt** | 01/12/2026 | `37504a6` |
 | M0.2 Bài mẫu lên trang | **Đạt** | 01/12/2026 | `5e184a5` |
 | M0.3 Xem trước và báo lỗi | **Đạt** | 01/12/2026 | `845f6b8` |
-| M0.4 Đóng gói và cài thử | Chờ bạn kiểm | | Xem nhật ký |
+| M0.4 Đóng gói và cài thử | **Đạt** | 01/12/2026 | `ace757b` |
 | M1.1 Chữ và màu | Chưa làm | | |
 | M1.2 Bố cục | Chưa làm | | |
 | M1.3 Khối nền | Chưa làm | | |
@@ -33,6 +33,14 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: Đóng M0; đề xuất M1 nhóm 1
+
+- **Đã làm:** ghi bước 4 **Đạt** theo xác nhận của chủ dự án và đóng M0. Khảo sát chữ, màu, cách dựng công thức của dự án cũ (chỉ đọc). Viết đề xuất M1 nhóm 1 vào `plan.md`. Chưa viết mã, chưa cài phông.
+- **Đính chính:** trước đây AI bảo chủ dự án mở các trang mẫu giao diện cũ bằng `Invoke-Item` khi chưa mở thử. Các trang đó nạp file `.tsx` nên cần máy chủ phát triển (Vite) mới hiện nội dung; mở trực tiếp file nhiều khả năng ra trang trống.
+- **Phát hiện:** dự án cũ hiển thị công thức bằng MathML với phông STIX Two Math, có mã sửa ba lỗi của KaTeX ở dạng này (chữ Việt trong `\text`, dấu đạo hàm, khoảng cách tên hàm). Bản mới đang hiển thị bằng HTML và phông riêng của KaTeX.
+- **Chưa kiểm:** hai cách hiển thị công thức chưa được dựng cạnh nhau; phông chưa tải.
+- **Tiếp theo:** M1 nhóm 1, khi được cho phép.
 
 ### 01/12/2026: M0 bước 4, đóng gói và cài thử
 
