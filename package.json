@@ -1,6 +1,6 @@
 {
   "name": "mdx-books",
-  "version": "0.16.1",
+  "version": "0.17.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -38,6 +38,7 @@
     "typecheck": "tsc --noEmit -p demo/tsconfig.json",
     "test": "vitest run --dir tests",
     "book:build": "tsx src/compiler/cli.ts build",
+    "book:new": "tsx src/compiler/cli.ts new",
     "check": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {

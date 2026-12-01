@@ -152,13 +152,36 @@ Hai thứ khác nhau:
 
 `id` theo quy ước ở [syntax.md](syntax.md) mục 11. `id` chương, bài và khối **không trùng nhau** trong cả cuốn.
 
-## 6. Thêm một bài mới
+## 6. Tạo sách, chương, bài mới
 
-1. Tạo thư mục bài trong thư mục chương.
-2. Tạo `lesson.mdx` với `id` và `title`.
-3. Thêm tên thư mục vào `lessons` trong `chapter.yaml`, đúng vị trí.
+Ở dự án này (đứng tại thư mục gốc của dự án):
 
-Thêm chương: tạo thư mục có `chapter.yaml`, rồi thêm tên thư mục vào `chapters` trong `book.yaml`. Lệnh tạo mẫu để làm tự động các bước này thuộc M2.
+```powershell
+npm run book:new -- book books/graph-theory "Lý thuyết đồ thị"
+```
+
+```powershell
+npm run book:new -- chapter books/graph-theory euler-paths "Đường đi Euler"
+```
+
+```powershell
+npm run book:new -- lesson books/graph-theory/chapter-01 vertex-degree "Bậc của đỉnh"
+```
+
+Ở dự án khác đã cài gói: `npx mdx-books new book|chapter|lesson ...` với cùng các phần.
+
+| Lệnh | Tạo ra |
+|---|---|
+| `book <thư mục> "Tên sách"` | `book.yaml`, `chapter-01/chapter.yaml`, `chapter-01/01-introduction/lesson.mdx`. `id` sách là tên thư mục cuối |
+| `chapter <thư mục sách> <id> "Tên chương"` | Thư mục `chapter-NN` (số kế tiếp) có `chapter.yaml` và một bài đầu `01-<id>-intro` (chương rỗng không build được); ghi vào `chapters` |
+| `lesson <thư mục chương> <id> "Tên bài"` | Thư mục `NN-<id>` (số kế tiếp) có `lesson.mdx`; ghi vào cuối `lessons` |
+
+- **Đổi các `id` lệnh đặt tạm** (chương `<id sách>-part-one`, bài `introduction`, bài `<id chương>-intro`) cho đúng nghĩa **trước khi đăng**. Lệnh in ra chúng.
+- Lệnh không ghi đè; lỗi thì không tạo, không sửa gì. Trong file YAML có sẵn chỉ **thêm đúng một dòng**. Danh sách viết kiểu `[a, b]`, hoặc kiểu lệnh không chắc sửa được, thì lệnh dừng để bạn thêm tay.
+- Thêm chương, bài vào sách đang lỗi thì lệnh dừng và báo lỗi đó. Chương chưa liệt kê trong `chapters` thì không thêm bài vào được.
+- **Tên có dấu nháy kép thẳng:** Windows PowerShell 5.1 **làm mất dấu `"` nằm trong tên mà không báo gì**, trước khi tên tới lệnh. Viết `'Định lý \"Fermat\"'` (bọc bằng nháy đơn, thêm `\` trước mỗi dấu `"`), hoặc dùng nháy cong `“ ”`; hai cách này đã thử trên máy này. Xong nên mở file xem lại tên.
+
+Chèn vào giữa danh sách, đổi tên, xóa, đổi thứ tự, tạo trang phụ: làm tay. Làm tay một bài mới: tạo thư mục bài trong thư mục chương, tạo `lesson.mdx` với `id` và `title`, rồi thêm tên thư mục vào `lessons` trong `chapter.yaml`.
 
 ### Trang phụ đầu và cuối sách
 

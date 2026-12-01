@@ -67,7 +67,9 @@ mdx-book/
       errors.ts               lỗi nội dung kèm file, dòng, cột
       mdx-errors.ts     [B3]  chuyển lỗi của bộ đọc MDX sang tiếng Việt
       read-library.ts   [B3]  quét nhiều sách; dấu vân tay thư mục để phát hiện thay đổi
-      cli.ts                  lệnh build
+      cli.ts                  lệnh build và new
+      new-command.ts    [M2]  đọc phần gõ sau "new", in kết quả
+      scaffold.ts       [M2]  tạo sách, chương, bài mới
     reader/             [B2]
       lesson-view.tsx         hiện một bài từ JSON
       render-blocks.tsx [M2]  vẽ danh sách khối, dùng cho bài và ô xem nhanh
@@ -147,6 +149,7 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 | Lệnh | Việc |
 |---|---|
 | `npm run book:build -- <thư mục sách>` | Biên dịch một cuốn thành JSON. Sai thì dừng, không ghi file mới |
+| `npm run book:new -- book\|chapter\|lesson ...` | Tạo sách, chương, bài mới; cách gõ ở [book-structure.md](../authoring/book-structure.md) mục 6 |
 | `npm run dev` | Chạy web xem trước ở `http://localhost:3000` |
 | `npm test` | Chạy test |
 | `npm run check` | Kiểm kiểu, test (gồm cả dựng thư viện và kiểm nội dung gói), build web xem trước |
@@ -157,7 +160,7 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 ## Đóng gói
 
 - Trong `src/`, dòng `import` giữa các file phải ghi đuôi `.ts` hoặc `.tsx`. Khi dựng, TypeScript đổi thành `.js` (`rewriteRelativeImportExtensions`). Thiếu đuôi thì `build:lib` báo lỗi.
-- Gói gồm `dist/`, `package.json`, `README.md`. Lối vào: `mdx-books/core`, `mdx-books/compiler` (chỉ chạy trên Node), `mdx-books/reader`. Lệnh: `mdx-books build <thư mục sách>`, ghi JSON vào `.mdx-books/` tại thư mục đang đứng.
+- Gói gồm `dist/`, `package.json`, `README.md`. Lối vào: `mdx-books/core`, `mdx-books/compiler` (chỉ chạy trên Node), `mdx-books/reader`. Lệnh: `mdx-books build <thư mục sách>`, ghi JSON vào `.mdx-books/` tại thư mục đang đứng; `mdx-books new ...` tạo sách, chương, bài.
 - Dự án dùng thư viện tự cài `react` 19, nạp `mdx-books/themes/classic.css` và bọc bài trong `ClassicTheme`. CSS của KaTeX đã được CSS theme nạp sẵn. Thư viện yêu cầu **Node 22.18 trở lên**: file hình `*.fig.ts` cần Node chạy thẳng được TypeScript (theo hiểu biết hiện tại là từ 22.18; **mới thử trên 22.20.0**), và bộ dựng công thức cần từ 22.12. Theme mới có chữ, màu và bố cục; viền khối đang thấy ở web xem trước là kiểu tạm trong `demo/`, không theo gói. Web dùng thư viện **không giới hạn bề rộng** vùng chứa bài, vì `LessonView` tự dàn cột và lề.
 - `build:lib` chép thêm các file `.css` của theme vào `dist/`. Phông là phụ thuộc của gói.
 - Các file chạy trên trình duyệt (`solutions-tabs.tsx`, `exercise-reveal.tsx`, `use-ref-target.ts`) mở đầu bằng `"use client"` và dòng này được giữ trong `dist/`, nên web Next.js dùng thư viện không phải cấu hình thêm (đã thử ở dự án thử, gói 0.9.0). Vì các file này dùng `window`, `document`, `tsconfig.build.json` khai thêm thư viện kiểu `dom`; khai báo này áp cho cả `src/`, nên trình biên dịch không còn tự chặn mã `core`, `compiler` lỡ dùng đối tượng trình duyệt.

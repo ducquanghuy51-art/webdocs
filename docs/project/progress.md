@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. M2 nhóm 3 (xem nhanh dẫn chiếu) đã **Đạt**. M2 nhóm 4 (bìa và ảnh) đã **Đạt**. M2 nhóm 5 (đầu và cuối sách) đã **Đạt**. Nhóm 6 (lệnh tạo mẫu) đang làm.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** làm xong M2 nhóm 6.
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. M2 nhóm 3 (xem nhanh dẫn chiếu) đã **Đạt**. M2 nhóm 4 (bìa và ảnh) đã **Đạt**. M2 nhóm 5 (đầu và cuối sách) đã **Đạt**. Nhóm 6 (lệnh tạo mẫu) **chờ bạn kiểm**.
+- **Đang chờ chủ dự án:** kiểm M2 nhóm 6.
+- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm M2 nhóm 6; đạt thì chuẩn bị lần xem tổng thể M2.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -31,7 +31,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M2.3 Xem nhanh | **Đạt** | 01/12/2026 | `626f3cd` |
 | M2.4 Bìa và ảnh | **Đạt** | 01/12/2026 | `76903d2` |
 | M2.5 Đầu, cuối sách | **Đạt** | 01/12/2026 | `d01a1bd` |
-| M2.6 Lệnh tạo mẫu | Đang làm | | |
+| M2.6 Lệnh tạo mẫu | Chờ bạn kiểm | | |
 | M3 Xuất bản và quyền đọc | Chưa làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
 | M5 Tương tác | Chưa làm | | |
@@ -39,6 +39,20 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M2 nhóm 6, lệnh tạo mẫu
+
+**Đã làm:** lệnh `new book`, `new chapter`, `new lesson` trong gói và `npm run book:new` ở dự án này; kiểm hết rồi mới ghi, không ghi đè, YAML có sẵn chỉ thêm một dòng, tạo xong biên dịch lại cả cuốn và trả như cũ nếu hỏng; gói 0.17.0. Không thêm gói npm, dữ liệu JSON và phần hiển thị không đổi.
+
+**Giới hạn tìm thấy khi gõ thử:** Windows PowerShell 5.1 làm mất dấu nháy kép thẳng nằm trong tên mà không báo gì (lệnh vẫn thành công). Dấu mất trước khi tới công cụ nên công cụ không phát hiện được. Cách tránh đã thử: viết `\"` trong chuỗi bọc nháy đơn, hoặc dùng nháy cong. Ghi ở `book-structure.md` mục 6.
+
+**Cách xem:** `npm run book:new -- book books/zz-thu "Sách thử"`, rồi `npm run dev`, mở sách; thử xong xóa thư mục `books/zz-thu`. Cách gõ đầy đủ ở `book-structure.md` mục 6.
+
+**Dự án thử:** cài gói 0.17.0; chạy `npx mdx-books new` tạo một cuốn thử rồi xóa; dựng lại không khóa bài nào.
+
+**Đã kiểm:** `npm run check` đạt (kiểm kiểu, 501 test, build); test mới ở `tests/scaffold.test.ts`. Gõ lệnh thật trên PowerShell 5.1 với cuốn thử trong `books/` (đã xóa, không đưa vào git): tạo sách, chương, bài; build được; web xem trước hiện trang sách bìa chữ và mục lục đúng thứ tự, không lỗi console; dấu tiếng Việt, `: & % $ | < > ^ !`, dạng `%OS%` và nháy cong giữ nguyên; chạy lại lệnh, `id` có dấu, có khoảng trắng, tạo đè sách đều dừng, so mã băm không file nào đổi. Ở dự án thử, lệnh từ gói đã cài tạo, build được và từ chối `id` trùng.
+
+**Chưa kiểm:** `cmd`, Git Bash, macOS, Linux, PowerShell 7; tên chứa dấu `\`; mất điện hoặc tắt giữa lúc đang ghi; file bị chương trình khác khóa lúc ghi.
 
 ### 01/12/2026: M2 nhóm 5 đạt; chốt danh sách định lý dạng dòng chữ
 
