@@ -9,7 +9,7 @@ File này áp dụng cho mọi công cụ AI làm việc trong dự án.
 - Đọc file này, `docs/project/plan.md` và `docs/project/progress.md`. Đọc thêm `docs/authoring/syntax.md` và `docs/authoring/book-structure.md` khi soạn bài hoặc sửa phần xử lý nội dung.
 - Trả lời bằng tiếng Việt, dễ hiểu; thuật ngữ khó phải giải thích bằng ví dụ.
 - Khi cần chủ dự án chọn: giải thích kỹ vấn đề và hậu quả của từng cách trước, rồi mới đưa lựa chọn.
-- Giai đoạn hiện tại là thảo luận: **không viết mã khi chủ dự án chưa yêu cầu bắt đầu.**
+- **Chỉ viết mã cho bước hoặc việc chủ dự án đã cho phép.** Được phép làm một bước không có nghĩa là được làm bước sau. Trạng thái ở `docs/project/progress.md`.
 
 ## Bám lộ trình (quy tắc quan trọng)
 

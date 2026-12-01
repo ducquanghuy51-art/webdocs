@@ -217,7 +217,9 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
 
-### Nghiệm thu M0 (chờ duyệt)
+### Nghiệm thu M0
+
+Tiêu chí bước 1 đã được duyệt. Tiêu chí bước 2 đến 4 được duyệt khi chủ dự án cho phép làm từng bước.
 
 **Trong M0, AI dừng sau mỗi bước.** Chỉ làm bước kế tiếp khi chủ dự án đã tự kiểm và báo đạt. Một mục không đạt thì bước đó chưa xong. Lệnh và đường dẫn dưới đây là dự kiến; báo cáo mỗi bước ghi lệnh thật.
 

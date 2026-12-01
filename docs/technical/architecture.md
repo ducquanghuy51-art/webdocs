@@ -17,6 +17,7 @@ mdx-book/
   package.json          [B1]  khai báo gói, thư viện, lệnh chạy
   package-lock.json     [B1]  khóa phiên bản thư viện (npm tự tạo)
   .gitignore            [B1]  những thứ không đưa vào git
+  .claude/launch.json   [B1]  để ứng dụng Claude chạy trang xem trước
 
   demo/                 [B1]  web xem trước (dự án Next.js)
     tsconfig.json
@@ -54,7 +55,7 @@ mdx-book/
       README.md               danh sách và mẫu
 ```
 
-**Không đưa vào git:** `node_modules/` (thư viện tải về), `.next/` (Next.js tạo), `dist/`. Công cụ có thể tự tạo thêm vài file phụ; bước nào phát sinh thì ghi trong báo cáo và cập nhật file này.
+**Không đưa vào git:** `node_modules/` (thư viện tải về), `.next/` và `demo/next-env.d.ts` (Next.js tạo), `*.tsbuildinfo`, `*.log`, `.env*`, `dist/`. Công cụ có thể tự tạo thêm vài file phụ; bước nào phát sinh thì ghi trong báo cáo và cập nhật file này.
 
 Thư mục web xem trước tên là `demo/` vì Next.js đã dùng tên `app/` cho thư mục chứa các trang.
 
@@ -85,9 +86,15 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 
 ## 4. Chưa kiểm chứng
 
-- Next.js chạy trên ổ exFAT.
-- `demo/` dùng mã trong `src/` nằm ngoài thư mục của nó, có thể cần cấu hình thêm.
+Đã thử ở M0 bước 1 (AI thử, chủ dự án chưa xác nhận), với dự án tối giản:
 
-Cả hai được thử ở M0 bước 1.
+- Next.js 16.4.6 chạy, tự cập nhật và build được trên ổ exFAT.
+- `demo/` dùng được mã TypeScript trong `src/`, không cần cấu hình thêm.
+
+Còn chưa kiểm chứng:
+
+- Chạy ổn định trên exFAT khi dự án lớn dần.
+- Mã trong `src/` dùng thư viện ngoài.
+- Đóng gói và cài `.tgz` (M0 bước 4).
 
 Thay đổi cấu trúc lớn phải được chủ dự án duyệt.

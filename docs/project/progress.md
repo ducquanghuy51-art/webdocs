@@ -4,10 +4,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** trước M0. **Chưa viết mã, chưa có gì để xem trên trang.**
-- **Đang chờ chủ dự án:** duyệt tiêu chí nghiệm thu M0 (plan.md mục 5) và lệnh bắt đầu. Có thể chỉ cho phép bước 1.
-- **Việc tiếp theo theo lộ trình:** M0 bước 1.
-- **Đang vướng:** không có lỗi nào được ghi nhận vì chưa chạy mã.
+- **Giai đoạn:** M0 bước 1, AI đã làm xong phần mình. **Đã có trang thử để xem**, chưa có gì về sách.
+- **Đang chờ chủ dự án:** tự kiểm bước 1 theo bảng "Bước 1" ở plan.md mục 5 (cách làm ở nhật ký bên dưới).
+- **Việc tiếp theo theo lộ trình:** M0 bước 2, chỉ sau khi bước 1 được xác nhận đạt và được cho phép.
+- **Đang vướng:** không có.
 
 ## Bảng tổng quan
 
@@ -15,7 +15,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 | Bước | Trạng thái | Chủ dự án xác nhận | Mốc git |
 |---|---|---|---|
-| M0.1 Next.js trên ổ D | Chưa làm | | |
+| M0.1 Next.js trên ổ D | Chờ bạn kiểm | | Xem nhật ký |
 | M0.2 Bài mẫu lên trang | Chưa làm | | |
 | M0.3 Xem trước và báo lỗi | Chưa làm | | |
 | M0.4 Đóng gói và cài thử | Chưa làm | | |
@@ -33,6 +33,30 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M0 bước 1, Next.js trên ổ D
+
+**Đã làm:**
+- Tạo `package.json`, `package-lock.json`, `.gitignore`, `.claude/launch.json` (để ứng dụng Claude chạy được trang xem trước), `demo/` (4 file), `src/core/probe.ts`.
+- Cài bản cố định: `next` 16.4.6, `react` 19.3.1, `react-dom` 19.3.1, `typescript` 5.9.3, `@types/node` 22.20.7, `@types/react` 19.3.3, `@types/react-dom` 19.3.0. Chạy với Node 22.20.0, npm 11.6.2.
+- Chọn TypeScript 5.9.3 dù npm đã có 7.0.2: chọn bản cũ hơn để tránh rủi ro tương thích. **Chưa thử bản 6 và 7.**
+- Lệnh `dev` gắn `-H localhost` để trang thử chỉ mở trên máy này.
+- Sửa một dòng ở `AGENTS.md` mục 0: câu "giai đoạn hiện tại là thảo luận" không còn đúng, đổi thành chỉ viết mã cho việc đã được cho phép.
+
+**Chủ dự án tự kiểm** (mở PowerShell tại thư mục dự án):
+1. `npm run dev`, mở `http://localhost:3000`: thấy tiêu đề "mdx-books: trang thử bước 1", dòng chữ có dấu và dòng lấy từ `probe.ts`.
+2. Sửa chữ trong thẻ `<h1>` ở `demo/app/page.tsx`, lưu: trang đổi theo.
+3. Sửa chuỗi trong `src/core/probe.ts`, lưu: dòng cuối trên trang đổi theo.
+4. Nhấn `Ctrl+C`, chạy `npm run check`: kết thúc không lỗi.
+5. Trong `src/core/probe.ts`, thay cả chuỗi (gồm dấu nháy) bằng `123`, chạy lại `npm run check`: báo `error TS2322` ở `src/core/probe.ts`. Hoàn tác thì hết lỗi.
+
+**AI đã kiểm:** cả 5 mục trên đều đạt khi AI chạy. Mục 2, 3: trang đổi mà không tải lại trang. Cài đặt báo 0 lỗ hổng đã biết (`npm audit`). Next.js không sửa `AGENTS.md`. Trên ổ exFAT chưa thấy lỗi nào trong các phép thử này.
+
+**Ghi nhận:** một thẻ trình duyệt cũ có báo lỗi kết nối WebSocket sau khi máy chủ được khởi động lại; mở thẻ mới thì kết nối được, không có lỗi.
+
+**Chưa kiểm:** trình duyệt riêng của chủ dự án; chạy lâu dài trên exFAT; số lượng file lớn; `demo/` dùng thư viện ngoài được khai trong mã `src/`.
+
+**Tiếp theo:** chủ dự án kiểm. Chưa làm bước 2.
 
 ### 01/12/2026: Nhiều sách thử và trang chọn sách (trước M0)
 
