@@ -31,12 +31,14 @@ mdx-book/
       books/[book]/[lesson]/page.tsx  [B3]  xem bài, có ba nút khung
       frame/[book]/[lesson]/page.tsx  [B3]  nội dung bài bên trong khung
       api/version/route.ts            [B3]  báo file sách có đổi không
+      api/preview/route.ts            [M2]  trả nội dung xem nhanh
     app/ thêm ở M1:
       compare/, reference/    trang đối chiếu với CSS mẫu cũ
     components/         [B3]  (M1 thêm theme-choice, reference-view, reference-area, compare-frames)
       auto-refresh.tsx        tự cập nhật trang
       device-frame.tsx        ba nút và khung thiết bị
       error-box.tsx           hiện lỗi sách
+      demo-preview.tsx  [M2]  bật xem nhanh cho web xem trước
     lib/
       books.ts          [B3]  nơi duy nhất trong demo biết thư mục sách
 
@@ -44,6 +46,7 @@ mdx-book/
     core/               [B2]  (mỗi thư mục core, compiler, reader có index.ts là lối vào, thêm ở B4)
       blocks.ts               thẻ được hỗ trợ, thuộc tính, dãy số, mức độ
       document.ts             dạng dữ liệu JSON, số phiên bản
+      preview.ts        [M2]  cắt phần đích để xem nhanh dẫn chiếu
       figure-context.ts [M1]  kiểu của thứ công cụ đưa vào file hình
     compiler/           [B2]
       read-book.ts            đọc book.yaml, chapter.yaml, các bài
@@ -61,7 +64,13 @@ mdx-book/
       cli.ts                  lệnh build
     reader/             [B2]
       lesson-view.tsx         hiện một bài từ JSON
+      render-blocks.tsx [M2]  vẽ danh sách khối, dùng cho bài và ô xem nhanh
       render-inline.tsx [M2]  vẽ nội dung trong dòng, dẫn chiếu
+      preview.tsx       [M2]  ô xem nhanh (chạy trên trình duyệt)
+      preview-content.tsx [M2] nội dung trong ô, bỏ mã trùng (chạy trên trình duyệt)
+      preview-paragraph.tsx [M2] đoạn văn có chỗ mở ô bên dưới (chạy trên trình duyệt)
+      preview-context.ts [M2] nối đoạn văn với ô (chạy trên trình duyệt)
+      preview-position.ts [M2] tính chỗ đặt ô nổi
       links.ts          [M2]  kiểu LessonHref, LinkComponent
       sections.ts       [M2]  mã neo của các mục trong bài
       book-toc.tsx      [M2]  mục lục cả cuốn
@@ -192,6 +201,33 @@ Thiếu đoạn này thì lựa chọn vẫn được áp, nhưng chỉ sau khi 
 - **Bài đã học** mặc định lưu trong trình duyệt. Thay nơi lưu bằng `<ProgressProvider store={...}>`, đặt trong một thành phần `"use client"` của web; `store` gồm `load(bookId)`, `setDone(bookId, lessonId, done)` và tùy chọn `subscribe`. Được trả về lời hứa (`Promise`); `setDone` ném lỗi thì giao diện trả lại như cũ và báo người đọc. Nên giữ một đối tượng `store` cố định, không tạo mới mỗi lần vẽ.
 - Đã thử ở dự án thử với kho riêng giả lập, gói 0.13.0. **Chưa thử với cơ sở dữ liệu thật.**
 - `ClassicTheme` giờ là **vùng đo bề rộng** (CSS container): bố cục rộng bật theo bề rộng vùng đọc và cỡ chữ, không theo cửa sổ. Vùng này chiếm hết chỗ được cấp; đặt nó trong khung tự co theo nội dung thì bố cục sẽ sai. Phần tử `position: fixed` bên trong sẽ bám theo vùng này thay vì cửa sổ. Cần trình duyệt hỗ trợ CSS container queries (Chrome, Edge 105; Safari 16; Firefox 110, theo hiểu biết hiện tại).
+
+## Xem nhanh dẫn chiếu (M2 nhóm 3)
+
+Nội dung đích **không nằm trong JSON của bài đang đọc**, vì nó có thể thuộc bài người đọc chưa mua. Web làm hai phần.
+
+**Ở máy chủ:** một đường trả nội dung. **Kiểm quyền trước, rồi mới đọc bài và gọi `findPreview`**; `findPreview` không tự kiểm quyền.
+
+```ts
+if (!canRead(user, lessonId)) return Response.json({ status: "locked" });
+const content = findPreview(lesson, targetId); // từ mdx-books/core
+return content
+  ? Response.json({ status: "ok", content })
+  : Response.json({ status: "error" }, { status: 404 });
+```
+
+`canRead` là hàm của web (phân quyền thật thuộc M3).
+
+**Ở trình duyệt:** một thành phần `"use client"` của web tạo hàm `load(lessonId, targetId)` gọi đường trên, rồi bọc bài trong `<PreviewProvider load={load}>`. `layout` nhận `popup` (mặc định) hoặc `inline`. Không bọc thì dẫn chiếu là liên kết thường. Hàm `load` ném lỗi thì ô báo chưa tải được.
+
+- Bài tập: `findPreview` bỏ gợi ý, lời giải. Đích nằm trong gợi ý, lời giải thì không trả nội dung.
+- Nội dung trong ô được bỏ `id`; mã bên trong hình được đổi tên, để trang không có hai phần tử trùng mã.
+- "Đi tới" bấm lại chính dẫn chiếu gốc sau khi ô đã gỡ, nên giữ cách chuyển trang của web (`linkComponent`).
+- Bấm ra ngoài thì ô đóng **sau khi cú bấm xong**, và chỗ vừa bấm được giữ đứng yên. Đóng ngay lúc nhấn chuột làm phần dưới ô `inline` dịch đi trước khi nhả chuột.
+- `inline` chỉ áp cho dẫn chiếu trong **đoạn văn**; dẫn chiếu ở chỗ khác (ví dụ trong mục danh sách không bọc đoạn) hiện ô nổi.
+- Ô nổi dùng `popover` của trình duyệt (theo hiểu biết hiện tại: Chrome, Edge 114; Safari 17; Firefox 125). Trình duyệt cũ hơn **chưa thử**.
+- **Việc của web khi khóa bài:** trang của bài khóa cũng không được đọc nội dung bài. `next/link` ở bản build chính thức **tải trước** dữ liệu trang được liên kết tới, nên khóa riêng đường xem nhanh là chưa đủ.
+- Đã thử ở dự án thử, gói 0.14.0, khóa giả lập bằng biến môi trường `LOCKED_LESSON`.
 
 ## Xem trước
 

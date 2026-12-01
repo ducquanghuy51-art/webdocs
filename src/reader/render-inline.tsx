@@ -16,6 +16,8 @@ export interface InlineContext {
    * không tạo liên kết (không lồng liên kết vào liên kết).
    */
   textOnly?: boolean;
+  /** Đang vẽ bên trong ô xem nhanh: dẫn chiếu chỉ là chữ, không mở ô chồng ô. */
+  preview?: boolean;
 }
 
 /** Dấu câu, ngoặc và nháy đóng viết liền ngay sau công thức. */
@@ -38,9 +40,11 @@ function withBreakPoints(html: string): string {
 }
 
 function reference(node: Extract<InlineNode, { type: "ref" }>, context: InlineContext): ReactNode {
-  const { lessonId, lessonHref, Link, textOnly } = context;
+  const { lessonId, lessonHref, Link, textOnly, preview } = context;
   const plain = <span data-part="ref">{node.text}</span>;
-  if (textOnly) return plain;
+  if (textOnly || preview) return plain;
+  // Ô xem nhanh đọc hai thuộc tính này để biết cần lấy gì.
+  const wanted = { "data-lesson": node.targetLesson, "data-target": node.target };
 
   // Đích là cả một bài thì không cần phần sau dấu #.
   const wholeLesson = node.target === node.targetLesson;
@@ -48,7 +52,7 @@ function reference(node: Extract<InlineNode, { type: "ref" }>, context: InlineCo
     return wholeLesson ? (
       plain
     ) : (
-      <a href={`#${node.target}`} data-part="ref">
+      <a href={`#${node.target}`} data-part="ref" {...wanted}>
         {node.text}
       </a>
     );
@@ -56,7 +60,7 @@ function reference(node: Extract<InlineNode, { type: "ref" }>, context: InlineCo
   if (!lessonHref) return plain;
   const anchor = wholeLesson ? "" : `#${node.target}`;
   return (
-    <Link href={`${lessonHref(node.targetLesson)}${anchor}`} data-part="ref">
+    <Link href={`${lessonHref(node.targetLesson)}${anchor}`} data-part="ref" {...wanted}>
       {node.text}
     </Link>
   );

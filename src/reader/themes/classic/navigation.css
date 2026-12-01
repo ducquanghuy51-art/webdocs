@@ -350,3 +350,128 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* ---------- Xem nhanh dẫn chiếu: nền của chủ đề, đường kẻ mảnh ---------- */
+
+[data-style="classic"] [data-block="ref-preview"]:not([data-block="chapter"]) {
+  box-sizing: border-box;
+  padding: 0 1em 0.8em;
+  border: 1px solid var(--control);
+  background: var(--bg);
+  color: var(--text);
+  font-size: calc(var(--font-size) * 0.9);
+  line-height: 1.6;
+  text-align: left;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* Ô nổi. */
+[data-style="classic"] [data-block="ref-preview"][data-variant="popup"]:not([data-block="chapter"]) {
+  position: fixed;
+  inset: auto;
+  top: 12px;
+  left: 12px;
+  width: min(34rem, calc(100vw - 24px));
+  max-height: min(60vh, calc(100vh - 24px));
+  margin: 0;
+  z-index: 10;
+}
+
+/* Màn hình hẹp: tấm hiện từ mép dưới. Cùng mốc với preview-position.ts. */
+@media (max-width: 599px) {
+  [data-style="classic"] [data-block="ref-preview"][data-variant="popup"]:not([data-block="chapter"]) {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    max-height: 70vh;
+    border-width: 2px 0 0;
+  }
+}
+
+/* Mở ngay dưới đoạn văn. */
+[data-style="classic"] [data-block="ref-preview"][data-variant="inline"]:not([data-block="chapter"]) {
+  max-height: 60vh;
+  margin: 0.8em 0 1.4em;
+}
+
+/* Hàng nút đứng yên ở trên khi cuộn nội dung dài. */
+[data-style="classic"] [data-block="ref-preview"] > [data-part="actions"] {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1em;
+  margin-bottom: 0.6em;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+[data-style="classic"] [data-block="ref-preview"] > [data-part="actions"] > button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85em;
+  text-align: left;
+  cursor: pointer;
+}
+
+[data-style="classic"] [data-block="ref-preview"] > [data-part="actions"] > [data-part="go"] {
+  font-weight: 600;
+}
+
+[data-style="classic"] [data-block="ref-preview"] [data-part="content"] > :is(*, [data-block]:not([data-block="chapter"])) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+[data-style="classic"] [data-block="ref-preview"] [data-part="content"] p {
+  margin: 0.3em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-right: 2px;
+  text-align: left;
+  text-indent: 0;
+}
+
+[data-style="classic"] [data-block="ref-preview"] [data-part="math"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Trong ô, ghi chú luôn nằm trong dòng, không đẩy ra lề. */
+[data-style="classic"] [data-block="ref-preview"] [data-part="note"] {
+  float: none;
+  width: auto;
+  margin: 0.6em 0 0.6em 1em;
+}
+
+[data-style="classic"] [data-block="ref-preview"] [data-part="notice"] {
+  color: var(--muted);
+  font-style: italic;
+}
+
+[data-style="classic"] [data-block="ref-preview"] [data-part="chapter-line"] {
+  color: var(--muted);
+  font-size: 0.85em;
+  font-style: italic;
+}
+
+[data-style="classic"] [data-block="ref-preview"] [data-part="lesson-name"] {
+  font-size: 1.2em;
+}
+
+[data-style="classic"] [data-block="ref-preview"]:focus {
+  outline: none;
+}
+
+[data-style="classic"] :is([data-block="ref-preview"]:focus-visible, [data-block="ref-preview"] button:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}

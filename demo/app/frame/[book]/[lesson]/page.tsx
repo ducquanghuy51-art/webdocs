@@ -5,6 +5,7 @@ import { LessonDone } from "../../../../../src/reader/progress";
 import { ReaderOptions } from "../../../../../src/reader/reader-options";
 import { ReaderToolbar } from "../../../../../src/reader/reader-toolbar";
 import { AutoRefresh } from "../../../../components/auto-refresh";
+import { DemoPreview } from "../../../../components/demo-preview";
 import { ErrorBox } from "../../../../components/error-box";
 import { ThemedArea } from "../../../../components/theme-choice";
 import { loadLesson } from "../../../../lib/books";
@@ -30,7 +31,7 @@ export default async function LessonFramePage({
         <AutoRefresh version={version} />
         {entry && !entry.ok ? <ErrorBox problem={entry.problem} /> : null}
         {document && bookData ? (
-          <>
+          <DemoPreview book={bookPath}>
             <ReaderToolbar>
               <BookToc book={bookData} lesson={document} lessonHref={lessonHref} />
               <ReaderOptions />
@@ -38,7 +39,7 @@ export default async function LessonFramePage({
             <LessonView lesson={document} lessonHref={lessonHref} />
             <LessonDone bookId={bookData.id} lessonId={document.id} />
             <LessonNav book={bookData} lessonId={document.id} lessonHref={lessonHref} />
-          </>
+          </DemoPreview>
         ) : null}
         {!entry || (entry.ok && !document) ? (
           <p>Không tìm thấy bài này. Có thể id của bài hoặc thư mục sách đã đổi.</p>

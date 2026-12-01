@@ -44,3 +44,6 @@ Theo quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Lựa chọn nhỏ chưa
 | 01/12/2026 | Hình không phóng theo cỡ chữ | Danh sách phóng theo được duyệt không gồm hình | Cỡ Lớn, Rất lớn | Đã áp dụng; AI đã nêu để xem lại |
 | 01/12/2026 | Tên chủ đề trong mã: `paper`, `sepia`, `night` | Quy tắc tên bằng tiếng Anh | Nút chủ đề | Đã áp dụng |
 | 01/12/2026 | Web xem trước nhớ chủ đề đã chọn | Khỏi chọn lại khi chuyển trang | Nút chủ đề | Đã áp dụng |
+| 01/12/2026 | Xem nhanh: hai phương án (ô nổi, mở dưới đoạn văn) | Chi tiết nổi bật, cần chọn bằng mắt | Bài có dẫn chiếu; hai nút "Xem nhanh" ở ngoài khung | **Chờ chủ dự án chọn**; tạm dùng phương án 1 |
+| 01/12/2026 | Hai nút "Đi tới …" và "Đóng" đặt ở đầu ô | Luôn thấy, không phải cuộn hết ô | Ô xem nhanh | Đã áp dụng |
+| 01/12/2026 | Màn hình hẹp hơn 600px: ô nổi thành tấm ở mép dưới | Ô nổi cạnh dẫn chiếu không đủ chỗ trên điện thoại | Khung điện thoại | Đã áp dụng; **chưa thử trên máy thật** |

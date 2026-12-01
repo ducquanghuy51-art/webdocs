@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. Nhóm 3 đang làm.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** làm xong M2 nhóm 3.
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. Nhóm 3 (xem nhanh dẫn chiếu) **chờ bạn kiểm**.
+- **Đang chờ chủ dự án:** kiểm M2 nhóm 3 và chọn một trong hai phương án xem nhanh.
+- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm M2 nhóm 3; đạt thì chuẩn bị nhóm 4 (bìa và ảnh).
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -28,7 +28,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M1 Xem tổng thể, đóng mốc | **Đạt** | 01/12/2026 | `db96bd5` |
 | M2.1 Đi lại trong sách | **Đạt** | 01/12/2026 | `4946fdb` |
 | M2.2 Tùy chọn đọc | **Đạt** | 01/12/2026 | `e310e06` |
-| M2.3 Xem nhanh | Đang làm | | |
+| M2.3 Xem nhanh | Chờ bạn kiểm | | |
 | M2.4 Bìa và ảnh | Chưa làm | | |
 | M2.5 Đầu, cuối sách | Chưa làm | | |
 | M2.6 Lệnh tạo mẫu | Chưa làm | | |
@@ -39,6 +39,27 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M2 nhóm 3, xem nhanh dẫn chiếu
+
+**Đã làm:** hàm `findPreview` cắt đúng phần đích; ô xem nhanh với hai phương án (ô nổi, mở dưới đoạn văn); đường lấy nội dung và nút so phương án ở web xem trước; gói 0.14.0. Tách phần vẽ danh sách khối khỏi `lesson-view.tsx`. Phần tự mở nội dung ẩn nay bỏ qua cú bấm mà ô xem nhanh đã giữ lại. Không thêm gói npm, dữ liệu JSON không đổi dạng.
+
+**Lỗi tự tìm thấy và đã sửa:** ở phương án 2, ô đóng ngay lúc nhấn chuột, nên bấm một dẫn chiếu nằm dưới ô thì chỗ đó dịch đi trước khi nhả chuột (đo được 17px khi Chrome tự bù cuộn). Nay ô đóng sau khi bấm xong, chỗ vừa bấm đứng yên (thử cả khi tắt tự bù cuộn: không lệch). "Đi tới" cũng chuyển sang đi sau khi ô đã gỡ. **Phần này chưa có test tự động** (bộ test không giả lập trình duyệt), chỉ kiểm trên trình duyệt.
+
+**Cách xem:** `npm run dev`, mở "Giải tích nhập môn", bấm dẫn chiếu; hai nút "Xem nhanh" ở ngoài khung để so hai phương án. Bài khóa ở dự án thử (PowerShell, đứng tại `D:\mdx-books-test`): `$env:LOCKED_LESSON="difference-quotient"; npm run build; npx next start -H localhost -p 3100`, mở `http://localhost:3100/sach/limit-idea`. Xong thì tắt máy chủ, chạy `$env:LOCKED_LESSON=$null; npm run build`. Giả lập mất mạng: trong console của trang chạy `localStorage.setItem("du-an-thu.preview-broken","1")`, xong thì `localStorage.removeItem("du-an-thu.preview-broken")`.
+
+**Dự án thử:** cài gói 0.14.0; thêm `app/lock.ts`, `app/api/preview/route.ts`, `app/sach/my-preview.tsx`; trang `/sach/[lesson]` có màn hình khóa, không đọc nội dung bài khóa. Cuối phiên đã dựng lại không khóa bài nào.
+
+**Đã kiểm:** `npm run check` đạt (kiểm kiểu, 365 test, build). Trên trình duyệt trong ứng dụng:
+- Xem nhanh cùng bài, sang chương khác: đúng nội dung, trang không cuộn, không trùng `id`. "Đi tới" tới đúng khối; lùi về chỗ cũ.
+- Bài tập chỉ thấy đề bài; đích trong lời giải chỉ báo không xem nhanh, lời giải không tự mở; "Đi tới" thì mở và tới.
+- Bàn phím: `Enter` mở, `Tab` tới nút, `Esc` đóng, tiêu điểm về đúng dẫn chiếu. Bấm kèm `Ctrl`, `Shift` không bị giữ lại. Bấm trong ô giữ ô, bấm ngoài đóng.
+- Cỡ chữ Rất lớn, không cuộn ngang, ô không tràn: ô nổi ở 375px và 1100px (ba chủ đề), 768px (Giấy); phương án 2 ở 375px (Giấy cũ), 768px (Giấy, Đêm), 1100px (Giấy). Đo trên bài "Từ cát tuyến đến tiếp tuyến"; **không đo đủ mọi tổ hợp** (bố cục không đổi theo chủ đề). Trên máy chủ chạy thử, nội dung có lúc mất vài giây mới tới.
+- HTML từ máy chủ: dẫn chiếu là liên kết thường, không có ô.
+- Dự án thử, bản build chính thức, khóa bài 2: trang khóa, dữ liệu chuyển trang (kể cả phần Next.js tải trước), tệp mã trình duyệt, đường xem nhanh (6 đích) không có chuỗi nào trong 10 chuỗi lấy từ thân bài khóa; cùng 10 chuỗi đó đều tìm thấy trong JSON gốc. Tên bài, tên chương, chữ của dẫn chiếu ("Định nghĩa 2.1") vẫn hiện, đúng dự kiến.
+- Giả lập lỗi mạng: ô báo chưa tải được, "Đi tới" vẫn chạy.
+
+**Chưa kiểm:** quyền đọc thật; tắt hẳn JavaScript trên trình duyệt thật (mới xem HTML máy chủ); bấm nút giữa chuột; nút "Đi tới" của phương án 2 khi đích nằm phía dưới ô; dẫn chiếu ngoài đoạn văn ở phương án 2 trên trang thật; trình duyệt không hỗ trợ `popover`; Firefox, Safari, điện thoại thật, trình đọc màn hình, bản in.
 
 ### 01/12/2026: M2 nhóm 2 đạt; chốt phương án 1
 

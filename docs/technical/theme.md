@@ -127,6 +127,10 @@ Mục lục và nút chuyển bài nằm thẳng với cột chữ. **Mục lụ
 
 **Nút:** chữ trơn, lựa chọn đang dùng gạch chân màu nhấn; cao ít nhất 44px. Nút đánh dấu đã học viền mảnh màu nhấn, không tô nền. Mục lục thêm dấu ✓ và dòng "Đã học x/y bài". Khi mã chưa chạy, các phần này không hiện.
 
+## Xem nhanh (M2 nhóm 3, chờ chủ dự án chọn phương án)
+
+Ô dùng nền của chủ đề, đường kẻ mảnh, không bóng đổ đậm; hai nút "Đi tới", "Đóng" ở đầu ô; nội dung dài thì cuộn bên trong. **Phương án 1** (tạm dùng): ô nổi gần dẫn chiếu; hẹp hơn 600px thì là tấm ở mép dưới. **Phương án 2:** ô chen ngay dưới đoạn văn. CSS ở cuối `navigation.css`.
+
 ## 5. Công thức
 
 **Đã chốt ngày 01/12/2026:** KaTeX dàn công thức thành HTML lúc build, kèm MathML cho trình đọc màn hình.

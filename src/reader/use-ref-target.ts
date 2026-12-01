@@ -30,6 +30,8 @@ export function useRefTarget(
     const fromLocation = () => reveal(window.location.hash);
     // Bấm lại đúng dẫn chiếu vừa bấm thì địa chỉ không đổi, nên phải nghe cả cú bấm.
     const fromClick = (event: MouseEvent) => {
+      // Ô xem nhanh đã giữ cú bấm lại: người đọc chưa muốn đi tới, nên chưa mở phần ẩn.
+      if (event.defaultPrevented) return;
       const link = (event.target as Element | null)?.closest?.('a[href^="#"]');
       if (link) reveal(link.getAttribute("href") ?? "");
     };
