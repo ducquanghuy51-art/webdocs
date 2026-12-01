@@ -22,12 +22,28 @@ export interface BlockSpec {
   ordinary?: boolean;
   /** Được để trống phần bên trong thẻ (hình không có chú thích). */
   mayBeEmpty?: boolean;
+  /** Bên trong chỉ gồm đoạn văn. */
+  paragraphsOnly?: boolean;
   /** Khối chỉ chứa các thẻ con này, ít nhất `min` thẻ, không có nội dung thường. */
   onlyChildren?: { tag: string; min: number };
 }
 
 // Mới hỗ trợ một phần số thẻ; thẻ khác bị báo "chưa hỗ trợ".
 export const BLOCKS = {
+  Epigraph: {
+    label: "Lời đề từ",
+    requiredAttributes: [],
+    optionalAttributes: ["source"],
+    allowedChildren: [],
+    paragraphsOnly: true,
+  },
+  Lead: {
+    label: "Dẫn nhập",
+    requiredAttributes: [],
+    optionalAttributes: [],
+    allowedChildren: [],
+    paragraphsOnly: true,
+  },
   Objectives: {
     label: "Mục tiêu bài học",
     requiredAttributes: [],

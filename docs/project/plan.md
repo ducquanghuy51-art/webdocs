@@ -523,6 +523,15 @@ Cả hai không đánh số, không nhận `id`, `title`, không chứa khối k
 
 **Ghi chú về trang đối chiếu:** trang `/compare` dựng lại bản cũ từ CSS cũ và dữ liệu mới, **không phải** bản cũ đang chạy. AI chưa thử chạy dự án cũ.
 
+**AI ghi nhận khi xem 9 trường hợp** (chưa sửa; chủ dự án quyết):
+
+| Mã | Chỗ chưa đẹp | Ở đâu |
+|---|---|---|
+| R1 | Công thức định nghĩa đạo hàm rộng hơn cột (306px trong 266px); phải vuốt ngang trong khung mới thấy hết | Khung 375px |
+| R2 | Dấu chấm câu đứng ngay sau công thức trong dòng bị rớt xuống dòng riêng khi công thức sát mép phải (thấy ở "bằng 9."). Có thể gặp ở bài bất kỳ | Khung 375px |
+| R3 | Đoạn mã phải vuốt ngang; chữ mã 14px | Khung 375px |
+| R4 | Chữ trong hình khoảng 12,5px, nhỏ hơn chữ thân bài | Khung 375px |
+
 ### M1 nhóm 6: hình (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
 **Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026.

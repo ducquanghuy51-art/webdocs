@@ -5,8 +5,8 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 ## Hiện tại
 
 - **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Cả 6 nhóm của M1 đã **Đạt**. Mốc M1 chưa đóng: còn lần xem tổng thể.
-- **Đang chờ chủ dự án:** chưa có. AI đang chuẩn bị chương mẫu để xem tổng thể (duyệt ngày 01/12/2026).
-- **Việc tiếp theo theo lộ trình:** xem tổng thể và đóng mốc M1.
+- **Đang chờ chủ dự án:** xem tổng thể chương mẫu theo bảng "M1: xem tổng thể" ở plan.md; quyết các ghi nhận R1 đến R4.
+- **Việc tiếp theo theo lộ trình:** đóng mốc M1.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -33,6 +33,20 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: Chương mẫu cho lần xem tổng thể M1
+
+**Đã làm:** thẻ `Epigraph`, `Lead` (JSON phiên bản 7); sách mới `books/derivative-showcase/` chép từ `03-dao-ham.mdx` của dự án cũ rồi chuyển cú pháp trên bản chép (không sửa bản gốc); hình cát tuyến `secant.fig.ts`; gói 0.11.0. Không thêm gói npm. Nhãn A, B, tên đường và nét đứt **làm được** nhờ thêm nút vào mô hình hình vẽ của `fastcalc.js`; file hình cũng bỏ các chấm thư viện tự thêm. Cách này dựa vào mô hình đó, thư viện đổi thì phải sửa; test kiểm đủ nhãn và đúng hai chấm.
+
+**Đối chiếu nội dung:** so từng dòng bản gốc với bản chuyển; mọi chỗ khác đều nằm trong bảng đã duyệt. Chữ gợi ý và lời giải lấy từ `hinh.tsx`, bỏ từ "Đúng." vì không còn chấm bài.
+
+**Cách xem:** `npm run dev`, mở sách "Giải tích". Dự án thử: `npm run dev`, mở `http://localhost:3100/showcase`.
+
+**Đã kiểm:** `npm run check` đạt (kiểm kiểu, 288 test, build). Trên trình duyệt trong ứng dụng: ở 375, 768, 1280px và 3 chủ đề, trang không cuộn ngang, không phần tử nào tràn ra ngoài màn hình ngoài vùng cuộn riêng; ghi chú trong dòng ở hai cỡ nhỏ, ở lề ở cỡ 1280; xem bằng mắt một phần các trường hợp (không chụp đủ cả bài ở cả 9 trường hợp); gợi ý, lời giải, chứng minh đóng mở được (thử ở 375px). Dự án thử, bản build chính thức: lời đề từ, chữ đầu đoạn, nhãn hình, gợi ý, 3 chủ đề, không lỗi console.
+
+**Ghi nhận chưa sửa:** R1 đến R4 ở plan.md.
+
+**Chưa kiểm:** điện thoại thật, Firefox, Safari, trình đọc màn hình, bản in; so với bản cũ đang chạy.
 
 ### 01/12/2026: Nhóm 6 đạt
 

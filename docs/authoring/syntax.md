@@ -137,6 +137,36 @@ Khối thuộc các dãy này được đánh số kể cả khi không có `id`
 
 ## 6. Các khối nội dung
 
+### 6.0. Mở bài
+
+Hai thẻ được duyệt ngày 01/12/2026. Chúng **không nhận `id`, `title`**, không đánh số, không hiện nhãn; bên trong **chỉ viết đoạn văn** (được có công thức trong dòng, chú thích, `<Ref />`), và không đặt được trong khối khác.
+
+#### `Epigraph`: Lời đề từ
+Câu trích mở bài, lùi về bên phải.
+
+| Thuộc tính | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `source` | Không | Nguồn của câu trích, chữ thường (không công thức) |
+
+```mdx
+<Epigraph source="Ghi chú của người soạn mẫu">
+
+Muốn biết một đường cong đang đi về đâu, hãy nhìn nó thật gần.
+
+</Epigraph>
+```
+
+#### `Lead`: Đoạn dẫn nhập
+Đoạn mở đầu bài; chữ cái đầu của đoạn thứ nhất được phóng lớn. Nên để đoạn bắt đầu bằng một chữ cái.
+
+```mdx
+<Lead>
+
+Một chiếc xe đi được quãng đường khác nhau trong những khoảng thời gian bằng nhau.
+
+</Lead>
+```
+
 ### 6.1. Nền sư phạm
 
 #### `Definition`: Định nghĩa

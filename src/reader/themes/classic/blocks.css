@@ -408,3 +408,40 @@
   text-align: center;
   text-indent: 0;
 }
+
+/* ---------- Lời đề từ và đoạn dẫn nhập: như bản mẫu cũ ---------- */
+
+[data-style="classic"] [data-block="epigraph"]:not([data-block="chapter"]) {
+  margin: 0 0 40px 28%;
+  font-size: 0.88em;
+  font-style: italic;
+  text-align: right;
+}
+
+[data-style="classic"] [data-part="lesson"] [data-block="epigraph"] p {
+  margin: 0 0 0.4em;
+  text-align: right;
+  text-indent: 0;
+}
+
+[data-style="classic"] [data-part="lesson"] [data-block="epigraph"] [data-part="source"] {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8em;
+  font-style: normal;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] [data-part="lesson"] [data-block="lead"] [data-part="body"] > p:first-child {
+  text-indent: 0;
+}
+
+/* Chữ cái đầu lớn, màu nhấn. */
+[data-style="classic"] [data-block="lead"] [data-part="body"] > p:first-child::first-letter {
+  float: left;
+  padding: 0.06em 0.12em 0 0;
+  color: var(--accent);
+  font-size: 3.5em;
+  line-height: 0.95;
+}

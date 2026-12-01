@@ -310,7 +310,14 @@ export function parseLesson(
     // Ghi nhận trước khi xử lý bên trong để số đi đúng thứ tự xuất hiện.
     if (spec.counter) numbered.push(block);
 
+    const sourceValue = attributes.get("source");
+    if (sourceValue) block.source = sourceValue;
+
     const children = (node.children ?? []).filter(isContent);
+    if (spec.paragraphsOnly) {
+      const other = children.find((child) => child.type !== "paragraph");
+      if (other) fail(other, `Bên trong <${tag}> chỉ được viết đoạn văn.`);
+    }
     const only = spec.onlyChildren;
     if (only) {
       const other = children.find((child) => child.type !== "mdxJsxFlowElement" || child.name !== only.tag);

@@ -111,6 +111,10 @@ Canh giữa; số hình và chú thích ở dưới, chú thích nghiêng màu p
 | `accent2` | `--accent-2` | Đường phụ, ví dụ tiếp tuyến |
 | `background` | `--bg` | Ruột chấm rỗng (tự truyền) |
 
+## Mở bài (xem tổng thể M1, đang chờ chủ dự án kiểm)
+
+Theo bản mẫu cũ. Lời đề từ: lùi 28% về bên phải, nghiêng, cỡ 0,88, canh phải; nguồn viết hoa nhỏ màu phụ. Đoạn dẫn nhập: chữ cái đầu cỡ 3,5 lần, màu nhấn, nổi bên trái.
+
 ## 5. Công thức
 
 **Đã chốt ngày 01/12/2026:** KaTeX dàn công thức thành HTML lúc build, kèm MathML cho trình đọc màn hình.

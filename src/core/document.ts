@@ -4,7 +4,7 @@ import type { BlockTag } from "./blocks.ts";
 import type { CodeLanguage } from "./languages.ts";
 
 /** Tăng số này khi dạng dữ liệu thay đổi không tương thích. */
-export const FORMAT_VERSION = 6;
+export const FORMAT_VERSION = 7;
 
 /** Một mẩu mã. `kind` chỉ có ở phần được tô màu. */
 export interface CodeToken {
@@ -35,6 +35,8 @@ export interface ContentBlock {
   number?: string;
   title?: InlineNode[];
   levelLabel?: string;
+  /** Nguồn của lời đề từ. */
+  source?: string;
   /** Chỉ có ở khối Figure. Phần `children` là chú thích. */
   figure?: FigureArt;
   children: BlockNode[];

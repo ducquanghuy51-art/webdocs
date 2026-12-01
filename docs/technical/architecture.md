@@ -165,7 +165,9 @@ Tiến trình riêng **không phải hộp cách ly**: file hình có quyền nh
 
 Web xem trước biên dịch lại mỗi lần tải trang, nên mỗi hình chạy lại một lần; **chưa đo** với sách nhiều hình, và chưa lưu đệm.
 
-## Dữ liệu JSON (phiên bản định dạng 6)
+## Dữ liệu JSON (phiên bản định dạng 7)
+
+Phiên bản 7 (xem tổng thể M1) thêm khối `Epigraph` (có thể có `source`) và `Lead`.
 
 Phiên bản 6 (M1 nhóm 6) thêm khối `Figure`, có trường `figure` gồm `svg`, `alt`, `width`; chú thích nằm ở `children`.
 

@@ -74,6 +74,22 @@ export function BlockView({ block, title, children, after }: BlockViewProps) {
       </li>
     );
   }
+  // Lời đề từ và đoạn dẫn nhập không có nhãn: chúng được nhận ra bằng cách trình bày.
+  if (block.tag === "Epigraph") {
+    return (
+      <blockquote data-block={kind}>
+        <div data-part="body">{children}</div>
+        {block.source ? <p data-part="source">{block.source}</p> : null}
+      </blockquote>
+    );
+  }
+  if (block.tag === "Lead") {
+    return (
+      <div data-block={kind}>
+        <div data-part="body">{children}</div>
+      </div>
+    );
+  }
   if (block.tag === "Figure" && block.figure) {
     return (
       <figure id={block.id} data-block={kind}>
