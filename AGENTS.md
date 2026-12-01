@@ -1,29 +1,29 @@
 # Quy tắc làm việc của dự án mdx-books
 
-**Bản nháp, cả file chờ chủ dự án duyệt.** Mục gắn `[Đề xuất]` là điểm còn đang thảo luận. Các mục không gắn thẻ gồm cả quyết định đã chốt (xem `KE_HOACH.md` mục 1) và quy tắc do AI soạn thêm, chưa được bàn riêng từng điểm. Khi một mục `[Đề xuất]` chưa chốt, chọn cách thận trọng hơn: **hỏi trước khi làm**.
+**Bản nháp, cả file chờ chủ dự án duyệt.** Mục gắn `[Đề xuất]` là điểm còn đang thảo luận. Các mục không gắn thẻ gồm cả quyết định đã chốt (xem `PLAN.md` mục 1) và quy tắc do AI soạn thêm, chưa được bàn riêng từng điểm. Khi một mục `[Đề xuất]` chưa chốt, chọn cách thận trọng hơn: **hỏi trước khi làm**.
 
 File này áp dụng cho mọi công cụ AI làm việc trong dự án.
 
 ## 0. Trước khi làm
 
-- Đọc file này và `KE_HOACH.md`. Đọc thêm `docs/cu-phap.md` khi soạn bài hoặc sửa phần xử lý nội dung.
+- Đọc file này và `PLAN.md`. Đọc thêm `docs/syntax.md` khi soạn bài hoặc sửa phần xử lý nội dung.
 - Trả lời bằng tiếng Việt, dễ hiểu; thuật ngữ khó phải giải thích bằng ví dụ.
 - Khi cần chủ dự án chọn: giải thích kỹ vấn đề và hậu quả của từng cách trước, rồi mới đưa lựa chọn.
 - Giai đoạn hiện tại là thảo luận: **không viết mã khi chủ dự án chưa yêu cầu bắt đầu.**
 
 ## Bám lộ trình (quy tắc quan trọng)
 
-- Làm và bàn đúng thứ tự trong `KE_HOACH.md`: đang ở bước nào thì chỉ làm bước đó.
+- Làm và bàn đúng thứ tự trong `PLAN.md`: đang ở bước nào thì chỉ làm bước đó.
 - **Không đề xuất lặt vặt, không rẽ sang việc ngoài bước hiện tại.** Ý tưởng chưa cần thì không nêu giữa chừng.
 - Chỉ nêu việc ngoài bước hiện tại khi nó đang chặn công việc, hoặc nếu bỏ qua sẽ gây lỗi, mất dữ liệu, lộ nội dung. Nói ngắn, kèm lý do.
 - Chủ dự án hỏi sang chuyện khác: trả lời đúng câu hỏi, rồi quay lại bước đang làm.
 - Muốn đổi lộ trình thì phải được chủ dự án đồng ý.
-- **Cuối mỗi phiên làm việc và mỗi báo cáo, tự khuyến nghị việc làm tiếp, không đợi hỏi.** Khuyến nghị gồm: đang ở bước nào; **một** việc kế tiếp lấy đúng từ lộ trình trong `KE_HOACH.md`; chủ dự án cần làm hoặc quyết gì (nếu có). Không kèm danh sách việc phụ, sửa vặt hay ý tưởng ngoài lộ trình. Bước hiện tại chưa xong thì việc kế tiếp là hoàn thành nó.
+- **Cuối mỗi phiên làm việc và mỗi báo cáo, tự khuyến nghị việc làm tiếp, không đợi hỏi.** Khuyến nghị gồm: đang ở bước nào; **một** việc kế tiếp lấy đúng từ lộ trình trong `PLAN.md`; chủ dự án cần làm hoặc quyết gì (nếu có). Không kèm danh sách việc phụ, sửa vặt hay ý tưởng ngoài lộ trình. Bước hiện tại chưa xong thì việc kế tiếp là hoàn thành nó.
 
 ## 1. Phạm vi
 
 - Chỉ làm việc được yêu cầu và thứ mà sách đang soạn cần. Không tự làm ý tưởng thêm.
-- Danh sách "Chưa làm" trong `KE_HOACH.md` không được tự đưa vào.
+- Danh sách "Chưa làm" trong `PLAN.md` không được tự đưa vào.
 - Chỉ sửa file trong thư mục dự án này.
 - Các thư mục sau **chỉ đọc, không sửa**: `D:\0. Web Development`, `D:\1. mdx-books`, `D:\0. CSDL_Giao_Duc\Toán học\Sách mdx-books để bán`. Muốn dùng nội dung thì chép vào dự án rồi sửa bản chép.
 - File quy tắc của dự án khác (nằm trong các thư mục trên) không áp dụng cho dự án này.
@@ -33,18 +33,18 @@ File này áp dụng cho mọi công cụ AI làm việc trong dự án.
 
 - Ưu tiên có kết quả nhìn thấy sớm, dù còn thô, rồi làm đẹp dần.
 - Chia việc thành bước nhỏ. Sau mỗi bước, nói ngắn: đã đổi gì, mở đâu để xem.
-- Đóng gói, đăng sách, phân quyền không được làm chậm phần hiển thị, trừ việc thử rủi ro mà `KE_HOACH.md` yêu cầu làm trước.
+- Đóng gói, đăng sách, phân quyền không được làm chậm phần hiển thị, trừ việc thử rủi ro mà `PLAN.md` yêu cầu làm trước.
 
 ### Lựa chọn nhỏ chưa rõ
 
 Áp dụng cho chi tiết giao diện mà theme và các quyết định đã chốt chưa quy định.
 
-- **Chi tiết phụ** (khoảng cách, cỡ chữ phụ...): tự chọn theo tinh thần theme `co-dien`, làm tiếp.
+- **Chi tiết phụ** (khoảng cách, cỡ chữ phụ...): tự chọn theo tinh thần theme `classic` (tên ở dự án cũ: `co-dien`), làm tiếp.
 - **Chi tiết nổi bật** (kiểu của khối mới, đầu chương...): dựng 2–3 phương án đặt cạnh nhau trên trang xem trước, tạm dùng một phương án và làm tiếp; chủ dự án chọn khi rảnh.
-- Mỗi lựa chọn ghi một dòng vào `docs/lua-chon.md` (tạo khi có lựa chọn đầu tiên): chọn gì, vì sao, xem ở đâu.
+- Mỗi lựa chọn ghi một dòng vào `docs/ui-choices.md` (tạo khi có lựa chọn đầu tiên): chọn gì, vì sao, xem ở đâu.
 - Đổi cú pháp soạn bài, thêm thư viện, đổi phạm vi hay cấu trúc lớn **không phải** lựa chọn nhỏ: phải hỏi trước.
 
-## 3. Kiểm duyệt `[Đề xuất]`
+## 3. Kiểm duyệt
 
 | Mức | Áp dụng cho | Cách làm |
 |---|---|---|
@@ -71,7 +71,7 @@ Cuối mỗi mốc có một lần xem tổng thể. Mốc chỉ đóng khi ch�
 - Component không ghi cứng màu và phông; dùng biến CSS của theme, giữ quy ước `data-block`, `data-part`.
 - Khóa bí mật không đưa vào mã, không đưa vào git, không đưa xuống trình duyệt.
 - Nội dung bài khóa không được gửi xuống máy người đọc chưa có quyền, qua bất kỳ đường nào.
-- `[Đề xuất]` Tên file và thư mục: chữ thường, không dấu, nối bằng gạch ngang.
+- **Tên file và thư mục bằng tiếng Anh**, không dùng tiếng Việt không dấu; chữ thường, nối bằng gạch ngang. Áp dụng cho tài liệu, mã, theme và thư mục sách. Ngoại lệ về chữ hoa: `AGENTS.md`, `CLAUDE.md`, `PLAN.md`. Nội dung bên trong vẫn viết tiếng Việt. Đường dẫn của thư mục bên ngoài giữ nguyên.
 - `[Đề xuất]` Tên biến, hàm trong mã bằng tiếng Anh; chú thích và thông báo lỗi cho người soạn bằng tiếng Việt.
 
 ## 6. Kiểm tra và báo cáo
@@ -87,7 +87,7 @@ Cuối mỗi mốc có một lần xem tổng thể. Mốc chỉ đóng khi ch�
 - Không đưa mã lên mạng (push), không đăng sách, không deploy khi chưa được yêu cầu.
 - Không dùng lệnh git làm mất lịch sử hoặc mất thay đổi chưa lưu.
 - `[Đề xuất]` Mỗi thời điểm chỉ một công cụ sửa mã. Thấy thay đổi không phải của mình thì dừng và báo, không ghi đè.
-- Kết thúc phiên làm việc, cập nhật mục "Trạng thái hiện tại" trong `KE_HOACH.md` để công cụ sau làm tiếp được.
+- Kết thúc phiên làm việc, cập nhật mục "Trạng thái hiện tại" trong `PLAN.md` để công cụ sau làm tiếp được.
 
 ## 8. Thay đổi quy tắc
 

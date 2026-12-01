@@ -170,7 +170,7 @@ Với $x \neq 3$: $\dfrac{x^2 - 9}{x - 3} = x + 3$. Vậy $f'(3) = 6$.
 ## 7. Hình
 
 ```mdx
-<Figure id="hinh-cat-tuyen" src="./cat-tuyen.fig.ts">
+<Figure id="hinh-cat-tuyen" src="./secant.fig.ts">
 
 Cát tuyến $MN$ quay quanh $M$ và dần đến tiếp tuyến.
 

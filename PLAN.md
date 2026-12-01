@@ -5,10 +5,10 @@ Cập nhật ngày 01/12/2026, bản 4. Mục 1 là các quyết định đã ch
 ## Trạng thái hiện tại
 
 - **Giai đoạn:** đang thảo luận. **Chưa viết mã.** Chỉ bắt đầu viết mã khi chủ dự án yêu cầu.
-- **Đã có:** `KE_HOACH.md`, `AGENTS.md` (nháp), `CLAUDE.md`, `docs/cu-phap.md` (nháp).
+- **Đã có:** `PLAN.md`, `AGENTS.md` (nháp), `CLAUDE.md`, `docs/syntax.md` (nháp).
 - **Git:** đã dùng, chỉ lưu trên máy này (chưa có bản sao ở nơi khác).
 - **Chưa có:** mã nguồn, các lớp kiểm tra tự động.
-- **Việc tiếp theo:** thảo luận các câu ở mục 9.
+- **Việc tiếp theo:** chốt cú pháp soạn bài (mục 9).
 
 ## 1. Quyết định đã chốt
 
@@ -47,7 +47,7 @@ Cập nhật ngày 01/12/2026, bản 4. Mục 1 là các quyết định đã ch
 | Chủ đề | Quyết định |
 |---|---|
 | Kiểu đọc | Cuộn trước; thiết kế sẵn để thêm lật trang |
-| Giao diện | Hệ thống theme; làm `co-dien` trước, **giữ nguyên** như dự án cũ |
+| Giao diện | Hệ thống theme; làm `classic` (tên cũ `co-dien`) trước, **giữ nguyên** giao diện như dự án cũ |
 | Thiết bị | Điện thoại, máy tính bảng, máy tính |
 | Tiện ích | Mục lục, chuyển bài, cỡ chữ, sáng/tối, tìm kiếm, tiến độ |
 | Tiến độ | Người đọc tự đánh dấu bài đã học xong |
@@ -66,7 +66,8 @@ Cập nhật ngày 01/12/2026, bản 4. Mục 1 là các quyết định đã ch
 | Lưu trữ | Supabase Storage |
 | Bản đầu tiên | Ưu tiên hiển thị đẹp, có chương mẫu Toán THPT chạy trên máy |
 | Theo dõi | **Nhìn thấy hiển thị liên tục** trong quá trình phát triển; tránh phải chờ lâu mới có kết quả |
-| Kiểm duyệt | Mức độ vừa phải, không làm chậm phát triển. Trước đó đã chọn duyệt sau từng nhóm nhỏ; cách áp dụng cụ thể đang chờ chốt (mục 9) |
+| Kiểm duyệt | **Ba mức**: Tự làm, Xem sau, Duyệt trước (xem `AGENTS.md` mục 3); xem tổng thể cuối mỗi mốc. Thay cho việc dừng duyệt sau từng nhóm nhỏ |
+| Tên file, thư mục | Bằng tiếng Anh; nội dung vẫn tiếng Việt |
 | Nơi xem | Trên máy tính, trang xem trước phải có chế độ xem kiểu điện thoại và máy tính bảng |
 | Git | AI tự commit trên máy sau mỗi bước chạy được, không hỏi lại |
 | Lựa chọn nhỏ | AI tự chọn, ghi lại, làm tiếp; chi tiết nổi bật thì dựng 2–3 phương án cạnh nhau để chọn sau |
@@ -134,14 +135,14 @@ Vì web là dự án riêng, M0 phải thử cài `mdx-books.tgz` vào một d�
 Công cụ phải đọc được sách ở thư mục bất kỳ. Trong dự án chỉ để sách mẫu.
 
 ```
-books/dao-ham/
+books/derivative/
   book.yaml              tên sách, thứ tự chương, bài được đọc thử
-  chuong-01/
-    chuong.yaml          tên chương, thứ tự bài
-    01-tiep-tuyen/
-      bai.mdx            nội dung bài
-      cat-tuyen.fig.ts   mã vẽ một hình
-      anh/               ảnh của bài
+  chapter-01/
+    chapter.yaml         tên chương, thứ tự bài
+    01-tangent-line/
+      lesson.mdx         nội dung bài
+      secant.fig.ts      mã vẽ một hình
+      images/            ảnh của bài
 ```
 
 ### 3.5. Thư viện `fast*`
@@ -163,13 +164,15 @@ Mã gốc ở `D:\0. Web Development`. Theo tài liệu và `package.json`: ESM,
 
 File hình chỉ chạy trên máy bạn. Cần một lớp nối để hình đổi màu theo chủ đề.
 
-### 3.6. Theme `co-dien`
+### 3.6. Theme `classic`
+
+Theo quy tắc đặt tên, trong dự án mới: `co-dien` thành `classic`, `hien-dai` thành `modern`, `so-tay` thành `notebook`. Đường dẫn dưới đây là của dự án cũ.
 
 - Lấy từ dự án cũ: `docs/phong-cach/`, CSS `packages/ui-book/styles/` (`chung`, `co-dien`), bảng màu, phông, và bản xem thử để đối chiếu.
 - **Chuẩn so sánh:** trang dựng bằng bản mới đặt cạnh bản cũ, đủ 3 chủ đề `giay`, `sepia`, `dem`.
 - CSS bám vào `data-block`, `data-part`; bản mới giữ đúng quy ước này.
-- Khối nào bản cũ chưa có thiết kế thì thiết kế theo tinh thần `co-dien`.
-- Thay cho quy tắc của dự án cũ, đợt đầu không buộc làm cho `hien-dai` và `so-tay`. Component không ghi cứng màu, phông để thêm sau.
+- Khối nào bản cũ chưa có thiết kế thì thiết kế theo tinh thần `classic`.
+- Thay cho quy tắc của dự án cũ, đợt đầu không buộc làm cho `modern` và `notebook`. Component không ghi cứng màu, phông để thêm sau.
 
 ### 3.7. Ranh giới với web bán sách
 
@@ -202,7 +205,7 @@ Thư viện không quản lý đăng nhập, giỏ hàng, thanh toán, tủ sác
 | Bài tập | Mức độ, nhiều gợi ý, lời giải; mở lần lượt |
 | Phần đầu, cuối sách | Lời nói đầu, bảng ký hiệu, thuật ngữ, danh sách định lý, tài liệu tham khảo |
 
-Tên thẻ và thuộc tính được đề xuất trong [docs/cu-phap.md](docs/cu-phap.md), đang chờ duyệt.
+Tên thẻ và thuộc tính được đề xuất trong [docs/syntax.md](docs/syntax.md), đang chờ duyệt.
 
 ## 5. Lộ trình
 
@@ -216,7 +219,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M3. Xuất bản và quyền đọc** | `publish` theo phiên bản, quay lại bản cũ, Supabase, đọc thử, màn hình khóa, thử iframe | Sửa sách không cần deploy; người chưa mua không lấy được bài khóa bằng bất kỳ đường nào |
 | **M4. Tìm kiếm** | Tìm tiếng Việt có dấu và không dấu | Kết quả đúng đoạn, không lộ nội dung khóa |
 | **M5. Tương tác** | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng | Mỗi loại có ví dụ trong sách mẫu |
-| **Về sau** | `hien-dai`, `so-tay`, lật trang, ghi chú, làm web bán sách | |
+| **Về sau** | `modern`, `notebook`, lật trang, ghi chú, làm web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
 
@@ -261,8 +264,7 @@ Thêm dần khi có phần mã tương ứng. **Chưa lớp nào được cài.*
 
 ## 9. Đang chờ thảo luận
 
-1. **Ba mức duyệt** trong [AGENTS.md](AGENTS.md): đồng ý không, có chuyển việc nào sang mức khác không?
-2. **Cú pháp soạn bài:** các câu hỏi cuối [docs/cu-phap.md](docs/cu-phap.md).
-3. **Duyệt `AGENTS.md`.**
+1. **Cú pháp soạn bài:** các câu hỏi cuối [docs/syntax.md](docs/syntax.md).
+2. **Duyệt `AGENTS.md`.**
 
-Xong 3 việc này và khi chủ dự án yêu cầu thì bắt đầu M0. Vận hành phần đăng sách (đăng, sửa lỗi sách đã bán, sao lưu) bàn trước khi làm M3.
+Xong 2 việc này và khi chủ dự án yêu cầu thì bắt đầu M0. Vận hành phần đăng sách (đăng, sửa lỗi sách đã bán, sao lưu) bàn trước khi làm M3.
