@@ -532,6 +532,15 @@ Cả hai không đánh số, không nhận `id`, `title`, không chứa khối k
 | R3 | Đoạn mã phải vuốt ngang; chữ mã 14px | Khung 375px |
 | R4 | Chữ trong hình khoảng 12,5px, nhỏ hơn chữ thân bài | Khung 375px |
 
+**Chủ dự án quyết ngày 01/12/2026: sửa R2 trước khi đóng M1.** R1, R3, R4 giữ nguyên.
+
+**Tiêu chí sửa R2:** dấu câu viết liền ngay sau công thức trong dòng (`. , ; : ! ?`, ngoặc và nháy đóng, dấu ba chấm) luôn ở cùng dòng với phần cuối công thức. Công thức dài **vẫn ngắt được** ở bên trong như trước, không sinh cuộn ngang mới. Không đổi cách viết bài, không đổi dữ liệu JSON.
+
+| Chủ dự án tự kiểm | Phải thấy |
+|---|---|
+| Mở chương mẫu ở khung điện thoại, mở lời giải bài tập | Dấu chấm sau số 9 không đứng một mình một dòng |
+| Kéo hẹp, rộng dần cửa sổ trình duyệt trên bài có nhiều công thức | Không dấu câu nào đứng đầu dòng sau công thức |
+
 ### M1 nhóm 6: hình (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
 **Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026.
