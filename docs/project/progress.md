@@ -5,8 +5,8 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 ## Hiện tại
 
 - **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Cả 6 nhóm của M1 đã **Đạt**. Mốc M1 chưa đóng: còn lần xem tổng thể.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** chuẩn bị lần xem tổng thể mốc M1.
+- **Đang chờ chủ dự án:** duyệt đề xuất xem tổng thể M1 ở plan.md (gồm hai thẻ mới `Epigraph`, `Lead` và cách chuyển chương mẫu).
+- **Việc tiếp theo theo lộ trình:** xem tổng thể và đóng mốc M1.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -38,6 +38,8 @@ Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn fi
 
 - **Đã làm:** ghi M1 nhóm 6 **Đạt** theo xác nhận của chủ dự án. Chủ dự án không báo riêng kết quả từng dòng kiểm.
 - **Tiếp theo:** chuẩn bị lần xem tổng thể mốc M1.
+
+**Cùng ngày, chuẩn bị lần xem tổng thể:** đọc chương mẫu `03-dao-ham.mdx`, `hinh.tsx` và CSS cũ của lời đề từ, đoạn dẫn nhập (chỉ đọc); viết đề xuất vào `plan.md`. Chưa chép bài, chưa viết mã, chưa thử vẽ hình cát tuyến.
 
 ### 01/12/2026: M1 nhóm 6, hình
 

@@ -478,6 +478,51 @@ Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS m�
 
 **Không kiểm được trong nhóm này:** điện thoại thật, Firefox, Safari, bản in.
 
+### M1: xem tổng thể (đề xuất, chờ duyệt)
+
+Bảng này cụ thể hóa tiêu chí đóng mốc: "Chương mẫu được duyệt trên 3 cỡ màn hình, 3 chủ đề". Chương mẫu là bài `03-dao-ham.mdx` của dự án cũ (mục 7).
+
+**Việc làm:** chép bài vào một sách mới `books/derivative-showcase/` rồi chuyển cú pháp **trên bản chép**; không sửa bản gốc, không tự sửa nội dung chuyên môn. `books/derivative/` giữ nguyên.
+
+**Hai thẻ mới (cú pháp, cần duyệt).** Bài dùng lời đề từ và đoạn dẫn nhập, cú pháp hiện chưa có. Bản mẫu cũ đã thiết kế cả hai.
+
+| Thẻ | Cách viết | Kiểu dáng theo bản mẫu cũ |
+|---|---|---|
+| `Epigraph` (lời đề từ) | `<Epigraph source="...">`, nội dung là đoạn văn; `source` không bắt buộc | Lùi về bên phải, chữ nghiêng nhỏ, canh phải; nguồn viết hoa nhỏ |
+| `Lead` (đoạn dẫn nhập) | `<Lead>`, nội dung là đoạn văn | Chữ cái đầu lớn, màu nhấn |
+
+Cả hai không đánh số, không nhận `id`, `title`, không chứa khối khác.
+
+**Cách chuyển những chỗ còn lại** (không thêm tính năng):
+
+| Trong bản gốc | Trong bản chuyển | Cái mất hoặc đổi |
+|---|---|---|
+| Tiêu đề "Đạo hàm", phụ đề "Tốc độ thay đổi tại một khoảnh khắc" | Tên chương là "Đạo hàm"; phụ đề làm tên bài | Phụ đề hiện thành tiêu đề bài |
+| Chương 3 | Sách chỉ có một chương nên hiện "Chương I" | Số chương; số khối thành 1.x |
+| Tiêu đề mục ghi "3.1.", "3.2.", "3.3." | Bỏ số, vì bài không tự đánh số | Mục không còn số |
+| `Sidenote` | Chú thích `[^...]`, hiện ở lề | Có thêm số chú thích |
+| Hình cát tuyến **tương tác** (thanh kéo, nút chọn) | Hình tĩnh `*.fig.ts` vẽ bằng `fastcalc.js`: đường cong, cát tuyến tại h = 1,2 (giá trị mở đầu của bản cũ), tiếp tuyến | Mất tương tác (thuộc M5). Nhãn A, B và tên đường **có thể không làm được**, do hạn chế của thư viện; khi đó giải thích ở chú thích hình. Chưa thử |
+| Chú thích của hình và mô tả bằng chữ | Lấy từ file `hinh.tsx` của bản gốc | Bỏ phần số thay đổi theo thanh kéo |
+| Đoạn mã có tên file `sai_phan.py` | Đoạn mã Python, không tên file | Mất dòng tên file |
+| Công thức `<Equation tex="...">` | `Equation` bọc công thức `$$` | Không mất gì |
+| Bài tập có độ khó 2/5, ô nhập đáp số, chấm đúng sai | `Exercise` mức `basic`, `Hint` và `Solution` lấy nguyên ý từ `hinh.tsx` | Mất ô nhập và chấm bài; thang 5 mức đổi thành mức có tên |
+
+**Chưa có:** tính năng mới ngoài hai thẻ trên. Lỗi hoặc chỗ chưa đẹp phát hiện khi xem thì **ghi lại, báo chủ dự án**, không tự mở rộng phạm vi.
+
+**Thay đổi dữ liệu:** thêm hai loại khối, phiên bản định dạng tăng từ 6 lên 7. Gói tăng lên 0.11.0. Không thêm gói npm.
+
+| Chủ dự án tự kiểm | Phải thấy |
+|---|---|
+| Đọc trọn bài mẫu, đối chiếu với file gốc | Đủ nội dung; mọi chỗ khác bản gốc đều nằm trong bảng trên |
+| Xem đủ **9 trường hợp**: điện thoại, máy tính bảng, máy tính × Giấy, Sepia, Đêm | Không cuộn ngang cả trang, không chữ đè nhau, hình và công thức đọc rõ |
+| Bấm gợi ý, lời giải, chứng minh | Đóng mở đúng |
+| Đối chiếu tinh thần với bản mẫu cũ | Chủ dự án chấp nhận |
+| Gõ sai: `Epigraph` chứa khối khác; `Lead` có `title` | Báo lỗi kèm dòng |
+
+**Đóng mốc M1** khi chủ dự án xác nhận. **Mốc này không bao gồm:** Firefox, Safari, trình đọc màn hình, bản in; điện thoại thật chỉ được tính nếu chủ dự án tự thử.
+
+**Ghi chú về trang đối chiếu:** trang `/compare` dựng lại bản cũ từ CSS cũ và dữ liệu mới, **không phải** bản cũ đang chạy. AI chưa thử chạy dự án cũ.
+
 ### M1 nhóm 6: hình (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
 **Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026.
