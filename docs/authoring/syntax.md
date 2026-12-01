@@ -523,6 +523,13 @@ Nếu $f$ có đạo hàm tại $x_0$ thì $f$ liên tục tại $x_0$.
 
 </Theorem>
 
+<Proof>
+
+Với $x \neq x_0$, ta có $f(x) - f(x_0) = \dfrac{f(x) - f(x_0)}{x - x_0}\,(x - x_0)$.
+Cho $x \to x_0$, vế phải dần về $f'(x_0) \cdot 0 = 0$.
+
+</Proof>
+
 ## Luyện tập
 
 <Exercise id="exr-square-at-3" level="basic">

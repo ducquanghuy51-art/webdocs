@@ -16,7 +16,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | Bước | Trạng thái | Chủ dự án xác nhận | Mốc git |
 |---|---|---|---|
 | M0.1 Next.js trên ổ D | **Đạt** | 01/12/2026 | `37504a6` |
-| M0.2 Bài mẫu lên trang | Chưa làm | | |
+| M0.2 Bài mẫu lên trang | Đang làm | | |
 | M0.3 Xem trước và báo lỗi | Chưa làm | | |
 | M0.4 Đóng gói và cài thử | Chưa làm | | |
 | M1.1 Chữ và màu | Chưa làm | | |

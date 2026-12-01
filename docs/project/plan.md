@@ -250,7 +250,7 @@ Kết quả mong đợi đã ghi trong tài liệu **trước khi viết mã**.
 | Tự gõ thêm một đoạn có công thức của mình | Hiện đúng |
 | Mở file JSON được chỉ ra | Thấy nội dung vừa sửa |
 
-##### Công cụ và file của bước 2 (đề xuất, chờ duyệt)
+##### Công cụ và file của bước 2 (đã duyệt ngày 01/12/2026, cùng tiêu chí bước 2)
 
 **Công cụ thêm từ npm** (phiên bản tra ngày 01/12/2026, chưa cài, chưa thử):
 
