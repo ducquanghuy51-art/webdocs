@@ -2,13 +2,7 @@
 
 Cập nhật ngày 01/12/2026, bản 4. Mục 1 là các quyết định đã chốt. Các mục sau là đề xuất triển khai, **chờ duyệt**.
 
-## Trạng thái hiện tại
-
-- **Giai đoạn:** đã thảo luận xong phần cần trước M0. **Chưa viết mã.** Chỉ bắt đầu viết mã khi chủ dự án yêu cầu.
-- **Đã có:** `PLAN.md`, `AGENTS.md` (đã duyệt), `CLAUDE.md`, `docs/syntax.md` và `docs/book-structure.md` (đã duyệt).
-- **Git:** đã dùng, chỉ lưu trên máy này (chưa có bản sao ở nơi khác).
-- **Chưa có:** mã nguồn, các lớp kiểm tra tự động.
-- **Việc tiếp theo:** M0 bước (1), thử Next.js trên ổ D (exFAT), khi chủ dự án yêu cầu bắt đầu.
+**Tiến độ và trạng thái hiện tại:** xem [PROGRESS.md](PROGRESS.md).
 
 ## 1. Quyết định đã chốt
 

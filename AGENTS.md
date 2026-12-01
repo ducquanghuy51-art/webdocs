@@ -6,7 +6,7 @@ File này áp dụng cho mọi công cụ AI làm việc trong dự án.
 
 ## 0. Trước khi làm
 
-- Đọc file này và `PLAN.md`. Đọc thêm `docs/syntax.md` và `docs/book-structure.md` khi soạn bài hoặc sửa phần xử lý nội dung.
+- Đọc file này, `PLAN.md` và `PROGRESS.md`. Đọc thêm `docs/syntax.md` và `docs/book-structure.md` khi soạn bài hoặc sửa phần xử lý nội dung.
 - Trả lời bằng tiếng Việt, dễ hiểu; thuật ngữ khó phải giải thích bằng ví dụ.
 - Khi cần chủ dự án chọn: giải thích kỹ vấn đề và hậu quả của từng cách trước, rồi mới đưa lựa chọn.
 - Giai đoạn hiện tại là thảo luận: **không viết mã khi chủ dự án chưa yêu cầu bắt đầu.**
@@ -93,7 +93,15 @@ Cuối mỗi mốc có một lần xem tổng thể. Mốc chỉ đóng khi ch�
 - Không đưa mã lên mạng (push), không đăng sách, không deploy khi chưa được yêu cầu.
 - Không dùng lệnh git làm mất lịch sử hoặc mất thay đổi chưa lưu.
 - Mỗi thời điểm chỉ một công cụ sửa mã. Thấy thay đổi không phải của mình thì dừng và báo, không ghi đè.
-- Kết thúc phiên làm việc, cập nhật mục "Trạng thái hiện tại" trong `PLAN.md` để công cụ sau làm tiếp được.
+- Tiến độ chỉ ghi ở `PROGRESS.md`; xem mục "Ghi tiến độ".
+
+### Ghi tiến độ
+
+- Sau mỗi lần làm có thay đổi file, cập nhật `PROGRESS.md` **trước khi báo cáo và trước khi commit**, để công cụ sau làm tiếp được.
+- Cập nhật cả ba phần: "Hiện tại", bảng tổng quan, nhật ký (mục mới nhất ở trên).
+- Mỗi mục nhật ký ghi: ngày, bước; đã làm gì; cách xem (lệnh, địa chỉ, điều phải thấy); đã kiểm gì và **chưa kiểm gì**; lỗi hoặc chỗ vướng; việc tiếp theo theo lộ trình.
+- Ghi đúng thực tế, gồm cả việc làm lỗi hoặc dở dang.
+- Trạng thái chỉ là: Chưa làm, Đang làm, Chờ bạn kiểm, Đạt. **Chỉ ghi "Đạt" khi chủ dự án xác nhận**, AI không tự ghi.
 
 ## 8. Thay đổi quy tắc
 
