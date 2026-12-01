@@ -4,10 +4,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Nhóm 6 (hình) đang làm, chủ dự án duyệt ngày 01/12/2026.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** làm xong M1 nhóm 6.
-- **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Nhóm 6 (hình), AI đã làm xong phần mình.
+- **Đang chờ chủ dự án:** tự kiểm nhóm 6 theo bảng ở plan.md.
+- **Việc tiếp theo theo lộ trình:** đóng M1 nhóm 6; sau đó lần xem tổng thể để đóng mốc M1.
+- **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
 
@@ -24,7 +24,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M1.3 Khối nền | **Đạt** | 01/12/2026 | `a5017e7` |
 | M1.4 Khối bổ trợ | **Đạt** | 01/12/2026 | `4a78b37` |
 | M1.5 Bài tập | **Đạt** | 01/12/2026 | `ee7f777` |
-| M1.6 Hình | Đang làm | | |
+| M1.6 Hình | Chờ bạn kiểm | | |
 | M2 Trình đọc và sách | Chưa làm | | |
 | M3 Xuất bản và quyền đọc | Chưa làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
@@ -33,6 +33,24 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M1 nhóm 6, hình
+
+**Đã làm:** thẻ `Figure` với file `*.fig.ts`; chạy file hình trong tiến trình riêng; kiểm SVG theo danh sách cho phép; đổi màu đánh dấu thành màu theme; JSON phiên bản 6; yêu cầu Node 22.18; cài `fastcalc.js` làm công cụ phát triển; bài thử "Hình" (2 file hình, 3 chỗ dùng); gói 0.10.0. Không thêm gói npm ngoài `fastcalc.js` đã duyệt. Mọi thẻ trong `syntax.md` đã được hỗ trợ.
+
+**Khác đề xuất:** thư viện xuất thêm kiểu `FigureContext` (`mdx-books/core`) và file hình nên ghi kiểu đó. Lý do: bản dựng dự án thử **thất bại** vì Next.js kiểm kiểu cả file hình trong thư mục sách. Bảng màu có thêm `background` cho ruột chấm rỗng.
+
+**Sửa test:** không còn thẻ nào chờ hỗ trợ, nên trường hợp "thẻ chưa hỗ trợ" trong `compiler.test.ts` được **gỡ**, và phép kiểm tương ứng trong `support-blocks.test.ts` đổi thành kiểm danh sách chờ rỗng.
+
+**Phát hiện về `fastcalc.js` 1.0.0** (không sửa thư viện): xem dòng "Đang vướng". Hai hình mẫu được khai để tránh ba hạn chế; hình đầu đổi sang cấp số cộng công sai 1.
+
+**Dự án thử `D:\mdx-books-test`:** cài gói 0.10.0, chép lại `books/block-samples`, thêm trang `/figures` có ba nút chủ đề.
+
+**Cách xem:** `npm run dev`, mở "Sách thử khối", bài "Hình". Dự án thử: `npm run dev`, mở `http://localhost:3100/figures`.
+
+**Đã kiểm:** `npm run check` đạt (kiểm kiểu, 274 test, build). Trên trình duyệt trong ứng dụng: 3 hình; nét, chữ đổi màu đúng ở 3 chủ đề; khung 375px không cuộn ngang, chữ trong hình khoảng 12,5px (hình trong ví dụ khoảng 11,4px); bấm dẫn chiếu tới hình; sửa hàm trong file hình thì hình đổi mà trang không tải lại; đặt màu ngoài bảng thì trang báo lỗi kèm bài, dòng, tên file hình; đã trả file thử về như cũ. Dự án thử, bản build chính thức: 3 hình, đổi 3 chủ đề, không có lỗi console.
+
+**Chưa kiểm:** giới hạn 20 giây khi file hình chạy mãi; Node đúng bản 22.18; thời gian tải khi sách có nhiều hình; chấm rỗng trên hình thật; ba thư viện `fast*` còn lại; điện thoại thật, Firefox, Safari, trình đọc màn hình, bản in. Nội dung toán của bài thử do AI viết, **cần chủ dự án xem lại**.
 
 ### 01/12/2026: Nhóm 5 đạt
 

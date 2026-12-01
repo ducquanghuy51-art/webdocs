@@ -45,6 +45,7 @@ export function numberBook(chapters: ChapterSource[]): void {
       exercise: 0,
       equation: 0,
       table: 0,
+      figure: 0,
     };
     register(chapter.id, { kind: "chapter" }, chapter.file);
 

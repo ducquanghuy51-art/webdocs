@@ -30,5 +30,8 @@ Theo quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Lựa chọn nhỏ chưa
 | 01/12/2026 | Mức độ bài tập hiện bằng chữ nhỏ màu phụ sau tên; khung hẹp thì có thể xuống dòng riêng, dấu chấm giữa đứng đầu dòng | Nhận ra bằng chữ, không bằng ký hiệu | Sách thử khối, bài "Bài tập" | Đã áp dụng |
 | 01/12/2026 | Một gợi ý thì ghi "Gợi ý", từ hai trở lên mới đánh số | Khỏi có "Gợi ý 1" đứng một mình | Cùng bài | Đã áp dụng |
 | 01/12/2026 | Dòng "Gợi ý", "Lời giải" và tab cao ít nhất 44px | Chỗ chạm đủ lớn cho ngón tay | Cùng bài | Đã áp dụng; **chưa thử chạm trên máy thật** |
+| 01/12/2026 | Hình: số hình ở dòng riêng dưới hình, kiểu nhãn chữ hoa; chú thích nghiêng, màu phụ, canh giữa | Bản mẫu cũ: chú thích nghiêng canh giữa; nhãn theo các khối đã làm | Sách thử khối, bài "Hình" | Đã áp dụng |
+| 01/12/2026 | Hình phóng tối đa 1,5 lần cỡ gốc | Chữ trong hình khoảng 16px trên máy tính; trên điện thoại khoảng 12px | Cùng bài | Đã áp dụng |
+| 01/12/2026 | Vai màu trong hình: trục màu phụ, lưới màu đường mảnh, đường chính màu nhấn, đường phụ màu nhấn phụ | Đường cần xem nổi hơn trục và lưới | Cùng bài | Đã áp dụng |
 | 01/12/2026 | Tên chủ đề trong mã: `paper`, `sepia`, `night` | Quy tắc tên bằng tiếng Anh | Nút chủ đề | Đã áp dụng |
 | 01/12/2026 | Web xem trước nhớ chủ đề đã chọn | Khỏi chọn lại khi chuyển trang | Nút chủ đề | Đã áp dụng |

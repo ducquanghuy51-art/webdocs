@@ -10,6 +10,9 @@ interface BlockViewProps {
   after?: ReactNode;
 }
 
+/** Hình được phóng tối đa chừng này lần cỡ gốc: chữ 11 đơn vị trong hình thành khoảng 16px. */
+const FIGURE_SCALE = 1.5;
+
 const heading = (block: ContentBlock) =>
   block.number ? `${block.label} ${block.number}` : block.label;
 
@@ -69,6 +72,25 @@ export function BlockView({ block, title, children, after }: BlockViewProps) {
       <li data-block={kind}>
         <div data-part="body">{children}</div>
       </li>
+    );
+  }
+  if (block.tag === "Figure" && block.figure) {
+    return (
+      <figure id={block.id} data-block={kind}>
+        {/* SVG này do compiler tạo từ file hình và đã kiểm theo danh sách cho phép. Phần
+            mô tả bằng chữ đặt ở khung ngoài; trình đọc màn hình đọc nó thay cho nét vẽ. */}
+        <div
+          data-part="art"
+          role="img"
+          aria-label={block.figure.alt}
+          style={{ maxWidth: Math.round(block.figure.width * FIGURE_SCALE) }}
+          dangerouslySetInnerHTML={{ __html: block.figure.svg }}
+        />
+        <figcaption data-part="caption">
+          <span data-part="label">{heading(block)}</span>
+          {block.children.length ? <div data-part="body">{children}</div> : null}
+        </figcaption>
+      </figure>
     );
   }
   if (block.tag === "Table") {

@@ -112,7 +112,7 @@ Cây thư mục đến mức file, quy tắc phụ thuộc giữa 4 phần mã v
 
 - Các lệnh dự kiến: `new`, `dev`, `check`, `build`, `publish`, `rollback`.
 
-Vì web là dự án riêng, M0 phải thử cài `mdx-books.tgz` vào một dự án trống. Một gói `.tgz` không mang theo được các `.tgz` khác qua đường dẫn tương đối. Phương án dự kiến: khai `fast*` là `peerDependencies`, web chép và cài các file này. M0 bước 4 đã thử cài hai gói riêng vào một dự án ngoài; **việc khai `peerDependencies` cho `fast*` chưa làm, chưa kiểm chứng.**
+Vì web là dự án riêng, M0 phải thử cài `mdx-books.tgz` vào một dự án trống. Một gói `.tgz` không mang theo được các `.tgz` khác qua đường dẫn tương đối. Phương án dự kiến: khai `fast*` là `peerDependencies`, web chép và cài các file này. M0 bước 4 đã thử cài hai gói riêng vào một dự án ngoài; **việc khai `peerDependencies` cho `fast*` chưa làm, chưa kiểm chứng.** (Ngày 01/12/2026, M1 nhóm 6: đã quyết không khai, xem tiêu chí nhóm 6.)
 
 ### 3.4. Cách đặt một cuốn sách
 
@@ -729,7 +729,7 @@ Bảng này cụ thể hóa dòng "3. Khối nền". Kiểu dáng lấy từ b�
 | Next.js có thể lỗi trên ổ exFAT. **Đã xảy ra ở M1 nhóm 3** (không tạo được liên kết tới `shiki`); đã khắc phục bằng một dòng cấu hình, xem `architecture.md`. Có thể gặp lại khi thêm gói; nếu không khắc phục được, cần quyết định chuyển sang ổ NTFS | Theo dõi |
 | Đóng gói và cài `.tgz`: đã thử cài lần đầu trên cùng máy (M0 bước 4); cập nhật gói và cài trên Vercel chưa thử | Khi làm web bán sách |
 | CSS theme cũ có thể gắn chặt với HTML của pipeline cũ | M1 |
-| Màu của hình `fast*` không đổi theo chủ đề | M1 |
+| Màu của hình `fast*` không đổi theo chủ đề. **M1 nhóm 6:** giải bằng màu đánh dấu rồi đổi thành biến theme; đã thử với `fastcalc.js`, ba thư viện còn lại chưa thử | M1 |
 | Phục vụ mô phỏng iframe qua Supabase | M3 |
 
 ## 7. Sách mẫu và tài liệu tham khảo

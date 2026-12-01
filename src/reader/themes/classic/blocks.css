@@ -361,3 +361,50 @@
 [data-style="classic"] [data-part="tab"] {
   min-height: 44px;
 }
+
+/* ---------- Hình: canh giữa, chú thích nghiêng ở dưới ---------- */
+
+[data-style="classic"] [data-block="figure"]:not([data-block="chapter"]) {
+  margin: 2em 0;
+}
+
+[data-style="classic"] [data-block="figure"] > [data-part="art"] {
+  margin: 0 auto;
+  color: var(--text);
+}
+
+[data-style="classic"] [data-block="figure"] > [data-part="art"] > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Chữ trong hình dùng phông của bài; CSS thắng thuộc tính khai trong SVG. */
+[data-style="classic"] [data-block="figure"] > [data-part="art"] svg text {
+  font-family: var(--font-body);
+}
+
+[data-style="classic"] [data-block="figure"] > [data-part="caption"] {
+  margin-top: 0.6em;
+  font-size: 0.9em;
+  text-align: center;
+}
+
+[data-style="classic"] [data-block="figure"] > [data-part="caption"] > [data-part="label"] {
+  color: var(--accent);
+  font-size: 0.89em;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] [data-block="figure"] > [data-part="caption"] > [data-part="body"] {
+  color: var(--muted);
+  font-style: italic;
+}
+
+[data-style="classic"] [data-block="figure"] > [data-part="caption"] > [data-part="body"] > p {
+  margin: 0.2em 0 0;
+  text-align: center;
+  text-indent: 0;
+}

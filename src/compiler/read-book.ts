@@ -8,6 +8,7 @@ import { FORMAT_VERSION, type BookDocument, type LessonDocument } from "../core/
 import { CompileError } from "./errors.ts";
 import { numberBook, type ChapterSource } from "./number-book.ts";
 import { parseLesson } from "./parse-lesson.ts";
+import { figurePath, runFigure } from "./run-figure.ts";
 
 export interface CompiledBook {
   book: BookDocument;
@@ -154,10 +155,13 @@ export function compileBook(bookFolder: string): CompiledBook {
       id: identifier(chapterFile, data),
       file: display(chapterFile),
       lessons: lessonFolders.map((lesson) => {
-        const lessonFile = path.join(chapterRoot, lesson, "lesson.mdx");
+        const lessonRoot = path.join(chapterRoot, lesson);
+        const lessonFile = path.join(lessonRoot, "lesson.mdx");
         return {
           file: display(lessonFile),
-          parsed: parseLesson(readText(lessonFile), display(lessonFile), levels),
+          parsed: parseLesson(readText(lessonFile), display(lessonFile), levels, (src, idPrefix) =>
+            runFigure(figurePath(lessonRoot, src), idPrefix),
+          ),
         };
       }),
     };

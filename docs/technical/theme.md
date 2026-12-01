@@ -98,6 +98,19 @@ Bài tập và lời giải có kiểu từ nhóm 5, xem mục "Bài tập".
 
 **Đổi tab:** chuột; bàn phím: `Tab` vào hàng tab, phím mũi tên trái, phải, `Home`, `End`. Khi mã chưa chạy trên trình duyệt, mọi cách hiện lần lượt kèm tên; vì vậy lúc mới tải trang có thể thấy đủ mọi cách trong chốc lát rồi mới thu thành tab. Dẫn chiếu tới thứ nằm trong tab ẩn thì mở tab đó. **Bản in chưa xử lý.**
 
+## Hình (M1 nhóm 6, đang chờ chủ dự án kiểm)
+
+Canh giữa; số hình và chú thích ở dưới, chú thích nghiêng màu phụ. Hình phóng tối đa 1,5 lần bề rộng khai trong `viewBox`, thu vừa cột khi màn hình hẹp. Chữ trong hình dùng phông thân bài.
+
+| Màu công cụ đưa vào | Biến của theme | Trong `fastcalcTheme` dùng cho |
+|---|---|---|
+| `text` | `--text` | Chữ, số |
+| `muted` | `--muted` | Trục, tiệm cận |
+| `line` | `--line` | Lưới |
+| `accent` | `--accent` | Đường chính, điểm, vùng tô (mờ) |
+| `accent2` | `--accent-2` | Đường phụ, ví dụ tiếp tuyến |
+| `background` | `--bg` | Ruột chấm rỗng (tự truyền) |
+
 ## 5. Công thức
 
 **Đã chốt ngày 01/12/2026:** KaTeX dàn công thức thành HTML lúc build, kèm MathML cho trình đọc màn hình.

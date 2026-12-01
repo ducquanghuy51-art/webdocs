@@ -17,6 +17,7 @@ import {
 } from "../core/blocks.ts";
 import type { BlockNode, ColumnAlign, ContentBlock, InlineNode } from "../core/document.ts";
 import { CODE_LANGUAGES, isCodeLanguage } from "../core/languages.ts";
+import type { CheckedSvg } from "./check-svg.ts";
 import { CompileError } from "./errors.ts";
 import { highlightCode } from "./highlight-code.ts";
 import { mdxError } from "./mdx-errors.ts";
@@ -88,7 +89,16 @@ function createProcessor() {
 
 const isContent = (node: SyntaxNode) => node.type !== "footnoteDefinition";
 
-export function parseLesson(source: string, file: string, levels: readonly Level[]): ParsedLesson {
+/** Chạy file hình mà `src` trỏ tới. Ném Error với lời giải thích nếu hỏng. */
+export type FigureLoader = (src: string, idPrefix: string) => CheckedSvg;
+
+export function parseLesson(
+  source: string,
+  file: string,
+  levels: readonly Level[],
+  loadFigure: FigureLoader,
+): ParsedLesson {
+  let figureCount = 0;
   const ids: IdEntry[] = [];
   const refs: RefEntry[] = [];
   const numbered: ContentBlock[] = [];
@@ -263,7 +273,7 @@ export function parseLesson(source: string, file: string, levels: readonly Level
     }
     if (parent) {
       const outer = blockSpec(parent);
-      const ordinary = Boolean(spec.wraps) && !outer.wraps;
+      const ordinary = Boolean(spec.wraps || spec.ordinary) && !outer.wraps && !outer.ordinary;
       if (!ordinary && !outer.allowedChildren.includes(tag)) {
         fail(node, `Không được đặt <${tag}> bên trong <${parent}>.`);
       }
@@ -310,7 +320,10 @@ export function parseLesson(source: string, file: string, levels: readonly Level
       }
     }
     block.children = children.map((child) => blockNode(child, tag));
-    if (block.children.length === 0) fail(node, `<${tag}> không có nội dung.`);
+    if (block.children.length === 0 && !spec.mayBeEmpty) fail(node, `<${tag}> không có nội dung.`);
+    if (tag === "Figure") {
+      block.figure = figureArt(node, attributes.get("src") as string, attributes.get("alt") as string);
+    }
     if (spec.wraps && (block.children.length !== 1 || block.children[0]?.type !== spec.wraps)) {
       fail(
         node,
@@ -321,6 +334,17 @@ export function parseLesson(source: string, file: string, levels: readonly Level
     }
     if (tag === "Exercise") checkExerciseOrder(node, children, block);
     return block;
+  }
+
+  function figureArt(node: SyntaxNode, src: string, alt: string) {
+    figureCount += 1;
+    try {
+      // Mỗi hình một tiền tố, để mã bên trong hai hình không trùng nhau trên trang.
+      const { svg, width } = loadFigure(src, `mdxfig-${meta.id}-${figureCount}`);
+      return { svg, width, alt };
+    } catch (error) {
+      return fail(node, `Hình ${src}: ${(error as Error).message}`);
+    }
   }
 
   /** Thứ tự bắt buộc: đề bài, rồi các Hint, rồi các Solution. */

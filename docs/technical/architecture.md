@@ -44,12 +44,16 @@ mdx-book/
     core/               [B2]  (mỗi thư mục core, compiler, reader có index.ts là lối vào, thêm ở B4)
       blocks.ts               thẻ được hỗ trợ, thuộc tính, dãy số, mức độ
       document.ts             dạng dữ liệu JSON, số phiên bản
+      figure-context.ts [M1]  kiểu của thứ công cụ đưa vào file hình
     compiler/           [B2]
       read-book.ts            đọc book.yaml, chapter.yaml, các bài
       parse-lesson.ts         đọc một bài MDX, kiểm thẻ và thuộc tính
       number-book.ts          kiểm id trùng, đánh số, điền chữ cho Ref
       render-math.ts          dựng công thức
       highlight-code.ts [M1]  tô màu mã lúc build (shiki)
+      run-figure.ts     [M1]  chạy file *.fig.ts trong tiến trình Node riêng
+      check-svg.ts      [M1]  kiểm SVG theo danh sách cho phép, đổi màu thành biến theme
+      figure-palette.ts [M1]  bảng màu đưa vào file hình
       vietnamese-text.ts [M1] cho KaTeX biết chữ Việt và chiều cao của chúng
       errors.ts               lỗi nội dung kèm file, dòng, cột
       mdx-errors.ts     [B3]  chuyển lỗi của bộ đọc MDX sang tiếng Việt
@@ -125,11 +129,11 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 
 - Trong `src/`, dòng `import` giữa các file phải ghi đuôi `.ts` hoặc `.tsx`. Khi dựng, TypeScript đổi thành `.js` (`rewriteRelativeImportExtensions`). Thiếu đuôi thì `build:lib` báo lỗi.
 - Gói gồm `dist/`, `package.json`, `README.md`. Lối vào: `mdx-books/core`, `mdx-books/compiler` (chỉ chạy trên Node), `mdx-books/reader`. Lệnh: `mdx-books build <thư mục sách>`, ghi JSON vào `.mdx-books/` tại thư mục đang đứng.
-- Dự án dùng thư viện tự cài `react` 19, nạp `mdx-books/themes/classic.css` và bọc bài trong `ClassicTheme`. CSS của KaTeX đã được CSS theme nạp sẵn. Thư viện yêu cầu **Node 22.12 trở lên**, vì bộ dựng công thức nạp file số đo của KaTeX theo cách bản Node cũ hơn không tự nhận ra. Theme mới có chữ, màu và bố cục; viền khối đang thấy ở web xem trước là kiểu tạm trong `demo/`, không theo gói. Web dùng thư viện **không giới hạn bề rộng** vùng chứa bài, vì `LessonView` tự dàn cột và lề.
+- Dự án dùng thư viện tự cài `react` 19, nạp `mdx-books/themes/classic.css` và bọc bài trong `ClassicTheme`. CSS của KaTeX đã được CSS theme nạp sẵn. Thư viện yêu cầu **Node 22.18 trở lên**: file hình `*.fig.ts` cần Node chạy thẳng được TypeScript (theo hiểu biết hiện tại là từ 22.18; **mới thử trên 22.20.0**), và bộ dựng công thức cần từ 22.12. Theme mới có chữ, màu và bố cục; viền khối đang thấy ở web xem trước là kiểu tạm trong `demo/`, không theo gói. Web dùng thư viện **không giới hạn bề rộng** vùng chứa bài, vì `LessonView` tự dàn cột và lề.
 - `build:lib` chép thêm các file `.css` của theme vào `dist/`. Phông là phụ thuộc của gói.
 - Các file chạy trên trình duyệt (`solutions-tabs.tsx`, `exercise-reveal.tsx`, `use-ref-target.ts`) mở đầu bằng `"use client"` và dòng này được giữ trong `dist/`, nên web Next.js dùng thư viện không phải cấu hình thêm (đã thử ở dự án thử, gói 0.9.0). Vì các file này dùng `window`, `document`, `tsconfig.build.json` khai thêm thư viện kiểu `dom`; khai báo này áp cho cả `src/`, nên trình biên dịch không còn tự chặn mã `core`, `compiler` lỡ dùng đối tượng trình duyệt.
 - `"private": true` để không lỡ đăng lên npm.
-- Thư viện **chưa khai phụ thuộc vào `fast*`**. Ở phép thử, dự án ngoài tự cài `fastcalc.js` từ `.tgz`. Cách khai phụ thuộc quyết khi làm thẻ `Figure`.
+- Thư viện **không phụ thuộc vào `fast*`** và không khai `peerDependencies`: chỉ file hình trong sách nạp chúng. Dự án nào biên dịch sách có hình thì tự cài `fast*` từ `.tgz`. Dự án này cài `fastcalc.js` làm công cụ phát triển.
 - Đóng gói `fast*`: `npm pack <thư mục gốc> --pack-destination vendor --ignore-scripts`. Lệnh lấy `dist/` có sẵn, không dựng lại.
 - Dựng lại gói mà giữ nguyên số phiên bản thì ở dự án dùng gói phải chạy lại lệnh cài file `.tgz` đó. **Chưa thử** trường hợp cập nhật này.
 
@@ -149,7 +153,21 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 - Web nhập `mdx-books/compiler` trong mã chạy bởi Next.js trên ổ exFAT thì cần dòng cấu hình trên. Trên ổ NTFS hay máy chủ Linux, theo hiểu biết hiện tại không gặp lỗi này, **chưa thử**.
 - Thêm gói mới vào compiler có thể gặp lại lỗi tương tự.
 
-## Dữ liệu JSON (phiên bản định dạng 5)
+## Hình
+
+`Figure` được xử lý lúc build:
+
+1. `run-figure.ts` kiểm `src`, rồi chạy file hình trong một tiến trình Node riêng (tối đa 20 giây). Tiến trình riêng giữ compiler đồng bộ, đọc lại file mới nhất mỗi lần, và chạy được bên trong web xem trước.
+2. `check-svg.ts` đọc SVG theo danh sách thẻ, thuộc tính cho phép; thứ ngoài danh sách làm build dừng. Màu đánh dấu được đổi thành `style="...:var(--...)"`.
+3. SVG nằm trong JSON của bài, nên được bảo vệ cùng nội dung bài. Trình đọc chèn thẳng SVG này; **JSON phải do compiler của dự án tạo ra.**
+
+Tiến trình riêng **không phải hộp cách ly**: file hình có quyền như mọi chương trình trên máy người soạn.
+
+Web xem trước biên dịch lại mỗi lần tải trang, nên mỗi hình chạy lại một lần; **chưa đo** với sách nhiều hình, và chưa lưu đệm.
+
+## Dữ liệu JSON (phiên bản định dạng 6)
+
+Phiên bản 6 (M1 nhóm 6) thêm khối `Figure`, có trường `figure` gồm `svg`, `alt`, `width`; chú thích nằm ở `children`.
 
 Phiên bản 5 (M1 nhóm 5) thêm khối `Hint`; dạng của một nút không đổi.
 
@@ -167,7 +185,7 @@ Phiên bản 2 (M1 nhóm 2) thêm `chapterTitle`, `lessonIndex` vào mỗi bài 
 
 Dạng chính xác nằm ở `src/core/document.ts`. Một bài gồm danh sách khối: tiêu đề, đoạn văn, danh sách, công thức, hoặc khối nội dung (`type: "block"` với `tag`, `label`, `number`, `id`, `children`). Công thức đã dựng sẵn thành HTML. `Ref` đã được điền chữ. Đổi dạng dữ liệu không tương thích thì tăng `FORMAT_VERSION`.
 
-Công thức hiện được lưu dạng HTML của KaTeX, kèm MathML cho trình đọc màn hình. `reader` chèn trực tiếp HTML **chỉ cho công thức** do compiler tạo (KaTeX với `trust: false`). Nguồn JSON phải là do compiler của dự án tạo ra.
+Công thức hiện được lưu dạng HTML của KaTeX, kèm MathML cho trình đọc màn hình. `reader` chèn trực tiếp chỉ hai thứ do compiler tạo: HTML công thức (KaTeX với `trust: false`) và SVG hình đã kiểm. Nguồn JSON phải là do compiler của dự án tạo ra.
 
 ## Thêm một loại khối
 
@@ -180,7 +198,7 @@ Công thức hiện được lưu dạng HTML của KaTeX, kèm MathML cho trìn
 
 | Phần | Khi nào quyết |
 |---|---|
-| Cách thư viện khai phụ thuộc vào `fast*`; cách viết file `*.fig.ts` | Khi làm thẻ `Figure` |
+| Cách đưa file ảnh có sẵn tới trang đọc | M2 |
 | File trong `server/` | Trước M3 |
 
 ## 4. Chưa kiểm chứng

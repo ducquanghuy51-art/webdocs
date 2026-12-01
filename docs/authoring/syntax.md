@@ -1,6 +1,6 @@
 # Cú pháp soạn bài
 
-**Đã được chủ dự án duyệt.** Công cụ **mới hỗ trợ một phần**: phần đầu bài, tiêu đề, đoạn văn, chữ đậm và nghiêng, mã trong dòng, liên kết, danh sách, chú thích, công thức, bảng, đoạn mã, và mọi thẻ trong tài liệu này **trừ `Figure`**. Sách thử các khối: `books/block-samples/`. `Figure` bị báo "chưa được hỗ trợ". Trong các ví dụ, mới bài mẫu ở mục 10 được chạy thử. Bảng lỗi ở mục 12 là yêu cầu đầy đủ; những lỗi liên quan đến thẻ chưa hỗ trợ (hình) chưa có kiểm tra riêng, công cụ chỉ báo "chưa được hỗ trợ". Mỗi cuốn chỉ báo lỗi đầu tiên; một phần chi tiết còn tiếng Anh. Với lỗi thiếu thẻ đóng, vị trí báo có thể là nơi mở thẻ.
+**Đã được chủ dự án duyệt.** Công cụ **mới hỗ trợ một phần**: phần đầu bài, tiêu đề, đoạn văn, chữ đậm và nghiêng, mã trong dòng, liên kết, danh sách, chú thích, công thức, bảng, đoạn mã, và mọi thẻ trong tài liệu này. Riêng `Figure` hiện **chỉ nhận file vẽ `*.fig.ts`**; ảnh có sẵn dự kiến làm ở M2. Sách thử các khối: `books/block-samples/`. Trong các ví dụ, mới bài mẫu ở mục 10 được chạy thử. Bảng lỗi ở mục 12 là yêu cầu đầy đủ; lỗi về hình đã có kiểm tra cho file `*.fig.ts`. Mỗi cuốn chỉ báo lỗi đầu tiên; một phần chi tiết còn tiếng Anh. Với lỗi thiếu thẻ đóng, vị trí báo có thể là nơi mở thẻ.
 
 Cấu trúc thư mục, `book.yaml` và `chapter.yaml` ở [book-structure.md](book-structure.md). Các điểm bổ sung đã duyệt được tóm tắt ở [mục 13](#13-điểm-bổ-sung-đã-duyệt).
 
@@ -486,7 +486,7 @@ Mọi hình và ảnh đều dùng thẻ này, không dùng cú pháp ảnh `![.
 
 | Thuộc tính | Bắt buộc | Ý nghĩa |
 |---|---|---|
-| `src` | Có | Đường dẫn bắt đầu bằng `./`, trỏ tới file trong thư mục bài: ảnh (trong `images/`) hoặc file vẽ `*.fig.ts` |
+| `src` | Có | Đường dẫn bắt đầu bằng `./`, trỏ tới file trong thư mục bài: ảnh (trong `images/`, **chưa hỗ trợ, dự kiến M2**) hoặc file vẽ `*.fig.ts` |
 | `alt` | Có | Mô tả hình bằng chữ, cho trình đọc màn hình và khi hình không tải được |
 | `id` | Không; cần khi muốn dẫn chiếu | Mã hình |
 
@@ -500,7 +500,57 @@ Cát tuyến $MN$ dần đến tiếp tuyến khi $N$ tiến về $M$.
 </Figure>
 ```
 
-Cách viết bên trong file `*.fig.ts` **chưa định**; sẽ quyết khi thử `fast*` và được chủ dự án duyệt.
+Cách viết file `*.fig.ts` được duyệt ngày 01/12/2026.
+
+#### File hình `*.fig.ts`
+
+File xuất mặc định một hàm **trả về chuỗi SVG** (được dùng `async`). Công cụ chạy nó lúc build và đưa vào:
+
+| Tên | Dùng để |
+|---|---|
+| `colors` | Màu của bảng: `text`, `muted`, `line`, `accent`, `accent2`, `background`. Dùng cho thư viện vẽ bất kỳ |
+| `fastcalcTheme` | Cùng bảng màu, xếp sẵn theo các vai màu của `fastcalc.js` |
+| `idPrefix` | Chuỗi mà mọi mã (`id`) bên trong SVG phải bắt đầu bằng; mỗi hình một chuỗi khác |
+
+```ts
+import { FastCalc } from "fastcalc.js";
+import { renderSvgString } from "fastcalc.js/svg";
+import type { FigureContext } from "mdx-books/core";
+
+export default function figure({ colors, fastcalcTheme, idPrefix }: FigureContext) {
+  const calc = new FastCalc({ locale: "en" });
+  calc.newFunction({ name: "f", expression: "x^2" });
+  const scene = calc.plot("f", {
+    range: [-3, 3],
+    theme: fastcalcTheme,
+    viewport: { xMin: -3, xMax: 3, yMin: -1, yMax: 9.5, yLabel: "" },
+    yClip: 100,
+  });
+  return renderSvgString(scene, { idPrefix, openMarkerFill: colors.background });
+}
+```
+
+Ví dụ chạy thật: `books/block-samples/chapter-01/04-figures/`.
+
+- **Nên ghi kiểu `: FigureContext`** bằng `import type`. Dự án Next.js kiểm kiểu cả file `.ts` trong thư mục sách; không ghi kiểu thì build của dự án đó báo lỗi. Node bỏ dòng `import type` khi chạy.
+- File chỉ dùng cú pháp TypeScript mà Node bỏ đi được (khai kiểu); không dùng `enum`, `namespace`. Cần **Node 22.18 trở lên**.
+- Gói mà file hình nạp (như `fastcalc.js`) phải được cài trong dự án chứa thư mục sách.
+- Màu `colors` là **mã đánh dấu**; công cụ đổi thành màu của theme sau khi nhận SVG. Đừng tính toán trên các mã này.
+- **Chỉ dùng màu trong bảng**, `none` hoặc `currentColor`. Màu khác làm build dừng.
+- SVG chỉ được dùng thẻ và thuộc tính vẽ hình: không mã chạy, không thuộc tính sự kiện, không `style`, không liên kết hay tài nguyên ngoài. Thẻ `<svg>` phải có `viewBox`.
+- Chữ trong hình là chữ thường (không có công thức KaTeX), hiện bằng phông của bài.
+- Hình hiện canh giữa, phóng tối đa 1,5 lần bề rộng khai trong `viewBox`, và thu vừa cột trên màn hình hẹp.
+- Mỗi lần chạy tối đa 20 giây. **File hình là mã chạy trên máy người soạn: chỉ build sách mà bạn tin.**
+
+**Ba hạn chế của `fastcalc.js` 1.0.0** đã gặp khi thử (thuộc thư viện đó, công cụ không sửa hộ):
+
+| Hạn chế | Cách tránh |
+|---|---|
+| Tên trục tung nằm sát mép trên nên bị cắt nửa chữ; số chia ở đúng `yMax` cũng vậy | Đặt `yLabel: ""`; chọn `yMax` không trùng số chia |
+| Nhãn điểm in thành mã công thức, ví dụ `\sqrt{2}` | `labels: false` (mất mọi nhãn điểm) |
+| Hai trục dùng chung đơn vị; khoảng y lớn gấp nhiều lần khoảng x thì hình hẹp | Chọn hai khoảng gần bằng nhau |
+
+Nên khai đủ `xMin`, `xMax`, `yMin`, `yMax` và `yClip`; để thư viện tự chọn khung thì đồ thị có thể bị cắt.
 
 ### `Ref`: dẫn chiếu
 
@@ -628,6 +678,5 @@ Thay đổi cú pháp về sau phải được chủ dự án duyệt.
 
 | Phần | Khi nào |
 |---|---|
-| Cách viết file `*.fig.ts` | Khi thử `fast*` |
 | Lời nói đầu, bảng ký hiệu, thuật ngữ, tài liệu tham khảo, trích dẫn | M2 |
 | Video, âm thanh, mô phỏng, 3D, cấu tạo phân tử | M5 |

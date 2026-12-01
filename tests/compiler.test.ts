@@ -167,8 +167,6 @@ describe("chữ tiếng Việt trong công thức", () => {
 describe("không âm thầm bỏ qua nội dung sai", () => {
   const cases: [string, string, RegExp][] = [
     ["thẻ không tồn tại", block("Theorm"), /không tồn tại/],
-    // Gợi ý đã được hỗ trợ từ M1 nhóm 5, nên dùng thẻ còn chờ (Figure, nhóm 6).
-    ["thẻ chưa hỗ trợ", block("Figure"), /chưa được hỗ trợ/],
     ["chú thích chưa hỗ trợ", "Chữ.[^1]", /Chú thích/],
     ["thiếu thẻ đóng", "<Proof>\n\nNội dung.", /Thiếu thẻ đóng cho <Proof>/],
     ["thiếu id bài tập", block("Exercise"), /bắt buộc "id"/],

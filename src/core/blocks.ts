@@ -1,7 +1,7 @@
 // Quy ước về các thẻ được hỗ trợ. Nguồn: docs/authoring/syntax.md.
 
 /** Tên dãy số. Các thẻ cùng dãy đếm chung trong một chương. */
-export type CounterName = "statement" | "exercise" | "equation" | "table";
+export type CounterName = "statement" | "exercise" | "equation" | "table" | "figure";
 
 export interface BlockSpec {
   /** Chữ người đọc nhìn thấy. */
@@ -18,6 +18,10 @@ export interface BlockSpec {
    * coi là nội dung thường: đặt được trong mọi khối, và không chứa khối nào.
    */
   wraps?: "math" | "table";
+  /** Cũng là nội dung thường như thẻ bọc: đặt được trong mọi khối có nội dung thường. */
+  ordinary?: boolean;
+  /** Được để trống phần bên trong thẻ (hình không có chú thích). */
+  mayBeEmpty?: boolean;
   /** Khối chỉ chứa các thẻ con này, ít nhất `min` thẻ, không có nội dung thường. */
   onlyChildren?: { tag: string; min: number };
 }
@@ -176,6 +180,15 @@ export const BLOCKS = {
     allowedChildren: [],
     wraps: "table",
   },
+  Figure: {
+    label: "Hình",
+    counter: "figure",
+    requiredAttributes: ["src", "alt"],
+    optionalAttributes: ["id"],
+    allowedChildren: [],
+    ordinary: true,
+    mayBeEmpty: true,
+  },
   Exercise: {
     label: "Bài tập",
     counter: "exercise",
@@ -210,7 +223,7 @@ export function blockSpec(tag: BlockTag): BlockSpec {
 }
 
 /** Thẻ có trong tài liệu cú pháp nhưng chưa được hỗ trợ. */
-export const PLANNED_TAGS: readonly string[] = ["Figure"];
+export const PLANNED_TAGS: readonly string[] = [];
 
 export interface Level {
   id: string;

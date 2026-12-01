@@ -47,7 +47,7 @@ books/derivative/
 | `book.yaml` | Có | Ở gốc thư mục sách |
 | Thư mục chương | Có ít nhất một | Chứa `chapter.yaml` và các thư mục bài |
 | Thư mục bài | Mỗi chương có ít nhất một | Chứa đúng một `lesson.mdx` |
-| `*.fig.ts` | Không | Mỗi file một hình, đặt cạnh `lesson.mdx` |
+| `*.fig.ts` | Không | Mỗi file một hình, đặt cạnh `lesson.mdx`; cách viết ở [syntax.md](syntax.md), mục `Figure`. Thư mục sách có hình phải nằm trong dự án đã cài thư viện vẽ |
 | `images/` | Không | Ảnh của bài; `images/` ở gốc chứa ảnh bìa |
 
 **Tên file và thư mục:** tiếng Anh, chữ thường, nối bằng gạch ngang. Số đầu tên (`01-`) chỉ để dễ nhìn. **Thứ tự thật lấy từ `book.yaml` và `chapter.yaml`**, nên chèn bài mới không bắt buộc đổi tên thư mục cũ.

@@ -7,7 +7,8 @@ import { ExerciseView } from "./exercise-view.tsx";
 import { LessonHeader } from "./lesson-header.tsx";
 import { SolutionsTabs } from "./solutions-tabs.tsx";
 
-// dangerouslySetInnerHTML chỉ dùng cho HTML công thức do compiler tạo bằng KaTeX.
+// dangerouslySetInnerHTML chỉ dùng cho nội dung do compiler tạo: HTML công thức của KaTeX
+// (ở đây) và SVG hình đã kiểm (block-view.tsx).
 
 function renderInline(nodes: InlineNode[], lessonId: string): ReactNode {
   return nodes.map((node, index) => {
