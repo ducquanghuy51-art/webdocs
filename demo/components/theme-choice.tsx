@@ -50,6 +50,33 @@ export function useThemeChoice() {
   return useStoredChoice<ClassicThemeId>("mdx-books.theme", isClassicThemeId, "paper");
 }
 
+/** Phương án đặt mục lục, để chủ dự án so và chọn (M2 nhóm 1). */
+export const TOC_STYLES = [
+  { id: "inline", label: "Mục lục: 1. Gập ở đầu bài" },
+  { id: "page", label: "2. Trang riêng" },
+] as const;
+
+export type TocStyleId = (typeof TOC_STYLES)[number]["id"];
+
+const isTocStyleId = (value: unknown): value is TocStyleId =>
+  TOC_STYLES.some((item) => item.id === value);
+
+export function useTocChoice() {
+  return useStoredChoice<TocStyleId>("mdx-books.toc-style", isTocStyleId, "inline");
+}
+
+export function TocButtons({ toc, onChoose }: { toc: TocStyleId; onChoose: (toc: TocStyleId) => void }) {
+  return (
+    <div data-part="toolbar" role="group" aria-label="Phương án mục lục">
+      {TOC_STYLES.map((item) => (
+        <button key={item.id} type="button" aria-pressed={item.id === toc} onClick={() => onChoose(item.id)}>
+          {item.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function ThemeButtons({
   theme,
   onChoose,
@@ -76,5 +103,10 @@ export function ThemeButtons({
 /** Vùng nội dung theo chủ đề đã chọn. */
 export function ThemedArea({ children }: { children: ReactNode }) {
   const [theme] = useThemeChoice();
-  return <ClassicTheme theme={theme}>{children}</ClassicTheme>;
+  const [toc] = useTocChoice();
+  return (
+    <ClassicTheme theme={theme}>
+      <div data-toc={toc}>{children}</div>
+    </ClassicTheme>
+  );
 }

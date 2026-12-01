@@ -1,0 +1,13 @@
+// Cách trình đọc tạo liên kết. Web dùng thư viện tự quyết địa chỉ trang, nên thư viện
+// chỉ nhận một hàm "từ id bài ra địa chỉ", không tự đặt địa chỉ.
+import type { ElementType } from "react";
+
+/** Từ `id` của bài ra địa chỉ trang bài đó, không kèm phần sau dấu #. */
+export type LessonHref = (lessonId: string) => string;
+
+/**
+ * Thành phần vẽ liên kết sang trang khác. Mặc định là thẻ `<a>`; web có thể đưa thành phần
+ * riêng (ví dụ `Link` của Next.js) để chuyển bài không tải lại cả trang. Thành phần này
+ * nhận `href`, `children` và các thuộc tính thường của thẻ `<a>`.
+ */
+export type LinkComponent = ElementType;

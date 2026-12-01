@@ -61,6 +61,11 @@ mdx-book/
       cli.ts                  lệnh build
     reader/             [B2]
       lesson-view.tsx         hiện một bài từ JSON
+      render-inline.tsx [M2]  vẽ nội dung trong dòng, dẫn chiếu
+      links.ts          [M2]  kiểu LessonHref, LinkComponent
+      sections.ts       [M2]  mã neo của các mục trong bài
+      book-toc.tsx      [M2]  mục lục cả cuốn
+      lesson-nav.tsx    [M2]  chuyển bài trước, bài sau
       block-view.tsx          khung của một khối
       solutions-tabs.tsx [M1] tab nhiều cách giải (chạy trên trình duyệt)
       exercise-view.tsx [M1]  dàn một bài tập
@@ -68,7 +73,7 @@ mdx-book/
       use-ref-target.ts [M1]  mở phần đang ẩn khi dẫn chiếu trỏ vào đó
       lesson-header.tsx [M1]  đầu trang bài, số La Mã
       code-view.tsx     [M1]  hiện đoạn mã
-      themes/classic/   [M1]  theme.css, layout.css, blocks.css, fonts.css, theme-root.tsx (xem theme.md)
+      themes/classic/   [M1]  theme.css, layout.css, blocks.css, navigation.css [M2], fonts.css, theme-root.tsx (xem theme.md)
     server/             [M3]  nguồn sách, quyền đọc, tìm kiếm
 
   books/                [B2]  sách mẫu và sách thử, mỗi cuốn một thư mục
@@ -136,6 +141,22 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 - Thư viện **không phụ thuộc vào `fast*`** và không khai `peerDependencies`: chỉ file hình trong sách nạp chúng. Dự án nào biên dịch sách có hình thì tự cài `fast*` từ `.tgz`. Dự án này cài `fastcalc.js` làm công cụ phát triển.
 - Đóng gói `fast*`: `npm pack <thư mục gốc> --pack-destination vendor --ignore-scripts`. Lệnh lấy `dist/` có sẵn, không dựng lại.
 - Dựng lại gói mà giữ nguyên số phiên bản thì ở dự án dùng gói phải chạy lại lệnh cài file `.tgz` đó. **Chưa thử** trường hợp cập nhật này.
+
+## Đi lại trong sách (M2 nhóm 1)
+
+Thư viện **không đặt địa chỉ trang**. Web đưa vào hàm `lessonHref(lessonId)`; thư viện đưa ra ba thành phần rời:
+
+```tsx
+<BookToc book={book} lesson={lesson} lessonHref={lessonHref} linkComponent={Link} />
+<LessonView lesson={lesson} lessonHref={lessonHref} linkComponent={Link} />
+<LessonNav book={book} lessonId={lesson.id} lessonHref={lessonHref} linkComponent={Link} />
+```
+
+- `book` đọc từ `book.json`, `lesson` từ `lessons/<id>.json`.
+- `linkComponent` không bắt buộc; không có thì dùng thẻ `<a>`. Đưa `Link` của Next.js từ trang chạy ở máy chủ vào thì chuyển bài không tải lại cả trang (đã thử ở dự án thử, gói 0.12.0). Dẫn chiếu trong cùng bài luôn là thẻ `<a>`.
+- `BookToc` với `collapsible={false}` dùng cho một trang mục lục riêng.
+- Ba thành phần không có mã chạy trên trình duyệt. `lessonHref` là hàm, nên nếu web dùng chúng bên trong một thành phần `"use client"` thì hàm phải được tạo ở phía đó.
+- Mã neo của mục (`mdx-section-1`...) đặt theo thứ tự, **đổi khi thêm bớt mục**; không dùng làm liên kết lâu dài.
 
 ## Xem trước
 

@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 đang làm.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** làm xong M2 nhóm 1.
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1: AI đã làm xong phần mình.
+- **Đang chờ chủ dự án:** tự kiểm M2 nhóm 1 theo bảng ở plan.md; chọn phương án mục lục.
+- **Việc tiếp theo theo lộ trình:** đóng M2 nhóm 1; sau đó chuẩn bị nhóm 2 (tùy chọn đọc).
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -26,7 +26,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M1.5 Bài tập | **Đạt** | 01/12/2026 | `ee7f777` |
 | M1.6 Hình | **Đạt** | 01/12/2026 | `4b601a8` |
 | M1 Xem tổng thể, đóng mốc | **Đạt** | 01/12/2026 | `db96bd5` |
-| M2.1 Đi lại trong sách | Đang làm | | |
+| M2.1 Đi lại trong sách | Chờ bạn kiểm | | |
 | M2.2 Tùy chọn đọc | Chưa làm | | |
 | M2.3 Xem nhanh | Chưa làm | | |
 | M2.4 Bìa và ảnh | Chưa làm | | |
@@ -39,6 +39,24 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M2 nhóm 1, đi lại trong sách
+
+**Đã làm:** dẫn chiếu sang bài khác thành liên kết; `BookToc`, `LessonNav`; mã neo cho mục `##`, `###`; `navigation.css`; hai phương án mục lục ở web xem trước (thêm trang `/toc/<sách>`); sách mới `books/calculus-intro/` chép từ `mau-toan` rồi chuyển trên bản chép; gói 0.12.0. Không thêm gói npm, dữ liệu JSON không đổi dạng. Phần vẽ nội dung trong dòng được tách ra `render-inline.tsx`.
+
+**Đối chiếu nội dung:** so từng dòng hai bài với bản gốc (sau khi quy đổi tên thẻ dẫn chiếu và `id`); mọi chỗ khác nằm trong bảng đã duyệt.
+
+**Lỗi đã sửa khi xem:** mục lục hẹp hơn cột chữ (499px so với 609px) do thu nhỏ chữ trên chính khung.
+
+**Cách xem:** `npm run dev`, mở "Giải tích nhập môn". Dự án thử: `npm run dev`, mở `http://localhost:3100/sach/limit-idea`.
+
+**Dự án thử:** cài gói 0.12.0, chép `books/calculus-intro`, thêm trang `/sach/[lesson]` dùng `Link` của Next.js.
+
+**Đã kiểm:** `npm run check` đạt (kiểm kiểu, 324 test, build). Web xem trước: chuyển bài qua ranh giới chương; dẫn chiếu liên chương (bấm hai lần ở thẻ mới, tới đúng mép), nút lùi về đúng chỗ; mở mục lục, bấm mục trong bài; bài đang đọc được đánh dấu; hai phương án; khung 375px không cuộn ngang ở 3 chủ đề; mở mục lục và sang bài bằng bàn phím, có viền tiêu điểm; HTML máy chủ gửi về có đủ mục lục và nút chuyển bài; không lỗi console. Dự án thử, bản build chính thức: chuyển bài, mục lục, dẫn chiếu liên chương không tải lại trang; nút lùi giữ vị trí cuộn; tạm thêm dẫn chiếu tới công thức trong lời giải đóng ở bài khác thì lời giải tự mở (đã trả nội dung về như cũ).
+
+**Một lần chưa giải thích được:** bấm dẫn chiếu sang chương khác lần đầu, trang dừng lệch, nhãn khối đích khuất 34px phía trên. Lần đó ở thẻ trình duyệt mà chủ dự án cũng đang thao tác. Sau đó bấm hai lần ở thẻ mới, mở thẳng địa chỉ, và bấm ở dự án thử đều đúng mép; không tái hiện được.
+
+**Chưa kiểm:** tắt hẳn JavaScript trên trình duyệt thật; ba phương án chủ đề ở trang mục lục riêng và khung máy tính bảng; Firefox, Safari, điện thoại thật, trình đọc màn hình, bản in. Nội dung toán của sách mẫu giữ nguyên bản gốc, AI không soát lại.
 
 ### 01/12/2026: Đóng mốc M1
 

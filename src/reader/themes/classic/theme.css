@@ -4,6 +4,7 @@
 @import "./fonts.css";
 @import "./layout.css";
 @import "./blocks.css";
+@import "./navigation.css";
 
 [data-style="classic"] {
   --font-body: "EB Garamond", "Palatino Linotype", Georgia, serif;

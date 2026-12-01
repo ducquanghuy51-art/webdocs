@@ -1,0 +1,8 @@
+id: calculus-intro
+title: Giải tích nhập môn (Bản mẫu Chặng 1)
+authors:
+  - Nhóm biên soạn mdx-books
+theme: classic
+chapters:
+  - chapter-01
+  - chapter-02
