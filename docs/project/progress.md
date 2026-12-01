@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. M2 nhóm 3 (xem nhanh dẫn chiếu) đã **Đạt**. M2 nhóm 4 (bìa và ảnh) đã **Đạt**. M2 nhóm 5 (đầu và cuối sách) đã **Đạt**. M2 nhóm 6 (lệnh tạo mẫu) đã **Đạt**. Cả 6 nhóm M2 đã đạt; M2 chưa đóng. Xem tổng thể M2: F1 đã sửa và **Đạt**; đóng mốc **chờ bạn kiểm**.
-- **Đang chờ chủ dự án:** quyết định đóng mốc M2.
-- **Việc tiếp theo theo lộ trình:** đóng M2 khi chủ dự án xác nhận; sau đó bàn phần vận hành đăng sách trước khi làm M3.
+- **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) chưa làm.
+- **Đang chờ chủ dự án:** chưa có.
+- **Việc tiếp theo theo lộ trình:** bàn phần vận hành đăng sách (đăng, sửa lỗi sách đã bán, sao lưu) trước khi viết tiêu chí M3.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -32,7 +32,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M2.4 Bìa và ảnh | **Đạt** | 01/12/2026 | `76903d2` |
 | M2.5 Đầu, cuối sách | **Đạt** | 01/12/2026 | `d01a1bd` |
 | M2.6 Lệnh tạo mẫu | **Đạt** | 01/12/2026 | `c4fa098` |
-| M2 Xem tổng thể, đóng mốc | Chờ bạn kiểm | | |
+| M2 Xem tổng thể, đóng mốc | **Đạt** | 01/12/2026 | `cd9e2e4` |
 | M3 Xuất bản và quyền đọc | Chưa làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
 | M5 Tương tác | Chưa làm | | |
@@ -40,6 +40,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: đóng mốc M2
+
+- **Đã làm:** ghi **mốc M2 đóng** theo xác nhận của chủ dự án, gồm cuốn mẫu đọc trọn và chỗ sửa F1. Không đổi mã. Gói đang là 0.18.1.
+- **Để sau:** F2, F3, F4 của [bản rà soát M2](../reviews/2026-12-01-m2-overall.md); R1, R3, R4 của M1.
+- **Chưa kiểm** (ngoài hoặc không được báo): chủ dự án không báo riêng kết quả từng dòng tự kiểm, gồm tắt JavaScript trong trình duyệt thật và điện thoại thật; sau F1 chưa thử lại khi tắt JavaScript. Ngoài phạm vi M2: quyền đọc thật, đăng sách, deploy, tìm kiếm, tương tác, Firefox, Safari, trình đọc màn hình, bản in. Danh sách đầy đủ ở bản rà soát.
+- **Tiếp theo:** bàn phần vận hành đăng sách trước khi viết tiêu chí M3.
 
 ### 01/12/2026: F1 đạt; chốt đường về ở đầu trang
 

@@ -407,6 +407,8 @@ Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lư�
 
 ### M2: xem tổng thể (đã duyệt ngày 01/12/2026, chọn cách A)
 
+**Kết quả: mốc M2 đóng ngày 01/12/2026**, chủ dự án xác nhận đạt, gồm chỗ sửa F1. F2, F3, F4 để sau theo [bản rà soát](../reviews/2026-12-01-m2-overall.md). Chủ dự án không báo riêng kết quả từng dòng tự kiểm, gồm việc tắt JavaScript và đọc trên điện thoại thật.
+
 Bảng này cụ thể hóa tiêu chí đóng mốc: "Đọc trọn một sách mẫu nhiều chương". Cuốn mẫu là "Giải tích nhập môn" (`books/calculus-intro/`), chuyển từ `mau-toan` như mục 7: 2 chương, 2 bài, 4 trang phụ, khoảng 1.000 từ.
 
 **Chọn cuốn đọc thử (cần duyệt):**
