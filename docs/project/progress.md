@@ -5,8 +5,8 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 ## Hiện tại
 
 - **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. M2 nhóm 3 (xem nhanh dẫn chiếu) đã **Đạt**. M2 nhóm 4 (bìa và ảnh) đã **Đạt**.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** chuẩn bị M2 nhóm 5 (đầu, cuối sách).
+- **Đang chờ chủ dự án:** duyệt đề xuất M2 nhóm 5 (đầu và cuối sách) trong [plan.md](plan.md).
+- **Việc tiếp theo theo lộ trình:** M2 nhóm 5, viết mã sau khi đề xuất được duyệt.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -47,6 +47,8 @@ Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn fi
 - **Đã kiểm:** `npm run check` đạt (kiểm kiểu, 412 test, build); trên trình duyệt trong ứng dụng, trang sách "Đạo hàm" ở khung hẹp khoảng 785px canh giữa, không cuộn ngang; ảnh bìa "Giải tích nhập môn" tải được; không lỗi console. Dự án thử dựng được với gói 0.15.1.
 - **Chưa kiểm:** chưa mở lại dự án thử trên trình duyệt với gói 0.15.1 (phần khóa ảnh thử ở 0.15.0); không đo lại các cỡ màn hình khác sau khi gỡ; các mục chưa kiểm ở dưới vẫn còn.
 - **Tiếp theo:** chuẩn bị M2 nhóm 5.
+
+**Cùng ngày, chuẩn bị nhóm 5:** xem (chỉ đọc) chữ trong các trang đầu, cuối sách đã dựng sẵn của cuốn lý thuyết đồ thị ở thư mục sách để bán; viết đề xuất vào `plan.md`. Chưa viết mã. Chưa xem mã nguồn nội dung của cuốn đó và chưa xem cuốn khác.
 
 ### 01/12/2026: M2 nhóm 4, bìa và ảnh
 

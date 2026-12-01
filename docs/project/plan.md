@@ -405,6 +405,87 @@ Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lư�
 | 5. Đầu, cuối sách | Lời nói đầu, bảng ký hiệu, thuật ngữ, danh sách định lý, tài liệu tham khảo (phụ lục tra cứu) | Có cú pháp **chưa thiết kế**, phải thiết kế và duyệt riêng |
 | 6. Lệnh tạo mẫu | Lệnh tạo sách, chương, bài mới | Làm sau cùng, khi cấu trúc sách đã đủ |
 
+### M2 nhóm 5: đầu và cuối sách (đề xuất ngày 01/12/2026, **chưa duyệt**)
+
+Bảng này cụ thể hóa dòng "5. Đầu, cuối sách": lời nói đầu, bảng ký hiệu, thuật ngữ, danh sách định lý, tài liệu tham khảo.
+
+**Nhu cầu từ sách thật.** AI đã xem (chỉ đọc) cuốn lý thuyết đồ thị trong thư mục sách để bán. Đầu sách có lời nói đầu (văn xuôi, tiêu đề, danh sách), lộ trình học (bảng) và bảng ký hiệu (bảng có công thức). Cuối sách có bảng tra cứu định lý và thuật ngữ Việt – Anh (hai bảng soạn tay) và tài liệu tham khảo (danh sách chia nhóm). Chỉ xem các trang đã dựng sẵn của **một cuốn**.
+
+**Đạt được:**
+
+1. **Trang phụ** ở đầu và cuối sách, soạn bằng đúng cú pháp của bài. Lời nói đầu, bảng ký hiệu, thuật ngữ, lộ trình học đều là trang phụ; tên trang do người soạn đặt.
+2. **Danh sách định lý** do công cụ tự lập.
+3. **Tài liệu tham khảo** đánh số tự động, và dẫn tới được từ trong bài, hiện dạng `[1]`.
+
+**Cách soạn (đổi cú pháp và cấu trúc sách, cần duyệt):**
+
+```yaml
+# book.yaml
+front:
+  - preface          # thư mục front-matter/preface/, bên trong có page.mdx
+  - notation
+back:
+  - glossary         # thư mục back-matter/glossary/
+  - references
+theorem-list: true   # thêm trang "Danh sách định lý" ở đầu phần cuối sách
+```
+
+- `page.mdx` mở đầu bằng `id` và `title` như bài; được có `images/` riêng. Không khai `front`, `back`, `theorem-list` thì sách như hiện nay.
+- Trang phụ **không thuộc chương nào**, nên **không dùng khối được đánh số** (định nghĩa, định lý, ví dụ, bài tập, công thức, bảng, hình); dùng thì build dừng. Bảng và công thức viết kiểu thường vẫn dùng được.
+- Thêm **một thẻ mới** `Reference`, mỗi thẻ là một tài liệu, chỉ đặt trong trang phụ, bắt buộc có `id`, đánh số 1, 2, 3 theo thứ tự trong cả cuốn:
+
+```mdx
+<Reference id="ref-sample-book">
+
+Tên tác giả, *Tên sách*, nhà xuất bản, năm.
+
+</Reference>
+```
+
+- Dẫn tới tài liệu bằng thẻ **đã có**: `<Ref to="ref-sample-book" />`, hiện thành `[1]`; bấm thì xem nhanh như dẫn chiếu khác.
+
+**Bảng ký hiệu và thuật ngữ làm cách nào (cần duyệt):**
+
+| Cách | Được | Mất |
+|---|---|---|
+| **A. Soạn tay thành bảng trong trang phụ (đề xuất)** | Không thêm cú pháp; trình bày tự do, đúng như sách thật đang làm | Thêm ký hiệu, thuật ngữ trong bài thì phải tự nhớ thêm vào bảng; công cụ không kiểm; chữ trong bài không tự thành liên kết tới bảng |
+| B. Đánh dấu ngay trong bài, công cụ tự gom | Bảng luôn khớp bài, bấm được hai chiều | Thêm vài thẻ mới phải thiết kế; mỗi chỗ phải đánh dấu tay; công thức làm ký hiệu khó gom, khó sắp thứ tự |
+
+**Danh sách định lý:** gồm **Định lý, Bổ đề, Hệ quả** (không gồm định nghĩa, ví dụ), chia theo chương; mỗi dòng có số, tên khối nếu có, và liên kết tới khối. Khối không có `id` thì liên kết tới đầu bài và build cảnh báo. Danh sách **chỉ có số và tên, không có phát biểu**, nên hiện được cả mục thuộc bài khóa (mục 3.8).
+
+**Đi lại và tiến độ:** mục lục ở trang đọc và trang sách hiện trang phụ ở đầu và cuối; nút chuyển bài đi qua cả trang phụ; "Bắt đầu đọc" tới trang đầu tiên theo thứ tự đọc. Trang phụ **không có** nút đánh dấu đã học và không tính vào "Đã học x/y bài".
+
+**Quyền đọc:** trang phụ được coi như một bài: web kiểm quyền theo `id` trang; muốn cho đọc thử thì ghi `id` vào `preview`. **Lưu ý khi soạn:** bảng tra cứu soạn tay mà chép phát biểu định lý thì mở trang đó là đọc được các phát biểu ấy, nên đừng cho đọc thử nếu chúng thuộc bài trả phí.
+
+**Cách trình bày** (chi tiết nổi bật): danh sách định lý dựng 2 phương án để chọn bằng mắt.
+
+| Phương án | Cách trình bày |
+|---|---|
+| **1. Dòng chữ** (tạm dùng) | Như mục lục: dưới tên chương, mỗi mục một dòng "Định lý 1.2 (tên)" |
+| **2. Bảng** | Mỗi chương một bảng hai cột: số, tên |
+
+Đầu trang phụ dùng kiểu tiêu đề bài, không có dòng chương. Tài liệu tham khảo là danh sách, số trong ngoặc vuông đứng bên trái.
+
+**Chưa có:** chỉ mục theo từ khóa có số trang; thuật ngữ, ký hiệu tự gom từ bài; ô giải nghĩa khi rê chuột vào thuật ngữ; trích dẫn kèm số trang; đọc file BibTeX; phụ lục có bài tập, định lý đánh số riêng (A.1, B.1; hiện đặt thành một chương thường). Sơ đồ, hình trong trang phụ cũng chưa có.
+
+**Không thêm gói npm.** Dữ liệu JSON lên phiên bản 9, sách đã build phải build lại. Gói tăng lên 0.16.0.
+
+**Nội dung mẫu:** thêm vào "Giải tích nhập môn" một lời nói đầu, một bảng ký hiệu, một trang tài liệu tham khảo và bật danh sách định lý. Chữ đều ghi rõ là giữ chỗ; **không bịa** tên tài liệu như thật.
+
+**File dự kiến:** `src/core/`, `src/compiler/` (đọc trang phụ, thẻ `Reference`, lập danh sách); `src/reader/` (đầu trang phụ, danh sách, mục lục, chuyển bài); CSS của theme; `demo/`; `books/calculus-intro/`; test; tài liệu.
+
+| Chủ dự án tự kiểm | Phải thấy |
+|---|---|
+| Mở trang sách "Giải tích nhập môn" | Mục lục có trang đầu sách, các chương, trang cuối sách và danh sách định lý, đúng thứ tự đã khai |
+| Bấm "Bắt đầu đọc" rồi bấm "Bài sau" tới hết | Đi qua mọi trang đúng thứ tự; trang phụ không có nút đã học; số "Đã học x/y bài" chỉ đếm bài |
+| Mở danh sách định lý, bấm một mục | Đủ định lý, bổ đề, hệ quả theo đúng số; tới đúng khối; không có phát biểu |
+| Ở một bài, bấm `[1]` | Ô xem nhanh hiện tài liệu số 1; "Đi tới" đến đúng chỗ ở trang tài liệu |
+| Hai phương án danh sách, đủ 3 chủ đề, 3 cỡ khung, cỡ chữ Rất lớn | Không cuộn ngang cả trang |
+| Trong sách, đặt một định lý vào trang phụ, hoặc đặt `Reference` vào bài | Build dừng, báo đúng `tệp:dòng:cột` bằng tiếng Việt |
+| Chép cuốn không có trang phụ rồi build | Chạy như cũ |
+| Ở dự án thử, khóa giả lập một bài có định lý | Danh sách định lý vẫn có tên mục; dữ liệu tải về **không có phát biểu** của bài khóa |
+
+**Không kiểm được trong nhóm này:** quyền đọc thật; Firefox, Safari, trình đọc màn hình, bản in; điện thoại thật chỉ khi chủ dự án tự thử.
 ### M2 nhóm 4: bìa và ảnh (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
 **Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026 và chọn **phương án 1** (trang tựa). Phương án bìa bên cạnh đã gỡ; bảng phương án và dòng kiểm "Hai phương án" bên dưới giữ lại làm ghi chép lúc duyệt.
