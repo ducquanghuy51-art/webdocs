@@ -43,7 +43,7 @@ Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn fi
 **Chủ dự án tự kiểm:** `npm run dev`, mở "Sách thử khối", theo bảng "M1 nhóm 3" ở plan.md. Xem lại phần toán trong sách thử vì do AI viết.
 
 **AI đã kiểm:**
-- `npm run check` đạt (số test ghi ở mốc git).
+- `npm run check` đạt, 139 test (mốc `a5017e7`).
 - Cửa sổ 1280: vị trí, bề rộng, cỡ chữ, độ dày vạch, kiểu nghiêng của định nghĩa, định lý, ví dụ, nhãn, tên khối, bảng trùng với trang đối chiếu khi đo; độ rộng một cột bảng lệch 6px.
 - Chứng minh đóng mở bằng Enter và phím cách; đóng thì ghi chú bên trong cũng ẩn (xem bằng ảnh chụp).
 - Ghi chú trong định nghĩa, chứng minh, ví dụ cùng một mép ở lề.
