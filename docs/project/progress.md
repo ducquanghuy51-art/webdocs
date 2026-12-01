@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đang làm, chủ dự án duyệt ngày 01/12/2026.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** làm xong M1 nhóm 5.
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập), AI đã làm xong phần mình.
+- **Đang chờ chủ dự án:** tự kiểm nhóm 5 theo bảng ở plan.md, gồm thử chạm trên điện thoại.
+- **Việc tiếp theo theo lộ trình:** đóng M1 nhóm 5; sau đó chuẩn bị nhóm 6 (hình).
 - **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
 
 ## Bảng tổng quan
@@ -23,7 +23,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M1.2 Bố cục | **Đạt** | 01/12/2026 | `4a91e11` |
 | M1.3 Khối nền | **Đạt** | 01/12/2026 | `a5017e7` |
 | M1.4 Khối bổ trợ | **Đạt** | 01/12/2026 | `4a78b37` |
-| M1.5 Bài tập | Đang làm | | |
+| M1.5 Bài tập | Chờ bạn kiểm | | |
 | M1.6 Hình | Chưa làm | | |
 | M2 Trình đọc và sách | Chưa làm | | |
 | M3 Xuất bản và quyền đọc | Chưa làm | | |
@@ -33,6 +33,26 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M1 nhóm 5, bài tập
+
+**Đã làm:** thẻ `Hint`; kiểm thứ tự đề bài, gợi ý, lời giải (lỗi chỉ đúng dòng của thẻ đặt sai); kiểu bài tập; mở lần lượt; nhiều lời giải dạng tab; JSON phiên bản 5; bài thử "Bài tập" trong `books/block-samples/`; gỡ viền tạm; gói 0.9.0; lệnh `npm run preview:lan`. Chỉ còn `Figure` chưa hỗ trợ. Không thêm gói npm.
+
+**Khác đề xuất:** phần mở dẫn chiếu được tách ra `use-ref-target.ts` để bài tập và tab dùng chung; thêm lệnh `preview:lan` vào `package.json`.
+
+**Sửa thêm trong phạm vi:** `Hint`, `Solution` đặt trong danh sách trước đây không bị chặn, nay báo lỗi.
+
+**Sửa test:** hai test lấy `Hint` làm ví dụ "thẻ chưa hỗ trợ" đổi sang `Figure`, như đã nêu trong đề xuất.
+
+**Lỗi gặp khi làm:** mở thẳng địa chỉ có `#` tới thứ trong lời giải thì trình duyệt tự mở phần đó trước khi mã chạy, React báo không khớp; đã cho React bỏ qua riêng thuộc tính của thẻ đóng mở đó và thử lại, hết báo.
+
+**Dự án thử `D:\mdx-books-test`:** cài gói 0.9.0, chép lại `books/block-samples`, thêm trang `/exercises`.
+
+**Cách xem:** `npm run dev`, mở "Sách thử khối", bài "Bài tập". Thử trên điện thoại: `npm run preview:lan`, rồi mở `http://<địa chỉ IPv4 của máy tính>:3200` trên điện thoại cùng Wi-Fi.
+
+**Đã kiểm:** `npm run check` đạt (kiểm kiểu, 214 test, build). Trên trình duyệt trong ứng dụng: trạng thái ban đầu; mở lần lượt bằng `Tab`, `Enter`, `Space`, có viền tiêu điểm; đổi tab bằng mũi tên; đóng lại không ẩn dòng đã hiện; dẫn chiếu tới công thức trong tab của lời giải chưa hiện (bấm, bấm lại, mở thẳng địa chỉ); khung 375px không cuộn ngang, dòng mở cao 49px, tab 45px; chủ đề Giấy, Sepia, Đêm; HTML máy chủ gửi về có đủ 7 dòng, đều đóng, không ẩn; không có lỗi console sau khi sửa. Dự án thử, bản build chính thức: mở lần lượt, dẫn chiếu, và tab của nhóm 4. Lệnh `preview:lan`: mới thử bản dựng ở chế độ chỉ máy này (`-H localhost`).
+
+**Chưa kiểm:** **chạm trên điện thoại thật**; mở từ thiết bị khác qua mạng (AI không tự mở ra mạng); tắt hẳn JavaScript trên trình duyệt; Firefox, Safari, trình đọc màn hình, bản in. Nội dung toán của bài thử do AI viết, **cần chủ dự án xem lại**.
 
 ### 01/12/2026: Nhóm 4 đạt; chốt phương án 1
 

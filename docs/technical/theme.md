@@ -74,7 +74,17 @@ Kiểu "vạch lề" của bản mẫu cũ.
 | Bảng | Chỉ kẻ ngang; tiêu đề cột nghiêng, không đậm; cuộn trong vùng riêng, nhận tiêu điểm bàn phím |
 | Đoạn mã | Nền `--code-bg`, vạch trái; chuỗi, số, tên hàm màu `--accent-2` |
 
-`Exercise`, `Solution` **chưa có kiểu**; web xem trước tạm kẻ viền chấm cho chúng (`demo/app/preview.css`, không theo gói).
+Bài tập và lời giải có kiểu từ nhóm 5, xem mục "Bài tập".
+
+## Bài tập (M1 nhóm 5, đang chờ chủ dự án kiểm)
+
+| Thành phần | Kiểu dáng |
+|---|---|
+| Bài tập | Đường kẻ đôi trên và dưới, không đóng hộp (theo bản mẫu cũ) |
+| Đầu bài tập | Nhãn chữ hoa màu nhấn, tên trong ngoặc, mức độ chữ nhỏ màu phụ |
+| Dòng "Gợi ý", "Lời giải" | Như dòng đóng mở của chứng minh; cao ít nhất 44px để chạm. Tab cũng cao ít nhất 44px |
+
+**Cách mở:** đóng sẵn; mở dòng này thì dòng kế mới hiện; "Lời giải" hiện sau cùng. Đóng lại không làm ẩn dòng đã hiện; tải lại trang thì về ban đầu. Bàn phím: `Tab`, rồi `Enter` hoặc `Space`. Khi mã chưa chạy, mọi dòng hiện nhưng vẫn đóng. Dẫn chiếu tới thứ trong phần ẩn thì mở phần đó. **Đây không phải lớp bảo vệ nội dung.** Bản in chưa xử lý.
 
 ## Khối bổ trợ (M1 nhóm 4, chủ dự án xác nhận đạt ngày 01/12/2026)
 

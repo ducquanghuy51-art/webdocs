@@ -3,6 +3,7 @@ import { Fragment, type ReactNode } from "react";
 import type { BlockNode, InlineNode, LessonDocument } from "../core/document.ts";
 import { BlockView } from "./block-view.tsx";
 import { CodeView } from "./code-view.tsx";
+import { ExerciseView } from "./exercise-view.tsx";
 import { LessonHeader } from "./lesson-header.tsx";
 import { SolutionsTabs } from "./solutions-tabs.tsx";
 
@@ -111,6 +112,16 @@ function renderBlocks(nodes: BlockNode[], lessonId: string): ReactNode {
       case "code":
         return <CodeView key={index} node={node} />;
       case "block":
+        if (node.tag === "Exercise") {
+          return (
+            <ExerciseView
+              key={index}
+              block={node}
+              renderTitle={(title) => renderInline(title, lessonId)}
+              renderContent={(blocks) => renderBlocks(blocks, lessonId)}
+            />
+          );
+        }
         // Mỗi Way là một tab, nên Solutions tự dàn các con của nó.
         if (node.tag === "Solutions") {
           return (

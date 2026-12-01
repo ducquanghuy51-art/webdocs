@@ -181,7 +181,14 @@ export const BLOCKS = {
     counter: "exercise",
     requiredAttributes: ["id"],
     optionalAttributes: ["level", "title"],
-    allowedChildren: ["Solution"],
+    allowedChildren: ["Hint", "Solution"],
+  },
+  Hint: {
+    label: "Gợi ý",
+    requiredAttributes: [],
+    optionalAttributes: [],
+    allowedChildren: [],
+    onlyInside: "Exercise",
   },
   Solution: {
     label: "Lời giải",
@@ -203,7 +210,7 @@ export function blockSpec(tag: BlockTag): BlockSpec {
 }
 
 /** Thẻ có trong tài liệu cú pháp nhưng chưa được hỗ trợ. */
-export const PLANNED_TAGS: readonly string[] = ["Hint", "Figure"];
+export const PLANNED_TAGS: readonly string[] = ["Figure"];
 
 export interface Level {
   id: string;

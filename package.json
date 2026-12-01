@@ -1,6 +1,6 @@
 {
   "name": "mdx-books",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -31,6 +31,7 @@
   },
   "scripts": {
     "dev": "next dev demo -H localhost",
+    "preview:lan": "next build demo && next start demo -H 0.0.0.0 -p 3200",
     "build": "next build demo",
     "build:lib": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && node -e \"fs.cpSync('src/reader/themes','dist/reader/themes',{recursive:true,filter:(s)=>fs.statSync(s).isDirectory()||s.endsWith('.css')})\"",
     "pack:lib": "npm run build:lib && node -e \"fs.mkdirSync('.pack',{recursive:true})\" && npm pack --pack-destination .pack",

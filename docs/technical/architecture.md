@@ -58,7 +58,10 @@ mdx-book/
     reader/             [B2]
       lesson-view.tsx         hiện một bài từ JSON
       block-view.tsx          khung của một khối
-      solutions-tabs.tsx [M1] tab nhiều cách giải; phần duy nhất chạy trên trình duyệt
+      solutions-tabs.tsx [M1] tab nhiều cách giải (chạy trên trình duyệt)
+      exercise-view.tsx [M1]  dàn một bài tập
+      exercise-reveal.tsx [M1] mở lần lượt gợi ý, lời giải (chạy trên trình duyệt)
+      use-ref-target.ts [M1]  mở phần đang ẩn khi dẫn chiếu trỏ vào đó
       lesson-header.tsx [M1]  đầu trang bài, số La Mã
       code-view.tsx     [M1]  hiện đoạn mã
       themes/classic/   [M1]  theme.css, layout.css, blocks.css, fonts.css, theme-root.tsx (xem theme.md)
@@ -116,6 +119,7 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 | `npm run check` | Kiểm kiểu, test (gồm cả dựng thư viện và kiểm nội dung gói), build web xem trước |
 | `npm run build:lib` | Dựng thư viện từ `src/` ra `dist/` |
 | `npm run pack:lib` | Dựng rồi đóng gói vào `.pack/` |
+| `npm run preview:lan` | Dựng web xem trước rồi **mở cho mọi thiết bị cùng mạng** ở cổng 3200, để thử trên điện thoại. Chỉ chạy lúc thử, ở mạng trong nhà; tắt bằng `Ctrl+C` |
 
 ## Đóng gói
 
@@ -123,7 +127,7 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 - Gói gồm `dist/`, `package.json`, `README.md`. Lối vào: `mdx-books/core`, `mdx-books/compiler` (chỉ chạy trên Node), `mdx-books/reader`. Lệnh: `mdx-books build <thư mục sách>`, ghi JSON vào `.mdx-books/` tại thư mục đang đứng.
 - Dự án dùng thư viện tự cài `react` 19, nạp `mdx-books/themes/classic.css` và bọc bài trong `ClassicTheme`. CSS của KaTeX đã được CSS theme nạp sẵn. Thư viện yêu cầu **Node 22.12 trở lên**, vì bộ dựng công thức nạp file số đo của KaTeX theo cách bản Node cũ hơn không tự nhận ra. Theme mới có chữ, màu và bố cục; viền khối đang thấy ở web xem trước là kiểu tạm trong `demo/`, không theo gói. Web dùng thư viện **không giới hạn bề rộng** vùng chứa bài, vì `LessonView` tự dàn cột và lề.
 - `build:lib` chép thêm các file `.css` của theme vào `dist/`. Phông là phụ thuộc của gói.
-- `solutions-tabs.tsx` mở đầu bằng `"use client"` và dòng này được giữ trong `dist/`, nên web Next.js dùng thư viện không phải cấu hình thêm (đã thử ở dự án thử, gói 0.8.0). Vì file này dùng `window`, `document`, `tsconfig.build.json` khai thêm thư viện kiểu `dom`; khai báo này áp cho cả `src/`, nên trình biên dịch không còn tự chặn mã `core`, `compiler` lỡ dùng đối tượng trình duyệt.
+- Các file chạy trên trình duyệt (`solutions-tabs.tsx`, `exercise-reveal.tsx`, `use-ref-target.ts`) mở đầu bằng `"use client"` và dòng này được giữ trong `dist/`, nên web Next.js dùng thư viện không phải cấu hình thêm (đã thử ở dự án thử, gói 0.9.0). Vì các file này dùng `window`, `document`, `tsconfig.build.json` khai thêm thư viện kiểu `dom`; khai báo này áp cho cả `src/`, nên trình biên dịch không còn tự chặn mã `core`, `compiler` lỡ dùng đối tượng trình duyệt.
 - `"private": true` để không lỡ đăng lên npm.
 - Thư viện **chưa khai phụ thuộc vào `fast*`**. Ở phép thử, dự án ngoài tự cài `fastcalc.js` từ `.tgz`. Cách khai phụ thuộc quyết khi làm thẻ `Figure`.
 - Đóng gói `fast*`: `npm pack <thư mục gốc> --pack-destination vendor --ignore-scripts`. Lệnh lấy `dist/` có sẵn, không dựng lại.
@@ -145,7 +149,9 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 - Web nhập `mdx-books/compiler` trong mã chạy bởi Next.js trên ổ exFAT thì cần dòng cấu hình trên. Trên ổ NTFS hay máy chủ Linux, theo hiểu biết hiện tại không gặp lỗi này, **chưa thử**.
 - Thêm gói mới vào compiler có thể gặp lại lỗi tương tự.
 
-## Dữ liệu JSON (phiên bản định dạng 4)
+## Dữ liệu JSON (phiên bản định dạng 5)
+
+Phiên bản 5 (M1 nhóm 5) thêm khối `Hint`; dạng của một nút không đổi.
 
 Phiên bản 4 (M1 nhóm 4) thêm các khối bổ trợ, gồm `Solutions`, `Way`, `Steps`, `Step`. Dạng của một nút không đổi: vẫn là `type: "block"`; mỗi `Way` có `title`.
 

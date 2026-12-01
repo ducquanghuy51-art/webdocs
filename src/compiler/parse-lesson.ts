@@ -319,17 +319,30 @@ export function parseLesson(source: string, file: string, levels: readonly Level
           : `<${tag}> phải chứa đúng một bảng, không kèm nội dung khác.`,
       );
     }
-    if (tag === "Exercise") checkExerciseOrder(node, block);
+    if (tag === "Exercise") checkExerciseOrder(node, children, block);
     return block;
   }
 
-  function checkExerciseOrder(node: SyntaxNode, block: ContentBlock) {
-    const isSolution = (child: BlockNode) => child.type === "block" && child.tag === "Solution";
-    const first = block.children.findIndex(isSolution);
-    if (first === 0) fail(node, "<Exercise> thiếu đề bài trước lời giải.");
-    if (first > 0 && !block.children.slice(first).every(isSolution)) {
-      fail(node, "Trong <Exercise>, sau <Solution> chỉ được có thêm <Solution>.");
-    }
+  /** Thứ tự bắt buộc: đề bài, rồi các Hint, rồi các Solution. */
+  function checkExerciseOrder(node: SyntaxNode, sources: SyntaxNode[], block: ContentBlock) {
+    // 0: đề bài, 1: gợi ý, 2: lời giải.
+    const ranks = block.children.map((child) => {
+      if (child.type !== "block") return 0;
+      return child.tag === "Hint" ? 1 : child.tag === "Solution" ? 2 : 0;
+    });
+    if (ranks[0] !== 0) fail(node, "<Exercise> thiếu đề bài trước gợi ý và lời giải.");
+    let reached = 0;
+    ranks.forEach((rank, index) => {
+      if (rank < reached) {
+        fail(
+          sources[index],
+          reached === 2
+            ? "Trong <Exercise>, sau <Solution> chỉ được có thêm <Solution>."
+            : "Trong <Exercise>, sau <Hint> chỉ được có thêm <Hint> hoặc <Solution>.",
+        );
+      }
+      reached = rank;
+    });
   }
 
   function blockNode(node: SyntaxNode, parent: BlockTag | undefined): BlockNode {
@@ -379,7 +392,12 @@ export function parseLesson(source: string, file: string, levels: readonly Level
             if (typeof item.checked === "boolean") {
               fail(item, "Ô đánh dấu trong danh sách (- [ ]) chưa được hỗ trợ.");
             }
-            return (item.children ?? []).filter(isContent).map((child) => blockNode(child, parent));
+            return (item.children ?? []).filter(isContent).map((child) => {
+              if (child.name === "Hint" || child.name === "Solution") {
+                fail(child, `<${child.name}> phải đặt trực tiếp trong <Exercise>, không đặt trong danh sách.`);
+              }
+              return blockNode(child, parent);
+            });
           }),
         };
       case "math": {

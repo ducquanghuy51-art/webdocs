@@ -27,5 +27,8 @@ Theo quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Lựa chọn nhỏ chưa
 | 01/12/2026 | Tab: gạch chân tab đang chọn, không đóng hộp; hẹp thì xuống dòng | Theo tinh thần `classic` | Bài "Khối bổ trợ", mục "Nhiều cách giải" | Đã áp dụng |
 | 01/12/2026 | Thuật toán không có nhãn loại; chỉ hiện tên nếu có, không đặt trong ngoặc | Danh sách đánh số đã cho biết là các bước | Cùng bài | Đã áp dụng |
 | 01/12/2026 | Hệ quả dùng kiểu của định lý và bổ đề | Cùng loại kết quả | Cùng bài | Đã áp dụng (đã nêu trong đề xuất được duyệt) |
+| 01/12/2026 | Mức độ bài tập hiện bằng chữ nhỏ màu phụ sau tên; khung hẹp thì có thể xuống dòng riêng, dấu chấm giữa đứng đầu dòng | Nhận ra bằng chữ, không bằng ký hiệu | Sách thử khối, bài "Bài tập" | Đã áp dụng |
+| 01/12/2026 | Một gợi ý thì ghi "Gợi ý", từ hai trở lên mới đánh số | Khỏi có "Gợi ý 1" đứng một mình | Cùng bài | Đã áp dụng |
+| 01/12/2026 | Dòng "Gợi ý", "Lời giải" và tab cao ít nhất 44px | Chỗ chạm đủ lớn cho ngón tay | Cùng bài | Đã áp dụng; **chưa thử chạm trên máy thật** |
 | 01/12/2026 | Tên chủ đề trong mã: `paper`, `sepia`, `night` | Quy tắc tên bằng tiếng Anh | Nút chủ đề | Đã áp dụng |
 | 01/12/2026 | Web xem trước nhớ chủ đề đã chọn | Khỏi chọn lại khi chuyển trang | Nút chủ đề | Đã áp dụng |

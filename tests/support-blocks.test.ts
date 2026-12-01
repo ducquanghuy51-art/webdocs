@@ -73,7 +73,7 @@ describe("thẻ và nhãn", () => {
     expect(markup).toContain(`<span data-part="label">${label}`);
   });
 
-  it("mọi thẻ trong syntax.md đều đã hỗ trợ, trừ Hint và Figure (nhóm 5, 6)", () => {
+  it("mọi thẻ trong syntax.md đều đã hỗ trợ, trừ Figure (nhóm 6)", () => {
     const syntax = readFileSync("docs/authoring/syntax.md", "utf8");
     // Tên thẻ được nêu ở đầu các mục: "#### `Tag`: ...".
     const named = [...syntax.matchAll(/^####? `(\w+)`/gm)].map((m) => m[1]!);
@@ -81,7 +81,7 @@ describe("thẻ và nhãn", () => {
     const missing = named.filter((tag) => !Object.hasOwn(BLOCKS, tag) && tag !== "Ref");
     expect(missing).toEqual(["Figure"]);
     for (const tag of ["Way", "Step"]) expect(Object.hasOwn(BLOCKS, tag)).toBe(true);
-    expect(errorOf(wrap("Hint", "x")).message).toMatch(/chưa được hỗ trợ/);
+    expect(errorOf(wrap("Figure", "x")).message).toMatch(/chưa được hỗ trợ/);
   });
 });
 

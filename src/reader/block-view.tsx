@@ -6,6 +6,8 @@ interface BlockViewProps {
   block: ContentBlock;
   title: ReactNode;
   children: ReactNode;
+  /** Phần đứng sau thân khối, ví dụ gợi ý và lời giải của bài tập. */
+  after?: ReactNode;
 }
 
 const heading = (block: ContentBlock) =>
@@ -29,7 +31,7 @@ function headParts(block: ContentBlock, title: ReactNode) {
 }
 
 /** Khung của một khối. Kiểu dáng do theme quyết, bám vào data-block và data-part. */
-export function BlockView({ block, title, children }: BlockViewProps) {
+export function BlockView({ block, title, children, after }: BlockViewProps) {
   const kind = block.tag.toLowerCase();
 
   // Chứng minh thu gọn được, mở sẵn; trình duyệt lo bàn phím và trạng thái đóng mở.
@@ -81,6 +83,7 @@ export function BlockView({ block, title, children }: BlockViewProps) {
     <section id={block.id} data-block={kind}>
       <div data-part="head">{headParts(block, title)}</div>
       <div data-part="body">{children}</div>
+      {after}
     </section>
   );
 }
