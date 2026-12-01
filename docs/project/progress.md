@@ -5,8 +5,8 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 ## Hiện tại
 
 - **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. M2 nhóm 3 (xem nhanh dẫn chiếu) đã **Đạt**. M2 nhóm 4 (bìa và ảnh) đã **Đạt**. M2 nhóm 5 (đầu và cuối sách) đã **Đạt**. M2 nhóm 6 (lệnh tạo mẫu) đã **Đạt**. Cả 6 nhóm M2 đã đạt; M2 chưa đóng. Xem tổng thể M2 **chờ bạn kiểm**.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** sửa F1 theo [kế hoạch đã duyệt](../reviews/2026-12-01-m2-overall.md), rồi đóng M2.
+- **Đang chờ chủ dự án:** kiểm sửa F1 và chọn một trong hai phương án đường về trang sách.
+- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm F1 ([kế hoạch](../reviews/2026-12-01-m2-overall.md)); đạt thì quyết định đóng M2.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -40,6 +40,15 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: sửa F1, đường về trang sách
+
+- **Đã làm** theo [kế hoạch đã duyệt](../reviews/2026-12-01-m2-overall.md): `BookToc` và `LessonNav` nhận `bookHref`; trang cuối cuốn dẫn về trang sách; hai phương án cho lúc đang đọc; web xem trước bỏ liên kết tự đặt, thêm hai nút so; gói 0.18.0. Test mới ở `tests/book-link.test.ts`. Không thêm gói npm, dữ liệu JSON không đổi. Trạng thái mã F1 ghi ở bản rà soát.
+- **Cách xem:** `npm run dev`, mở một bài; hai nút "Đường về" ở ngoài khung.
+- **Dự án thử:** cài gói 0.18.0; đưa `bookHref="/sach"`; **thêm hàng đầu trang vào màn hình bài khóa** (nếu chỉ có thanh chuyển bài thì bài khóa ở giữa cuốn không có đường về). Cuối phiên đã dựng không khóa và tắt máy chủ.
+- **Đã kiểm:** `npm run check` đạt (kiểm kiểu, 510 test, build). Lần chạy đầu kiểm kiểu báo lỗi trong test mới, đã sửa test. Trình duyệt trong ứng dụng: 66 tổ hợp (3 trang; 375, 768, 1100px; ba chủ đề cỡ Vừa, thêm 375px cỡ Rất lớn; hai phương án; mục lục đóng và mở): không cuộn ngang, không đè nhau trong hàng đầu, liên kết cao ít nhất 44px, mỗi phương án chỉ hiện đúng chỗ của nó (một trường hợp báo sai do hai lượt đo chạy chồng, đo riêng lại thì đúng). Bàn phím ở cả hai phương án: `Tab` tới, có viền chọn, `Enter` về đúng trang sách. Dự án thử: đường về ở đầu trang và ở trang cuối chạy, không tải lại cả trang, chủ đề, cỡ chữ còn nguyên, "Đọc tiếp" đúng bài 2; khóa bài 2: màn hình khóa có đường về bấm được, màn hình đó và 24 file `.rsc` không có chuỗi nào trong 11 chuỗi của bài khóa; không lỗi console.
+- **Nhiều hơn dự kiến:** phương án 1 làm hàng đầu thành hai dòng ở điện thoại ngay cả cỡ Vừa.
+- **Chưa kiểm:** phương án 2 ở dự án thử; tắt JavaScript sau khi sửa; điện thoại thật, Firefox, Safari, trình đọc màn hình, bản in.
 
 ### 01/12/2026: lập kế hoạch sửa F1 (M2 xem tổng thể)
 

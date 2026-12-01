@@ -56,3 +56,6 @@ Theo quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Lựa chọn nhỏ chưa
 | 01/12/2026 | Phương án bảng: khung hẹp hơn 30em thì tên xuống dưới số | Hai cột làm tên bị ép còn mỗi dòng một chữ ở điện thoại, chữ Rất lớn | Không còn trên trang | Không dùng, vì phương án bảng không được chọn |
 | 01/12/2026 | Nút chuyển trang ở trang phụ vẫn ghi "Bài trước", "Bài sau" | Một cách gọi cho cả sách | Trang phụ | Đã áp dụng; muốn đổi thành chữ khác thì nêu |
 | 01/12/2026 | Trong mục lục, trang phụ sát lề, ngăn với chương bằng đường kẻ mảnh, không đặt nhãn "Đầu sách", "Cuối sách" | Tên trang đã đủ rõ | Mục lục, trang sách | Đã áp dụng |
+| 01/12/2026 | Đường về trang sách khi đang đọc: hai phương án (đầu trang, trong mục lục) | Chi tiết nổi bật, cần chọn bằng mắt | Trang bài; hai nút "Đường về" ở ngoài khung | **Chờ chủ dự án chọn**; tạm dùng phương án 1 |
+| 01/12/2026 | Liên kết đầu trang cùng cỡ, kiểu chữ hoa màu nhấn như dòng "Mục lục", đứng trước nó | Cùng một hàng điều hướng | Cùng trang | Đã áp dụng |
+| 01/12/2026 | Trang cuối cuốn: "Hết sách →", "Về trang sách", cùng kiểu với "Bài sau" | Theo kế hoạch sửa đã duyệt | Trang cuối cuốn | Đã áp dụng |

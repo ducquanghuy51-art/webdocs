@@ -17,7 +17,7 @@ Bản mới nhất nằm trên. Cột "Tình trạng" dùng một trong các gi�
 
 | Ngày | Chủ đề | Kết luận một dòng | Tình trạng |
 |---|---|---|---|
-| 01/12/2026 | [Xem tổng thể M2](2026-12-01-m2-overall.md) | Đọc được trọn cuốn mẫu; bốn chỗ chưa đạt hoặc chưa đẹp, khuyên sửa F1 trước khi đóng mốc | Đang sửa |
+| 01/12/2026 | [Xem tổng thể M2](2026-12-01-m2-overall.md) | Đọc được trọn cuốn mẫu; bốn chỗ chưa đạt hoặc chưa đẹp, khuyên sửa F1 trước khi đóng mốc | Chờ bạn kiểm |
 
 ## Mẫu một file
 

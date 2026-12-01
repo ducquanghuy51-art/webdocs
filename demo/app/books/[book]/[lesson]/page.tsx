@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { DeviceFrame } from "../../../../components/device-frame";
+import { BookLinkStyleButtons } from "../../../../components/theme-choice";
 
 export default async function LessonPreviewPage({
   params,
@@ -16,6 +17,7 @@ export default async function LessonPreviewPage({
       <p data-part="links">
         <Link href={`/books/${bookPath}`}>← Trang sách</Link>
         <a href={`/compare/${bookPath}/${lessonPath}`}>Đối chiếu bản cũ</a>      </p>
+      <BookLinkStyleButtons />
       <DeviceFrame src={`/frame/${bookPath}/${lessonPath}`} title="Xem trước bài" />
     </div>
   );

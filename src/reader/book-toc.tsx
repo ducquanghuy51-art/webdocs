@@ -80,18 +80,36 @@ export function ChapterList({ book, lesson, lessonHref, linkComponent }: BookToc
 export const bookLessons = (book: BookDocument) =>
   book.chapters.flatMap((chapter) => chapter.lessons);
 
-/** Đặt ở đầu trang bài: gập lại, đóng sẵn. */
-export function BookToc(props: BookTocProps) {
-  const { book } = props;
-  return (
+/** Đặt ở đầu trang bài: gập lại, đóng sẵn. `bookHref` là địa chỉ trang sách, nếu web có. */
+export function BookToc(props: BookTocProps & { bookHref?: string }) {
+  const { book, bookHref, linkComponent } = props;
+  const Link = linkComponent ?? "a";
+  const toc = (
     <div data-part="nav-shell" data-nav="toc">
       <nav data-block="toc" aria-label="Mục lục">
         <details>
           <summary data-part="summary">Mục lục</summary>
+          {bookHref !== undefined ? (
+            <p data-part="book-line">
+              <Link href={bookHref}>{book.title}</Link>
+            </p>
+          ) : null}
           <DoneCount bookId={book.id} lessonIds={bookLessons(book).map((item) => item.id)} />
           <ChapterList {...props} />
         </details>
       </nav>
     </div>
+  );
+  if (bookHref === undefined) return toc;
+  return (
+    <>
+      {/* Đứng riêng một ô để nằm cùng hàng với "Mục lục" trong ReaderToolbar. */}
+      <div data-part="nav-shell" data-nav="book">
+        <nav data-block="book-link" aria-label="Trang sách">
+          <Link href={bookHref}>Trang sách</Link>
+        </nav>
+      </div>
+      {toc}
+    </>
   );
 }

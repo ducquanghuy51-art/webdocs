@@ -89,9 +89,3 @@ main:not(:has([data-part="shell"], [data-part="book-shell"])) {
   box-sizing: content-box;
   border: 1px solid #888;
 }
-
-[data-part="book-link"] {
-  margin: 0;
-  padding-bottom: 24px;
-  text-align: center;
-}

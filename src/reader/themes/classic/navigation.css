@@ -168,7 +168,7 @@
   text-decoration: none;
 }
 
-[data-style="classic"] [data-block="lesson-nav"] > [data-part="next"] {
+[data-style="classic"] [data-block="lesson-nav"] > :is([data-part="next"], [data-part="book-end"]) {
   margin-left: auto;
   text-align: right;
 }
@@ -468,4 +468,59 @@
 [data-style="classic"] :is([data-block="ref-preview"]:focus-visible, [data-block="ref-preview"] button:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
+}
+
+/* ---------- Đường về trang sách (bản rà soát M2, F1) ---------- */
+
+[data-style="classic"] [data-block="book-link"]:not([data-block="chapter"]) {
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Cùng cỡ và kiểu chữ với dòng "Mục lục" đứng cạnh. */
+[data-style="classic"] [data-block="book-link"] > a {
+  display: inline-block;
+  min-height: 44px;
+  align-content: center;
+  color: var(--accent);
+  font-size: calc(0.82em * 0.9);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] [data-block="book-link"] > a:hover {
+  text-decoration: underline;
+}
+
+[data-style="classic"] [data-part="book-line"] {
+  margin: 0.4em 0;
+  text-align: center;
+}
+
+[data-style="classic"] [data-block="toc"] [data-part="book-line"] > a {
+  display: inline-block;
+  min-height: 44px;
+  align-content: center;
+  color: var(--accent);
+}
+
+[data-style="classic"] :is([data-block="book-link"] > a, [data-part="book-line"] > a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Hai phương án để so: 1 đặt ở hàng đầu trang (mặc định); 2 đặt trong mục lục, khi khung
+   ngoài có data-book-link="toc". */
+[data-style="classic"] [data-part="book-line"] {
+  display: none;
+}
+
+[data-style="classic"] [data-book-link="toc"] [data-part="book-line"] {
+  display: block;
+}
+
+[data-style="classic"] [data-book-link="toc"] [data-nav="book"] {
+  display: none;
 }

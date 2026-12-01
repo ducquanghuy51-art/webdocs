@@ -50,6 +50,39 @@ export function useThemeChoice() {
   return useStoredChoice<ClassicThemeId>("mdx-books.theme", isClassicThemeId, "paper");
 }
 
+/** Chỗ đặt đường về trang sách, để chủ dự án so và chọn (bản rà soát M2, F1). */
+export const BOOK_LINK_STYLES = [
+  { id: "bar", label: "Đường về: 1. Đầu trang" },
+  { id: "toc", label: "2. Trong mục lục" },
+] as const;
+
+export type BookLinkStyleId = (typeof BOOK_LINK_STYLES)[number]["id"];
+
+const isBookLinkStyleId = (value: unknown): value is BookLinkStyleId =>
+  BOOK_LINK_STYLES.some((item) => item.id === value);
+
+function useBookLinkStyle() {
+  return useStoredChoice<BookLinkStyleId>("mdx-books.book-link", isBookLinkStyleId, "bar");
+}
+
+export function BookLinkStyleButtons() {
+  const [style, choose] = useBookLinkStyle();
+  return (
+    <div data-part="toolbar" role="group" aria-label="Chỗ đặt đường về trang sách">
+      {BOOK_LINK_STYLES.map((item) => (
+        <button key={item.id} type="button" aria-pressed={item.id === style} onClick={() => choose(item.id)}>
+          {item.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function DemoBookLinkStyle({ children }: { children: ReactNode }) {
+  const [style] = useBookLinkStyle();
+  return <div data-book-link={style}>{children}</div>;
+}
+
 export function ThemeButtons({
   theme,
   onChoose,

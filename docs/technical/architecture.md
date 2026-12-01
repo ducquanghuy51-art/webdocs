@@ -180,6 +180,7 @@ Thư viện **không đặt địa chỉ trang**. Web đưa vào hàm `lessonHre
 ```
 
 - `book` đọc từ `book.json`, `lesson` từ `lessons/<id>.json`.
+- **Đường về trang sách:** đưa `bookHref` (địa chỉ trang sách) cho cả `BookToc` và `LessonNav`. Mục lục thêm liên kết về trang sách; ở trang cuối cuốn, chỗ của "Bài sau" thành "Về trang sách". Không đưa thì không có đường về. Màn hình bài khóa do web tự dựng cũng nên có đường này: ở dự án thử, màn hình đó đặt `BookToc` (không truyền `lesson`) và `LessonNav`, cả hai kèm `bookHref` (thử với gói 0.18.0).
 - `linkComponent` không bắt buộc; không có thì dùng thẻ `<a>`. Đưa `Link` của Next.js từ trang chạy ở máy chủ vào thì chuyển bài không tải lại cả trang (đã thử ở dự án thử, gói 0.12.0). Dẫn chiếu trong cùng bài luôn là thẻ `<a>`.
 - Ba thành phần vẽ được ở máy chủ; riêng dấu đã học, số đếm ở mục lục và phần tự mở nội dung ẩn khi bấm dẫn chiếu chạy ở trình duyệt. `lessonHref` là hàm, nên nếu web dùng chúng bên trong một thành phần `"use client"` thì hàm phải được tạo ở phía đó.
 - Mã neo của mục (`mdx-section-1`...) đặt theo thứ tự, **đổi khi thêm bớt mục**; không dùng làm liên kết lâu dài.
