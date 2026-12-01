@@ -405,7 +405,7 @@ Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lư�
 | 5. Đầu, cuối sách | Lời nói đầu, bảng ký hiệu, thuật ngữ, danh sách định lý, tài liệu tham khảo (phụ lục tra cứu) | Có cú pháp **chưa thiết kế**, phải thiết kế và duyệt riêng |
 | 6. Lệnh tạo mẫu | Lệnh tạo sách, chương, bài mới | Làm sau cùng, khi cấu trúc sách đã đủ |
 
-### M2 nhóm 6: lệnh tạo mẫu (đề xuất ngày 01/12/2026, **chưa duyệt**)
+### M2 nhóm 6: lệnh tạo mẫu (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
 Bảng này cụ thể hóa dòng "6. Lệnh tạo mẫu": lệnh tạo sách, chương, bài mới.
 
