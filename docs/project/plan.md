@@ -478,6 +478,57 @@ Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS m�
 
 **Không kiểm được trong nhóm này:** điện thoại thật, Firefox, Safari, bản in.
 
+### M1 nhóm 5: bài tập (đề xuất, chờ duyệt)
+
+Bảng này cụ thể hóa dòng "5. Bài tập". Quy tắc viết và thứ tự mở lấy theo `syntax.md` mục 8.
+
+**Hỗ trợ thêm:** thẻ `Gợi ý` (`Hint`), chỉ đặt trong `Exercise`, chứa nội dung thường; thứ tự trong bài tập là đề bài, các gợi ý, các lời giải. Kèm kiểu cho `Exercise`, `Solution` (đã đọc được, đang dùng viền tạm).
+
+**Kiểu dáng:**
+
+| Thành phần | Kiểu dáng | Nguồn |
+|---|---|---|
+| Bài tập | Đường kẻ đôi trên và dưới, không đóng hộp | Bản mẫu cũ |
+| Đầu bài tập | "Bài tập 1.1" chữ hoa màu nhấn; tên trong ngoặc; mức độ bằng chữ, ví dụ "· Cơ bản" | Như các khối đã làm |
+| Dòng mở gợi ý, lời giải | Như dòng đóng mở của chứng minh: dấu cộng, trừ; chữ nghiêng. Tên: "Gợi ý", hoặc "Gợi ý 1", "Gợi ý 2" khi có nhiều; "Lời giải" | Đề xuất |
+| Nhiều lời giải | Một dòng "Lời giải"; mở ra là các tab như ở nhóm 4. Tab không có `title` tên "Cách 1", "Cách 2" | `syntax.md` |
+
+**Cách mở:**
+
+- Mọi gợi ý và lời giải **đóng sẵn**.
+- Lúc đầu chỉ thấy dòng "Gợi ý 1". Mở nó thì dòng "Gợi ý 2" mới hiện; mở hết gợi ý thì dòng "Lời giải" mới hiện. Bài không có gợi ý thì thấy ngay dòng "Lời giải".
+- Phần đã mở thì đóng, mở lại tùy ý; đóng lại không làm ẩn các dòng đã hiện. Tải lại trang thì trở về ban đầu, vì chưa lưu tiến độ.
+- **Khi mã chưa chạy trên trình duyệt:** mọi dòng hiện ra nhưng vẫn đóng. Không lộ đáp án, không mất nội dung; chỉ không ép được thứ tự.
+- Dẫn chiếu tới thứ nằm trong phần đang ẩn: mở phần đó, các gợi ý đứng trước được tính là đã hiện.
+- Đây chỉ là cách hiển thị, không phải lớp bảo vệ (mục 3.8).
+
+**Chưa có:** chấm điểm, ô nhập đáp án, lưu tiến độ, bản in; hình (nhóm 6).
+
+**Không thêm gói npm.**
+
+**Thay đổi dữ liệu:** thêm loại khối `Hint`, phiên bản định dạng tăng từ 4 lên 5. Gói tăng lên 0.9.0.
+
+**Sách mẫu:** thêm vào `books/block-samples/` một bài có đủ các trường hợp: không gợi ý, một và nhiều gợi ý; không, một và nhiều lời giải; đủ ba mức độ và một bài không ghi mức. Nội dung do AI viết, chủ dự án cần xem lại.
+
+**File dự kiến:** `src/core/`; `src/compiler/parse-lesson.ts`; `src/reader/` (phần mở lần lượt); `src/reader/themes/classic/blocks.css`; `demo/app/preview.css` (gỡ viền tạm); test; tài liệu. Hai test đang lấy `Hint` làm ví dụ "thẻ chưa hỗ trợ" sẽ phải đổi sang `Figure`, thẻ còn lại chưa hỗ trợ.
+
+| Chủ dự án tự kiểm | Phải thấy |
+|---|---|
+| Mở bài thử bài tập | Số bài tập đếm riêng, đúng nhãn mức độ; mọi gợi ý, lời giải đóng sẵn |
+| Mở lần lượt ở bài có nhiều gợi ý | Gợi ý hiện đúng thứ tự viết; dòng "Lời giải" hiện sau cùng |
+| Bài không gợi ý; bài không có lời giải | Thấy ngay dòng "Lời giải"; hoặc không có dòng nào thừa |
+| Bài nhiều lời giải | Mở một lần, chuyển tab được; một lời giải thì không có tab |
+| Chỉ dùng bàn phím: `Tab`, `Enter` hoặc `Space`, mũi tên ở hàng tab | Làm được mọi việc, thấy rõ tiêu điểm |
+| **Chạm**, trên điện thoại thật cùng mạng Wi-Fi (xem dưới) | Mở được gợi ý, lời giải, chuyển tab; không phải chạm nhiều lần, không cuộn ngang |
+| Tắt JavaScript, tải lại | Mọi dòng hiện, vẫn đóng, bấm mở được |
+| Ở dự án thử `D:\mdx-books-test` | Mở lần lượt và đổi tab như ở web xem trước |
+| Gõ sai: `Hint` sau `Solution`; `Hint` ngoài `Exercise`; `Solution` trước đề bài | Báo lỗi kèm dòng |
+| Tự gõ một bài tập từ sách thật | Hiện đúng ý |
+
+**Thử chạm trên điện thoại:** web xem trước hiện chỉ mở được từ chính máy tính. Để thử, AI sẽ đưa một lệnh riêng cho phép **thiết bị cùng mạng trong nhà** mở bản xem trước **trong lúc thử**; tắt lệnh là hết. Lệnh chạy thường ngày không đổi. Không dùng ở mạng công cộng; Windows có thể hỏi cho phép qua tường lửa, chủ dự án tự quyết.
+
+**Không kiểm được trong nhóm này:** Firefox, Safari (trừ khi điện thoại thử dùng Safari), trình đọc màn hình, bản in.
+
 ### M1 nhóm 4: khối bổ trợ (đã duyệt ngày 01/12/2026)
 
 **Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026 và chọn **phương án 1 (thuần chữ)** cho mọi khối. Phương án 2, 3 đã gỡ; bảng phương án và dòng kiểm "Bấm ba phương án" bên dưới giữ lại làm ghi chép lúc duyệt.

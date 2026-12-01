@@ -5,8 +5,8 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 ## Hiện tại
 
 - **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) chưa làm.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** chuẩn bị M1 nhóm 5.
+- **Đang chờ chủ dự án:** duyệt đề xuất M1 nhóm 5 ở plan.md (gồm cách thử chạm trên điện thoại) và cho phép làm.
+- **Việc tiếp theo theo lộ trình:** M1 nhóm 5.
 - **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
 
 ## Bảng tổng quan
@@ -40,6 +40,8 @@ Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn fi
 - **Cách xem:** `npm run dev`, bài "Khối bổ trợ": không còn ba nút chọn phương án.
 - **Đã kiểm:** `npm run check` đạt (kiểm kiểu, 187 test, build); trên trình duyệt trong ứng dụng không còn ba nút, tab còn đủ, không có lỗi console.
 - **Tiếp theo:** chuẩn bị M1 nhóm 5.
+
+**Cùng ngày, chuẩn bị nhóm 5:** xem phần bài tập trong bản cũ (chỉ đọc: `co-dien/index.css`, phần `Exercise` của `SemanticBlock.tsx`), viết đề xuất vào `plan.md`. Chưa viết mã. Chưa thử việc mở bản xem trước từ điện thoại.
 
 ### 01/12/2026: M1 nhóm 4, khối bổ trợ
 
