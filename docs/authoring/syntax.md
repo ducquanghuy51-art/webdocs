@@ -1,6 +1,6 @@
 # Cú pháp soạn bài
 
-**Đã được chủ dự án duyệt.** Công cụ **mới hỗ trợ một phần**: phần đầu bài, tiêu đề, đoạn văn, chữ đậm và nghiêng, mã trong dòng, liên kết, danh sách, chú thích, công thức, bảng, đoạn mã, và mọi thẻ trong tài liệu này. Riêng `Figure` hiện **chỉ nhận file vẽ `*.fig.ts`**; ảnh có sẵn dự kiến làm ở M2. Sách thử các khối: `books/block-samples/`. Trong các ví dụ, mới bài mẫu ở mục 10 được chạy thử. Bảng lỗi ở mục 12 là yêu cầu đầy đủ; lỗi về hình đã có kiểm tra cho file `*.fig.ts`. Mỗi cuốn chỉ báo lỗi đầu tiên; một phần chi tiết còn tiếng Anh. Với lỗi thiếu thẻ đóng, vị trí báo có thể là nơi mở thẻ.
+**Đã được chủ dự án duyệt.** Công cụ **mới hỗ trợ một phần**: phần đầu bài, tiêu đề, đoạn văn, chữ đậm và nghiêng, mã trong dòng, liên kết, danh sách, chú thích, công thức, bảng, đoạn mã, và mọi thẻ trong tài liệu này. `Figure` nhận ảnh PNG, JPG, WebP và file vẽ `*.fig.ts`. Sách thử các khối: `books/block-samples/`. Trong các ví dụ, mới bài mẫu ở mục 10 được chạy thử. Bảng lỗi ở mục 12 là yêu cầu đầy đủ; lỗi về hình đã có kiểm tra cho cả ảnh và file `*.fig.ts`. Mỗi cuốn chỉ báo lỗi đầu tiên; một phần chi tiết còn tiếng Anh. Với lỗi thiếu thẻ đóng, vị trí báo có thể là nơi mở thẻ.
 
 Cấu trúc thư mục, `book.yaml` và `chapter.yaml` ở [book-structure.md](book-structure.md). Các điểm bổ sung đã duyệt được tóm tắt ở [mục 13](#13-điểm-bổ-sung-đã-duyệt).
 

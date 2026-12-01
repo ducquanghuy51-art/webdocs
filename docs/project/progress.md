@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. M2 nhóm 3 (xem nhanh dẫn chiếu) đã **Đạt**. M2 nhóm 4 (bìa và ảnh) đã **Đạt**. M2 nhóm 5 (đầu và cuối sách) đã **Đạt**. M2 nhóm 6 (lệnh tạo mẫu) đã **Đạt**. Cả 6 nhóm M2 đã đạt; M2 chưa đóng.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** làm xong xem tổng thể M2.
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. M2 nhóm 3 (xem nhanh dẫn chiếu) đã **Đạt**. M2 nhóm 4 (bìa và ảnh) đã **Đạt**. M2 nhóm 5 (đầu và cuối sách) đã **Đạt**. M2 nhóm 6 (lệnh tạo mẫu) đã **Đạt**. Cả 6 nhóm M2 đã đạt; M2 chưa đóng. Xem tổng thể M2 **chờ bạn kiểm**.
+- **Đang chờ chủ dự án:** tự đọc cuốn mẫu, xem [bản rà soát](../reviews/2026-12-01-m2-overall.md) và chọn mã nào sửa trước khi đóng M2.
+- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm và quyết định đóng M2.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -32,6 +32,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M2.4 Bìa và ảnh | **Đạt** | 01/12/2026 | `76903d2` |
 | M2.5 Đầu, cuối sách | **Đạt** | 01/12/2026 | `d01a1bd` |
 | M2.6 Lệnh tạo mẫu | **Đạt** | 01/12/2026 | `c4fa098` |
+| M2 Xem tổng thể, đóng mốc | Chờ bạn kiểm | | |
 | M3 Xuất bản và quyền đọc | Chưa làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
 | M5 Tương tác | Chưa làm | | |
@@ -39,6 +40,16 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M2 xem tổng thể (cách A)
+
+**Đã làm:** rà cuốn "Giải tích nhập môn" và hai bài ở sách thử khối; viết bản rà soát [2026-12-01-m2-overall.md](../reviews/2026-12-01-m2-overall.md) với bốn mã F1 đến F4. **Không sửa mã** của thư viện. Sửa các chỗ tài liệu cũ ở `theme.md`, `syntax.md`, `architecture.md`, `plan.md` và một chú thích trong `demo/app/preview.css`.
+
+**Cách xem:** `npm run dev`, mở "Giải tích nhập môn". Dự án thử: tại `D:\mdx-books-test` chạy `npx next start -H localhost -p 3100`, mở `http://localhost:3100/sach` (bản đã build không khóa; bản chép ở đó có thêm một ảnh thử khóa cuối bài 2).
+
+**Đã kiểm, chưa kiểm:** ghi đầy đủ trong bản rà soát. `npm run check` đạt (kiểm kiểu, 501 test, build).
+
+**Tiếp theo:** chủ dự án quyết mã nào sửa trước khi đóng M2.
 
 ### 01/12/2026: M2 nhóm 6 đạt
 

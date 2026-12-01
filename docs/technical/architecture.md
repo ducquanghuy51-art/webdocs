@@ -26,7 +26,7 @@ mdx-book/
     app/
       layout.tsx              khung chung
       page.tsx          [B3]  trang chọn sách
-      preview.css       [B2]  kiểu tạm cho trang còn thô
+      preview.css       [B2]  kiểu của riêng web xem trước (thanh nút, khung thiết bị, hộp lỗi)
       books/[book]/page.tsx           [B3]  danh sách bài của một cuốn
       books/[book]/[lesson]/page.tsx  [B3]  xem bài, có ba nút khung
       frame/[book]/[lesson]/page.tsx  [B3]  nội dung bài bên trong khung
@@ -161,9 +161,9 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 
 - Trong `src/`, dòng `import` giữa các file phải ghi đuôi `.ts` hoặc `.tsx`. Khi dựng, TypeScript đổi thành `.js` (`rewriteRelativeImportExtensions`). Thiếu đuôi thì `build:lib` báo lỗi.
 - Gói gồm `dist/`, `package.json`, `README.md`. Lối vào: `mdx-books/core`, `mdx-books/compiler` (chỉ chạy trên Node), `mdx-books/reader`. Lệnh: `mdx-books build <thư mục sách>`, ghi JSON vào `.mdx-books/` tại thư mục đang đứng; `mdx-books new ...` tạo sách, chương, bài.
-- Dự án dùng thư viện tự cài `react` 19, nạp `mdx-books/themes/classic.css` và bọc bài trong `ClassicTheme`. CSS của KaTeX đã được CSS theme nạp sẵn. Thư viện yêu cầu **Node 22.18 trở lên**: file hình `*.fig.ts` cần Node chạy thẳng được TypeScript (theo hiểu biết hiện tại là từ 22.18; **mới thử trên 22.20.0**), và bộ dựng công thức cần từ 22.12. Theme mới có chữ, màu và bố cục; viền khối đang thấy ở web xem trước là kiểu tạm trong `demo/`, không theo gói. Web dùng thư viện **không giới hạn bề rộng** vùng chứa bài, vì `LessonView` tự dàn cột và lề.
+- Dự án dùng thư viện tự cài `react` 19, nạp `mdx-books/themes/classic.css` và bọc bài trong `ClassicTheme`. CSS của KaTeX đã được CSS theme nạp sẵn. Thư viện yêu cầu **Node 22.18 trở lên**: file hình `*.fig.ts` cần Node chạy thẳng được TypeScript (theo hiểu biết hiện tại là từ 22.18; **mới thử trên 22.20.0**), và bộ dựng công thức cần từ 22.12. Mọi kiểu dáng của sách nằm trong theme và đi theo gói; `demo/preview.css` chỉ là khung của web xem trước. Web dùng thư viện **không giới hạn bề rộng** vùng chứa bài, vì `LessonView` tự dàn cột và lề.
 - `build:lib` chép thêm các file `.css` của theme vào `dist/`. Phông là phụ thuộc của gói.
-- Các file chạy trên trình duyệt (`solutions-tabs.tsx`, `exercise-reveal.tsx`, `use-ref-target.ts`) mở đầu bằng `"use client"` và dòng này được giữ trong `dist/`, nên web Next.js dùng thư viện không phải cấu hình thêm (đã thử ở dự án thử, gói 0.9.0). Vì các file này dùng `window`, `document`, `tsconfig.build.json` khai thêm thư viện kiểu `dom`; khai báo này áp cho cả `src/`, nên trình biên dịch không còn tự chặn mã `core`, `compiler` lỡ dùng đối tượng trình duyệt.
+- Các file chạy trên trình duyệt (ví dụ `solutions-tabs.tsx`, `exercise-reveal.tsx`, `preview.tsx`, `progress.tsx`) mở đầu bằng `"use client"` và dòng này được giữ trong `dist/`, nên web Next.js dùng thư viện không phải cấu hình thêm (đã thử ở dự án thử, gói 0.9.0). Vì các file này dùng `window`, `document`, `tsconfig.build.json` khai thêm thư viện kiểu `dom`; khai báo này áp cho cả `src/`, nên trình biên dịch không còn tự chặn mã `core`, `compiler` lỡ dùng đối tượng trình duyệt.
 - `"private": true` để không lỡ đăng lên npm.
 - Thư viện **không phụ thuộc vào `fast*`** và không khai `peerDependencies`: chỉ file hình trong sách nạp chúng. Dự án nào biên dịch sách có hình thì tự cài `fast*` từ `.tgz`. Dự án này cài `fastcalc.js` làm công cụ phát triển.
 - Đóng gói `fast*`: `npm pack <thư mục gốc> --pack-destination vendor --ignore-scripts`. Lệnh lấy `dist/` có sẵn, không dựng lại.
@@ -181,7 +181,7 @@ Thư viện **không đặt địa chỉ trang**. Web đưa vào hàm `lessonHre
 
 - `book` đọc từ `book.json`, `lesson` từ `lessons/<id>.json`.
 - `linkComponent` không bắt buộc; không có thì dùng thẻ `<a>`. Đưa `Link` của Next.js từ trang chạy ở máy chủ vào thì chuyển bài không tải lại cả trang (đã thử ở dự án thử, gói 0.12.0). Dẫn chiếu trong cùng bài luôn là thẻ `<a>`.
-- Ba thành phần không có mã chạy trên trình duyệt. `lessonHref` là hàm, nên nếu web dùng chúng bên trong một thành phần `"use client"` thì hàm phải được tạo ở phía đó.
+- Ba thành phần vẽ được ở máy chủ; riêng dấu đã học, số đếm ở mục lục và phần tự mở nội dung ẩn khi bấm dẫn chiếu chạy ở trình duyệt. `lessonHref` là hàm, nên nếu web dùng chúng bên trong một thành phần `"use client"` thì hàm phải được tạo ở phía đó.
 - Mã neo của mục (`mdx-section-1`...) đặt theo thứ tự, **đổi khi thêm bớt mục**; không dùng làm liên kết lâu dài.
 
 ## Tùy chọn đọc (M2 nhóm 2)
@@ -351,7 +351,7 @@ Công thức hiện được lưu dạng HTML của KaTeX, kèm MathML cho trìn
 Còn chưa kiểm chứng:
 
 - Chạy ổn định trên exFAT khi dự án lớn dần.
-- Cài gói trên máy khác, trên Vercel, hoặc cập nhật gói đã cài. Mới thử cài lần đầu vào một dự án Next.js trên cùng máy (M0 bước 4, chủ dự án xác nhận đạt).
+- Cài gói trên máy khác hoặc trên Vercel. Trên cùng máy này, dự án thử đã cài lần đầu (M0 bước 4) và cập nhật lên phiên bản mới nhiều lần, tới gói 0.17.0.
 - Soi toàn bộ khai báo kiểu (`skipLibCheck: false`) ở dự án thử báo 7 lỗi, không lỗi nào thuộc `mdx-books`, `fastcalc.js` hay mã dự án thử theo phép lọc theo đường dẫn; các lỗi được in ra nằm trong file của Next.js. Dự án thử dùng mặc định `skipLibCheck: true`.
 - `npm audit` báo 3 mục mức thấp: `remark-math` kéo theo KaTeX 0.16.47 qua `micromark-extension-math`. Dự án dựng công thức bằng KaTeX 0.19.1; theo hiểu biết hiện tại bản cũ không được gọi để dựng, **chưa kiểm chứng bằng công cụ**. Không dùng `npm audit fix --force` vì sẽ hạ `remark-math` về bản cũ.
 

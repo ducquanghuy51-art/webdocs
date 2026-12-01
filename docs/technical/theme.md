@@ -1,6 +1,6 @@
 # Theme `classic`
 
-Tên ở dự án cũ: `co-dien`. Hiện mới có **chữ và màu** (M1 nhóm 1, chủ dự án xác nhận đạt ngày 01/12/2026). Bố cục thuộc nhóm 2, kiểu dáng các khối thuộc nhóm 3.
+Tên ở dự án cũ: `co-dien`. Theme có chữ, màu, bố cục, kiểu dáng mọi khối, thanh đi lại, trang sách và trang phụ. Từng phần được chủ dự án xác nhận ở mốc ghi trong tiêu đề mục.
 
 ## 1. Cách dùng
 
@@ -19,7 +19,7 @@ Web quyết định vùng áp theme lớn đến đâu; muốn nền phủ cả 
 
 - Kiểu dáng bám vào `data-style="classic"`, `data-theme`, và `data-block`, `data-part` do trình đọc đặt.
 - Component không ghi cứng màu, phông; chỉ dùng biến CSS.
-- CSS nằm ở `src/reader/themes/classic/`: `theme.css` (màu, chữ), `layout.css` (bố cục), `blocks.css` (khối), `fonts.css` (phông).
+- CSS nằm ở `src/reader/themes/classic/`: `theme.css` (màu, chữ), `layout.css` (bố cục), `blocks.css` (khối), `navigation.css` (đi lại, tùy chọn đọc, xem nhanh), `book.css` (trang sách, ảnh, trang phụ), `fonts.css` (phông).
 
 ## 3. Ba chủ đề
 

@@ -1,4 +1,4 @@
-/* Kiểu của web xem trước, và kiểu tạm cho phần theme classic chưa làm (bố cục, khối). */
+/* Kiểu của riêng web xem trước. Kiểu dáng của sách nằm trong theme, ở src/reader/themes/. */
 [data-style="classic"] {
   min-height: 100vh;
 }

@@ -1239,7 +1239,7 @@ Bảng này cụ thể hóa dòng "3. Khối nền". Kiểu dáng lấy từ b�
 | Rủi ro | Mốc thử |
 |---|---|
 | Next.js có thể lỗi trên ổ exFAT. **Đã xảy ra ở M1 nhóm 3** (không tạo được liên kết tới `shiki`); đã khắc phục bằng một dòng cấu hình, xem `architecture.md`. Có thể gặp lại khi thêm gói; nếu không khắc phục được, cần quyết định chuyển sang ổ NTFS | Theo dõi |
-| Đóng gói và cài `.tgz`: đã thử cài lần đầu trên cùng máy (M0 bước 4); cập nhật gói và cài trên Vercel chưa thử | Khi làm web bán sách |
+| Đóng gói và cài `.tgz`: đã thử cài lần đầu (M0 bước 4) và cập nhật lên phiên bản mới nhiều lần trên cùng máy; cài trên máy khác và trên Vercel chưa thử | Khi làm web bán sách |
 | CSS theme cũ có thể gắn chặt với HTML của pipeline cũ | M1 |
 | Màu của hình `fast*` không đổi theo chủ đề. **M1 nhóm 6:** giải bằng màu đánh dấu rồi đổi thành biến theme; đã thử với `fastcalc.js`, ba thư viện còn lại chưa thử | M1 |
 | Phục vụ mô phỏng iframe qua Supabase | M3 |
@@ -1266,5 +1266,4 @@ Thêm dần khi có phần mã tương ứng. **Chưa lớp nào được cài.*
 
 ## 9. Đang chờ
 
-- **Lệnh bắt đầu M0** từ chủ dự án.
 - Vận hành phần đăng sách (đăng, sửa lỗi sách đã bán, sao lưu): bàn trước khi làm M3.
