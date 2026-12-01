@@ -1,0 +1,18 @@
+/* Kiểu tạm để dễ đọc khi trang còn thô. Theme classic thuộc M1. */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+[data-block] {
+  margin: 16px 0;
+  padding: 4px 12px;
+  border-left: 3px solid currentColor;
+}

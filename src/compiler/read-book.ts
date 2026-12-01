@@ -1,0 +1,205 @@
+// Đọc một cuốn sách ở thư mục bất kỳ. Quy ước: docs/authoring/book-structure.md.
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { LineCounter, parseDocument } from "yaml";
+
+import { DEFAULT_LEVELS, ID_PATTERN, type Level } from "../core/blocks";
+import { FORMAT_VERSION, type BookDocument, type LessonDocument } from "../core/document";
+import { CompileError } from "./errors";
+import { numberBook, type ChapterSource } from "./number-book";
+import { parseLesson } from "./parse-lesson";
+
+export interface CompiledBook {
+  book: BookDocument;
+  lessons: LessonDocument[];
+  warnings: string[];
+}
+
+const FOLDER_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
+
+function display(file: string): string {
+  return path.relative(process.cwd(), file).replaceAll("\\", "/") || file;
+}
+
+function readText(file: string): string {
+  if (!existsSync(file)) throw new CompileError(display(file), "Không tìm thấy file.");
+  return readFileSync(file, "utf8").replace(/^﻿/, "");
+}
+
+function readYaml(
+  file: string,
+  required: readonly string[],
+  optional: readonly string[],
+): Record<string, unknown> {
+  const lineCounter = new LineCounter();
+  const document = parseDocument(readText(file), { lineCounter });
+  const problem = document.errors[0];
+  if (problem) {
+    const { line, col } = lineCounter.linePos(problem.pos[0]);
+    throw new CompileError(display(file), `YAML sai cú pháp: ${problem.message}`, line, col);
+  }
+  const data = document.toJS() as unknown;
+  if (typeof data !== "object" || data === null || Array.isArray(data)) {
+    throw new CompileError(display(file), "File phải gồm các dòng dạng 'tên: giá trị'.");
+  }
+  const record = data as Record<string, unknown>;
+  for (const key of Object.keys(record)) {
+    if (!required.includes(key) && !optional.includes(key)) {
+      throw new CompileError(display(file), `Có trường lạ "${key}".`);
+    }
+  }
+  for (const key of required) {
+    if (record[key] === undefined || record[key] === null || record[key] === "") {
+      throw new CompileError(display(file), `Thiếu trường bắt buộc "${key}".`);
+    }
+  }
+  return record;
+}
+
+function text(file: string, record: Record<string, unknown>, key: string): string {
+  const value = record[key];
+  if (typeof value !== "string" || !value.trim()) {
+    throw new CompileError(display(file), `Trường "${key}" phải là chữ.`);
+  }
+  return value;
+}
+
+function identifier(file: string, record: Record<string, unknown>, key = "id"): string {
+  const value = text(file, record, key);
+  if (!ID_PATTERN.test(value)) {
+    throw new CompileError(display(file), `${key} "${value}" sai dạng.`);
+  }
+  return value;
+}
+
+function stringList(file: string, record: Record<string, unknown>, key: string): string[] {
+  const value = record[key];
+  if (!Array.isArray(value) || value.length === 0 || !value.every((v) => typeof v === "string")) {
+    throw new CompileError(display(file), `Trường "${key}" phải là danh sách và không được rỗng.`);
+  }
+  return value as string[];
+}
+
+/** Kiểm danh sách thư mục con và cảnh báo thư mục không được liệt kê. */
+function checkFolders(
+  file: string,
+  parent: string,
+  names: string[],
+  marker: string,
+  warnings: string[],
+): void {
+  const seen = new Set<string>();
+  for (const name of names) {
+    if (!FOLDER_PATTERN.test(name)) {
+      throw new CompileError(display(file), `Tên thư mục "${name}" sai dạng.`);
+    }
+    if (seen.has(name)) throw new CompileError(display(file), `"${name}" được liệt kê hai lần.`);
+    seen.add(name);
+    const folder = path.join(parent, name);
+    if (!existsSync(folder) || !statSync(folder).isDirectory()) {
+      throw new CompileError(display(file), `Không có thư mục "${name}".`);
+    }
+  }
+  for (const entry of readdirSync(parent, { withFileTypes: true })) {
+    if (entry.isDirectory() && !seen.has(entry.name) && existsSync(path.join(parent, entry.name, marker))) {
+      warnings.push(`${display(path.join(parent, entry.name))}: không được liệt kê, nên không vào sách.`);
+    }
+  }
+}
+
+function readLevels(file: string, value: unknown): readonly Level[] {
+  if (value === undefined) return DEFAULT_LEVELS;
+  const invalid = () =>
+    new CompileError(display(file), "levels phải là danh sách gồm id và label, không trùng id.");
+  if (!Array.isArray(value) || value.length === 0) throw invalid();
+  const levels = value.map((item: unknown): Level => {
+    const level = (item ?? {}) as Partial<Level>;
+    if (typeof level.id !== "string" || !ID_PATTERN.test(level.id) || typeof level.label !== "string") {
+      throw invalid();
+    }
+    return { id: level.id, label: level.label };
+  });
+  if (new Set(levels.map((l) => l.id)).size !== levels.length) throw invalid();
+  return levels;
+}
+
+export function compileBook(bookFolder: string): CompiledBook {
+  const root = path.resolve(bookFolder);
+  const bookFile = path.join(root, "book.yaml");
+  const meta = readYaml(
+    bookFile,
+    ["id", "title", "theme", "chapters"],
+    ["subtitle", "authors", "cover", "preview", "levels"],
+  );
+  const bookId = identifier(bookFile, meta);
+  const bookTitle = text(bookFile, meta, "title");
+  if (meta.theme !== "classic") {
+    throw new CompileError(display(bookFile), 'theme hiện chỉ nhận "classic".');
+  }
+  if (meta.cover !== undefined && !existsSync(path.resolve(root, text(bookFile, meta, "cover")))) {
+    throw new CompileError(display(bookFile), "cover trỏ tới file không có.");
+  }
+  const levels = readLevels(bookFile, meta.levels);
+  const warnings: string[] = [];
+  const chapterFolders = stringList(bookFile, meta, "chapters");
+  checkFolders(bookFile, root, chapterFolders, "chapter.yaml", warnings);
+
+  const chapters = chapterFolders.map((folder) => {
+    const chapterRoot = path.join(root, folder);
+    const chapterFile = path.join(chapterRoot, "chapter.yaml");
+    const data = readYaml(chapterFile, ["id", "title", "lessons"], []);
+    const lessonFolders = stringList(chapterFile, data, "lessons");
+    checkFolders(chapterFile, chapterRoot, lessonFolders, "lesson.mdx", warnings);
+    const source: ChapterSource = {
+      id: identifier(chapterFile, data),
+      file: display(chapterFile),
+      lessons: lessonFolders.map((lesson) => {
+        const lessonFile = path.join(chapterRoot, lesson, "lesson.mdx");
+        return {
+          file: display(lessonFile),
+          parsed: parseLesson(readText(lessonFile), display(lessonFile), levels),
+        };
+      }),
+    };
+    return { source, title: text(chapterFile, data, "title") };
+  });
+
+  numberBook(chapters.map((chapter) => chapter.source));
+
+  if (meta.preview !== undefined) {
+    const allowed = new Set(
+      chapters.flatMap((c) => [c.source.id, ...c.source.lessons.map((l) => l.parsed.id)]),
+    );
+    for (const id of stringList(bookFile, meta, "preview")) {
+      if (!allowed.has(id)) {
+        throw new CompileError(display(bookFile), `preview có "${id}" không phải id chương hay bài.`);
+      }
+    }
+  }
+
+  return {
+    warnings,
+    book: {
+      formatVersion: FORMAT_VERSION,
+      id: bookId,
+      title: bookTitle,
+      chapters: chapters.map(({ source, title }, index) => ({
+        id: source.id,
+        title,
+        number: index + 1,
+        lessons: source.lessons.map(({ parsed }) => ({ id: parsed.id, title: parsed.title })),
+      })),
+    },
+    lessons: chapters.flatMap(({ source }, index) =>
+      source.lessons.map(({ parsed }) => ({
+        formatVersion: FORMAT_VERSION,
+        bookId,
+        chapterId: source.id,
+        chapterNumber: index + 1,
+        id: parsed.id,
+        title: parsed.title,
+        blocks: parsed.blocks,
+      })),
+    ),
+  };
+}

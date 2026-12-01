@@ -1,6 +1,6 @@
 # Cú pháp soạn bài
 
-**Đã được chủ dự án duyệt.** Chưa có công cụ nào đọc cú pháp này: các ví dụ **chưa chạy thử**, thông báo lỗi là yêu cầu đặt ra cho công cụ. Sẽ đối chiếu và cập nhật trong M0.
+**Đã được chủ dự án duyệt.** Công cụ **mới hỗ trợ một phần** (M0 bước 2): phần đầu bài, tiêu đề, đoạn văn, chữ đậm và nghiêng, mã trong dòng, liên kết, danh sách, công thức, và các thẻ `Objectives`, `Definition`, `Theorem`, `Proof`, `Ref`, `Exercise`, `Solution`. Phần còn lại bị báo "chưa được hỗ trợ". Trong các ví dụ, mới bài mẫu ở mục 10 được chạy thử. Bảng lỗi ở mục 12 là yêu cầu đầy đủ, sẽ đối chiếu ở M0 bước 3.
 
 Cấu trúc thư mục, `book.yaml` và `chapter.yaml` ở [book-structure.md](book-structure.md). Các điểm bổ sung đã duyệt được tóm tắt ở [mục 13](#13-điểm-bổ-sung-đã-duyệt).
 
@@ -50,6 +50,8 @@ Trong chữ thường, dấu `<` và `{` có ý nghĩa riêng với MDX: viết 
 | Trong dòng | `$f'(x_0)$` |
 | Riêng dòng, không đánh số | `$$` ở một dòng, công thức, rồi `$$` ở một dòng |
 | Hóa học | `$\ce{2H2 + O2 -> 2H2O}$` |
+
+**Chữ tiếng Việt trong công thức** phải đặt trong `\text{...}`, ví dụ `$y = 1 \quad \text{nếu } x > 0$`; viết ngoài thì bị báo lỗi. Hạn chế hiện tại: một số chữ có dấu chồng (như "ễ") trong công thức hiển thị lệch dấu, sẽ xử lý ở M1.
 
 ### `Equation`: công thức được đánh số
 

@@ -20,16 +20,27 @@ mdx-book/
   .claude/launch.json   [B1]  để ứng dụng Claude chạy trang xem trước
 
   demo/                 [B1]  web xem trước (dự án Next.js)
-    tsconfig.json
+    tsconfig.json             cũng là cấu hình kiểm kiểu cho src/ và tests/
     next.config.ts
     app/
       layout.tsx              khung chung
-      page.tsx                trang đầu
+      page.tsx          [B2]  hiện bài mẫu từ JSON
+      preview.css       [B2]  kiểu tạm cho trang còn thô
 
   src/                        mã thư viện
-    core/               [B1]  quy ước các loại khối (B1 chỉ có file thử)
-    compiler/           [B2]  đọc bài, báo lỗi, đánh số, tạo JSON; lệnh CLI
-    reader/             [B2]  hiển thị JSON thành trang
+    core/               [B2]
+      blocks.ts               thẻ được hỗ trợ, thuộc tính, dãy số, mức độ
+      document.ts             dạng dữ liệu JSON, số phiên bản
+    compiler/           [B2]
+      read-book.ts            đọc book.yaml, chapter.yaml, các bài
+      parse-lesson.ts         đọc một bài MDX, kiểm thẻ và thuộc tính
+      number-book.ts          kiểm id trùng, đánh số, điền chữ cho Ref
+      render-math.ts          dựng công thức
+      errors.ts               lỗi nội dung kèm file, dòng, cột
+      cli.ts                  lệnh build
+    reader/             [B2]
+      lesson-view.tsx         hiện một bài từ JSON
+      block-view.tsx          khung của một khối
       themes/classic/   [M1]
     server/             [M3]  nguồn sách, quyền đọc, tìm kiếm
 
@@ -55,7 +66,7 @@ mdx-book/
       README.md               danh sách và mẫu
 ```
 
-**Không đưa vào git:** `node_modules/` (thư viện tải về), `.next/` và `demo/next-env.d.ts` (Next.js tạo), `*.tsbuildinfo`, `*.log`, `.env*`, `dist/`. Công cụ có thể tự tạo thêm vài file phụ; bước nào phát sinh thì ghi trong báo cáo và cập nhật file này.
+**Không đưa vào git:** `node_modules/` (thư viện tải về), `.mdx-books/` (JSON do lệnh build tạo), `.next/` và `demo/next-env.d.ts` (Next.js tạo), `*.tsbuildinfo`, `*.log`, `.env*`, `dist/`. Công cụ có thể tự tạo thêm vài file phụ; bước nào phát sinh thì ghi trong báo cáo và cập nhật file này.
 
 Thư mục web xem trước tên là `demo/` vì Next.js đã dùng tên `app/` cho thư mục chứa các trang.
 
@@ -74,14 +85,41 @@ Thư mục web xem trước tên là `demo/` vì Next.js đã dùng tên `app/` 
 
 Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (ổ D là exFAT, không tạo được liên kết).
 
+## Lệnh
+
+| Lệnh | Việc |
+|---|---|
+| `npm run book:build -- <thư mục sách>` | Biên dịch một cuốn thành JSON. Sai thì dừng, không ghi file mới |
+| `npm run dev` | Chạy web xem trước ở `http://localhost:3000` |
+| `npm test` | Chạy test |
+| `npm run check` | Kiểm kiểu, test, build |
+
+Hiện sửa bài xong phải chạy lại `book:build` rồi tải lại trang. Tự cập nhật thuộc M0 bước 3.
+
+## Dữ liệu JSON (phiên bản định dạng 1)
+
+```
+.mdx-books/<id sách>/
+  book.json               tên sách, chương, bài theo thứ tự đọc
+  lessons/<id bài>.json   nội dung một bài
+```
+
+Dạng chính xác nằm ở `src/core/document.ts`. Một bài gồm danh sách khối: tiêu đề, đoạn văn, danh sách, công thức, hoặc khối nội dung (`type: "block"` với `tag`, `label`, `number`, `id`, `children`). Công thức đã dựng sẵn thành HTML. `Ref` đã được điền chữ. Đổi dạng dữ liệu không tương thích thì tăng `FORMAT_VERSION`.
+
+`reader` chèn trực tiếp HTML **chỉ cho công thức** do compiler tạo (KaTeX với `trust: false`). Nguồn JSON phải là do compiler của dự án tạo ra.
+
+## Thêm một loại khối
+
+1. Khai trong `src/core/blocks.ts` (nhãn, dãy số, thuộc tính, khối con) và bỏ tên khỏi `PLANNED_TAGS`. Dãy số mới thì thêm vào `CounterName` và bộ đếm trong `number-book.ts`.
+2. Khối cần xử lý riêng thì bổ sung `parse-lesson.ts`.
+3. Khối cần cách vẽ riêng thì bổ sung `block-view.tsx`; kiểu dáng thuộc theme.
+4. Thêm ví dụ và test; cập nhật `syntax.md`.
+
 ## 3. Chưa xác định
 
 | Phần | Khi nào quyết |
 |---|---|
-| Tên từng file trong `core`, `compiler`, `reader` | File của bước 2 đã đề xuất trong `plan.md` mục 5, chờ duyệt |
-| Công cụ đọc MDX, hiển thị công thức, chạy test (cần duyệt) | Trước M0 bước 2 |
-| Định dạng JSON; cách thêm một loại khối | Trong M0 |
-| Cách dựng và xuất gói trong `dist/` | Trước M0 bước 4 |
+| Công cụ đóng gói; cách dựng và xuất gói trong `dist/` | Trước M0 bước 4 |
 | File trong `server/` | Trước M3 |
 
 ## 4. Chưa kiểm chứng
@@ -94,7 +132,9 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 Còn chưa kiểm chứng:
 
 - Chạy ổn định trên exFAT khi dự án lớn dần.
-- Mã trong `src/` dùng thư viện ngoài.
 - Đóng gói và cài `.tgz` (M0 bước 4).
+- `npm audit` báo 3 mục mức thấp: `remark-math` kéo theo KaTeX 0.16.47 qua `micromark-extension-math`. Dự án dựng công thức bằng KaTeX 0.19.1; theo hiểu biết hiện tại bản cũ không được gọi để dựng, **chưa kiểm chứng bằng công cụ**. Không dùng `npm audit fix --force` vì sẽ hạ `remark-math` về bản cũ.
+
+Ở M0 bước 2, AI đã thử: mã trong `src/` dùng thư viện ngoài, chạy được qua cả lệnh và web demo.
 
 Thay đổi cấu trúc lớn phải được chủ dự án duyệt.

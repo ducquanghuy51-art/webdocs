@@ -4,10 +4,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 bước 1 đã **Đạt**. Bước 2 chưa làm. Trang thử chưa có gì về sách.
-- **Đang chờ chủ dự án:** duyệt công cụ, file và phần bổ sung bài mẫu của bước 2 (plan.md mục 5) và cho phép làm.
-- **Việc tiếp theo theo lộ trình:** M0 bước 2.
-- **Đang vướng:** không có.
+- **Giai đoạn:** M0 bước 2, AI đã làm xong phần mình. **Bài đạo hàm mẫu đã hiện trên trang** (còn thô).
+- **Đang chờ chủ dự án:** tự kiểm theo bảng "Bước 2" ở plan.md mục 5 (cách làm ở nhật ký).
+- **Việc tiếp theo theo lộ trình:** M0 bước 3, chỉ sau khi bước 2 được xác nhận đạt và được cho phép.
+- **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: một số chữ Việt có dấu chồng trong công thức hiển thị lệch.
 
 ## Bảng tổng quan
 
@@ -16,7 +16,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | Bước | Trạng thái | Chủ dự án xác nhận | Mốc git |
 |---|---|---|---|
 | M0.1 Next.js trên ổ D | **Đạt** | 01/12/2026 | `37504a6` |
-| M0.2 Bài mẫu lên trang | Đang làm | | |
+| M0.2 Bài mẫu lên trang | Chờ bạn kiểm | | Xem nhật ký |
 | M0.3 Xem trước và báo lỗi | Chưa làm | | |
 | M0.4 Đóng gói và cài thử | Chưa làm | | |
 | M1.1 Chữ và màu | Chưa làm | | |
@@ -33,6 +33,34 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M0 bước 2, bài mẫu lên trang
+
+**Đã làm:**
+- Trước khi viết mã: thêm `Proof` vào bài mẫu và ghi duyệt (`b1bdaa4`).
+- Cài các gói đã duyệt, bản cố định.
+- Viết `src/core`, `src/compiler`, `src/reader`; sách mẫu `books/derivative/`; test; trang demo đọc JSON; xóa `probe.ts`. Thêm lệnh `book:build`, `test`; `check` chạy thêm test.
+- Khác danh sách file đã duyệt: thêm `src/compiler/errors.ts`, `demo/app/preview.css`; sửa `demo/app/layout.tsx`, `demo/tsconfig.json`, `.gitignore`.
+
+**Chủ dự án tự kiểm** (PowerShell tại thư mục dự án):
+1. `npm run book:build -- books/derivative`, rồi `npm run dev` (nếu đang chạy sẵn thì tắt và chạy lại), mở `http://localhost:3000`.
+2. So trang với `books/derivative/chapter-01/01-tangent-line/lesson.mdx`: đủ nội dung, đúng thứ tự, không lộ thẻ hay dấu `$`.
+3. Số khối: Định nghĩa 1.1, Định lý 1.2, Bài tập 1.1. Chỗ dẫn chiếu hiện "Định nghĩa 1.1".
+4. Chép khối `Definition`, đổi `id`, đặt trước `Theorem`; chạy lại lệnh build, tải lại trang: định nghĩa mới 1.2, định lý 1.3.
+5. Tự gõ thêm một đoạn có công thức; build, tải lại: hiện đúng.
+6. Mở `.mdx-books/derivative/lessons/tangent-line.json`: thấy nội dung vừa sửa.
+
+**AI đã kiểm:** `npm run check` đạt, 27 test. Trên trang: số khối, dẫn chiếu, không lộ thẻ hay `$`, không có công thức lỗi, không có lỗi console (ở lần mở đầu); thử mục 4 và 5 đạt; đã hoàn tác phần sửa thử. Với mục 6 chỉ kiểm bằng lệnh rằng JSON chứa khối mới.
+
+**Lỗi AI phát hiện và đã sửa:** công thức có chữ Việt trong `\text{...}` bị báo sai. 25 test đầu không phủ trường hợp này; lỗi lộ ra khi thử trên bài thật. Đã thêm 2 test, thấy một test hỏng, sửa, rồi đạt.
+
+**Hạn chế đã biết:** chữ có dấu chồng như "ễ" trong công thức hiển thị lệch dấu (bộ chữ KaTeX thiếu chữ này). Đề xuất xử lý ở M1 nhóm 1 (chữ và màu).
+
+**Ghi nhận:** `npm audit` báo 3 mục mức thấp, xem `architecture.md`. Khi AI kiểm, đã có sẵn một máy chủ `next dev` ở cổng 3000 do tiến trình khác chạy; AI dùng nó để xem, không tắt. Máy chủ đó khởi động trước khi cài gói mới.
+
+**Chưa kiểm:** trình duyệt của chủ dự án; trang khi chưa build lần nào; khởi động mới `npm run dev` sau khi cài gói; sách nhiều chương trên web (mới kiểm bằng test); lệnh cảnh báo thư mục không được liệt kê; phần lớn lỗi của `book.yaml`, `chapter.yaml`.
+
+**Tiếp theo:** chủ dự án kiểm. Chưa làm bước 3.
 
 ### 01/12/2026: Bước 1 đạt; đề xuất bước 2
 

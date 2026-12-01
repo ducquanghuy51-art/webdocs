@@ -1,0 +1,48 @@
+---
+id: tangent-line
+title: Tiếp tuyến và đạo hàm
+---
+
+<Objectives>
+
+- Hiểu ý nghĩa hình học của đạo hàm.
+
+</Objectives>
+
+## Đạo hàm tại một điểm
+
+<Definition id="def-derivative">
+
+Đạo hàm của $f$ tại $x_0$ là giới hạn hữu hạn (nếu có)
+$f'(x_0) = \lim_{x \to x_0} \dfrac{f(x) - f(x_0)}{x - x_0}$.
+
+</Definition>
+
+Từ <Ref to="def-derivative" /> suy ra kết quả sau.
+
+<Theorem id="thm-continuity">
+
+Nếu $f$ có đạo hàm tại $x_0$ thì $f$ liên tục tại $x_0$.
+
+</Theorem>
+
+<Proof>
+
+Với $x \neq x_0$, ta có $f(x) - f(x_0) = \dfrac{f(x) - f(x_0)}{x - x_0}\,(x - x_0)$.
+Cho $x \to x_0$, vế phải dần về $f'(x_0) \cdot 0 = 0$.
+
+</Proof>
+
+## Luyện tập
+
+<Exercise id="exr-square-at-3" level="basic">
+
+Tính đạo hàm của $f(x) = x^2$ tại $x_0 = 3$.
+
+<Solution>
+
+$f'(3) = 6$.
+
+</Solution>
+
+</Exercise>

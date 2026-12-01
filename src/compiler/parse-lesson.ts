@@ -1,0 +1,326 @@
+// Đọc một bài MDX, kiểm thẻ và thuộc tính, tạo cây dữ liệu chưa đánh số.
+import remarkFrontmatter from "remark-frontmatter";
+import remarkMath from "remark-math";
+import remarkMdx from "remark-mdx";
+import remarkParse from "remark-parse";
+import { unified } from "unified";
+import { parse as parseYaml } from "yaml";
+
+import {
+  blockSpec,
+  ID_PATTERN,
+  isBlockTag,
+  PLANNED_TAGS,
+  type BlockTag,
+  type Level,
+} from "../core/blocks";
+import type { BlockNode, ContentBlock, InlineNode } from "../core/document";
+import { CompileError } from "./errors";
+import { renderMath } from "./render-math";
+
+// Cây cú pháp do remark trả về; chỉ khai những trường được dùng.
+interface SyntaxNode {
+  type: string;
+  value?: unknown;
+  children?: SyntaxNode[];
+  name?: string | null;
+  attributes?: { type: string; name?: string; value?: unknown }[];
+  depth?: number;
+  ordered?: boolean | null;
+  start?: number | null;
+  url?: string;
+  position?: { start: { line: number; column: number } };
+}
+
+export interface SourcePosition {
+  line: number | undefined;
+  column: number | undefined;
+}
+
+/** Một thứ có `id` trong bài, để kiểm trùng và làm đích dẫn chiếu. */
+export interface IdEntry extends SourcePosition {
+  id: string;
+  block: ContentBlock;
+}
+
+/** Một `Ref`, sẽ được điền chữ sau khi đã đánh số cả cuốn. */
+export interface RefEntry extends SourcePosition {
+  node: Extract<InlineNode, { type: "ref" }>;
+}
+
+export interface ParsedLesson {
+  id: string;
+  title: string;
+  blocks: BlockNode[];
+  ids: IdEntry[];
+  refs: RefEntry[];
+  /** Các khối được đánh số, theo thứ tự xuất hiện. */
+  numbered: ContentBlock[];
+}
+
+function positionOf(node: SyntaxNode): SourcePosition {
+  return { line: node.position?.start.line, column: node.position?.start.column };
+}
+
+function createProcessor() {
+  return unified().use(remarkParse).use(remarkFrontmatter).use(remarkMath).use(remarkMdx);
+}
+
+export function parseLesson(source: string, file: string, levels: readonly Level[]): ParsedLesson {
+  const ids: IdEntry[] = [];
+  const refs: RefEntry[] = [];
+  const numbered: ContentBlock[] = [];
+
+  const fail = (node: SyntaxNode | undefined, message: string): never => {
+    const position = node ? positionOf(node) : { line: 1, column: 1 };
+    throw new CompileError(file, message, position.line, position.column);
+  };
+
+  let tree: SyntaxNode;
+  try {
+    tree = createProcessor().parse(source) as unknown as SyntaxNode;
+  } catch (error) {
+    const detail = error as { reason?: string; message: string; line?: number; column?: number };
+    throw new CompileError(
+      file,
+      `Lỗi cú pháp MDX: ${detail.reason ?? detail.message}`,
+      detail.line,
+      detail.column,
+    );
+  }
+
+  const topNodes = tree.children ?? [];
+  const front = topNodes[0];
+  if (front?.type !== "yaml") {
+    fail(front, "Thiếu phần đầu bài (--- id, title ---) ở đầu file.");
+  }
+  const meta = readFrontMatter(String(front?.value ?? ""), file);
+
+  function attributesOf(node: SyntaxNode, allowed: readonly string[], required: readonly string[]) {
+    const result = new Map<string, string>();
+    for (const attribute of node.attributes ?? []) {
+      const name = attribute.name;
+      if (attribute.type !== "mdxJsxAttribute" || !name) {
+        fail(node, `<${node.name}>: không dùng biểu thức {...} trong thẻ.`);
+        continue;
+      }
+      if (!allowed.includes(name)) fail(node, `<${node.name}> không có thuộc tính "${name}".`);
+      if (typeof attribute.value !== "string") {
+        fail(node, `<${node.name}>: thuộc tính "${name}" phải là chuỗi trong dấu nháy kép.`);
+      }
+      if (result.has(name)) fail(node, `<${node.name}>: thuộc tính "${name}" bị lặp.`);
+      result.set(name, attribute.value as string);
+    }
+    for (const name of required) {
+      if (!result.get(name)) fail(node, `<${node.name}> thiếu thuộc tính bắt buộc "${name}".`);
+    }
+    return result;
+  }
+
+  function mathHtml(node: SyntaxNode, tex: string, display: boolean): string {
+    try {
+      return renderMath(tex, display);
+    } catch (error) {
+      return fail(node, `Công thức sai: ${(error as Error).message}`);
+    }
+  }
+
+  function inlineList(nodes: SyntaxNode[] | undefined): InlineNode[] {
+    return (nodes ?? []).map(inline);
+  }
+
+  function reference(node: SyntaxNode): InlineNode {
+    const attributes = attributesOf(node, ["to"], ["to"]);
+    if (node.children?.length) fail(node, "<Ref /> không có nội dung bên trong.");
+    const entry: Extract<InlineNode, { type: "ref" }> = {
+      type: "ref",
+      target: attributes.get("to") as string,
+      targetLesson: "",
+      text: "",
+    };
+    refs.push({ node: entry, ...positionOf(node) });
+    return entry;
+  }
+
+  function inline(node: SyntaxNode): InlineNode {
+    switch (node.type) {
+      case "text": {
+        const value = String(node.value);
+        if (/\[\^[^\]]+\]/.test(value)) fail(node, "Chú thích cuối trang chưa được hỗ trợ.");
+        return { type: "text", value };
+      }
+      case "emphasis":
+        return { type: "emphasis", children: inlineList(node.children) };
+      case "strong":
+        return { type: "strong", children: inlineList(node.children) };
+      case "inlineCode":
+        return { type: "inlineCode", value: String(node.value) };
+      case "inlineMath": {
+        const tex = String(node.value);
+        return { type: "inlineMath", tex, html: mathHtml(node, tex, false) };
+      }
+      case "link": {
+        const url = node.url ?? "";
+        if (!/^https?:\/\//.test(url)) fail(node, "Liên kết phải bắt đầu bằng http:// hoặc https://.");
+        return { type: "link", url, children: inlineList(node.children) };
+      }
+      case "break":
+        return { type: "break" };
+      case "mdxJsxTextElement":
+        if (node.name === "Ref") return reference(node);
+        if (node.name && isBlockTag(node.name)) {
+          return fail(node, `Thẻ <${node.name}> phải đứng riêng một dòng, có dòng trống trước nội dung.`);
+        }
+        return unknownTag(node);
+      case "mdxTextExpression":
+        return fail(node, "Không dùng biểu thức {...}. Muốn viết dấu { trong chữ thì gõ \\{.");
+      default:
+        return fail(node, `Cách viết này chưa được hỗ trợ (${node.type}).`);
+    }
+  }
+
+  function unknownTag(node: SyntaxNode): never {
+    const name = node.name ?? "";
+    if (PLANNED_TAGS.includes(name)) return fail(node, `Thẻ <${name}> chưa được hỗ trợ ở bước này.`);
+    return fail(node, `Thẻ <${name}> không tồn tại.`);
+  }
+
+  function title(node: SyntaxNode, value: string): InlineNode[] {
+    // Tiêu đề khối là chữ thường, được chứa công thức $...$.
+    return value
+      .split(/(\$[^$]+\$)/)
+      .filter((part) => part !== "")
+      .map((part): InlineNode => {
+        if (part.length > 2 && part.startsWith("$") && part.endsWith("$")) {
+          const tex = part.slice(1, -1);
+          return { type: "inlineMath", tex, html: mathHtml(node, tex, false) };
+        }
+        return { type: "text", value: part };
+      });
+  }
+
+  function contentBlock(node: SyntaxNode, tag: BlockTag, parent: BlockTag | undefined): ContentBlock {
+    const spec = blockSpec(tag);
+    if (spec.onlyInside && parent !== spec.onlyInside) {
+      fail(node, `<${tag}> chỉ được đặt bên trong <${spec.onlyInside}>.`);
+    }
+    if (parent && !blockSpec(parent).allowedChildren.includes(tag)) {
+      fail(node, `Không được đặt <${tag}> bên trong <${parent}>.`);
+    }
+
+    const attributes = attributesOf(
+      node,
+      [...spec.requiredAttributes, ...spec.optionalAttributes],
+      spec.requiredAttributes,
+    );
+    const block: ContentBlock = { type: "block", tag, label: spec.label, children: [] };
+
+    const id = attributes.get("id");
+    if (id !== undefined) {
+      if (!ID_PATTERN.test(id)) {
+        fail(node, `id "${id}" sai dạng: dùng chữ thường không dấu, số, gạch ngang; bắt đầu bằng chữ.`);
+      }
+      block.id = id;
+      ids.push({ id, block, ...positionOf(node) });
+    }
+
+    const titleValue = attributes.get("title");
+    if (titleValue) block.title = title(node, titleValue);
+
+    const levelId = attributes.get("level");
+    if (levelId !== undefined) {
+      const level = levels.find((item) => item.id === levelId);
+      if (!level) {
+        fail(node, `level "${levelId}" chưa được khai. Các mức: ${levels.map((l) => l.id).join(", ")}.`);
+      }
+      block.levelLabel = (level as Level).label;
+    }
+
+    // Ghi nhận trước khi xử lý bên trong để số đi đúng thứ tự xuất hiện.
+    if (spec.counter) numbered.push(block);
+
+    const children = node.children ?? [];
+    block.children = children.map((child) => blockNode(child, tag));
+    if (block.children.length === 0) fail(node, `<${tag}> không có nội dung.`);
+    if (tag === "Exercise") checkExerciseOrder(node, block);
+    return block;
+  }
+
+  function checkExerciseOrder(node: SyntaxNode, block: ContentBlock) {
+    const isSolution = (child: BlockNode) => child.type === "block" && child.tag === "Solution";
+    const first = block.children.findIndex(isSolution);
+    if (first === 0) fail(node, "<Exercise> thiếu đề bài trước lời giải.");
+    if (first > 0 && !block.children.slice(first).every(isSolution)) {
+      fail(node, "Trong <Exercise>, sau <Solution> chỉ được có thêm <Solution>.");
+    }
+  }
+
+  function blockNode(node: SyntaxNode, parent: BlockTag | undefined): BlockNode {
+    switch (node.type) {
+      case "paragraph": {
+        const text = source.split(/\r?\n/)[(node.position?.start.line ?? 1) - 1] ?? "";
+        const next = source.split(/\r?\n/)[node.position?.start.line ?? 1] ?? "";
+        if (text.trim().startsWith("|") && /^[\s|:-]+$/.test(next) && next.includes("-")) {
+          fail(node, "Bảng chưa được hỗ trợ ở bước này.");
+        }
+        return { type: "paragraph", children: inlineList(node.children) };
+      }
+      case "heading": {
+        if (parent) fail(node, "Không đặt tiêu đề bên trong khối.");
+        if (node.depth !== 2 && node.depth !== 3) {
+          fail(node, "Chỉ dùng tiêu đề ## hoặc ###. Tiêu đề bài lấy từ title.");
+        }
+        return { type: "heading", depth: node.depth as 2 | 3, children: inlineList(node.children) };
+      }
+      case "list":
+        return {
+          type: "list",
+          ordered: Boolean(node.ordered),
+          start: node.start ?? 1,
+          items: (node.children ?? []).map((item) =>
+            (item.children ?? []).map((child) => blockNode(child, parent)),
+          ),
+        };
+      case "math": {
+        const tex = String(node.value);
+        return { type: "math", tex, html: mathHtml(node, tex, true) };
+      }
+      case "mdxJsxFlowElement": {
+        if (node.name === "Ref") return { type: "paragraph", children: [reference(node)] };
+        if (node.name && isBlockTag(node.name)) return contentBlock(node, node.name, parent);
+        return unknownTag(node);
+      }
+      case "mdxjsEsm":
+        return fail(node, "Không dùng import hoặc export trong bài.");
+      case "mdxFlowExpression":
+        return fail(node, "Không dùng biểu thức {...} trong bài.");
+      default:
+        return fail(node, `Cách viết này chưa được hỗ trợ (${node.type}).`);
+    }
+  }
+
+  const blocks = topNodes.slice(1).map((node) => blockNode(node, undefined));
+  return { ...meta, blocks, ids, refs, numbered };
+}
+
+function readFrontMatter(text: string, file: string): { id: string; title: string } {
+  let data: unknown;
+  try {
+    data = parseYaml(text);
+  } catch (error) {
+    throw new CompileError(file, `Phần đầu bài sai cú pháp YAML: ${(error as Error).message}`, 1, 1);
+  }
+  const record = (data ?? {}) as Record<string, unknown>;
+  const unknown = Object.keys(record).filter((key) => key !== "id" && key !== "title");
+  if (unknown.length) {
+    throw new CompileError(file, `Phần đầu bài có trường lạ: ${unknown.join(", ")}.`, 1, 1);
+  }
+  const { id, title } = record;
+  if (typeof id !== "string" || !ID_PATTERN.test(id)) {
+    throw new CompileError(file, "Phần đầu bài thiếu id hoặc id sai dạng.", 1, 1);
+  }
+  if (typeof title !== "string" || !title.trim()) {
+    throw new CompileError(file, "Phần đầu bài thiếu title.", 1, 1);
+  }
+  return { id, title };
+}

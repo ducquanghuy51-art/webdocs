@@ -1,5 +1,6 @@
 node_modules/
 .next/
+.mdx-books/
 dist/
 next-env.d.ts
 *.tsbuildinfo
