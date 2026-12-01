@@ -478,7 +478,7 @@ Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS m�
 
 **Không kiểm được trong nhóm này:** điện thoại thật, Firefox, Safari, bản in.
 
-### M1 nhóm 3: khối nền (đề xuất, chờ duyệt)
+### M1 nhóm 3: khối nền (đã duyệt ngày 01/12/2026)
 
 Bảng này cụ thể hóa dòng "3. Khối nền". Kiểu dáng lấy từ bản mẫu cũ, phương án "vạch lề" mà chủ dự án đã chọn ở dự án cũ.
 

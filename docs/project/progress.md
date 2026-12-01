@@ -21,7 +21,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M0.4 Đóng gói và cài thử | **Đạt** | 01/12/2026 | `ace757b` |
 | M1.1 Chữ và màu | **Đạt** | 01/12/2026 | `047a060` |
 | M1.2 Bố cục | **Đạt** | 01/12/2026 | `4a91e11` |
-| M1.3 Khối nền | Chưa làm | | |
+| M1.3 Khối nền | Đang làm | | |
 | M1.4 Khối bổ trợ | Chưa làm | | |
 | M1.5 Bài tập | Chưa làm | | |
 | M1.6 Hình | Chưa làm | | |
