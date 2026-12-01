@@ -480,6 +480,8 @@ Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS m�
 
 ### M1 nhóm 6: hình (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
+**Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026.
+
 Bảng này cụ thể hóa dòng "6. Hình".
 
 **Đã thử trước khi đề xuất** (thư mục tạm, không đưa vào dự án; `fastcalc.js` 1.0.0, Node 22.20.0):
