@@ -50,6 +50,7 @@ Cập nhật ngày 01/12/2026, bản 4. Mục 1 là các quyết định đã ch
 | Tiện ích | Mục lục, chuyển bài, cỡ chữ, sáng/tối, tìm kiếm, tiến độ |
 | Tiến độ | Người đọc tự đánh dấu bài đã học xong |
 | Dẫn chiếu | Ô xem nhanh tại chỗ, có nút đi tới; không lộ nội dung bài khóa |
+| Công thức | KaTeX dàn thành HTML lúc build, phông KaTeX; chữ trong `\text` dùng phông của bài. Khác bản mẫu cũ (MathML, STIX Two Math) |
 | Phần của sách | Trang đọc; bìa và trang sách; màn hình khóa; phụ lục tra cứu |
 | Nội dung động | Video, âm thanh, đồ thị, hình học, mô phỏng, 3D |
 | Mô phỏng | Component dùng chung trong thư viện; mô phỏng riêng chạy trong iframe |
@@ -414,7 +415,7 @@ Bảng này cụ thể hóa dòng "1. Chữ và màu" ở trên.
 
 Trong nhóm này, A và B đặt cạnh nhau trên một trang so sánh. Tạm dùng A; chọn xong thì bỏ cách còn lại.
 
-**Thay đổi ngày 01/12/2026, theo lựa chọn của chủ dự án:** sau khi thử thấy A làm mất nét gạch bỏ, khung và đường kẻ bảng, chuyển sang **dùng thử B** có sửa chữ Việt. A giữ ở trang so sánh cho tới khi chủ dự án xác nhận. Ở mục tự kiểm bên dưới, "cách được chọn" hiện là B; phông công thức so với bản cũ sẽ khác.
+**Đã chốt ngày 01/12/2026: chọn B** (có sửa chữ Việt), vì khi thử thấy A làm mất nét gạch bỏ, khung và đường kẻ bảng. Mã A và trang so sánh đã gỡ; phông STIX không còn đi theo gói. Phông công thức vì thế khác bản cũ. Trong bảng tự kiểm bên dưới, "cách được chọn" là B, và dòng về trang so sánh **không còn áp dụng**. Phần "File dự kiến" ghi theo kế hoạch lúc duyệt.
 
 **Bản đối chiếu:** trang mẫu cũ cần máy chủ phát triển của dự án cũ mới hiện được. Để không chạy gì trong thư mục cũ, chép CSS mẫu gốc (`co-dien/phong-cach.css`) và đoạn nội dung mẫu vào một trang đối chiếu trong `demo/`. Trang này là **bản dựng lại từ CSS gốc**, không phải trang cũ đang chạy.
 
@@ -425,7 +426,7 @@ Trong nhóm này, A và B đặt cạnh nhau trên một trang so sánh. Tạm d
 | Mở bài mẫu, bấm ba nút chủ đề | Nền và chữ đổi ngay; chữ đọc rõ ở cả ba |
 | Đặt cạnh trang đối chiếu, từng chủ đề | Phông, cỡ chữ, màu nền, màu chữ, màu nhấn trông giống nhau |
 | Gõ "Ễ Ữ Ặ Ợ ỷ" vào chữ thường, chữ nghiêng, chữ đậm, tiêu đề và `\text{...}` trong công thức (với cách được chọn) | Dấu không lệch, không chồng, không đổi sang phông khác giữa chừng |
-| Mở trang so sánh công thức | Thấy A và B cạnh nhau với cùng công thức: đạo hàm, phân số, giới hạn, căn, ma trận, hóa học, chữ Việt |
+| ~~Mở trang so sánh công thức~~ (không còn áp dụng: đã chốt B ngày 01/12/2026) | |
 | Ở khung điện thoại, chủ đề Đêm | Đọc được; bài không cuộn ngang |
 | Tắt mạng Internet, tải lại trang | Phông vẫn đúng |
 | Cài lại gói ở `D:\mdx-books-test`, nạp CSS theme (theo lệnh được chỉ ra) | Dự án thử cũng có phông và màu như web xem trước |

@@ -8,7 +8,6 @@
   --font-heading: var(--font-body);
   --font-ui: var(--font-body);
   --font-code: "Source Code Pro", ui-monospace, monospace;
-  --font-math: "classic Math", "STIX Two Math", "Cambria Math", math;
 
   background: var(--bg);
   color: var(--text);
@@ -123,20 +122,6 @@
 [data-style="classic"] .katex .text,
 [data-style="classic"] .katex .text .mord:not(.mathnormal, .mathbb, .mathcal, .mathfrak) {
   font-family: var(--font-body);
-}
-
-/* Cách A (chỉ còn ở trang so sánh). */
-[data-style="classic"] math {
-  font-family: var(--font-math);
-}
-
-/* \textbf, \textit trong công thức: trình duyệt bỏ qua mathvariant trên mtext. */
-[data-style="classic"] mtext[mathvariant="bold"] {
-  font-weight: 600;
-}
-
-[data-style="classic"] mtext[mathvariant="italic"] {
-  font-style: italic;
 }
 
 /* Đoạn thân bài: canh đều; đoạn nối tiếp thụt đầu dòng thay vì cách đoạn. */

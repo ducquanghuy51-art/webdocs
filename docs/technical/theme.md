@@ -45,21 +45,13 @@ Bảng màu là C1 "Son" của bản mẫu cũ. Các biến còn lại (`--muted
 - Đoạn thân bài canh đều, đoạn nối tiếp thụt đầu dòng; màn hình hẹp hơn 600px canh trái.
 - Phông đi kèm gói, giấy phép OFL-1.1.
 
-## 5. Công thức (đang dùng thử cách B, chờ chủ dự án xác nhận)
+## 5. Công thức
 
-So hai cách ở trang `/math` của web xem trước. Chủ dự án chọn thử sửa chữ Việt ở cách B ngày 01/12/2026.
+**Đã chốt ngày 01/12/2026:** KaTeX dàn công thức thành HTML lúc build, kèm MathML cho trình đọc màn hình.
 
-| | A. MathML + STIX Two Math (chỉ còn ở trang so sánh) | B. HTML + phông KaTeX (**đang dùng**) |
-|---|---|---|
-| Chữ Việt trong `\text` | Đúng, ở các mẫu đã thử | Đúng sau khi sửa, ở các mẫu đã thử |
-| `\mathbb`, `\mathcal`, `\mathbf`... | Đúng sau khi công cụ đổi sang ký tự Unicode | Đúng |
-| `\cancel`, `\boxed` | **Không vẽ được**; build dừng và báo lỗi | Vẽ được |
-| Đường kẻ trong `array` | **Không vẽ được**; build dừng và báo lỗi | Vẽ được |
-| Căn cột trong `aligned`, `cases` | **Khác bản chuẩn** | Đúng |
+**Vì sao không dùng MathML với STIX Two Math như bản mẫu cũ:** khi thử trên trình duyệt trong ứng dụng Claude (nhân Chromium), cách đó làm mất nét gạch bỏ, khung và đường kẻ bảng mà không báo gì, và căn cột `aligned`, `cases` khác đi. Mã của cách đó đã được gỡ; còn xem được trong lịch sử git (mốc `208fb11`). Vì vậy ký hiệu toán **không dùng phông STIX Two Math** của bản mẫu cũ.
 
-Kết quả quan sát trên trình duyệt trong ứng dụng Claude (nhân Chromium). Chưa thử Firefox, Safari. Danh sách thiếu sót của A chỉ gồm những mẫu đã thử, **có thể còn thứ khác**.
-
-### Chữ Việt ở cách B (`src/compiler/vietnamese-text.ts`)
+### Chữ Việt trong công thức (`src/compiler/vietnamese-text.ts`)
 
 KaTeX không có sẵn chữ Việt. Mã này:
 
@@ -68,14 +60,8 @@ KaTeX không có sẵn chữ Việt. Mã này:
 3. **Khai chiều cao, chiều sâu** để nét phân số, nét căn, khung, gạch trên và gạch dưới không cắt ngang dấu.
 4. Theme cho chữ trong `\text{...}` dùng phông của bài; ký hiệu toán dùng phông KaTeX.
 
-Chiều cao đo từ EB Garamond. **Đổi phông chữ của theme thì phải đo lại.** Cách này dùng hai hàm nội bộ của KaTeX (`__defineSymbol`, `__setFontMetrics`) và file số đo của nó; phiên bản KaTeX được ghim, nâng cấp thì phải chạy lại test và xem trang `/math`. Bề rộng khai cho chữ Việt mượn của chữ gốc.
-
-Trong công thức, ký hiệu toán **không dùng phông STIX Two Math** của bản mẫu cũ.
-
-### Cách A
-
-`src/compiler/mathml-fixes.ts` sửa bốn điểm trong MathML của KaTeX: chữ Việt bị tách dấu, dấu đạo hàm bị đẩy cao, tên hàm dính toán hạng, kiểu chữ toán bị mất. Mã, phông STIX và trang so sánh sẽ bỏ khi chủ dự án xác nhận B.
+Chiều cao đo từ EB Garamond. **Đổi phông chữ của theme thì phải đo lại.** Cách này dùng hai hàm nội bộ của KaTeX (`__defineSymbol`, `__setFontMetrics`) và file số đo của nó; phiên bản KaTeX được ghim, nâng cấp thì phải chạy lại test **và nhìn lại trên trang** một bài có chữ Việt trong phân số, căn, khung, gạch trên và gạch dưới. Bề rộng khai cho chữ Việt mượn của chữ gốc.
 
 ## 6. Trang đối chiếu
 
-`/compare/<sách>/<bài>` đặt bản mới cạnh một trang dựng lại từ CSS mẫu cũ (`demo/app/reference/original-co-dien.css`, chép nguyên văn). **Đây không phải trang cũ đang chạy:** cách ghép thẻ HTML của trang đối chiếu do dự án này viết. Công thức ở trang đối chiếu cũng dựng theo cách đang dùng, nên **không dùng nó để so phông công thức** với bản cũ. Khối, nhãn, bố cục ở bản mới còn khác vì chưa tới nhóm 2, 3.
+`/compare/<sách>/<bài>` đặt bản mới cạnh một trang dựng lại từ CSS mẫu cũ (`demo/app/reference/original-co-dien.css`, chép nguyên văn; CSS này trỏ tới phông STIX nên `@fontsource/stix-two-math` còn là công cụ phát triển, **không đi theo gói**). **Đây không phải trang cũ đang chạy:** cách ghép thẻ HTML của trang đối chiếu do dự án này viết. Công thức ở trang đối chiếu cũng dựng theo cách đang dùng, nên **không dùng nó để so phông công thức** với bản cũ. Khối, nhãn, bố cục ở bản mới còn khác vì chưa tới nhóm 2, 3.

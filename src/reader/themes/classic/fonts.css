@@ -1,5 +1,6 @@
 /* Phông đi kèm thư viện, không tải từ dịch vụ ngoài. Giấy phép OFL-1.1.
-   Chỉ nạp độ đậm 400 và 600; theme tắt việc trình duyệt tự giả lập đậm, nghiêng. */
+   Chỉ nạp độ đậm 400 và 600; theme tắt việc trình duyệt tự giả lập đậm, nghiêng.
+   Phông ký hiệu toán đi theo CSS của KaTeX. */
 @import "@fontsource/eb-garamond/400.css";
 @import "@fontsource/eb-garamond/400-italic.css";
 @import "@fontsource/eb-garamond/600.css";
@@ -7,11 +8,3 @@
 @import "@fontsource/source-code-pro/400.css";
 @import "@fontsource/source-code-pro/400-italic.css";
 @import "@fontsource/source-code-pro/600.css";
-
-/* Phông công thức. Khai báo lại không kèm unicode-range, vì gói Fontsource giới hạn
-   khai báo của nó ở chữ Latin. */
-@font-face {
-  font-family: "classic Math";
-  src: url("@fontsource/stix-two-math/files/stix-two-math-latin-400-normal.woff2") format("woff2");
-  font-display: swap;
-}

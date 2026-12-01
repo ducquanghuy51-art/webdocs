@@ -5,8 +5,8 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 ## Hiện tại
 
 - **Giai đoạn:** M0 đã đóng. M1 nhóm 1 (chữ và màu), AI đã làm xong phần mình.
-- **Đang chờ chủ dự án:** tự kiểm nhóm 1 và **xác nhận dùng cách B** (đã sửa chữ Việt).
-- **Việc tiếp theo theo lộ trình:** nếu xác nhận B thì bỏ cách A, đóng nhóm 1; sau đó chuẩn bị M1 nhóm 2 (bố cục).
+- **Đang chờ chủ dự án:** đã chốt công thức cách B. Còn tự kiểm các mục khác của nhóm 1 (plan.md) và xác nhận đạt.
+- **Việc tiếp theo theo lộ trình:** đóng M1 nhóm 1; sau đó chuẩn bị M1 nhóm 2 (bố cục).
 - **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
 
 ## Bảng tổng quan
@@ -33,6 +33,18 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: Chốt công thức cách B, gỡ cách A
+
+**Đã làm:** gỡ `mathml-fixes.ts`, trang `/math` và liên kết tới nó, CSS và test riêng của A. `@fontsource/stix-two-math` chuyển từ phụ thuộc của gói sang công cụ phát triển (chỉ còn trang đối chiếu dùng). Thêm test: gạch bỏ, khung, đường kẻ ngang và dọc, ℝ, ℒ. Gói lên 0.4.0, cài lại ở dự án thử. Cập nhật `plan.md`, `theme.md`, `ui-choices.md`, `architecture.md`, `syntax.md`.
+
+**AI đã kiểm:** `npm run check` đạt, 74 test (giảm từ 98 vì bỏ test của A). Gói 0.4.0 không chứa mã của A; dự án thử không còn phông STIX, build đạt, mở trang thấy 14 công thức, đồ thị, không gọi địa chỉ ngoài, không lỗi console. Khởi động mới máy chủ xem trước: trang xem bài và trang đối chiếu không lỗi console ở thẻ mới; `/math` trả về 404.
+
+**Ghi nhận:** lần kiểm đầu sau khi xóa trang bị lỗi do file kiểu cũ trong `demo/.next/types`; đã xóa thư mục tạm đó. Ai gặp lỗi tương tự thì xóa `demo/.next` rồi chạy lại.
+
+**Chưa kiểm:** các mục của bảng nhóm 1 do chủ dự án tự làm; điện thoại thật; Firefox, Safari; ngắt mạng thật.
+
+**Tiếp theo:** chủ dự án tự kiểm nhóm 1.
 
 ### 01/12/2026: Sửa chữ Việt ở cách B, dùng thử
 

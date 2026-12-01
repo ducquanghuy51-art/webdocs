@@ -68,12 +68,7 @@ export function ThemeButtons({
 }
 
 /** Vùng nội dung theo chủ đề đã chọn. */
-export function ThemedArea({ children, buttons }: { children: ReactNode; buttons?: boolean }) {
-  const [theme, choose] = useThemeChoice();
-  return (
-    <>
-      {buttons ? <ThemeButtons theme={theme} onChoose={choose} /> : null}
-      <ClassicTheme theme={theme}>{children}</ClassicTheme>
-    </>
-  );
+export function ThemedArea({ children }: { children: ReactNode }) {
+  const [theme] = useThemeChoice();
+  return <ClassicTheme theme={theme}>{children}</ClassicTheme>;
 }

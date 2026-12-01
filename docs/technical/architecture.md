@@ -33,7 +33,6 @@ mdx-book/
       api/version/route.ts            [B3]  báo file sách có đổi không
     app/ thêm ở M1:
       compare/, reference/    trang đối chiếu với CSS mẫu cũ
-      math/                   so hai cách hiển thị công thức (bỏ sau khi chọn)
     components/         [B3]  (M1 thêm theme-choice, reference-view, reference-area, compare-frames)
       auto-refresh.tsx        tự cập nhật trang
       device-frame.tsx        ba nút và khung thiết bị
@@ -50,7 +49,6 @@ mdx-book/
       parse-lesson.ts         đọc một bài MDX, kiểm thẻ và thuộc tính
       number-book.ts          kiểm id trùng, đánh số, điền chữ cho Ref
       render-math.ts          dựng công thức
-      mathml-fixes.ts   [M1]  sửa MathML của KaTeX (cách A, sẽ bỏ nếu chốt B)
       vietnamese-text.ts [M1] cho KaTeX biết chữ Việt và chiều cao của chúng
       errors.ts               lỗi nội dung kèm file, dòng, cột
       mdx-errors.ts     [B3]  chuyển lỗi của bộ đọc MDX sang tiếng Việt
