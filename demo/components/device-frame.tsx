@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 
-import { OptionsStyleButtons } from "./theme-choice";
-
 const SIZES = [
   { id: "phone", label: "Điện thoại (375)", width: "375px" },
   { id: "tablet", label: "Máy tính bảng (768)", width: "768px" },
@@ -20,7 +18,6 @@ export function DeviceFrame({ src, title }: { src: string; title: string }) {
 
   return (
     <>
-      <OptionsStyleButtons />
       <div data-part="toolbar" role="group" aria-label="Cỡ khung xem">
         {SIZES.map((item) => (
           <button

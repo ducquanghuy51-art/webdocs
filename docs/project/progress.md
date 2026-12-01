@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 đã **Đạt**. M2 nhóm 2: AI đã làm xong phần mình.
-- **Đang chờ chủ dự án:** tự kiểm M2 nhóm 2 theo bảng ở plan.md; chọn phương án đặt nút tùy chọn.
-- **Việc tiếp theo theo lộ trình:** đóng M2 nhóm 2; sau đó chuẩn bị nhóm 3 (xem nhanh).
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. Nhóm 3 chưa làm.
+- **Đang chờ chủ dự án:** chưa có.
+- **Việc tiếp theo theo lộ trình:** chuẩn bị M2 nhóm 3 (xem nhanh dẫn chiếu).
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -27,7 +27,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M1.6 Hình | **Đạt** | 01/12/2026 | `4b601a8` |
 | M1 Xem tổng thể, đóng mốc | **Đạt** | 01/12/2026 | `db96bd5` |
 | M2.1 Đi lại trong sách | **Đạt** | 01/12/2026 | `4946fdb` |
-| M2.2 Tùy chọn đọc | Chờ bạn kiểm | | |
+| M2.2 Tùy chọn đọc | **Đạt** | 01/12/2026 | `e310e06` |
 | M2.3 Xem nhanh | Chưa làm | | |
 | M2.4 Bìa và ảnh | Chưa làm | | |
 | M2.5 Đầu, cuối sách | Chưa làm | | |
@@ -39,6 +39,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M2 nhóm 2 đạt; chốt phương án 1
+
+- **Đã làm:** ghi M2 nhóm 2 **Đạt**; chủ dự án chọn phương án 1. Gỡ phương án hàng nút: tùy chọn `layout` của `ReaderOptions` cùng CSS, hai nút so sánh và `demo-reader-options.tsx`; bỏ một dòng test của tùy chọn đã gỡ. Gói 0.13.1. Chủ dự án không báo riêng kết quả dòng kiểm chớp màu.
+- **Cách xem:** `npm run dev`, mở một sách: ngoài khung chỉ còn nút cỡ khung.
+- **Đã kiểm:** `npm run check` đạt (kiểm kiểu, 342 test, build); trên trình duyệt trong ứng dụng, mục "Tùy chọn đọc" đủ ba chủ đề, bốn cỡ, không lỗi console; dự án thử dựng được với gói 0.13.1 (chưa mở xem lại trên trình duyệt).
+- **Tiếp theo:** chuẩn bị M2 nhóm 3.
 
 ### 01/12/2026: M2 nhóm 2, tùy chọn đọc
 

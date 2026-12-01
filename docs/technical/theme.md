@@ -119,9 +119,11 @@ Theo bản mẫu cũ. Lời đề từ: lùi 28% về bên phải, nghiêng, c�
 
 Mục lục và nút chuyển bài nằm thẳng với cột chữ. **Mục lục** (gập ở đầu bài, đóng sẵn; chủ dự án chọn ngày 01/12/2026): dòng "Mục lục" chữ hoa màu nhấn có dấu cộng, trừ; bên trong chữ cỡ 0,82, tên chương nghiêng, bài đang đọc màu nhấn đậm 600. Màn hình cảm ứng thì mỗi liên kết cao ít nhất 44px. **Chuyển bài:** đường kẻ mảnh phía trên; "← Bài trước", "Bài sau →" chữ hoa nhỏ màu phụ, tên bài màu nhấn; không tô nền.
 
-## Tùy chọn đọc (M2 nhóm 2, đang chờ chủ dự án kiểm)
+## Tùy chọn đọc (M2 nhóm 2, chủ dự án xác nhận đạt ngày 01/12/2026)
 
 **Cỡ chữ:** 18, 21 (mặc định), 24, 27px. Chữ, tiêu đề, công thức, ghi chú, mã phóng theo; **hình không phóng**, lề ghi chú vẫn rộng 220px. Cột vẫn 29em, nên cỡ lớn cần cửa sổ rộng hơn mới có ghi chú ở lề (cỡ 24px khoảng 1050px, 27px khoảng 1135px).
+
+**Chỗ đặt:** mục "Tùy chọn đọc" gập cạnh "Mục lục" ở đầu bài (chủ dự án chọn ngày 01/12/2026).
 
 **Nút:** chữ trơn, lựa chọn đang dùng gạch chân màu nhấn; cao ít nhất 44px. Nút đánh dấu đã học viền mảnh màu nhấn, không tô nền. Mục lục thêm dấu ✓ và dòng "Đã học x/y bài". Khi mã chưa chạy, các phần này không hiện.
 

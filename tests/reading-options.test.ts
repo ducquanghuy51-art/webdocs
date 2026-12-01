@@ -75,7 +75,6 @@ describe("đoạn mã chạy trước khi vẽ", () => {
 describe("khi mã chưa chạy trên trình duyệt", () => {
   it("không hiện nút tùy chọn, nút đánh dấu, dấu ✓ hay số đếm", () => {
     expect(renderToStaticMarkup(createElement(ReaderOptions, {}))).toBe("");
-    expect(renderToStaticMarkup(createElement(ReaderOptions, { layout: "bar" }))).toBe("");
     expect(renderToStaticMarkup(createElement(LessonDone, { bookId: "b", lessonId: "a" }))).toBe("");
     const { book } = compileBook("books/derivative");
     const toc = renderToStaticMarkup(createElement(BookToc, { book, lessonHref: (id) => `/${id}` }));

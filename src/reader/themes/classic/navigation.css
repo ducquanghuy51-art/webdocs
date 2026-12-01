@@ -225,8 +225,7 @@
 }
 
 /* Mở ra thì chiếm cả hàng, để nội dung có đủ chỗ. */
-[data-style="classic"] [data-part="toolbar-row"] > :has(details[open]),
-[data-style="classic"] [data-part="toolbar-row"] > :has([data-variant="bar"]) {
+[data-style="classic"] [data-part="toolbar-row"] > :has(details[open]) {
   flex-basis: 100%;
 }
 
@@ -302,15 +301,6 @@
   font-weight: 600;
 }
 
-[data-style="classic"] [data-block="reader-options"] button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-[data-style="classic"] [data-part="size-name"] {
-  min-width: 4.5em;
-  text-align: center;
-}
 
 /* ---------- Đánh dấu đã học ---------- */
 
