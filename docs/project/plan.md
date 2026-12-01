@@ -405,7 +405,7 @@ Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lư�
 | 5. Đầu, cuối sách | Lời nói đầu, bảng ký hiệu, thuật ngữ, danh sách định lý, tài liệu tham khảo (phụ lục tra cứu) | Có cú pháp **chưa thiết kế**, phải thiết kế và duyệt riêng |
 | 6. Lệnh tạo mẫu | Lệnh tạo sách, chương, bài mới | Làm sau cùng, khi cấu trúc sách đã đủ |
 
-### M2: xem tổng thể (đề xuất ngày 01/12/2026, **chưa duyệt**)
+### M2: xem tổng thể (đã duyệt ngày 01/12/2026, chọn cách A)
 
 Bảng này cụ thể hóa tiêu chí đóng mốc: "Đọc trọn một sách mẫu nhiều chương". Cuốn mẫu là "Giải tích nhập môn" (`books/calculus-intro/`), chuyển từ `mau-toan` như mục 7: 2 chương, 2 bài, 4 trang phụ, khoảng 1.000 từ.
 
