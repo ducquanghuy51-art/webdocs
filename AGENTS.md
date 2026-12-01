@@ -1,0 +1,76 @@
+# Quy tắc làm việc của dự án mdx-books
+
+**Bản nháp, cả file chờ chủ dự án duyệt.** Mục gắn `[Đề xuất]` là điểm còn đang thảo luận. Các mục không gắn thẻ gồm cả quyết định đã chốt (xem `KE_HOACH.md` mục 1) và quy tắc do AI soạn thêm, chưa được bàn riêng từng điểm. Khi một mục `[Đề xuất]` chưa chốt, chọn cách thận trọng hơn: **hỏi trước khi làm**.
+
+File này áp dụng cho mọi công cụ AI làm việc trong dự án.
+
+## 0. Trước khi làm
+
+- Đọc file này và `KE_HOACH.md`. Đọc thêm `docs/cu-phap.md` khi soạn bài hoặc sửa phần xử lý nội dung.
+- Trả lời bằng tiếng Việt, dễ hiểu; thuật ngữ khó phải giải thích bằng ví dụ.
+- Khi cần chủ dự án chọn: giải thích kỹ vấn đề và hậu quả của từng cách trước, rồi mới đưa lựa chọn.
+- Giai đoạn hiện tại là thảo luận: **không viết mã khi chủ dự án chưa yêu cầu bắt đầu.**
+
+## 1. Phạm vi
+
+- Chỉ làm việc được yêu cầu và thứ mà sách đang soạn cần. Ý tưởng thêm thì đề xuất, không tự làm.
+- Danh sách "Chưa làm" trong `KE_HOACH.md` không được tự đưa vào.
+- Chỉ sửa file trong thư mục dự án này.
+- Các thư mục sau **chỉ đọc, không sửa**: `D:\0. Web Development`, `D:\1. mdx-books`, `D:\0. CSDL_Giao_Duc\Toán học\Sách mdx-books để bán`. Muốn dùng nội dung thì chép vào dự án rồi sửa bản chép.
+- File quy tắc của dự án khác (nằm trong các thư mục trên) không áp dụng cho dự án này.
+- Không tự viết lại phần tính toán, vẽ toán đã có trong thư viện `fast*`. Nếu thư viện thiếu hoặc lỗi, báo cho chủ dự án.
+
+## 2. Xem được liên tục
+
+- Ưu tiên có kết quả nhìn thấy sớm, dù còn thô, rồi làm đẹp dần.
+- Chia việc thành bước nhỏ. Sau mỗi bước, nói ngắn: đã đổi gì, mở đâu để xem.
+- Đóng gói, đăng sách, phân quyền không được làm chậm phần hiển thị, trừ việc thử rủi ro mà `KE_HOACH.md` yêu cầu làm trước.
+
+## 3. Kiểm duyệt `[Đề xuất]`
+
+| Mức | Áp dụng cho | Cách làm |
+|---|---|---|
+| Tự làm | Sửa lỗi, tổ chức mã, viết test | Làm luôn, báo ngắn |
+| Xem sau | Chỉnh giao diện, thêm khối theo cú pháp đã duyệt | Cho hiện trên trang và làm tiếp; chủ dự án góp ý lúc nào cũng được |
+| Duyệt trước | Cú pháp soạn bài; thêm thư viện ngoài (trừ bộ công cụ nền đã duyệt); đổi phạm vi hoặc cấu trúc lớn; xóa dữ liệu | Dừng và hỏi |
+
+Cuối mỗi mốc có một lần xem tổng thể. Mốc chỉ đóng khi chủ dự án duyệt.
+
+## 4. Nội dung sách
+
+- File bài chỉ mô tả **nội dung là gì**; kiểu dáng thuộc về trình đọc và theme.
+- Bài chỉ dùng thẻ đã đăng ký, thuộc tính là giá trị tĩnh; không `import`, `export`, biểu thức JavaScript.
+- Nội dung sai làm build dừng và báo `tệp:dòng:cột`. Không âm thầm bỏ qua.
+- Mã (`id`) của bài và khối đã đăng thì không đổi, không dùng lại cho nội dung khác.
+- Bài tập viết thẳng trong bài, mỗi bài tập có `id` và gói trọn trong một khối.
+- Không tự sửa nội dung chuyên môn. Thấy chỗ nghi sai thì báo.
+- Loại khối mới phải có đủ: nhu cầu từ sách thật, cú pháp được duyệt, ví dụ, test.
+
+## 5. Mã nguồn
+
+- Một `package.json`, dùng npm, không dùng workspaces.
+- Mã chia 4 phần: `core`, `compiler`, `reader`, `server`. Ba phần sau chỉ phụ thuộc `core`, không gọi lẫn nhau.
+- Component không ghi cứng màu và phông; dùng biến CSS của theme, giữ quy ước `data-block`, `data-part`.
+- Khóa bí mật không đưa vào mã, không đưa vào git, không đưa xuống trình duyệt.
+- Nội dung bài khóa không được gửi xuống máy người đọc chưa có quyền, qua bất kỳ đường nào.
+- `[Đề xuất]` Tên file và thư mục: chữ thường, không dấu, nối bằng gạch ngang.
+- `[Đề xuất]` Tên biến, hàm trong mã bằng tiếng Anh; chú thích và thông báo lỗi cho người soạn bằng tiếng Việt.
+
+## 6. Kiểm tra và báo cáo
+
+- Chỉ nói "xong" khi build, kiểm kiểu và test đều đạt. Việc giao diện phải được mở lên xem thật.
+- Báo rõ đã kiểm gì, chưa kiểm gì. Test hỏng thì nói là hỏng, kèm lỗi.
+- Đáp án mong đợi trong test lấy từ nguồn độc lập, không chép từ kết quả của chính đoạn mã đang kiểm.
+- Không sửa hay tắt test, không bỏ qua kiểm tra trước khi lưu để cho qua.
+
+## 7. Git và nhiều công cụ
+
+- Sau mỗi bước chạy được (hoặc sau mỗi đợt sửa tài liệu), **tự commit trên máy, không hỏi**. Không commit khóa bí mật.
+- Không đưa mã lên mạng (push), không đăng sách, không deploy khi chưa được yêu cầu.
+- Không dùng lệnh git làm mất lịch sử hoặc mất thay đổi chưa lưu.
+- `[Đề xuất]` Mỗi thời điểm chỉ một công cụ sửa mã. Thấy thay đổi không phải của mình thì dừng và báo, không ghi đè.
+- Kết thúc phiên làm việc, cập nhật mục "Trạng thái hiện tại" trong `KE_HOACH.md` để công cụ sau làm tiếp được.
+
+## 8. Thay đổi quy tắc
+
+AI được đề xuất, **không được tự sửa** file này khi chủ dự án chưa đồng ý. Nếu quy tắc cản trở công việc, nêu ra để bàn, không tự bỏ qua.
