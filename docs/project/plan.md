@@ -250,6 +250,49 @@ Kết quả mong đợi đã ghi trong tài liệu **trước khi viết mã**.
 | Tự gõ thêm một đoạn có công thức của mình | Hiện đúng |
 | Mở file JSON được chỉ ra | Thấy nội dung vừa sửa |
 
+##### Công cụ và file của bước 2 (đề xuất, chờ duyệt)
+
+**Công cụ thêm từ npm** (phiên bản tra ngày 01/12/2026, chưa cài, chưa thử):
+
+| Gói | Phiên bản | Giấy phép | Dùng để |
+|---|---|---|---|
+| `unified`, `remark-parse` | 11.0.5, 11.0.0 | MIT | Đọc Markdown thành cây dữ liệu |
+| `remark-mdx` | 3.1.1 | MIT | Nhận ra các thẻ như `<Theorem>` |
+| `remark-math` | 6.0.0 | MIT | Nhận ra công thức `$...$` |
+| `remark-frontmatter` | 5.0.0 | MIT | Nhận ra phần đầu bài |
+| `yaml` | 2.9.1 | ISC | Đọc phần đầu bài, `book.yaml`, `chapter.yaml` |
+| `katex` (có sẵn khai báo kiểu và phần hóa học) | 0.19.1 | MIT | Dựng công thức lúc build |
+| `vitest` (chỉ khi phát triển) | 5.1.2 | MIT | Chạy test; đưa vào `npm run check` |
+| `tsx` (chỉ khi phát triển) | 4.23.15 | MIT | Chạy lệnh viết bằng TypeScript |
+
+Bảng và chú thích cuối trang (cần thêm một gói) chưa thuộc bước này.
+
+**File dự kiến:**
+
+| File | Việc |
+|---|---|
+| `src/core/blocks.ts` | Danh sách thẻ được hỗ trợ: thuộc tính, dãy số |
+| `src/core/document.ts` | Dạng dữ liệu JSON của một bài, có số phiên bản định dạng |
+| `src/compiler/read-book.ts` | Đọc `book.yaml`, `chapter.yaml`, các bài |
+| `src/compiler/parse-lesson.ts` | Đọc một bài MDX, kiểm thẻ và thuộc tính |
+| `src/compiler/number-book.ts` | Đánh số và điền chữ cho `Ref` |
+| `src/compiler/render-math.ts` | Dựng công thức |
+| `src/compiler/cli.ts` | Lệnh `build` |
+| `src/reader/lesson-view.tsx` | Hiện một bài từ JSON |
+| `src/reader/block-view.tsx` | Hiện các khối |
+| `books/derivative/` | Sách mẫu: 1 chương, 1 bài |
+| `tests/compiler.test.ts` | Kiểm số khối, dẫn chiếu, thẻ lạ; đáp án lấy từ tài liệu |
+| `demo/app/page.tsx` | Sửa để hiện bài mẫu |
+| `src/core/probe.ts` | Xóa |
+
+Tên file có thể thay đổi nhỏ khi làm; mọi khác biệt phải ghi trong báo cáo và `docs/technical/architecture.md`.
+
+**Lệnh và nơi xem JSON:** `npm run book:build -- books/derivative`; kết quả ở `.mdx-books/derivative/` (không đưa vào git).
+
+**Khi gặp thẻ chưa hỗ trợ:** lệnh dừng và nói rõ, không âm thầm bỏ qua. Báo lỗi đầy đủ theo dòng, cột là việc của bước 3.
+
+**Bổ sung cho bài mẫu:** tiêu chí liệt kê `Proof` nhưng bài mẫu ở `syntax.md` mục 10 chưa có khối này. Đề xuất thêm `Proof` của định lý (lấy từ mục 6.1) vào ngay sau `Theorem`, ở cả `syntax.md` và sách mẫu, **trước khi viết mã**. Số khối mong đợi không đổi.
+
 #### Bước 3: xem trước tự cập nhật và báo lỗi
 
 **Đạt được:** lưu file bài thì trang tự đổi; viết sai thì có thông báo tiếng Việt; có nút xem khung điện thoại (rộng 375), máy tính bảng (768), máy tính; **trang chọn sách** tự liệt kê các cuốn trong `books/`, bấm vào một cuốn thấy danh sách bài theo thứ tự trong `book.yaml` và `chapter.yaml`, bấm vào bài thì mở bài đó.
@@ -313,7 +356,7 @@ Tiêu chí chi tiết của M2 đến M5 được viết và duyệt **trước 
 
 | Rủi ro | Mốc thử |
 |---|---|
-| Next.js có thể lỗi trên ổ exFAT (chưa kiểm chứng trên máy này). Nếu lỗi, cần quyết định chuyển sang ổ NTFS | M0, làm đầu tiên |
+| Next.js có thể lỗi trên ổ exFAT. Dự án tối giản đã chạy đạt (M0 bước 1); còn theo dõi khi dự án lớn dần. Nếu lỗi, cần quyết định chuyển sang ổ NTFS | Theo dõi |
 | Đóng gói và cài `.tgz` (thư viện và `fast*`) chưa chạy thử | M0 |
 | CSS theme cũ có thể gắn chặt với HTML của pipeline cũ | M1 |
 | Màu của hình `fast*` không đổi theo chủ đề | M1 |

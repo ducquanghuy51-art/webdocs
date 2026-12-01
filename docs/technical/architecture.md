@@ -78,7 +78,7 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 
 | Phần | Khi nào quyết |
 |---|---|
-| Tên từng file trong `core`, `compiler`, `reader` | Trước M0 bước 2, trình cùng tiêu chí |
+| Tên từng file trong `core`, `compiler`, `reader` | File của bước 2 đã đề xuất trong `plan.md` mục 5, chờ duyệt |
 | Công cụ đọc MDX, hiển thị công thức, chạy test (cần duyệt) | Trước M0 bước 2 |
 | Định dạng JSON; cách thêm một loại khối | Trong M0 |
 | Cách dựng và xuất gói trong `dist/` | Trước M0 bước 4 |
@@ -86,7 +86,7 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 
 ## 4. Chưa kiểm chứng
 
-Đã thử ở M0 bước 1 (AI thử, chủ dự án chưa xác nhận), với dự án tối giản:
+Đã thử ở M0 bước 1 (chủ dự án xác nhận đạt ngày 01/12/2026), với dự án tối giản:
 
 - Next.js 16.4.6 chạy, tự cập nhật và build được trên ổ exFAT.
 - `demo/` dùng được mã TypeScript trong `src/`, không cần cấu hình thêm.

@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 bước 1, AI đã làm xong phần mình. **Đã có trang thử để xem**, chưa có gì về sách.
-- **Đang chờ chủ dự án:** tự kiểm bước 1 theo bảng "Bước 1" ở plan.md mục 5 (cách làm ở nhật ký bên dưới).
-- **Việc tiếp theo theo lộ trình:** M0 bước 2, chỉ sau khi bước 1 được xác nhận đạt và được cho phép.
+- **Giai đoạn:** M0 bước 1 đã **Đạt**. Bước 2 chưa làm. Trang thử chưa có gì về sách.
+- **Đang chờ chủ dự án:** duyệt công cụ, file và phần bổ sung bài mẫu của bước 2 (plan.md mục 5) và cho phép làm.
+- **Việc tiếp theo theo lộ trình:** M0 bước 2.
 - **Đang vướng:** không có.
 
 ## Bảng tổng quan
@@ -15,7 +15,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 | Bước | Trạng thái | Chủ dự án xác nhận | Mốc git |
 |---|---|---|---|
-| M0.1 Next.js trên ổ D | Chờ bạn kiểm | | Xem nhật ký |
+| M0.1 Next.js trên ổ D | **Đạt** | 01/12/2026 | `37504a6` |
 | M0.2 Bài mẫu lên trang | Chưa làm | | |
 | M0.3 Xem trước và báo lỗi | Chưa làm | | |
 | M0.4 Đóng gói và cài thử | Chưa làm | | |
@@ -33,6 +33,14 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: Bước 1 đạt; đề xuất bước 2
+
+- **Đã làm:** ghi M0 bước 1 **Đạt** theo xác nhận của chủ dự án. Viết đề xuất công cụ và file cho bước 2 vào `plan.md`; cập nhật `architecture.md`. Chưa cài gói mới, chưa viết mã bước 2.
+- **Cách xem:** `plan.md` mục 5, "Công cụ và file của bước 2".
+- **Chưa kiểm:** các gói đề xuất mới được tra phiên bản và giấy phép của chính gói đó; chưa cài, chưa thử tương thích, chưa xem các gói kéo theo.
+- **Phát hiện:** bài mẫu `syntax.md` mục 10 thiếu `Proof` dù tiêu chí bước 2 có liệt kê; đã đề xuất bổ sung, chờ duyệt.
+- **Tiếp theo:** M0 bước 2, khi được cho phép.
 
 ### 01/12/2026: M0 bước 1, Next.js trên ổ D
 
