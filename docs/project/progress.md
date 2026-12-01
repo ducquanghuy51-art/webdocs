@@ -5,8 +5,8 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 ## Hiện tại
 
 - **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. M2 nhóm 3 (xem nhanh dẫn chiếu) đã **Đạt**. M2 nhóm 4 (bìa và ảnh) đã **Đạt**. M2 nhóm 5 (đầu và cuối sách) đã **Đạt**. M2 nhóm 6 (lệnh tạo mẫu) đã **Đạt**. Cả 6 nhóm M2 đã đạt; M2 chưa đóng. Xem tổng thể M2 **chờ bạn kiểm**.
-- **Đang chờ chủ dự án:** tự đọc cuốn mẫu, xem [bản rà soát](../reviews/2026-12-01-m2-overall.md) và chọn mã nào sửa trước khi đóng M2.
-- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm và quyết định đóng M2.
+- **Đang chờ chủ dự án:** duyệt kế hoạch sửa F1 trong [bản rà soát M2](../reviews/2026-12-01-m2-overall.md).
+- **Việc tiếp theo theo lộ trình:** sửa F1 sau khi kế hoạch được duyệt, rồi đóng M2.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -40,6 +40,11 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: lập kế hoạch sửa F1 (M2 xem tổng thể)
+
+- **Đã làm:** viết phần 2 của [bản rà soát](../reviews/2026-12-01-m2-overall.md): sửa F1, đề xuất để sau F2, F3, F4. Đang theo kế hoạch của bản rà soát này; trạng thái từng mã ghi ở đó. **Chưa sửa mã.**
+- **Tiếp theo:** chờ duyệt kế hoạch.
 
 ### 01/12/2026: M2 xem tổng thể (cách A)
 
