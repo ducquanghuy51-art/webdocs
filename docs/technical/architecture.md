@@ -49,6 +49,8 @@ mdx-book/
       theme.md          [M1]
       ui-choices.md           khi có lựa chọn nhỏ đầu tiên
       operations.md           trước M3
+    reviews/                  các bản đánh giá
+      README.md               danh sách và mẫu
 ```
 
 **Không đưa vào git:** `node_modules/` (thư viện tải về), `.next/` (Next.js tạo), `dist/`. Công cụ có thể tự tạo thêm vài file phụ; bước nào phát sinh thì ghi trong báo cáo và cập nhật file này.

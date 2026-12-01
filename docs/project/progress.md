@@ -34,6 +34,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
 
+### 01/12/2026: Nơi lưu đánh giá (trước M0)
+
+- **Đã làm:** chủ dự án duyệt; tạo `docs/reviews/README.md` (danh sách trống và mẫu); thêm quy tắc "Lưu đánh giá" vào `AGENTS.md`; cập nhật `README.md`, `architecture.md`. Chưa chép lại đánh giá cũ trên chat.
+- **Cách xem:** mở `README.md`, bấm liên kết "Đánh giá".
+- **Chưa kiểm:** chưa có bản đánh giá nào để thử quy tắc.
+- **Tiếp theo:** M0 bước 1, khi chủ dự án cho phép.
+
 ### 01/12/2026: Sắp xếp tài liệu (trước M0)
 
 - **Đã làm:** chuyển tài liệu vào `docs/project/`, `docs/authoring/`, `docs/technical/`; đổi `PLAN.md`, `PROGRESS.md` thành `plan.md`, `progress.md`; tạo `README.md`; sửa đường dẫn và quy tắc đặt tên, đặt tài liệu. Không đổi quyết định về sản phẩm, chưa viết mã.

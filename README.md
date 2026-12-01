@@ -11,6 +11,7 @@ Thư viện cá nhân hiển thị sách giáo dục, khoa học kỹ thuật th
 | Viết bài: thẻ, công thức, bài tập, hình | [Cú pháp soạn bài](docs/authoring/syntax.md) |
 | Tạo sách, thêm chương, thêm bài | [Cấu trúc sách](docs/authoring/book-structure.md) |
 | Hiểu cấu trúc thư mục và mã | [Kiến trúc](docs/technical/architecture.md) |
+| Xem lại các bản đánh giá đã yêu cầu | [Đánh giá](docs/reviews/README.md) |
 | Xem quy tắc AI phải theo | [AGENTS.md](AGENTS.md) |
 
 ## Nhóm tài liệu
@@ -20,5 +21,6 @@ Thư viện cá nhân hiển thị sách giáo dục, khoa học kỹ thuật th
 | `docs/project/` | Quản lý dự án: làm gì, đến đâu |
 | `docs/authoring/` | Soạn sách |
 | `docs/technical/` | Phát triển và vận hành |
+| `docs/reviews/` | Các bản đánh giá, so sánh, rà soát |
 
 Ở thư mục gốc, `AGENTS.md` chứa quy tắc, `CLAUDE.md` chỉ dùng để nạp file đó.
