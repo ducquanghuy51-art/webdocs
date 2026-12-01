@@ -318,7 +318,7 @@ Tên file có thể thay đổi nhỏ khi làm; mọi khác biệt phải ghi tr
 | Cho hai cuốn cùng `id` | Báo trùng `id` sách, nêu cả hai thư mục |
 | Xóa thư mục cuốn vừa chép, tải lại trang | Cuốn đó không còn trong danh sách |
 
-##### Cách làm và file của bước 3 (đề xuất, chờ duyệt)
+##### Cách làm và file của bước 3 (đã duyệt ngày 01/12/2026, cùng tiêu chí bước 3)
 
 **Không thêm gói npm nào.** Nếu khi làm thấy cần, AI dừng lại hỏi.
 
