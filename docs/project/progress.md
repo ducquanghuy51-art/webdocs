@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1 (chữ và màu), AI đã làm xong phần mình.
-- **Đang chờ chủ dự án:** đã chốt công thức cách B. Còn tự kiểm các mục khác của nhóm 1 (plan.md) và xác nhận đạt.
-- **Việc tiếp theo theo lộ trình:** đóng M1 nhóm 1; sau đó chuẩn bị M1 nhóm 2 (bố cục).
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1 (chữ và màu) đã đạt; nhóm 2 chưa làm.
+- **Đang chờ chủ dự án:** M1 nhóm 1 đã **Đạt**. Duyệt đề xuất M1 nhóm 2 (bố cục) ở plan.md và cho phép làm.
+- **Việc tiếp theo theo lộ trình:** M1 nhóm 2.
 - **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
 
 ## Bảng tổng quan
@@ -19,7 +19,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M0.2 Bài mẫu lên trang | **Đạt** | 01/12/2026 | `5e184a5` |
 | M0.3 Xem trước và báo lỗi | **Đạt** | 01/12/2026 | `845f6b8` |
 | M0.4 Đóng gói và cài thử | **Đạt** | 01/12/2026 | `ace757b` |
-| M1.1 Chữ và màu | Chờ bạn kiểm | | Xem nhật ký |
+| M1.1 Chữ và màu | **Đạt** | 01/12/2026 | `047a060` |
 | M1.2 Bố cục | Chưa làm | | |
 | M1.3 Khối nền | Chưa làm | | |
 | M1.4 Khối bổ trợ | Chưa làm | | |
@@ -33,6 +33,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: Nhóm 1 đạt; đề xuất nhóm 2
+
+- **Đã làm:** ghi M1 nhóm 1 **Đạt** theo xác nhận của chủ dự án. Khảo sát bố cục và đầu chương của bản mẫu cũ (chỉ đọc). Viết đề xuất nhóm 2 vào `plan.md`. Chưa viết mã, chưa cài gói mới.
+- **Cách xem:** `plan.md`, mục "M1 nhóm 2: bố cục".
+- **Chưa kiểm:** `remark-gfm` chưa cài, chưa thử; ba phương án đầu trang chưa dựng.
+- **Tiếp theo:** M1 nhóm 2, khi được cho phép.
 
 ### 01/12/2026: Chốt công thức cách B, gỡ cách A
 

@@ -1,6 +1,6 @@
 # Theme `classic`
 
-Tên ở dự án cũ: `co-dien`. Hiện mới có **chữ và màu** (M1 nhóm 1, đang chờ chủ dự án kiểm). Bố cục thuộc nhóm 2, kiểu dáng các khối thuộc nhóm 3.
+Tên ở dự án cũ: `co-dien`. Hiện mới có **chữ và màu** (M1 nhóm 1, chủ dự án xác nhận đạt ngày 01/12/2026). Bố cục thuộc nhóm 2, kiểu dáng các khối thuộc nhóm 3.
 
 ## 1. Cách dùng
 

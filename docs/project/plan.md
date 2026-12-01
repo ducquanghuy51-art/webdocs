@@ -433,6 +433,49 @@ Trong nhóm này, A và B đặt cạnh nhau trên một trang so sánh. Tạm d
 
 **Không kiểm được trong nhóm này:** điện thoại thật; AI chỉ xem được bằng trình duyệt trong ứng dụng, nên Firefox, Safari phải do chủ dự án thử nếu cần.
 
+### M1 nhóm 2: bố cục (đề xuất, chờ duyệt)
+
+Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS mẫu cũ (bố cục "lề sách" mà chủ dự án đã chọn ở dự án cũ).
+
+**Đạt được:**
+
+- **Cột đọc** rộng 29em (khoảng 609px ở chữ 21px). Màn hình từ 960px: cột chữ lệch trái, lề phải rộng 220px cho ghi chú, cả khối canh giữa trang. Hẹp hơn: một cột canh giữa, ghi chú nằm trong dòng và thụt vào.
+- **Đầu chương:** chữ "Chương" kiểu nhãn, số La Mã lớn màu nhấn, tiêu đề mảnh, họa tiết hình thoi giữa hai đường kẻ đôi. Hiện dần một lần khi mở, dưới một giây, không chạy khi người đọc chọn giảm chuyển động.
+- **Ghi chú ở lề:** chú thích `[^ten]` (đã có trong cú pháp, chưa được hỗ trợ) hiện thành ghi chú đánh số ở lề.
+- **Khoảng trắng dọc** giữa tiêu đề, đoạn và khối theo mức "Vừa" của bản mẫu.
+
+**Chưa có:** mục lục, nút chuyển bài, trang bìa (M2); viền, vạch, nhãn của khối (nhóm 3); lời đề từ và chữ cái đầu lớn (cú pháp chưa có); bản in. **Không có phụ đề chương**, vì `chapter.yaml` chưa có trường này.
+
+**Kiểu đầu trang: dựng 3 phương án để chọn bằng mắt.** Bản cũ mỗi chương là một trang, còn bản mới mỗi **bài** là một trang, nên bản mẫu cũ không quyết định được điểm này.
+
+| Phương án | Bài đầu chương | Các bài sau |
+|---|---|---|
+| **A** (tạm dùng) | Đầu chương đầy đủ (số La Mã, tên chương, họa tiết), rồi tên bài | Một dòng nhỏ "Chương I · tên chương", rồi tên bài |
+| **B** | Mỗi bài một đầu trang lớn: số La Mã, tên bài, tên chương, họa tiết | Giống bài đầu |
+| **C** | Mọi bài giống nhau, gọn: dòng nhỏ ghi chương, tên bài, họa tiết | Giống bài đầu |
+
+**Công cụ thêm từ npm:** `remark-gfm` 4.0.1 (MIT, tra ngày 01/12/2026, chưa cài) để đọc chú thích. Gói này còn bật bảng, gạch ngang chữ, ô đánh dấu; những thứ chưa hỗ trợ **vẫn phải bị báo lỗi**. Bảng thuộc nhóm 3.
+
+**Thay đổi dữ liệu:** JSON của bài thêm tên chương và vị trí bài trong chương, nên số phiên bản định dạng tăng từ 1 lên 2.
+
+**File dự kiến:** `src/core/document.ts`, `src/compiler/` (đọc chú thích, thêm dữ liệu chương); `src/reader/` thêm đầu trang bài và ghi chú lề; `src/reader/themes/classic/` thêm CSS bố cục; trong `demo/`: nút đổi phương án đầu trang, nút khung "Máy tính rộng (1280)" vì khung xem hiện hẹp hơn 960px, cập nhật trang đối chiếu; thêm test; cập nhật tài liệu.
+
+**Sách mẫu:** thêm một bài thứ hai cho chương 1 và một chương 2 có một bài vào `books/derivative/`, để kiểm đầu trang của bài sau và số La Mã II. Nội dung ngắn do AI viết, chủ dự án cần xem lại phần toán.
+
+| Chủ dự án tự kiểm | Phải thấy |
+|---|---|
+| Mở bài đầu chương, bấm ba phương án đầu trang, rồi mở bài thứ hai | Mỗi phương án đúng như bảng trên; chọn một |
+| Mở bài ở chương 2 | Số La Mã **II**; khối đầu tiên đánh số **2.1** |
+| Đặt cạnh trang đối chiếu, ở cửa sổ rộng | Bề rộng cột, vị trí ghi chú, đầu chương và khoảng cách giống bản mẫu (khối còn khác) |
+| Thêm một chú thích vào đoạn thường và một chú thích trong khối `Definition` | Cửa sổ rộng: cả hai nằm ở lề phải, thẳng hàng, không đè nhau. Hẹp: nằm trong dòng, thụt vào |
+| Đặt ba chú thích sát nhau | Không đè lên nhau |
+| Xem khung điện thoại, máy tính bảng, máy tính, máy tính rộng | Không cuộn ngang cả trang; công thức dài cuộn trong chỗ của nó |
+| Đếm số chữ một dòng ở cửa sổ rộng | Khoảng 60 đến 80 ký tự |
+| Gõ bảng Markdown hoặc `~~chữ~~` | Build báo chưa hỗ trợ |
+| Bật "giảm chuyển động" của hệ điều hành, mở lại bài | Đầu chương hiện ngay, không có hiệu ứng |
+
+**Không kiểm được trong nhóm này:** điện thoại thật, Firefox, Safari, bản in.
+
 ### Giới hạn của việc kiểm chứng
 
 - Test tự động do chính AI viết, nên `npm run check` đạt **chưa đủ** chứng minh đúng. Các bảng trên là phần chủ dự án kiểm độc lập.
