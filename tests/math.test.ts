@@ -10,7 +10,7 @@ const SPACE = '<mspace width="0.1667em"/>';
  * thành khoảng trắng không ngắt (U+00A0) để giữ khoảng; ở đây coi như khoảng trắng thường.
  */
 const shown = (tex: string) =>
-  renderMath(tex, false)
+  renderMath(tex, false, "mathml")
     .replace(/<annotation[\s\S]*?<\/annotation>/, "")
     .replaceAll(" ", " ");
 
@@ -88,29 +88,93 @@ describe("thứ cách A không vẽ được thì phải báo, không âm thầm
     ["\\begin{array}{c|c} a & b \\end{array}", /đường kẻ/],
     ["\\begin{array}{cc} a & b \\\\ \\hline c & d \\end{array}", /đường kẻ/],
   ])("%s", (tex, message) => {
-    expect(mathmlLimitation(renderMath(tex, true))).toMatch(message);
+    expect(mathmlLimitation(renderMath(tex, true, "mathml"))).toMatch(message);
   });
 
   it.each(["x^2", "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}", "\\begin{aligned} a &= b \\end{aligned}"])(
     "%s không bị chặn",
     (tex) => {
-      expect(mathmlLimitation(renderMath(tex, true))).toBeUndefined();
+      expect(mathmlLimitation(renderMath(tex, true, "mathml"))).toBeUndefined();
     },
   );
 });
 
 describe("đầu ra", () => {
-  it("chỉ gồm thẻ math, không còn lớp bọc của KaTeX; công thức riêng dòng được đánh dấu", () => {
-    expect(renderMath("x", false)).toMatch(/^<math[\s\S]*<\/math>$/);
-    expect(renderMath("x", true)).toContain('display="block"');
+  it("cách A chỉ gồm thẻ math; công thức riêng dòng được đánh dấu", () => {
+    expect(renderMath("x", false, "mathml")).toMatch(/^<math[\s\S]*<\/math>$/);
+    expect(renderMath("x", true, "mathml")).toContain('display="block"');
   });
 
-  it("không chèn được HTML qua công thức", () => {
-    expect(renderMath("a < b", false)).toContain("&lt;");
-    expect(renderMath("\\text{<img src=x>}", false)).not.toContain("<img");
+  it.each(["mathml", "katex-html"] as const)("%s: không chèn được HTML qua công thức", (style) => {
+    expect(renderMath("a < b", false, style)).toContain("&lt;");
+    expect(renderMath("\\text{<img src=x>}", false, style)).not.toContain("<img");
   });
 
-  it("vẫn dựng được cách B để so sánh", () => {
-    expect(renderMath("x", false, "katex-html")).toContain('class="katex');
+  it("mặc định là cách B", () => {
+    expect(renderMath("x", false)).toContain('class="katex-html"');
+  });
+});
+
+// Yêu cầu: chữ Việt trong \text{...} phải là chữ liền, KaTeX không tự chồng dấu rời.
+describe("cách B: chữ tiếng Việt trong công thức", () => {
+  /** Chỉ lấy phần nhìn thấy, bỏ phần MathML dành cho trình đọc màn hình. */
+  const visible = (tex: string) => {
+    const html = renderMath(tex, false);
+    return html.slice(html.indexOf('class="katex-html"')).replaceAll(" ", " ");
+  };
+  const textOnly = (html: string) => html.replace(/^[^>]*>/, "").replace(/<[^>]+>/g, "");
+  // Đủ 12 chữ cái nguyên âm × 6 thanh, cùng chữ đ; viết tay để đối chiếu.
+  const ALPHABET =
+    "aàáảãạăằắẳẵặâầấẩẫậeèéẻẽẹêềếểễệiìíỉĩịoòóỏõọôồốổỗộơờớởỡợuùúủũụưừứửữựyỳýỷỹỵđ";
+
+  it.each([ALPHABET, ALPHABET.toUpperCase()])("giữ nguyên từng chữ, không chồng dấu: %s", (letters) => {
+    const html = visible(`\\text{${letters}}`);
+    expect(textOnly(html)).toContain(letters.normalize("NFC"));
+    expect(html).not.toContain("accent");
+  });
+
+  it.each(["\\text{mọi giá trị đạo hàm}", "\\textbf{Kết luận: đúng}", "\\textit{nếu và chỉ nếu}"])(
+    "%s không chồng dấu",
+    (tex) => {
+      expect(visible(tex)).not.toContain("accent");
+    },
+  );
+
+  it("chữ gõ dạng dấu rời (NFD) cũng được ghép lại", () => {
+    const html = visible(`\\text{${"nếu".normalize("NFD")}}`);
+    expect(textOnly(html)).toContain("nếu".normalize("NFC"));
+  });
+
+  // KaTeX ghi chiều cao nó dùng để dàn vào "katex-strut". Chữ hoa hai dấu cao hơn hẳn
+  // chữ "M" (khoảng 0,68 em), nên chiều cao này phải lớn hơn, và dấu nặng phải có phần sâu.
+  const strut = (tex: string) => {
+    const style = /class="katex-strut" style="height:([\d.]+)em;(?:vertical-align:-([\d.]+)em;)?"/.exec(
+      visible(tex),
+    );
+    if (!style) throw new Error("Không thấy katex-strut.");
+    const depth = Number(style[2] ?? 0);
+    return { height: Number(style[1]) - depth, depth };
+  };
+
+  it("KaTeX chừa đủ chiều cao cho chữ hai dấu và chiều sâu cho dấu nặng", () => {
+    expect(strut("\\text{M}").height).toBeLessThan(0.7);
+    for (const tex of ["\\text{Ễ}", "\\textbf{Ổ}", "\\textit{Ắ}"]) {
+      expect(strut(tex).height).toBeGreaterThanOrEqual(0.95);
+    }
+    expect(strut("\\text{Ộ}").depth).toBeGreaterThanOrEqual(0.25);
+    expect(strut("\\text{ế}").height).toBeGreaterThanOrEqual(0.75);
+  });
+
+  it("chữ toán thường không đổi chiều cao", () => {
+    expect(strut("x").height).toBeCloseTo(0.4306, 3);
+    expect(strut("\\text{M}").height).toBeCloseTo(0.6833, 3);
+  });
+
+  it("dấu toán học như \\hat vẫn là dấu đặt trên chữ", () => {
+    expect(visible("\\hat{x}")).toContain("accent");
+  });
+
+  it("chữ có dấu ngoài \\text{...} vẫn bị báo lỗi", () => {
+    expect(() => renderMath("đạo = 1", false)).toThrow();
   });
 });

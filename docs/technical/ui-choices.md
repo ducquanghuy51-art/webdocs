@@ -4,7 +4,9 @@ Theo quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Lựa chọn nhỏ chưa
 
 | Ngày | Chọn gì | Vì sao | Xem ở đâu | Trạng thái |
 |---|---|---|---|---|
-| 01/12/2026 | Công thức: dựng hai phương án A và B, tạm dùng A | Theo đề xuất đã duyệt | `/math` | **Chờ chủ dự án chọn** |
+| 01/12/2026 | Công thức: dựng hai phương án A và B | Theo đề xuất đã duyệt. Chủ dự án chọn thử sửa chữ ở B | `/math` | **Đang dùng thử B, chờ xác nhận** |
+| 01/12/2026 | Cỡ công thức KaTeX 1,08 lần chữ thân bài (mặc định của KaTeX là 1,21) | Mặc định trông to hơn hẳn chữ EB Garamond; chọn bằng mắt | Mọi công thức | Đã áp dụng |
+| 01/12/2026 | Chiều cao chữ Việt trong công thức: đo theo nhóm, lấy giá trị lớn nhất mỗi nhóm | Chừa đủ chỗ cho dấu; một số chữ được chừa dư một chút | `/math`, mẫu phân số, căn, khung | Đã áp dụng |
 | 01/12/2026 | Nạp thêm EB Garamond 600 nghiêng | Chữ vừa đậm vừa nghiêng không bị trình duyệt giả lập | Bài có `***chữ***` | Đã áp dụng |
 | 01/12/2026 | Tiêu đề `###`: cỡ 1,1 lần chữ thân bài, nghiêng, không đậm | Bản mẫu cũ không quy định; theo cách phân cấp bằng nghiêng và cỡ chữ | Bài có `###` | Đã áp dụng |
 | 01/12/2026 | Màn hình hẹp hơn 600px: đoạn thân bài canh trái | Bản mẫu cho phép canh trái nếu canh đều làm giãn chữ xấu; chọn mốc 600px | Khung điện thoại | Đã áp dụng |

@@ -50,7 +50,8 @@ mdx-book/
       parse-lesson.ts         đọc một bài MDX, kiểm thẻ và thuộc tính
       number-book.ts          kiểm id trùng, đánh số, điền chữ cho Ref
       render-math.ts          dựng công thức
-      mathml-fixes.ts   [M1]  sửa MathML của KaTeX
+      mathml-fixes.ts   [M1]  sửa MathML của KaTeX (cách A, sẽ bỏ nếu chốt B)
+      vietnamese-text.ts [M1] cho KaTeX biết chữ Việt và chiều cao của chúng
       errors.ts               lỗi nội dung kèm file, dòng, cột
       mdx-errors.ts     [B3]  chuyển lỗi của bộ đọc MDX sang tiếng Việt
       read-library.ts   [B3]  quét nhiều sách; dấu vân tay thư mục để phát hiện thay đổi
@@ -118,7 +119,7 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 
 - Trong `src/`, dòng `import` giữa các file phải ghi đuôi `.ts` hoặc `.tsx`. Khi dựng, TypeScript đổi thành `.js` (`rewriteRelativeImportExtensions`). Thiếu đuôi thì `build:lib` báo lỗi.
 - Gói gồm `dist/`, `package.json`, `README.md`. Lối vào: `mdx-books/core`, `mdx-books/compiler` (chỉ chạy trên Node), `mdx-books/reader`. Lệnh: `mdx-books build <thư mục sách>`, ghi JSON vào `.mdx-books/` tại thư mục đang đứng.
-- Dự án dùng thư viện tự cài `react` 19, nạp `mdx-books/themes/classic.css` và bọc bài trong `ClassicTheme`. Không cần CSS của KaTeX khi dùng cách hiển thị công thức hiện tại. Theme mới có chữ và màu; viền khối đang thấy ở web xem trước là kiểu tạm trong `demo/`, không theo gói.
+- Dự án dùng thư viện tự cài `react` 19, nạp `mdx-books/themes/classic.css` và bọc bài trong `ClassicTheme`. CSS của KaTeX đã được CSS theme nạp sẵn. Thư viện yêu cầu **Node 22.12 trở lên**, vì bộ dựng công thức nạp file số đo của KaTeX theo cách bản Node cũ hơn không tự nhận ra. Theme mới có chữ và màu; viền khối đang thấy ở web xem trước là kiểu tạm trong `demo/`, không theo gói.
 - `build:lib` chép thêm các file `.css` của theme vào `dist/`. Phông là phụ thuộc của gói.
 - `"private": true` để không lỡ đăng lên npm.
 - Thư viện **chưa khai phụ thuộc vào `fast*`**. Ở phép thử, dự án ngoài tự cài `fastcalc.js` từ `.tgz`. Cách khai phụ thuộc quyết khi làm thẻ `Figure`.
@@ -143,7 +144,7 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 
 Dạng chính xác nằm ở `src/core/document.ts`. Một bài gồm danh sách khối: tiêu đề, đoạn văn, danh sách, công thức, hoặc khối nội dung (`type: "block"` với `tag`, `label`, `number`, `id`, `children`). Công thức đã dựng sẵn thành HTML. `Ref` đã được điền chữ. Đổi dạng dữ liệu không tương thích thì tăng `FORMAT_VERSION`.
 
-Công thức hiện được lưu dạng MathML. `reader` chèn trực tiếp HTML **chỉ cho công thức** do compiler tạo (KaTeX với `trust: false`). Nguồn JSON phải là do compiler của dự án tạo ra.
+Công thức hiện được lưu dạng HTML của KaTeX, kèm MathML cho trình đọc màn hình. `reader` chèn trực tiếp HTML **chỉ cho công thức** do compiler tạo (KaTeX với `trust: false`). Nguồn JSON phải là do compiler của dự án tạo ra.
 
 ## Thêm một loại khối
 

@@ -1,5 +1,6 @@
 /* Theme "classic": chữ và màu (M1 nhóm 1). Bố cục thuộc nhóm 2, các khối thuộc nhóm 3.
    Giá trị lấy từ bản mẫu cũ co-dien: bảng màu C1 "Son", chữ 21px, giãn dòng 1,65. */
+@import "katex/dist/katex.min.css";
 @import "./fonts.css";
 
 [data-style="classic"] {
@@ -113,6 +114,18 @@
   font-variant-ligatures: none;
 }
 
+/* Công thức KaTeX: cỡ chữ hạ từ 1,21 xuống 1,08 lần cho cân với EB Garamond. */
+[data-style="classic"] .katex {
+  font-size: 1.08em;
+}
+
+/* Chữ trong \text{...} dùng phông của bài; ký hiệu toán (kể cả $...$ lồng bên trong) giữ phông KaTeX. */
+[data-style="classic"] .katex .text,
+[data-style="classic"] .katex .text .mord:not(.mathnormal, .mathbb, .mathcal, .mathfrak) {
+  font-family: var(--font-body);
+}
+
+/* Cách A (chỉ còn ở trang so sánh). */
 [data-style="classic"] math {
   font-family: var(--font-math);
 }

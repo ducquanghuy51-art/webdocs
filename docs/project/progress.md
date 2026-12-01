@@ -5,9 +5,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 ## Hiện tại
 
 - **Giai đoạn:** M0 đã đóng. M1 nhóm 1 (chữ và màu), AI đã làm xong phần mình.
-- **Đang chờ chủ dự án:** tự kiểm nhóm 1 và **chọn cách hiển thị công thức** (A hoặc B).
-- **Việc tiếp theo theo lộ trình:** áp dụng lựa chọn công thức và đóng nhóm 1; sau đó M1 nhóm 2 (bố cục).
-- **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: cách A chưa vẽ được gạch bỏ, đóng khung, đường kẻ bảng (build chặn) và căn cột khác chuẩn; cách B lệch dấu ở một số chữ Việt; đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
+- **Đang chờ chủ dự án:** tự kiểm nhóm 1 và **xác nhận dùng cách B** (đã sửa chữ Việt).
+- **Việc tiếp theo theo lộ trình:** nếu xác nhận B thì bỏ cách A, đóng nhóm 1; sau đó chuẩn bị M1 nhóm 2 (bố cục).
+- **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
 
 ## Bảng tổng quan
 
@@ -33,6 +33,20 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: Sửa chữ Việt ở cách B, dùng thử
+
+**Đã làm:** thêm `src/compiler/vietnamese-text.ts`; đặt B làm mặc định; CSS theme nạp CSS KaTeX, cho chữ trong `\text` dùng phông bài, cỡ công thức 1,08; bỏ việc chặn build đối với gạch bỏ, khung, đường kẻ (chỉ cần cho A); thêm mẫu thử vào `/math`; gói lên 0.3.0 và cài lại ở dự án thử. **Yêu cầu Node của thư viện đổi từ 20.9 lên 22.12.** Cách A và phông STIX vẫn còn.
+
+**Chủ dự án tự kiểm:** `npm run dev`, mở `/math` (liên kết đầu trang xem bài), xem cột B; gõ công thức chữ Việt của mình vào bài.
+
+**AI đã kiểm:** `npm run check` đạt, 98 test, gồm: đủ bảng chữ cái thường và hoa được giữ liền; chiều cao, chiều sâu; `\hat` vẫn là dấu toán; chữ có dấu ngoài `\text` vẫn báo lỗi. Trên trang: dấu không bị nét phân số, căn, khung, gạch trên, gạch dưới chạm trong mẫu thử; bài mẫu ở khung 375 không cuộn ngang; không gọi địa chỉ ngoài; mở thẻ mới không có lỗi console. Thư viện đã dựng chạy bằng Node thuần; dự án thử build được bài có công thức chữ Việt.
+
+**Lỗi gặp khi làm, đã sửa:** phép dò vài chữ bỏ sót "ì", "í" (test quét cả bảng chữ cái bắt được); lần sửa đầu chữ liền nhưng nét cắt ngang dấu (thấy khi nhìn mẫu khó); khai báo kiểu làm hỏng bước dựng thư viện. Một kỳ vọng test viết sai ("Ặ" chỉ có một dấu phía trên). Trong lúc sửa dở, máy chủ xem trước báo lỗi 500 (`fontMetricsData is not defined`); sau khi sửa xong không còn.
+
+**Chưa kiểm:** trang `/math` ngoài các mẫu đã thử; trang dự án thử bằng trình duyệt ở bản 0.3.0 (mới kiểm build); Node 22.12 đến 22.19; trình đọc màn hình; Firefox, Safari; điện thoại thật; ngắt mạng thật.
+
+**Tiếp theo:** chủ dự án kiểm và xác nhận.
 
 ### 01/12/2026: M1 nhóm 1, chữ và màu
 

@@ -3,11 +3,14 @@ import katex from "katex";
 import "katex/contrib/mhchem";
 
 import { fixMathml } from "./mathml-fixes.ts";
+import { registerVietnameseText, restoreAccentedI } from "./vietnamese-text.ts";
+
+registerVietnameseText();
 
 /**
- * "mathml": trình duyệt dàn công thức bằng phông của theme.
- * "katex-html": KaTeX dàn bằng phông riêng; chỉ còn dùng cho trang so sánh cho tới khi
- * chủ dự án chọn xong.
+ * "katex-html" (đang dùng thử làm mặc định): KaTeX dàn ký hiệu toán bằng phông riêng;
+ * chữ trong \text{...} dùng phông của theme.
+ * "mathml": trình duyệt dàn công thức; còn giữ để so sánh cho tới khi chủ dự án chốt.
  */
 export type MathStyle = "mathml" | "katex-html";
 
@@ -26,8 +29,13 @@ export function mathmlLimitation(mathml: string): string | undefined {
 }
 
 /** Trả về HTML của công thức. Công thức sai thì ném lỗi. */
-export function renderMath(tex: string, displayMode: boolean, style: MathStyle = "mathml"): string {
-  const html = katex.renderToString(tex, {
+export function renderMath(
+  tex: string,
+  displayMode: boolean,
+  style: MathStyle = "katex-html",
+): string {
+  // NFC: chữ gõ dạng "chữ gốc + dấu rời" được ghép lại trước khi KaTeX đọc.
+  const html = katex.renderToString(tex.normalize("NFC"), {
     displayMode,
     throwOnError: true,
     // Không cho phép các lệnh chèn liên kết hay HTML.
@@ -39,7 +47,7 @@ export function renderMath(tex: string, displayMode: boolean, style: MathStyle =
       errorCode === "unknownSymbol" || errorCode === "symbolNotInFont" ? "ignore" : "error",
     output: style === "mathml" ? "mathml" : "htmlAndMathml",
   });
-  if (style === "katex-html") return html;
+  if (style === "katex-html") return restoreAccentedI(html);
   // Bỏ lớp bọc "katex" của KaTeX, để kiểu chữ chỉ do theme quyết.
   const math = /<math[\s\S]*<\/math>/.exec(html)?.[0];
   if (!math) throw new Error("KaTeX không trả về MathML.");

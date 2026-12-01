@@ -414,6 +414,8 @@ Bảng này cụ thể hóa dòng "1. Chữ và màu" ở trên.
 
 Trong nhóm này, A và B đặt cạnh nhau trên một trang so sánh. Tạm dùng A; chọn xong thì bỏ cách còn lại.
 
+**Thay đổi ngày 01/12/2026, theo lựa chọn của chủ dự án:** sau khi thử thấy A làm mất nét gạch bỏ, khung và đường kẻ bảng, chuyển sang **dùng thử B** có sửa chữ Việt. A giữ ở trang so sánh cho tới khi chủ dự án xác nhận. Ở mục tự kiểm bên dưới, "cách được chọn" hiện là B; phông công thức so với bản cũ sẽ khác.
+
 **Bản đối chiếu:** trang mẫu cũ cần máy chủ phát triển của dự án cũ mới hiện được. Để không chạy gì trong thư mục cũ, chép CSS mẫu gốc (`co-dien/phong-cach.css`) và đoạn nội dung mẫu vào một trang đối chiếu trong `demo/`. Trang này là **bản dựng lại từ CSS gốc**, không phải trang cũ đang chạy.
 
 **File dự kiến:** `src/reader/themes/classic/` (CSS phông, màu, chữ); sửa `lesson-view.tsx`, `render-math.ts`, `package.json` (xuất `mdx-books/themes/classic.css`, chép CSS khi dựng); thêm `src/compiler/mathml-fixes.ts`; trong `demo/`: nút chủ đề, trang đối chiếu, trang so sánh công thức; thêm test; viết `docs/technical/theme.md`.

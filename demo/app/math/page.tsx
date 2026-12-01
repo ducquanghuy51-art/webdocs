@@ -4,8 +4,6 @@ import Link from "next/link";
 import { renderMath, type MathStyle } from "../../../src/compiler/render-math";
 import { ThemedArea } from "../../components/theme-choice";
 
-import "katex/dist/katex.min.css";
-
 const SAMPLES: { name: string; tex: string }[] = [
   { name: "Đạo hàm", tex: "f'(x_0) = \\lim_{x \\to x_0} \\dfrac{f(x) - f(x_0)}{x - x_0}" },
   { name: "Phân số, căn", tex: "x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}" },
@@ -13,7 +11,9 @@ const SAMPLES: { name: string; tex: string }[] = [
   { name: "Ma trận, ngoặc lớn", tex: "A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}, \\quad \\left( 1 + \\dfrac{1}{n} \\right)^n" },
   { name: "Hệ phương trình", tex: "f(x) = \\begin{cases} x^2 & \\text{nếu } x \\ge 0 \\\\ -x & \\text{nếu } x < 0 \\end{cases}" },
   { name: "Tên hàm", tex: "\\sin x + \\cos(2x) + a \\ln b + h b" },
-  { name: "Chữ Việt", tex: "\\text{Ễ Ữ Ặ Ợ ỷ, mọi giá trị đạo hàm}" },
+  { name: "Chữ Việt", tex: "\\text{Ễ Ữ Ặ Ợ ỷ, mọi giá trị đạo hàm}, \\quad \\textbf{Đúng}, \\ \\textit{nếu } x > 0" },
+  { name: "Chữ Việt trong phân số, căn, khung (kiểm dấu có chạm nét không)", tex: "\\dfrac{\\text{Ễ Ổ Ữ}}{\\text{Ễ Ộ Ặ}} + \\sqrt{\\text{Ễ Ổ Ặ}} + \\boxed{\\text{Ễ Ộ Ỵ}} + \\overline{\\text{ỄỔ}} + \\underline{\\text{ỌỴ}}" },
+  { name: "Chữ Việt ở chỉ số", tex: "S_{\\text{đáy}} \\cdot h^{\\text{Ễ}}, \\quad x \\xrightarrow{\\text{biến đổi}} y" },
   { name: "Véc-tơ, ký hiệu", tex: "\\vec{u} \\cdot \\overrightarrow{AB}, \\ \\hat{x}, \\ \\overline{z}, \\ \\alpha, \\beta, \\Delta \\in \\mathbb{R}" },
   { name: "Kiểu chữ toán", tex: "\\mathbb{R}, \\mathbb{N}, \\ \\mathcal{L}, \\mathfrak{g}, \\ \\mathbf{v}, \\boldsymbol{\\alpha}" },
   { name: "Biến đổi nhiều dòng (căn thẳng dấu bằng)", tex: "\\begin{aligned} (a+b)^2 &= (a+b)(a+b) \\\\ &= a^2 + 2ab + b^2 \\end{aligned}" },
@@ -35,9 +35,9 @@ export default function MathComparePage() {
         </p>
         <h1>So hai cách hiển thị công thức</h1>
         <p>
-          Lưu ý: ở cột A, mẫu gạch bỏ, đóng khung và đường kẻ bảng <strong>bị thiếu nét</strong>.
-          Trong bài thật, công cụ dừng và báo lỗi thay vì hiện thiếu như vậy. Mẫu biến đổi nhiều
-          dòng và hệ phương trình ở cột A cũng căn cột khác cột B.
+          Bài hiện đang dùng thử <strong>cột B</strong>, có sửa chữ Việt. Ở cột A, mẫu gạch bỏ,
+          đóng khung và đường kẻ bảng <strong>bị thiếu nét</strong>; mẫu biến đổi nhiều dòng và hệ
+          phương trình căn cột khác cột B.
         </p>
         {SAMPLES.map((sample) => (
           <section key={sample.name}>
