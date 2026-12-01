@@ -478,7 +478,7 @@ Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS m�
 
 **Không kiểm được trong nhóm này:** điện thoại thật, Firefox, Safari, bản in.
 
-### M1 nhóm 4: khối bổ trợ (đề xuất, chờ duyệt)
+### M1 nhóm 4: khối bổ trợ (đã duyệt ngày 01/12/2026)
 
 Bảng này cụ thể hóa dòng "4. Khối bổ trợ".
 
