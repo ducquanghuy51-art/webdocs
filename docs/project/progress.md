@@ -1,11 +1,11 @@
 # Tiến độ dự án mdx-books
 
-File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm thu ở [PLAN.md](PLAN.md). Quy tắc cập nhật ở [AGENTS.md](AGENTS.md).
+File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm thu ở [plan.md](plan.md). Quy tắc cập nhật ở [AGENTS.md](../../AGENTS.md).
 
 ## Hiện tại
 
 - **Giai đoạn:** trước M0. **Chưa viết mã, chưa có gì để xem trên trang.**
-- **Đang chờ chủ dự án:** duyệt tiêu chí nghiệm thu M0 (PLAN.md mục 5) và lệnh bắt đầu. Có thể chỉ cho phép bước 1.
+- **Đang chờ chủ dự án:** duyệt tiêu chí nghiệm thu M0 (plan.md mục 5) và lệnh bắt đầu. Có thể chỉ cho phép bước 1.
 - **Việc tiếp theo theo lộ trình:** M0 bước 1.
 - **Đang vướng:** không có lỗi nào được ghi nhận vì chưa chạy mã.
 
@@ -32,7 +32,14 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 ## Nhật ký
 
-Mục mới nhất nằm trên.
+Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: Sắp xếp tài liệu (trước M0)
+
+- **Đã làm:** chuyển tài liệu vào `docs/project/`, `docs/authoring/`, `docs/technical/`; đổi `PLAN.md`, `PROGRESS.md` thành `plan.md`, `progress.md`; tạo `README.md`; sửa đường dẫn và quy tắc đặt tên, đặt tài liệu. Không đổi quyết định về sản phẩm, chưa viết mã.
+- **Cách xem:** mở `README.md` rồi bấm từng liên kết.
+- **Đã kiểm:** liên kết giữa các file `.md` trỏ tới file có thật (kiểm bằng lệnh). **Chưa kiểm:** liên kết tới tiêu đề trong trang; việc công cụ AI khác đọc đúng đường dẫn mới.
+- **Tiếp theo:** M0 bước 1, khi chủ dự án cho phép.
 
 ### 01/12/2026: Chốt cấu trúc dự án (trước M0)
 

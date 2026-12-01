@@ -6,24 +6,24 @@ File này áp dụng cho mọi công cụ AI làm việc trong dự án.
 
 ## 0. Trước khi làm
 
-- Đọc file này, `PLAN.md` và `PROGRESS.md`. Đọc thêm `docs/syntax.md` và `docs/book-structure.md` khi soạn bài hoặc sửa phần xử lý nội dung.
+- Đọc file này, `docs/project/plan.md` và `docs/project/progress.md`. Đọc thêm `docs/authoring/syntax.md` và `docs/authoring/book-structure.md` khi soạn bài hoặc sửa phần xử lý nội dung.
 - Trả lời bằng tiếng Việt, dễ hiểu; thuật ngữ khó phải giải thích bằng ví dụ.
 - Khi cần chủ dự án chọn: giải thích kỹ vấn đề và hậu quả của từng cách trước, rồi mới đưa lựa chọn.
 - Giai đoạn hiện tại là thảo luận: **không viết mã khi chủ dự án chưa yêu cầu bắt đầu.**
 
 ## Bám lộ trình (quy tắc quan trọng)
 
-- Làm và bàn đúng thứ tự trong `PLAN.md`: đang ở bước nào thì chỉ làm bước đó.
+- Làm và bàn đúng thứ tự trong `docs/project/plan.md`: đang ở bước nào thì chỉ làm bước đó.
 - **Không đề xuất lặt vặt, không rẽ sang việc ngoài bước hiện tại.** Ý tưởng chưa cần thì không nêu giữa chừng.
 - Chỉ nêu việc ngoài bước hiện tại khi nó đang chặn công việc, hoặc nếu bỏ qua sẽ gây lỗi, mất dữ liệu, lộ nội dung. Nói ngắn, kèm lý do.
 - Chủ dự án hỏi sang chuyện khác: trả lời đúng câu hỏi, rồi quay lại bước đang làm.
 - Muốn đổi lộ trình thì phải được chủ dự án đồng ý.
-- **Cuối mỗi phiên làm việc và mỗi báo cáo, tự khuyến nghị việc làm tiếp, không đợi hỏi.** Khuyến nghị gồm: đang ở bước nào; **một** việc kế tiếp lấy đúng từ lộ trình trong `PLAN.md`; chủ dự án cần làm hoặc quyết gì (nếu có). Không kèm danh sách việc phụ, sửa vặt hay ý tưởng ngoài lộ trình. Bước hiện tại chưa xong thì việc kế tiếp là hoàn thành nó.
+- **Cuối mỗi phiên làm việc và mỗi báo cáo, tự khuyến nghị việc làm tiếp, không đợi hỏi.** Khuyến nghị gồm: đang ở bước nào; **một** việc kế tiếp lấy đúng từ lộ trình trong `docs/project/plan.md`; chủ dự án cần làm hoặc quyết gì (nếu có). Không kèm danh sách việc phụ, sửa vặt hay ý tưởng ngoài lộ trình. Bước hiện tại chưa xong thì việc kế tiếp là hoàn thành nó.
 
 ## 1. Phạm vi
 
 - Chỉ làm việc được yêu cầu và thứ mà sách đang soạn cần. Không tự làm ý tưởng thêm.
-- Danh sách "Chưa làm" trong `PLAN.md` không được tự đưa vào.
+- Danh sách "Chưa làm" trong `docs/project/plan.md` không được tự đưa vào.
 - Chỉ sửa file trong thư mục dự án này.
 - Các thư mục sau **chỉ đọc, không sửa**: `D:\0. Web Development`, `D:\1. mdx-books`, `D:\0. CSDL_Giao_Duc\Toán học\Sách mdx-books để bán`. Muốn dùng nội dung thì chép vào dự án rồi sửa bản chép.
 - File quy tắc của dự án khác (nằm trong các thư mục trên) không áp dụng cho dự án này.
@@ -33,7 +33,7 @@ File này áp dụng cho mọi công cụ AI làm việc trong dự án.
 
 - Ưu tiên có kết quả nhìn thấy sớm, dù còn thô, rồi làm đẹp dần.
 - Chia việc thành bước nhỏ. Sau mỗi bước, nói ngắn: đã đổi gì, mở đâu để xem.
-- Đóng gói, đăng sách, phân quyền không được làm chậm phần hiển thị, trừ việc thử rủi ro mà `PLAN.md` yêu cầu làm trước.
+- Đóng gói, đăng sách, phân quyền không được làm chậm phần hiển thị, trừ việc thử rủi ro mà `docs/project/plan.md` yêu cầu làm trước.
 
 ### Lựa chọn nhỏ chưa rõ
 
@@ -41,7 +41,7 @@ File này áp dụng cho mọi công cụ AI làm việc trong dự án.
 
 - **Chi tiết phụ** (khoảng cách, cỡ chữ phụ...): tự chọn theo tinh thần theme `classic` (tên ở dự án cũ: `co-dien`), làm tiếp.
 - **Chi tiết nổi bật** (kiểu của khối mới, đầu chương...): dựng 2–3 phương án đặt cạnh nhau trên trang xem trước, tạm dùng một phương án và làm tiếp; chủ dự án chọn khi rảnh.
-- Mỗi lựa chọn ghi một dòng vào `docs/ui-choices.md` (tạo khi có lựa chọn đầu tiên): chọn gì, vì sao, xem ở đâu.
+- Mỗi lựa chọn ghi một dòng vào `docs/technical/ui-choices.md` (tạo khi có lựa chọn đầu tiên): chọn gì, vì sao, xem ở đâu.
 - Đổi cú pháp soạn bài, thêm thư viện, đổi phạm vi hay cấu trúc lớn **không phải** lựa chọn nhỏ: phải hỏi trước.
 
 ## 3. Kiểm duyệt
@@ -71,7 +71,8 @@ Cuối mỗi mốc có một lần xem tổng thể. Mốc chỉ đóng khi ch�
 - Component không ghi cứng màu và phông; dùng biến CSS của theme, giữ quy ước `data-block`, `data-part`.
 - Khóa bí mật không đưa vào mã, không đưa vào git, không đưa xuống trình duyệt.
 - Nội dung bài khóa không được gửi xuống máy người đọc chưa có quyền, qua bất kỳ đường nào.
-- **Tên file và thư mục bằng tiếng Anh**, không dùng tiếng Việt không dấu; chữ thường, nối bằng gạch ngang. Áp dụng cho tài liệu, mã, theme và thư mục sách. Ngoại lệ về chữ hoa: `AGENTS.md`, `CLAUDE.md`, `PLAN.md`. Nội dung bên trong vẫn viết tiếng Việt. Đường dẫn của thư mục bên ngoài giữ nguyên.
+- **Tên file và thư mục bằng tiếng Anh**, không dùng tiếng Việt không dấu; chữ thường, nối bằng gạch ngang. Áp dụng cho tài liệu, mã, theme và thư mục sách. Ngoại lệ về chữ hoa: `README.md`, `AGENTS.md`, `CLAUDE.md`. Nội dung bên trong vẫn viết tiếng Việt. Đường dẫn của thư mục bên ngoài giữ nguyên.
+- **Giữ thư mục gốc gọn:** ở gốc chỉ có ba file trên và file cấu hình mà công cụ bắt buộc đặt ở gốc. Tài liệu đặt trong `docs/project/` (quản lý dự án), `docs/authoring/` (soạn sách) hoặc `docs/technical/` (phát triển, vận hành). Thêm, đổi tên hay chuyển tài liệu thì cập nhật `README.md`.
 - Tên biến, hàm trong mã bằng tiếng Anh; chú thích và thông báo lỗi cho người soạn bằng tiếng Việt.
 
 ## 6. Kiểm tra và báo cáo
@@ -83,7 +84,7 @@ Cuối mỗi mốc có một lần xem tổng thể. Mốc chỉ đóng khi ch�
 
 ### Nghiệm thu từng bước
 
-- **Trước khi làm** một bước hay một mốc, phải ghi trong `PLAN.md`: đạt được gì, chưa có gì, chủ dự án tự kiểm bằng thao tác nào và phải thấy gì. Chủ dự án đồng ý rồi mới làm.
+- **Trước khi làm** một bước hay một mốc, phải ghi trong `docs/project/plan.md`: đạt được gì, chưa có gì, chủ dự án tự kiểm bằng thao tác nào và phải thấy gì. Chủ dự án đồng ý rồi mới làm.
 - Không nới hay đổi tiêu chí sau khi đã làm để cho đạt. Muốn đổi thì nêu lý do và xin đồng ý.
 - Báo cáo cuối bước gồm: đã làm gì; lệnh thật để tự kiểm; kết quả phải thấy; AI đã tự kiểm gì; phần chưa kiểm.
 
@@ -93,11 +94,11 @@ Cuối mỗi mốc có một lần xem tổng thể. Mốc chỉ đóng khi ch�
 - Không đưa mã lên mạng (push), không đăng sách, không deploy khi chưa được yêu cầu.
 - Không dùng lệnh git làm mất lịch sử hoặc mất thay đổi chưa lưu.
 - Mỗi thời điểm chỉ một công cụ sửa mã. Thấy thay đổi không phải của mình thì dừng và báo, không ghi đè.
-- Tiến độ chỉ ghi ở `PROGRESS.md`; xem mục "Ghi tiến độ".
+- Tiến độ chỉ ghi ở `docs/project/progress.md`; xem mục "Ghi tiến độ".
 
 ### Ghi tiến độ
 
-- Sau mỗi lần làm có thay đổi file, cập nhật `PROGRESS.md` **trước khi báo cáo và trước khi commit**, để công cụ sau làm tiếp được.
+- Sau mỗi lần làm có thay đổi file, cập nhật `docs/project/progress.md` **trước khi báo cáo và trước khi commit**, để công cụ sau làm tiếp được.
 - Cập nhật cả ba phần: "Hiện tại", bảng tổng quan, nhật ký (mục mới nhất ở trên).
 - Mỗi mục nhật ký ghi: ngày, bước; đã làm gì; cách xem (lệnh, địa chỉ, điều phải thấy); đã kiểm gì và **chưa kiểm gì**; lỗi hoặc chỗ vướng; việc tiếp theo theo lộ trình.
 - Ghi đúng thực tế, gồm cả việc làm lỗi hoặc dở dang.

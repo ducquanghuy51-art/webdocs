@@ -2,7 +2,7 @@
 
 Cập nhật ngày 01/12/2026, bản 4. Mục 1 là các quyết định đã chốt. Các mục sau là đề xuất triển khai, **chờ duyệt**.
 
-**Tiến độ và trạng thái hiện tại:** xem [PROGRESS.md](PROGRESS.md).
+**Tiến độ và trạng thái hiện tại:** xem [progress.md](progress.md).
 
 ## 1. Quyết định đã chốt
 
@@ -75,7 +75,7 @@ Cập nhật ngày 01/12/2026, bản 4. Mục 1 là các quyết định đã ch
 
 ## 2. Nguyên tắc
 
-Điều chưa hài lòng ở dự án cũ: quá lớn, phức tạp; lỗi, khó tin cậy. Quy tắc làm việc cụ thể nằm trong [AGENTS.md](AGENTS.md), không chép lại ở đây.
+Điều chưa hài lòng ở dự án cũ: quá lớn, phức tạp; lỗi, khó tin cậy. Quy tắc làm việc cụ thể nằm trong [AGENTS.md](../../AGENTS.md), không chép lại ở đây.
 
 - **Giữ nhỏ:** chỉ làm thứ mà sách đang soạn cần.
 - **Thấy sớm:** có trang để xem càng sớm càng tốt, dù còn thô; mỗi bước nhỏ đều nhìn thấy được.
@@ -106,7 +106,7 @@ Khi phát triển, web demo đọc sách ngay từ thư mục trên máy, chưa 
 
 Ổ D là exFAT, không tạo được liên kết: **dùng npm, một `package.json`, không dùng workspaces**.
 
-Cây thư mục đến mức file, quy tắc phụ thuộc giữa 4 phần mã và những chỗ chưa xác định: xem [docs/architecture.md](docs/architecture.md) (**đã duyệt**). Tóm tắt: `src/` là mã thư viện (`core`, `compiler`, `reader`, `server`), `demo/` là web xem trước, `books/` là sách mẫu.
+Cây thư mục đến mức file, quy tắc phụ thuộc giữa 4 phần mã và những chỗ chưa xác định: xem [architecture.md](../technical/architecture.md) (**đã duyệt**). Tóm tắt: `src/` là mã thư viện (`core`, `compiler`, `reader`, `server`), `demo/` là web xem trước, `books/` là sách mẫu.
 
 - Các lệnh dự kiến: `new`, `dev`, `check`, `build`, `publish`, `rollback`.
 
@@ -187,18 +187,18 @@ Thư viện không quản lý đăng nhập, giỏ hàng, thanh toán, tủ sác
 | Bài tập | Mức độ, nhiều gợi ý, lời giải; mở lần lượt |
 | Phần đầu, cuối sách | Lời nói đầu, bảng ký hiệu, thuật ngữ, danh sách định lý, tài liệu tham khảo |
 
-Tên thẻ và thuộc tính ở [docs/syntax.md](docs/syntax.md); cấu trúc sách ở [docs/book-structure.md](docs/book-structure.md). Cả hai đã được duyệt.
+Tên thẻ và thuộc tính ở [syntax.md](../authoring/syntax.md); cấu trúc sách ở [book-structure.md](../authoring/book-structure.md). Cả hai đã được duyệt.
 
 ### Bộ tài liệu (đã đồng ý)
 
 | File | Nội dung | Viết khi nào |
 |---|---|---|
-| `docs/syntax.md` | Cú pháp soạn bài | Trước M0 (đã viết) |
-| `docs/book-structure.md` | Thư mục sách và các file cấu hình | Trước M0 (đã viết) |
-| `docs/architecture.md` | Cấu trúc dự án, 4 phần mã, định dạng JSON, cách thêm loại khối | Phần cấu trúc đã viết; phần còn lại trong M0 |
-| `docs/theme.md` | Quy tắc theme `classic` | M1 |
-| `docs/ui-choices.md` | Lựa chọn nhỏ AI đã tự quyết | Khi có lựa chọn đầu tiên |
-| `docs/operations.md` | Đăng sách, quay lại bản cũ, sao lưu | Trước M3 |
+| `docs/authoring/syntax.md` | Cú pháp soạn bài | Trước M0 (đã viết) |
+| `docs/authoring/book-structure.md` | Thư mục sách và các file cấu hình | Trước M0 (đã viết) |
+| `docs/technical/architecture.md` | Cấu trúc dự án, 4 phần mã, định dạng JSON, cách thêm loại khối | Phần cấu trúc đã viết; phần còn lại trong M0 |
+| `docs/technical/theme.md` | Quy tắc theme `classic` | M1 |
+| `docs/technical/ui-choices.md` | Lựa chọn nhỏ AI đã tự quyết | Khi có lựa chọn đầu tiên |
+| `docs/technical/operations.md` | Đăng sách, quay lại bản cũ, sao lưu | Trước M3 |
 
 ## 5. Lộ trình
 
@@ -234,7 +234,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 
 #### Bước 2: bài mẫu hiện trên trang (còn thô)
 
-**Đạt được:** bài mẫu ở `docs/syntax.md` mục 10 được biên dịch thành JSON và hiện trên trang. Hỗ trợ: phần đầu bài, tiêu đề, đoạn văn, công thức, `Objectives`, `Definition`, `Theorem`, `Proof`, `Ref`, `Exercise`, `Solution`. **Chưa** có theme, chưa mở lần lượt, chưa xem nhanh.
+**Đạt được:** bài mẫu ở `docs/authoring/syntax.md` mục 10 được biên dịch thành JSON và hiện trên trang. Hỗ trợ: phần đầu bài, tiêu đề, đoạn văn, công thức, `Objectives`, `Definition`, `Theorem`, `Proof`, `Ref`, `Exercise`, `Solution`. **Chưa** có theme, chưa mở lần lượt, chưa xem nhanh.
 
 Kết quả mong đợi đã ghi trong tài liệu **trước khi viết mã**.
 
@@ -287,7 +287,7 @@ Mỗi nhóm hiện trên trang xem trước. Duyệt theo ba mức; cả M1 ch�
 | 1. Chữ và màu | Phông tiếng Việt, 3 chủ đề | Đặt cạnh bản cũ ở cả 3 chủ đề; xem chữ có dấu chồng như "Ễ", "Ữ" |
 | 2. Bố cục | Đầu chương, cột đọc, lề | Xem 3 cỡ khung; công thức và bảng rộng không làm vỡ trang |
 | 3. Khối nền | Định nghĩa, định lý, chứng minh, ví dụ, công thức, bảng, mã | So với bản cũ; đúng nhãn, số |
-| 4. Khối bổ trợ | 4 nhóm ở mục 4 | Trang mẫu có đủ từng thẻ trong `docs/syntax.md`; đếm đối chiếu |
+| 4. Khối bổ trợ | 4 nhóm ở mục 4 | Trang mẫu có đủ từng thẻ trong `docs/authoring/syntax.md`; đếm đối chiếu |
 | 5. Bài tập | Mức độ, mở lần lượt, nhiều lời giải | Gợi ý mở đúng thứ tự, lời giải sau cùng, chuyển tab được; thử bằng chuột, chạm và bàn phím |
 | 6. Hình | Một hình `fast*` | Đổi 3 chủ đề, chữ và nét trong hình vẫn đọc rõ |
 

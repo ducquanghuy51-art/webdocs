@@ -2,7 +2,7 @@
 
 Phần **cấu trúc dự án** đã được chủ dự án duyệt ngày 01/12/2026. Định dạng JSON và cách thêm một loại khối sẽ được viết trong M0.
 
-File nào đã có thật, bước nào đã xong: xem [PROGRESS.md](../PROGRESS.md).
+File nào đã có thật, bước nào đã xong: xem [progress.md](../project/progress.md).
 
 ## 1. Cây thư mục
 
@@ -10,10 +10,9 @@ Nhãn `[B1]` đến `[B4]` là bước của M0 tạo ra thành phần đó; `[M
 
 ```
 mdx-book/
+  README.md             bản đồ tài liệu
   AGENTS.md             quy tắc làm việc
   CLAUDE.md             nạp AGENTS.md
-  PLAN.md               kế hoạch, tiêu chí nghiệm thu
-  PROGRESS.md           tiến độ
 
   package.json          [B1]  khai báo gói, thư viện, lệnh chạy
   package-lock.json     [B1]  khóa phiên bản thư viện (npm tự tạo)
@@ -39,12 +38,17 @@ mdx-book/
   dist/                 [B4]  bản dựng để đóng gói
 
   docs/
-    syntax.md                 cú pháp soạn bài
-    book-structure.md         cấu trúc một cuốn sách
-    architecture.md           file này
-    theme.md            [M1]
-    ui-choices.md             khi có lựa chọn nhỏ đầu tiên
-    operations.md             trước M3
+    project/                  quản lý dự án
+      plan.md                 kế hoạch, tiêu chí nghiệm thu
+      progress.md             tiến độ
+    authoring/                soạn sách
+      syntax.md               cú pháp soạn bài
+      book-structure.md       cấu trúc một cuốn sách
+    technical/                phát triển, vận hành
+      architecture.md         file này
+      theme.md          [M1]
+      ui-choices.md           khi có lựa chọn nhỏ đầu tiên
+      operations.md           trước M3
 ```
 
 **Không đưa vào git:** `node_modules/` (thư viện tải về), `.next/` (Next.js tạo), `dist/`. Công cụ có thể tự tạo thêm vài file phụ; bước nào phát sinh thì ghi trong báo cáo và cập nhật file này.
