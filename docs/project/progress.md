@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 chưa làm.
-- **Đang chờ chủ dự án:** duyệt cách chia 6 nhóm của M2 và đề xuất nhóm 1 ở plan.md.
-- **Việc tiếp theo theo lộ trình:** M2 nhóm 1 (đi lại trong sách).
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 đang làm.
+- **Đang chờ chủ dự án:** chưa có.
+- **Việc tiếp theo theo lộ trình:** làm xong M2 nhóm 1.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -26,7 +26,12 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M1.5 Bài tập | **Đạt** | 01/12/2026 | `ee7f777` |
 | M1.6 Hình | **Đạt** | 01/12/2026 | `4b601a8` |
 | M1 Xem tổng thể, đóng mốc | **Đạt** | 01/12/2026 | `db96bd5` |
-| M2 Trình đọc và sách | Chưa làm | | |
+| M2.1 Đi lại trong sách | Đang làm | | |
+| M2.2 Tùy chọn đọc | Chưa làm | | |
+| M2.3 Xem nhanh | Chưa làm | | |
+| M2.4 Bìa và ảnh | Chưa làm | | |
+| M2.5 Đầu, cuối sách | Chưa làm | | |
+| M2.6 Lệnh tạo mẫu | Chưa làm | | |
 | M3 Xuất bản và quyền đọc | Chưa làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
 | M5 Tương tác | Chưa làm | | |

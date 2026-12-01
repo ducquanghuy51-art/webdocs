@@ -392,7 +392,7 @@ Mỗi nhóm hiện trên trang xem trước. Duyệt theo ba mức; cả M1 ch�
 
 Tiêu chí chi tiết của M2 đến M5 được viết và duyệt **trước khi bắt đầu từng mốc**.
 
-### Các nhóm trong M2 (đề xuất, chờ duyệt)
+### Các nhóm trong M2 (đã duyệt ngày 01/12/2026)
 
 Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lượt; không thêm, không bớt việc. Mỗi nhóm có tiêu chí riêng, duyệt trước khi làm. Cuối M2 có lần xem tổng thể: **đọc trọn một sách mẫu nhiều chương**.
 
@@ -405,7 +405,7 @@ Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lư�
 | 5. Đầu, cuối sách | Lời nói đầu, bảng ký hiệu, thuật ngữ, danh sách định lý, tài liệu tham khảo (phụ lục tra cứu) | Có cú pháp **chưa thiết kế**, phải thiết kế và duyệt riêng |
 | 6. Lệnh tạo mẫu | Lệnh tạo sách, chương, bài mới | Làm sau cùng, khi cấu trúc sách đã đủ |
 
-### M2 nhóm 1: đi lại trong sách (đề xuất, chờ duyệt)
+### M2 nhóm 1: đi lại trong sách (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
 **Đạt được:**
 
