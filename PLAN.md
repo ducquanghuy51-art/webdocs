@@ -5,10 +5,10 @@ Cập nhật ngày 01/12/2026, bản 4. Mục 1 là các quyết định đã ch
 ## Trạng thái hiện tại
 
 - **Giai đoạn:** đang thảo luận. **Chưa viết mã.** Chỉ bắt đầu viết mã khi chủ dự án yêu cầu.
-- **Đã có:** `PLAN.md`, `AGENTS.md` (nháp), `CLAUDE.md`, `docs/syntax.md` và `docs/book-structure.md` (chờ duyệt).
+- **Đã có:** `PLAN.md`, `AGENTS.md` (nháp), `CLAUDE.md`, `docs/syntax.md` và `docs/book-structure.md` (đã duyệt).
 - **Git:** đã dùng, chỉ lưu trên máy này (chưa có bản sao ở nơi khác).
 - **Chưa có:** mã nguồn, các lớp kiểm tra tự động.
-- **Việc tiếp theo:** duyệt `docs/syntax.md` và `docs/book-structure.md` (mục 9).
+- **Việc tiếp theo:** duyệt `AGENTS.md` (mục 9).
 
 ## 1. Quyết định đã chốt
 
@@ -33,7 +33,8 @@ Cập nhật ngày 01/12/2026, bản 4. Mục 1 là các quyết định đã ch
 | Cấu trúc sách | Chương → Bài; mỗi bài là một trang |
 | Cú pháp khối | Thẻ thành phần, ví dụ `<Theorem>` |
 | Biên dịch | MDX thành dữ liệu JSON |
-| Đánh số | Tự động theo chương. Định nghĩa, định lý, bổ đề, hệ quả, ví dụ, phương pháp **đếm chung** một dãy; bài tập, hình, công thức đếm riêng |
+| Đánh số | Tự động theo chương. Định nghĩa, định lý, bổ đề, hệ quả, ví dụ, phương pháp **đếm chung** một dãy; bài tập, hình, công thức, bảng (bọc trong `Table`) đếm riêng |
+| Nhiều lời giải | Bài tập viết nhiều `Solution`, hiển thị dạng tab |
 | Tên trong bài | Thẻ, thuộc tính, `id`, giá trị bằng **tiếng Anh** |
 | Mức độ bài tập | Mỗi sách tự khai trong `book.yaml`; mặc định `basic`, `applied`, `advanced` |
 | Bài tập | Viết thẳng trong bài; sau này có thể xây cơ sở dữ liệu bài tập riêng |
@@ -207,7 +208,7 @@ Thư viện không quản lý đăng nhập, giỏ hàng, thanh toán, tủ sác
 | Bài tập | Mức độ, nhiều gợi ý, lời giải; mở lần lượt |
 | Phần đầu, cuối sách | Lời nói đầu, bảng ký hiệu, thuật ngữ, danh sách định lý, tài liệu tham khảo |
 
-Tên thẻ và thuộc tính ở [docs/syntax.md](docs/syntax.md); cấu trúc sách ở [docs/book-structure.md](docs/book-structure.md). Cả hai đang chờ duyệt.
+Tên thẻ và thuộc tính ở [docs/syntax.md](docs/syntax.md); cấu trúc sách ở [docs/book-structure.md](docs/book-structure.md). Cả hai đã được duyệt.
 
 ### Bộ tài liệu (đã đồng ý)
 
@@ -277,7 +278,6 @@ Thêm dần khi có phần mã tương ứng. **Chưa lớp nào được cài.*
 
 ## 9. Đang chờ thảo luận
 
-1. **Duyệt tài liệu trước M0:** [docs/syntax.md](docs/syntax.md) (mục 13) và [docs/book-structure.md](docs/book-structure.md) (mục 8).
-2. **Duyệt `AGENTS.md`.**
+1. **Duyệt `AGENTS.md`.**
 
-Xong 2 việc này và khi chủ dự án yêu cầu thì bắt đầu M0. Vận hành phần đăng sách (đăng, sửa lỗi sách đã bán, sao lưu) bàn trước khi làm M3.
+Xong việc này và khi chủ dự án yêu cầu thì bắt đầu M0. Vận hành phần đăng sách (đăng, sửa lỗi sách đã bán, sao lưu) bàn trước khi làm M3.

@@ -1,8 +1,8 @@
 # Cú pháp soạn bài
 
-**Chờ chủ dự án duyệt.** Chưa có công cụ nào đọc cú pháp này: các ví dụ **chưa chạy thử**, thông báo lỗi là yêu cầu đặt ra cho công cụ. Sẽ đối chiếu và cập nhật trong M0.
+**Đã được chủ dự án duyệt.** Chưa có công cụ nào đọc cú pháp này: các ví dụ **chưa chạy thử**, thông báo lỗi là yêu cầu đặt ra cho công cụ. Sẽ đối chiếu và cập nhật trong M0.
 
-Cấu trúc thư mục, `book.yaml` và `chapter.yaml` ở [book-structure.md](book-structure.md). Các điểm tài liệu này bổ sung, chưa được bàn trước, nằm ở [mục 13](#13-điểm-bổ-sung-cần-duyệt).
+Cấu trúc thư mục, `book.yaml` và `chapter.yaml` ở [book-structure.md](book-structure.md). Các điểm bổ sung đã duyệt được tóm tắt ở [mục 13](#13-điểm-bổ-sung-đã-duyệt).
 
 ## 1. Nguyên tắc
 
@@ -36,7 +36,7 @@ title: Tiếp tuyến và đạo hàm
 | Mục, tiểu mục | `## Tên mục`, `### Tên tiểu mục`. Không dùng `#`: tiêu đề bài lấy từ `title` |
 | Đậm, nghiêng | `**đậm**`, `*nghiêng*` |
 | Danh sách | `- mục` hoặc `1. mục` |
-| Bảng | Bảng Markdown. Bảng chưa được đánh số |
+| Bảng | Bảng Markdown. Cần đánh số thì bọc trong `Table` (mục 9) |
 | Liên kết ra ngoài | `[chữ](https://...)` |
 | Chú thích | `Nội dung.[^note]` và dòng `[^note]: Lời chú thích.` |
 | Đoạn mã | Khối ba dấu huyền, ghi tên ngôn ngữ, ví dụ `python` |
@@ -82,7 +82,7 @@ $$
 
 ### Bên trong khối được viết gì
 
-**Nội dung thường** gồm: đoạn văn, danh sách, bảng, đoạn mã, chú thích, công thức, `Equation`, `Figure`, `Ref`.
+**Nội dung thường** gồm: đoạn văn, danh sách, bảng, đoạn mã, chú thích, công thức, `Equation`, `Table`, `Figure`, `Ref`.
 
 - Mọi khối đều chứa được nội dung thường, trừ `Solutions` và `Steps` (chỉ chứa thẻ con của chúng).
 - Không đặt tiêu đề `##`, `###` trong khối.
@@ -90,8 +90,8 @@ $$
 
 | Khối ngoài | Được chứa thêm |
 |---|---|
-| `Example`, `Solution` | `Solutions`, `Steps` |
-| `Proof`, `Method` | `Steps` |
+| `Example` | `Solutions`, `Steps` |
+| `Solution`, `Proof`, `Method` | `Steps` |
 | `Way` | `Steps` |
 | `Exercise` | `Hint`, `Solution` |
 | `Solutions` | Chỉ `Way` |
@@ -107,6 +107,7 @@ Số có dạng **chương.thứ tự**, đếm lại từ 1 ở mỗi chương 
 | Bài tập | `Exercise` | Bài tập 1.1 |
 | Hình | `Figure` | Hình 1.1 |
 | Công thức | `Equation` | (1.1) |
+| Bảng | `Table` | Bảng 1.1 |
 
 Khối thuộc các dãy này được đánh số kể cả khi không có `id`. Các khối còn lại không đánh số.
 
@@ -329,8 +330,8 @@ Hàm hằng có đạo hàm bằng $0$ tại mọi điểm.
 
 ## 7. Nhiều cách giải và thuật toán
 
-### `Solutions` và `Way`: nhiều cách giải
-Hiển thị dạng tab. `Solutions` chứa **ít nhất hai** `Way`. Không đánh số.
+### `Solutions` và `Way`: nhiều cách giải trong ví dụ
+Dùng **ngoài bài tập**, ví dụ trong `Example`. Bài tập có nhiều cách giải thì viết nhiều `Solution` (mục 8). Hiển thị dạng tab. `Solutions` chứa **ít nhất hai** `Way`. Không đánh số.
 
 | Thẻ | Thuộc tính | Bắt buộc |
 |---|---|---|
@@ -391,11 +392,13 @@ Tìm giới hạn của tỉ số khi $x \to x_0$.
 | | `level` | Không | Một mức đã khai cho cuốn sách |
 | | `title` | Không | Tên bài |
 | `Hint` | Không có | | Một gợi ý |
-| `Solution` | Không có | | Lời giải |
+| `Solution` | `title` | Không | Một lời giải; `title` là tên tab khi có nhiều lời giải |
 
-**Thứ tự bên trong `Exercise`:** đề bài (bắt buộc), rồi các `Hint` (số lượng tùy ý, có thể không có), rồi tối đa một `Solution`.
+**Thứ tự bên trong `Exercise`:** đề bài (bắt buộc), rồi các `Hint`, rồi các `Solution`. Số gợi ý và lời giải tùy ý, có thể không có.
 
-**Khi đọc:** gợi ý và lời giải mở lần lượt theo thứ tự viết. Không chấm điểm.
+**Khi đọc:** gợi ý mở lần lượt theo thứ tự viết, sau đó mới đến phần lời giải. Không chấm điểm.
+
+**Nhiều lời giải:** viết các `Solution` liền nhau. Người đọc mở phần lời giải một lần, rồi chuyển tab để xem từng cách. Tab không có `title` được đặt tên "Cách 1", "Cách 2" theo thứ tự. Chỉ có một lời giải thì không hiện tab. Không đặt `Solutions` trong `Exercise` hay `Solution`.
 
 **Mức độ:** mặc định có `basic` (Cơ bản), `applied` (Vận dụng), `advanced` (Nâng cao). Mỗi cuốn có thể khai bộ mức riêng, xem [book-structure.md](book-structure.md). Không ghi `level` thì không hiện nhãn.
 
@@ -416,16 +419,43 @@ Rút gọn thừa số $x - 3$ trước khi lấy giới hạn.
 
 </Hint>
 
-<Solution>
+<Solution title="Phân tích thành tích">
 
 Với $x \neq 3$: $\dfrac{x^2 - 9}{x - 3} = x + 3 \to 6$ khi $x \to 3$. Vậy $f'(3) = 6$.
+
+</Solution>
+
+<Solution title="Đặt ẩn phụ">
+
+Đặt $h = x - 3 \neq 0$. Khi đó $\dfrac{(3 + h)^2 - 9}{h} = 6 + h \to 6$ khi $h \to 0$.
 
 </Solution>
 
 </Exercise>
 ```
 
-## 9. Hình và dẫn chiếu
+## 9. Bảng, hình và dẫn chiếu
+
+### `Table`: bảng được đánh số
+Dùng khi cần số bảng hoặc cần dẫn chiếu. Bảng không bọc thẻ này thì không có số.
+
+| Thuộc tính | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `id` | Không; cần khi muốn dẫn chiếu | Mã bảng |
+| `title` | Không | Tên bảng, hiển thị cạnh số bảng |
+
+Chứa **đúng một** bảng Markdown, không kèm nội dung khác. Đánh số theo dãy riêng: Bảng 1.1, kể cả khi không có `id`.
+
+```mdx
+<Table id="tbl-derivatives" title="Đạo hàm thường gặp">
+
+| Hàm số | Đạo hàm |
+|---|---|
+| $x^2$ | $2x$ |
+| $x^3$ | $3x^2$ |
+
+</Table>
+```
 
 ### `Figure`: hình có chú thích
 Mọi hình và ảnh đều dùng thẻ này, không dùng cú pháp ảnh `![...]()` của Markdown. Đánh số theo dãy riêng.
@@ -452,7 +482,7 @@ Cách viết bên trong file `*.fig.ts` **chưa định**; sẽ quyết khi th�
 
 | Thuộc tính | Bắt buộc | Ý nghĩa |
 |---|---|---|
-| `to` | Có | `id` của khối, công thức, hình, bài tập hoặc bài trong cùng cuốn sách |
+| `to` | Có | `id` của khối, công thức, bảng, hình, bài tập hoặc bài trong cùng cuốn sách |
 
 ```mdx
 Theo <Ref to="thm-continuity" />, hàm số liên tục tại điểm có đạo hàm.
@@ -525,7 +555,7 @@ Tiền tố nên dùng (công cụ không bắt buộc):
 | `Theorem` | `thm-` | `Exercise` | `exr-` |
 | `Lemma` | `lem-` | `Figure` | `fig-` |
 | `Corollary` | `cor-` | `Equation` | `eq-` |
-| `Example` | `ex-` | | |
+| `Example` | `ex-` | `Table` | `tbl-` |
 
 ## 12. Lỗi thường gặp
 
@@ -543,6 +573,8 @@ Công cụ phải **dừng build** và báo `tệp:dòng:cột` kèm lời giả
 | Lồng khối không cho phép | `Proof` trong `Theorem` | Đặt `Proof` ngay sau `Theorem` |
 | `Hint`, `Solution` đặt ngoài `Exercise` | | Đưa vào `Exercise` hoặc dùng khối khác |
 | Sai thứ tự trong bài tập | `Hint` sau `Solution` | Đề bài, gợi ý, lời giải |
+| `Solutions` đặt trong bài tập | `Solutions` trong `Exercise` hoặc `Solution` | Viết nhiều `Solution` liền nhau |
+| `Table` không chứa đúng một bảng | Hai bảng, hoặc có thêm đoạn văn | Mỗi `Table` một bảng |
 | `Solutions` chỉ có một `Way` | | Thêm cách giải hoặc bỏ `Solutions` |
 | Dẫn chiếu hỏng | `to` trỏ tới `id` không có | Sửa `id` |
 | File hình không có | `src` sai đường dẫn | Sửa đường dẫn |
@@ -550,18 +582,16 @@ Công cụ phải **dừng build** và báo `tệp:dòng:cột` kèm lời giả
 | `import`, `export`, `{...}`, HTML | `<br>`, `{1 + 1}` | Bỏ |
 | Dùng `#` hoặc đặt tiêu đề trong khối | | Dùng `##` ngoài khối |
 
-## 13. Điểm bổ sung cần duyệt
-
-Đã chốt trước: MDX, thẻ tiếng Anh, danh sách khối, dãy số chung cho các khối kiểu định lý, mức độ khai theo từng sách, bài tập viết trong bài, mở lần lượt, mỗi hình `fast*` một file.
-
-Tài liệu này **bổ sung** các điểm sau:
+## 13. Điểm bổ sung đã duyệt
 
 1. `alt` bắt buộc cho mọi hình; cấm cú pháp ảnh của Markdown.
 2. Cấm thẻ HTML.
 3. Quy tắc lồng khối ở mục 5; `Proof` đặt sau `Theorem`.
-4. `Solutions` cần ít nhất hai `Way`; mỗi bài tập tối đa một `Solution`.
-5. Số công thức viết dạng (chương.thứ tự); bảng chưa đánh số.
+4. Bài tập được viết nhiều `Solution`, hiển thị dạng tab. `Solutions` (ít nhất hai `Way`) dùng ngoài bài tập.
+5. Số công thức dạng (chương.thứ tự); bảng bọc trong `Table` được đánh số riêng.
 6. `id` không trùng trong cả cuốn, kể cả `id` chương và bài.
+
+Thay đổi cú pháp về sau phải được chủ dự án duyệt.
 
 ## 14. Chưa thiết kế
 

@@ -1,6 +1,6 @@
 # Cấu trúc một cuốn sách
 
-**Chờ chủ dự án duyệt.** Chưa có công cụ nào đọc cấu trúc này, nên ví dụ **chưa chạy thử**. Cách viết nội dung bài ở [syntax.md](syntax.md).
+**Đã được chủ dự án duyệt.** Chưa có công cụ nào đọc cấu trúc này, nên ví dụ **chưa chạy thử**. Cách viết nội dung bài ở [syntax.md](syntax.md).
 
 ## 1. Thư mục
 
@@ -152,9 +152,7 @@ Thêm chương: tạo thư mục có `chapter.yaml`, rồi thêm tên thư mục
 | `cover` trỏ tới file không có | Dừng build |
 | Thư mục chương hoặc bài không được liệt kê | **Cảnh báo**, không đưa vào sách (dùng cho bài đang soạn dở) |
 
-## 8. Điểm bổ sung cần duyệt
-
-Đã chốt trước: Chương → Bài, mỗi bài một trang, đọc thử theo chương hoặc bài, mức độ khai theo từng sách, tên tiếng Anh. Tài liệu này **bổ sung**:
+## 8. Điểm bổ sung đã duyệt
 
 1. Thứ tự đọc lấy từ danh sách trong file YAML, không lấy theo tên thư mục.
 2. Phần đọc thử khai một chỗ trong `book.yaml`.
