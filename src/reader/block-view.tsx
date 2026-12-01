@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 
 import type { ContentBlock } from "../core/document.ts";
+import { BookImage } from "./book-image.tsx";
+import type { AssetUrl } from "./links.ts";
 
 interface BlockViewProps {
   block: ContentBlock;
@@ -8,6 +10,8 @@ interface BlockViewProps {
   children: ReactNode;
   /** Phần đứng sau thân khối, ví dụ gợi ý và lời giải của bài tập. */
   after?: ReactNode;
+  /** Chỉ khối Figure dùng ảnh có sẵn cần tới. */
+  assetUrl?: AssetUrl;
 }
 
 /** Hình được phóng tối đa chừng này lần cỡ gốc: chữ 11 đơn vị trong hình thành khoảng 16px. */
@@ -34,7 +38,7 @@ function headParts(block: ContentBlock, title: ReactNode) {
 }
 
 /** Khung của một khối. Kiểu dáng do theme quyết, bám vào data-block và data-part. */
-export function BlockView({ block, title, children, after }: BlockViewProps) {
+export function BlockView({ block, title, children, after, assetUrl }: BlockViewProps) {
   const kind = block.tag.toLowerCase();
 
   // Chứng minh thu gọn được, mở sẵn; trình duyệt lo bàn phím và trạng thái đóng mở.
@@ -90,18 +94,28 @@ export function BlockView({ block, title, children, after }: BlockViewProps) {
       </div>
     );
   }
-  if (block.tag === "Figure" && block.figure) {
+  if (block.tag === "Figure" && (block.figure || block.image)) {
     return (
       <figure id={block.id} data-block={kind}>
         {/* SVG này do compiler tạo từ file hình và đã kiểm theo danh sách cho phép. Phần
             mô tả bằng chữ đặt ở khung ngoài; trình đọc màn hình đọc nó thay cho nét vẽ. */}
-        <div
-          data-part="art"
-          role="img"
-          aria-label={block.figure.alt}
-          style={{ maxWidth: Math.round(block.figure.width * FIGURE_SCALE) }}
-          dangerouslySetInnerHTML={{ __html: block.figure.svg }}
-        />
+        {block.figure ? (
+          <div
+            data-part="art"
+            role="img"
+            aria-label={block.figure.alt}
+            style={{ maxWidth: Math.round(block.figure.width * FIGURE_SCALE) }}
+            dangerouslySetInnerHTML={{ __html: block.figure.svg }}
+          />
+        ) : null}
+        {block.image ? (
+          <BookImage
+            image={block.image}
+            lessonId={block.image.lessonId}
+            alt={block.image.alt}
+            assetUrl={assetUrl}
+          />
+        ) : null}
         <figcaption data-part="caption">
           <span data-part="label">{heading(block)}</span>
           {block.children.length ? <div data-part="body">{children}</div> : null}

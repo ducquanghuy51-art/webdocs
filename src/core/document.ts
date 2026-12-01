@@ -1,10 +1,11 @@
 // Dạng dữ liệu JSON mà compiler tạo ra và reader hiển thị.
 
+import type { FigureImage, ImageFile } from "./assets.ts";
 import type { BlockTag } from "./blocks.ts";
 import type { CodeLanguage } from "./languages.ts";
 
 /** Tăng số này khi dạng dữ liệu thay đổi không tương thích. */
-export const FORMAT_VERSION = 7;
+export const FORMAT_VERSION = 8;
 
 /** Một mẩu mã. `kind` chỉ có ở phần được tô màu. */
 export interface CodeToken {
@@ -37,8 +38,10 @@ export interface ContentBlock {
   levelLabel?: string;
   /** Nguồn của lời đề từ. */
   source?: string;
-  /** Chỉ có ở khối Figure. Phần `children` là chú thích. */
+  /** Chỉ có ở khối Figure vẽ bằng file *.fig.ts. Phần `children` là chú thích. */
   figure?: FigureArt;
+  /** Chỉ có ở khối Figure dùng ảnh có sẵn. Mỗi Figure có đúng một trong `figure`, `image`. */
+  image?: FigureImage;
   children: BlockNode[];
 }
 
@@ -78,6 +81,12 @@ export interface BookDocument {
   formatVersion: number;
   id: string;
   title: string;
+  subtitle?: string;
+  authors?: string[];
+  /** Lời giới thiệu, mỗi phần tử một đoạn chữ trơn. */
+  description?: string[];
+  /** Ảnh bìa. Ai cũng xem được, kể cả người chưa mua. */
+  cover?: ImageFile;
   chapters: {
     id: string;
     title: string;

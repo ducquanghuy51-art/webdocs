@@ -14,7 +14,7 @@ export default async function LessonPreviewPage({
   return (
     <div data-part="preview">
       <p data-part="links">
-        <Link href={`/books/${bookPath}`}>← Danh sách bài</Link>
+        <Link href={`/books/${bookPath}`}>← Trang sách</Link>
         <a href={`/compare/${bookPath}/${lessonPath}`}>Đối chiếu bản cũ</a>      </p>
       <DeviceFrame src={`/frame/${bookPath}/${lessonPath}`} title="Xem trước bài" />
     </div>

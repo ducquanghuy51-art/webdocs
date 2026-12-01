@@ -1,0 +1,219 @@
+/* Trang sách, bìa và ảnh (M2 nhóm 4). Theo tinh thần classic: chữ, đường kẻ mảnh,
+   không tô nền, không bóng đổ. */
+
+/* ---------- Ảnh trong bài: không phóng quá cỡ gốc, không rộng quá cột ---------- */
+
+[data-style="classic"] [data-block="figure"] > [data-part="image"] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+[data-style="classic"] [data-part="missing-image"] {
+  padding: 1em;
+  border: 1px dashed var(--control);
+  color: var(--muted);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* ---------- Khung trang sách ---------- */
+
+[data-style="classic"] [data-part="book-shell"] {
+  display: flow-root;
+  max-width: calc(29em + 32px);
+  margin: 0 auto;
+  padding: 0 16px 72px;
+}
+
+[data-style="classic"] [data-block="book-page"]:not([data-block="chapter"]) {
+  margin: 2em 0 0;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+[data-style="classic"] [data-part="book-title"] {
+  margin: 0.8em 0 0.2em;
+  font-size: 2em;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+[data-style="classic"] [data-block="book-page"] [data-part="subtitle"] {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+[data-style="classic"] [data-block="book-page"] [data-part="authors"] {
+  margin: 0.6em 0 0;
+  font-size: 0.85em;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] [data-block="book-page"] [data-part="start"] {
+  display: inline-block;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin-top: 1.4em;
+  padding: 0 1.6em;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  line-height: 42px;
+  text-decoration: none;
+}
+
+[data-style="classic"] [data-block="book-page"] [data-part="start"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[data-style="classic"] [data-block="book-page"] [data-part="description"] {
+  margin: 2.4em 0 0;
+  padding-top: 1.4em;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+
+[data-style="classic"] [data-block="book-page"] [data-part="description"] p {
+  margin: 0 0 0.8em;
+}
+
+/* ---------- Mục lục của trang sách: mở sẵn ---------- */
+
+[data-style="classic"] [data-part="contents"] {
+  margin-top: 2.4em;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+[data-style="classic"] [data-part="contents"] h2 {
+  margin: 1.2em 0 0.6em;
+  color: var(--accent);
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] [data-part="contents"] ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+[data-style="classic"] [data-part="contents"] [data-part="chapter"] {
+  display: block;
+  margin-top: 1.2em;
+  color: var(--muted);
+  font-style: italic;
+}
+
+[data-style="classic"] [data-part="contents"] [data-part="lessons"] {
+  padding-left: 1.2em;
+}
+
+[data-style="classic"] [data-part="contents"] [data-part="lesson-link"] {
+  display: inline-block;
+  padding: 0.3em 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+[data-style="classic"] [data-part="contents"] [data-part="lesson-link"]:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+[data-style="classic"] [data-part="contents"] [data-part="done-count"] {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+@media (pointer: coarse) {
+  [data-style="classic"] [data-part="contents"] [data-part="lesson-link"] {
+    min-height: 44px;
+    align-content: center;
+  }
+}
+
+/* ---------- Bìa ---------- */
+
+[data-style="classic"] [data-block="book-cover"]:not([data-block="chapter"]) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 15rem;
+  margin: 0 auto;
+}
+
+[data-style="classic"] [data-block="book-cover"] [data-part="image"] {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+/* Bìa chữ: khung hai đường kẻ mảnh, tên sách, họa tiết hình thoi. */
+[data-style="classic"] [data-block="book-cover"][data-variant="text"]:not([data-block="chapter"]) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8em;
+  aspect-ratio: 2 / 3;
+  padding: 1.4em 1em;
+  border: 4px double var(--control);
+  text-align: center;
+}
+
+[data-style="classic"] [data-part="cover-title"] {
+  font-size: 1.5em;
+  line-height: 1.25;
+}
+
+[data-style="classic"] [data-part="cover-subtitle"] {
+  color: var(--muted);
+  font-size: 0.8em;
+  font-style: italic;
+}
+
+[data-style="classic"] [data-part="cover-ornament"] {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+[data-style="classic"] [data-part="cover-authors"] {
+  font-size: 0.7em;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* ---------- Phương án 2: màn rộng thì bìa đứng bên cạnh ---------- */
+
+@container mdx-reader (min-width: 34em) {
+  [data-style="classic"] [data-block="book-page"][data-variant="side-cover"] > [data-part="book-intro"] {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 1.6em;
+    align-items: center;
+    text-align: left;
+  }
+}
+
+/* Trang sách không có lề ghi chú: hàng tùy chọn phía trên đứng giữa, thẳng với cột của nó.
+   Lặp [data-part] để thắng quy tắc của bố cục rộng ở trang bài. */
+[data-style="classic"] [data-part="nav-shell"][data-nav="top"]:has(~ [data-part="book-shell"]) {
+  box-sizing: border-box;
+  width: auto;
+  max-width: calc(29em + 32px);
+}
+
+[data-style="classic"] [data-nav="top"]:has(~ [data-part="book-shell"]) > [data-part="toolbar-row"] {
+  margin: 0 auto;
+}

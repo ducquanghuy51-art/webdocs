@@ -11,3 +11,9 @@ export type LessonHref = (lessonId: string) => string;
  * nhận `href`, `children` và các thuộc tính thường của thẻ `<a>`.
  */
 export type LinkComponent = ElementType;
+
+/**
+ * Từ một ảnh của sách ra địa chỉ. `file` là tên do build đặt; `lessonId` là bài chứa ảnh,
+ * `null` nếu là ảnh của cả cuốn (bìa). Máy chủ trả ảnh phải kiểm quyền đọc bài đó.
+ */
+export type AssetUrl = (asset: { lessonId: string | null; file: string }) => string;

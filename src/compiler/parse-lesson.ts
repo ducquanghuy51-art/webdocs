@@ -17,6 +17,7 @@ import {
 } from "../core/blocks.ts";
 import type { BlockNode, ColumnAlign, ContentBlock, InlineNode } from "../core/document.ts";
 import { CODE_LANGUAGES, isCodeLanguage } from "../core/languages.ts";
+import type { ImageFile } from "../core/assets.ts";
 import type { CheckedSvg } from "./check-svg.ts";
 import { CompileError } from "./errors.ts";
 import { highlightCode } from "./highlight-code.ts";
@@ -89,8 +90,11 @@ function createProcessor() {
 
 const isContent = (node: SyntaxNode) => node.type !== "footnoteDefinition";
 
-/** Chạy file hình mà `src` trỏ tới. Ném Error với lời giải thích nếu hỏng. */
-export type FigureLoader = (src: string, idPrefix: string) => CheckedSvg;
+/** Hình lấy được từ `src`: SVG do file hình vẽ, hoặc ảnh có sẵn. */
+export type LoadedFigure = CheckedSvg | { image: ImageFile };
+
+/** Chạy file hình hoặc đọc ảnh mà `src` trỏ tới. Ném Error với lời giải thích nếu hỏng. */
+export type FigureLoader = (src: string, idPrefix: string) => LoadedFigure;
 
 export function parseLesson(
   source: string,
@@ -329,7 +333,7 @@ export function parseLesson(
     block.children = children.map((child) => blockNode(child, tag));
     if (block.children.length === 0 && !spec.mayBeEmpty) fail(node, `<${tag}> không có nội dung.`);
     if (tag === "Figure") {
-      block.figure = figureArt(node, attributes.get("src") as string, attributes.get("alt") as string);
+      Object.assign(block, figureArt(node, attributes.get("src") as string, attributes.get("alt") as string));
     }
     if (spec.wraps && (block.children.length !== 1 || block.children[0]?.type !== spec.wraps)) {
       fail(
@@ -343,12 +347,13 @@ export function parseLesson(
     return block;
   }
 
-  function figureArt(node: SyntaxNode, src: string, alt: string) {
+  function figureArt(node: SyntaxNode, src: string, alt: string): Pick<ContentBlock, "figure" | "image"> {
     figureCount += 1;
     try {
       // Mỗi hình một tiền tố, để mã bên trong hai hình không trùng nhau trên trang.
-      const { svg, width } = loadFigure(src, `mdxfig-${meta.id}-${figureCount}`);
-      return { svg, width, alt };
+      const loaded = loadFigure(src, `mdxfig-${meta.id}-${figureCount}`);
+      if ("image" in loaded) return { image: { ...loaded.image, lessonId: meta.id, alt } };
+      return { figure: { svg: loaded.svg, width: loaded.width, alt } };
     } catch (error) {
       return fail(node, `Hình ${src}: ${(error as Error).message}`);
     }

@@ -47,6 +47,7 @@ describe("gói mdx-books", () => {
     expect(packed).toContain("dist/reader/themes/classic/fonts.css");
     expect(packed).toContain("dist/reader/themes/classic/layout.css");
     expect(packed).toContain("dist/reader/themes/classic/blocks.css");
+    expect(packed).toContain("dist/reader/themes/classic/book.css");
     const fonts = readFileSync("src/reader/themes/classic/fonts.css", "utf8");
     const used = [...fonts.matchAll(/@fontsource\/[a-z0-9-]+/g)].map((m) => m[0]);
     for (const name of new Set(used)) expect(Object.keys(manifest.dependencies)).toContain(name);

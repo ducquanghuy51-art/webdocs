@@ -4,6 +4,7 @@ import { useCallback, type ReactNode } from "react";
 
 import type { PreviewResult } from "../../src/core/preview";
 import { PreviewProvider } from "../../src/reader/preview";
+import { demoAssetUrl } from "../lib/asset-url";
 
 /** Bật xem nhanh cho trang bài của web xem trước. `book` là tên thư mục đã mã hóa. */
 export function DemoPreview({ book, children }: { book: string; children: ReactNode }) {
@@ -21,6 +22,8 @@ export function DemoPreview({ book, children }: { book: string; children: ReactN
     [book],
   );
   return (
-    <PreviewProvider load={load}>{children}</PreviewProvider>
+    <PreviewProvider load={load} assetUrl={demoAssetUrl(book)}>
+      {children}
+    </PreviewProvider>
   );
 }

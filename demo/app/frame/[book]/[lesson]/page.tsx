@@ -8,6 +8,7 @@ import { AutoRefresh } from "../../../../components/auto-refresh";
 import { DemoPreview } from "../../../../components/demo-preview";
 import { ErrorBox } from "../../../../components/error-box";
 import { ThemedArea } from "../../../../components/theme-choice";
+import { demoAssetUrl } from "../../../../lib/asset-url";
 import { loadLesson } from "../../../../lib/books";
 
 export const dynamic = "force-dynamic";
@@ -36,9 +37,12 @@ export default async function LessonFramePage({
               <BookToc book={bookData} lesson={document} lessonHref={lessonHref} />
               <ReaderOptions />
             </ReaderToolbar>
-            <LessonView lesson={document} lessonHref={lessonHref} />
+            <LessonView lesson={document} lessonHref={lessonHref} assetUrl={demoAssetUrl(bookPath)} />
             <LessonDone bookId={bookData.id} lessonId={document.id} />
             <LessonNav book={bookData} lessonId={document.id} lessonHref={lessonHref} />
+            <p data-part="book-link">
+              <a href={`/frame/${bookPath}`}>Trang sách</a>
+            </p>
           </DemoPreview>
         ) : null}
         {!entry || (entry.ok && !document) ? (

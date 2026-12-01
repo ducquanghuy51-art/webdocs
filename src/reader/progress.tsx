@@ -6,6 +6,7 @@ import { createContext, useContext, useMemo, useSyncExternalStore, type ReactNod
 
 import { NOT_LOADED, progressState } from "./progress-state.ts";
 import { browserProgressStore, type ProgressStore } from "./progress-store.ts";
+import { resumeIndex } from "./resume.ts";
 
 const StoreContext = createContext<ProgressStore>(browserProgressStore);
 
@@ -41,6 +42,25 @@ export function LessonDone({ bookId, lessonId }: { bookId: string; lessonId: str
       </div>
     </div>
   );
+}
+
+/** Nút đọc ở trang sách. Khi mã chưa chạy thì là "Bắt đầu đọc". */
+export function StartReading({
+  bookId,
+  lessonIds,
+  start,
+  resume,
+}: {
+  bookId: string;
+  lessonIds: string[];
+  /** Liên kết "Bắt đầu đọc". */
+  start: ReactNode;
+  /** Liên kết "Đọc tiếp" của từng bài, cùng thứ tự với `lessonIds`. */
+  resume: ReactNode[];
+}) {
+  const { done } = useProgress(bookId);
+  const index = done ? resumeIndex(lessonIds, done) : null;
+  return <div data-part="start-row">{index === null ? start : resume[index]}</div>;
 }
 
 /** Dấu ✓ bên bài đã học trong mục lục. */

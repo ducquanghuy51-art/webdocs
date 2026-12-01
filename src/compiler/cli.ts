@@ -16,7 +16,7 @@ function main(): number {
   }
 
   try {
-    const { book, lessons, warnings } = compileBook(folder);
+    const { book, lessons, assets, warnings } = compileBook(folder);
     for (const warning of warnings) console.warn(`Cảnh báo: ${warning}`);
 
     // Chỉ ghi khi cả cuốn đã biên dịch xong. book.id đã được kiểm dạng nên an toàn làm tên thư mục.
@@ -27,6 +27,12 @@ function main(): number {
       writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`, "utf8");
     write(path.join(output, "book.json"), book);
     for (const lesson of lessons) write(path.join(output, "lessons", `${lesson.id}.json`), lesson);
+    // Ảnh ghi thành file riêng, chia theo bài. Web trả ảnh phải kiểm quyền đọc bài đó.
+    for (const asset of assets) {
+      const file = path.join(output, asset.path);
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, asset.bytes);
+    }
 
     console.log(`Đã build "${book.title}": ${lessons.length} bài, ghi vào ${output.replaceAll("\\", "/")}/`);
     return 0;

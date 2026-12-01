@@ -2,13 +2,14 @@
 export { LessonView } from "./lesson-view.tsx";
 export { PreviewProvider, type PreviewLoader } from "./preview.tsx";
 export { BookToc } from "./book-toc.tsx";
+export { BookCover, BookPage, type BookPageLayout } from "./book-page.tsx";
 export { LessonNav } from "./lesson-nav.tsx";
 export { ReaderToolbar } from "./reader-toolbar.tsx";
 export { ReaderOptions } from "./reader-options.tsx";
 export { READER_PREFERENCES_SCRIPT, TEXT_SIZES, type TextSizeId } from "./preferences.ts";
 export { LessonDone, ProgressProvider } from "./progress.tsx";
 export { browserProgressStore, type ProgressStore } from "./progress-store.ts";
-export type { LessonHref, LinkComponent } from "./links.ts";
+export type { AssetUrl, LessonHref, LinkComponent } from "./links.ts";
 export {
   CLASSIC_THEMES,
   ClassicTheme,

@@ -1,50 +1,38 @@
 import Link from "next/link";
 
 import { AutoRefresh } from "../../../components/auto-refresh";
+import { DeviceFrame } from "../../../components/device-frame";
 import { ErrorBox } from "../../../components/error-box";
+import { BookPageStyleButtons } from "../../../components/theme-choice";
 import { findBook, loadLibrary } from "../../../lib/books";
 
 export const dynamic = "force-dynamic";
 
-export default async function BookPage({ params }: { params: Promise<{ book: string }> }) {
+export default async function BookPreviewPage({ params }: { params: Promise<{ book: string }> }) {
   const { book } = await params;
   const { version, entries } = loadLibrary();
   const entry = findBook(entries, book);
+  const bookPath = encodeURIComponent(decodeURIComponent(book));
 
   return (
-    <main>
+    <div data-part="preview">
       <AutoRefresh version={version} />
-      <p>
+      <p data-part="links">
         <Link href="/">← Chọn sách</Link>
       </p>
       {!entry ? <p>Không có cuốn sách này trong thư mục sách.</p> : null}
       {entry && !entry.ok ? <ErrorBox problem={entry.problem} /> : null}
       {entry?.ok ? (
         <>
-          <h1>{entry.compiled.book.title}</h1>
           {entry.compiled.warnings.map((warning) => (
             <p key={warning} data-part="warning">
               Cảnh báo: {warning}
             </p>
           ))}
-          {entry.compiled.book.chapters.map((chapter) => (
-            <section key={chapter.id}>
-              <h2>
-                Chương {chapter.number}. {chapter.title}
-              </h2>
-              <ol>
-                {chapter.lessons.map((lesson) => (
-                  <li key={lesson.id}>
-                    <Link href={`/books/${encodeURIComponent(entry.folder)}/${lesson.id}`}>
-                      {lesson.title}
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          ))}
+          <BookPageStyleButtons />
+          <DeviceFrame src={`/frame/${bookPath}`} title="Xem trước trang sách" />
         </>
       ) : null}
-    </main>
+    </div>
   );
 }

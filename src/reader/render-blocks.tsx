@@ -5,6 +5,7 @@ import type { BlockNode, InlineNode } from "../core/document.ts";
 import { BlockView } from "./block-view.tsx";
 import { CodeView } from "./code-view.tsx";
 import { ExerciseView } from "./exercise-view.tsx";
+import type { AssetUrl } from "./links.ts";
 import { renderInline, type InlineContext } from "./render-inline.tsx";
 import { SolutionsTabs } from "./solutions-tabs.tsx";
 
@@ -14,6 +15,7 @@ import { SolutionsTabs } from "./solutions-tabs.tsx";
 export interface BlockContext extends InlineContext {
   /** Mã neo của từng tiêu đề, để mục lục dẫn tới. */
   anchors: ReadonlyMap<BlockNode, string>;
+  assetUrl?: AssetUrl;
 }
 export function renderBlocks(nodes: BlockNode[], context: BlockContext): ReactNode {
   return nodes.map((node, index) => {
@@ -103,6 +105,7 @@ export function renderBlocks(nodes: BlockNode[], context: BlockContext): ReactNo
           <BlockView
             key={index}
             block={node}
+            assetUrl={context.assetUrl}
             title={node.title ? renderInline(node.title, context) : null}
           >
             {renderBlocks(node.children, context)}

@@ -516,7 +516,7 @@ Mọi hình và ảnh đều dùng thẻ này, không dùng cú pháp ảnh `![.
 
 | Thuộc tính | Bắt buộc | Ý nghĩa |
 |---|---|---|
-| `src` | Có | Đường dẫn bắt đầu bằng `./`, trỏ tới file trong thư mục bài: ảnh (trong `images/`, **chưa hỗ trợ, dự kiến M2**) hoặc file vẽ `*.fig.ts` |
+| `src` | Có | Đường dẫn bắt đầu bằng `./`, trỏ tới file trong thư mục bài: ảnh có sẵn trong `images/` hoặc file vẽ `*.fig.ts` |
 | `alt` | Có | Mô tả hình bằng chữ, cho trình đọc màn hình và khi hình không tải được |
 | `id` | Không; cần khi muốn dẫn chiếu | Mã hình |
 
@@ -530,9 +530,30 @@ Cát tuyến $MN$ dần đến tiếp tuyến khi $N$ tiến về $M$.
 </Figure>
 ```
 
-Cách viết file `*.fig.ts` được duyệt ngày 01/12/2026.
+#### Ảnh có sẵn
+
+```mdx
+<Figure id="fig-squares" src="./images/squares.png" alt="Biểu đồ cột của năm số chính phương đầu tiên">
+
+Năm số chính phương đầu tiên.
+
+</Figure>
+```
+
+| Mục | Quy tắc |
+|---|---|
+| Định dạng | PNG, JPG (`.jpg`, `.jpeg`), WebP. Nội dung file phải đúng với đuôi file. **Chưa nhận** `.svg` (chứa được mã lệnh) và các định dạng khác |
+| Vị trí | Trong thư mục `images/` của bài |
+| Dung lượng | Trên 500 KB thì cảnh báo; trên 5 MB thì dừng build. Công cụ không nén, không đổi cỡ ảnh |
+| Cỡ hiện | Không phóng quá cỡ gốc, không rộng quá cột chữ. Ảnh chụp có ghi hướng xoay thì hiện theo hướng đó |
+| Chủ đề màu | Ảnh **không đổi màu**. Ảnh nền trong suốt có nét tối sẽ khó thấy ở chủ đề Đêm, nên dùng ảnh nền đặc |
+| Thông tin trong file | Ảnh được chép **nguyên file**. Ảnh chụp có thể mang theo thông tin như vị trí chụp; muốn bỏ thì xóa trước khi đưa vào sách |
+
+Ví dụ chạy thật: `books/block-samples/chapter-01/05-images/`.
 
 #### File hình `*.fig.ts`
+
+Cách viết file `*.fig.ts` được duyệt ngày 01/12/2026.
 
 File xuất mặc định một hàm **trả về chuỗi SVG** (được dùng `async`). Công cụ chạy nó lúc build và đưa vào:
 

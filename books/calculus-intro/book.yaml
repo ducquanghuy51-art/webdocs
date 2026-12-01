@@ -2,6 +2,11 @@ id: calculus-intro
 title: Giải tích nhập môn (Bản mẫu Chặng 1)
 authors:
   - Nhóm biên soạn mdx-books
+description: |
+  Sách mẫu để thử trình đọc mdx-books: hai chương ngắn về giới hạn và đạo hàm tại một điểm.
+
+  Nội dung dùng để thử cách hiển thị, chưa phải giáo trình hoàn chỉnh.
+cover: ./images/cover.png
 theme: classic
 chapters:
   - chapter-01

@@ -3,17 +3,29 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { LineCounter, parseDocument } from "yaml";
 
+import { assetPath, type ImageFile } from "../core/assets.ts";
 import { DEFAULT_LEVELS, ID_PATTERN, type Level } from "../core/blocks.ts";
 import { FORMAT_VERSION, type BookDocument, type LessonDocument } from "../core/document.ts";
 import { CompileError } from "./errors.ts";
 import { numberBook, type ChapterSource } from "./number-book.ts";
-import { parseLesson } from "./parse-lesson.ts";
-import { figurePath, runFigure } from "./run-figure.ts";
+import { parseLesson, type LoadedFigure } from "./parse-lesson.ts";
+import { isInside, readImage, type LoadedImage } from "./read-image.ts";
+import { figurePath, isImageSource, runFigure } from "./run-figure.ts";
 
 export interface CompiledBook {
   book: BookDocument;
   lessons: LessonDocument[];
+  /** Ảnh cần ghi ra cùng JSON. `path` tính từ thư mục build của cuốn. */
+  assets: BookAsset[];
   warnings: string[];
+}
+
+export interface BookAsset {
+  path: string;
+  /** `null`: ảnh của cả cuốn (bìa). */
+  lessonId: string | null;
+  file: string;
+  bytes: Buffer;
 }
 
 const FOLDER_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
@@ -124,24 +136,61 @@ function readLevels(file: string, value: unknown): readonly Level[] {
   return levels;
 }
 
+/** Lời giới thiệu: chữ trơn, dòng trống ngăn đoạn. */
+function paragraphs(file: string, record: Record<string, unknown>, key: string): string[] {
+  // Viết kiểu `>` thì YAML đã tự đổi mỗi dòng trống thành một lần xuống dòng.
+  const folded = new RegExp(`^${key}:[ \\t]*>`, "m").test(readText(file));
+  return text(file, record, key)
+    .replaceAll("\r\n", "\n")
+    .split(folded ? /\n+/ : /\n[ \t]*\n/)
+    .map((part) => part.replace(/\s+/g, " ").trim())
+    .filter((part) => part !== "");
+}
+
 export function compileBook(bookFolder: string): CompiledBook {
   const root = path.resolve(bookFolder);
   const bookFile = path.join(root, "book.yaml");
   const meta = readYaml(
     bookFile,
     ["id", "title", "theme", "chapters"],
-    ["subtitle", "authors", "cover", "preview", "levels"],
+    ["subtitle", "authors", "description", "cover", "preview", "levels"],
   );
   const bookId = identifier(bookFile, meta);
   const bookTitle = text(bookFile, meta, "title");
   if (meta.theme !== "classic") {
     throw new CompileError(display(bookFile), 'theme hiện chỉ nhận "classic".');
   }
-  if (meta.cover !== undefined && !existsSync(path.resolve(root, text(bookFile, meta, "cover")))) {
-    throw new CompileError(display(bookFile), "cover trỏ tới file không có.");
-  }
+  const details: Pick<BookDocument, "subtitle" | "authors" | "description"> = {
+    ...(meta.subtitle !== undefined ? { subtitle: text(bookFile, meta, "subtitle") } : {}),
+    ...(meta.authors !== undefined ? { authors: stringList(bookFile, meta, "authors") } : {}),
+    ...(meta.description !== undefined ? { description: paragraphs(bookFile, meta, "description") } : {}),
+  };
   const levels = readLevels(bookFile, meta.levels);
   const warnings: string[] = [];
+
+  const assets = new Map<string, BookAsset>();
+  /** Đọc một ảnh và ghi nhận nó vào danh sách cần ghi ra. */
+  const keepImage = (lessonId: string | null, full: string): ImageFile => {
+    const { bytes, warning, ...image }: LoadedImage = readImage(full);
+    if (warning) warnings.push(`${display(full)}: ${warning}`);
+    const target = assetPath(lessonId, image.file);
+    assets.set(target, { path: target, lessonId, file: image.file, bytes });
+    return image;
+  };
+
+  let cover: ImageFile | undefined;
+  if (meta.cover !== undefined) {
+    const full = path.resolve(root, text(bookFile, meta, "cover"));
+    if (!existsSync(full)) throw new CompileError(display(bookFile), "cover trỏ tới file không có.");
+    if (!isInside(root, full)) {
+      throw new CompileError(display(bookFile), "cover phải nằm trong thư mục sách.");
+    }
+    try {
+      cover = keepImage(null, full);
+    } catch (error) {
+      throw new CompileError(display(bookFile), `cover: ${(error as Error).message}`);
+    }
+  }
   const chapterFolders = stringList(bookFile, meta, "chapters");
   checkFolders(bookFile, root, chapterFolders, "chapter.yaml", warnings);
 
@@ -157,12 +206,18 @@ export function compileBook(bookFolder: string): CompiledBook {
       lessons: lessonFolders.map((lesson) => {
         const lessonRoot = path.join(chapterRoot, lesson);
         const lessonFile = path.join(lessonRoot, "lesson.mdx");
-        return {
-          file: display(lessonFile),
-          parsed: parseLesson(readText(lessonFile), display(lessonFile), levels, (src, idPrefix) =>
-            runFigure(figurePath(lessonRoot, src), idPrefix),
-          ),
+        // Ảnh được ghi nhận sau, khi đã biết chắc id của bài.
+        const found: { full: string; image: ImageFile }[] = [];
+        const load = (src: string, idPrefix: string): LoadedFigure => {
+          const full = figurePath(lessonRoot, src);
+          if (!isImageSource(src)) return runFigure(full, idPrefix);
+          const { bytes: _bytes, warning: _warning, ...image } = readImage(full);
+          found.push({ full, image });
+          return { image };
         };
+        const parsed = parseLesson(readText(lessonFile), display(lessonFile), levels, load);
+        for (const { full } of found) keepImage(parsed.id, full);
+        return { file: display(lessonFile), parsed };
       }),
     };
     return { source, title: text(chapterFile, data, "title") };
@@ -183,10 +238,13 @@ export function compileBook(bookFolder: string): CompiledBook {
 
   return {
     warnings,
+    assets: [...assets.values()],
     book: {
       formatVersion: FORMAT_VERSION,
       id: bookId,
       title: bookTitle,
+      ...details,
+      ...(cover ? { cover } : {}),
       chapters: chapters.map(({ source, title }, index) => ({
         id: source.id,
         title,

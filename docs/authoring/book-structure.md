@@ -48,7 +48,7 @@ books/derivative/
 | Thư mục chương | Có ít nhất một | Chứa `chapter.yaml` và các thư mục bài |
 | Thư mục bài | Mỗi chương có ít nhất một | Chứa đúng một `lesson.mdx` |
 | `*.fig.ts` | Không | Mỗi file một hình, đặt cạnh `lesson.mdx`; cách viết ở [syntax.md](syntax.md), mục `Figure`. Thư mục sách có hình phải nằm trong dự án đã cài thư viện vẽ |
-| `images/` | Không | Ảnh của bài; `images/` ở gốc chứa ảnh bìa |
+| `images/` | Không | Ảnh của bài (cách dùng ở [syntax.md](syntax.md), mục `Figure`); `images/` ở gốc là chỗ nên để ảnh bìa |
 
 **Tên file và thư mục:** tiếng Anh, chữ thường, nối bằng gạch ngang. Số đầu tên (`01-`) chỉ để dễ nhìn. **Thứ tự thật lấy từ `book.yaml` và `chapter.yaml`**, nên chèn bài mới không bắt buộc đổi tên thư mục cũ.
 
@@ -60,6 +60,10 @@ title: Đạo hàm
 subtitle: Toán trung học phổ thông
 authors:
   - Tên tác giả
+description: |
+  Đoạn giới thiệu thứ nhất.
+
+  Đoạn giới thiệu thứ hai.
 theme: classic
 cover: ./images/cover.jpg
 chapters:
@@ -76,7 +80,8 @@ preview:
 | `subtitle` | Không | Phụ đề |
 | `authors` | Không | Danh sách tác giả |
 | `theme` | Có | Bản đầu chỉ có `classic` |
-| `cover` | Không | Ảnh bìa, đường dẫn tính từ thư mục sách |
+| `description` | Không | Lời giới thiệu ở trang sách: **chữ trơn**, dòng trống ngăn đoạn; không định dạng, không công thức |
+| `cover` | Không | Ảnh bìa, đường dẫn tính từ thư mục sách và nằm trong thư mục đó. Cùng quy tắc định dạng, dung lượng như ảnh trong bài. Không khai thì trang sách dựng bìa chữ. **Ảnh bìa công khai**: người chưa mua cũng xem được |
 | `chapters` | Có | **Tên thư mục** chương, theo thứ tự đọc |
 | `preview` | Không | `id` của chương hoặc bài được đọc thử |
 | `levels` | Không | Bộ mức độ bài tập riêng |
@@ -165,7 +170,9 @@ Thêm chương: tạo thư mục có `chapter.yaml`, rồi thêm tên thư mục
 | `chapters` hoặc `lessons` rỗng | Dừng build |
 | `id` trùng hoặc sai dạng | Dừng build |
 | `preview` chứa `id` không phải chương hay bài | Dừng build |
-| `cover` trỏ tới file không có | Dừng build |
+| `cover` trỏ tới file không có, nằm ngoài thư mục sách, sai định dạng hoặc trên 5 MB | Dừng build |
+| `subtitle`, `description` không phải chữ; `authors` không phải danh sách | Dừng build |
+| Ảnh trên 500 KB | **Cảnh báo** |
 | Thư mục chương hoặc bài không được liệt kê | **Cảnh báo**, không đưa vào sách (dùng cho bài đang soạn dở) |
 
 ## 8. Điểm bổ sung đã duyệt
@@ -181,6 +188,5 @@ Thêm chương: tạo thư mục có `chapter.yaml`, rồi thêm tên thư mục
 | Phần | Khi nào |
 |---|---|
 | Lời nói đầu, bảng ký hiệu, thuật ngữ, tài liệu tham khảo, phụ lục | M2 |
-| Nội dung trang bìa và trang sách (mô tả, giới thiệu) | M2 |
 | Mô phỏng riêng đi kèm sách | M3, M5 |
 | Phiên bản khi đăng sách (do công cụ quản lý, không khai trong YAML) | M3 |

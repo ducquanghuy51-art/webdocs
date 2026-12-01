@@ -131,6 +131,10 @@ Mục lục và nút chuyển bài nằm thẳng với cột chữ. **Mục lụ
 
 Ô dùng nền của chủ đề, đường kẻ mảnh, không bóng đổ đậm; hai nút "Đi tới", "Đóng" ở đầu ô; nội dung dài thì cuộn bên trong. **Chỗ đặt** (chủ dự án chọn ngày 01/12/2026): ô nổi gần dẫn chiếu; hẹp hơn 600px thì là tấm ở mép dưới. CSS ở cuối `navigation.css`.
 
+## Trang sách và ảnh (`book.css`, M2 nhóm 4, chờ chủ dự án kiểm)
+
+**Ảnh trong bài:** canh giữa, tối đa bằng cỡ gốc và bằng cột chữ; số hình, chú thích như hình vẽ; không đổi màu theo chủ đề. **Bìa:** rộng tối đa 15rem; ảnh bìa viền mảnh. **Bìa chữ:** khung kẻ đôi, tên sách, phụ đề nghiêng, họa tiết hình thoi, tác giả chữ hoa nhỏ. **Trang sách** có hai phương án chờ chọn: trang tựa (một cột canh giữa) và bìa bên cạnh (từ bề rộng vùng đọc 34em). Mục lục mở sẵn.
+
 ## 5. Công thức
 
 **Đã chốt ngày 01/12/2026:** KaTeX dàn công thức thành HTML lúc build, kèm MathML cho trình đọc màn hình.

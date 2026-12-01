@@ -32,6 +32,8 @@ mdx-book/
       frame/[book]/[lesson]/page.tsx  [B3]  nội dung bài bên trong khung
       api/version/route.ts            [B3]  báo file sách có đổi không
       api/preview/route.ts            [M2]  trả nội dung xem nhanh
+      api/asset/route.ts              [M2]  trả ảnh
+      frame/[book]/page.tsx           [M2]  trang sách bên trong khung
     app/ thêm ở M1:
       compare/, reference/    trang đối chiếu với CSS mẫu cũ
     components/         [B3]  (M1 thêm theme-choice, reference-view, reference-area, compare-frames)
@@ -39,14 +41,17 @@ mdx-book/
       device-frame.tsx        ba nút và khung thiết bị
       error-box.tsx           hiện lỗi sách
       demo-preview.tsx  [M2]  bật xem nhanh cho web xem trước
+      demo-book-page.tsx [M2] trang sách của web xem trước
     lib/
       books.ts          [B3]  nơi duy nhất trong demo biết thư mục sách
+      asset-url.ts      [M2]  địa chỉ ảnh của web xem trước
 
   src/                        mã thư viện
     core/               [B2]  (mỗi thư mục core, compiler, reader có index.ts là lối vào, thêm ở B4)
       blocks.ts               thẻ được hỗ trợ, thuộc tính, dãy số, mức độ
       document.ts             dạng dữ liệu JSON, số phiên bản
       preview.ts        [M2]  cắt phần đích để xem nhanh dẫn chiếu
+      assets.ts         [M2]  ảnh có sẵn: chỗ để file, kiểm tên file
       figure-context.ts [M1]  kiểu của thứ công cụ đưa vào file hình
     compiler/           [B2]
       read-book.ts            đọc book.yaml, chapter.yaml, các bài
@@ -57,6 +62,7 @@ mdx-book/
       run-figure.ts     [M1]  chạy file *.fig.ts trong tiến trình Node riêng
       check-svg.ts      [M1]  kiểm SVG theo danh sách cho phép, đổi màu thành biến theme
       figure-palette.ts [M1]  bảng màu đưa vào file hình
+      read-image.ts     [M2]  đọc, kiểm ảnh có sẵn, lấy kích thước
       vietnamese-text.ts [M1] cho KaTeX biết chữ Việt và chiều cao của chúng
       errors.ts               lỗi nội dung kèm file, dòng, cột
       mdx-errors.ts     [B3]  chuyển lỗi của bộ đọc MDX sang tiếng Việt
@@ -69,6 +75,9 @@ mdx-book/
       preview.tsx       [M2]  ô xem nhanh (chạy trên trình duyệt)
       preview-content.tsx [M2] nội dung trong ô, bỏ mã trùng (chạy trên trình duyệt)
       preview-position.ts [M2] tính chỗ đặt ô nổi
+      book-page.tsx     [M2]  trang sách và bìa
+      book-image.tsx    [M2]  hiện ảnh có sẵn
+      resume.ts         [M2]  chọn "Bắt đầu đọc" hay "Đọc tiếp"
       links.ts          [M2]  kiểu LessonHref, LinkComponent
       sections.ts       [M2]  mã neo của các mục trong bài
       book-toc.tsx      [M2]  mục lục cả cuốn
@@ -87,7 +96,7 @@ mdx-book/
       use-ref-target.ts [M1]  mở phần đang ẩn khi dẫn chiếu trỏ vào đó
       lesson-header.tsx [M1]  đầu trang bài, số La Mã
       code-view.tsx     [M1]  hiện đoạn mã
-      themes/classic/   [M1]  theme.css, layout.css, blocks.css, navigation.css [M2], fonts.css, theme-root.tsx (xem theme.md)
+      themes/classic/   [M1]  theme.css, layout.css, blocks.css, navigation.css [M2], book.css [M2], fonts.css, theme-root.tsx (xem theme.md)
     server/             [M3]  nguồn sách, quyền đọc, tìm kiếm
 
   books/                [B2]  sách mẫu và sách thử, mỗi cuốn một thư mục
@@ -226,6 +235,29 @@ return content
 - **Việc của web khi khóa bài:** trang của bài khóa cũng không được đọc nội dung bài. `next/link` ở bản build chính thức **tải trước** dữ liệu trang được liên kết tới, nên khóa riêng đường xem nhanh là chưa đủ.
 - Đã thử ở dự án thử, gói 0.14.0, khóa giả lập bằng biến môi trường `LOCKED_LESSON`.
 
+## Ảnh và trang sách (M2 nhóm 4)
+
+Ảnh **không nằm trong JSON**. Lệnh build ghi:
+
+```
+.mdx-books/<id sách>/assets/<id bài>/<mã>.<đuôi>    ảnh trong bài
+.mdx-books/<id sách>/assets/_book/<mã>.<đuôi>       ảnh bìa, công khai
+```
+
+Tên file tính từ nội dung ảnh. Dự án gọi thẳng `compileBook` thì tự ghi danh sách `assets` trong kết quả. Web dùng thư viện làm hai việc.
+
+**Đưa địa chỉ ảnh:** hàm `assetUrl({ lessonId, file })`, đưa cho `LessonView`, `BookPage` và `PreviewProvider`. `lessonId` là `null` với ảnh bìa. Không đưa thì chỗ ảnh hiện dòng báo kèm chữ `alt`. Hàm này được dùng cả trong thành phần chạy trên trình duyệt, nên đặt ở file mà hai phía cùng nhập được.
+
+**Làm đường trả ảnh, kiểm quyền trước.** Không chép `assets/` vào thư mục công khai (`public/`): khi đó ai biết địa chỉ cũng tải được. Tên file khó đoán **không phải** lớp bảo vệ.
+
+1. Kiểm `file` bằng `assetContentType` (từ `mdx-books/core`); `null` thì từ chối.
+2. Có `lessonId` thì kiểm đó là bài có trong `book.json`, rồi `canRead`.
+3. Đọc file ở đường dẫn `assetPath(lessonId, file)`; trả kèm `Content-Type` đó và `X-Content-Type-Options: nosniff`. Ảnh bài trả phí không đưa vào bộ đệm công khai.
+
+Đường dẫn có thời hạn và kho lưu trữ thật thuộc M3. Đã thử ở dự án thử, gói 0.15.0, khóa giả lập. Danh sách file mà Next.js ghi để đóng gói máy chủ (`*.nft.json`) có tên file ảnh; chúng nằm trong `.next/server`, thử mở qua web thì nhận 404. **Chưa thử trên Vercel**: đường trả ảnh đọc file từ `.mdx-books/`, cần kiểm lại khi deploy.
+
+**Trang sách:** web đặt địa chỉ, dùng `<BookPage book={book} lessonHref={...} linkComponent={Link} assetUrl={assetUrl} />`, trong cùng `ClassicTheme` và `ProgressProvider` như trang bài. `BookCover` dùng riêng được, ví dụ ở danh sách sách. Liên kết đọc được dựng ở máy chủ; khi mã chưa chạy nút là "Bắt đầu đọc".
+
 ## Xem trước
 
 - Web demo đọc thẳng file nguồn và biên dịch mỗi lần tải trang; không cần `book:build`.
@@ -254,7 +286,9 @@ Tiến trình riêng **không phải hộp cách ly**: file hình có quyền nh
 
 Web xem trước biên dịch lại mỗi lần tải trang, nên mỗi hình chạy lại một lần; **chưa đo** với sách nhiều hình, và chưa lưu đệm.
 
-## Dữ liệu JSON (phiên bản định dạng 7)
+## Dữ liệu JSON (phiên bản định dạng 8)
+
+Phiên bản 8 (M2 nhóm 4): khối `Figure` dùng ảnh có sẵn có trường `image` (`lessonId`, `file`, `alt`, `width`, `height`) thay cho `figure`; `book.json` thêm `subtitle`, `authors`, `description`, `cover` khi sách có khai. JSON cũ phải build lại.
 
 Phiên bản 7 (xem tổng thể M1) thêm khối `Epigraph` (có thể có `source`) và `Lead`.
 
@@ -289,7 +323,6 @@ Công thức hiện được lưu dạng HTML của KaTeX, kèm MathML cho trìn
 
 | Phần | Khi nào quyết |
 |---|---|
-| Cách đưa file ảnh có sẵn tới trang đọc | M2 |
 | File trong `server/` | Trước M3 |
 
 ## 4. Chưa kiểm chứng

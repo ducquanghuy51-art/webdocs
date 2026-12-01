@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. M2 nhóm 3 (xem nhanh dẫn chiếu) đã **Đạt**. Nhóm 4 (bìa và ảnh) đang làm.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** làm xong M2 nhóm 4.
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. M2 nhóm 3 (xem nhanh dẫn chiếu) đã **Đạt**. Nhóm 4 (bìa và ảnh) **chờ bạn kiểm**.
+- **Đang chờ chủ dự án:** kiểm M2 nhóm 4 và chọn một trong hai phương án trang sách.
+- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm M2 nhóm 4; đạt thì chuẩn bị nhóm 5 (đầu, cuối sách).
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -29,7 +29,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M2.1 Đi lại trong sách | **Đạt** | 01/12/2026 | `4946fdb` |
 | M2.2 Tùy chọn đọc | **Đạt** | 01/12/2026 | `e310e06` |
 | M2.3 Xem nhanh | **Đạt** | 01/12/2026 | `626f3cd` |
-| M2.4 Bìa và ảnh | Đang làm | | |
+| M2.4 Bìa và ảnh | Chờ bạn kiểm | | |
 | M2.5 Đầu, cuối sách | Chưa làm | | |
 | M2.6 Lệnh tạo mẫu | Chưa làm | | |
 | M3 Xuất bản và quyền đọc | Chưa làm | | |
@@ -39,6 +39,29 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M2 nhóm 4, bìa và ảnh
+
+**Đã làm:** `Figure` nhận ảnh PNG, JPG, WebP; ảnh ghi thành file riêng chia theo bài; `book.yaml` thêm `description`, đọc `subtitle`, `authors`, `cover` vào `book.json`; trang sách hai phương án, bìa chữ, nút "Bắt đầu đọc" hoặc "Đọc tiếp"; web xem trước có đường trả ảnh và trang sách thay cho danh sách bài; gói 0.15.0; JSON phiên bản 8 (sách đã build phải build lại). Không thêm gói npm.
+
+**Nội dung mẫu mới:** bài "Ảnh có sẵn" trong sách thử khối (một PNG, một JPG); ảnh bìa và lời giới thiệu cho "Giải tích nhập môn". Ảnh do AI tự vẽ, mỗi ảnh dưới 20 KB. Cuốn "Đạo hàm" không có bìa. Lời giới thiệu là chữ giữ chỗ, bạn sửa tùy ý.
+
+**Thêm ngoài đề xuất, trong phạm vi nhóm:** bìa phải nằm trong thư mục sách; ảnh chụp có ghi hướng xoay được ghi kích thước theo chiều hiện; `subtitle`, `authors` trước đây không được kiểm dạng, nay kiểm; sửa hàng "Tùy chọn đọc" bị lệch trái ở trang sách trên màn rộng.
+
+**Sửa test:** hai trường hợp cũ trong `tests/figures.test.ts` đòi báo "ảnh có sẵn chưa được hỗ trợ" nay đòi lỗi theo quy tắc mới đã duyệt (thiếu file; `.svg` chưa nhận). `tests/package.test.ts` thêm dòng kiểm `book.css`. Test mới ở `tests/images.test.ts`.
+
+**Cách xem:** `npm run dev`; mở một sách ra trang sách, hai nút "Trang sách" ở ngoài khung để so phương án; ảnh ở "Sách thử khối", bài "Ảnh có sẵn". Khóa ảnh ở dự án thử (PowerShell, tại `D:\mdx-books-test`): `$env:LOCKED_LESSON="difference-quotient"; npm run build; npx next start -H localhost -p 3100`, mở `http://localhost:3100/sach`; mở thẳng `http://localhost:3100/api/asset?lesson=difference-quotient&file=8385467f4f45a6dd8f78ed3f1df1628b.jpg` phải bị từ chối. Xong thì tắt máy chủ, chạy `$env:LOCKED_LESSON=$null; npm run build`.
+
+**Dự án thử:** cài gói 0.15.0; chép lại sách mẫu; **chỉ ở bản chép** thêm một ảnh vào bài 2 của "Giải tích nhập môn" để thử khóa; thêm `app/asset-url.ts`, `app/api/asset/route.ts`, trang sách `app/sach/page.tsx`. Cuối phiên đã dựng không khóa và tắt máy chủ. Trong lúc làm, một lỗi trùng tên biến làm vài lệnh chạy nhầm ở thư mục dự án này; chúng chỉ dựng lại web xem trước, đã chạy lại đúng chỗ.
+
+**Đã kiểm:** `npm run check` đạt (kiểm kiểu, test, build). Kích thước ảnh mẫu khớp số đo độc lập bằng công cụ của Windows và của trình duyệt; ba phần đầu ảnh WebP do Chrome tạo được đọc đúng. Trên trình duyệt trong ứng dụng:
+- Ảnh hiện đúng cỡ gốc; ở 375px co vừa cột; xem nhanh tới hình có ảnh hiện được ảnh, trang không cuộn.
+- Trang sách có bìa ("Giải tích nhập môn") và bìa chữ ("Đạo hàm"), cả hai phương án, ba chủ đề, cỡ Vừa và Rất lớn: bìa ảnh đo ở 375, 785, 753, 1085px, bìa chữ ở 375, 1085px; không cuộn ngang, không phần nào tràn. Bài ảnh: ba chủ đề, hai cỡ ở 1085px; 375px chỉ chủ đề Đêm cỡ Rất lớn.
+- "Bắt đầu đọc" tới bài đầu; đánh dấu đã học, về trang sách thì thành "Đọc tiếp", tới bài 2.
+- Đường trả ảnh của web xem trước trả đúng kiểu nội dung; tên file lạ hoặc có `..` thì 404.
+- Dự án thử khóa bài 2: gọi thẳng ảnh bị 403; năm cách vòng khác bị 404; đường công khai 404; ảnh bìa vẫn xem được; trang, dữ liệu chuyển trang, tệp mã trình duyệt không chứa tên file, chữ thay thế hay chú thích của ảnh khóa, ngoài danh sách đóng gói `*.nft.json` chỉ nằm ở máy chủ (cùng các chuỗi đó tìm thấy trong JSON gốc, trừ tên file gốc vốn không được ghi); ô xem nhanh báo đã khóa, không tải ảnh nào. Không khóa thì ảnh bài 2 hiện đúng.
+
+**Chưa kiểm:** quyền đọc thật; deploy lên Vercel (đường trả ảnh đọc file từ `.mdx-books/`); tắt hẳn JavaScript; ảnh WebP đầy đủ hiện trên trang; ảnh chụp điện thoại thật có hướng xoay; thử build lỗi bằng tay trong sách (đã kiểm bằng test, có dòng, cột); Firefox, Safari, điện thoại thật, trình đọc màn hình, bản in.
 
 ### 01/12/2026: M2 nhóm 3 đạt; chốt phương án 1
 

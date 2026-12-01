@@ -15,12 +15,12 @@ interface BookTocProps {
   linkComponent?: LinkComponent;
 }
 
-/** Đặt ở đầu trang bài: gập lại, đóng sẵn. */
-export function BookToc({ book, lesson, lessonHref, linkComponent }: BookTocProps) {
+/** Danh sách chương và bài, dùng cho mục lục ở trang bài và ở trang sách. */
+export function ChapterList({ book, lesson, lessonHref, linkComponent }: BookTocProps) {
   const Link = linkComponent ?? "a";
   const sections = lesson ? lessonSections(lesson) : [];
 
-  const list = (
+  return (
     <ol data-part="chapters">
       {book.chapters.map((chapter) => (
         <li key={chapter.id}>
@@ -65,17 +65,22 @@ export function BookToc({ book, lesson, lessonHref, linkComponent }: BookTocProp
       ))}
     </ol>
   );
+}
 
+/** Mọi bài của cuốn, theo thứ tự đọc. */
+export const bookLessons = (book: BookDocument) =>
+  book.chapters.flatMap((chapter) => chapter.lessons);
+
+/** Đặt ở đầu trang bài: gập lại, đóng sẵn. */
+export function BookToc(props: BookTocProps) {
+  const { book } = props;
   return (
     <div data-part="nav-shell" data-nav="toc">
       <nav data-block="toc" aria-label="Mục lục">
         <details>
           <summary data-part="summary">Mục lục</summary>
-          <DoneCount
-            bookId={book.id}
-            lessonIds={book.chapters.flatMap((chapter) => chapter.lessons.map((item) => item.id))}
-          />
-          {list}
+          <DoneCount bookId={book.id} lessonIds={bookLessons(book).map((item) => item.id)} />
+          <ChapterList {...props} />
         </details>
       </nav>
     </div>

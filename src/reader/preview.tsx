@@ -15,6 +15,7 @@ import {
 } from "react";
 
 import type { PreviewResult } from "../core/preview.ts";
+import type { AssetUrl } from "./links.ts";
 import { PreviewBody } from "./preview-content.tsx";
 import { placePopup } from "./preview-position.ts";
 
@@ -29,7 +30,16 @@ interface Opened {
   result: PreviewResult | null;
 }
 
-export function PreviewProvider({ load, children }: { load: PreviewLoader; children: ReactNode }) {
+export function PreviewProvider({
+  load,
+  assetUrl,
+  children,
+}: {
+  load: PreviewLoader;
+  /** Địa chỉ ảnh có sẵn, cùng hàm đưa cho `LessonView`. */
+  assetUrl?: AssetUrl;
+  children: ReactNode;
+}) {
   const [opened, setOpened] = useState<Opened | null>(null);
   const turns = useRef(0);
   /** Đúng khi nút "Đi tới" đang bấm hộ dẫn chiếu gốc. */
@@ -114,6 +124,7 @@ export function PreviewProvider({ load, children }: { load: PreviewLoader; child
         <PreviewPanel
           key={opened.turn}
           opened={opened}
+          assetUrl={assetUrl}
           onGo={go}
           onClose={close}
           onElement={(element) => (panel.current = element)}
@@ -125,11 +136,13 @@ export function PreviewProvider({ load, children }: { load: PreviewLoader; child
 
 function PreviewPanel({
   opened,
+  assetUrl,
   onGo,
   onClose,
   onElement,
 }: {
   opened: Opened;
+  assetUrl: AssetUrl | undefined;
   onGo: () => void;
   onClose: () => void;
   onElement: (element: HTMLDivElement | null) => void;
@@ -183,7 +196,7 @@ function PreviewPanel({
         {result === null ? (
           <p data-part="notice">Đang tải…</p>
         ) : result.status === "ok" ? (
-          <PreviewBody content={result.content} />
+          <PreviewBody content={result.content} assetUrl={assetUrl} />
         ) : (
           <p data-part="notice">
             {result.status === "locked"

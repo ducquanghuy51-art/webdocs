@@ -10,6 +10,7 @@ import { pathToFileURL } from "node:url";
 
 import { checkSvg, type CheckedSvg } from "./check-svg.ts";
 import { FASTCALC_THEME, FIGURE_COLORS } from "./figure-palette.ts";
+import { isInside } from "./read-image.ts";
 
 const TIMEOUT_MS = 20_000;
 /** Đánh dấu chỗ bắt đầu kết quả, để lệnh console.log trong file hình không làm lẫn. */
@@ -31,19 +32,23 @@ try {
 }
 `;
 
-const IMAGE = /\.(png|jpe?g|gif|webp|avif|svg)$/i;
+const IMAGE = /\.(png|jpe?g|gif|webp|avif|svg|bmp|tiff?|heic)$/i;
+
+/** `src` trỏ tới ảnh có sẵn, không phải file vẽ. */
+export const isImageSource = (src: string) => IMAGE.test(src);
 
 /** Đổi `src` viết trong bài thành đường dẫn file, và kiểm các lỗi viết `src`. */
 export function figurePath(lessonFolder: string, src: string): string {
-  if (IMAGE.test(src)) {
-    throw new Error("Hình là ảnh có sẵn chưa được hỗ trợ (dự kiến ở M2). Hiện dùng file *.fig.ts.");
-  }
-  if (!src.startsWith("./") || !src.endsWith(".fig.ts")) {
-    throw new Error("src phải bắt đầu bằng ./ và trỏ tới file *.fig.ts trong thư mục bài.");
+  if (!src.startsWith("./") || !(src.endsWith(".fig.ts") || isImageSource(src))) {
+    throw new Error("src phải bắt đầu bằng ./ và trỏ tới file *.fig.ts hoặc ảnh trong images/ của bài.");
   }
   const full = path.resolve(lessonFolder, src);
-  if (!full.startsWith(path.resolve(lessonFolder) + path.sep)) {
-    throw new Error("src không được trỏ ra ngoài thư mục bài.");
+  if (!isInside(lessonFolder, full)) throw new Error("src không được trỏ ra ngoài thư mục bài.");
+  if (isImageSource(src)) {
+    if (!isInside(path.join(lessonFolder, "images"), full)) {
+      throw new Error("Ảnh phải nằm trong thư mục images/ của bài, ví dụ ./images/graph.png.");
+    }
+    return full;
   }
   if (!existsSync(full) || !statSync(full).isFile()) throw new Error("Không tìm thấy file hình.");
   return full;

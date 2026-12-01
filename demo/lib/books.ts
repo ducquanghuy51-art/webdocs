@@ -30,6 +30,15 @@ export function loadLesson(bookParam: string, lessonParam: string) {
   return { version, entry, document };
 }
 
+/** Nhớ lần biên dịch gần nhất cho riêng đường trả ảnh: một trang gọi nhiều ảnh cùng lúc. */
+let imageCache: { version: string; entries: LibraryEntry[] } | undefined;
+
+export function findAsset(bookParam: string, assetFile: string) {
+  if (imageCache?.version !== currentVersion()) imageCache = loadLibrary();
+  const entry = findBook(imageCache.entries, bookParam);
+  return entry?.ok ? entry.compiled.assets.find((asset) => asset.path === assetFile) : undefined;
+}
+
 export function findBook(entries: LibraryEntry[], param: string): LibraryEntry | undefined {
   const folder = decodeURIComponent(param);
   // Chỉ nhận tên có trong danh sách quét được, không ghép tham số thành đường dẫn.

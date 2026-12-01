@@ -4,6 +4,7 @@
 import type { BlockNode, ContentBlock } from "../core/document.ts";
 import type { PreviewContent } from "../core/preview.ts";
 import { romanNumeral } from "./lesson-header.tsx";
+import type { AssetUrl } from "./links.ts";
 import { renderBlocks, type BlockContext } from "./render-blocks.tsx";
 
 /**
@@ -25,9 +26,14 @@ export function withoutIds(node: BlockNode): BlockNode {
   } as ContentBlock;
 }
 
-const context: BlockContext = { lessonId: "", Link: "a", anchors: new Map(), preview: true };
-
-export function PreviewBody({ content }: { content: PreviewContent }) {
+export function PreviewBody({ content, assetUrl }: { content: PreviewContent; assetUrl?: AssetUrl }) {
+  const context: BlockContext = {
+    lessonId: "",
+    Link: "a",
+    anchors: new Map(),
+    preview: true,
+    assetUrl,
+  };
   if (content.kind === "hidden") {
     return <p data-part="notice">Nội dung này nằm trong gợi ý hoặc lời giải nên không xem nhanh.</p>;
   }
