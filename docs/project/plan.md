@@ -318,6 +318,35 @@ Tên file có thể thay đổi nhỏ khi làm; mọi khác biệt phải ghi tr
 | Cho hai cuốn cùng `id` | Báo trùng `id` sách, nêu cả hai thư mục |
 | Xóa thư mục cuốn vừa chép, tải lại trang | Cuốn đó không còn trong danh sách |
 
+##### Cách làm và file của bước 3 (đề xuất, chờ duyệt)
+
+**Không thêm gói npm nào.** Nếu khi làm thấy cần, AI dừng lại hỏi.
+
+**Cách làm:**
+
+- **Xem trước đọc thẳng file nguồn:** web demo tự biên dịch sách mỗi lần tải trang. Xem trước không cần chạy `book:build` nữa; lệnh đó vẫn giữ để tạo JSON.
+- **Tự cập nhật:** trang đang mở hỏi máy chủ khoảng mỗi giây xem file trong `books/` có đổi không, đổi thì tải lại nội dung. Chọn cách này thay vì nhờ hệ điều hành báo file thay đổi, vì cách kia chưa được kiểm chứng trên exFAT. Đổi lại, trang hỏi liên tục khi đang mở; với sách rất nhiều file có thể phải xem lại.
+- **Khung thiết bị:** bài hiện trong một khung nhúng có bề rộng 375, 768 hoặc hết cỡ, để trang bên trong dàn theo đúng bề rộng đó. Công thức quá rộng được cuộn ngang trong chỗ của nó.
+- **Báo lỗi:** có lỗi thì hiện thông báo tại chỗ bài, không hiện bản cũ như thể đúng. Lỗi của bộ đọc MDX được chuyển sang tiếng Việt cho các trường hợp trong bảng; chi tiết kỹ thuật (kể cả của KaTeX) có thể còn tiếng Anh. Mỗi lần chỉ báo **lỗi đầu tiên** của một cuốn.
+
+**File dự kiến:**
+
+| File | Việc |
+|---|---|
+| `src/compiler/read-library.ts` | Quét một thư mục chứa nhiều sách, biên dịch riêng từng cuốn, phát hiện trùng `id` sách |
+| `src/compiler/mdx-errors.ts` | Chuyển lỗi của bộ đọc MDX sang tiếng Việt, kèm dòng, cột |
+| `demo/app/page.tsx` | Trang chọn sách |
+| `demo/app/books/[book]/page.tsx` | Danh sách bài của một cuốn |
+| `demo/app/books/[book]/[lesson]/page.tsx` | Trang xem bài, có ba nút khung |
+| `demo/app/frame/[book]/[lesson]/page.tsx` | Nội dung bài bên trong khung |
+| `demo/app/api/version/route.ts` | Cho biết file sách có thay đổi không |
+| `demo/components/auto-refresh.tsx` | Tự cập nhật trang |
+| `demo/components/device-frame.tsx` | Ba nút và khung thiết bị |
+| `demo/app/preview.css` | Kiểu tạm cho các phần trên |
+| `tests/library.test.ts` | Test nhiều sách, trùng `id`, một cuốn lỗi, lỗi kèm dòng cột |
+
+`[book]` trên địa chỉ là tên thư mục sách; chỉ nhận tên có trong danh sách quét được. Khác biệt so với danh sách này được ghi trong báo cáo và `docs/technical/architecture.md`.
+
 #### Bước 4: đóng gói và cài thử
 
 **Đạt được:** file `mdx-books-<phiên bản>.tgz`, cài được vào một dự án trống nằm **ngoài** thư mục `mdx-book` (đề xuất `D:\mdx-books-test`; việc tạo thư mục này cần được đồng ý, và là ngoại lệ của quy tắc chỉ sửa trong dự án). Dự án đó dùng thêm một thư viện `fast*`.

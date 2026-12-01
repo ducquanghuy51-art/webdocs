@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 bước 2, AI đã làm xong phần mình. **Bài đạo hàm mẫu đã hiện trên trang** (còn thô).
-- **Đang chờ chủ dự án:** tự kiểm theo bảng "Bước 2" ở plan.md mục 5 (cách làm ở nhật ký).
-- **Việc tiếp theo theo lộ trình:** M0 bước 3, chỉ sau khi bước 2 được xác nhận đạt và được cho phép.
+- **Giai đoạn:** M0 bước 1 và 2 đã **Đạt**. Bài đạo hàm mẫu hiện trên trang (còn thô). Bước 3 chưa làm.
+- **Đang chờ chủ dự án:** duyệt cách làm và file của bước 3 (plan.md mục 5) và cho phép làm.
+- **Việc tiếp theo theo lộ trình:** M0 bước 3.
 - **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: một số chữ Việt có dấu chồng trong công thức hiển thị lệch.
 
 ## Bảng tổng quan
@@ -16,7 +16,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | Bước | Trạng thái | Chủ dự án xác nhận | Mốc git |
 |---|---|---|---|
 | M0.1 Next.js trên ổ D | **Đạt** | 01/12/2026 | `37504a6` |
-| M0.2 Bài mẫu lên trang | Chờ bạn kiểm | | Xem nhật ký |
+| M0.2 Bài mẫu lên trang | **Đạt** | 01/12/2026 | `5e184a5` |
 | M0.3 Xem trước và báo lỗi | Chưa làm | | |
 | M0.4 Đóng gói và cài thử | Chưa làm | | |
 | M1.1 Chữ và màu | Chưa làm | | |
@@ -33,6 +33,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: Bước 2 đạt; đề xuất bước 3
+
+- **Đã làm:** ghi M0 bước 2 **Đạt** theo xác nhận của chủ dự án. Viết đề xuất cách làm và file cho bước 3 vào `plan.md`. Chưa viết mã bước 3.
+- **Cách xem:** `plan.md` mục 5, "Cách làm và file của bước 3".
+- **Chưa kiểm:** cách tự cập nhật và khung thiết bị mới là đề xuất, chưa thử.
+- **Tiếp theo:** M0 bước 3, khi được cho phép.
 
 ### 01/12/2026: M0 bước 2, bài mẫu lên trang
 
