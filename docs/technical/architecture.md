@@ -142,7 +142,7 @@ Thư mục web xem trước tên là `demo/` vì Next.js đã dùng tên `app/` 
 - `demo/` được dùng mã trong `src/`; `src/` **không** được dùng mã trong `demo/`.
 - Mỗi loại khối gồm 4 phần: khai báo (`core`), xử lý lúc build (`compiler`), vẽ ra trang (`reader`), kiểu dáng (theme).
 
-Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (ổ D là exFAT, không tạo được liên kết).
+Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (lý do ban đầu: ổ D là exFAT, không tạo được liên kết; quy tắc vẫn giữ sau khi dự án chuyển sang ổ NTFS).
 
 ## Lệnh
 
@@ -283,6 +283,8 @@ Trang phụ và trang danh sách định lý **là bài**: mỗi trang có một
 
 ## Ổ exFAT và Next.js
 
+**Từ 02/12/2026 dự án nằm ở `C:\Projects\mdx-book` (ổ NTFS).** Ở chỗ mới, `npm ci`, kiểm kiểu, test và build đều đạt **khi vẫn giữ** dòng cấu hình dưới đây; **chưa thử bỏ** nó. Phần còn lại của mục này mô tả sự cố trên ổ exFAT cũ.
+
 Ổ exFAT không tạo được liên kết. Next.js mặc định để một số gói (trong đó có `shiki`) ngoài bản build và tạo liên kết thư mục tới chúng, nên **build báo `failed to create junction point`**. Cách đã dùng: `transpilePackages: ["shiki"]` trong `demo/next.config.ts`.
 
 - Web dùng thư viện **chỉ nhập `mdx-books/reader`** thì không đụng tới `shiki` (đã thử ở dự án thử).
@@ -351,7 +353,7 @@ Công thức hiện được lưu dạng HTML của KaTeX, kèm MathML cho trìn
 
 Còn chưa kiểm chứng:
 
-- Chạy ổn định trên exFAT khi dự án lớn dần.
+- Chạy ổn định trên exFAT khi dự án lớn dần (không còn thuộc dự án này từ khi chuyển sang NTFS; vẫn đúng với máy khác dùng exFAT).
 - Cài gói trên máy khác hoặc trên Vercel. Trên cùng máy này, dự án thử đã cài lần đầu (M0 bước 4) và cập nhật lên phiên bản mới nhiều lần, tới gói 0.17.0.
 - Soi toàn bộ khai báo kiểu (`skipLibCheck: false`) ở dự án thử báo 7 lỗi, không lỗi nào thuộc `mdx-books`, `fastcalc.js` hay mã dự án thử theo phép lọc theo đường dẫn; các lỗi được in ra nằm trong file của Next.js. Dự án thử dùng mặc định `skipLibCheck: true`.
 - `npm audit` báo 3 mục mức thấp: `remark-math` kéo theo KaTeX 0.16.47 qua `micromark-extension-math`. Dự án dựng công thức bằng KaTeX 0.19.1; theo hiểu biết hiện tại bản cũ không được gọi để dựng, **chưa kiểm chứng bằng công cụ**. Không dùng `npm audit fix --force` vì sẽ hạ `remark-math` về bản cũ.

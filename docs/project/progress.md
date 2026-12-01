@@ -4,6 +4,7 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
+- **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
 - **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) chưa làm.
 - **Đang chờ chủ dự án:** chưa có.
 - **Việc tiếp theo theo lộ trình:** bàn phần vận hành đăng sách (đăng, sửa lỗi sách đã bán, sao lưu) trước khi viết tiêu chí M3.
@@ -40,6 +41,14 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: chuyển dự án sang C:\Projects\mdx-book
+
+- **Đã làm:** theo yêu cầu của chủ dự án, **sao chép** dự án từ `D:\0. CSDL_Giao_Duc\mdx-book` sang `C:\Projects\mdx-book` (robocopy), bỏ các thư mục sinh lại được (`node_modules`, `dist`, `.pack`, `.mdx-books`, `demo/.next`); cài lại bằng `npm ci`. **Thư mục cũ giữ nguyên, chưa xóa.** Chỉ chú thích các chỗ nói về ổ exFAT ở `plan.md`, `architecture.md`; không đổi quyết định hay mã.
+- **Đã kiểm:** 155 file đã theo dõi giống hệt từng byte (so mã băm); `git log` và `git fsck` ở chỗ mới nguyên vẹn; `npm ci` (205 gói), `npm run check` đạt (kiểm kiểu, 510 test, build); lệnh build sách và đóng gói gói 0.18.1 chạy được.
+- **Phát hiện khi chuyển:** `docs/` có **78 file chưa theo dõi không phải do AI tạo** (`docs/PK-00-infra.md` … `PK-71-render-service.md`, `docs/README.md`, năm file `docs/mdx-*.md`; tổng khoảng 760 KB, giờ sửa 30/11/2026, nội dung nói về danh mục thư viện của dự án cũ). Không có ở hai dự án cũ theo tên file. AI **chép nguyên vẹn sang chỗ mới và không commit**. Chúng nằm sai chỗ so với quy tắc tài liệu (`docs/` chỉ có bốn thư mục con); chủ dự án quyết định giữ, chuyển hay xóa.
+- **Chưa kiểm:** web xem trước ở chỗ mới trên trình duyệt; dự án thử `D:\mdx-books-test` không đổi, không phụ thuộc vị trí này; chưa thử bỏ dòng cấu hình `shiki` trên NTFS; chưa dùng thư mục cũ lần nào sau khi sao chép.
+- **Tiếp theo:** quyết định số phận 78 file lạ và thư mục cũ; sau đó bàn phần vận hành đăng sách trước M3.
 
 ### 01/12/2026: đóng mốc M2
 

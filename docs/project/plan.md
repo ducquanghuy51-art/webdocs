@@ -106,7 +106,7 @@ Khi phát triển, web demo đọc sách ngay từ thư mục trên máy, chưa 
 
 ### 3.3. Cấu trúc mã nguồn
 
-Ổ D là exFAT, không tạo được liên kết: **dùng npm, một `package.json`, không dùng workspaces**.
+Ổ D là exFAT, không tạo được liên kết: **dùng npm, một `package.json`, không dùng workspaces**. (Từ 02/12/2026 dự án nằm ở `C:\Projects\mdx-book`, ổ NTFS; quy tắc giữ nguyên, không bàn lại.)
 
 Cây thư mục đến mức file, quy tắc phụ thuộc giữa 4 phần mã và những chỗ chưa xác định: xem [architecture.md](../technical/architecture.md) (**đã duyệt**). Tóm tắt: `src/` là mã thư viện (`core`, `compiler`, `reader`, `server`), `demo/` là web xem trước, `books/` là sách mẫu.
 
@@ -1242,7 +1242,7 @@ Bảng này cụ thể hóa dòng "3. Khối nền". Kiểu dáng lấy từ b�
 
 | Rủi ro | Mốc thử |
 |---|---|
-| Next.js có thể lỗi trên ổ exFAT. **Đã xảy ra ở M1 nhóm 3** (không tạo được liên kết tới `shiki`); đã khắc phục bằng một dòng cấu hình, xem `architecture.md`. Có thể gặp lại khi thêm gói; nếu không khắc phục được, cần quyết định chuyển sang ổ NTFS | Theo dõi |
+| Next.js có thể lỗi trên ổ exFAT. **Đã xảy ra ở M1 nhóm 3** (không tạo được liên kết tới `shiki`); đã khắc phục bằng một dòng cấu hình, xem `architecture.md`. Có thể gặp lại khi thêm gói; nếu không khắc phục được, cần quyết định chuyển sang ổ NTFS. **Ngày 02/12/2026 dự án đã chuyển sang ổ NTFS** theo yêu cầu của chủ dự án; dòng cấu hình vẫn giữ, chưa thử bỏ | Theo dõi |
 | Đóng gói và cài `.tgz`: đã thử cài lần đầu (M0 bước 4) và cập nhật lên phiên bản mới nhiều lần trên cùng máy; cài trên máy khác và trên Vercel chưa thử | Khi làm web bán sách |
 | CSS theme cũ có thể gắn chặt với HTML của pipeline cũ | M1 |
 | Màu của hình `fast*` không đổi theo chủ đề. **M1 nhóm 6:** giải bằng màu đánh dấu rồi đổi thành biến theme; đã thử với `fastcalc.js`, ba thư viện còn lại chưa thử | M1 |
