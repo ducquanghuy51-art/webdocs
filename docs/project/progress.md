@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 bước 1 và 2 đã **Đạt**. Bài đạo hàm mẫu hiện trên trang (còn thô). Bước 3 chưa làm.
-- **Đang chờ chủ dự án:** duyệt cách làm và file của bước 3 (plan.md mục 5) và cho phép làm.
-- **Việc tiếp theo theo lộ trình:** M0 bước 3.
+- **Giai đoạn:** M0 bước 1 và 2 đã **Đạt**. Bước 3, AI đã làm xong phần mình: chọn sách, xem trước tự cập nhật, báo lỗi, ba cỡ khung.
+- **Đang chờ chủ dự án:** tự kiểm theo bảng "Bước 3" ở plan.md mục 5 (cách làm ở nhật ký).
+- **Việc tiếp theo theo lộ trình:** M0 bước 4, chỉ sau khi bước 3 được xác nhận đạt và được cho phép.
 - **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: một số chữ Việt có dấu chồng trong công thức hiển thị lệch.
 
 ## Bảng tổng quan
@@ -17,7 +17,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 |---|---|---|---|
 | M0.1 Next.js trên ổ D | **Đạt** | 01/12/2026 | `37504a6` |
 | M0.2 Bài mẫu lên trang | **Đạt** | 01/12/2026 | `5e184a5` |
-| M0.3 Xem trước và báo lỗi | Đang làm | | |
+| M0.3 Xem trước và báo lỗi | Chờ bạn kiểm | | Xem nhật ký |
 | M0.4 Đóng gói và cài thử | Chưa làm | | |
 | M1.1 Chữ và màu | Chưa làm | | |
 | M1.2 Bố cục | Chưa làm | | |
@@ -33,6 +33,30 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M0 bước 3, xem trước và báo lỗi
+
+**Đã làm:** trang chọn sách, danh sách bài, trang xem bài với ba nút khung, tự cập nhật, báo lỗi tiếng Việt, quét nhiều sách. Không thêm gói npm. Khác danh sách đã duyệt: thêm `demo/lib/books.ts`, `demo/components/error-box.tsx`; sửa `src/compiler/parse-lesson.ts`, `tests/compiler.test.ts`; đánh dấu `turbopackIgnore` cho đường dẫn thư mục sách để hết cảnh báo build.
+
+**Chủ dự án tự kiểm:** chạy `npm run dev` (không cần `book:build`), mở `http://localhost:3000`, chọn "Đạo hàm", chọn bài, rồi làm theo bảng "Bước 3" ở plan.md mục 5. File để sửa: `books/derivative/chapter-01/01-tangent-line/lesson.mdx`.
+
+**AI đã kiểm:**
+- `npm run check` đạt, 44 test, gồm 6 lỗi trong bảng (số dòng mong đợi tính từ chữ trong bài).
+- Trên trang đang mở: sửa file thì nội dung đổi sau khoảng 0,7 giây (một lần đo), không tải lại trang; xóa `</Proof>` hiện lỗi dòng 29 đúng với file; sửa lại thì bài trở về.
+- Ba khung có bề rộng bên trong 375, 768 và theo cửa sổ (749 lúc đo); bài mẫu không cuộn ngang. Cửa sổ lúc đo hẹp hơn 768 nên vùng chứa khung máy tính bảng cuộn ngang.
+- Qua yêu cầu tải trang (không phải bấm trong trình duyệt): chép sách (trước và sau khi đổi `id`), danh sách bài, mở bài, thêm thư mục bài không tồn tại, cuốn gốc vẫn mở, xóa bản chép; 5 lỗi còn lại của bảng hiện kèm file, dòng, cột. Đã hoàn tác và xóa bản thử.
+
+- Thử tạm công thức rất dài trên khung 375: trang không cuộn ngang; công thức và đoạn văn chứa nó cuộn trong chỗ của mình. Đã hoàn tác.
+
+**Lỗi AI phát hiện và đã sửa:**
+- Dò bộ đọc MDX trước khi viết: lỗi thiếu thẻ đóng không kèm số dòng riêng; đã lấy vị trí từ câu thông báo.
+- Khi xem trên trang: mất dấu đầu dòng của danh sách; khung bị thừa thanh cuộn.
+
+**Đổi test:** test "thiếu thẻ đóng" trước đây chỉ đòi thông báo có chữ "MDX"; nay đòi đúng câu "Thiếu thẻ đóng cho <Proof>".
+
+**Chưa kiểm:** trình duyệt của chủ dự án; khởi động mới `npm run dev` (AI dùng máy chủ đã chạy sẵn ở cổng 3000, không tắt nó); thao tác vuốt để cuộn công thức dài; sách nhiều chương, nhiều bài trên web; thư mục sách rất lớn; điện thoại thật.
+
+**Tiếp theo:** chủ dự án kiểm. Chưa làm bước 4.
 
 ### 01/12/2026: Bước 2 đạt; đề xuất bước 3
 

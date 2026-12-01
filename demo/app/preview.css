@@ -3,6 +3,7 @@ body {
   margin: 0;
   font-family: system-ui, sans-serif;
   line-height: 1.6;
+  overflow-wrap: break-word;
 }
 
 main {
@@ -15,4 +16,59 @@ main {
   margin: 16px 0;
   padding: 4px 12px;
   border-left: 3px solid currentColor;
+}
+
+/* Công thức hoặc đoạn mã quá rộng được cuộn trong chỗ của nó, không đẩy cả trang. */
+/* Không áp cho li: sẽ làm mất dấu đầu dòng. Chữ trong li nằm trong p nên vẫn được áp. */
+[data-part="lesson"] p,
+[data-part="math"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+[data-part="error"] {
+  margin: 12px 0;
+  padding: 4px 16px;
+  border: 2px solid #b00020;
+}
+
+[data-part="preview"] {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 0 12px 12px;
+  box-sizing: border-box;
+}
+
+[data-part="toolbar"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+[data-part="toolbar"] button {
+  padding: 4px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+[data-part="toolbar"] button[aria-pressed="true"] {
+  font-weight: 700;
+  outline: 2px solid currentColor;
+}
+
+[data-part="stage"] {
+  flex: 1;
+  overflow: auto;
+}
+
+[data-part="device"] {
+  display: block;
+  /* Trừ viền 1px mỗi phía, để khung không làm sinh thêm thanh cuộn. */
+  height: calc(100% - 2px);
+  margin: 0 auto;
+  box-sizing: content-box;
+  border: 1px solid #888;
 }

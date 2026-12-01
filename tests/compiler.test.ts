@@ -170,7 +170,7 @@ describe("không âm thầm bỏ qua nội dung sai", () => {
     ["thẻ chưa hỗ trợ", block("Example"), /chưa được hỗ trợ/],
     ["bảng chưa hỗ trợ", "| a | b |\n|---|---|\n| 1 | 2 |", /Bảng chưa/],
     ["chú thích chưa hỗ trợ", "Chữ.[^1]", /Chú thích/],
-    ["thiếu thẻ đóng", "<Proof>\n\nNội dung.", /MDX/],
+    ["thiếu thẻ đóng", "<Proof>\n\nNội dung.", /Thiếu thẻ đóng cho <Proof>/],
     ["thiếu id bài tập", block("Exercise"), /bắt buộc "id"/],
     ["thuộc tính lạ", '<Theorem color="red">\n\nNội dung.\n\n</Theorem>', /không có thuộc tính/],
     ["id trùng", block("Theorem", "same") + "\n" + block("Definition", "same"), /bị trùng/],

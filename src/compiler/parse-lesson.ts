@@ -16,6 +16,7 @@ import {
 } from "../core/blocks";
 import type { BlockNode, ContentBlock, InlineNode } from "../core/document";
 import { CompileError } from "./errors";
+import { mdxError } from "./mdx-errors";
 import { renderMath } from "./render-math";
 
 // Cây cú pháp do remark trả về; chỉ khai những trường được dùng.
@@ -80,13 +81,7 @@ export function parseLesson(source: string, file: string, levels: readonly Level
   try {
     tree = createProcessor().parse(source) as unknown as SyntaxNode;
   } catch (error) {
-    const detail = error as { reason?: string; message: string; line?: number; column?: number };
-    throw new CompileError(
-      file,
-      `Lỗi cú pháp MDX: ${detail.reason ?? detail.message}`,
-      detail.line,
-      detail.column,
-    );
+    throw mdxError(file, error);
   }
 
   const topNodes = tree.children ?? [];

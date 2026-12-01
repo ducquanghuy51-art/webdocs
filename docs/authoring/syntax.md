@@ -1,6 +1,6 @@
 # Cú pháp soạn bài
 
-**Đã được chủ dự án duyệt.** Công cụ **mới hỗ trợ một phần** (M0 bước 2): phần đầu bài, tiêu đề, đoạn văn, chữ đậm và nghiêng, mã trong dòng, liên kết, danh sách, công thức, và các thẻ `Objectives`, `Definition`, `Theorem`, `Proof`, `Ref`, `Exercise`, `Solution`. Phần còn lại bị báo "chưa được hỗ trợ". Trong các ví dụ, mới bài mẫu ở mục 10 được chạy thử. Bảng lỗi ở mục 12 là yêu cầu đầy đủ, sẽ đối chiếu ở M0 bước 3.
+**Đã được chủ dự án duyệt.** Công cụ **mới hỗ trợ một phần** (M0 bước 2): phần đầu bài, tiêu đề, đoạn văn, chữ đậm và nghiêng, mã trong dòng, liên kết, danh sách, công thức, và các thẻ `Objectives`, `Definition`, `Theorem`, `Proof`, `Ref`, `Exercise`, `Solution`. Phần còn lại bị báo "chưa được hỗ trợ". Trong các ví dụ, mới bài mẫu ở mục 10 được chạy thử. Bảng lỗi ở mục 12 là yêu cầu đầy đủ; những lỗi liên quan đến thẻ chưa hỗ trợ (bài tập có gợi ý, `Solutions`, `Table`, hình) chưa có kiểm tra riêng, công cụ chỉ báo "chưa được hỗ trợ". Mỗi cuốn chỉ báo lỗi đầu tiên; một phần chi tiết còn tiếng Anh. Với lỗi thiếu thẻ đóng, vị trí báo có thể là nơi mở thẻ.
 
 Cấu trúc thư mục, `book.yaml` và `chapter.yaml` ở [book-structure.md](book-structure.md). Các điểm bổ sung đã duyệt được tóm tắt ở [mục 13](#13-điểm-bổ-sung-đã-duyệt).
 

@@ -24,8 +24,18 @@ mdx-book/
     next.config.ts
     app/
       layout.tsx              khung chung
-      page.tsx          [B2]  hiện bài mẫu từ JSON
+      page.tsx          [B3]  trang chọn sách
       preview.css       [B2]  kiểu tạm cho trang còn thô
+      books/[book]/page.tsx           [B3]  danh sách bài của một cuốn
+      books/[book]/[lesson]/page.tsx  [B3]  xem bài, có ba nút khung
+      frame/[book]/[lesson]/page.tsx  [B3]  nội dung bài bên trong khung
+      api/version/route.ts            [B3]  báo file sách có đổi không
+    components/         [B3]
+      auto-refresh.tsx        tự cập nhật trang
+      device-frame.tsx        ba nút và khung thiết bị
+      error-box.tsx           hiện lỗi sách
+    lib/
+      books.ts          [B3]  nơi duy nhất trong demo biết thư mục sách
 
   src/                        mã thư viện
     core/               [B2]
@@ -37,6 +47,8 @@ mdx-book/
       number-book.ts          kiểm id trùng, đánh số, điền chữ cho Ref
       render-math.ts          dựng công thức
       errors.ts               lỗi nội dung kèm file, dòng, cột
+      mdx-errors.ts     [B3]  chuyển lỗi của bộ đọc MDX sang tiếng Việt
+      read-library.ts   [B3]  quét nhiều sách; dấu vân tay thư mục để phát hiện thay đổi
       cli.ts                  lệnh build
     reader/             [B2]
       lesson-view.tsx         hiện một bài từ JSON
@@ -94,7 +106,13 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (�
 | `npm test` | Chạy test |
 | `npm run check` | Kiểm kiểu, test, build |
 
-Hiện sửa bài xong phải chạy lại `book:build` rồi tải lại trang. Tự cập nhật thuộc M0 bước 3.
+## Xem trước
+
+- Web demo đọc thẳng file nguồn và biên dịch mỗi lần tải trang; không cần `book:build`.
+- Thư mục sách mặc định là `books/`; đổi bằng biến môi trường `MDX_BOOKS_DIR`.
+- Trang đang mở hỏi `/api/version` khoảng mỗi giây. Máy chủ tính dấu vân tay từ tên, thời điểm sửa và dung lượng mọi file trong thư mục sách; khác thì trang tải lại nội dung, giữ nguyên trang. Mỗi lần hỏi quét toàn bộ thư mục, nên khi có rất nhiều file có thể phải đổi cách.
+- Bài hiện trong `iframe` để dàn trang theo đúng bề rộng khung. Cửa sổ hẹp hơn khung thì vùng chứa khung cuộn ngang.
+- Mỗi cuốn chỉ báo lỗi đầu tiên. Hai cuốn trùng `id` thì cả hai đều không mở được.
 
 ## Dữ liệu JSON (phiên bản định dạng 1)
 

@@ -1,6 +1,6 @@
 # Cấu trúc một cuốn sách
 
-**Đã được chủ dự án duyệt.** Từ M0 bước 2, công cụ đã đọc cấu trúc này (lệnh `npm run book:build -- <thư mục sách>`). Ví dụ trong tài liệu chưa chạy thử nguyên văn; bảng lỗi ở mục 7 sẽ đối chiếu ở bước 3. Sách mẫu chạy được ở `books/derivative/`. Cách viết nội dung bài ở [syntax.md](syntax.md).
+**Đã được chủ dự án duyệt.** Từ M0 bước 2, công cụ đã đọc cấu trúc này (lệnh `npm run book:build -- <thư mục sách>`). Ví dụ trong tài liệu chưa chạy thử nguyên văn; bảng lỗi ở mục 7 đã được cài đặt nhưng mới kiểm thử một phần. Sách mẫu chạy được ở `books/derivative/`. Web xem trước tự liệt kê mọi cuốn trong `books/`; thư mục con nào không có `book.yaml` cũng hiện ra kèm lỗi. Khi chép một cuốn để thử, nhớ đổi `id` trong `book.yaml`, nếu không cả bản gốc và bản chép đều báo trùng `id`. Cách viết nội dung bài ở [syntax.md](syntax.md).
 
 ## 1. Thư mục
 

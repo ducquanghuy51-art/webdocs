@@ -1,0 +1,27 @@
+// Nơi duy nhất trong web demo biết sách nằm ở đâu. Thư viện trong src/ nhận đường dẫn từ ngoài.
+import path from "node:path";
+
+import { libraryVersion, readLibrary, type LibraryEntry } from "../../src/compiler/read-library";
+
+export type { LibraryEntry };
+
+export function booksRoot(): string {
+  // Đường dẫn chỉ biết lúc chạy. Web demo chỉ dùng khi phát triển, nên bảo bộ build bỏ qua.
+  return path.resolve(/*turbopackIgnore: true*/ process.env["MDX_BOOKS_DIR"] ?? "books");
+}
+
+export function currentVersion(): string {
+  return libraryVersion(booksRoot());
+}
+
+/** Đọc phiên bản trước khi biên dịch, để thay đổi xảy ra giữa chừng không bị bỏ lỡ. */
+export function loadLibrary(): { version: string; entries: LibraryEntry[] } {
+  const version = currentVersion();
+  return { version, entries: readLibrary(booksRoot()) };
+}
+
+export function findBook(entries: LibraryEntry[], param: string): LibraryEntry | undefined {
+  const folder = decodeURIComponent(param);
+  // Chỉ nhận tên có trong danh sách quét được, không ghép tham số thành đường dẫn.
+  return entries.find((entry) => entry.folder === folder);
+}
