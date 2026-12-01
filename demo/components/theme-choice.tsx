@@ -50,39 +50,6 @@ export function useThemeChoice() {
   return useStoredChoice<ClassicThemeId>("mdx-books.theme", isClassicThemeId, "paper");
 }
 
-/** Phương án trình bày danh sách định lý, để chủ dự án so và chọn (M2 nhóm 5). */
-export const STATEMENT_STYLES = [
-  { id: "lines", label: "Danh sách: 1. Dòng chữ" },
-  { id: "table", label: "2. Bảng" },
-] as const;
-
-export type StatementStyleId = (typeof STATEMENT_STYLES)[number]["id"];
-
-const isStatementStyleId = (value: unknown): value is StatementStyleId =>
-  STATEMENT_STYLES.some((item) => item.id === value);
-
-function useStatementStyle() {
-  return useStoredChoice<StatementStyleId>("mdx-books.statement-style", isStatementStyleId, "lines");
-}
-
-export function StatementStyleButtons() {
-  const [style, choose] = useStatementStyle();
-  return (
-    <div data-part="toolbar" role="group" aria-label="Phương án danh sách định lý">
-      {STATEMENT_STYLES.map((item) => (
-        <button key={item.id} type="button" aria-pressed={item.id === style} onClick={() => choose(item.id)}>
-          {item.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-export function DemoStatementStyle({ children }: { children: ReactNode }) {
-  const [style] = useStatementStyle();
-  return <div data-list-style={style}>{children}</div>;
-}
-
 export function ThemeButtons({
   theme,
   onChoose,

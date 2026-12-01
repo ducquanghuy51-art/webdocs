@@ -7,7 +7,7 @@ import { ReaderToolbar } from "../../../../../src/reader/reader-toolbar";
 import { AutoRefresh } from "../../../../components/auto-refresh";
 import { DemoPreview } from "../../../../components/demo-preview";
 import { ErrorBox } from "../../../../components/error-box";
-import { DemoStatementStyle, ThemedArea } from "../../../../components/theme-choice";
+import { ThemedArea } from "../../../../components/theme-choice";
 import { demoAssetUrl } from "../../../../lib/asset-url";
 import { loadLesson } from "../../../../lib/books";
 
@@ -37,9 +37,7 @@ export default async function LessonFramePage({
               <BookToc book={bookData} lesson={document} lessonHref={lessonHref} />
               <ReaderOptions />
             </ReaderToolbar>
-            <DemoStatementStyle>
-              <LessonView lesson={document} lessonHref={lessonHref} assetUrl={demoAssetUrl(bookPath)} />
-            </DemoStatementStyle>
+            <LessonView lesson={document} lessonHref={lessonHref} assetUrl={demoAssetUrl(bookPath)} />
             {document.part ? null : <LessonDone bookId={bookData.id} lessonId={document.id} />}
             <LessonNav book={bookData} lessonId={document.id} lessonHref={lessonHref} />
             <p data-part="book-link">

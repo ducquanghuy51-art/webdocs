@@ -261,7 +261,7 @@
   list-style: none;
 }
 
-/* Phương án 1: mỗi mục một dòng chữ. */
+/* Mỗi mục một dòng chữ, như mục lục. */
 [data-style="classic"] [data-part="statements"] [data-part="statement"] {
   display: block;
   padding: 0.3em 0 0.3em 1.2em;
@@ -294,39 +294,5 @@
   [data-style="classic"] [data-part="statements"] [data-part="statement"] {
     min-height: 44px;
     align-content: center;
-  }
-}
-
-/* Phương án 2: bảng hai cột. Khung ngoài đặt data-list-style="table". */
-[data-style="classic"] [data-list-style="table"] [data-part="statements"] ul {
-  border-top: 1px solid var(--control);
-  border-bottom: 1px solid var(--control);
-}
-
-[data-style="classic"] [data-list-style="table"] [data-part="statements"] li + li {
-  border-top: 1px solid var(--line);
-}
-
-[data-style="classic"] [data-list-style="table"] [data-part="statements"] [data-part="statement"] {
-  display: grid;
-  grid-template-columns: minmax(0, 8em) minmax(0, 1fr);
-  gap: 0 1em;
-  align-items: baseline;
-  padding: 0.4em 0.4em;
-}
-
-[data-style="classic"] [data-list-style="table"] [data-part="statements"] [data-part="title"] {
-  margin: 0;
-}
-
-[data-style="classic"] [data-list-style="table"] [data-part="statements"] [data-part="title"]::before,
-[data-style="classic"] [data-list-style="table"] [data-part="statements"] [data-part="title"]::after {
-  content: none;
-}
-
-/* Khung hẹp so với cỡ chữ: cột tên sẽ bị ép còn mỗi dòng một chữ, nên tên xuống dưới số. */
-@container mdx-reader (max-width: 30em) {
-  [data-style="classic"] [data-list-style="table"] [data-part="statements"] [data-part="statement"] {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

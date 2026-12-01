@@ -135,9 +135,9 @@ Mục lục và nút chuyển bài nằm thẳng với cột chữ. **Mục lụ
 
 **Ảnh trong bài:** canh giữa, tối đa bằng cỡ gốc và bằng cột chữ; số hình, chú thích như hình vẽ; không đổi màu theo chủ đề. **Bìa:** rộng tối đa 15rem; ảnh bìa viền mảnh. **Bìa chữ:** khung kẻ đôi, tên sách, phụ đề nghiêng, họa tiết hình thoi, tác giả chữ hoa nhỏ. **Trang sách** (chủ dự án chọn ngày 01/12/2026): một cột canh giữa như trang tựa, theo thứ tự bìa, tên sách, tác giả, nút đọc, lời giới thiệu, mục lục mở sẵn.
 
-## Trang phụ, tài liệu tham khảo, danh sách định lý (`book.css`, M2 nhóm 5, chờ chủ dự án kiểm)
+## Trang phụ, tài liệu tham khảo, danh sách định lý (`book.css`, M2 nhóm 5, chủ dự án xác nhận đạt ngày 01/12/2026)
 
-**Đầu trang phụ:** chỉ tiêu đề, canh giữa. **Mục lục:** trang phụ đứng sát lề, cách các chương bằng đường kẻ mảnh. **Tài liệu tham khảo:** số trong ngoặc vuông màu nhấn bên trái, nội dung thẳng một cột. **Danh sách định lý** có hai phương án chờ chọn: mỗi mục một dòng "Định lý 1.2 (tên)", hoặc bảng hai cột kẻ ngang; ở phương án bảng, khung hẹp so với cỡ chữ (dưới 30em) thì tên xuống dưới số.
+**Đầu trang phụ:** chỉ tiêu đề, canh giữa. **Mục lục:** trang phụ đứng sát lề, cách các chương bằng đường kẻ mảnh. **Tài liệu tham khảo:** số trong ngoặc vuông màu nhấn bên trái, nội dung thẳng một cột. **Danh sách định lý** (chủ dự án chọn ngày 01/12/2026): dưới tên chương, mỗi mục một dòng "Định lý 1.2 (tên)", số màu nhấn.
 
 ## 5. Công thức
 
