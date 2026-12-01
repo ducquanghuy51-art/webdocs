@@ -160,7 +160,8 @@ describe("kích thước bố cục giống bản mẫu cũ", () => {
   it.each([
     ["cột đọc", "max-width: 29em"],
     ["khối cột và lề", "calc(29em + 300px)"],
-    ["mốc màn hình rộng", "(min-width: 960px)"],
+    // Mốc cố định 960px được thay bằng mốc tính theo cỡ chữ (M2 nhóm 2, đã duyệt); kiểm ở
+    // reading-options.test.ts.
     ["bề rộng ghi chú", "width: 220px"],
     ["vị trí ghi chú", "margin: 0.3em -260px 1em 0"],
     ["bề rộng họa tiết", "width: 240px"],

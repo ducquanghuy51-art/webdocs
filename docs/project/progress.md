@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 đã **Đạt**. Nhóm 2 đang làm.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** làm xong M2 nhóm 2.
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 đã **Đạt**. M2 nhóm 2: AI đã làm xong phần mình.
+- **Đang chờ chủ dự án:** tự kiểm M2 nhóm 2 theo bảng ở plan.md; chọn phương án đặt nút tùy chọn.
+- **Việc tiếp theo theo lộ trình:** đóng M2 nhóm 2; sau đó chuẩn bị nhóm 3 (xem nhanh).
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -27,7 +27,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M1.6 Hình | **Đạt** | 01/12/2026 | `4b601a8` |
 | M1 Xem tổng thể, đóng mốc | **Đạt** | 01/12/2026 | `db96bd5` |
 | M2.1 Đi lại trong sách | **Đạt** | 01/12/2026 | `4946fdb` |
-| M2.2 Tùy chọn đọc | Đang làm | | |
+| M2.2 Tùy chọn đọc | Chờ bạn kiểm | | |
 | M2.3 Xem nhanh | Chưa làm | | |
 | M2.4 Bìa và ảnh | Chưa làm | | |
 | M2.5 Đầu, cuối sách | Chưa làm | | |
@@ -39,6 +39,22 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M2 nhóm 2, tùy chọn đọc
+
+**Đã làm:** đổi chủ đề, bốn cỡ chữ, đoạn mã chạy trước khi vẽ để không chớp màu; đánh dấu đã học, dấu ✓ và số đếm ở mục lục; kho tiến độ thay được; hai phương án đặt nút; gói 0.13.0. Không thêm gói npm, dữ liệu JSON không đổi dạng.
+
+**Đổi cách bố cục:** đã tái hiện trước khi sửa: cửa sổ 1024px, phóng chữ 24px thì trang tràn ngang 19px, 27px tràn 106px. Mốc cố định `960px` được thay bằng mốc theo bề rộng vùng đọc và cỡ chữ (CSS container). **Sửa test:** dòng so chuỗi `(min-width: 960px)` trong `tests/layout.test.ts` bị gỡ; yêu cầu "cỡ mặc định vẫn bật bố cục rộng ở cửa sổ 960px" được kiểm ở `tests/reading-options.test.ts`.
+
+**Khác đề xuất:** web xem trước bỏ hàng nút chủ đề ở khung ngoài (trang đối chiếu vẫn giữ), dùng nút của thư viện trong trang đọc.
+
+**Cách xem:** `npm run dev`, mở một sách, dùng "Tùy chọn đọc" trong trang; hai nút "Tùy chọn" ở ngoài khung để so hai phương án. Dự án thử: `npm run dev`, mở `http://localhost:3100/sach/limit-idea`.
+
+**Dự án thử:** cài gói 0.13.0; thêm đoạn mã chạy trước vào `app/layout.tsx`; thêm kho tiến độ riêng giả lập (`app/sach/my-progress.tsx`, trả lời chậm 200ms, giả lỗi bằng khóa `du-an-thu.broken`).
+
+**Đã kiểm:** `npm run check` đạt (kiểm kiểu, 342 test, build). Đo ở 5 bề rộng 375, 768, 960, 1024, 1280px với 4 cỡ chữ trên chương mẫu: không cuộn ngang, ghi chú không bị cắt hay đè; ghi chú ở lề từ 960px với cỡ Nhỏ, Vừa và ở 1280px với cỡ Lớn, Rất lớn. Một số bề rộng trên ba bài khác (khối bổ trợ, khối nền, giới hạn, gồm lúc mở mục lục): không cuộn ngang. Chỉ riêng đoạn mã chạy trước (đã bỏ mã React) đặt đúng chủ đề Đêm, cỡ 24px. Đổi chủ đề, cỡ, đánh dấu còn nguyên khi chuyển bài, tải lại; hai thẻ trình duyệt cập nhật theo nhau; bàn phím có viền tiêu điểm; HTML máy chủ không có nút tùy chọn, dấu đã học. Dự án thử, bản build chính thức: ghi vào kho riêng, không ghi kho mặc định; kho báo lỗi thì trả lại và báo; chuyển bài không tải lại giữ chủ đề, cỡ; không lỗi console.
+
+**Chưa kiểm:** quan sát bằng mắt xem có chớp màu không khi tải lại (mới kiểm bằng cách chỉ chạy đoạn mã trước); tắt hẳn JavaScript trên trình duyệt thật; trình duyệt chặn lưu trữ trên trang thật; kho tiến độ với cơ sở dữ liệu thật; Firefox, Safari, điện thoại thật, trình đọc màn hình, bản in.
 
 ### 01/12/2026: M2 nhóm 1 đạt; chốt mục lục phương án 1
 

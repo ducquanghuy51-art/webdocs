@@ -50,6 +50,34 @@ export function useThemeChoice() {
   return useStoredChoice<ClassicThemeId>("mdx-books.theme", isClassicThemeId, "paper");
 }
 
+/** Phương án đặt nút chủ đề, cỡ chữ, để chủ dự án so và chọn (M2 nhóm 2). */
+export const OPTIONS_STYLES = [
+  { id: "menu", label: "Tùy chọn: 1. Gập cạnh mục lục" },
+  { id: "bar", label: "2. Hàng nút luôn hiện" },
+] as const;
+
+export type OptionsStyleId = (typeof OPTIONS_STYLES)[number]["id"];
+
+const isOptionsStyleId = (value: unknown): value is OptionsStyleId =>
+  OPTIONS_STYLES.some((item) => item.id === value);
+
+export function useOptionsStyle() {
+  return useStoredChoice<OptionsStyleId>("mdx-books.options-style", isOptionsStyleId, "menu");
+}
+
+export function OptionsStyleButtons() {
+  const [style, choose] = useOptionsStyle();
+  return (
+    <div data-part="toolbar" role="group" aria-label="Phương án tùy chọn đọc">
+      {OPTIONS_STYLES.map((item) => (
+        <button key={item.id} type="button" aria-pressed={item.id === style} onClick={() => choose(item.id)}>
+          {item.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function ThemeButtons({
   theme,
   onChoose,

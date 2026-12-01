@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { ThemeButtons, useThemeChoice } from "./theme-choice";
+import { OptionsStyleButtons } from "./theme-choice";
 
 const SIZES = [
   { id: "phone", label: "Điện thoại (375)", width: "375px" },
@@ -17,11 +17,10 @@ type SizeId = (typeof SIZES)[number]["id"];
 export function DeviceFrame({ src, title }: { src: string; title: string }) {
   const [selected, setSelected] = useState<SizeId>("desktop");
   const size = SIZES.find((item) => item.id === selected) ?? SIZES[2];
-  const [theme, chooseTheme] = useThemeChoice();
 
   return (
     <>
-      <ThemeButtons theme={theme} onChoose={chooseTheme} />
+      <OptionsStyleButtons />
       <div data-part="toolbar" role="group" aria-label="Cỡ khung xem">
         {SIZES.map((item) => (
           <button

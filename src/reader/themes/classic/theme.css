@@ -14,14 +14,20 @@
 
   --font-size: 21px;
 
+  /* Bố cục tính theo bề rộng của vùng đọc (xem layout.css). Vùng đo bề rộng không tự co
+     theo nội dung, nên khai rõ chiếm hết chỗ được cấp. */
+  container: mdx-reader / inline-size;
+  width: 100%;
+
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 21px;
+  font-size: var(--font-size);
   line-height: 1.65;
   font-synthesis: none;
 }
 
+:root[data-reader-theme="paper"] [data-style="classic"],
 [data-style="classic"][data-theme="paper"] {
   color-scheme: light;
   --bg: #f7f2e6;
@@ -40,6 +46,7 @@
   --tone-pitfall: var(--accent);
 }
 
+:root[data-reader-theme="sepia"] [data-style="classic"],
 [data-style="classic"][data-theme="sepia"] {
   color-scheme: light;
   --bg: #ecdcbc;
@@ -58,6 +65,7 @@
   --tone-pitfall: var(--accent);
 }
 
+:root[data-reader-theme="night"] [data-style="classic"],
 [data-style="classic"][data-theme="night"] {
   color-scheme: dark;
   --bg: #17140f;
@@ -74,6 +82,24 @@
   --tone-definition: var(--accent);
   --tone-theorem: var(--accent);
   --tone-pitfall: var(--accent);
+}
+
+/* Cỡ chữ người đọc chọn (M2 nhóm 2). Chọn chủ đề, cỡ chữ đặt trên thẻ <html>; bộ chọn bắt
+   đầu bằng :root nên thắng mặc định của web đặt trên vùng đọc. */
+:root[data-reader-size="small"] [data-style="classic"] {
+  --font-size: 18px;
+}
+
+:root[data-reader-size="medium"] [data-style="classic"] {
+  --font-size: 21px;
+}
+
+:root[data-reader-size="large"] [data-style="classic"] {
+  --font-size: 24px;
+}
+
+:root[data-reader-size="x-large"] [data-style="classic"] {
+  --font-size: 27px;
 }
 
 [data-style="classic"] :is(h1, h2, h3) {

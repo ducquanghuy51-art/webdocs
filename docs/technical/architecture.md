@@ -66,6 +66,13 @@ mdx-book/
       sections.ts       [M2]  mã neo của các mục trong bài
       book-toc.tsx      [M2]  mục lục cả cuốn
       lesson-nav.tsx    [M2]  chuyển bài trước, bài sau
+      reader-toolbar.tsx [M2] hàng đầu trang: mục lục và tùy chọn đọc
+      reader-options.tsx [M2] nút chủ đề, cỡ chữ (chạy trên trình duyệt)
+      preferences.ts    [M2]  bốn cỡ chữ, đoạn mã chạy trước khi vẽ
+      preferences-store.ts [M2] đọc, ghi, áp lựa chọn (chạy trên trình duyệt)
+      progress.tsx      [M2]  nút đã học, dấu ✓, số đếm (chạy trên trình duyệt)
+      progress-state.ts [M2]  trạng thái tiến độ dùng chung, không dùng React
+      progress-store.ts [M2]  kiểu ProgressStore và kho mặc định trong trình duyệt
       block-view.tsx          khung của một khối
       solutions-tabs.tsx [M1] tab nhiều cách giải (chạy trên trình duyệt)
       exercise-view.tsx [M1]  dàn một bài tập
@@ -156,6 +163,35 @@ Thư viện **không đặt địa chỉ trang**. Web đưa vào hàm `lessonHre
 - `linkComponent` không bắt buộc; không có thì dùng thẻ `<a>`. Đưa `Link` của Next.js từ trang chạy ở máy chủ vào thì chuyển bài không tải lại cả trang (đã thử ở dự án thử, gói 0.12.0). Dẫn chiếu trong cùng bài luôn là thẻ `<a>`.
 - Ba thành phần không có mã chạy trên trình duyệt. `lessonHref` là hàm, nên nếu web dùng chúng bên trong một thành phần `"use client"` thì hàm phải được tạo ở phía đó.
 - Mã neo của mục (`mdx-section-1`...) đặt theo thứ tự, **đổi khi thêm bớt mục**; không dùng làm liên kết lâu dài.
+
+## Tùy chọn đọc (M2 nhóm 2)
+
+**Web dùng thư viện phải làm hai việc** để người đọc không thấy chớp màu: đặt đoạn mã chạy trước khi vẽ vào `<head>` của khung trang gốc, và thêm `suppressHydrationWarning` cho `<html>`.
+
+```tsx
+<html lang="vi" suppressHydrationWarning>
+  <head>
+    <script dangerouslySetInnerHTML={{ __html: READER_PREFERENCES_SCRIPT }} />
+  </head>
+  ...
+```
+
+Thiếu đoạn này thì lựa chọn vẫn được áp, nhưng chỉ sau khi mã chạy.
+
+```tsx
+<ReaderToolbar>
+  <BookToc ... />
+  <ReaderOptions />
+</ReaderToolbar>
+<LessonView ... />
+<LessonDone bookId={book.id} lessonId={lesson.id} />
+<LessonNav ... />
+```
+
+- **Chủ đề, cỡ chữ** lưu trong trình duyệt, đặt thành `data-reader-theme`, `data-reader-size` trên `<html>`; lựa chọn của người đọc thắng `theme` mà web đặt ở `ClassicTheme`.
+- **Bài đã học** mặc định lưu trong trình duyệt. Thay nơi lưu bằng `<ProgressProvider store={...}>`, đặt trong một thành phần `"use client"` của web; `store` gồm `load(bookId)`, `setDone(bookId, lessonId, done)` và tùy chọn `subscribe`. Được trả về lời hứa (`Promise`); `setDone` ném lỗi thì giao diện trả lại như cũ và báo người đọc. Nên giữ một đối tượng `store` cố định, không tạo mới mỗi lần vẽ.
+- Đã thử ở dự án thử với kho riêng giả lập, gói 0.13.0. **Chưa thử với cơ sở dữ liệu thật.**
+- `ClassicTheme` giờ là **vùng đo bề rộng** (CSS container): bố cục rộng bật theo bề rộng vùng đọc và cỡ chữ, không theo cửa sổ. Vùng này chiếm hết chỗ được cấp; đặt nó trong khung tự co theo nội dung thì bố cục sẽ sai. Phần tử `position: fixed` bên trong sẽ bám theo vùng này thay vì cửa sổ. Cần trình duyệt hỗ trợ CSS container queries (Chrome, Edge 105; Safari 16; Firefox 110, theo hiểu biết hiện tại).
 
 ## Xem trước
 

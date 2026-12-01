@@ -49,9 +49,9 @@ Bảng màu là C1 "Son" của bản mẫu cũ. Các biến còn lại (`--muted
 
 `LessonView` tự dàn trang, nên **web dùng thư viện không giới hạn bề rộng vùng chứa bài**; giới hạn hẹp hơn khoảng 941px trên màn hình rộng sẽ làm ghi chú ở lề tràn ra.
 
-| Màn hình | Bố cục |
+| Vùng đọc | Bố cục |
 |---|---|
-| Từ 960px | Cột chữ 29em lệch trái, lề phải cho ghi chú rộng 220px; cả khối canh giữa trang |
+| Từ 29em + 332px (cỡ Vừa: 941px, tức cửa sổ khoảng 960px) | Cột chữ 29em lệch trái, lề phải cho ghi chú rộng 220px; cả khối canh giữa trang |
 | Hẹp hơn | Một cột canh giữa; ghi chú nằm trong dòng, thụt vào |
 
 - **Đầu trang bài** (`data-block="chapter"`), kiểu A chủ dự án chọn ngày 01/12/2026. Bài đầu chương (`data-variant="opening"`): chữ "Chương", số La Mã lớn, tên chương, họa tiết, rồi tên bài. Các bài sau (`continued`): một dòng nhỏ "Chương I · tên chương", rồi tên bài.
@@ -118,6 +118,12 @@ Theo bản mẫu cũ. Lời đề từ: lùi 28% về bên phải, nghiêng, c�
 ## Đi lại trong sách (`navigation.css`, M2 nhóm 1, chủ dự án xác nhận đạt ngày 01/12/2026)
 
 Mục lục và nút chuyển bài nằm thẳng với cột chữ. **Mục lục** (gập ở đầu bài, đóng sẵn; chủ dự án chọn ngày 01/12/2026): dòng "Mục lục" chữ hoa màu nhấn có dấu cộng, trừ; bên trong chữ cỡ 0,82, tên chương nghiêng, bài đang đọc màu nhấn đậm 600. Màn hình cảm ứng thì mỗi liên kết cao ít nhất 44px. **Chuyển bài:** đường kẻ mảnh phía trên; "← Bài trước", "Bài sau →" chữ hoa nhỏ màu phụ, tên bài màu nhấn; không tô nền.
+
+## Tùy chọn đọc (M2 nhóm 2, đang chờ chủ dự án kiểm)
+
+**Cỡ chữ:** 18, 21 (mặc định), 24, 27px. Chữ, tiêu đề, công thức, ghi chú, mã phóng theo; **hình không phóng**, lề ghi chú vẫn rộng 220px. Cột vẫn 29em, nên cỡ lớn cần cửa sổ rộng hơn mới có ghi chú ở lề (cỡ 24px khoảng 1050px, 27px khoảng 1135px).
+
+**Nút:** chữ trơn, lựa chọn đang dùng gạch chân màu nhấn; cao ít nhất 44px. Nút đánh dấu đã học viền mảnh màu nhấn, không tô nền. Mục lục thêm dấu ✓ và dòng "Đã học x/y bài". Khi mã chưa chạy, các phần này không hiện.
 
 ## 5. Công thức
 

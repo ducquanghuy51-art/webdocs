@@ -4,6 +4,7 @@ import type { BookDocument, LessonDocument } from "../core/document.ts";
 import { romanNumeral } from "./lesson-header.tsx";
 import type { LessonHref, LinkComponent } from "./links.ts";
 import { renderInline } from "./render-inline.tsx";
+import { DoneCount, DoneMark } from "./progress.tsx";
 import { lessonSections } from "./sections.ts";
 
 interface BookTocProps {
@@ -37,6 +38,7 @@ export function BookToc({ book, lesson, lessonHref, linkComponent }: BookTocProp
                     aria-current={current ? "page" : undefined}
                   >
                     {item.title}
+                    <DoneMark bookId={book.id} lessonId={item.id} />
                   </Link>
                   {current && sections.length ? (
                     <ul data-part="sections">
@@ -69,6 +71,10 @@ export function BookToc({ book, lesson, lessonHref, linkComponent }: BookTocProp
       <nav data-block="toc" aria-label="Mục lục">
         <details>
           <summary data-part="summary">Mục lục</summary>
+          <DoneCount
+            bookId={book.id}
+            lessonIds={book.chapters.flatMap((chapter) => chapter.lessons.map((item) => item.id))}
+          />
           {list}
         </details>
       </nav>

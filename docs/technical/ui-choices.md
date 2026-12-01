@@ -38,5 +38,9 @@ Theo quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Lựa chọn nhỏ chưa
 | 01/12/2026 | Mục lục ghi "Chương I · tên chương", bài lùi vào, mục của bài đang đọc lùi thêm | Cùng cách ghi chương ở đầu bài | Mọi sách nhiều bài | Đã áp dụng |
 | 01/12/2026 | Nút chuyển bài chỉ ghi tên bài, không ghi tên chương khi sang chương khác | Gọn; đề xuất đã duyệt chỉ nêu tên bài | Cuối bài | Đã áp dụng |
 | 01/12/2026 | Sách một bài không hiện nút chuyển bài | Không có gì để chuyển | Chương mẫu "Giải tích" | Đã áp dụng |
+| 01/12/2026 | Nút chủ đề, cỡ chữ: hai phương án (gập cạnh mục lục, hàng nút luôn hiện) | Chi tiết nổi bật, cần chọn bằng mắt | Web xem trước, hai nút "Tùy chọn" | **Chờ chủ dự án chọn**; tạm dùng phương án 1 |
+| 01/12/2026 | Mở mục lục hoặc tùy chọn thì phần đó chiếm cả hàng | Để nội dung đủ chỗ trên điện thoại | Đầu trang bài | Đã áp dụng |
+| 01/12/2026 | Nút đã học ghi "Đánh dấu đã học", sau khi bấm ghi "✓ Đã học" | Một nút bật tắt | Cuối bài | Đã áp dụng |
+| 01/12/2026 | Hình không phóng theo cỡ chữ | Danh sách phóng theo được duyệt không gồm hình | Cỡ Lớn, Rất lớn | Đã áp dụng; AI đã nêu để xem lại |
 | 01/12/2026 | Tên chủ đề trong mã: `paper`, `sepia`, `night` | Quy tắc tên bằng tiếng Anh | Nút chủ đề | Đã áp dụng |
 | 01/12/2026 | Web xem trước nhớ chủ đề đã chọn | Khỏi chọn lại khi chuyển trang | Nút chủ đề | Đã áp dụng |

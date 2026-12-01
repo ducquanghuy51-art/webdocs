@@ -1,8 +1,11 @@
 import { BookToc } from "../../../../../src/reader/book-toc";
 import { LessonNav } from "../../../../../src/reader/lesson-nav";
 import { LessonView } from "../../../../../src/reader/lesson-view";
+import { LessonDone } from "../../../../../src/reader/progress";
+import { ReaderToolbar } from "../../../../../src/reader/reader-toolbar";
 import { AutoRefresh } from "../../../../components/auto-refresh";
 import { ErrorBox } from "../../../../components/error-box";
+import { DemoReaderOptions } from "../../../../components/demo-reader-options";
 import { ThemedArea } from "../../../../components/theme-choice";
 import { loadLesson } from "../../../../lib/books";
 
@@ -28,8 +31,12 @@ export default async function LessonFramePage({
         {entry && !entry.ok ? <ErrorBox problem={entry.problem} /> : null}
         {document && bookData ? (
           <>
-            <BookToc book={bookData} lesson={document} lessonHref={lessonHref} />
+            <ReaderToolbar>
+              <BookToc book={bookData} lesson={document} lessonHref={lessonHref} />
+              <DemoReaderOptions />
+            </ReaderToolbar>
             <LessonView lesson={document} lessonHref={lessonHref} />
+            <LessonDone bookId={bookData.id} lessonId={document.id} />
             <LessonNav book={bookData} lessonId={document.id} lessonHref={lessonHref} />
           </>
         ) : null}

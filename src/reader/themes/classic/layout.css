@@ -78,9 +78,10 @@
   margin-top: 0.4em;
 }
 
-/* Màn hình rộng: cột chữ lệch trái; cột chữ cùng lề ghi chú làm thành một khối
-   canh giữa trang. */
-@media (min-width: 960px) {
+/* Vùng đọc rộng: cột chữ lệch trái; cột chữ cùng lề ghi chú làm thành một khối canh giữa.
+   Mốc = cột chữ 29em + lề 300px + đệm 32px, tính theo cỡ chữ đang chọn (ở cỡ 21px là
+   941px, tức cửa sổ khoảng 960px). Đo bề rộng vùng đọc, không đo cửa sổ. */
+@container mdx-reader (min-width: calc(29em + 332px)) {
   [data-style="classic"] [data-part="shell"] {
     box-sizing: content-box;
     width: calc(29em + 300px);
