@@ -405,6 +405,40 @@ Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lư�
 | 5. Đầu, cuối sách | Lời nói đầu, bảng ký hiệu, thuật ngữ, danh sách định lý, tài liệu tham khảo (phụ lục tra cứu) | Có cú pháp **chưa thiết kế**, phải thiết kế và duyệt riêng |
 | 6. Lệnh tạo mẫu | Lệnh tạo sách, chương, bài mới | Làm sau cùng, khi cấu trúc sách đã đủ |
 
+### M2: xem tổng thể (đề xuất ngày 01/12/2026, **chưa duyệt**)
+
+Bảng này cụ thể hóa tiêu chí đóng mốc: "Đọc trọn một sách mẫu nhiều chương". Cuốn mẫu là "Giải tích nhập môn" (`books/calculus-intro/`), chuyển từ `mau-toan` như mục 7: 2 chương, 2 bài, 4 trang phụ, khoảng 1.000 từ.
+
+**Chọn cuốn đọc thử (cần duyệt):**
+
+| Cách | Được | Mất |
+|---|---|---|
+| **A. Giữ nguyên cuốn mẫu, xem thêm hai bài ở "Sách thử khối" (đề xuất)** | Đúng cuốn đã định cho M2; không đụng nội dung | Cuốn ngắn; trong bài không có ảnh và không có bài tập kèm gợi ý, lời giải, nên hai phần này phải xem ở sách khác ("Ảnh có sẵn", "Bài tập"), không xem được trong một mạch đọc |
+| B. Thêm chương 3 bằng bản chép của chương mẫu M1 (`derivative-showcase`) | Đọc một mạch dài hơn, có lời đề từ, hình cát tuyến, bài tập có lời giải | Sửa sách mẫu (đổi `id` cho khỏi trùng nghĩa, sửa test và danh sách định lý); cùng một nội dung nằm ở hai cuốn. Vẫn không có ảnh trong bài |
+
+**Việc AI làm** (không thêm tính năng):
+
+1. Mở lại **mọi trang** của cuốn mẫu: 3 cỡ khung × 3 chủ đề ở cỡ chữ mặc định, thêm khung điện thoại cỡ Rất lớn; đi hết bằng liên kết, mục lục, xem nhanh.
+2. Mở lại **dự án thử** bằng bản build chính thức với gói mới nhất (từ gói 0.14.1 có những bản chỉ mới build, chưa mở xem lại). Bản chép ở đó có thêm một ảnh thử khóa ở bài 2.
+3. Gộp các mục "Chưa kiểm" của 6 nhóm thành một danh sách: mục nào kiểm thêm được thì kiểm, mục nào còn lại thì nói rõ.
+4. Rà tài liệu cho khớp thực tế. Đã biết hai chỗ cũ: `theme.md` phần mở đầu còn ghi "mới có chữ và màu"; `plan.md` mục 9 còn ghi đang chờ lệnh bắt đầu M0.
+5. Lưu kết quả thành một bản rà soát ở `docs/reviews/`, mỗi chỗ chưa đạt có mã F1, F2...
+
+**Chỗ chưa đẹp hoặc lỗi tìm thấy thì ghi lại và báo, chưa sửa.** Bạn quyết mục nào sửa trước khi đóng mốc. Riêng tài liệu cũ ở việc 4 được sửa luôn.
+
+| Chủ dự án tự kiểm | Phải thấy |
+|---|---|
+| Ở "Giải tích nhập môn", từ trang sách bấm "Bắt đầu đọc", đọc lần lượt tới hết bằng "Bài sau" | Đọc liền mạch, đủ trang, không lỗi, không phải quay ra danh sách giữa chừng |
+| Trong lúc đọc: mở mục lục, xem nhanh vài dẫn chiếu và `[1]`, đổi cỡ chữ, chủ đề, đánh dấu đã học một bài, quay về trang sách | Lựa chọn còn nguyên khi sang trang; "Đọc tiếp" tới đúng bài chưa học |
+| Xem đủ **9 trường hợp**: điện thoại, máy tính bảng, máy tính × Giấy, Sepia, Đêm | Không cuộn ngang cả trang, không chữ đè nhau, hình và công thức đọc được |
+| Mở "Sách thử khối", bài "Ảnh có sẵn" và bài "Bài tập" | Ảnh đúng; gợi ý, lời giải mở lần lượt |
+| Tắt JavaScript của trình duyệt rồi đọc ở dự án thử (`http://localhost:3100/sach`) | Đọc được chữ, công thức, hình; đi lại được bằng liên kết và mục lục |
+| (Tự chọn) Đọc trên điện thoại thật bằng `npm run preview:lan` | Đọc được, chạm được các nút |
+| Đọc bản rà soát của AI | Chọn mã nào sửa trước khi đóng mốc, mã nào để sau |
+
+**Đóng mốc M2** khi chủ dự án xác nhận. **Mốc này không bao gồm:** quyền đọc thật, đăng sách, deploy (M3); tìm kiếm (M4); tương tác (M5); Firefox, Safari, trình đọc màn hình, bản in; điện thoại thật chỉ được tính nếu chủ dự án tự thử. Các ghi nhận R1, R3, R4 của M1 giữ nguyên.
+
+**Không thêm gói npm, không đổi cú pháp, không đổi dữ liệu JSON.**
 ### M2 nhóm 6: lệnh tạo mẫu (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
 **Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026.
