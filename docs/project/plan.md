@@ -478,6 +478,89 @@ Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS m�
 
 **Không kiểm được trong nhóm này:** điện thoại thật, Firefox, Safari, bản in.
 
+### M1 nhóm 6: hình (đề xuất, chờ duyệt)
+
+Bảng này cụ thể hóa dòng "6. Hình".
+
+**Đã thử trước khi đề xuất** (thư mục tạm, không đưa vào dự án; `fastcalc.js` 1.0.0, Node 22.20.0):
+
+| Phép thử | Kết quả |
+|---|---|
+| Khai màu bằng biến của theme (`var(--...)`) | Thư viện **bỏ màu đó, không báo lỗi**: nét và chữ biến mất. Một số tùy chọn khác thì báo lỗi |
+| Khai màu bằng mã màu thật cho đủ 9 vai | Giữ nguyên; không còn màu mặc định (thử với đồ thị có không điểm; chưa thử tiếp tuyến) |
+| Khai đủ khung `xMin`, `xMax`, `yMin`, `yMax`, `yClip` | Khung đúng như khai. Chỗ đồ thị bị cắt ở M0 là do để thư viện tự chọn khung |
+| Node chạy thẳng file `.ts` ngoài dự án | Được, kèm một cảnh báo của Node |
+| File hình `import "fastcalc.js"` khi thư mục sách nằm ngoài dự án đã cài thư viện | Lỗi không tìm thấy gói |
+
+**Hỗ trợ thêm:** thẻ `Figure` theo `syntax.md` mục 9, với `src` là file `*.fig.ts`: đánh số riêng (Hình 1.1), chú thích được để trống, `alt` bắt buộc, `Ref` tới hình.
+
+**Cách viết file `*.fig.ts` (cú pháp mới, cần duyệt):** file trả về một chuỗi SVG; công cụ đưa vào bảng màu và tiền tố mã.
+
+```ts
+import { FastCalc } from "fastcalc.js";
+import { renderSvgString } from "fastcalc.js/svg";
+
+export default function figure({ fastcalcTheme, idPrefix }) {
+  const calc = new FastCalc({ locale: "en" });
+  calc.newFunction({ name: "f", expression: "x^2" });
+  const scene = calc.plot("f", {
+    range: [-3, 3],
+    theme: fastcalcTheme,
+    viewport: { xMin: -3, xMax: 3, yMin: -1, yMax: 9.5 },
+    yClip: 100,
+  });
+  return renderSvgString(scene, { idPrefix });
+}
+```
+
+| Công cụ đưa vào | Dùng để |
+|---|---|
+| `colors` | Các màu của bảng: chữ, chữ phụ, đường mảnh, màu nhấn, màu nhấn phụ. Dùng cho thư viện bất kỳ |
+| `fastcalcTheme` | Cùng bảng màu, xếp sẵn theo 9 vai của `fastcalc.js` (chỉ là dữ liệu) |
+| `idPrefix` | Để hai hình trên một trang không trùng mã bên trong |
+
+Màu công cụ đưa vào là **mã đánh dấu**; sau khi nhận SVG, công cụ đổi chúng thành biến màu của theme, nên hình đổi màu theo chủ đề.
+
+**Công cụ kiểm SVG, sai thì dừng build kèm tên file** (không âm thầm cắt bỏ):
+
+- Chỉ chấp nhận danh sách thẻ và thuộc tính vẽ hình; không mã chạy, không thuộc tính sự kiện, không liên kết hay tài nguyên ngoài.
+- Màu chỉ được là màu trong bảng, `none` hoặc `currentColor`. Nhờ vậy không có hình mất chữ ở chủ đề Đêm.
+- Mã bên trong SVG phải bắt đầu bằng `idPrefix`.
+- File hình lỗi, chạy quá thời gian, hoặc không trả về SVG: báo lỗi.
+
+**Cách chạy:** mỗi file hình chạy trong một tiến trình Node riêng lúc build, trên máy người soạn. Người đọc chỉ nhận SVG đã nằm trong JSON của bài, nên hình của bài khóa được bảo vệ cùng bài. File hình là **mã chạy trên máy bạn**: chỉ build sách mà bạn tin.
+
+**Kéo theo, cần duyệt cùng:**
+
+- Thêm `fastcalc.js` (gói trong `vendor/`) làm **công cụ phát triển** của dự án, để sách mẫu dùng được. Thư viện `mdx-books` không phụ thuộc vào nó, nên **không cần** khai `peerDependencies` (thay phương án dự kiến ở mục 3.3). Nơi nào biên dịch sách có hình thì tự cài `fast*`.
+- Nâng yêu cầu Node từ 22.12 lên **22.18**, là bản chạy thẳng được file `.ts` (theo hiểu biết hiện tại; mới thử trên 22.20.0). Không thêm gói npm nào để chạy file `.ts`.
+- Thư mục sách có hình phải nằm trong một dự án đã cài thư viện vẽ; nếu không, báo lỗi nói rõ.
+
+**Chưa có, và đề xuất chuyển sang M2:** hình là **ảnh có sẵn** (`images/*.png`, `.jpg`, `.svg`). `syntax.md` có cho phép, nhưng ảnh cần cách đưa file đến trang đọc và giữ kín với bài khóa, đi cùng ảnh bìa ở M2. Đến lúc đó, `src` là ảnh bị báo "chưa hỗ trợ". Đây là **thay đổi lộ trình**, cần chủ dự án đồng ý.
+
+**Cũng chưa có:** công thức KaTeX bên trong hình (chữ trong hình là chữ thường), hình tương tác (M5), phóng to hình, ba thư viện `fast*` còn lại.
+
+**Thay đổi dữ liệu:** thêm khối `Figure` kèm SVG, phiên bản định dạng tăng từ 5 lên 6. Gói tăng lên 0.10.0.
+
+**Sách mẫu:** thêm vào `books/block-samples/` một bài "Hình" có ít nhất hai hình trên một trang, trong đó có một hình nhiều thành phần (đường cong, điểm, nhãn). Nội dung do AI viết, chủ dự án cần xem lại.
+
+**File dự kiến:** `src/core/`; `src/compiler/` (đọc `Figure`, chạy và kiểm file hình); `src/reader/` và `blocks.css`; `package.json`; `books/block-samples/`; test; tài liệu, gồm `syntax.md` cho cách viết file hình.
+
+| Chủ dự án tự kiểm | Phải thấy |
+|---|---|
+| Mở bài "Hình" | Hình đánh số riêng, có chú thích; đường cong không bị cắt ngoài khung đã khai |
+| **Đổi 3 chủ đề** | Nét, chữ trong hình đổi màu theo và đọc rõ |
+| Khung điện thoại | Hình thu vừa cột, không cuộn ngang; chữ trong hình còn đọc được |
+| Bấm dẫn chiếu tới hình | Nhảy tới đúng hình |
+| Sửa hàm số trong file `.fig.ts` rồi lưu | Hình trên web xem trước đổi theo |
+| Gõ sai trong file hình; đặt một màu ngoài bảng; `src` trỏ file không có; bỏ `alt` | Báo lỗi, chỉ rõ file |
+| Ở dự án thử `D:\mdx-books-test` | Hai hình hiện đúng, đổi chủ đề được |
+| Tự viết một hình cho sách thật | Làm được theo `syntax.md` |
+
+**Không kiểm được trong nhóm này:** điện thoại thật (trừ khi chủ dự án tự mở bằng `npm run preview:lan`), Firefox, Safari, trình đọc màn hình, bản in.
+
+**Sau nhóm 6:** lần xem tổng thể để đóng mốc M1.
+
 ### M1 nhóm 5: bài tập (đã duyệt ngày 01/12/2026, gồm cách thử chạm)
 
 **Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026.

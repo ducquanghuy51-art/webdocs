@@ -5,8 +5,8 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 ## Hiện tại
 
 - **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Nhóm 6 (hình) chưa làm.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** chuẩn bị M1 nhóm 6.
+- **Đang chờ chủ dự án:** duyệt đề xuất M1 nhóm 6 ở plan.md, gồm cách viết file hình và việc chuyển ảnh có sẵn sang M2.
+- **Việc tiếp theo theo lộ trình:** M1 nhóm 6.
 - **Đang vướng:** không có lỗi chặn. Hạn chế đã biết: đồ thị `fastcalc.js` ở phép thử bị cắt theo khung nhìn do thư viện tự chọn.
 
 ## Bảng tổng quan
@@ -38,6 +38,8 @@ Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn fi
 
 - **Đã làm:** ghi M1 nhóm 5 **Đạt** theo xác nhận của chủ dự án. Chủ dự án không báo riêng kết quả từng dòng kiểm.
 - **Tiếp theo:** chuẩn bị M1 nhóm 6.
+
+**Cùng ngày, chuẩn bị nhóm 6:** đọc khai báo kiểu của `fastcalc.js` (chỉ đọc), xem `package.json` của bốn thư viện `fast*`, chạy thử trong thư mục tạm về màu, khung hình, nội dung SVG và việc Node chạy file `.ts`; kết quả ghi ở `plan.md`. Chưa viết mã cho nhóm 6. Chưa thử: tiếp tuyến, phông chữ trong hình, Node 22.18, ba thư viện `fast*` còn lại.
 
 ### 01/12/2026: M1 nhóm 5, bài tập
 
