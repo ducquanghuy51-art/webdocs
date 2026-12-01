@@ -76,7 +76,7 @@ Kiểu "vạch lề" của bản mẫu cũ.
 
 Bài tập và lời giải có kiểu từ nhóm 5, xem mục "Bài tập".
 
-## Bài tập (M1 nhóm 5, đang chờ chủ dự án kiểm)
+## Bài tập (M1 nhóm 5, chủ dự án xác nhận đạt ngày 01/12/2026)
 
 | Thành phần | Kiểu dáng |
 |---|---|

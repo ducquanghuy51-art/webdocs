@@ -480,6 +480,8 @@ Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS m�
 
 ### M1 nhóm 5: bài tập (đã duyệt ngày 01/12/2026, gồm cách thử chạm)
 
+**Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026.
+
 Bảng này cụ thể hóa dòng "5. Bài tập". Quy tắc viết và thứ tự mở lấy theo `syntax.md` mục 8.
 
 **Hỗ trợ thêm:** thẻ `Gợi ý` (`Hint`), chỉ đặt trong `Exercise`, chứa nội dung thường; thứ tự trong bài tập là đề bài, các gợi ý, các lời giải. Kèm kiểu cho `Exercise`, `Solution` (đã đọc được, đang dùng viền tạm).
