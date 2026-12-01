@@ -115,9 +115,9 @@ Canh giữa; số hình và chú thích ở dưới, chú thích nghiêng màu p
 
 Theo bản mẫu cũ. Lời đề từ: lùi 28% về bên phải, nghiêng, cỡ 0,88, canh phải; nguồn viết hoa nhỏ màu phụ. Đoạn dẫn nhập: chữ cái đầu cỡ 3,5 lần, màu nhấn, nổi bên trái.
 
-## Đi lại trong sách (`navigation.css`, M2 nhóm 1, đang chờ chủ dự án kiểm)
+## Đi lại trong sách (`navigation.css`, M2 nhóm 1, chủ dự án xác nhận đạt ngày 01/12/2026)
 
-Mục lục và nút chuyển bài nằm thẳng với cột chữ. **Mục lục** (phương án gập): dòng "Mục lục" chữ hoa màu nhấn có dấu cộng, trừ; bên trong chữ cỡ 0,82, tên chương nghiêng, bài đang đọc màu nhấn đậm 600. Màn hình cảm ứng thì mỗi liên kết cao ít nhất 44px. **Chuyển bài:** đường kẻ mảnh phía trên; "← Bài trước", "Bài sau →" chữ hoa nhỏ màu phụ, tên bài màu nhấn; không tô nền.
+Mục lục và nút chuyển bài nằm thẳng với cột chữ. **Mục lục** (gập ở đầu bài, đóng sẵn; chủ dự án chọn ngày 01/12/2026): dòng "Mục lục" chữ hoa màu nhấn có dấu cộng, trừ; bên trong chữ cỡ 0,82, tên chương nghiêng, bài đang đọc màu nhấn đậm 600. Màn hình cảm ứng thì mỗi liên kết cao ít nhất 44px. **Chuyển bài:** đường kẻ mảnh phía trên; "← Bài trước", "Bài sau →" chữ hoa nhỏ màu phụ, tên bài màu nhấn; không tô nền.
 
 ## 5. Công thức
 

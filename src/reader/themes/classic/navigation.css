@@ -130,18 +130,6 @@
   font-weight: 600;
 }
 
-[data-style="classic"] [data-block="toc"] [data-part="book-title"] {
-  margin: 2em 0 0.2em;
-  color: var(--text);
-  font-size: 2em;
-  text-align: center;
-}
-
-[data-style="classic"] [data-block="toc"] p[data-part="summary"] {
-  min-height: 0;
-  margin-bottom: 1.2em;
-}
-
 /* Màn hình cảm ứng: mỗi liên kết đủ cao cho ngón tay. */
 @media (pointer: coarse) {
   [data-style="classic"] [data-block="toc"] a {

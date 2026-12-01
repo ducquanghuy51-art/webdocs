@@ -38,20 +38,10 @@ body {
 }
 
 /* Trang bài do theme dàn; chỉ các trang danh sách và thông báo lỗi dùng khung này. */
-main:not(:has([data-part="shell"], [data-part="nav-shell"])) {
+main:not(:has([data-part="shell"])) {
   max-width: 720px;
   margin: 0 auto;
   padding: 24px 16px;
-}
-
-/* Hai phương án mục lục (M2 nhóm 1): chỉ hiện phương án đang chọn. */
-[data-toc="inline"] [data-toc-variant="page"],
-[data-toc="page"] [data-toc-variant="inline"] {
-  display: none;
-}
-
-[data-toc-variant="page"] a[data-part="summary"] {
-  display: block;
 }
 
 [data-part="error"] {

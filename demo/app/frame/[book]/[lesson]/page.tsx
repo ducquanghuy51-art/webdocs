@@ -28,19 +28,7 @@ export default async function LessonFramePage({
         {entry && !entry.ok ? <ErrorBox problem={entry.problem} /> : null}
         {document && bookData ? (
           <>
-            <div data-toc-variant="inline">
-              <BookToc book={bookData} lesson={document} lessonHref={lessonHref} />
-            </div>
-            {/* Phương án 2: đầu bài chỉ có liên kết sang trang mục lục. */}
-            <div data-toc-variant="page">
-              <div data-part="nav-shell" data-nav="toc">
-                <nav data-block="toc" aria-label="Mục lục">
-                  <a data-part="summary" href={`/toc/${bookPath}?lesson=${encodeURIComponent(document.id)}`}>
-                    Mục lục →
-                  </a>
-                </nav>
-              </div>
-            </div>
+            <BookToc book={bookData} lesson={document} lessonHref={lessonHref} />
             <LessonView lesson={document} lessonHref={lessonHref} />
             <LessonNav book={bookData} lessonId={document.id} lessonHref={lessonHref} />
           </>

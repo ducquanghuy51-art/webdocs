@@ -69,9 +69,9 @@ describe("dẫn chiếu sang bài khác", () => {
 describe("mục lục", () => {
   const body = "## Mục một\n\nChữ.\n\n### Mục nhỏ $x$[^n]\n\nChữ.\n\n## Mục hai\n\nChữ.\n\n[^n]: Ghi chú trong tiêu đề.";
   const compiled = () => book(body);
-  const toc = (extra: object = {}) => {
+  const toc = () => {
     const { book: data, lessons } = compiled();
-    return render(createElement(BookToc, { book: data, lesson: lessons[0]!, lessonHref: href, ...extra }));
+    return render(createElement(BookToc, { book: data, lesson: lessons[0]!, lessonHref: href }));
   };
 
   it("liệt kê chương bằng số La Mã, đủ bài theo thứ tự", () => {
@@ -103,11 +103,9 @@ describe("mục lục", () => {
     expect(markup).not.toContain("Ghi chú trong tiêu đề");
   });
 
-  it("mặc định đóng sẵn bằng thẻ details; trang riêng thì hiện sẵn và dẫn kèm địa chỉ bài", () => {
+  // Chủ dự án chọn phương án gập ở đầu bài; phương án trang riêng đã gỡ.
+  it("đóng sẵn bằng thẻ details", () => {
     expect(toc()).toContain("<details><summary");
-    const page = toc({ collapsible: false });
-    expect(page).not.toContain("<details");
-    expect(anchors(page)).toContain("/doc/a#mdx-section-1");
   });
 });
 

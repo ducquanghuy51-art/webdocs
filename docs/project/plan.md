@@ -407,6 +407,8 @@ Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lư�
 
 ### M2 nhóm 1: đi lại trong sách (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
+**Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026 và chọn **phương án 1** (mục lục gập ở đầu bài). Phương án trang riêng đã gỡ, gồm cả tùy chọn `collapsible` của `BookToc`; bảng phương án và dòng kiểm "Bấm hai phương án mục lục" bên dưới giữ lại làm ghi chép lúc duyệt.
+
 **Đạt được:**
 
 - **Dẫn chiếu sang bài khác** trong cùng cuốn thành liên kết, tới đúng khối. Hiện mới là chữ thường.

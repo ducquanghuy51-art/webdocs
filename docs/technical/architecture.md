@@ -154,7 +154,6 @@ Thư viện **không đặt địa chỉ trang**. Web đưa vào hàm `lessonHre
 
 - `book` đọc từ `book.json`, `lesson` từ `lessons/<id>.json`.
 - `linkComponent` không bắt buộc; không có thì dùng thẻ `<a>`. Đưa `Link` của Next.js từ trang chạy ở máy chủ vào thì chuyển bài không tải lại cả trang (đã thử ở dự án thử, gói 0.12.0). Dẫn chiếu trong cùng bài luôn là thẻ `<a>`.
-- `BookToc` với `collapsible={false}` dùng cho một trang mục lục riêng.
 - Ba thành phần không có mã chạy trên trình duyệt. `lessonHref` là hàm, nên nếu web dùng chúng bên trong một thành phần `"use client"` thì hàm phải được tạo ở phía đó.
 - Mã neo của mục (`mdx-section-1`...) đặt theo thứ tự, **đổi khi thêm bớt mục**; không dùng làm liên kết lâu dài.
 

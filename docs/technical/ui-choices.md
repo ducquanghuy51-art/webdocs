@@ -34,7 +34,7 @@ Theo quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Lựa chọn nhỏ chưa
 | 01/12/2026 | Hình phóng tối đa 1,5 lần cỡ gốc | Chữ trong hình khoảng 16px trên máy tính; trên điện thoại khoảng 12px | Cùng bài | Đã áp dụng |
 | 01/12/2026 | Vai màu trong hình: trục màu phụ, lưới màu đường mảnh, đường chính màu nhấn, đường phụ màu nhấn phụ | Đường cần xem nổi hơn trục và lưới | Cùng bài | Đã áp dụng |
 | 01/12/2026 | Hình cát tuyến: cát tuyến nét liền màu nhấn phụ, tiếp tuyến nét đứt màu phụ, nhãn đặt tay; bỏ chấm thư viện tự thêm ở đỉnh parabol | Phân biệt hai đường được cả khi không nhìn màu; giống hình gốc | Chương mẫu "Giải tích" | Đã áp dụng |
-| 01/12/2026 | Mục lục: hai phương án (gập ở đầu bài, trang riêng) | Chi tiết nổi bật, cần chọn bằng mắt | Web xem trước, hai nút "Mục lục" | **Chờ chủ dự án chọn**; tạm dùng phương án 1 |
+| 01/12/2026 | Mục lục: hai phương án (gập ở đầu bài, trang riêng) | Chi tiết nổi bật, cần chọn bằng mắt | Đầu trang bài (hai nút so sánh đã gỡ) | **Chủ dự án chọn phương án 1** (gập ở đầu bài) ngày 01/12/2026 |
 | 01/12/2026 | Mục lục ghi "Chương I · tên chương", bài lùi vào, mục của bài đang đọc lùi thêm | Cùng cách ghi chương ở đầu bài | Mọi sách nhiều bài | Đã áp dụng |
 | 01/12/2026 | Nút chuyển bài chỉ ghi tên bài, không ghi tên chương khi sang chương khác | Gọn; đề xuất đã duyệt chỉ nêu tên bài | Cuối bài | Đã áp dụng |
 | 01/12/2026 | Sách một bài không hiện nút chuyển bài | Không có gì để chuyển | Chương mẫu "Giải tích" | Đã áp dụng |

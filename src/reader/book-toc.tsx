@@ -12,20 +12,10 @@ interface BookTocProps {
   lesson?: LessonDocument;
   lessonHref: LessonHref;
   linkComponent?: LinkComponent;
-  /**
-   * `true` (mặc định): đặt ở đầu trang bài, gập lại, đóng sẵn.
-   * `false`: dùng cho một trang mục lục riêng, hiện sẵn cả cuốn.
-   */
-  collapsible?: boolean;
 }
 
-export function BookToc({
-  book,
-  lesson,
-  lessonHref,
-  linkComponent,
-  collapsible = true,
-}: BookTocProps) {
+/** Đặt ở đầu trang bài: gập lại, đóng sẵn. */
+export function BookToc({ book, lesson, lessonHref, linkComponent }: BookTocProps) {
   const Link = linkComponent ?? "a";
   const sections = lesson ? lessonSections(lesson) : [];
 
@@ -58,13 +48,8 @@ export function BookToc({
                         });
                         return (
                           <li key={anchor} data-level={heading.depth}>
-                            {/* Ở trang bài, mục nằm ngay trong trang; ở trang mục lục
-                                riêng thì phải sang trang bài. */}
-                            {collapsible ? (
-                              <a href={`#${anchor}`}>{text}</a>
-                            ) : (
-                              <Link href={`${lessonHref(item.id)}#${anchor}`}>{text}</Link>
-                            )}
+                            {/* Mục của bài đang đọc nằm ngay trong trang. */}
+                            <a href={`#${anchor}`}>{text}</a>
                           </li>
                         );
                       })}
@@ -82,18 +67,10 @@ export function BookToc({
   return (
     <div data-part="nav-shell" data-nav="toc">
       <nav data-block="toc" aria-label="Mục lục">
-        {collapsible ? (
-          <details>
-            <summary data-part="summary">Mục lục</summary>
-            {list}
-          </details>
-        ) : (
-          <>
-            <h1 data-part="book-title">{book.title}</h1>
-            <p data-part="summary">Mục lục</p>
-            {list}
-          </>
-        )}
+        <details>
+          <summary data-part="summary">Mục lục</summary>
+          {list}
+        </details>
       </nav>
     </div>
   );
