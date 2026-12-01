@@ -4,9 +4,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. M2 nhóm 3 (xem nhanh dẫn chiếu) đã **Đạt**. Nhóm 4 (bìa và ảnh) **chờ bạn kiểm**.
-- **Đang chờ chủ dự án:** kiểm M2 nhóm 4 và chọn một trong hai phương án trang sách.
-- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm M2 nhóm 4; đạt thì chuẩn bị nhóm 5 (đầu, cuối sách).
+- **Giai đoạn:** M0 đã đóng. M1 nhóm 1, 2, 3 đã **Đạt**. Nhóm 4 (khối bổ trợ) đã **Đạt**. Nhóm 5 (bài tập) đã **Đạt**. Mốc M0 và **M1 đã đóng**. M2 nhóm 1 và 2 đã **Đạt**. M2 nhóm 3 (xem nhanh dẫn chiếu) đã **Đạt**. M2 nhóm 4 (bìa và ảnh) đã **Đạt**.
+- **Đang chờ chủ dự án:** chưa có.
+- **Việc tiếp theo theo lộ trình:** chuẩn bị M2 nhóm 5 (đầu, cuối sách).
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -29,7 +29,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M2.1 Đi lại trong sách | **Đạt** | 01/12/2026 | `4946fdb` |
 | M2.2 Tùy chọn đọc | **Đạt** | 01/12/2026 | `e310e06` |
 | M2.3 Xem nhanh | **Đạt** | 01/12/2026 | `626f3cd` |
-| M2.4 Bìa và ảnh | Chờ bạn kiểm | | |
+| M2.4 Bìa và ảnh | **Đạt** | 01/12/2026 | `76903d2` |
 | M2.5 Đầu, cuối sách | Chưa làm | | |
 | M2.6 Lệnh tạo mẫu | Chưa làm | | |
 | M3 Xuất bản và quyền đọc | Chưa làm | | |
@@ -39,6 +39,14 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 01/12/2026: M2 nhóm 4 đạt; chốt phương án 1
+
+- **Đã làm:** ghi M2 nhóm 4 **Đạt**; chủ dự án chọn phương án 1 (trang tựa). Gỡ phương án bìa bên cạnh: tùy chọn `layout` của `BookPage` và kiểu `BookPageLayout`, CSS của nó, hai nút so sánh và `demo-book-page.tsx` (trang sách của web xem trước nay vẽ thẳng ở máy chủ). **Test:** trường hợp kiểm trang sách chạy cho hai phương án nay chạy một lần (413 còn 412). Gói 0.15.1. Chủ dự án không báo riêng kết quả từng dòng tự kiểm.
+- **Cách xem:** `npm run dev`, bấm tên một cuốn: trang sách một cột; ngoài khung chỉ còn nút cỡ khung.
+- **Đã kiểm:** `npm run check` đạt (kiểm kiểu, 412 test, build); trên trình duyệt trong ứng dụng, trang sách "Đạo hàm" ở khung hẹp khoảng 785px canh giữa, không cuộn ngang; ảnh bìa "Giải tích nhập môn" tải được; không lỗi console. Dự án thử dựng được với gói 0.15.1.
+- **Chưa kiểm:** chưa mở lại dự án thử trên trình duyệt với gói 0.15.1 (phần khóa ảnh thử ở 0.15.0); không đo lại các cỡ màn hình khác sau khi gỡ; các mục chưa kiểm ở dưới vẫn còn.
+- **Tiếp theo:** chuẩn bị M2 nhóm 5.
 
 ### 01/12/2026: M2 nhóm 4, bìa và ảnh
 

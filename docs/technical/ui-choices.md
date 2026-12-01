@@ -47,7 +47,7 @@ Theo quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Lựa chọn nhỏ chưa
 | 01/12/2026 | Xem nhanh: hai phương án (ô nổi, mở dưới đoạn văn) | Chi tiết nổi bật, cần chọn bằng mắt | Bài có dẫn chiếu (hai nút so sánh đã gỡ) | **Chủ dự án chọn phương án 1** (ô nổi) ngày 01/12/2026 |
 | 01/12/2026 | Hai nút "Đi tới …" và "Đóng" đặt ở đầu ô | Luôn thấy, không phải cuộn hết ô | Ô xem nhanh | Đã áp dụng |
 | 01/12/2026 | Màn hình hẹp hơn 600px: ô nổi thành tấm ở mép dưới | Ô nổi cạnh dẫn chiếu không đủ chỗ trên điện thoại | Khung điện thoại | Đã áp dụng; **chưa thử trên máy thật** |
-| 01/12/2026 | Trang sách: hai phương án (trang tựa, bìa bên cạnh) | Chi tiết nổi bật, cần chọn bằng mắt | Trang sách; hai nút "Trang sách" ở ngoài khung | **Chờ chủ dự án chọn**; tạm dùng phương án 1 |
+| 01/12/2026 | Trang sách: hai phương án (trang tựa, bìa bên cạnh) | Chi tiết nổi bật, cần chọn bằng mắt | Trang sách (hai nút so sánh đã gỡ) | **Chủ dự án chọn phương án 1** (trang tựa) ngày 01/12/2026 |
 | 01/12/2026 | Bìa chữ: khung kẻ đôi, tỉ lệ 2:3, tên sách, họa tiết hình thoi, tác giả. Dựng một kiểu | Dùng lại nét của trang mở chương | Trang sách của cuốn "Đạo hàm" | Đã áp dụng; muốn so thêm kiểu thì nêu |
 | 01/12/2026 | Bìa chữ vẫn lặp tên sách dù tên đã có ngay bên cạnh | Giống bìa và trang tựa của sách in | Cùng trang | Đã áp dụng |
 | 01/12/2026 | Đã học hết thì nút trở lại "Bắt đầu đọc" | Không còn bài chưa học để đọc tiếp | Trang sách | Đã áp dụng |

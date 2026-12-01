@@ -407,6 +407,8 @@ Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lư�
 
 ### M2 nhóm 4: bìa và ảnh (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
+**Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026 và chọn **phương án 1** (trang tựa). Phương án bìa bên cạnh đã gỡ; bảng phương án và dòng kiểm "Hai phương án" bên dưới giữ lại làm ghi chép lúc duyệt.
+
 Bảng này cụ thể hóa dòng "4. Bìa và ảnh".
 
 **Đạt được:**

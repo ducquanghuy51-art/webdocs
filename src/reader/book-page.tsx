@@ -6,9 +6,6 @@ import { bookLessons, ChapterList } from "./book-toc.tsx";
 import type { AssetUrl, LessonHref, LinkComponent } from "./links.ts";
 import { DoneCount, StartReading } from "./progress.tsx";
 
-/** `title-page`: một cột như trang tựa. `side-cover`: màn rộng thì bìa đứng bên cạnh. */
-export type BookPageLayout = "title-page" | "side-cover";
-
 /** Bìa sách. Không khai `cover` thì dựng bìa chữ từ tên sách và tác giả. */
 export function BookCover({ book, assetUrl }: { book: BookDocument; assetUrl?: AssetUrl }) {
   if (book.cover) {
@@ -40,16 +37,10 @@ interface BookPageProps {
   lessonHref: LessonHref;
   linkComponent?: LinkComponent;
   assetUrl?: AssetUrl;
-  layout?: BookPageLayout;
 }
 
-export function BookPage({
-  book,
-  lessonHref,
-  linkComponent,
-  assetUrl,
-  layout = "title-page",
-}: BookPageProps) {
+/** Một cột canh giữa, như trang tựa của sách in. */
+export function BookPage({ book, lessonHref, linkComponent, assetUrl }: BookPageProps) {
   const Link = linkComponent ?? "a";
   const lessons = bookLessons(book);
   const readLink = (lessonId: string, label: string) => (
@@ -59,7 +50,7 @@ export function BookPage({
   );
   return (
     <div data-part="book-shell">
-      <div data-block="book-page" data-variant={layout}>
+      <div data-block="book-page">
         <header data-part="book-intro">
           <BookCover book={book} assetUrl={assetUrl} />
           <div data-part="book-info">

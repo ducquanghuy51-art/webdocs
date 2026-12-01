@@ -3,7 +3,6 @@ import Link from "next/link";
 import { AutoRefresh } from "../../../components/auto-refresh";
 import { DeviceFrame } from "../../../components/device-frame";
 import { ErrorBox } from "../../../components/error-box";
-import { BookPageStyleButtons } from "../../../components/theme-choice";
 import { findBook, loadLibrary } from "../../../lib/books";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +28,6 @@ export default async function BookPreviewPage({ params }: { params: Promise<{ bo
               Cảnh báo: {warning}
             </p>
           ))}
-          <BookPageStyleButtons />
           <DeviceFrame src={`/frame/${bookPath}`} title="Xem trước trang sách" />
         </>
       ) : null}

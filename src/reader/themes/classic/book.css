@@ -194,18 +194,6 @@
   text-transform: uppercase;
 }
 
-/* ---------- Phương án 2: màn rộng thì bìa đứng bên cạnh ---------- */
-
-@container mdx-reader (min-width: 34em) {
-  [data-style="classic"] [data-block="book-page"][data-variant="side-cover"] > [data-part="book-intro"] {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: 1.6em;
-    align-items: center;
-    text-align: left;
-  }
-}
-
 /* Trang sách không có lề ghi chú: hàng tùy chọn phía trên đứng giữa, thẳng với cột của nó.
    Lặp [data-part] để thắng quy tắc của bố cục rộng ở trang bài. */
 [data-style="classic"] [data-part="nav-shell"][data-nav="top"]:has(~ [data-part="book-shell"]) {

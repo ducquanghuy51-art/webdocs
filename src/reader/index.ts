@@ -2,7 +2,7 @@
 export { LessonView } from "./lesson-view.tsx";
 export { PreviewProvider, type PreviewLoader } from "./preview.tsx";
 export { BookToc } from "./book-toc.tsx";
-export { BookCover, BookPage, type BookPageLayout } from "./book-page.tsx";
+export { BookCover, BookPage } from "./book-page.tsx";
 export { LessonNav } from "./lesson-nav.tsx";
 export { ReaderToolbar } from "./reader-toolbar.tsx";
 export { ReaderOptions } from "./reader-options.tsx";

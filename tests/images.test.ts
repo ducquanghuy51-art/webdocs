@@ -278,9 +278,9 @@ describe("trang sách", () => {
       bookFiles: { "b.png": png(600, 900) },
     }).book;
 
-  it.each(["title-page", "side-cover"] as const)("phương án %s hiện đủ thông tin đã khai", (layout) => {
+  it("hiện đủ thông tin đã khai", () => {
     const book = full();
-    const markup = renderToStaticMarkup(createElement(BookPage, { book, lessonHref, assetUrl, layout }));
+    const markup = renderToStaticMarkup(createElement(BookPage, { book, lessonHref, assetUrl }));
     for (const text of ["Tên sách", "Phụ đề", "An, Bình", "Giới thiệu.", "Mục lục", "Tên chương", "Tên bài"]) {
       expect(markup).toContain(text);
     }

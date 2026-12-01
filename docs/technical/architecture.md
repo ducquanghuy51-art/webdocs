@@ -41,7 +41,6 @@ mdx-book/
       device-frame.tsx        ba nút và khung thiết bị
       error-box.tsx           hiện lỗi sách
       demo-preview.tsx  [M2]  bật xem nhanh cho web xem trước
-      demo-book-page.tsx [M2] trang sách của web xem trước
     lib/
       books.ts          [B3]  nơi duy nhất trong demo biết thư mục sách
       asset-url.ts      [M2]  địa chỉ ảnh của web xem trước

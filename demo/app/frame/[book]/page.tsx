@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 
+import { BookPage } from "../../../../src/reader/book-page";
+import { ReaderOptions } from "../../../../src/reader/reader-options";
+import { ReaderToolbar } from "../../../../src/reader/reader-toolbar";
 import { AutoRefresh } from "../../../components/auto-refresh";
-import { DemoBookPage } from "../../../components/demo-book-page";
 import { ErrorBox } from "../../../components/error-box";
 import { ThemedArea } from "../../../components/theme-choice";
+import { demoAssetUrl } from "../../../lib/asset-url";
 import { findBook, loadLibrary } from "../../../lib/books";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +26,18 @@ export default async function BookFramePage({ params }: { params: Promise<{ book
         <AutoRefresh version={version} />
         {!entry ? <p>Không có cuốn sách này trong thư mục sách.</p> : null}
         {entry && !entry.ok ? <ErrorBox problem={entry.problem} /> : null}
-        {entry?.ok ? <DemoBookPage book={entry.compiled.book} bookPath={bookPath} /> : null}
+        {entry?.ok ? (
+          <>
+            <ReaderToolbar>
+              <ReaderOptions />
+            </ReaderToolbar>
+            <BookPage
+              book={entry.compiled.book}
+              lessonHref={(id) => `/frame/${bookPath}/${encodeURIComponent(id)}`}
+              assetUrl={demoAssetUrl(bookPath)}
+            />
+          </>
+        ) : null}
       </main>
     </ThemedArea>
   );
