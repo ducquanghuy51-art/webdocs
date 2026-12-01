@@ -34,6 +34,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
 
+### 01/12/2026: Gộp kế hoạch sửa vào file đánh giá (trước M0)
+
+- **Đã làm:** chủ dự án duyệt cách "một chủ đề, một file"; cập nhật mẫu và danh sách trong `docs/reviews/README.md`; đổi quy tắc thành "Đánh giá và kế hoạch sửa" trong `AGENTS.md`; cập nhật mô tả ở `README.md`, `architecture.md`. Không tạo thư mục mới.
+- **Cách xem:** mở `docs/reviews/README.md`.
+- **Chưa kiểm:** chưa có bản đánh giá nào để thử mẫu và quy tắc.
+- **Tiếp theo:** M0 bước 1, khi chủ dự án cho phép.
+
 ### 01/12/2026: Nơi lưu đánh giá (trước M0)
 
 - **Đã làm:** chủ dự án duyệt; tạo `docs/reviews/README.md` (danh sách trống và mẫu); thêm quy tắc "Lưu đánh giá" vào `AGENTS.md`; cập nhật `README.md`, `architecture.md`. Chưa chép lại đánh giá cũ trên chat.

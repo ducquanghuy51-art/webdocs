@@ -1,40 +1,68 @@
-# Các bản đánh giá
+# Đánh giá và kế hoạch sửa
 
-Nơi lưu các bản đánh giá, so sánh, rà soát, phân tích phương án mà chủ dự án yêu cầu. Quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Lưu đánh giá".
+Nơi lưu các bản đánh giá, so sánh, rà soát, phân tích phương án mà chủ dự án yêu cầu, **cùng kế hoạch sửa tương ứng**. Mỗi chủ đề một file. Quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Đánh giá và kế hoạch sửa".
 
 ## Danh sách
 
-Bản mới nhất nằm trên.
+Bản mới nhất nằm trên. Cột "Tình trạng" dùng một trong các giá trị:
 
-| Ngày | Chủ đề | Kết luận một dòng | Quyết định của chủ dự án |
+| Tình trạng | Nghĩa |
+|---|---|
+| Đã đánh giá | Mới có phần đánh giá |
+| Chờ duyệt kế hoạch | Có kế hoạch sửa, chủ dự án chưa duyệt |
+| Đã duyệt kế hoạch | Đã duyệt, chưa sửa |
+| Đang sửa | Đang thực hiện |
+| Chờ bạn kiểm | AI sửa xong phần được duyệt |
+| Đã đóng | Chủ dự án xác nhận đạt, hoặc quyết định không sửa thêm |
+
+| Ngày | Chủ đề | Kết luận một dòng | Tình trạng |
 |---|---|---|---|
 | | *Chưa có bản nào* | | |
 
-## Mẫu một bản đánh giá
+## Mẫu một file
 
-Tên file: `YYYY-MM-DD-topic-in-english.md`. Trùng ngày và chủ đề thì thêm `-2`, `-3`. Nội dung viết tiếng Việt, theo mẫu sau.
+Tên file: `YYYY-MM-DD-topic-in-english.md`, ngày là ngày đánh giá. Trùng ngày và chủ đề thì thêm `-2`, `-3`. Nội dung viết tiếng Việt, theo mẫu sau. Phần 2 chỉ thêm khi chủ dự án yêu cầu lập kế hoạch sửa.
 
 ```markdown
-# Đánh giá: <chủ đề>
+# <Chủ đề>
 
-## Yêu cầu
+## 1. Đánh giá
+
+### Yêu cầu
 Đánh giá điều gì, trong phạm vi nào.
 
-## Kết luận
+### Kết luận
 Tóm tắt và khuyến nghị.
 
-## Đã kiểm bằng cách nào
+### Phát hiện và bằng chứng
+| Mã | Phát hiện | Bằng chứng (file, dòng) | Đã thấy hay nhận định |
+|---|---|---|---|
+| F1 | | | |
+
+### Đã kiểm bằng cách nào
 File đã đọc, lệnh đã chạy.
 
-## Phát hiện và bằng chứng
-Thấy gì, ở file và dòng nào. Ghi rõ đâu là điều đã thấy, đâu là nhận định.
-
-## Chưa kiểm
+### Chưa kiểm
 Phần chưa xem hoặc chưa chắc.
 
-## Người đánh giá
+### Người đánh giá
 Công cụ AI, ngày, mốc git.
 
-## Quyết định của chủ dự án
-Chờ quyết định.
+## 2. Kế hoạch sửa
+
+| Mã | Xử lý | Làm gì, ở file nào (hoặc lý do) | Chủ dự án tự kiểm: thao tác, phải thấy | Trạng thái |
+|---|---|---|---|---|
+| F1 | Sửa / Để sau / Không sửa | | | Chưa làm |
+
+- **Thứ tự sửa:**
+- **Ảnh hưởng tới lộ trình:** làm ngay, hay sau mốc nào.
+- **Cần chủ dự án duyệt thêm:** ví dụ đổi cú pháp, thêm thư viện.
+
+## 3. Quyết định của chủ dự án
+
+| Ngày | Quyết định: duyệt mã nào, làm lúc nào |
+|---|---|
+| | Chờ quyết định |
 ```
+
+Trạng thái của từng mã dùng: **Chưa làm**, **Đang làm**, **Chờ bạn kiểm**, **Đạt**. Mã "Để sau" hoặc "Không sửa" ghi dấu `—` ở cột trạng thái, và ghi lý do (với "Để sau" thêm thời điểm xem lại).

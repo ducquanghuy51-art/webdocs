@@ -49,7 +49,7 @@ mdx-book/
       theme.md          [M1]
       ui-choices.md           khi có lựa chọn nhỏ đầu tiên
       operations.md           trước M3
-    reviews/                  các bản đánh giá
+    reviews/                  đánh giá và kế hoạch sửa, mỗi chủ đề một file
       README.md               danh sách và mẫu
 ```
 

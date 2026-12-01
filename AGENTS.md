@@ -72,7 +72,7 @@ Cuối mỗi mốc có một lần xem tổng thể. Mốc chỉ đóng khi ch�
 - Khóa bí mật không đưa vào mã, không đưa vào git, không đưa xuống trình duyệt.
 - Nội dung bài khóa không được gửi xuống máy người đọc chưa có quyền, qua bất kỳ đường nào.
 - **Tên file và thư mục bằng tiếng Anh**, không dùng tiếng Việt không dấu; chữ thường, nối bằng gạch ngang. Áp dụng cho tài liệu, mã, theme và thư mục sách. Ngoại lệ về chữ hoa: `README.md`, `AGENTS.md`, `CLAUDE.md`. Nội dung bên trong vẫn viết tiếng Việt. Đường dẫn của thư mục bên ngoài giữ nguyên.
-- **Giữ thư mục gốc gọn:** ở gốc chỉ có ba file trên và file cấu hình mà công cụ bắt buộc đặt ở gốc. Tài liệu đặt trong `docs/project/` (quản lý dự án), `docs/authoring/` (soạn sách), `docs/technical/` (phát triển, vận hành) hoặc `docs/reviews/` (đánh giá). Thêm, đổi tên hay chuyển tài liệu thì cập nhật `README.md`; riêng bản đánh giá mới thì cập nhật danh sách trong `docs/reviews/README.md`. Mỗi thư mục tài liệu được có `README.md` làm mục lục.
+- **Giữ thư mục gốc gọn:** ở gốc chỉ có ba file trên và file cấu hình mà công cụ bắt buộc đặt ở gốc. Tài liệu đặt trong `docs/project/` (quản lý dự án), `docs/authoring/` (soạn sách), `docs/technical/` (phát triển, vận hành) hoặc `docs/reviews/` (đánh giá và kế hoạch sửa tương ứng). Thêm, đổi tên hay chuyển tài liệu thì cập nhật `README.md`; riêng bản đánh giá mới thì cập nhật danh sách trong `docs/reviews/README.md`. Mỗi thư mục tài liệu được có `README.md` làm mục lục.
 - Tên biến, hàm trong mã bằng tiếng Anh; chú thích và thông báo lỗi cho người soạn bằng tiếng Việt.
 
 ## 6. Kiểm tra và báo cáo
@@ -88,13 +88,21 @@ Cuối mỗi mốc có một lần xem tổng thể. Mốc chỉ đóng khi ch�
 - Không nới hay đổi tiêu chí sau khi đã làm để cho đạt. Muốn đổi thì nêu lý do và xin đồng ý.
 - Báo cáo cuối bước gồm: đã làm gì; lệnh thật để tự kiểm; kết quả phải thấy; AI đã tự kiểm gì; phần chưa kiểm.
 
-### Lưu đánh giá
+### Đánh giá và kế hoạch sửa
 
 - Chủ dự án yêu cầu **đánh giá, so sánh, rà soát hoặc phân tích phương án** thì lưu thành một file trong `docs/reviews/`, theo mẫu trong `docs/reviews/README.md`, và thêm một dòng vào danh sách ở đó. Câu hỏi nhanh, giải thích ngắn thì không lưu, trừ khi chủ dự án bảo lưu.
 - Trên chat đưa tóm tắt và đường dẫn tới bản đầy đủ.
 - Đánh giá **không phải quyết định**. Chỉ cập nhật `docs/project/plan.md` hay tài liệu khác khi chủ dự án duyệt.
-- Không sửa kết luận của bản cũ. Đánh giá lại thì tạo bản mới; bản cũ chỉ được thêm ghi chú dẫn tới bản mới. Được cập nhật ô "Quyết định của chủ dự án" theo lời chủ dự án.
+- **Một chủ đề, một file:** phần 1 đánh giá, phần 2 kế hoạch sửa, phần 3 quyết định. Mỗi phát hiện có mã F1, F2...
+- Phần 1 viết xong thì giữ nguyên. Đánh giá lại thì tạo file mới; file cũ chỉ được thêm ghi chú dẫn tới file mới. Phần 2, 3 và tình trạng trong danh sách được cập nhật theo tiến triển.
 - Khi đánh giá, không sửa mã hay nội dung đang được đánh giá.
+- Phần 2 **chỉ viết khi chủ dự án yêu cầu**. **Mã nào cũng phải có câu trả lời:** Sửa, Để sau (lý do, khi nào xem lại) hoặc Không sửa (lý do). Mã được sửa phải ghi cách chủ dự án tự kiểm.
+- Lập kế hoạch chưa phải được sửa: chủ dự án duyệt **và** bảo bắt đầu thì mới sửa, chỉ sửa các mã đã duyệt, theo ba mức duyệt.
+- Đổi nội dung kế hoạch đã duyệt phải được đồng ý và ghi ngày. Phát hiện lỗi mới ngoài kế hoạch thì báo, không tự thêm vào phạm vi.
+- Kế hoạch sửa không được tự chen vào lộ trình. Chủ dự án quyết thời điểm thì mới ghi một dòng liên kết vào `docs/project/plan.md`. `progress.md` ghi đang làm kế hoạch nào; trạng thái từng mã chỉ ghi trong file của chủ đề đó.
+- Mã chỉ được ghi "Đạt" khi chủ dự án xác nhận.
+- Lỗi nhỏ gặp khi đang làm một bước, nằm trong phạm vi bước đó và không thuộc đánh giá nào, sửa theo mức "Tự làm", không cần kế hoạch riêng.
+- Cần lập kế hoạch sửa cho lỗi chưa có đánh giá: tạo file, ghi ngắn lỗi ở phần 1, rồi viết phần 2.
 - Không đưa khóa bí mật vào bản đánh giá.
 - Chép lại một đánh giá đã nói trên chat thì ghi rõ là ghi lại sau.
 
