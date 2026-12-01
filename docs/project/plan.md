@@ -478,7 +478,7 @@ Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS m�
 
 **Không kiểm được trong nhóm này:** điện thoại thật, Firefox, Safari, bản in.
 
-### M1: xem tổng thể (đề xuất, chờ duyệt)
+### M1: xem tổng thể (đã duyệt ngày 01/12/2026, theo đúng đề xuất)
 
 Bảng này cụ thể hóa tiêu chí đóng mốc: "Chương mẫu được duyệt trên 3 cỡ màn hình, 3 chủ đề". Chương mẫu là bài `03-dao-ham.mdx` của dự án cũ (mục 7).
 
