@@ -50,40 +50,6 @@ export function useThemeChoice() {
   return useStoredChoice<ClassicThemeId>("mdx-books.theme", isClassicThemeId, "paper");
 }
 
-/** Phương án trình bày khối bổ trợ, để chủ dự án so và chọn (M1 nhóm 4). */
-export const AUX_STYLES = [
-  { id: "plain", label: "Khối bổ trợ: 1. Thuần chữ" },
-  { id: "marks", label: "2. Dấu đầu nhãn" },
-  { id: "rules", label: "3. Kẻ ngang" },
-] as const;
-
-export type AuxStyleId = (typeof AUX_STYLES)[number]["id"];
-
-const isAuxStyleId = (value: unknown): value is AuxStyleId =>
-  AUX_STYLES.some((item) => item.id === value);
-
-export function useAuxChoice() {
-  return useStoredChoice<AuxStyleId>("mdx-books.aux-style", isAuxStyleId, "plain");
-}
-
-export function AuxButtons({
-  aux,
-  onChoose,
-}: {
-  aux: AuxStyleId;
-  onChoose: (aux: AuxStyleId) => void;
-}) {
-  return (
-    <div data-part="toolbar" role="group" aria-label="Phương án khối bổ trợ">
-      {AUX_STYLES.map((item) => (
-        <button key={item.id} type="button" aria-pressed={item.id === aux} onClick={() => onChoose(item.id)}>
-          {item.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 export function ThemeButtons({
   theme,
   onChoose,
@@ -110,10 +76,5 @@ export function ThemeButtons({
 /** Vùng nội dung theo chủ đề đã chọn. */
 export function ThemedArea({ children }: { children: ReactNode }) {
   const [theme] = useThemeChoice();
-  const [aux] = useAuxChoice();
-  return (
-    <ClassicTheme theme={theme}>
-      <div data-aux={aux}>{children}</div>
-    </ClassicTheme>
-  );
+  return <ClassicTheme theme={theme}>{children}</ClassicTheme>;
 }

@@ -480,6 +480,8 @@ Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS m�
 
 ### M1 nhóm 4: khối bổ trợ (đã duyệt ngày 01/12/2026)
 
+**Kết quả:** chủ dự án xác nhận đạt ngày 01/12/2026 và chọn **phương án 1 (thuần chữ)** cho mọi khối. Phương án 2, 3 đã gỡ; bảng phương án và dòng kiểm "Bấm ba phương án" bên dưới giữ lại làm ghi chép lúc duyệt.
+
 Bảng này cụ thể hóa dòng "4. Khối bổ trợ".
 
 **Hỗ trợ thêm** (đã có trong cú pháp, hiện bị báo "chưa hỗ trợ"): `Intuition`, `KeyIdea`, `Analysis`, `Note`, `Pitfall`, `EdgeCase`, `Counterexample`, `Method`, `Summary`, `Lemma`, `Corollary`, `Remark`, `Solutions` và `Way`, `Steps` và `Step`. Kèm kiểu cho `Objectives` (đã đọc được, chưa có kiểu). Quy tắc lồng khối, đánh số, số lượng `Way`, `Step` theo `syntax.md`.

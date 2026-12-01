@@ -76,13 +76,13 @@ Kiểu "vạch lề" của bản mẫu cũ.
 
 `Exercise`, `Solution` **chưa có kiểu**; web xem trước tạm kẻ viền chấm cho chúng (`demo/app/preview.css`, không theo gói).
 
-## Khối bổ trợ (M1 nhóm 4, đang chờ chủ dự án kiểm)
+## Khối bổ trợ (M1 nhóm 4, chủ dự án xác nhận đạt ngày 01/12/2026)
 
 | Thành phần | Kiểu dáng |
 |---|---|
 | Bổ đề, hệ quả | Như định lý: vạch đậm, thân nghiêng |
 | Cạm bẫy | Vạch đôi 4px, dấu ☞ trước nhãn |
-| Mục tiêu, trực giác, ý tưởng chìa khóa, phân tích, lưu ý, trường hợp biên, phản ví dụ, nhận xét, phương pháp, tổng kết | Theme hiện có phương án 1: chỉ nhãn chữ hoa. Phương án 2, 3 nằm ở `demo/app/aux-variants.css`, **chờ chọn** |
+| Mục tiêu, trực giác, ý tưởng chìa khóa, phân tích, lưu ý, trường hợp biên, phản ví dụ, nhận xét, phương pháp, tổng kết | Chỉ nhãn chữ hoa; không vạch, không kẻ (chủ dự án chọn phương án thuần chữ ngày 01/12/2026) |
 | Thuật toán từng bước | Danh sách đánh số, số màu nhấn; tên (nếu có) nghiêng, không ngoặc |
 | Nhiều cách giải | Hàng tab trên một đường kẻ mảnh; tab đang chọn màu nhấn, gạch chân, đậm 600; hẹp thì tab xuống dòng |
 

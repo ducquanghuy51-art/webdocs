@@ -22,8 +22,8 @@ Theo quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Lựa chọn nhỏ chưa
 | 01/12/2026 | Chứng minh kết thúc bằng công thức hoặc danh sách: dấu ∎ ở dòng riêng | Không chèn được vào cuối dòng chữ | Chứng minh dạng đó | Đã áp dụng, **chưa xem trên trang** |
 | 01/12/2026 | Tên khối đặt trong ngoặc kể cả ở khối chưa tạo kiểu; riêng bảng không ngoặc | Bản mẫu cũ đặt tên khối trong ngoặc | Khối có tên | Đã áp dụng |
 | 01/12/2026 | Python: tô cả lời gọi hàm tự viết | Để giống các ngôn ngữ khác | Đoạn mã Python | Đã áp dụng |
-| 01/12/2026 | Khối bổ trợ chưa có thiết kế cũ: ba phương án (thuần chữ, dấu đầu nhãn, kẻ ngang) | Chi tiết nổi bật, cần chọn bằng mắt | Sách thử khối, bài "Khối bổ trợ", ba nút "Khối bổ trợ" | **Chờ chủ dự án chọn**; tạm dùng phương án 1 |
-| 01/12/2026 | Ký hiệu của phương án 2: ◆ mở đầu và tổng kết, ✻ cách nghĩ, ▲ chỗ cần để ý, ▸ phương pháp, ※ nhận xét | Mỗi nhóm một dấu | Như trên | Chờ cùng dòng trên |
+| 01/12/2026 | Khối bổ trợ chưa có thiết kế cũ: ba phương án (thuần chữ, dấu đầu nhãn, kẻ ngang) | Chi tiết nổi bật, cần chọn bằng mắt | Sách thử khối, bài "Khối bổ trợ" (ba nút so sánh đã gỡ) | **Chủ dự án chọn phương án 1** (thuần chữ) ngày 01/12/2026 |
+| 01/12/2026 | Ký hiệu của phương án 2: ◆ mở đầu và tổng kết, ✻ cách nghĩ, ▲ chỗ cần để ý, ▸ phương pháp, ※ nhận xét | Mỗi nhóm một dấu | Không còn trên trang | Không dùng, vì phương án 2 không được chọn |
 | 01/12/2026 | Tab: gạch chân tab đang chọn, không đóng hộp; hẹp thì xuống dòng | Theo tinh thần `classic` | Bài "Khối bổ trợ", mục "Nhiều cách giải" | Đã áp dụng |
 | 01/12/2026 | Thuật toán không có nhãn loại; chỉ hiện tên nếu có, không đặt trong ngoặc | Danh sách đánh số đã cho biết là các bước | Cùng bài | Đã áp dụng |
 | 01/12/2026 | Hệ quả dùng kiểu của định lý và bổ đề | Cùng loại kết quả | Cùng bài | Đã áp dụng (đã nêu trong đề xuất được duyệt) |

@@ -27,7 +27,6 @@ mdx-book/
       layout.tsx              khung chung
       page.tsx          [B3]  trang chọn sách
       preview.css       [B2]  kiểu tạm cho trang còn thô
-      aux-variants.css  [M1]  phương án 2, 3 của khối bổ trợ; gỡ sau khi chọn
       books/[book]/page.tsx           [B3]  danh sách bài của một cuốn
       books/[book]/[lesson]/page.tsx  [B3]  xem bài, có ba nút khung
       frame/[book]/[lesson]/page.tsx  [B3]  nội dung bài bên trong khung
