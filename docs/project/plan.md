@@ -391,7 +391,7 @@ Mỗi nhóm hiện trên trang xem trước. Duyệt theo ba mức; cả M1 ch�
 
 Tiêu chí chi tiết của M2 đến M5 được viết và duyệt **trước khi bắt đầu từng mốc**.
 
-### M1 nhóm 1: chữ và màu (đề xuất, chờ duyệt)
+### M1 nhóm 1: chữ và màu (đã duyệt ngày 01/12/2026)
 
 Bảng này cụ thể hóa dòng "1. Chữ và màu" ở trên.
 

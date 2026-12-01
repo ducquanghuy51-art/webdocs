@@ -19,7 +19,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M0.2 Bài mẫu lên trang | **Đạt** | 01/12/2026 | `5e184a5` |
 | M0.3 Xem trước và báo lỗi | **Đạt** | 01/12/2026 | `845f6b8` |
 | M0.4 Đóng gói và cài thử | **Đạt** | 01/12/2026 | `ace757b` |
-| M1.1 Chữ và màu | Chưa làm | | |
+| M1.1 Chữ và màu | Đang làm | | |
 | M1.2 Bố cục | Chưa làm | | |
 | M1.3 Khối nền | Chưa làm | | |
 | M1.4 Khối bổ trợ | Chưa làm | | |
