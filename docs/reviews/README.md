@@ -17,6 +17,7 @@ Bản mới nhất nằm trên. Cột "Tình trạng" dùng một trong các gi�
 
 | Ngày | Chủ đề | Kết luận một dòng | Tình trạng |
 |---|---|---|---|
+| 02/12/2026 | [Vận hành đăng sách trước M3](2026-12-02-m3-operations.md) | FastDocs đã giả định sẵn cách đăng sách, khác quyết định đã chốt (ghi đè, không giữ bản cũ); cần quyết 5 điều (Q1–Q5) trước khi viết tiêu chí M3 | Đã đánh giá |
 | 01/12/2026 | [Xem tổng thể M2](2026-12-01-m2-overall.md) | Đọc được trọn cuốn mẫu; bốn chỗ chưa đạt hoặc chưa đẹp; F1 đã sửa và đạt, F2–F4 để sau | Đã đóng |
 
 ## Mẫu một file
