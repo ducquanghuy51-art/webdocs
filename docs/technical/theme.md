@@ -45,7 +45,7 @@ Bảng màu là C1 "Son" của bản mẫu cũ. Các biến còn lại (`--muted
 - Đoạn thân bài canh đều, đoạn nối tiếp thụt đầu dòng; màn hình hẹp hơn 600px canh trái.
 - Phông đi kèm gói, giấy phép OFL-1.1.
 
-## Bố cục "lề sách" (`layout.css`, M1 nhóm 2, đang chờ chủ dự án kiểm)
+## Bố cục "lề sách" (`layout.css`, M1 nhóm 2, chủ dự án xác nhận đạt ngày 01/12/2026)
 
 `LessonView` tự dàn trang, nên **web dùng thư viện không giới hạn bề rộng vùng chứa bài**; giới hạn hẹp hơn khoảng 941px trên màn hình rộng sẽ làm ghi chú ở lề tràn ra.
 

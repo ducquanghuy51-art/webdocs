@@ -478,6 +478,55 @@ Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS m�
 
 **Không kiểm được trong nhóm này:** điện thoại thật, Firefox, Safari, bản in.
 
+### M1 nhóm 3: khối nền (đề xuất, chờ duyệt)
+
+Bảng này cụ thể hóa dòng "3. Khối nền". Kiểu dáng lấy từ bản mẫu cũ, phương án "vạch lề" mà chủ dự án đã chọn ở dự án cũ.
+
+**Hỗ trợ thêm** (đã có trong cú pháp, hiện bị báo "chưa hỗ trợ"): thẻ `Example`, `Equation`, `Table`; bảng Markdown; đoạn mã.
+
+| Thành phần | Kiểu dáng |
+|---|---|
+| Nhãn khối | Chữ hoa nhỏ, đậm 600, màu nhấn; tên khối nghiêng trong ngoặc đơn |
+| Định nghĩa | Vạch **mảnh** bên trái, thân chữ đứng |
+| Định lý | Vạch **đậm** bên trái, thân in nghiêng (công thức giữ kiểu toán) |
+| Ví dụ | Không vạch, lùi vào, chữ nhỏ hơn một chút |
+| Chứng minh | Không vạch; dòng "Chứng minh" nghiêng, bấm để **thu gọn hoặc mở**, **mở sẵn**; dấu cộng, trừ; ∎ ở cuối dòng cuối |
+| Công thức đánh số | Số "(1.1)" ở bên phải; công thức dài cuộn riêng, số vẫn nhìn thấy |
+| Danh sách | Số và gạch đầu dòng màu nhấn; danh sách không số dùng gạch ngang |
+| Bảng | Lối sách in: chỉ kẻ ngang, tiêu đề cột nghiêng, số thẳng cột; bảng rộng cuộn trong khung riêng, cuộn được bằng bàn phím. Bảng trong `Table` có "Bảng 1.1" và tên ở phía trên |
+| Đoạn mã | Nền hơi đậm, vạch mảnh bên trái, không khung; dòng dài cuộn ngang. Tô màu tiết chế: chỉ chuỗi, số, tên hàm dùng màu phụ |
+
+**Chưa có:** kiểu dáng khối bổ trợ, gồm cả `Objectives` (nhóm 4); bài tập, lời giải mở lần lượt (nhóm 5); hình (nhóm 6). Các khối này vẫn dùng viền tạm. Đoạn mã chưa có tên file, số dòng, nút sao chép.
+
+**Quy tắc cú pháp đề xuất thêm:**
+
+1. Đoạn mã **bắt buộc ghi tên ngôn ngữ**; muốn không tô màu thì ghi `text`.
+2. Danh sách ngôn ngữ ban đầu: `text`, `python`, `cpp`, `c`, `java`, `pascal`, `javascript`, `typescript`, `html`, `css`, `sql`, `json`, `bash`. Tên khác thì build báo lỗi; cần thêm thì bổ sung vào danh sách.
+
+**Công cụ thêm từ npm:** `shiki` 4.6.0 (MIT, tra ngày 01/12/2026, chưa cài) để tô màu mã **lúc build**; máy người đọc không phải chạy gì thêm. Gói này kéo theo các gói con. Nếu không tô được theo kiểu tiết chế như trên, AI dừng lại hỏi.
+
+**Thay đổi dữ liệu:** JSON thêm bảng, đoạn mã và công thức đánh số; phiên bản định dạng tăng từ 2 lên 3.
+
+**Đối chiếu:** chép thêm CSS mẫu cũ của vòng thiết kế khối (`vong-4-khoi.css`) vào `demo/`, trang đối chiếu dùng cách ghép thẻ của bản mẫu đó.
+
+**Sách mẫu:** thêm `books/block-samples/`, một cuốn chỉ để thử khối, đủ mọi thành phần trong bảng. Nội dung ngắn do AI viết, chủ dự án cần xem lại.
+
+**File dự kiến:** `src/core/` (thẻ mới, dạng dữ liệu); `src/compiler/` (bảng, mã, tô màu); `src/reader/` (khối, chứng minh, bảng, mã); `src/reader/themes/classic/blocks.css`; `demo/` (viền tạm chỉ còn cho khối chưa làm, trang đối chiếu); test; tài liệu.
+
+| Chủ dự án tự kiểm | Phải thấy |
+|---|---|
+| Mở sách thử khối, đặt cạnh trang đối chiếu, đủ 3 chủ đề | Nhãn, vạch, chữ nghiêng, khoảng cách, bảng giống bản mẫu |
+| Xem số trong sách thử khối | Định nghĩa, định lý, ví dụ đếm chung một dãy; công thức "(1.1)" và bảng "Bảng 1.1" đếm riêng |
+| Bấm vào "Chứng minh"; thử cả bằng bàn phím (Tab, rồi Enter hoặc phím cách) | Thu gọn và mở được; lúc đầu đang mở; có ∎ ở cuối |
+| Bấm dẫn chiếu tới công thức, bảng | Hiện "(1.1)", "Bảng 1.1" và nhảy tới đúng chỗ |
+| Thêm một bảng rộng, một dòng mã dài, một công thức đánh số rất dài; xem khung điện thoại | Mỗi thứ cuộn trong chỗ của nó; trang không cuộn ngang; số công thức vẫn thấy |
+| Thêm ghi chú trong định lý, ví dụ, chứng minh ở màn rộng | Ghi chú thẳng một mép ở lề |
+| Bỏ tên ngôn ngữ của một đoạn mã; ghi một tên lạ | Báo lỗi kèm dòng |
+| Đặt hai bảng vào một `Table`; đặt hai công thức vào một `Equation` | Báo lỗi |
+| Tự gõ một đoạn từ sách của bạn dùng các khối này | Hiện đúng ý |
+
+**Không kiểm được trong nhóm này:** điện thoại thật, Firefox, Safari, trình đọc màn hình, bản in.
+
 ### Giới hạn của việc kiểm chứng
 
 - Test tự động do chính AI viết, nên `npm run check` đạt **chưa đủ** chứng minh đúng. Các bảng trên là phần chủ dự án kiểm độc lập.

@@ -50,7 +50,7 @@ Chú thích hiện thành **ghi chú ở lề** trên màn hình rộng, và n�
 - Dòng định nghĩa `[^ten]: ...` đặt ở đâu trong file bài cũng được, ví dụ cuối file.
 - Số hiện ra đếm theo **thứ tự đọc**, lại từ 1 ở mỗi bài. `ten` chỉ để nối chỗ dùng với định nghĩa.
 - Nội dung gồm đoạn văn, được có công thức trong dòng và `<Ref />`. Không có danh sách, khối, hay chú thích lồng nhau.
-- Mỗi chú thích dùng **đúng một lần**. Thiếu định nghĩa, định nghĩa không được dùng, định nghĩa trùng tên: build báo lỗi.
+- Mỗi chú thích dùng **đúng một lần** (các quy tắc chú thích này được duyệt ngày 01/12/2026). Thiếu định nghĩa, định nghĩa không được dùng, định nghĩa trùng tên: build báo lỗi.
 - Không đặt chú thích trong thuộc tính `title`.
 
 Ba thứ viết được trong Markdown mở rộng nhưng **chưa hỗ trợ**, và bị báo lỗi: bảng, gạch ngang chữ `~~...~~`, ô đánh dấu `- [ ]`.
