@@ -360,7 +360,7 @@ Tên file có thể thay đổi nhỏ khi làm; mọi khác biệt phải ghi tr
 
 Bước này chỉ thử cài và gọi `fast*`, chưa định cách viết file `*.fig.ts`.
 
-##### Cách làm và file của bước 4 (đề xuất, chờ duyệt)
+##### Cách làm và file của bước 4 (đã duyệt ngày 01/12/2026, cùng tiêu chí bước 4)
 
 **Hiện trạng:** `package.json` chưa đóng gói được: mã còn là TypeScript, chưa khai lối vào, và đang xếp `next` (chỉ web demo cần) vào phần người cài thư viện cũng phải tải.
 
