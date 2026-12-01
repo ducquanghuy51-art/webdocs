@@ -433,7 +433,7 @@ Trong nhóm này, A và B đặt cạnh nhau trên một trang so sánh. Tạm d
 
 **Không kiểm được trong nhóm này:** điện thoại thật; AI chỉ xem được bằng trình duyệt trong ứng dụng, nên Firefox, Safari phải do chủ dự án thử nếu cần.
 
-### M1 nhóm 2: bố cục (đề xuất, chờ duyệt)
+### M1 nhóm 2: bố cục (đã duyệt ngày 01/12/2026)
 
 Bảng này cụ thể hóa dòng "2. Bố cục". Giá trị lấy từ CSS mẫu cũ (bố cục "lề sách" mà chủ dự án đã chọn ở dự án cũ).
 
