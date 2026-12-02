@@ -85,6 +85,7 @@ Bản đăng từ nhóm 1 không có file này; vẫn hợp lệ, và `id` của
 | Lệnh | Việc |
 |---|---|
 | `mdx-books publish <thư mục sách> <nơi lưu> [nhãn]` | Biên dịch, so mã với bản hiện hành, rồi đăng thành bản mới. Sách lỗi: báo `tệp:dòng:cột`, không ghi gì. Thêm `--dry-run`: chỉ in số hiệu bản mới, trang thêm/sửa/bỏ, mã bị chặn; không ghi gì. Thêm `--allow-remove <mã>` (viết lại cho từng mã): cho phép bỏ mã đó |
+| `mdx-books prune <nơi lưu>/<id sách> [--keep N] [--yes]` | Dọn: xóa bản hoàn chỉnh cũ hơn `N` bản gần nhất (mặc định 10; luôn giữ bản hiện hành) và thư mục dở dang có số nhỏ hơn bản hoàn chỉnh mới nhất. Chỉ in kế hoạch nếu không có `--yes`. Không bao giờ sửa `current.json` |
 | `mdx-books check <thư mục sách> <nơi lưu>` | Chỉ kiểm biên dịch và ổn định mã; thoát 0 nếu đăng được, 1 nếu bị chặn. Không ghi gì |
 | `mdx-books versions <nơi lưu>/<id sách>` | Liệt kê các bản, đánh dấu bản hiện hành, kiểm file từng bản bằng kích thước và sha256 (`toàn vẹn` hay `HỎNG: …`) |
 | `mdx-books rollback <nơi lưu>/<id sách> rN` | Đổi `current.json` về `rN`. Từ chối bản không có, sai dạng, hoặc hỏng. Không xóa, không sửa bản nào |
@@ -120,6 +121,6 @@ Biến môi trường thắng file cấu hình. Khóa chỉ được gửi trong
 **Chưa thử với Supabase thật** khi viết mục này: các lời gọi trên dựng theo tài liệu và kiểm bằng máy chủ giả trong test; lần thử thật là việc của chủ dự án (xem bảng tự kiểm của M3 nhóm 3 trong `plan.md`).
 
 ## 8. Chưa làm
-- `prune` (dọn bản cũ và thư mục dở dang cũ), đẩy dấu mốc git, chặn đăng khi chưa commit (hiện chỉ cảnh báo).
+- Đẩy dấu mốc git tự động, chặn đăng khi chưa commit (hiện chỉ cảnh báo).
 - Web xem trước đọc từ Supabase; kiểm quyền đọc ở máy chủ: nhóm 4.
 - Tải lên song song, tải tiếp tục từ chỗ dừng, tự thử lại khi mạng chập chờn.

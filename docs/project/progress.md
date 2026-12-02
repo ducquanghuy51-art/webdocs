@@ -6,9 +6,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) **đang làm**: nhóm 1 (đăng ra thư mục trên máy) **đã đạt** (02/12/2026); nhóm 2 (giữ mã ổn định, ghi nguồn gốc) **đã đạt** (02/12/2026); nhóm 3 (đăng lên Supabase tạm) **đã đạt** (02/12/2026); nhóm 4 (đọc thử và màn hình khóa) **đã đạt** (02/12/2026); nhóm 5 (nhóm đóng mốc) đang làm: tiêu chí đã duyệt, chủ dự án chọn **cách A** (cùng dự án Supabase với FastDocs, bucket mới riêng tư).
-- **Đang chờ chủ dự án:** chưa có. Chọn phương án màn hình khóa khi rảnh.
-- **Việc tiếp theo theo lộ trình:** làm xong M3 nhóm 5.
+- **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) **đang làm**: nhóm 1 (đăng ra thư mục trên máy) **đã đạt** (02/12/2026); nhóm 2 (giữ mã ổn định, ghi nguồn gốc) **đã đạt** (02/12/2026); nhóm 3 (đăng lên Supabase tạm) **đã đạt** (02/12/2026); nhóm 4 (đọc thử và màn hình khóa) **đã đạt** (02/12/2026); nhóm 5 (nhóm đóng mốc) đã làm xong phần AI làm được, **chờ bạn kiểm** (chủ dự án chọn **cách A**: cùng dự án Supabase với FastDocs, bucket mới riêng tư). M3 chỉ đóng khi bạn duyệt.
+- **Đang chờ chủ dự án:** tự kiểm M3 nhóm 5 theo bảng 13 dòng trong [plan.md](plan.md); đọc [bản đánh giá tổng thể M3](../reviews/2026-12-02-m3-overall.md) và quyết việc cần sửa; tạo bucket mới và kho git riêng tư (việc chỉ bạn làm được). Chọn phương án màn hình khóa khi rảnh.
+- **Việc tiếp theo theo lộ trình:** đóng M3 khi chủ dự án xác nhận nhóm 5 và duyệt xem tổng thể; rồi viết tiêu chí M4 (tìm kiếm).
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -39,7 +39,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M3.2 Giữ mã ổn định, ghi nguồn gốc | **Đạt** | 02/12/2026 | `2e82424` |
 | M3.3 Đăng lên Supabase tạm | **Đạt** | 02/12/2026 | `67e667e` |
 | M3.4 Đọc thử và màn hình khóa | **Đạt** | 02/12/2026 | `db70ffd` |
-| M3.5 Dọn bản cũ, Supabase thật, xem tổng thể | Đang làm | | |
+| M3.5 Dọn bản cũ, Supabase thật, xem tổng thể | Chờ bạn kiểm | | |
 | M3 Xuất bản và quyền đọc | Đang làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
 | M5 Tương tác | Chưa làm | | |
@@ -47,6 +47,15 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: M3 nhóm 5, dọn bản cũ, sổ tay đăng thật, xem tổng thể M3
+
+- **Đã làm:** (1) lệnh **`prune`** (`npm run book:prune -- <nơi lưu>/<id sách> [--keep N] [--yes]`): mặc định giữ 10 bản và luôn giữ bản hiện hành, chỉ in kế hoạch nếu không có `--yes`, xóa bản hoàn chỉnh cũ và thư mục dở dang cũ hơn bản hoàn chỉnh mới nhất; `deleteVersion` thêm vào giao diện nơi lưu (thư mục máy và Supabase); mã đã bỏ vẫn bị chặn sau khi dọn. (2) **Kịch bản nghiệm thu** `tests/m3-acceptance.test.ts` (máy chủ Supabase giả). (3) **Sổ tay đăng thật**: `docs/technical/operations.md` viết lại có lệnh thật, cách chuẩn bị theo cách A, bảng sự cố, việc của FastDocs. (4) **Bản đánh giá tổng thể** [2026-12-02-m3-overall.md](../reviews/2026-12-02-m3-overall.md): 13 phát hiện (F1 đến F13), chưa có kế hoạch sửa. Gói 0.23.0.
+- **Cách xem:** bảng 13 dòng ở [plan.md](plan.md), mục "M3 nhóm 5". Dòng 1 đến 6 (thư mục máy tạm): `npm run book:publish -- books/calculus-intro "$env:TEMP\kho"` bốn lần, rồi `npm run book:prune -- "$env:TEMP\kho\calculus-intro" --keep 2` (chỉ in), thêm `--yes` (xóa thật), `npm run book:versions -- "$env:TEMP\kho\calculus-intro"`. Dòng 7 đến 10 theo sổ tay, với bucket **mới** riêng tư trong dự án Supabase của FastDocs.
+- **Đã kiểm:** `npm run check` đạt (kiểm kiểu, 634 test, build; thêm 18 test `prune` trên thư mục máy và Supabase giả, 1 kịch bản nghiệm thu); cài gói 0.23.0 vào thư mục tạm: `prune` in kế hoạch, xóa đúng `r1`, `r2`, `versions` còn `r3`, `r4`.
+- **Chưa kiểm:** **đăng thật vào dự án bán hàng** (AI không có khóa); `prune` trên Supabase thật; hiệu năng với sách lớn; FastDocs dùng cổng; khôi phục từ git; chưa có kho git trên mạng (việc của bạn).
+- **Ghi chú:** bạn chọn cách A dù AI đề xuất B; rủi ro (khóa quản trị mở cả dữ liệu khách) đã ghi ở sổ tay mục 6 và đánh giá F6.
+- **Tiếp theo:** chủ dự án tự kiểm, đọc đánh giá, quyết việc cần sửa; rồi đóng M3.
 
 ### 02/12/2026: nhóm 4 đạt; viết tiêu chí M3 nhóm 5
 

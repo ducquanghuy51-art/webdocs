@@ -200,6 +200,18 @@ export function supabaseStore(config: SupabaseConfig, options: SupabaseOptions =
       }
     },
 
+    async deleteVersion(book: string, revision: string) {
+      const files: string[] = [];
+      const walk = async (dir: string): Promise<void> => {
+        for (const entry of (await list(dir)) ?? []) {
+          if (entry.isDir) await walk(`${dir}/${entry.name}`);
+          else files.push(`${dir}/${entry.name}`);
+        }
+      };
+      await walk(`${book}/versions/${revision}`);
+      if (files.length) await remove(files);
+    },
+
     async writePointer(book: string, text: string) {
       await upload(`${book}/current.json`, new TextEncoder().encode(text), true);
     },

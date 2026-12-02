@@ -1,6 +1,6 @@
 {
   "name": "mdx-books",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -45,6 +45,7 @@
     "book:new": "tsx src/compiler/cli.ts new",
     "book:publish": "tsx src/compiler/cli.ts publish",
     "book:check": "tsx src/compiler/cli.ts check",
+    "book:prune": "tsx src/compiler/cli.ts prune",
     "book:versions": "tsx src/compiler/cli.ts versions",
     "book:rollback": "tsx src/compiler/cli.ts rollback",
     "check": "npm run typecheck && npm test && npm run build"

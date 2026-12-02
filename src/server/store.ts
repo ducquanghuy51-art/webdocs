@@ -44,6 +44,8 @@ export interface PublishStore {
   writeVersion(book: string, revision: string, files: VersionFile[], hooks: WriteHooks): Promise<void>;
   /** Ghi (đè) `<book>/current.json`. */
   writePointer(book: string, text: string): Promise<void>;
+  /** Xóa cả thư mục một bản (`<book>/versions/<revision>`). Chỉ dùng cho `prune`; không đụng `current.json`. */
+  deleteVersion(book: string, revision: string): Promise<void>;
 }
 
 export type StoreLike = string | PublishStore;
@@ -132,6 +134,9 @@ export function localStore(root: string): PublishStore {
     },
     writePointer: async (book, text) => {
       writeFileAtomic(full(`${book}/current.json`), text);
+    },
+    deleteVersion: async (book, revision) => {
+      rmSync(full(`${book}/${VERSIONS_FOLDER}/${revision}`), { recursive: true, force: true });
     },
   };
 }

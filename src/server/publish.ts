@@ -90,7 +90,7 @@ async function readJson(place: StoreLike, file: string): Promise<unknown | undef
 }
 
 /** Các mã `rN` đang có trong `versions/` (kể cả thư mục dở dang), theo thứ tự số. */
-async function existingRevisions(place: StoreLike, bookId: string): Promise<string[]> {
+export async function existingRevisions(place: StoreLike, bookId: string): Promise<string[]> {
   const entries = (await asStore(place).list(`${bookId}/${VERSIONS_FOLDER}`)) ?? [];
   return entries
     .filter((entry) => entry.isDir && REVISION_PATTERN.test(entry.name))

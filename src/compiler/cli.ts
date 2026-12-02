@@ -3,6 +3,7 @@
 //       mdx-books new book|chapter|lesson ... (trong dự án này: npm run book:new -- ...)
 //       mdx-books publish <thư mục sách> <nơi lưu> [nhãn] [--dry-run] [--allow-remove <mã>]   (npm run book:publish -- ...)
 //       mdx-books check <thư mục sách> <nơi lưu>             (npm run book:check -- ...)
+//       mdx-books prune <nơi lưu>/<id sách> [--keep N] [--yes]   (npm run book:prune -- ...)
 //       mdx-books versions <nơi lưu>/<id sách>               (npm run book:versions -- ...)
 //       mdx-books rollback <nơi lưu>/<id sách> <rN>          (npm run book:rollback -- ...)
 // Đây là nơi duy nhất được nối compiler với server (kiểm bằng tests/architecture.test.ts).
@@ -11,9 +12,12 @@ import path from "node:path";
 
 import { formatJson } from "../core/index.ts";
 import {
+  DEFAULT_KEEP,
+  executePrune,
   listVersions,
   openBook,
   openStore,
+  planPrune,
   planPublish,
   publishBook,
   PublishError,
@@ -32,6 +36,7 @@ const HELP = `Cách dùng:
   mdx-books build <thư mục sách>
   mdx-books publish <thư mục sách> <nơi lưu> [nhãn] [--dry-run] [--allow-remove <mã>]...
   mdx-books check <thư mục sách> <nơi lưu>
+  mdx-books prune <nơi lưu>/<id sách> [--keep N] [--yes]
   mdx-books versions <nơi lưu>/<id sách>
   mdx-books rollback <nơi lưu>/<id sách> <rN>
 ${USAGE}`;
@@ -253,6 +258,51 @@ async function versions(place: string): Promise<number> {
   }
 }
 
+interface PruneArgs {
+  place: string;
+  keep: number;
+  yes: boolean;
+}
+
+function parsePruneArgs(args: string[]): PruneArgs | string {
+  const positional: string[] = [];
+  let keep = DEFAULT_KEEP;
+  let yes = false;
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i]!;
+    if (arg === "--yes") yes = true;
+    else if (arg === "--keep") {
+      const value = args[++i] ?? "";
+      if (!/^[1-9][0-9]*$/.test(value)) return "--keep cần một số nguyên từ 1 trở lên, ví dụ --keep 5.";
+      keep = Number(value);
+    } else if (arg.startsWith("-")) return `Lệnh prune không có tùy chọn "${arg}".`;
+    else positional.push(arg);
+  }
+  if (positional.length !== 1) return "";
+  return { place: positional[0]!, keep, yes };
+}
+
+async function prune(args: PruneArgs): Promise<number> {
+  try {
+    const { store, bookId } = openBook(args.place);
+    const plan = await planPrune(store, bookId, args.keep);
+    console.log(`Bản hiện hành: ${plan.current}. Giữ: ${plan.keep.join(", ")}.`);
+    if (!plan.remove.length) {
+      console.log("Không có gì để dọn.");
+      return 0;
+    }
+    const reason = { old: "cũ hơn số bản được giữ", incomplete: "dở dang, cũ hơn bản hoàn chỉnh mới nhất" } as const;
+    console.log(args.yes ? "Sẽ xóa:" : "Sẽ xóa (chưa xóa gì; thêm --yes để xóa thật):");
+    for (const item of plan.remove) console.log(`  ${item.revision}  (${reason[item.reason]})`);
+    if (!args.yes) return 0;
+    const removed = await executePrune(store, bookId, plan);
+    console.log(`Đã xóa ${removed.length} bản: ${removed.join(", ")}. Bản hiện hành ${plan.current} không đổi.`);
+    return 0;
+  } catch (error) {
+    return handle(error);
+  }
+}
+
 async function rollbackCommand(place: string, revision: string): Promise<number> {
   try {
     const { store, bookId } = openBook(place);
@@ -297,6 +347,14 @@ async function main(): Promise<number> {
         return usage();
       }
       return publish(parsed);
+    }
+    case "prune": {
+      const parsed = parsePruneArgs(args);
+      if (typeof parsed === "string") {
+        if (parsed) console.error(parsed);
+        return usage();
+      }
+      return prune(parsed);
     }
     case "check":
       return args.length === 2 ? check(args[0]!, args[1]!) : usage();

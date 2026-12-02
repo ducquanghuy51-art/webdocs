@@ -11,7 +11,7 @@ Thư viện cá nhân hiển thị sách giáo dục, khoa học kỹ thuật th
 | Viết bài: thẻ, công thức, bài tập, hình | [Cú pháp soạn bài](docs/authoring/syntax.md) |
 | Tạo sách, thêm chương, thêm bài | [Cấu trúc sách](docs/authoring/book-structure.md) |
 | Hiểu cấu trúc thư mục và mã | [Kiến trúc](docs/technical/architecture.md) |
-| Biết cách đăng sách, quay lại bản cũ, sao lưu (thiết kế) | [Vận hành](docs/technical/operations.md) |
+| Đăng sách, quay lại bản cũ, dọn, sao lưu (sổ tay có lệnh thật) | [Sổ tay đăng sách](docs/technical/operations.md) |
 | Xem thư mục sách đã đăng gồm những file gì, lệnh publish | [Định dạng sách đã đăng](docs/technical/publish-format.md) |
 | Biết cổng đọc kiểm quyền thế nào, web bán sách phải làm gì | [Cổng đọc](docs/technical/reader-gate.md) |
 | Xem quy tắc giao diện `classic`: màu, phông, công thức | [Theme](docs/technical/theme.md) |

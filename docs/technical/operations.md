@@ -1,92 +1,142 @@
-# Vận hành: đăng sách, sửa sách đã bán, quay lại bản cũ, sao lưu
+# Sổ tay đăng sách: đăng, sửa sách đã bán, quay lại, dọn, sao lưu
 
-**Thiết kế đã được chủ dự án duyệt ngày 02/12/2026** (năm câu Q1–Q5 trong [bản phân tích](../reviews/2026-12-02-m3-operations.md), chọn theo khuyến nghị). **Đã có mã (M3 nhóm 1 và 2, ngày 02/12/2026):** `publish` (gồm `--dry-run`, `--allow-remove`), `check`, `versions`, `rollback` ra thư mục trên máy; chặn mất `id`, danh sách mã đã bỏ, bản ghi nguồn gốc `provenance.json`; xem [publish-format.md](publish-format.md). **Nhóm 3 (đăng lên Supabase tạm) đã có mã**: đích `supabase://<bucket>` cho cả bốn lệnh, xem [publish-format.md](publish-format.md) mục 6 và 7; **chưa thử với Supabase thật**. **Chưa có:** `prune`, dấu mốc git tự động (`publish/<id>/rN`). File này mô tả cách vận hành đã chốt, để M3 làm đúng theo nó.
+Sổ tay này có **lệnh thật** (M3 nhóm 1 đến 5). Thiết kế gốc được chủ dự án duyệt ngày 02/12/2026 (năm câu Q1–Q5 trong [bản phân tích](../reviews/2026-12-02-m3-operations.md)). Định dạng các file nằm ở [publish-format.md](publish-format.md); cách web kiểm quyền đọc ở [reader-gate.md](reader-gate.md).
 
-Tên file và cấu trúc bên trong thư mục phiên bản được chốt chi tiết ở [publish-format.md](publish-format.md).
+**Lưu ý:** các lệnh đã được thử bằng máy chủ giả và (nhóm 3) với một dự án Supabase tạm của chủ dự án. **Đăng sách thật lên dự án bán hàng chưa được AI kiểm**: AI không có khóa và không vào Supabase của bạn.
 
 ## 1. Các quyết định
 
 | | Quyết định |
 |---|---|
-| Q1 | **Thư viện định nghĩa hợp đồng** giữa thư viện và web: mdx-books mô tả đúng những file lệnh đăng tạo ra, web bán sách sửa lớp tiếp nhận cho khớp. Thư viện **không** làm nguồn sách, kiểm quyền đọc, ký đường dẫn ảnh, kho tiến độ: đó là việc của web (kế hoạch mục 3.7) |
-| Q2 | **Mỗi lần đăng một thư mục phiên bản riêng**, không sửa đè; một file nhỏ ghi "bản hiện hành". Quay lại bản cũ là đổi file nhỏ đó |
-| Q3 | **Bài hoặc khối đã đăng không được mất `id`.** Lệnh đăng so với bản trước; mất hoặc đổi `id` thì **chặn**, trừ khi có cờ cho phép nêu rõ từng mã. Mã đã bỏ được ghi vào danh sách "đã dùng", không bao giờ cấp lại |
-| Q4 | **Đăng xong lên ngay**, kèm kiểm tra tự động và quay lại tức thì. Chưa làm bước "tải lên rồi chờ phát hành" |
-| Q5 | Sách gốc có **bản trên mạng** (kho git riêng tư); bán thật thì dùng **gói trả phí** của Supabase; mỗi lần đăng ghi lại **mã commit** và **phiên bản thư viện** |
+| Q1 | **Thư viện định nghĩa hợp đồng** giữa thư viện và web: mdx-books mô tả đúng những file lệnh đăng tạo ra, web bán sách sửa lớp tiếp nhận cho khớp. Thư viện **không** làm nguồn sách, kiểm quyền mua, kho tiến độ: đó là việc của web (kế hoạch mục 3.7). Thư viện cung cấp **cổng đọc** để web ép quyền đọc |
+| Q2 | **Mỗi lần đăng một thư mục phiên bản riêng**, không sửa đè; một file nhỏ (`current.json`) ghi bản hiện hành. Quay lại bản cũ là đổi file nhỏ đó |
+| Q3 | **Bài hoặc khối đã đăng không được mất `id`.** Mất hoặc đổi `id` thì lệnh đăng **chặn**, trừ khi có `--allow-remove <mã>` nêu rõ từng mã. Mã đã bỏ vào danh sách `retired`, không bao giờ cấp lại |
+| Q4 | **Đăng xong lên ngay**, kèm kiểm tra tự động (`check`, `--dry-run`) và quay lại tức thì. Chưa làm bước "tải lên rồi chờ phát hành" |
+| Q5 | Sách gốc có **bản trên mạng** (kho git riêng tư); bán thật thì dùng **gói trả phí** của Supabase; mỗi lần đăng ghi lại **mã commit** và **phiên bản thư viện** (`provenance.json`) |
+| Chọn 02/12/2026 | Sách thật nằm **cùng dự án Supabase với FastDocs, trong một bucket mới riêng tư** (cách A của M3 nhóm 5). Chủ dự án hiểu rủi ro: khóa quản trị trên máy soạn mở được cả dữ liệu khách của dự án đó |
 
-## 2. Bản đã đăng nằm ở đâu
+## 2. Chuẩn bị một lần
+
+1. **Bucket mới, riêng tư (Private)** trong dự án Supabase của FastDocs. **Không dùng bucket `books` đang có**: cách bố trí khác (`<slug>/manifest.json`), dễ ghi đè nhầm. Lệnh đăng từ chối bucket công khai.
+2. **Khóa quản trị** (`service_role` hoặc secret key). Đặt hai biến trên máy soạn, trong biến môi trường hoặc file `.env` ở thư mục chạy lệnh (đã nằm ngoài git):
+   ```
+   MDX_BOOKS_SUPABASE_URL=https://<mã dự án>.supabase.co
+   MDX_BOOKS_SUPABASE_KEY=<khóa quản trị>
+   ```
+   Khóa **không** vào mã, git, khung chat, bản đánh giá. Công cụ AI không được xem khóa.
+3. **Kho git riêng tư trên mạng** cho dự án sách gốc. Bạn tạo kho; AI chỉ đẩy lên khi bạn bảo.
+4. **Giữ các file gói `.tgz`** của thư viện đã dùng để đăng (thư mục `.pack/`, mỗi lần `npm run pack:lib` thêm một file), hoặc ít nhất ghi số phiên bản, để dựng lại đúng bản đã bán.
+
+Thử trước bằng **bucket thử** (hoặc dự án Supabase tạm) cho tới khi mọi thứ chạy đúng.
+
+## 3. Cách bố trí
 
 ```
-<chỗ lưu>/<id sách>/
-  current.json            ghi bản hiện hành, ví dụ {"revision": "r12"}
+<bucket>/<id sách>/
+  current.json            {"publishFormat": 1, "revision": "r12"}
   versions/
     r11/ ...              mỗi bản một thư mục, không bao giờ sửa sau khi đăng
     r12/ ...
 ```
 
-- **Chỗ lưu** là một thư mục trên máy (lúc phát triển) hoặc Private Bucket của Supabase Storage (lúc chạy thật). Cách bố trí giống nhau.
-- **`rN`** là số thứ tự do lệnh tự tăng. Người soạn có thể ghi thêm nhãn "ấn bản" như `1.1.0` khi đăng; đó chỉ là nhãn để hiện cho khách.
-- Mỗi thư mục phiên bản có đủ để đọc cả cuốn (danh mục, các bài, ảnh) và **bản ghi nguồn gốc**: mã commit của sách gốc, có thay đổi chưa commit hay không, phiên bản thư viện đã dựng, danh sách `id` và danh sách mã đã bỏ.
-- Ảnh bìa là **công khai**; ảnh trong bài đi theo quyền đọc của bài (xem [architecture.md](architecture.md), mục "Ảnh và trang sách").
-- Thứ tự ghi: tải mọi file của phiên bản **trước**, ghi `current.json` **sau cùng**. Chưa ghi xong `current.json` thì người đọc vẫn thấy bản cũ nguyên vẹn.
+- `rN` do lệnh tự tăng (số lớn nhất đang có cộng 1, kể cả thư mục dở dang). Nhãn "ấn bản" như `1.1.0` (tham số thứ ba của `publish`) chỉ để hiện cho khách.
+- Mỗi bản có đủ để đọc cả cuốn (danh mục, bài, ảnh), `manifest.json` (danh mục, quyền đọc `free`/`paid`, mã băm từng file) và `provenance.json` (mã commit, thay đổi chưa commit, phiên bản thư viện, danh sách mã và mã đã bỏ).
+- Ảnh bìa **công khai**; ảnh trong bài theo quyền đọc của bài.
+- Thứ tự ghi: file của bản trước, `manifest.json` sau, `current.json` **cuối cùng**. Chưa ghi xong `current.json` thì người đọc vẫn thấy bản cũ.
 
-## 3. Quy trình
+## 4. Quy trình
 
 ### Đăng sách mới hoặc cập nhật
-1. Sách gốc đã commit trong git. Chạy kiểm tra (`check`): build không lỗi, không mất `id` so với bản đang hiện hành.
-2. Chạy thử không tải (`--dry-run`): lệnh in ra những gì sẽ làm, gồm số bài thêm, sửa, bỏ.
-3. Chạy đăng. Lệnh tải thư mục phiên bản mới, rồi đổi `current.json`. Xong in số `rN`.
-4. Ở web bán sách, bấm "Đồng bộ manifest" cho cuốn đó (bước này còn làm tay).
-5. Mở sách trên web, đọc thử bài đầu và một bài có ảnh.
-6. Ghi dấu mốc trong git (`publish/<id sách>/rN`) và đẩy lên kho trên mạng.
+
+1. Sách gốc đã commit trong git (chưa commit vẫn đăng được nhưng lệnh cảnh báo và ghi dấu "chưa commit").
+2. Kiểm tra, không ghi gì:
+   ```powershell
+   npm run book:check -- books/<sách> supabase://<bucket>
+   ```
+   Báo "Đăng được" hoặc liệt kê mã bị mất.
+3. Xem sẽ làm gì, không ghi gì:
+   ```powershell
+   npm run book:publish -- books/<sách> supabase://<bucket> --dry-run
+   ```
+   In số hiệu bản mới và các trang thêm, sửa, bỏ.
+4. Đăng:
+   ```powershell
+   npm run book:publish -- books/<sách> supabase://<bucket> 1.0.1
+   ```
+5. Kiểm sau đăng: `npm run book:versions -- supabase://<bucket>/<id sách>` phải báo bản mới là `HIỆN HÀNH`, "toàn vẹn", có mã commit.
+6. **Ở web bán sách**, bấm "Đồng bộ manifest" cho cuốn đó (bước còn làm tay), mở sách, đọc thử bài đầu và một bài có ảnh. Hoặc dùng web xem trước: đặt `MDX_PUBLISHED_DIR=supabase://<bucket>`, chạy `npm run dev`, đổi công tắc "Xem như".
+7. Ghi dấu mốc trong git và đẩy lên kho trên mạng: `git tag publish/<id sách>/rN`, rồi bảo AI đẩy (hoặc tự `git push --tags`).
 
 ### Sửa lỗi sách đã bán
-Giống đăng cập nhật. Người mua thấy bản mới ở lần mở bài kế tiếp. Vì `id` được giữ nguyên, dấu "đã học" và dẫn chiếu không lệch. Nếu bản mới có lỗi, quay lại ngay (mục dưới).
+Giống đăng cập nhật. Người mua thấy bản mới ở lần mở bài kế tiếp, **không cần deploy lại web**. Vì `id` được giữ nguyên, dấu "đã học" và dẫn chiếu không lệch. Nếu bản mới có lỗi, quay lại ngay.
+
+### Cố ý bỏ hoặc đổi một mã
+Lệnh dừng và liệt kê mã bị mất (kèm mã mới xuất hiện, để bạn nhận ra việc đổi tên). Chỉ khi chắc chắn: thêm `--allow-remove <mã>` cho đúng từng mã. Mã đã bỏ **không dùng lại được**; nội dung đó muốn trở lại thì đặt `id` mới.
 
 ### Quay lại bản cũ
-1. `versions` liệt kê các bản kèm ngày, nhãn, mã commit.
-2. `rollback rN` đổi `current.json` về `rN`. Không xóa, không sửa file nào của các bản.
-3. Sửa lỗi ở sách gốc, đăng tiếp thành `r(N+2)`. **Không quay lại rồi sửa đè lên bản cũ**.
+```powershell
+npm run book:versions -- supabase://<bucket>/<id sách>
+npm run book:rollback -- supabase://<bucket>/<id sách> r11
+```
+`rollback` chỉ đổi `current.json`; không xóa, không sửa file nào của các bản; từ chối bản hỏng hoặc dở dang. **Sửa lỗi ở sách gốc rồi đăng tiếp thành bản mới**, đừng cố sửa đè lên bản cũ.
 
 ### Đăng dở dang (mất mạng, tắt máy giữa chừng)
-Vì `current.json` ghi sau cùng, người đọc không bị ảnh hưởng. Thư mục phiên bản dang dở còn lại; chạy đăng lại sẽ tạo bản mới, và `prune` dọn các thư mục không được `current.json` nào từng trỏ tới.
+`current.json` ghi cuối cùng nên người đọc không bị ảnh hưởng. Lệnh cố xóa file của chính lần đăng đó; nếu không xóa được, `versions` báo thư mục "DỞ DANG". Chạy đăng lại sẽ ra bản mới (số kế tiếp, không ghi đè gì). Dọn thư mục dở dang bằng `prune`.
 
 ### Dọn bản cũ
-Lệnh **không tự xóa** bản nào. `prune` xóa theo yêu cầu, mặc định giữ **10 bản gần nhất** và luôn giữ bản hiện hành.
+```powershell
+npm run book:prune -- supabase://<bucket>/<id sách> --keep 10        # chỉ in kế hoạch
+npm run book:prune -- supabase://<bucket>/<id sách> --keep 10 --yes  # xóa thật
+```
+Mặc định giữ 10 bản gần nhất và **luôn giữ bản hiện hành**. Xóa bản hoàn chỉnh cũ hơn, và thư mục dở dang có số **nhỏ hơn** bản hoàn chỉnh mới nhất (số lớn hơn có thể là lần đăng đang chạy). **Xóa là không hoàn tác được**: xem kế hoạch trước khi thêm `--yes`. Dọn bản cũ không làm mã đã bỏ được dùng lại.
 
-## 4. Sao lưu và khôi phục
+## 5. Sao lưu và khôi phục
 
 | Thứ cần giữ | Nằm ở | Cách giữ | Khôi phục |
 |---|---|---|---|
-| Sách gốc | Máy người soạn, git | Kho git riêng tư trên mạng; đẩy sau mỗi lần đăng. **Chủ dự án tạo kho, AI chỉ đẩy khi được bảo** | Tải lại từ kho |
-| Bản đã đăng | Supabase Storage | Giữ các bản cũ; **sao lưu tự động của Supabase không gồm file Storage** (theo tài liệu Supabase, chưa tự thử) | Dựng lại từ sách gốc đúng mã commit đã ghi, bằng đúng phiên bản thư viện đã ghi; đăng lại |
+| Sách gốc | Máy người soạn, git | Kho git riêng tư trên mạng; đẩy sau mỗi lần đăng | Tải lại từ kho |
+| Bản đã đăng | Supabase Storage | Giữ các bản cũ (`prune` mặc định giữ 10). **Sao lưu tự động của Supabase không gồm file Storage** (theo tài liệu Supabase; AI chưa tự thử) | Dựng lại từ sách gốc đúng mã commit đã ghi trong `provenance.json`, bằng đúng phiên bản thư viện đã ghi; đăng lại |
 | Dữ liệu khách (đơn, quyền đọc, tiến độ) | Cơ sở dữ liệu Supabase | Việc của web bán sách; gói trả phí có sao lưu hằng ngày | Theo tài liệu của web |
 
 - Nguồn thật của sách là **sách gốc trong git**, nên git phải có hai bản ở hai nơi.
-- Để dựng lại đúng bản đã bán, **giữ lại các file gói thư viện** (`.tgz`) đã dùng, hoặc ít nhất biết số phiên bản để dựng lại từ lịch sử git của thư viện.
-- Khuyến nghị thêm (chủ dự án làm): thỉnh thoảng tải thư mục `versions/` về một nơi khác bằng công cụ của Supabase.
+- Khuyến nghị thêm (bạn làm): thỉnh thoảng tải thư mục `versions/` về một nơi khác bằng công cụ của Supabase.
+- Cách khôi phục từ git chỉ được **mô tả**, chưa ai thử trọn vẹn.
 
-## 5. Khóa bí mật
+## 6. Khóa bí mật
 
-- Đăng lên Supabase cần **khóa quản trị**. Khóa này chỉ đặt trên máy người soạn, trong biến môi trường hoặc một file `.env` **nằm ngoài git**, và đọc bởi lệnh đăng. Không vào mã, không vào git, không xuống trình duyệt, không đưa vào bản đánh giá hay khung chat.
-- Công cụ AI không cần và không được xem khóa. Chủ dự án tự đặt khóa.
-- Thử bằng **dự án Supabase tạm**, không dùng dự án bán hàng thật, cho tới khi mọi thứ chạy đúng.
-- Lệnh đăng chỉ dùng giao diện web (REST) của Storage, không thêm gói npm.
+- Khóa quản trị chỉ nằm trên máy người soạn (biến môi trường hoặc `.env` ngoài git) và máy chủ web. Lệnh không bao giờ in khóa, kể cả khi lỗi.
+- **Cách A có nghĩa là khóa này mở được cả dữ liệu khách**: bảo vệ máy soạn như bảo vệ máy chủ web; không dán khóa vào chat, ảnh chụp màn hình, bản đánh giá.
+- Khóa bị lộ hoặc nghi lộ: xoay khóa ở trang quản trị Supabase ngay, cập nhật `.env` và biến môi trường của web.
 
-## 6. Việc cần làm ở web bán sách (FastDocs)
+## 7. Sự cố thường gặp
+
+| Thông báo | Nghĩa | Làm gì |
+|---|---|---|
+| `Thiếu MDX_BOOKS_SUPABASE_URL ...` | Chưa đặt biến | Đặt biến hoặc `.env` ở thư mục đang chạy lệnh |
+| `Khóa bị từ chối` | Khóa sai, hết hạn, hoặc của dự án khác | Kiểm khóa trong trang quản trị Supabase |
+| `Bucket "..." đang công khai` | Bucket đặt Public | Đổi sang Private rồi chạy lại |
+| `Bucket "..." không tồn tại` | Sai tên hoặc sai dự án | Kiểm tên bucket và `MDX_BOOKS_SUPABASE_URL` |
+| `Không kết nối được tới Supabase` / `không trả lời trong 30 giây` | Mạng | Chạy lại; lệnh không tự thử lại |
+| `Mất mã page:... Nếu cố ý bỏ: thêm --allow-remove ...` | Đổi hoặc xóa `id` đã đăng | Khôi phục `id`, hoặc thêm cờ nếu cố ý |
+| `Mã ... đã bỏ ở bản trước, không dùng lại được` | `id` từng bị bỏ | Đặt `id` mới |
+| `Bản hiện hành rN bị hỏng ... không có chỗ dựa để so mã` | Thiếu hoặc đổi file của bản hiện hành | `rollback` về một bản lành rồi thử lại |
+| `... đã có nhưng không phải thư mục sách đã đăng` | Thư mục trùng tên, không do lệnh này tạo | Đổi nơi lưu; lệnh không ghi gì |
+| `Bản rN đã có trên Supabase ...` | Có người khác vừa đăng | Chạy lại để lấy số mới |
+
+## 8. Việc cần làm ở web bán sách (FastDocs)
 
 Danh sách việc ở **dự án khác**, do phiên làm việc của dự án đó thực hiện; AI ở dự án mdx-books không sửa file ở đó.
 
-- Đọc `current.json` rồi đọc từ `versions/<rN>/` (hiện đọc cố định `<slug>/manifest.json`).
-- Thống nhất tên và kiểu các trường của danh mục (hiện hồ sơ và mã kiểm tra của nó khác nhau) theo tài liệu `publish-format`.
-- Dùng định dạng bài của mdx-books và trình đọc của thư viện, thay lớp giả lập.
+- Đọc sách qua **cổng đọc** (`createReaderGate` trong `mdx-books/server`) với `canRead` của nó, theo [reader-gate.md](reader-gate.md): mọi đường ra (trang bài, trang sách, ảnh, xem nhanh) đều qua cổng.
+- Đọc `current.json` rồi `versions/<rN>/` (hiện FastDocs đọc cố định `<slug>/manifest.json`, và quy trình của nó ghi đè tại chỗ).
+- Thống nhất tên và kiểu các trường của danh mục theo [publish-format.md](publish-format.md).
+- Dùng định dạng bài của mdx-books và trình đọc của thư viện (`LockedLesson`, `BookToc`, `BookPage` với `locked`), thay lớp giả lập.
 - Đổi tên lệnh và đường dẫn đã cũ trong hồ sơ của nó (`mdx-book`, thư mục ổ D).
-- Thông tin danh mục như môn, lớp, đối tượng, kiến thức cần có: **chưa quyết đặt ở sách hay ở web**; quyết khi viết `publish-format`.
+- Thông tin danh mục như môn, lớp, đối tượng: **chưa đưa vào manifest** (bảng `books` của FastDocs chưa có cột); quyết khi web thật sự cần.
 
-## 7. Chưa quyết, chưa làm
+## 9. Chưa làm
 
 - Bước "tải lên rồi mới phát hành" và trang xem bản chưa phát hành ở web (Q4; làm sau nếu cần).
-- Tự động gọi "Đồng bộ manifest" của web sau khi đăng.
-- Nơi đặt thông tin danh mục (môn, lớp...): nhóm 1 **không đưa** vào manifest (xem publish-format.md mục 3); quyết khi web thật sự cần.
-- Mô phỏng tương tác (`interactives/`) và chỉ mục tìm kiếm: thuộc M5 và M4.
-- ~~Phần `server/` của thư viện~~: đã quyết ở nhóm 1: kiểu dữ liệu dùng chung ở `core/published.ts`, ghi và đọc thư mục đã đăng ở `server/publish.ts`.
+- Tự động gọi "Đồng bộ manifest" của web sau khi đăng; dấu mốc git tự động (`publish/<id>/rN`).
+- Đường dẫn ký có thời hạn của Supabase cho ảnh (hiện ảnh đi qua máy chủ web); tải lên song song, tải tiếp tục từ chỗ dừng, tự thử lại.
+- Mô phỏng tương tác (`interactives/`): M5. Chỉ mục tìm kiếm: M4.
