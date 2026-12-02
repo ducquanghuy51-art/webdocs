@@ -61,6 +61,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
 
+### 02/12/2026: đánh giá tốc độ tải và đọc bài
+
+- **Đã làm:** theo yêu cầu của chủ dự án, đo và lưu [bản đánh giá](../reviews/2026-12-02-reading-speed.md) (F1 đến F6). Không sửa mã. Kết luận chính: web xem trước `npm run dev` biên dịch lại cả 5 cuốn sách ở mỗi lần mở trang (3 đến 4 giây), cộng chi phí tiến trình con cho hình và mô phỏng, nạp tô màu mã, và bài nhúng dữ liệu hai lần.
+- **Cách xem:** mở file đánh giá ở trên; muốn tự đo, chạy `npm run dev`, mở một bài hai lần liên tiếp và xem thời gian ở cửa sổ lệnh (dòng `GET /frame/... in 3.xs`).
+- **Đã kiểm:** đo bằng `curl`, `tsx`, hồ sơ CPU. **Chưa kiểm:** tốc độ sách đã đăng, bản `build`, thời gian trong trình duyệt, web thật.
+- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm sách `calculus-models`. Có sửa tốc độ hay không do chủ dự án quyết (kế hoạch sửa chỉ lập khi được yêu cầu).
+
 ### 02/12/2026: chuyển dự án sang `D:\Docs Business\Web Docs\mdx-book`
 
 - **Đã làm:** chép toàn bộ dự án (gồm `.git`, trừ `node_modules` và `.next`) từ `C:\Projects\mdx-book`, chạy `npm ci` ở nơi mới. Không file nào chứa đường dẫn cũ.
