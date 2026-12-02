@@ -82,7 +82,7 @@ Cuối mỗi mốc có một lần xem tổng thể. Mốc chỉ đóng khi ch�
 - Khóa bí mật không đưa vào mã, không đưa vào git, không đưa xuống trình duyệt.
 - Nội dung bài khóa không được gửi xuống máy người đọc chưa có quyền, qua bất kỳ đường nào.
 - **Tên file và thư mục bằng tiếng Anh**, không dùng tiếng Việt không dấu; chữ thường, nối bằng gạch ngang. Áp dụng cho tài liệu, mã, theme và thư mục sách. Ngoại lệ về chữ hoa: `README.md`, `AGENTS.md`, `CLAUDE.md`. Nội dung bên trong vẫn viết tiếng Việt. Đường dẫn của thư mục bên ngoài giữ nguyên.
-- **Giữ thư mục gốc gọn:** ở gốc chỉ có ba file trên và file cấu hình mà công cụ bắt buộc đặt ở gốc. Tài liệu đặt trong `docs/project/` (quản lý dự án), `docs/authoring/` (soạn sách), `docs/technical/` (phát triển, vận hành) hoặc `docs/reviews/` (đánh giá và kế hoạch sửa tương ứng). Thêm, đổi tên hay chuyển tài liệu thì cập nhật `README.md`; riêng bản đánh giá mới thì cập nhật danh sách trong `docs/reviews/README.md`. Mỗi thư mục tài liệu được có `README.md` làm mục lục.
+- **Giữ thư mục gốc gọn:** ở gốc chỉ có ba file trên và file cấu hình mà công cụ bắt buộc đặt ở gốc. Tài liệu đặt trong `docs/project/` (quản lý dự án), `docs/authoring/` (soạn sách), `docs/technical/` (phát triển, vận hành), `docs/guides/` (hướng dẫn tổng quan, giải thích toàn cảnh), `docs/library-plans/` (kế hoạch dài hạn của bộ thư viện `fast*`, danh mục component) hoặc `docs/reviews/` (đánh giá và kế hoạch sửa tương ứng). Thêm, đổi tên hay chuyển tài liệu thì cập nhật `README.md`; riêng bản đánh giá mới thì cập nhật danh sách trong `docs/reviews/README.md`. Mỗi thư mục tài liệu được có `README.md` làm mục lục.
 - Tên biến, hàm trong mã bằng tiếng Anh; chú thích và thông báo lỗi cho người soạn bằng tiếng Việt.
 
 ## 6. Kiểm tra và báo cáo

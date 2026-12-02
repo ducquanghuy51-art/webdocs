@@ -155,6 +155,16 @@ Hai thứ khác nhau:
 
 `id` theo quy ước ở [syntax.md](syntax.md) mục 11. `id` chương, bài và khối **không trùng nhau** trong cả cuốn.
 
+**Quy ước đặt tên cho sách mới** (áp dụng từ 02/12/2026; bốn cuốn cũ giữ nguyên vì test và nhật ký đã dùng):
+
+| Thứ | Quy ước | Ví dụ |
+|---|---|---|
+| Thư mục chương | `chapter-NN` | `chapter-02` |
+| `id` chương | danh từ ngắn nói chủ đề, **không** hậu tố `-chapter`, không trùng `id` bài | `derivatives`, `review` |
+| Thư mục bài | `NN-<id bài>` (bỏ số thứ tự thì ra đúng `id` bài) | `03-numerical-integration` cho bài `numerical-integration` |
+| `id` bài | cụm từ ngắn bằng tiếng Anh, chữ thường, nối bằng gạch ngang | `fundamental-theorem` |
+| Thư mục trang phụ | đúng `id` trang | `front-matter/preface` |
+
 ## 6. Tạo sách, chương, bài mới
 
 Ở dự án này (đứng tại thư mục gốc của dự án):
@@ -253,8 +263,12 @@ theorem-list: true
 
 ## 10. Sách mẫu trong `books/`
 
+Bảng dưới và [books/README.md](../../books/README.md) (kèm test dùng từng cuốn) cùng nói về năm cuốn này.
+
 | Sách | Dùng để |
 |---|---|
+| `books/derivative` | Cuốn mẫu đầu tiên (2 chương): bài đọc, hình, ảnh, mục lục |
+| `books/derivative-showcase` | Chương mẫu xem bố cục đề từ (`Epigraph`) và đoạn dẫn (`Lead`) |
 | `books/calculus-intro` | Sách nhỏ mẫu: khai báo, đọc thử, bài khóa, danh sách định lý |
 | `books/block-samples` | "Sách thử khối": mỗi loại khối, hình, mô phỏng, âm thanh có một bài rời |
 | `books/calculus-models` | **Sách kiểm thử đầy đủ** "Giải tích qua mô hình" (nội dung do AI soạn **chỉ để kiểm tính năng, không để bán**): dùng mọi loại khối và mọi tính năng soạn bài trong một cuốn có bìa, 5 chương, đầu và cuối sách, chương đọc thử và chương khóa. Trang cuối "Sổ kiểm tính năng" chỉ từng tính năng ở đâu và phải thấy gì; trang đầu "Hướng dẫn kiểm thử" ghi lệnh. Test: `tests/calculus-models.test.ts`; `npm run test:host` cũng đăng và dò cuốn này |

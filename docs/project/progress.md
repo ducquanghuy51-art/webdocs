@@ -61,6 +61,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
 
+### 02/12/2026: dọn dẹp F3, F4, F6 của bản rà soát
+
+- **Đã làm:** theo [bản rà soát](../reviews/2026-12-02-repo-tidy.md). **F3:** cuốn `calculus-models` đổi thư mục bài `03-numerical` thành `03-numerical-integration` và mã chương `practice-chapter` thành `review`; quy ước đặt tên cho sách mới ghi ở `docs/authoring/book-structure.md` mục 10 (bốn cuốn cũ giữ nguyên). **F4:** tạo [books/README.md](../../books/README.md) (5 cuốn, mục đích, test dùng, "không xóa khi chưa sửa test"); mục 10 liệt kê đủ 5 cuốn; thêm dòng ở `README.md` gốc. **F6:** `demo/AGENTS.md` vào `.gitignore`; `AGENTS.md` mục 5 liệt kê thêm `docs/guides/` và `docs/library-plans/` (chủ dự án đã duyệt).
+- **Cách xem:** `npm run book:build -- books/calculus-models` (13 bài, 7 trang phụ, không lỗi); mở `books/README.md`; `git status` sau `npm run dev` không còn báo `demo/AGENTS.md`.
+- **Đã kiểm:** build sách và 16 test của `calculus-models` đạt; `npm run check` xem báo cáo cuối phiên. **Chưa kiểm:** `npm run test:host`, mở web xem mục lục sau đổi tên.
+- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm sách `calculus-models`.
+
 ### 02/12/2026: gom tài liệu kế hoạch thư viện vào `docs/library-plans/`
 
 - **Đã làm:** chủ dự án chọn F1 phương án A của [bản rà soát](../reviews/2026-12-02-repo-tidy.md). Chuyển 78 file (72 `PK-NN-*.md` đổi thành `pk-nn-*.md`, 5 `mdx-*-components.md` và `mdx-component-catalogue.md`, `README.md`) từ gốc `docs/` vào `docs/library-plans/`; sửa 72 liên kết giữa các file `pk-*` (tên chữ thường, bỏ đường `../../thu-vien/`); `README.md` của thư mục có đoạn giới thiệu; `README.md` gốc thêm một dòng. **Không xóa file nào; nội dung không đổi.** F3, F4, F6 chưa được duyệt nên chưa làm.
