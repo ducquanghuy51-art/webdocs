@@ -6,10 +6,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b), M4 và M5 đã đóng** (02/12/2026). Chủ dự án chọn làm **M6 (web bán sách)**: dự án mới tách riêng, lát đầu "đọc có đăng nhập, chưa thanh toán"; tiêu chí đã viết, **chờ duyệt**.
-- **Đang chờ chủ dự án:** duyệt tiêu chí M6 trong [plan.md](plan.md) (sáu quyết định W1 đến W6, tiêu chí nhóm 1); **cho phép AI làm việc ở thư mục mới (đề xuất `C:\Projects\sach-web`)** hoặc nêu đường dẫn khác. Việc theo dõi bên dưới không chặn; thêm F1 của [đánh giá M5](../reviews/2026-12-02-m5-overall.md).
+- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b), M4 và M5 đã đóng** (02/12/2026). **M6 (web bán sách) tạm dừng** theo yêu cầu của chủ dự án (02/12/2026). Việc chen ngang: **sách kiểm thử đầy đủ** `calculus-models`; tiêu chí đã viết, **chờ duyệt**.
+- **Đang chờ chủ dự án:** duyệt tiêu chí "Sách kiểm thử đầy đủ" trong [plan.md](plan.md) (bốn quyết định K1 đến K4: chủ đề "Giải tích qua mô hình", nội dung AI soạn chỉ để kiểm tính năng, vị trí và dung lượng, làm một lượt báo một lần). Việc theo dõi bên dưới không chặn; thêm F1 của [đánh giá M5](../reviews/2026-12-02-m5-overall.md).
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** khi chủ dự án duyệt, làm M6 nhóm 1 (khung web và đọc sách qua cổng).
+- **Việc tiếp theo theo lộ trình:** khi chủ dự án duyệt, soạn sách kiểm thử `calculus-models`; sau đó chủ dự án quyết làm tiếp M6 hay việc khác.
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -53,12 +53,19 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M5.4 3D và cấu tạo phân tử | **Đạt** | 02/12/2026 | `89b5478` |
 | M5.5 Xem tổng thể M5 | **Đạt** | 02/12/2026 | `06df0da` |
 | M5 Tương tác | **Đạt** (đã đóng) | 02/12/2026 | `06df0da` |
-| M6.1 Khung web và đọc sách qua cổng | Chưa làm (tiêu chí chờ duyệt) | | |
-| M6 Web bán sách | Chưa làm | | |
+| Sách kiểm thử đầy đủ `calculus-models` | Chưa làm (tiêu chí chờ duyệt) | | |
+| M6.1 Khung web và đọc sách qua cổng | Chưa làm (M6 tạm dừng) | | |
+| M6 Web bán sách | Tạm dừng | | |
 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: tạm dừng M6; viết tiêu chí sách kiểm thử đầy đủ
+
+- Chủ dự án yêu cầu **tạm dừng web bán sách** và tạo **một cuốn sách hoàn chỉnh** để tự kiểm tra chi tiết mọi tính năng. M6 giữ nguyên tiêu chí đã viết (chưa duyệt) và được làm tiếp khi bạn bảo. Viết tiêu chí **"Sách kiểm thử đầy đủ"** vào `plan.md` (**chưa duyệt**): cuốn `calculus-models` "Giải tích qua mô hình" (5 chương, khoảng 14 bài, đầu và cuối sách, bìa), dùng đủ 33 loại khối và mọi tính năng soạn bài, sách và đọc; chương 1 đọc thử, chương 2 đến 5 khóa; trang cuối **"Sổ kiểm tính năng"** chỉ từng tính năng ở đâu và phải thấy gì; test phủ mọi khối theo `BLOCKS`; số liệu toán kiểm bằng tính toán độc lập; bốn quyết định K1 đến K4. Chưa tạo sách, chưa viết mã.
+- **Cần bạn:** duyệt tiêu chí (hoặc đổi chủ đề, quy mô).
+- **Tiếp theo:** chủ dự án duyệt tiêu chí.
 
 ### 02/12/2026: viết tiêu chí M6 (web bán sách)
 

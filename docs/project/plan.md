@@ -215,7 +215,8 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M3b. Thư viện độc lập** | Quy ước phiên bản và ghi thay đổi; dự án mẫu `examples/host-next` chỉ dùng gói đã đóng; lệnh `npm run test:host` dựng và dò dự án mẫu thật; hướng dẫn tích hợp `host-guide.md`; gỡ phụ thuộc vào dự án cụ thể khỏi tài liệu đang dùng (chủ dự án cho phép làm ngay, 02/12/2026) | Một dự án Next.js tách biệt cài gói `.tgz`, đọc sách có khóa theo quyền, và `npm run test:host` đạt |
 | **M4. Tìm kiếm** (**đã đóng 02/12/2026**) | Tìm tiếng Việt có dấu và không dấu | Kết quả đúng đoạn, không lộ nội dung khóa |
 | **M5. Tương tác** (**đã đóng 02/12/2026**) | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng (gồm thử iframe `sandbox` với bài đăng lên Supabase, chuyển từ M3 ngày 02/12/2026) | Mỗi loại có ví dụ trong sách mẫu |
-| **M6. Web bán sách** (đề xuất, chưa duyệt) | Dự án web riêng dùng thư viện: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
+| **Sách kiểm thử đầy đủ** (chen ngang, đề xuất, chưa duyệt) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
+| **M6. Web bán sách** (**tạm dừng 02/12/2026**, tiêu chí chờ duyệt) | Dự án web riêng dùng thư viện: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
 | **Về sau** | `modern`, `notebook`, lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -1051,6 +1052,67 @@ Chủ dự án chọn (02/12/2026): làm web bán sách là **dự án mới, t�
 | 7 | `npm run check` ở web | Kiểm kiểu, test, build đều đạt |
 
 **Không kiểm được trong nhóm này:** Supabase thật; đăng nhập và người mua (nhóm 2 đến 3); Firefox, Safari, điện thoại thật; triển khai thật.
+
+### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; đề xuất, **chưa duyệt**)
+
+Chủ dự án yêu cầu: **tạm dừng web bán sách (M6)**, tạo **một cuốn sách hoàn chỉnh** để tự kiểm tra chi tiết **mọi tính năng hiện có**. Đây là việc chen ngang lộ trình do chủ dự án quyết; M6 giữ nguyên trạng thái "chờ duyệt" và được làm tiếp khi chủ dự án bảo.
+
+**Vì sao cần cuốn mới:** "Sách thử khối" (`books/block-samples`) chứa đủ loại khối nhưng là **mẫu rời rạc**, một bài mỗi loại, không có chương, bìa, phần mở đầu, phần cuối, bài khóa lẫn bài đọc thử như một cuốn thật. Cuốn mới dùng mọi tính năng **trong ngữ cảnh một cuốn thật**, và có một trang **"Sổ kiểm tính năng"** chỉ cho bạn từng tính năng nằm ở đâu và phải thấy gì.
+
+#### Quyết định cần bạn duyệt
+
+- **K1. Chủ đề: "Giải tích qua mô hình"** (đề xuất): giới hạn, đạo hàm, tích phân (nội dung toán kiểm chứng được bằng tính toán độc lập), thêm một chương **mô hình trong khoa học** (con lắc, sóng âm, phân tử nước, hình khối 3D) để dùng tự nhiên mô phỏng, âm thanh, video, 3D, phân tử. Hậu quả: bám lĩnh vực của sách mẫu cũ ("Giải tích nhập môn", "Đạo hàm"); chương khoa học mượn vật lý, hóa học ở mức rất nhẹ. Bạn có thể chọn chủ đề khác.
+- **K2. Nội dung do AI soạn chỉ để kiểm tính năng, không dùng để bán.** AGENTS.md cấm AI tự sửa nội dung chuyên môn của sách thật; cuốn này là sách thử, nội dung do AI viết. Toán ở mức nhập môn, **mọi số liệu trong ví dụ được AI tính lại bằng chương trình độc lập** trước khi đưa vào. Nếu muốn bán, cần chuyên gia duyệt toàn bộ.
+- **K3. Vị trí:** `books/calculus-models/` (id `calculus-models`), lưu trong git cùng các sách mẫu. Ảnh bìa và ảnh minh họa **do AI tạo bằng mã** (không lấy từ nơi nào khác), tổng thêm dưới 1 MB; âm thanh dùng lại file `tone.wav` 16 KB và các mô phỏng của "Sách thử khối" (chép sang, không dùng chung file). Không thêm video hay file lớn (video là mã YouTube, không có file).
+- **K4. Làm một lượt, báo một lần.** Cuốn dài (khoảng 14 bài, 8.000 đến 10.000 từ); AI làm theo bước nhỏ và **commit sau mỗi bước**, nhưng chỉ báo bạn kiểm ở **cuối** (không dừng giữa chừng), trừ khi gặp chỗ cần hỏi.
+
+#### Cấu trúc đề xuất
+
+| Phần | Bài (mã `id` ghi trong file) |
+|---|---|
+| **Đầu sách** (trang phụ) | Lời nói đầu; **Hướng dẫn kiểm thử** (cách mở web xem trước, các lệnh); Bảng ký hiệu |
+| **Chương 1. Giới hạn** (đọc thử) | Ý tưởng giới hạn · Giới hạn của dãy số · Hàm liên tục |
+| **Chương 2. Đạo hàm** | Tiếp tuyến và đạo hàm · Quy tắc tính đạo hàm · Cực trị và tối ưu |
+| **Chương 3. Tích phân** | Diện tích dưới đường cong · Định lý cơ bản · Tính gần đúng |
+| **Chương 4. Mô hình trong khoa học** | Con lắc đơn · Sóng âm · Phân tử và hình khối |
+| **Chương 5. Luyện tập tổng hợp** | Bài tập các mức độ (cơ bản, vận dụng, nâng cao, riêng của sách) |
+| **Cuối sách** (trang phụ) | Bảng thuật ngữ; Tài liệu tham khảo; **Sổ kiểm tính năng** |
+
+Chương 1 khai `preview` (đọc thử), các chương 2 đến 5 là **bài khóa**: để bạn thử cổng đọc ở web xem trước (khách và người mua).
+
+#### Đạt được
+
+1. **Cuốn sách chạy được:** `npm run book:build -- books/calculus-models` không lỗi; hiện trên web xem trước; đăng được lên thư mục tạm bằng `publish`; mở được ở khu "Sách đã đăng" với "Khách chưa mua" và "Người đã mua".
+2. **Dùng đủ mọi loại khối của thư viện:** cả 33 loại khối hiện có (`Epigraph`, `Lead`, `Objectives`, `Definition`, `Theorem`, `Proof`, `Example`, `Lemma`, `Corollary`, `Method`, `Remark`, `Intuition`, `KeyIdea`, `Analysis`, `Note`, `Pitfall`, `EdgeCase`, `Counterexample`, `Summary`, `Solutions`, `Way`, `Steps`, `Step`, `Equation`, `Table`, `Figure`, `Simulation`, `Audio`, `Video`, `Reference`, `Exercise`, `Hint`, `Solution`), cùng thẻ dẫn chiếu `Ref`, mỗi thẻ **ít nhất một lần trong ngữ cảnh hợp lý**.
+3. **Dùng đủ các tính năng soạn bài khác:** công thức trong dòng và công thức riêng dòng; công thức đánh số và dẫn chiếu; bảng Markdown (có căn cột) và bảng đánh số; chú thích ở lề; đoạn mã nhiều ngôn ngữ (`python`, `cpp`, `javascript`, `typescript`, `text`); liên kết ngoài; danh sách; hình dựng bằng `*.fig.ts` (`fastcalc.js`) **và** hình là ảnh có sẵn (`alt` đầy đủ); mô phỏng HTML, mô phỏng TypeScript (`fastcalc.js`), phân tử 3D (`3dmol`), hình 3D (`fastgeo`), mô phỏng **thử tấn công** (để thấy sandbox); âm thanh; video; dẫn chiếu tới định lý, công thức, bảng, hình, bài, tài liệu tham khảo.
+4. **Dùng đủ các tính năng của sách:** `book.yaml` có `subtitle`, `authors`, `description` (hai đoạn), `cover` (ảnh bìa), `preview`, bộ `levels` **riêng** (khác bộ mặc định, để thử), `theorem-list: true` (danh sách định lý tự lập); trang phụ đầu và cuối; tài liệu tham khảo đánh số; có chương đọc thử và chương khóa.
+5. **Sổ kiểm tính năng** (trang cuối sách): bảng từng tính năng, **ở đâu** (bài nào, phần nào), **phải thấy gì**, và ô để bạn đánh dấu; chia nhóm: soạn bài, hiển thị (3 chủ đề, 3 cỡ khung, cỡ chữ), đi lại (mục lục, bài trước và sau, đánh dấu đã học, xem nhanh dẫn chiếu), tìm kiếm, cổng đọc, mô phỏng và âm thanh, đăng sách.
+6. **Hướng dẫn kiểm thử** (trang đầu sách): các lệnh thật để mở web xem trước, đăng thử, dò quyền đọc, dò tìm kiếm.
+7. **Test kèm theo** (`tests/calculus-models.test.ts`): sách build được; **mọi thẻ trong danh sách khối của thư viện đều được dùng** (so với `BLOCKS` của mã, tự cập nhật khi thư viện thêm thẻ: thiếu thì test hỏng); `id` không trùng; số liệu toán trong ví dụ khớp tính toán độc lập; tìm kiếm có dấu và không dấu ra đúng bài; khách không lấy được nội dung bài khóa; đăng và đọc lại đúng.
+8. **Tài liệu:** `docs/authoring/` ghi cuốn này là sách thử đầy đủ (liên kết từ `book-structure.md` hoặc README); `README.md` cập nhật nếu thêm tài liệu.
+
+**Chưa có (và không làm):** tính năng mới của thư viện (nếu khi soạn **phát hiện lỗi hay thiếu** thì AI ghi lại và báo, không sửa ngoài phạm vi); trang web bán sách (M6, tạm dừng); chuyên gia duyệt nội dung; dịch tiếng Anh; video tự lưu; công thức cấu tạo 2D (SMILES).
+
+**Kiểm bằng cách nào (đáp án độc lập):**
+- Số liệu toán: chương trình riêng (viết tách khỏi nội dung sách, đặt trong test) tính giới hạn, đạo hàm, tích phân, nghiệm gần đúng **bằng phương pháp khác** với phương pháp trình bày trong bài (ví dụ đạo hàm kiểm bằng sai phân, tích phân kiểm bằng tổng với nhiều điểm hơn) rồi so với số ghi trong sách.
+- Test phủ tính năng theo `BLOCKS` như mục 7; kiểm danh sách tính năng soạn bài bằng đếm trong cây nội dung đã build.
+- Chạy thật: web xem trước và bản build, mở từng bài bằng trình duyệt của ứng dụng, đọc bảng điều khiển; AI tự đi qua **toàn bộ Sổ kiểm tính năng** và ghi kết quả từng dòng (đã thấy, chưa thấy được, lỗi).
+- `npm run check` và `npm run test:host` (thêm cuốn này vào sách mà `test:host` đăng và dò).
+
+**Chủ dự án tự kiểm:** **chính cuốn sách** là bảng kiểm. Cụ thể:
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | `npm run dev`, mở trang sách "Giải tích qua mô hình" | Có bìa, tên, tác giả, mô tả, mục lục 5 chương, nhãn Khóa ở chương 2 đến 5 |
+| 2 | Mở trang cuối "Sổ kiểm tính năng" và đi từng dòng | Mỗi dòng chỉ đúng chỗ, bạn thấy đúng điều ghi; **chỗ nào không đúng thì đánh dấu để báo** |
+| 3 | Đổi chủ đề (giấy, nâu vàng, đêm), cỡ chữ, 3 cỡ khung | Mọi khối đọc được, không vỡ; mô phỏng **trắng** ở chủ đề đêm là điều đã biết (F2 của đánh giá M5) |
+| 4 | Tìm "đạo hàm" và "dao ham", "tich phan" | Ra đúng bài, chữ khớp tô sáng, có và không dấu như nhau |
+| 5 | Đăng lên thư mục tạm, khu "Sách đã đăng": "Khách chưa mua" rồi "Người đã mua" | Khách chỉ đọc chương 1, chương khác màn hình khóa; người mua đọc hết |
+| 6 | Mở thẳng địa chỉ một mô phỏng của bài khóa khi là khách | Báo không được phép |
+| 7 | `npm run test:host` | Có bước dò cuốn mới, cuối cùng ĐẠT |
+| 8 | `npm run check` | Kiểm kiểu, test, build đều đạt |
+
+**Không kiểm được trong nhóm này:** nội dung được chuyên gia duyệt; khung nhúng mô phỏng trong trang bài bằng trình duyệt thật (F1 của đánh giá M5, bạn tự xem trong chính cuốn này); Firefox, Safari; điện thoại thật; trình đọc màn hình; bản in; Supabase thật; nghe âm thanh và phát video thật (bạn tự thử).
 
 ### M3b: thư viện độc lập (chủ dự án cho phép làm ngay, 02/12/2026)
 
