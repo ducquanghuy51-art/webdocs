@@ -60,7 +60,7 @@ Cập nhật ngày 01/12/2026, bản 4. Mục 1 là các quyết định đã ch
 | Chủ đề | Quyết định |
 |---|---|
 | Xuất bản | Dùng CLI, tách khỏi việc deploy web |
-| Cập nhật sách | Người mua luôn thấy bản mới nhất; giữ các bản cũ để quay lại khi lỗi |
+| Cập nhật sách | Người mua luôn thấy bản mới nhất; giữ các bản cũ để quay lại khi lỗi. **Chốt chi tiết 02/12/2026:** mỗi lần đăng một thư mục phiên bản, một file ghi bản hiện hành, `id` đã đăng không mất; xem [operations.md](../technical/operations.md) |
 | Quyền đọc | Đọc thử theo chương/bài; chặn nội dung khóa ở server |
 | Lưu trữ | Supabase Storage |
 | Bản đầu tiên | Ưu tiên hiển thị đẹp, có chương mẫu Toán THPT chạy trên máy |
@@ -101,7 +101,7 @@ Khi phát triển, web demo đọc sách ngay từ thư mục trên máy, chưa 
 - Mỗi bài thành một cây JSON. Công thức, tô màu mã và hình tĩnh được xử lý lúc build.
 - Bài chỉ dùng component đã đăng ký, thuộc tính là giá trị tĩnh; không dùng `import`, `export`, biểu thức JavaScript.
 - Dữ liệu có số phiên bản định dạng. Thêm loại component mới phải cập nhật thư viện và deploy web.
-- Mỗi lần xuất bản ghi vào một thư mục phiên bản không sửa đè; con trỏ chỉ chuyển sang bản mới khi tải lên xong. Quay lại bản cũ là chuyển con trỏ.
+- Mỗi lần xuất bản ghi vào một thư mục phiên bản không sửa đè; con trỏ chỉ chuyển sang bản mới khi tải lên xong. Quay lại bản cũ là chuyển con trỏ. Chi tiết vận hành: [operations.md](../technical/operations.md).
 - Mã của bài và khối phải ổn định qua các lần xuất bản, để tiến độ và dẫn chiếu không lệch.
 
 ### 3.3. Cấu trúc mã nguồn
@@ -200,7 +200,7 @@ Tên thẻ và thuộc tính ở [syntax.md](../authoring/syntax.md); cấu trú
 | `docs/technical/architecture.md` | Cấu trúc dự án, 4 phần mã, định dạng JSON, cách thêm loại khối | Phần cấu trúc đã viết; phần còn lại trong M0 |
 | `docs/technical/theme.md` | Quy tắc theme `classic` | M1 |
 | `docs/technical/ui-choices.md` | Lựa chọn nhỏ AI đã tự quyết | Khi có lựa chọn đầu tiên |
-| `docs/technical/operations.md` | Đăng sách, quay lại bản cũ, sao lưu | Trước M3 |
+| `docs/technical/operations.md` | Đăng sách, quay lại bản cũ, sao lưu | Trước M3 (đã viết 02/12/2026) |
 
 ## 5. Lộ trình
 
@@ -392,6 +392,23 @@ Mỗi nhóm hiện trên trang xem trước. Duyệt theo ba mức; cả M1 ch�
 
 Tiêu chí chi tiết của M2 đến M5 được viết và duyệt **trước khi bắt đầu từng mốc**.
 
+### Các nhóm trong M3 (đề xuất ngày 02/12/2026, **chưa duyệt**)
+
+Chia dòng M3 ở bảng lộ trình thành 5 nhóm, làm lần lượt, theo thiết kế vận hành đã chốt ở [operations.md](../technical/operations.md). Mỗi nhóm có tiêu chí riêng, viết và duyệt trước khi làm. Cuối M3 có lần xem tổng thể.
+
+| Nhóm | Đạt được | Lý do đặt ở vị trí này |
+|---|---|---|
+| 1. Đăng ra thư mục trên máy | Lệnh `publish` ghi thư mục phiên bản, file "bản hiện hành" và danh mục; lệnh `versions` và `rollback`; tài liệu `publish-format` mô tả đúng các file đó; web xem trước đọc được sách đã đăng | Là nền của các nhóm sau. Không cần tài khoản đám mây. Web bán sách (FastDocs) sửa lớp tiếp nhận dựa vào tài liệu này |
+| 2. Giữ mã ổn định, ghi nguồn gốc | So với bản trước, chặn khi mất hoặc đổi `id` (trừ khi có cờ), danh sách mã đã bỏ; ghi mã commit và phiên bản thư viện; `--dry-run`; `check` | Cần nhóm 1 để có "bản trước" |
+| 3. Đăng lên Supabase tạm | Cùng lệnh nhưng đích là Storage của Supabase qua giao diện web (REST), không thêm gói npm; khóa đọc từ biến môi trường; thử đăng dở dang và quay lại | Cần nhóm 1 và 2, và một dự án Supabase **tạm** do chủ dự án tạo |
+| 4. Đọc thử và màn hình khóa | `preview` thành quyền đọc `free` hoặc `paid` trong danh mục; bài, ảnh, ô xem nhanh, phụ lục chỉ trả khi có quyền (kiểm bằng `canRead` giả lập); thử mô phỏng trong iframe qua Supabase | Dựa vào nhóm 1 và 3 |
+| 5. Supabase thật và đóng mốc | Đăng cuốn mẫu lên Supabase thật khi chủ dự án sẵn sàng; xem tổng thể M3 | Cuối mốc |
+
+**Hoàn thành M3 khi:** sửa sách không cần deploy lại web; người chưa mua không lấy được bài khóa bằng bất kỳ đường nào (như bảng lộ trình).
+
+**Việc ngoài dự án này** (do phiên làm việc của dự án FastDocs làm, không thuộc phạm vi AI ở đây): sửa lớp tiếp nhận của web cho khớp `publish-format` (danh sách ở operations.md mục 6). Nhóm 1 chỉ giao tài liệu cho việc đó.
+
+**Chưa gồm** (xem operations.md mục 7): bước "tải lên rồi mới phát hành"; tự động đồng bộ danh mục sau khi đăng; chỉ mục tìm kiếm (M4); mô phỏng tương tác (M5).
 ### Các nhóm trong M2 (đã duyệt ngày 01/12/2026)
 
 Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lượt; không thêm, không bớt việc. Mỗi nhóm có tiêu chí riêng, duyệt trước khi làm. Cuối M2 có lần xem tổng thể: **đọc trọn một sách mẫu nhiều chương**.
@@ -1270,4 +1287,4 @@ Thêm dần khi có phần mã tương ứng. **Chưa lớp nào được cài.*
 
 ## 9. Đang chờ
 
-- Vận hành phần đăng sách (đăng, sửa lỗi sách đã bán, sao lưu): bàn trước khi làm M3.
+- Vận hành phần đăng sách: đã bàn và chốt ngày 02/12/2026, xem [operations.md](../technical/operations.md). Còn chờ chủ dự án duyệt cách chia nhóm và tiêu chí M3.

@@ -246,4 +246,4 @@ theorem-list: true
 |---|---|
 | Phụ lục có khối đánh số riêng (hiện đặt thành một chương thường) | Chưa xếp lịch |
 | Mô phỏng riêng đi kèm sách | M3, M5 |
-| Phiên bản khi đăng sách (do công cụ quản lý, không khai trong YAML) | M3 |
+| Phiên bản khi đăng sách (do công cụ quản lý, không khai trong YAML; thiết kế ở [operations.md](../technical/operations.md)) | M3 |

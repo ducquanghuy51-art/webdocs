@@ -7,8 +7,8 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
 - **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) chưa làm.
-- **Đang chờ chủ dự án:** trả lời năm câu hỏi Q1–Q5 trong [bản phân tích vận hành M3](../reviews/2026-12-02-m3-operations.md).
-- **Việc tiếp theo theo lộ trình:** chốt Q1–Q5, viết `docs/technical/operations.md`, rồi viết tiêu chí M3 để chủ dự án duyệt.
+- **Đang chờ chủ dự án:** duyệt cách chia 5 nhóm của M3 trong [plan.md](plan.md).
+- **Việc tiếp theo theo lộ trình:** chủ dự án duyệt cách chia nhóm M3; sau đó viết tiêu chí nhóm 1 để duyệt trước khi làm.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -49,6 +49,8 @@ Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn fi
 - **Phát hiện chính:** FastDocs đã giả định sẵn cách nhận sách, **ghi đè tại chỗ và không giữ bản cũ**, trái quyết định đã chốt của mdx-books; hợp đồng định dạng chưa thống nhất ngay trong FastDocs; sao lưu còn hở (dự án này chưa có bản trên mạng; Supabase không sao lưu file Storage).
 - **Chưa kiểm:** chưa chạy FastDocs; chưa thử gì với Supabase thật; các điều về Supabase lấy qua tìm kiếm tài liệu, chưa tự thử.
 - **Tiếp theo:** chủ dự án trả lời Q1–Q5.
+
+**Cùng ngày, sau khi chủ dự án chọn theo khuyến nghị cả năm câu:** ghi quyết định vào bản phân tích; viết [operations.md](../technical/operations.md) (thiết kế, **chưa có lệnh nào**); cập nhật `plan.md` (dòng "Cập nhật sách", mục 3.2, bộ tài liệu, mục 9), `architecture.md`, `book-structure.md`, `README.md`; đề xuất cách chia M3 thành 5 nhóm trong `plan.md` (**chưa duyệt**). Chưa viết mã. Chưa kiểm: các điều về Supabase vẫn lấy từ tài liệu qua tìm kiếm.
 
 ### 02/12/2026: chuyển dự án sang C:\Projects\mdx-book
 

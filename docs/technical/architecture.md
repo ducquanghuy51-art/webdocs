@@ -120,7 +120,7 @@ mdx-book/
       architecture.md         file này
       theme.md          [M1]  quy tắc theme classic
       ui-choices.md     [M1]  lựa chọn nhỏ AI đã tự quyết
-      operations.md           trước M3
+      operations.md           đăng sách, quay lại bản cũ, sao lưu (thiết kế, chưa có mã)
     reviews/                  đánh giá và kế hoạch sửa, mỗi chủ đề một file
       README.md               danh sách và mẫu
 ```

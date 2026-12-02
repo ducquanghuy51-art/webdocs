@@ -91,4 +91,4 @@ Claude Code (Claude Sonnet 5.5), 02/12/2026, tại mốc git `f34996a`. Người
 
 | Ngày | Quyết định: duyệt mã nào, làm lúc nào |
 |---|---|
-| | Chờ quyết định Q1 đến Q5 |
+| 02/12/2026 | Chọn **theo khuyến nghị cho cả năm câu**: Q1 thư viện định nghĩa hợp đồng; Q2 mỗi lần đăng một thư mục phiên bản kèm file "bản hiện hành"; Q3 chặn mất hoặc đổi `id` trừ khi có cờ; Q4 đăng xong lên ngay; Q5 kho git riêng tư trên mạng, gói Supabase trả phí khi bán thật, ghi mã commit và phiên bản thư viện mỗi lần đăng. Kết quả ghi ở [operations.md](../technical/operations.md) |
