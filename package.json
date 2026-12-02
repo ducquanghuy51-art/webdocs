@@ -49,6 +49,7 @@
     "book:prune": "tsx src/compiler/cli.ts prune",
     "book:versions": "tsx src/compiler/cli.ts versions",
     "book:rollback": "tsx src/compiler/cli.ts rollback",
+    "perf": "tsx tests/perf/perf.ts",
     "check": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {

@@ -106,7 +106,7 @@ mdx-book/
   books/                [B2]  sách mẫu và sách thử, mỗi cuốn một thư mục
                               (trang chọn sách trên demo: B3)
   examples/             [M3b] dự án mẫu chỉ dùng gói đã đóng: host-next (web Next.js nhỏ) và run-test.mjs (npm run test:host: đóng gói, cài, build, dò)
-  tests/                [B2]  kiểm tra tự động
+  tests/                [B2]  kiểm tra tự động; `tests/perf/perf.ts` là lệnh đo tốc độ (npm run perf), `tests/support/compile-baseline.json` là bản ghi cho `compile-baseline.test.ts`
   vendor/               [B4]  gói fast*.tgz (hiện có fastcalc.js)
   dist/                 [B4]  bản dựng để đóng gói, không đưa vào git
   .pack/                [B4]  gói mdx-books.tgz, không đưa vào git
@@ -167,6 +167,7 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (l�
 | `npm test` | Chạy test |
 | `npm run check` | Kiểm kiểu, test (gồm cả dựng thư viện và kiểm nội dung gói), build web xem trước |
 | `npm run test:host` | Dựng dự án mẫu `examples/host-next` bằng gói đã đóng, ở thư mục tạm, rồi dò (cần mạng, vài phút; không nằm trong `npm run check`) |
+| `npm run perf [-- --url <địa chỉ web xem trước>] [-- --write-baseline]` | Chỉ đo, không sửa: thời gian biên dịch từng cuốn trong `books/` (lần nguội và lần ấm), kích thước bài; có `--url` thì đo thêm thời gian mở bài ở web xem trước đang chạy. `--write-baseline` ghi lại dấu vân tay kết quả biên dịch cho test chặn lùi (chỉ khi nội dung sách đổi có chủ ý) |
 | `npm run build:lib` | Dựng thư viện từ `src/` ra `dist/` |
 | `npm run pack:lib` | Dựng rồi đóng gói vào `.pack/` |
 | `npm run preview:lan` | Dựng web xem trước rồi **mở cho mọi thiết bị cùng mạng** ở cổng 3200, để thử trên điện thoại. Chỉ chạy lúc thử, ở mạng trong nhà; tắt bằng `Ctrl+C` |

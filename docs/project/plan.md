@@ -1114,6 +1114,16 @@ Chương 1 khai `preview` (đọc thử), các chương 2 đến 5 là **bài kh
 
 **Không kiểm được trong nhóm này:** nội dung được chuyên gia duyệt; khung nhúng mô phỏng trong trang bài bằng trình duyệt thật (F1 của đánh giá M5, bạn tự xem trong chính cuốn này); Firefox, Safari; điện thoại thật; trình đọc màn hình; bản in; Supabase thật; nghe âm thanh và phát video thật (bạn tự thử).
 
+### Tốc độ trình đọc (kế hoạch ở [đánh giá tốc độ](../reviews/2026-12-02-reading-speed.md), mục 2; **chủ dự án duyệt 02/12/2026 và bảo làm S0**)
+
+Chen vào giữa lúc chờ kiểm sách `calculus-models`, theo yêu cầu của chủ dự án; M6 vẫn tạm dừng. Mỗi mã của kế hoạch làm riêng một bước, ghi tiêu chí ở đây **trước khi làm** mã đó. Chỉ S0 được duyệt làm lúc này.
+
+**S0: thước đo và test chặn lùi.**
+- **Đạt được gì:** (1) lệnh `npm run perf` in thời gian biên dịch từng cuốn trong `books/` (lần nguội, lần ấm) và kích thước bài; với `--url` đo thêm thời gian mở bài ở web xem trước đang chạy; (2) test `tests/compile-baseline.test.ts` giữ cho kết quả biên dịch của **cả 5 cuốn** không đổi so với bản ghi `tests/support/compile-baseline.json`, và biên dịch hai lần cho kết quả giống hệt; (3) ghi lệnh vào `docs/technical/architecture.md`.
+- **Chưa có:** mọi cách sửa tốc độ (F1 đến F5, G2, G4); ngân sách mục 2.2 của bản đánh giá vẫn chỉ là mục tiêu.
+- **Chủ dự án tự kiểm:** chạy `npm run perf`: thấy bảng 5 cuốn với thời gian lần 1 và lần 2, dòng "Cộng" (khoảng 3 đến 6 giây lần 1 và 2 giây lần 2); chạy `npm test`: đạt, trong đó có "kết quả biên dịch không đổi khi tối ưu tốc độ" (6 test); thử sửa một chữ trong một bài rồi chạy lại `npm test` thì test này hỏng, trả file về thì đạt.
+- **Giới hạn đã biết (lỗi có sẵn, chưa sửa, ngoài kế hoạch):** lần tô màu mã C++ đầu tiên của một tiến trình bỏ sót một số trong vài ký tự; bản ghi và test vì vậy lấy ở trạng thái "ấm". Xem nhật ký tiến độ 02/12/2026.
+
 ### M3b: thư viện độc lập (chủ dự án cho phép làm ngay, 02/12/2026)
 
 Chủ dự án yêu cầu (02/12/2026): xây dựng thư viện mdx-books **độc lập**, tiếp tục phát triển mà không phụ thuộc FastDocs; được sửa kế hoạch cho phù hợp. Mốc này thực hiện yêu cầu đó, **trước M4**. Bám mục 1: thư viện không đọc, không chờ, không sửa dự án nào bên ngoài.
