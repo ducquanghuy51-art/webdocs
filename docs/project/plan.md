@@ -1047,6 +1047,51 @@ Supabase thật, thanh toán thật, điện thoại thật, Firefox/Safari, đ�
 
 Hai bộ giao diện (FastDocs và `classic`) có thể đụng kiểu chữ hoặc biến màu; FastDocs dùng Next 15, mdx-books đã thử với Next 16 (ghép được hay không sẽ biết ở bước 1); FastDocs có luồng thiết bị riêng, `canRead` phải khớp luồng này mà không làm hỏng nó.
 
+### M6.2: nối tiến độ đọc cho sách đã đăng ở FastDocs (chủ dự án yêu cầu 02/12/2026; **chưa duyệt**)
+
+Mốc nhỏ sau M6.1 (ngoại lệ sửa `fastdocs` ở `AGENTS.md` mục 1 vẫn áp dụng). Hiện bài đọc của sách đã đăng **không lưu tiến độ**: thư viện đã có nút "Đánh dấu đã học" (`LessonDone`) và cho web thay nơi lưu bằng `ProgressProvider`, FastDocs đã có bảng `readingProgress` (có sẵn danh sách `completedLessons`), nhưng hai bên chưa nối.
+
+#### Quyết định (cần duyệt)
+
+- **P1. Cách đánh dấu: người đọc tự bấm "Đánh dấu đã học" ở cuối bài** (cách của thư viện), **không** đoán theo việc cuộn trang. Hậu quả: chính xác, nhưng người đọc phải bấm. Sách cũ `ly-thuyet-do-thi-olympic` **giữ nguyên** cách cũ (theo phần trăm cuộn).
+- **P2. Nơi lưu:** người **đã đăng nhập** (có thiết bị hợp lệ): lưu ở máy chủ vào `readingProgress` của FastDocs, nên đổi máy vẫn còn. **Khách:** lưu trong trình duyệt (cách mặc định của thư viện), đổi máy hoặc xóa dữ liệu trình duyệt thì mất; đây là hành vi đã ghi rõ của thư viện.
+- **P3. Thêm một hàm vào `AppRepository` của FastDocs** (`setLessonCompleted`: ghi hoặc **bỏ** dấu đã học cho một bài). Lý do: hàm `saveReadingProgress` hiện có chỉ **thêm** bài vào danh sách, không bỏ được, mà nút của thư viện cho bấm lại để bỏ dấu. Hàm mới viết cho bản máy (`LocalJsonRepository`) và bản Supabase (`SupabaseRepository`, **chưa kiểm được với Supabase thật**).
+- **P4. Hiện dấu ✓ cạnh bài đã học trong mục lục của phòng đọc và dòng "Đã học x/y bài".** Muốn vậy thư viện cần **xuất thêm hai thành phần có sẵn** (`DoneMark`, `DoneCount`) ra `mdx-books/reader`: thay đổi nhỏ ở API công khai, nên tăng bản lên **0.30.0**, ghi `changelog.md`, đóng gói lại `.tgz` cho FastDocs. **Nếu bạn không muốn đổi thư viện**, bỏ P4: chỉ có nút ở cuối bài, chưa có dấu ✓ trong mục lục. (Đề xuất: làm P4.)
+
+#### Đạt được
+
+1. Cuối mỗi bài **chính** của sách đã đăng (không phải trang phụ đầu, cuối sách) có nút "Đánh dấu đã học"; bấm thì hiện "✓ Đã học", bấm lại thì bỏ dấu.
+2. Đã đăng nhập: dấu được lưu ở máy chủ; tải lại trang, đổi trình duyệt hay đổi thiết bị (đăng nhập cùng tài khoản) vẫn thấy. Khách: dấu lưu trong trình duyệt.
+3. Đường lưu mới (`/api/mdx/progress`) bắt buộc đăng nhập và thiết bị hợp lệ; **chỉ nhận bài có trong sách và người đó đọc được** (bài khóa chưa mua thì từ chối, không ghi); không nhận mã sách hay bài lạ.
+4. (Nếu duyệt P4) Mục lục trong phòng đọc có ✓ cạnh bài đã học và "Đã học x/y bài".
+5. Sách cũ không đổi hành vi; mọi test cũ vẫn đạt.
+
+#### Chưa có (không làm ở M6.2)
+
+Gộp dấu của khách vào tài khoản khi đăng nhập; "Đọc tiếp" ở trang sách và tab "Đang đọc" của `/library`; thống kê tiến độ cho admin; Supabase thật; điểm bài tập.
+
+#### Kiểm bằng cách nào
+
+- Test của FastDocs: `setLessonCompleted` ghi và bỏ dấu đúng, không đè dấu của sách khác hay người khác, ghi hai lần không trùng; đường `/api/mdx/progress`: khách 401, bài khóa chưa mua 403, bài không có trong sách 404, hợp lệ 200.
+- `typecheck`, `test`, `test:style`, `build` của FastDocs đạt; nếu làm P4, `npm run check` của mdx-book và test xuất đúng hai thành phần cũng đạt.
+- AI chạy web thật, dò HTTP theo vai, mở trình duyệt xem nút và dấu ✓.
+
+#### Chủ dự án tự kiểm (lệnh ghi ở báo cáo cuối bước; chạy FastDocs ở cổng 3100 như lần trước)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Vai **Học viên**, mở `/read/calculus-intro/limit-idea`, kéo xuống cuối bài | Nút "Đánh dấu đã học" |
+| 2 | Bấm nút, rồi tải lại trang (F5) | Vẫn "✓ Đã học" |
+| 3 | Bấm lại nút | Về "Đánh dấu đã học"; F5 vẫn thế |
+| 4 | Đánh dấu một bài, mở **Mục lục** (nếu duyệt P4) | ✓ cạnh bài đó và "Đã học 1/n bài" |
+| 5 | Chuyển Admin rồi lại Học viên | Dấu của Học viên vẫn còn, Admin không thấy dấu của Học viên |
+| 6 | Vai **Khách**, mở bài miễn phí `/read/calculus-models/limit-idea`, đánh dấu, F5 | Vẫn đánh dấu (lưu trong trình duyệt) |
+| 7 | `npm run typecheck`, `npm test`, `npm run build` ở fastdocs | Đều đạt |
+
+#### Không kiểm được
+
+Supabase thật (hàm mới ở `SupabaseRepository` chưa chạy thử), điện thoại thật, Firefox/Safari.
+
 ### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
 
 Chủ dự án yêu cầu: **tạm dừng web bán sách (M6)**, tạo **một cuốn sách hoàn chỉnh** để tự kiểm tra chi tiết **mọi tính năng hiện có**. Đây là việc chen ngang lộ trình do chủ dự án quyết; M6 giữ nguyên trạng thái "chờ duyệt" và được làm tiếp khi chủ dự án bảo.
