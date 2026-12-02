@@ -35,7 +35,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M2.5 Đầu, cuối sách | **Đạt** | 01/12/2026 | `d01a1bd` |
 | M2.6 Lệnh tạo mẫu | **Đạt** | 01/12/2026 | `c4fa098` |
 | M2 Xem tổng thể, đóng mốc | **Đạt** | 01/12/2026 | `cd9e2e4` |
-| M3.1 Đăng ra thư mục trên máy | Chờ bạn kiểm | | |
+| M3.1 Đăng ra thư mục trên máy | Chờ bạn kiểm | | `11cc16f` |
 | M3 Xuất bản và quyền đọc | Đang làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
 | M5 Tương tác | Chưa làm | | |
