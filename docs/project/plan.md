@@ -653,7 +653,7 @@ Cụ thể hóa dòng "5." của M3. Nhóm 4 đã **Đạt** ngày 02/12/2026. �
 | Cố ý làm sách lỗi (ví dụ thẻ không tồn tại) rồi đăng | Báo lỗi đúng `tệp:dòng:cột` như `build`; không có `r3`, `current.json` không đổi |
 | Chạy lệnh đăng cho một thư mục có sẵn nhưng không phải nơi lưu | Dừng, báo lý do, không ghi gì |
 
-### M4: tìm kiếm (đề xuất ngày 02/12/2026, **chưa duyệt**)
+### M4: tìm kiếm (đã duyệt ngày 02/12/2026, theo đúng đề xuất: tiêu chí chung và nhóm 1)
 
 Cụ thể hóa dòng M4 của lộ trình: **tìm tiếng Việt có dấu và không dấu; kết quả đúng đoạn, không lộ nội dung khóa.** Thư viện độc lập (mục 1): tìm kiếm là một việc nữa của **cổng đọc**, dự án mẫu `examples/host-next` dùng thử. M4 chia hai nhóm; tiêu chí nhóm 2 viết sau khi nhóm 1 đạt.
 
