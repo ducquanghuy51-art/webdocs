@@ -18,7 +18,7 @@ export default async function PublishedLessonPage({
   const { book: bookParam, lesson: lessonParam } = await params;
   const id = decodeURIComponent(bookParam);
   const lessonId = decodeURIComponent(lessonParam);
-  const entry = openPublished(id);
+  const entry = await openPublished(id);
   const document = entry.ok ? readLessonDocument(entry.book, lessonId) : undefined;
   const base = `/published/${encodeURIComponent(id)}`;
   const lessonHref = (target: string) => `${base}/${encodeURIComponent(target)}`;

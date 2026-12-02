@@ -494,7 +494,7 @@ Cụ thể hóa dòng "2." của M3, theo quyết định Q3 và Q5 trong [opera
 | 10 | Làm hỏng một file của bản hiện hành rồi `check` | Báo bản hiện hành hỏng, không so |
 | 11 | `npm run check` | Kiểm kiểu, test, build đều đạt |
 
-### M3 nhóm 3: đăng lên Supabase tạm (đề xuất ngày 02/12/2026, **chưa duyệt**)
+### M3 nhóm 3: đăng lên Supabase tạm (đã duyệt ngày 02/12/2026, theo đúng đề xuất)
 
 Cụ thể hóa dòng "3." của M3, theo [operations.md](../technical/operations.md) mục 2 và 5. Nhóm 2 đã **Đạt** ngày 02/12/2026.
 

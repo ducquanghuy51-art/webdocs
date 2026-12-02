@@ -6,9 +6,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) **đang làm**: nhóm 1 (đăng ra thư mục trên máy) **đã đạt** (02/12/2026); nhóm 2 (giữ mã ổn định, ghi nguồn gốc) **đã đạt** (02/12/2026); đang chờ duyệt tiêu chí nhóm 3.
-- **Đang chờ chủ dự án:** duyệt tiêu chí M3 nhóm 3 trong [plan.md](plan.md). Làm nhóm 3 còn cần bạn tạo dự án Supabase tạm (mục "Việc bạn phải chuẩn bị").
-- **Việc tiếp theo theo lộ trình:** làm M3 nhóm 3 sau khi tiêu chí được duyệt.
+- **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) **đang làm**: nhóm 1 (đăng ra thư mục trên máy) **đã đạt** (02/12/2026); nhóm 2 (giữ mã ổn định, ghi nguồn gốc) **đã đạt** (02/12/2026); nhóm 3 (đăng lên Supabase tạm) đã làm xong phần mã, **chờ bạn thử với Supabase thật**.
+- **Đang chờ chủ dự án:** tạo dự án Supabase tạm + bucket riêng tư + khóa, rồi tự kiểm M3 nhóm 3 theo bảng trong [plan.md](plan.md) (lệnh ở nhật ký mới nhất bên dưới).
+- **Việc tiếp theo theo lộ trình:** đóng nhóm 3 khi chủ dự án thử thật và xác nhận, rồi viết tiêu chí M3 nhóm 4 (đọc thử và màn hình khóa).
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -37,7 +37,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M2 Xem tổng thể, đóng mốc | **Đạt** | 01/12/2026 | `cd9e2e4` |
 | M3.1 Đăng ra thư mục trên máy | **Đạt** | 02/12/2026 | `11cc16f` |
 | M3.2 Giữ mã ổn định, ghi nguồn gốc | **Đạt** | 02/12/2026 | `2e82424` |
-| M3.3 Đăng lên Supabase tạm | Chưa làm (tiêu chí chờ duyệt) | | |
+| M3.3 Đăng lên Supabase tạm | Chờ bạn kiểm | | |
 | M3 Xuất bản và quyền đọc | Đang làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
 | M5 Tương tác | Chưa làm | | |
@@ -45,6 +45,20 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: M3 nhóm 3, đăng lên Supabase tạm
+
+- **Đã làm:** bốn lệnh nhận thêm đích `supabase://<bucket>` (`versions` và `rollback`: `supabase://<bucket>/<id sách>`); thư mục máy chạy như cũ. Phần `server/` thêm giao diện nơi lưu (`store.ts`: bản thư mục máy; `supabase-store.ts`: bản Supabase bằng `fetch`, không thêm gói npm; `open-store.ts`: đọc đích và cấu hình) và **mọi hàm của `server/` giờ là `async`** (cli, web xem trước, test sửa theo). Tải mọi file của bản, `manifest.json` sau cùng, `current.json` cuối cùng (không ghi đè file nào, trừ con trỏ); đăng hỏng thì dọn file của chính lần đó, không dọn được thì `versions` báo "DỞ DANG"; từ chối bucket công khai; khóa chỉ đọc từ `MDX_BOOKS_SUPABASE_URL` / `MDX_BOOKS_SUPABASE_KEY` (hoặc file `.env` ở thư mục chạy lệnh), không bao giờ in ra. Gói 0.21.0. Tài liệu: `publish-format.md` mục 6 và 7.
+- **Chủ dự án chuẩn bị:** (1) tạo dự án Supabase **tạm**; (2) tạo bucket **Private**, ví dụ `books-test`; (3) tạo file `.env` ở gốc dự án (đã bị git bỏ qua) gồm hai dòng `MDX_BOOKS_SUPABASE_URL=https://<mã dự án>.supabase.co` và `MDX_BOOKS_SUPABASE_KEY=<khóa quản trị>`. **Đừng dán khóa vào khung chat.**
+- **Lệnh tự kiểm** (thay `books-test` bằng tên bucket của bạn):
+  - `npm run book:publish -- books/calculus-intro supabase://books-test 1.0.0` (dòng 1 của bảng)
+  - `npm run book:versions -- supabase://books-test/calculus-intro` (dòng 2, 6)
+  - `npm run book:rollback -- supabase://books-test/calculus-intro r1` (dòng 4, 6)
+  - `npm run book:check -- books/calculus-intro supabase://books-test` và `npm run book:publish -- books/calculus-intro supabase://books-test --dry-run` (dòng 9)
+  - Dòng 3: sửa một chữ trong bản sao sách mẫu rồi `book:publish` lại. Dòng 5: nhấn Ctrl+C khi đang đăng. Dòng 7: đổi bucket sang Public rồi đăng. Dòng 8: sửa khóa trong `.env` cho sai.
+- **Đã kiểm:** `npm run check` đạt (kiểm kiểu, 589 test, build; thêm 22 test ở `tests/supabase.test.ts` chạy với một **máy chủ giả** theo tài liệu Supabase: bố trí giống từng byte bản đăng ra đĩa, thứ tự tải, quay lại, đăng dở dang và dọn, người khác chen vào cùng tên file, bucket công khai, bucket thiếu, khóa sai không lộ khóa, hai kiểu khóa gửi đúng tiêu đề, quá thời hạn chờ, không kết nối, phân trang liệt kê 1200 mục, đọc `.env`, lệnh qua CLI; 51 test nhóm 1 và 2 giữ nguyên ý, chỉ thêm `await`); web xem trước "Sách đã đăng" vẫn mở được (trang chủ, trang sách, một bài); cài gói 0.21.0 vào thư mục tạm: đăng, `versions` ra thư mục máy chạy được, đích `supabase://` thiếu biến thì báo đúng tên biến.
+- **Chưa kiểm:** **chưa thử với Supabase thật**; máy chủ giả dựng theo tài liệu (đã đối chiếu tài liệu về: ghi đè bằng `x-upsert`, xóa theo `prefixes`, khóa mới chỉ ở `apikey`; **đường liệt kê `POST /object/list/<bucket>` và dạng trả lời lỗi "không thấy file" chưa xác nhận được từ tài liệu**, code chấp nhận cả mã 404 lẫn 400 kiểu `not_found`). Nếu lần thử thật lệch, AI sửa theo thông báo lỗi bạn dán (nhớ che khóa). Chưa thử `Ctrl+C` giữa lúc đăng thật. Tải về để kiểm `versions` tải **từng file**: sách lớn sẽ chậm (chưa tối ưu).
+- **Tiếp theo:** chủ dự án chuẩn bị Supabase tạm và tự kiểm; rồi viết tiêu chí nhóm 4.
 
 ### 02/12/2026: nhóm 2 đạt; viết tiêu chí M3 nhóm 3
 

@@ -69,9 +69,9 @@ const sha = (file: string) => createHash("sha256").update(readFileSync(file)).di
 const manifestOf = (rev: string, id?: string) => JSON.parse(text(revDir(rev, id), "manifest.json")) as PublishedManifest;
 
 describe("đăng một cuốn", () => {
-  it("bố trí thư mục, con trỏ và các file giống hệt kết quả build", () => {
+  it("bố trí thư mục, con trỏ và các file giống hệt kết quả build", async () => {
     const compiled = sample();
-    const result = publishBook(store(), inputOf(compiled));
+    const result = await (await publishBook(store(), inputOf(compiled)));
     expect(result.revision).toBe("r1");
 
     expect(readdirSync(bookDir()).sort()).toEqual(["current.json", "versions"]);
@@ -90,8 +90,8 @@ describe("đăng một cuốn", () => {
     }
   });
 
-  it("manifest.files liệt kê đúng mọi file khác, kích thước và sha256 tính lại từ đĩa", () => {
-    publishBook(store(), inputOf(sample()));
+  it("manifest.files liệt kê đúng mọi file khác, kích thước và sha256 tính lại từ đĩa", async () => {
+    await (await publishBook(store(), inputOf(sample())));
     const manifest = manifestOf("r1");
     const onDisk = Object.keys(snapshot(revDir("r1")))
       .filter((key) => !key.endsWith("/") && key !== "manifest.json")
@@ -104,10 +104,10 @@ describe("đăng một cuốn", () => {
     }
   });
 
-  it("manifest ghi nhãn, giờ, định dạng và danh mục; không có môn, lớp, đối tượng", () => {
+  it("manifest ghi nhãn, giờ, định dạng và danh mục; không có môn, lớp, đối tượng", async () => {
     const compiled = sample();
     const now = new Date("2026-12-02T08:00:00.000Z");
-    publishBook(store(), inputOf(compiled, "1.1.0"), { now: () => now });
+    await (await publishBook(store(), inputOf(compiled, "1.1.0"), { now: () => now }));
     const manifest = manifestOf("r1");
     expect(manifest).toMatchObject({
       publishFormat: 1,
@@ -130,12 +130,12 @@ describe("đăng một cuốn", () => {
     for (const key of ["subject", "grade", "audience", "prerequisites"]) expect(manifest).not.toHaveProperty(key);
   });
 
-  it("không có nhãn thì manifest không có khóa label", () => {
-    publishBook(store(), inputOf(sample()));
+  it("không có nhãn thì manifest không có khóa label", async () => {
+    await (await publishBook(store(), inputOf(sample())));
     expect(manifestOf("r1")).not.toHaveProperty("label");
   });
 
-  it("số liệu khớp số thẻ đếm lại từ file nguồn .mdx", () => {
+  it("số liệu khớp số thẻ đếm lại từ file nguồn .mdx", async () => {
     const sources = [
       "chapter-01/01-limit-idea/lesson.mdx",
       "chapter-02/01-difference-quotient/lesson.mdx",
@@ -144,7 +144,7 @@ describe("đăng một cuốn", () => {
       "back-matter/references/page.mdx",
     ].map((file) => text(SAMPLE, file));
     const count = (tag: string) => sources.reduce((sum, s) => sum + (s.match(new RegExp(`<${tag}[\\s>]`, "g"))?.length ?? 0), 0);
-    publishBook(store(), inputOf(sample()));
+    await (await publishBook(store(), inputOf(sample())));
     expect(manifestOf("r1").stats).toEqual({
       chapterCount: 2,
       lessonCount: 2,
@@ -162,10 +162,10 @@ describe("quyền đọc (access)", () => {
     return Object.fromEntries(pages.map((p) => [p.id, p.access]));
   };
 
-  it("id chương và id trang trong preview thành free, còn lại paid", () => {
+  it("id chương và id trang trong preview thành free, còn lại paid", async () => {
     const compiled = sample();
     expect(compiled.preview).toEqual(["limits-chapter", "preface"]);
-    publishBook(store(), inputOf(compiled));
+    await (await publishBook(store(), inputOf(compiled)));
     expect(accessOf(manifestOf("r1"))).toEqual({
       preface: "free",
       notation: "paid",
@@ -176,44 +176,44 @@ describe("quyền đọc (access)", () => {
     });
   });
 
-  it("không có preview thì mọi trang đều paid", () => {
-    publishBook(store(), { ...inputOf(sample()), preview: [] });
+  it("không có preview thì mọi trang đều paid", async () => {
+    await (await publishBook(store(), { ...inputOf(sample()), preview: [] }));
     expect(Object.values(accessOf(manifestOf("r1"))).every((a) => a === "paid")).toBe(true);
   });
 
-  it("preview chỉ ghi id một bài thì chỉ bài đó free, bài cùng chương vẫn paid", () => {
-    publishBook(store(), { ...inputOf(sample()), preview: ["difference-quotient"] });
+  it("preview chỉ ghi id một bài thì chỉ bài đó free, bài cùng chương vẫn paid", async () => {
+    await (await publishBook(store(), { ...inputOf(sample()), preview: ["difference-quotient"] }));
     expect(accessOf(manifestOf("r1"))).toMatchObject({ "difference-quotient": "free", "limit-idea": "paid", preface: "paid" });
   });
 });
 
 describe("nhiều lần đăng", () => {
-  it("lần hai thành r2, r1 không đổi một byte, con trỏ chuyển sang r2", () => {
+  it("lần hai thành r2, r1 không đổi một byte, con trỏ chuyển sang r2", async () => {
     const first = sample();
-    publishBook(store(), inputOf(first));
+    await (await publishBook(store(), inputOf(first)));
     const before = snapshot(revDir("r1"));
     const edited = sample();
     edited.book = { ...edited.book, title: `${edited.book.title} (sửa)` };
-    const result = publishBook(store(), inputOf(edited, "sửa lỗi"));
+    const result = await (await publishBook(store(), inputOf(edited, "sửa lỗi")));
     expect(result.revision).toBe("r2");
     expect(snapshot(revDir("r1"))).toEqual(before);
-    expect(readCurrent(bookDir()).revision).toBe("r2");
+    expect((await (await readCurrent(store(), "calculus-intro"))).revision).toBe("r2");
     expect(manifestOf("r2").title).toBe(`${first.book.title} (sửa)`);
     expect(manifestOf("r1").title).toBe(first.book.title);
   });
 
-  it("hai cuốn dùng chung một nơi lưu", () => {
+  it("hai cuốn dùng chung một nơi lưu", async () => {
     const compiled = sample();
-    publishBook(store(), inputOf(compiled));
+    await (await publishBook(store(), inputOf(compiled)));
     const other = { ...compiled, book: { ...compiled.book, id: "other-book" } };
-    publishBook(store(), inputOf(other));
+    await (await publishBook(store(), inputOf(other)));
     expect(readdirSync(store()).sort()).toEqual(["calculus-intro", "other-book"]);
-    expect(readCurrent(bookDir("other-book")).revision).toBe("r1");
+    expect((await (await readCurrent(store(), "other-book"))).revision).toBe("r1");
   });
 
-  it("nhãn sai bị từ chối và không ghi gì", () => {
+  it("nhãn sai bị từ chối và không ghi gì", async () => {
     for (const label of ["", " x", "x ", "a\nb", "x".repeat(61)]) {
-      expect(() => publishBook(store(), inputOf(sample(), label))).toThrow(PublishError);
+      await expect(publishBook(store(), inputOf(sample(), label))).rejects.toThrow(PublishError);
     }
     expect(existsSync(store())).toBe(false);
   });
@@ -221,87 +221,79 @@ describe("nhiều lần đăng", () => {
 
 describe("sự cố giữa chừng", () => {
   for (const step of ["files", "manifest", "rename"] as const) {
-    it(`lỗi ở bước ${step} khi đăng lần đầu: không còn gì`, () => {
-      expect(() =>
-        publishBook(store(), inputOf(sample()), {
+    it(`lỗi ở bước ${step} khi đăng lần đầu: không còn gì`, async () => {
+      await expect(publishBook(store(), inputOf(sample()), {
           beforeStep: (s) => {
             if (s === step) throw new Error("mất điện");
           },
-        }),
-      ).toThrow("mất điện");
+        })).rejects.toThrow("mất điện");
       expect(snapshot(store())).toEqual({});
     });
 
-    it(`lỗi ở bước ${step} khi đăng lần hai: không có r2, không file tạm, con trỏ giữ r1`, () => {
-      publishBook(store(), inputOf(sample()));
+    it(`lỗi ở bước ${step} khi đăng lần hai: không có r2, không file tạm, con trỏ giữ r1`, async () => {
+      await (await publishBook(store(), inputOf(sample())));
       const before = snapshot(bookDir());
-      expect(() =>
-        publishBook(store(), inputOf(sample()), {
+      await expect(publishBook(store(), inputOf(sample()), {
           beforeStep: (s) => {
             if (s === step) throw new Error("mất điện");
           },
-        }),
-      ).toThrow("mất điện");
+        })).rejects.toThrow("mất điện");
       expect(snapshot(bookDir())).toEqual(before);
     });
   }
 
-  it("lỗi đúng lúc ghi con trỏ: con trỏ vẫn là bản cũ nguyên vẹn", () => {
-    publishBook(store(), inputOf(sample()));
-    expect(() =>
-      publishBook(store(), inputOf(sample()), {
+  it("lỗi đúng lúc ghi con trỏ: con trỏ vẫn là bản cũ nguyên vẹn", async () => {
+    await (await publishBook(store(), inputOf(sample())));
+    await expect(publishBook(store(), inputOf(sample()), {
         beforeStep: (s) => {
           if (s === "pointer") throw new Error("mất điện");
         },
-      }),
-    ).toThrow("mất điện");
-    expect(readCurrent(bookDir()).revision).toBe("r1");
+      })).rejects.toThrow("mất điện");
+    expect((await (await readCurrent(store(), "calculus-intro"))).revision).toBe("r1");
     expect(readdirSync(bookDir()).sort()).toEqual(["current.json", "versions"]);
     expect(readdirSync(path.join(bookDir(), "versions")).every((name) => !name.startsWith(".tmp-"))).toBe(true);
   });
 });
 
 describe("thư mục không phải của lệnh đăng", () => {
-  it("thư mục lạ trùng id: dừng, không ghi gì", () => {
+  it("thư mục lạ trùng id: dừng, không ghi gì", async () => {
     mkdirSync(bookDir(), { recursive: true });
     writeFileSync(path.join(bookDir(), "ghi-chu.txt"), "của người khác");
     const before = snapshot(store());
-    expect(() => publishBook(store(), inputOf(sample()))).toThrow(PublishError);
+    await expect(publishBook(store(), inputOf(sample()))).rejects.toThrow(PublishError);
     expect(snapshot(store())).toEqual(before);
   });
 
-  it("thư mục rỗng trùng id cũng dừng", () => {
+  it("thư mục rỗng trùng id cũng dừng", async () => {
     mkdirSync(bookDir(), { recursive: true });
-    expect(() => publishBook(store(), inputOf(sample()))).toThrow(PublishError);
+    await expect(publishBook(store(), inputOf(sample()))).rejects.toThrow(PublishError);
     expect(readdirSync(bookDir())).toEqual([]);
   });
 
-  it("mã sách có dấu gạch chéo hoặc .. bị từ chối", () => {
+  it("mã sách có dấu gạch chéo hoặc .. bị từ chối", async () => {
     const compiled = sample();
     for (const id of ["../x", "a/b", ".", ""]) {
-      expect(() => publishBook(store(), inputOf({ ...compiled, book: { ...compiled.book, id } }))).toThrow(PublishError);
+      await expect(publishBook(store(), inputOf({ ...compiled, book: { ...compiled.book, id } }))).rejects.toThrow(PublishError);
     }
   });
 
-  it("đường dẫn ảnh hoặc id bài sai dạng bị từ chối", () => {
+  it("đường dẫn ảnh hoặc id bài sai dạng bị từ chối", async () => {
     const compiled = sample();
-    expect(() =>
-      publishBook(store(), { ...inputOf(compiled), assets: [{ path: "../ngoai.png", bytes: new Uint8Array(1) }] }),
-    ).toThrow(PublishError);
+    await expect(publishBook(store(), { ...inputOf(compiled), assets: [{ path: "../ngoai.png", bytes: new Uint8Array(1) }] })).rejects.toThrow(PublishError);
     const bad: LessonDocument = { ...compiled.lessons[0]!, id: "../x" };
-    expect(() => publishBook(store(), { ...inputOf(compiled), lessons: [bad] })).toThrow(PublishError);
+    await expect(publishBook(store(), { ...inputOf(compiled), lessons: [bad] })).rejects.toThrow(PublishError);
     expect(existsSync(store())).toBe(false);
   });
 });
 
 describe("versions và rollback", () => {
-  beforeEach(() => {
-    publishBook(store(), inputOf(sample(), "một"));
-    publishBook(store(), inputOf(sample(), "hai"));
+  beforeEach(async () => {
+    await (await publishBook(store(), inputOf(sample(), "một")));
+    await (await publishBook(store(), inputOf(sample(), "hai")));
   });
 
-  it("liệt kê các bản, đánh dấu hiện hành, báo toàn vẹn", () => {
-    const list = listVersions(bookDir());
+  it("liệt kê các bản, đánh dấu hiện hành, báo toàn vẹn", async () => {
+    const list = await (await listVersions(store(), "calculus-intro"));
     expect(list.current).toBe("r2");
     expect(list.versions.map((v) => [v.revision, v.current, v.label, v.lessonCount, v.problems])).toEqual([
       ["r1", false, "một", 2, []],
@@ -309,49 +301,49 @@ describe("versions và rollback", () => {
     ]);
   });
 
-  it("file bị xóa hoặc bị sửa thì bản đó hỏng và nói rõ file nào", () => {
+  it("file bị xóa hoặc bị sửa thì bản đó hỏng và nói rõ file nào", async () => {
     rmSync(path.join(revDir("r1"), "lessons", "limit-idea.json"));
     writeFileSync(path.join(revDir("r2"), "book.json"), "{}\n");
-    expect(verifyVersion(bookDir(), "r1")).toEqual(["thiếu file lessons/limit-idea.json"]);
-    expect(verifyVersion(bookDir(), "r2")).toEqual(["file book.json đã bị đổi"]);
-    expect(listVersions(bookDir()).versions.map((v) => v.problems.length)).toEqual([1, 1]);
+    expect((await (await verifyVersion(store(), "calculus-intro", "r1")))).toEqual(["thiếu file lessons/limit-idea.json"]);
+    expect((await (await verifyVersion(store(), "calculus-intro", "r2")))).toEqual(["file book.json đã bị đổi"]);
+    expect((await (await listVersions(store(), "calculus-intro"))).versions.map((v) => v.problems.length)).toEqual([1, 1]);
   });
 
-  it("quay lại r1 chỉ đổi con trỏ; sau đó đăng tiếp ra r3", () => {
+  it("quay lại r1 chỉ đổi con trỏ; sau đó đăng tiếp ra r3", async () => {
     const before = snapshot(path.join(bookDir(), "versions"));
-    expect(rollback(bookDir(), "r1")).toEqual({ from: "r2", to: "r1", unchanged: false });
-    expect(readCurrent(bookDir()).revision).toBe("r1");
+    expect((await (await rollback(store(), "calculus-intro", "r1")))).toEqual({ from: "r2", to: "r1", unchanged: false });
+    expect((await (await readCurrent(store(), "calculus-intro"))).revision).toBe("r1");
     expect(snapshot(path.join(bookDir(), "versions"))).toEqual(before);
-    expect(publishBook(store(), inputOf(sample())).revision).toBe("r3");
-    expect(readCurrent(bookDir()).revision).toBe("r3");
+    expect((await (await publishBook(store(), inputOf(sample())))).revision).toBe("r3");
+    expect((await (await readCurrent(store(), "calculus-intro"))).revision).toBe("r3");
   });
 
-  it("quay lại đúng bản đang hiện hành thì không đổi gì", () => {
-    expect(rollback(bookDir(), "r2")).toMatchObject({ unchanged: true });
+  it("quay lại đúng bản đang hiện hành thì không đổi gì", async () => {
+    expect((await (await rollback(store(), "calculus-intro", "r2")))).toMatchObject({ unchanged: true });
   });
 
-  it("từ chối mã lạ, sai dạng hoặc chui thư mục", () => {
+  it("từ chối mã lạ, sai dạng hoặc chui thư mục", async () => {
     for (const revision of ["r9", "r0", "r01", "../x", "r1/..", "R1", ""]) {
-      expect(() => rollback(bookDir(), revision), revision).toThrow(PublishError);
+      await expect(rollback(store(), "calculus-intro", revision)).rejects.toThrow(PublishError);
     }
-    expect(readCurrent(bookDir()).revision).toBe("r2");
+    expect((await (await readCurrent(store(), "calculus-intro"))).revision).toBe("r2");
   });
 
-  it("từ chối quay về bản hỏng", () => {
+  it("từ chối quay về bản hỏng", async () => {
     rmSync(path.join(revDir("r1"), "book.json"));
-    expect(() => rollback(bookDir(), "r1")).toThrow(/hỏng/);
-    expect(readCurrent(bookDir()).revision).toBe("r2");
+    await expect(rollback(store(), "calculus-intro", "r1")).rejects.toThrow(/hỏng/);
+    expect((await (await readCurrent(store(), "calculus-intro"))).revision).toBe("r2");
   });
 
-  it("thư mục không phải sách đã đăng thì báo lỗi", () => {
-    expect(() => listVersions(work)).toThrow(PublishError);
+  it("thư mục không phải sách đã đăng thì báo lỗi", async () => {
+    await expect(listVersions(path.join(work, "khong-co"), "calculus-intro")).rejects.toThrow(PublishError);
   });
 });
 
 describe("đọc lại cho kết quả như nhau", () => {
-  it("JSON đã đăng bằng JSON build, và trình đọc vẽ ra cùng một trang", () => {
+  it("JSON đã đăng bằng JSON build, và trình đọc vẽ ra cùng một trang", async () => {
     const compiled = sample();
-    publishBook(store(), inputOf(compiled));
+    await (await publishBook(store(), inputOf(compiled)));
     for (const lesson of compiled.lessons) {
       const published = JSON.parse(text(revDir("r1"), "lessons", `${lesson.id}.json`)) as LessonDocument;
       expect(published).toEqual(lesson);
@@ -378,7 +370,7 @@ describe("lệnh mdx-books", () => {
     }
   };
 
-  it("đăng, liệt kê, quay lại bằng lệnh", () => {
+  it("đăng, liệt kê, quay lại bằng lệnh", async () => {
     const published = cli("publish", SAMPLE, store(), "1.0.0");
     expect(published.code).toBe(0);
     expect(published.out).toContain("bản r1");
@@ -388,7 +380,7 @@ describe("lệnh mdx-books", () => {
     expect(listed.out).toMatch(/r1 .*nhãn 1\.0\.0.*toàn vẹn/);
     expect(listed.out).toMatch(/r2\s+HIỆN HÀNH/);
     expect(cli("rollback", bookDir(), "r1").out).toContain("Đã quay lại r1");
-    expect(readCurrent(bookDir()).revision).toBe("r1");
+    expect((await (await readCurrent(store(), "calculus-intro"))).revision).toBe("r1");
     const refused = cli("rollback", bookDir(), "r7");
     expect(refused.code).toBe(1);
     expect(refused.err).toContain("Không có bản r7");

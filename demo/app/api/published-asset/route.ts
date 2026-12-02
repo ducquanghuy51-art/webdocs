@@ -5,12 +5,12 @@ import { openPublished, readAsset } from "../../../lib/published";
 
 export const dynamic = "force-dynamic";
 
-export function GET(request: Request) {
+export async function GET(request: Request) {
   const query = new URL(request.url).searchParams;
   const file = query.get("file") ?? "";
   const lesson = query.get("lesson");
   const type = assetContentType(file);
-  const entry = openPublished(query.get("book") ?? "");
+  const entry = await openPublished(query.get("book") ?? "");
   const bytes =
     type && entry.ok && (lesson === null || /^[a-z][a-z0-9-]*$/.test(lesson))
       ? readAsset(entry.book, lesson, file)

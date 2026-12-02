@@ -100,7 +100,7 @@ mdx-book/
       lesson-header.tsx [M1]  đầu trang bài, số La Mã
       code-view.tsx     [M1]  hiện đoạn mã
       themes/classic/   [M1]  theme.css, layout.css, blocks.css, navigation.css [M2], book.css [M2], fonts.css, theme-root.tsx (xem theme.md)
-    server/             [M3]  publish.ts (so mã, đăng, liệt kê, quay lại, kiểm bản đăng), source-info.ts (đọc git), index.ts; sau này: quyền đọc, tìm kiếm
+    server/             [M3]  publish.ts (so mã, đăng, liệt kê, quay lại, kiểm bản đăng; mọi hàm async), store.ts (giao diện nơi lưu + bản thư mục máy), supabase-store.ts (bản Supabase, fetch), open-store.ts (đọc `supabase://`, biến môi trường, file cấu hình), source-info.ts (đọc git), index.ts; sau này: quyền đọc, tìm kiếm
     core/published.ts   [M3]  kiểu manifest, con trỏ current.json, hàm danh mục/quyền đọc/số liệu dùng chung
 
   books/                [B2]  sách mẫu và sách thử, mỗi cuốn một thư mục

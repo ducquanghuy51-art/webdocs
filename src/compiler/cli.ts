@@ -12,6 +12,8 @@ import path from "node:path";
 import { formatJson } from "../core/index.ts";
 import {
   listVersions,
+  openBook,
+  openStore,
   planPublish,
   publishBook,
   PublishError,
@@ -159,11 +161,12 @@ function handle(error: unknown): number {
   throw error;
 }
 
-function publish(args: PublishArgs): number {
+async function publish(args: PublishArgs): Promise<number> {
   try {
+    const store = openStore(args.store);
     const { input, warnings } = inputOf(args.folder, args.allowRemove, args.label);
     for (const warning of warnings) console.warn(`Cảnh báo: ${warning}`);
-    const plan = planPublish(args.store, input);
+    const plan = await planPublish(store, input);
     if (plan.problems.length) {
       reportProblems(plan);
       console.error(NO_WRITE);
@@ -174,7 +177,7 @@ function publish(args: PublishArgs): number {
       describePlan(plan);
       return 0;
     }
-    const result = publishBook(args.store, input);
+    const result = await publishBook(store, input);
     const { stats } = result.manifest;
     const free = [...(result.manifest.front ?? []), ...result.manifest.chapters.flatMap((c) => c.lessons), ...(result.manifest.back ?? [])]
       .filter((page) => page.access === "free").length;
@@ -185,7 +188,7 @@ function publish(args: PublishArgs): number {
     const retired = plan.comparison?.retired ?? [];
     if (args.allowRemove.length) console.log(`  Đã bỏ (không dùng lại): ${args.allowRemove.join(", ")}`);
     else if (retired.length) console.log(`  Danh sách mã đã bỏ: ${retired.length} mã.`);
-    console.log(`  Thư mục: ${result.folder.replaceAll("\\", "/")}/`);
+    console.log(`  Thư mục: ${store.describe().replaceAll("\\", "/")}/${result.folder}/`);
     console.log(`  Bản hiện hành: ${result.revision}`);
     return 0;
   } catch (error) {
@@ -193,11 +196,12 @@ function publish(args: PublishArgs): number {
   }
 }
 
-function check(folder: string, store: string): number {
+async function check(folder: string, place: string): Promise<number> {
   try {
+    const store = openStore(place);
     const { input, warnings } = inputOf(folder, []);
     for (const warning of warnings) console.warn(`Cảnh báo: ${warning}`);
-    const plan = planPublish(store, input);
+    const plan = await planPublish(store, input);
     if (plan.problems.length) {
       reportProblems(plan);
       return 1;
@@ -212,9 +216,11 @@ function check(folder: string, store: string): number {
     return handle(error);
   }
 }
-function versions(book: string): number {
+async function versions(place: string): Promise<number> {
   try {
-    const list = listVersions(book);
+    const { store, bookId } = openBook(place);
+    const book = `${store.describe()}/${bookId}`;
+    const list = await listVersions(store, bookId);
     if (!list.versions.length) {
       console.log("Chưa có bản nào.");
       return 0;
@@ -233,7 +239,7 @@ function versions(book: string): number {
           : info.source.git
             ? `commit ${info.source.commit.slice(0, 7)}${info.source.dirty ? " (chưa commit)" : ""}`
             : "không có git",
-        info.problems.length ? `HỎNG: ${info.problems.join("; ")}` : "toàn vẹn",
+        info.incomplete ? "DỞ DANG (chưa hoàn tất, bị bỏ qua)" : info.problems.length ? `HỎNG: ${info.problems.join("; ")}` : "toàn vẹn",
       ];
       console.log(`  ${parts.filter(Boolean).join("  ")}`);
     }
@@ -247,9 +253,10 @@ function versions(book: string): number {
   }
 }
 
-function rollbackCommand(book: string, revision: string): number {
+async function rollbackCommand(place: string, revision: string): Promise<number> {
   try {
-    const result = rollback(book, revision);
+    const { store, bookId } = openBook(place);
+    const result = await rollback(store, bookId, revision);
     console.log(
       result.unchanged
         ? `${result.to} vốn đã là bản hiện hành, không đổi gì.`
@@ -265,7 +272,7 @@ function rollbackCommand(book: string, revision: string): number {
   }
 }
 
-function main(): number {
+async function main(): Promise<number> {
   const [command, ...args] = process.argv.slice(2);
   if (command === "new") return runNew(process.argv.slice(3), console);
 
@@ -302,4 +309,4 @@ function main(): number {
   }
 }
 
-process.exitCode = main();
+process.exitCode = await main();

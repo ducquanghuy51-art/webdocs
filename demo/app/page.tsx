@@ -7,9 +7,9 @@ import { listPublished } from "../lib/published";
 
 export const dynamic = "force-dynamic";
 
-export default function BookListPage() {
+export default async function BookListPage() {
   const { version, entries } = loadLibrary();
-  const published = listPublished();
+  const published = await listPublished();
   return (
     <main>
       <AutoRefresh version={version} />

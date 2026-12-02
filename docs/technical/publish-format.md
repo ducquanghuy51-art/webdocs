@@ -2,7 +2,7 @@
 
 Đây là **hợp đồng** giữa thư viện mdx-books và web bán sách (quyết định Q1 trong [operations.md](operations.md)). Lệnh đăng ghi đúng những gì mô tả ở đây; web đọc đúng như vậy. Mã nguồn tương ứng: kiểu dữ liệu ở `src/core/published.ts`, lệnh ghi và đọc ở `src/server/publish.ts`. Web xem trước có một bản đọc mẫu ở `demo/lib/published.ts`.
 
-Nhóm này mới đăng ra **thư mục trên máy**. Đăng lên Supabase (nhóm 3) dùng cùng cách bố trí, chỉ khác nơi chứa.
+Đăng được ra **thư mục trên máy** hoặc **Supabase Storage** (mục 7); hai nơi dùng cùng cách bố trí, chỉ khác nơi chứa.
 
 ## 1. Bố trí thư mục
 
@@ -93,7 +93,33 @@ Trong dự án này: `npm run book:publish -- …`, `book:check`, `book:versions
 
 `publish` **dừng, không ghi gì** nếu `<nơi lưu>/<id sách>` đã tồn tại mà không phải thư mục do lệnh này tạo (thiếu `current.json` hoặc `versions/`). Ngoại lệ: thư mục chỉ có `versions/`, là dấu vết của lần đăng đầu tiên bị dở dang.
 
-## 6. Chưa làm
+## 6. Đăng dở dang và bản "dở dang"
 
-- `prune` (dọn bản cũ), đẩy dấu mốc git, chặn đăng khi chưa commit (hiện chỉ cảnh báo).
-- Đăng lên Supabase: nhóm 3. Kiểm quyền đọc ở máy chủ: nhóm 4.
+- **Thư mục máy:** bản được ghi vào tên tạm rồi đổi tên thành `rN`; hỏng giữa chừng thì không để lại gì.
+- **Supabase:** không đổi tên được, nên các file của `rN` được tải **lần lượt, `manifest.json` sau cùng**, rồi mới ghi `current.json`. Thư mục `rN` chưa có `manifest.json` là **dở dang**: không bao giờ là bản hiện hành; `versions` ghi "DỞ DANG", `rollback` từ chối. Đăng hỏng giữa chừng thì lệnh cố xóa các file **của chính lần đăng đó** đã tải (không đụng bản khác, không đụng file trùng tên do người khác tải); xóa không được thì báo còn sót thư mục nào.
+- Số `rN` kế tiếp luôn là số lớn nhất đang có **kể cả thư mục dở dang** cộng 1, nên không ghi đè gì.
+- Người đọc (web) chỉ cần quy tắc ở mục 4: đọc `current.json`, rồi `manifest.json`; thư mục không có `manifest.json` thì không phải một bản.
+
+## 7. Đích Supabase (từ nhóm 3)
+
+Chỗ `<nơi lưu>` nhận thêm `supabase://<tên bucket>`; với `versions` và `rollback` là `supabase://<tên bucket>/<id sách>`. Bố trí trong bucket y hệt mục 1: `<id sách>/current.json`, `<id sách>/versions/rN/...`.
+
+**Chuẩn bị:** một dự án Supabase **tạm** (không dùng dự án bán hàng thật), một bucket **riêng tư**, rồi hai biến môi trường (hoặc một file cấu hình `.env` ở thư mục đang chạy lệnh; file này nằm ngoài git):
+
+| Biến | Giá trị |
+|---|---|
+| `MDX_BOOKS_SUPABASE_URL` | Địa chỉ dự án, `https://<mã>.supabase.co` (chỉ nhận `https://`, trừ máy cục bộ để thử) |
+| `MDX_BOOKS_SUPABASE_KEY` | Khóa quản trị: `service_role` kiểu cũ (bắt đầu `eyJ`) hoặc "secret key" kiểu mới (`sb_secret_...`) |
+
+Biến môi trường thắng file cấu hình. Khóa chỉ được gửi trong tiêu đề yêu cầu tới Supabase: khóa kiểu mới ở `apikey`; khóa kiểu cũ ở `apikey` và `Authorization: Bearer` (theo [tài liệu API keys](https://supabase.com/docs/guides/getting-started/api-keys)). **Không bao giờ in khóa**, kể cả trong thông báo lỗi.
+
+**Cách gọi:** chỉ dùng giao diện web (REST) của Storage bằng `fetch` của Node: `GET /storage/v1/bucket/<bucket>` (kiểm riêng tư), `POST /storage/v1/object/<bucket>/<file>` (`x-upsert: false`; riêng `current.json` là `true`, kèm `cache-control: no-cache`), `GET` file, `POST /storage/v1/object/list/<bucket>` (liệt kê theo tiền tố, có phân trang), `DELETE /storage/v1/object/<bucket>` (chỉ để dọn lần đăng hỏng). Mỗi yêu cầu chờ tối đa 30 giây; **không tự thử lại** (dừng và báo, bạn chạy lại).
+
+**Từ chối đăng vào bucket công khai**: nội dung bài khóa không được để công khai. Đổi bucket sang Private rồi chạy lại.
+
+**Chưa thử với Supabase thật** khi viết mục này: các lời gọi trên dựng theo tài liệu và kiểm bằng máy chủ giả trong test; lần thử thật là việc của chủ dự án (xem bảng tự kiểm của M3 nhóm 3 trong `plan.md`).
+
+## 8. Chưa làm
+- `prune` (dọn bản cũ và thư mục dở dang cũ), đẩy dấu mốc git, chặn đăng khi chưa commit (hiện chỉ cảnh báo).
+- Web xem trước đọc từ Supabase; kiểm quyền đọc ở máy chủ: nhóm 4.
+- Tải lên song song, tải tiếp tục từ chỗ dừng, tự thử lại khi mạng chập chờn.

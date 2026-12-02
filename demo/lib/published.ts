@@ -6,7 +6,7 @@ import path from "node:path";
 import { BOOK_ASSETS } from "../../src/core/assets";
 import type { BookDocument, LessonDocument } from "../../src/core/document";
 import type { PublishedManifest } from "../../src/core/published";
-import { PublishError, readCurrent, readManifest } from "../../src/server/index";
+import { localStore, PublishError, readCurrent, readManifest } from "../../src/server/index";
 
 const BOOK_ID = /^[a-z0-9][a-z0-9-]*$/;
 
@@ -25,23 +25,23 @@ export interface PublishedBook {
 export type PublishedEntry = { id: string; ok: true; book: PublishedBook } | { id: string; ok: false; problem: string };
 
 /** Mở một cuốn đã đăng. `id` phải đúng dạng mã sách, không ghép tham số thành đường dẫn. */
-export function openPublished(id: string): PublishedEntry {
+export async function openPublished(id: string): Promise<PublishedEntry> {
   if (!BOOK_ID.test(id)) return { id, ok: false, problem: "Mã sách sai dạng." };
-  const bookFolder = path.join(publishedRoot(), id);
+  const store = localStore(publishedRoot());
   try {
-    const { revision } = readCurrent(bookFolder);
-    const manifest = readManifest(bookFolder, revision);
-    return { id, ok: true, book: { id, revision, manifest, folder: path.join(bookFolder, "versions", revision) } };
+    const { revision } = await readCurrent(store, id);
+    const manifest = await readManifest(store, id, revision);
+    return { id, ok: true, book: { id, revision, manifest, folder: path.join(publishedRoot(), id, "versions", revision) } };
   } catch (error) {
     if (error instanceof PublishError) return { id, ok: false, problem: error.message };
     throw error;
   }
 }
 
-export function listPublished(): PublishedEntry[] {
+export async function listPublished(): Promise<PublishedEntry[]> {
   const root = publishedRoot();
   if (!existsSync(root)) return [];
-  return readdirSync(root).filter((name) => BOOK_ID.test(name)).sort().map(openPublished);
+  return Promise.all(readdirSync(root).filter((name) => BOOK_ID.test(name)).sort().map(openPublished));
 }
 
 /** Chỉ trả file có trong danh sách của manifest. */

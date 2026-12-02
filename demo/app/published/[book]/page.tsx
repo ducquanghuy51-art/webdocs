@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "mdx-books: sách đã đăng" };
 export default async function PublishedBookPage({ params }: { params: Promise<{ book: string }> }) {
   const { book: param } = await params;
   const id = decodeURIComponent(param);
-  const entry = openPublished(id);
+  const entry = await openPublished(id);
   const base = `/published/${encodeURIComponent(id)}`;
 
   return (
