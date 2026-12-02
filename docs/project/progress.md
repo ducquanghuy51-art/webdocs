@@ -10,7 +10,7 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **Tốc độ trình đọc:** S0, F1, F2, F3-B, F5, G4, G2 **Đạt** (chủ dự án xác nhận 02/12/2026). Còn lại, không làm lúc này: Q1 (nhớ ngắn hạn `current.json`) chờ số đo với Supabase thật và `canReadMany` chờ web bán sách, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
 - **Đang chờ chủ dự án:** quyết có làm tiếp M6 (web bán sách) hay không, và khi nào. Việc theo dõi bên dưới không chặn; thêm F1 của [đánh giá M5](../reviews/2026-12-02-m5-overall.md) (xem khung mô phỏng trong trang bài bằng trình duyệt của bạn, ngay trong sách này).
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** **M6.4 gộp dấu "đã học" của khách vào tài khoản** (chủ dự án yêu cầu 03/12/2026). Tiêu chí đã viết ở `plan.md`, **chờ chủ dự án duyệt** và chọn cách gộp (G1: tự động hay hỏi trước); chưa viết mã. M6.1 đến M6.3 đã Đạt.
+- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm **M6.4** (gộp dấu "đã học" của khách vào tài khoản, gộp tự động) theo bảng 7 dòng trong `plan.md`. M6.1 đến M6.3 đã Đạt.
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -58,6 +58,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M6.1 Gắn mdx-books vào FastDocs (nơi lưu thư mục máy, 5 sách mẫu) | **Đạt** | 02/12/2026 | `62b848b` (mdx-book), `89917ba` (fastdocs) |
 | M6.2 Nối tiến độ đọc cho sách đã đăng ở FastDocs (gói 0.30.0) | **Đạt** | 02/12/2026 | `6e13231` (mdx-book), `fc86210` (fastdocs) |
 | M6.3 "Đọc tiếp" ở trang sách FastDocs (gói 0.31.0) | **Đạt** | 03/12/2026 | `0592f90` (mdx-book), `92e1c8c` (fastdocs) |
+| M6.4 gộp dấu "đã học" của khách vào tài khoản (FastDocs) | **Chờ bạn kiểm** | 03/12/2026 | `0cbe717` (fastdocs) |
 | Tốc độ trình đọc S0 (thước đo, test chặn lùi) | **Đạt** | 02/12/2026 | `709644a` |
 | Tốc độ trình đọc F1 (nhớ biên dịch theo cuốn) | **Đạt** | 02/12/2026 | `3738f29` |
 | Tốc độ trình đọc F2 (nhớ hình và mô phỏng trên đĩa) | **Đạt** | 02/12/2026 | `c4c699d` |
@@ -68,6 +69,15 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M6 Web bán sách | Tạm dừng | | |
 
 ## Nhật ký
+
+### 03/12/2026: M6.4, gộp dấu "đã học" của khách vào tài khoản (Chờ bạn kiểm)
+
+- **Đã làm (chỉ ở FastDocs, thư viện không đổi):** người đã đăng nhập mở trang sách hoặc bài thì dấu khách của cuốn đó trong trình duyệt được gộp vào tài khoản qua đường mới `/api/mdx/progress/merge`; máy chủ kiểm từng bài, chỉ cộng thêm; chỉ xóa khỏi trình duyệt những dấu máy chủ đã nhận.
+- **Cách xem:** ở thư mục fastdocs chạy `npx next dev -p 3100`, làm theo bảng M6.4 trong `plan.md`.
+- **Đã kiểm:** typecheck, 57 test, test:style, build của FastDocs đạt. Dò web thật: khách gọi đường gộp nhận 401; bài khóa chưa mua và bài lạ bị bỏ qua; gộp lại không trùng; sách không có 404; dữ liệu sai 400. Trình duyệt tích hợp làm đủ dòng 1 đến 6 của bảng, đúng như mong đợi, không có lỗi console; đã dọn dấu thử.
+- **Chưa kiểm:** điện thoại thật, Firefox/Safari, Supabase thật, đăng nhập thật. Gộp thất bại do mất mạng chỉ kiểm bằng test, chưa thử trên web thật.
+- **Lưu ý khi kiểm:** nếu trình duyệt của bạn còn dấu khách từ lần thử M6.2, M6.3 thì lần đăng nhập Học viên đầu tiên chúng cũng được gộp, kết quả dòng 2 và 3 có thể khác bảng.
+- **Việc tiếp theo:** bạn kiểm và báo Đạt hoặc nêu lỗi.
 
 ### 03/12/2026: M6.4, viết tiêu chí gộp dấu của khách
 

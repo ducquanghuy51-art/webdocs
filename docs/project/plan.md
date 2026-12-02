@@ -1137,11 +1137,11 @@ Mốc nhỏ sau M6.2 (ngoại lệ sửa `fastdocs` ở `AGENTS.md` mục 1 vẫ
 
 Điện thoại thật, Firefox/Safari, Supabase thật.
 
-### M6.4: gộp dấu "đã học" của khách vào tài khoản khi đăng nhập (chủ dự án yêu cầu 03/12/2026; **chưa duyệt**)
+### M6.4: gộp dấu "đã học" của khách vào tài khoản khi đăng nhập (chủ dự án yêu cầu và duyệt 03/12/2026, G1 chọn **cách A, gộp tự động**; đã làm, **chờ bạn kiểm**)
 
 Mốc nhỏ sau M6.3 (ngoại lệ sửa `fastdocs` ở `AGENTS.md` mục 1 vẫn áp dụng). Hiện khách đánh dấu "đã học" thì dấu nằm trong trình duyệt; đăng nhập xong, tài khoản không thấy dấu đó. Chỉ sửa FastDocs: **không đổi thư viện**, không đổi cú pháp, không thêm thư viện ngoài, không thêm hàm vào `AppRepository`.
 
-#### Quyết định (cần duyệt)
+#### Quyết định (duyệt 03/12/2026, G1 chọn A)
 
 - **G1. Gộp khi nào:**
   - **A (đề xuất): tự động, không hỏi.** Người đã đăng nhập mở trang sách hoặc một bài của một cuốn thì dấu khách của **cuốn đó** trong trình duyệt được chuyển vào tài khoản, thấy ngay không cần F5. Hậu quả: không phải bấm gì; nhưng trên **máy dùng chung**, ai đăng nhập đầu tiên sẽ nhận các dấu mà khách trước đó để lại (chỉ là dấu "đã học", không phải quyền đọc hay thông tin cá nhân).
