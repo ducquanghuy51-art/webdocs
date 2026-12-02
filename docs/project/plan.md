@@ -494,6 +494,51 @@ Cụ thể hóa dòng "2." của M3, theo quyết định Q3 và Q5 trong [opera
 | 10 | Làm hỏng một file của bản hiện hành rồi `check` | Báo bản hiện hành hỏng, không so |
 | 11 | `npm run check` | Kiểm kiểu, test, build đều đạt |
 
+### M3 nhóm 3: đăng lên Supabase tạm (đề xuất ngày 02/12/2026, **chưa duyệt**)
+
+Cụ thể hóa dòng "3." của M3, theo [operations.md](../technical/operations.md) mục 2 và 5. Nhóm 2 đã **Đạt** ngày 02/12/2026.
+
+**Việc bạn phải chuẩn bị (AI không làm thay, và không được xem khóa):**
+
+1. Tạo một **dự án Supabase tạm** (gói miễn phí được), **không phải** dự án bán hàng thật của FastDocs. Gói miễn phí tự tạm dừng nếu một tuần không dùng.
+2. Trong dự án đó, tạo một **bucket riêng tư** (Private) tên tùy bạn, ví dụ `books-test`.
+3. Đặt hai biến môi trường trên máy bạn (hoặc trong file `.env` ở thư mục gốc dự án, file này đã nằm ngoài git): `MDX_BOOKS_SUPABASE_URL` (địa chỉ dự án) và `MDX_BOOKS_SUPABASE_KEY` (khóa quản trị: `service_role` kiểu cũ hoặc "secret key" kiểu mới). Tên biến riêng, để không lẫn với file `.env` của FastDocs.
+
+**Đạt được:**
+
+1. **Đích mới cho cả bốn lệnh.** Chỗ `<nơi lưu>` nhận thêm dạng `supabase://<tên bucket>`; với `versions` và `rollback` là `supabase://<tên bucket>/<id sách>`. Dạng thư mục trên máy của nhóm 1 và 2 **giữ nguyên, chạy như cũ**. Cách bố trí trong bucket y hệt thư mục trên máy: `<id sách>/current.json`, `<id sách>/versions/rN/...`.
+2. **Chỉ dùng giao diện web (REST) của Storage**, bằng `fetch` có sẵn của Node: không thêm gói npm. Mọi yêu cầu có thời hạn chờ (30 giây).
+3. **Thứ tự ghi trên mạng:** tải mọi file của `rN` (ảnh, bài, `book.json`, `provenance.json`), **tải `manifest.json` sau cùng**, rồi mới ghi `current.json`. Mọi lần tải file đều **không cho ghi đè** file có sẵn (chỉ `current.json` được ghi đè). Thư mục `rN` chưa có `manifest.json` được coi là **dở dang**, không bao giờ là bản hiện hành.
+4. **Đăng dở dang** (mất mạng, tắt máy giữa chừng): `current.json` vẫn trỏ bản cũ nên người đọc không bị ảnh hưởng. Lệnh cố xóa những file của chính lần đăng đó đã tải lên (chỉ file của `rN` đang đăng, không đụng bản khác); xóa không được thì báo rõ còn sót thư mục nào. Lần đăng sau lấy số lớn nhất đang có **kể cả thư mục dở dang** cộng 1, nên không ghi đè gì. `versions` liệt kê thư mục dở dang là "dở dang".
+5. **`versions`, `rollback`, `check`, `--dry-run`, so mã ổn định** hoạt động như ở máy: `versions` tải từng file về kiểm kích thước và mã băm ("toàn vẹn" hay "hỏng: ..."); `rollback` từ chối bản hỏng, chỉ ghi lại `current.json`; `check` và `--dry-run` không ghi và không xóa gì trên mạng.
+6. **Từ chối đăng vào bucket công khai.** Lệnh hỏi Supabase bucket có công khai không; nếu có thì dừng và nói rõ (nội dung bài khóa không được để công khai).
+7. **Khóa bí mật:** chỉ đọc từ biến môi trường, hoặc từ file `.env` ở thư mục đang chạy lệnh nếu biến chưa đặt; **không bao giờ in khóa ra**, kể cả trong thông báo lỗi; không ghi vào file nào khác; không đưa xuống trình duyệt. Thiếu biến thì báo tên biến còn thiếu. Khóa sai thì báo "khóa bị từ chối" và không đoán thêm.
+8. **Thông báo lỗi dễ hiểu bằng tiếng Việt** cho các tình huống thường gặp: không có mạng, bucket không tồn tại, khóa sai, hết dung lượng hoặc file quá lớn, thời hạn chờ.
+9. Tài liệu `publish-format.md` thêm mục về đích Supabase và cách đặt khóa.
+
+**Cấu trúc mã (đổi cấu trúc, cần duyệt):** để một đoạn mã chạy được trên cả thư mục máy lẫn Supabase, phần `server/` thêm một **giao diện nơi lưu** (đọc, ghi, liệt kê, xóa file) với hai bản: thư mục trên máy (giữ cách ghi tên tạm rồi đổi tên như nhóm 1) và Supabase. Vì gọi mạng là bất đồng bộ, các hàm của `server/` (`publishBook`, `planPublish`, `listVersions`, `rollback`, `verifyVersion`, `readCurrent`, `readManifest`) **đổi thành bất đồng bộ** (`async`); cách dùng ở `cli.ts`, web xem trước và test sửa theo (thêm `await`). **Không đổi hành vi** của đích thư mục máy: mọi test nhóm 1 và 2 giữ nguyên ý nghĩa, chỉ thêm `await`. Không thêm gói npm; JSON bài và `publishFormat` không đổi; gói tăng lên 0.21.0.
+
+**Cách AI tự thử, không cần khóa của bạn:** test dựng một **máy chủ giả** cục bộ làm đúng các việc của Storage (xác thực khóa, từ chối ghi đè, liệt kê, xóa, báo bucket công khai) và có thể được ép lỗi ở yêu cầu thứ N để thử đăng dở dang. Máy chủ giả dựng theo tài liệu Supabase, **không thay được lần thử thật**: vì vậy bảng dưới có lần thử thật của bạn.
+
+**Chưa có (và không làm ở nhóm này):** `prune` (dọn thư mục dở dang cũ); web xem trước đọc từ Supabase, kiểm quyền khi trả bài, màn hình khóa (nhóm 4); Supabase của dự án bán hàng thật (nhóm 5); tự gọi "Đồng bộ manifest" của FastDocs; tải lên song song và tải tiếp tục từ chỗ dừng (sách lớn đăng chậm; tối ưu sau nếu cần); tự thử lại khi mạng chập chờn (lệnh dừng và báo, bạn chạy lại).
+
+**Chủ dự án tự kiểm** (sau khi chuẩn bị xong ba việc ở trên; lệnh cụ thể do AI ghi trong báo cáo cuối bước):
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Đăng sách mẫu lên `supabase://<bucket>` | In "bản r1"; trong trang Storage của Supabase có `calculus-intro/versions/r1/...` (có `manifest.json`, `provenance.json`) và `calculus-intro/current.json` ghi `r1` |
+| 2 | `versions` trên Supabase | `r1` hiện hành, "toàn vẹn", có mã commit |
+| 3 | Sửa một chữ trong sách mẫu (bản sao), đăng lại | `r2`; các file của `r1` trên Supabase không đổi (giờ cập nhật trong trang Storage vẫn cũ) |
+| 4 | `rollback` về `r1`, rồi `versions` | `current.json` ghi `r1`; `r2` vẫn còn |
+| 5 | Đang đăng, ngắt mạng hoặc nhấn Ctrl+C giữa chừng | `current.json` không đổi; `versions` không coi bản đó là bản hiện hành (hoặc thư mục dở dang được báo "dở dang"); đăng lại ra bản mới, không ghi đè |
+| 6 | Xóa tay một file của một bản trong trang Supabase, rồi `versions` và `rollback` về bản đó | Báo "hỏng" nêu tên file; `rollback` từ chối |
+| 7 | Đổi bucket sang công khai (Public), rồi đăng | Lệnh dừng, nói bucket đang công khai; đổi lại riêng tư thì đăng được |
+| 8 | Đặt khóa sai, rồi đăng; rồi bỏ biến `MDX_BOOKS_SUPABASE_URL`, đăng | "Khóa bị từ chối" / "thiếu biến ..."; **không** có chuỗi khóa nào trong thông báo; chưa ghi gì lên Supabase |
+| 9 | `check` và `--dry-run` nhắm vào Supabase | Chạy được; danh sách file trong Storage không đổi |
+| 10 | `git status` ở thư mục dự án sau mọi thử nghiệm | Không có file khóa nào chưa theo dõi (`.env` bị bỏ qua) |
+| 11 | Đăng lên thư mục máy như nhóm 1, 2 | Vẫn chạy như cũ |
+| 12 | `npm run check` | Kiểm kiểu, test, build đều đạt |
+
 | Chủ dự án tự kiểm | Phải thấy |
 |---|---|
 | `npm run book:publish -- books/calculus-intro .published`, rồi xem thư mục `.published/calculus-intro/` | In `r1`. Có `current.json` ghi `r1` và thư mục `versions/r1/` có `manifest.json`, `book.json`, `lessons/`, `assets/` |

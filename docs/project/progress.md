@@ -6,9 +6,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) **đang làm**: nhóm 1 (đăng ra thư mục trên máy) **đã đạt** (02/12/2026); nhóm 2 (giữ mã ổn định, ghi nguồn gốc) đã làm xong, **chờ bạn kiểm**.
-- **Đang chờ chủ dự án:** tự kiểm M3 nhóm 2 theo bảng trong [plan.md](plan.md) rồi xác nhận.
-- **Việc tiếp theo theo lộ trình:** đóng nhóm 2 khi chủ dự án xác nhận, rồi viết tiêu chí M3 nhóm 3 (đăng lên Supabase tạm; cần bạn tạo một dự án Supabase tạm).
+- **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) **đang làm**: nhóm 1 (đăng ra thư mục trên máy) **đã đạt** (02/12/2026); nhóm 2 (giữ mã ổn định, ghi nguồn gốc) **đã đạt** (02/12/2026); đang chờ duyệt tiêu chí nhóm 3.
+- **Đang chờ chủ dự án:** duyệt tiêu chí M3 nhóm 3 trong [plan.md](plan.md). Làm nhóm 3 còn cần bạn tạo dự án Supabase tạm (mục "Việc bạn phải chuẩn bị").
+- **Việc tiếp theo theo lộ trình:** làm M3 nhóm 3 sau khi tiêu chí được duyệt.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -36,7 +36,8 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M2.6 Lệnh tạo mẫu | **Đạt** | 01/12/2026 | `c4fa098` |
 | M2 Xem tổng thể, đóng mốc | **Đạt** | 01/12/2026 | `cd9e2e4` |
 | M3.1 Đăng ra thư mục trên máy | **Đạt** | 02/12/2026 | `11cc16f` |
-| M3.2 Giữ mã ổn định, ghi nguồn gốc | Chờ bạn kiểm | | |
+| M3.2 Giữ mã ổn định, ghi nguồn gốc | **Đạt** | 02/12/2026 | `2e82424` |
+| M3.3 Đăng lên Supabase tạm | Chưa làm (tiêu chí chờ duyệt) | | |
 | M3 Xuất bản và quyền đọc | Đang làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
 | M5 Tương tác | Chưa làm | | |
@@ -44,6 +45,11 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: nhóm 2 đạt; viết tiêu chí M3 nhóm 3
+
+- **Đã làm:** ghi M3 nhóm 2 là **Đạt** (chủ dự án xác nhận 02/12/2026). Viết tiêu chí M3 nhóm 3 vào `plan.md` (**chưa duyệt**): đích `supabase://<bucket>` qua REST, tải `manifest.json` rồi `current.json` sau cùng, từ chối bucket công khai, khóa chỉ đọc từ biến môi trường, hàm của `server/` đổi thành bất đồng bộ. Chưa viết mã.
+- **Tiếp theo:** chủ dự án duyệt tiêu chí nhóm 3 và tạo dự án Supabase tạm.
 
 ### 02/12/2026: M3 nhóm 2, giữ mã ổn định và ghi nguồn gốc
 
