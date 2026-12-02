@@ -195,3 +195,12 @@ Số đo ngày 02/12/2026 trên máy của chủ dự án, sách `calculus-model
 | **Nơi lưu ở xa (Supabase)** | Mỗi lần mở bài cổng đọc đọc `current.json` (để người đọc thấy bản mới ngay lần mở sau); nội dung bài `rN` bất biến được nhớ trong bộ nhớ của tiến trình | Chạy web ở **vùng gần** bucket; chưa đo với Supabase thật, xem câu hỏi Q1 của bản đánh giá |
 
 Web xem trước (`npm run dev`) **không** phản ánh tốc độ này: nó biên dịch sách nguồn mỗi lần soạn; đo tốc độ đọc thật dùng `npm run build` rồi chạy bản build, đọc sách đã đăng (đường `/published/...`).
+
+## 9. Web có sẵn tiêu đề bảo mật chung (bài học từ FastDocs, 02/12/2026)
+
+Đã gắn thử vào FastDocs (Next.js **15.5**, React 19, thư mục `.published`): cài gói, `createReaderGate`, các đường `/api/.../asset|simulation|media`, `LessonView` trong khung đọc của web đều chạy được; **Next 15 dùng được**, không chỉ Next 16.
+
+**Cạm bẫy phải tránh:** nếu web đặt tiêu đề bảo mật cho **mọi** đường (ví dụ `headers()` trong `next.config` với `source: "/:path*"` và `Content-Security-Policy` riêng), tiêu đề đó **ghi đè** bộ tiêu đề của mô phỏng (mất chỉ thị `sandbox`, `default-src 'none'`...). Cách xử lý: loại đường trả mô phỏng khỏi quy tắc chung (`source: "/((?!api/mdx/simulation).*)"`), để đường đó chỉ mang `result.headers` nguyên văn (được thêm `X-Frame-Options: SAMEORIGIN`). Kiểm: lấy địa chỉ mô phỏng, xem tiêu đề `content-security-policy` phải bắt đầu bằng `sandbox allow-scripts`.
+
+Cách chia vai ở FastDocs: một `Viewer` (người dùng và thiết bị) có hàm `decide(mã sách)` nhớ kết quả trong một yêu cầu; `canRead` gọi `viewer.decide`, nên mở một trang chỉ hỏi dữ liệu quyền **một lần** dù `catalog` hỏi cho nhiều bài khóa.
+

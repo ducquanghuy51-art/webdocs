@@ -995,7 +995,7 @@ Nhóm 3 đã **Đạt** ngày 02/12/2026 (gồm cả chỉnh dòng 7 của bản
 
 **Không kiểm được trong nhóm này:** hình 3D có thể không hiện trong trình duyệt của ứng dụng Claude (WebGL); Firefox, Safari; điện thoại thật; `@fastgraph/core`, `faststats-js` (chưa có ví dụ cần chúng); web dùng thư viện thật của bạn; Supabase thật.
 
-### M6.1: gắn mdx-books vào web bán sách FastDocs (đề xuất ngày 02/12/2026, **chưa duyệt**; thay đề xuất "M6: web bán sách dự án mới" cũ)
+### M6.1: gắn mdx-books vào web bán sách FastDocs (chủ dự án duyệt ngày 02/12/2026; **đã làm, chờ bạn kiểm**; thay đề xuất "M6: web bán sách dự án mới" cũ)
 
 Chủ dự án đổi hướng (02/12/2026): **không làm web mới**; dùng web bán sách đã có ở `D:\Docs Business\Web Docs\fastdocs` (Next.js 15, giao diện "Editorial Spark", dữ liệu giả `.local-data/db.json`, thanh chuyển vai khách/người mua/quản trị), **chưa dùng Supabase**, tạm dùng **sách mẫu của dự án này**. Chủ dự án đã duyệt hướng "cách A": gắn **thư viện mdx-books thật** vào FastDocs, nơi lưu sách là **thư mục trên máy**.
 
