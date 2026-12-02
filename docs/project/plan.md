@@ -1092,7 +1092,7 @@ Gộp dấu của khách vào tài khoản khi đăng nhập; "Đọc tiếp" �
 
 Supabase thật (hàm mới ở `SupabaseRepository` chưa chạy thử), điện thoại thật, Firefox/Safari.
 
-### M6.3: "Đọc tiếp" ở trang sách FastDocs (chủ dự án duyệt 02/12/2026, cả R1; **đã làm, chờ bạn kiểm**)
+### M6.3: "Đọc tiếp" ở trang sách FastDocs (chủ dự án duyệt 02/12/2026, cả R1; **Đạt ngày 03/12/2026**)
 
 Mốc nhỏ sau M6.2 (ngoại lệ sửa `fastdocs` ở `AGENTS.md` mục 1 vẫn áp dụng). Hiện trang sách `/books/<sách>` chỉ có nút "Đọc thử Chương 1 miễn phí", không biết bạn đã học đến đâu. Thư viện đã có sẵn thành phần `StartReading` (hiện "Bắt đầu đọc" hoặc "Đọc tiếp" theo dấu đã học của M6.2) nhưng chưa xuất ra cho web dùng.
 
