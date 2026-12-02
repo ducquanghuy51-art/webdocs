@@ -49,7 +49,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M4 Tìm kiếm | **Đạt** (đã đóng) | 02/12/2026 | `a821369` |
 | M5.1 Mô phỏng trong khung cách ly | **Đạt** | 02/12/2026 | | `206c120` |
 | M5.2 Âm thanh và video | **Đạt** | 02/12/2026 | `065ea87` |
-| M5.3 Mô phỏng viết bằng TypeScript | Chờ bạn kiểm | | (mã ghi sau) |
+| M5.3 Mô phỏng viết bằng TypeScript | Chờ bạn kiểm | | `c8e83dc` |
 | M5 Tương tác | Đang làm | | |
 
 ## Nhật ký
