@@ -24,6 +24,8 @@ export interface CompiledBook {
   lessons: LessonDocument[];
   /** Ảnh cần ghi ra cùng JSON. `path` tính từ thư mục build của cuốn. */
   assets: BookAsset[];
+  /** id chương, bài hoặc trang phụ cho đọc thử (khóa preview trong book.yaml). Không nằm trong book.json. */
+  preview: string[];
   warnings: string[];
 }
 
@@ -269,12 +271,13 @@ export function compileBook(bookFolder: string): CompiledBook {
   numberBook(sources, front, back);
   if (statementPage) fillStatementPage(statementPage, chapters, warnings);
 
+  const preview = meta.preview === undefined ? [] : stringList(bookFile, meta, "preview");
   if (meta.preview !== undefined) {
     const allowed = new Set([
       ...chapters.flatMap((c) => [c.source.id, ...c.source.lessons.map((l) => l.parsed.id)]),
       ...[...front, ...back].map((page) => page.parsed.id),
     ]);
-    for (const id of stringList(bookFile, meta, "preview")) {
+    for (const id of preview) {
       if (!allowed.has(id)) {
         throw new CompileError(display(bookFile), `preview có "${id}" không phải id chương, bài hay trang phụ.`);
       }
@@ -299,6 +302,7 @@ export function compileBook(bookFolder: string): CompiledBook {
 
   return {
     warnings,
+    preview,
     assets: [...assets.values()],
     book: {
       formatVersion: FORMAT_VERSION,

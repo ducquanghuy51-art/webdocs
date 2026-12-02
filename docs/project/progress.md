@@ -6,9 +6,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) chưa làm.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** làm xong M3 nhóm 1.
+- **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) **đang làm**: nhóm 1 (đăng ra thư mục trên máy) đã làm xong, **chờ bạn kiểm**.
+- **Đang chờ chủ dự án:** tự kiểm M3 nhóm 1 theo bảng trong [plan.md](plan.md) rồi xác nhận.
+- **Việc tiếp theo theo lộ trình:** đóng nhóm 1 khi chủ dự án xác nhận, rồi viết tiêu chí M3 nhóm 2 (giữ mã ổn định, ghi nguồn gốc).
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -35,13 +35,23 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M2.5 Đầu, cuối sách | **Đạt** | 01/12/2026 | `d01a1bd` |
 | M2.6 Lệnh tạo mẫu | **Đạt** | 01/12/2026 | `c4fa098` |
 | M2 Xem tổng thể, đóng mốc | **Đạt** | 01/12/2026 | `cd9e2e4` |
-| M3 Xuất bản và quyền đọc | Chưa làm | | |
+| M3.1 Đăng ra thư mục trên máy | Chờ bạn kiểm | | |
+| M3 Xuất bản và quyền đọc | Đang làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
 | M5 Tương tác | Chưa làm | | |
 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: M3 nhóm 1, đăng ra thư mục trên máy
+
+- **Đã làm:** ba lệnh `publish`, `versions`, `rollback` (`npm run book:publish|book:versions|book:rollback -- ...`); mỗi lần đăng là một thư mục `versions/rN` không bao giờ sửa, `current.json` ghi sau cùng; `manifest.json` có danh mục, quyền đọc `free/paid` (từ `preview` trong `book.yaml`), số liệu, và kích thước + sha256 từng file. Kiểu dữ liệu dùng chung ở `src/core/published.ts`, phần ghi và đọc ở `src/server/` (lối vào mới `mdx-books/server`). Web xem trước có khu "Sách đã đăng" đọc thư mục `.published/` (đổi bằng biến `MDX_PUBLISHED_DIR`). Sách mẫu `calculus-intro` thêm `preview` (chương I và Lời nói đầu). Tài liệu mới: [publish-format.md](../technical/publish-format.md). Gói tăng lên 0.19.0.
+- **Cách xem:** bảng tự kiểm trong [plan.md](plan.md) mục "M3 nhóm 1". Nhanh nhất: `npm run book:publish -- books/calculus-intro .published 1.0.0`, `npm run book:versions -- .published/calculus-intro`, rồi `npm run dev` và mở trang chủ, mục "Sách đã đăng".
+- **Đã kiểm:** `npm run check` đạt (kiểm kiểu, 549 test, build; thêm 39 test: bố cục, mã băm tính lại từ đĩa, quyền đọc, số liệu đếm lại từ file nguồn, sự cố giữa chừng ở từng bước, thư mục lạ, versions/rollback, lệnh qua CLI, kiến trúc bốn phần); mở trang sách và một bài đã đăng trên trình duyệt (bìa hiện, 404 với tên ảnh sai); cài gói 0.19.0 vào thư mục tạm và chạy `publish`, `versions`, `import "mdx-books/server"` đều được.
+- **Chưa kiểm:** chưa thử trên máy khác hoặc Vercel; sự cố "tắt máy thật" giữa lúc ghi chỉ được giả lập bằng lỗi ném ra, chưa rút điện thật; chưa thử nơi lưu trên mạng (nhóm 3); web demo chưa có xem nhanh (hover) trong khu "Sách đã đăng".
+- **Ghi chú:** Next.js tự sinh `demo/AGENTS.md` khi chạy `npm run dev`; đã xóa, đừng commit.
+- **Tiếp theo:** chủ dự án tự kiểm và xác nhận; rồi viết tiêu chí nhóm 2.
 
 ### 02/12/2026: duyệt cách chia M3; viết tiêu chí nhóm 1
 

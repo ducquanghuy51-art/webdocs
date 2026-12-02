@@ -1,0 +1,146 @@
+// Hợp đồng giữa thư viện và web về sách đã đăng (M3 nhóm 1). Mô tả đầy đủ: docs/technical/publish-format.md.
+// File này chỉ có kiểu và hàm thuần, không đụng tới file hay mạng, để cả lệnh đăng lẫn web dùng chung.
+
+import type { ImageFile } from "./assets.ts";
+import type { BlockNode, BookDocument, LessonDocument } from "./document.ts";
+
+/** Tăng số này khi cách bố trí thư mục đã đăng hoặc dạng manifest thay đổi không tương thích. */
+export const PUBLISH_FORMAT = 1;
+
+/** Mã bản đăng: `r` và số nguyên dương, không số 0 đứng đầu. Cũng là tên thư mục trong `versions/`. */
+export const REVISION_PATTERN = /^r[1-9][0-9]*$/;
+
+export const CURRENT_FILE = "current.json";
+export const VERSIONS_FOLDER = "versions";
+export const MANIFEST_FILE = "manifest.json";
+
+/** Nội dung `<id sách>/current.json`: bản nào đang hiện hành. */
+export interface CurrentPointer {
+  publishFormat: number;
+  revision: string;
+}
+
+/** `free`: ai cũng đọc được (đọc thử). `paid`: cần quyền đọc. */
+export type PageAccess = "free" | "paid";
+
+export interface ManifestPage {
+  id: string;
+  title: string;
+  access: PageAccess;
+}
+
+export interface ManifestChapter {
+  id: string;
+  number: number;
+  title: string;
+  lessons: ManifestPage[];
+}
+
+export interface PublishedStats {
+  chapterCount: number;
+  /** Bài trong chương; không tính trang phụ. */
+  lessonCount: number;
+  extraPageCount: number;
+  exerciseCount: number;
+  figureCount: number;
+}
+
+export interface ManifestFile {
+  /** Đường dẫn tính từ thư mục bản đăng, dùng dấu `/`. */
+  path: string;
+  bytes: number;
+  sha256: string;
+}
+
+export interface PublishedManifest {
+  publishFormat: number;
+  /** `FORMAT_VERSION` của JSON bài lúc đăng. */
+  formatVersion: number;
+  bookId: string;
+  revision: string;
+  /** Nhãn do người soạn ghi (ví dụ "1.1.0"), chỉ để hiện. */
+  label?: string;
+  /** Giờ UTC theo ISO 8601. */
+  publishedAt: string;
+  title: string;
+  subtitle?: string;
+  authors?: string[];
+  description?: string[];
+  /** Ảnh bìa. Luôn công khai. */
+  cover?: ImageFile;
+  front?: ManifestPage[];
+  chapters: ManifestChapter[];
+  back?: ManifestPage[];
+  stats: PublishedStats;
+  /** Mọi file khác trong thư mục bản đăng (không gồm chính manifest). */
+  files: ManifestFile[];
+}
+
+/** Ghi JSON thống nhất cho mọi file do build và đăng tạo ra. */
+export function formatJson(data: unknown): string {
+  return `${JSON.stringify(data, null, 2)}\n`;
+}
+
+const MAX_LABEL = 60;
+
+/** Trả về lời báo lỗi, hoặc `null` nếu nhãn dùng được. */
+export function checkLabel(label: string): string | null {
+  if (label.trim() === "") return "Nhãn không được để trống.";
+  if (label !== label.trim()) return "Nhãn không được có khoảng trắng ở đầu hoặc cuối.";
+  if ([...label].length > MAX_LABEL) return `Nhãn dài quá ${MAX_LABEL} ký tự.`;
+  if (/[\u0000-\u001f\u007f]/.test(label)) return "Nhãn không được có ký tự điều khiển (xuống dòng, tab...).";
+  return null;
+}
+
+/** Số thứ tự trong mã bản đăng, hoặc `null` nếu không đúng dạng. */
+export function revisionNumber(revision: string): number | null {
+  return REVISION_PATTERN.test(revision) ? Number(revision.slice(1)) : null;
+}
+
+/** Danh mục và quyền đọc: bài miễn phí nếu id của bài, hoặc id chương của nó, nằm trong `preview`. */
+export function buildCatalog(
+  book: BookDocument,
+  preview: readonly string[],
+): Pick<PublishedManifest, "front" | "chapters" | "back"> {
+  const open = new Set(preview);
+  const page = (id: string, title: string, chapterId?: string): ManifestPage => ({
+    id,
+    title,
+    access: open.has(id) || (chapterId !== undefined && open.has(chapterId)) ? "free" : "paid",
+  });
+  return {
+    ...(book.front?.length ? { front: book.front.map((p) => page(p.id, p.title)) } : {}),
+    chapters: book.chapters.map((chapter) => ({
+      id: chapter.id,
+      number: chapter.number,
+      title: chapter.title,
+      lessons: chapter.lessons.map((lesson) => page(lesson.id, lesson.title, chapter.id)),
+    })),
+    ...(book.back?.length ? { back: book.back.map((p) => page(p.id, p.title)) } : {}),
+  };
+}
+
+function countBlocks(nodes: readonly BlockNode[], tally: { exercises: number; figures: number }): void {
+  for (const node of nodes) {
+    if (node.type === "block") {
+      if (node.tag === "Exercise") tally.exercises += 1;
+      if (node.tag === "Figure") tally.figures += 1;
+      countBlocks(node.children, tally);
+    } else if (node.type === "list") {
+      for (const item of node.items) countBlocks(item, tally);
+    }
+  }
+}
+
+export function countStats(book: BookDocument, lessons: readonly LessonDocument[]): PublishedStats {
+  const tally = { exercises: 0, figures: 0 };
+  for (const lesson of lessons) countBlocks(lesson.blocks, tally);
+  const extra = lessons.filter((lesson) => lesson.part !== undefined).length;
+  return {
+    chapterCount: book.chapters.length,
+    lessonCount: lessons.length - extra,
+    extraPageCount: extra,
+    exerciseCount: tally.exercises,
+    figureCount: tally.figures,
+  };
+}

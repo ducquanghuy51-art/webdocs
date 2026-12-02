@@ -100,7 +100,8 @@ mdx-book/
       lesson-header.tsx [M1]  đầu trang bài, số La Mã
       code-view.tsx     [M1]  hiện đoạn mã
       themes/classic/   [M1]  theme.css, layout.css, blocks.css, navigation.css [M2], book.css [M2], fonts.css, theme-root.tsx (xem theme.md)
-    server/             [M3]  nguồn sách, quyền đọc, tìm kiếm
+    server/             [M3]  publish.ts (đăng, liệt kê, quay lại, kiểm bản đăng), index.ts; sau này: quyền đọc, tìm kiếm
+    core/published.ts   [M3]  kiểu manifest, con trỏ current.json, hàm danh mục/quyền đọc/số liệu dùng chung
 
   books/                [B2]  sách mẫu và sách thử, mỗi cuốn một thư mục
                               (trang chọn sách trên demo: B3)
@@ -120,12 +121,13 @@ mdx-book/
       architecture.md         file này
       theme.md          [M1]  quy tắc theme classic
       ui-choices.md     [M1]  lựa chọn nhỏ AI đã tự quyết
-      operations.md           đăng sách, quay lại bản cũ, sao lưu (thiết kế, chưa có mã)
+      operations.md           đăng sách, quay lại bản cũ, sao lưu (thiết kế; nhóm 1 đã có mã)
+      publish-format.md [M3]  hợp đồng thư mục sách đã đăng, manifest, lệnh publish/versions/rollback
     reviews/                  đánh giá và kế hoạch sửa, mỗi chủ đề một file
       README.md               danh sách và mẫu
 ```
 
-**Không đưa vào git:** `node_modules/` (thư viện tải về), `.mdx-books/` (JSON do lệnh build tạo), `.next/` và `demo/next-env.d.ts` (Next.js tạo), `*.tsbuildinfo`, `*.log`, `.env*`, `dist/`. Công cụ có thể tự tạo thêm vài file phụ; bước nào phát sinh thì ghi trong báo cáo và cập nhật file này.
+**Không đưa vào git:** `node_modules/` (thư viện tải về), `.mdx-books/` (JSON do lệnh build tạo), `.published/` (nơi lưu thử của lệnh publish), `.next/` và `demo/next-env.d.ts` (Next.js tạo), `*.tsbuildinfo`, `*.log`, `.env*`, `dist/`. Công cụ có thể tự tạo thêm vài file phụ; bước nào phát sinh thì ghi trong báo cáo và cập nhật file này.
 
 Thư mục web xem trước tên là `demo/` vì Next.js đã dùng tên `app/` cho thư mục chứa các trang.
 
@@ -136,9 +138,9 @@ Thư mục web xem trước tên là `demo/` vì Next.js đã dùng tên `app/` 
 | `core` | Quy ước: có những loại khối nào, mỗi khối gồm gì | Không phần nào |
 | `compiler` | Đọc bài, kiểm lỗi, đánh số, tạo JSON; lệnh CLI | `core` |
 | `reader` | Biến JSON thành trang sách; component, theme | `core` |
-| `server` | Đọc sách, kiểm tra quyền, tìm kiếm | `core` |
+| `server` | Ghi và đọc thư mục sách đã đăng; sau này kiểm tra quyền, tìm kiếm | `core` |
 
-- `compiler`, `reader`, `server` không gọi lẫn nhau.
+- `compiler`, `reader`, `server` không gọi lẫn nhau. **Ngoại lệ duy nhất:** `src/compiler/cli.ts` là chỗ nối compiler với server (lệnh `publish` cần cả hai); `tests/architecture.test.ts` quét các dòng `import` để giữ quy tắc này.
 - `demo/` được dùng mã trong `src/`; `src/` **không** được dùng mã trong `demo/`.
 - Mỗi loại khối gồm 4 phần: khai báo (`core`), xử lý lúc build (`compiler`), vẽ ra trang (`reader`), kiểu dáng (theme).
 
@@ -149,6 +151,9 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (l�
 | Lệnh | Việc |
 |---|---|
 | `npm run book:build -- <thư mục sách>` | Biên dịch một cuốn thành JSON. Sai thì dừng, không ghi file mới |
+| `npm run book:publish -- <thư mục sách> <nơi lưu> [nhãn]` | Biên dịch rồi đăng thành bản mới `rN` trong `<nơi lưu>/<id sách>/versions/`; xem [publish-format.md](publish-format.md) |
+| `npm run book:versions -- <nơi lưu>/<id sách>` | Liệt kê các bản, kiểm file từng bản |
+| `npm run book:rollback -- <nơi lưu>/<id sách> rN` | Đổi bản hiện hành về `rN`, không xóa bản nào |
 | `npm run book:new -- book\|chapter\|lesson ...` | Tạo sách, chương, bài mới; cách gõ ở [book-structure.md](../authoring/book-structure.md) mục 6 |
 | `npm run dev` | Chạy web xem trước ở `http://localhost:3000` |
 | `npm test` | Chạy test |
@@ -342,7 +347,7 @@ Công thức hiện được lưu dạng HTML của KaTeX, kèm MathML cho trìn
 
 | Phần | Khi nào quyết |
 |---|---|
-| File trong `server/` | Trước M3 |
+| Cấu trúc mã trong `server/` cho nhóm quyền đọc và tìm kiếm | Khi làm nhóm 4 của M3 và M4 |
 
 ## 4. Chưa kiểm chứng
 

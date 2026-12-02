@@ -3,11 +3,13 @@ import Link from "next/link";
 import { AutoRefresh } from "../components/auto-refresh";
 import { ErrorBox } from "../components/error-box";
 import { loadLibrary } from "../lib/books";
+import { listPublished } from "../lib/published";
 
 export const dynamic = "force-dynamic";
 
 export default function BookListPage() {
   const { version, entries } = loadLibrary();
+  const published = listPublished();
   return (
     <main>
       <AutoRefresh version={version} />
@@ -21,6 +23,24 @@ export default function BookListPage() {
             </Link>{" "}
             <small>(thư mục {entry.folder})</small>
             {entry.ok ? null : <ErrorBox problem={entry.problem} />}
+          </li>
+        ))}
+      </ul>
+      <h2>Sách đã đăng</h2>
+      {published.length === 0 ? <p>Chưa đăng cuốn nào (lệnh: npm run book:publish).</p> : null}
+      <ul>
+        {published.map((item) => (
+          <li key={item.id}>
+            {item.ok ? (
+              <>
+                <Link href={`/published/${encodeURIComponent(item.id)}`}>{item.book.manifest.title}</Link>{" "}
+                <small>(bản {item.book.revision})</small>
+              </>
+            ) : (
+              <>
+                {item.id}: <small>không mở được: {item.problem}</small>
+              </>
+            )}
           </li>
         ))}
       </ul>

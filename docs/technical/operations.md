@@ -1,8 +1,8 @@
 # Vận hành: đăng sách, sửa sách đã bán, quay lại bản cũ, sao lưu
 
-**Thiết kế đã được chủ dự án duyệt ngày 02/12/2026** (năm câu Q1–Q5 trong [bản phân tích](../reviews/2026-12-02-m3-operations.md), chọn theo khuyến nghị). **Các lệnh dưới đây chưa có**: chúng được làm ở M3. File này mô tả cách vận hành đã chốt, để M3 làm đúng theo nó.
+**Thiết kế đã được chủ dự án duyệt ngày 02/12/2026** (năm câu Q1–Q5 trong [bản phân tích](../reviews/2026-12-02-m3-operations.md), chọn theo khuyến nghị). **Đã có mã (M3 nhóm 1, ngày 02/12/2026):** `publish`, `versions`, `rollback` ra thư mục trên máy, xem [publish-format.md](publish-format.md). **Chưa có:** `check`, `--dry-run`, `prune`, chặn mất `id`, bản ghi nguồn gốc (nhóm 2), đăng lên Supabase (nhóm 3). File này mô tả cách vận hành đã chốt, để M3 làm đúng theo nó.
 
-Tên file và cấu trúc bên trong thư mục phiên bản được chốt chi tiết ở tài liệu `publish-format` (viết ở nhóm đầu của M3).
+Tên file và cấu trúc bên trong thư mục phiên bản được chốt chi tiết ở [publish-format.md](publish-format.md).
 
 ## 1. Các quyết định
 
@@ -87,6 +87,6 @@ Danh sách việc ở **dự án khác**, do phiên làm việc của dự án �
 
 - Bước "tải lên rồi mới phát hành" và trang xem bản chưa phát hành ở web (Q4; làm sau nếu cần).
 - Tự động gọi "Đồng bộ manifest" của web sau khi đăng.
-- Nơi đặt thông tin danh mục (môn, lớp...) và tên các trường chi tiết: `publish-format`.
+- Nơi đặt thông tin danh mục (môn, lớp...): nhóm 1 **không đưa** vào manifest (xem publish-format.md mục 3); quyết khi web thật sự cần.
 - Mô phỏng tương tác (`interactives/`) và chỉ mục tìm kiếm: thuộc M5 và M4.
-- Phần `server/` của thư viện: chỉ giữ những gì dùng chung giữa lệnh đăng và web (ví dụ kiểu dữ liệu); quyết khi làm nhóm đầu của M3.
+- ~~Phần `server/` của thư viện~~: đã quyết ở nhóm 1: kiểu dữ liệu dùng chung ở `core/published.ts`, ghi và đọc thư mục đã đăng ở `server/publish.ts`.

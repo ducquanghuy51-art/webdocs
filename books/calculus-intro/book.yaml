@@ -17,3 +17,6 @@ front:
 back:
   - references
 theorem-list: true
+preview:
+  - limits-chapter
+  - preface
