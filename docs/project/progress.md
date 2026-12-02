@@ -44,7 +44,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M3b Thư viện độc lập | **Đạt** | 02/12/2026 | `b757b2e` |
 | M3.5 Dọn bản cũ, Supabase thật, xem tổng thể | **Đạt** (dòng 7 đến 10 và 12 làm sau, xem "Việc theo dõi") | 02/12/2026 | `3f939d9` |
 | M3 Xuất bản và quyền đọc | **Đạt** (đã đóng) | 02/12/2026 | `fdfd6e8` |
-| M4.1 Lõi tìm kiếm | Chờ bạn kiểm | | |
+| M4.1 Lõi tìm kiếm | Chờ bạn kiểm | | `46bb59c` |
 | M4 Tìm kiếm | Đang làm | | |
 | M5 Tương tác | Chưa làm | | |
 
