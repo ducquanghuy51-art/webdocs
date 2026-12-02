@@ -823,6 +823,56 @@ Cụ thể hóa dòng M5 của lộ trình: video, âm thanh, component `fast*` 
 **Không kiểm được trong nhóm này:** mô phỏng đổi theo chủ đề; trình duyệt Firefox, Safari (chỉ thử Chromium); điện thoại thật; web dùng thư viện thật của bạn; Supabase thật.
 ### M3b: thư viện độc lập (chủ dự án cho phép làm ngay, 02/12/2026)
 
+#### Nhóm 2: âm thanh và video (đề xuất ngày 02/12/2026, **chưa duyệt**)
+
+Nhóm 1 đã **Đạt** ngày 02/12/2026. Theo quyết định D2 đã duyệt: **âm thanh tự lưu** (đi qua cổng đọc như ảnh); **video nhúng từ dịch vụ ngoài** (tự lưu video để sau).
+
+**Quyết định thiết kế (cần duyệt):**
+
+- **V1. Video chỉ nhận hai nơi: YouTube và Vimeo, và web dựng địa chỉ từ `provider` + `video`**, không nhận địa chỉ tự do. Hậu quả: không thể chèn một trang lạ vào bài; không nhúng được nơi khác (muốn thêm nơi nào, thêm vào danh sách trong thư viện và duyệt). YouTube dùng tên miền `youtube-nocookie.com`.
+- **V2. Video chỉ tải từ nhà cung cấp khi người đọc bấm xem** (dùng thẻ `<details>`, không cần JavaScript). Hậu quả: mở trang không gửi gì cho YouTube hay Vimeo (không bị theo dõi khi chỉ đọc); đổi lại phải bấm thêm một lần.
+- **V3. Âm thanh tối đa 10 MB mỗi file**, định dạng `.mp3`, `.m4a`, `.ogg`, `.wav` (kiểm cả nội dung file, không chỉ đuôi). Cổng trả cả file; web trả từng đoạn (Range) bằng hàm có sẵn của thư viện để tua được.
+- **V4. Video không được cổng đọc bảo vệ** (đã nêu ở mục 3.8): mã video nằm trong bài nên khách không thấy (cổng chặn), nhưng ai biết mã đều xem được trên YouTube hay Vimeo. Tác giả nên dùng chế độ **không công khai** hoặc **giới hạn tên miền** của nhà cung cấp. Thư viện chỉ nói rõ điều này, không chặn được.
+
+**Đạt được:**
+
+1. **Hai thẻ mới** (cú pháp cần duyệt, thêm vào `docs/authoring/syntax.md`):
+   - `<Audio id="audio-tone" src="./tone.wav" title="Âm 440 Hz" description="Một âm thuần 440 Hz kéo dài một giây." />`. Bắt buộc `src`, `title`, `description`; tùy chọn `id`. **Phần bên trong thẻ là bản ghi lời** (hiện trong mục gập "Bản ghi lời"), có thể để trống.
+   - `<Video id="video-essence" provider="youtube" video="WUvTyaaNkzM" title="..." description="..." start="75" />`. Bắt buộc `provider` (`youtube` hoặc `vimeo`), `video` (mã video: YouTube 11 ký tự chữ, số, `-`, `_`; Vimeo 6 đến 12 chữ số), `title`, `description`; tùy chọn `id`, `start` (giây bắt đầu, số nguyên từ 0 đến 86399). Phần bên trong thẻ là chú thích, có thể để trống.
+   - Không đánh số. Mã sai dạng, `provider` lạ, `start` sai: build dừng, báo `tệp:dòng:cột` bằng tiếng Việt.
+2. **File âm thanh:** compiler kiểm đuôi **và nội dung** (mp3: `ID3` hoặc khung đồng bộ; m4a: `ftyp`; ogg: `OggS`; wav: `RIFF...WAVE`), cỡ tối đa 10 MB (cảnh báo trên 3 MB), đặt tên theo mã băm, ghi thành tài sản `media/<id bài>/<mã>.<đuôi>`. Lỗi báo `tệp:dòng:cột`.
+3. **Hiển thị:**
+   - `Audio`: `<audio controls preload="none">` (không tải gì trước khi bấm phát), tiêu đề, mô tả luôn hiện, bản ghi lời trong mục gập; web chưa đưa địa chỉ thì hiện câu báo và mô tả.
+   - `Video`: `<details>` có tiêu đề "Xem video: ..."; bên trong là `<iframe>` tải chậm với `src` do thư viện dựng (`https://www.youtube-nocookie.com/embed/<mã>?rel=0&start=...` hoặc `https://player.vimeo.com/video/<mã>#t=...s`), `sandbox="allow-scripts allow-same-origin allow-presentation"` (**không** `allow-top-navigation`, `allow-popups`, `allow-forms`; `allow-same-origin` ở đây chỉ cho **trình phát** dùng nguồn gốc riêng của nó, không phải của web), `allowfullscreen`, `referrerpolicy="strict-origin-when-cross-origin"`, `title`. Mô tả luôn hiện, kèm **liên kết thường** tới trang xem của nhà cung cấp cho người không chạy được khung.
+4. **Cổng đọc `gate.media(sách, bài, file, người)`:** quyền theo **bài chứa âm thanh** (như ảnh); chỉ trả file có trong manifest; kết quả có byte, kiểu nội dung theo đuôi, `cache`. Thư viện xuất `parseByteRange(tiêu đề Range, cỡ file)` và `mediaHeaders(...)` (kiểu nội dung, `Accept-Ranges: bytes`, `nosniff`, `Cache-Control` theo gợi ý; bài khóa `private, no-store`) để web trả **206/416** đúng cách (có test các trường hợp Range hợp lệ, một đầu, sai).
+5. **Đăng và giữ kín:** tài sản `media/...` đi vào bản đăng (manifest, mã băm) như ảnh; chỉ mục tìm kiếm lập cho `title` và `description` (và bản ghi lời); mã `id` của khối nằm trong danh sách giữ ổn định. `FORMAT_VERSION` tăng lên **11** (thêm hai loại khối); quy tắc phiên bản như `versioning.md`.
+6. **Web xem trước, dự án mẫu, `test:host`:** đường trả âm thanh (có Range) ở web xem trước (nguồn soạn và khu "Sách đã đăng") và ở `examples/host-next`; `test:host` dò thêm.
+7. **Ví dụ trong "Sách thử khối"**, bài **"Âm thanh và video"**: một đoạn âm thanh nhỏ (âm thuần 440 Hz, khoảng 1 giây, vài chục KB, **do AI tạo bằng mã**, không lấy từ nơi nào) kèm bản ghi lời; một video YouTube công khai về giải tích (AI **kiểm mã video có thật** trước khi dùng; nếu không xác nhận được thì dùng mã giữ chỗ và nói rõ trong báo cáo).
+8. **Tài liệu:** `syntax.md` (hai thẻ, giới hạn, lời khuyên V4), `book-structure.md`, `publish-format.md` (`media/`), `reader-gate.md` (`gate.media`, Range, **web cần cho phép `frame-src https://www.youtube-nocookie.com https://player.vimeo.com` và `media-src 'self'` nếu có Content-Security-Policy riêng**), `host-guide.md`, `search.md`, `versioning.md`, `changelog.md`, `architecture.md`.
+
+**Chưa có (và không làm ở nhóm này):** video tự lưu; phụ đề; nhiều nguồn cho một âm thanh; danh sách phát; tự phát khi mở trang; nhà cung cấp video khác YouTube và Vimeo; ghi nhớ vị trí đã nghe. Không thêm gói npm. Gói tăng lên 0.28.0.
+
+**Kiểm bằng cách nào (đáp án độc lập):**
+- File âm thanh thử **dựng đúng theo đặc tả định dạng** (tiêu đề WAV, `ID3`, `ftyp`, `OggS` viết tay) để thử kiểm nội dung; file sai nội dung (đổi đuôi) phải bị từ chối.
+- Test địa chỉ video dựng đúng từng ký tự; mã sai dạng bị từ chối; `provider` lạ bị từ chối; không có cách chèn địa chỉ tự do.
+- Test `parseByteRange` với các trường hợp: `bytes=0-99`, `bytes=100-`, `bytes=-50`, vượt cỡ, đảo ngược, nhiều khoảng, sai dạng.
+- `test:host` trên dự án tách biệt: khách không lấy được âm thanh của bài khóa (403) và **không thấy mã video** trong trang lẫn dữ liệu RSC; người mua lấy được, yêu cầu `Range: bytes=0-99` trả 206 đúng 100 byte kèm `Content-Range`, yêu cầu sai trả 416; trang có `<audio controls preload="none">` và `<details>` có iframe đúng `sandbox`.
+
+**Chủ dự án tự kiểm** (lệnh và địa chỉ do AI ghi trong báo cáo):
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Web xem trước, "Sách thử khối", bài "Âm thanh và video" | Có trình phát âm thanh: bấm phát nghe được âm, kéo thanh tua được; bản ghi lời mở được |
+| 2 | Mục "Xem video" | Đóng sẵn; bấm mở thì khung YouTube hiện (cần mạng); mở trang mà chưa bấm thì **không có yêu cầu nào tới youtube** (xem thẻ Network của trình duyệt) |
+| 3 | Xem mã nguồn trang | `audio` có `controls` và `preload="none"`; `iframe` có đúng `sandbox` đã nêu, không `allow-top-navigation` |
+| 4 | Tắt JavaScript | Mô tả, bản ghi lời, mục "Xem video" (mở được) và liên kết tới trang xem vẫn dùng được |
+| 5 | Trong bản sao sách: âm thanh đổi đuôi (nội dung không phải âm thanh), file quá 10 MB, `provider="dailymotion"`, `video` sai dạng, `start="abc"` | Mỗi trường hợp build dừng, báo `tệp:dòng:cột` bằng tiếng Việt |
+| 6 | Đăng lên thư mục tạm, "Khách chưa mua" mở bài khóa có âm thanh và video; rồi "Người đã mua" | Khách: màn hình khóa, địa chỉ âm thanh trả 403, **không có mã video** trong mã nguồn trang; người mua: dùng được |
+| 7 | Lệnh AI nêu để xin một đoạn âm thanh (`Range`) | 206 đúng cỡ và `Content-Range`; xin sai thì 416 |
+| 8 | `npm run test:host` | Có thêm các bước dò âm thanh và video, cuối cùng ĐẠT |
+| 9 | `npm run check` | Kiểm kiểu, test, build đều đạt |
+
+**Không kiểm được trong nhóm này:** phát video thật phụ thuộc mạng và nhà cung cấp (AI không xem được khung YouTube trong trình duyệt của ứng dụng, như ở nhóm 1); Firefox, Safari; điện thoại thật; web dùng thư viện thật của bạn; Supabase thật.
 Chủ dự án yêu cầu (02/12/2026): xây dựng thư viện mdx-books **độc lập**, tiếp tục phát triển mà không phụ thuộc FastDocs; được sửa kế hoạch cho phù hợp. Mốc này thực hiện yêu cầu đó, **trước M4**. Bám mục 1: thư viện không đọc, không chờ, không sửa dự án nào bên ngoài.
 
 **Ý nghĩa "độc lập":** thư viện là một sản phẩm tự đứng: có phiên bản rõ, có ghi thay đổi, có một **dự án mẫu chỉ dùng gói đã đóng** chứng minh dự án khác cài và dùng được, và có hướng dẫn tích hợp không nhắc dự án cụ thể nào. Dự án nào dùng nó (kể cả web bán sách) tự làm theo hướng dẫn, theo nhịp của mình.
