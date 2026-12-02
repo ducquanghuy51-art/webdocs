@@ -27,7 +27,7 @@ Chép file `mdx-books-<phiên bản>.tgz` (người phát triển thư viện đ
 }
 ```
 
-Cài **đúng một phiên bản**, nâng khi đã đọc [changelog.md](changelog.md). `react` do web tự có (thư viện chỉ khai là phụ thuộc "ngang hàng").
+Cài **đúng một phiên bản**, nâng khi đã đọc [changelog.md](changelog.md). `react` do web tự có (thư viện chỉ khai là phụ thuộc "ngang hàng"). `esbuild` cũng được khai "ngang hàng" nhưng **tùy chọn**: chỉ máy **biên dịch** sách có mô phỏng `*.sim.ts` cần `npm install esbuild`; web chỉ **đọc** sách đã đăng thì **không cần**.
 
 ## 3. Nạp giao diện
 

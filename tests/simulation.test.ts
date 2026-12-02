@@ -155,11 +155,11 @@ describe("biên dịch thẻ Simulation", () => {
     expect(failure(dir)).toMatch(/Trang phụ chưa nhận mô phỏng/);
   });
 
-  it("sách mẫu 'Sách thử khối' có hai mô phỏng hợp lệ", () => {
+  it("sách mẫu 'Sách thử khối' có ba mô phỏng hợp lệ (hai HTML, một TypeScript)", () => {
     const lesson = compileBook("books/block-samples").lessons.find((l) => l.id === "sample-simulations")!;
     const sims = lesson.blocks.filter((n): n is ContentBlock => n.type === "block" && n.tag === "Simulation");
-    expect(sims.map((s) => s.id)).toEqual(["sim-pendulum", "sim-attack"]);
-    expect(sims.map((s) => s.simulation!.height)).toEqual([420, 520]);
+    expect(sims.map((s) => s.id)).toEqual(["sim-pendulum", "sim-attack", "sim-parabola"]);
+    expect(sims.map((s) => s.simulation!.height)).toEqual([420, 520, 460]);
   });
 });
 

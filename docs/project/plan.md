@@ -872,7 +872,7 @@ Nhóm 1 đã **Đạt** ngày 02/12/2026. Theo quyết định D2 đã duyệt: 
 
 **Không kiểm được trong nhóm này:** phát video thật phụ thuộc mạng và nhà cung cấp (AI không xem được khung YouTube trong trình duyệt của ứng dụng, như ở nhóm 1); Firefox, Safari; điện thoại thật; web dùng thư viện thật của bạn; Supabase thật.
 
-#### Nhóm 3: mô phỏng viết bằng TypeScript với `fast*` (đề xuất ngày 02/12/2026, **chưa duyệt**)
+#### Nhóm 3: mô phỏng viết bằng TypeScript với `fast*` (đã duyệt ngày 02/12/2026, theo đúng đề xuất: S1 cách B)
 
 Nhóm 2 đã **Đạt** ngày 02/12/2026. Nhóm này cho phép người soạn viết mô phỏng bằng **TypeScript** và dùng thư viện `fast*` (hiện chạy thử được `fastcalc.js`), thay vì tự viết một file HTML dài. Compiler **gom** file đó thành đúng một file HTML tự đủ, rồi đi tiếp đường của nhóm 1 (khung `sandbox`, cổng đọc, tiêu đề bảo mật): **phần hiển thị, cổng đọc, đăng và tìm kiếm không đổi**.
 
@@ -923,7 +923,7 @@ Nhóm 2 đã **Đạt** ngày 02/12/2026. Nhóm này cho phép người soạn v
 | 4 | Mở thẳng địa chỉ file mô phỏng đã gom (AI nêu địa chỉ) và xem tiêu đề bằng lệnh AI nêu | Chạy được; có `Content-Security-Policy: sandbox ...`; file là **một file duy nhất**, không tải gì từ ngoài (thẻ Network chỉ có chính nó) |
 | 5 | Trong bản sao sách: gõ sai cú pháp `.sim.ts`; `import` một gói không có; `import` một địa chỉ `https://...`; bỏ `export default` | Mỗi trường hợp build dừng, báo `tệp:dòng:cột` đúng chỗ bạn làm sai, bằng tiếng Việt |
 | 6 | Sửa một số trong `parabola.sim.ts` (ví dụ giá trị ban đầu của a) khi web xem trước đang chạy, rồi tải lại | Mô phỏng đổi theo |
-| 7 | Đăng hai lần liên tiếp lên thư mục tạm | Lần hai báo không có gì đổi (không sinh bản mới) |
+| 7 | Đăng hai lần liên tiếp lên thư mục tạm, so tên file trong `simulations/sample-simulations/` của hai bản | **Cùng tên file (cùng mã băm)** ở cả hai bản. *(Sửa 02/12/2026, chờ bạn đồng ý: tiêu chí đề xuất viết "lần hai báo không có gì đổi", nhưng lệnh đăng từ M3 luôn tạo bản mới; điều đáng kiểm là gom ổn định.)* |
 | 8 | Đăng lên thư mục tạm; "Khách chưa mua", rồi "Người đã mua" mở bài có mô phỏng | Khách: màn hình khóa, địa chỉ mô phỏng 403; người mua: chạy |
 | 9 | Tắt JavaScript, mở bài | Vẫn thấy mô tả bằng chữ và chú thích |
 | 10 | `npm run test:host` | Có thêm các bước dò, cuối cùng ĐẠT |

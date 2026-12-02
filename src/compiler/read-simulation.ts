@@ -6,6 +6,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
 import { SIMULATION_MAX_BYTES } from "../core/assets.ts";
+import { bundleSimulation, SIM_TS_SUFFIX } from "./bundle-simulation.ts";
 import { isInside } from "./read-image.ts";
 
 export interface LoadedSimulation {
@@ -82,25 +83,31 @@ export function checkSelfContained(html: string): string | undefined {
   return undefined;
 }
 
-/** Đường dẫn thật của `src`: phải bắt đầu bằng `./`, đuôi `.html`, nằm trong thư mục bài. */
+/** Đường dẫn thật của `src`: phải bắt đầu bằng `./`, đuôi `.html` hoặc `.sim.ts`, nằm trong thư mục bài. */
 export function simulationSource(lessonFolder: string, src: string): string {
-  if (!src.startsWith("./") || !src.toLowerCase().endsWith(".html")) {
-    throw new Error("src phải bắt đầu bằng ./ và trỏ tới file .html trong thư mục bài, ví dụ ./pendulum.html.");
+  const lower = src.toLowerCase();
+  if (!src.startsWith("./") || !(lower.endsWith(".html") || lower.endsWith(SIM_TS_SUFFIX))) {
+    throw new Error("src phải bắt đầu bằng ./ và trỏ tới file .html hoặc .sim.ts trong thư mục bài, ví dụ ./pendulum.html.");
   }
   const full = path.resolve(lessonFolder, src);
   if (!isInside(lessonFolder, full)) throw new Error("src không được trỏ ra ngoài thư mục bài.");
   return full;
 }
 
-/** Đọc file mô phỏng. Ném Error với lời giải thích nếu hỏng. */
+/** Đọc file mô phỏng (.html, hoặc .sim.ts được gom thành HTML). Ném Error với lời giải thích nếu hỏng. */
 export function readSimulation(full: string): LoadedSimulation {
   if (!existsSync(full) || !statSync(full).isFile()) throw new Error("không có file này.");
-  if (path.extname(full).toLowerCase() !== ".html") throw new Error("phải là file .html.");
-  const size = statSync(full).size;
-  if (size > SIMULATION_MAX_BYTES) {
-    throw new Error(`file ${(size / 1024 / 1024).toFixed(1)} MB, lớn hơn giới hạn ${SIMULATION_MAX_BYTES / 1024 / 1024} MB.`);
+  const lower = full.toLowerCase();
+  const bundled = lower.endsWith(SIM_TS_SUFFIX);
+  if (!bundled && path.extname(full).toLowerCase() !== ".html") throw new Error("phải là file .html hoặc .sim.ts.");
+  const limit = `giới hạn ${SIMULATION_MAX_BYTES / 1024 / 1024} MB`;
+  if (!bundled && statSync(full).size > SIMULATION_MAX_BYTES) {
+    throw new Error(`file ${(statSync(full).size / 1024 / 1024).toFixed(1)} MB, lớn hơn ${limit}.`);
   }
-  const bytes = readFileSync(full);
+  const bytes = bundled ? bundleSimulation(full) : readFileSync(full);
+  if (bundled && bytes.length > SIMULATION_MAX_BYTES) {
+    throw new Error(`sau khi gom, file ${(bytes.length / 1024 / 1024).toFixed(2)} MB, lớn hơn ${limit}.`);
+  }
   const found = checkSelfContained(bytes.toString("utf8"));
   if (found) throw new Error(found);
   return { file: `${createHash("sha256").update(bytes).digest("hex").slice(0, 32)}.html`, bytes };

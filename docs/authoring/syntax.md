@@ -618,7 +618,7 @@ Chu kỳ của con lắc nhỏ tỉ lệ với căn bậc hai của chiều dài
 
 | Thuộc tính | Bắt buộc | Ý nghĩa |
 |---|---|---|
-| `src` | Có | File `.html` trong thư mục bài, bắt đầu bằng `./` (ví dụ `./pendulum.html`) |
+| `src` | Có | File `.html` hoặc `.sim.ts` (xem "Mô phỏng viết bằng TypeScript" bên dưới) trong thư mục bài, bắt đầu bằng `./` (ví dụ `./pendulum.html`) |
 | `title` | Có | Tên mô phỏng (hiện ở đầu khung; trình đọc màn hình đọc làm tên khung) |
 | `description` | Có | Mô tả bằng chữ: luôn hiện dưới khung, cho người không chạy được mã hoặc tắt JavaScript |
 | `id` | Không | Mã khối, để dẫn chiếu và giữ ổn định khi đăng |
@@ -634,7 +634,29 @@ Phần bên trong thẻ là chú thích, có thể để trống (`<Simulation .
 
 **Bài khóa:** file mô phỏng đi theo quyền đọc của bài chứa nó, như ảnh.
 
-**Ví dụ:** `books/block-samples/chapter-01/06-simulations/` có con lắc đơn (`pendulum.html`) và mô phỏng **thử tấn công** (`attack.html`), nơi trang tự thử làm các việc bị cấm và ghi BỊ CHẶN hay THÀNH CÔNG cho từng việc.
+**Mô phỏng viết bằng TypeScript (`*.sim.ts`).** Thay vì tự viết cả file HTML, viết một file TypeScript và dùng thư viện `fast*`; compiler gom nó thành đúng một file HTML tự đủ (mọi quy tắc "tự đủ" ở trên vẫn áp dụng cho kết quả, cỡ tối đa 2 MB tính **sau khi gom**).
+
+```mdx
+<Simulation id="sim-parabola" src="./parabola.sim.ts" title="Parabol y = ax² + bx + c"
+  description="Kéo ba thanh trượt a, b, c để xem parabol đổi dạng." height="460" />
+```
+
+```ts
+import { FastCalc } from "fastcalc.js";
+import { renderSvgString } from "fastcalc.js/svg";
+
+export default function mount(root: HTMLElement, context: { colors: Record<string, string>; width: number; height: number }) {
+  // dựng giao diện trong root, vẽ bằng thư viện fast*
+}
+```
+
+- File phải có `export default function (root, context)`. Thư viện cung cấp khung trang trắng với một phần tử `root` chiếm hết khung; `context.colors` là bảng màu (`text`, `muted`, `line`, `accent`, `accent2`, `background`, là mã màu cố định), `width` và `height` là cỡ khung lúc tải. Mô phỏng **không** đổi màu theo chủ đề sáng/tối.
+- Mã của bạn **không chạy lúc build**, chỉ được đọc và gom; nó chạy trong khung `sandbox` trên máy người đọc. Mọi thư viện được gom vào file (mỗi mô phỏng tự mang thư viện của nó).
+- **Cần `esbuild`** trên máy người soạn: `npm install esbuild`. Thư mục sách phải nằm trong một dự án đã cài các gói mà file import (như `*.fig.ts`). Web đọc sách không cần `esbuild`.
+- Không `import` địa chỉ mạng. Không có kiểm kiểu lúc build (`esbuild` chỉ bỏ kiểu rồi gom): muốn kiểm kiểu thì tự chạy `tsc --noEmit`.
+- Lỗi cú pháp, import không tìm thấy, thiếu `export default`, gom quá 20 giây, hoặc ra quá 2 MB: build dừng, báo `tệp:dòng:cột` (vị trí trong file `.sim.ts`).
+
+**Ví dụ:** `books/block-samples/chapter-01/06-simulations/` có con lắc đơn (`pendulum.html`), mô phỏng **thử tấn công** (`attack.html`), nơi trang tự thử làm các việc bị cấm và ghi BỊ CHẶN hay THÀNH CÔNG cho từng việc, và parabol ba thanh trượt viết bằng TypeScript với `fastcalc.js` (`parabola.sim.ts`).
 ### `Audio` và `Video`: âm thanh và video
 
 **`Audio`: âm thanh tự lưu.** File nằm trong thư mục bài và đi theo sách (qua cổng đọc như ảnh).
@@ -837,4 +859,4 @@ Thay đổi cú pháp về sau phải được chủ dự án duyệt.
 | Phần | Khi nào |
 |---|---|
 | Trích dẫn kèm số trang; chỉ mục theo từ khóa; thuật ngữ, ký hiệu tự gom; phụ lục có khối đánh số riêng; hình trong trang phụ | Chưa xếp lịch |
-| Mô phỏng viết bằng TypeScript với `fast*`, 3D, cấu tạo phân tử (M5 nhóm 3 và 4). `Simulation` (M5 nhóm 1), `Audio` và `Video` (M5 nhóm 2) đã có | M5 |
+| 3D, cấu tạo phân tử (M5 nhóm 4). `Simulation` (M5 nhóm 1; viết bằng TypeScript ở nhóm 3), `Audio` và `Video` (M5 nhóm 2) đã có | M5 |

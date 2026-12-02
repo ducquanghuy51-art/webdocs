@@ -14,3 +14,11 @@ Chu kỳ của con lắc nhỏ tỉ lệ với căn bậc hai của chiều dài
 Khung dưới đây là mô phỏng **thử tấn công**: nó cố làm những việc mà mã xấu muốn làm. Kết quả đúng là mọi dòng đều ghi BỊ CHẶN.
 
 <Simulation id="sim-attack" src="./attack.html" title="Thử tấn công" description="Danh sách các việc bị cấm mà trang tự thử làm: đọc cookie, đọc bộ nhớ, đọc hoặc đổi trang cha, mở cửa sổ, chạy eval, gửi yêu cầu mạng, tải ảnh ngoài. Mỗi dòng ghi BỊ CHẶN hoặc THÀNH CÔNG." height="520" />
+
+Mô phỏng cũng có thể viết bằng **TypeScript** và dùng thư viện `fast*`: compiler gom file `.sim.ts` cùng thư viện thành một file HTML tự đủ. Parabol dưới đây do `fastcalc.js` tính và vẽ.
+
+<Simulation id="sim-parabola" src="./parabola.sim.ts" title="Parabol y = ax² + bx + c" description="Đồ thị parabol y = ax² + bx + c với ba thanh trượt a, b, c; kéo thanh trượt để xem hình dạng đổi. Với a = 1, b = 0, c = 0 đồ thị đi qua điểm (2, 4)." height="460">
+
+Hệ số a quyết định parabol mở lên hay xuống; c là tung độ giao điểm với trục Oy.
+
+</Simulation>

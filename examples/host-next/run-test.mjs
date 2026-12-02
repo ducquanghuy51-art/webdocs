@@ -204,10 +204,10 @@ try {
   const simBase = "/block-samples/sample-simulations";
   const buyerSim = await get(simBase, { cookie: buyer });
   const frames = [...buyerSim.text.matchAll(/<iframe[^>]*>/g)].map((m) => m[0]);
-  expect(buyerSim.status === 200 && frames.length === 2, `trang bài mô phỏng của người mua phải có đúng 2 khung (có ${frames.length})`);
+  expect(buyerSim.status === 200 && frames.length === 3, `trang bài mô phỏng của người mua phải có đúng 3 khung (có ${frames.length})`);
   expect(frames.every((tag) => tag.includes('sandbox="allow-scripts"')) && !buyerSim.text.includes("allow-same-origin"), "mọi khung mô phỏng phải là sandbox=\"allow-scripts\" và không có allow-same-origin");
   expect(frames.every((tag) => tag.includes('referrerPolicy="no-referrer"') && tag.includes('allow=""')), "khung mô phỏng phải có referrerPolicy và allow rỗng");
-  pass("người mua: trang bài có 2 khung sandbox=allow-scripts, không allow-same-origin");
+  pass("người mua: trang bài có 3 khung sandbox=allow-scripts, không allow-same-origin");
 
   const simUrls = frames.map((tag) => /src="([^"]+)"/.exec(tag)[1].replaceAll("&amp;", "&"));
   const guestSim = await get(simBase, { cookie: guest });
@@ -229,6 +229,12 @@ try {
     expect((await asBuyer.text()).includes("<script"), "nội dung mô phỏng không đúng");
   }
   pass("người mua: lấy được mô phỏng, đủ tiêu đề bảo mật (sandbox, connect-src none, nosniff, no-referrer, no-store)");
+
+  // Mô phỏng thứ ba viết bằng TypeScript (parabola.sim.ts), do compiler gom cùng fastcalc.js thành một file HTML.
+  const bundled = await fetch(`${BASE}${simUrls[2]}`, { headers: { cookie: buyer } });
+  const bundledHtml = await bundled.text();
+  expect(bundled.status === 200 && bundledHtml.startsWith("<!doctype html>") && bundledHtml.includes('<div id="root">') && bundledHtml.includes("parabola") && !/<script[^>]*\ssrc=/.test(bundledHtml), "mô phỏng đã gom (*.sim.ts) phải là một HTML tự đủ, có mã của parabol, không nạp script ngoài");
+  pass(`người mua: mô phỏng viết bằng TypeScript đã gom thành một HTML tự đủ (${Math.round(bundledHtml.length / 1024)} KB)`);
 
   const simQuery = (extra) => `/api/simulation?${new URLSearchParams({ book: "block-samples", lesson: "sample-simulations", ...extra })}`;
   const file = /file=([0-9a-f]{32}\.html)/.exec(simUrls[0])[1];

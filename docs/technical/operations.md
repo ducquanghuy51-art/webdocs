@@ -27,6 +27,8 @@ Sổ tay này có **lệnh thật** (M3 nhóm 1 đến 5). Thiết kế gốc đ
 3. **Kho git riêng tư trên mạng** cho dự án sách gốc. Bạn tạo kho; AI chỉ đẩy lên khi bạn bảo.
 4. **Giữ các file gói `.tgz`** của thư viện đã dùng để đăng (thư mục `.pack/`, mỗi lần `npm run pack:lib` thêm một file), hoặc ít nhất ghi số phiên bản, để dựng lại đúng bản đã bán.
 
+5. **`esbuild` cho mô phỏng TypeScript:** nếu sách có file `*.sim.ts`, máy chạy `build`, `publish` cần `npm install esbuild` (cùng dự án đã cài các gói `fast*` mà file đó dùng). Không cài thì lệnh dừng, báo cách cài; sách không có `*.sim.ts` thì không cần.
+
 Thử trước bằng **bucket thử** (hoặc dự án Supabase tạm) cho tới khi mọi thứ chạy đúng.
 
 ## 3. Cách bố trí

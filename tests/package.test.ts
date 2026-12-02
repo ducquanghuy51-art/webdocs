@@ -9,6 +9,7 @@ const manifest = JSON.parse(readFileSync("package.json", "utf8")) as {
   private: boolean;
   dependencies: Record<string, string>;
   peerDependencies: Record<string, string>;
+  peerDependenciesMeta: Record<string, { optional?: boolean }>;
   /** Lối vào CSS không có khai báo kiểu. */
   exports: Record<string, { types?: string; default: string }>;
   bin: Record<string, string>;
@@ -56,7 +57,10 @@ describe("gói mdx-books", () => {
   it("không bắt dự án dùng thư viện tải thứ chỉ web xem trước cần", () => {
     expect(Object.keys(manifest.dependencies)).not.toContain("next");
     expect(Object.keys(manifest.dependencies)).not.toContain("react");
-    expect(Object.keys(manifest.peerDependencies)).toEqual(["react"]);
+    // esbuild chỉ cần cho người soạn dùng *.sim.ts, nên là thư viện đi kèm tùy chọn (M5 nhóm 3, S1 cách B).
+    expect(Object.keys(manifest.peerDependencies)).toEqual(["esbuild", "react"]);
+    expect(manifest.peerDependenciesMeta.esbuild.optional).toBe(true);
+    expect(Object.keys(manifest.dependencies)).not.toContain("esbuild");
   });
 
   it("giữ chế độ riêng tư", () => {

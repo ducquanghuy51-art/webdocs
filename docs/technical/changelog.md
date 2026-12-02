@@ -2,6 +2,12 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## 0.29.0: mô phỏng viết bằng TypeScript (M5 nhóm 3)
+- Không phá vỡ: `FORMAT_VERSION` **giữ 11** (sản phẩm vẫn là một mô phỏng HTML, cùng trường `simulation`).
+- Thẻ `Simulation` nhận thêm `src` trỏ tới **`*.sim.ts`**: compiler gom file đó (cùng thư viện nó import, ví dụ `fastcalc.js`) thành một file HTML tự đủ bằng `esbuild`, trong một tiến trình riêng (20 giây), rồi đi qua đúng các kiểm của nhóm 1 (tự đủ, tối đa 2 MB, tên theo mã băm). Mã của người soạn **không chạy lúc build**. Hợp đồng: `export default function (root, context)`, `context = { colors, width, height }`. Gom hai lần cho cùng một file.
+- `esbuild` là `peerDependencies` **tùy chọn** (khóa đúng 0.28.2): chỉ máy người soạn dùng `.sim.ts` cần `npm install esbuild`; web đọc sách không cần. Thiếu thì build dừng, báo cách cài.
+- Lỗi gom báo `tệp:dòng:cột` trong file `.sim.ts`; import địa chỉ mạng bị từ chối. Không kiểm kiểu lúc build (người soạn tự chạy `tsc` nếu muốn).
+
 ## 0.28.0: âm thanh và video (M5 nhóm 2)
 - **Phá vỡ:** `FORMAT_VERSION` lên **11** (thêm khối `Audio`, `Video`; trường `audio`, `video` của khối). Bản thư viện cũ gặp sách có hai khối này không hiểu chúng; sách đã đăng ở 9 hoặc 10 vẫn đọc được bằng bản mới. Bên đọc từ chối khi `formatVersion` lớn hơn số của gói.
 - Thêm thẻ `Audio` (`src`, `title`, `description`, bản ghi lời ở phần bên trong) và `Video` (`provider` là `youtube` hoặc `vimeo`, `video`, `title`, `description`, `start`). Âm thanh: `.mp3`, `.m4a`, `.ogg`, `.wav`, kiểm cả nội dung, tối đa 10 MB, ghi thành tài sản `media/<id bài>/<mã>.<đuôi>`. Video: địa chỉ do thư viện dựng; **khung chỉ được dựng khi người đọc bấm "Xem video"** (`VideoPlayer`, thành phần chạy trên trình duyệt `"use client"`; một `<iframe>` đặt sẵn trong `<details>` đóng vẫn bị Chromium tải). Tắt JavaScript: dùng liên kết "Xem trên YouTube" luôn có bên dưới.
