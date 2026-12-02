@@ -17,6 +17,7 @@ Bản mới nhất nằm trên. Cột "Tình trạng" dùng một trong các gi�
 
 | Ngày | Chủ đề | Kết luận một dòng | Tình trạng |
 |---|---|---|---|
+| 02/12/2026 | [Xem tổng thể M5](2026-12-02-m5-overall.md) | Điều kiện đóng mốc đạt (mỗi loại có ví dụ, một đường chung `sandbox` qua cổng đọc); mười ghi nhận không chặn, đáng chú ý nhất: khung nhúng chưa được xem trong trang bài bằng trình duyệt thật (F1), mô phỏng không đổi chủ đề tối (F2); chưa có kế hoạch sửa | Đã đánh giá |
 | 02/12/2026 | [Xem tổng thể M4](2026-12-02-m4-overall.md) | Cả hai điều kiện (tiếng Việt có/không dấu; không lộ bài khóa) đạt, kiểm đến dự án tách biệt thật; chín ghi nhận không chặn (công thức chưa tìm được, hiệu năng và kênh thời gian chưa đo...); chưa có kế hoạch sửa | Đã đánh giá |
 | 02/12/2026 | [Xem tổng thể M3](2026-12-02-m3-overall.md) | Hai điều kiện đóng mốc đạt ở phạm vi dự án này (kiểm bằng máy chủ giả và web xem trước); chưa chứng minh trên FastDocs và chưa đo với sách thật; 13 phát hiện, chưa có kế hoạch sửa | Đã đánh giá |
 | 02/12/2026 | [Vận hành đăng sách trước M3](2026-12-02-m3-operations.md) | FastDocs đã giả định sẵn cách đăng sách, khác quyết định đã chốt (ghi đè, không giữ bản cũ); cần quyết 5 điều (Q1–Q5); chủ dự án đã chọn theo khuyến nghị, kết quả ở operations.md | Đã đóng |
