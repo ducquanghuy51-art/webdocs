@@ -1,7 +1,8 @@
 // Lệnh đo tốc độ: `npm run perf`. Chỉ ĐO và in, không sửa gì. Xem docs/reviews/2026-12-02-reading-speed.md mục 2.
 //   npm run perf                         đo biên dịch từng cuốn trong books/ (mỗi cuốn 2 lần), in kích thước bài
 //   npm run perf -- --url http://localhost:3000   đo thêm thời gian mở bài ở web xem trước đang chạy (`npm run dev`)
-//   npm run perf -- --write-baseline     ghi lại dấu vân tay kết quả biên dịch (chỉ khi nội dung sách ĐỔI CÓ CHỦ Ý)
+//   npm run perf -- --no-cache           như trên nhưng tắt bộ nhớ hình và mô phỏng trên đĩa (đo thời gian chạy thật)
+//   npm run perf -- --write-baseline    ghi lại dấu vân tay kết quả biên dịch (chỉ khi nội dung sách ĐỔI CÓ CHỦ Ý)
 import { gzipSync } from "node:zlib";
 import { readdirSync, writeFileSync } from "node:fs";
 
@@ -11,6 +12,9 @@ import { fingerprint } from "../support/fingerprint.ts";
 const BOOKS = "books";
 const BASELINE = "tests/support/compile-baseline.json";
 const args = process.argv.slice(2);
+// Bộ nhớ hình và mô phỏng trên đĩa (F2) mặc định bật như khi soạn sách thật; `--no-cache` tắt để đo lần chạy thật.
+// Ghi bản ghi dấu vân tay thì luôn tắt, để bản ghi đến từ kết quả chạy thật.
+if (args.includes("--no-cache") || args.includes("--write-baseline")) process.env["MDX_BOOKS_NO_CACHE"] = "1";
 const urlIndex = args.indexOf("--url");
 const baseUrl = urlIndex >= 0 ? args[urlIndex + 1]?.replace(/\/$/, "") : undefined;
 

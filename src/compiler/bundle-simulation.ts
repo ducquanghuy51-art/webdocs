@@ -6,6 +6,7 @@
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 
+import { withDiskCache } from "./disk-cache.ts";
 import { FIGURE_COLORS } from "./figure-palette.ts";
 
 const TIMEOUT_MS = 20_000;
@@ -123,11 +124,18 @@ function describe(problem: BundleProblem, entry: string): string {
 
 /** Gom `*.sim.ts` thành HTML. Ném Error bằng tiếng Việt nếu hỏng. */
 export function bundleSimulation(entry: string): Buffer {
+  const colors = JSON.stringify(SIMULATION_COLORS);
+  // Chỉ nhớ mã JavaScript đã gom; trang HTML bao quanh dựng lại mỗi lần (rẻ, và mã trang đổi thì có hiệu lực ngay).
+  const js = withDiskCache("sim", entry, `${RUNNER}\n${colors}`, () => bundleProcess(entry, colors));
+  return Buffer.from(page(js), "utf8");
+}
+
+function bundleProcess(entry: string, colors: string): string {
   const environment = { ...process.env };
   delete environment.NODE_OPTIONS;
   const child = spawnSync(
     process.execPath,
-    ["--input-type=module", "--eval", RUNNER, "--", entry, JSON.stringify(SIMULATION_COLORS)],
+    ["--input-type=module", "--eval", RUNNER, "--", entry, colors],
     {
       cwd: path.dirname(entry),
       env: environment,
@@ -157,5 +165,5 @@ export function bundleSimulation(entry: string): Buffer {
     const problems = result.problems ?? [{ text: "không rõ lỗi." }];
     throw new Error(problems.slice(0, 5).map((p) => describe(p, entry)).join("\n"));
   }
-  return Buffer.from(page(result.js), "utf8");
+  return result.js;
 }

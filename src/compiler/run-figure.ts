@@ -9,6 +9,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { checkSvg, type CheckedSvg } from "./check-svg.ts";
+import { withDiskCache } from "./disk-cache.ts";
 import { FASTCALC_THEME, FIGURE_COLORS } from "./figure-palette.ts";
 import { isInside } from "./read-image.ts";
 
@@ -56,6 +57,12 @@ export function figurePath(lessonFolder: string, src: string): string {
 
 export function runFigure(file: string, idPrefix: string): CheckedSvg {
   const context = JSON.stringify({ colors: FIGURE_COLORS, fastcalcTheme: FASTCALC_THEME, idPrefix });
+  // Chỉ nhớ chuỗi SVG thô do file hình trả về; `checkSvg` vẫn chạy mỗi lần để mã kiểm đổi thì có hiệu lực ngay.
+  const svg = withDiskCache("fig", file, `${RUNNER}\n${context}`, () => runFigureProcess(file, context));
+  return checkSvg(svg, idPrefix);
+}
+
+function runFigureProcess(file: string, context: string): string {
   const environment = { ...process.env };
   // Cờ của tiến trình cha (web xem trước, bộ chạy test) không được truyền sang file hình.
   delete environment.NODE_OPTIONS;
@@ -89,5 +96,5 @@ export function runFigure(file: string, idPrefix: string): CheckedSvg {
         : "";
     throw new Error(`${result.error}${hint}`);
   }
-  return checkSvg(result.svg, idPrefix);
+  return result.svg;
 }
