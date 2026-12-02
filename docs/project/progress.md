@@ -10,7 +10,7 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **Tốc độ trình đọc:** S0, F1, F2, F3-B, F5, G4, G2 **Đạt** (chủ dự án xác nhận 02/12/2026). Còn lại, không làm lúc này: Q1 (nhớ ngắn hạn `current.json`) chờ số đo với Supabase thật và `canReadMany` chờ web bán sách, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
 - **Đang chờ chủ dự án:** quyết có làm tiếp M6 (web bán sách) hay không, và khi nào. Việc theo dõi bên dưới không chặn; thêm F1 của [đánh giá M5](../reviews/2026-12-02-m5-overall.md) (xem khung mô phỏng trong trang bài bằng trình duyệt của bạn, ngay trong sách này).
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** **M6.3 "Đọc tiếp" ở trang sách FastDocs** (chủ dự án yêu cầu 02/12/2026). Tiêu chí đã viết ở `plan.md`, **chờ chủ dự án duyệt**, nhất là R1 (thư viện lên 0.31.0); chưa viết mã. M6.1 và M6.2 đã Đạt.
+- **Việc tiếp theo theo lộ trình:** **M6.3 ("Đọc tiếp" ở trang sách FastDocs) đang Chờ bạn kiểm.** Làm bảng 7 dòng trong mục M6.3 của `plan.md`, rồi báo Đạt hoặc nêu lỗi.
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -57,6 +57,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | Sách kiểm thử đầy đủ `calculus-models` | **Đạt** | 02/12/2026 | `b595571` |
 | M6.1 Gắn mdx-books vào FastDocs (nơi lưu thư mục máy, 5 sách mẫu) | **Đạt** | 02/12/2026 | `62b848b` (mdx-book), `89917ba` (fastdocs) |
 | M6.2 Nối tiến độ đọc cho sách đã đăng ở FastDocs (gói 0.30.0) | **Đạt** | 02/12/2026 | `6e13231` (mdx-book), `fc86210` (fastdocs) |
+| M6.3 "Đọc tiếp" ở trang sách FastDocs (gói 0.31.0) | **Chờ bạn kiểm** | | `0592f90` (mdx-book), `92e1c8c` (fastdocs) |
 | Tốc độ trình đọc S0 (thước đo, test chặn lùi) | **Đạt** | 02/12/2026 | `709644a` |
 | Tốc độ trình đọc F1 (nhớ biên dịch theo cuốn) | **Đạt** | 02/12/2026 | `3738f29` |
 | Tốc độ trình đọc F2 (nhớ hình và mô phỏng trên đĩa) | **Đạt** | 02/12/2026 | `c4c699d` |
@@ -67,6 +68,15 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M6 Web bán sách | Tạm dừng | | |
 
 ## Nhật ký
+
+### 02/12/2026: M6.3, "Đọc tiếp" ở trang sách FastDocs (Chờ bạn kiểm)
+
+- **Đã làm:** (mdx-book) gói **0.31.0**: `mdx-books/reader` xuất thêm `StartReading`; test mở rộng; `changelog.md`; `npm run check` đạt (42 file, 807 test). (FastDocs) cài 0.31.0; hàm `getReadableChapterLessons`; thành phần `MdxStartReading`; trang sách đã đăng hiện "Bắt đầu đọc" / "Đọc thử miễn phí" / "Đọc tiếp: <bài>", sách cũ giữ nút cũ.
+- **Cách xem:** ở thư mục fastdocs chạy `npx next dev -p 3100`, mở `http://localhost:3100/books/calculus-intro` (vai Học viên) và `/books/calculus-models` (vai Khách); làm bảng 7 dòng của M6.3.
+- **Đã kiểm:** FastDocs `typecheck`, `test` (49, thêm 3 test mới), `test:style`, `build` đạt. Dò HTML theo vai: khách và học viên chưa mua sách `calculus-models` thấy "Đọc thử miễn phí" dẫn tới bài miễn phí đầu; học viên cuốn đã mua và admin thấy "Bắt đầu đọc"; sách cũ nút cũ. Trình duyệt: học viên đánh dấu bài 1 thì trang sách hiện "Đọc tiếp: Từ cát tuyến đến tiếp tuyến" dẫn đúng bài 2; khách đánh dấu hết ba bài miễn phí thì về "Đọc thử miễn phí", mới đánh dấu bài 1 thì "Đọc tiếp: Giới hạn của dãy số" (không bao giờ tới bài khóa). Đã xóa dấu thử.
+- **Lưu ý:** khung mua hàng bên phải trang sách (`PlanSelector`) vẫn giữ liên kết "Đọc thử Chương 1 miễn phí" riêng; sách `block-samples` không có bài chính miễn phí nên khách không thấy nút.
+- **Chưa kiểm:** điện thoại thật, Firefox/Safari, Supabase thật.
+- **Việc tiếp theo:** bạn kiểm và báo Đạt hoặc nêu lỗi.
 
 ### 02/12/2026: M6.3, viết tiêu chí "Đọc tiếp" ở trang sách
 
