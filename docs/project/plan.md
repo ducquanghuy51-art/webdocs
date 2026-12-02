@@ -392,7 +392,7 @@ Mỗi nhóm hiện trên trang xem trước. Duyệt theo ba mức; cả M1 ch�
 
 Tiêu chí chi tiết của M2 đến M5 được viết và duyệt **trước khi bắt đầu từng mốc**.
 
-### Các nhóm trong M3 (đề xuất ngày 02/12/2026, **chưa duyệt**)
+### Các nhóm trong M3 (đã duyệt ngày 02/12/2026, theo đúng đề xuất)
 
 Chia dòng M3 ở bảng lộ trình thành 5 nhóm, làm lần lượt, theo thiết kế vận hành đã chốt ở [operations.md](../technical/operations.md). Mỗi nhóm có tiêu chí riêng, viết và duyệt trước khi làm. Cuối M3 có lần xem tổng thể.
 

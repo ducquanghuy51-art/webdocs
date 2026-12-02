@@ -7,8 +7,8 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
 - **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) chưa làm.
-- **Đang chờ chủ dự án:** duyệt cách chia 5 nhóm của M3 trong [plan.md](plan.md).
-- **Việc tiếp theo theo lộ trình:** chủ dự án duyệt cách chia nhóm M3; sau đó viết tiêu chí nhóm 1 để duyệt trước khi làm.
+- **Đang chờ chủ dự án:** chưa có.
+- **Việc tiếp theo theo lộ trình:** viết tiêu chí M3 nhóm 1 (đăng ra thư mục trên máy) để chủ dự án duyệt trước khi làm.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
