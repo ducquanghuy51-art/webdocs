@@ -61,6 +61,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
 
+### 02/12/2026: kế hoạch sửa tốc độ trình đọc
+
+- **Đã làm:** theo yêu cầu của chủ dự án, viết phần 2 (kế hoạch sửa) của [bản đánh giá tốc độ](../reviews/2026-12-02-reading-speed.md): đo thêm bản `build` và sách đã đăng (mã G1 đến G5), ngân sách tốc độ cho cả 5 cuốn, cách xử lý từng mã (S0, F1 đến F6, G1 đến G5), một câu hỏi cần quyết (Q1) và thứ tự làm. **Chưa sửa mã nào**; kế hoạch chưa vào `plan.md`.
+- **Cách xem:** mở file đánh giá, mục 2.
+- **Đã kiểm:** đo `curl` trên bản `build` (sách đã đăng 16 đến 70 ms; gzip 302 KB còn 23 KB). **Chưa kiểm:** mọi cách sửa chỉ là đề xuất; chưa đo trong trình duyệt, với Supabase hay `canRead` thật.
+- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm sách `calculus-models`. Kế hoạch tốc độ chờ bạn duyệt và bảo bắt đầu; nếu duyệt, bước đầu là S0.
+
 ### 02/12/2026: đánh giá tốc độ tải và đọc bài
 
 - **Đã làm:** theo yêu cầu của chủ dự án, đo và lưu [bản đánh giá](../reviews/2026-12-02-reading-speed.md) (F1 đến F6). Không sửa mã. Kết luận chính: web xem trước `npm run dev` biên dịch lại cả 5 cuốn sách ở mỗi lần mở trang (3 đến 4 giây), cộng chi phí tiến trình con cho hình và mô phỏng, nạp tô màu mã, và bài nhúng dữ liệu hai lần.
