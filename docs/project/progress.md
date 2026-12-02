@@ -6,10 +6,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b), M4 và M5 đã đóng** (02/12/2026). **M6 (web bán sách) tạm dừng** theo yêu cầu của chủ dự án (02/12/2026). Việc chen ngang: **sách kiểm thử đầy đủ** `calculus-models`; tiêu chí đã viết, **chờ duyệt**.
-- **Đang chờ chủ dự án:** duyệt tiêu chí "Sách kiểm thử đầy đủ" trong [plan.md](plan.md) (bốn quyết định K1 đến K4: chủ đề "Giải tích qua mô hình", nội dung AI soạn chỉ để kiểm tính năng, vị trí và dung lượng, làm một lượt báo một lần). Việc theo dõi bên dưới không chặn; thêm F1 của [đánh giá M5](../reviews/2026-12-02-m5-overall.md).
+- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b), M4 và M5 đã đóng** (02/12/2026). **M6 (web bán sách) tạm dừng** theo yêu cầu của chủ dự án. Việc chen ngang **"Sách kiểm thử đầy đủ" `calculus-models` đã làm xong, chờ bạn kiểm** (đi hết Sổ kiểm tính năng ở trang cuối sách).
+- **Đang chờ chủ dự án:** kiểm sách `calculus-models` theo bảng 8 dòng trong [plan.md](plan.md) mục "Sách kiểm thử đầy đủ" và báo "Đạt" hoặc chỗ lỗi; quyết có làm tiếp M6 hay không. Việc theo dõi bên dưới không chặn; thêm F1 của [đánh giá M5](../reviews/2026-12-02-m5-overall.md) (xem khung mô phỏng trong trang bài bằng trình duyệt của bạn, ngay trong sách này).
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** khi chủ dự án duyệt, soạn sách kiểm thử `calculus-models`; sau đó chủ dự án quyết làm tiếp M6 hay việc khác.
+- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm sách thử đầy đủ; sau khi bạn xác nhận Đạt (hoặc sau khi sửa lỗi bạn báo), bạn quyết làm tiếp M6 hay việc khác.
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -53,13 +53,22 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M5.4 3D và cấu tạo phân tử | **Đạt** | 02/12/2026 | `89b5478` |
 | M5.5 Xem tổng thể M5 | **Đạt** | 02/12/2026 | `06df0da` |
 | M5 Tương tác | **Đạt** (đã đóng) | 02/12/2026 | `06df0da` |
-| Sách kiểm thử đầy đủ `calculus-models` | Chưa làm (tiêu chí chờ duyệt) | | |
+| Sách kiểm thử đầy đủ `calculus-models` | Chờ bạn kiểm | | `b595571` |
 | M6.1 Khung web và đọc sách qua cổng | Chưa làm (M6 tạm dừng) | | |
 | M6 Web bán sách | Tạm dừng | | |
 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: sách kiểm thử đầy đủ `calculus-models`
+
+- **Đã làm:** (1) Cuốn **"Giải tích qua mô hình"** (`books/calculus-models/`, khoảng 10.200 từ): bìa do mã tạo, 5 chương, **13 bài** (kế hoạch ghi khoảng 14; không thêm bài chỉ cho đủ số), đầu sách (Lời nói đầu, Hướng dẫn kiểm thử, Bảng ký hiệu), cuối sách (Bảng thuật ngữ, Tài liệu tham khảo 4 mục, **Sổ kiểm tính năng** 8 nhóm A đến H, 54 dòng; danh sách định lý tự lập). Dùng đủ **33 loại khối và thẻ `Ref`**, bảng thường căn cột, chú thích, mã 5 ngôn ngữ, ba hình `*.fig.ts` (`fastcalc.js`) và một ảnh PNG có `alt`, năm mô phỏng (con lắc HTML, thử tấn công, parabol `fastcalc.js`, nước `3dmol`, lập phương `fastgeo`), âm thanh, video. `book.yaml` có `subtitle`, 2 đoạn mô tả, `cover`, `preview`, `levels` riêng, `theorem-list`. **Chênh so với tiêu chí:** phần đọc thử gồm cả chương 1, Lời nói đầu, Hướng dẫn kiểm thử, Bảng ký hiệu và **Sổ kiểm tính năng** (để khách mở được sổ). (2) `tests/calculus-models.test.ts` (16 test): cấu trúc, **mọi thẻ của `BLOCKS` đều được dùng**, mã không trùng, số liệu toán tính lại bằng cách khác (sai phân đối xứng, tổng điểm giữa 100.000 đoạn, hình thang = trung bình tổng trái và phải, Simpson = (2 điểm giữa + hình thang)/3, chia đôi 60 bước, dò lưới), tìm kiếm có và không dấu, khách không lấy được chữ nào của bài khóa qua cổng, mô phỏng và âm thanh khóa, đăng và đọc lại. (3) `test:host` đăng thêm cuốn này và dò 4 bước mới (khách, 5 mô phỏng, âm thanh và video, tìm kiếm): **36 bước**. (4) `docs/authoring/book-structure.md` mục 10 liệt kê ba sách mẫu.
+- **Cách xem:** `npm run book:build -- books/calculus-models`; `npm run dev`, mở trang sách "Giải tích qua mô hình", rồi trang cuối "Sổ kiểm tính năng". Đăng thử: `npm run book:publish -- books/calculus-models .published 1.0.0`, mở mục "Sách đã đăng", đổi "Khách chưa mua" và "Người đã mua".
+- **Đã kiểm:** `npm run check` đạt (kiểm kiểu, **775 test**, build); `npm run test:host` đạt 36 bước. AI tự đi trên bản build (`next build` + `next start`, cổng 3300): 20 trang đọc được, **không lỗi công thức KaTeX**; trang sách, bìa, ba hình `*.fig.ts` (đã sửa hình "khuyết" ở bài 1: thêm điểm rỗng tại x = 1), ảnh PNG, **năm mô phỏng mở thẳng địa chỉ** (con lắc đo "T ≈ 2,01 s", thử tấn công ghi BỊ CHẶN, parabol, nước, lập phương), âm thanh có trình phát, video chỉ có nút, chủ đề Đêm, **"Đánh dấu đã học" (còn sau khi tải lại)**, ô xem nhanh khi bấm dẫn chiếu, tài liệu tham khảo `[1]`, danh sách định lý, khu "Sách đã đăng" với khách (nhãn Khóa đúng), 4 mức bài tập riêng.
+- **Chưa kiểm:** khung mô phỏng nhúng **trong trang bài** bằng trình duyệt thật (F1 của đánh giá M5: trình duyệt trong ứng dụng chặn khung nhúng từ địa chỉ có tiêu đề bảo mật; bạn tự xem trong sách này); nghe âm thanh và phát video thật; tắt JavaScript; Firefox, Safari; điện thoại thật; ba cỡ khung và bốn cỡ chữ chỉ xem lướt; nội dung chưa chuyên gia duyệt. AI **không** đi lần lượt từng dòng của Sổ kiểm tính năng ở người đã mua (khách thì đã xem danh mục) vì không có người dùng thật; việc đó là phần bạn làm. Hình tiếp tuyến ở bài 2.1 có một chấm ở gốc tọa độ (đỉnh parabol), chưa bỏ.
+- **Lỗi hoặc chỗ vướng:** gõ trực tiếp nội dung có chữ trong khối lệnh dài của bash làm hỏng lệnh (dùng công cụ ghi file thay thế); phần chạy `test:host` ban đầu chèn nhầm vị trí (sửa ngay, đã có test).
+- **Tiếp theo:** bạn kiểm theo bảng 8 dòng, báo Đạt hoặc chỗ lỗi; sau đó quyết làm tiếp M6 hay việc khác.
 
 ### 02/12/2026: tạm dừng M6; viết tiêu chí sách kiểm thử đầy đủ
 

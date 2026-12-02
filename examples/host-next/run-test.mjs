@@ -325,7 +325,7 @@ try {
   expect(modelsFree.status === 200 && !modelsFree.text.includes("lock-card") && modelsFree.text.includes("Giới hạn của hàm số"), "sách kiểm thử: khách đọc được bài đọc thử limit-idea");
   const modelsPreface = await get(`${models}/preface`, { cookie: guest });
   expect(modelsPreface.status === 200 && !modelsPreface.text.includes("lock-card"), "sách kiểm thử: khách đọc được Lời nói đầu");
-  for (const lesson of ["tangent-line", "pendulum", "feature-checklist"]) {
+  for (const lesson of ["tangent-line", "pendulum", "glossary"]) {
     const page = await get(`${models}/${lesson}`, { cookie: guest });
     expect(page.status === 200 && page.text.includes("lock-card") && !page.text.includes("<iframe") && !page.text.includes("Chu kỳ của con lắc nhỏ") && !page.text.includes("Độ dốc của một đường thẳng"), `sách kiểm thử: khách phải thấy màn hình khóa ở ${lesson}, không lộ nội dung`);
   }

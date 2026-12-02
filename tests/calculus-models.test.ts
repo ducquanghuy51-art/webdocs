@@ -13,7 +13,7 @@ import { createReaderGate, publishBook, type CanRead } from "../src/server/index
 
 const FOLDER = "books/calculus-models";
 const BOOK = "calculus-models";
-const FREE = ["preface", "how-to-test", "limit-idea", "sequence-limits", "continuity"];
+const FREE = ["preface", "how-to-test", "notation", "limit-idea", "sequence-limits", "continuity", "feature-checklist"];
 
 let compiled: CompiledBook;
 beforeAll(() => {
@@ -60,7 +60,7 @@ describe("sách kiểm thử đầy đủ: cấu trúc", () => {
     expect(compiled.book.front?.map((p) => p.id)).toEqual(["preface", "how-to-test", "notation"]);
     expect(compiled.book.back?.map((p) => p.id)).toEqual(expect.arrayContaining(["glossary", "references", "feature-checklist", "theorem-list"]));
     expect(compiled.lessons).toHaveLength(20);
-    expect(compiled.preview).toEqual(["limits", "preface", "how-to-test"]);
+    expect(compiled.preview).toEqual(["limits", "preface", "how-to-test", "notation", "feature-checklist"]);
   });
 
   it("dùng mọi loại khối trong danh sách của thư viện, và thẻ dẫn chiếu Ref", () => {
@@ -273,7 +273,7 @@ describe("sách kiểm thử đầy đủ: đăng, cổng đọc và tìm kiếm
     expect(catalog.status).toBe("ok");
     if (catalog.status !== "ok") return;
     for (const id of FREE) expect(catalog.access[id], id).toBe("free");
-    for (const id of ["tangent-line", "area", "pendulum", "practice", "feature-checklist"]) expect(catalog.access[id], id).toBe("paid");
+    for (const id of ["tangent-line", "area", "pendulum", "practice", "glossary"]) expect(catalog.access[id], id).toBe("paid");
     const buyer = await gate.catalog(BOOK, "buyer");
     expect(buyer.status === "ok" && buyer.locked).toEqual([]);
     expect(await gate.lesson(BOOK, "limit-idea", "guest")).toMatchObject({ status: "ok" });
@@ -300,7 +300,7 @@ describe("sách kiểm thử đầy đủ: đăng, cổng đọc và tìm kiếm
   });
 
   it("khách không thấy chữ nào của bài khóa qua cổng (bài, xem nhanh, tìm kiếm)", async () => {
-    const paidLessons = compiled.lessons.filter((l) => !FREE.includes(l.id) && l.chapterNumber > 0 && l.chapterNumber !== 1);
+    const paidLessons = compiled.lessons.filter((l) => !FREE.includes(l.id));
     const secrets = new Set<string>();
     // Tên bài, tên chương nằm trong mục lục công khai nên không tính là bí mật.
     const open = JSON.stringify([compiled.book, ...compiled.lessons.filter((l) => FREE.includes(l.id))]);
