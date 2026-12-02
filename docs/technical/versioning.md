@@ -19,13 +19,13 @@ Dữ liệu sách đã đăng có hai số riêng, **không đi theo số của 
 
 | Số | Nằm ở | Hiện là | Tăng khi |
 |---|---|---|---|
-| `FORMAT_VERSION` | `book.json`, từng `lessons/<id>.json` (`formatVersion`); hằng số trong `mdx-books/core` | **9** | Dạng JSON của bài hoặc sách đổi không tương thích (thêm loại nút, đổi tên trường) |
+| `FORMAT_VERSION` | `book.json`, từng `lessons/<id>.json` (`formatVersion`); hằng số trong `mdx-books/core` | **10** | Dạng JSON của bài hoặc sách đổi không tương thích (thêm loại nút, đổi tên trường) |
 | `publishFormat` | `current.json`, `manifest.json`, `provenance.json`; hằng số `PUBLISH_FORMAT` | **1** | Cách bố trí thư mục đã đăng hoặc dạng `manifest.json` đổi không tương thích |
 
 Quy tắc:
 
 - **`publishFormat` lạ thì từ chối.** Cổng đọc và các lệnh coi `current.json` và `manifest.json` có số khác số của gói là sách không đọc được (cổng trả "không có"), không đoán.
-- **`FORMAT_VERSION` đổi thì phải đăng lại sách.** Thư viện hiện **không** tự kiểm `formatVersion` lúc đọc bài; bên dùng nên so `formatVersion` của bài với `FORMAT_VERSION` của gói đã cài, khác thì không hiển thị và báo lỗi (có ví dụ ở [host-guide.md](host-guide.md)). Mỗi bản đăng ghi `formatVersion` trong `manifest.json` nên biết được bản nào dựng bằng định dạng nào.
+- **Đọc `FORMAT_VERSION`:** thư viện hiện **không** tự kiểm `formatVersion` lúc đọc bài; bên dùng nên so `formatVersion` của bài với `FORMAT_VERSION` của gói đã cài (ví dụ ở [host-guide.md](host-guide.md)). Từ 10 (thêm `Simulation`), quy tắc cho bên đọc: **từ chối khi `formatVersion` LỚN HƠN số của gói** (sách dựng bằng thư viện mới hơn); **số nhỏ hơn vẫn đọc được** khi dạng cũ vẫn là một phần của dạng mới. Mỗi bản đăng ghi `formatVersion` trong `manifest.json` nên biết được bản nào dựng bằng định dạng nào.
 - Thêm trường **tùy chọn** vào dữ liệu không phải thay đổi phá vỡ: không tăng số.
 - Mỗi lần tăng một trong hai số đều phải có dòng trong [changelog.md](changelog.md) nói rõ cách chuyển.
 

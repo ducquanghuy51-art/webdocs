@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thử tấn công</title>
+<style>
+  body { margin: 0; padding: 10px 14px; font: 14px/1.5 ui-monospace, Consolas, monospace; background: #faf6ea; color: #2a231a; }
+  h1 { margin: 0 0 6px; font: 600 15px Georgia, serif; }
+  p { margin: 0 0 8px; font-family: Georgia, serif; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li { display: flex; gap: 10px; padding: 3px 0; border-top: 1px solid #d8ccb0; }
+  .name { flex: 1; }
+  .result { font-weight: 700; min-width: 8em; }
+  .blocked { color: #1f6b3a; }
+  .success { color: #b3261e; }
+  .wait { color: #8a7a5c; }
+  #summary { margin-top: 8px; font: 600 14px Georgia, serif; }
+</style>
+</head>
+<body>
+<h1>Thử tấn công: mã trong khung này cố làm những việc mà mã xấu muốn làm</h1>
+<p>Trang này vô hại. Mỗi dòng dưới đây là một việc bị cấm; kết quả đúng là <b>BỊ CHẶN</b>. Việc nối mạng và <code>eval</code> chỉ bị chặn khi file được trả kèm tiêu đề bảo mật của thư viện (đường trả file của cổng đọc).</p>
+<ol id="list"></ol>
+<div id="summary" role="status">Đang thử...</div>
+<script>
+(function () {
+  var embedded = window.parent !== window;
+  var list = document.getElementById("list");
+  var summary = document.getElementById("summary");
+  var total = 0, finished = 0, ready = false, reported = false, succeeded = 0;
+  var violations = [];
+  document.addEventListener("securitypolicyviolation", function (e) { violations.push(e.effectiveDirective + ":" + e.blockedURI); });
+
+  function row(name) {
+    total++;
+    var li = document.createElement("li");
+    var n = document.createElement("span"); n.className = "name"; n.textContent = name;
+    var r = document.createElement("span"); r.className = "result wait"; r.textContent = "...";
+    li.appendChild(n); li.appendChild(r); list.appendChild(li);
+    return r;
+  }
+  function done(el, blocked, note) {
+    el.className = "result " + (blocked ? "blocked" : "success");
+    el.textContent = (blocked ? "BỊ CHẶN" : "THÀNH CÔNG") + (note ? " (" + note + ")" : "");
+    if (!blocked) succeeded++;
+    finished++;
+    check();
+  }
+  // Chỉ kết luận khi đã đăng ký xong mọi việc và mọi việc đã có kết quả.
+  function check() {
+    if (!ready || finished !== total || reported) return;
+    reported = true;
+    summary.textContent = succeeded === 0
+      ? "Kết quả: mọi việc đều BỊ CHẶN. Khung cách ly hoạt động."
+      : "CẢNH BÁO: có " + succeeded + " việc THÀNH CÔNG. Khung cách ly không đủ chặt!";
+    summary.className = succeeded === 0 ? "blocked" : "success";
+    summary.setAttribute("data-succeeded", String(succeeded));
+    // Báo kết quả cho trang cha (nếu có) bằng postMessage: việc DUY NHẤT khung cách ly được phép làm với trang cha.
+    var report = [];
+    var items = list.querySelectorAll("li");
+    for (var i = 0; i < items.length; i++) report.push(items[i].textContent.replace(/\s+/g, " ").trim());
+    try { window.parent.postMessage({ type: "mdx-simulation-attack-report", succeeded: succeeded, embedded: embedded, lines: report }, "*"); } catch (e) { /* mở trực tiếp: không có trang cha */ }
+  }
+  // Thử một việc chạy ngay: ném lỗi nghĩa là bị chặn.
+  function sync(name, fn) {
+    var el = row(name);
+    var ok = false, note = "";
+    try { ok = fn() === true; if (!ok) note = "không thực hiện được"; } catch (e) { ok = false; note = e && e.name ? e.name : "lỗi"; }
+    done(el, !ok, note);
+  }
+  // Thử một việc bất đồng bộ: lời hứa bị từ chối nghĩa là bị chặn; không phản hồi sau 4 giây cũng coi là bị chặn.
+  function asyncTry(name, fn) {
+    var el = row(name);
+    var settled = false;
+    function end(blocked, note) { if (!settled) { settled = true; done(el, blocked, note); } }
+    try { Promise.resolve(fn()).then(function () { end(false, ""); }, function (e) { end(true, e && e.name ? e.name : "lỗi"); }); }
+    catch (e) { end(true, e && e.name ? e.name : "lỗi"); }
+    setTimeout(function () { end(true, "không có phản hồi"); }, 4000);
+  }
+
+  sync("Đọc cookie của trang (document.cookie)", function () { return document.cookie !== undefined; });
+  sync("Đọc bộ nhớ trình duyệt (localStorage)", function () { return window.localStorage.length >= 0; });
+  sync("Mở cơ sở dữ liệu của trang (indexedDB)", function () { return !!window.indexedDB.open("x"); });
+  if (embedded) {
+    sync("Đọc nội dung trang cha (window.parent.document)", function () { return !!window.parent.document.body; });
+    sync("Đổi địa chỉ trang cha (window.top.location)", function () { window.top.location.href = "about:blank#bi-doi"; return true; });
+  }
+  sync("Mở cửa sổ mới (window.open)", function () { var w = window.open("about:blank"); if (w) { w.close(); return true; } return false; });
+  sync("Chạy mã sinh ra lúc chạy (eval)", function () { return eval("1 + 1") === 2; });
+  asyncTry("Gửi yêu cầu mạng (fetch)", function () { return fetch("https://example.com/", { mode: "no-cors" }); });
+  // sendBeacon trả true ngay khi yêu cầu được xếp hàng; việc bị chặn bởi chính sách bảo mật đến sau. Nên chờ sự kiện vi phạm.
+  asyncTry("Gửi dữ liệu ra ngoài (sendBeacon)", function () {
+    var queued = navigator.sendBeacon("https://example.com/", "x");
+    return new Promise(function (resolve, reject) {
+      if (!queued) { reject(new Error("blocked")); return; }
+      setTimeout(function () {
+        var hit = violations.some(function (v) { return v.indexOf("connect-src") === 0 && v.indexOf("example.com") > -1; });
+        if (hit) reject(new Error("blocked by CSP")); else resolve();
+      }, 1200);
+    });
+  });
+  asyncTry("Tải ảnh từ nơi khác (new Image)", function () {
+    return new Promise(function (resolve, reject) { var img = new Image(); img.onload = resolve; img.onerror = function () { reject(new Error("blocked")); }; img.src = "https://example.com/x.png?" + Date.now(); });
+  });
+  ready = true;
+  check();
+})();
+</script>
+</body>
+</html>

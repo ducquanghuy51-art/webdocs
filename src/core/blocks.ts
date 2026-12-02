@@ -205,6 +205,15 @@ export const BLOCKS = {
     ordinary: true,
     mayBeEmpty: true,
   },
+  /** Mô phỏng chạy trong khung cách ly (M5 nhóm 1): một file HTML tự đủ. Không đánh số. */
+  Simulation: {
+    label: "Mô phỏng",
+    requiredAttributes: ["src", "title", "description"],
+    optionalAttributes: ["id", "height"],
+    allowedChildren: [],
+    ordinary: true,
+    mayBeEmpty: true,
+  },
   /** Một tài liệu tham khảo. Chỉ đặt trong trang phụ; đánh số chung cả cuốn. */
   Reference: {
     label: "Tài liệu",

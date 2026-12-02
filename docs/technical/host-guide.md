@@ -105,13 +105,17 @@ return (
 
 Ô tìm kiếm là biểu mẫu `GET` nên **chạy cả khi tắt JavaScript**; kết quả đã lọc theo quyền ở `gate.search` (người chưa mua chỉ khớp được tên bài, tên chương của bài khóa). Chi tiết và lý do: [search.md](search.md).
 
+### Mô phỏng
+
+Thêm đường trả mô phỏng (`examples/host-next/app/api/simulation/route.js`): gọi `gate.simulation`, **đặt nguyên văn `result.headers`**, rồi đưa `simulationUrl` vào `LessonView`. Chi tiết và lý do: [reader-gate.md](reader-gate.md) mục "Mô phỏng".
+
 ## 5. Kiểm phiên bản dữ liệu
 
-Thư viện chưa tự kiểm `formatVersion` của bài khi đọc. Web nên so với `FORMAT_VERSION` của gói đã cài (xem [versioning.md](versioning.md)):
+Thư viện chưa tự kiểm `formatVersion` của bài khi đọc. Web nên so với `FORMAT_VERSION` của gói đã cài (xem [versioning.md](versioning.md)). **Từ 0.27.0 (`FORMAT_VERSION` 10) nên từ chối khi `formatVersion` LỚN HƠN số của gói** (sách dựng bằng thư viện mới hơn); số nhỏ hơn vẫn đọc được:
 
 ```js
 import { FORMAT_VERSION } from "mdx-books/core";
-if (result.status === "ok" && result.lesson.formatVersion !== FORMAT_VERSION) { /* báo lỗi, cần đăng lại sách */ }
+if (result.status === "ok" && result.lesson.formatVersion > FORMAT_VERSION) { /* báo lỗi, cần đăng lại sách */ }
 ```
 
 ## 6. Đưa sách vào nơi lưu

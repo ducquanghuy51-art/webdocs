@@ -67,7 +67,7 @@ export interface PublishResult {
 
 const BOOK_ID = /^[a-z0-9][a-z0-9-]*$/;
 const LESSON_ID = /^[a-z][a-z0-9-]*$/;
-const ASSET_PATH = /^assets\/(_book|[a-z][a-z0-9-]*)\/[0-9a-f]{32}\.(png|jpg|webp)$/;
+const ASSET_PATH = /^(assets\/(_book|[a-z][a-z0-9-]*)\/[0-9a-f]{32}\.(png|jpg|webp)|simulations\/[a-z][a-z0-9-]*\/[0-9a-f]{32}\.html)$/;
 
 const decoder = new TextDecoder();
 const encoder = new TextEncoder();

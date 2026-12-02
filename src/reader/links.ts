@@ -16,4 +16,10 @@ export type LinkComponent = ElementType;
  * Từ một ảnh của sách ra địa chỉ. `file` là tên do build đặt; `lessonId` là bài chứa ảnh,
  * `null` nếu là ảnh của cả cuốn (bìa). Máy chủ trả ảnh phải kiểm quyền đọc bài đó.
  */
+/**
+ * Từ một mô phỏng ra địa chỉ file HTML. Máy chủ trả file phải gọi `gate.simulation` (kiểm quyền bài chứa mô phỏng) và đặt
+ * đủ `SIMULATION_HEADERS`.
+ */
+export type SimulationUrl = (simulation: { lessonId: string; file: string }) => string;
+
 export type AssetUrl = (asset: { lessonId: string | null; file: string }) => string;

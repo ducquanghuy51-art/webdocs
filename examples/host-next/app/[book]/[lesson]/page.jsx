@@ -1,6 +1,6 @@
 import { BookToc, LessonNav, LessonView, LockedLesson, ReaderOptions, ReaderToolbar } from "mdx-books/reader";
 
-import { assetUrl, currentUser, gate } from "../../../lib/host";
+import { assetUrl, currentUser, gate, simulationUrl } from "../../../lib/host";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +32,7 @@ export default async function LessonRoute({ params }) {
             <BookToc book={catalog.book} lesson={result.lesson} lessonHref={lessonHref} bookHref={`/${book}`} locked={locked} />
             <ReaderOptions />
           </ReaderToolbar>
-          <LessonView lesson={result.lesson} lessonHref={lessonHref} assetUrl={assetUrl(book)} />
+          <LessonView lesson={result.lesson} lessonHref={lessonHref} assetUrl={assetUrl(book)} simulationUrl={simulationUrl(book)} />
           <LessonNav book={catalog.book} lessonId={result.lesson.id} lessonHref={lessonHref} bookHref={`/${book}`} />
         </>
       )}

@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { LineCounter, parseDocument } from "yaml";
 
-import { assetPath, type ImageFile } from "../core/assets.ts";
+import { assetPath, simulationPath, type ImageFile } from "../core/assets.ts";
 import { DEFAULT_LEVELS, ID_PATTERN, type Level } from "../core/blocks.ts";
 import {
   FORMAT_VERSION,
@@ -16,6 +16,7 @@ import { CompileError } from "./errors.ts";
 import { numberBook, type ChapterSource, type LessonSource } from "./number-book.ts";
 import { parseLesson, type LoadedFigure } from "./parse-lesson.ts";
 import { isInside, readImage, type LoadedImage } from "./read-image.ts";
+import { readSimulation, simulationSource, type LoadedSimulation } from "./read-simulation.ts";
 import { figurePath, isImageSource, runFigure } from "./run-figure.ts";
 import { emptyStatementPage, fillStatementPage, hasStatements } from "./statement-list.ts";
 
@@ -224,8 +225,19 @@ export function compileBook(bookFolder: string): CompiledBook {
           found.push({ full, image });
           return { image };
         };
-        const parsed = parseLesson(readText(lessonFile), display(lessonFile), levels, load);
+        const simulations: LoadedSimulation[] = [];
+        const loadSimulation = (src: string): LoadedSimulation => {
+          const loaded = readSimulation(simulationSource(lessonRoot, src));
+          simulations.push(loaded);
+          return loaded;
+        };
+        const parsed = parseLesson(readText(lessonFile), display(lessonFile), levels, load, "lesson", loadSimulation);
         for (const { full } of found) keepImage(parsed.id, full);
+        // File mô phỏng được ghi nhận sau, khi đã biết chắc id của bài.
+        for (const simulation of simulations) {
+          const target = simulationPath(parsed.id, simulation.file);
+          assets.set(target, { path: target, lessonId: parsed.id, file: simulation.file, bytes: simulation.bytes });
+        }
         return { file: display(lessonFile), parsed };
       }),
     };

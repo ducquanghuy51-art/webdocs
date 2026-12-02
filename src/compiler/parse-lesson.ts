@@ -17,7 +17,7 @@ import {
 } from "../core/blocks.ts";
 import type { BlockNode, ColumnAlign, ContentBlock, InlineNode } from "../core/document.ts";
 import { CODE_LANGUAGES, isCodeLanguage } from "../core/languages.ts";
-import type { ImageFile } from "../core/assets.ts";
+import { SIMULATION_HEIGHT, type ImageFile, type SimulationFile } from "../core/assets.ts";
 import type { CheckedSvg } from "./check-svg.ts";
 import { CompileError } from "./errors.ts";
 import { highlightCode } from "./highlight-code.ts";
@@ -96,6 +96,13 @@ export type LoadedFigure = CheckedSvg | { image: ImageFile };
 /** Chạy file hình hoặc đọc ảnh mà `src` trỏ tới. Ném Error với lời giải thích nếu hỏng. */
 export type FigureLoader = (src: string, idPrefix: string) => LoadedFigure;
 
+/** Đọc và kiểm file mô phỏng mà `src` trỏ tới; trả tên file đã đặt theo mã băm. Ném Error nếu hỏng. */
+export type SimulationLoader = (src: string) => { file: string };
+
+const noSimulation: SimulationLoader = () => {
+  throw new Error("Trang phụ chưa nhận mô phỏng.");
+};
+
 export function parseLesson(
   source: string,
   file: string,
@@ -103,6 +110,7 @@ export function parseLesson(
   loadFigure: FigureLoader,
   /** `page`: trang phụ đầu hoặc cuối sách. */
   kind: "lesson" | "page" = "lesson",
+  loadSimulation: SimulationLoader = noSimulation,
 ): ParsedLesson {
   let figureCount = 0;
   const ids: IdEntry[] = [];
@@ -343,6 +351,9 @@ export function parseLesson(
     if (tag === "Figure") {
       Object.assign(block, figureArt(node, attributes.get("src") as string, attributes.get("alt") as string));
     }
+    if (tag === "Simulation") {
+      block.simulation = simulationFile(node, attributes.get("src") as string, attributes.get("description") as string, attributes.get("height"));
+    }
     if (spec.wraps && (block.children.length !== 1 || block.children[0]?.type !== spec.wraps)) {
       fail(
         node,
@@ -364,6 +375,24 @@ export function parseLesson(
       return { figure: { svg: loaded.svg, width: loaded.width, alt } };
     } catch (error) {
       return fail(node, `Hình ${src}: ${(error as Error).message}`);
+    }
+  }
+
+  function simulationFile(node: SyntaxNode, src: string, description: string, height: string | undefined): SimulationFile {
+    let frame: number = SIMULATION_HEIGHT.default;
+    if (height !== undefined) {
+      const value = Number(height);
+      if (!/^\d+$/.test(height) || value < SIMULATION_HEIGHT.min || value > SIMULATION_HEIGHT.max) {
+        fail(node, `height phải là số nguyên từ ${SIMULATION_HEIGHT.min} đến ${SIMULATION_HEIGHT.max} (điểm ảnh).`);
+      }
+      frame = value;
+    }
+    if (!description.trim()) fail(node, "description không được để trống: hãy mô tả mô phỏng bằng chữ.");
+    try {
+      const loaded = loadSimulation(src);
+      return { file: loaded.file, lessonId: meta.id, description: description.trim(), height: frame };
+    } catch (error) {
+      return fail(node, `Mô phỏng ${src}: ${(error as Error).message}`);
     }
   }
 

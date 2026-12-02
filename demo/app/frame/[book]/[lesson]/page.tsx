@@ -9,6 +9,7 @@ import { DemoPreview } from "../../../../components/demo-preview";
 import { ErrorBox } from "../../../../components/error-box";
 import { ThemedArea } from "../../../../components/theme-choice";
 import { demoAssetUrl } from "../../../../lib/asset-url";
+import { demoSimulationUrl } from "../../../../lib/simulation-url";
 import { loadLesson } from "../../../../lib/books";
 
 export const dynamic = "force-dynamic";
@@ -42,7 +43,12 @@ export default async function LessonFramePage({
               />
               <ReaderOptions />
             </ReaderToolbar>
-            <LessonView lesson={document} lessonHref={lessonHref} assetUrl={demoAssetUrl(bookPath)} />
+            <LessonView
+              lesson={document}
+              lessonHref={lessonHref}
+              assetUrl={demoAssetUrl(bookPath)}
+              simulationUrl={demoSimulationUrl(bookPath)}
+            />
             {document.part ? null : <LessonDone bookId={bookData.id} lessonId={document.id} />}
             <LessonNav
               book={bookData}

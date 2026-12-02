@@ -7,6 +7,9 @@
 import {
   assetContentType,
   DEFAULT_RESULT_LIMIT,
+  isSimulationFile,
+  simulationPath,
+  SIMULATION_HEADERS,
   findPreview,
   MANIFEST_FILE,
   parseQuery,
@@ -84,6 +87,13 @@ export type AssetResult =
   | { status: "notfound" }
   | { status: "error" };
 
+/** Mô phỏng: `headers` là bộ tiêu đề bắt buộc (SIMULATION_HEADERS) cộng `Cache-Control` theo gợi ý. Web đặt nguyên văn. */
+export type SimulationResult =
+  | { status: "ok"; bytes: Uint8Array; headers: Record<string, string>; cache: CacheHint }
+  | { status: "locked" }
+  | { status: "notfound" }
+  | { status: "error" };
+
 export type PreviewGateResult = PreviewResult | { status: "notfound" };
 
 /** Kiểu nằm ở `core` (`SearchOutcome`) để thành phần hiển thị dùng được; tên cũ giữ cho bên dùng cổng đọc. */
@@ -100,6 +110,8 @@ export interface ReaderGate<U> {
   /** `lessonId` là bài chứa ảnh; `null` cho ảnh bìa (luôn công khai). */
   asset(bookId: string, lessonId: string | null, file: string, user: U): Promise<AssetResult>;
   preview(bookId: string, lessonId: string, targetId: string, user: U): Promise<PreviewGateResult>;
+  /** File HTML của một mô phỏng: quyền đi theo bài chứa mô phỏng. */
+  simulation(bookId: string, lessonId: string, file: string, user: U): Promise<SimulationResult>;
 }
 
 const BOOK_ID = /^[a-z0-9][a-z0-9-]*$/;
@@ -249,6 +261,26 @@ export function createReaderGate<U>(options: ReaderGateOptions<U>): ReaderGate<U
         if (decision === "locked") return { status: "locked" };
         const bytes = await readListed(bookId, snap, `assets/${lessonId}/${file}`);
         return bytes ? { status: "ok", bytes, contentType: type, cache: page.access === "free" ? "public" : "private" } : { status: "notfound" };
+      }, { status: "error" }),
+
+    simulation: (bookId, lessonId, file, user) =>
+      guarded<SimulationResult>(async () => {
+        if (!LESSON_ID.test(lessonId) || !isSimulationFile(file)) return { status: "notfound" };
+        const snap = await snapshot(bookId);
+        const page = snap?.pages.get(lessonId);
+        if (!snap || !page) return { status: "notfound" };
+        const decision = await decide(bookId, page, user);
+        if (decision === "error") return { status: "error" };
+        if (decision === "locked") return { status: "locked" };
+        const bytes = await readListed(bookId, snap, simulationPath(lessonId, file));
+        if (!bytes) return { status: "notfound" };
+        const cache: CacheHint = page.access === "free" ? "public" : "private";
+        return {
+          status: "ok",
+          bytes,
+          cache,
+          headers: { ...SIMULATION_HEADERS, "Cache-Control": cache === "public" ? "public, max-age=60" : "private, no-store" },
+        };
       }, { status: "error" }),
 
     search: (bookId, query, user, options) =>

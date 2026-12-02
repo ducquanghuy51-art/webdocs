@@ -88,7 +88,9 @@ try {
   run("mdx-books publish", process.execPath, [cli, "publish", path.join(root, "books", "calculus-intro"), store, "host-test"], { cwd: app });
   const cover = JSON.parse(readFileSync(path.join(store, "calculus-intro", "versions", "r1", "book.json"), "utf8")).cover?.file;
   expect(typeof cover === "string", "sách mẫu không có ảnh bìa");
-  pass("đã đăng r1 vào thư mục tạm");
+  // Sách thứ hai có mô phỏng; không khai `preview` nên mọi bài đều khóa (khách bị từ chối, người mua đọc được).
+  run("mdx-books publish (sách có mô phỏng)", process.execPath, [cli, "publish", path.join(root, "books", "block-samples"), store], { cwd: app });
+  pass("đã đăng r1 vào thư mục tạm (cả sách mẫu và sách thử khối có mô phỏng)");
 
   step("4. next build");
   const env = { ...process.env, MDX_PUBLISHED_DIR: store, NEXT_TELEMETRY_DISABLED: "1" };
@@ -197,6 +199,44 @@ try {
   const missing = await get(`/khong-co/search?q=${enc("dao ham")}`, { cookie: buyer });
   expect(missing.status === 200 && missing.text.includes("Không tìm thấy sách này.") && !missing.text.includes("<mark>"), "tìm trong sách không có phải báo không có sách");
   pass("tìm trong sách không tồn tại không lộ gì");
+
+  // ---- Mô phỏng ----
+  const simBase = "/block-samples/sample-simulations";
+  const buyerSim = await get(simBase, { cookie: buyer });
+  const frames = [...buyerSim.text.matchAll(/<iframe[^>]*>/g)].map((m) => m[0]);
+  expect(buyerSim.status === 200 && frames.length === 2, `trang bài mô phỏng của người mua phải có đúng 2 khung (có ${frames.length})`);
+  expect(frames.every((tag) => tag.includes('sandbox="allow-scripts"')) && !buyerSim.text.includes("allow-same-origin"), "mọi khung mô phỏng phải là sandbox=\"allow-scripts\" và không có allow-same-origin");
+  expect(frames.every((tag) => tag.includes('referrerPolicy="no-referrer"') && tag.includes('allow=""')), "khung mô phỏng phải có referrerPolicy và allow rỗng");
+  pass("người mua: trang bài có 2 khung sandbox=allow-scripts, không allow-same-origin");
+
+  const simUrls = frames.map((tag) => /src="([^"]+)"/.exec(tag)[1].replaceAll("&amp;", "&"));
+  const guestSim = await get(simBase, { cookie: guest });
+  expect(guestSim.status === 200 && guestSim.text.includes("lock-card") && !guestSim.text.includes("<iframe") && !guestSim.text.includes("Chu kỳ của con lắc nhỏ"), "khách: bài có mô phỏng phải hiện màn hình khóa, không có khung, không có chú thích của bài");
+  for (const url of simUrls) {
+    const asGuest = await fetch(`${BASE}${url}`, { headers: { cookie: guest } });
+    const body = await asGuest.text();
+    expect(asGuest.status === 403 && !body.includes("<canvas") && !body.includes("<script"), `khách phải bị từ chối khi lấy mô phỏng (nhận ${asGuest.status})`);
+  }
+  pass("khách: bài khóa hiện màn hình khóa; địa chỉ mô phỏng trả 403, không có nội dung");
+
+  for (const url of simUrls) {
+    const asBuyer = await fetch(`${BASE}${url}`, { headers: { cookie: buyer } });
+    const csp = asBuyer.headers.get("content-security-policy") ?? "";
+    expect(asBuyer.status === 200 && (asBuyer.headers.get("content-type") ?? "").startsWith("text/html"), `người mua phải lấy được mô phỏng (nhận ${asBuyer.status})`);
+    expect(csp.startsWith("sandbox allow-scripts;") && csp.includes("connect-src 'none'") && csp.includes("default-src 'none'") && !csp.includes("unsafe-eval") && !csp.includes("allow-same-origin"), `thiếu tiêu đề bảo mật Content-Security-Policy đúng (nhận: ${csp})`);
+    expect(asBuyer.headers.get("x-content-type-options") === "nosniff" && asBuyer.headers.get("referrer-policy") === "no-referrer", "thiếu nosniff hoặc no-referrer");
+    expect((asBuyer.headers.get("cache-control") ?? "").includes("no-store"), "mô phỏng của bài khóa phải private, no-store");
+    expect((await asBuyer.text()).includes("<script"), "nội dung mô phỏng không đúng");
+  }
+  pass("người mua: lấy được mô phỏng, đủ tiêu đề bảo mật (sandbox, connect-src none, nosniff, no-referrer, no-store)");
+
+  const simQuery = (extra) => `/api/simulation?${new URLSearchParams({ book: "block-samples", lesson: "sample-simulations", ...extra })}`;
+  const file = /file=([0-9a-f]{32}\.html)/.exec(simUrls[0])[1];
+  for (const probe of [simQuery({ file: "../book.json" }), simQuery({ file: "pendulum.html" }), simQuery({ file: `${"b".repeat(32)}.html` }), simQuery({ file, lesson: "sample-images" }), simQuery({ file, lesson: "../x" }), simQuery({ file, book: "khong-co" })]) {
+    const response = await get(probe, { cookie: buyer });
+    expect(response.status === 404, `đường dò mô phỏng phải báo không có: ${probe} (nhận ${response.status})`);
+  }
+  pass("đường dò mô phỏng lạ (tên lạ, bài khác, sách khác, ..) đều báo không có");
 
   const image = await fetch(`${BASE}/api/asset?${new URLSearchParams({ book: "calculus-intro", file: cover })}`, { headers: { cookie: guest } });
   expect(image.status === 200 && (image.headers.get("content-type") ?? "").startsWith("image/"), "khách phải xem được ảnh bìa");

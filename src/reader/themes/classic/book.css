@@ -521,3 +521,55 @@
 [data-style="classic"] [data-block="search-results"][data-variant="flat"] [data-part="search-where"] {
   margin-bottom: 0;
 }
+
+/* ---------- Mô phỏng trong khung cách ly (M5 nhóm 1) ---------- */
+
+[data-style="classic"] [data-block="simulation"] {
+  margin: 1.6em 0;
+}
+
+[data-style="classic"] [data-block="simulation"] [data-part="head"] {
+  margin-bottom: 0.5em;
+  color: var(--muted);
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] [data-block="simulation"] [data-part="title"] {
+  margin-left: 0.6em;
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.25em;
+}
+
+[data-style="classic"] [data-block="simulation"] [data-part="frame"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+[data-style="classic"] [data-block="simulation"] [data-part="unavailable"] {
+  margin: 0;
+  padding: 1em;
+  border: 1px dashed var(--control);
+  color: var(--muted);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+[data-style="classic"] [data-block="simulation"] [data-part="description"] {
+  margin: 0.6em 0 0;
+  color: var(--muted);
+  font-size: 0.88em;
+  font-style: italic;
+}
+
+[data-style="classic"] [data-block="simulation"] [data-part="caption"] {
+  margin-top: 0.5em;
+  font-size: 0.9em;
+}

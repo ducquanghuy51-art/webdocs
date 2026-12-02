@@ -14,7 +14,7 @@ const gate = createReaderGate<MyUser>({
 });
 ```
 
-Cổng có **năm việc**. Mỗi việc nhận "người đọc" (kiểu tùy web, thư viện không đọc nó) và **tự kiểm quyền**:
+Cổng có **sáu việc**. Mỗi việc nhận "người đọc" (kiểu tùy web, thư viện không đọc nó) và **tự kiểm quyền**:
 
 | Việc | Trả về |
 |---|---|
@@ -22,6 +22,7 @@ Cổng có **năm việc**. Mỗi việc nhận "người đọc" (kiểu tùy w
 | `lesson(sách, bài, người)` | `ok` (nội dung bài, `cache`); `locked` (chỉ id, tên bài, tên chương, `access`: **không có nội dung**); `notfound`; `error` |
 | `asset(sách, bài hoặc null, file, người)` | `ok` (byte, kiểu nội dung, `cache`); `locked`; `notfound`; `error`. `null` là ảnh bìa, luôn công khai |
 | `preview(sách, bài, id đích, người)` | Câu trả lời cho ô xem nhanh: `ok` (phần đích), `locked`, `error`, hoặc `notfound` |
+| `simulation(sách, bài, file, người)` | File HTML của một mô phỏng: `ok` (byte, **`headers` bắt buộc**, `cache`), `locked`, `notfound`, `error`. Quyền đi theo **bài chứa mô phỏng** (như ảnh). Chi tiết ở mục "Mô phỏng" bên dưới |
 | `search(sách, truy vấn, người, {limit?})` | Kết quả tìm kiếm đã lọc theo quyền: `ok` (danh sách), `invalid`, `noindex`, `notfound`, `error`. Người chưa có quyền chỉ khớp được tên bài và tên chương của bài khóa. Chi tiết: [search.md](search.md) |
 
 ## 2. Quy tắc quyền
@@ -33,6 +34,16 @@ Cổng có **năm việc**. Mỗi việc nhận "người đọc" (kiểu tùy w
 5. Quyền được kiểm **mỗi lần gọi**. Cổng không nhớ kết quả giữa các lần; web đừng bọc cổng bằng một lớp nhớ theo bài.
 6. Ảnh trong bài đi theo quyền của **bài chứa ảnh**. Ô xem nhanh đi theo quyền của **bài chứa đích**. Ảnh bìa chỉ là đúng ảnh bìa khai trong danh mục.
 7. Cổng chỉ đọc `current.json`, `manifest.json` và file **có trong** manifest của bản hiện hành; mọi id, tên file từ người dùng đều được kiểm dạng trước khi dùng.
+
+## 2b. Mô phỏng (M5 nhóm 1)
+
+Mô phỏng là mã do tác giả sách viết, chạy trên máy người đọc, nên được giữ trong **khung cách ly**. Ba lớp, **web phải làm đủ cả ba**:
+
+1. **Thuộc tính khung:** `LessonView` vẽ `<iframe sandbox="allow-scripts">`, **không bao giờ** thêm `allow-same-origin` (có test). Web chỉ cần đưa `simulationUrl`.
+2. **Tiêu đề khi trả file:** đường trả mô phỏng của web gọi `gate.simulation`, rồi đặt **nguyên văn** `result.headers` (gồm `Content-Security-Policy: sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Content-Type`, `Cache-Control`). Chỉ thị `sandbox` giữ cách ly **kể cả khi ai đó mở thẳng địa chỉ mô phỏng** (nếu thiếu, mã mô phỏng chạy cùng nguồn gốc với web: nguy hiểm). Hằng số: `SIMULATION_HEADERS`, `SIMULATION_CSP` (`mdx-books/core`).
+3. **Quyền:** `gate.simulation` kiểm quyền bài chứa mô phỏng; bài khóa: khách nhận `locked` (trả 403, không có nội dung).
+
+Mô phỏng nên là **một file tự đủ** (không tải gì ngoài file). Lý do kỹ thuật: khung cách ly có nguồn gốc "rỗng", nên các yêu cầu **do mô phỏng phát ra** không mang cookie đăng nhập của web; chỉ yêu cầu mở khung (do trang cha phát ra) mang cookie.
 
 ## 3. Bộ nhớ đệm
 

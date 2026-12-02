@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 
 import type { ContentBlock } from "../core/document.ts";
 import { BookImage } from "./book-image.tsx";
-import type { AssetUrl } from "./links.ts";
+import type { AssetUrl, SimulationUrl } from "./links.ts";
+import { SimulationView } from "./simulation-view.tsx";
 
 interface BlockViewProps {
   block: ContentBlock;
@@ -12,6 +13,7 @@ interface BlockViewProps {
   after?: ReactNode;
   /** Chỉ khối Figure dùng ảnh có sẵn cần tới. */
   assetUrl?: AssetUrl;
+  simulationUrl?: SimulationUrl;
 }
 
 /** Hình được phóng tối đa chừng này lần cỡ gốc: chữ 11 đơn vị trong hình thành khoảng 16px. */
@@ -38,7 +40,7 @@ function headParts(block: ContentBlock, title: ReactNode) {
 }
 
 /** Khung của một khối. Kiểu dáng do theme quyết, bám vào data-block và data-part. */
-export function BlockView({ block, title, children, after, assetUrl }: BlockViewProps) {
+export function BlockView({ block, title, children, after, assetUrl, simulationUrl }: BlockViewProps) {
   const kind = block.tag.toLowerCase();
 
   // Chứng minh thu gọn được, mở sẵn; trình duyệt lo bàn phím và trạng thái đóng mở.
@@ -92,6 +94,13 @@ export function BlockView({ block, title, children, after, assetUrl }: BlockView
       <div data-block={kind}>
         <div data-part="body">{children}</div>
       </div>
+    );
+  }
+  if (block.tag === "Simulation" && block.simulation) {
+    return (
+      <SimulationView block={block} title={title} simulationUrl={simulationUrl}>
+        {children}
+      </SimulationView>
     );
   }
   if (block.tag === "Figure" && (block.figure || block.image)) {

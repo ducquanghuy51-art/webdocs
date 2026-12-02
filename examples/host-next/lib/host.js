@@ -22,6 +22,10 @@ export async function listBooks() {
   return entries.filter((entry) => entry.isDir && /^[a-z0-9][a-z0-9-]*$/.test(entry.name)).map((entry) => entry.name);
 }
 
+/** Địa chỉ mô phỏng: đi qua đường /api/simulation để cổng kiểm quyền và đặt tiêu đề bảo mật. */
+export const simulationUrl = (bookId) => ({ lessonId, file }) =>
+  `/api/simulation?${new URLSearchParams({ book: bookId, lesson: lessonId, file })}`;
+
 /** Địa chỉ ảnh: đi qua đường /api/asset để cổng kiểm quyền. */
 export const assetUrl = (bookId) => ({ lessonId, file }) => {
   const query = new URLSearchParams({ book: bookId, file });

@@ -2,6 +2,13 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## 0.27.0: mô phỏng trong khung cách ly (M5 nhóm 1)
+- **Phá vỡ:** `FORMAT_VERSION` lên **10** (thêm khối `Simulation`, trường `simulation` của khối). Bản thư viện cũ gặp sách có `Simulation` không hiểu khối này; sách đã đăng ở 9 vẫn đọc được bằng bản mới. Quy ước kiểm phiên bản: xem `versioning.md` và `host-guide.md` (mục 5).
+- Thêm thẻ `Simulation` (`src`, `title`, `description`, `height`, `id`); compiler đọc file `.html` tự đủ (tối đa 2 MB, không tải gì ngoài file), đặt tên theo mã băm, ghi thành tài sản `simulations/<id bài>/<mã>.html`.
+- `mdx-books/reader`: `LessonView` nhận thêm `simulationUrl` (hàm từ mô phỏng ra địa chỉ); kiểu `SimulationUrl`. Khung luôn là `sandbox="allow-scripts"` (không `allow-same-origin`).
+- `mdx-books/server`: cổng đọc có việc thứ sáu `gate.simulation(sách, bài, file, người)`; trả kèm `headers` bắt buộc. `mdx-books/core`: `SIMULATION_HEADERS`, `SIMULATION_CSP`, `simulationPath`, `isSimulationFile`, `SIMULATION_MAX_BYTES`, `SIMULATION_HEIGHT`. **Web phải đặt nguyên văn `headers`** khi trả file (chỉ thị `sandbox` giữ cách ly kể cả khi mở thẳng địa chỉ).
+- `publish` nhận thêm đường tài sản `simulations/...`; chỉ mục tìm kiếm lập cho `title` và `description` của mô phỏng. `examples/host-next` có đường `app/api/simulation`; `npm run test:host` dò thêm mô phỏng.
+
 ## 0.26.0: giao diện tìm kiếm (M4 nhóm 2)
 - Thêm vào `mdx-books/reader`: `SearchForm` (biểu mẫu `GET`, `role="search"`), `SearchResults` (kết quả có chữ khớp tô sáng bằng `<mark>`, hai phương án `grouped` và `flat`, thông báo cho `invalid`/`noindex`/`notfound`/`error`), `searchResultHref(dòng, lessonHref)` (địa chỉ tới đúng khối `#id` hoặc mục `#mdx-section-N`). Dùng được trong Server Component, không cần mã chạy trên trình duyệt.
 - Kiểu `SearchOutcome` (câu trả lời của tìm kiếm) chuyển về `mdx-books/core`; `SearchResult` ở `mdx-books/server` là bí danh của nó, không đổi cho bên dùng.

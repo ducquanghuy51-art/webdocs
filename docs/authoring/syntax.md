@@ -603,6 +603,38 @@ Ví dụ chạy thật: `books/block-samples/chapter-01/04-figures/`.
 
 Nên khai đủ `xMin`, `xMax`, `yMin`, `yMax` và `yClip`; để thư viện tự chọn khung thì đồ thị có thể bị cắt.
 
+### `Simulation`: mô phỏng trong khung cách ly
+
+Mô phỏng là **một file HTML tự đủ** chạy trong `<iframe sandbox="allow-scripts">`: mã trong đó không đọc được cookie, bộ nhớ hay nội dung trang chứa nó, không đổi được trang cha, không mở được cửa sổ, và (khi web trả file đúng cách) không nối được mạng.
+
+```mdx
+<Simulation id="sim-pendulum" src="./pendulum.html" title="Con lắc đơn"
+  description="Con lắc dao động quanh vị trí thấp nhất; kéo thanh trượt để đổi chiều dài dây." height="420">
+
+Chu kỳ của con lắc nhỏ tỉ lệ với căn bậc hai của chiều dài dây.
+
+</Simulation>
+```
+
+| Thuộc tính | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `src` | Có | File `.html` trong thư mục bài, bắt đầu bằng `./` (ví dụ `./pendulum.html`) |
+| `title` | Có | Tên mô phỏng (hiện ở đầu khung; trình đọc màn hình đọc làm tên khung) |
+| `description` | Có | Mô tả bằng chữ: luôn hiện dưới khung, cho người không chạy được mã hoặc tắt JavaScript |
+| `id` | Không | Mã khối, để dẫn chiếu và giữ ổn định khi đăng |
+| `height` | Không | Chiều cao khung, số nguyên từ 200 đến 900 điểm ảnh; mặc định 400 |
+
+Phần bên trong thẻ là chú thích, có thể để trống (`<Simulation ... />`). Mô phỏng **không đánh số**.
+
+**File mô phỏng phải tự đủ:**
+- Một file `.html`, **tối đa 2 MB**. Viết `<script>` và `<style>` thẳng trong file; ảnh nhúng bằng `data:`.
+- **Không tải gì từ nơi khác:** thuộc tính `src`, `href`, `action`, `srcset`..., `url(...)` và `@import` trong CSS chỉ được trỏ tới `data:`, `blob:` hoặc `#`; không dùng thẻ `<base>`. Compiler báo lỗi kèm số dòng trong file mô phỏng. Kiểm này chỉ giúp người soạn; chốt chặn thật là tiêu đề bảo mật khi web trả file (`connect-src 'none'`: cấm gửi dữ liệu ra ngoài; không `eval`).
+- Mô phỏng tự quyết màu và cỡ chữ; chưa nhận chủ đề sáng/tối từ trình đọc.
+- Mô phỏng không có chỗ lưu trạng thái giữa các lần mở.
+
+**Bài khóa:** file mô phỏng đi theo quyền đọc của bài chứa nó, như ảnh.
+
+**Ví dụ:** `books/block-samples/chapter-01/06-simulations/` có con lắc đơn (`pendulum.html`) và mô phỏng **thử tấn công** (`attack.html`), nơi trang tự thử làm các việc bị cấm và ghi BỊ CHẶN hay THÀNH CÔNG cho từng việc.
 ### `Ref`: dẫn chiếu
 
 | Thuộc tính | Bắt buộc | Ý nghĩa |
@@ -764,4 +796,4 @@ Thay đổi cú pháp về sau phải được chủ dự án duyệt.
 | Phần | Khi nào |
 |---|---|
 | Trích dẫn kèm số trang; chỉ mục theo từ khóa; thuật ngữ, ký hiệu tự gom; phụ lục có khối đánh số riêng; hình trong trang phụ | Chưa xếp lịch |
-| Video, âm thanh, mô phỏng, 3D, cấu tạo phân tử | M5 |
+| Video, âm thanh (M5 nhóm 2); mô phỏng viết bằng TypeScript với `fast*`, 3D, cấu tạo phân tử (M5 nhóm 3 và 4). `Simulation` (mô phỏng HTML tự đủ) đã có từ M5 nhóm 1 | M5 |
