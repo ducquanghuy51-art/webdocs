@@ -1,0 +1,89 @@
+---
+id: numerical-integration
+title: Tính gần đúng tích phân
+---
+
+<Lead>
+
+Không phải hàm nào cũng có nguyên hàm viết gọn được. Khi đó ta tính tích phân **gần đúng** bằng máy tính. Hai cách quen thuộc là quy tắc hình thang và quy tắc Simpson.
+
+</Lead>
+
+## Hai quy tắc
+
+<Definition id="def-trapezoid" title="Quy tắc hình thang">
+
+Chia $[a, b]$ thành $n$ đoạn rộng $h = \dfrac{b - a}{n}$, nối các điểm trên đồ thị bằng đoạn thẳng, rồi cộng diện tích các hình thang:
+$$
+T_n = h\left[\tfrac12 f(x_0) + f(x_1) + \cdots + f(x_{n-1}) + \tfrac12 f(x_n)\right].
+$$
+
+</Definition>
+
+<Definition id="def-simpson" title="Quy tắc Simpson">
+
+Với $n$ **chẵn**, thay đoạn thẳng bằng parabol qua ba điểm liên tiếp:
+$$
+S_n = \frac{h}{3}\left[f(x_0) + 4f(x_1) + 2f(x_2) + \cdots + 4f(x_{n-1}) + f(x_n)\right].
+$$
+
+</Definition>
+
+<Example id="ex-numerical-compare">
+
+Tính gần đúng $\displaystyle\int_0^1 x^2\,dx = \dfrac13$ với $n = 4$ ($h = 0{,}25$).
+
+- Hình thang: $T_4 = 0{,}25\,[0{,}5 \cdot 0 + 0{,}0625 + 0{,}25 + 0{,}5625 + 0{,}5 \cdot 1] = 0{,}34375$, sai số khoảng $0{,}0104$.
+- Simpson: $S_4 = \dfrac{0{,}25}{3}\,[0 + 4(0{,}0625) + 2(0{,}25) + 4(0{,}5625) + 1] = \dfrac13$ **chính xác**.
+
+</Example>
+
+<Table id="tbl-methods" title="So sánh các cách tính $\displaystyle\int_0^1 x^2\,dx$ với $n = 4$">
+
+| Cách | Giá trị | Sai số so với $\tfrac13$ |
+|:---|---:|---:|
+| Tổng Riemann phải $R_4$ | 0,46875 | $+0{,}1354$ |
+| Hình thang $T_4$ | 0,34375 | $+0{,}0104$ |
+| Simpson $S_4$ | 0,33333 | $0$ |
+
+</Table>
+
+<Analysis>
+
+Simpson chính xác ở đây vì nó dựa trên parabol, mà hàm đang tính chính là một parabol. Với hàm bậc ba trở xuống, quy tắc Simpson luôn cho kết quả chính xác (nếu bỏ qua sai số làm tròn của máy).
+
+</Analysis>
+
+## Viết thành chương trình
+
+```python
+def trapezoid(f, a, b, n):
+    h = (b - a) / n
+    s = (f(a) + f(b)) / 2 + sum(f(a + i * h) for i in range(1, n))
+    return s * h
+
+def simpson(f, a, b, n):
+    h = (b - a) / n
+    s = f(a) + f(b)
+    s += 4 * sum(f(a + i * h) for i in range(1, n, 2))
+    s += 2 * sum(f(a + i * h) for i in range(2, n, 2))
+    return s * h / 3
+
+f = lambda x: x * x
+print(trapezoid(f, 0, 1, 4))  # 0.34375
+print(simpson(f, 0, 1, 4))    # 0.3333...
+```
+
+<Pitfall>
+
+Quy tắc Simpson chỉ dùng được khi $n$ chẵn, vì mỗi parabol cần **ba** điểm, tức hai đoạn.
+
+</Pitfall>
+
+<Summary title="Tích phân gần đúng">
+
+- Hình thang: nối điểm bằng đoạn thẳng; sai số giảm theo bình phương của $h$.
+- Simpson: nối bằng parabol; chính xác hơn nhiều với cùng số điểm.
+- Luôn so với một giá trị đã biết để kiểm chương trình.
+
+</Summary>

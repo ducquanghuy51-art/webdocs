@@ -1,0 +1,157 @@
+---
+id: sequence-limits
+title: Giới hạn của dãy số
+---
+
+<Lead>
+
+Dãy số là một danh sách vô hạn $u_1, u_2, u_3, \ldots$ Câu hỏi quen thuộc: khi $n$ lớn lên mãi, các số hạng $u_n$ dồn về đâu? Bài này dùng cùng ý tưởng "tiến sát" của bài trước, nhưng cho biến $n$ chạy tới vô cùng.
+
+</Lead>
+
+## Ví dụ mở đầu
+
+Xét dãy $u_n = \dfrac{2n + 1}{n}$. <Ref to="tbl-seq-terms" /> liệt kê vài số hạng.
+
+<Table id="tbl-seq-terms" title="Một số số hạng của dãy $u_n = \dfrac{2n+1}{n}$">
+
+| $n$ | 1 | 10 | 100 | 1000 |
+|---|---:|---:|---:|---:|
+| $u_n$ | 3 | 2,1 | 2,01 | 2,001 |
+
+</Table>
+
+Các số hạng giảm dần và dồn về $2$. Viết $u_n = 2 + \dfrac{1}{n}$ là thấy ngay lý do: phần $\dfrac{1}{n}$ nhỏ dần tới $0$.
+
+<Definition id="def-seq-limit" title="Giới hạn của dãy">
+
+Dãy $(u_n)$ có giới hạn $L$, viết $\displaystyle\lim_{n \to \infty} u_n = L$, nếu với mọi số dương $\varepsilon$ (nhỏ tùy ý) tồn tại số $N$ sao cho mọi $n > N$ đều có $|u_n - L| < \varepsilon$.
+
+</Definition>
+
+<Remark>
+
+Định nghĩa dùng $\varepsilon$ và $N$ chỉ là cách nói chính xác điều "dồn về $L$": khoảng cách tới $L$ nhỏ hơn bất kỳ ngưỡng nào, miễn là đi đủ xa trong dãy.
+
+</Remark>
+
+## Hai kết quả cơ bản
+
+<Lemma id="lem-one-over-n" title="Dãy $\dfrac{1}{n}$">
+
+$\displaystyle\lim_{n \to \infty} \dfrac{1}{n} = 0$.
+
+</Lemma>
+
+<Proof>
+
+Cho trước $\varepsilon > 0$, chọn $N > \dfrac{1}{\varepsilon}$. Với mọi $n > N$ thì $\left|\dfrac{1}{n} - 0\right| = \dfrac{1}{n} < \dfrac{1}{N} < \varepsilon$.
+
+</Proof>
+
+<Theorem id="thm-limit-laws" title="Quy tắc giới hạn của dãy">
+
+Nếu $\lim u_n = A$ và $\lim v_n = B$ thì $\lim (u_n + v_n) = A + B$, $\lim (u_n v_n) = AB$ và, khi $B \neq 0$, $\lim \dfrac{u_n}{v_n} = \dfrac{A}{B}$.
+
+</Theorem>
+
+<Corollary id="cor-constant-shift">
+
+Từ <Ref to="lem-one-over-n" /> và <Ref to="thm-limit-laws" />: với hằng số $c$ thì $\lim \left(c + \dfrac{1}{n}\right) = c$. Do đó dãy $\dfrac{2n+1}{n} = 2 + \dfrac{1}{n}$ có giới hạn $2$.
+
+</Corollary>
+
+## Phương pháp: chia cho lũy thừa cao nhất
+
+<Method id="method-divide-top" title="Giới hạn của phân thức theo $n$">
+
+Khi $u_n$ là thương của hai đa thức theo $n$, chia cả tử và mẫu cho lũy thừa cao nhất của $n$ rồi dùng $\dfrac{1}{n} \to 0$.
+
+<Steps>
+
+<Step>
+
+Tìm lũy thừa cao nhất của $n$ ở mẫu.
+
+</Step>
+
+<Step>
+
+Chia tử và mẫu cho lũy thừa đó.
+
+</Step>
+
+<Step>
+
+Cho $n \to \infty$ và áp dụng các quy tắc giới hạn.
+
+</Step>
+
+</Steps>
+
+</Method>
+
+<Example id="ex-seq-rational">
+
+Tính $\displaystyle\lim_{n \to \infty} \dfrac{3n^2 + n}{n^2 + 5}$.
+
+<Solutions>
+
+<Way title="Chia cho $n^2$">
+
+Chia tử và mẫu cho $n^2$:
+$$
+\frac{3 + \frac{1}{n}}{1 + \frac{5}{n^2}} \longrightarrow \frac{3 + 0}{1 + 0} = 3.
+$$
+
+</Way>
+
+<Way title="Kiểm bằng số">
+
+Với $n = 1000$ ta có $\dfrac{3 \cdot 10^6 + 1000}{10^6 + 5} \approx 3{,}00098$, rất gần $3$.
+
+</Way>
+
+</Solutions>
+
+</Example>
+
+<Counterexample>
+
+Dãy $u_n = (-1)^n$ nhận lần lượt $-1, 1, -1, 1, \ldots$ Nó không dồn về một số nào, nên **không có giới hạn**, dù mọi số hạng đều bị chặn.
+
+</Counterexample>
+
+Chương trình dưới đây in vài số hạng của dãy để bạn tự thử.
+
+```python
+# In các số hạng của dãy u_n = (2n + 1) / n
+for n in (1, 10, 100, 1000):
+    print(n, (2 * n + 1) / n)
+```
+
+Kết quả:
+
+```text
+1 3.0
+10 2.1
+100 2.01
+1000 2.001
+```
+
+<Analysis>
+
+Điều kiện "$B \neq 0$" trong <Ref to="thm-limit-laws" /> là bắt buộc: với $v_n = \dfrac{1}{n} \to 0$ thì thương $\dfrac{1}{v_n} = n$ không có giới hạn hữu hạn.
+
+</Analysis>
+
+<Summary title="Giới hạn của dãy">
+
+| Dãy | Giới hạn |
+|:---|---:|
+| $\dfrac{1}{n}$ | $0$ |
+| $\dfrac{2n+1}{n}$ | $2$ |
+| $\dfrac{3n^2+n}{n^2+5}$ | $3$ |
+| $(-1)^n$ | không có |
+
+</Summary>

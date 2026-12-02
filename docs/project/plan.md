@@ -1053,7 +1053,7 @@ Chủ dự án chọn (02/12/2026): làm web bán sách là **dự án mới, t�
 
 **Không kiểm được trong nhóm này:** Supabase thật; đăng nhập và người mua (nhóm 2 đến 3); Firefox, Safari, điện thoại thật; triển khai thật.
 
-### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; đề xuất, **chưa duyệt**)
+### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
 
 Chủ dự án yêu cầu: **tạm dừng web bán sách (M6)**, tạo **một cuốn sách hoàn chỉnh** để tự kiểm tra chi tiết **mọi tính năng hiện có**. Đây là việc chen ngang lộ trình do chủ dự án quyết; M6 giữ nguyên trạng thái "chờ duyệt" và được làm tiếp khi chủ dự án bảo.
 

@@ -1,0 +1,133 @@
+---
+id: continuity
+title: Hàm liên tục
+---
+
+<Lead>
+
+Hàm liên tục là hàm có thể vẽ mà không nhấc bút. Đằng sau hình ảnh đó là một định nghĩa dùng giới hạn, và một hệ quả rất thực tế: nếu hàm đổi dấu thì chắc chắn có nghiệm.
+
+</Lead>
+
+## Định nghĩa
+
+<Definition id="def-continuous" title="Hàm liên tục tại một điểm">
+
+Hàm $f$ **liên tục tại** $a$ nếu $f(a)$ tồn tại và
+$$
+\lim_{x \to a} f(x) = f(a).
+$$
+Hàm **liên tục trên một khoảng** nếu liên tục tại mọi điểm của khoảng đó.
+
+</Definition>
+
+Hàm $\dfrac{x^2-1}{x-1}$ ở bài 1 **không** liên tục tại $1$ vì $f(1)$ không tồn tại. Đa thức, $\sin x$, $\cos x$ thì liên tục tại mọi điểm.
+
+<EdgeCase title="Hàm bậc thang">
+
+Hàm "phần nguyên" $\lfloor x \rfloor$ nhảy từ $0$ lên $1$ tại $x = 1$: giới hạn bên trái là $0$, bên phải là $1$. Hàm gián đoạn tại mọi số nguyên.
+
+</EdgeCase>
+
+## Định lý giá trị trung gian
+
+<Theorem id="thm-ivt" title="Giá trị trung gian">
+
+Nếu $f$ liên tục trên $[a, b]$ và $f(a)$, $f(b)$ trái dấu thì tồn tại $c \in (a, b)$ sao cho $f(c) = 0$.
+
+</Theorem>
+
+<Corollary id="cor-cubic-root">
+
+Phương trình $x^3 + x - 1 = 0$ có nghiệm trong $(0, 1)$.
+
+</Corollary>
+
+Thật vậy, đặt $g(x) = x^3 + x - 1$ thì $g(0) = -1 < 0$ và $g(1) = 1 > 0$; $g$ là đa thức nên liên tục. <Ref to="fig-cubic" /> cho thấy đồ thị cắt trục hoành đúng một lần trong khoảng đó.
+
+<Figure id="fig-cubic" src="./bisect.fig.ts" alt="Đồ thị hàm bậc ba y bằng x mũ ba cộng x trừ 1, đi lên từ trái sang phải và cắt trục hoành ở khoảng 0,68">
+
+Đồ thị $y = x^3 + x - 1$ cắt trục hoành giữa $0$ và $1$.
+
+</Figure>
+
+## Chia đôi để tìm nghiệm
+
+<Method id="method-bisection" title="Phương pháp chia đôi">
+
+Biết $f$ đổi dấu trên $[a, b]$, ta thu hẹp khoảng chứa nghiệm bằng cách chia đôi liên tiếp.
+
+<Steps>
+
+<Step>
+
+Lấy điểm giữa $m = \dfrac{a + b}{2}$ và tính $f(m)$.
+
+</Step>
+
+<Step>
+
+Giữ lại nửa khoảng mà $f$ vẫn đổi dấu.
+
+</Step>
+
+<Step>
+
+Lặp lại cho tới khi khoảng đủ nhỏ.
+
+</Step>
+
+</Steps>
+
+</Method>
+
+<Example id="ex-bisection">
+
+Áp dụng cho $g(x) = x^3 + x - 1$ trên $[0, 1]$. <Ref to="tbl-bisection" /> ghi bốn bước đầu.
+
+<Table id="tbl-bisection" title="Chia đôi cho $g(x) = x^3 + x - 1$">
+
+| Bước | Khoảng | Điểm giữa $m$ | $g(m)$ | Giữ lại |
+|---:|:---|---:|---:|:---|
+| 1 | $[0, 1]$ | 0,5 | $-0{,}375$ | $[0{,}5, 1]$ |
+| 2 | $[0{,}5, 1]$ | 0,75 | $0{,}171875$ | $[0{,}5, 0{,}75]$ |
+| 3 | $[0{,}5, 0{,}75]$ | 0,625 | $-0{,}130859$ | $[0{,}625, 0{,}75]$ |
+| 4 | $[0{,}625, 0{,}75]$ | 0,6875 | $0{,}012451$ | $[0{,}625, 0{,}6875]$ |
+
+</Table>
+
+Sau bốn bước nghiệm nằm trong khoảng dài $0{,}0625$; giá trị gần đúng là $x \approx 0{,}6823$.
+
+</Example>
+
+Cùng thuật toán viết bằng C++:
+
+```cpp
+#include <cstdio>
+
+double g(double x) { return x * x * x + x - 1; }
+
+int main() {
+    double a = 0, b = 1;
+    for (int i = 0; i < 4; i++) {
+        double m = (a + b) / 2;
+        if (g(a) * g(m) <= 0) b = m; else a = m;
+        std::printf("[%g, %g]\n", a, b);
+    }
+    return 0;
+}
+```
+
+<Pitfall>
+
+Định lý giá trị trung gian cần $f$ liên tục **trên cả đoạn**. Hàm $\dfrac{1}{x}$ có $f(-1) = -1 < 0 < 1 = f(1)$ nhưng không có nghiệm, vì nó gián đoạn tại $0$.
+
+</Pitfall>
+
+<Summary title="Hàm liên tục">
+
+- Liên tục tại $a$: giới hạn bằng giá trị.
+- Liên tục trên đoạn và đổi dấu thì có nghiệm.
+- Phương pháp chia đôi tìm nghiệm với sai số giảm một nửa mỗi bước.
+
+</Summary>

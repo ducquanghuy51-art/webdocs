@@ -1,0 +1,6 @@
+id: derivatives
+title: Đạo hàm
+lessons:
+  - 01-tangent-line
+  - 02-derivative-rules
+  - 03-optimization

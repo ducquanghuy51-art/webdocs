@@ -1,0 +1,162 @@
+---
+id: practice
+title: Bài tập tổng hợp
+---
+
+<Lead>
+
+Bài này gom bài tập của cả sách, xếp theo bốn mức độ riêng của cuốn sách này: **Khởi động**, **Cơ bản**, **Vận dụng** và **Thử thách**. Mỗi bài có thể mở gợi ý từng bước và lời giải.
+
+</Lead>
+
+## Khởi động
+
+<Exercise id="exr-limit-factor" level="warm-up">
+
+Tính $\displaystyle\lim_{x \to 2} \frac{x^2 - 4}{x - 2}$.
+
+<Solution>
+
+Với $x \neq 2$: $\dfrac{x^2 - 4}{x - 2} = x + 2$, nên giới hạn bằng $4$.
+
+</Solution>
+
+</Exercise>
+
+<Exercise id="exr-integral-line" level="warm-up">
+
+Tính $\displaystyle\int_0^2 x\,dx$.
+
+<Solution>
+
+Nguyên hàm là $\dfrac{x^2}{2}$ nên tích phân bằng $\dfrac{4}{2} - 0 = 2$. Kiểm bằng hình học: đó là diện tích tam giác đáy $2$, cao $2$.
+
+</Solution>
+
+</Exercise>
+
+## Cơ bản
+
+<Exercise id="exr-derivative-at-point" level="basic">
+
+Tính $f'(2)$ với $f(x) = 3x^2 - 5x + 1$.
+
+<Hint>
+
+Dùng quy tắc tổng và quy tắc lũy thừa cho từng số hạng.
+
+</Hint>
+
+<Solution title="Dùng quy tắc">
+
+$f'(x) = 6x - 5$, nên $f'(2) = 12 - 5 = 7$.
+
+</Solution>
+
+<Solution title="Dùng sai phân">
+
+Thương sai phân $\dfrac{f(2 + h) - f(2)}{h} = 7 + 3h$, tiến tới $7$ khi $h \to 0$.
+
+</Solution>
+
+</Exercise>
+
+<Exercise id="exr-tangent-cubic" level="basic" title="Tiếp tuyến của $y = x^3$">
+
+Viết phương trình tiếp tuyến của đồ thị $y = x^3$ tại điểm có hoành độ $1$.
+
+<Hint>
+
+Tính đạo hàm $f'(1)$ trước, rồi dùng $y = f(a) + f'(a)(x - a)$.
+
+</Hint>
+
+<Hint>
+
+Ở đây $f(1) = 1$ và $f'(x) = 3x^2$.
+
+</Hint>
+
+<Solution>
+
+$f'(1) = 3$ và $f(1) = 1$, nên tiếp tuyến là $y = 1 + 3(x - 1) = 3x - 2$.
+
+</Solution>
+
+</Exercise>
+
+## Vận dụng
+
+<Exercise id="exr-max-parabola" level="applied">
+
+Tìm giá trị lớn nhất của $g(x) = -x^2 + 4x + 1$.
+
+<Hint>
+
+Tìm $x$ để $g'(x) = 0$.
+
+</Hint>
+
+<Solution title="Dùng đạo hàm">
+
+$g'(x) = -2x + 4 = 0$ tại $x = 2$. Giá trị $g(2) = -4 + 8 + 1 = 5$. Vì parabol mở xuống nên đó là giá trị lớn nhất.
+
+</Solution>
+
+</Exercise>
+
+<Exercise id="exr-sequence-limit" level="applied">
+
+Tính $\displaystyle\lim_{n \to \infty} \frac{5n^2 - 2n}{2n^2 + 7}$.
+
+<Solution>
+
+Chia tử và mẫu cho $n^2$ được $\dfrac{5 - 2/n}{2 + 7/n^2} \to \dfrac{5}{2}$.
+
+</Solution>
+
+</Exercise>
+
+## Thử thách
+
+<Exercise id="exr-find-a" level="challenge">
+
+Tìm hằng số $a$ sao cho $\displaystyle\int_0^1 a x^2\,dx = 1$.
+
+<Hint>
+
+Đưa hằng số $a$ ra ngoài dấu tích phân.
+
+</Hint>
+
+<Hint>
+
+Bạn đã biết $\displaystyle\int_0^1 x^2\,dx$.
+
+</Hint>
+
+<Solution title="Dùng tích phân đã biết">
+
+$\displaystyle\int_0^1 a x^2\,dx = a \cdot \dfrac{1}{3}$. Cho bằng $1$ được $a = 3$.
+
+</Solution>
+
+</Exercise>
+
+<Exercise id="exr-bisection-step" level="challenge">
+
+Hàm $g(x) = x^3 + x - 1$ có nghiệm trong $[0{,}625, 0{,}6875]$. Một bước chia đôi nữa cho khoảng nào chứa nghiệm?
+
+<Hint>
+
+Điểm giữa là $0{,}65625$; tính dấu của $g$ tại đó.
+
+</Hint>
+
+<Solution>
+
+$g(0{,}65625) \approx -0{,}0611 < 0$ trong khi $g(0{,}6875) > 0$, nên nghiệm nằm trong $[0{,}65625, 0{,}6875]$.
+
+</Solution>
+
+</Exercise>

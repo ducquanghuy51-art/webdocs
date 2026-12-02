@@ -1,0 +1,39 @@
+id: calculus-models
+title: Giải tích qua mô hình
+subtitle: Sách thử đầy đủ cho mdx-books
+authors:
+  - Nhóm biên soạn mdx-books
+description: |
+  Cuốn sách nhập môn giải tích gồm giới hạn, đạo hàm và tích phân, kèm một chương mô hình trong khoa học (con lắc, sóng âm, phân tử, hình khối).
+
+  Đây là sách thử: nội dung do AI soạn chỉ để kiểm tra mọi tính năng của mdx-books, chưa được chuyên gia duyệt và không dùng để bán.
+theme: classic
+cover: ./images/cover.png
+theorem-list: true
+levels:
+  - id: warm-up
+    label: Khởi động
+  - id: basic
+    label: Cơ bản
+  - id: applied
+    label: Vận dụng
+  - id: challenge
+    label: Thử thách
+front:
+  - preface
+  - how-to-test
+  - notation
+chapters:
+  - chapter-01
+  - chapter-02
+  - chapter-03
+  - chapter-04
+  - chapter-05
+back:
+  - glossary
+  - references
+  - feature-checklist
+preview:
+  - limits
+  - preface
+  - how-to-test

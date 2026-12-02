@@ -1,0 +1,96 @@
+---
+id: tangent-line
+title: Tiếp tuyến và đạo hàm
+---
+
+<Lead>
+
+Độ dốc của một đường thẳng thì dễ: lên bao nhiêu khi đi ngang một đơn vị. Đường cong thì dốc khác nhau ở từng chỗ. Đạo hàm là cách đo độ dốc **tại một điểm** của đường cong, bằng chính giới hạn mà chương trước đã chuẩn bị.
+
+</Lead>
+
+<Objectives>
+
+- Hiểu đạo hàm tại một điểm là giới hạn của thương sai phân.
+- Viết được phương trình tiếp tuyến tại một điểm.
+- Nhìn được đạo hàm là độ dốc của tiếp tuyến.
+
+</Objectives>
+
+## Từ cát tuyến đến tiếp tuyến
+
+Lấy hai điểm trên parabol $y = x^2$: điểm cố định $P(1, 1)$ và điểm $Q$ có hoành độ $1 + h$. Đường thẳng $PQ$ (cát tuyến) có độ dốc
+$$
+\frac{(1 + h)^2 - 1}{h} = 2 + h.
+$$
+Cho $h$ nhỏ dần, $Q$ tiến sát $P$ và độ dốc cát tuyến tiến tới $2$. <Ref to="tbl-secant-slopes" /> ghi vài giá trị.
+
+<Table id="tbl-secant-slopes" title="Độ dốc cát tuyến của $y = x^2$ qua $P(1, 1)$">
+
+| $h$ | 0,1 | 0,01 | 0,001 |
+|---|---:|---:|---:|
+| Độ dốc $2 + h$ | 2,1 | 2,01 | 2,001 |
+
+</Table>
+
+Đường thẳng qua $P$ với độ dốc giới hạn đó là **tiếp tuyến**: $y - 1 = 2(x - 1)$, tức $y = 2x - 1$. <Ref to="fig-tangent" /> vẽ cả hai.
+
+<Figure id="fig-tangent" src="./tangent.fig.ts" alt="Parabol y bằng x bình phương và đường thẳng y bằng 2x trừ 1 tiếp xúc với parabol tại điểm có hoành độ 1">
+
+Parabol $y = x^2$ và tiếp tuyến $y = 2x - 1$ tại $x = 1$.
+
+</Figure>
+
+## Định nghĩa đạo hàm
+
+<Definition id="def-derivative" title="Đạo hàm tại một điểm">
+
+**Đạo hàm** của $f$ tại $a$ là
+$$
+f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h},
+$$
+nếu giới hạn này tồn tại. Khi đó tiếp tuyến của đồ thị tại $(a, f(a))$ có phương trình $y = f(a) + f'(a)(x - a)$.
+
+</Definition>
+
+<KeyIdea>
+
+Đạo hàm = giới hạn của độ dốc cát tuyến = độ dốc của tiếp tuyến = tốc độ thay đổi tức thời.
+
+</KeyIdea>
+
+<Example id="ex-derivative-cubic">
+
+Tính đạo hàm của $f(x) = x^3$ tại $a = 2$.
+
+Thương sai phân là $\dfrac{(2 + h)^3 - 8}{h} = 12 + 6h + h^2$. Khi $h \to 0$ giá trị tiến tới $12$, nên $f'(2) = 12$. Tiếp tuyến tại $x = 2$: $y = 8 + 12(x - 2)$.
+
+</Example>
+
+Mô phỏng dưới đây vẽ parabol $y = ax^2 + bx + c$. Kéo các thanh trượt, rồi nhìn xem độ dốc thay đổi thế nào từ điểm này sang điểm khác.
+
+<Simulation id="sim-parabola-slope" src="./parabola.sim.ts" title="Parabol y = ax² + bx + c" description="Đồ thị parabol y = ax² + bx + c với ba thanh trượt a, b, c; kéo thanh trượt để xem hình dạng đổi. Với a = 1, b = 0, c = 0 đồ thị đi qua điểm (2, 4)." height="460">
+
+Hệ số $a$ quyết định parabol mở lên hay xuống; $c$ là tung độ giao điểm với trục $Oy$.
+
+</Simulation>
+
+<Analysis>
+
+Đạo hàm của $x^2$ tại $a$ là $2a$: độ dốc **tăng đều** khi đi sang phải. Parabol vì thế cong dần lên. Với $a = 0$ độ dốc bằng $0$: tiếp tuyến nằm ngang ở đỉnh.
+
+</Analysis>
+
+<Pitfall>
+
+Không phải hàm liên tục nào cũng có đạo hàm. Hàm $|x|$ liên tục tại $0$ nhưng tại đó đồ thị có "góc nhọn": độ dốc là $-1$ bên trái và $+1$ bên phải, nên không có tiếp tuyến duy nhất.
+
+</Pitfall>
+
+<Summary title="Đạo hàm tại một điểm">
+
+- $f'(a)$ là giới hạn của thương sai phân khi $h \to 0$.
+- Tiếp tuyến tại $a$ là $y = f(a) + f'(a)(x - a)$.
+- Có đạo hàm thì liên tục, nhưng liên tục chưa chắc có đạo hàm.
+
+</Summary>
