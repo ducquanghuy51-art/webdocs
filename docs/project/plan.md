@@ -539,6 +539,57 @@ Cụ thể hóa dòng "3." của M3, theo [operations.md](../technical/operation
 | 11 | Đăng lên thư mục máy như nhóm 1, 2 | Vẫn chạy như cũ |
 | 12 | `npm run check` | Kiểm kiểu, test, build đều đạt |
 
+### M3 nhóm 4: đọc thử và màn hình khóa (đề xuất ngày 02/12/2026, **chưa duyệt**)
+
+Cụ thể hóa dòng "4." của M3, theo [kế hoạch mục 3.7 và 3.8](#37-ranh-giới-với-web-bán-sách). Nhóm 3 đã **Đạt** ngày 02/12/2026.
+
+**Ranh giới cần nhớ:** thư viện **không** biết ai đã mua gì. Web bán sách (FastDocs) quyết định "người này đọc được bài này không" bằng hàm `canRead` của nó. Thư viện làm hai việc: (a) một **cổng đọc** chạy trên máy chủ, ép buộc quyền đọc mọi lối ra của sách bằng `canRead` mà web đưa vào; (b) các thành phần **hiển thị**: màn hình khóa, dấu "khóa" ở mục lục. Web bán sách tự lắp hai thứ này (việc của dự án FastDocs).
+
+**Đạt được:**
+
+1. **Cổng đọc** `createReaderGate({ store, canRead })` trong `mdx-books/server`, chạy được với cả thư mục máy lẫn Supabase (cùng "nơi lưu" của nhóm 3). Cổng có bốn việc, **mỗi việc nhận "người đọc" (kiểu tùy web) và tự kiểm quyền**:
+   - `catalog(sách)`: danh mục lấy từ manifest: tên sách, chương, **tên** từng bài kèm `access` (`free` hoặc `paid`). Tên bài khóa được phép lộ (mục lục cần), nội dung thì không.
+   - `lesson(sách, bài)`: trả một trong: **nội dung bài**; **đã khóa** (chỉ gồm id, tên bài, tên chương, `access`; không một chữ nào của nội dung); **không có**; hoặc **lỗi**.
+   - `asset(sách, bài hoặc bìa, file)`: ảnh bìa **luôn công khai**; ảnh trong bài đi theo quyền đọc của **bài chứa ảnh**. Chỉ trả file có trong manifest, kiểm tên và kiểu file như đường trả ảnh hiện nay.
+   - `preview(sách, bài, id đích)`: ô xem nhanh của nhóm 3 của M2: máy chủ kiểm quyền **bài chứa đích** rồi mới cắt đúng phần đích; trả nội dung, **đã khóa**, hoặc lỗi.
+2. **Quy tắc quyền:** bài `free` ai cũng đọc được (kể cả chưa đăng nhập). Bài `paid` thì hỏi `canRead`. **Không đưa `canRead` thì mọi bài `paid` đều khóa.** `canRead` ném lỗi hoặc trả giá trị lạ thì cổng trả **lỗi, không bao giờ trả nội dung** (từ chối khi nghi ngờ). Quyền được kiểm **mỗi lần gọi**, không nhớ kết quả giữa các lần.
+3. **Bộ nhớ đệm chỉ cho thứ không đổi:** nội dung một bản `rN` bất biến nên được nhớ theo `(sách, rN)`; còn `current.json` được đọc **mỗi lần** để người đọc thấy bản mới ở lần mở bài kế tiếp. Cổng không đặt tiêu đề cache công khai cho bài khóa; kết quả mang thêm gợi ý `cache: "public" | "private"` (`public` chỉ cho bài `free` và ảnh bìa) để web làm theo.
+4. **Màn hình khóa** `LockedLesson` trong `mdx-books/reader`: hiện tên chương, tên bài, lời giải thích "bài này thuộc phần trả phí", chỗ để web chèn **nút mua và giá** của nó (thư viện không biết giá), và đường về mục lục. **Không có một chữ nào của nội dung bài** (khung chữ mờ chỉ là hình vẽ bằng CSS, không phải chữ thật). Theo tinh thần `classic`, đủ 3 chủ đề.
+5. **Dấu khóa ở mục lục:** `BookToc`, `ChapterList`, và trang sách nhận thêm danh sách bài **người này không đọc được**; bài đó có nhãn "Khóa" (chữ, không chỉ biểu tượng). Không đưa danh sách thì không đổi gì so với hiện nay.
+6. **Web xem trước, khu "Sách đã đăng":** đọc qua cổng, không còn đọc thẳng file. Có công tắc **"Xem như: Khách chưa mua / Người đã mua / Lỗi kiểm quyền"** (giả lập `canRead`, nhớ bằng cookie, chỉ có ở web xem trước): mục lục có dấu khóa; bài khóa hiện màn hình khóa; ảnh và ô xem nhanh theo quyền. Nguồn đọc là `MDX_PUBLISHED_DIR`, nhận cả `supabase://<bucket>` (khóa vẫn chỉ ở máy chủ, đọc từ biến môi trường như nhóm 3, không xuống trình duyệt). Vì tới đây mới có ô xem nhanh trong khu này, thêm luôn đường `/api/published-preview`.
+7. **Hai phương án màn hình khóa** (chi tiết nổi bật, tạm dùng phương án 1, bạn chọn khi rảnh; ghi vào `docs/technical/ui-choices.md`): **1. Tấm giữa trang**: thẻ cân giữa, ngay dưới tên bài. **2. Khung mờ**: tên bài và vài vạch xám mờ như đoạn văn, thẻ nổi đè lên. Có công tắc đổi phương án ở web xem trước.
+8. **Tài liệu `docs/technical/reader-gate.md`:** hợp đồng cho web bán sách (hàm `canRead` nhận gì, trả gì; bốn việc của cổng; điều web **phải** làm: dùng cổng cho mọi đường ra, không đặt bài khóa vào trang tĩnh hay cache công khai, không bỏ ảnh vào thư mục công khai).
+
+**Chứng minh "không lấy được bài khóa bằng bất kỳ đường nào"** (tiêu chí hoàn thành M3): test dựng một "người dò" gọi **mọi** lối ra của cổng với tư cách khách chưa mua: danh mục, từng bài, từng ảnh của từng bài, ô xem nhanh với **mọi id đích** của mọi bài, các tên file ngoài danh sách, tên có `..`; rồi kiểm **không một đoạn văn đặc trưng nào** của bài khóa xuất hiện trong bất kỳ kết quả nào, và không lộ gì ngoài tên bài, tên chương, `access`. Chạy với cả thư mục máy và máy chủ Supabase giả. Ngoài ra AI chạy thật web xem trước và dò các trang, đường API, dữ liệu trang (RSC) với tư cách khách.
+
+**Đổi lộ trình, cần bạn đồng ý:**
+
+- Dòng nhóm 4 trong bảng M3 có "thử mô phỏng trong iframe qua Supabase". Hiện chưa có khối nào chèn mô phỏng vào bài, và `operations.md` đã xếp mô phỏng vào **M5**. Đề xuất **chuyển việc này sang M5** (giữ nguyên quy tắc `sandbox="allow-scripts"` ở mục 3.8).
+- Mục 3.8 nói ảnh bài khóa dùng "đường dẫn ký có thời hạn" của Supabase. Ở nhóm này ảnh đi **qua máy chủ web** (kiểm quyền rồi trả byte), cũng đạt mục tiêu "người chưa mua không lấy được". Đường dẫn ký chỉ là cách giảm tải khi sách có nhiều ảnh lớn; đề xuất **để sau**, làm khi đo thấy cần.
+
+**Chưa có (và không làm ở nhóm này):** sửa FastDocs cho dùng cổng (việc của dự án đó); nút mua, giá, đăng nhập thật; tìm kiếm (M4: cổng sẽ có thêm việc `search` khi đó); mô phỏng tương tác (M5); đường dẫn ký; Supabase của dự án bán hàng thật (nhóm 5); tiến độ đọc lưu ở máy chủ.
+
+**Kết cấu mã (đổi nhỏ, cần duyệt):** cổng nằm ở `src/server/` (chỉ nhập từ `core` và module Node; hàm cắt phần đích đã có ở `core/preview.ts`); màn hình khóa ở `src/reader/`; `demo/` đọc qua cổng. Không thêm gói npm; dữ liệu JSON của bài không đổi; gói tăng lên 0.22.0.
+
+**Chủ dự án tự kiểm** (lệnh và địa chỉ cụ thể do AI ghi trong báo cáo cuối bước):
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Đăng sách mẫu vào `.published/`, mở khu "Sách đã đăng", chọn "Khách chưa mua" | Mục lục: Chương I và "Lời nói đầu" đọc bình thường; các bài còn lại có nhãn "Khóa" |
+| 2 | Mở một bài `free` | Đọc đủ, ảnh và hình hiện |
+| 3 | Mở một bài khóa (ví dụ "Từ cát tuyến đến tiếp tuyến") | Màn hình khóa: có tên bài, tên chương, chỗ nút mua; **không có đoạn văn nào của bài**. Xem mã nguồn trang (view-source) và tìm một câu trong bài đó (AI sẽ nêu câu): không thấy |
+| 4 | Chuyển "Người đã mua", mở lại bài đó | Đọc đủ; ảnh hiện |
+| 5 | Khách: bấm một dẫn chiếu trong bài `free` trỏ tới nội dung bài khóa | Ô xem nhanh ghi "Nội dung thuộc bài chưa mở khóa", có "Đi tới". Mở thẻ Network của trình duyệt: không có chữ nào của nội dung khóa |
+| 6 | Khách: mở thẳng địa chỉ ảnh của một bài khóa (AI nêu địa chỉ) và ảnh bìa | Ảnh bài khóa bị từ chối; ảnh bìa vẫn xem được |
+| 7 | Khách: thử các đường dò (AI nêu danh sách): bài không có, tên ảnh lạ, tên có `..` | Đều báo không có, không lộ gì |
+| 8 | Chọn "Lỗi kiểm quyền", mở bài khóa | Báo lỗi (không phải nội dung, không phải "đã khóa" nhầm là xong); không có chữ nào của bài |
+| 9 | Hai phương án màn hình khóa × 3 chủ đề × 3 cỡ khung × cỡ chữ Rất lớn | Chữ đọc rõ, không tràn ngang, nút mua có chỗ; chọn phương án khi rảnh |
+| 10 | Tắt JavaScript, mở bài khóa | Vẫn thấy màn hình khóa (do máy chủ dựng), không có nội dung |
+| 11 | Đặt `MDX_PUBLISHED_DIR=supabase://<bucket>` (bucket đã đăng ở nhóm 3), chạy lại dòng 1 đến 8 | Kết quả giống hệt (cần dự án Supabase tạm của nhóm 3) |
+| 12 | `npm run check` | Kiểm kiểu, test, build đều đạt |
+
+**Không kiểm được trong nhóm này:** FastDocs dùng được cổng (web đó chưa sửa); đăng nhập và mua thật; Firefox, Safari, trình đọc màn hình, bản in; điện thoại thật chỉ khi bạn tự thử.
+
 | Chủ dự án tự kiểm | Phải thấy |
 |---|---|
 | `npm run book:publish -- books/calculus-intro .published`, rồi xem thư mục `.published/calculus-intro/` | In `r1`. Có `current.json` ghi `r1` và thư mục `versions/r1/` có `manifest.json`, `book.json`, `lessons/`, `assets/` |
