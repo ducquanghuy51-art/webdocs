@@ -931,7 +931,7 @@ Nhóm 2 đã **Đạt** ngày 02/12/2026. Nhóm này cho phép người soạn v
 
 **Không kiểm được trong nhóm này:** mô phỏng đổi theo chủ đề; Firefox, Safari; điện thoại thật; `fastgeo`, `@fastgraph/core`, `faststats-js` (nhóm 4); web dùng thư viện thật của bạn; Supabase thật; khung nhúng nạp từ địa chỉ có tiêu đề trong trình duyệt của ứng dụng (đã biết bị chặn ở nhóm 1: mô phỏng kiểm khi mở thẳng).
 
-#### Nhóm 4: 3D và cấu tạo phân tử (đề xuất ngày 02/12/2026, **chưa duyệt**; có ba câu cần bạn trả lời)
+#### Nhóm 4: 3D và cấu tạo phân tử (đã duyệt ngày 02/12/2026: P1 cách A `fastgeo`, P2 cách A `3dmol`, P3 theo đề xuất)
 
 Nhóm 3 đã **Đạt** ngày 02/12/2026 (gồm cả chỉnh dòng 7 của bảng nhóm 3). Nhóm này thêm **hai ví dụ trong sách mẫu**: một hình **3D xoay được** và một **phân tử xoay được**, đều viết thành `*.sim.ts` (không thêm thẻ mới, không đổi cú pháp soạn bài; chạy trong khung cách ly như các mô phỏng khác).
 

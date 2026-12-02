@@ -236,6 +236,18 @@ try {
   expect(bundled.status === 200 && bundledHtml.startsWith("<!doctype html>") && bundledHtml.includes('<div id="root">') && bundledHtml.includes("parabola") && !/<script[^>]*\ssrc=/.test(bundledHtml), "mô phỏng đã gom (*.sim.ts) phải là một HTML tự đủ, có mã của parabol, không nạp script ngoài");
   pass(`người mua: mô phỏng viết bằng TypeScript đã gom thành một HTML tự đủ (${Math.round(bundledHtml.length / 1024)} KB)`);
 
+  // Phân tử nước 3D (3Dmol.js gom trong mô phỏng): khách bị chặn, người mua lấy được kèm đủ tiêu đề bảo mật.
+  const moleculePage = await get("/block-samples/sample-3d-molecules", { cookie: buyer });
+  const moleculeUrl = /<iframe[^>]*\ssrc="([^"]+)"/.exec(moleculePage.text)?.[1].replaceAll("&amp;", "&");
+  expect(moleculePage.status === 200 && moleculeUrl && moleculePage.text.includes('sandbox="allow-scripts"'), "bài 3D và phân tử của người mua phải có khung sandbox");
+  const moleculeBuyer = await fetch(`${BASE}${moleculeUrl}`, { headers: { cookie: buyer } });
+  const moleculeCsp = moleculeBuyer.headers.get("content-security-policy") ?? "";
+  const moleculeHtml = await moleculeBuyer.text();
+  expect(moleculeBuyer.status === 200 && moleculeCsp.startsWith("sandbox allow-scripts;") && moleculeCsp.includes("connect-src 'none'") && moleculeHtml.length > 100_000 && moleculeHtml.length < 2 * 1024 * 1024, "mô phỏng phân tử phải trả 200 kèm tiêu đề bảo mật, cỡ trong giới hạn");
+  const moleculeGuest = await fetch(`${BASE}${moleculeUrl}`, { headers: { cookie: guest } });
+  expect(moleculeGuest.status === 403 && !(await moleculeGuest.text()).includes("<script"), "khách phải bị từ chối khi lấy mô phỏng phân tử");
+  pass(`phân tử nước 3D: người mua lấy được (${Math.round(moleculeHtml.length / 1024)} KB, đủ tiêu đề bảo mật), khách bị 403`);
+
   const simQuery = (extra) => `/api/simulation?${new URLSearchParams({ book: "block-samples", lesson: "sample-simulations", ...extra })}`;
   const file = /file=([0-9a-f]{32}\.html)/.exec(simUrls[0])[1];
   for (const probe of [simQuery({ file: "../book.json" }), simQuery({ file: "pendulum.html" }), simQuery({ file: `${"b".repeat(32)}.html` }), simQuery({ file, lesson: "sample-images" }), simQuery({ file, lesson: "../x" }), simQuery({ file, book: "khong-co" })]) {

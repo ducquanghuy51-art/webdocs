@@ -6,10 +6,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b) và M4 đã đóng** (02/12/2026). Đang ở **M5 (tương tác)**: nhóm 1 và nhóm 2 (âm thanh và video) **đã đạt**; nhóm 3 (mô phỏng viết bằng TypeScript với `fast*`) **đã đạt**; nhóm 4 (3D và cấu tạo phân tử) đã viết tiêu chí, **chờ duyệt**.
-- **Đang chờ chủ dự án:** trả lời ba câu P1 đến P3 của tiêu chí M5 nhóm 4 trong [plan.md](plan.md) (3D dùng `fastgeo` hay `three`; phân tử dùng `3dmol` hay cách khác; cách thêm thư viện ngoài), và **nếu chọn `fastgeo`: đóng gói `fastgeo` thành `.tgz` đặt vào `vendor/`** (AI không tìm thấy mã gốc). (Việc theo dõi bên dưới không chặn.)
+- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b) và M4 đã đóng** (02/12/2026). Đang ở **M5 (tương tác)**: nhóm 1 và nhóm 2 (âm thanh và video) **đã đạt**; nhóm 3 (mô phỏng viết bằng TypeScript với `fast*`) **đã đạt**; nhóm 4 (3D và cấu tạo phân tử) **đang làm**: phần phân tử xong, phần 3D chờ `fastgeo`.
+- **Đang chờ chủ dự án:** đóng gói `fastgeo` thành file `.tgz` đặt vào `vendor/` (lệnh ở `docs/technical/architecture.md`; AI không tìm thấy mã gốc) để làm ví dụ 3D của nhóm 4; có thể xem trước phần phân tử nước (xem nhật ký mới nhất). (Việc theo dõi bên dưới không chặn.)
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** khi chủ dự án trả lời và duyệt tiêu chí, làm M5 nhóm 4 (3D và cấu tạo phân tử).
+- **Việc tiếp theo theo lộ trình:** khi có `fastgeo.tgz`, làm ví dụ 3D của M5 nhóm 4; rồi chủ dự án kiểm cả nhóm.
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -50,12 +50,22 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M5.1 Mô phỏng trong khung cách ly | **Đạt** | 02/12/2026 | | `206c120` |
 | M5.2 Âm thanh và video | **Đạt** | 02/12/2026 | `065ea87` |
 | M5.3 Mô phỏng viết bằng TypeScript | **Đạt** | 02/12/2026 | `c8e83dc` |
-| M5.4 3D và cấu tạo phân tử | Chưa làm (tiêu chí chờ duyệt) | | |
+| M5.4 3D và cấu tạo phân tử | Đang làm (phân tử xong, 3D chờ `fastgeo`) | | (mã ghi sau) |
 | M5 Tương tác | Đang làm | | |
 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: M5 nhóm 4, phần phân tử xong; phần 3D chờ `fastgeo`
+
+- **Quyết định của chủ dự án:** duyệt tiêu chí nhóm 4 theo đề xuất (P1 cách A `fastgeo`, P2 cách A `3dmol`, P3 chỉ vào `devDependencies`, khóa đúng phiên bản).
+- **Đã làm (phần phân tử):** (1) Cài `3dmol` 3.0.0 vào `devDependencies` (khóa đúng bản; thư viện `mdx-books` không phụ thuộc vào nó; `npm install` báo cảnh báo phiên bản Node của một gói con, không ảnh hưởng). (2) Bài mới **"3D và phân tử"** (`books/block-samples/chapter-01/08-3d-molecules/`, thêm vào `chapter.yaml`): `water.sim.ts` (phân tử nước quả cầu và que, kéo chuột xoay) và `water-data.ts` (dữ liệu `.xyz` viết thẳng: O-H 0,9572 Å, góc 104,52°). (3) Không đổi mã thư viện: gói giữ 0.29.0, `FORMAT_VERSION` 11, tiêu đề bảo mật không nới. (4) Tài liệu: `syntax.md` (mục phân tử và 3D, lưu ý WebGL và giới hạn bảo mật).
+- **Đã kiểm:** `npm run check` đạt (756 test; thêm `tests/molecule.test.ts`: từ dữ liệu nước, **tự tính** O-H và góc H-O-H rồi so với số thực nghiệm; gom được cùng 3Dmol.js, tự đủ, dưới 2 MB). Cỡ file gom thật: **khoảng 630 KB**. `npm run test:host` đạt **32 bước** (thêm: phân tử nước: người mua 200 kèm đủ tiêu đề bảo mật, khách 403). **Chạy thật** (bản build, mở thẳng địa chỉ mô phỏng, Chromium của ứng dụng): thấy nguyên tử oxy đỏ nối hai hiđro trắng thành hình chữ V; WebGL **chạy được** trong trình duyệt của ứng dụng; bảng điều khiển **không có lỗi**; kéo chuột đổi hướng phân tử (đã đối chiếu hai ảnh trước và sau kéo).
+- **Chưa làm:** **ví dụ 3D bằng `fastgeo`**: chưa có file `.tgz` trong `vendor/`. AI không tự viết lại phần toán 3D. Bảng tự kiểm dòng 2 (hình 3D) vì vậy chưa kiểm được.
+- **Chưa kiểm:** khung nhúng trong trang bài (trình duyệt trong ứng dụng chặn khung từ địa chỉ có tiêu đề, như nhóm 1); đã thử xoay bằng chuột giả lập, chưa thử cuộn phóng to; Firefox, Safari; điện thoại thật; tắt JavaScript trong trình duyệt thật.
+- **Cần chủ dự án:** đóng gói `fastgeo` thành `.tgz` đặt vào `vendor/` (lệnh ở `docs/technical/architecture.md`), rồi báo tôi; hoặc bảo bỏ 3D bằng `fastgeo` (đổi P1 sang `three` hoặc để sau; cần sửa tiêu chí).
+- **Tiếp theo:** khi có `fastgeo.tgz`, làm ví dụ 3D; rồi chủ dự án kiểm cả nhóm 4.
 
 ### 02/12/2026: M5 nhóm 3 đạt; viết tiêu chí M5 nhóm 4
 

@@ -656,7 +656,27 @@ export default function mount(root: HTMLElement, context: { colors: Record<strin
 - Không `import` địa chỉ mạng. Không có kiểm kiểu lúc build (`esbuild` chỉ bỏ kiểu rồi gom): muốn kiểm kiểu thì tự chạy `tsc --noEmit`.
 - Lỗi cú pháp, import không tìm thấy, thiếu `export default`, gom quá 20 giây, hoặc ra quá 2 MB: build dừng, báo `tệp:dòng:cột` (vị trí trong file `.sim.ts`).
 
-**Ví dụ:** `books/block-samples/chapter-01/06-simulations/` có con lắc đơn (`pendulum.html`), mô phỏng **thử tấn công** (`attack.html`), nơi trang tự thử làm các việc bị cấm và ghi BỊ CHẶN hay THÀNH CÔNG cho từng việc, và parabol ba thanh trượt viết bằng TypeScript với `fastcalc.js` (`parabola.sim.ts`).
+**Phân tử và 3D (ví dụ dùng `3dmol`).** Cùng cơ chế: cài thư viện vào dự án chứa sách (`npm install --save-exact 3dmol`) rồi `import * as $3Dmol from "3dmol"` trong file `.sim.ts`.
+
+```ts
+import * as $3Dmol from "3dmol";
+
+export default function mount(root: HTMLElement) {
+  root.style.cssText = "position:relative;width:100%;height:100%;";
+  const viewer = $3Dmol.createViewer(root, { backgroundColor: "white" });
+  viewer.addModel(XYZ, "xyz"); // dữ liệu nguyên tử viết thẳng trong file (định dạng .xyz, đơn vị Å)
+  viewer.setStyle({}, { stick: { radius: 0.12 }, sphere: { scale: 0.3 } });
+  viewer.zoomTo();
+  viewer.render();
+}
+```
+
+- **Dữ liệu nằm trong file** (chuỗi `.xyz`), không tải từ địa chỉ ngoài: khung cách ly và tiêu đề bảo mật cấm tải mạng.
+- Cỡ file gom của ví dụ nước khoảng 630 KB (3Dmol.js chiếm gần hết), còn dưới giới hạn 2 MB.
+- 3D cần WebGL của trình duyệt. Thư viện nào cần `eval`, web worker hay tải ngoài thì **không chạy được** trong khung (tiêu đề bảo mật cố ý cấm); đừng nới tiêu đề, chọn thư viện khác hoặc bỏ tính năng đó.
+- Công thức cấu tạo 2D (SMILES) chưa có ví dụ.
+
+**Ví dụ:** `books/block-samples/chapter-01/06-simulations/` có con lắc đơn (`pendulum.html`), mô phỏng **thử tấn công** (`attack.html`), nơi trang tự thử làm các việc bị cấm và ghi BỊ CHẶN hay THÀNH CÔNG cho từng việc, và parabol ba thanh trượt viết bằng TypeScript với `fastcalc.js` (`parabola.sim.ts`). Thư mục `08-3d-molecules/` có phân tử nước 3D xoay được (`water.sim.ts`, dùng `3dmol`, dữ liệu trong `water-data.ts`).
 ### `Audio` và `Video`: âm thanh và video
 
 **`Audio`: âm thanh tự lưu.** File nằm trong thư mục bài và đi theo sách (qua cổng đọc như ảnh).

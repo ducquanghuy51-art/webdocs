@@ -78,6 +78,7 @@
     "@types/node": "22.20.7",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "3dmol": "3.0.0",
     "esbuild": "0.28.2",
     "fastcalc.js": "file:vendor/fastcalc.js-1.0.0.tgz",
     "next": "16.4.6",
