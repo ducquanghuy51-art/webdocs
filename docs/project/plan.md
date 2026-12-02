@@ -1047,7 +1047,7 @@ Supabase thật, thanh toán thật, điện thoại thật, Firefox/Safari, đ�
 
 Hai bộ giao diện (FastDocs và `classic`) có thể đụng kiểu chữ hoặc biến màu; FastDocs dùng Next 15, mdx-books đã thử với Next 16 (ghép được hay không sẽ biết ở bước 1); FastDocs có luồng thiết bị riêng, `canRead` phải khớp luồng này mà không làm hỏng nó.
 
-### M6.2: nối tiến độ đọc cho sách đã đăng ở FastDocs (chủ dự án yêu cầu 02/12/2026; **chưa duyệt**)
+### M6.2: nối tiến độ đọc cho sách đã đăng ở FastDocs (chủ dự án duyệt 02/12/2026, cả P4; **đã làm, chờ bạn kiểm**)
 
 Mốc nhỏ sau M6.1 (ngoại lệ sửa `fastdocs` ở `AGENTS.md` mục 1 vẫn áp dụng). Hiện bài đọc của sách đã đăng **không lưu tiến độ**: thư viện đã có nút "Đánh dấu đã học" (`LessonDone`) và cho web thay nơi lưu bằng `ProgressProvider`, FastDocs đã có bảng `readingProgress` (có sẵn danh sách `completedLessons`), nhưng hai bên chưa nối.
 
