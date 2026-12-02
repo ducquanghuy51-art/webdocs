@@ -2,6 +2,11 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## 0.25.0: lõi tìm kiếm (M4 nhóm 1)
+- Thêm `gate.search(sách, truy vấn, người, tùy chọn)` vào cổng đọc; thêm `src/core/search.ts` (chuẩn hóa tiếng Việt, `buildSearchIndex`, `parseQuery`, `searchHits`, `titleRows`, `rowsFromHits`, `rankRows`, `makeSnippet`). Quy tắc: [search.md](search.md).
+- `publish` ghi thêm `search-index.json` vào mỗi bản đăng (có trong `manifest.files`); `PublishResult` có thêm `searchPassages`. Không đổi `publishFormat`, không đổi `FORMAT_VERSION`: bản đăng cũ không có file này thì `gate.search` trả `noindex`.
+- Người chưa có quyền chỉ khớp được tên bài và tên chương của bài khóa; nội dung bài khóa không bao giờ có trong kết quả.
+
 ## 0.24.0: thư viện độc lập (M3b)
 - Thêm dự án mẫu `examples/host-next` và lệnh `npm run test:host` (dựng, cài gói, build và dò một web Next.js thật).
 - Thêm `versioning.md`, `changelog.md`, `host-guide.md`. Không đổi dữ liệu.

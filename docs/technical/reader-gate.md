@@ -14,7 +14,7 @@ const gate = createReaderGate<MyUser>({
 });
 ```
 
-Cổng có **bốn việc**. Mỗi việc nhận "người đọc" (kiểu tùy web, thư viện không đọc nó) và **tự kiểm quyền**:
+Cổng có **năm việc**. Mỗi việc nhận "người đọc" (kiểu tùy web, thư viện không đọc nó) và **tự kiểm quyền**:
 
 | Việc | Trả về |
 |---|---|
@@ -22,6 +22,7 @@ Cổng có **bốn việc**. Mỗi việc nhận "người đọc" (kiểu tùy 
 | `lesson(sách, bài, người)` | `ok` (nội dung bài, `cache`); `locked` (chỉ id, tên bài, tên chương, `access`: **không có nội dung**); `notfound`; `error` |
 | `asset(sách, bài hoặc null, file, người)` | `ok` (byte, kiểu nội dung, `cache`); `locked`; `notfound`; `error`. `null` là ảnh bìa, luôn công khai |
 | `preview(sách, bài, id đích, người)` | Câu trả lời cho ô xem nhanh: `ok` (phần đích), `locked`, `error`, hoặc `notfound` |
+| `search(sách, truy vấn, người, {limit?})` | Kết quả tìm kiếm đã lọc theo quyền: `ok` (danh sách), `invalid`, `noindex`, `notfound`, `error`. Người chưa có quyền chỉ khớp được tên bài và tên chương của bài khóa. Chi tiết: [search.md](search.md) |
 
 ## 2. Quy tắc quyền
 
@@ -54,5 +55,5 @@ Cổng có **bốn việc**. Mỗi việc nhận "người đọc" (kiểu tùy 
 ## 6. Phần chưa có
 
 - Đường dẫn ký có thời hạn của Supabase cho ảnh: hiện ảnh đi qua máy chủ web (kiểm quyền rồi trả byte). Để sau, khi đo thấy cần.
-- Tìm kiếm có kiểm quyền: M4 (cổng sẽ có thêm một việc).
+- Giao diện tìm kiếm: nhóm 2 của M4 (hàm `search` đã có, xem [search.md](search.md)).
 - Mô phỏng tương tác, iframe: M5.

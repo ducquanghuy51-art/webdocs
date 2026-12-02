@@ -100,7 +100,7 @@ mdx-book/
       lesson-header.tsx [M1]  đầu trang bài, số La Mã
       code-view.tsx     [M1]  hiện đoạn mã
       themes/classic/   [M1]  theme.css, layout.css, blocks.css, navigation.css [M2], book.css [M2], fonts.css, theme-root.tsx (xem theme.md)
-    server/             [M3]  publish.ts (so mã, đăng, liệt kê, quay lại, kiểm bản đăng; mọi hàm async), store.ts (giao diện nơi lưu + bản thư mục máy), supabase-store.ts (bản Supabase, fetch), open-store.ts (đọc `supabase://`, biến môi trường, file cấu hình), reader-gate.ts (cổng đọc: ép quyền đọc ở mọi lối ra; xem reader-gate.md), prune.ts (dọn bản cũ), source-info.ts (đọc git), index.ts; sau này: quyền đọc, tìm kiếm
+    server/             [M3]  publish.ts (so mã, đăng, liệt kê, quay lại, kiểm bản đăng; mọi hàm async), store.ts (giao diện nơi lưu + bản thư mục máy), supabase-store.ts (bản Supabase, fetch), open-store.ts (đọc `supabase://`, biến môi trường, file cấu hình), reader-gate.ts (cổng đọc: ép quyền đọc ở mọi lối ra, gồm tìm kiếm; xem reader-gate.md), core/search.ts (tìm kiếm: chuẩn hóa tiếng Việt, chỉ mục, xếp hạng; xem search.md), prune.ts (dọn bản cũ), source-info.ts (đọc git), index.ts; sau này: quyền đọc, tìm kiếm
     core/published.ts   [M3]  kiểu manifest, con trỏ current.json, hàm danh mục/quyền đọc/số liệu dùng chung
 
   books/                [B2]  sách mẫu và sách thử, mỗi cuốn một thư mục
@@ -125,6 +125,7 @@ mdx-book/
       operations.md           sổ tay đăng sách: đăng, quay lại, dọn, sao lưu (có lệnh thật)
       publish-format.md [M3]  hợp đồng thư mục sách đã đăng, manifest, lệnh publish/versions/rollback
       reader-gate.md    [M3]  hợp đồng cổng đọc cho web dùng thư viện: canRead, bốn việc của cổng, điều web phải làm
+      search.md         [M4]  tìm kiếm: quyền, chỉ mục, chuẩn hóa tiếng Việt, xếp hạng, hợp đồng gate.search
       host-guide.md     [M3b] hướng dẫn tích hợp cho một web bất kỳ (dựa vào examples/host-next)
       versioning.md     [M3b] quy ước phiên bản gói và hai số hợp đồng dữ liệu
       changelog.md      [M3b] ghi thay đổi từng bản của gói

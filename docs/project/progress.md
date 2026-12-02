@@ -6,10 +6,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1, M2 và **M3 (cùng M3b) đã đóng** (02/12/2026). Đang ở **M4 (tìm kiếm)**, nhóm 1 (lõi tìm kiếm): tiêu chí đã duyệt, đang làm.
-- **Đang chờ chủ dự án:** chưa có. (Việc theo dõi bên dưới không chặn.)
+- **Giai đoạn:** mốc M0, M1, M2 và **M3 (cùng M3b) đã đóng** (02/12/2026). Đang ở **M4 (tìm kiếm)**: nhóm 1 (lõi tìm kiếm) đã làm xong, **chờ bạn kiểm**.
+- **Đang chờ chủ dự án:** xác nhận M4 nhóm 1 (bảng 7 dòng trong [plan.md](plan.md); AI đã tự chạy các dòng và ghi kết quả ở nhật ký mới nhất). (Việc theo dõi bên dưới không chặn.)
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** làm xong M4 nhóm 1 (lõi tìm kiếm).
+- **Việc tiếp theo theo lộ trình:** đóng M4 nhóm 1 khi chủ dự án xác nhận, rồi viết tiêu chí M4 nhóm 2 (giao diện tìm kiếm).
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -44,13 +44,20 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M3b Thư viện độc lập | **Đạt** | 02/12/2026 | `b757b2e` |
 | M3.5 Dọn bản cũ, Supabase thật, xem tổng thể | **Đạt** (dòng 7 đến 10 và 12 làm sau, xem "Việc theo dõi") | 02/12/2026 | `3f939d9` |
 | M3 Xuất bản và quyền đọc | **Đạt** (đã đóng) | 02/12/2026 | `fdfd6e8` |
-| M4.1 Lõi tìm kiếm | Đang làm | | |
+| M4.1 Lõi tìm kiếm | Chờ bạn kiểm | | |
 | M4 Tìm kiếm | Đang làm | | |
 | M5 Tương tác | Chưa làm | | |
 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: M4 nhóm 1, lõi tìm kiếm
+
+- **Đã làm:** (1) `src/core/search.ts` (hàm thuần): chuẩn hóa tiếng Việt hai chế độ (không dấu: bỏ dấu và `đ`→`d`; có dấu hoặc `đ`: đúng dấu), `buildSearchIndex`, `parseQuery` (2 đến 100 ký tự, tối đa 8 từ), `searchHits`, `titleRows`, `rankRows`, `makeSnippet`. (2) `publish` ghi `search-index.json` vào bản đăng (có trong manifest, viết gọn) và in số đoạn. (3) **`gate.search`** ở `mdx-books/server`: tìm trong mọi bài, hỏi quyền chỉ cho bài có kết quả, bỏ hết kết quả nội dung của bài không được phép **trước khi** xếp hạng, chỉ khớp tên bài và tên chương cho bài khóa; trả `ok`/`invalid`/`noindex`/`notfound`/`error`. (4) Tài liệu `docs/technical/search.md` và cập nhật `reader-gate.md`, `publish-format.md`, `changelog.md`, `architecture.md`, `README.md`. Gói 0.25.0.
+- **Đã kiểm:** `npm run check` đạt (kiểm kiểu, 679 test, build; thêm 34 test ở `tests/search.test.ts`: truy vấn (chế độ, NFD, các trường hợp sai), phạm vi chỉ mục (gợi ý, lời giải, công thức không có), khớp tiếng Việt viết tay ("dao ham" khớp cả đạo hàm và đảo hàm; "đạo hàm" không khớp "đảo hàm"; "dạo" khác "đạo"; từ cuối khớp tiền tố), xếp hạng tính tay, đoạn trích, sách mẫu thật, `publish`, `gate.search` (quyền, `canRead` lỗi, chỉ hỏi quyền khi cần, `noindex`), **người dò khách** với từ khóa lấy từ mọi đoạn bài khóa của sách mẫu: kết quả luôn bằng kết quả tìm trên chỉ mục chỉ có bài đọc thử, và trên máy chủ Supabase giả). **AI tự chạy bảng 7 dòng** bằng lệnh thật trên sách mẫu: (1) `search-index.json` có trong bản đăng và manifest, 67 đoạn, `theorem-list` 0 đoạn; (2) người đã mua: "dao ham" và "đạo hàm" ra 6 kết quả đúng đoạn (tên chương, tên khối "Ví dụ 2.2", "Định nghĩa 2.1", đoạn cạm bẫy, mục danh sách, ô bảng); (3) khách: chỉ 2 kết quả (tên chương, mục danh sách ở "Lời nói đầu" là bài đọc thử), không đoạn nào của bài khóa; (4) câu chỉ có ở bài khóa ("liên tục nhưng không có đạo hàm"): khách 0 kết quả, giống hệt từ vô nghĩa "qqqq zzzz xxxx"; người mua thấy 1 kết quả; (5) gợi ý và lời giải: sách mẫu không có; kiểm bằng bài thử viết tay (không tìm ra); (6) truy vấn rỗng, 1 ký tự, 101 ký tự, 9 từ: trả `invalid` kèm lý do và câu tiếng Việt; (7) `npm run check` đạt. Cài gói 0.25.0 vào thư mục tạm: `gate.search` dùng được (khách 2, người mua 6).
+- **Chưa kiểm:** giao diện (nhóm 2); hiệu năng với sách lớn; Supabase thật; công thức không tìm được (đoạn trích bỏ chỗ công thức, ví dụ "tại nhưng không có").
+- **Tiếp theo:** chủ dự án xác nhận nhóm 1; rồi viết tiêu chí nhóm 2 (giao diện).
 
 ### 02/12/2026: đóng M3; viết tiêu chí M4
 

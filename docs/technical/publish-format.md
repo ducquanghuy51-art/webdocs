@@ -45,7 +45,7 @@
 | `title`, `subtitle`, `authors`, `description`, `cover` | Lấy từ `book.json` (trường nào sách không có thì không xuất hiện) |
 | `front`, `chapters`, `back` | Danh mục theo thứ tự đọc. Mỗi trang là `{id, title, access}`; mỗi chương thêm `number` và `lessons` |
 | `stats` | `chapterCount`, `lessonCount` (bài trong chương, không tính trang phụ), `extraPageCount`, `exerciseCount`, `figureCount` |
-| `files` | Mọi file khác trong thư mục bản: `{path, bytes, sha256}`, sắp theo `path`, dùng dấu `/` |
+| `files` | Mọi file khác trong thư mục bản: `{path, bytes, sha256}`, sắp theo `path`, dùng dấu `/`. Từ 0.25.0 có `search-index.json` (chỉ mục tìm kiếm, xem [search.md](search.md); **chỉ máy chủ đọc**, không gửi xuống trình duyệt) |
 
 **Quyền đọc (`access`):** `free` nếu `id` của trang, hoặc `id` của chương chứa nó, có trong `preview` của `book.yaml`; ngược lại `paid`. Sách không có `preview` thì mọi trang là `paid`. Ảnh bìa luôn công khai, nên không có `access`. Giá trị này chỉ **ghi lại** ý định của người soạn: việc chặn người chưa mua là của web (nhóm 4).
 

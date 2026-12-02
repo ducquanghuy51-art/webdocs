@@ -6,3 +6,4 @@ export * from "./figure-context.ts";
 export * from "./languages.ts";
 export * from "./preview.ts";
 export * from "./published.ts";
+export * from "./search.ts";

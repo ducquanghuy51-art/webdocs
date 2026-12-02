@@ -6,8 +6,20 @@
 
 import {
   assetContentType,
+  DEFAULT_RESULT_LIMIT,
   findPreview,
   MANIFEST_FILE,
+  parseQuery,
+  rankRows,
+  rowsFromHits,
+  SEARCH_FORMAT,
+  SEARCH_INDEX_FILE,
+  searchHits,
+  titleRows,
+  type InvalidReason,
+  type PageMeta,
+  type SearchIndex,
+  type SearchResultRow,
   type BookDocument,
   type LessonDocument,
   type PageAccess,
@@ -75,7 +87,20 @@ export type AssetResult =
 
 export type PreviewGateResult = PreviewResult | { status: "notfound" };
 
+export type SearchResult =
+  | { status: "ok"; revision: string; results: SearchResultRow[] }
+  | { status: "invalid"; reason: InvalidReason; message: string }
+  /** Bản đăng này chưa có chỉ mục tìm kiếm (đăng bằng thư viện cũ). */
+  | { status: "noindex" }
+  | { status: "notfound" }
+  | { status: "error" };
+
 export interface ReaderGate<U> {
+  /**
+   * Tìm trong sách. Người chưa có quyền với một bài chỉ có thể khớp **tên bài và tên chương** của bài đó (thông tin công khai);
+   * nội dung bài khóa không bao giờ có trong kết quả, và không có con số nào cho phần bị ẩn.
+   */
+  search(bookId: string, query: string, user: U, options?: { limit?: number }): Promise<SearchResult>;
   catalog(bookId: string, user: U): Promise<CatalogResult>;
   lesson(bookId: string, lessonId: string, user: U): Promise<LessonResult>;
   /** `lessonId` là bài chứa ảnh; `null` cho ảnh bìa (luôn công khai). */
@@ -230,6 +255,40 @@ export function createReaderGate<U>(options: ReaderGateOptions<U>): ReaderGate<U
         if (decision === "locked") return { status: "locked" };
         const bytes = await readListed(bookId, snap, `assets/${lessonId}/${file}`);
         return bytes ? { status: "ok", bytes, contentType: type, cache: page.access === "free" ? "public" : "private" } : { status: "notfound" };
+      }, { status: "error" }),
+
+    search: (bookId, query, user, options) =>
+      guarded<SearchResult>(async () => {
+        const parsed = parseQuery(query);
+        if (!parsed.ok) return { status: "invalid", reason: parsed.reason, message: parsed.message };
+        const snap = await snapshot(bookId);
+        if (!snap) return { status: "notfound" };
+        if (!snap.files.has(SEARCH_INDEX_FILE)) return { status: "noindex" };
+        const index = await readJson<SearchIndex>(bookId, snap, SEARCH_INDEX_FILE);
+        if (!index || index.searchFormat !== SEARCH_FORMAT || !Array.isArray(index.lessons)) return { status: "noindex" };
+
+        const metas: PageMeta[] = [...snap.pages.values()].map((page) => ({
+          id: page.id,
+          title: page.title,
+          chapterNumber: page.chapterNumber,
+          chapterTitle: page.chapterTitle,
+          ...(page.part ? { part: page.part } : {}),
+        }));
+        const metaById = new Map(metas.map((meta) => [meta.id, meta]));
+        const readingIndex = new Map(metas.map((meta, position) => [meta.id, position]));
+
+        // 1. Tìm trong nội dung của MỌI bài, chưa trả gì ra ngoài.
+        const hits = searchHits(index.lessons.filter((lesson) => snap.pages.has(lesson.id)), parsed.query);
+        // 2. Hỏi quyền cho từng bài có kết quả; bài không được phép (khóa, lỗi) bị bỏ HẾT kết quả nội dung.
+        const allowed = new Map<string, boolean>();
+        for (const hit of hits) {
+          if (allowed.has(hit.lessonId)) continue;
+          allowed.set(hit.lessonId, (await decide(bookId, snap.pages.get(hit.lessonId)!, user)) === "allowed");
+        }
+        const visible = hits.filter((hit) => allowed.get(hit.lessonId) === true);
+        // 3. Khớp theo tên bài, tên chương: công khai nên giữ cho mọi bài. Rồi mới xếp hạng và cắt.
+        const rows = [...rowsFromHits(visible, metaById, readingIndex), ...titleRows(metas, parsed.query)];
+        return { status: "ok", revision: snap.revision, results: rankRows(rows, options?.limit ?? DEFAULT_RESULT_LIMIT) };
       }, { status: "error" }),
 
     preview: (bookId, lessonId, targetId, user) =>

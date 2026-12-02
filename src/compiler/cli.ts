@@ -193,6 +193,7 @@ async function publish(args: PublishArgs): Promise<number> {
     const retired = plan.comparison?.retired ?? [];
     if (args.allowRemove.length) console.log(`  Đã bỏ (không dùng lại): ${args.allowRemove.join(", ")}`);
     else if (retired.length) console.log(`  Danh sách mã đã bỏ: ${retired.length} mã.`);
+    console.log(`  Chỉ mục tìm kiếm: ${result.searchPassages} đoạn.`);
     console.log(`  Thư mục: ${store.describe().replaceAll("\\", "/")}/${result.folder}/`);
     console.log(`  Bản hiện hành: ${result.revision}`);
     return 0;

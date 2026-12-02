@@ -6,9 +6,11 @@ import { createHash } from "node:crypto";
 
 import {
   buildCatalog,
+  buildSearchIndex,
   checkLabel,
   collectIds,
   compareIds,
+  countPassages,
   countStats,
   CURRENT_FILE,
   formatJson,
@@ -17,6 +19,7 @@ import {
   PROVENANCE_FILE,
   PUBLISH_FORMAT,
   REVISION_PATTERN,
+  SEARCH_INDEX_FILE,
   revisionNumber,
   VERSIONS_FOLDER,
   type BookDocument,
@@ -58,6 +61,8 @@ export interface PublishResult {
   /** Chỗ của bản trong nơi lưu, ví dụ `calculus-intro/versions/r2`. */
   folder: string;
   manifest: PublishedManifest;
+  /** Số đoạn chữ đã lập chỉ mục tìm kiếm. */
+  searchPassages: number;
 }
 
 const BOOK_ID = /^[a-z0-9][a-z0-9-]*$/;
@@ -381,6 +386,9 @@ export async function publishBook(place: StoreLike, input: PublishInput, options
     ...(input.library ? { library: input.library } : {}),
   };
   put(PROVENANCE_FILE, formatJson(provenance));
+  // Chỉ mục tìm kiếm: viết gọn (không thụt dòng) vì lớn; chỉ máy chủ đọc, không bao giờ gửi xuống trình duyệt.
+  const searchIndex = buildSearchIndex(input.book, input.lessons);
+  put(SEARCH_INDEX_FILE, `${JSON.stringify(searchIndex)}\n`);
 
   const listed: ManifestFile[] = files
     .map((file) => ({ path: file.path, bytes: file.data.length, sha256: sha256(file.data) }))
@@ -408,5 +416,5 @@ export async function publishBook(place: StoreLike, input: PublishInput, options
   step("pointer");
   const pointer: CurrentPointer = { publishFormat: PUBLISH_FORMAT, revision };
   await store.writePointer(bookId, formatJson(pointer));
-  return { revision, folder: `${bookId}/${VERSIONS_FOLDER}/${revision}`, manifest };
+  return { revision, folder: `${bookId}/${VERSIONS_FOLDER}/${revision}`, manifest, searchPassages: countPassages(searchIndex) };
 }
