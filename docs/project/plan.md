@@ -409,7 +409,7 @@ Chia dòng M3 ở bảng lộ trình thành 5 nhóm, làm lần lượt, theo th
 **Việc ngoài dự án này** (do phiên làm việc của dự án FastDocs làm, không thuộc phạm vi AI ở đây): sửa lớp tiếp nhận của web cho khớp `publish-format` (danh sách ở operations.md mục 6). Nhóm 1 chỉ giao tài liệu cho việc đó.
 
 **Chưa gồm** (xem operations.md mục 7): bước "tải lên rồi mới phát hành"; tự động đồng bộ danh mục sau khi đăng; chỉ mục tìm kiếm (M4); mô phỏng tương tác (M5).
-### M3 nhóm 1: đăng ra thư mục trên máy (đề xuất ngày 02/12/2026, **chưa duyệt**)
+### M3 nhóm 1: đăng ra thư mục trên máy (đã duyệt ngày 02/12/2026, theo đúng đề xuất)
 
 Bảng này cụ thể hóa dòng "1. Đăng ra thư mục trên máy" của M3, theo [operations.md](../technical/operations.md).
 
