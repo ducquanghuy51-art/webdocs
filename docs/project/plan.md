@@ -931,6 +931,68 @@ Nhóm 2 đã **Đạt** ngày 02/12/2026. Nhóm này cho phép người soạn v
 
 **Không kiểm được trong nhóm này:** mô phỏng đổi theo chủ đề; Firefox, Safari; điện thoại thật; `fastgeo`, `@fastgraph/core`, `faststats-js` (nhóm 4); web dùng thư viện thật của bạn; Supabase thật; khung nhúng nạp từ địa chỉ có tiêu đề trong trình duyệt của ứng dụng (đã biết bị chặn ở nhóm 1: mô phỏng kiểm khi mở thẳng).
 
+#### Nhóm 4: 3D và cấu tạo phân tử (đề xuất ngày 02/12/2026, **chưa duyệt**; có ba câu cần bạn trả lời)
+
+Nhóm 3 đã **Đạt** ngày 02/12/2026 (gồm cả chỉnh dòng 7 của bảng nhóm 3). Nhóm này thêm **hai ví dụ trong sách mẫu**: một hình **3D xoay được** và một **phân tử xoay được**, đều viết thành `*.sim.ts` (không thêm thẻ mới, không đổi cú pháp soạn bài; chạy trong khung cách ly như các mô phỏng khác).
+
+**Khảo sát trước khi đề xuất (02/12/2026):**
+- **`fastgeo` 2.4.0 (3D) AI không chạy thử được.** Gói không có trên npm (báo 404), không nằm trong `vendor/`, và thư mục mã gốc `D:\0. Web Development` không truy cập được từ máy này lúc khảo sát. Muốn dùng, bạn đóng gói thành file `.tgz` như đã làm với `fastcalc.js` (lệnh ghi ở `docs/technical/architecture.md`: `npm pack <thư mục gốc> --pack-destination vendor --ignore-scripts`) và đặt vào `vendor/`. AI **không tự viết lại** phần toán 3D (AGENTS.md mục 1).
+- **Phân tử: bốn thư viện `fast*` không có phần này.** Các thư viện ngoài phổ biến, AI chỉ xem thông tin trên npm, **chưa tải về, chưa thử**: `3dmol` 3.0.0 (BSD-3, vẽ phân tử 3D, đọc file chuẩn `.pdb`, `.sdf`, `.xyz`), `smiles-drawer` 2.4.2 (MIT, vẽ công thức cấu tạo 2D từ mã SMILES), `three` 0.187.0 (MIT, 3D tổng quát), `ngl` 2.5.0 (MIT, phân tử lớn). Cỡ sau khi gom **chưa đo**; giới hạn 2 MB của mô phỏng vẫn áp dụng.
+
+**Ba câu cần bạn trả lời:**
+
+- **P1. Ví dụ 3D dùng gì?**
+
+  | | A. `fastgeo` (đề xuất) | B. `three` (thư viện ngoài) | C. Để ví dụ 3D lại sau |
+  |---|---|---|---|
+  | Hợp ý định của dự án (dùng bộ `fast*` của bạn) | Có | Không | |
+  | Việc cần bạn làm | Đóng gói `fastgeo` thành `.tgz` đặt vào `vendor/` (một lần) | Duyệt thêm một thư viện ngoài | Không |
+  | Rủi ro | Chưa biết gì về `fastgeo`: nếu thư viện thiếu hoặc lỗi, AI **dừng và báo**, không tự viết lại | Gom lớn hơn; WebGL có thể không chạy được trong trình duyệt của ứng dụng (AI không xem được, bạn tự xem) | Mốc M5 thiếu một mục "3D có ví dụ" |
+
+  Nếu chọn A mà chưa có `.tgz`, AI làm phần phân tử trước và để 3D chờ file của bạn.
+- **P2. Phân tử dùng gì?**
+
+  | | A. `3dmol` (đề xuất) | B. `smiles-drawer` | C. Tự viết một bộ vẽ nhỏ trong file ví dụ |
+  |---|---|---|---|
+  | Cho ra | Phân tử **3D xoay được** (quả cầu và que), đọc file chuẩn | Công thức cấu tạo **2D** từ mã SMILES (như sách giáo khoa) | Quả cầu và que từ danh sách nguyên tử viết tay |
+  | Thêm thư viện ngoài | Có (cần bạn duyệt) | Có (cần bạn duyệt) | Không |
+  | Nhược điểm | Có thể dùng web worker hay `eval`, mà tiêu đề bảo mật **cấm** (AI không nới tiêu đề: gặp thì dừng và hỏi) | Chỉ 2D | Chỉ là ví dụ, không đọc được file chuẩn; mã vẽ tự viết phải bảo trì |
+
+  Đề xuất A cho 3D. Sách giáo khoa còn cần công thức 2D, nên B là nhu cầu có thật nhưng **để nhóm sau**, khi sách thật đòi.
+- **P3. Cách thêm thư viện ngoài:** chỉ vào **`devDependencies` của dự án này, khóa đúng phiên bản**, như `fastcalc.js` (dự án thư viện `mdx-books` **không** phụ thuộc vào chúng; mô phỏng tự mang thư viện, nhóm 3 đã làm vậy). Người soạn sách thật tự cài thư viện họ dùng. Đề xuất: đúng như vậy.
+
+**Đạt được (nếu chọn theo đề xuất):**
+1. **Hai file `*.sim.ts` mới** trong "Sách thử khối", bài mới **"3D và phân tử"** (thư mục `chapter-01/08-3d-molecules/`): (a) phân tử **nước** (H₂O) 3D, kéo chuột để xoay, nguyên tử tô màu theo quy ước (O đỏ, H trắng); (b) hình 3D **mặt phẳng hoặc mặt cong** dựng bằng `fastgeo`, kéo chuột để xoay (theo P1). Mỗi cái có `title`, `description`, chú thích.
+2. **Dữ liệu phân tử viết thẳng trong file** (danh sách nguyên tử `.xyz`), không tải từ ngoài, không thêm loại file mới cho sách.
+3. **Không đổi mã thư viện** nếu không cần: toàn bộ chạy trên cơ chế nhóm 3. Nếu có sửa mã thư viện thì tăng số gói và ghi `changelog.md`; nếu không thì giữ 0.29.0. `FORMAT_VERSION` giữ 11.
+4. **Giới hạn bảo mật giữ nguyên:** khung `sandbox="allow-scripts"` và tiêu đề `Content-Security-Policy` không đổi. Ví dụ nào cần nới chúng thì **không làm**, AI báo bạn.
+5. **Tài liệu:** `syntax.md` (mục `*.sim.ts`: ví dụ 3D và phân tử, lưu ý WebGL và giới hạn bảo mật, cách cài thư viện), `book-structure.md` nếu có thư mục mới, `changelog.md` nếu có đổi mã.
+
+**Chưa có (và không làm ở nhóm này):** công thức cấu tạo 2D (SMILES); đọc file `.pdb`, `.sdf` từ thư mục sách (dữ liệu viết thẳng trong file); phân tử lớn (protein); 3D đổi màu theo chủ đề; thẻ riêng cho 3D hoặc phân tử; đưa thư viện ngoài vào `dependencies` của `mdx-books`.
+
+**Kiểm bằng cách nào (đáp án độc lập):**
+- Test gom: hai ví dụ gom được, mỗi file HTML qua kiểm tự đủ và dưới 2 MB (AI ghi cỡ thật).
+- Test dữ liệu: từ danh sách nguyên tử của nước, **tính góc H–O–H và độ dài O–H bằng mã độc lập** rồi so với số trong sách tham khảo: **O–H ≈ 0,957 Å, góc ≈ 104,5°** (sai số 0,5% và 0,5°). Dữ liệu nước dùng đúng các số này.
+- Test 3D: điểm trên mặt dựng bằng `fastgeo` thỏa phương trình viết tay (ví dụ mặt `z = x + y`).
+- Mở từng mô phỏng bằng trình duyệt của ứng dụng; nếu WebGL không chạy trong đó thì AI **ghi rõ chưa xem được hình** và bạn tự xem; không ghi "đã thấy" khi chưa thấy.
+- `test:host` dò thêm mô phỏng mới (khách 403, người mua 200 kèm tiêu đề bảo mật).
+
+**Chủ dự án tự kiểm** (lệnh và địa chỉ do AI ghi trong báo cáo):
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Web xem trước, "Sách thử khối", bài "3D và phân tử", phân tử nước | Một nguyên tử đỏ (O) nối hai nguyên tử trắng (H) thành hình chữ V; kéo chuột thì xoay |
+| 2 | Hình 3D dựng bằng `fastgeo` (nếu chọn A của P1) | Mặt 3D; kéo chuột thì xoay |
+| 3 | Xem mã nguồn trang, tìm `iframe` | Vẫn `sandbox="allow-scripts"`, không `allow-same-origin` |
+| 4 | Mở thẳng địa chỉ từng mô phỏng (AI nêu), mở bảng điều khiển trình duyệt | Chạy được; **không có dòng lỗi vi phạm bảo mật nào** ngoài việc đã dự kiến (AI nêu) |
+| 5 | Đăng lên thư mục tạm; "Khách chưa mua", rồi "Người đã mua" mở bài có hai mô phỏng | Khách: màn hình khóa, địa chỉ mô phỏng 403; người mua: chạy |
+| 6 | Tắt JavaScript, mở bài | Vẫn thấy mô tả bằng chữ và chú thích |
+| 7 | Xem cỡ file hai mô phỏng (AI nêu lệnh) | Mỗi file dưới 2 MB |
+| 8 | `npm run test:host` | Có thêm các bước dò, cuối cùng ĐẠT |
+| 9 | `npm run check` | Kiểm kiểu, test, build đều đạt |
+
+**Không kiểm được trong nhóm này:** hình 3D có thể không hiện trong trình duyệt của ứng dụng Claude (WebGL); Firefox, Safari; điện thoại thật; `@fastgraph/core`, `faststats-js` (chưa có ví dụ cần chúng); web dùng thư viện thật của bạn; Supabase thật.
+
 ### M3b: thư viện độc lập (chủ dự án cho phép làm ngay, 02/12/2026)
 
 Chủ dự án yêu cầu (02/12/2026): xây dựng thư viện mdx-books **độc lập**, tiếp tục phát triển mà không phụ thuộc FastDocs; được sửa kế hoạch cho phù hợp. Mốc này thực hiện yêu cầu đó, **trước M4**. Bám mục 1: thư viện không đọc, không chờ, không sửa dự án nào bên ngoài.

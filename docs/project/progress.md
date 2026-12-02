@@ -6,10 +6,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b) và M4 đã đóng** (02/12/2026). Đang ở **M5 (tương tác)**: nhóm 1 và nhóm 2 (âm thanh và video) **đã đạt**; nhóm 3 (mô phỏng viết bằng TypeScript với `fast*`) đã làm xong, **chờ bạn kiểm**.
-- **Đang chờ chủ dự án:** xác nhận M5 nhóm 3 (bảng 11 dòng trong [plan.md](plan.md); AI đã tự chạy phần làm được, kết quả ở nhật ký mới nhất) và đồng ý chỉnh dòng 7 của bảng (xem nhật ký). (Việc theo dõi bên dưới không chặn.)
+- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b) và M4 đã đóng** (02/12/2026). Đang ở **M5 (tương tác)**: nhóm 1 và nhóm 2 (âm thanh và video) **đã đạt**; nhóm 3 (mô phỏng viết bằng TypeScript với `fast*`) **đã đạt**; nhóm 4 (3D và cấu tạo phân tử) đã viết tiêu chí, **chờ duyệt**.
+- **Đang chờ chủ dự án:** trả lời ba câu P1 đến P3 của tiêu chí M5 nhóm 4 trong [plan.md](plan.md) (3D dùng `fastgeo` hay `three`; phân tử dùng `3dmol` hay cách khác; cách thêm thư viện ngoài), và **nếu chọn `fastgeo`: đóng gói `fastgeo` thành `.tgz` đặt vào `vendor/`** (AI không tìm thấy mã gốc). (Việc theo dõi bên dưới không chặn.)
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** đóng M5 nhóm 3 khi chủ dự án xác nhận, rồi viết tiêu chí M5 nhóm 4 (3D và cấu tạo phân tử; phải kiểm `fastgeo` và tìm thư viện phân tử, có thể phải hỏi bạn).
+- **Việc tiếp theo theo lộ trình:** khi chủ dự án trả lời và duyệt tiêu chí, làm M5 nhóm 4 (3D và cấu tạo phân tử).
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -49,12 +49,19 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M4 Tìm kiếm | **Đạt** (đã đóng) | 02/12/2026 | `a821369` |
 | M5.1 Mô phỏng trong khung cách ly | **Đạt** | 02/12/2026 | | `206c120` |
 | M5.2 Âm thanh và video | **Đạt** | 02/12/2026 | `065ea87` |
-| M5.3 Mô phỏng viết bằng TypeScript | Chờ bạn kiểm | | `c8e83dc` |
+| M5.3 Mô phỏng viết bằng TypeScript | **Đạt** | 02/12/2026 | `c8e83dc` |
+| M5.4 3D và cấu tạo phân tử | Chưa làm (tiêu chí chờ duyệt) | | |
 | M5 Tương tác | Đang làm | | |
 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: M5 nhóm 3 đạt; viết tiêu chí M5 nhóm 4
+
+- Chủ dự án xác nhận M5 nhóm 3 **Đạt** (02/12/2026, mã `c8e83dc`), gồm cả chỉnh dòng 7 của bảng nhóm 3. Viết tiêu chí M5 nhóm 4 vào `plan.md` (**chưa duyệt**): hai ví dụ `*.sim.ts` (phân tử nước 3D xoay được; hình 3D dựng bằng `fastgeo`), ba câu P1 đến P3 cần bạn trả lời, bảng tự kiểm 9 dòng. Chưa viết mã.
+- **Khảo sát:** `fastgeo` 2.4.0 **không tìm thấy ở đâu AI truy cập được** (không có trên npm, không trong `vendor/`, thư mục mã gốc `D:\0. Web Development` không truy cập được từ máy này), nên **chưa chạy thử được**; cần bạn đóng gói `.tgz` nếu muốn dùng. Bốn `fast*` không có phần phân tử; chỉ xem thông tin npm của `3dmol`, `smiles-drawer`, `three`, `ngl`, chưa tải, chưa thử, chưa đo cỡ gom.
+- **Tiếp theo:** chủ dự án trả lời P1 đến P3 và duyệt tiêu chí nhóm 4.
 
 ### 02/12/2026: M5 nhóm 3, mô phỏng viết bằng TypeScript
 
