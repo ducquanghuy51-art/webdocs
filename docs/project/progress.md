@@ -50,7 +50,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M5.1 Mô phỏng trong khung cách ly | **Đạt** | 02/12/2026 | | `206c120` |
 | M5.2 Âm thanh và video | **Đạt** | 02/12/2026 | `065ea87` |
 | M5.3 Mô phỏng viết bằng TypeScript | **Đạt** | 02/12/2026 | `c8e83dc` |
-| M5.4 3D và cấu tạo phân tử | Chờ bạn kiểm | | `122a697` |
+| M5.4 3D và cấu tạo phân tử | Chờ bạn kiểm | | `89b5478` |
 | M5 Tương tác | Đang làm | | |
 
 ## Nhật ký
