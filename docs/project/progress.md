@@ -8,8 +8,8 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
 - **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) **đang làm**: nhóm 1 (đăng ra thư mục trên máy) **đã đạt** (02/12/2026); nhóm 2 (giữ mã ổn định, ghi nguồn gốc) **đã đạt** (02/12/2026); nhóm 3 (đăng lên Supabase tạm) **đã đạt** (02/12/2026); nhóm 4 (đọc thử và màn hình khóa) **đã đạt** (02/12/2026); nhóm 5 (nhóm đóng mốc) đã làm xong phần AI làm được, **chờ bạn kiểm** (chủ dự án chọn **cách A**: cùng dự án Supabase với FastDocs, bucket mới riêng tư). M3 chỉ đóng khi bạn duyệt.
 - **Đang chờ chủ dự án:** tự kiểm M3 nhóm 5 theo bảng 13 dòng trong [plan.md](plan.md); đọc [bản đánh giá tổng thể M3](../reviews/2026-12-02-m3-overall.md) và quyết việc cần sửa; tạo bucket mới và kho git riêng tư (việc chỉ bạn làm được). Chọn phương án màn hình khóa khi rảnh.
-- **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b đã làm xong, **chờ bạn kiểm**. Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** bạn tự kiểm M3b (bảng 5 dòng trong [plan.md](plan.md)) và M3 nhóm 5; đóng M3 và M3b khi bạn duyệt; rồi viết tiêu chí M4 (tìm kiếm).
+- **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
+- **Việc tiếp theo theo lộ trình:** bạn tự kiểm M3 nhóm 5 (bảng 13 dòng trong [plan.md](plan.md)); đóng M3 khi bạn duyệt; rồi viết tiêu chí M4 (tìm kiếm).
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -40,7 +40,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M3.2 Giữ mã ổn định, ghi nguồn gốc | **Đạt** | 02/12/2026 | `2e82424` |
 | M3.3 Đăng lên Supabase tạm | **Đạt** | 02/12/2026 | `67e667e` |
 | M3.4 Đọc thử và màn hình khóa | **Đạt** | 02/12/2026 | `db70ffd` |
-| M3b Thư viện độc lập | Chờ bạn kiểm | | `b757b2e` |
+| M3b Thư viện độc lập | **Đạt** | 02/12/2026 | `b757b2e` |
 | M3.5 Dọn bản cũ, Supabase thật, xem tổng thể | Chờ bạn kiểm | | `3f939d9` |
 | M3 Xuất bản và quyền đọc | Đang làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
@@ -49,6 +49,10 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: M3b đạt
+
+- Chủ dự án tự kiểm cả 5 dòng của bảng M3b và xác nhận **Đạt** (02/12/2026). Tiếp theo: bạn tự kiểm M3 nhóm 5, rồi đóng M3.
 
 ### 02/12/2026: M3b, thư viện độc lập
 
