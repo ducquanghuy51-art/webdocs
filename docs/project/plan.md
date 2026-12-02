@@ -590,6 +590,54 @@ Cụ thể hóa dòng "4." của M3, theo [kế hoạch mục 3.7 và 3.8](#37-r
 
 **Không kiểm được trong nhóm này:** FastDocs dùng được cổng (web đó chưa sửa); đăng nhập và mua thật; Firefox, Safari, trình đọc màn hình, bản in; điện thoại thật chỉ khi bạn tự thử.
 
+### M3 nhóm 5: dọn bản cũ, đăng lên Supabase thật, xem tổng thể M3 (đề xuất ngày 02/12/2026, **chưa duyệt**)
+
+Cụ thể hóa dòng "5." của M3. Nhóm 4 đã **Đạt** ngày 02/12/2026. Đây là nhóm **đóng mốc**: sau khi bạn tự kiểm, M3 chỉ đóng khi bạn duyệt.
+
+**Vì sao thêm `prune` ở đây:** thiết kế vận hành đã duyệt ([operations.md](../technical/operations.md) mục 3) có lệnh dọn bản cũ nhưng chưa làm; nhóm cuối là lúc làm cho đủ bộ trước khi đăng sách thật.
+
+**Quyết định bạn cần chọn: sách thật nằm ở đâu trên Supabase.** Khóa quản trị của một dự án Supabase **mở được mọi thứ trong dự án đó** (cả bảng khách hàng, đơn hàng nếu có), không chỉ Storage. Khóa này phải nằm trên máy người soạn để lệnh đăng chạy. Hai cách:
+
+| | A. Cùng dự án với FastDocs, bucket **mới** riêng tư | B. Dự án Supabase **riêng chỉ để chứa sách**, bucket riêng tư |
+|---|---|---|
+| Rủi ro nếu khóa trên máy soạn bị lộ | Lộ cả dữ liệu khách hàng của web bán sách | Chỉ lộ file sách (vốn dựng lại được từ git) |
+| Việc cho FastDocs | Đọc cùng dự án, chỉ đổi tên bucket và cách đọc | Thêm một khóa và một kết nối thứ hai để đọc sách |
+| Chi phí | Dùng chung gói của FastDocs | Thêm một dự án; gói miễn phí tự tạm dừng sau một tuần không dùng, nên khi bán thật cần gói trả phí cho dự án này (sao lưu hằng ngày của Supabase **không** gồm file Storage, xem operations.md mục 4) |
+
+**Đề xuất: B** (cách ly khóa quản trị khỏi dữ liệu khách). Nếu chọn A, bucket **phải là bucket mới** (không ghi vào bucket `books` đang có của FastDocs, vì cách bố trí khác nhau và dễ ghi đè nhầm). Bạn ghi lựa chọn lúc duyệt; phần còn lại của nhóm này làm giống nhau cho cả hai cách.
+
+**Đạt được:**
+
+1. **Lệnh `mdx-books prune <nơi lưu>/<id sách> [--keep N] [--yes]`.** Mặc định giữ **10 bản gần nhất** và **luôn giữ bản hiện hành**. Lệnh **chỉ in** những gì sẽ xóa, trừ khi có `--yes`. Xóa được hai loại: (a) bản **hoàn chỉnh** cũ hơn `N` bản gần nhất (trừ bản hiện hành); (b) thư mục **dở dang** (chưa có `manifest.json`) có số **nhỏ hơn** bản hoàn chỉnh mới nhất (thư mục dở dang số lớn hơn có thể là một lần đăng đang chạy, không đụng). Không bao giờ sửa `current.json`, không đụng bản khác. Chạy với cả thư mục máy và `supabase://`. `--keep` phải là số nguyên từ 1 trở lên; tùy chọn lạ bị từ chối. Nơi lưu có phần "bản hỏng" (thiếu file) vẫn xóa được như bản thường nếu thuộc diện cũ, nhưng **không bao giờ là bản hiện hành**.
+2. **Danh sách mã đã bỏ không bị mất khi dọn:** vì mỗi bản kế thừa `retired` của bản trước, xóa bản cũ không làm mã đã bỏ được dùng lại (có test).
+3. **Thử nghiệm nghiệm thu tự động** `tests/m3-acceptance.test.ts`: một kịch bản liền mạch với máy chủ Supabase giả, mỗi bước ứng với một tiêu chí "Hoàn thành M3": đăng `r1` → khách đọc bài `free`, bài khóa không lộ → người đã mua đọc đủ → sửa một lỗi, `check` và `--dry-run`, đăng `r2` → **người đọc thấy bản mới ở lần gọi kế tiếp, không khởi động lại gì** → `rollback` về `r1` có hiệu lực ngay → làm hỏng một file thì `versions` báo, `rollback` từ chối → đổi mã bị chặn, có cờ thì qua → `prune` dọn đúng và chỉ đúng → người dò khách vẫn không lấy được bài khóa.
+4. **Sổ tay đăng thật** (viết lại `docs/technical/operations.md` thành sổ tay có lệnh thật, thay cho "thiết kế"): chuẩn bị (bucket riêng tư, khóa, `.env`), từng bước đăng, kiểm sau đăng, quay lại, dọn, sao lưu và khôi phục (git trên mạng, giữ file `.tgz` của thư viện), việc phải làm tay ở FastDocs ("Đồng bộ manifest"), xử lý sự cố thường gặp. Có bảng "việc của FastDocs" cập nhật theo cổng đọc.
+5. **Bản đánh giá tổng thể M3** lưu ở `docs/reviews/` (theo mẫu ở đó; mã F1, F2...): so từng điều trong "Hoàn thành M3 khi" với bằng chứng; liệt kê việc chưa kiểm, rủi ro còn lại và việc để sau. **Đánh giá chưa phải quyết định**: chỉ cập nhật kế hoạch khi bạn duyệt.
+6. **Việc chỉ bạn làm được (AI không có khóa, không vào Supabase của bạn):** (a) theo lựa chọn A hoặc B ở trên, tạo bucket riêng tư và đặt `MDX_BOOKS_SUPABASE_URL`, `MDX_BOOKS_SUPABASE_KEY` (không dán khóa vào chat); (b) chạy các lệnh trong sổ tay để **đăng cuốn mẫu "Giải tích nhập môn" lên Supabase thật**; (c) tạo **kho git riêng tư trên mạng** cho dự án và nói AI đẩy lên (AI chỉ đẩy khi bạn bảo, theo AGENTS.md mục 7).
+
+**Chưa có (và không làm ở nhóm này):** sửa FastDocs (việc của dự án đó; M3 đóng bằng bằng chứng ở web xem trước chạy trên cùng cổng đọc, xem dòng "Không kiểm được"); đường dẫn ký ảnh; tải lên song song và tải tiếp tục từ chỗ dừng; dấu mốc git tự động (`publish/<id>/rN`); bước "tải lên rồi mới phát hành"; tự "Đồng bộ manifest"; tìm kiếm (M4); mô phỏng (M5).
+
+**Cấu trúc mã (nhỏ, cần duyệt):** thêm `deleteVersion` vào giao diện nơi lưu (`store.ts`, bản thư mục máy và bản Supabase) và `prune` vào `src/server/`; `cli.ts` thêm lệnh. Không thêm gói npm; dữ liệu JSON và `publishFormat` không đổi; gói tăng lên 0.23.0.
+
+**Chủ dự án tự kiểm** (lệnh cụ thể do AI ghi trong báo cáo cuối bước):
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Trên thư mục máy tạm: đăng sách mẫu 4 lần, rồi `prune ... --keep 2` | Chỉ **in** kế hoạch: sẽ xóa `r1`, `r2`; giữ `r3`, `r4`; thư mục chưa đổi |
+| 2 | Thêm `--yes` | `r1`, `r2` bị xóa; `r3`, `r4` còn; `versions` vẫn đúng; `current.json` không đổi |
+| 3 | `rollback` về `r3`, rồi `prune --keep 1 --yes` | Bản hiện hành `r3` được giữ dù không phải bản mới nhất |
+| 4 | Tạo một thư mục dở dang (tắt giữa chừng, hoặc xóa `manifest.json` của một bản cũ) rồi `prune` | Dở dang cũ hơn bản hoàn chỉnh mới nhất bị dọn; dở dang số lớn nhất không đụng |
+| 5 | `prune --keep 0`, `prune --foo` | Từ chối, nói rõ |
+| 6 | Đổi một mã đã bỏ, dọn bản cũ, rồi đăng lại mã đó | Vẫn bị chặn "đã bỏ" |
+| 7 | **Theo sổ tay**: tạo bucket (cách A hoặc B), đăng cuốn mẫu lên Supabase thật | `versions` báo `r1` toàn vẹn; đủ file trong trang Storage |
+| 8 | Web xem trước với `MDX_PUBLISHED_DIR=supabase://<bucket thật>`: khách, người đã mua, lỗi kiểm quyền | Giống kết quả nhóm 4 (bài khóa không lộ) |
+| 9 | Sửa một chữ ở sách, `publish`, tải lại trang đang mở ở web xem trước (không khởi động lại) | Thấy chữ mới; `rollback` thì chữ cũ trở lại ngay |
+| 10 | `prune` trên Supabase thật (không `--yes`, rồi có) | Xóa đúng và chỉ đúng các bản đã in |
+| 11 | Đọc bản đánh giá tổng thể M3 | Từng điều "Hoàn thành M3 khi" có bằng chứng hoặc ghi rõ chưa kiểm; bạn quyết việc cần sửa |
+| 12 | `git remote -v` và `git log origin/master` sau khi bạn tạo kho và bảo AI đẩy | Có kho riêng tư trên mạng; commit mới nhất có ở đó |
+| 13 | `npm run check` | Kiểm kiểu, test, build đều đạt |
+
+**Không kiểm được trong nhóm này:** FastDocs dùng cổng đọc, đăng nhập và mua thật (web đó chưa sửa); Firefox, Safari, trình đọc màn hình, bản in; sao lưu và khôi phục thật từ kho git (chỉ được mô tả trong sổ tay, bạn thử riêng nếu muốn).
 | Chủ dự án tự kiểm | Phải thấy |
 |---|---|
 | `npm run book:publish -- books/calculus-intro .published`, rồi xem thư mục `.published/calculus-intro/` | In `r1`. Có `current.json` ghi `r1` và thư mục `versions/r1/` có `manifest.json`, `book.json`, `lessons/`, `assets/` |

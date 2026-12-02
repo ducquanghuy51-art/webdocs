@@ -6,9 +6,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) **đang làm**: nhóm 1 (đăng ra thư mục trên máy) **đã đạt** (02/12/2026); nhóm 2 (giữ mã ổn định, ghi nguồn gốc) **đã đạt** (02/12/2026); nhóm 3 (đăng lên Supabase tạm) **đã đạt** (02/12/2026); nhóm 4 (đọc thử và màn hình khóa) đã làm xong, **chờ bạn kiểm**.
-- **Đang chờ chủ dự án:** tự kiểm M3 nhóm 4 theo bảng trong [plan.md](plan.md) (lệnh ở nhật ký mới nhất bên dưới) và chọn phương án màn hình khóa khi rảnh.
-- **Việc tiếp theo theo lộ trình:** đóng nhóm 4 khi chủ dự án xác nhận, rồi viết tiêu chí M3 nhóm 5 (Supabase thật và xem tổng thể M3).
+- **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) **đang làm**: nhóm 1 (đăng ra thư mục trên máy) **đã đạt** (02/12/2026); nhóm 2 (giữ mã ổn định, ghi nguồn gốc) **đã đạt** (02/12/2026); nhóm 3 (đăng lên Supabase tạm) **đã đạt** (02/12/2026); nhóm 4 (đọc thử và màn hình khóa) **đã đạt** (02/12/2026); đang chờ duyệt tiêu chí nhóm 5 (nhóm đóng mốc).
+- **Đang chờ chủ dự án:** duyệt tiêu chí M3 nhóm 5 trong [plan.md](plan.md), gồm **một lựa chọn: sách thật nằm cùng dự án Supabase với FastDocs (A) hay dự án riêng (B, đề xuất)**. Chọn phương án màn hình khóa khi rảnh.
+- **Việc tiếp theo theo lộ trình:** làm M3 nhóm 5 sau khi tiêu chí được duyệt.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -38,7 +38,8 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M3.1 Đăng ra thư mục trên máy | **Đạt** | 02/12/2026 | `11cc16f` |
 | M3.2 Giữ mã ổn định, ghi nguồn gốc | **Đạt** | 02/12/2026 | `2e82424` |
 | M3.3 Đăng lên Supabase tạm | **Đạt** | 02/12/2026 | `67e667e` |
-| M3.4 Đọc thử và màn hình khóa | Chờ bạn kiểm | | |
+| M3.4 Đọc thử và màn hình khóa | **Đạt** | 02/12/2026 | `db70ffd` |
+| M3.5 Dọn bản cũ, Supabase thật, xem tổng thể | Chưa làm (tiêu chí chờ duyệt) | | |
 | M3 Xuất bản và quyền đọc | Đang làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
 | M5 Tương tác | Chưa làm | | |
@@ -46,6 +47,11 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: nhóm 4 đạt; viết tiêu chí M3 nhóm 5
+
+- **Đã làm:** ghi M3 nhóm 4 là **Đạt** (chủ dự án xác nhận 02/12/2026). Viết tiêu chí M3 nhóm 5 vào `plan.md` (**chưa duyệt**): lệnh `prune` (còn thiếu của thiết kế vận hành), kịch bản nghiệm thu tự động, sổ tay đăng thật, bản đánh giá tổng thể M3, và việc chỉ chủ dự án làm được (Supabase thật, kho git riêng tư). Nêu một **lựa chọn** cần chủ dự án quyết: sách thật nằm cùng dự án Supabase với FastDocs hay ở dự án riêng (khóa quản trị mở được cả dữ liệu khách của dự án chứa nó). Chưa viết mã.
+- **Tiếp theo:** chủ dự án duyệt tiêu chí nhóm 5 và chọn A hoặc B.
 
 ### 02/12/2026: M3 nhóm 4, đọc thử và màn hình khóa
 
