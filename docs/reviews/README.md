@@ -17,6 +17,7 @@ Bản mới nhất nằm trên. Cột "Tình trạng" dùng một trong các gi�
 
 | Ngày | Chủ đề | Kết luận một dòng | Tình trạng |
 |---|---|---|---|
+| 02/12/2026 | [Rà soát file thừa và đặt tên](2026-12-02-repo-tidy.md) | Mã nguồn gọn, tên nhất quán; chỗ rối chính là 78 file tài liệu kế hoạch thư viện nằm rời ở `docs/` (chưa vào git, không phải của dự án này) và năm cuốn sách không có chỉ dẫn mục đích; đề xuất gom, thêm `books/README.md`, sửa tên nhỏ; không xóa file nào | Chờ duyệt kế hoạch |
 | 02/12/2026 | [Xem tổng thể M5](2026-12-02-m5-overall.md) | Điều kiện đóng mốc đạt (mỗi loại có ví dụ, một đường chung `sandbox` qua cổng đọc); mười ghi nhận không chặn, đáng chú ý nhất: khung nhúng chưa được xem trong trang bài bằng trình duyệt thật (F1), mô phỏng không đổi chủ đề tối (F2); chưa có kế hoạch sửa | Đã đánh giá |
 | 02/12/2026 | [Xem tổng thể M4](2026-12-02-m4-overall.md) | Cả hai điều kiện (tiếng Việt có/không dấu; không lộ bài khóa) đạt, kiểm đến dự án tách biệt thật; chín ghi nhận không chặn (công thức chưa tìm được, hiệu năng và kênh thời gian chưa đo...); chưa có kế hoạch sửa | Đã đánh giá |
 | 02/12/2026 | [Xem tổng thể M3](2026-12-02-m3-overall.md) | Hai điều kiện đóng mốc đạt ở phạm vi dự án này (kiểm bằng máy chủ giả và web xem trước); chưa chứng minh trên FastDocs và chưa đo với sách thật; 13 phát hiện, chưa có kế hoạch sửa | Đã đánh giá |

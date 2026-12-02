@@ -61,6 +61,12 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
 
+### 02/12/2026: rà soát file thừa và tên
+
+- **Đã làm:** theo yêu cầu của chủ dự án, rà soát và lưu [bản đánh giá](../reviews/2026-12-02-repo-tidy.md) (F1 đến F7, kèm kế hoạch sửa đề xuất, **chờ bạn duyệt**). **Chưa xóa, chưa đổi tên, chưa chuyển file nào.** Kết luận: không có file chắc chắn thừa; chỗ rối chính là 78 file kế hoạch thư viện nằm rời ở `docs/` (không phải của dự án này, chưa vào git) và năm cuốn sách thiếu chỉ dẫn mục đích.
+- **Cần bạn:** quyết F1 (gom vào `docs/library-plans/` hay chuyển ra ngoài dự án) và duyệt các mã F3, F4, F6.
+- **Tiếp theo:** bạn kiểm sách `calculus-models` (bước hiện tại) và trả lời kế hoạch dọn dẹp.
+
 ### 02/12/2026: giải thích cơ chế thư viện đọc thư mục sách
 
 - **Đã làm:** theo yêu cầu của chủ dự án, thêm **mục 0 "Cơ chế"** vào [host-guide.md](../technical/host-guide.md) (hợp nhất vào file liên quan nhất): hợp đồng thư mục, ba tầng `store`, `gate`, thành phần React, ví dụ cây khối, một yêu cầu trang bài từng bước, ranh giới thư viện và web. `docs/guides/book-lifecycle.md` dẫn tới mục này. Không đổi mã, không đổi README (không thêm file).
