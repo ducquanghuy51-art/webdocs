@@ -4,6 +4,59 @@ Dành cho người làm một web **bất kỳ** muốn hiển thị sách soạ
 
 **Phạm vi đã thử:** Next.js 16 (App Router), Node `>= 22.18`, React 19, chỉ ESM. Framework khác chưa thử.
 
+## 0. Cơ chế: thư mục sách đã đăng và cách web biết hiển thị
+
+Thư viện làm hai nửa **ghép lại qua một hợp đồng**: định dạng thư mục sách đã đăng ([publish-format.md](publish-format.md)).
+
+```
+ NỬA GHI (máy soạn, lệnh publish)             HỢP ĐỒNG                 NỬA ĐỌC (web, trong gói mdx-books)
+ mdx, ảnh, *.fig.ts, *.sim.ts  ─►  thư mục versions/rN/ + current.json  ─►  store ─► gate ─► thành phần React ─► HTML
+```
+
+**Thư mục chứa dữ liệu, không chứa chương trình hiển thị.** Web không đọc mdx, không chạy `*.ts` của sách, không cần `esbuild`. Việc "hiểu mdx" đã xong ở máy soạn; web chỉ nhận kết quả.
+
+### Ba tầng ở nửa đọc
+
+| Tầng | Là gì | Làm gì | Thuộc về |
+|---|---|---|---|
+| 1. `store` (`openStore`) | Đọc file từ thư mục máy hoặc Supabase Storage | Đọc `current.json`, rồi file trong `versions/rN/` (chỉ file có trong `manifest.json`) | Thư viện |
+| 2. `gate` (`createReaderGate`) | Cổng đọc | Hỏi `canRead` (do **web** viết) rồi trả **dữ liệu thô** (JSON bài, byte ảnh, HTML mô phỏng...) hoặc `locked`; không bao giờ trả nội dung khi chưa được phép | Thư viện ép buộc, web quyết quyền |
+| 3. Thành phần `mdx-books/reader` | `LessonView`, `BookToc`, `BookPage`, `LockedLesson`, `SearchResults`... | Biến JSON thành HTML có sẵn `data-block`, `data-part`; theme `classic` (CSS) tô giao diện | Thư viện |
+
+### Web biết hiển thị thế nào
+
+Bài đã đăng là một **cây khối** có kiểu rõ ràng, ví dụ (rút từ `calculus-models`):
+
+```json
+{ "type": "block", "tag": "Definition", "label": "Định nghĩa",
+  "children": [ { "type": "paragraph", "children": [
+    { "type": "text", "value": "Ta nói hàm " },
+    { "type": "inlineMath", "tex": "f", "html": "<span class=\"katex\">...</span>" } ] } ] }
+```
+
+`LessonView` duyệt cây này: mỗi `tag` (33 loại khối) có một thành phần React vẽ nó; chữ, bảng, mã, hình SVG và cả công thức (đã dựng sẵn thành HTML KaTeX trong trường `html`, nên web không chạy KaTeX) đều có sẵn trong cây. Web **không phải** biết "Định lý" trông thế nào: dùng `<LessonView lesson={...} />` là đủ. Giao diện chỉnh bằng CSS theme (`mdx-books/themes/classic.css`), nên đổi kiểu dáng không đụng nội dung sách.
+
+Với thứ không nằm trong JSON (ảnh, mô phỏng, âm thanh), bài chỉ ghi **tên file**; web cho `LessonView` biết địa chỉ nó nên gọi (`assetUrl`, `simulationUrl`, `mediaUrl`), và tự dựng các đường tương ứng, mỗi đường gọi `gate.asset`, `gate.simulation`, `gate.media`. Nhờ vậy ảnh, mô phỏng, âm thanh của bài khóa cũng bị cổng chặn như chữ.
+
+### Một yêu cầu trang bài, từng bước
+
+1. Trình duyệt xin `/<sách>/<bài>`.
+2. Web biết người dùng là ai (đăng nhập của **web**), gọi `gate.catalog` và `gate.lesson(sách, bài, người)`.
+3. Cổng đọc `current.json` ➜ `versions/rN/manifest.json` ➜ hỏi `canRead` ➜ đọc `lessons/<bài>.json`.
+4. Có quyền: trả `ok` + bài; web vẽ bằng `LessonView`. Chưa có quyền: trả `locked` + thông tin công khai (tên bài, chương); web vẽ `LockedLesson` kèm nút mua của nó. Lỗi: trả `error`, web báo lỗi chung.
+5. Trình duyệt thấy `<img>`, `<iframe>`, `<audio>` ➜ xin `/api/asset`, `/api/simulation`, `/api/media` ➜ web gọi cổng ➜ trả byte kèm tiêu đề bảo mật.
+6. Đăng bản mới ở máy soạn ➜ `current.json` đổi ➜ yêu cầu sau của web tự thấy bản mới, **không build hay triển khai lại web**.
+
+### Ranh giới trách nhiệm
+
+| Thư viện lo | Web lo |
+|---|---|
+| Định dạng thư mục, đọc store, ép quyền ở mọi lối ra | Đăng nhập, tài khoản, ai mua gì (`canRead`), nút mua |
+| Vẽ bài, mục lục, tìm kiếm, màn hình khóa; theme và chủ đề màu | Bố cục trang quanh bài, tên miền, đường dẫn URL |
+| Tiêu đề bảo mật cho mô phỏng (web phải **đặt nguyên văn**) | Các đường `/api/...` (mỗi đường vài dòng gọi cổng) |
+
+**Hệ quả của hợp đồng:** web và thư viện có thể đổi độc lập miễn `formatVersion` tương thích (mục 5). Mọi ngôn ngữ hay framework đọc được JSON cũng có thể tự vẽ bài, nhưng khi đó phải tự làm lại phần hiển thị; hiện chỉ Next.js 16 và React 19 đã được thử.
+
 ## 1. Hai việc tách biệt
 
 | | Nội dung sách (bài, ảnh) | Thư viện mdx-books (mã) |

@@ -211,7 +211,7 @@ Web dùng thư viện (ví dụ web bán sách) mỗi khi có yêu cầu:
 4. Web hiển thị bằng trình đọc của thư viện (`LessonView`, `BookToc`, `BookPage`, `LockedLesson`) với theme `classic`: người đọc đổi chủ đề giấy/nâu vàng/đêm, cỡ chữ, đánh dấu "đã học", bấm dẫn chiếu để xem nhanh, tìm kiếm (có dấu và không dấu).
 5. Khách chưa mua tìm kiếm chỉ khớp tên bài và tên chương của bài khóa, không lộ nội dung.
 
-Chi tiết: [reader-gate.md](../technical/reader-gate.md), [host-guide.md](../technical/host-guide.md), ví dụ chạy được ở `examples/host-next`.
+Cơ chế chi tiết (ba tầng store, gate, thành phần React, và ranh giới thư viện với web): mục 0 của [host-guide.md](../technical/host-guide.md). Thêm: [reader-gate.md](../technical/reader-gate.md), ví dụ chạy được ở `examples/host-next`.
 
 ## 9. Giai đoạn G: sửa, cập nhật, quay lại
 

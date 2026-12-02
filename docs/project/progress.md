@@ -61,6 +61,12 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
 
+### 02/12/2026: giải thích cơ chế thư viện đọc thư mục sách
+
+- **Đã làm:** theo yêu cầu của chủ dự án, thêm **mục 0 "Cơ chế"** vào [host-guide.md](../technical/host-guide.md) (hợp nhất vào file liên quan nhất): hợp đồng thư mục, ba tầng `store`, `gate`, thành phần React, ví dụ cây khối, một yêu cầu trang bài từng bước, ranh giới thư viện và web. `docs/guides/book-lifecycle.md` dẫn tới mục này. Không đổi mã, không đổi README (không thêm file).
+- **Chưa kiểm:** chỉ đối chiếu với mã và ví dụ `examples/host-next`; không chạy thêm.
+- **Tiếp theo:** bạn kiểm sách `calculus-models` (bước hiện tại).
+
 ### 02/12/2026: tài liệu vòng đời một cuốn sách
 
 - **Đã làm:** theo yêu cầu của chủ dự án, viết [docs/guides/book-lifecycle.md](../guides/book-lifecycle.md) (mới, thư mục `docs/guides/` có `README.md` làm mục lục): quy trình từ soạn, xem trước, đăng lên thư mục máy và Supabase, đến người đọc, cập nhật, quay lại, sao lưu. Thêm dòng vào `README.md` gốc. Không đổi mã.
