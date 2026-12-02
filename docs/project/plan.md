@@ -215,7 +215,8 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M3b. Thư viện độc lập** | Quy ước phiên bản và ghi thay đổi; dự án mẫu `examples/host-next` chỉ dùng gói đã đóng; lệnh `npm run test:host` dựng và dò dự án mẫu thật; hướng dẫn tích hợp `host-guide.md`; gỡ phụ thuộc vào dự án cụ thể khỏi tài liệu đang dùng (chủ dự án cho phép làm ngay, 02/12/2026) | Một dự án Next.js tách biệt cài gói `.tgz`, đọc sách có khóa theo quyền, và `npm run test:host` đạt |
 | **M4. Tìm kiếm** (**đã đóng 02/12/2026**) | Tìm tiếng Việt có dấu và không dấu | Kết quả đúng đoạn, không lộ nội dung khóa |
 | **M5. Tương tác** (**đã đóng 02/12/2026**) | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng (gồm thử iframe `sandbox` với bài đăng lên Supabase, chuyển từ M3 ngày 02/12/2026) | Mỗi loại có ví dụ trong sách mẫu |
-| **Về sau** | `modern`, `notebook`, lật trang, ghi chú, làm web bán sách | |
+| **M6. Web bán sách** (đề xuất, chưa duyệt) | Dự án web riêng dùng thư viện: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
+| **Về sau** | `modern`, `notebook`, lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
 
@@ -992,6 +993,64 @@ Nhóm 3 đã **Đạt** ngày 02/12/2026 (gồm cả chỉnh dòng 7 của bản
 | 9 | `npm run check` | Kiểm kiểu, test, build đều đạt |
 
 **Không kiểm được trong nhóm này:** hình 3D có thể không hiện trong trình duyệt của ứng dụng Claude (WebGL); Firefox, Safari; điện thoại thật; `@fastgraph/core`, `faststats-js` (chưa có ví dụ cần chúng); web dùng thư viện thật của bạn; Supabase thật.
+
+### M6: web bán sách (đề xuất ngày 02/12/2026, **chưa duyệt**)
+
+Chủ dự án chọn (02/12/2026): làm web bán sách là **dự án mới, tách riêng**, và **lát đầu tiên là "đọc có đăng nhập, chưa thanh toán"**. Mốc này cụ thể hóa dòng "làm web bán sách" của "Về sau". Quy mô lớn, nên chia nhóm; tiêu chí chi tiết từng nhóm được viết và duyệt **trước khi làm nhóm đó**. Dưới đây là tiêu chí chung, các quyết định cần bạn duyệt, và tiêu chí chi tiết nhóm 1.
+
+**Ranh giới đã có:** thư viện mdx-books lo đăng sách, cổng đọc (kiểm quyền ở mọi đường ra), tìm kiếm, mô phỏng, âm thanh; **không** lo đăng nhập, giỏ hàng, thanh toán, tủ sách (mục 3.8). Web mới làm đúng những phần còn thiếu đó và gọi cổng của thư viện.
+
+#### Quyết định thiết kế (cần duyệt)
+
+- **W1. Chỗ làm: `C:\Projects\sach-web` (đề xuất tên và vị trí), git riêng.** Cần bạn **đồng ý cho AI làm việc ở thư mục này** (quy tắc hiện chỉ cho sửa trong mdx-book) hoặc chỉ một đường dẫn khác. Dự án mới có `AGENTS.md`, `docs/project/plan.md`, `progress.md` riêng (bản rút gọn từ quy tắc của dự án này, **AI viết, bạn duyệt trước khi dùng**). Dự án mdx-book chỉ được **đọc** từ web (qua gói `.tgz` và thư mục sách đã đăng); mdx-book không bị sửa trừ khi phát hiện thư viện thiếu hoặc lỗi: khi đó AI **báo bạn**, không tự sửa lặng lẽ.
+- **W2. Công nghệ:** Next.js 16 + React 19 + TypeScript (cùng bộ với dự án mẫu `examples/host-next` đã thử bằng `test:host`). Cài thư viện bằng file `.tgz` (`npm run pack:lib` ở mdx-book). **Hậu quả:** mỗi lần thư viện có bản mới, web cập nhật file `.tgz` và đọc `changelog.md`.
+- **W3. Tài khoản và quyền đọc:** dùng **Supabase Auth và cơ sở dữ liệu** (cùng nhà cung cấp với kho sách bạn đã chọn ở M3 nhóm 5, cách A), **không tự viết** phần mật khẩu. Hậu quả: web **không bao giờ lưu mật khẩu**; đăng ký, đăng nhập, quên mật khẩu do Supabase lo. Đổi lại phải có dự án Supabase: **chưa có dự án thật** (M3 đã đóng khi chưa có), nên AI **không kiểm được phần Supabase thật**. Cách xử lý đề xuất: web viết qua hai giao diện (`AccountStore`: người dùng, phiên, quyền đọc; thư viện sách đã có `PublishStore`), có **bản chạy trên máy** (file) để làm và kiểm test, và **bản Supabase** viết theo tài liệu nhưng chỉ kiểm được khi bạn có dự án (một **bảng kiểm** tương tự M3 nhóm 5 cho bạn tự chạy).
+- **W4. Mô hình quyền đọc (đơn giản):** một người dùng được **cấp quyền đọc cả cuốn** (bảng "quyền": người dùng, mã sách, ngày cấp, người cấp, ghi chú). Bài đánh dấu `free` trong sách ai cũng đọc; bài khóa chỉ người có quyền. Quyền theo từng bài, theo gói nhiều cuốn, hết hạn: **để sau**. `canRead` của web đọc bảng này.
+- **W5. Cấp quyền bằng tay trước, thanh toán sau.** Người quản trị (một vai trò trong bảng người dùng) có trang để **cấp và thu hồi quyền** cho một người theo email. Hậu quả: bán thật **chưa tự động**: bạn nhận tiền ngoài web rồi cấp quyền; đổi lại không cần tài khoản thanh toán hay thủ tục thuế ngay. Thanh toán là **mốc sau** (chọn nhà cung cấp, webhook, hoàn tiền, hóa đơn: cần bàn riêng).
+- **W6. Chạy trên máy, không đưa lên mạng.** Triển khai (Vercel, tên miền, email giao dịch) **chưa nằm trong mốc này**; AGENTS.md mục 7 vẫn cấm deploy khi chưa được yêu cầu.
+
+#### Các nhóm
+
+| Nhóm | Đạt được | Phụ thuộc |
+|---|---|---|
+| 1. Khung web và đọc sách qua cổng | Dự án mới; trang chủ, trang sách, bài, tìm kiếm, ảnh, mô phỏng, âm thanh; người xem là **khách**; hàm quyền ở một chỗ | Thư viện 0.29.0 |
+| 2. Tài khoản | Đăng ký, đăng nhập, đăng xuất, quên mật khẩu; phiên an toàn; bản máy và bản Supabase | Nhóm 1; **dự án Supabase của bạn cho phần kiểm thật** |
+| 3. Quyền đọc, tủ sách, quản trị | `canRead` thật; "Tủ sách của tôi"; trang quản trị cấp và thu hồi quyền | Nhóm 2 |
+| 4. Trang giới thiệu sách | Bìa, mô tả, mục lục có nhãn khóa, nút "Liên hệ để mua" (chưa thanh toán) | Nhóm 3 |
+| 5. Xem tổng thể M6 | Đánh giá tổng thể (nhất là bảo mật), đóng mốc | Cuối mốc |
+
+**Rủi ro đã biết:** chưa có Supabase thật (nhóm 2 đến 3 chỉ kiểm tới bản máy); web bán hàng là nơi **rủi ro bảo mật cao nhất** của cả dự án (lộ bài khóa, lộ tài khoản): bản đánh giá bảo mật ở nhóm 5 là bắt buộc; thanh toán, thuế, điều khoản dịch vụ, chính sách riêng tư **ngoài phạm vi mốc này** và cần bạn quyết riêng trước khi bán thật.
+
+#### Nhóm 1: khung web và đọc sách qua cổng
+
+**Đạt được:**
+1. **Dự án mới** ở thư mục bạn đồng ý (W1): git riêng, `README.md`, `AGENTS.md`, `docs/project/plan.md`, `docs/project/progress.md`; chỉ `.gitignore` đúng (không `.env*`, không `node_modules`, không `.published/`).
+2. **Next.js 16, React 19, TypeScript**, cài `mdx-books` 0.29.0 từ file `.tgz` chép vào `vendor/`; chỉ `import` từ `mdx-books/core`, `mdx-books/reader`, `mdx-books/server` (không đọc mã nguồn mdx-book). `esbuild` **không cần** ở web này (chỉ người soạn cần).
+3. **Cấu hình bằng biến môi trường** trong `.env.local` (không vào git; có file mẫu `.env.example` không chứa khóa): `BOOKS_STORE` (thư mục sách đã đăng, hoặc `supabase://...` ở các nhóm sau). Khóa bí mật chỉ ở phía máy chủ, không xuống trình duyệt.
+4. **Các trang:** `/` (danh sách sách), `/s/<sách>` (mục lục, nhãn Khóa), `/s/<sách>/<bài>` (đọc bằng `LessonView` và theme `classic`), `/s/<sách>/search` (tìm kiếm, kết quả liên kết đúng khối), cùng các đường trả ảnh, mô phỏng, âm thanh (theo `host-guide.md`, **đặt nguyên văn tiêu đề bảo mật**, có Range). Giao diện sạch theo theme `classic`; trang chủ chỉ cần đơn giản, làm đẹp ở nhóm 4.
+5. **Mọi đường lấy nội dung đi qua `createReaderGate`**, không đường nào đọc thẳng nơi lưu. Người xem hiện chỉ là **khách** (`Viewer = { kind: "guest" }`); quyền quyết ở **một file** (`src/lib/access.ts`) là chỗ cắm tài khoản ở nhóm 2 và 3.
+6. **Sách thử:** dùng lệnh `mdx-books publish` đã cài để đăng `books/calculus-intro` và `books/block-samples` của mdx-book vào `.published/` của web mới (chỉ đọc sách nguồn); không chép sách vào web.
+7. **Tài liệu:** README (cài, cấu hình, chạy, kiểm), và `docs/project` của web mới ghi tiêu chí nhóm 1.
+
+**Chưa có (và không làm ở nhóm này):** đăng nhập, người mua, thanh toán, quản trị, Supabase, triển khai, giao diện giới thiệu sách đẹp, email.
+
+**Kiểm bằng cách nào (đáp án độc lập):**
+- Test của web mới (vitest hoặc `node --test`, ghi trong README): khách đọc được bài `free`; bài khóa chỉ ra **màn hình khóa**, HTML **và dữ liệu RSC** không có chữ nào của bài khóa; địa chỉ ảnh, mô phỏng, âm thanh của bài khóa trả **403**; tìm kiếm cho khách không ra đoạn của bài khóa (kết quả giống từ vô nghĩa); tiêu đề bảo mật mô phỏng đúng; Range trả 206 và 416; đường dò lạ báo không có.
+- `npm run check` của web (kiểm kiểu, test, build) và chạy bản build thật dò bằng HTTP như `test:host`.
+
+**Chủ dự án tự kiểm** (lệnh do AI ghi trong báo cáo):
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Chạy web (`npm run dev` ở thư mục mới), mở `http://localhost:...` | Trang chủ liệt kê "Giải tích nhập môn" và "Sách thử khối" |
+| 2 | Mở một sách, rồi một bài đọc thử | Đọc được, đúng theme `classic` |
+| 3 | Mở một bài khóa | Màn hình khóa, **không** thấy nội dung bài (xem cả mã nguồn trang) |
+| 4 | Gõ từ khóa chỉ có trong bài khóa vào tìm kiếm | Không có kết quả nào lộ nội dung bài khóa |
+| 5 | Mở địa chỉ ảnh hoặc mô phỏng của bài khóa trong thanh địa chỉ | Báo không được phép (403) |
+| 6 | Tìm trong thư mục web mới: `.env`, khóa, mật khẩu (AI nêu lệnh) | Không có khóa nào trong mã hay git |
+| 7 | `npm run check` ở web | Kiểm kiểu, test, build đều đạt |
+
+**Không kiểm được trong nhóm này:** Supabase thật; đăng nhập và người mua (nhóm 2 đến 3); Firefox, Safari, điện thoại thật; triển khai thật.
 
 ### M3b: thư viện độc lập (chủ dự án cho phép làm ngay, 02/12/2026)
 

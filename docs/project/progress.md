@@ -6,10 +6,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b), M4 và M5 đã đóng** (02/12/2026). Lộ trình chỉ còn dòng "Về sau" (`modern`, `notebook`, lật trang, ghi chú, làm web bán sách), chưa chia thành mốc.
-- **Đang chờ chủ dự án:** chọn hướng làm tiếp trong mục "Về sau" của lộ trình (xem "Việc tiếp theo"). Việc theo dõi bên dưới không chặn; thêm: **F1 của [đánh giá M5](../reviews/2026-12-02-m5-overall.md)**: tự mở một mô phỏng trong trang bài bằng trình duyệt của bạn.
+- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b), M4 và M5 đã đóng** (02/12/2026). Chủ dự án chọn làm **M6 (web bán sách)**: dự án mới tách riêng, lát đầu "đọc có đăng nhập, chưa thanh toán"; tiêu chí đã viết, **chờ duyệt**.
+- **Đang chờ chủ dự án:** duyệt tiêu chí M6 trong [plan.md](plan.md) (sáu quyết định W1 đến W6, tiêu chí nhóm 1); **cho phép AI làm việc ở thư mục mới (đề xuất `C:\Projects\sach-web`)** hoặc nêu đường dẫn khác. Việc theo dõi bên dưới không chặn; thêm F1 của [đánh giá M5](../reviews/2026-12-02-m5-overall.md).
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** chủ dự án chọn một hạng mục của dòng "Về sau" (hoặc xử lý mã F1 đến F10 của đánh giá M5 nếu muốn); AI rồi viết tiêu chí mốc đó vào [plan.md](plan.md) để duyệt trước khi làm.
+- **Việc tiếp theo theo lộ trình:** khi chủ dự án duyệt, làm M6 nhóm 1 (khung web và đọc sách qua cổng).
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -53,10 +53,18 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M5.4 3D và cấu tạo phân tử | **Đạt** | 02/12/2026 | `89b5478` |
 | M5.5 Xem tổng thể M5 | **Đạt** | 02/12/2026 | `06df0da` |
 | M5 Tương tác | **Đạt** (đã đóng) | 02/12/2026 | `06df0da` |
+| M6.1 Khung web và đọc sách qua cổng | Chưa làm (tiêu chí chờ duyệt) | | |
+| M6 Web bán sách | Chưa làm | | |
 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: viết tiêu chí M6 (web bán sách)
+
+- Chủ dự án chọn hạng mục "web bán sách" của "Về sau" và trả lời hai câu: **dự án mới, tách riêng**; **lát đầu "đọc có đăng nhập, chưa thanh toán"**. Viết mốc **M6** vào `plan.md` (**chưa duyệt**): sáu quyết định W1 đến W6 (chỗ làm; Next.js và TypeScript; Supabase Auth cho tài khoản, bản máy để kiểm; quyền theo cả cuốn; cấp quyền bằng tay; chạy trên máy, chưa triển khai), bảng 5 nhóm, tiêu chí chi tiết nhóm 1 (bảng tự kiểm 7 dòng). Dòng "Về sau" của lộ trình đổi: thanh toán tự động thành việc về sau. Chưa tạo dự án mới, chưa viết mã.
+- **Cần bạn:** duyệt tiêu chí, và cho phép AI làm việc ở thư mục mới (quy tắc hiện chỉ cho sửa trong mdx-book). **Chưa kiểm được:** Supabase thật (chưa có dự án).
+- **Tiếp theo:** chủ dự án duyệt tiêu chí M6 nhóm 1.
 
 ### 02/12/2026: đóng M5
 
