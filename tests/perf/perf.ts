@@ -41,8 +41,7 @@ for (const folder of folders) {
   const d2 = performance.now() - t2;
   total1 += d1;
   total2 += d2;
-  // Bản ghi lấy từ lần biên dịch 'ấm' (lần 2). Lần 1 của tiến trình mới cho kết quả tô màu mã khác một chút: xem tests/compile-baseline.test.ts.
-  baseline[folder] = fingerprint(warm).all;
+    baseline[folder] = fingerprint(warm).all;
   const sizes = compiled.lessons.map((lesson) => Buffer.byteLength(JSON.stringify(lesson)));
   const biggest = Math.max(0, ...sizes);
   console.log(

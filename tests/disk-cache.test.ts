@@ -171,8 +171,6 @@ describe("kết quả có nhớ giống hệt không nhớ (cả 5 cuốn mẫu)
     // Sách phải nằm dưới thư mục có package-lock.json: dùng chính thư mục dự án; chỉ nơi nhớ là thư mục tạm.
     const reference: Record<string, string> = {};
     process.env["MDX_BOOKS_NO_CACHE"] = "1";
-    // Lần biên dịch nguội đầu tiên của một tiến trình tô màu mã C++ chưa đúng (lỗi có sẵn, ghi ở progress.md): làm nóng trước.
-    compileBook("books/calculus-models");
     for (const book of books) reference[book] = fingerprint(compileBook(`books/${book}`)).all;
     delete process.env["MDX_BOOKS_NO_CACHE"];
     for (const book of books) expect(fingerprint(compileBook(`books/${book}`)).all).toBe(reference[book]);

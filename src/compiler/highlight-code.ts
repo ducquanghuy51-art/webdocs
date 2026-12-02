@@ -62,12 +62,20 @@ function merge(tokens: CodeToken[]): CodeToken[] {
   return result;
 }
 
+/**
+ * Giới hạn thời gian tô MỘT dòng, mili giây. `shiki` mặc định 500 ms: quá thì bỏ dở dòng và trả phần còn lại thành một mẩu
+ * không tô. Lần tô đầu tiên của một ngôn ngữ phải dựng các biểu thức chính quy (C++ mất hơn 500 ms), nên dòng đầu tiên bị cắt
+ * (ví dụ số `1` trong `x - 1` mất màu) và kết quả còn phụ thuộc máy nhanh hay chậm. 60 giây chỉ để chặn biểu thức chạy mãi.
+ * Xem docs/reviews/2026-12-02-reading-speed.md mục 2.7.
+ */
+const LINE_TIME_LIMIT_MS = 60_000;
+
 export function highlightCode(code: string, language: CodeLanguage): CodeToken[][] {
   if (language === "text") {
     return code.split("\n").map((line) => (line ? [{ text: line }] : []));
   }
   return getHighlighter()
-    .codeToTokensBase(code, { lang: language, theme: MARKER_THEME.name })
+    .codeToTokensBase(code, { lang: language, theme: MARKER_THEME.name, tokenizeTimeLimit: LINE_TIME_LIMIT_MS })
     .map((line) =>
       merge(
         line.map((token): CodeToken => {

@@ -3,9 +3,8 @@
 // KẾT QUẢ. Hai kiểm tra:
 //   1. biên dịch hai lần cho kết quả giống hệt (không có thứ gì phụ thuộc giờ, thứ tự chạy hay lần chạy);
 //   2. kết quả của mỗi cuốn khớp bản ghi trong tests/support/compile-baseline.json.
-// LƯU Ý (lỗi có sẵn, phát hiện khi làm S0, CHƯA sửa vì ngoài kế hoạch): lần tô màu mã C++ đầu tiên trong một tiến trình
-// bỏ sót một số (ví dụ `x - 1` ở bài "Hàm liên tục" của calculus-models: số `1` không được tô), từ lần thứ hai trở đi
-// thì đúng. Vì vậy bản ghi và hai lần so sánh dưới đây đều lấy ở trạng thái "ấm": một lần biên dịch bỏ đi, rồi hai lần so.
+// Lần biên dịch ĐẦU của tiến trình phải giống lần sau: bộ tô màu mã từng có lỗi lần tô đầu tiên của C++ bỏ sót số (đã tránh
+// ở src/compiler/highlight-code.ts, F3-B); nếu lỗi đó quay lại, test này hỏng ở `calculus-models`.
 // Bản ghi là ảnh chụp (không phải đáp án độc lập): nó chỉ chứng minh "không đổi so với trước khi tối ưu", không chứng minh
 // nội dung đúng (việc đó do các test của từng cuốn). Khi NỘI DUNG sách đổi có chủ ý, chạy `npm run perf -- --write-baseline`
 // và đưa file bản ghi vào cùng commit. Khi chỉ làm tối ưu mà test này lệch thì đó là lỗi của bước tối ưu.
@@ -29,8 +28,7 @@ describe("kết quả biên dịch không đổi khi tối ưu tốc độ", () 
   });
 
   for (const folder of Object.keys(baseline)) {
-    it(`${folder}: biên dịch (đã ấm) hai lần giống hệt và khớp bản ghi`, () => {
-      compileBook(`books/${folder}`); // lần "nguội", bỏ đi (xem lưu ý ở đầu file)
+    it(`${folder}: biên dịch hai lần giống hệt và khớp bản ghi`, () => {
       const first = fingerprint(compileBook(`books/${folder}`));
       const second = fingerprint(compileBook(`books/${folder}`));
       // So từng phần để thông báo lỗi chỉ ra bài hay ảnh nào lệch.

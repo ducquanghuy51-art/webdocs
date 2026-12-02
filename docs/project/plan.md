@@ -1134,6 +1134,11 @@ Chen vào giữa lúc chờ kiểm sách `calculus-models`, theo yêu cầu củ
 - **Chưa có:** nạp ngôn ngữ tô màu theo nhu cầu (F3); ngừng dò khi tab ẩn (F5); lỗi tô màu mã (chờ quyết). Cuốn nào có file đổi vẫn dựng lại phần chữ của cả cuốn (khoảng 1 giây cho `calculus-models`).
 - **Chủ dự án tự kiểm:** chạy `npm run perf` hai lần liên tiếp: lần 2 của `calculus-models` dưới 0,5 giây (nay 1,1 đến 1,4 giây) và `block-samples` giảm tương ứng; sửa một chữ trong `*.fig.ts` rồi chạy lại: chỉ hình đó chạy lại (vẫn nhanh); `npm test` đạt, trong đó test chặn lùi S0 và `disk-cache` (kết quả có nhớ giống hệt không nhớ, cả 5 cuốn).
 
+**F3-B: sửa lỗi tô màu mã lần đầu (thay cho F3; chủ dự án duyệt và bảo làm 02/12/2026, đổi kế hoạch đã duyệt theo mục 2.7 của bản đánh giá tốc độ).**
+- **Đạt được gì:** giới hạn thời gian tô mỗi dòng của `shiki` nâng từ 500 ms lên 60 giây (nguyên nhân gốc: lần tô đầu tiên của C++ mất hơn 500 ms nên dòng bị cắt dở), nên đoạn mã đầu tiên của mỗi tiến trình được tô **đúng** như các đoạn sau: kết quả lần biên dịch đầu **giống hệt** lần sau. Không đổi thư viện, không đổi cách soạn bài, chữ trong bài không đổi; chỉ các chỗ tô màu (số, chuỗi, tên hàm) bị bỏ sót trước đây nay được tô. Bản ghi `tests/support/compile-baseline.json` **không đổi** (nó lấy ở trạng thái đã đúng); test chặn lùi bỏ bước "làm nóng" vì không còn cần, và thêm test `tests/highlight-first-use.test.ts`.
+- **Chưa có:** ngừng dò khi tab ẩn (F5); hỏi quyền đọc song song và ghi yêu cầu nén (G4, G2).
+- **Chủ dự án tự kiểm:** mở "Hàm liên tục" trong `calculus-models`, khối C++ `return x * x * x + x - 1;`: số `1` có màu số; `npm test` đạt; đoạn C++ đầu tiên của sách giờ giống hệt sau lần tô thứ hai (test `highlight-first-use` và `compile-baseline` đạt).
+
 ### M3b: thư viện độc lập (chủ dự án cho phép làm ngay, 02/12/2026)
 
 Chủ dự án yêu cầu (02/12/2026): xây dựng thư viện mdx-books **độc lập**, tiếp tục phát triển mà không phụ thuộc FastDocs; được sửa kế hoạch cho phù hợp. Mốc này thực hiện yêu cầu đó, **trước M4**. Bám mục 1: thư viện không đọc, không chờ, không sửa dự án nào bên ngoài.
