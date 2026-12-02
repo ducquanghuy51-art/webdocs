@@ -16,50 +16,6 @@ let server;
 
 const results = [];
 function step(name) {
-  // ---- Sách kiểm thử đầy đủ (calculus-models) ----
-  const models = "/calculus-models";
-  const modelsFree = await get(`${models}/limit-idea`, { cookie: guest });
-  expect(modelsFree.status === 200 && !modelsFree.text.includes("lock-card") && modelsFree.text.includes("Giới hạn của hàm số"), "sách kiểm thử: khách đọc được bài đọc thử limit-idea");
-  const modelsPreface = await get(`${models}/preface`, { cookie: guest });
-  expect(modelsPreface.status === 200 && !modelsPreface.text.includes("lock-card"), "sách kiểm thử: khách đọc được Lời nói đầu");
-  for (const lesson of ["tangent-line", "pendulum", "feature-checklist"]) {
-    const page = await get(`${models}/${lesson}`, { cookie: guest });
-    expect(page.status === 200 && page.text.includes("lock-card") && !page.text.includes("<iframe") && !page.text.includes("Chu kỳ của con lắc nhỏ") && !page.text.includes("Độ dốc của một đường thẳng"), `sách kiểm thử: khách phải thấy màn hình khóa ở ${lesson}, không lộ nội dung`);
-  }
-  pass("sách kiểm thử: khách đọc được chương 1 và Lời nói đầu; bài khóa chỉ hiện màn hình khóa");
-
-  const framesOf = async (lesson) => [...(await get(`${models}/${lesson}`, { cookie: buyer })).text.matchAll(/<iframe[^>]*>/g)].map((m) => m[0]);
-  const pendulumFrames = await framesOf("pendulum");
-  expect(pendulumFrames.length === 2 && pendulumFrames.every((tag) => tag.includes('sandbox="allow-scripts"')), "sách kiểm thử: bài con lắc của người mua có đúng 2 khung sandbox");
-  const modelUrls = [...pendulumFrames, ...(await framesOf("tangent-line")), ...(await framesOf("molecules-solids"))].map((tag) => /src="([^"]+)"/.exec(tag)[1].replaceAll("&amp;", "&"));
-  expect(modelUrls.length === 5, `sách kiểm thử phải có 5 mô phỏng (có ${modelUrls.length})`);
-  for (const url of modelUrls) {
-    const asGuest = await fetch(`${BASE}${url}`, { headers: { cookie: guest } });
-    expect(asGuest.status === 403 && !(await asGuest.text()).includes("<script"), `sách kiểm thử: khách phải bị từ chối mô phỏng (nhận ${asGuest.status})`);
-    const asBuyer = await fetch(`${BASE}${url}`, { headers: { cookie: buyer } });
-    const csp = asBuyer.headers.get("content-security-policy") ?? "";
-    expect(asBuyer.status === 200 && csp.startsWith("sandbox allow-scripts;") && csp.includes("connect-src 'none'"), `sách kiểm thử: người mua phải lấy được mô phỏng kèm tiêu đề bảo mật (nhận ${asBuyer.status})`);
-  }
-  pass("sách kiểm thử: 5 mô phỏng (HTML, fastcalc, 3Dmol, fastgeo, thử tấn công): khách 403, người mua 200 kèm tiêu đề bảo mật");
-
-  const sound = await get(`${models}/sound-waves`, { cookie: buyer });
-  const modelsAudio = /<audio[^>]*\ssrc="([^"]+)"/.exec(sound.text)?.[1].replaceAll("&amp;", "&");
-  expect(sound.status === 200 && modelsAudio, "sách kiểm thử: bài sóng âm của người mua phải có âm thanh");
-  expect((await fetch(`${BASE}${modelsAudio}`, { headers: { cookie: guest } })).status === 403, "sách kiểm thử: khách bị từ chối âm thanh");
-  expect((await fetch(`${BASE}${modelsAudio}`, { headers: { cookie: buyer } })).status === 200, "sách kiểm thử: người mua lấy được âm thanh");
-  const guestSound = await get(`${models}/sound-waves`, { cookie: guest });
-  expect(!guestSound.text.includes("WUvTyaaNkzM") && !sound.text.includes("youtube.com/embed"), "sách kiểm thử: khách không thấy mã video; người mua chưa có khung YouTube khi chưa bấm");
-  pass("sách kiểm thử: âm thanh khách 403, người mua 200; khách không thấy mã video; video chưa tải khung khi chưa bấm");
-
-  const modelsSearch = (q, cookie) => get(`${models}/search?q=${enc(q)}`, { cookie });
-  const buyerPlain = await modelsSearch("thuong sai phan", buyer);
-  const buyerMarks = await modelsSearch("thương sai phân", buyer);
-  expect(buyerPlain.text.includes("<mark>") && buyerPlain.text.includes(`${models}/tangent-line`), "sách kiểm thử: người mua tìm không dấu ra bài tiếp tuyến");
-  expect(buyerMarks.text.includes("<mark>") && buyerMarks.text.includes(`${models}/tangent-line`), "sách kiểm thử: người mua tìm có dấu ra bài tiếp tuyến");
-  const guestSecret = await modelsSearch("thuong sai phan", guest);
-  expect(guestSecret.status === 200 && !guestSecret.text.includes("<mark>") && !guestSecret.text.includes(`${models}/tangent-line`), "sách kiểm thử: khách tìm cụm chỉ có ở bài khóa không ra gì");
-  pass("sách kiểm thử: tìm có dấu và không dấu ra bài đúng cho người mua; khách không lộ gì");
-
   console.log(`\n== ${name}`);
 }
 function pass(name) {
@@ -362,6 +318,50 @@ try {
     expect(response.status === 404, `đường dò phải báo không có: ${probe} (nhận ${response.status})`);
   }
   pass("đường dò lạ đều báo không có");
+
+  // ---- Sách kiểm thử đầy đủ (calculus-models) ----
+  const models = "/calculus-models";
+  const modelsFree = await get(`${models}/limit-idea`, { cookie: guest });
+  expect(modelsFree.status === 200 && !modelsFree.text.includes("lock-card") && modelsFree.text.includes("Giới hạn của hàm số"), "sách kiểm thử: khách đọc được bài đọc thử limit-idea");
+  const modelsPreface = await get(`${models}/preface`, { cookie: guest });
+  expect(modelsPreface.status === 200 && !modelsPreface.text.includes("lock-card"), "sách kiểm thử: khách đọc được Lời nói đầu");
+  for (const lesson of ["tangent-line", "pendulum", "feature-checklist"]) {
+    const page = await get(`${models}/${lesson}`, { cookie: guest });
+    expect(page.status === 200 && page.text.includes("lock-card") && !page.text.includes("<iframe") && !page.text.includes("Chu kỳ của con lắc nhỏ") && !page.text.includes("Độ dốc của một đường thẳng"), `sách kiểm thử: khách phải thấy màn hình khóa ở ${lesson}, không lộ nội dung`);
+  }
+  pass("sách kiểm thử: khách đọc được chương 1 và Lời nói đầu; bài khóa chỉ hiện màn hình khóa");
+
+  const framesOf = async (lesson) => [...(await get(`${models}/${lesson}`, { cookie: buyer })).text.matchAll(/<iframe[^>]*>/g)].map((m) => m[0]);
+  const pendulumFrames = await framesOf("pendulum");
+  expect(pendulumFrames.length === 2 && pendulumFrames.every((tag) => tag.includes('sandbox="allow-scripts"')), "sách kiểm thử: bài con lắc của người mua có đúng 2 khung sandbox");
+  const modelUrls = [...pendulumFrames, ...(await framesOf("tangent-line")), ...(await framesOf("molecules-solids"))].map((tag) => /src="([^"]+)"/.exec(tag)[1].replaceAll("&amp;", "&"));
+  expect(modelUrls.length === 5, `sách kiểm thử phải có 5 mô phỏng (có ${modelUrls.length})`);
+  for (const url of modelUrls) {
+    const asGuest = await fetch(`${BASE}${url}`, { headers: { cookie: guest } });
+    expect(asGuest.status === 403 && !(await asGuest.text()).includes("<script"), `sách kiểm thử: khách phải bị từ chối mô phỏng (nhận ${asGuest.status})`);
+    const asBuyer = await fetch(`${BASE}${url}`, { headers: { cookie: buyer } });
+    const csp = asBuyer.headers.get("content-security-policy") ?? "";
+    expect(asBuyer.status === 200 && csp.startsWith("sandbox allow-scripts;") && csp.includes("connect-src 'none'"), `sách kiểm thử: người mua phải lấy được mô phỏng kèm tiêu đề bảo mật (nhận ${asBuyer.status})`);
+  }
+  pass("sách kiểm thử: 5 mô phỏng (HTML, fastcalc, 3Dmol, fastgeo, thử tấn công): khách 403, người mua 200 kèm tiêu đề bảo mật");
+
+  const sound = await get(`${models}/sound-waves`, { cookie: buyer });
+  const modelsAudio = /<audio[^>]*\ssrc="([^"]+)"/.exec(sound.text)?.[1].replaceAll("&amp;", "&");
+  expect(sound.status === 200 && modelsAudio, "sách kiểm thử: bài sóng âm của người mua phải có âm thanh");
+  expect((await fetch(`${BASE}${modelsAudio}`, { headers: { cookie: guest } })).status === 403, "sách kiểm thử: khách bị từ chối âm thanh");
+  expect((await fetch(`${BASE}${modelsAudio}`, { headers: { cookie: buyer } })).status === 200, "sách kiểm thử: người mua lấy được âm thanh");
+  const guestSound = await get(`${models}/sound-waves`, { cookie: guest });
+  expect(!guestSound.text.includes("WUvTyaaNkzM") && !sound.text.includes("youtube.com/embed"), "sách kiểm thử: khách không thấy mã video; người mua chưa có khung YouTube khi chưa bấm");
+  pass("sách kiểm thử: âm thanh khách 403, người mua 200; khách không thấy mã video; video chưa tải khung khi chưa bấm");
+
+  const modelsSearch = (q, cookie) => get(`${models}/search?q=${enc(q)}`, { cookie });
+  const buyerPlain = await modelsSearch("thuong sai phan", buyer);
+  const buyerMarks = await modelsSearch("thương sai phân", buyer);
+  expect(buyerPlain.text.includes("<mark>") && buyerPlain.text.includes(`${models}/tangent-line`), "sách kiểm thử: người mua tìm không dấu ra bài tiếp tuyến");
+  expect(buyerMarks.text.includes("<mark>") && buyerMarks.text.includes(`${models}/tangent-line`), "sách kiểm thử: người mua tìm có dấu ra bài tiếp tuyến");
+  const guestSecret = await modelsSearch("thuong sai phan", guest);
+  expect(guestSecret.status === 200 && !guestSecret.text.includes("<mark>") && !guestSecret.text.includes(`${models}/tangent-line`), "sách kiểm thử: khách tìm cụm chỉ có ở bài khóa không ra gì");
+  pass("sách kiểm thử: tìm có dấu và không dấu ra bài đúng cho người mua; khách không lộ gì");
 
   console.log(`\nĐẠT: ${results.length} bước.`);
   cleanup();
