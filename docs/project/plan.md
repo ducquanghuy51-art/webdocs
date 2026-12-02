@@ -1092,6 +1092,51 @@ Gộp dấu của khách vào tài khoản khi đăng nhập; "Đọc tiếp" �
 
 Supabase thật (hàm mới ở `SupabaseRepository` chưa chạy thử), điện thoại thật, Firefox/Safari.
 
+### M6.3: "Đọc tiếp" ở trang sách FastDocs (chủ dự án yêu cầu 02/12/2026; **chưa duyệt**)
+
+Mốc nhỏ sau M6.2 (ngoại lệ sửa `fastdocs` ở `AGENTS.md` mục 1 vẫn áp dụng). Hiện trang sách `/books/<sách>` chỉ có nút "Đọc thử Chương 1 miễn phí", không biết bạn đã học đến đâu. Thư viện đã có sẵn thành phần `StartReading` (hiện "Bắt đầu đọc" hoặc "Đọc tiếp" theo dấu đã học của M6.2) nhưng chưa xuất ra cho web dùng.
+
+#### Quyết định (cần duyệt)
+
+- **R1. Thư viện xuất thêm `StartReading` ra `mdx-books/reader`, gói lên 0.31.0** (thay đổi nhỏ, không phá vỡ; cùng kiểu với bản 0.30.0 ở M6.2; ghi `changelog.md`, đóng gói lại `.tgz`). Lợi: dùng đúng quy tắc của thư viện (bài chưa học đầu tiên theo thứ tự đọc), không viết lại ở FastDocs. **Nếu không muốn đổi thư viện nữa**, FastDocs tự viết một hàm ngắn tương đương (sao chép logic, dễ lệch về sau). Đề xuất: R1.
+- **R2. "Đọc tiếp" chỉ tính các bài chính (trong chương) mà người xem đọc được**, theo thứ tự sách. Bài khóa người đó chưa mua không đưa vào, nên nút không bao giờ dẫn tới màn hình khóa. Trang phụ (lời nói đầu, phụ lục) không tính, giống nút "Đã học" của M6.2.
+- **R3. Chữ trên nút:** chưa học bài nào (hoặc đã học hết): "Bắt đầu đọc" nếu người xem có quyền cả cuốn, "Đọc thử miễn phí" nếu chỉ đọc được bài miễn phí. Đã học một phần: "Đọc tiếp: <tên bài chưa học đầu tiên>". Nút **thay** nút "Đọc thử Chương 1 miễn phí" cho sách đã đăng bằng mdx-books; sách cũ giữ nút cũ.
+- **R4. Dấu đã học lấy từ M6.2:** người đã đăng nhập từ máy chủ, khách từ trình duyệt (khách đổi máy thì mất, như đã ghi).
+
+#### Đạt được
+
+1. Trang `/books/<sách đã đăng>` có nút đọc theo R2 và R3.
+2. Học viên đã đánh dấu bài 1: nút ghi "Đọc tiếp: <bài 2>" và bấm vào đúng bài 2.
+3. Chưa đánh dấu gì: "Bắt đầu đọc" (có quyền cả cuốn) hoặc "Đọc thử miễn phí" (khách, hoặc chưa mua), dẫn tới bài đọc được đầu tiên.
+4. Người chưa mua không bao giờ được dẫn tới bài khóa; mã máy chủ không gửi nội dung bài khóa xuống trang sách (chỉ tên bài, vốn đã công khai).
+5. Sách cũ giữ nguyên; mọi test cũ vẫn đạt.
+
+#### Chưa có (không làm ở M6.3)
+
+"Đọc tiếp" ở tab "Đang đọc" của `/library` và trang chủ; nhớ vị trí cuộn trong bài; gộp dấu của khách khi đăng nhập.
+
+#### Kiểm bằng cách nào
+
+- Test của FastDocs: hàm chọn danh sách bài đọc được (khách, chưa mua, đã mua, bài khóa bị loại, trang phụ bị loại, thứ tự theo sách); test của mdx-book cho phần xuất `StartReading`.
+- `typecheck`, `test`, `test:style`, `build` của FastDocs và `npm run check` của mdx-book đạt.
+- AI chạy web thật, dò HTML trang sách theo vai, mở trình duyệt xem nút.
+
+#### Chủ dự án tự kiểm (FastDocs ở cổng 3100 như trước)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Vai **Học viên**, mở `/books/calculus-intro` (chưa đánh dấu bài nào) | Nút "Bắt đầu đọc" |
+| 2 | Bấm nút, đánh dấu bài đầu "Đã học", quay lại `/books/calculus-intro` | Nút "Đọc tiếp: <tên bài 2>"; bấm vào đúng bài 2 |
+| 3 | Đánh dấu nốt bài 2, quay lại trang sách | "Bắt đầu đọc" (đã học hết các bài chính) |
+| 4 | Vai **Khách**, mở `/books/calculus-models` | "Đọc thử miễn phí", bấm vào một bài miễn phí |
+| 5 | Vai Khách, đánh dấu hết bài miễn phí của chương 1, quay lại trang sách | Nút "Đọc tiếp" **không** dẫn tới bài khóa (nếu còn bài miễn phí thì tới bài đó, hết thì "Đọc thử miễn phí") |
+| 6 | Mở `/books/ly-thuyet-do-thi-olympic` (sách cũ) | Vẫn nút cũ "Đọc thử Chương 1 miễn phí →" |
+| 7 | `npm run typecheck`, `npm test`, `npm run build` ở fastdocs | Đều đạt |
+
+#### Không kiểm được
+
+Điện thoại thật, Firefox/Safari, Supabase thật.
+
 ### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
 
 Chủ dự án yêu cầu: **tạm dừng web bán sách (M6)**, tạo **một cuốn sách hoàn chỉnh** để tự kiểm tra chi tiết **mọi tính năng hiện có**. Đây là việc chen ngang lộ trình do chủ dự án quyết; M6 giữ nguyên trạng thái "chờ duyệt" và được làm tiếp khi chủ dự án bảo.
