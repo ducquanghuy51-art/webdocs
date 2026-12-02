@@ -7,7 +7,7 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `D:\Docs Business\Web Docs\mdx-book` (chuyển ngày 02/12/2026, giữ nguyên lịch sử git). Bản cũ ở `C:\Projects\mdx-book` và `D:\0. CSDL_Giao_Duc\mdx-book` chưa xóa; **chỉ làm việc ở vị trí mới**.
 - **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b), M4 và M5 đã đóng** (02/12/2026). **M6 (web bán sách) tạm dừng** theo yêu cầu của chủ dự án. Việc chen ngang **"Sách kiểm thử đầy đủ" `calculus-models` đã làm xong, chờ bạn kiểm** (đi hết Sổ kiểm tính năng ở trang cuối sách).
-- **Tốc độ trình đọc:** S0, F1, F2, F3-B đã làm, chờ bạn kiểm; F5, G4, G2 chưa làm, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
+- **Tốc độ trình đọc:** S0, F1, F2, F3-B, F5 đã làm, chờ bạn kiểm; G4, G2 chưa làm, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
 - **Đang chờ chủ dự án:** kiểm sách `calculus-models` theo bảng 8 dòng trong [plan.md](plan.md) mục "Sách kiểm thử đầy đủ" và báo "Đạt" hoặc chỗ lỗi; quyết có làm tiếp M6 hay không. Việc theo dõi bên dưới không chặn; thêm F1 của [đánh giá M5](../reviews/2026-12-02-m5-overall.md) (xem khung mô phỏng trong trang bài bằng trình duyệt của bạn, ngay trong sách này).
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
 - **Việc tiếp theo theo lộ trình:** chủ dự án kiểm sách thử đầy đủ; sau khi bạn xác nhận Đạt (hoặc sau khi sửa lỗi bạn báo), bạn quyết làm tiếp M6 hay việc khác.
@@ -58,13 +58,22 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | Tốc độ trình đọc S0 (thước đo, test chặn lùi) | Chờ bạn kiểm | | `709644a` |
 | Tốc độ trình đọc F1 (nhớ biên dịch theo cuốn) | Chờ bạn kiểm | | `3738f29` |
 | Tốc độ trình đọc F2 (nhớ hình và mô phỏng trên đĩa) | Chờ bạn kiểm | | `c4c699d` |
-| Tốc độ trình đọc F3-B (sửa lỗi tô màu mã lần đầu) | Chờ bạn kiểm | | (xem nhật ký) |
+| Tốc độ trình đọc F3-B (sửa lỗi tô màu mã lần đầu) | Chờ bạn kiểm | | `1474fe4` |
+| Tốc độ trình đọc F5 (ngừng dò khi tab ẩn) | Chờ bạn kiểm | | (xem nhật ký) |
 | M6.1 Khung web và đọc sách qua cổng | Chưa làm (M6 tạm dừng) | | |
 | M6 Web bán sách | Tạm dừng | | |
 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: tốc độ trình đọc, bước F5 (ngừng dò khi tab ẩn)
+
+- **Đã làm:** `demo/components/auto-refresh.tsx`: không gọi `/api/version` khi `document.hidden`; quay lại thì dò ngay một lần rồi tiếp tục mỗi giây; có cờ `inFlight` để không mở hai vòng dò cùng lúc. Chỉ đổi web xem trước. Ghi tiêu chí vào `plan.md`.
+- **Cách xem:** `npm run dev`, mở một bài, chuyển sang tab khác vài chục giây: cửa sổ lệnh không còn dòng `GET /api/version` mới; quay lại, sửa một chữ trong bài và lưu: trang tự đổi.
+- **Đã kiểm trong trình duyệt của ứng dụng (giả lập ẩn/hiện bằng cách đặt `document.hidden` và gửi sự kiện `visibilitychange`):** khi hiện, số dòng `GET /api/version` tăng đều (6 → 9 trong 4 giây); khi ẩn **đứng yên** (9 → 9 trong 6 giây); hiện lại thì dò ngay và tăng đều (15 → 19 trong 4 giây); sửa lỗi một câu vào bài khi đang hiện: trang tự cập nhật chứa câu mới. Đã trả file về như cũ. `npm run check` đạt (40 file, 802 test).
+- **Chưa kiểm:** tab ẩn thật khi bạn chuyển tab bằng chuột (mới giả lập bằng sự kiện); trình duyệt Firefox, Safari; không có test tự động cho phần này (mã chạy trong trình duyệt, dự án chưa có công cụ chạy giao diện trong test); `npm run test:host`.
+- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm sách `calculus-models`. Kế hoạch tốc độ còn G4 (hỏi quyền đọc song song) và G2 (ghi yêu cầu nén vào `host-guide.md`); cần bạn bảo bắt đầu.
 
 ### 02/12/2026: tốc độ trình đọc, bước F3-B (sửa lỗi tô màu mã lần đầu)
 

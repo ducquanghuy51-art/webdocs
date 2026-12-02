@@ -1139,6 +1139,11 @@ Chen vào giữa lúc chờ kiểm sách `calculus-models`, theo yêu cầu củ
 - **Chưa có:** ngừng dò khi tab ẩn (F5); hỏi quyền đọc song song và ghi yêu cầu nén (G4, G2).
 - **Chủ dự án tự kiểm:** mở "Hàm liên tục" trong `calculus-models`, khối C++ `return x * x * x + x - 1;`: số `1` có màu số; `npm test` đạt; đoạn C++ đầu tiên của sách giờ giống hệt sau lần tô thứ hai (test `highlight-first-use` và `compile-baseline` đạt).
 
+**F5: ngừng dò thay đổi khi tab bị ẩn (chủ dự án bảo làm 02/12/2026).**
+- **Đạt được gì:** khung xem trước (`demo/components/auto-refresh.tsx`) **không gọi `/api/version` khi tab hoặc cửa sổ đang ẩn**; khi quay lại thì dò ngay một lần rồi tiếp tục mỗi giây. Khi nhìn thấy trang, hành vi giữ nguyên như trước (dò mỗi giây, file đổi thì tải lại nội dung, giữ vị trí cuộn). Không đổi gì ngoài web xem trước; không ảnh hưởng thư viện hay sách đã đăng.
+- **Chưa có:** hỏi quyền đọc song song và ghi yêu cầu nén (G4, G2).
+- **Chủ dự án tự kiểm:** chạy `npm run dev`, mở một bài; chuyển sang tab khác (hoặc thu nhỏ cửa sổ) vài chục giây: ở cửa sổ lệnh không còn dòng `GET /api/version` mới; quay lại tab rồi sửa một chữ trong bài và lưu: trang tự đổi trong khoảng 1 đến 2 giây.
+
 ### M3b: thư viện độc lập (chủ dự án cho phép làm ngay, 02/12/2026)
 
 Chủ dự án yêu cầu (02/12/2026): xây dựng thư viện mdx-books **độc lập**, tiếp tục phát triển mà không phụ thuộc FastDocs; được sửa kế hoạch cho phù hợp. Mốc này thực hiện yêu cầu đó, **trước M4**. Bám mục 1: thư viện không đọc, không chờ, không sửa dự án nào bên ngoài.
