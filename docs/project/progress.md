@@ -61,6 +61,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
 
+### 02/12/2026: tài liệu vòng đời một cuốn sách
+
+- **Đã làm:** theo yêu cầu của chủ dự án, viết [docs/guides/book-lifecycle.md](../guides/book-lifecycle.md) (mới, thư mục `docs/guides/` có `README.md` làm mục lục): quy trình từ soạn, xem trước, đăng lên thư mục máy và Supabase, đến người đọc, cập nhật, quay lại, sao lưu. Thêm dòng vào `README.md` gốc. Không đổi mã.
+- **Ghi chú:** `AGENTS.md` mục 5 chỉ kể bốn thư mục tài liệu; `docs/guides/` do chủ dự án cho phép tạo. Nếu muốn, cập nhật `AGENTS.md` (cần bạn đồng ý).
+- **Chưa kiểm:** bản tài liệu dựa vào `operations.md`, `publish-format.md`, `reader-gate.md` và những gì đã làm; không chạy lại lệnh Supabase thật.
+- **Tiếp theo:** bạn kiểm sách `calculus-models` (bước hiện tại).
+
 ### 02/12/2026: sách kiểm thử đầy đủ `calculus-models`
 
 - **Đã làm:** (1) Cuốn **"Giải tích qua mô hình"** (`books/calculus-models/`, khoảng 10.200 từ): bìa do mã tạo, 5 chương, **13 bài** (kế hoạch ghi khoảng 14; không thêm bài chỉ cho đủ số), đầu sách (Lời nói đầu, Hướng dẫn kiểm thử, Bảng ký hiệu), cuối sách (Bảng thuật ngữ, Tài liệu tham khảo 4 mục, **Sổ kiểm tính năng** 8 nhóm A đến H, 54 dòng; danh sách định lý tự lập). Dùng đủ **33 loại khối và thẻ `Ref`**, bảng thường căn cột, chú thích, mã 5 ngôn ngữ, ba hình `*.fig.ts` (`fastcalc.js`) và một ảnh PNG có `alt`, năm mô phỏng (con lắc HTML, thử tấn công, parabol `fastcalc.js`, nước `3dmol`, lập phương `fastgeo`), âm thanh, video. `book.yaml` có `subtitle`, 2 đoạn mô tả, `cover`, `preview`, `levels` riêng, `theorem-list`. **Chênh so với tiêu chí:** phần đọc thử gồm cả chương 1, Lời nói đầu, Hướng dẫn kiểm thử, Bảng ký hiệu và **Sổ kiểm tính năng** (để khách mở được sổ). (2) `tests/calculus-models.test.ts` (16 test): cấu trúc, **mọi thẻ của `BLOCKS` đều được dùng**, mã không trùng, số liệu toán tính lại bằng cách khác (sai phân đối xứng, tổng điểm giữa 100.000 đoạn, hình thang = trung bình tổng trái và phải, Simpson = (2 điểm giữa + hình thang)/3, chia đôi 60 bước, dò lưới), tìm kiếm có và không dấu, khách không lấy được chữ nào của bài khóa qua cổng, mô phỏng và âm thanh khóa, đăng và đọc lại. (3) `test:host` đăng thêm cuốn này và dò 4 bước mới (khách, 5 mô phỏng, âm thanh và video, tìm kiếm): **36 bước**. (4) `docs/authoring/book-structure.md` mục 10 liệt kê ba sách mẫu.
