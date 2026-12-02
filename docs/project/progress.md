@@ -6,10 +6,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b) và M4 đã đóng** (02/12/2026). Đang ở **M5 (tương tác)**: nhóm 1 **đã đạt**; nhóm 2 (âm thanh và video) đã làm xong, **chờ bạn kiểm**.
-- **Đang chờ chủ dự án:** xác nhận M5 nhóm 2 (bảng 9 dòng trong [plan.md](plan.md); AI đã tự chạy phần làm được, kết quả ở nhật ký mới nhất; **nên tự nghe âm thanh và bấm xem video bằng trình duyệt của bạn**). Lưu ý một **thay đổi so với tiêu chí đã duyệt**: video dựng khung bằng mã chạy trên trình duyệt (xem nhật ký). (Việc theo dõi bên dưới không chặn.)
+- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b) và M4 đã đóng** (02/12/2026). Đang ở **M5 (tương tác)**: nhóm 1 và nhóm 2 (âm thanh và video) **đã đạt**; nhóm 3 (mô phỏng viết bằng TypeScript với `fast*`) đã viết tiêu chí, **chờ duyệt**.
+- **Đang chờ chủ dự án:** duyệt tiêu chí M5 nhóm 3 trong [plan.md](plan.md), gồm quyết định S1 (thêm công cụ gom file `esbuild`: cách A thư viện thường hay cách B tùy chọn, đề xuất B). (Việc theo dõi bên dưới không chặn.)
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** đóng M5 nhóm 2 khi chủ dự án xác nhận, rồi viết tiêu chí M5 nhóm 3 (mô phỏng viết bằng TypeScript với `fast*`; cần duyệt thư viện gom file).
+- **Việc tiếp theo theo lộ trình:** khi chủ dự án duyệt tiêu chí, làm M5 nhóm 3 (mô phỏng viết bằng TypeScript với `fast*`).
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -48,12 +48,19 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M4.2 Giao diện tìm kiếm | **Đạt** | 02/12/2026 | | `fd5c4e3` |
 | M4 Tìm kiếm | **Đạt** (đã đóng) | 02/12/2026 | `a821369` |
 | M5.1 Mô phỏng trong khung cách ly | **Đạt** | 02/12/2026 | | `206c120` |
-| M5.2 Âm thanh và video | Chờ bạn kiểm | | `065ea87` |
+| M5.2 Âm thanh và video | **Đạt** | 02/12/2026 | `065ea87` |
+| M5.3 Mô phỏng viết bằng TypeScript | Chưa làm (tiêu chí chờ duyệt) | | |
 | M5 Tương tác | Đang làm | | |
 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: M5 nhóm 2 đạt; viết tiêu chí M5 nhóm 3
+
+- Chủ dự án xác nhận M5 nhóm 2 **Đạt** (02/12/2026, mã `065ea87`). Viết tiêu chí M5 nhóm 3 vào `plan.md` (**chưa duyệt**): `src` của thẻ `Simulation` nhận `*.sim.ts`, gom bằng `esbuild` thành một HTML tự đủ (tiến trình riêng, 20 giây, mã người soạn không chạy lúc build), hợp đồng `export default function (root, context)`, giữ `FORMAT_VERSION` 11, ví dụ parabol ba thanh trượt dùng `fastcalc.js`, bảng tự kiểm 11 dòng, gói 0.29.0. Sáu quyết định S1 đến S6; S1 (thêm `esbuild` làm thư viện, cách A hay B) cần chủ dự án duyệt theo D3. Sửa chỗ đặt nhầm tiêu đề "M3b" trong plan.md (nằm xen giữa nhóm 2). Khảo sát: `esbuild` 0.28.2 đã có sẵn trong cây gói; `fastcalc.js` dist khoảng 1,1 MB cả file bản đồ. Chưa viết mã.
+- **Chưa biết:** cỡ thật của mô phỏng sau khi gom `fastcalc.js` (sẽ đo khi làm; quá 2 MB thì dừng và hỏi).
+- **Tiếp theo:** chủ dự án duyệt tiêu chí nhóm 3.
 
 ### 02/12/2026: M5 nhóm 2, âm thanh và video
 

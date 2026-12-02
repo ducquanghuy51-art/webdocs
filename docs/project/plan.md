@@ -821,8 +821,6 @@ Cụ thể hóa dòng M5 của lộ trình: video, âm thanh, component `fast*` 
 | 9 | `npm run check` | Kiểm kiểu, test, build đều đạt |
 
 **Không kiểm được trong nhóm này:** mô phỏng đổi theo chủ đề; trình duyệt Firefox, Safari (chỉ thử Chromium); điện thoại thật; web dùng thư viện thật của bạn; Supabase thật.
-### M3b: thư viện độc lập (chủ dự án cho phép làm ngay, 02/12/2026)
-
 #### Nhóm 2: âm thanh và video (đã duyệt ngày 02/12/2026, theo đúng đề xuất)
 
 Nhóm 1 đã **Đạt** ngày 02/12/2026. Theo quyết định D2 đã duyệt: **âm thanh tự lưu** (đi qua cổng đọc như ảnh); **video nhúng từ dịch vụ ngoài** (tự lưu video để sau).
@@ -873,6 +871,68 @@ Nhóm 1 đã **Đạt** ngày 02/12/2026. Theo quyết định D2 đã duyệt: 
 | 9 | `npm run check` | Kiểm kiểu, test, build đều đạt |
 
 **Không kiểm được trong nhóm này:** phát video thật phụ thuộc mạng và nhà cung cấp (AI không xem được khung YouTube trong trình duyệt của ứng dụng, như ở nhóm 1); Firefox, Safari; điện thoại thật; web dùng thư viện thật của bạn; Supabase thật.
+
+#### Nhóm 3: mô phỏng viết bằng TypeScript với `fast*` (đề xuất ngày 02/12/2026, **chưa duyệt**)
+
+Nhóm 2 đã **Đạt** ngày 02/12/2026. Nhóm này cho phép người soạn viết mô phỏng bằng **TypeScript** và dùng thư viện `fast*` (hiện chạy thử được `fastcalc.js`), thay vì tự viết một file HTML dài. Compiler **gom** file đó thành đúng một file HTML tự đủ, rồi đi tiếp đường của nhóm 1 (khung `sandbox`, cổng đọc, tiêu đề bảo mật): **phần hiển thị, cổng đọc, đăng và tìm kiếm không đổi**.
+
+**Quyết định thiết kế (cần duyệt):**
+
+- **S1. Thêm công cụ gom file `esbuild` (theo D3, cần bạn duyệt).** Nó đã nằm sẵn trong cây gói (do công cụ chạy test dùng), nên không phải thứ lạ; đề xuất ghi nó thành thư viện **chính thức, khóa đúng phiên bản 0.28.2**. Hai cách:
+
+  | | A. Thư viện thường (mọi bản cài đều có) | B. Thư viện **tùy chọn** (đề xuất): chỉ máy người soạn sách cài |
+  |---|---|---|
+  | Web đọc sách cài thư viện | Kéo theo `esbuild` (file chạy riêng cho từng hệ điều hành, khoảng vài chục MB) dù web không bao giờ gom file | Không kéo theo gì |
+  | Người soạn sách | Không phải làm gì thêm | Chạy `npm install esbuild` một lần; chưa cài mà dùng `.sim.ts` thì build dừng, báo bằng tiếng Việt cần cài gì |
+  | Nhược điểm | Cài nặng và chậm hơn cho mọi người | Thêm một bước cho người soạn |
+
+  Phần còn lại của thư viện **vẫn chạy không cần `esbuild`**; chỉ file `.sim.ts` mới cần.
+- **S2. Cú pháp: dùng lại thẻ `Simulation`**, chỉ cho phép `src` trỏ tới file `.sim.ts` (ngoài `.html` như nhóm 1). Mọi thuộc tính khác giữ nguyên. Hậu quả: không có thẻ mới; bài cũ không đổi; `FORMAT_VERSION` **giữ 11** (sản phẩm vẫn là một mô phỏng HTML).
+- **S3. Hợp đồng của file `.sim.ts`:** file có `export default function (root: HTMLElement, context)`. Khung HTML cố định do thư viện cung cấp (trang trắng, một phần tử `root` chiếm hết khung, kiểu chữ và màu nền theo theme `classic`); thư viện gọi hàm của người soạn khi trang tải xong. `context` là dữ liệu tĩnh: bảng màu `colors` (cùng bảng của `*.fig.ts`) và `width`, `height` của khung. **Mô phỏng không đổi màu theo chủ đề sáng/tối** (như nhóm 1).
+- **S4. Gom lúc build, mã người soạn KHÔNG chạy lúc build.** Khác `*.fig.ts` (chạy trên máy người soạn), `.sim.ts` chỉ được **đọc và gom**; nó chỉ chạy trong khung `sandbox` trên máy người đọc. Hậu quả: an toàn hơn `*.fig.ts`; đổi lại **mọi thư viện phải gom vào file** (tăng cỡ file).
+- **S5. Cỡ file:** vẫn tối đa **2 MB** (như nhóm 1). Gom bằng `minify` và loại phần không dùng (tree-shaking). AI **đo cỡ thật** của ví dụ `fastcalc.js` và báo; nếu gom ra quá 2 MB thì **dừng và hỏi bạn** (không tự nâng giới hạn).
+- **S6. Không kiểm kiểu lúc build.** `esbuild` chỉ bỏ phần kiểu rồi gom, không kiểm kiểu như `tsc`. Lỗi cú pháp, import thiếu thì build dừng; lỗi kiểu thì không. Người soạn muốn kiểm kiểu thì tự chạy `tsc` (ghi vào tài liệu).
+
+**Đạt được:**
+
+1. **`src` nhận `*.sim.ts`:** cú pháp thêm vào `docs/authoring/syntax.md`: `<Simulation id="parabola" src="./parabola.sim.ts" title="Parabol y = ax² + bx + c" description="Kéo ba thanh trượt a, b, c để xem parabol đổi dạng." height="460" />`. Quy tắc `src` như `Figure`: bắt đầu bằng `./`, nằm trong thư mục bài.
+2. **Gom bằng `esbuild`** trong một **tiến trình riêng** có giới hạn thời gian 20 giây (như `*.fig.ts`): một file vào, một khối mã chạy trực tiếp ra, nhắm trình duyệt hiện đại (`es2020`), **không** cho phép nạp địa chỉ mạng, thư viện được tìm từ thư mục sách (như `*.fig.ts`). Mã được nhúng vào khung HTML cố định; chuỗi `</script` trong mã được thoát để không phá trang.
+3. **Kết quả đi qua đúng các kiểm của nhóm 1:** file HTML ra phải qua kiểm tự đủ và giới hạn 2 MB, tên theo mã băm, ghi thành `simulations/<id bài>/<mã>.html`. **Gom hai lần cho ra đúng cùng một file** (cùng mã băm), để đăng lại không tạo bản mới vô cớ.
+4. **Lỗi báo bằng tiếng Việt kèm `tệp:dòng:cột`** (vị trí trong file `.sim.ts`, không phải trong khối mã đã gom): cú pháp sai; `import` không tìm thấy (kèm gợi ý "thư mục sách phải nằm trong dự án đã cài gói này" hoặc, nếu thiếu `esbuild`, lệnh cài); `import` địa chỉ mạng; thiếu `export default function`; file thiếu; gom quá 20 giây; ra quá 2 MB (nêu cỡ thật).
+5. **Web xem trước:** sửa file `.sim.ts` thì tải lại thấy mô phỏng mới (như các file nguồn khác); lỗi gom hiện ở màn hình lỗi như các lỗi biên dịch khác.
+6. **Ví dụ trong "Sách thử khối":** thêm vào bài "Mô phỏng" một mô phỏng **parabol `y = ax² + bx + c` với ba thanh trượt**, dùng `fastcalc.js` để tính và vẽ (thư viện `fast*` làm việc tính và vẽ, AI **không tự viết lại**, AGENTS.md mục 1), file `parabola.sim.ts`. Kèm một chú thích.
+7. **Gói tăng lên 0.29.0** (`esbuild` thêm theo S1; chức năng thêm, không phá vỡ).
+8. **Tài liệu:** `syntax.md` (thẻ `Simulation` với `.sim.ts`, hợp đồng S3, lời khuyên kiểm kiểu S6, giới hạn), `book-structure.md`, `architecture.md` (compiler gom bằng `esbuild` trong tiến trình riêng), `operations.md` (thêm `esbuild` cho máy người soạn), `host-guide.md` (web không cần `esbuild`, nếu chọn cách B), `changelog.md`; `versioning.md` ghi rõ `FORMAT_VERSION` không đổi.
+
+**Chưa có (và không làm ở nhóm này):** mô phỏng đổi màu theo chủ đề; kiểm kiểu lúc build; gom nhiều mô phỏng dùng chung một thư viện (mỗi mô phỏng tự mang thư viện của nó); React hay thư viện giao diện bên trong mô phỏng; xem trước nóng không tải lại trang; viết thêm tiện ích `esbuild` (plugin); `fastgeo`, `@fastgraph/core`, `faststats-js` (chưa chạy thử; để nhóm 4); 3D, phân tử (nhóm 4).
+
+**Kiểm bằng cách nào (đáp án độc lập):**
+- Test gom: kết quả là **một file HTML duy nhất qua kiểm tự đủ**, không có `import` còn sót; gom hai lần cho cùng mã băm (mã băm tính lại bằng `node:crypto`); chuỗi `</script` trong mã nguồn không phá trang.
+- Test **mã chạy đúng**: mở file kết quả trong trình duyệt thật (Chromium của ứng dụng), đặt giá trị thanh trượt rồi đọc kết quả. **Đáp án độc lập:** đỉnh parabol `y = x² - 2x - 1` ở `x = 1`, `y = -2` (tính tay); với `a = 1, b = 0, c = 0` đồ thị đi qua `(2, 4)`.
+- Test lỗi: mỗi trường hợp ở mục 4 báo đúng `tệp:dòng:cột` (đối chiếu số dòng viết tay trong file thử).
+- Test thiếu `esbuild` (mô phỏng bằng cách bắt việc tải thất bại): báo đúng câu tiếng Việt.
+- `test:host` trên dự án tách biệt: người mua lấy được mô phỏng đã gom (200, đủ tiêu đề bảo mật), khách bị chặn (403); trang có `iframe` đúng `sandbox`.
+
+**Chủ dự án tự kiểm** (lệnh và địa chỉ do AI ghi trong báo cáo):
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Web xem trước, "Sách thử khối", bài "Mô phỏng", mô phỏng parabol | Có đồ thị parabol; kéo từng thanh trượt a, b, c thì đồ thị đổi dạng; chú thích và mô tả hiện bên dưới |
+| 2 | Đặt a = 1, b = 0, c = 0 (hoặc theo AI nêu) | Parabol đi qua điểm (2, 4); số hiển thị khớp |
+| 3 | Xem mã nguồn trang, tìm `iframe` | Vẫn `sandbox="allow-scripts"`, không `allow-same-origin` |
+| 4 | Mở thẳng địa chỉ file mô phỏng đã gom (AI nêu địa chỉ) và xem tiêu đề bằng lệnh AI nêu | Chạy được; có `Content-Security-Policy: sandbox ...`; file là **một file duy nhất**, không tải gì từ ngoài (thẻ Network chỉ có chính nó) |
+| 5 | Trong bản sao sách: gõ sai cú pháp `.sim.ts`; `import` một gói không có; `import` một địa chỉ `https://...`; bỏ `export default` | Mỗi trường hợp build dừng, báo `tệp:dòng:cột` đúng chỗ bạn làm sai, bằng tiếng Việt |
+| 6 | Sửa một số trong `parabola.sim.ts` (ví dụ giá trị ban đầu của a) khi web xem trước đang chạy, rồi tải lại | Mô phỏng đổi theo |
+| 7 | Đăng hai lần liên tiếp lên thư mục tạm | Lần hai báo không có gì đổi (không sinh bản mới) |
+| 8 | Đăng lên thư mục tạm; "Khách chưa mua", rồi "Người đã mua" mở bài có mô phỏng | Khách: màn hình khóa, địa chỉ mô phỏng 403; người mua: chạy |
+| 9 | Tắt JavaScript, mở bài | Vẫn thấy mô tả bằng chữ và chú thích |
+| 10 | `npm run test:host` | Có thêm các bước dò, cuối cùng ĐẠT |
+| 11 | `npm run check` | Kiểm kiểu, test, build đều đạt |
+
+**Không kiểm được trong nhóm này:** mô phỏng đổi theo chủ đề; Firefox, Safari; điện thoại thật; `fastgeo`, `@fastgraph/core`, `faststats-js` (nhóm 4); web dùng thư viện thật của bạn; Supabase thật; khung nhúng nạp từ địa chỉ có tiêu đề trong trình duyệt của ứng dụng (đã biết bị chặn ở nhóm 1: mô phỏng kiểm khi mở thẳng).
+
+### M3b: thư viện độc lập (chủ dự án cho phép làm ngay, 02/12/2026)
+
 Chủ dự án yêu cầu (02/12/2026): xây dựng thư viện mdx-books **độc lập**, tiếp tục phát triển mà không phụ thuộc FastDocs; được sửa kế hoạch cho phù hợp. Mốc này thực hiện yêu cầu đó, **trước M4**. Bám mục 1: thư viện không đọc, không chờ, không sửa dự án nào bên ngoài.
 
 **Ý nghĩa "độc lập":** thư viện là một sản phẩm tự đứng: có phiên bản rõ, có ghi thay đổi, có một **dự án mẫu chỉ dùng gói đã đóng** chứng minh dự án khác cài và dùng được, và có hướng dẫn tích hợp không nhắc dự án cụ thể nào. Dự án nào dùng nó (kể cả web bán sách) tự làm theo hướng dẫn, theo nhịp của mình.
