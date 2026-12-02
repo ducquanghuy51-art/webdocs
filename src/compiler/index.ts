@@ -5,5 +5,6 @@ export {
   libraryVersion,
   readLibrary,
   type BookProblem,
+  type LibraryCache,
   type LibraryEntry,
 } from "./read-library.ts";

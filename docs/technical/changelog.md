@@ -2,6 +2,9 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## Chưa phát hành: nhớ biên dịch theo từng cuốn (tốc độ, F1)
+- Không phá vỡ: `readLibrary(root, cache?)` nhận thêm tham số tùy chọn `cache` (kiểu `LibraryCache`, một `Map`); bỏ trống thì chạy như cũ. Có `cache` thì cuốn không có file đổi (so bằng `libraryVersion` của riêng thư mục cuốn) được dùng lại, cuốn lỗi không bị nhớ. Web xem trước dùng bộ nhớ này; các lệnh `book:*` không dùng. `FORMAT_VERSION` giữ 11, kết quả biên dịch không đổi.
+
 ## 0.29.0: mô phỏng viết bằng TypeScript (M5 nhóm 3)
 - Không phá vỡ: `FORMAT_VERSION` **giữ 11** (sản phẩm vẫn là một mô phỏng HTML, cùng trường `simulation`).
 - Thẻ `Simulation` nhận thêm `src` trỏ tới **`*.sim.ts`**: compiler gom file đó (cùng thư viện nó import, ví dụ `fastcalc.js`) thành một file HTML tự đủ bằng `esbuild`, trong một tiến trình riêng (20 giây), rồi đi qua đúng các kiểm của nhóm 1 (tự đủ, tối đa 2 MB, tên theo mã băm). Mã của người soạn **không chạy lúc build**. Hợp đồng: `export default function (root, context)`, `context = { colors, width, height }`. Gom hai lần cho cùng một file.

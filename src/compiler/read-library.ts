@@ -44,7 +44,14 @@ function toProblem(folder: string, error: unknown): BookProblem {
   return { file: folder, message: `Không đọc được sách: ${(error as Error).message}` };
 }
 
-export function readLibrary(root: string): LibraryEntry[] {
+/**
+ * Bộ nhớ kết quả biên dịch theo từng cuốn, cho nơi đọc thư mục sách nhiều lần (web xem trước).
+ * Khóa là "dấu vân tay" các file của riêng cuốn đó (`libraryVersion` áp cho thư mục cuốn). Chỉ nhớ cuốn
+ * **biên dịch thành công**: cuốn lỗi luôn được dựng lại để sửa xong là thấy ngay.
+ */
+export type LibraryCache = Map<string, { fingerprint: string; compiled: CompiledBook }>;
+
+export function readLibrary(root: string, cache?: LibraryCache): LibraryEntry[] {
   const folders = bookFolders(root);
   const owners = new Map<string, string[]>();
   for (const folder of folders) {
@@ -52,7 +59,7 @@ export function readLibrary(root: string): LibraryEntry[] {
     if (id) owners.set(id, [...(owners.get(id) ?? []), folder]);
   }
 
-  return folders.map((folder): LibraryEntry => {
+  const entries = folders.map((folder): LibraryEntry => {
     const full = path.join(root, folder);
     const id = peekId(full);
     const sharing = id ? (owners.get(id) ?? []) : [];
@@ -66,12 +73,24 @@ export function readLibrary(root: string): LibraryEntry[] {
         },
       };
     }
+    // Đọc dấu vân tay TRƯỚC khi biên dịch: file đổi giữa chừng sẽ làm lần sau dựng lại, không bị bỏ lỡ.
+    const fingerprint = cache ? libraryVersion(full) : "";
+    const remembered = cache?.get(folder);
+    if (remembered && remembered.fingerprint === fingerprint) {
+      return { ok: true, folder, compiled: remembered.compiled };
+    }
     try {
-      return { ok: true, folder, compiled: compileBook(full) };
+      const compiled = compileBook(full);
+      cache?.set(folder, { fingerprint, compiled });
+      return { ok: true, folder, compiled };
     } catch (error) {
+      cache?.delete(folder);
       return { ok: false, folder, problem: toProblem(folder, error) };
     }
   });
+  // Cuốn bị xóa khỏi thư mục thì bỏ khỏi bộ nhớ.
+  if (cache) for (const key of [...cache.keys()]) if (!folders.includes(key)) cache.delete(key);
+  return entries;
 }
 
 /**

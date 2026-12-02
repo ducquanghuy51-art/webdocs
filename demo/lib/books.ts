@@ -1,7 +1,7 @@
 // Nơi duy nhất trong web demo biết sách nằm ở đâu. Thư viện trong src/ nhận đường dẫn từ ngoài.
 import path from "node:path";
 
-import { libraryVersion, readLibrary, type LibraryEntry } from "../../src/compiler/read-library";
+import { libraryVersion, readLibrary, type LibraryCache, type LibraryEntry } from "../../src/compiler/read-library";
 
 export type { LibraryEntry };
 
@@ -14,10 +14,15 @@ export function currentVersion(): string {
   return libraryVersion(booksRoot());
 }
 
-/** Đọc phiên bản trước khi biên dịch, để thay đổi xảy ra giữa chừng không bị bỏ lỡ. */
+// Bộ nhớ kết quả biên dịch theo từng cuốn (F1 của docs/reviews/2026-12-02-reading-speed.md). Đặt ở `globalThis` để
+// không mất khi Next.js tải lại mô-đun lúc chạy `npm run dev`.
+const shared = globalThis as { __mdxLibraryCache?: LibraryCache };
+
+/** Đọc phiên bản trước khi biên dịch, để thay đổi xảy ra giữa chừng không bị bỏ lỡ. Chỉ cuốn có file đổi mới được dựng lại. */
 export function loadLibrary(): { version: string; entries: LibraryEntry[] } {
   const version = currentVersion();
-  return { version, entries: readLibrary(booksRoot()) };
+  shared.__mdxLibraryCache ??= new Map();
+  return { version, entries: readLibrary(booksRoot(), shared.__mdxLibraryCache) };
 }
 
 /** Một bài để hiển thị trong khung. Thiếu `document` khi sách lỗi hoặc không có bài. */
@@ -30,12 +35,9 @@ export function loadLesson(bookParam: string, lessonParam: string) {
   return { version, entry, document };
 }
 
-/** Nhớ lần biên dịch gần nhất cho riêng đường trả ảnh: một trang gọi nhiều ảnh cùng lúc. */
-let imageCache: { version: string; entries: LibraryEntry[] } | undefined;
-
 export function findAsset(bookParam: string, assetFile: string) {
-  if (imageCache?.version !== currentVersion()) imageCache = loadLibrary();
-  const entry = findBook(imageCache.entries, bookParam);
+  // Một trang gọi nhiều ảnh cùng lúc: đã có bộ nhớ theo cuốn nên không dựng lại.
+  const entry = findBook(loadLibrary().entries, bookParam);
   return entry?.ok ? entry.compiled.assets.find((asset) => asset.path === assetFile) : undefined;
 }
 

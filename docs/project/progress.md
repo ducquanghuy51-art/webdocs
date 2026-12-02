@@ -7,7 +7,7 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `D:\Docs Business\Web Docs\mdx-book` (chuyển ngày 02/12/2026, giữ nguyên lịch sử git). Bản cũ ở `C:\Projects\mdx-book` và `D:\0. CSDL_Giao_Duc\mdx-book` chưa xóa; **chỉ làm việc ở vị trí mới**.
 - **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b), M4 và M5 đã đóng** (02/12/2026). **M6 (web bán sách) tạm dừng** theo yêu cầu của chủ dự án. Việc chen ngang **"Sách kiểm thử đầy đủ" `calculus-models` đã làm xong, chờ bạn kiểm** (đi hết Sổ kiểm tính năng ở trang cuối sách).
-- **Tốc độ trình đọc:** S0 đã làm (lệnh `npm run perf`, test chặn lùi), chờ bạn kiểm; F1 trở đi chưa làm, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
+- **Tốc độ trình đọc:** S0 và F1 đã làm, chờ bạn kiểm; F2 trở đi chưa làm, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
 - **Đang chờ chủ dự án:** kiểm sách `calculus-models` theo bảng 8 dòng trong [plan.md](plan.md) mục "Sách kiểm thử đầy đủ" và báo "Đạt" hoặc chỗ lỗi; quyết có làm tiếp M6 hay không. Việc theo dõi bên dưới không chặn; thêm F1 của [đánh giá M5](../reviews/2026-12-02-m5-overall.md) (xem khung mô phỏng trong trang bài bằng trình duyệt của bạn, ngay trong sách này).
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
 - **Việc tiếp theo theo lộ trình:** chủ dự án kiểm sách thử đầy đủ; sau khi bạn xác nhận Đạt (hoặc sau khi sửa lỗi bạn báo), bạn quyết làm tiếp M6 hay việc khác.
@@ -55,13 +55,22 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M5.5 Xem tổng thể M5 | **Đạt** | 02/12/2026 | `06df0da` |
 | M5 Tương tác | **Đạt** (đã đóng) | 02/12/2026 | `06df0da` |
 | Sách kiểm thử đầy đủ `calculus-models` | Chờ bạn kiểm | | `b595571` |
-| Tốc độ trình đọc S0 (thước đo, test chặn lùi) | Chờ bạn kiểm | | (xem nhật ký) |
+| Tốc độ trình đọc S0 (thước đo, test chặn lùi) | Chờ bạn kiểm | | `709644a` |
+| Tốc độ trình đọc F1 (nhớ biên dịch theo cuốn) | Chờ bạn kiểm | | (xem nhật ký) |
 | M6.1 Khung web và đọc sách qua cổng | Chưa làm (M6 tạm dừng) | | |
 | M6 Web bán sách | Tạm dừng | | |
 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: tốc độ trình đọc, bước F1 (nhớ biên dịch theo từng cuốn)
+
+- **Đã làm:** `readLibrary` nhận thêm tham số tùy chọn `cache` (`src/compiler/read-library.ts`); web xem trước (`demo/lib/books.ts`) giữ bộ nhớ này cho trang bài, xem nhanh dẫn chiếu và trả ảnh (bỏ bộ nhớ ảnh riêng cũ). Cuốn nào có file đổi mới dựng lại; cuốn lỗi không được nhớ. Test mới `tests/library-cache.test.ts` (6 test). Ghi tiêu chí vào `plan.md` trước khi làm, ghi `changelog.md`.
+- **Cách xem:** `npm run dev`, rồi `npm run perf -- --url http://localhost:3000`: cột 2 và 3 khoảng 0,1 giây. Sửa một chữ trong một bài rồi lưu: khung đổi nhanh.
+- **Số đo (cùng máy, trước → sau):** mở lại một bài 2,1 đến 2,9 giây → 0,08 đến 0,25 giây (cả 5 cuốn); xem nhanh dẫn chiếu 4,4 giây → 0,04 đến 0,11 giây; sau khi sửa một bài của `derivative` mở lại 0,22 giây và mở bài cuốn khác 0,19 giây; trả file về thì bản cũ hiện lại. Lần mở đầu tiên sau khi bật máy chủ vẫn chậm (8,6 giây: biên dịch cả thư viện một lần và Next.js dựng trang).
+- **Đã kiểm:** `npm run check` đạt (38 file, 787 test); test chặn lùi S0 vẫn đạt, nghĩa là kết quả biên dịch không đổi. **Chưa kiểm:** sửa file ở cuốn `calculus-models` (cuốn nặng, vẫn dựng lại cả cuốn khoảng 1 đến 1,5 giây cho tới khi làm F2); nhiều khung mở cùng lúc; `npm run test:host`; bản `build`.
+- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm sách `calculus-models`. Bước kế của kế hoạch tốc độ là F2 (nhớ hình và mô phỏng trên đĩa), cần bạn bảo bắt đầu; lỗi tô màu mã (ghi ở mục S0) vẫn chờ bạn quyết.
 
 ### 02/12/2026: tốc độ trình đọc, bước S0 (thước đo và test chặn lùi)
 

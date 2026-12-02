@@ -1124,6 +1124,11 @@ Chen vào giữa lúc chờ kiểm sách `calculus-models`, theo yêu cầu củ
 - **Chủ dự án tự kiểm:** chạy `npm run perf`: thấy bảng 5 cuốn với thời gian lần 1 và lần 2, dòng "Cộng" (khoảng 3 đến 6 giây lần 1 và 2 giây lần 2); chạy `npm test`: đạt, trong đó có "kết quả biên dịch không đổi khi tối ưu tốc độ" (6 test); thử sửa một chữ trong một bài rồi chạy lại `npm test` thì test này hỏng, trả file về thì đạt.
 - **Giới hạn đã biết (lỗi có sẵn, chưa sửa, ngoài kế hoạch):** lần tô màu mã C++ đầu tiên của một tiến trình bỏ sót một số trong vài ký tự; bản ghi và test vì vậy lấy ở trạng thái "ấm". Xem nhật ký tiến độ 02/12/2026.
 
+**F1: nhớ kết quả biên dịch riêng từng cuốn ở web xem trước (chủ dự án bảo làm 02/12/2026).**
+- **Đạt được gì:** web xem trước (`npm run dev`) chỉ biên dịch lại cuốn nào có file thay đổi; cuốn không đổi dùng lại kết quả đã nhớ (kể cả trang bài, xem nhanh dẫn chiếu và trả ảnh). Kết quả biên dịch **không đổi** so với trước (test chặn lùi S0 vẫn đạt). Cuốn lỗi **không được nhớ** (sửa xong là dựng lại ngay), lỗi ở một cuốn vẫn không ảnh hưởng cuốn khác, trùng `id` giữa các cuốn vẫn được báo như cũ. Không đổi cú pháp soạn bài, không thêm thư viện, các lệnh `book:*` giữ nguyên.
+- **Chưa có:** nhớ hình và mô phỏng trên đĩa (F2); nạp ngôn ngữ tô màu theo nhu cầu (F3); ngừng dò khi tab ẩn (F5). Sửa một file vẫn dựng lại **cả cuốn** chứa nó (vài trăm ms đến 1,5 giây tùy cuốn) cho tới khi làm F2.
+- **Chủ dự án tự kiểm:** chạy `npm run dev`, mở một bài, rồi mở lại: lần mở lại dưới 0,3 giây (dòng `GET /frame/... in` ở cửa sổ lệnh; trước đây 2 đến 4 giây). Chạy `npm run perf -- --url http://localhost:3000`: cột 2 và 3 dưới 0,3 giây. Sửa một chữ trong bài của cuốn A và lưu: khung xem trước tự đổi trong khoảng 2 giây; mở bài của cuốn B vẫn nhanh. `npm test` đạt.
+
 ### M3b: thư viện độc lập (chủ dự án cho phép làm ngay, 02/12/2026)
 
 Chủ dự án yêu cầu (02/12/2026): xây dựng thư viện mdx-books **độc lập**, tiếp tục phát triển mà không phụ thuộc FastDocs; được sửa kế hoạch cho phù hợp. Mốc này thực hiện yêu cầu đó, **trước M4**. Bám mục 1: thư viện không đọc, không chờ, không sửa dự án nào bên ngoài.
