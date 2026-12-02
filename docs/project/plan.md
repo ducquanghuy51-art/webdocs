@@ -707,6 +707,48 @@ Cụ thể hóa dòng M4 của lộ trình: **tìm tiếng Việt có dấu và 
 | 7 | `npm run check` | Kiểm kiểu, test, build đều đạt |
 
 **Không kiểm được trong nhóm này:** giao diện (nhóm 2); sách rất lớn (hiệu năng chưa đo); Supabase thật.
+#### Nhóm 2: giao diện tìm kiếm (đề xuất ngày 02/12/2026, **chưa duyệt**)
+
+Nhóm 1 đã **Đạt** ngày 02/12/2026. Nhóm này đưa tìm kiếm ra trình đọc, theo quyết định đã chốt (quyền ở máy chủ, chỉ mục không xuống trình duyệt).
+
+**Quyết định thiết kế (cần duyệt): trang tìm kiếm do máy chủ dựng, dùng biểu mẫu thường.** Ô tìm kiếm là một `<form method="get">` gửi `?q=...` tới trang tìm kiếm của web; máy chủ gọi `gate.search` rồi dựng kết quả thành HTML. Hậu quả:
+- **Chạy được cả khi tắt JavaScript**, kết quả có địa chỉ riêng để chép, gửi, quay lại.
+- Không có đường API tìm kiếm riêng và không có mã tìm kiếm chạy ở trình duyệt, nên **không thêm bề mặt rò rỉ nào**; dữ liệu duy nhất xuống trình duyệt là danh sách kết quả đã lọc theo quyền.
+- Không có "gõ tới đâu hiện tới đó". Muốn có, làm ở một bước sau (cần thêm đường API; sẽ bàn riêng).
+
+**Đạt được:**
+
+1. **Hai thành phần trong `mdx-books/reader`** (dùng được trong Server Component, không cần `"use client"`):
+   - `SearchForm`: biểu mẫu `role="search"` có nhãn, ô `type="search"` (`name="q"`, giữ lại từ khóa vừa nhập), nút "Tìm". Nhận `action` (địa chỉ trang tìm kiếm của web) và `query`.
+   - `SearchResults`: nhận kết quả của `gate.search` (`ok`, `invalid`, `noindex`, `notfound`, `error`) và hàm tạo địa chỉ. Hiện: dòng "N kết quả" (**chỉ đếm số hiện ra**, không bao giờ nhắc tới phần bị ẩn; đủ số tối đa thì ghi "Hiển thị tối đa N kết quả"); từng kết quả gồm tên bài, tên chương, nhãn khối ("Định lý 1.2") hoặc loại ("Tên bài", "Tên chương", "Bảng", "Mã", "Hình", "Mục"), đoạn trích có **chữ khớp được tô sáng bằng thẻ `<mark>`** (dựng bằng React từ các khoảng `ranges`, **không dùng `dangerouslySetInnerHTML`**, nên chữ trong sách không thể chèn mã); thông báo riêng cho: không có kết quả, truy vấn không hợp lệ (câu tiếng Việt của `gate.search`), sách chưa có chỉ mục, lỗi chung. Lỗi không kèm chi tiết.
+2. **Địa chỉ đúng chỗ:** hàm `searchResultHref(dòng, lessonHref)` trong `mdx-books/reader` trả `lessonHref(bài)` kèm `#<id khối>` (khối có `id`), `#mdx-section-N` (mục `##` thứ N), hoặc không có phần `#` (đầu bài). Bấm kết quả tới đúng khối hoặc mục; khối nằm trong phần gập được thì mở ra như dẫn chiếu hiện nay.
+3. **Hai phương án trình bày kết quả** (chi tiết nổi bật, tạm dùng phương án 1, bạn chọn khi rảnh, ghi `docs/technical/ui-choices.md`): **1. Gộp theo bài** (tên bài làm đầu mục, mỗi bài tối đa 3 đoạn bên dưới); **2. Danh sách phẳng** (mỗi dòng một đoạn, tên bài nhỏ phía trên). Chọn bằng thuộc tính `variant`; web xem trước có công tắc.
+4. **Giao diện `classic`** cho cả hai, đủ 3 chủ đề: chữ tô sáng dùng biến `--highlight`; khung hẹp không cuộn ngang; mỗi liên kết đủ cao cho ngón tay; tiêu điểm bàn phím nhìn thấy.
+5. **Web xem trước, khu "Sách đã đăng":** có trang `/published/<sách>/search`, ô tìm kiếm ở trang sách và trang bài; công tắc "Xem như" và công tắc phương án trình bày vẫn dùng được; người đọc nào thấy kết quả của người đó.
+6. **Dự án mẫu `examples/host-next`:** thêm trang `app/[book]/search/page.jsx` và ô tìm kiếm ở trang sách; vẫn chỉ nhập từ tên gói.
+7. **`npm run test:host` dò thêm tìm kiếm** (trên dự án tách biệt thật): khách tìm câu chỉ có ở bài khóa → trang kết quả **không chứa câu đó** (cả HTML lẫn dữ liệu trang RSC) và danh sách rỗng giống hệt khi tìm từ vô nghĩa; người đã mua thấy kết quả đúng đoạn; tìm không dấu ra cả kết quả có dấu; truy vấn sai hiện câu báo; theo liên kết của một kết quả tới trang bài (mã 200, có `#` đúng); tìm trong sách không tồn tại không lộ gì.
+8. **Tài liệu:** cập nhật `search.md` (mục giao diện), `host-guide.md` (cách thêm trang tìm kiếm, dùng `SearchForm`, `SearchResults`, `searchResultHref`), `reader-gate.md`, `ui-choices.md`, `changelog.md`, `architecture.md`.
+
+**Chưa có (và không làm ở nhóm này):** tìm trong lúc gõ (cần đường API); tô sáng chữ khớp **trong trang bài** sau khi bấm kết quả; tìm trong công thức; phân trang ("xem thêm"); lưu lịch sử tìm; tìm nhiều sách cùng lúc. Không thêm gói npm. Gói tăng lên 0.26.0.
+
+**Kỹ thuật (nhỏ):** kiểu kết quả tìm (`SearchOutcome`) chuyển về `core` để `reader` dùng được mà không phụ thuộc `server` (`server` vẫn xuất lại tên `SearchResult`: không đổi cho bên dùng).
+
+**Chủ dự án tự kiểm** (lệnh và địa chỉ do AI ghi trong báo cáo):
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Web xem trước, "Người đã mua", gõ "dao ham" vào ô tìm kiếm | Trang kết quả có số kết quả, từng kết quả gồm tên bài, nhãn khối, đoạn trích **tô sáng đúng chữ khớp** |
+| 2 | Bấm một kết quả là khối có `id` (ví dụ "Định nghĩa 2.1") | Tới đúng khối ở trang bài |
+| 3 | Đổi "Khách chưa mua", tìm lại | Ít kết quả hơn; **không đoạn trích nào của bài khóa** (xem mã nguồn trang và tìm một câu của bài khóa: không thấy) |
+| 4 | Khách tìm một câu chỉ có ở bài khóa, rồi tìm "qqqq zzzz" | Hai trang kết quả **giống hệt** nhau ("không có kết quả") |
+| 5 | Tìm "đạo hàm" (có dấu) và "dao ham" | Có dấu: chỉ chữ đúng dấu; không dấu: ra nhiều hơn |
+| 6 | Tìm chữ rỗng, 1 ký tự, 9 từ | Câu báo tiếng Việt, không lỗi trắng trang |
+| 7 | Tắt JavaScript trong trình duyệt, tìm | Vẫn tìm được |
+| 8 | Hai phương án × 3 chủ đề × 3 cỡ khung × cỡ chữ Rất lớn | Chữ đọc rõ, không tràn ngang; chọn phương án khi rảnh |
+| 9 | `npm run test:host` | Có thêm các bước tìm kiếm, cuối cùng ĐẠT |
+| 10 | `npm run check` | Kiểm kiểu, test, build đều đạt |
+
+**Không kiểm được trong nhóm này:** web dùng thư viện thật của bạn; hiệu năng sách lớn; Supabase thật; Firefox, Safari, trình đọc màn hình, bản in.
 ### M3b: thư viện độc lập (chủ dự án cho phép làm ngay, 02/12/2026)
 
 Chủ dự án yêu cầu (02/12/2026): xây dựng thư viện mdx-books **độc lập**, tiếp tục phát triển mà không phụ thuộc FastDocs; được sửa kế hoạch cho phù hợp. Mốc này thực hiện yêu cầu đó, **trước M4**. Bám mục 1: thư viện không đọc, không chờ, không sửa dự án nào bên ngoài.

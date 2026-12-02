@@ -6,10 +6,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1, M2 và **M3 (cùng M3b) đã đóng** (02/12/2026). Đang ở **M4 (tìm kiếm)**: nhóm 1 (lõi tìm kiếm) đã làm xong, **chờ bạn kiểm**.
-- **Đang chờ chủ dự án:** xác nhận M4 nhóm 1 (bảng 7 dòng trong [plan.md](plan.md); AI đã tự chạy các dòng và ghi kết quả ở nhật ký mới nhất). (Việc theo dõi bên dưới không chặn.)
+- **Giai đoạn:** mốc M0, M1, M2 và **M3 (cùng M3b) đã đóng** (02/12/2026). Đang ở **M4 (tìm kiếm)**: nhóm 1 (lõi tìm kiếm) **đã đạt** (02/12/2026); tiêu chí nhóm 2 (giao diện) đã viết, **chờ bạn duyệt**.
+- **Đang chờ chủ dự án:** duyệt tiêu chí M4 nhóm 2 trong [plan.md](plan.md), gồm một quyết định thiết kế: trang tìm kiếm do máy chủ dựng bằng biểu mẫu thường (chạy cả khi tắt JavaScript; chưa có tìm trong lúc gõ). (Việc theo dõi bên dưới không chặn.)
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** đóng M4 nhóm 1 khi chủ dự án xác nhận, rồi viết tiêu chí M4 nhóm 2 (giao diện tìm kiếm).
+- **Việc tiếp theo theo lộ trình:** làm M4 nhóm 2 sau khi tiêu chí được duyệt.
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -44,13 +44,19 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M3b Thư viện độc lập | **Đạt** | 02/12/2026 | `b757b2e` |
 | M3.5 Dọn bản cũ, Supabase thật, xem tổng thể | **Đạt** (dòng 7 đến 10 và 12 làm sau, xem "Việc theo dõi") | 02/12/2026 | `3f939d9` |
 | M3 Xuất bản và quyền đọc | **Đạt** (đã đóng) | 02/12/2026 | `fdfd6e8` |
-| M4.1 Lõi tìm kiếm | Chờ bạn kiểm | | `46bb59c` |
+| M4.1 Lõi tìm kiếm | **Đạt** | 02/12/2026 | | `46bb59c` |
+| M4.2 Giao diện tìm kiếm | Chưa làm (tiêu chí chờ duyệt) | | |
 | M4 Tìm kiếm | Đang làm | | |
 | M5 Tương tác | Chưa làm | | |
 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: M4 nhóm 1 đạt; viết tiêu chí M4 nhóm 2
+
+- Chủ dự án xác nhận M4 nhóm 1 **Đạt** (02/12/2026). Viết tiêu chí M4 nhóm 2 (giao diện tìm kiếm) vào `plan.md` (**chưa duyệt**): `SearchForm`, `SearchResults`, `searchResultHref`, hai phương án trình bày, trang tìm kiếm ở web xem trước và dự án mẫu, `test:host` dò thêm tìm kiếm. Chưa viết mã.
+- **Tiếp theo:** chủ dự án duyệt tiêu chí nhóm 2.
 
 ### 02/12/2026: M4 nhóm 1, lõi tìm kiếm
 
