@@ -30,6 +30,7 @@ Thư viện cá nhân hiển thị sách giáo dục, khoa học kỹ thuật th
 | `docs/project/` | Quản lý dự án: làm gì, đến đâu |
 | `docs/authoring/` | Soạn sách |
 | `docs/guides/` | Hướng dẫn tổng quan, giải thích toàn cảnh |
+| `docs/library-plans/` | Kế hoạch dài hạn của bộ thư viện `fast*` và danh mục component MDX (tài liệu thiết kế, không phải thư viện đang chạy) |
 | `docs/technical/` | Phát triển và vận hành |
 | `docs/reviews/` | Đánh giá, so sánh, rà soát và kế hoạch sửa tương ứng; mỗi chủ đề một file |
 
