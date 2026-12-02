@@ -141,6 +141,23 @@ interface Snapshot {
   files: Set<string>;
 }
 
+/** Số lần `canRead` được gọi cùng lúc tối đa khi lập danh sách bài khóa của một cuốn. */
+const CAN_READ_CONCURRENCY = 8;
+
+/** Chạy `work` cho mọi phần tử, tối đa `limit` việc cùng lúc, kết quả đúng thứ tự đầu vào. */
+async function mapLimit<T, R>(items: T[], limit: number, work: (item: T) => Promise<R>): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let next = 0;
+  const worker = async (): Promise<void> => {
+    while (next < items.length) {
+      const index = next++;
+      results[index] = await work(items[index] as T);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
+}
+
 export function createReaderGate<U>(options: ReaderGateOptions<U>): ReaderGate<U> {
   const store: PublishStore = asStore(options.store);
   const decoder = new TextDecoder();
@@ -234,10 +251,14 @@ export function createReaderGate<U>(options: ReaderGateOptions<U>): ReaderGate<U
         if (!book) return { status: "error" };
         const access: Record<string, PageAccess> = {};
         const locked: string[] = [];
-        for (const page of snap.pages.values()) {
+        // Hỏi quyền song song (có giới hạn): nối tiếp thì mỗi bài khóa là một lần chờ `canRead` (ở web thật thường là một truy
+        // vấn cơ sở dữ liệu). Thứ tự `locked` vẫn theo thứ tự bài.
+        const pages = [...snap.pages.values()];
+        const decisions = await mapLimit(pages, CAN_READ_CONCURRENCY, (page) => decide(bookId, page, user));
+        pages.forEach((page, index) => {
           access[page.id] = page.access;
-          if ((await decide(bookId, page, user)) !== "allowed") locked.push(page.id);
-        }
+          if (decisions[index] !== "allowed") locked.push(page.id);
+        });
         return { status: "ok", revision: snap.revision, book, access, locked };
       }, { status: "error" }),
 

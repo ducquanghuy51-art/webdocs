@@ -1144,6 +1144,11 @@ Chen vào giữa lúc chờ kiểm sách `calculus-models`, theo yêu cầu củ
 - **Chưa có:** hỏi quyền đọc song song và ghi yêu cầu nén (G4, G2).
 - **Chủ dự án tự kiểm:** chạy `npm run dev`, mở một bài; chuyển sang tab khác (hoặc thu nhỏ cửa sổ) vài chục giây: ở cửa sổ lệnh không còn dòng `GET /api/version` mới; quay lại tab rồi sửa một chữ trong bài và lưu: trang tự đổi trong khoảng 1 đến 2 giây.
 
+**G4 và G2: hỏi quyền đọc song song, ghi yêu cầu nén (chủ dự án bảo làm 02/12/2026).**
+- **Đạt được gì:** (G4) `catalog` của cổng đọc hỏi `canRead` cho các bài của một cuốn **song song, tối đa 8 yêu cầu cùng lúc**, thay vì nối tiếp từng bài; kết quả (`access`, `locked`) giống hệt và giữ nguyên thứ tự; một bài báo lỗi vẫn chỉ làm bài đó thành "lỗi" như trước (không lộ nội dung); không đổi giao diện công khai (`canRead` giữ chữ ký cũ). **Hậu quả cho web:** `canRead` có thể bị gọi nhiều lần cùng lúc, nên phải an toàn khi chạy song song (truy vấn cơ sở dữ liệu thông thường đều an toàn); ghi rõ ở `host-guide.md`. (G2) `docs/technical/host-guide.md` có mục "Tốc độ" nêu yêu cầu bật nén gzip hoặc brotli (trang bài 302 KB còn 23 KB) và các khuyến nghị đã đo.
+- **Chưa có:** tùy chọn `canReadMany` để web hỏi một lần cho cả sách (cần bạn duyệt riêng, làm khi web bán sách có `canRead` thật để đo); nhớ ngắn hạn `current.json` (câu hỏi Q1, chờ số đo với Supabase thật).
+- **Chủ dự án tự kiểm:** `npm test` đạt, trong đó test mới của cổng đọc: sách 20 bài khóa với `canRead` chậm 50 ms hỏi xong dưới 0,4 giây (nối tiếp mất trên 1 giây) và kết quả giống hệt; mở `host-guide.md` thấy mục "Tốc độ".
+
 ### M3b: thư viện độc lập (chủ dự án cho phép làm ngay, 02/12/2026)
 
 Chủ dự án yêu cầu (02/12/2026): xây dựng thư viện mdx-books **độc lập**, tiếp tục phát triển mà không phụ thuộc FastDocs; được sửa kế hoạch cho phù hợp. Mốc này thực hiện yêu cầu đó, **trước M4**. Bám mục 1: thư viện không đọc, không chờ, không sửa dự án nào bên ngoài.
