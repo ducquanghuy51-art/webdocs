@@ -1183,11 +1183,11 @@ Gộp ngay lúc bấm đăng nhập cho mọi cuốn (cuốn chưa mở lại th
 
 Điện thoại thật, Firefox/Safari, Supabase thật, đăng nhập thật (chỉ vai giả lập).
 
-### M6: xem tổng thể (chủ dự án yêu cầu viết tiêu chí 03/12/2026; **chưa duyệt**)
+### M6: xem tổng thể (chủ dự án duyệt 03/12/2026, N1 chọn **cách A**; đã làm, **chờ bạn kiểm**; kết quả ở [bản đánh giá](../reviews/2026-12-03-m6-overall.md))
 
 M6.1 đến M6.4 đã Đạt. Bước này **rà lại cả mốc** theo điều kiện ở bảng lộ trình: **đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa**. Chỉ kiểm và ghi nhận, **không thêm tính năng, không sửa mã**.
 
-#### Quyết định (cần duyệt)
+#### Quyết định (duyệt 03/12/2026, N1 chọn A)
 
 - **N1. Đóng M6 ở mức nào:** FastDocs đang chạy dữ liệu giả trên máy, "đăng nhập" là thanh chuyển vai, sách lấy từ thư mục `.published/`.
   - **A (đề xuất): xem và đóng M6 ở mức này.** Được: chốt phần đã làm được ngay. Mất: đăng nhập thật và Supabase thật **chưa được chứng minh**; chúng được ghi thành việc theo dõi, phải kiểm trước khi bán thật.
