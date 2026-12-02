@@ -590,7 +590,7 @@ Cụ thể hóa dòng "4." của M3, theo [kế hoạch mục 3.7 và 3.8](#37-r
 
 **Không kiểm được trong nhóm này:** FastDocs dùng được cổng (web đó chưa sửa); đăng nhập và mua thật; Firefox, Safari, trình đọc màn hình, bản in; điện thoại thật chỉ khi bạn tự thử.
 
-### M3 nhóm 5: dọn bản cũ, đăng lên Supabase thật, xem tổng thể M3 (đề xuất ngày 02/12/2026, **chưa duyệt**)
+### M3 nhóm 5: dọn bản cũ, đăng lên Supabase thật, xem tổng thể M3 (đã duyệt ngày 02/12/2026, theo đề xuất; chủ dự án chọn **cách A**)
 
 Cụ thể hóa dòng "5." của M3. Nhóm 4 đã **Đạt** ngày 02/12/2026. Đây là nhóm **đóng mốc**: sau khi bạn tự kiểm, M3 chỉ đóng khi bạn duyệt.
 
@@ -604,7 +604,7 @@ Cụ thể hóa dòng "5." của M3. Nhóm 4 đã **Đạt** ngày 02/12/2026. �
 | Việc cho FastDocs | Đọc cùng dự án, chỉ đổi tên bucket và cách đọc | Thêm một khóa và một kết nối thứ hai để đọc sách |
 | Chi phí | Dùng chung gói của FastDocs | Thêm một dự án; gói miễn phí tự tạm dừng sau một tuần không dùng, nên khi bán thật cần gói trả phí cho dự án này (sao lưu hằng ngày của Supabase **không** gồm file Storage, xem operations.md mục 4) |
 
-**Đề xuất: B** (cách ly khóa quản trị khỏi dữ liệu khách). Nếu chọn A, bucket **phải là bucket mới** (không ghi vào bucket `books` đang có của FastDocs, vì cách bố trí khác nhau và dễ ghi đè nhầm). Bạn ghi lựa chọn lúc duyệt; phần còn lại của nhóm này làm giống nhau cho cả hai cách.
+**Đề xuất ban đầu: B** (cách ly khóa quản trị khỏi dữ liệu khách). **Chủ dự án chọn A ngày 02/12/2026**, hiểu rủi ro ở bảng trên (khóa quản trị trên máy soạn mở được cả dữ liệu khách). Với A, bucket **phải là bucket mới** (không ghi vào bucket `books` đang có của FastDocs, vì cách bố trí khác nhau và dễ ghi đè nhầm). Bạn ghi lựa chọn lúc duyệt; phần còn lại của nhóm này làm giống nhau cho cả hai cách.
 
 **Đạt được:**
 

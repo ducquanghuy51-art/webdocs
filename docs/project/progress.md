@@ -6,9 +6,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) **đang làm**: nhóm 1 (đăng ra thư mục trên máy) **đã đạt** (02/12/2026); nhóm 2 (giữ mã ổn định, ghi nguồn gốc) **đã đạt** (02/12/2026); nhóm 3 (đăng lên Supabase tạm) **đã đạt** (02/12/2026); nhóm 4 (đọc thử và màn hình khóa) **đã đạt** (02/12/2026); đang chờ duyệt tiêu chí nhóm 5 (nhóm đóng mốc).
-- **Đang chờ chủ dự án:** duyệt tiêu chí M3 nhóm 5 trong [plan.md](plan.md), gồm **một lựa chọn: sách thật nằm cùng dự án Supabase với FastDocs (A) hay dự án riêng (B, đề xuất)**. Chọn phương án màn hình khóa khi rảnh.
-- **Việc tiếp theo theo lộ trình:** làm M3 nhóm 5 sau khi tiêu chí được duyệt.
+- **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) **đang làm**: nhóm 1 (đăng ra thư mục trên máy) **đã đạt** (02/12/2026); nhóm 2 (giữ mã ổn định, ghi nguồn gốc) **đã đạt** (02/12/2026); nhóm 3 (đăng lên Supabase tạm) **đã đạt** (02/12/2026); nhóm 4 (đọc thử và màn hình khóa) **đã đạt** (02/12/2026); nhóm 5 (nhóm đóng mốc) đang làm: tiêu chí đã duyệt, chủ dự án chọn **cách A** (cùng dự án Supabase với FastDocs, bucket mới riêng tư).
+- **Đang chờ chủ dự án:** chưa có. Chọn phương án màn hình khóa khi rảnh.
+- **Việc tiếp theo theo lộ trình:** làm xong M3 nhóm 5.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -39,7 +39,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M3.2 Giữ mã ổn định, ghi nguồn gốc | **Đạt** | 02/12/2026 | `2e82424` |
 | M3.3 Đăng lên Supabase tạm | **Đạt** | 02/12/2026 | `67e667e` |
 | M3.4 Đọc thử và màn hình khóa | **Đạt** | 02/12/2026 | `db70ffd` |
-| M3.5 Dọn bản cũ, Supabase thật, xem tổng thể | Chưa làm (tiêu chí chờ duyệt) | | |
+| M3.5 Dọn bản cũ, Supabase thật, xem tổng thể | Đang làm | | |
 | M3 Xuất bản và quyền đọc | Đang làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
 | M5 Tương tác | Chưa làm | | |
