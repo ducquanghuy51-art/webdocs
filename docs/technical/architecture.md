@@ -105,6 +105,7 @@ mdx-book/
 
   books/                [B2]  sách mẫu và sách thử, mỗi cuốn một thư mục
                               (trang chọn sách trên demo: B3)
+  examples/             [M3b] dự án mẫu chỉ dùng gói đã đóng: host-next (web Next.js nhỏ) và run-test.mjs (npm run test:host: đóng gói, cài, build, dò)
   tests/                [B2]  kiểm tra tự động
   vendor/               [B4]  gói fast*.tgz (hiện có fastcalc.js)
   dist/                 [B4]  bản dựng để đóng gói, không đưa vào git
@@ -123,7 +124,10 @@ mdx-book/
       ui-choices.md     [M1]  lựa chọn nhỏ AI đã tự quyết
       operations.md           sổ tay đăng sách: đăng, quay lại, dọn, sao lưu (có lệnh thật)
       publish-format.md [M3]  hợp đồng thư mục sách đã đăng, manifest, lệnh publish/versions/rollback
-      reader-gate.md    [M3]  hợp đồng cổng đọc cho web bán sách: canRead, bốn việc của cổng, điều web phải làm
+      reader-gate.md    [M3]  hợp đồng cổng đọc cho web dùng thư viện: canRead, bốn việc của cổng, điều web phải làm
+      host-guide.md     [M3b] hướng dẫn tích hợp cho một web bất kỳ (dựa vào examples/host-next)
+      versioning.md     [M3b] quy ước phiên bản gói và hai số hợp đồng dữ liệu
+      changelog.md      [M3b] ghi thay đổi từng bản của gói
     reviews/                  đánh giá và kế hoạch sửa, mỗi chủ đề một file
       README.md               danh sách và mẫu
 ```
@@ -161,6 +165,7 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (l�
 | `npm run dev` | Chạy web xem trước ở `http://localhost:3000` |
 | `npm test` | Chạy test |
 | `npm run check` | Kiểm kiểu, test (gồm cả dựng thư viện và kiểm nội dung gói), build web xem trước |
+| `npm run test:host` | Dựng dự án mẫu `examples/host-next` bằng gói đã đóng, ở thư mục tạm, rồi dò (cần mạng, vài phút; không nằm trong `npm run check`) |
 | `npm run build:lib` | Dựng thư viện từ `src/` ra `dist/` |
 | `npm run pack:lib` | Dựng rồi đóng gói vào `.pack/` |
 | `npm run preview:lan` | Dựng web xem trước rồi **mở cho mọi thiết bị cùng mạng** ở cổng 3200, để thử trên điện thoại. Chỉ chạy lúc thử, ở mạng trong nhà; tắt bằng `Ctrl+C` |

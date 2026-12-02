@@ -79,7 +79,8 @@ function writeFileAtomic(file: string, text: string): void {
 
 /** Nơi lưu là một thư mục trên máy. Bản được ghi vào tên tạm rồi đổi tên: người đọc không bao giờ thấy bản nửa vời. */
 export function localStore(root: string): PublishStore {
-  const full = (file: string) => path.join(root, ...segments(file));
+  // Chuỗi rỗng là chính thư mục gốc của nơi lưu (để liệt kê các cuốn sách).
+  const full = (file: string) => (file === "" ? root : path.join(root, ...segments(file)));
   return {
     describe: () => root,
     prepare: async () => {},

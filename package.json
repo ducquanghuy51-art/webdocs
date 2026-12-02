@@ -1,6 +1,6 @@
 {
   "name": "mdx-books",
-  "version": "0.23.0",
+  "version": "0.24.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -41,6 +41,7 @@
     "pack:lib": "npm run build:lib && node -e \"fs.mkdirSync('.pack',{recursive:true})\" && npm pack --pack-destination .pack",
     "typecheck": "tsc --noEmit -p demo/tsconfig.json",
     "test": "vitest run --dir tests",
+    "test:host": "node examples/host-next/run-test.mjs",
     "book:build": "tsx src/compiler/cli.ts build",
     "book:new": "tsx src/compiler/cli.ts new",
     "book:publish": "tsx src/compiler/cli.ts publish",

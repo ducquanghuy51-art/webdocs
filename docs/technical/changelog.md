@@ -1,0 +1,27 @@
+# Ghi thay đổi
+
+Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
+
+## 0.24.0: thư viện độc lập (M3b)
+- Thêm dự án mẫu `examples/host-next` và lệnh `npm run test:host` (dựng, cài gói, build và dò một web Next.js thật).
+- Thêm `versioning.md`, `changelog.md`, `host-guide.md`. Không đổi dữ liệu.
+- **Sửa lỗi:** `localStore(...).list("")` (liệt kê các cuốn ở gốc nơi lưu) báo "Đường dẫn không hợp lệ". Lỗi này làm trang chủ khu "Sách đã đăng" của web xem trước hỏng từ 0.22.0; `test:host` phát hiện.
+
+## 0.23.0: dọn bản cũ (M3 nhóm 5)
+- Thêm lệnh `mdx-books prune <nơi lưu>/<id sách> [--keep N] [--yes]`; thêm `planPrune`, `executePrune` vào `mdx-books/server`.
+- **Phá vỡ:** giao diện `PublishStore` có thêm `deleteVersion`. Ai tự viết một nơi lưu riêng phải thêm hàm này.
+
+## 0.22.0: cổng đọc và màn hình khóa (M3 nhóm 4)
+- Thêm `createReaderGate` (`catalog`, `lesson`, `asset`, `preview`) vào `mdx-books/server`; thêm `LockedLesson` vào `mdx-books/reader`.
+- `BookToc`, `ChapterList` và `BookPage` nhận thêm `locked` (tùy chọn): trang bị khóa có nhãn "Khóa". Không đưa thì không đổi gì.
+
+## 0.21.0: đăng lên Supabase (M3 nhóm 3)
+- Đích `supabase://<bucket>` cho `publish`, `check`, `versions`, `rollback`; biến môi trường `MDX_BOOKS_SUPABASE_URL`, `MDX_BOOKS_SUPABASE_KEY`.
+- **Phá vỡ:** mọi hàm của `mdx-books/server` thành `async`. `listVersions`, `rollback`, `verifyVersion`, `readCurrent`, `readManifest` nhận `(nơi lưu, mã sách, ...)` thay vì đường dẫn thư mục sách. Nơi lưu là chuỗi thư mục hoặc một `PublishStore` (`localStore`, `supabaseStore`, `openStore`).
+
+## 0.20.0: giữ mã ổn định (M3 nhóm 2)
+- `publish` chặn khi mất `id` (cờ `--allow-remove`), danh sách mã đã bỏ, `--dry-run`, lệnh `check`; thêm `provenance.json` vào mỗi bản đăng (không đổi `publishFormat`: file thêm, không bắt buộc đọc).
+- `compileBook` trả thêm `preview` (id chương, bài đọc thử).
+
+## 0.19.0: đăng sách ra thư mục (M3 nhóm 1)
+- Thêm lệnh `publish`, `versions`, `rollback` và lối vào `mdx-books/server`; định dạng thư mục đã đăng (`publishFormat` 1), xem [publish-format.md](publish-format.md).

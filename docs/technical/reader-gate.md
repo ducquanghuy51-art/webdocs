@@ -1,6 +1,6 @@
 # Cổng đọc: quyền đọc sách đã đăng (M3 nhóm 4)
 
-Tài liệu này là **hợp đồng cho web bán sách** (FastDocs). Thư viện **không biết ai đã mua gì**: web quyết định bằng hàm `canRead` của nó; thư viện ép buộc quyết định đó ở mọi lối ra của sách. Mã: `src/server/reader-gate.ts`; thành phần hiển thị: `src/reader/locked-lesson.tsx`. Web xem trước có bản mẫu ở `demo/lib/published.ts` và `demo/app/published/`, `demo/app/api/published-*`.
+Tài liệu này là **hợp đồng cho web dùng thư viện** (ví dụ web bán sách). Thư viện **không biết ai đã mua gì**: web quyết định bằng hàm `canRead` của nó; thư viện ép buộc quyết định đó ở mọi lối ra của sách. Mã: `src/server/reader-gate.ts`; thành phần hiển thị: `src/reader/locked-lesson.tsx`. Web xem trước có bản mẫu ở `demo/lib/published.ts` và `demo/app/published/`, `demo/app/api/published-*`.
 
 ## 1. Dùng cổng
 

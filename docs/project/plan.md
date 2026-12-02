@@ -10,8 +10,8 @@ Cập nhật ngày 01/12/2026, bản 4. Mục 1 là các quyết định đã ch
 
 | Chủ đề | Quyết định |
 |---|---|
-| Sử dụng | Cá nhân, không công bố; tích hợp vào web bán sách |
-| Web bán sách | Next.js, Vercel, chưa bắt đầu; là **dự án riêng**, dùng thư viện qua gói `.tgz` |
+| Sử dụng | Cá nhân, không công bố. Thư viện **độc lập**: web nào dùng nó (kể cả web bán sách) là bên dùng, không phải điều kiện của lộ trình |
+| Web dùng thư viện | **Dự án riêng** (ví dụ web bán sách bằng Next.js trên Vercel), dùng thư viện qua gói `.tgz`. **Quyết định 02/12/2026: mdx-books phát triển độc lập, không phụ thuộc, không đọc và không chờ dự án nào, kể cả FastDocs.** Tích hợp đi qua tài liệu hợp đồng (`publish-format.md`, `reader-gate.md`, `host-guide.md`) và dự án mẫu trong repo (M3b) |
 | Loại sách | Giáo dục, khoa học kỹ thuật: Toán, Lý, Hóa, Sinh, Tin học |
 | Ngôn ngữ | Chỉ tiếng Việt (nội dung có thể kèm thuật ngữ tiếng Anh) |
 | Người soạn | Một người, biết code |
@@ -158,9 +158,9 @@ Theo quy tắc đặt tên, trong dự án mới: `co-dien` thành `classic`, `h
 - Khối nào bản cũ chưa có thiết kế thì thiết kế theo tinh thần `classic`.
 - Thay cho quy tắc của dự án cũ, đợt đầu không buộc làm cho `modern` và `notebook`. Component không ghi cứng màu, phông để thêm sau.
 
-### 3.7. Ranh giới với web bán sách
+### 3.7. Ranh giới với web dùng thư viện
 
-Thư viện không quản lý đăng nhập, giỏ hàng, thanh toán, tủ sách. Web cung cấp:
+Thư viện không quản lý đăng nhập, giỏ hàng, thanh toán, tủ sách: đó là việc của web dùng nó (ví dụ web bán sách). Web cung cấp:
 
 - `canRead(user, book, lesson)`: quyết định quyền đọc.
 - Nơi lưu tiến độ: demo dùng `localStorage`, web dùng database.
@@ -212,6 +212,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M1. Hiển thị đẹp** | Các nhóm bên dưới | Chương mẫu được duyệt trên 3 cỡ màn hình, 3 chủ đề |
 | **M2. Trình đọc và sách** | Mục lục, chuyển bài, cỡ chữ, đánh dấu đã học, dẫn chiếu có xem nhanh, bìa và trang sách, phụ lục, lệnh tạo mẫu, hình là ảnh có sẵn trong `Figure` (chuyển từ M1 nhóm 6, duyệt ngày 01/12/2026) | Đọc trọn một sách mẫu nhiều chương |
 | **M3. Xuất bản và quyền đọc** | `publish` theo phiên bản, quay lại bản cũ, Supabase, đọc thử, màn hình khóa, thử iframe | Sửa sách không cần deploy; người chưa mua không lấy được bài khóa bằng bất kỳ đường nào |
+| **M3b. Thư viện độc lập** | Quy ước phiên bản và ghi thay đổi; dự án mẫu `examples/host-next` chỉ dùng gói đã đóng; lệnh `npm run test:host` dựng và dò dự án mẫu thật; hướng dẫn tích hợp `host-guide.md`; gỡ phụ thuộc vào dự án cụ thể khỏi tài liệu đang dùng (chủ dự án cho phép làm ngay, 02/12/2026) | Một dự án Next.js tách biệt cài gói `.tgz`, đọc sách có khóa theo quyền, và `npm run test:host` đạt |
 | **M4. Tìm kiếm** | Tìm tiếng Việt có dấu và không dấu | Kết quả đúng đoạn, không lộ nội dung khóa |
 | **M5. Tương tác** | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng (gồm thử iframe `sandbox` với bài đăng lên Supabase, chuyển từ M3 ngày 02/12/2026) | Mỗi loại có ví dụ trong sách mẫu |
 | **Về sau** | `modern`, `notebook`, lật trang, ghi chú, làm web bán sách | |
@@ -406,7 +407,7 @@ Chia dòng M3 ở bảng lộ trình thành 5 nhóm, làm lần lượt, theo th
 
 **Hoàn thành M3 khi:** sửa sách không cần deploy lại web; người chưa mua không lấy được bài khóa bằng bất kỳ đường nào (như bảng lộ trình).
 
-**Việc ngoài dự án này** (do phiên làm việc của dự án FastDocs làm, không thuộc phạm vi AI ở đây): sửa lớp tiếp nhận của web cho khớp `publish-format` (danh sách ở operations.md mục 6). Nhóm 1 chỉ giao tài liệu cho việc đó.
+**Việc ngoài dự án này** (do phiên làm việc của dự án FastDocs làm, không thuộc phạm vi AI ở đây): sửa lớp tiếp nhận của web cho khớp `publish-format` (danh sách ở operations.md mục 6). Nhóm 1 chỉ giao tài liệu cho việc đó. *(Cập nhật 02/12/2026: theo quyết định độc lập ở mục 1, từ nay mọi nhắc tới FastDocs trong các nhóm M3 là **ghi chép lịch sử**; không còn việc nào của lộ trình phụ thuộc hay chờ dự án đó. Xem M3b.)*
 
 **Chưa gồm** (xem operations.md mục 7): bước "tải lên rồi mới phát hành"; tự động đồng bộ danh mục sau khi đăng; chỉ mục tìm kiếm (M4); mô phỏng tương tác (M5).
 ### M3 nhóm 1: đăng ra thư mục trên máy (đã duyệt ngày 02/12/2026, theo đúng đề xuất)
@@ -650,6 +651,37 @@ Cụ thể hóa dòng "5." của M3. Nhóm 4 đã **Đạt** ngày 02/12/2026. �
 | Cố ý làm sách lỗi (ví dụ thẻ không tồn tại) rồi đăng | Báo lỗi đúng `tệp:dòng:cột` như `build`; không có `r3`, `current.json` không đổi |
 | Chạy lệnh đăng cho một thư mục có sẵn nhưng không phải nơi lưu | Dừng, báo lý do, không ghi gì |
 
+### M3b: thư viện độc lập (chủ dự án cho phép làm ngay, 02/12/2026)
+
+Chủ dự án yêu cầu (02/12/2026): xây dựng thư viện mdx-books **độc lập**, tiếp tục phát triển mà không phụ thuộc FastDocs; được sửa kế hoạch cho phù hợp. Mốc này thực hiện yêu cầu đó, **trước M4**. Bám mục 1: thư viện không đọc, không chờ, không sửa dự án nào bên ngoài.
+
+**Ý nghĩa "độc lập":** thư viện là một sản phẩm tự đứng: có phiên bản rõ, có ghi thay đổi, có một **dự án mẫu chỉ dùng gói đã đóng** chứng minh dự án khác cài và dùng được, và có hướng dẫn tích hợp không nhắc dự án cụ thể nào. Dự án nào dùng nó (kể cả web bán sách) tự làm theo hướng dẫn, theo nhịp của mình.
+
+**Đạt được:**
+
+1. **`docs/technical/versioning.md`:** quy ước đánh số (đang ở 0.x: số giữa tăng khi có thay đổi làm bên dùng phải sửa; số cuối khi sửa lỗi hoặc thêm không phá vỡ), và hai số **hợp đồng dữ liệu**: `FORMAT_VERSION` (JSON bài và sách) và `publishFormat` (thư mục đã đăng): khi nào tăng, bên đọc xử lý số lạ ra sao. Cổng đọc **từ chối đọc** sách đăng bằng `publishFormat` lạ (có test).
+2. **`docs/technical/changelog.md`:** ghi thay đổi từng bản từ 0.19.0 (đủ để bên dùng biết cần sửa gì khi nâng bản), kèm quy tắc ghi.
+3. **Dự án mẫu `examples/host-next/`:** một web Next.js nhỏ **chỉ nhập từ tên gói** (`mdx-books/core`, `/reader`, `/server`, `/themes/classic.css`; không nhập `src/`, không nhập `demo/`): trang chọn sách, trang sách, trang bài qua **cổng đọc** (bài khóa hiện màn hình khóa), đường trả ảnh qua cổng. Người đọc giả lập bằng cookie `as=guest|buyer`. Test tĩnh (`tests/example-host.test.ts`, nằm trong `npm run check`) giữ quy tắc "chỉ nhập từ tên gói".
+4. **Lệnh `npm run test:host`** (không nằm trong `npm run check` vì cần mạng và vài phút): đóng gói thư viện thành `.tgz`; chép dự án mẫu ra **thư mục tạm**; cài gói và Next.js; dùng lệnh `mdx-books publish` đã cài để đăng sách mẫu ra thư mục tạm; `next build`; chạy; dò bằng HTTP: khách thấy bài `free`, bài khóa hiện màn hình khóa và **không lọt câu nào của bài khóa** (cả trang lẫn dữ liệu trang), ảnh bìa xem được, đường ảnh/bài lạ báo không có; người đã mua đọc đủ; rồi tắt máy chủ và dọn. In kết quả từng bước; **thất bại ở bước nào thì thoát mã khác 0 và nói bước đó**. Không ghi gì ngoài thư mục tạm.
+5. **`docs/technical/host-guide.md`:** hướng dẫn tích hợp cho một web bất kỳ: cài gói, nạp CSS theme, những thành phần cần `"use client"`, dùng cổng đọc, đọc sách từ thư mục hoặc Supabase, cách web tự quyết quyền đọc; dựa vào đúng dự án mẫu ở mục 3; nêu rõ **chỉ thử với Next.js 16** và điều kiện `node >= 22.18`, ESM, `react` 19.
+6. **Gỡ phụ thuộc vào dự án cụ thể khỏi tài liệu đang dùng** (`docs/technical/`, `README.md`): chỗ nào gọi tên FastDocs thì viết lại thành "web dùng thư viện". Các bản đánh giá cũ (`docs/reviews/`) và các nhóm đã đóng trong `plan.md` giữ nguyên làm **ghi chép lịch sử**. Test tĩnh kiểm `docs/technical/` và `README.md` không còn tên đó.
+7. **Việc chỉ bạn làm được, không bắt buộc ngay:** tạo kho git riêng tư trên mạng; nếu muốn phát hành gói qua kho gói riêng tư thì nói cách bạn muốn (cần tài khoản của bạn). Cho tới lúc đó `package.json` giữ `"private": true` để không lỡ đăng công khai.
+
+**Chưa có (và không làm ở mốc này):** phát hành lên kho gói (cần tài khoản của bạn); giấy phép; đổi tên gói; hỗ trợ framework khác ngoài Next.js; tối ưu hiệu năng (F4, F5 trong [bản đánh giá M3](../reviews/2026-12-02-m3-overall.md)).
+
+**Không thêm gói npm vào thư viện** (dự án mẫu có `package.json` riêng, chỉ cài trong thư mục tạm lúc chạy `test:host`). Dữ liệu JSON và `publishFormat` không đổi. Gói tăng lên 0.24.0.
+
+**Chủ dự án tự kiểm:**
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | `npm run test:host` | Lần lượt các bước: đóng gói, cài, đăng, build, chạy, dò; cuối cùng ĐẠT, mã thoát 0; thư mục tạm bị dọn |
+| 2 | Mở `examples/host-next/` và đọc các file | Chỉ nhập từ `mdx-books/...`; trang bài dùng cổng đọc và `LockedLesson` |
+| 3 | Đọc `versioning.md`, `changelog.md`, `host-guide.md` | Hiểu được cách nâng bản, cái gì là hợp đồng dữ liệu, cách tích hợp; không thấy tên dự án cụ thể nào |
+| 4 | Tìm "FastDocs" trong `docs/technical/` và `README.md` | Không còn (chỉ còn trong `docs/reviews/` và `docs/project/` làm lịch sử) |
+| 5 | `npm run check` | Kiểm kiểu, test, build đều đạt |
+
+**Không kiểm được trong mốc này:** web dùng thư viện thật của bạn (chưa có); Vercel; kho gói riêng tư; Firefox, Safari, bản in.
 **Không kiểm được trong nhóm này:** đăng lên Supabase; web bán sách FastDocs đọc được bản đăng (nó cần được sửa trước); quyền đọc thật; Firefox, Safari, bản in.
 ### Các nhóm trong M2 (đã duyệt ngày 01/12/2026)
 

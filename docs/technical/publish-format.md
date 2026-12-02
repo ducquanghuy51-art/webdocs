@@ -1,6 +1,6 @@
 # Định dạng sách đã đăng (`publishFormat` 1)
 
-Đây là **hợp đồng** giữa thư viện mdx-books và web bán sách (quyết định Q1 trong [operations.md](operations.md)). Lệnh đăng ghi đúng những gì mô tả ở đây; web đọc đúng như vậy. Mã nguồn tương ứng: kiểu dữ liệu ở `src/core/published.ts`, lệnh ghi và đọc ở `src/server/publish.ts`. Web xem trước có một bản đọc mẫu ở `demo/lib/published.ts`.
+Đây là **hợp đồng** giữa thư viện mdx-books và web dùng nó (quyết định Q1 trong [operations.md](operations.md)). Lệnh đăng ghi đúng những gì mô tả ở đây; web đọc đúng như vậy. Mã nguồn tương ứng: kiểu dữ liệu ở `src/core/published.ts`, lệnh ghi và đọc ở `src/server/publish.ts`. Web xem trước có một bản đọc mẫu ở `demo/lib/published.ts`.
 
 Đăng được ra **thư mục trên máy** hoặc **Supabase Storage** (mục 7); hai nơi dùng cùng cách bố trí, chỉ khác nơi chứa.
 
@@ -49,11 +49,11 @@
 
 **Quyền đọc (`access`):** `free` nếu `id` của trang, hoặc `id` của chương chứa nó, có trong `preview` của `book.yaml`; ngược lại `paid`. Sách không có `preview` thì mọi trang là `paid`. Ảnh bìa luôn công khai, nên không có `access`. Giá trị này chỉ **ghi lại** ý định của người soạn: việc chặn người chưa mua là của web (nhóm 4).
 
-**Không có** môn, lớp, đối tượng, kiến thức cần có: web bán sách (bảng `books`) đang giữ các thông tin đó; đặt ở đâu sẽ quyết khi web thật sự cần.
+**Không có** môn, lớp, đối tượng, kiến thức cần có: web dùng thư viện tự giữ các thông tin đó nếu cần; đặt vào sách hay không sẽ quyết khi có nhu cầu thật.
 
 ## 3b. `provenance.json` (từ nhóm 2)
 
-Bản ghi nguồn gốc, nằm trong `files` của manifest như mọi file khác. Dành cho người soạn và công cụ; web bán sách không cần đọc.
+Bản ghi nguồn gốc, nằm trong `files` của manifest như mọi file khác. Dành cho người soạn và công cụ; web dùng thư viện không cần đọc.
 
 | Trường | Ý nghĩa |
 |---|---|

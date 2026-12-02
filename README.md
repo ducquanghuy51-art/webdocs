@@ -1,6 +1,6 @@
 # mdx-books
 
-Thư viện cá nhân hiển thị sách giáo dục, khoa học kỹ thuật thành trang web, để tích hợp vào web bán sách.
+Thư viện cá nhân hiển thị sách giáo dục, khoa học kỹ thuật thành trang web, để web nào cũng tích hợp được (ví dụ web bán sách).
 
 ## Muốn tìm gì thì mở file nào
 
@@ -13,7 +13,9 @@ Thư viện cá nhân hiển thị sách giáo dục, khoa học kỹ thuật th
 | Hiểu cấu trúc thư mục và mã | [Kiến trúc](docs/technical/architecture.md) |
 | Đăng sách, quay lại bản cũ, dọn, sao lưu (sổ tay có lệnh thật) | [Sổ tay đăng sách](docs/technical/operations.md) |
 | Xem thư mục sách đã đăng gồm những file gì, lệnh publish | [Định dạng sách đã đăng](docs/technical/publish-format.md) |
-| Biết cổng đọc kiểm quyền thế nào, web bán sách phải làm gì | [Cổng đọc](docs/technical/reader-gate.md) |
+| Biết cổng đọc kiểm quyền thế nào, web dùng thư viện phải làm gì | [Cổng đọc](docs/technical/reader-gate.md) |
+| Tích hợp mdx-books vào một web bất kỳ | [Hướng dẫn tích hợp](docs/technical/host-guide.md), ví dụ chạy được ở [`examples/host-next`](examples/host-next/README.md) |
+| Biết khi nào nâng phiên bản gói và cái gì đã đổi | [Quy ước phiên bản](docs/technical/versioning.md), [Ghi thay đổi](docs/technical/changelog.md) |
 | Xem quy tắc giao diện `classic`: màu, phông, công thức | [Theme](docs/technical/theme.md) |
 | Xem các lựa chọn nhỏ AI đã tự quyết | [Lựa chọn giao diện](docs/technical/ui-choices.md) |
 | Xem lại đánh giá và kế hoạch sửa | [Đánh giá và kế hoạch sửa](docs/reviews/README.md) |

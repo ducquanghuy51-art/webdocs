@@ -1,0 +1,174 @@
+// Thử một dự án tách biệt dùng mdx-books (M3b): đóng gói, cài, đăng sách, build, chạy, dò bằng HTTP.
+// Chạy: npm run test:host (ở gốc dự án). Cần mạng (cài Next.js). Chỉ ghi vào thư mục tạm của hệ điều hành.
+import { spawn, spawnSync } from "node:child_process";
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+const PORT = Number(process.env.HOST_TEST_PORT ?? 3987);
+const BASE = `http://127.0.0.1:${PORT}`;
+const tmp = mkdtempSync(path.join(tmpdir(), "mdx-books-host-"));
+const app = path.join(tmp, "app");
+const store = path.join(tmp, "store");
+let server;
+
+const results = [];
+function step(name) {
+  console.log(`\n== ${name}`);
+}
+function pass(name) {
+  results.push(name);
+  console.log(`  ok: ${name}`);
+}
+function cleanup() {
+  try {
+    if (server?.pid) {
+      // Trên Windows, kill() không tắt tiến trình con: dùng taskkill cho cả cây.
+      if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(server.pid), "/T", "/F"], { stdio: "ignore" });
+      else server.kill();
+    }
+  } catch {}
+  if (process.env.HOST_TEST_KEEP) {
+    console.log(`  (giữ lại thư mục tạm để xem: ${tmp})`);
+    return;
+  }
+  try {
+    rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+  } catch (error) {
+    console.log(`  (không dọn hết được ${tmp}: ${error.message})`);
+  }
+}
+function fail(message) {
+  console.error(`\nTHẤT BẠI: ${message}`);
+  console.error(`Đã đạt: ${results.length} bước. Dừng ở bước trên.`);
+  cleanup();
+  process.exit(1);
+}
+function run(label, command, args, options = {}) {
+  const result = spawnSync(command, args, { encoding: "utf8", shell: process.platform === "win32" && command === "npm", ...options });
+  if (result.status !== 0) {
+    console.error((result.stdout ?? "").slice(-1500));
+    console.error((result.stderr ?? "").slice(-2500));
+    fail(`${label} (mã thoát ${result.status})`);
+  }
+  return result.stdout ?? "";
+}
+function expect(condition, message) {
+  if (!condition) fail(message);
+}
+
+async function get(pathname, { cookie, headers, follow } = {}) {
+  const response = await fetch(`${BASE}${pathname}`, { headers: { ...(cookie ? { cookie } : {}), ...headers }, redirect: follow ? "follow" : "manual" });
+  return { status: response.status, type: response.headers.get("content-type") ?? "", text: await response.text() };
+}
+
+try {
+  const version = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).version;
+
+  step("1. Đóng gói thư viện");
+  run("npm run pack:lib", "npm", ["run", "pack:lib"], { cwd: root });
+  const tgz = path.join(root, ".pack", `mdx-books-${version}.tgz`);
+  expect(existsSync(tgz), `không thấy ${tgz}`);
+  pass(`đã có mdx-books-${version}.tgz`);
+
+  step("2. Chép dự án mẫu ra thư mục tạm và cài gói");
+  cpSync(path.join(root, "examples", "host-next"), app, {
+    recursive: true,
+    filter: (source) => !/node_modules|\.next|run-test\.mjs$/.test(source),
+  });
+  cpSync(tgz, path.join(app, "mdx-books.tgz"));
+  run("npm install", "npm", ["install", "--no-audit", "--no-fund"], { cwd: app });
+  pass("đã cài mdx-books, next, react vào thư mục tạm");
+
+  step("3. Đăng sách mẫu bằng lệnh đã cài");
+  const cli = path.join(app, "node_modules", "mdx-books", "dist", "compiler", "cli.js");
+  expect(existsSync(cli), "gói đã cài không có lệnh mdx-books");
+  run("mdx-books publish", process.execPath, [cli, "publish", path.join(root, "books", "calculus-intro"), store, "host-test"], { cwd: app });
+  const cover = JSON.parse(readFileSync(path.join(store, "calculus-intro", "versions", "r1", "book.json"), "utf8")).cover?.file;
+  expect(typeof cover === "string", "sách mẫu không có ảnh bìa");
+  pass("đã đăng r1 vào thư mục tạm");
+
+  step("4. next build");
+  const env = { ...process.env, MDX_PUBLISHED_DIR: store, NEXT_TELEMETRY_DISABLED: "1" };
+  run("next build", process.execPath, [path.join(app, "node_modules", "next", "dist", "bin", "next"), "build"], { cwd: app, env });
+  pass("next build thành công");
+
+  step("5. next start và dò bằng HTTP");
+  server = spawn(process.execPath, [path.join(app, "node_modules", "next", "dist", "bin", "next"), "start", "-p", String(PORT), "-H", "127.0.0.1"], {
+    cwd: app,
+    env,
+    stdio: "ignore",
+  });
+  let ready = false;
+  for (let i = 0; i < 60 && !ready; i++) {
+    await new Promise((r) => setTimeout(r, 500));
+    try {
+      // Máy chủ đã trả lời (kể cả lỗi) là đã lên; các bước dò bên dưới tự kiểm nội dung.
+      await fetch(`${BASE}/`);
+      ready = true;
+    } catch {}
+  }
+  expect(ready, "máy chủ không lên sau 30 giây");
+  pass("máy chủ đã chạy");
+
+  // Đoạn chữ đặc trưng của bài khóa "difference-quotient" (chương 2): không có ở bài đọc thử.
+  const secret = "cát tuyến đi qua hai điểm";
+  const guest = "as=guest";
+  const buyer = "as=buyer";
+
+  const home = await get("/", { cookie: guest });
+  expect(home.status === 200 && home.text.includes("Giải tích nhập môn"), "trang chủ không liệt kê sách đã đăng");
+  pass("trang chủ liệt kê sách");
+
+  const book = await get("/calculus-intro", { cookie: guest });
+  expect(book.status === 200 && (book.text.match(/lock-label/g) ?? []).length >= 1, "trang sách của khách phải có nhãn Khóa");
+  pass("khách: trang sách có nhãn Khóa");
+
+  const free = await get("/calculus-intro/limit-idea", { cookie: guest });
+  expect(free.status === 200 && !free.text.includes("lock-card") && free.text.includes("Khái niệm tiến tới vô cùng nhỏ"), "khách phải đọc được bài đọc thử");
+  pass("khách: đọc được bài đọc thử");
+
+  const locked = await get("/calculus-intro/difference-quotient", { cookie: guest });
+  expect(locked.status === 200 && locked.text.includes("lock-card"), "khách phải thấy màn hình khóa ở bài khóa");
+  expect(!locked.text.includes(secret) && !locked.text.includes("Tỉ số sai phân"), "TRANG HTML của bài khóa lộ nội dung cho khách");
+  pass("khách: bài khóa hiện màn hình khóa, HTML không có nội dung");
+
+  // Cách trình duyệt của Next.js xin dữ liệu trang khi chuyển trang: tiêu đề RSC và tham số _rsc.
+  const flight = await get("/calculus-intro/difference-quotient?_rsc=probe", { cookie: guest, headers: { RSC: "1" }, follow: true });
+  expect(flight.status === 200 && flight.type.includes("text/x-component"), `không lấy được dữ liệu trang RSC để dò (mã ${flight.status}, loại ${flight.type})`);
+  for (const needle of [secret, "Tỉ số sai phân"]) {
+    const at = flight.text.indexOf(needle);
+    expect(flight.status === 200 && at < 0, `DỮ LIỆU TRANG (RSC) của bài khóa lộ nội dung cho khách (mã ${flight.status}, loại ${flight.type}, "${needle}" ở vị trí ${at}: ${flight.text.slice(Math.max(0, at - 80), at + 80).replace(/\s+/g, " ")})`);
+  }
+  pass("khách: dữ liệu trang (RSC) của bài khóa không có nội dung");
+
+  const bought = await get("/calculus-intro/difference-quotient", { cookie: buyer });
+  expect(bought.status === 200 && bought.text.includes(secret) && !bought.text.includes("lock-card"), "người đã mua phải đọc đủ bài khóa");
+  pass("người đã mua: đọc đủ bài khóa");
+
+  const image = await fetch(`${BASE}/api/asset?${new URLSearchParams({ book: "calculus-intro", file: cover })}`, { headers: { cookie: guest } });
+  expect(image.status === 200 && (image.headers.get("content-type") ?? "").startsWith("image/"), "khách phải xem được ảnh bìa");
+  pass("khách: ảnh bìa xem được");
+
+  const lockedImage = await get(`/api/asset?${new URLSearchParams({ book: "calculus-intro", lesson: "difference-quotient", file: cover })}`, { cookie: guest });
+  expect(lockedImage.status === 403, `ảnh gắn với bài khóa phải bị từ chối với khách (nhận ${lockedImage.status})`);
+  pass("khách: ảnh của bài khóa bị từ chối");
+
+  for (const probe of [
+    `/api/asset?${new URLSearchParams({ book: "calculus-intro", file: "../book.json" })}`,
+    `/api/asset?${new URLSearchParams({ book: "..", file: cover })}`,
+    `/api/asset?${new URLSearchParams({ book: "calculus-intro", lesson: "khong-co", file: cover })}`,
+  ]) {
+    const response = await get(probe, { cookie: buyer });
+    expect(response.status === 404, `đường dò phải báo không có: ${probe} (nhận ${response.status})`);
+  }
+  pass("đường dò lạ đều báo không có");
+
+  console.log(`\nĐẠT: ${results.length} bước.`);
+  cleanup();
+  process.exit(0);
+} catch (error) {
+  fail(error instanceof Error ? error.stack ?? error.message : String(error));
+}

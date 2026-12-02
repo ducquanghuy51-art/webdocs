@@ -8,7 +8,8 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
 - **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) **đang làm**: nhóm 1 (đăng ra thư mục trên máy) **đã đạt** (02/12/2026); nhóm 2 (giữ mã ổn định, ghi nguồn gốc) **đã đạt** (02/12/2026); nhóm 3 (đăng lên Supabase tạm) **đã đạt** (02/12/2026); nhóm 4 (đọc thử và màn hình khóa) **đã đạt** (02/12/2026); nhóm 5 (nhóm đóng mốc) đã làm xong phần AI làm được, **chờ bạn kiểm** (chủ dự án chọn **cách A**: cùng dự án Supabase với FastDocs, bucket mới riêng tư). M3 chỉ đóng khi bạn duyệt.
 - **Đang chờ chủ dự án:** tự kiểm M3 nhóm 5 theo bảng 13 dòng trong [plan.md](plan.md); đọc [bản đánh giá tổng thể M3](../reviews/2026-12-02-m3-overall.md) và quyết việc cần sửa; tạo bucket mới và kho git riêng tư (việc chỉ bạn làm được). Chọn phương án màn hình khóa khi rảnh.
-- **Việc tiếp theo theo lộ trình:** đóng M3 khi chủ dự án xác nhận nhóm 5 và duyệt xem tổng thể; rồi viết tiêu chí M4 (tìm kiếm).
+- **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b đã làm xong, **chờ bạn kiểm**. Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
+- **Việc tiếp theo theo lộ trình:** bạn tự kiểm M3b (bảng 5 dòng trong [plan.md](plan.md)) và M3 nhóm 5; đóng M3 và M3b khi bạn duyệt; rồi viết tiêu chí M4 (tìm kiếm).
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -39,6 +40,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M3.2 Giữ mã ổn định, ghi nguồn gốc | **Đạt** | 02/12/2026 | `2e82424` |
 | M3.3 Đăng lên Supabase tạm | **Đạt** | 02/12/2026 | `67e667e` |
 | M3.4 Đọc thử và màn hình khóa | **Đạt** | 02/12/2026 | `db70ffd` |
+| M3b Thư viện độc lập | Chờ bạn kiểm | | |
 | M3.5 Dọn bản cũ, Supabase thật, xem tổng thể | Chờ bạn kiểm | | `3f939d9` |
 | M3 Xuất bản và quyền đọc | Đang làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
@@ -47,6 +49,16 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: M3b, thư viện độc lập
+
+- **Yêu cầu của chủ dự án:** xây dựng thư viện **độc lập**, tiếp tục phát triển không phụ thuộc FastDocs; được sửa kế hoạch rồi làm tiếp. (Các lần trả lời trước: nội dung sách nằm ở Supabase tách khỏi web; thư viện là mã cài vào web như một gói.)
+- **Đã làm:** (1) **Sửa kế hoạch** ([plan.md](plan.md)): mục 1 ghi "mdx-books độc lập, không phụ thuộc, không đọc, không chờ dự án nào"; mục 3.7 viết lại thành "web dùng thư viện"; thêm mốc **M3b** trước M4 với tiêu chí; các nhắc tới FastDocs ở nhóm M3 là ghi chép lịch sử; thêm một dòng quyết định ở phần 3 của [bản đánh giá M3](../reviews/2026-12-02-m3-overall.md) (F1, F2 không còn là việc của lộ trình). (2) **Tài liệu mới:** `versioning.md` (quy ước phiên bản, hai số hợp đồng dữ liệu), `changelog.md` (từ 0.19.0), `host-guide.md` (tích hợp cho web bất kỳ). (3) **Dự án mẫu** `examples/host-next` (Next.js, chỉ nhập `mdx-books/...`, qua cổng đọc, màn hình khóa, đường ảnh). (4) **`npm run test:host`**: đóng gói, chép dự án mẫu ra thư mục tạm, cài gói và Next.js, đăng sách mẫu bằng lệnh đã cài, `next build`, chạy, dò 14 bước (khách thấy màn hình khóa, HTML và dữ liệu RSC không lộ bài khóa; người đã mua đọc đủ; ảnh bìa; ảnh bài khóa bị từ chối; đường dò lạ), rồi dọn. (5) Gỡ tên FastDocs khỏi `docs/technical/` và `README.md`; test tĩnh giữ quy tắc. (6) `vitest.config.ts` nâng thời hạn test (các test chạy lệnh qua tiến trình con bị quá 5 giây khi chạy song song). Gói 0.24.0.
+- **Phát hiện nhờ `test:host`:** trang chủ khu "Sách đã đăng" của web xem trước **bị hỏng từ M3 nhóm 4** (0.22.0): `localStore.list("")` báo "Đường dẫn không hợp lệ" và trang trả lỗi 500. Nhóm 4 không dò trang chủ nên bỏ sót. **Đã sửa** ở 0.24.0, có test hồi quy, ghi trong changelog. Bản đánh giá M3 phần 1 giữ nguyên (không sửa), ghi nhận ở đây.
+- **Cách xem:** bảng 5 dòng ở [plan.md](plan.md) mục "M3b". Lệnh chính: `npm run test:host` (cần mạng, vài phút).
+- **Đã kiểm:** `npm run check` đạt (kiểm kiểu, 645 test, build); `npm run test:host` đạt 14 bước (chạy thật, trên Windows, Next.js 16.4.6, Node hiện tại của máy).
+- **Chưa kiểm:** web dùng thư viện thật của bạn; Vercel; kho gói riêng tư (chưa có tài khoản); framework khác ngoài Next.js; `test:host` trên máy khác hoặc Linux.
+- **Tiếp theo:** bạn tự kiểm M3b và M3 nhóm 5; rồi đóng M3.
 
 ### 02/12/2026: M3 nhóm 5, dọn bản cũ, sổ tay đăng thật, xem tổng thể M3
 

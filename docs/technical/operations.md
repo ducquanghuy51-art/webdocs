@@ -8,16 +8,16 @@ Sổ tay này có **lệnh thật** (M3 nhóm 1 đến 5). Thiết kế gốc đ
 
 | | Quyết định |
 |---|---|
-| Q1 | **Thư viện định nghĩa hợp đồng** giữa thư viện và web: mdx-books mô tả đúng những file lệnh đăng tạo ra, web bán sách sửa lớp tiếp nhận cho khớp. Thư viện **không** làm nguồn sách, kiểm quyền mua, kho tiến độ: đó là việc của web (kế hoạch mục 3.7). Thư viện cung cấp **cổng đọc** để web ép quyền đọc |
+| Q1 | **Thư viện định nghĩa hợp đồng** giữa thư viện và web: mdx-books mô tả đúng những file lệnh đăng tạo ra, web dùng thư viện làm theo. Thư viện **không** làm nguồn sách, kiểm quyền mua, kho tiến độ: đó là việc của web (kế hoạch mục 3.7). Thư viện cung cấp **cổng đọc** để web ép quyền đọc |
 | Q2 | **Mỗi lần đăng một thư mục phiên bản riêng**, không sửa đè; một file nhỏ (`current.json`) ghi bản hiện hành. Quay lại bản cũ là đổi file nhỏ đó |
 | Q3 | **Bài hoặc khối đã đăng không được mất `id`.** Mất hoặc đổi `id` thì lệnh đăng **chặn**, trừ khi có `--allow-remove <mã>` nêu rõ từng mã. Mã đã bỏ vào danh sách `retired`, không bao giờ cấp lại |
 | Q4 | **Đăng xong lên ngay**, kèm kiểm tra tự động (`check`, `--dry-run`) và quay lại tức thì. Chưa làm bước "tải lên rồi chờ phát hành" |
 | Q5 | Sách gốc có **bản trên mạng** (kho git riêng tư); bán thật thì dùng **gói trả phí** của Supabase; mỗi lần đăng ghi lại **mã commit** và **phiên bản thư viện** (`provenance.json`) |
-| Chọn 02/12/2026 | Sách thật nằm **cùng dự án Supabase với FastDocs, trong một bucket mới riêng tư** (cách A của M3 nhóm 5). Chủ dự án hiểu rủi ro: khóa quản trị trên máy soạn mở được cả dữ liệu khách của dự án đó |
+| Chọn 02/12/2026 | Sách thật nằm **cùng dự án Supabase với web bán sách, trong một bucket mới riêng tư** (cách A của M3 nhóm 5). Chủ dự án hiểu rủi ro: khóa quản trị trên máy soạn mở được cả dữ liệu khách của dự án đó |
 
 ## 2. Chuẩn bị một lần
 
-1. **Bucket mới, riêng tư (Private)** trong dự án Supabase của FastDocs. **Không dùng bucket `books` đang có**: cách bố trí khác (`<slug>/manifest.json`), dễ ghi đè nhầm. Lệnh đăng từ chối bucket công khai.
+1. **Bucket mới, riêng tư (Private)** trong dự án Supabase của web dùng thư viện. **Không dùng bucket có sẵn của web đó**: cách bố trí khác (ví dụ `<slug>/manifest.json`), dễ ghi đè nhầm. Lệnh đăng từ chối bucket công khai.
 2. **Khóa quản trị** (`service_role` hoặc secret key). Đặt hai biến trên máy soạn, trong biến môi trường hoặc file `.env` ở thư mục chạy lệnh (đã nằm ngoài git):
    ```
    MDX_BOOKS_SUPABASE_URL=https://<mã dự án>.supabase.co
@@ -64,7 +64,7 @@ Thử trước bằng **bucket thử** (hoặc dự án Supabase tạm) cho tớ
    npm run book:publish -- books/<sách> supabase://<bucket> 1.0.1
    ```
 5. Kiểm sau đăng: `npm run book:versions -- supabase://<bucket>/<id sách>` phải báo bản mới là `HIỆN HÀNH`, "toàn vẹn", có mã commit.
-6. **Ở web bán sách**, bấm "Đồng bộ manifest" cho cuốn đó (bước còn làm tay), mở sách, đọc thử bài đầu và một bài có ảnh. Hoặc dùng web xem trước: đặt `MDX_PUBLISHED_DIR=supabase://<bucket>`, chạy `npm run dev`, đổi công tắc "Xem như".
+6. **Ở web dùng thư viện**, làm bước làm mới danh mục của nó nếu có, mở sách, đọc thử bài đầu và một bài có ảnh. Hoặc dùng web xem trước: đặt `MDX_PUBLISHED_DIR=supabase://<bucket>`, chạy `npm run dev`, đổi công tắc "Xem như".
 7. Ghi dấu mốc trong git và đẩy lên kho trên mạng: `git tag publish/<id sách>/rN`, rồi bảo AI đẩy (hoặc tự `git push --tags`).
 
 ### Sửa lỗi sách đã bán
@@ -96,7 +96,7 @@ Mặc định giữ 10 bản gần nhất và **luôn giữ bản hiện hành**
 |---|---|---|---|
 | Sách gốc | Máy người soạn, git | Kho git riêng tư trên mạng; đẩy sau mỗi lần đăng | Tải lại từ kho |
 | Bản đã đăng | Supabase Storage | Giữ các bản cũ (`prune` mặc định giữ 10). **Sao lưu tự động của Supabase không gồm file Storage** (theo tài liệu Supabase; AI chưa tự thử) | Dựng lại từ sách gốc đúng mã commit đã ghi trong `provenance.json`, bằng đúng phiên bản thư viện đã ghi; đăng lại |
-| Dữ liệu khách (đơn, quyền đọc, tiến độ) | Cơ sở dữ liệu Supabase | Việc của web bán sách; gói trả phí có sao lưu hằng ngày | Theo tài liệu của web |
+| Dữ liệu khách (đơn, quyền đọc, tiến độ) | Cơ sở dữ liệu Supabase | Việc của web dùng thư viện; gói trả phí có sao lưu hằng ngày | Theo tài liệu của web |
 
 - Nguồn thật của sách là **sách gốc trong git**, nên git phải có hai bản ở hai nơi.
 - Khuyến nghị thêm (bạn làm): thỉnh thoảng tải thư mục `versions/` về một nơi khác bằng công cụ của Supabase.
@@ -123,17 +123,14 @@ Mặc định giữ 10 bản gần nhất và **luôn giữ bản hiện hành**
 | `... đã có nhưng không phải thư mục sách đã đăng` | Thư mục trùng tên, không do lệnh này tạo | Đổi nơi lưu; lệnh không ghi gì |
 | `Bản rN đã có trên Supabase ...` | Có người khác vừa đăng | Chạy lại để lấy số mới |
 
-## 8. Việc cần làm ở web bán sách (FastDocs)
+## 8. Việc của web dùng thư viện
 
-Danh sách việc ở **dự án khác**, do phiên làm việc của dự án đó thực hiện; AI ở dự án mdx-books không sửa file ở đó.
+Mọi dự án dùng mdx-books (web bán sách hay web khác) tự làm các việc sau, theo nhịp của mình; thư viện không đọc, không chờ, không sửa dự án đó. Chi tiết và ví dụ chạy được: [host-guide.md](host-guide.md).
 
 - Đọc sách qua **cổng đọc** (`createReaderGate` trong `mdx-books/server`) với `canRead` của nó, theo [reader-gate.md](reader-gate.md): mọi đường ra (trang bài, trang sách, ảnh, xem nhanh) đều qua cổng.
-- Đọc `current.json` rồi `versions/<rN>/` (hiện FastDocs đọc cố định `<slug>/manifest.json`, và quy trình của nó ghi đè tại chỗ).
-- Thống nhất tên và kiểu các trường của danh mục theo [publish-format.md](publish-format.md).
-- Dùng định dạng bài của mdx-books và trình đọc của thư viện (`LockedLesson`, `BookToc`, `BookPage` với `locked`), thay lớp giả lập.
-- Đổi tên lệnh và đường dẫn đã cũ trong hồ sơ của nó (`mdx-book`, thư mục ổ D).
-- Thông tin danh mục như môn, lớp, đối tượng: **chưa đưa vào manifest** (bảng `books` của FastDocs chưa có cột); quyết khi web thật sự cần.
-
+- Đọc `current.json` rồi `versions/<rN>/` theo [publish-format.md](publish-format.md); không ghi đè bản đã đăng.
+- Dùng định dạng bài và trình đọc của thư viện (`LessonView`, `LockedLesson`, `BookToc`, `BookPage` với `locked`).
+- Thông tin danh mục như môn, lớp, đối tượng: **chưa đưa vào manifest**; web tự giữ nếu cần, quyết đưa vào sách khi có nhu cầu thật.
 ## 9. Chưa làm
 
 - Bước "tải lên rồi mới phát hành" và trang xem bản chưa phát hành ở web (Q4; làm sau nếu cần).
