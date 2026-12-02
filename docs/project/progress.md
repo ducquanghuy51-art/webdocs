@@ -50,6 +50,19 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
 
+### 02/12/2026: AI tự chạy giúp bảng kiểm M3 nhóm 5 (chưa có Supabase thật)
+
+- **Bối cảnh:** chủ dự án chưa có dự án Supabase thật và nhờ AI kiểm giúp vì bảng dài. AI chạy các dòng không cần tài khoản, bằng lệnh thật (`npm run book:...`) trên thư mục tạm (đã dọn). **Đây là kết quả AI tự chạy, chưa phải xác nhận của chủ dự án; trạng thái nhóm 5 vẫn là "Chờ bạn kiểm".**
+- **Dòng 1, 2 (dọn có kế hoạch):** đăng 4 lần; `prune --keep 2` chỉ in "xóa r1, r2; giữ r3, r4", thư mục chưa đổi; thêm `--yes` thì xóa đúng `r1`, `r2`; `current.json` vẫn `r4`; `versions` còn `r3`, `r4` đều "toàn vẹn". **Đạt.**
+- **Dòng 3 (bản hiện hành luôn được giữ):** `rollback` về `r2`, `prune --keep 1 --yes` giữ `r2` (hiện hành) và `r4` (mới nhất), xóa `r1`, `r3`. **Đạt.**
+- **Dòng 4 (dở dang):** làm `r2` dở dang (xóa `manifest.json`) và tạo `r9` dở dang số lớn hơn: `prune` xóa `r2`, **giữ `r9`**. **Đạt.**
+- **Dòng 5 (tùy chọn sai):** `--keep 0`, `--keep`, `--keep x`, `--foo` đều bị từ chối, nói rõ lý do, không xóa gì. **Đạt.**
+- **Dòng 6 (mã đã bỏ):** đổi `id` bài `limit-idea`: bị chặn (liệt kê 8 mã mất); có `--allow-remove` thì đăng được `r2`; đăng thêm `r3`; `prune --keep 1 --yes` xóa `r1`, `r2`; đổi `id` về tên cũ, **kể cả có cờ vẫn bị chặn** ("đã bỏ ở bản trước, không dùng lại được"). **Đạt.**
+- **Dòng 13:** `npm run check` đạt (kiểm kiểu, 645 test, build).
+- **Dòng 11 (đọc đánh giá):** việc của chủ dự án (AI đã tóm tắt trên chat); chưa quyết mã nào cần sửa.
+- **Chưa làm được:** dòng 7, 8, 9, 10 (cần Supabase thật), dòng 12 (cần kho git trên mạng do bạn tạo).
+- **Tiếp theo:** chủ dự án quyết: đóng M3 và tách dòng 7 đến 10, 12 thành việc theo dõi, hay chờ có Supabase thật.
+
 ### 02/12/2026: M3b đạt
 
 - Chủ dự án tự kiểm cả 5 dòng của bảng M3b và xác nhận **Đạt** (02/12/2026). Tiếp theo: bạn tự kiểm M3 nhóm 5, rồi đóng M3.
