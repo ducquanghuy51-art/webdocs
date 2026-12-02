@@ -211,7 +211,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M0. Thấy được trang** | (1) Thử Next.js trên exFAT; git. (2) Đưa một bài mẫu lên màn hình, còn thô. (3) Xem trước tự cập nhật, lỗi kèm số dòng, có nút chuyển khung điện thoại, máy tính bảng, máy tính; trang chọn sách đơn giản cho nhiều cuốn trong `books/`. (4) Thử đóng gói và cài `.tgz` (thư viện và một `fast*`) | Sửa bài và lưu thì trang trên máy đổi theo |
 | **M1. Hiển thị đẹp** | Các nhóm bên dưới | Chương mẫu được duyệt trên 3 cỡ màn hình, 3 chủ đề |
 | **M2. Trình đọc và sách** | Mục lục, chuyển bài, cỡ chữ, đánh dấu đã học, dẫn chiếu có xem nhanh, bìa và trang sách, phụ lục, lệnh tạo mẫu, hình là ảnh có sẵn trong `Figure` (chuyển từ M1 nhóm 6, duyệt ngày 01/12/2026) | Đọc trọn một sách mẫu nhiều chương |
-| **M3. Xuất bản và quyền đọc** | `publish` theo phiên bản, quay lại bản cũ, Supabase, đọc thử, màn hình khóa, thử iframe | Sửa sách không cần deploy; người chưa mua không lấy được bài khóa bằng bất kỳ đường nào |
+| **M3. Xuất bản và quyền đọc** (**đã đóng 02/12/2026**) | `publish` theo phiên bản, quay lại bản cũ, Supabase, đọc thử, màn hình khóa, thử iframe | Sửa sách không cần deploy; người chưa mua không lấy được bài khóa bằng bất kỳ đường nào |
 | **M3b. Thư viện độc lập** | Quy ước phiên bản và ghi thay đổi; dự án mẫu `examples/host-next` chỉ dùng gói đã đóng; lệnh `npm run test:host` dựng và dò dự án mẫu thật; hướng dẫn tích hợp `host-guide.md`; gỡ phụ thuộc vào dự án cụ thể khỏi tài liệu đang dùng (chủ dự án cho phép làm ngay, 02/12/2026) | Một dự án Next.js tách biệt cài gói `.tgz`, đọc sách có khóa theo quyền, và `npm run test:host` đạt |
 | **M4. Tìm kiếm** | Tìm tiếng Việt có dấu và không dấu | Kết quả đúng đoạn, không lộ nội dung khóa |
 | **M5. Tương tác** | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng (gồm thử iframe `sandbox` với bài đăng lên Supabase, chuyển từ M3 ngày 02/12/2026) | Mỗi loại có ví dụ trong sách mẫu |
@@ -406,6 +406,8 @@ Chia dòng M3 ở bảng lộ trình thành 5 nhóm, làm lần lượt, theo th
 | 5. Supabase thật và đóng mốc | Đăng cuốn mẫu lên Supabase thật khi chủ dự án sẵn sàng; xem tổng thể M3 | Cuối mốc |
 
 **Hoàn thành M3 khi:** sửa sách không cần deploy lại web; người chưa mua không lấy được bài khóa bằng bất kỳ đường nào (như bảng lộ trình).
+
+**Đóng M3 (chủ dự án quyết 02/12/2026):** chủ dự án chưa có dự án Supabase thật, nên **đóng M3 và để làm sau** các dòng của bảng nhóm 5 cần nó: **dòng 7, 8, 9, 10** (đăng, đọc, sửa, dọn trên Supabase thật) **và dòng 12** (kho git riêng tư trên mạng). Đây là **đổi điều kiện đóng mốc, đã được chủ dự án đồng ý**; các dòng đó thành **việc theo dõi** (ghi ở `progress.md`), làm khi có Supabase thật. Dòng 1 đến 6 và 13 do AI tự chạy giúp, đúng tiêu chí; dòng 11 (đọc đánh giá) chủ dự án đã nhận bản tóm tắt. Các nhóm 1 đến 4 và M3b đã được chủ dự án xác nhận Đạt trước đó.
 
 **Việc ngoài dự án này** (do phiên làm việc của dự án FastDocs làm, không thuộc phạm vi AI ở đây): sửa lớp tiếp nhận của web cho khớp `publish-format` (danh sách ở operations.md mục 6). Nhóm 1 chỉ giao tài liệu cho việc đó. *(Cập nhật 02/12/2026: theo quyết định độc lập ở mục 1, từ nay mọi nhắc tới FastDocs trong các nhóm M3 là **ghi chép lịch sử**; không còn việc nào của lộ trình phụ thuộc hay chờ dự án đó. Xem M3b.)*
 
@@ -651,6 +653,60 @@ Cụ thể hóa dòng "5." của M3. Nhóm 4 đã **Đạt** ngày 02/12/2026. �
 | Cố ý làm sách lỗi (ví dụ thẻ không tồn tại) rồi đăng | Báo lỗi đúng `tệp:dòng:cột` như `build`; không có `r3`, `current.json` không đổi |
 | Chạy lệnh đăng cho một thư mục có sẵn nhưng không phải nơi lưu | Dừng, báo lý do, không ghi gì |
 
+### M4: tìm kiếm (đề xuất ngày 02/12/2026, **chưa duyệt**)
+
+Cụ thể hóa dòng M4 của lộ trình: **tìm tiếng Việt có dấu và không dấu; kết quả đúng đoạn, không lộ nội dung khóa.** Thư viện độc lập (mục 1): tìm kiếm là một việc nữa của **cổng đọc**, dự án mẫu `examples/host-next` dùng thử. M4 chia hai nhóm; tiêu chí nhóm 2 viết sau khi nhóm 1 đạt.
+
+| Nhóm | Đạt được |
+|---|---|
+| 1. Lõi tìm kiếm | Chỉ mục dựng lúc đăng; hàm tìm thuần; `gate.search` kiểm quyền; kiểm thử "người dò" |
+| 2. Giao diện | Ô tìm kiếm và danh sách kết quả ở trình đọc; đường tìm kiếm ở web xem trước và dự án mẫu; `test:host` dò thêm tìm kiếm |
+
+#### Quyết định thiết kế (cần duyệt)
+
+**A. Bài khóa bị loại khỏi kết quả, kể cả dạng "có kết quả nhưng khóa".** Nếu hiện "có 3 kết quả trong bài chưa mở khóa", người ta có thể gõ từng từ để đoán nội dung bài trả phí (như chơi đoán chữ). Vì vậy với người chưa có quyền: **chỉ tìm trong tên chương và tên bài** (thông tin vốn công khai, đã hiện ở mục lục); nội dung bài khóa **không bao giờ** xuất hiện trong kết quả, **cũng không có con số tổng** cho phần bị ẩn. Người có quyền thấy kết quả trong nội dung như thường.
+
+**B. Chuẩn hóa tiếng Việt.** Mọi chữ được đưa về dạng NFC rồi so khớp theo hai chế độ:
+- Truy vấn **không có dấu nào** (hoặc chỉ có ký tự thường): so **không phân biệt dấu**, `đ` coi như `d`. "dao ham" tìm được "đạo hàm", "đảo hàm", "đào hàm".
+- Truy vấn **có ít nhất một dấu thanh hoặc dấu mũ** (hoặc chữ `đ`): so **đúng dấu**, vì người gõ đã cố ý. "đạo hàm" **không** khớp "đảo hàm".
+- Không phân biệt hoa thường. Các từ trong truy vấn phải **cùng xuất hiện trong một đoạn** (và), không cần liền kề; ưu tiên cụm liền kề.
+
+**C. Phạm vi chữ được lập chỉ mục:** đoạn văn, tiêu đề `##` `###`, tên khối (ví dụ "Định lý 1.2: ..."), mục danh sách, ô bảng, chú thích, đề bài tập, chữ trong dòng mã. **Không lập chỉ mục:** gợi ý và lời giải (đang mở lần lượt, không để tìm kiếm tiết lộ trước), công thức (chưa tìm theo ký hiệu), mô tả ảnh không tính (chỉ `alt` của hình được tính).
+
+**D. Chỉ mục nằm trong bản đăng** như một file `search-index.json` (có trong `manifest.files` với mã băm). **Chỉ mục không bao giờ gửi xuống trình duyệt**: tìm chạy ở máy chủ (cổng đọc). `publishFormat` không đổi (thêm file tùy chọn); bản đăng cũ không có chỉ mục thì `gate.search` trả "chưa có chỉ mục" (không phải lỗi, không lộ gì).
+
+#### Nhóm 1: lõi tìm kiếm
+
+**Đạt được:**
+
+1. **`src/core/search.ts` (thuần, không đụng file hay mạng):** `normalizeText` (NFC, hoa thường, bỏ dấu `đ`/dấu thanh theo chế độ), `buildSearchIndex(book, lessons)` (mỗi bài một danh sách **đoạn**: chữ, id khối hoặc số thứ tự mục `##` gần nhất để dẫn tới đúng chỗ, loại đoạn), `searchIndex(index, truy vấn, tùy chọn)` trả danh sách kết quả đã xếp hạng.
+2. **Kết quả một dòng gồm:** id bài, tên bài, tên chương, **đích dẫn** (`block` + id, hoặc `section` + số thứ tự mục, hoặc cả bài), nhãn khối (ví dụ "Định lý 1.2") nếu có, và **đoạn trích** kèm các khoảng cần tô sáng (vị trí trong đoạn trích, không phải HTML). Đoạn trích dài tối đa 200 ký tự, cắt ở ranh giới từ, quanh chỗ khớp đầu tiên.
+3. **Xếp hạng (đơn giản, ghi rõ):** khớp trong tên bài > tên mục, tên khối > đoạn văn; cụm liền kề > từ rời; nhiều lần khớp hơn thì cao hơn; hòa thì theo thứ tự đọc. Tối đa 20 kết quả (có thể xin tới 50); mỗi bài tối đa 3 đoạn.
+4. **Dựng chỉ mục lúc `publish`:** file `search-index.json` nằm trong bản đăng và trong `manifest.files`; lệnh in số đoạn đã lập chỉ mục. `--dry-run` và `check` không ghi gì như cũ.
+5. **`gate.search(sách, truy vấn, người, tùy chọn)`** trong `mdx-books/server`: kiểm truy vấn (bỏ khoảng trắng thừa; từ 2 đến 100 ký tự sau chuẩn hóa; tối đa 8 từ; quá thì trả lỗi rõ ràng); tải chỉ mục của **bản hiện hành** (đọc `current.json` mỗi lần, chỉ mục bản `rN` được nhớ như nội dung bất biến); với **mỗi bài có kết quả** hỏi quyền (bài `free` không cần hỏi); bài khóa **chỉ giữ kết quả khớp tên bài hoặc tên chương** (không đoạn trích), mọi kết quả trong nội dung bài khóa bị bỏ **trước khi** tính tổng và xếp hạng; trả `ok` (danh sách, không có số tổng của phần ẩn), `noindex`, `invalid`, `notfound` hoặc `error` (từ chối khi nghi ngờ: `canRead` lỗi thì bỏ bài đó, không trả nội dung).
+6. **Bài viết tài liệu `docs/technical/search.md`:** quy tắc chuẩn hóa, phạm vi lập chỉ mục, xếp hạng, hợp đồng của `gate.search` (kèm lý do quyết định A); cập nhật `reader-gate.md`, `publish-format.md` (file mới), `changelog.md`, `architecture.md`.
+
+**Chưa có (và không làm ở nhóm này):** ô tìm kiếm ở giao diện (nhóm 2); tìm trong công thức; tìm gần đúng (sai chính tả), gợi ý từ; tìm trong nhiều sách cùng lúc; tìm không cần chỉ mục cho sách chưa đăng. Không thêm gói npm. Gói tăng lên 0.25.0.
+
+**Kiểm bằng cách nào (đáp án lấy độc lập, không chép từ mã đang kiểm):**
+
+- Các cặp truy vấn và kết quả mong đợi **viết tay** từ nội dung sách mẫu: ví dụ "dao ham" khớp "đạo hàm", "đạo hàm" không khớp "đảo hàm" (dựng một đoạn thử), hoa thường, "khai niem" khớp "Khái niệm", truy vấn sai (rỗng, 1 ký tự, 9 từ, 101 ký tự).
+- **Người dò khách chưa mua:** gọi `gate.search` với từ khóa lấy từ **mọi đoạn của mọi bài khóa** (độc lập với chỉ mục) và kiểm kết quả không chứa đoạn trích nào của bài khóa, chỉ chứa khớp theo tên; và kết quả của hai truy vấn "có trong bài khóa" và "không có ở đâu" **giống hệt nhau** (không có kênh phụ qua số lượng).
+- Bài có quyền thì thấy kết quả đúng đoạn; gợi ý và lời giải không tìm ra; bản đăng cũ không có chỉ mục trả `noindex`; chạy với cả thư mục máy và máy chủ Supabase giả.
+
+**Chủ dự án tự kiểm** (lệnh cụ thể do AI ghi trong báo cáo cuối nhóm):
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Đăng sách mẫu, mở `search-index.json` của bản mới và `manifest.json` | Có file, có trong `files`; có đoạn của mọi bài; **không** có gợi ý, lời giải |
+| 2 | Tìm "dao ham" và "đạo hàm" bằng lệnh thử AI nêu, với người đã mua | Cả hai ra kết quả đúng đoạn; "đạo hàm" xếp theo đúng dấu |
+| 3 | Cùng truy vấn với khách chưa mua | Không đoạn trích nào của bài khóa; chỉ có thể khớp theo tên bài, tên chương |
+| 4 | Tìm một câu chỉ có trong bài khóa, với khách | Danh sách rỗng, **giống hệt** khi tìm một từ vô nghĩa |
+| 5 | Tìm một đoạn nằm trong lời giải | Không ra |
+| 6 | Truy vấn lỗi (rỗng, 1 chữ, quá dài) | Báo truy vấn không hợp lệ, không lỗi nội bộ |
+| 7 | `npm run check` | Kiểm kiểu, test, build đều đạt |
+
+**Không kiểm được trong nhóm này:** giao diện (nhóm 2); sách rất lớn (hiệu năng chưa đo); Supabase thật.
 ### M3b: thư viện độc lập (chủ dự án cho phép làm ngay, 02/12/2026)
 
 Chủ dự án yêu cầu (02/12/2026): xây dựng thư viện mdx-books **độc lập**, tiếp tục phát triển mà không phụ thuộc FastDocs; được sửa kế hoạch cho phù hợp. Mốc này thực hiện yêu cầu đó, **trước M4**. Bám mục 1: thư viện không đọc, không chờ, không sửa dự án nào bên ngoài.
