@@ -457,6 +457,43 @@ Bảng này cụ thể hóa dòng "1. Đăng ra thư mục trên máy" của M3,
 
 **File dự kiến:** `src/core/` (kiểu manifest), `src/server/` (ghi, liệt kê, quay lại, kiểm), `src/compiler/` (đưa `preview` ra kết quả biên dịch; `cli.ts`), `demo/` (khu "Sách đã đăng"), `package.json`, `.gitignore`, `books/calculus-intro/book.yaml`, test, tài liệu.
 
+### M3 nhóm 2: giữ mã ổn định, ghi nguồn gốc (đề xuất ngày 02/12/2026, **chưa duyệt**)
+
+Cụ thể hóa dòng "2." của M3, theo quyết định Q3 và Q5 trong [operations.md](../technical/operations.md). Nhóm 1 đã **Đạt** ngày 02/12/2026.
+
+**Vì sao cần:** dấu "đã học" và dẫn chiếu của người mua gắn với `id` của bài và khối. Nếu sửa sách làm mất hoặc đổi một `id`, người đã mua bị lệch tiến độ mà không ai hay. Nhóm này làm cho lệnh đăng **chặn** việc đó, và ghi lại mỗi bản được dựng từ đâu để dựng lại được.
+
+**Đạt được:**
+
+1. **Chặn mất `id`.** Khi đã có bản hiện hành, `publish` so các `id` của bản mới với bản hiện hành. Các `id` được so là: chương (`chapter:<id>`), bài và trang phụ (`page:<id>`), khối có `id` trong bài, gồm bài tập (`block:<id bài>#<id khối>`). Có `id` bị mất (xóa, hoặc đổi tên: lệnh không phân biệt được hai việc này) thì **dừng, không ghi gì**, liệt kê từng mã bị mất kèm các mã mới xuất hiện để người soạn dễ nhận ra "đổi tên".
+2. **Cờ cho phép, nêu rõ từng mã.** `--allow-remove <mã>` (viết lại cho từng mã, mã đúng như lệnh đã in ở mục 1). Mã không có trong danh sách bị mất thì cờ báo lỗi, không bỏ qua im lặng. Không có cờ "cho phép tất cả".
+3. **Danh sách mã đã bỏ.** Mã được cho phép bỏ thì ghi vào danh sách `retired` của bản mới; bản sau kế thừa danh sách của bản hiện hành. **Mã đã nằm trong `retired` không được xuất hiện lại**: lệnh dừng, cờ nào cũng không mở được (muốn dùng nội dung đó thì đặt `id` mới).
+4. **Bản ghi nguồn gốc `provenance.json`** trong mỗi thư mục bản (tên file này nằm trong `files` của manifest, có mã băm như file khác): `id` của chương, trang, khối của bản; danh sách `retired`; mã commit git của thư mục sách (hoặc báo "không có git"); `dirty` (có thay đổi chưa commit **trong thư mục sách** hay không); phiên bản thư viện mdx-books đã dựng (số trong `package.json`). Có thay đổi chưa commit thì lệnh **cảnh báo nhưng vẫn đăng** (bản ghi ghi `dirty: true`).
+5. **`mdx-books publish ... --dry-run`:** làm đủ các bước kiểm (biên dịch, so `id`), rồi in những gì **sẽ** làm: số hiệu bản mới, trang thêm, trang sửa (so mã băm với bản hiện hành), trang bỏ, mã bị chặn nếu có. **Không ghi gì** vào nơi lưu.
+6. **`mdx-books check <thư mục sách> <nơi lưu>`:** chỉ kiểm biên dịch và ổn định `id` so với bản hiện hành; thoát mã 0 nếu đăng được, 1 nếu bị chặn. Không ghi gì. Chưa có bản nào thì thoát 0 ("lần đăng đầu, không có gì để so").
+7. **`versions`** thêm mã commit rút gọn và dấu "chưa commit" cho từng bản (bản cũ của nhóm 1 không có `provenance.json` thì ghi "không rõ nguồn", vẫn là bản hợp lệ).
+8. Bản hiện hành **hỏng** (file thiếu hoặc đổi, đã có cách kiểm ở nhóm 1) thì `publish` và `check` dừng và báo: không có chỗ dựa để so. Bản của nhóm 1 chưa có `provenance.json` vẫn so được, vì `id` được lấy thẳng từ `book.json` và các bài của bản đó.
+
+**Quy tắc cũ giữ nguyên:** thứ tự ghi, tên tạm rồi đổi tên, không ghi đè `rN`, `current.json` sau cùng. Lệnh `build`, `versions`, `rollback` vẫn chỉ nhận đối số vị trí; chỉ `publish` nhận thêm `--dry-run` và `--allow-remove`; cờ lạ thì báo lỗi.
+
+**Chưa có (và không làm ở nhóm này):** `prune`; đẩy dấu mốc git; chặn đăng khi chưa commit (chỉ cảnh báo); đăng lên Supabase (nhóm 3); kiểm quyền khi trả nội dung (nhóm 4). Không thêm gói npm. Dữ liệu JSON của bài không đổi. Gói tăng lên 0.20.0.
+
+**Chủ dự án tự kiểm** (dùng một bản sao của sách mẫu ở thư mục tạm và một nơi lưu tạm; lệnh cụ thể do AI ghi trong báo cáo cuối bước):
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Đăng sách mẫu lần đầu; mở `provenance.json` của `r1` | Có mã commit khớp `git rev-parse HEAD`, `dirty` đúng thực tế, phiên bản thư viện 0.20.0, danh sách `id` đủ chương, trang, khối |
+| 2 | `check` trên sách không đổi | Báo đăng được, mã thoát 0 |
+| 3 | Trong bản sao, đổi `id` của một bài, rồi `check` và `publish` | Bị chặn, liệt kê mã mất (và mã mới); nơi lưu không có bản mới |
+| 4 | `publish` kèm `--allow-remove` với đúng mã vừa bị mất | Đăng được bản mới; `retired` của bản mới có mã đó |
+| 5 | Đổi `id` bài về tên cũ đã bỏ, rồi `publish` | Bị chặn, nói rõ "đã bỏ, không dùng lại" dù có cờ |
+| 6 | `--allow-remove` với mã không bị mất | Báo lỗi, không đăng |
+| 7 | `publish --dry-run` sau khi sửa chữ trong một bài | In số hiệu bản mới, đúng một trang "sửa"; thư mục nơi lưu không đổi (so danh sách file trước và sau) |
+| 8 | Sửa một file sách mà chưa commit, rồi đăng | Có cảnh báo; `provenance.json` ghi `dirty: true` |
+| 9 | `versions` | Mỗi bản có mã commit rút gọn; bản `dirty` có dấu |
+| 10 | Làm hỏng một file của bản hiện hành rồi `check` | Báo bản hiện hành hỏng, không so |
+| 11 | `npm run check` | Kiểm kiểu, test, build đều đạt |
+
 | Chủ dự án tự kiểm | Phải thấy |
 |---|---|
 | `npm run book:publish -- books/calculus-intro .published`, rồi xem thư mục `.published/calculus-intro/` | In `r1`. Có `current.json` ghi `r1` và thư mục `versions/r1/` có `manifest.json`, `book.json`, `lessons/`, `assets/` |
