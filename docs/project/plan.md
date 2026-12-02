@@ -707,7 +707,7 @@ Cụ thể hóa dòng M4 của lộ trình: **tìm tiếng Việt có dấu và 
 | 7 | `npm run check` | Kiểm kiểu, test, build đều đạt |
 
 **Không kiểm được trong nhóm này:** giao diện (nhóm 2); sách rất lớn (hiệu năng chưa đo); Supabase thật.
-#### Nhóm 2: giao diện tìm kiếm (đề xuất ngày 02/12/2026, **chưa duyệt**)
+#### Nhóm 2: giao diện tìm kiếm (đã duyệt ngày 02/12/2026, theo đúng đề xuất)
 
 Nhóm 1 đã **Đạt** ngày 02/12/2026. Nhóm này đưa tìm kiếm ra trình đọc, theo quyết định đã chốt (quyền ở máy chủ, chỉ mục không xuống trình duyệt).
 
