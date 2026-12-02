@@ -47,7 +47,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M4.1 Lõi tìm kiếm | **Đạt** | 02/12/2026 | | `46bb59c` |
 | M4.2 Giao diện tìm kiếm | **Đạt** | 02/12/2026 | | `fd5c4e3` |
 | M4 Tìm kiếm | **Đạt** (đã đóng) | 02/12/2026 | `a821369` |
-| M5.1 Mô phỏng trong khung cách ly | Chờ bạn kiểm | | |
+| M5.1 Mô phỏng trong khung cách ly | Chờ bạn kiểm | | `206c120` |
 | M5 Tương tác | Đang làm | | |
 
 ## Nhật ký
