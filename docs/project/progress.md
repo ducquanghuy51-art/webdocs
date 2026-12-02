@@ -7,7 +7,7 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `D:\Docs Business\Web Docs\mdx-book` (chuyển ngày 02/12/2026, giữ nguyên lịch sử git). Bản cũ ở `C:\Projects\mdx-book` và `D:\0. CSDL_Giao_Duc\mdx-book` chưa xóa; **chỉ làm việc ở vị trí mới**.
 - **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b), M4 và M5 đã đóng** (02/12/2026). **M6 (web bán sách) tạm dừng** theo yêu cầu của chủ dự án. Việc chen ngang **"Sách kiểm thử đầy đủ" `calculus-models` đã làm xong, chờ bạn kiểm** (đi hết Sổ kiểm tính năng ở trang cuối sách).
-- **Tốc độ trình đọc:** S0 và F1 đã làm, chờ bạn kiểm; F2 trở đi chưa làm, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
+- **Tốc độ trình đọc:** S0, F1, F2 đã làm, chờ bạn kiểm; F3 trở đi chưa làm, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
 - **Đang chờ chủ dự án:** kiểm sách `calculus-models` theo bảng 8 dòng trong [plan.md](plan.md) mục "Sách kiểm thử đầy đủ" và báo "Đạt" hoặc chỗ lỗi; quyết có làm tiếp M6 hay không. Việc theo dõi bên dưới không chặn; thêm F1 của [đánh giá M5](../reviews/2026-12-02-m5-overall.md) (xem khung mô phỏng trong trang bài bằng trình duyệt của bạn, ngay trong sách này).
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
 - **Việc tiếp theo theo lộ trình:** chủ dự án kiểm sách thử đầy đủ; sau khi bạn xác nhận Đạt (hoặc sau khi sửa lỗi bạn báo), bạn quyết làm tiếp M6 hay việc khác.
@@ -56,13 +56,23 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M5 Tương tác | **Đạt** (đã đóng) | 02/12/2026 | `06df0da` |
 | Sách kiểm thử đầy đủ `calculus-models` | Chờ bạn kiểm | | `b595571` |
 | Tốc độ trình đọc S0 (thước đo, test chặn lùi) | Chờ bạn kiểm | | `709644a` |
-| Tốc độ trình đọc F1 (nhớ biên dịch theo cuốn) | Chờ bạn kiểm | | (xem nhật ký) |
+| Tốc độ trình đọc F1 (nhớ biên dịch theo cuốn) | Chờ bạn kiểm | | `3738f29` |
+| Tốc độ trình đọc F2 (nhớ hình và mô phỏng trên đĩa) | Chờ bạn kiểm | | `c4c699d` |
 | M6.1 Khung web và đọc sách qua cổng | Chưa làm (M6 tạm dừng) | | |
 | M6 Web bán sách | Tạm dừng | | |
 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: tốc độ trình đọc, bước F2 (nhớ hình và mô phỏng trên đĩa)
+
+- **Đã làm:** thêm `src/compiler/disk-cache.ts`; `run-figure.ts` và `bundle-simulation.ts` nhớ kết quả chạy trong `.mdx-books/_cache/` (phương án A của kế hoạch). Mỗi hình vẫn chạy trong tiến trình riêng khi cần chạy. Quy tắc "không chắc thì không nhớ": không có `package-lock.json` cạnh `package.json` gần nhất, file mã có `../`, hình lỗi. `lesson.mdx` không nằm trong khóa nên sửa chữ không chạy lại hình. Test mới `tests/disk-cache.test.ts` (13 test); bộ test của dự án tắt bộ nhớ này qua `vitest.config.ts`. Lệnh `perf` thêm `--no-cache`. Ghi tiêu chí vào `plan.md`, `changelog.md`, `architecture.md`.
+- **Cách xem:** `npm run perf` hai lần liên tiếp (lần 2 của `calculus-models` khoảng 0,15 đến 0,28 giây; thư mục `.mdx-books/_cache/` có 12 file); `npm run perf -- --no-cache` để so với lúc chưa nhớ.
+- **Số đo (cùng máy, trước → sau):** biên dịch ấm `calculus-models` 1,1 đến 1,4 giây → 0,15 đến 0,28 giây; `block-samples` 0,66 giây → 0,045 giây; cả 5 cuốn lần 2: 2,0 giây → 0,22 đến 0,4 giây. Ở web xem trước (calculus-models/continuity): sửa `hole.fig.ts` thấy kết quả sau 0,72 giây (chỉ hình đó chạy lại), sửa chữ trong bài 0,53 giây, các lần mở lại 0,16 đến 0,23 giây.
+- **Phát hiện khi làm:** trong thư mục người dùng của máy này có một file `package-lock.json` lạc chỗ (đường dẫn `C:/Users/nguye/package-lock.json`), nằm ngoài dự án. Nếu lấy "file khóa gần nhất đi lên" thì bộ nhớ tưởng đang ở trong dự án nào đó. Đã đổi quy tắc: lấy thư mục có `package.json` gần nhất và bắt buộc file khóa nằm cạnh nó (có test). File lạc đó nằm ngoài dự án nên tôi không đụng; bạn nên xem lại có cần giữ không.
+- **Đã kiểm:** `npm run check` đạt (39 file, 800 test); kết quả có nhớ giống hệt không nhớ ở cả 5 cuốn (dấu vân tay). **Chưa kiểm:** `npm run test:host`; đăng sách bằng `book:publish` khi bộ nhớ có sẵn (test chỉ dùng `compileBook`); sửa file `.sim.ts`; cài lại gói thật (`npm install`) rồi xem nhớ cũ bị bỏ (test dùng file giả); máy khác hoặc Linux.
+- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm sách `calculus-models`. Bước kế của kế hoạch tốc độ là F3 (nạp ngôn ngữ tô màu theo nhu cầu): lần mở đầu tiên sau khi bật máy chủ còn khoảng 1,5 giây là bộ tô màu mã. Lỗi tô màu mã C++ vẫn chờ bạn quyết.
 
 ### 02/12/2026: tốc độ trình đọc, bước F1 (nhớ biên dịch theo từng cuốn)
 

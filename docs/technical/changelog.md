@@ -2,6 +2,11 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## Chưa phát hành: nhớ hình và mô phỏng trên đĩa (tốc độ, F2)
+- Không phá vỡ: kết quả biên dịch không đổi (test so dấu vân tay cả 5 cuốn có nhớ và không nhớ). `FORMAT_VERSION` giữ 11.
+- Kết quả chạy `*.fig.ts` (chuỗi SVG thô) và gom `*.sim.ts` (mã JavaScript đã gom) được nhớ trong `<thư mục chạy lệnh>/.mdx-books/_cache/`. Khóa nhớ: nội dung mọi file trong thư mục bài (trừ `lesson.mdx`), mã chạy, màu truyền vào, phiên bản Node, `package-lock.json` của dự án (thư mục gần nhất có `package.json`; phải có cả file khóa) và dấu `node_modules/.package-lock.json`. **Không nhớ** khi: không có `package-lock.json` cạnh `package.json` gần nhất; file mã của bài chứa `../` trong chuỗi chữ; hình, mô phỏng báo lỗi. Tự dọn khi quá 300 file.
+- Biến môi trường: `MDX_BOOKS_NO_CACHE=1` tắt; `MDX_BOOKS_CACHE_DIR=<thư mục>` đổi nơi nhớ. Xóa thư mục `_cache` là an toàn bất cứ lúc nào. Bộ test của dự án tắt bộ nhớ này (`vitest.config.ts`).
+
 ## Chưa phát hành: nhớ biên dịch theo từng cuốn (tốc độ, F1)
 - Không phá vỡ: `readLibrary(root, cache?)` nhận thêm tham số tùy chọn `cache` (kiểu `LibraryCache`, một `Map`); bỏ trống thì chạy như cũ. Có `cache` thì cuốn không có file đổi (so bằng `libraryVersion` của riêng thư mục cuốn) được dùng lại, cuốn lỗi không bị nhớ. Web xem trước dùng bộ nhớ này; các lệnh `book:*` không dùng. `FORMAT_VERSION` giữ 11, kết quả biên dịch không đổi.
 
