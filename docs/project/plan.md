@@ -1183,6 +1183,57 @@ Gộp ngay lúc bấm đăng nhập cho mọi cuốn (cuốn chưa mở lại th
 
 Điện thoại thật, Firefox/Safari, Supabase thật, đăng nhập thật (chỉ vai giả lập).
 
+### M6: xem tổng thể (chủ dự án yêu cầu viết tiêu chí 03/12/2026; **chưa duyệt**)
+
+M6.1 đến M6.4 đã Đạt. Bước này **rà lại cả mốc** theo điều kiện ở bảng lộ trình: **đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa**. Chỉ kiểm và ghi nhận, **không thêm tính năng, không sửa mã**.
+
+#### Quyết định (cần duyệt)
+
+- **N1. Đóng M6 ở mức nào:** FastDocs đang chạy dữ liệu giả trên máy, "đăng nhập" là thanh chuyển vai, sách lấy từ thư mục `.published/`.
+  - **A (đề xuất): xem và đóng M6 ở mức này.** Được: chốt phần đã làm được ngay. Mất: đăng nhập thật và Supabase thật **chưa được chứng minh**; chúng được ghi thành việc theo dõi, phải kiểm trước khi bán thật.
+  - **B: giữ M6 mở đến khi có Supabase thật.** Được: đóng mốc là chắc hơn. Mất: mốc treo vô thời hạn, và cần bạn tạo tài khoản, dự án Supabase.
+
+#### Việc AI làm
+
+1. **Đi trọn luồng mua** với một cuốn Học viên chưa có (`calculus-models`): Học viên mở bài khóa (bị khóa), đặt mua, báo đã chuyển khoản (**chỉ giả, không có tiền thật**), Admin duyệt, Học viên đọc được bài khóa và thấy sách trong "Tủ sách", Admin thu hồi quyền, bài khóa lại. Luồng này **chưa được thử** với sách đăng bằng mdx-books.
+2. **Dò lộ bài khóa** với vai khách và người chưa mua, qua mọi đường: trang bài (cả HTML và dữ liệu trang), ảnh, mô phỏng, âm thanh, tìm kiếm, tiến độ đọc, trang sách, tủ sách, và các đường cũ của FastDocs. Câu chữ bí mật dùng để dò lấy **từ file nguồn trong `books/`**, không lấy từ kết quả của web.
+3. **Mở các trang chính** (trang chủ, danh sách sách, trang sách, phòng đọc, tủ sách, thanh toán, trang quản trị đơn và quyền) ở khung điện thoại, máy tính bảng, máy tính.
+4. **Chạy kiểm tra** `typecheck`, `test`, `test:style`, `build` của FastDocs và `npm run check` của mdx-book; thử thêm bản build (`next start`), phần nào vai giả lập không dùng được ở bản build thì ghi lại.
+5. **Gộp các mục "chưa kiểm"** của M6.1 đến M6.4 thành một danh sách, gồm việc xem khung mô phỏng trong trang bài.
+6. Lưu kết quả thành bản đánh giá `docs/reviews/2026-12-03-m6-overall.md`, mỗi chỗ chưa đạt có mã F1, F2...
+
+**Chỗ lỗi hoặc chưa đẹp thì ghi và báo, chưa sửa**; bạn quyết sửa gì trước khi đóng mốc. Nếu thấy **lộ bài khóa** thì báo ngay, không đợi hết bước.
+
+**An toàn dữ liệu:** AI sao lưu `.local-data/db.json` trước khi thử và trả lại như cũ sau khi thử. Nếu thấy FastDocs có cấu hình khóa dịch vụ thật (Telegram, Supabase) thì dừng và hỏi, để không gửi gì ra ngoài.
+
+#### Đạt được
+
+Một bản đánh giá trả lời cho từng điều kiện của M6: đạt hay chưa, bằng chứng là gì, còn gì chưa kiểm; kèm khuyến nghị đóng mốc hay sửa trước.
+
+#### Chưa có (không làm ở bước này)
+
+Sửa mã, tính năng mới, thanh toán thật, Supabase thật, đăng nhập thật, đưa lên mạng.
+
+#### Chủ dự án tự kiểm (FastDocs ở cổng 3100; không chuyển tiền thật)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Vai **Học viên**, mở `/books/calculus-models`, mở một bài khóa | Màn hình khóa |
+| 2 | Ở trang sách bấm "Mua ngay", ở trang thanh toán bấm "Tôi đã chuyển khoản" rồi xác nhận | Đơn ghi nhận đã báo chuyển khoản |
+| 3 | Vai **Admin**, vào `/admin/orders`, bấm "Duyệt & Mở sách" rồi xác nhận | Đơn chuyển sang đã duyệt |
+| 4 | Vai **Học viên**, mở lại bài khóa và `/library` | Đọc được bài; sách có trong tủ sách |
+| 5 | Vai **Admin**, vào `/admin/entitlements`, bấm "Thu hồi quyền" của cuốn vừa mua; vai Học viên mở lại bài | Màn hình khóa trở lại |
+| 6 | Vai **Học viên**, mở một bài có mô phỏng của cuốn đang có quyền, bằng Chrome hoặc Edge của bạn | Khung mô phỏng hiện và thao tác được |
+| 7 | Đọc bản đánh giá | Chọn mã nào sửa trước khi đóng mốc, mã nào để sau |
+
+Nếu bước nào trong bảng không làm được vì web lỗi, đó là một phát hiện, ghi vào bản đánh giá.
+
+#### Không kiểm được
+
+Điện thoại thật, Firefox/Safari, Supabase thật, đăng nhập thật, thanh toán thật, tải nhiều người cùng lúc.
+
+**Đóng mốc M6** chỉ khi chủ dự án xác nhận.
+
 ### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
 
 Chủ dự án yêu cầu: **tạm dừng web bán sách (M6)**, tạo **một cuốn sách hoàn chỉnh** để tự kiểm tra chi tiết **mọi tính năng hiện có**. Đây là việc chen ngang lộ trình do chủ dự án quyết; M6 giữ nguyên trạng thái "chờ duyệt" và được làm tiếp khi chủ dự án bảo.
