@@ -55,6 +55,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M5.5 Xem tổng thể M5 | **Đạt** | 02/12/2026 | `06df0da` |
 | M5 Tương tác | **Đạt** (đã đóng) | 02/12/2026 | `06df0da` |
 | Sách kiểm thử đầy đủ `calculus-models` | **Đạt** | 02/12/2026 | `b595571` |
+| M6.1 Gắn mdx-books vào FastDocs (nơi lưu thư mục máy, 5 sách mẫu) | **Chờ bạn kiểm** | | `62b848b` (mdx-book), `89917ba` (fastdocs) |
 | Tốc độ trình đọc S0 (thước đo, test chặn lùi) | **Đạt** | 02/12/2026 | `709644a` |
 | Tốc độ trình đọc F1 (nhớ biên dịch theo cuốn) | **Đạt** | 02/12/2026 | `3738f29` |
 | Tốc độ trình đọc F2 (nhớ hình và mô phỏng trên đĩa) | **Đạt** | 02/12/2026 | `c4c699d` |
