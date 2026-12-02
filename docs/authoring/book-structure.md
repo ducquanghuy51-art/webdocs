@@ -250,3 +250,11 @@ theorem-list: true
 | Phụ lục có khối đánh số riêng (hiện đặt thành một chương thường) | Chưa xếp lịch |
 | Mô phỏng riêng đi kèm sách | M3, M5 |
 | Phiên bản khi đăng sách (do công cụ quản lý, không khai trong YAML; thiết kế ở [operations.md](../technical/operations.md)) | M3 |
+
+## 10. Sách mẫu trong `books/`
+
+| Sách | Dùng để |
+|---|---|
+| `books/calculus-intro` | Sách nhỏ mẫu: khai báo, đọc thử, bài khóa, danh sách định lý |
+| `books/block-samples` | "Sách thử khối": mỗi loại khối, hình, mô phỏng, âm thanh có một bài rời |
+| `books/calculus-models` | **Sách kiểm thử đầy đủ** "Giải tích qua mô hình" (nội dung do AI soạn **chỉ để kiểm tính năng, không để bán**): dùng mọi loại khối và mọi tính năng soạn bài trong một cuốn có bìa, 5 chương, đầu và cuối sách, chương đọc thử và chương khóa. Trang cuối "Sổ kiểm tính năng" chỉ từng tính năng ở đâu và phải thấy gì; trang đầu "Hướng dẫn kiểm thử" ghi lệnh. Test: `tests/calculus-models.test.ts`; `npm run test:host` cũng đăng và dò cuốn này |
