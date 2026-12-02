@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { LineCounter, parseDocument } from "yaml";
 
-import { assetPath, simulationPath, type ImageFile } from "../core/assets.ts";
+import { assetPath, mediaPath, simulationPath, type ImageFile } from "../core/assets.ts";
 import { DEFAULT_LEVELS, ID_PATTERN, type Level } from "../core/blocks.ts";
 import {
   FORMAT_VERSION,
@@ -16,6 +16,7 @@ import { CompileError } from "./errors.ts";
 import { numberBook, type ChapterSource, type LessonSource } from "./number-book.ts";
 import { parseLesson, type LoadedFigure } from "./parse-lesson.ts";
 import { isInside, readImage, type LoadedImage } from "./read-image.ts";
+import { readAudio, audioSource, type LoadedAudio } from "./read-audio.ts";
 import { readSimulation, simulationSource, type LoadedSimulation } from "./read-simulation.ts";
 import { figurePath, isImageSource, runFigure } from "./run-figure.ts";
 import { emptyStatementPage, fillStatementPage, hasStatements } from "./statement-list.ts";
@@ -231,8 +232,21 @@ export function compileBook(bookFolder: string): CompiledBook {
           simulations.push(loaded);
           return loaded;
         };
-        const parsed = parseLesson(readText(lessonFile), display(lessonFile), levels, load, "lesson", loadSimulation);
+        const audios: { full: string; loaded: LoadedAudio }[] = [];
+        const loadAudio = (src: string): LoadedAudio => {
+          const full = audioSource(lessonRoot, src);
+          const loaded = readAudio(full);
+          audios.push({ full, loaded });
+          return loaded;
+        };
+        const parsed = parseLesson(readText(lessonFile), display(lessonFile), levels, load, "lesson", loadSimulation, loadAudio);
         for (const { full } of found) keepImage(parsed.id, full);
+        // Âm thanh được ghi nhận sau, khi đã biết chắc id của bài.
+        for (const { full, loaded } of audios) {
+          if (loaded.warning) warnings.push(`${display(full)}: ${loaded.warning}`);
+          const target = mediaPath(parsed.id, loaded.file);
+          assets.set(target, { path: target, lessonId: parsed.id, file: loaded.file, bytes: loaded.bytes });
+        }
         // File mô phỏng được ghi nhận sau, khi đã biết chắc id của bài.
         for (const simulation of simulations) {
           const target = simulationPath(parsed.id, simulation.file);

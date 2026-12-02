@@ -214,6 +214,24 @@ export const BLOCKS = {
     ordinary: true,
     mayBeEmpty: true,
   },
+  /** Âm thanh tự lưu (M5 nhóm 2). Phần bên trong là bản ghi lời. Không đánh số. */
+  Audio: {
+    label: "Âm thanh",
+    requiredAttributes: ["src", "title", "description"],
+    optionalAttributes: ["id"],
+    allowedChildren: [],
+    ordinary: true,
+    mayBeEmpty: true,
+  },
+  /** Video nhúng từ YouTube hoặc Vimeo (M5 nhóm 2). Không đánh số. */
+  Video: {
+    label: "Video",
+    requiredAttributes: ["provider", "video", "title", "description"],
+    optionalAttributes: ["id", "start"],
+    allowedChildren: [],
+    ordinary: true,
+    mayBeEmpty: true,
+  },
   /** Một tài liệu tham khảo. Chỉ đặt trong trang phụ; đánh số chung cả cuốn. */
   Reference: {
     label: "Tài liệu",

@@ -4,23 +4,12 @@
 // cookie, bộ nhớ, hay trang cha.
 import type { ReactNode } from "react";
 
-import type { ContentBlock, InlineNode } from "../core/document.ts";
+import type { ContentBlock } from "../core/document.ts";
 import type { SimulationUrl } from "./links.ts";
+import { plainText } from "./plain-text.ts";
 
 /** Chuỗi `sandbox` duy nhất được dùng. Thêm bất kỳ token nào (nhất là `allow-same-origin`) là phá cách ly. */
 export const SIMULATION_SANDBOX = "allow-scripts";
-
-function plainText(nodes: readonly InlineNode[] | undefined): string {
-  if (!nodes) return "";
-  let out = "";
-  for (const node of nodes) {
-    if (node.type === "text" || node.type === "inlineCode") out += node.value;
-    else if (node.type === "emphasis" || node.type === "strong" || node.type === "link") out += plainText(node.children);
-    else if (node.type === "ref") out += node.text;
-    else out += " ";
-  }
-  return out.replace(/\s+/g, " ").trim();
-}
 
 interface SimulationViewProps {
   block: ContentBlock;

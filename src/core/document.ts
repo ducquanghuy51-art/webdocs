@@ -1,11 +1,11 @@
 // Dạng dữ liệu JSON mà compiler tạo ra và reader hiển thị.
 
-import type { FigureImage, ImageFile, SimulationFile } from "./assets.ts";
+import type { AudioFile, FigureImage, ImageFile, SimulationFile, VideoRef } from "./assets.ts";
 import type { BlockTag } from "./blocks.ts";
 import type { CodeLanguage } from "./languages.ts";
 
 /** Tăng số này khi dạng dữ liệu thay đổi không tương thích. */
-export const FORMAT_VERSION = 10;
+export const FORMAT_VERSION = 11;
 
 /** Một mẩu mã. `kind` chỉ có ở phần được tô màu. */
 export interface CodeToken {
@@ -44,6 +44,10 @@ export interface ContentBlock {
   image?: FigureImage;
   /** Chỉ có ở khối Simulation (M5 nhóm 1). */
   simulation?: SimulationFile;
+  /** Chỉ có ở khối Audio (M5 nhóm 2). */
+  audio?: AudioFile;
+  /** Chỉ có ở khối Video (M5 nhóm 2). */
+  video?: VideoRef;
   children: BlockNode[];
 }
 

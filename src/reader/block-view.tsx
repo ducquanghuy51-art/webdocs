@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 
 import type { ContentBlock } from "../core/document.ts";
 import { BookImage } from "./book-image.tsx";
-import type { AssetUrl, SimulationUrl } from "./links.ts";
+import { AudioView } from "./audio-view.tsx";
+import type { AssetUrl, MediaUrl, SimulationUrl } from "./links.ts";
+import { VideoView } from "./video-view.tsx";
 import { SimulationView } from "./simulation-view.tsx";
 
 interface BlockViewProps {
@@ -14,6 +16,7 @@ interface BlockViewProps {
   /** Chỉ khối Figure dùng ảnh có sẵn cần tới. */
   assetUrl?: AssetUrl;
   simulationUrl?: SimulationUrl;
+  mediaUrl?: MediaUrl;
 }
 
 /** Hình được phóng tối đa chừng này lần cỡ gốc: chữ 11 đơn vị trong hình thành khoảng 16px. */
@@ -40,7 +43,7 @@ function headParts(block: ContentBlock, title: ReactNode) {
 }
 
 /** Khung của một khối. Kiểu dáng do theme quyết, bám vào data-block và data-part. */
-export function BlockView({ block, title, children, after, assetUrl, simulationUrl }: BlockViewProps) {
+export function BlockView({ block, title, children, after, assetUrl, simulationUrl, mediaUrl }: BlockViewProps) {
   const kind = block.tag.toLowerCase();
 
   // Chứng minh thu gọn được, mở sẵn; trình duyệt lo bàn phím và trạng thái đóng mở.
@@ -94,6 +97,20 @@ export function BlockView({ block, title, children, after, assetUrl, simulationU
       <div data-block={kind}>
         <div data-part="body">{children}</div>
       </div>
+    );
+  }
+  if (block.tag === "Audio" && block.audio) {
+    return (
+      <AudioView block={block} title={title} mediaUrl={mediaUrl}>
+        {children}
+      </AudioView>
+    );
+  }
+  if (block.tag === "Video" && block.video) {
+    return (
+      <VideoView block={block} title={title}>
+        {children}
+      </VideoView>
     );
   }
   if (block.tag === "Simulation" && block.simulation) {

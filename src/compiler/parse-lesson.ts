@@ -17,7 +17,17 @@ import {
 } from "../core/blocks.ts";
 import type { BlockNode, ColumnAlign, ContentBlock, InlineNode } from "../core/document.ts";
 import { CODE_LANGUAGES, isCodeLanguage } from "../core/languages.ts";
-import { SIMULATION_HEIGHT, type ImageFile, type SimulationFile } from "../core/assets.ts";
+import {
+  isVideoId,
+  isVideoProvider,
+  SIMULATION_HEIGHT,
+  VIDEO_PROVIDERS,
+  VIDEO_START_MAX,
+  type AudioFile,
+  type ImageFile,
+  type SimulationFile,
+  type VideoRef,
+} from "../core/assets.ts";
 import type { CheckedSvg } from "./check-svg.ts";
 import { CompileError } from "./errors.ts";
 import { highlightCode } from "./highlight-code.ts";
@@ -99,6 +109,13 @@ export type FigureLoader = (src: string, idPrefix: string) => LoadedFigure;
 /** Đọc và kiểm file mô phỏng mà `src` trỏ tới; trả tên file đã đặt theo mã băm. Ném Error nếu hỏng. */
 export type SimulationLoader = (src: string) => { file: string };
 
+/** Đọc và kiểm file âm thanh mà `src` trỏ tới; trả tên file (`<mã băm>.<đuôi>`). Ném Error nếu hỏng. */
+export type AudioLoader = (src: string) => { file: string };
+
+const noAudio: AudioLoader = () => {
+  throw new Error("Trang phụ chưa nhận âm thanh.");
+};
+
 const noSimulation: SimulationLoader = () => {
   throw new Error("Trang phụ chưa nhận mô phỏng.");
 };
@@ -111,6 +128,7 @@ export function parseLesson(
   /** `page`: trang phụ đầu hoặc cuối sách. */
   kind: "lesson" | "page" = "lesson",
   loadSimulation: SimulationLoader = noSimulation,
+  loadAudio: AudioLoader = noAudio,
 ): ParsedLesson {
   let figureCount = 0;
   const ids: IdEntry[] = [];
@@ -351,6 +369,12 @@ export function parseLesson(
     if (tag === "Figure") {
       Object.assign(block, figureArt(node, attributes.get("src") as string, attributes.get("alt") as string));
     }
+    if (tag === "Audio") {
+      block.audio = audioFile(node, attributes.get("src") as string, attributes.get("description") as string);
+    }
+    if (tag === "Video") {
+      block.video = videoRef(node, attributes);
+    }
     if (tag === "Simulation") {
       block.simulation = simulationFile(node, attributes.get("src") as string, attributes.get("description") as string, attributes.get("height"));
     }
@@ -376,6 +400,42 @@ export function parseLesson(
     } catch (error) {
       return fail(node, `Hình ${src}: ${(error as Error).message}`);
     }
+  }
+
+  function audioFile(node: SyntaxNode, src: string, description: string): AudioFile {
+    if (!description.trim()) fail(node, "description không được để trống: hãy mô tả âm thanh bằng chữ.");
+    try {
+      return { file: loadAudio(src).file, lessonId: meta.id, description: description.trim() };
+    } catch (error) {
+      return fail(node, `Âm thanh ${src}: ${(error as Error).message}`);
+    }
+  }
+
+  function videoRef(node: SyntaxNode, attributes: Map<string, string>): VideoRef {
+    const provider = attributes.get("provider") as string;
+    if (!isVideoProvider(provider)) {
+      return fail(node, `provider "${provider}" chưa được hỗ trợ. Chỉ nhận: ${VIDEO_PROVIDERS.join(", ")}.`);
+    }
+    const video = attributes.get("video") as string;
+    if (!isVideoId(provider, video)) {
+      fail(
+        node,
+        provider === "youtube"
+          ? `video "${video}" sai dạng: mã YouTube gồm đúng 11 ký tự chữ, số, gạch ngang hoặc gạch dưới.`
+          : `video "${video}" sai dạng: mã Vimeo gồm 6 đến 12 chữ số.`,
+      );
+    }
+    const description = (attributes.get("description") as string).trim();
+    if (!description) fail(node, "description không được để trống: hãy mô tả video bằng chữ.");
+    const startValue = attributes.get("start");
+    let start: number | undefined;
+    if (startValue !== undefined) {
+      start = Number(startValue);
+      if (!/^\d+$/.test(startValue) || start > VIDEO_START_MAX) {
+        fail(node, `start phải là số nguyên giây từ 0 đến ${VIDEO_START_MAX}.`);
+      }
+    }
+    return { provider, video, description, ...(start ? { start } : {}) };
   }
 
   function simulationFile(node: SyntaxNode, src: string, description: string, height: string | undefined): SimulationFile {

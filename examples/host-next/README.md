@@ -12,5 +12,6 @@ Không chạy trực tiếp ở thư mục này: `package.json` tham chiếu `md
 | `app/[book]/[lesson]/page.jsx` | Trang bài: đọc qua cổng, bài khóa hiện màn hình khóa |
 | `app/[book]/search/page.jsx` | Trang tìm kiếm: `gate.search`, `SearchForm`, `SearchResults` (chạy cả khi tắt JavaScript) |
 | `app/api/asset/route.js` | Trả ảnh qua cổng (kiểm quyền bài chứa ảnh) |
+| `app/api/media/route.js` | Trả âm thanh qua cổng, có Range (206/416) |
 | `app/api/simulation/route.js` | Trả file mô phỏng qua cổng, đặt nguyên văn tiêu đề bảo mật |
 | `app/api/as/route.js` | Đặt cookie giả lập người đọc |

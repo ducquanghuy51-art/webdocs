@@ -13,7 +13,7 @@ import { PublishedPreview } from "../../../../components/published-preview";
 import { ThemedArea } from "../../../../components/theme-choice";
 import { currentUser, gate, lockVariant } from "../../../../lib/published";
 import { publishedAssetUrl } from "../../../../lib/published-url";
-import { publishedSimulationUrl } from "../../../../lib/simulation-url";
+import { publishedMediaUrl, publishedSimulationUrl } from "../../../../lib/simulation-url";
 
 export const dynamic = "force-dynamic";
 
@@ -68,6 +68,7 @@ export default async function PublishedLessonPage({
               lessonHref={lessonHref}
               assetUrl={publishedAssetUrl(id)}
               simulationUrl={publishedSimulationUrl(id)}
+              mediaUrl={publishedMediaUrl(id)}
             />
             {result.lesson.part ? null : <LessonDone bookId={id} lessonId={result.lesson.id} />}
             <LessonNav book={catalog.book} lessonId={result.lesson.id} lessonHref={lessonHref} bookHref={base} />

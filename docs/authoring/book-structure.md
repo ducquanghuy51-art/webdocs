@@ -48,6 +48,7 @@ books/derivative/
 | Thư mục chương | Có ít nhất một | Chứa `chapter.yaml` và các thư mục bài |
 | Thư mục bài | Mỗi chương có ít nhất một | Chứa đúng một `lesson.mdx` |
 | `*.fig.ts` | Không | Mỗi file một hình, đặt cạnh `lesson.mdx`; cách viết ở [syntax.md](syntax.md), mục `Figure`. Thư mục sách có hình phải nằm trong dự án đã cài thư viện vẽ |
+| `*.mp3`, `*.m4a`, `*.ogg`, `*.wav` (âm thanh) | Không | File âm thanh của bài (tối đa 10 MB), dùng bằng thẻ `Audio` (xem [syntax.md](syntax.md)). Nằm trong thư mục bài |
 | `*.html` (mô phỏng) | Không | File mô phỏng tự đủ của bài, ví dụ `pendulum.html`; dùng bằng thẻ `Simulation` (xem [syntax.md](syntax.md)). Nằm ngay trong thư mục bài, cạnh `lesson.mdx` |
 | `images/` | Không | Ảnh của bài (cách dùng ở [syntax.md](syntax.md), mục `Figure`); `images/` ở gốc là chỗ nên để ảnh bìa |
 

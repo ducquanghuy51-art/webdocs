@@ -5,7 +5,7 @@ import type { BlockNode, InlineNode } from "../core/document.ts";
 import { BlockView } from "./block-view.tsx";
 import { CodeView } from "./code-view.tsx";
 import { ExerciseView } from "./exercise-view.tsx";
-import type { AssetUrl, SimulationUrl } from "./links.ts";
+import type { AssetUrl, MediaUrl, SimulationUrl } from "./links.ts";
 import { renderInline, type InlineContext } from "./render-inline.tsx";
 import { SolutionsTabs } from "./solutions-tabs.tsx";
 import { StatementList } from "./statement-list.tsx";
@@ -18,6 +18,7 @@ export interface BlockContext extends InlineContext {
   anchors: ReadonlyMap<BlockNode, string>;
   assetUrl?: AssetUrl;
   simulationUrl?: SimulationUrl;
+  mediaUrl?: MediaUrl;
 }
 export function renderBlocks(nodes: BlockNode[], context: BlockContext): ReactNode {
   return nodes.map((node, index) => {
@@ -111,6 +112,7 @@ export function renderBlocks(nodes: BlockNode[], context: BlockContext): ReactNo
             block={node}
             assetUrl={context.assetUrl}
             simulationUrl={context.simulationUrl}
+            mediaUrl={context.mediaUrl}
             title={node.title ? renderInline(node.title, context) : null}
           >
             {renderBlocks(node.children, context)}

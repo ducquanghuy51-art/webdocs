@@ -116,10 +116,10 @@ describe("biên dịch thẻ Simulation", () => {
     expect(JSON.stringify(block.children)).toContain("Chú thích của mô phỏng.");
   });
 
-  it("FORMAT_VERSION là 10 và thẻ Simulation đã khai", () => {
-    expect(FORMAT_VERSION).toBe(10);
+  it("FORMAT_VERSION mới và thẻ Simulation đã khai", () => {
+    expect(FORMAT_VERSION).toBeGreaterThanOrEqual(10);
     expect(BLOCKS.Simulation.requiredAttributes).toEqual(["src", "title", "description"]);
-    expect(compileBook(book(`${TAG}\n`)).book.formatVersion).toBe(10);
+    expect(compileBook(book(`${TAG}\n`)).book.formatVersion).toBe(FORMAT_VERSION);
   });
 
   const lineOfTag = (message: string) => /lesson\.mdx:(\d+):(\d+)/.exec(message);
@@ -203,7 +203,8 @@ describe("khung cách ly", () => {
       .filter((e) => e.isFile() && /\.tsx?$/.test(e.name))
       .map((e) => path.join(e.parentPath, e.name))
       .filter((f) => /sandbox\s*=/.test(readFileSync(f, "utf8")));
-    expect(hits.map((f) => path.basename(f))).toEqual(["simulation-view.tsx"]);
+    // Mô phỏng (cách ly chặt) và video nhúng (sandbox riêng, xem video-player.tsx); không nơi nào khác được khai sandbox.
+    expect(hits.map((f) => path.basename(f)).sort()).toEqual(["simulation-view.tsx", "video-player.tsx"]);
   });
 
   it("SimulationView độc lập: mô tả chứa ký tự đặc biệt được thoát", () => {

@@ -7,7 +7,11 @@
 import {
   assetContentType,
   DEFAULT_RESULT_LIMIT,
+  isMediaFile,
   isSimulationFile,
+  mediaContentType,
+  mediaHeaders,
+  mediaPath,
   simulationPath,
   SIMULATION_HEADERS,
   findPreview,
@@ -94,6 +98,13 @@ export type SimulationResult =
   | { status: "notfound" }
   | { status: "error" };
 
+/** Âm thanh: `headers` gồm kiểu nội dung, `Accept-Ranges`, `nosniff`, `Cache-Control`; web trả từng đoạn bằng `serveRange`. */
+export type MediaResult =
+  | { status: "ok"; bytes: Uint8Array; contentType: string; headers: Record<string, string>; cache: CacheHint }
+  | { status: "locked" }
+  | { status: "notfound" }
+  | { status: "error" };
+
 export type PreviewGateResult = PreviewResult | { status: "notfound" };
 
 /** Kiểu nằm ở `core` (`SearchOutcome`) để thành phần hiển thị dùng được; tên cũ giữ cho bên dùng cổng đọc. */
@@ -110,6 +121,8 @@ export interface ReaderGate<U> {
   /** `lessonId` là bài chứa ảnh; `null` cho ảnh bìa (luôn công khai). */
   asset(bookId: string, lessonId: string | null, file: string, user: U): Promise<AssetResult>;
   preview(bookId: string, lessonId: string, targetId: string, user: U): Promise<PreviewGateResult>;
+  /** File âm thanh: quyền đi theo bài chứa âm thanh. */
+  media(bookId: string, lessonId: string, file: string, user: U): Promise<MediaResult>;
   /** File HTML của một mô phỏng: quyền đi theo bài chứa mô phỏng. */
   simulation(bookId: string, lessonId: string, file: string, user: U): Promise<SimulationResult>;
 }
@@ -261,6 +274,22 @@ export function createReaderGate<U>(options: ReaderGateOptions<U>): ReaderGate<U
         if (decision === "locked") return { status: "locked" };
         const bytes = await readListed(bookId, snap, `assets/${lessonId}/${file}`);
         return bytes ? { status: "ok", bytes, contentType: type, cache: page.access === "free" ? "public" : "private" } : { status: "notfound" };
+      }, { status: "error" }),
+
+    media: (bookId, lessonId, file, user) =>
+      guarded<MediaResult>(async () => {
+        const type = mediaContentType(file);
+        if (!LESSON_ID.test(lessonId) || !isMediaFile(file) || !type) return { status: "notfound" };
+        const snap = await snapshot(bookId);
+        const page = snap?.pages.get(lessonId);
+        if (!snap || !page) return { status: "notfound" };
+        const decision = await decide(bookId, page, user);
+        if (decision === "error") return { status: "error" };
+        if (decision === "locked") return { status: "locked" };
+        const bytes = await readListed(bookId, snap, mediaPath(lessonId, file));
+        if (!bytes) return { status: "notfound" };
+        const cache: CacheHint = page.access === "free" ? "public" : "private";
+        return { status: "ok", bytes, contentType: type, headers: mediaHeaders(type, cache), cache };
       }, { status: "error" }),
 
     simulation: (bookId, lessonId, file, user) =>

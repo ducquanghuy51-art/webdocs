@@ -2,6 +2,13 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## 0.28.0: âm thanh và video (M5 nhóm 2)
+- **Phá vỡ:** `FORMAT_VERSION` lên **11** (thêm khối `Audio`, `Video`; trường `audio`, `video` của khối). Bản thư viện cũ gặp sách có hai khối này không hiểu chúng; sách đã đăng ở 9 hoặc 10 vẫn đọc được bằng bản mới. Bên đọc từ chối khi `formatVersion` lớn hơn số của gói.
+- Thêm thẻ `Audio` (`src`, `title`, `description`, bản ghi lời ở phần bên trong) và `Video` (`provider` là `youtube` hoặc `vimeo`, `video`, `title`, `description`, `start`). Âm thanh: `.mp3`, `.m4a`, `.ogg`, `.wav`, kiểm cả nội dung, tối đa 10 MB, ghi thành tài sản `media/<id bài>/<mã>.<đuôi>`. Video: địa chỉ do thư viện dựng; **khung chỉ được dựng khi người đọc bấm "Xem video"** (`VideoPlayer`, thành phần chạy trên trình duyệt `"use client"`; một `<iframe>` đặt sẵn trong `<details>` đóng vẫn bị Chromium tải). Tắt JavaScript: dùng liên kết "Xem trên YouTube" luôn có bên dưới.
+- `mdx-books/reader`: `LessonView` nhận thêm `mediaUrl`; kiểu `MediaUrl`. `mdx-books/server`: cổng đọc có việc thứ bảy `gate.media(sách, bài, file, người)`. `mdx-books/core`: `parseByteRange`, `serveRange`, `mediaHeaders`, `mediaPath`, `isMediaFile`, `mediaContentType`, `videoEmbedUrl`, `videoWatchUrl`, `isVideoId`.
+- **Web phải làm:** đường trả âm thanh gọi `gate.media`, đặt nguyên văn `headers` (có `Cache-Control: ..., no-transform` để bộ nén của máy chủ không làm sai `Content-Range`), rồi trả từng đoạn bằng `serveRange` (206/416) để người nghe tua được; nếu có Content-Security-Policy riêng, cho phép `frame-src https://www.youtube-nocookie.com https://player.vimeo.com` và `media-src 'self'`. Video **không** được cổng đọc bảo vệ.
+- `examples/host-next` có đường `app/api/media`; `npm run test:host` dò thêm âm thanh và video.
+
 ## 0.27.0: mô phỏng trong khung cách ly (M5 nhóm 1)
 - **Phá vỡ:** `FORMAT_VERSION` lên **10** (thêm khối `Simulation`, trường `simulation` của khối). Bản thư viện cũ gặp sách có `Simulation` không hiểu khối này; sách đã đăng ở 9 vẫn đọc được bằng bản mới. Quy ước kiểm phiên bản: xem `versioning.md` và `host-guide.md` (mục 5).
 - Thêm thẻ `Simulation` (`src`, `title`, `description`, `height`, `id`); compiler đọc file `.html` tự đủ (tối đa 2 MB, không tải gì ngoài file), đặt tên theo mã băm, ghi thành tài sản `simulations/<id bài>/<mã>.html`.

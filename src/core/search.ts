@@ -126,7 +126,7 @@ function walkNodes(nodes: readonly BlockNode[], walk: Walk, scope: Scope, topLev
         const inner: Scope = { target: own ?? scope.target, label };
         const title = node.title ? clean(inlineText(node.title, [])) : "";
         if (title || node.number) add(walk, title ? `${label}: ${title}` : label, "block-title", inner);
-        const alt = node.figure?.alt ?? node.image?.alt ?? node.simulation?.description;
+        const alt = node.figure?.alt ?? node.image?.alt ?? node.simulation?.description ?? node.audio?.description ?? node.video?.description;
         if (alt) add(walk, alt, "alt", inner);
         walkNodes(node.children, walk, inner, false, false);
         break;

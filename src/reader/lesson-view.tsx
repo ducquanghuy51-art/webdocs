@@ -1,6 +1,6 @@
 import type { LessonDocument } from "../core/document.ts";
 import { LessonHeader } from "./lesson-header.tsx";
-import type { AssetUrl, LessonHref, LinkComponent, SimulationUrl } from "./links.ts";
+import type { AssetUrl, LessonHref, LinkComponent, MediaUrl, SimulationUrl } from "./links.ts";
 import { renderBlocks, type BlockContext } from "./render-blocks.tsx";
 import { lessonSections } from "./sections.ts";
 interface LessonViewProps {
@@ -12,14 +12,17 @@ interface LessonViewProps {
   assetUrl?: AssetUrl;
   /** Địa chỉ file mô phỏng (xem `SimulationUrl`). Không khai thì chỗ mô phỏng hiện mô tả bằng chữ. */
   simulationUrl?: SimulationUrl;
+  /** Địa chỉ file âm thanh (xem `MediaUrl`). Không khai thì chỗ âm thanh hiện mô tả bằng chữ. */
+  mediaUrl?: MediaUrl;
 }
 
-export function LessonView({ lesson, lessonHref, linkComponent, assetUrl, simulationUrl }: LessonViewProps) {
+export function LessonView({ lesson, lessonHref, linkComponent, assetUrl, simulationUrl, mediaUrl }: LessonViewProps) {
   const context: BlockContext = {
     lessonId: lesson.id,
     lessonHref,
     assetUrl,
     simulationUrl,
+    mediaUrl,
     Link: linkComponent ?? "a",
     anchors: new Map(lessonSections(lesson).map(({ anchor, heading }) => [heading, anchor])),
   };

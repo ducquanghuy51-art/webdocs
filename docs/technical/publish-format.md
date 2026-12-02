@@ -16,6 +16,7 @@
       book.json
       lessons/<id bài>.json
       simulations/<id bài>/<mã>.html      (mô phỏng, từ 0.27.0)
+      media/<id bài>/<mã>.<mp3|m4a|ogg|wav>   (âm thanh, từ 0.28.0)
       assets/<id bài>/<mã>.png|jpg|webp
       assets/_book/<mã>.png|jpg|webp     (ảnh bìa)
     r2/ ...

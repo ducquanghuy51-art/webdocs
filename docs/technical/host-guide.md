@@ -109,6 +109,10 @@ return (
 
 Thêm đường trả mô phỏng (`examples/host-next/app/api/simulation/route.js`): gọi `gate.simulation`, **đặt nguyên văn `result.headers`**, rồi đưa `simulationUrl` vào `LessonView`. Chi tiết và lý do: [reader-gate.md](reader-gate.md) mục "Mô phỏng".
 
+### Âm thanh và video
+
+Thêm đường trả âm thanh (`examples/host-next/app/api/media/route.js`): gọi `gate.media`, đặt `result.headers`, trả từng đoạn bằng `serveRange` (206/416); đưa `mediaUrl` vào `LessonView`. Video không cần đường riêng (khung nhúng từ nhà cung cấp); nếu có Content-Security-Policy, cho phép `frame-src` tới YouTube và Vimeo. Chi tiết: [reader-gate.md](reader-gate.md) mục "Âm thanh và video".
+
 ## 5. Kiểm phiên bản dữ liệu
 
 Thư viện chưa tự kiểm `formatVersion` của bài khi đọc. Web nên so với `FORMAT_VERSION` của gói đã cài (xem [versioning.md](versioning.md)). **Từ 0.27.0 (`FORMAT_VERSION` 10) nên từ chối khi `formatVersion` LỚN HƠN số của gói** (sách dựng bằng thư viện mới hơn); số nhỏ hơn vẫn đọc được:

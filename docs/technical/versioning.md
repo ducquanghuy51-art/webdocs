@@ -19,7 +19,7 @@ Dữ liệu sách đã đăng có hai số riêng, **không đi theo số của 
 
 | Số | Nằm ở | Hiện là | Tăng khi |
 |---|---|---|---|
-| `FORMAT_VERSION` | `book.json`, từng `lessons/<id>.json` (`formatVersion`); hằng số trong `mdx-books/core` | **10** | Dạng JSON của bài hoặc sách đổi không tương thích (thêm loại nút, đổi tên trường) |
+| `FORMAT_VERSION` | `book.json`, từng `lessons/<id>.json` (`formatVersion`); hằng số trong `mdx-books/core` | **11** | Dạng JSON của bài hoặc sách đổi không tương thích (thêm loại nút, đổi tên trường) |
 | `publishFormat` | `current.json`, `manifest.json`, `provenance.json`; hằng số `PUBLISH_FORMAT` | **1** | Cách bố trí thư mục đã đăng hoặc dạng `manifest.json` đổi không tương thích |
 
 Quy tắc:

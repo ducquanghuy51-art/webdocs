@@ -9,7 +9,7 @@ import { DemoPreview } from "../../../../components/demo-preview";
 import { ErrorBox } from "../../../../components/error-box";
 import { ThemedArea } from "../../../../components/theme-choice";
 import { demoAssetUrl } from "../../../../lib/asset-url";
-import { demoSimulationUrl } from "../../../../lib/simulation-url";
+import { demoMediaUrl, demoSimulationUrl } from "../../../../lib/simulation-url";
 import { loadLesson } from "../../../../lib/books";
 
 export const dynamic = "force-dynamic";
@@ -48,6 +48,7 @@ export default async function LessonFramePage({
               lessonHref={lessonHref}
               assetUrl={demoAssetUrl(bookPath)}
               simulationUrl={demoSimulationUrl(bookPath)}
+              mediaUrl={demoMediaUrl(bookPath)}
             />
             {document.part ? null : <LessonDone bookId={bookData.id} lessonId={document.id} />}
             <LessonNav

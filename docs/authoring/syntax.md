@@ -635,6 +635,47 @@ Phần bên trong thẻ là chú thích, có thể để trống (`<Simulation .
 **Bài khóa:** file mô phỏng đi theo quyền đọc của bài chứa nó, như ảnh.
 
 **Ví dụ:** `books/block-samples/chapter-01/06-simulations/` có con lắc đơn (`pendulum.html`) và mô phỏng **thử tấn công** (`attack.html`), nơi trang tự thử làm các việc bị cấm và ghi BỊ CHẶN hay THÀNH CÔNG cho từng việc.
+### `Audio` và `Video`: âm thanh và video
+
+**`Audio`: âm thanh tự lưu.** File nằm trong thư mục bài và đi theo sách (qua cổng đọc như ảnh).
+
+```mdx
+<Audio id="audio-tone" src="./tone.wav" title="Âm chuẩn 440 Hz" description="Một âm thuần 440 Hz kéo dài một giây.">
+
+Bản ghi lời: một âm thuần, không có lời nói.
+
+</Audio>
+```
+
+| Thuộc tính | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `src` | Có | File trong thư mục bài, bắt đầu bằng `./`; đuôi `.mp3`, `.m4a`, `.ogg` hoặc `.wav` |
+| `title` | Có | Tên đoạn âm thanh |
+| `description` | Có | Mô tả bằng chữ, luôn hiện |
+| `id` | Không | Mã khối, giữ ổn định khi đăng |
+
+Phần bên trong thẻ là **bản ghi lời** (hiện trong mục gập "Bản ghi lời"), có thể để trống. Giới hạn: **tối đa 10 MB** (cảnh báo trên 3 MB). Compiler kiểm **cả nội dung** (không chỉ đuôi): file `.mp3` thực chất là WAV bị từ chối. Trình phát không tải gì trước khi người đọc bấm phát.
+
+**`Video`: video nhúng từ YouTube hoặc Vimeo.** Video **không nằm trong sách**; thư viện dựng địa chỉ khung từ mã, không nhận địa chỉ tự do.
+
+```mdx
+<Video id="video-essence" provider="youtube" video="WUvTyaaNkzM" title="Cốt lõi của giải tích"
+  description="Video của kênh 3Blue1Brown giới thiệu giải tích." start="75" />
+```
+
+| Thuộc tính | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `provider` | Có | `youtube` hoặc `vimeo` (nơi khác: lỗi) |
+| `video` | Có | Mã video. YouTube: đúng 11 ký tự chữ, số, `-`, `_`. Vimeo: 6 đến 12 chữ số |
+| `title`, `description` | Có | Tên và mô tả bằng chữ |
+| `start` | Không | Giây bắt đầu, số nguyên từ 0 đến 86399 |
+| `id` | Không | Mã khối |
+
+Phần bên trong thẻ là chú thích. **Mở trang không gửi gì cho nhà cung cấp**: khung chỉ được dựng khi người đọc bấm "Xem video" (đóng lại thì gỡ khung, video dừng). Khi tắt JavaScript không có khung: dùng liên kết "Xem trên YouTube" (hoặc Vimeo) luôn có bên dưới.
+
+**Video không được bảo vệ như bài khóa.** Mã video nằm trong bài nên khách không thấy (cổng đọc chặn), nhưng ai biết mã đều xem được trên YouTube hay Vimeo. Hãy chọn chế độ **không công khai** hoặc **giới hạn tên miền** ở nhà cung cấp nếu nội dung cần giữ kín.
+
+**Ví dụ:** `books/block-samples/chapter-01/07-media/` (âm thuần 440 Hz do mã tạo, và một video YouTube công khai).
 ### `Ref`: dẫn chiếu
 
 | Thuộc tính | Bắt buộc | Ý nghĩa |
@@ -796,4 +837,4 @@ Thay đổi cú pháp về sau phải được chủ dự án duyệt.
 | Phần | Khi nào |
 |---|---|
 | Trích dẫn kèm số trang; chỉ mục theo từ khóa; thuật ngữ, ký hiệu tự gom; phụ lục có khối đánh số riêng; hình trong trang phụ | Chưa xếp lịch |
-| Video, âm thanh (M5 nhóm 2); mô phỏng viết bằng TypeScript với `fast*`, 3D, cấu tạo phân tử (M5 nhóm 3 và 4). `Simulation` (mô phỏng HTML tự đủ) đã có từ M5 nhóm 1 | M5 |
+| Mô phỏng viết bằng TypeScript với `fast*`, 3D, cấu tạo phân tử (M5 nhóm 3 và 4). `Simulation` (M5 nhóm 1), `Audio` và `Video` (M5 nhóm 2) đã có | M5 |

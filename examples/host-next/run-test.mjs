@@ -238,6 +238,49 @@ try {
   }
   pass("đường dò mô phỏng lạ (tên lạ, bài khác, sách khác, ..) đều báo không có");
 
+  // ---- Âm thanh và video ----
+  const mediaPage = "/block-samples/sample-media";
+  const videoId = "WUvTyaaNkzM";
+  const buyerMedia = await get(mediaPage, { cookie: buyer });
+  const audioTag = /<audio [^>]*>/.exec(buyerMedia.text)?.[0] ?? "";
+  expect(buyerMedia.status === 200 && audioTag.includes("controls") && audioTag.includes('preload="none"'), "người mua: bài phải có <audio controls preload=\"none\">");
+  expect(buyerMedia.text.includes('<details data-part="player">') && !buyerMedia.text.includes('<details data-part="player" open'), "video phải nằm trong <details> đóng (chỉ tải khi bấm)");
+  // Mở trang chưa bấm thì KHÔNG được có khung nào (không gửi yêu cầu nào tới YouTube); khung chỉ được dựng khi bấm.
+  expect(!buyerMedia.text.includes("<iframe") && !buyerMedia.text.includes("allow-top-navigation"), "trang chưa bấm Xem video thì không được có <iframe> của nhà cung cấp");
+  expect(buyerMedia.text.includes("Xem trên YouTube"), "thiếu liên kết dự phòng tới YouTube");
+  pass("người mua: <audio controls preload=none>, video trong <details> đóng và chưa có khung nào (chưa gửi gì cho YouTube)");
+
+  const guestMedia = await get(mediaPage, { cookie: guest });
+  const guestMediaFlight = await get(`${mediaPage}?_rsc=probe`, { cookie: guest, headers: { RSC: "1" }, follow: true });
+  expect(guestMedia.status === 200 && guestMedia.text.includes("lock-card") && !guestMedia.text.includes(videoId) && !guestMedia.text.includes("<audio"), "khách: bài khóa không được lộ mã video hay âm thanh trong HTML");
+  expect(guestMediaFlight.status === 200 && guestMediaFlight.type.includes("text/x-component") && !guestMediaFlight.text.includes(videoId), "khách: dữ liệu trang (RSC) của bài khóa lộ mã video");
+  pass("khách: bài khóa không có mã video, không có <audio> (HTML và dữ liệu RSC)");
+
+  const audioUrl = /src="([^"]+)"/.exec(audioTag)[1].replaceAll("&amp;", "&");
+  const asGuestAudio = await fetch(`${BASE}${audioUrl}`, { headers: { cookie: guest, range: "bytes=0-99" } });
+  expect(asGuestAudio.status === 403, `khách phải bị từ chối khi lấy âm thanh (nhận ${asGuestAudio.status})`);
+  pass("khách: địa chỉ âm thanh trả 403");
+
+  const wholeAudio = await fetch(`${BASE}${audioUrl}`, { headers: { cookie: buyer } });
+  const wholeBytes = Buffer.from(await wholeAudio.arrayBuffer());
+  expect(wholeAudio.status === 200 && wholeAudio.headers.get("content-type") === "audio/wav" && wholeAudio.headers.get("accept-ranges") === "bytes" && wholeAudio.headers.get("x-content-type-options") === "nosniff", "người mua: âm thanh phải 200, audio/wav, Accept-Ranges, nosniff");
+  expect(wholeBytes.length > 1000 && wholeBytes.toString("latin1", 0, 4) === "RIFF" && (wholeAudio.headers.get("cache-control") ?? "").includes("no-store") && (wholeAudio.headers.get("cache-control") ?? "").includes("no-transform") && !wholeAudio.headers.get("content-encoding"), `người mua: nội dung âm thanh sai (RIFF, no-store, no-transform, không nén): ${wholeBytes.length} byte, cache-control=${wholeAudio.headers.get("cache-control")}, content-encoding=${wholeAudio.headers.get("content-encoding")}, content-length=${wholeAudio.headers.get("content-length")}`);
+  const part = await fetch(`${BASE}${audioUrl}`, { headers: { cookie: buyer, range: "bytes=0-99" } });
+  const partBytes = Buffer.from(await part.arrayBuffer());
+  expect(part.status === 206 && partBytes.length === 100 && part.headers.get("content-range") === `bytes 0-99/${wholeBytes.length}` && partBytes.equals(wholeBytes.subarray(0, 100)), `Range bytes=0-99 phải trả 206, đúng 100 byte, Content-Range đúng (nhận ${part.status}, ${partBytes.length} byte, ${part.headers.get("content-range")})`);
+  const tail = await fetch(`${BASE}${audioUrl}`, { headers: { cookie: buyer, range: "bytes=-50" } });
+  expect(tail.status === 206 && Buffer.from(await tail.arrayBuffer()).equals(wholeBytes.subarray(wholeBytes.length - 50)), "Range bytes=-50 phải trả 50 byte cuối");
+  const beyond = await fetch(`${BASE}${audioUrl}`, { headers: { cookie: buyer, range: "bytes=99999999-" } });
+  expect(beyond.status === 416 && beyond.headers.get("content-range") === `bytes */${wholeBytes.length}`, `Range vượt cỡ phải trả 416 (nhận ${beyond.status})`);
+  pass("người mua: âm thanh 200 đủ tiêu đề; Range trả 206 đúng đoạn, 416 khi vượt cỡ");
+
+  const mediaQuery = (extra) => `/api/media?${new URLSearchParams({ book: "block-samples", lesson: "sample-media", ...extra })}`;
+  const audioFile = /file=([0-9a-f]{32}\.wav)/.exec(audioUrl)[1];
+  for (const probe of [mediaQuery({ file: "../book.json" }), mediaQuery({ file: "tone.wav" }), mediaQuery({ file: audioFile.replace(".wav", ".mp3") }), mediaQuery({ file: audioFile, lesson: "sample-images" }), mediaQuery({ file: audioFile, lesson: "../x" }), mediaQuery({ file: audioFile, book: "khong-co" })]) {
+    const response = await get(probe, { cookie: buyer });
+    expect(response.status === 404, `đường dò âm thanh phải báo không có: ${probe} (nhận ${response.status})`);
+  }
+  pass("đường dò âm thanh lạ đều báo không có");
   const image = await fetch(`${BASE}/api/asset?${new URLSearchParams({ book: "calculus-intro", file: cover })}`, { headers: { cookie: guest } });
   expect(image.status === 200 && (image.headers.get("content-type") ?? "").startsWith("image/"), "khách phải xem được ảnh bìa");
   pass("khách: ảnh bìa xem được");

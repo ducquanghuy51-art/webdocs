@@ -14,7 +14,7 @@ const gate = createReaderGate<MyUser>({
 });
 ```
 
-Cổng có **sáu việc**. Mỗi việc nhận "người đọc" (kiểu tùy web, thư viện không đọc nó) và **tự kiểm quyền**:
+Cổng có **bảy việc**. Mỗi việc nhận "người đọc" (kiểu tùy web, thư viện không đọc nó) và **tự kiểm quyền**:
 
 | Việc | Trả về |
 |---|---|
@@ -22,6 +22,7 @@ Cổng có **sáu việc**. Mỗi việc nhận "người đọc" (kiểu tùy w
 | `lesson(sách, bài, người)` | `ok` (nội dung bài, `cache`); `locked` (chỉ id, tên bài, tên chương, `access`: **không có nội dung**); `notfound`; `error` |
 | `asset(sách, bài hoặc null, file, người)` | `ok` (byte, kiểu nội dung, `cache`); `locked`; `notfound`; `error`. `null` là ảnh bìa, luôn công khai |
 | `preview(sách, bài, id đích, người)` | Câu trả lời cho ô xem nhanh: `ok` (phần đích), `locked`, `error`, hoặc `notfound` |
+| `media(sách, bài, file, người)` | File âm thanh: `ok` (byte, `contentType`, **`headers`**, `cache`), `locked`, `notfound`, `error`. Quyền theo **bài chứa âm thanh** (như ảnh). Web trả từng đoạn bằng `serveRange`. Chi tiết ở mục "Âm thanh và video" bên dưới |
 | `simulation(sách, bài, file, người)` | File HTML của một mô phỏng: `ok` (byte, **`headers` bắt buộc**, `cache`), `locked`, `notfound`, `error`. Quyền đi theo **bài chứa mô phỏng** (như ảnh). Chi tiết ở mục "Mô phỏng" bên dưới |
 | `search(sách, truy vấn, người, {limit?})` | Kết quả tìm kiếm đã lọc theo quyền: `ok` (danh sách), `invalid`, `noindex`, `notfound`, `error`. Người chưa có quyền chỉ khớp được tên bài và tên chương của bài khóa. Chi tiết: [search.md](search.md) |
 
@@ -44,6 +45,15 @@ Mô phỏng là mã do tác giả sách viết, chạy trên máy người đọ
 3. **Quyền:** `gate.simulation` kiểm quyền bài chứa mô phỏng; bài khóa: khách nhận `locked` (trả 403, không có nội dung).
 
 Mô phỏng nên là **một file tự đủ** (không tải gì ngoài file). Lý do kỹ thuật: khung cách ly có nguồn gốc "rỗng", nên các yêu cầu **do mô phỏng phát ra** không mang cookie đăng nhập của web; chỉ yêu cầu mở khung (do trang cha phát ra) mang cookie.
+
+## 2c. Âm thanh và video (M5 nhóm 2)
+
+**Âm thanh** đi qua cổng như ảnh, **web làm đủ ba việc**:
+1. Đường trả âm thanh gọi `gate.media`; bài khóa: khách nhận `locked` (trả 403).
+2. Đặt nguyên văn `result.headers` (`Content-Type`, `Accept-Ranges: bytes`, `X-Content-Type-Options: nosniff`, `Cache-Control` có `no-transform`).
+3. **Trả từng đoạn (Range)** bằng `serveRange(cỡ, tiêu đề Range, result.headers)` (`mdx-books/core`): kết quả có `status` (200, 206, 416), `headers` (kèm `Content-Range`, `Content-Length`) và `range` (đoạn byte cần cắt). Không có Range thì trình duyệt khó tua. **`no-transform` quan trọng**: máy chủ như Next.js tự nén gzip phản hồi, mà nén một đoạn 206 làm sai `Content-Range` (đã gặp khi thử).
+
+**Video** chỉ là một khung nhúng từ YouTube hoặc Vimeo, **không đi qua cổng đọc và không được cổng bảo vệ**: mã video nằm trong bài (khách không thấy vì cổng chặn cả bài), nhưng ai biết mã đều xem được ở nhà cung cấp; tác giả nên dùng chế độ không công khai hoặc giới hạn tên miền. Nếu web có Content-Security-Policy riêng, cần cho phép `frame-src https://www.youtube-nocookie.com https://player.vimeo.com` và `media-src 'self'`. Mở trang **không** gửi yêu cầu nào tới nhà cung cấp: khung chỉ được dựng khi người đọc bấm "Xem video".
 
 ## 3. Bộ nhớ đệm
 

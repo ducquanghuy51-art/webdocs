@@ -22,4 +22,10 @@ export type LinkComponent = ElementType;
  */
 export type SimulationUrl = (simulation: { lessonId: string; file: string }) => string;
 
+/**
+ * Từ một file âm thanh ra địa chỉ. Máy chủ trả file phải gọi `gate.media` (kiểm quyền bài chứa âm thanh) và trả từng đoạn
+ * bằng `serveRange` để người nghe tua được.
+ */
+export type MediaUrl = (media: { lessonId: string; file: string }) => string;
+
 export type AssetUrl = (asset: { lessonId: string | null; file: string }) => string;
