@@ -2,6 +2,9 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## 0.31.0: nút "Bắt đầu đọc / Đọc tiếp" cho web tự vẽ trang sách (M6.3)
+- Không phá vỡ: `FORMAT_VERSION` giữ 11. `mdx-books/reader` xuất thêm **`StartReading`** (vốn có sẵn trong `BookPage`): hiện "Bắt đầu đọc" (`start`) hoặc liên kết "Đọc tiếp" của bài chưa học đầu tiên (`resume[i]`, cùng thứ tự với `lessonIds`) theo dấu đã học; cần nằm trong `ProgressProvider` nếu web lưu tiến độ ở máy chủ. Web nên chỉ đưa vào `lessonIds` những bài người xem đọc được.
+
 ## 0.30.0: tốc độ trình đọc và dấu tiến độ cho web tự vẽ mục lục (M6.2)
 - Không phá vỡ: `FORMAT_VERSION` giữ 11. Bản này gồm các thay đổi tốc độ ngay bên dưới (nhớ biên dịch, nhớ hình và mô phỏng trên đĩa, cổng đọc hỏi quyền song song) cùng thay đổi sau.
 - `mdx-books/reader` xuất thêm **`DoneMark`** (dấu ✓ cạnh bài đã học) và **`DoneCount`** (dòng "Đã học x/y bài"), vốn là thành phần có sẵn trong `BookToc`. Dùng khi web tự vẽ mục lục và muốn hiện tiến độ; cần nằm trong `ProgressProvider` nếu web lưu tiến độ ở máy chủ. Không có thay đổi hành vi nào khác.
