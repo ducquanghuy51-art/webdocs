@@ -39,7 +39,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M3.2 Giữ mã ổn định, ghi nguồn gốc | **Đạt** | 02/12/2026 | `2e82424` |
 | M3.3 Đăng lên Supabase tạm | **Đạt** | 02/12/2026 | `67e667e` |
 | M3.4 Đọc thử và màn hình khóa | **Đạt** | 02/12/2026 | `db70ffd` |
-| M3.5 Dọn bản cũ, Supabase thật, xem tổng thể | Chờ bạn kiểm | | |
+| M3.5 Dọn bản cũ, Supabase thật, xem tổng thể | Chờ bạn kiểm | | `3f939d9` |
 | M3 Xuất bản và quyền đọc | Đang làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
 | M5 Tương tác | Chưa làm | | |
