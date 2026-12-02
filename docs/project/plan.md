@@ -216,7 +216,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M4. Tìm kiếm** (**đã đóng 02/12/2026**) | Tìm tiếng Việt có dấu và không dấu | Kết quả đúng đoạn, không lộ nội dung khóa |
 | **M5. Tương tác** (**đã đóng 02/12/2026**) | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng (gồm thử iframe `sandbox` với bài đăng lên Supabase, chuyển từ M3 ngày 02/12/2026) | Mỗi loại có ví dụ trong sách mẫu |
 | **Sách kiểm thử đầy đủ** (chen ngang, đã duyệt 02/12/2026, **chờ bạn kiểm**) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
-| **M6. Web bán sách** (**tạm dừng 02/12/2026**, tiêu chí chờ duyệt) | Dự án web riêng dùng thư viện: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
+| **M6. Web bán sách** (**đang làm**; tạm dừng rồi làm tiếp 02/12/2026 với web FastDocs có sẵn, M6.1 đến M6.4 đã Đạt) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
 | **Về sau** | `modern`, `notebook`, lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -1137,7 +1137,7 @@ Mốc nhỏ sau M6.2 (ngoại lệ sửa `fastdocs` ở `AGENTS.md` mục 1 vẫ
 
 Điện thoại thật, Firefox/Safari, Supabase thật.
 
-### M6.4: gộp dấu "đã học" của khách vào tài khoản khi đăng nhập (chủ dự án yêu cầu và duyệt 03/12/2026, G1 chọn **cách A, gộp tự động**; đã làm, **chờ bạn kiểm**)
+### M6.4: gộp dấu "đã học" của khách vào tài khoản khi đăng nhập (chủ dự án yêu cầu và duyệt 03/12/2026, G1 chọn **cách A, gộp tự động**; **Đạt ngày 03/12/2026**)
 
 Mốc nhỏ sau M6.3 (ngoại lệ sửa `fastdocs` ở `AGENTS.md` mục 1 vẫn áp dụng). Hiện khách đánh dấu "đã học" thì dấu nằm trong trình duyệt; đăng nhập xong, tài khoản không thấy dấu đó. Chỉ sửa FastDocs: **không đổi thư viện**, không đổi cú pháp, không thêm thư viện ngoài, không thêm hàm vào `AppRepository`.
 
