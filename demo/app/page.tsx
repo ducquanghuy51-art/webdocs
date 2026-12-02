@@ -3,13 +3,17 @@ import Link from "next/link";
 import { AutoRefresh } from "../components/auto-refresh";
 import { ErrorBox } from "../components/error-box";
 import { loadLibrary } from "../lib/books";
-import { listPublished } from "../lib/published";
+import { AccessSwitch } from "../components/access-switch";
+import { currentUser, gate, listPublished, lockVariant } from "../lib/published";
 
 export const dynamic = "force-dynamic";
 
 export default async function BookListPage() {
   const { version, entries } = loadLibrary();
-  const published = await listPublished();
+  const user = await currentUser();
+  const published = await Promise.all(
+    (await listPublished()).map(async (id) => ({ id, catalog: await gate().catalog(id, user) })),
+  );
   return (
     <main>
       <AutoRefresh version={version} />
@@ -27,23 +31,23 @@ export default async function BookListPage() {
         ))}
       </ul>
       <h2>Sách đã đăng</h2>
+      <AccessSwitch user={user} variant={await lockVariant()} next="/" />
       {published.length === 0 ? <p>Chưa đăng cuốn nào (lệnh: npm run book:publish).</p> : null}
       <ul>
         {published.map((item) => (
           <li key={item.id}>
-            {item.ok ? (
+            {item.catalog.status === "ok" ? (
               <>
-                <Link href={`/published/${encodeURIComponent(item.id)}`}>{item.book.manifest.title}</Link>{" "}
-                <small>(bản {item.book.revision})</small>
+                <Link href={`/published/${encodeURIComponent(item.id)}`}>{item.catalog.book.title}</Link>{" "}
+                <small>(bản {item.catalog.revision})</small>
               </>
             ) : (
               <>
-                {item.id}: <small>không mở được: {item.problem}</small>
+                {item.id}: <small>không mở được sách đã đăng</small>
               </>
             )}
           </li>
         ))}
-      </ul>
-    </main>
+      </ul>    </main>
   );
 }

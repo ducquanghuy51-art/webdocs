@@ -1,64 +1,59 @@
-// Cách web ĐỌC thư mục sách đã đăng (M3 nhóm 1). Đây là bản mẫu cho web bán sách:
-// đọc `current.json`, rồi chỉ đọc những file có trong `manifest.json` của bản đó.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+// Cách web xem trước ĐỌC sách đã đăng (M3 nhóm 4): mọi thứ đi qua cổng đọc của thư viện.
+// Web bán sách làm tương tự, với `canRead` thật của nó. Ở đây `canRead` là giả lập, chọn bằng cookie.
+import { cookies } from "next/headers";
 import path from "node:path";
 
-import { BOOK_ASSETS } from "../../src/core/assets";
-import type { BookDocument, LessonDocument } from "../../src/core/document";
-import type { PublishedManifest } from "../../src/core/published";
-import { localStore, PublishError, readCurrent, readManifest } from "../../src/server/index";
+import { createReaderGate, openStore, type PublishStore, type ReaderGate } from "../../src/server/index";
+
+export type DemoUser = "guest" | "buyer" | "broken";
+export type LockVariant = "card" | "blurred";
+
+export const USER_COOKIE = "mdx-demo-user";
+export const LOCK_COOKIE = "mdx-demo-lock";
 
 const BOOK_ID = /^[a-z0-9][a-z0-9-]*$/;
 
-export function publishedRoot(): string {
-  return path.resolve(/*turbopackIgnore: true*/ process.env["MDX_PUBLISHED_DIR"] ?? ".published");
+/** Nơi lưu: thư mục máy hoặc `supabase://<bucket>`. Khóa Supabase đọc ở máy chủ, không xuống trình duyệt. */
+export function publishedPlace(): string {
+  const value = process.env["MDX_PUBLISHED_DIR"] ?? ".published";
+  return value.startsWith("supabase://") ? value : path.resolve(/*turbopackIgnore: true*/ value);
 }
 
-export interface PublishedBook {
-  id: string;
-  revision: string;
-  manifest: PublishedManifest;
-  /** Thư mục của bản hiện hành. */
-  folder: string;
-}
+const shared = globalThis as { __mdxPublished?: { place: string; store: PublishStore; gate: ReaderGate<DemoUser> } };
 
-export type PublishedEntry = { id: string; ok: true; book: PublishedBook } | { id: string; ok: false; problem: string };
-
-/** Mở một cuốn đã đăng. `id` phải đúng dạng mã sách, không ghép tham số thành đường dẫn. */
-export async function openPublished(id: string): Promise<PublishedEntry> {
-  if (!BOOK_ID.test(id)) return { id, ok: false, problem: "Mã sách sai dạng." };
-  const store = localStore(publishedRoot());
-  try {
-    const { revision } = await readCurrent(store, id);
-    const manifest = await readManifest(store, id, revision);
-    return { id, ok: true, book: { id, revision, manifest, folder: path.join(publishedRoot(), id, "versions", revision) } };
-  } catch (error) {
-    if (error instanceof PublishError) return { id, ok: false, problem: error.message };
-    throw error;
+function state() {
+  const place = publishedPlace();
+  if (shared.__mdxPublished?.place !== place) {
+    const store = openStore(place);
+    const gate = createReaderGate<DemoUser>({
+      store,
+      canRead: ({ user }) => {
+        if (user === "broken") throw new Error("lỗi kiểm quyền giả lập");
+        return user === "buyer";
+      },
+      onError: (error) => console.error("[cổng đọc]", error instanceof Error ? error.message : "lỗi"),
+    });
+    shared.__mdxPublished = { place, store, gate };
   }
+  return shared.__mdxPublished;
 }
 
-export async function listPublished(): Promise<PublishedEntry[]> {
-  const root = publishedRoot();
-  if (!existsSync(root)) return [];
-  return Promise.all(readdirSync(root).filter((name) => BOOK_ID.test(name)).sort().map(openPublished));
+export const gate = (): ReaderGate<DemoUser> => state().gate;
+
+export async function currentUser(): Promise<DemoUser> {
+  const value = (await cookies()).get(USER_COOKIE)?.value;
+  return value === "buyer" || value === "broken" ? value : "guest";
 }
 
-/** Chỉ trả file có trong danh sách của manifest. */
-function readListed(book: PublishedBook, relative: string): Buffer | undefined {
-  if (!book.manifest.files.some((file) => file.path === relative)) return undefined;
-  return readFileSync(path.join(book.folder, ...relative.split("/")));
+export async function lockVariant(): Promise<LockVariant> {
+  return (await cookies()).get(LOCK_COOKIE)?.value === "blurred" ? "blurred" : "card";
 }
 
-export function readBookDocument(book: PublishedBook): BookDocument {
-  return JSON.parse(readListed(book, "book.json")!.toString("utf8")) as BookDocument;
-}
-
-export function readLessonDocument(book: PublishedBook, lessonId: string): LessonDocument | undefined {
-  const bytes = readListed(book, `lessons/${lessonId}.json`);
-  return bytes ? (JSON.parse(bytes.toString("utf8")) as LessonDocument) : undefined;
-}
-
-export function readAsset(book: PublishedBook, lessonId: string | null, file: string): Buffer | undefined {
-  return readListed(book, `assets/${lessonId ?? BOOK_ASSETS}/${file}`);
+/** Mã các cuốn có trong nơi lưu. */
+export async function listPublished(): Promise<string[]> {
+  const entries = (await state().store.list("")) ?? [];
+  return entries
+    .filter((entry) => entry.isDir && BOOK_ID.test(entry.name))
+    .map((entry) => entry.name)
+    .sort();
 }

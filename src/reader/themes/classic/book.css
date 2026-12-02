@@ -296,3 +296,96 @@
     align-content: center;
   }
 }
+
+/* ---------- Màn hình khóa (M3 nhóm 4) và nhãn "Khóa" ở mục lục ---------- */
+
+[data-style="classic"] [data-part="lock-label"] {
+  margin-left: 0.6em;
+  padding: 0 0.45em;
+  border: 1px solid var(--control);
+  color: var(--muted);
+  font-size: 0.7em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: 0.15em;
+  white-space: nowrap;
+}
+
+[data-style="classic"] [data-part="lesson-link"][data-locked="true"] {
+  color: var(--muted);
+}
+
+[data-style="classic"] [data-part="lock-card"] {
+  box-sizing: border-box;
+  max-width: 24em;
+  margin: 2.4em auto 3em;
+  padding: 1.6em 1.4em 1.4em;
+  border-top: 2px solid var(--accent);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+[data-style="classic"] [data-part="lock-title"] {
+  margin: 0;
+  font-size: 1.15em;
+  font-weight: 600;
+}
+
+[data-style="classic"] [data-part="lock-text"] {
+  margin: 0.6em 0 0;
+  color: var(--muted);
+}
+
+[data-style="classic"] [data-part="lock-action"] {
+  margin-top: 1.2em;
+}
+
+[data-style="classic"] [data-part="lock-back"] {
+  display: inline-block;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin-top: 1.2em;
+  padding: 0.7em 0.2em;
+  color: var(--accent);
+  font-size: 0.9em;
+}
+
+[data-style="classic"] [data-part="lock-back"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Phương án 2, "khung mờ": vạch xám như các dòng văn (không phải chữ thật), thẻ nổi lên đè một phần. */
+[data-style="classic"] [data-locked="true"][data-variant="blurred"] [data-part="lock-placeholder"] {
+  display: grid;
+  gap: 0.9em;
+  margin-top: 1.8em;
+  opacity: 0.55;
+}
+
+[data-style="classic"] [data-part="lock-line"] {
+  display: block;
+  height: 0.7em;
+  background: var(--line);
+}
+
+[data-style="classic"] [data-part="lock-line"]:nth-child(3n) {
+  width: 82%;
+}
+
+[data-style="classic"] [data-part="lock-line"]:nth-child(4n + 2) {
+  width: 91%;
+}
+
+[data-style="classic"] [data-part="lock-line"]:last-child {
+  width: 55%;
+}
+
+[data-style="classic"] [data-locked="true"][data-variant="blurred"] [data-part="lock-card"] {
+  position: relative;
+  margin-top: -5.5em;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+}

@@ -59,3 +59,5 @@ Theo quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Lựa chọn nhỏ chưa
 | 01/12/2026 | Đường về trang sách khi đang đọc: hai phương án (đầu trang, trong mục lục) | Chi tiết nổi bật, cần chọn bằng mắt | Trang bài (hai nút so sánh đã gỡ) | **Chủ dự án chọn phương án 1** (đầu trang) ngày 01/12/2026 |
 | 01/12/2026 | Liên kết đầu trang cùng cỡ, kiểu chữ hoa màu nhấn như dòng "Mục lục", đứng trước nó | Cùng một hàng điều hướng | Cùng trang | Đã áp dụng |
 | 01/12/2026 | Trang cuối cuốn: "Hết sách →", "Về trang sách", cùng kiểu với "Bài sau" | Theo kế hoạch sửa đã duyệt | Trang cuối cuốn | Đã áp dụng |
+| 02/12/2026 | Màn hình khóa: hai phương án (1. thẻ giữa trang, 2. khung mờ: vạch xám như dòng văn, thẻ nổi lên đè). Tạm dùng phương án 1 | Chi tiết nổi bật, cần chọn bằng mắt | Khu "Sách đã đăng" của web xem trước: chọn "Khách chưa mua", mở bài khóa; nút chọn phương án ở đầu trang | **Chờ chủ dự án chọn** |
+| 02/12/2026 | Nhãn "Khóa" ở mục lục: chữ hoa nhỏ trong khung mảnh, ngay sau tên bài, màu chữ phụ | Là chữ, không chỉ biểu tượng, để trình đọc màn hình đọc được | Mục lục và trang sách, khu "Sách đã đăng" | Đã áp dụng |

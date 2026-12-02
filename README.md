@@ -13,6 +13,7 @@ Thư viện cá nhân hiển thị sách giáo dục, khoa học kỹ thuật th
 | Hiểu cấu trúc thư mục và mã | [Kiến trúc](docs/technical/architecture.md) |
 | Biết cách đăng sách, quay lại bản cũ, sao lưu (thiết kế) | [Vận hành](docs/technical/operations.md) |
 | Xem thư mục sách đã đăng gồm những file gì, lệnh publish | [Định dạng sách đã đăng](docs/technical/publish-format.md) |
+| Biết cổng đọc kiểm quyền thế nào, web bán sách phải làm gì | [Cổng đọc](docs/technical/reader-gate.md) |
 | Xem quy tắc giao diện `classic`: màu, phông, công thức | [Theme](docs/technical/theme.md) |
 | Xem các lựa chọn nhỏ AI đã tự quyết | [Lựa chọn giao diện](docs/technical/ui-choices.md) |
 | Xem lại đánh giá và kế hoạch sửa | [Đánh giá và kế hoạch sửa](docs/reviews/README.md) |

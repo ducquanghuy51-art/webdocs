@@ -1,11 +1,16 @@
+import Link from "next/link";
+
 import { BookToc } from "../../../../../src/reader/book-toc";
 import { LessonNav } from "../../../../../src/reader/lesson-nav";
 import { LessonView } from "../../../../../src/reader/lesson-view";
+import { LockedLesson } from "../../../../../src/reader/locked-lesson";
 import { LessonDone } from "../../../../../src/reader/progress";
 import { ReaderOptions } from "../../../../../src/reader/reader-options";
 import { ReaderToolbar } from "../../../../../src/reader/reader-toolbar";
+import { AccessSwitch } from "../../../../components/access-switch";
+import { PublishedPreview } from "../../../../components/published-preview";
 import { ThemedArea } from "../../../../components/theme-choice";
-import { openPublished, readBookDocument, readLessonDocument } from "../../../../lib/published";
+import { currentUser, gate, lockVariant } from "../../../../lib/published";
 import { publishedAssetUrl } from "../../../../lib/published-url";
 
 export const dynamic = "force-dynamic";
@@ -18,27 +23,47 @@ export default async function PublishedLessonPage({
   const { book: bookParam, lesson: lessonParam } = await params;
   const id = decodeURIComponent(bookParam);
   const lessonId = decodeURIComponent(lessonParam);
-  const entry = await openPublished(id);
-  const document = entry.ok ? readLessonDocument(entry.book, lessonId) : undefined;
+  const user = await currentUser();
+  const [catalog, result] = await Promise.all([gate().catalog(id, user), gate().lesson(id, lessonId, user)]);
   const base = `/published/${encodeURIComponent(id)}`;
+  const here = `${base}/${encodeURIComponent(lessonId)}`;
   const lessonHref = (target: string) => `${base}/${encodeURIComponent(target)}`;
+  const locked = new Set(catalog.status === "ok" ? catalog.locked : []);
 
   return (
     <ThemedArea>
       <main>
-        {!entry.ok ? <p>Không mở được sách đã đăng: {entry.problem}</p> : null}
-        {entry.ok && !document ? <p>Bản {entry.book.revision} không có bài này.</p> : null}
-        {entry.ok && document ? (
+        <p data-part="links">
+          <Link href={base}>← Trang sách</Link>
+        </p>
+        <AccessSwitch user={user} variant={await lockVariant()} next={here} />
+        {catalog.status !== "ok" || result.status === "notfound" ? <p>Không tìm thấy bài này trong sách đã đăng.</p> : null}
+        {catalog.status === "ok" && result.status === "error" ? (
+          <p>Không kiểm tra được quyền đọc bài này. Thử lại sau.</p>
+        ) : null}
+        {catalog.status === "ok" && result.status === "locked" ? (
           <>
-            <p data-part="published-note">Bản đã đăng {entry.book.revision}.</p>
             <ReaderToolbar>
-              <BookToc book={readBookDocument(entry.book)} lesson={document} lessonHref={lessonHref} bookHref={base} />
+              <BookToc book={catalog.book} lessonHref={lessonHref} bookHref={base} locked={locked} />
               <ReaderOptions />
             </ReaderToolbar>
-            <LessonView lesson={document} lessonHref={lessonHref} assetUrl={publishedAssetUrl(id)} />
-            {document.part ? null : <LessonDone bookId={id} lessonId={document.id} />}
-            <LessonNav book={readBookDocument(entry.book)} lessonId={document.id} lessonHref={lessonHref} bookHref={base} />
+            <LockedLesson page={result.page} variant={await lockVariant()} bookHref={base}>
+              <button type="button" disabled>
+                Mua sách (nút do web bán sách đưa vào)
+              </button>
+            </LockedLesson>
           </>
+        ) : null}
+        {catalog.status === "ok" && result.status === "ok" ? (
+          <PublishedPreview book={id}>
+            <ReaderToolbar>
+              <BookToc book={catalog.book} lesson={result.lesson} lessonHref={lessonHref} bookHref={base} locked={locked} />
+              <ReaderOptions />
+            </ReaderToolbar>
+            <LessonView lesson={result.lesson} lessonHref={lessonHref} assetUrl={publishedAssetUrl(id)} />
+            {result.lesson.part ? null : <LessonDone bookId={id} lessonId={result.lesson.id} />}
+            <LessonNav book={catalog.book} lessonId={result.lesson.id} lessonHref={lessonHref} bookHref={base} />
+          </PublishedPreview>
         ) : null}
       </main>
     </ThemedArea>

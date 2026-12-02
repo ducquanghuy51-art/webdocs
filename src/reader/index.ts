@@ -4,6 +4,7 @@ export { PreviewProvider, type PreviewLoader } from "./preview.tsx";
 export { BookToc } from "./book-toc.tsx";
 export { BookCover, BookPage } from "./book-page.tsx";
 export { LessonNav } from "./lesson-nav.tsx";
+export { LockedLesson, type LockedLessonPage } from "./locked-lesson.tsx";
 export { ReaderToolbar } from "./reader-toolbar.tsx";
 export { ReaderOptions } from "./reader-options.tsx";
 export { READER_PREFERENCES_SCRIPT, TEXT_SIZES, type TextSizeId } from "./preferences.ts";

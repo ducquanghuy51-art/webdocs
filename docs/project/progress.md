@@ -6,9 +6,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) **đang làm**: nhóm 1 (đăng ra thư mục trên máy) **đã đạt** (02/12/2026); nhóm 2 (giữ mã ổn định, ghi nguồn gốc) **đã đạt** (02/12/2026); nhóm 3 (đăng lên Supabase tạm) **đã đạt** (02/12/2026); đang chờ duyệt tiêu chí nhóm 4.
-- **Đang chờ chủ dự án:** duyệt tiêu chí M3 nhóm 4 trong [plan.md](plan.md), gồm hai điểm đổi lộ trình (mô phỏng iframe chuyển sang M5; đường dẫn ký để sau).
-- **Việc tiếp theo theo lộ trình:** làm M3 nhóm 4 sau khi tiêu chí được duyệt.
+- **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) **đang làm**: nhóm 1 (đăng ra thư mục trên máy) **đã đạt** (02/12/2026); nhóm 2 (giữ mã ổn định, ghi nguồn gốc) **đã đạt** (02/12/2026); nhóm 3 (đăng lên Supabase tạm) **đã đạt** (02/12/2026); nhóm 4 (đọc thử và màn hình khóa) đã làm xong, **chờ bạn kiểm**.
+- **Đang chờ chủ dự án:** tự kiểm M3 nhóm 4 theo bảng trong [plan.md](plan.md) (lệnh ở nhật ký mới nhất bên dưới) và chọn phương án màn hình khóa khi rảnh.
+- **Việc tiếp theo theo lộ trình:** đóng nhóm 4 khi chủ dự án xác nhận, rồi viết tiêu chí M3 nhóm 5 (Supabase thật và xem tổng thể M3).
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -38,7 +38,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M3.1 Đăng ra thư mục trên máy | **Đạt** | 02/12/2026 | `11cc16f` |
 | M3.2 Giữ mã ổn định, ghi nguồn gốc | **Đạt** | 02/12/2026 | `2e82424` |
 | M3.3 Đăng lên Supabase tạm | **Đạt** | 02/12/2026 | `67e667e` |
-| M3.4 Đọc thử và màn hình khóa | Chưa làm (tiêu chí chờ duyệt) | | |
+| M3.4 Đọc thử và màn hình khóa | Chờ bạn kiểm | | |
 | M3 Xuất bản và quyền đọc | Đang làm | | |
 | M4 Tìm kiếm | Chưa làm | | |
 | M5 Tương tác | Chưa làm | | |
@@ -46,6 +46,15 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: M3 nhóm 4, đọc thử và màn hình khóa
+
+- **Đã làm:** (1) **Cổng đọc** `createReaderGate` ở `src/server/reader-gate.ts` (`mdx-books/server`): bốn việc `catalog`, `lesson`, `asset`, `preview`; bài `free` ai cũng đọc, bài `paid` hỏi `canRead` của web; không có `canRead` thì khóa hết; `canRead` lỗi hoặc trả giá trị lạ thì trả `error`, không bao giờ trả nội dung; quyền kiểm mỗi lần gọi; chỉ đọc file có trong manifest; chỉ nội dung bản `rN` được nhớ, con trỏ đọc mỗi lần. (2) **`LockedLesson`** và nhãn "Khóa" ở mục lục (`BookToc`, `BookPage` nhận thêm `locked`), CSS `classic`, hai phương án màn hình khóa. (3) Web xem trước, khu "Sách đã đăng": đọc qua cổng, công tắc "Xem như: Khách chưa mua / Người đã mua / Lỗi kiểm quyền" và "Màn hình khóa: 1 / 2" (cookie, chỉ ở web xem trước), đường `/api/published-preview` mới; nơi đọc là `MDX_PUBLISHED_DIR`, nhận cả `supabase://<bucket>`. (4) Tài liệu mới `docs/technical/reader-gate.md` (hợp đồng cho FastDocs). Gói 0.22.0. **Đổi lộ trình đã được duyệt:** thử iframe chuyển sang M5; ảnh đi qua máy chủ web, đường dẫn ký để sau.
+- **Cách xem:** `npm run book:publish -- books/calculus-intro .published 1.0.0`, rồi `npm run dev` và mở trang chủ, mục "Sách đã đăng". Bảng 12 dòng ở [plan.md](plan.md), mục "M3 nhóm 4". Câu dùng để tìm trong mã nguồn trang (dòng 3): `hệ số góc của cát tuyến đi qua hai điểm`. Địa chỉ ảnh bìa (dòng 6): `http://localhost:3000/api/published-asset?book=calculus-intro&file=d8d5b870881b94c8299478a39c575699.png` (xem được); ảnh của bài khóa: `...&lesson=difference-quotient&file=...` thì bị từ chối (sách mẫu không có ảnh trong bài khóa, nên dòng này thử bằng tên ảnh bìa: kết quả 403). Đường dò (dòng 7): `/api/published-asset?book=calculus-intro&file=../book.json` và `/api/published-preview?book=calculus-intro&lesson=..%2Fx&target=a`: 404.
+- **Đã kiểm:** `npm run check` đạt (kiểm kiểu, 615 test, build; thêm 26 test ở `tests/reader-gate.test.ts`, chạy với cả thư mục máy và máy chủ Supabase giả: **người dò** gọi mọi lối ra của cổng với tư cách khách (danh mục, mọi bài, mọi tổ hợp bài × id đích × tên ảnh, ảnh bìa, tên lạ, `..`, sách khác) và không một đoạn đặc trưng nào của bài khóa (rút độc lập từ JSON đã biên dịch) lọt ra; người đã mua thì thấy các đoạn đó, nên người dò có tác dụng; `canRead` lỗi, trả giá trị lạ, quyền kiểm mỗi lần, bản mới và quay lại có hiệu lực ngay, chỉ đọc file trong manifest; thành phần hiển thị). **Chạy thật web xem trước** với ba loại người đọc: khách: bài khóa hiện màn hình khóa, trang sách có nhãn "Khóa", dò mã nguồn trang và dữ liệu RSC không thấy câu nào của bài khóa; người đã mua: đọc đủ; "Lỗi kiểm quyền": báo lỗi chung, không nội dung. Đường xem nhanh: bài khóa trả `locked`, bài free trả nội dung, lỗi trả 500; đường ảnh: bìa 200, bài khóa 403, tên lạ 404. Xem trên trình duyệt: hai phương án màn hình khóa ở khung hẹp. Cài gói 0.22.0 vào thư mục tạm: `createReaderGate` và `LockedLesson` dùng được.
+- **Chưa kiểm:** chưa xem hai phương án ở đủ 3 chủ đề × 3 cỡ khung × cỡ chữ Rất lớn (dòng 9, bạn xem); chưa tắt JavaScript để thử (dòng 10; trang do máy chủ dựng nên được kỳ vọng chạy, nhưng chưa thử); chưa chạy khu này với `supabase://` thật (dòng 11; đã thử cổng với máy chủ giả); FastDocs chưa dùng cổng (việc của dự án đó); sách mẫu không có ảnh nằm trong bài khóa, nên đường ảnh bài khóa chỉ được thử bằng test.
+- **Ghi chú:** Next.js lại tự sinh `demo/AGENTS.md` khi chạy `npm run dev`; đã xóa, đừng commit.
+- **Tiếp theo:** chủ dự án tự kiểm và xác nhận, chọn phương án màn hình khóa khi rảnh; rồi viết tiêu chí nhóm 5.
 
 ### 02/12/2026: nhóm 3 đạt; viết tiêu chí M3 nhóm 4
 

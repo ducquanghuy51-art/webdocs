@@ -89,3 +89,29 @@ main:not(:has([data-part="shell"], [data-part="book-shell"])) {
   box-sizing: content-box;
   border: 1px solid #888;
 }
+
+/* Công tắc giả lập người đọc (khu "Sách đã đăng"). */
+[data-part="access-switch"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font: 14px system-ui, sans-serif;
+}
+
+[data-part="access-switch"] button {
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid #8a7a5c;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+[data-part="access-switch"] button[aria-pressed="true"] {
+  background: #8a2a1f;
+  border-color: #8a2a1f;
+  color: #fff8ec;
+}

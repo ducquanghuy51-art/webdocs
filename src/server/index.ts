@@ -4,3 +4,4 @@ export * from "./supabase-store.ts";
 export * from "./open-store.ts";
 export * from "./publish.ts";
 export * from "./source-info.ts";
+export * from "./reader-gate.ts";

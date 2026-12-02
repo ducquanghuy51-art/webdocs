@@ -171,7 +171,7 @@ Thư viện không quản lý đăng nhập, giỏ hàng, thanh toán, tủ sác
 
 - Bucket riêng tư; khóa quản trị Supabase chỉ nằm ở server và máy xuất bản.
 - Trang, API, tìm kiếm, media, ô xem nhanh và phụ lục đều kiểm tra quyền. Phụ lục chỉ được hiện tên của mục thuộc bài khóa, không kèm nội dung.
-- Media bài khóa dùng đường dẫn ký có thời hạn; nội dung trả phí không vào cache công khai hay trang tĩnh.
+- Media bài khóa: **đã quyết 02/12/2026** cho ảnh đi qua máy chủ web (cổng đọc kiểm quyền rồi trả byte), đủ để người chưa mua không lấy được; đường dẫn ký có thời hạn của Supabase để sau, khi đo thấy cần. Nội dung trả phí không vào cache công khai hay trang tĩnh.
 - Video nhúng từ dịch vụ ngoài không được cơ chế này bảo vệ.
 - Iframe dùng `sandbox="allow-scripts"`, không kèm `allow-same-origin`.
 - Gợi ý và lời giải mở lần lượt chỉ là cách hiển thị, không phải lớp bảo vệ: người đã mua tải được cả bài.
@@ -213,7 +213,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M2. Trình đọc và sách** | Mục lục, chuyển bài, cỡ chữ, đánh dấu đã học, dẫn chiếu có xem nhanh, bìa và trang sách, phụ lục, lệnh tạo mẫu, hình là ảnh có sẵn trong `Figure` (chuyển từ M1 nhóm 6, duyệt ngày 01/12/2026) | Đọc trọn một sách mẫu nhiều chương |
 | **M3. Xuất bản và quyền đọc** | `publish` theo phiên bản, quay lại bản cũ, Supabase, đọc thử, màn hình khóa, thử iframe | Sửa sách không cần deploy; người chưa mua không lấy được bài khóa bằng bất kỳ đường nào |
 | **M4. Tìm kiếm** | Tìm tiếng Việt có dấu và không dấu | Kết quả đúng đoạn, không lộ nội dung khóa |
-| **M5. Tương tác** | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng | Mỗi loại có ví dụ trong sách mẫu |
+| **M5. Tương tác** | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng (gồm thử iframe `sandbox` với bài đăng lên Supabase, chuyển từ M3 ngày 02/12/2026) | Mỗi loại có ví dụ trong sách mẫu |
 | **Về sau** | `modern`, `notebook`, lật trang, ghi chú, làm web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -401,7 +401,7 @@ Chia dòng M3 ở bảng lộ trình thành 5 nhóm, làm lần lượt, theo th
 | 1. Đăng ra thư mục trên máy | Lệnh `publish` ghi thư mục phiên bản, file "bản hiện hành" và danh mục; lệnh `versions` và `rollback`; tài liệu `publish-format` mô tả đúng các file đó; web xem trước đọc được sách đã đăng | Là nền của các nhóm sau. Không cần tài khoản đám mây. Web bán sách (FastDocs) sửa lớp tiếp nhận dựa vào tài liệu này |
 | 2. Giữ mã ổn định, ghi nguồn gốc | So với bản trước, chặn khi mất hoặc đổi `id` (trừ khi có cờ), danh sách mã đã bỏ; ghi mã commit và phiên bản thư viện; `--dry-run`; `check` | Cần nhóm 1 để có "bản trước" |
 | 3. Đăng lên Supabase tạm | Cùng lệnh nhưng đích là Storage của Supabase qua giao diện web (REST), không thêm gói npm; khóa đọc từ biến môi trường; thử đăng dở dang và quay lại | Cần nhóm 1 và 2, và một dự án Supabase **tạm** do chủ dự án tạo |
-| 4. Đọc thử và màn hình khóa | `preview` thành quyền đọc `free` hoặc `paid` trong danh mục; bài, ảnh, ô xem nhanh, phụ lục chỉ trả khi có quyền (kiểm bằng `canRead` giả lập); thử mô phỏng trong iframe qua Supabase | Dựa vào nhóm 1 và 3 |
+| 4. Đọc thử và màn hình khóa | `preview` thành quyền đọc `free` hoặc `paid` trong danh mục; bài, ảnh, ô xem nhanh, phụ lục chỉ trả khi có quyền (kiểm bằng `canRead` giả lập); cổng đọc, màn hình khóa, người dò thử mọi lối ra. *(Việc "thử mô phỏng trong iframe" đã chuyển sang M5, duyệt 02/12/2026.)* | Dựa vào nhóm 1 và 3 |
 | 5. Supabase thật và đóng mốc | Đăng cuốn mẫu lên Supabase thật khi chủ dự án sẵn sàng; xem tổng thể M3 | Cuối mốc |
 
 **Hoàn thành M3 khi:** sửa sách không cần deploy lại web; người chưa mua không lấy được bài khóa bằng bất kỳ đường nào (như bảng lộ trình).
@@ -539,7 +539,7 @@ Cụ thể hóa dòng "3." của M3, theo [operations.md](../technical/operation
 | 11 | Đăng lên thư mục máy như nhóm 1, 2 | Vẫn chạy như cũ |
 | 12 | `npm run check` | Kiểm kiểu, test, build đều đạt |
 
-### M3 nhóm 4: đọc thử và màn hình khóa (đề xuất ngày 02/12/2026, **chưa duyệt**)
+### M3 nhóm 4: đọc thử và màn hình khóa (đã duyệt ngày 02/12/2026, theo đúng đề xuất, gồm hai điểm đổi lộ trình)
 
 Cụ thể hóa dòng "4." của M3, theo [kế hoạch mục 3.7 và 3.8](#37-ranh-giới-với-web-bán-sách). Nhóm 3 đã **Đạt** ngày 02/12/2026.
 

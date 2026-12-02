@@ -37,10 +37,12 @@ interface BookPageProps {
   lessonHref: LessonHref;
   linkComponent?: LinkComponent;
   assetUrl?: AssetUrl;
+  /** id các trang người đọc không đọc được, để đánh dấu "Khóa" ở mục lục. */
+  locked?: ReadonlySet<string>;
 }
 
 /** Một cột canh giữa, như trang tựa của sách in. */
-export function BookPage({ book, lessonHref, linkComponent, assetUrl }: BookPageProps) {
+export function BookPage({ book, lessonHref, linkComponent, assetUrl, locked }: BookPageProps) {
   const Link = linkComponent ?? "a";
   const lessons = bookLessons(book);
   // "Bắt đầu đọc" tới trang đầu tiên, kể cả trang phụ; "Đọc tiếp" chỉ xét các bài.
@@ -80,7 +82,7 @@ export function BookPage({ book, lessonHref, linkComponent, assetUrl }: BookPage
         <nav data-part="contents" aria-label="Mục lục">
           <h2>Mục lục</h2>
           <DoneCount bookId={book.id} lessonIds={lessons.map((lesson) => lesson.id)} />
-          <ChapterList book={book} lessonHref={lessonHref} linkComponent={linkComponent} />
+          <ChapterList book={book} lessonHref={lessonHref} linkComponent={linkComponent} locked={locked} />
         </nav>
       </div>
     </div>

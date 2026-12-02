@@ -13,25 +13,30 @@ interface BookTocProps {
   lesson?: LessonDocument;
   lessonHref: LessonHref;
   linkComponent?: LinkComponent;
+  /** id các trang người đọc **không** đọc được: có nhãn "Khóa". Không đưa thì không đánh dấu trang nào. */
+  locked?: ReadonlySet<string>;
 }
 
 /** Danh sách chương và bài, dùng cho mục lục ở trang bài và ở trang sách. */
-export function ChapterList({ book, lesson, lessonHref, linkComponent }: BookTocProps) {
+export function ChapterList({ book, lesson, lessonHref, linkComponent, locked }: BookTocProps) {
   const Link = linkComponent ?? "a";
   const sections = lesson ? lessonSections(lesson) : [];
 
   /** Một trang trong mục lục; trang đang đọc kèm các mục bên trong. Trang phụ không có dấu đã học. */
   const page = (item: PageLink, markable: boolean) => {
     const current = item.id === lesson?.id;
+    const isLocked = locked?.has(item.id) === true;
     return (
       <li key={item.id}>
         <Link
           href={lessonHref(item.id)}
           data-part="lesson-link"
+          data-locked={isLocked ? "true" : undefined}
           aria-current={current ? "page" : undefined}
         >
           {item.title}
-          {markable ? <DoneMark bookId={book.id} lessonId={item.id} /> : null}
+          {isLocked ? <span data-part="lock-label">Khóa</span> : null}
+          {markable && !isLocked ? <DoneMark bookId={book.id} lessonId={item.id} /> : null}
         </Link>
         {current && sections.length ? (
           <ul data-part="sections">
