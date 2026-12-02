@@ -749,7 +749,7 @@ Nhóm 1 đã **Đạt** ngày 02/12/2026. Nhóm này đưa tìm kiếm ra trình
 | 10 | `npm run check` | Kiểm kiểu, test, build đều đạt |
 
 **Không kiểm được trong nhóm này:** web dùng thư viện thật của bạn; hiệu năng sách lớn; Supabase thật; Firefox, Safari, trình đọc màn hình, bản in.
-### M5: tương tác (đề xuất ngày 02/12/2026, **chưa duyệt**)
+### M5: tương tác (đã duyệt ngày 02/12/2026, theo đúng đề xuất: D1 đến D3 và nhóm 1)
 
 Cụ thể hóa dòng M5 của lộ trình: video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng; **"mỗi loại có ví dụ trong sách mẫu"**. Đây là mốc lớn, nên chia nhóm; tiêu chí chi tiết của từng nhóm được viết và duyệt **trước khi làm nhóm đó**. Dưới đây là tiêu chí chung, các quyết định cần bạn duyệt ngay, và tiêu chí chi tiết nhóm 1.
 
