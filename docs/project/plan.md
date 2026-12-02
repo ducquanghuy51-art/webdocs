@@ -1137,6 +1137,52 @@ Mốc nhỏ sau M6.2 (ngoại lệ sửa `fastdocs` ở `AGENTS.md` mục 1 vẫ
 
 Điện thoại thật, Firefox/Safari, Supabase thật.
 
+### M6.4: gộp dấu "đã học" của khách vào tài khoản khi đăng nhập (chủ dự án yêu cầu 03/12/2026; **chưa duyệt**)
+
+Mốc nhỏ sau M6.3 (ngoại lệ sửa `fastdocs` ở `AGENTS.md` mục 1 vẫn áp dụng). Hiện khách đánh dấu "đã học" thì dấu nằm trong trình duyệt; đăng nhập xong, tài khoản không thấy dấu đó. Chỉ sửa FastDocs: **không đổi thư viện**, không đổi cú pháp, không thêm thư viện ngoài, không thêm hàm vào `AppRepository`.
+
+#### Quyết định (cần duyệt)
+
+- **G1. Gộp khi nào:**
+  - **A (đề xuất): tự động, không hỏi.** Người đã đăng nhập mở trang sách hoặc một bài của một cuốn thì dấu khách của **cuốn đó** trong trình duyệt được chuyển vào tài khoản, thấy ngay không cần F5. Hậu quả: không phải bấm gì; nhưng trên **máy dùng chung**, ai đăng nhập đầu tiên sẽ nhận các dấu mà khách trước đó để lại (chỉ là dấu "đã học", không phải quyền đọc hay thông tin cá nhân).
+  - **B: hỏi trước.** Hiện một dòng "Có N bài đã đánh dấu khi chưa đăng nhập. Đưa vào tài khoản?" với nút Đồng ý và Bỏ qua. Hậu quả: tránh nhận nhầm trên máy dùng chung; thêm giao diện, người đọc phải bấm, phải nhớ lựa chọn "Bỏ qua".
+- **G2. Chỉ cộng thêm:** dấu của khách được **gộp vào** dấu sẵn có của tài khoản, không bao giờ xóa dấu của tài khoản.
+- **G3. Sau khi gộp thành công thì xóa dấu đó khỏi trình duyệt**, để không chảy sang tài khoản đăng nhập sau. Hậu quả: đăng xuất xong, khách trên máy đó không còn thấy các dấu đã chuyển (chúng nằm trong tài khoản). Gộp **thất bại** (mất mạng, lỗi máy chủ) thì giữ nguyên trong trình duyệt, lần sau thử lại.
+- **G4. Máy chủ kiểm từng bài như khi bấm nút:** bắt buộc đăng nhập và thiết bị hợp lệ; chỉ nhận bài có trong sách và tài khoản đó đọc được. Bài lạ hoặc bài khóa bị bỏ qua, **không ghi**, và vẫn nằm trong trình duyệt.
+
+#### Đạt được
+
+1. Khách đánh dấu bài miễn phí, đăng nhập Học viên, mở lại bài hoặc trang sách: dấu có trong tài khoản (✓ ở mục lục, "Đã học x/y", nút "Đọc tiếp").
+2. Dấu sẵn có của tài khoản còn nguyên; gộp lại không tạo bài trùng.
+3. Dấu đã gộp không còn trong trình duyệt; tài khoản đăng nhập sau không nhận được.
+4. Sách cũ không đổi hành vi; mọi test cũ vẫn đạt.
+
+#### Chưa có (không làm ở M6.4)
+
+Gộp ngay lúc bấm đăng nhập cho mọi cuốn (cuốn chưa mở lại thì dấu chờ trong trình duyệt đến khi mở); gộp tiến độ theo phần trăm cuộn của sách cũ (`fd_trial_...`); tab "Đang đọc"; thống kê cho admin.
+
+#### Kiểm bằng cách nào
+
+- Test của FastDocs: gộp đúng phần chung, giữ dấu cũ, không trùng; bài lạ và bài khóa bị bỏ qua; gộp lỗi thì dấu trong trình duyệt còn nguyên; khách gọi đường gộp nhận 401.
+- `typecheck`, `test`, `test:style`, `build` của FastDocs đạt.
+- AI chạy web thật, dò HTTP theo vai, mở trình duyệt làm đúng chuỗi khách → đăng nhập.
+
+#### Chủ dự án tự kiểm (FastDocs ở cổng 3100; bảng viết theo cách A)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Vai **Khách**, mở `/read/calculus-intro/limit-idea`, bấm "Đánh dấu đã học" (nếu Học viên đã có dấu bài này thì bỏ dấu trước) | "✓ Đã học" |
+| 2 | Chuyển vai **Học viên**, mở `/books/calculus-intro` | Nút "Đọc tiếp: <tên bài 2>", không cần F5 |
+| 3 | Mở bài 1, mở **Mục lục** | ✓ cạnh bài 1, "Đã học 1/2 bài" |
+| 4 | Chuyển vai **Khách**, mở lại bài 1 | "Đánh dấu đã học" (dấu đã chuyển vào tài khoản) |
+| 5 | Chuyển vai **Admin**, mở bài 1 | Không có dấu của khách hay của Học viên |
+| 6 | Vai Học viên, bỏ dấu bài 1, F5 | Vẫn bỏ (dấu cũ trong trình duyệt không "sống lại") |
+| 7 | `npm run typecheck`, `npm test`, `npm run build` ở fastdocs | Đều đạt |
+
+#### Không kiểm được
+
+Điện thoại thật, Firefox/Safari, Supabase thật, đăng nhập thật (chỉ vai giả lập).
+
 ### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
 
 Chủ dự án yêu cầu: **tạm dừng web bán sách (M6)**, tạo **một cuốn sách hoàn chỉnh** để tự kiểm tra chi tiết **mọi tính năng hiện có**. Đây là việc chen ngang lộ trình do chủ dự án quyết; M6 giữ nguyên trạng thái "chờ duyệt" và được làm tiếp khi chủ dự án bảo.
