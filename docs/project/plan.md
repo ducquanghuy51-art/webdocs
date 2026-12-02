@@ -823,7 +823,7 @@ Cụ thể hóa dòng M5 của lộ trình: video, âm thanh, component `fast*` 
 **Không kiểm được trong nhóm này:** mô phỏng đổi theo chủ đề; trình duyệt Firefox, Safari (chỉ thử Chromium); điện thoại thật; web dùng thư viện thật của bạn; Supabase thật.
 ### M3b: thư viện độc lập (chủ dự án cho phép làm ngay, 02/12/2026)
 
-#### Nhóm 2: âm thanh và video (đề xuất ngày 02/12/2026, **chưa duyệt**)
+#### Nhóm 2: âm thanh và video (đã duyệt ngày 02/12/2026, theo đúng đề xuất)
 
 Nhóm 1 đã **Đạt** ngày 02/12/2026. Theo quyết định D2 đã duyệt: **âm thanh tự lưu** (đi qua cổng đọc như ảnh); **video nhúng từ dịch vụ ngoài** (tự lưu video để sau).
 

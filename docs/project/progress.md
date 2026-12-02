@@ -6,10 +6,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b) và M4 đã đóng** (02/12/2026). Đang ở **M5 (tương tác)**: nhóm 1 (mô phỏng trong khung cách ly) **đã đạt**; tiêu chí nhóm 2 (âm thanh và video) đã viết, **chờ bạn duyệt**.
-- **Đang chờ chủ dự án:** duyệt tiêu chí M5 nhóm 2 trong [plan.md](plan.md): bốn quyết định V1 đến V4 (video chỉ YouTube và Vimeo do thư viện dựng địa chỉ; video chỉ tải khi bấm xem; âm thanh tối đa 10 MB, có Range; video không được cổng bảo vệ) và hai thẻ mới `Audio`, `Video`. (Việc theo dõi bên dưới không chặn.)
+- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b) và M4 đã đóng** (02/12/2026). Đang ở **M5 (tương tác)**: nhóm 1 **đã đạt**; nhóm 2 (âm thanh và video) tiêu chí đã duyệt, đang làm.
+- **Đang chờ chủ dự án:** chưa có. (Việc theo dõi bên dưới không chặn.)
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** làm M5 nhóm 2 sau khi tiêu chí được duyệt.
+- **Việc tiếp theo theo lộ trình:** làm xong M5 nhóm 2.
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -48,7 +48,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M4.2 Giao diện tìm kiếm | **Đạt** | 02/12/2026 | | `fd5c4e3` |
 | M4 Tìm kiếm | **Đạt** (đã đóng) | 02/12/2026 | `a821369` |
 | M5.1 Mô phỏng trong khung cách ly | **Đạt** | 02/12/2026 | | `206c120` |
-| M5.2 Âm thanh và video | Chưa làm (tiêu chí chờ duyệt) | | |
+| M5.2 Âm thanh và video | Đang làm | | |
 | M5 Tương tác | Đang làm | | |
 
 ## Nhật ký
