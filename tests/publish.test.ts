@@ -406,7 +406,7 @@ describe("lệnh mdx-books", () => {
   });
 
   it("đối số dạng cờ hoặc thiếu đối số: in cách dùng, không ghi gì", () => {
-    for (const args of [["publish", SAMPLE, store(), "--dry-run"], ["publish", SAMPLE], ["versions"], ["rollback", bookDir()], ["build", "--x"]]) {
+    for (const args of [["publish", SAMPLE, store(), "--bogus"], ["publish", SAMPLE, store(), "--allow-remove"], ["check", SAMPLE, store(), "--dry-run"], ["publish", SAMPLE], ["versions"], ["rollback", bookDir()], ["build", "--x"]]) {
       const result = cli(...args);
       expect(result.code, args.join(" ")).toBe(1);
       expect(result.err).toContain("Cách dùng");

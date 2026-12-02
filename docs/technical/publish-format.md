@@ -12,6 +12,7 @@ Nhóm này mới đăng ra **thư mục trên máy**. Đăng lên Supabase (nhó
   versions/
     r1/
       manifest.json
+      provenance.json
       book.json
       lessons/<id bài>.json
       assets/<id bài>/<mã>.png|jpg|webp
@@ -50,6 +51,27 @@ Nhóm này mới đăng ra **thư mục trên máy**. Đăng lên Supabase (nhó
 
 **Không có** môn, lớp, đối tượng, kiến thức cần có: web bán sách (bảng `books`) đang giữ các thông tin đó; đặt ở đâu sẽ quyết khi web thật sự cần.
 
+## 3b. `provenance.json` (từ nhóm 2)
+
+Bản ghi nguồn gốc, nằm trong `files` của manifest như mọi file khác. Dành cho người soạn và công cụ; web bán sách không cần đọc.
+
+| Trường | Ý nghĩa |
+|---|---|
+| `publishFormat` | 1 |
+| `ids` | Mọi mã cần giữ ổn định của bản: `chapter:<id>`, `page:<id>` (bài và trang phụ), `block:<id bài>#<id khối>` (gồm bài tập) |
+| `retired` | Mã đã được phép bỏ ở các bản trước hoặc bản này. **Không bao giờ dùng lại**; mỗi bản kế thừa danh sách của bản hiện hành lúc đăng |
+| `source` | `{"git": false}`, hoặc `{"git": true, "commit": "<mã đủ>", "dirty": true/false}`. `dirty`: có thay đổi chưa commit **trong thư mục sách** (kể cả file mới) |
+| `library` | `{"name": "mdx-books", "version": "..."}`: phiên bản thư viện đã dựng bản này |
+
+Bản đăng từ nhóm 1 không có file này; vẫn hợp lệ, và `id` của chúng được lấy thẳng từ `book.json` và các bài khi so.
+
+**Quy tắc ổn định mã** (lệnh `publish` và `check`): so mã của sách với bản **hiện hành**.
+
+- Mã có ở bản hiện hành mà mất ở sách mới (xóa, hoặc đổi tên; lệnh không phân biệt) thì **dừng, không ghi gì**, trừ khi có `--allow-remove <mã>` cho đúng mã đó. Khối chuyển sang bài khác cũng tính là mất mã.
+- `--allow-remove` với mã không bị mất thì báo lỗi.
+- Mã trong `retired` xuất hiện lại thì dừng, không cờ nào mở được.
+- Bản hiện hành bị hỏng (xem `versions`) thì dừng vì không có chỗ dựa để so; `rollback` về bản lành rồi thử lại.
+
 ## 4. Quy tắc cho người đọc (web)
 
 1. Đọc `current.json`, kiểm `publishFormat` và dạng `revision`.
@@ -62,15 +84,16 @@ Nhóm này mới đăng ra **thư mục trên máy**. Đăng lên Supabase (nhó
 
 | Lệnh | Việc |
 |---|---|
-| `mdx-books publish <thư mục sách> <nơi lưu> [nhãn]` | Biên dịch rồi đăng thành bản mới. Sách lỗi: báo `tệp:dòng:cột`, không ghi gì |
+| `mdx-books publish <thư mục sách> <nơi lưu> [nhãn]` | Biên dịch, so mã với bản hiện hành, rồi đăng thành bản mới. Sách lỗi: báo `tệp:dòng:cột`, không ghi gì. Thêm `--dry-run`: chỉ in số hiệu bản mới, trang thêm/sửa/bỏ, mã bị chặn; không ghi gì. Thêm `--allow-remove <mã>` (viết lại cho từng mã): cho phép bỏ mã đó |
+| `mdx-books check <thư mục sách> <nơi lưu>` | Chỉ kiểm biên dịch và ổn định mã; thoát 0 nếu đăng được, 1 nếu bị chặn. Không ghi gì |
 | `mdx-books versions <nơi lưu>/<id sách>` | Liệt kê các bản, đánh dấu bản hiện hành, kiểm file từng bản bằng kích thước và sha256 (`toàn vẹn` hay `HỎNG: …`) |
 | `mdx-books rollback <nơi lưu>/<id sách> rN` | Đổi `current.json` về `rN`. Từ chối bản không có, sai dạng, hoặc hỏng. Không xóa, không sửa bản nào |
 
-Trong dự án này: `npm run book:publish -- …`, `book:versions`, `book:rollback`. Chỉ nhận đối số vị trí; đối số dạng `--abc` bị từ chối.
+Trong dự án này: `npm run book:publish -- …`, `book:check`, `book:versions`, `book:rollback`. Chỉ `publish` nhận `--dry-run` và `--allow-remove`; các lệnh khác chỉ nhận đối số vị trí; tùy chọn lạ bị từ chối. `versions` hiện thêm mã commit rút gọn của từng bản (và dấu "chưa commit").
 
 `publish` **dừng, không ghi gì** nếu `<nơi lưu>/<id sách>` đã tồn tại mà không phải thư mục do lệnh này tạo (thiếu `current.json` hoặc `versions/`). Ngoại lệ: thư mục chỉ có `versions/`, là dấu vết của lần đăng đầu tiên bị dở dang.
 
-## 6. Chưa làm ở nhóm này
+## 6. Chưa làm
 
-- Giữ `id` bài và khối ổn định giữa các bản, bản ghi nguồn gốc (mã commit, phiên bản thư viện), `--dry-run`, `check`, `prune`: nhóm 2.
+- `prune` (dọn bản cũ), đẩy dấu mốc git, chặn đăng khi chưa commit (hiện chỉ cảnh báo).
 - Đăng lên Supabase: nhóm 3. Kiểm quyền đọc ở máy chủ: nhóm 4.

@@ -457,7 +457,7 @@ Bảng này cụ thể hóa dòng "1. Đăng ra thư mục trên máy" của M3,
 
 **File dự kiến:** `src/core/` (kiểu manifest), `src/server/` (ghi, liệt kê, quay lại, kiểm), `src/compiler/` (đưa `preview` ra kết quả biên dịch; `cli.ts`), `demo/` (khu "Sách đã đăng"), `package.json`, `.gitignore`, `books/calculus-intro/book.yaml`, test, tài liệu.
 
-### M3 nhóm 2: giữ mã ổn định, ghi nguồn gốc (đề xuất ngày 02/12/2026, **chưa duyệt**)
+### M3 nhóm 2: giữ mã ổn định, ghi nguồn gốc (đã duyệt ngày 02/12/2026, theo đúng đề xuất)
 
 Cụ thể hóa dòng "2." của M3, theo quyết định Q3 và Q5 trong [operations.md](../technical/operations.md). Nhóm 1 đã **Đạt** ngày 02/12/2026.
 

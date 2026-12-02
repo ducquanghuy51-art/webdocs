@@ -144,3 +144,77 @@ export function countStats(book: BookDocument, lessons: readonly LessonDocument[
     figureCount: tally.figures,
   };
 }
+
+export const PROVENANCE_FILE = "provenance.json";
+
+/** Sách gốc có nằm trong git không, và đang ở commit nào. */
+export type SourceInfo = { git: false } | { git: true; commit: string; dirty: boolean };
+
+/** Nội dung `provenance.json`: bản này được dựng từ đâu và gồm những mã nào. */
+export interface Provenance {
+  publishFormat: number;
+  /** Mọi mã của bản, dạng `chapter:<id>`, `page:<id>`, `block:<id bài>#<id khối>`; sắp theo thứ tự chữ. */
+  ids: string[];
+  /** Mã đã được phép bỏ ở các bản trước (và bản này); không bao giờ dùng lại. */
+  retired: string[];
+  source: SourceInfo;
+  library?: { name: string; version: string };
+}
+
+function blockIds(nodes: readonly BlockNode[], page: string, out: string[]): void {
+  for (const node of nodes) {
+    if (node.type === "block") {
+      if (node.id) out.push(`block:${page}#${node.id}`);
+      blockIds(node.children, page, out);
+    } else if (node.type === "list") {
+      for (const item of node.items) blockIds(item, page, out);
+    }
+  }
+}
+
+/** Mọi mã cần giữ ổn định của một cuốn, sắp theo thứ tự chữ, không trùng. */
+export function collectIds(book: BookDocument, lessons: readonly LessonDocument[]): string[] {
+  const ids: string[] = book.chapters.map((chapter) => `chapter:${chapter.id}`);
+  for (const lesson of lessons) {
+    ids.push(`page:${lesson.id}`);
+    blockIds(lesson.blocks, lesson.id, ids);
+  }
+  return [...new Set(ids)].sort();
+}
+
+export interface IdComparison {
+  /** Có ở bản trước, mất ở bản mới. */
+  lost: string[];
+  /** Mới xuất hiện ở bản mới. */
+  added: string[];
+  /** Mất và chưa được cho phép bỏ. */
+  blocked: string[];
+  /** Cờ cho phép nhưng mã đó không bị mất. */
+  unknownAllowed: string[];
+  /** Mã đã bỏ từ trước mà bản mới lại dùng. */
+  reused: string[];
+  /** Danh sách đã bỏ của bản mới. */
+  retired: string[];
+}
+
+export function compareIds(
+  previous: readonly string[],
+  next: readonly string[],
+  retiredBefore: readonly string[],
+  allowRemove: readonly string[],
+): IdComparison {
+  const nextSet = new Set(next);
+  const previousSet = new Set(previous);
+  const lost = previous.filter((id) => !nextSet.has(id));
+  const lostSet = new Set(lost);
+  const allowed = new Set(allowRemove);
+  const retired = [...new Set([...retiredBefore, ...lost.filter((id) => allowed.has(id))])].sort();
+  return {
+    lost,
+    added: next.filter((id) => !previousSet.has(id)),
+    blocked: lost.filter((id) => !allowed.has(id)),
+    unknownAllowed: allowRemove.filter((id) => !lostSet.has(id)),
+    reused: next.filter((id) => retiredBefore.includes(id)),
+    retired,
+  };
+}

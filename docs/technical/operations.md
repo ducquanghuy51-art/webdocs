@@ -1,6 +1,6 @@
 # Vận hành: đăng sách, sửa sách đã bán, quay lại bản cũ, sao lưu
 
-**Thiết kế đã được chủ dự án duyệt ngày 02/12/2026** (năm câu Q1–Q5 trong [bản phân tích](../reviews/2026-12-02-m3-operations.md), chọn theo khuyến nghị). **Đã có mã (M3 nhóm 1, ngày 02/12/2026):** `publish`, `versions`, `rollback` ra thư mục trên máy, xem [publish-format.md](publish-format.md). **Chưa có:** `check`, `--dry-run`, `prune`, chặn mất `id`, bản ghi nguồn gốc (nhóm 2), đăng lên Supabase (nhóm 3). File này mô tả cách vận hành đã chốt, để M3 làm đúng theo nó.
+**Thiết kế đã được chủ dự án duyệt ngày 02/12/2026** (năm câu Q1–Q5 trong [bản phân tích](../reviews/2026-12-02-m3-operations.md), chọn theo khuyến nghị). **Đã có mã (M3 nhóm 1 và 2, ngày 02/12/2026):** `publish` (gồm `--dry-run`, `--allow-remove`), `check`, `versions`, `rollback` ra thư mục trên máy; chặn mất `id`, danh sách mã đã bỏ, bản ghi nguồn gốc `provenance.json`; xem [publish-format.md](publish-format.md). **Chưa có:** `prune`, dấu mốc git tự động (`publish/<id>/rN`), đăng lên Supabase (nhóm 3). File này mô tả cách vận hành đã chốt, để M3 làm đúng theo nó.
 
 Tên file và cấu trúc bên trong thư mục phiên bản được chốt chi tiết ở [publish-format.md](publish-format.md).
 

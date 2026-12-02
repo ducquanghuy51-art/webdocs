@@ -17,20 +17,26 @@ import path from "node:path";
 import {
   buildCatalog,
   checkLabel,
+  collectIds,
+  compareIds,
   countStats,
   CURRENT_FILE,
   formatJson,
   FORMAT_VERSION,
   MANIFEST_FILE,
+  PROVENANCE_FILE,
   PUBLISH_FORMAT,
   REVISION_PATTERN,
   revisionNumber,
   VERSIONS_FOLDER,
   type BookDocument,
   type CurrentPointer,
+  type IdComparison,
   type LessonDocument,
   type ManifestFile,
+  type Provenance,
   type PublishedManifest,
+  type SourceInfo,
 } from "../core/index.ts";
 
 /** Lỗi có thể nói thẳng với người soạn; thông báo đã là tiếng Việt. */
@@ -44,6 +50,12 @@ export interface PublishInput {
   /** id chương, bài hoặc trang phụ cho đọc thử. */
   preview: readonly string[];
   label?: string;
+  /** Sách gốc nằm ở đâu trong git; không đưa thì ghi git: false. */
+  source?: SourceInfo;
+  /** Thư viện đã dựng sách, ghi vào provenance.json. */
+  library?: { name: string; version: string };
+  /** Mã được phép bỏ so với bản hiện hành, từng mã một. */
+  allowRemove?: string[];
 }
 
 export interface PublishOptions {
@@ -175,6 +187,8 @@ export interface VersionInfo {
   publishedAt?: string;
   label?: string;
   lessonCount?: number;
+  /** undefined: bản không có provenance.json (đăng từ nhóm 1). */
+  source?: SourceInfo;
   /** Rỗng: toàn vẹn. */
   problems: string[];
 }
@@ -209,6 +223,7 @@ export function listVersions(book: string): VersionList {
       ...(manifest ? { publishedAt: manifest.publishedAt } : {}),
       ...(manifest?.label !== undefined ? { label: manifest.label } : {}),
       ...(manifest ? { lessonCount: manifest.stats.lessonCount } : {}),
+      ...(readProvenance(book, revision) ? { source: readProvenance(book, revision)!.source } : {}),
       problems,
     };
   });
@@ -259,18 +274,76 @@ function checkInput(input: PublishInput): void {
   }
 }
 
-/** Đăng thành bản mới: ghi thư mục phiên bản trước, `current.json` sau cùng. */
-export function publishBook(store: string, input: PublishInput, options: PublishOptions = {}): PublishResult {
+/** Đọc `provenance.json` của một bản; `undefined` nếu bản đó không có hoặc không đọc được (bản của nhóm 1). */
+export function readProvenance(book: string, revision: string): Provenance | undefined {
+  try {
+    const data = JSON.parse(readFileSync(path.join(book, VERSIONS_FOLDER, revision, PROVENANCE_FILE), "utf8")) as Partial<Provenance>;
+    if (!data || !Array.isArray(data.ids) || !Array.isArray(data.retired)) return undefined;
+    return data as Provenance;
+  } catch {
+    return undefined;
+  }
+}
+
+interface Baseline {
+  revision: string;
+  ids: string[];
+  retired: string[];
+  /** Mã băm của từng file bài (`lessons/<id>.json`), theo manifest. */
+  lessonHashes: Map<string, string>;
+  bookHash: string | undefined;
+}
+
+function readBaseline(book: string, revision: string): Baseline {
+  const problems = verifyVersion(book, revision);
+  if (problems.length) {
+    throw new PublishError(
+      `Bản hiện hành ${revision} bị hỏng (${problems.join("; ")}), không có chỗ dựa để so mã. Quay lại một bản lành (rollback) rồi thử lại.`,
+    );
+  }
+  const manifest = readManifest(book, revision);
+  const root = path.join(book, VERSIONS_FOLDER, revision);
+  const read = (relative: string) => JSON.parse(readFileSync(path.join(root, ...relative.split("/")), "utf8"));
+  const lessonFiles = manifest.files.filter((file) => /^lessons\/[^/]+\.json$/.test(file.path));
+  const ids = collectIds(
+    read("book.json"),
+    lessonFiles.map((file) => read(file.path)),
+  );
+  return {
+    revision,
+    ids,
+    retired: readProvenance(book, revision)?.retired ?? [],
+    lessonHashes: new Map(lessonFiles.map((file) => [file.path.slice("lessons/".length, -".json".length), file.sha256])),
+    bookHash: manifest.files.find((file) => file.path === "book.json")?.sha256,
+  };
+}
+
+export interface PublishPlan {
+  /** Mã bản sẽ được ghi. */
+  revision: string;
+  /** Bản hiện hành dùng để so; `null` nếu đây là lần đăng đầu. */
+  baseline: string | null;
+  addedPages: string[];
+  changedPages: string[];
+  removedPages: string[];
+  bookChanged: boolean;
+  /** `null` nếu không có bản để so. */
+  comparison: IdComparison | null;
+  /** Lý do chặn, mỗi mục một câu. Rỗng: đăng được. */
+  problems: string[];
+}
+
+/** Làm mọi bước kiểm của `publish` nhưng **không ghi gì**. Dùng cho `--dry-run`, `check` và chính `publishBook`. */
+export function planPublish(store: string, input: PublishInput): PublishPlan {
   checkInput(input);
   const book = bookFolder(store, input.book.id);
-  const step = options.beforeStep ?? (() => {});
 
-  let createdBook = false;
+  let baseline: Baseline | null = null;
   if (existsSync(book)) {
     if (!statSync(book).isDirectory()) throw new PublishError(`${book} không phải thư mục.`);
     const hasPointer = existsSync(path.join(book, CURRENT_FILE));
     const entries = readdirSync(book);
-    // Thư mục của lần đăng đầu bị dở dang chỉ có `versions/`; cho đăng tiếp. Còn lại phải là thư mục của chính lệnh này.
+    // Thư mục của lần đăng đầu bị dở dang chỉ có `versions/`; cho đăng tiếp.
     const interrupted = !hasPointer && entries.length === 1 && entries[0] === VERSIONS_FOLDER;
     if (!interrupted) {
       if (!hasPointer || !existsSync(path.join(book, VERSIONS_FOLDER))) {
@@ -278,16 +351,50 @@ export function publishBook(store: string, input: PublishInput, options: Publish
           `${book} đã có nhưng không phải thư mục sách đã đăng (thiếu ${CURRENT_FILE} hoặc ${VERSIONS_FOLDER}). Không ghi gì.`,
         );
       }
-      readCurrent(book);
+      baseline = readBaseline(book, readCurrent(book).revision);
     }
-  } else {
-    createdBook = true;
   }
 
-  const versions = path.join(book, VERSIONS_FOLDER);
   const existing = existingRevisions(book);
   const next = existing.length ? revisionNumber(existing[existing.length - 1]!)! + 1 : 1;
-  const revision = `r${next}`;
+  const newIds = collectIds(input.book, input.lessons);
+  const comparison = baseline ? compareIds(baseline.ids, newIds, baseline.retired, input.allowRemove ?? []) : null;
+
+  const problems: string[] = [];
+  if (comparison) {
+    for (const id of comparison.blocked) problems.push(`Mất mã ${id}. Nếu cố ý bỏ: thêm --allow-remove ${id}`);
+    for (const id of comparison.unknownAllowed) problems.push(`--allow-remove ${id}: mã này không bị mất, không có gì để cho phép.`);
+    for (const id of comparison.reused) problems.push(`Mã ${id} đã bỏ ở bản trước, không dùng lại được; hãy đặt mã mới.`);
+  }
+
+  const lessonHashes = new Map(
+    input.lessons.map((lesson) => [lesson.id, createHash("sha256").update(formatJson(lesson)).digest("hex")] as const),
+  );
+  const before = baseline?.lessonHashes ?? new Map<string, string>();
+  return {
+    revision: `r${next}`,
+    baseline: baseline?.revision ?? null,
+    addedPages: baseline ? [...lessonHashes.keys()].filter((id) => !before.has(id)) : [],
+    changedPages: baseline ? [...lessonHashes].filter(([id, hash]) => before.has(id) && before.get(id) !== hash).map(([id]) => id) : [],
+    removedPages: baseline ? [...before.keys()].filter((id) => !lessonHashes.has(id)) : [],
+    bookChanged: baseline
+      ? baseline.bookHash !== createHash("sha256").update(formatJson(input.book)).digest("hex")
+      : false,
+    comparison,
+    problems,
+  };
+}
+
+/** Đăng thành bản mới: ghi thư mục phiên bản trước, `current.json` sau cùng. */
+export function publishBook(store: string, input: PublishInput, options: PublishOptions = {}): PublishResult {
+  const plan = planPublish(store, input);
+  if (plan.problems.length) throw new PublishError(plan.problems.join("\n"));
+  const book = bookFolder(store, input.book.id);
+  const step = options.beforeStep ?? (() => {});
+  const createdBook = !existsSync(book);
+
+  const versions = path.join(book, VERSIONS_FOLDER);
+  const revision = plan.revision;
   const target = path.join(versions, revision);
   const temp = path.join(versions, `.tmp-${randomBytes(4).toString("hex")}`);
 
@@ -302,6 +409,14 @@ export function publishBook(store: string, input: PublishInput, options: Publish
     put("book.json", formatJson(input.book));
     for (const lesson of input.lessons) put(`lessons/${lesson.id}.json`, formatJson(lesson));
     for (const asset of input.assets) put(asset.path, asset.bytes);
+    const provenance: Provenance = {
+      publishFormat: PUBLISH_FORMAT,
+      ids: collectIds(input.book, input.lessons),
+      retired: plan.comparison?.retired ?? [],
+      source: input.source ?? { git: false },
+      ...(input.library ? { library: input.library } : {}),
+    };
+    put(PROVENANCE_FILE, formatJson(provenance));
 
     step("manifest");
     const files: ManifestFile[] = listFiles(temp).map((relative) => {

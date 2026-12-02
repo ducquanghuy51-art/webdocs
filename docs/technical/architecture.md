@@ -100,7 +100,7 @@ mdx-book/
       lesson-header.tsx [M1]  đầu trang bài, số La Mã
       code-view.tsx     [M1]  hiện đoạn mã
       themes/classic/   [M1]  theme.css, layout.css, blocks.css, navigation.css [M2], book.css [M2], fonts.css, theme-root.tsx (xem theme.md)
-    server/             [M3]  publish.ts (đăng, liệt kê, quay lại, kiểm bản đăng), index.ts; sau này: quyền đọc, tìm kiếm
+    server/             [M3]  publish.ts (so mã, đăng, liệt kê, quay lại, kiểm bản đăng), source-info.ts (đọc git), index.ts; sau này: quyền đọc, tìm kiếm
     core/published.ts   [M3]  kiểu manifest, con trỏ current.json, hàm danh mục/quyền đọc/số liệu dùng chung
 
   books/                [B2]  sách mẫu và sách thử, mỗi cuốn một thư mục
@@ -151,7 +151,8 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (l�
 | Lệnh | Việc |
 |---|---|
 | `npm run book:build -- <thư mục sách>` | Biên dịch một cuốn thành JSON. Sai thì dừng, không ghi file mới |
-| `npm run book:publish -- <thư mục sách> <nơi lưu> [nhãn]` | Biên dịch rồi đăng thành bản mới `rN` trong `<nơi lưu>/<id sách>/versions/`; xem [publish-format.md](publish-format.md) |
+| `npm run book:publish -- <thư mục sách> <nơi lưu> [nhãn] [--dry-run] [--allow-remove <mã>]` | Biên dịch rồi đăng thành bản mới `rN` trong `<nơi lưu>/<id sách>/versions/`; xem [publish-format.md](publish-format.md) |
+| `npm run book:check -- <thư mục sách> <nơi lưu>` | Kiểm biên dịch và việc giữ mã `id` ổn định so với bản hiện hành; không ghi gì |
 | `npm run book:versions -- <nơi lưu>/<id sách>` | Liệt kê các bản, kiểm file từng bản |
 | `npm run book:rollback -- <nơi lưu>/<id sách> rN` | Đổi bản hiện hành về `rN`, không xóa bản nào |
 | `npm run book:new -- book\|chapter\|lesson ...` | Tạo sách, chương, bài mới; cách gõ ở [book-structure.md](../authoring/book-structure.md) mục 6 |
