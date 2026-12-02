@@ -6,10 +6,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b) và M4 đã đóng** (02/12/2026). Mốc kế tiếp: **M5 (tương tác)**, chưa viết tiêu chí.
-- **Đang chờ chủ dự án:** chưa có. Việc theo dõi bên dưới không chặn; đọc [đánh giá tổng thể M4](../reviews/2026-12-02-m4-overall.md) khi rảnh.
+- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b) và M4 đã đóng** (02/12/2026). Đang ở **M5 (tương tác)**: tiêu chí chung và nhóm 1 đã viết, **chờ bạn duyệt**; chưa viết mã.
+- **Đang chờ chủ dự án:** duyệt tiêu chí M5 trong [plan.md](plan.md) (mục "M5: tương tác"): ba quyết định chung D1 (một cơ chế "mô phỏng trong khung cách ly" cho mọi nội dung chạy mã), D2 (video nhúng ngoài trước, tự lưu để sau; âm thanh tự lưu), D3 (thư viện ngoài chỉ duyệt khi tới nhóm 3), và tiêu chí chi tiết nhóm 1 (thẻ `Simulation`). Việc theo dõi bên dưới không chặn.
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** viết tiêu chí M5 (tương tác: video, âm thanh, component `fast*`, 3D, phân tử, mô phỏng) để chủ dự án duyệt.
+- **Việc tiếp theo theo lộ trình:** làm M5 nhóm 1 sau khi tiêu chí được duyệt.
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -47,11 +47,17 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M4.1 Lõi tìm kiếm | **Đạt** | 02/12/2026 | | `46bb59c` |
 | M4.2 Giao diện tìm kiếm | **Đạt** | 02/12/2026 | | `fd5c4e3` |
 | M4 Tìm kiếm | **Đạt** (đã đóng) | 02/12/2026 | `a821369` |
-| M5 Tương tác | Chưa làm | | |
+| M5.1 Mô phỏng trong khung cách ly | Chưa làm (tiêu chí chờ duyệt) | | |
+| M5 Tương tác | Chưa làm (tiêu chí chờ duyệt) | | |
 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: viết tiêu chí M5
+
+- **Đã làm:** viết tiêu chí M5 (tương tác) vào `plan.md` (**chưa duyệt**): chia 5 nhóm (mô phỏng trong khung cách ly; âm thanh và video; mô phỏng viết bằng TypeScript với `fast*`; 3D và phân tử; xem tổng thể), ba quyết định chung D1 đến D3, tiêu chí chi tiết nhóm 1 (thẻ `Simulation`, file HTML tự đủ, `sandbox=\"allow-scripts\"`, `gate.simulation` kèm tiêu đề bảo mật, ví dụ con lắc và mô phỏng thử tấn công). Nêu rủi ro: `fastgeo`, `@fastgraph/core`, `faststats-js` chưa chạy thử; phân tử chưa có thư viện. Chưa viết mã.
+- **Tiếp theo:** chủ dự án duyệt tiêu chí M5.
 
 ### 02/12/2026: đóng M4
 

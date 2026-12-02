@@ -749,6 +749,78 @@ Nhóm 1 đã **Đạt** ngày 02/12/2026. Nhóm này đưa tìm kiếm ra trình
 | 10 | `npm run check` | Kiểm kiểu, test, build đều đạt |
 
 **Không kiểm được trong nhóm này:** web dùng thư viện thật của bạn; hiệu năng sách lớn; Supabase thật; Firefox, Safari, trình đọc màn hình, bản in.
+### M5: tương tác (đề xuất ngày 02/12/2026, **chưa duyệt**)
+
+Cụ thể hóa dòng M5 của lộ trình: video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng; **"mỗi loại có ví dụ trong sách mẫu"**. Đây là mốc lớn, nên chia nhóm; tiêu chí chi tiết của từng nhóm được viết và duyệt **trước khi làm nhóm đó**. Dưới đây là tiêu chí chung, các quyết định cần bạn duyệt ngay, và tiêu chí chi tiết nhóm 1.
+
+#### Quyết định thiết kế chung (cần duyệt)
+
+**D1. Một cơ chế chung cho nội dung chạy mã: "mô phỏng trong khung cách ly".** Mọi thứ tương tác phức tạp (mô phỏng, hình tương tác dùng `fast*`, 3D, cấu tạo phân tử) là **một file HTML tự đủ** chạy trong `<iframe sandbox="allow-scripts">` (không kèm `allow-same-origin`, đúng mục 3.8). Hậu quả:
+
+| | Một cơ chế chung (đề xuất) | Mỗi loại một thành phần riêng trong trình đọc |
+|---|---|---|
+| Web dùng thư viện phải cài thêm gì | **Không gì** (không cần `fast*`, không cần thư viện 3D) | Cài các thư viện đó (và đóng gói `.tgz` của `fast*` chưa giải quyết được, xem M1 nhóm 6) |
+| An toàn | Mã tương tác không chạm được cookie, bộ nhớ, trang cha; bị chặn mạng | Mã chạy cùng trang với trình đọc |
+| Bảo vệ bài khóa | Mô phỏng đi qua cổng đọc như ảnh | Cần thêm đường riêng |
+| Nhược điểm | Mỗi mô phỏng tự mang thư viện nó dùng (file lớn hơn); mô phỏng không đổi màu theo chủ đề trừ khi được báo (xem nhóm 1) | Nhẹ hơn, hòa vào giao diện hơn |
+
+**D2. Video: nhúng từ dịch vụ ngoài trước, tự lưu để sau.** Nhúng (YouTube không cookie, Vimeo) đơn giản, nhưng **không được cổng đọc bảo vệ** (đã nêu ở mục 3.8) và nhà cung cấp theo dõi người xem. Tự lưu video cần trả về từng đoạn (Range) và vượt giới hạn dung lượng file của Supabase (gói miễn phí: 50 MB mỗi file), nên để sau khi có nhu cầu thật. **Âm thanh** (file nhỏ) tự lưu, đi qua cổng đọc như ảnh.
+
+**D3. Thư viện ngoài:** thêm thư viện (ví dụ công cụ gom file để đóng `*.sim.ts` thành một HTML ở nhóm 3) là việc **duyệt trước**; sẽ nêu ở tiêu chí nhóm 3. Không thêm gì ở nhóm 1 và nhóm 2.
+
+#### Các nhóm
+
+| Nhóm | Đạt được | Phụ thuộc |
+|---|---|---|
+| 1. Mô phỏng trong khung cách ly | Thẻ `Simulation`; file HTML tự đủ; khung `sandbox`; cổng đọc trả mô phỏng có kiểm quyền và tiêu đề bảo mật; ví dụ "con lắc" và một ví dụ **thử tấn công** để thấy sandbox chặn | Không |
+| 2. Âm thanh và video | `Audio` (tự lưu, qua cổng đọc), `Video` (nhúng ngoài, danh sách nơi được phép); ví dụ cả hai | Nhóm 1 (khung cách ly cho video nhúng) |
+| 3. Mô phỏng viết bằng TypeScript với `fast*` | File `*.sim.ts` gom thành một HTML lúc build (như `*.fig.ts` chạy lúc build); ví dụ hình tương tác `fastcalc.js` có thanh trượt | Nhóm 1; **cần duyệt thư viện gom file** |
+| 4. 3D và cấu tạo phân tử | Hai ví dụ trong sách mẫu viết theo nhóm 3 | Nhóm 3; **cần kiểm `fastgeo` (3D) và tìm thư viện cho phân tử**: nếu `fast*` không có, AI báo, không tự viết lại phần vẽ toán (AGENTS.md mục 1) |
+| 5. Xem tổng thể M5 | Đánh giá tổng thể, đóng mốc | Cuối mốc |
+
+**Rủi ro đã biết:** mới chạy thử một thư viện `fast*` (`fastcalc.js`); `fastgeo`, `@fastgraph/core`, `faststats-js` chưa chạy thử; cấu tạo phân tử chưa có thư viện nào trong bốn `fast*`. Nhóm 4 có thể phải dừng để hỏi bạn.
+
+#### Nhóm 1: mô phỏng trong khung cách ly
+
+**Đạt được:**
+
+1. **Thẻ `Simulation`** (cú pháp cần duyệt, thêm vào `docs/authoring/syntax.md`):
+   `<Simulation id="pendulum" src="./pendulum.html" title="Con lắc đơn" description="Con lắc dao động quanh vị trí thấp nhất; kéo thanh trượt để đổi chiều dài dây." height="420" />`
+   - Bắt buộc: `src` (file `.html` nằm trong thư mục bài, đường dẫn tương đối như `Figure`), `title`, `description` (mô tả bằng chữ cho người không chạy được mã và cho trình đọc màn hình). Tùy chọn: `id`, `height` (từ 200 đến 900 điểm ảnh, mặc định 400).
+   - Phần bên trong thẻ là chú thích, có thể để trống. Không đánh số.
+2. **File mô phỏng phải tự đủ:** một file HTML, **không tải gì từ nơi khác**. Lúc build, compiler kiểm và **báo lỗi kèm `tệp:dòng:cột`** nếu: file thiếu; không phải `.html`; lớn hơn **2 MB**; có thuộc tính `src`, `href`, `action`... hoặc `url(...)` trỏ ra ngoài file (chỉ nhận `data:`, `blob:` và `#`). Kiểm này **chỉ là hỗ trợ người soạn**; chốt chặn thật là tiêu đề bảo mật ở mục 4.
+3. **Hiển thị trong trình đọc:** `<iframe sandbox="allow-scripts">` (đúng chuỗi này, **không** `allow-same-origin`, không token nào khác), `title`, `loading="lazy"`, `referrerpolicy="no-referrer"`, `allow=""` (cấm camera, định vị...), chiều cao theo `height`; chú thích bên dưới; **mô tả bằng chữ luôn hiện** (cả khi tắt JavaScript, hoặc khi web chưa cấu hình địa chỉ mô phỏng thì chỗ khung hiện mô tả kèm câu "Mô phỏng chưa khả dụng"). Web đưa vào hàm tạo địa chỉ mô phỏng (như `assetUrl` của ảnh).
+4. **Cổng đọc `gate.simulation(sách, bài, file, người)`:** kiểm quyền **bài chứa mô phỏng** (cùng quy tắc như ảnh: bài `free` ai cũng xem, bài khóa hỏi `canRead`, lỗi thì từ chối); chỉ trả file có trong manifest (`simulations/<id bài>/<mã băm>.html`), tên file kiểm dạng trước khi dùng. Kết quả kèm **bộ tiêu đề bảo mật bắt buộc** mà web phải đặt khi trả file:
+   - `Content-Security-Policy: sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'` (chỉ thị `sandbox` giữ cách ly **ngay cả khi ai đó mở thẳng địa chỉ mô phỏng**, không qua khung; `connect-src 'none'` cấm gửi dữ liệu ra ngoài);
+   - `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Content-Type: text/html; charset=utf-8`, và `Cache-Control` theo gợi ý của cổng (bài khóa: `private, no-store`).
+   Thư viện xuất hằng số `SIMULATION_HEADERS` để web dùng nguyên văn.
+5. **Đăng và giữ kín:** file mô phỏng đi vào bản đăng (manifest, mã băm) như ảnh; chỉ mục tìm kiếm lập cho `title` và `description` (như mô tả ảnh); mã `id` của khối nằm trong danh sách giữ ổn định. `FORMAT_VERSION` tăng lên **10** (thêm loại khối): bản đăng cũ (9) vẫn đọc được bằng bản thư viện mới; chỉ bản thư viện cũ gặp sách có `Simulation` thì không hiểu khối này. Quy ước ở `versioning.md` được cập nhật.
+6. **Web xem trước, dự án mẫu, `test:host`:** đường trả mô phỏng ở web xem trước (đọc từ nguồn khi soạn, và khu "Sách đã đăng" qua cổng) và ở `examples/host-next`; `npm run test:host` dò thêm.
+7. **Ví dụ trong "Sách thử khối":** (a) bài **"Mô phỏng"** có mô phỏng **con lắc đơn** tự viết bằng JavaScript thường trên canvas (có thanh trượt chiều dài dây) và một chú thích; (b) mô phỏng **"thử tấn công"**: trang tự thử làm các việc một mã xấu muốn làm (đọc `document.cookie` và `localStorage` của trang cha, `window.parent.document`, gửi yêu cầu mạng, đổi địa chỉ trang cha, mở cửa sổ mới) và **hiện từng kết quả "BỊ CHẶN" hay "THÀNH CÔNG"** trên màn hình. Đây là file thử, **vô hại**, để bạn thấy sandbox hoạt động.
+8. **Tài liệu:** `syntax.md` (thẻ `Simulation`, cách viết file tự đủ, giới hạn), `book-structure.md` (vị trí file mô phỏng), `publish-format.md` (đường `simulations/`), `reader-gate.md` (`gate.simulation`, bộ tiêu đề bắt buộc), `host-guide.md`, `search.md`, `versioning.md`, `changelog.md`, `architecture.md`, `ui-choices.md` nếu có lựa chọn nhỏ.
+
+**Chưa có (và không làm ở nhóm này):** mô phỏng đổi màu theo chủ đề sáng/tối (mô phỏng tự quyết màu; gửi chủ đề vào mô phỏng bằng `postMessage` cần thêm tiêu chí riêng); lưu trạng thái mô phỏng; mô phỏng gọi mạng; nhiều file trong một mô phỏng; mô phỏng viết bằng TypeScript (nhóm 3); âm thanh, video (nhóm 2). Không thêm gói npm. Gói tăng lên 0.27.0.
+
+**Kiểm bằng cách nào (đáp án độc lập):**
+- Test chuỗi `sandbox` đúng từng ký tự; test các lỗi biên dịch (thiếu file, sai đuôi, quá lớn, tham chiếu ngoài) với `tệp:dòng:cột` đúng; test cổng (quyền như ảnh, tên file lạ, `canRead` lỗi); test tiêu đề bắt buộc đủ chỉ thị.
+- **Chạy mô phỏng "thử tấn công" trong trình duyệt thật** (Chromium của ứng dụng) và đọc kết quả trên màn hình: mọi hành vi phải "BỊ CHẶN". AI ghi lại kết quả từng dòng.
+- `test:host` trên dự án tách biệt: khách không lấy được mô phỏng của bài khóa (403, không có nội dung), người mua lấy được kèm đủ tiêu đề bảo mật; trang bài có `iframe` đúng `sandbox`.
+
+**Chủ dự án tự kiểm** (lệnh và địa chỉ do AI ghi trong báo cáo):
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Web xem trước, "Sách thử khối", bài "Mô phỏng" | Con lắc chạy; kéo thanh trượt đổi chiều dài dây; chú thích và mô tả hiện bên dưới |
+| 2 | Xem mã nguồn trang, tìm `iframe` | `sandbox="allow-scripts"`, **không** có `allow-same-origin` |
+| 3 | Mở mô phỏng "thử tấn công" | Từng dòng thử đều ghi **BỊ CHẶN** (không dòng nào THÀNH CÔNG) |
+| 4 | Mở thẳng địa chỉ file mô phỏng trong thanh địa chỉ (AI nêu địa chỉ), và xem tiêu đề trả về bằng lệnh AI nêu | Vẫn chạy cách ly (trang "thử tấn công" vẫn BỊ CHẶN); tiêu đề có `Content-Security-Policy: sandbox ...` |
+| 5 | Trong một bản sao sách, thêm mô phỏng có `<script src="https://...">`, rồi file quá lớn, rồi file không tồn tại | Mỗi trường hợp build dừng, báo `tệp:dòng:cột` bằng tiếng Việt |
+| 6 | Đăng lên thư mục tạm, mở khu "Sách đã đăng", "Khách chưa mua", bài khóa có mô phỏng; rồi "Người đã mua" | Khách: màn hình khóa, địa chỉ mô phỏng trả 403; người mua: chạy |
+| 7 | Tắt JavaScript, mở bài có mô phỏng | Vẫn thấy mô tả bằng chữ và chú thích |
+| 8 | `npm run test:host` | Có thêm các bước dò mô phỏng, cuối cùng ĐẠT |
+| 9 | `npm run check` | Kiểm kiểu, test, build đều đạt |
+
+**Không kiểm được trong nhóm này:** mô phỏng đổi theo chủ đề; trình duyệt Firefox, Safari (chỉ thử Chromium); điện thoại thật; web dùng thư viện thật của bạn; Supabase thật.
 ### M3b: thư viện độc lập (chủ dự án cho phép làm ngay, 02/12/2026)
 
 Chủ dự án yêu cầu (02/12/2026): xây dựng thư viện mdx-books **độc lập**, tiếp tục phát triển mà không phụ thuộc FastDocs; được sửa kế hoạch cho phù hợp. Mốc này thực hiện yêu cầu đó, **trước M4**. Bám mục 1: thư viện không đọc, không chờ, không sửa dự án nào bên ngoài.
