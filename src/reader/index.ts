@@ -17,3 +17,4 @@ export {
   isClassicThemeId,
   type ClassicThemeId,
 } from "./themes/classic/theme-root.tsx";
+export { SearchForm, SearchResults, searchResultHref } from "./search.tsx";

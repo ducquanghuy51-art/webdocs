@@ -346,6 +346,15 @@ export function makeSnippet(text: string, ranges: readonly [number, number][]): 
   return { text: text.slice(start, end), ranges: inside, truncatedStart: start > 0, truncatedEnd: end < text.length };
 }
 
+/** Câu trả lời của việc tìm kiếm (`gate.search`); thành phần hiển thị ở `reader` chỉ cần kiểu này. */
+export type SearchOutcome =
+  | { status: "ok"; revision: string; results: SearchResultRow[] }
+  | { status: "invalid"; reason: InvalidReason; message: string }
+  /** Bản đăng này chưa có chỉ mục tìm kiếm (đăng bằng thư viện cũ). */
+  | { status: "noindex" }
+  | { status: "notfound" }
+  | { status: "error" };
+
 /** Thông tin công khai của một trang (từ danh mục), dùng để tìm theo tên và để điền kết quả. */
 export interface PageMeta {
   id: string;

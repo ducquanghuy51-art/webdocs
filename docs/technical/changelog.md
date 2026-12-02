@@ -2,6 +2,11 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## 0.26.0: giao diện tìm kiếm (M4 nhóm 2)
+- Thêm vào `mdx-books/reader`: `SearchForm` (biểu mẫu `GET`, `role="search"`), `SearchResults` (kết quả có chữ khớp tô sáng bằng `<mark>`, hai phương án `grouped` và `flat`, thông báo cho `invalid`/`noindex`/`notfound`/`error`), `searchResultHref(dòng, lessonHref)` (địa chỉ tới đúng khối `#id` hoặc mục `#mdx-section-N`). Dùng được trong Server Component, không cần mã chạy trên trình duyệt.
+- Kiểu `SearchOutcome` (câu trả lời của tìm kiếm) chuyển về `mdx-books/core`; `SearchResult` ở `mdx-books/server` là bí danh của nó, không đổi cho bên dùng.
+- CSS `classic` thêm kiểu cho tìm kiếm (dùng `--highlight`). Dự án mẫu `examples/host-next` có trang tìm kiếm; `npm run test:host` dò thêm tìm kiếm.
+
 ## 0.25.0: lõi tìm kiếm (M4 nhóm 1)
 - Thêm `gate.search(sách, truy vấn, người, tùy chọn)` vào cổng đọc; thêm `src/core/search.ts` (chuẩn hóa tiếng Việt, `buildSearchIndex`, `parseQuery`, `searchHits`, `titleRows`, `rowsFromHits`, `rankRows`, `makeSnippet`). Quy tắc: [search.md](search.md).
 - `publish` ghi thêm `search-index.json` vào mỗi bản đăng (có trong `manifest.files`); `PublishResult` có thêm `searchPassages`. Không đổi `publishFormat`, không đổi `FORMAT_VERSION`: bản đăng cũ không có file này thì `gate.search` trả `noindex`.

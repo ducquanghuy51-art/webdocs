@@ -148,6 +148,56 @@ try {
   expect(bought.status === 200 && bought.text.includes(secret) && !bought.text.includes("lock-card"), "người đã mua phải đọc đủ bài khóa");
   pass("người đã mua: đọc đủ bài khóa");
 
+  // ---- Tìm kiếm ----
+  const enc = encodeURIComponent;
+  const searchPage = (q, cookie) => get(`/calculus-intro/search?q=${enc(q)}`, { cookie });
+  /** Phần kết quả của trang (từ thẻ section đến hết), với từ khóa thay bằng Q để so sánh hai truy vấn khác nhau. */
+  const resultsOf = (page, q) => {
+    const match = /<section data-block="search-results"[\s\S]*?<\/section>/.exec(page.text);
+    return match ? match[0].split(q.replace(/&/g, "&amp;")).join("Q") : null;
+  };
+
+  // Từ khóa lấy từ phần ĐẦU của một câu chỉ có ở bài khóa; phần SAU câu ("đi qua hai điểm", "hoành độ") không được lộ.
+  const prefixQuery = "he so goc cua cat tuyen";
+  const guestSearch = await searchPage(prefixQuery, guest);
+  expect(guestSearch.status === 200, `trang tìm kiếm của khách phải mở được (nhận ${guestSearch.status})`);
+  expect(!guestSearch.text.includes("đi qua hai điểm") && !guestSearch.text.includes("hoành độ"), "TRANG TÌM KIẾM của khách lộ nội dung bài khóa");
+  expect(guestSearch.text.includes("Không tìm thấy kết quả"), "khách tìm câu chỉ có ở bài khóa phải thấy không có kết quả");
+  const nonsense = "qqqq zzzz xxxx";
+  const nonsensePage = await searchPage(nonsense, guest);
+  expect(resultsOf(guestSearch, prefixQuery) !== null && resultsOf(guestSearch, prefixQuery) === resultsOf(nonsensePage, nonsense), "kết quả của khách cho từ khóa có trong bài khóa phải GIỐNG HỆT từ khóa vô nghĩa");
+  pass("khách: tìm câu chỉ có ở bài khóa ra rỗng, giống hệt từ vô nghĩa");
+
+  const guestFlight = await get(`/calculus-intro/search?q=${enc(prefixQuery)}&_rsc=probe`, { cookie: guest, headers: { RSC: "1" }, follow: true });
+  expect(guestFlight.status === 200 && guestFlight.type.includes("text/x-component"), "không lấy được dữ liệu trang RSC của trang tìm kiếm để dò");
+  expect(!guestFlight.text.includes("đi qua hai điểm") && !guestFlight.text.includes("hoành độ"), "DỮ LIỆU TRANG (RSC) của trang tìm kiếm lộ nội dung bài khóa");
+  pass("khách: dữ liệu trang (RSC) của trang tìm kiếm không có nội dung bài khóa");
+
+  const buyerSearch = await searchPage(prefixQuery, buyer);
+  expect(buyerSearch.status === 200 && buyerSearch.text.includes("<mark>") && buyerSearch.text.includes("Từ cát tuyến đến tiếp tuyến") && buyerSearch.text.includes("hoành độ"), "người đã mua phải thấy kết quả đúng đoạn, chữ khớp được tô sáng");
+  pass("người đã mua: tìm ra đoạn của bài khóa, chữ khớp được tô sáng");
+
+  const loose = await searchPage("dao ham", buyer);
+  const exact = await searchPage("đạo hàm", buyer);
+  const count = (page) => Number(/(\d+) kết quả/.exec(page.text)?.[1] ?? 0);
+  expect(count(loose) > 0 && count(exact) > 0 && count(loose) >= count(exact), `tìm không dấu phải ra không ít hơn tìm có dấu (không dấu ${count(loose)}, có dấu ${count(exact)})`);
+  pass("tìm không dấu ra cả kết quả có dấu");
+
+  const invalid = await searchPage("a", guest);
+  expect(invalid.status === 200 && invalid.text.includes("Nhập ít nhất 2 ký tự."), "truy vấn 1 ký tự phải hiện câu báo");
+  pass("truy vấn sai hiện câu báo");
+
+  const link = /href="(\/calculus-intro\/[a-z-]+#[a-z0-9-]+)"/.exec(buyerSearch.text) ?? /href="(\/calculus-intro\/[a-z-]+#[a-z0-9-]+)"/.exec(exact.text);
+  expect(link, "kết quả phải có liên kết tới đúng khối (có #)");
+  const [target, hash] = link[1].split("#");
+  const targetPage = await get(target, { cookie: buyer });
+  expect(targetPage.status === 200 && targetPage.text.includes(`id="${hash}"`), `liên kết kết quả phải tới trang có khối ${hash} (${target})`);
+  pass("liên kết của kết quả tới đúng khối ở trang bài");
+
+  const missing = await get(`/khong-co/search?q=${enc("dao ham")}`, { cookie: buyer });
+  expect(missing.status === 200 && missing.text.includes("Không tìm thấy sách này.") && !missing.text.includes("<mark>"), "tìm trong sách không có phải báo không có sách");
+  pass("tìm trong sách không tồn tại không lộ gì");
+
   const image = await fetch(`${BASE}/api/asset?${new URLSearchParams({ book: "calculus-intro", file: cover })}`, { headers: { cookie: guest } });
   expect(image.status === 200 && (image.headers.get("content-type") ?? "").startsWith("image/"), "khách phải xem được ảnh bìa");
   pass("khách: ảnh bìa xem được");

@@ -7,6 +7,7 @@ import { LockedLesson } from "../../../../../src/reader/locked-lesson";
 import { LessonDone } from "../../../../../src/reader/progress";
 import { ReaderOptions } from "../../../../../src/reader/reader-options";
 import { ReaderToolbar } from "../../../../../src/reader/reader-toolbar";
+import { SearchForm } from "../../../../../src/reader/search";
 import { AccessSwitch } from "../../../../components/access-switch";
 import { PublishedPreview } from "../../../../components/published-preview";
 import { ThemedArea } from "../../../../components/theme-choice";
@@ -41,6 +42,7 @@ export default async function PublishedLessonPage({
         {catalog.status === "ok" && result.status === "error" ? (
           <p>Không kiểm tra được quyền đọc bài này. Thử lại sau.</p>
         ) : null}
+        {catalog.status === "ok" && result.status !== "notfound" ? <SearchForm action={`${base}/search`} /> : null}
         {catalog.status === "ok" && result.status === "locked" ? (
           <>
             <ReaderToolbar>

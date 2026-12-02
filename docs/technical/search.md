@@ -1,6 +1,6 @@
 # Tìm kiếm (M4)
 
-Tìm trong **một cuốn sách đã đăng**, tiếng Việt có dấu và không dấu, kết quả đúng đoạn, không lộ nội dung bài khóa. Mã: `src/core/search.ts` (hàm thuần), `src/server/reader-gate.ts` (`gate.search`, lọc theo quyền), `src/server/publish.ts` (dựng chỉ mục lúc đăng). Hợp đồng chung cho web: [reader-gate.md](reader-gate.md). Giao diện tìm kiếm (ô nhập, danh sách kết quả) thuộc nhóm 2 của M4, chưa có.
+Tìm trong **một cuốn sách đã đăng**, tiếng Việt có dấu và không dấu, kết quả đúng đoạn, không lộ nội dung bài khóa. Mã: `src/core/search.ts` (hàm thuần), `src/server/reader-gate.ts` (`gate.search`, lọc theo quyền), `src/server/publish.ts` (dựng chỉ mục lúc đăng). Hợp đồng chung cho web: [reader-gate.md](reader-gate.md). Giao diện (ô nhập, danh sách kết quả) ở mục 7.
 
 ## 1. Quyền: điều quan trọng nhất
 
@@ -91,6 +91,23 @@ Một dòng kết quả: `lessonId`, `lessonTitle`, `chapterNumber`, `chapterTit
 
 ## 6. Chưa có
 
-- Giao diện tìm kiếm (nhóm 2 của M4); tìm trong công thức; tìm gần đúng (sai chính tả), gợi ý từ; tìm nhiều sách cùng lúc.
+- Tìm trong lúc gõ (cần một đường API riêng); tô sáng chữ khớp trong trang bài sau khi bấm kết quả; phân trang; lưu lịch sử tìm; tìm trong công thức; tìm gần đúng (sai chính tả), gợi ý từ; tìm nhiều sách cùng lúc.
 - Công thức trong dòng bị bỏ khỏi đoạn trích (thay bằng khoảng trắng), nên đoạn trích có thể đọc như "tại nhưng không có": đây là hệ quả của việc chưa tìm trong công thức.
 - Đo hiệu năng với sách rất lớn. Chỉ mục nằm trong bộ nhớ của máy chủ, quét tuần tự mọi đoạn.
+
+## 7. Giao diện (M4 nhóm 2)
+
+**Trang tìm kiếm do máy chủ dựng, dùng biểu mẫu thường.** Ô tìm kiếm là `<form method="get">` gửi `?q=...` tới trang tìm kiếm của web; máy chủ gọi `gate.search` rồi dựng kết quả thành HTML. Chạy được cả khi tắt JavaScript; kết quả có địa chỉ riêng để chép; không có đường API tìm kiếm hay mã tìm kiếm ở trình duyệt, nên dữ liệu duy nhất xuống trình duyệt là danh sách kết quả đã lọc theo quyền.
+
+Ba thứ trong `mdx-books/reader` (dùng được trong Server Component, không cần `"use client"`):
+
+| | Việc |
+|---|---|
+| `SearchForm` | Biểu mẫu `role="search"`: `action` (trang tìm kiếm của web), `query` (điền lại vào ô). Ô `type="search"` tên `q`, tối đa 100 ký tự |
+| `SearchResults` | Nhận `outcome` (kết quả của `gate.search`), `query`, `resultHref`, `variant` (`grouped` mặc định hoặc `flat`), `limit` (số đã xin cổng, để ghi chú khi danh sách đầy). Hiện số kết quả **chỉ đếm số hiện ra**, từng kết quả có tên bài, tên chương, nhãn khối hoặc loại, đoạn trích tô sáng; thông báo riêng cho `invalid`, `noindex`, `notfound`, `error` (lỗi không kèm chi tiết) |
+| `searchResultHref(dòng, lessonHref)` | Địa chỉ của kết quả: `lessonHref(bài)` kèm `#<id khối>`, `#mdx-section-N`, hoặc không có phần `#` |
+
+- **An toàn:** đoạn trích dựng bằng React từ các khoảng `ranges`; **không dùng `dangerouslySetInnerHTML`**, nên chữ trong sách (kể cả chữ giống thẻ HTML) được thoát, không chèn được mã. Từ khóa người dùng nhập cũng được thoát khi nhắc lại.
+- **Hai phương án trình bày** (chọn bằng `variant`): `grouped`: gộp theo bài (tên bài làm đầu mục, các đoạn bên dưới; tạm dùng); `flat`: mỗi đoạn một dòng, tên bài nhỏ phía trên.
+- **Số lượng:** "N kết quả"; khi đủ `limit` thì "Hiển thị tối đa N kết quả". Không bao giờ nhắc tới phần bị ẩn do quyền.
+- Ví dụ trang tìm kiếm tối thiểu: `examples/host-next/app/[book]/search/page.jsx`.

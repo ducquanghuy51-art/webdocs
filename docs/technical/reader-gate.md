@@ -50,6 +50,7 @@ Cổng có **năm việc**. Mỗi việc nhận "người đọc" (kiểu tùy w
 ## 5. Thành phần hiển thị (`mdx-books/reader`)
 
 - `LockedLesson`: nhận `page` (từ kết quả `locked` của cổng), `variant` (`card`: thẻ giữa trang, tạm dùng; `blurred`: khung mờ), `bookHref`, và `children` là nút mua. Không có chữ nào của nội dung bài.
+- `SearchForm`, `SearchResults`, `searchResultHref`: giao diện tìm kiếm cho `gate.search`, xem [search.md](search.md) mục 7.
 - `BookToc`, `BookPage`: nhận thêm `locked` (tập id các trang bị khóa, lấy từ `catalog`); các trang đó có nhãn "Khóa". Không đưa `locked` thì không đổi gì.
 
 ## 6. Phần chưa có

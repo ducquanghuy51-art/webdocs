@@ -22,6 +22,7 @@ describe("dự án mẫu examples/host-next", () => {
       "app/page.jsx",
       "app/[book]/page.jsx",
       "app/[book]/[lesson]/page.jsx",
+      "app/[book]/search/page.jsx",
       "app/api/asset/route.js",
     ]) {
       expect(names.some((n) => n.endsWith(expected)), expected).toBe(true);
@@ -55,6 +56,9 @@ describe("dự án mẫu examples/host-next", () => {
     expect(all).toContain("createReaderGate");
     expect(all).toContain("LockedLesson");
     expect(all).toContain("gate.asset");
+    expect(all).toContain("gate.search");
+    expect(all).toContain("SearchResults");
+    expect(all).toContain("SearchForm");
   });
 });
 

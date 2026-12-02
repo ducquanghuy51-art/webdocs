@@ -6,10 +6,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1, M2 và **M3 (cùng M3b) đã đóng** (02/12/2026). Đang ở **M4 (tìm kiếm)**: nhóm 1 **đã đạt**; nhóm 2 (giao diện tìm kiếm) tiêu chí đã duyệt, đang làm.
-- **Đang chờ chủ dự án:** chưa có. (Việc theo dõi bên dưới không chặn.)
+- **Giai đoạn:** mốc M0, M1, M2 và **M3 (cùng M3b) đã đóng** (02/12/2026). Đang ở **M4 (tìm kiếm)**: nhóm 1 **đã đạt**; nhóm 2 (giao diện tìm kiếm) đã làm xong, **chờ bạn kiểm**.
+- **Đang chờ chủ dự án:** xác nhận M4 nhóm 2 (bảng 10 dòng trong [plan.md](plan.md); AI đã tự chạy và ghi kết quả ở nhật ký mới nhất) và chọn phương án trình bày kết quả tìm kiếm khi rảnh. (Việc theo dõi bên dưới không chặn.)
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** làm xong M4 nhóm 2 (giao diện tìm kiếm).
+- **Việc tiếp theo theo lộ trình:** đóng M4 khi chủ dự án xác nhận nhóm 2 (và duyệt xem tổng thể M4); rồi viết tiêu chí M5 (tương tác).
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -45,13 +45,22 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M3.5 Dọn bản cũ, Supabase thật, xem tổng thể | **Đạt** (dòng 7 đến 10 và 12 làm sau, xem "Việc theo dõi") | 02/12/2026 | `3f939d9` |
 | M3 Xuất bản và quyền đọc | **Đạt** (đã đóng) | 02/12/2026 | `fdfd6e8` |
 | M4.1 Lõi tìm kiếm | **Đạt** | 02/12/2026 | | `46bb59c` |
-| M4.2 Giao diện tìm kiếm | Đang làm | | |
+| M4.2 Giao diện tìm kiếm | Chờ bạn kiểm | | |
 | M4 Tìm kiếm | Đang làm | | |
 | M5 Tương tác | Chưa làm | | |
 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: M4 nhóm 2, giao diện tìm kiếm
+
+- **Đã làm:** (1) `mdx-books/reader`: `SearchForm` (biểu mẫu `GET`, `role="search"`), `SearchResults` (chữ khớp tô sáng bằng `<mark>` dựng bằng React, **không dùng HTML thô**; hai phương án `grouped`/`flat`; thông báo cho `invalid`/`noindex`/`notfound`/`error`; số kết quả chỉ đếm số hiện ra), `searchResultHref` (`#id` khối hoặc `#mdx-section-N`); CSS `classic` cho cả hai phương án. (2) Kiểu `SearchOutcome` chuyển về `core`. (3) Web xem trước: trang `/published/<sách>/search`, ô tìm kiếm ở trang sách và trang bài, nút chọn phương án (cookie). (4) Dự án mẫu `examples/host-next`: trang tìm kiếm, ô tìm kiếm ở trang sách. (5) `npm run test:host` dò thêm 7 bước tìm kiếm (tổng 21 bước). (6) Tài liệu: `search.md` mục 7, `host-guide.md`, `reader-gate.md`, `ui-choices.md`, `changelog.md`, `architecture.md`. Gói 0.26.0.
+- **Đã kiểm:** `npm run check` đạt (kiểm kiểu, 693 test, build; thêm 14 test thành phần ở `tests/search-ui.test.ts`: biểu mẫu, địa chỉ, tô sáng đúng khoảng, **chữ giống thẻ HTML và từ khóa chứa thẻ bị thoát**, khoảng tô sáng sai không làm hỏng trang, hai phương án, trang phụ, số lượng, thông báo, CSS dùng biến màu). **`npm run test:host` đạt 21 bước** trên dự án tách biệt thật (build thật, chạy thật): khách tìm phần đầu một câu chỉ có ở bài khóa ("he so goc cua cat tuyen") → trang kết quả **không chứa phần sau câu** ("đi qua hai điểm", "hoành độ"), cả HTML lẫn dữ liệu RSC, và phần kết quả **giống hệt** khi tìm từ vô nghĩa; người đã mua thấy kết quả tô sáng đúng đoạn; không dấu ra không ít hơn có dấu; truy vấn 1 ký tự hiện "Nhập ít nhất 2 ký tự."; liên kết của kết quả tới trang bài có đúng khối; sách không có không lộ gì.
+- **AI tự chạy bảng 10 dòng** trên web xem trước thật (sách mẫu đăng vào `.published/`): **dòng 1** người đã mua tìm "dao ham": 6 kết quả, gộp theo bài (6 nhóm), chữ khớp tô sáng (đã xem trên trình duyệt); **dòng 2** liên kết tới khối được dò ở `test:host`; **dòng 3** khách tìm "dao ham": 2 kết quả (tên chương, mục danh sách ở bài đọc thử), không đoạn nào của bài khóa; **dòng 4** khách tìm câu bài khóa: không lộ "đi qua hai điểm", "Không tìm thấy kết quả", và phần kết quả **giống hệt** tìm "qqqq zzzz"; **dòng 5** "đạo hàm" và "dao ham" đều 6 kết quả (sách mẫu viết đúng dấu nên cùng số; khác biệt được kiểm ở test viết tay); **dòng 6** rỗng, 1 ký tự, 101 ký tự, 9 từ: câu báo đúng, mã 200; **dòng 7** trang do máy chủ dựng, ô tìm kiếm là biểu mẫu GET nên chạy khi tắt JavaScript (kiểm bằng HTTP không chạy mã trình duyệt; chưa tắt JavaScript trong cài đặt trình duyệt thật); **dòng 8** hai phương án × 3 chủ đề × cỡ chữ ×1 và ×1,3 ở khung 375px: không tràn ngang, mọi liên kết và nút cao ít nhất 44px; chưa xem bằng mắt đủ 3 cỡ khung; **dòng 9, 10** đạt.
+- **Phát hiện khi chạy thật:** ở web xem trước, trang tìm kiếm bị khung "danh sách" hẹp 720px của demo làm tràn ngang (khung này nhận trang theo `data-part` có sẵn); đã thêm `search-shell` vào quy tắc của `demo/app/preview.css`. Chỉ ảnh hưởng web xem trước, không ảnh hưởng thư viện.
+- **Chưa kiểm:** tắt JavaScript trong cài đặt trình duyệt thật; xem bằng mắt ở 3 cỡ khung; hiệu năng sách lớn; Supabase thật; chọn phương án trình bày (việc của bạn).
+- **Tiếp theo:** chủ dự án xác nhận nhóm 2; rồi xem tổng thể M4 và đóng mốc.
 
 ### 02/12/2026: M4 nhóm 1 đạt; viết tiêu chí M4 nhóm 2
 

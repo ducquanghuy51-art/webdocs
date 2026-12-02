@@ -16,10 +16,9 @@ import {
   SEARCH_INDEX_FILE,
   searchHits,
   titleRows,
-  type InvalidReason,
   type PageMeta,
   type SearchIndex,
-  type SearchResultRow,
+  type SearchOutcome,
   type BookDocument,
   type LessonDocument,
   type PageAccess,
@@ -87,13 +86,8 @@ export type AssetResult =
 
 export type PreviewGateResult = PreviewResult | { status: "notfound" };
 
-export type SearchResult =
-  | { status: "ok"; revision: string; results: SearchResultRow[] }
-  | { status: "invalid"; reason: InvalidReason; message: string }
-  /** Bản đăng này chưa có chỉ mục tìm kiếm (đăng bằng thư viện cũ). */
-  | { status: "noindex" }
-  | { status: "notfound" }
-  | { status: "error" };
+/** Kiểu nằm ở `core` (`SearchOutcome`) để thành phần hiển thị dùng được; tên cũ giữ cho bên dùng cổng đọc. */
+export type SearchResult = SearchOutcome;
 
 export interface ReaderGate<U> {
   /**

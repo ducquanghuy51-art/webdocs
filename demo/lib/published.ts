@@ -7,9 +7,11 @@ import { createReaderGate, openStore, type PublishStore, type ReaderGate } from 
 
 export type DemoUser = "guest" | "buyer" | "broken";
 export type LockVariant = "card" | "blurred";
+export type SearchVariant = "grouped" | "flat";
 
 export const USER_COOKIE = "mdx-demo-user";
 export const LOCK_COOKIE = "mdx-demo-lock";
+export const SEARCH_COOKIE = "mdx-demo-search";
 
 const BOOK_ID = /^[a-z0-9][a-z0-9-]*$/;
 
@@ -43,6 +45,10 @@ export const gate = (): ReaderGate<DemoUser> => state().gate;
 export async function currentUser(): Promise<DemoUser> {
   const value = (await cookies()).get(USER_COOKIE)?.value;
   return value === "buyer" || value === "broken" ? value : "guest";
+}
+
+export async function searchVariant(): Promise<SearchVariant> {
+  return (await cookies()).get(SEARCH_COOKIE)?.value === "flat" ? "flat" : "grouped";
 }
 
 export async function lockVariant(): Promise<LockVariant> {

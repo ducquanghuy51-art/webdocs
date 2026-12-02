@@ -38,7 +38,7 @@ body {
 }
 
 /* Trang bài do theme dàn; chỉ các trang danh sách và thông báo lỗi dùng khung này. */
-main:not(:has([data-part="shell"], [data-part="book-shell"])) {
+main:not(:has([data-part="shell"], [data-part="book-shell"], [data-part="search-shell"])) {
   max-width: 720px;
   margin: 0 auto;
   padding: 24px 16px;

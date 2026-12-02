@@ -88,6 +88,23 @@ if (result.status === "ok") {
 
 `error` thì hiện trang lỗi chung, **không** hiện nội dung. Bài `paid` không được đặt vào trang tĩnh hay cache công khai.
 
+### Trang tìm kiếm
+
+```jsx
+// app/[book]/search/page.jsx (máy chủ)
+import { SearchForm, SearchResults, searchResultHref } from "mdx-books/reader";
+
+const outcome = q ? await gate.search(book, q, user) : undefined;
+return (
+  <>
+    <SearchForm action={`/${book}/search`} query={q} />
+    {outcome && <SearchResults outcome={outcome} query={q} resultHref={(row) => searchResultHref(row, (id) => `/${book}/${id}`)} />}
+  </>
+);
+```
+
+Ô tìm kiếm là biểu mẫu `GET` nên **chạy cả khi tắt JavaScript**; kết quả đã lọc theo quyền ở `gate.search` (người chưa mua chỉ khớp được tên bài, tên chương của bài khóa). Chi tiết và lý do: [search.md](search.md).
+
 ## 5. Kiểm phiên bản dữ liệu
 
 Thư viện chưa tự kiểm `formatVersion` của bài khi đọc. Web nên so với `FORMAT_VERSION` của gói đã cài (xem [versioning.md](versioning.md)):

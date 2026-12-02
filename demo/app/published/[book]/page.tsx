@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BookPage } from "../../../../src/reader/book-page";
 import { ReaderOptions } from "../../../../src/reader/reader-options";
 import { ReaderToolbar } from "../../../../src/reader/reader-toolbar";
+import { SearchForm } from "../../../../src/reader/search";
 import { AccessSwitch } from "../../../components/access-switch";
 import { ThemedArea } from "../../../components/theme-choice";
 import { currentUser, gate, lockVariant } from "../../../lib/published";
@@ -35,6 +36,7 @@ export default async function PublishedBookPage({ params }: { params: Promise<{ 
             <ReaderToolbar>
               <ReaderOptions />
             </ReaderToolbar>
+            <SearchForm action={`${base}/search`} />
             <BookPage
               book={catalog.book}
               lessonHref={(lessonId) => `${base}/${encodeURIComponent(lessonId)}`}

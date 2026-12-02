@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookPage, ReaderOptions, ReaderToolbar } from "mdx-books/reader";
+import { BookPage, ReaderOptions, ReaderToolbar, SearchForm } from "mdx-books/reader";
 
 import { assetUrl, currentUser, gate } from "../../lib/host";
 
@@ -15,6 +15,7 @@ export default async function BookRoute({ params }) {
       <ReaderToolbar>
         <ReaderOptions />
       </ReaderToolbar>
+      <SearchForm action={`/${book}/search`} />
       <BookPage
         book={catalog.book}
         lessonHref={(id) => `/${book}/${id}`}

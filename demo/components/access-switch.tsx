@@ -1,6 +1,6 @@
 // Công tắc giả lập người đọc và phương án màn hình khóa, chỉ có ở web xem trước (M3 nhóm 4).
 // Dùng biểu mẫu thường nên chạy được cả khi tắt JavaScript.
-import type { DemoUser, LockVariant } from "../lib/published";
+import type { DemoUser, LockVariant, SearchVariant } from "../lib/published";
 
 const USERS: { id: DemoUser; label: string }[] = [
   { id: "guest", label: "Khách chưa mua" },
@@ -13,7 +13,23 @@ const VARIANTS: { id: LockVariant; label: string }[] = [
   { id: "blurred", label: "2. Khung mờ" },
 ];
 
-export function AccessSwitch({ user, variant, next }: { user: DemoUser; variant: LockVariant; next: string }) {
+const SEARCH_VARIANTS: { id: SearchVariant; label: string }[] = [
+  { id: "grouped", label: "1. Gộp theo bài" },
+  { id: "flat", label: "2. Danh sách phẳng" },
+];
+
+export function AccessSwitch({
+  user,
+  variant,
+  next,
+  searchVariant,
+}: {
+  user: DemoUser;
+  variant: LockVariant;
+  next: string;
+  /** Có thì hiện thêm công tắc phương án trình bày kết quả tìm kiếm (chỉ ở trang tìm kiếm). */
+  searchVariant?: SearchVariant;
+}) {
   return (
     <form method="post" action="/api/demo-access" data-part="access-switch">
       <input type="hidden" name="next" value={next} />
@@ -29,6 +45,16 @@ export function AccessSwitch({ user, variant, next }: { user: DemoUser; variant:
           {item.label}
         </button>
       ))}
+      {searchVariant ? (
+        <>
+          <span>Kết quả tìm kiếm:</span>
+          {SEARCH_VARIANTS.map((item) => (
+            <button key={item.id} type="submit" name="search" value={item.id} aria-pressed={item.id === searchVariant}>
+              {item.label}
+            </button>
+          ))}
+        </>
+      ) : null}
     </form>
   );
 }

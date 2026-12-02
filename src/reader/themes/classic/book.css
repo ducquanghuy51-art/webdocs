@@ -389,3 +389,135 @@
   border: 1px solid var(--line);
   border-top: 2px solid var(--accent);
 }
+
+/* ---------- Tìm kiếm (M4 nhóm 2): biểu mẫu và kết quả ---------- */
+
+[data-style="classic"] [data-part="search-shell"] {
+  display: flow-root;
+  box-sizing: border-box;
+  max-width: calc(29em + 32px);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+[data-style="classic"] [data-block="search-form"] {
+  display: flex;
+  gap: 8px;
+  margin: 1.2em 0;
+}
+
+[data-style="classic"] [data-block="search-form"] input[type="search"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.3em 0.7em;
+  border: 1px solid var(--control);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+[data-style="classic"] [data-block="search-form"] button {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.3em 1.1em;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+[data-style="classic"] [data-block="search-form"] :is(input, button):focus-visible,
+[data-style="classic"] [data-block="search-results"] a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[data-style="classic"] [data-block="search-results"] {
+  margin: 0 0 3em;
+  overflow-wrap: anywhere;
+}
+
+[data-style="classic"] [data-part="search-count"],
+[data-style="classic"] [data-part="search-message"] {
+  margin: 0 0 1em;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+[data-style="classic"] [data-part="search-list"],
+[data-style="classic"] [data-part="search-hits"] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-style="classic"] [data-part="search-group"],
+[data-style="classic"] [data-part="search-item"] {
+  padding: 0.9em 0;
+  border-top: 1px solid var(--line);
+}
+
+[data-style="classic"] [data-part="search-lesson"] {
+  margin: 0;
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+[data-style="classic"] [data-part="search-lesson"] a {
+  color: inherit;
+  text-decoration: none;
+}
+
+[data-style="classic"] [data-part="search-lesson"] a:hover {
+  text-decoration: underline;
+}
+
+[data-style="classic"] [data-part="search-where"] {
+  margin: 0.1em 0 0.4em;
+  color: var(--muted);
+  font-size: 0.8em;
+  letter-spacing: 0.04em;
+}
+
+[data-style="classic"] [data-part="search-hit"] a {
+  display: block;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.4em 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+[data-style="classic"] [data-part="search-hit"] a:hover [data-part="search-snippet"] {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+}
+
+[data-style="classic"] [data-part="search-source"] {
+  display: block;
+  color: var(--accent);
+  font-size: 0.72em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] [data-part="search-snippet"] {
+  font-size: 0.95em;
+}
+
+[data-style="classic"] [data-block="search-results"] mark {
+  background: var(--highlight);
+  color: inherit;
+  padding: 0 0.1em;
+}
+
+/* Phương án 2, danh sách phẳng: tên bài nhỏ phía trên mỗi đoạn. */
+[data-style="classic"] [data-block="search-results"][data-variant="flat"] [data-part="search-where"] {
+  margin-bottom: 0;
+}
