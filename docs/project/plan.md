@@ -213,7 +213,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M2. Trình đọc và sách** | Mục lục, chuyển bài, cỡ chữ, đánh dấu đã học, dẫn chiếu có xem nhanh, bìa và trang sách, phụ lục, lệnh tạo mẫu, hình là ảnh có sẵn trong `Figure` (chuyển từ M1 nhóm 6, duyệt ngày 01/12/2026) | Đọc trọn một sách mẫu nhiều chương |
 | **M3. Xuất bản và quyền đọc** (**đã đóng 02/12/2026**) | `publish` theo phiên bản, quay lại bản cũ, Supabase, đọc thử, màn hình khóa, thử iframe | Sửa sách không cần deploy; người chưa mua không lấy được bài khóa bằng bất kỳ đường nào |
 | **M3b. Thư viện độc lập** | Quy ước phiên bản và ghi thay đổi; dự án mẫu `examples/host-next` chỉ dùng gói đã đóng; lệnh `npm run test:host` dựng và dò dự án mẫu thật; hướng dẫn tích hợp `host-guide.md`; gỡ phụ thuộc vào dự án cụ thể khỏi tài liệu đang dùng (chủ dự án cho phép làm ngay, 02/12/2026) | Một dự án Next.js tách biệt cài gói `.tgz`, đọc sách có khóa theo quyền, và `npm run test:host` đạt |
-| **M4. Tìm kiếm** | Tìm tiếng Việt có dấu và không dấu | Kết quả đúng đoạn, không lộ nội dung khóa |
+| **M4. Tìm kiếm** (**đã đóng 02/12/2026**) | Tìm tiếng Việt có dấu và không dấu | Kết quả đúng đoạn, không lộ nội dung khóa |
 | **M5. Tương tác** | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng (gồm thử iframe `sandbox` với bài đăng lên Supabase, chuyển từ M3 ngày 02/12/2026) | Mỗi loại có ví dụ trong sách mẫu |
 | **Về sau** | `modern`, `notebook`, lật trang, ghi chú, làm web bán sách | |
 
