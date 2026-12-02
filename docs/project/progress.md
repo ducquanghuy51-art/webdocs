@@ -51,7 +51,7 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M5.2 Âm thanh và video | **Đạt** | 02/12/2026 | `065ea87` |
 | M5.3 Mô phỏng viết bằng TypeScript | **Đạt** | 02/12/2026 | `c8e83dc` |
 | M5.4 3D và cấu tạo phân tử | **Đạt** | 02/12/2026 | `89b5478` |
-| M5.5 Xem tổng thể M5 | Chờ bạn kiểm | | (mã ghi sau) |
+| M5.5 Xem tổng thể M5 | Chờ bạn kiểm | | `06df0da` |
 | M5 Tương tác | Đang làm (chờ duyệt đóng) | | |
 
 ## Nhật ký
