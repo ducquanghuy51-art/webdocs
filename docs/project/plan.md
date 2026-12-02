@@ -409,6 +409,67 @@ Chia dòng M3 ở bảng lộ trình thành 5 nhóm, làm lần lượt, theo th
 **Việc ngoài dự án này** (do phiên làm việc của dự án FastDocs làm, không thuộc phạm vi AI ở đây): sửa lớp tiếp nhận của web cho khớp `publish-format` (danh sách ở operations.md mục 6). Nhóm 1 chỉ giao tài liệu cho việc đó.
 
 **Chưa gồm** (xem operations.md mục 7): bước "tải lên rồi mới phát hành"; tự động đồng bộ danh mục sau khi đăng; chỉ mục tìm kiếm (M4); mô phỏng tương tác (M5).
+### M3 nhóm 1: đăng ra thư mục trên máy (đề xuất ngày 02/12/2026, **chưa duyệt**)
+
+Bảng này cụ thể hóa dòng "1. Đăng ra thư mục trên máy" của M3, theo [operations.md](../technical/operations.md).
+
+**Đạt được:**
+
+1. Lệnh `mdx-books publish <thư mục sách> <nơi lưu> [nhãn]`: biên dịch cuốn sách (lỗi thì dừng như `build`, không ghi gì), rồi ghi bản mới vào `<nơi lưu>/<id sách>/versions/rN/` và **sau cùng** ghi `<nơi lưu>/<id sách>/current.json` trỏ về `rN`. `N` tự tăng từ 1. `nhãn` (ví dụ `1.1.0`) không bắt buộc, chỉ để hiện cho khách. **Không có tùy chọn dạng `--tên`** ở nhóm này.
+2. Lệnh `mdx-books versions <nơi lưu>/<id sách>`: liệt kê các bản (số, ngày giờ, nhãn, số bài), đánh dấu bản hiện hành, và **kiểm file của từng bản** theo danh sách mã băm; bản thiếu hoặc hỏng file thì báo "hỏng".
+3. Lệnh `mdx-books rollback <nơi lưu>/<id sách> rN`: đổi `current.json` về `rN`. Không xóa, không sửa file nào của các bản. Báo lỗi nếu `rN` không có hoặc đang hỏng.
+4. Tài liệu `docs/technical/publish-format.md` mô tả đúng các file trên, để web bán sách làm theo.
+5. Web xem trước có khu **"Sách đã đăng"** đọc từ thư mục `.published/` ở gốc dự án (đổi được bằng biến môi trường `MDX_PUBLISHED_DIR`): mở được trang sách, từng bài và ảnh của **bản hiện hành**. Đây là bản đọc mẫu để thử hợp đồng; web bán sách có bản riêng của nó.
+
+**Nội dung một thư mục phiên bản:** `book.json`, `lessons/<id bài>.json`, `assets/...` giống hệt thư mục `.mdx-books/<id sách>/` do `build` ghi, **cộng thêm** `manifest.json` gồm:
+
+| Trường | Nội dung |
+|---|---|
+| `publishFormat` | `1`, số phiên bản của định dạng đăng |
+| `formatVersion` | Phiên bản dữ liệu bài (hiện là 9) |
+| `bookId`, `revision`, `label`, `publishedAt` | Mã sách, `rN`, nhãn (nếu có), ngày giờ đăng |
+| `title`, `subtitle`, `authors`, `description`, `cover` | Lấy từ `book.yaml` (có thì có) |
+| `front`, `chapters`, `back` | Danh mục theo thứ tự đọc: mỗi bài có `id`, `title` và **`access`** |
+| `stats` | Số chương, số bài, số trang phụ, số bài tập, số hình |
+| `files` | Mọi file khác trong thư mục: đường dẫn, số byte, mã băm SHA-256 |
+
+**`access` của từng bài** là `free` nếu `id` bài, hoặc `id` chương chứa nó, có trong `preview` của `book.yaml`; ngược lại là `paid`. Không có `preview` thì mọi bài là `paid`. Ảnh bìa luôn công khai. *(Việc tính `access` được đưa từ nhóm 4 lên nhóm 1 vì danh mục cần ngay; nhóm 4 chỉ còn phần kiểm quyền khi trả nội dung.)*
+
+**Quy tắc ghi:**
+
+- Thư mục `rN` được ghi vào tên tạm rồi **đổi tên** thành `rN` khi đủ file; **không bao giờ ghi đè** một `rN` đã có.
+- `current.json` ghi vào file tạm rồi đổi tên, sau khi thư mục phiên bản đã đủ file. Ngắt giữa chừng thì `current.json` vẫn trỏ bản cũ.
+- Thư mục `<nơi lưu>/<id sách>` có sẵn nhưng không phải do lệnh này tạo (không có `current.json` hay `versions/`) thì dừng, không ghi.
+- Hai cuốn khác nhau dùng chung một nơi lưu được; mỗi cuốn một thư mục theo `id`.
+
+**Cấu trúc mã (đổi quy tắc nhỏ, cần duyệt):** mã ghi và đọc thư mục đã đăng nằm ở phần `server/` (chỉ nhập từ `core`; kiểu dữ liệu của manifest nằm ở `core`). Lệnh `publish` nối `compileBook` với phần đó, nên file `cli.ts` là **điểm ghép duy nhất** được nhập cả `compiler` lẫn `server`; các phần mã khác vẫn không gọi lẫn nhau. Gói thêm lối vào `mdx-books/server` (chỉ chạy trên Node).
+
+**Chưa có (và không làm ở nhóm này):**
+
+- Chặn khi mất `id`, ghi mã commit và phiên bản thư viện, `--dry-run`, `check` (nhóm 2).
+- `prune` (dọn bản cũ); đăng lên Supabase (nhóm 3); kiểm quyền khi trả nội dung (nhóm 4).
+- Thông tin danh mục của web như môn, lớp, đối tượng, kiến thức cần có: **không đưa vào manifest**. Cơ sở dữ liệu của FastDocs không có cột nào cho chúng (đã xem `0001_init.sql`), nên chưa có người dùng. Cần thì thêm trường tùy chọn vào `book.yaml` ở một đề xuất riêng.
+- Sửa web bán sách cho khớp: việc của dự án đó.
+
+**Không thêm gói npm.** Dữ liệu JSON của bài không đổi (`preview` chỉ đi vào kết quả biên dịch và manifest, không vào `book.json`). Gói tăng lên 0.19.0. File mới `.gitignore` thêm dòng `.published/`.
+
+**Sách mẫu:** "Giải tích nhập môn" khai thêm `preview` (chương 1 và trang "Lời nói đầu"), để thấy cả `free` lẫn `paid`.
+
+**File dự kiến:** `src/core/` (kiểu manifest), `src/server/` (ghi, liệt kê, quay lại, kiểm), `src/compiler/` (đưa `preview` ra kết quả biên dịch; `cli.ts`), `demo/` (khu "Sách đã đăng"), `package.json`, `.gitignore`, `books/calculus-intro/book.yaml`, test, tài liệu.
+
+| Chủ dự án tự kiểm | Phải thấy |
+|---|---|
+| `npm run book:publish -- books/calculus-intro .published`, rồi xem thư mục `.published/calculus-intro/` | In `r1`. Có `current.json` ghi `r1` và thư mục `versions/r1/` có `manifest.json`, `book.json`, `lessons/`, `assets/` |
+| Mở `manifest.json` | Đủ các trường ở bảng trên; "Lời nói đầu" và bài ở chương 1 là `free`, bài ở chương 2 là `paid`; mọi file khác đều có trong `files` |
+| Sửa một chữ trong một bài rồi chạy lại lệnh đăng | In `r2`. `current.json` ghi `r2`. Thư mục `r1` không đổi (mã băm và ngày sửa của các file trong đó như cũ) |
+| `npm run book:versions -- .published/calculus-intro` | Liệt kê `r1`, `r2`; `r2` đánh dấu hiện hành; cả hai "toàn vẹn" |
+| Mở web xem trước, khu "Sách đã đăng", mở cuốn và các bài | Hiện nội dung bản `r2`, ảnh bìa và ảnh trong bài hiện được |
+| `npm run book:rollback -- .published/calculus-intro r1`, tải lại web | Hiện lại nội dung `r1`. `r2` vẫn còn trong `versions/` |
+| Xóa tay một file bất kỳ trong `versions/r1/lessons/`, chạy `book:versions` | `r1` báo "hỏng", nói rõ thiếu file nào. Lệnh `rollback` về `r1` bị từ chối |
+| Cố ý làm sách lỗi (ví dụ thẻ không tồn tại) rồi đăng | Báo lỗi đúng `tệp:dòng:cột` như `build`; không có `r3`, `current.json` không đổi |
+| Chạy lệnh đăng cho một thư mục có sẵn nhưng không phải nơi lưu | Dừng, báo lý do, không ghi gì |
+
+**Không kiểm được trong nhóm này:** đăng lên Supabase; web bán sách FastDocs đọc được bản đăng (nó cần được sửa trước); quyền đọc thật; Firefox, Safari, bản in.
 ### Các nhóm trong M2 (đã duyệt ngày 01/12/2026)
 
 Chia nội dung dòng M2 ở bảng lộ trình thành 6 nhóm, làm lần lượt; không thêm, không bớt việc. Mỗi nhóm có tiêu chí riêng, duyệt trước khi làm. Cuối M2 có lần xem tổng thể: **đọc trọn một sách mẫu nhiều chương**.

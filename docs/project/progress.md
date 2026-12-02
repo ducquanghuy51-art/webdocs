@@ -7,8 +7,8 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
 - **Giai đoạn:** mốc M0, M1 và **M2 đã đóng**. M3 (xuất bản và quyền đọc) chưa làm.
-- **Đang chờ chủ dự án:** chưa có.
-- **Việc tiếp theo theo lộ trình:** viết tiêu chí M3 nhóm 1 (đăng ra thư mục trên máy) để chủ dự án duyệt trước khi làm.
+- **Đang chờ chủ dự án:** duyệt tiêu chí M3 nhóm 1 trong [plan.md](plan.md).
+- **Việc tiếp theo theo lộ trình:** M3 nhóm 1, viết mã sau khi tiêu chí được duyệt.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -42,6 +42,11 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: duyệt cách chia M3; viết tiêu chí nhóm 1
+
+- **Đã làm:** ghi cách chia M3 thành 5 nhóm là **đã duyệt**; viết tiêu chí M3 nhóm 1 vào `plan.md` (**chưa duyệt**). Xem cột của bảng `books` ở FastDocs (chỉ đọc) để quyết việc có đưa môn, lớp... vào manifest: không có cột nào cho chúng nên không đưa. Chưa viết mã.
+- **Tiếp theo:** chủ dự án duyệt tiêu chí nhóm 1.
 
 ### 02/12/2026: bàn vận hành đăng sách trước M3
 
