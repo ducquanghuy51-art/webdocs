@@ -676,7 +676,9 @@ export default function mount(root: HTMLElement) {
 - 3D cần WebGL của trình duyệt. Thư viện nào cần `eval`, web worker hay tải ngoài thì **không chạy được** trong khung (tiêu đề bảo mật cố ý cấm); đừng nới tiêu đề, chọn thư viện khác hoặc bỏ tính năng đó.
 - Công thức cấu tạo 2D (SMILES) chưa có ví dụ.
 
-**Ví dụ:** `books/block-samples/chapter-01/06-simulations/` có con lắc đơn (`pendulum.html`), mô phỏng **thử tấn công** (`attack.html`), nơi trang tự thử làm các việc bị cấm và ghi BỊ CHẶN hay THÀNH CÔNG cho từng việc, và parabol ba thanh trượt viết bằng TypeScript với `fastcalc.js` (`parabola.sim.ts`). Thư mục `08-3d-molecules/` có phân tử nước 3D xoay được (`water.sim.ts`, dùng `3dmol`, dữ liệu trong `water-data.ts`).
+**Hình 3D bằng `fastgeo`.** `fastgeo` (không có trên npm) được đóng gói như `fastcalc.js`: file `.tgz` trong `vendor/`, cài bằng `npm install --save-dev --save-exact ./vendor/fastgeo-2.4.0.tgz`. Trong file `.sim.ts`: `import { createFigure, createWorkspace } from "fastgeo"`; dựng `createFigure(createWorkspace(), { projection: "ortho", view: [góc quay, góc nâng] })`, thêm điểm 3D, `drawSolid({ faces })`, rồi `figure.render()` trả về chuỗi SVG; cạnh khuất tự nét đứt. Vẽ lại với góc mới mỗi khi người đọc kéo chuột (ví dụ `cube.sim.ts`: hình lập phương ABCD.EFGH với mặt cắt chéo ACGE). Cỡ file gom khoảng 200 KB.
+
+**Ví dụ:** `books/block-samples/chapter-01/06-simulations/` có con lắc đơn (`pendulum.html`), mô phỏng **thử tấn công** (`attack.html`), nơi trang tự thử làm các việc bị cấm và ghi BỊ CHẶN hay THÀNH CÔNG cho từng việc, và parabol ba thanh trượt viết bằng TypeScript với `fastcalc.js` (`parabola.sim.ts`). Thư mục `08-3d-molecules/` có phân tử nước 3D xoay được (`water.sim.ts`, dùng `3dmol`, dữ liệu trong `water-data.ts`) và hình lập phương 3D xoay được (`cube.sim.ts`, dùng `fastgeo`, phần vẽ trong `cube-figure.ts`).
 ### `Audio` và `Video`: âm thanh và video
 
 **`Audio`: âm thanh tự lưu.** File nằm trong thư mục bài và đi theo sách (qua cổng đọc như ảnh).

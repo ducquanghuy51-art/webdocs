@@ -6,10 +6,10 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `C:\Projects\mdx-book` (từ 02/12/2026). Thư mục cũ `D:\0. CSDL_Giao_Duc\mdx-book` vẫn còn, chưa xóa.
-- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b) và M4 đã đóng** (02/12/2026). Đang ở **M5 (tương tác)**: nhóm 1 và nhóm 2 (âm thanh và video) **đã đạt**; nhóm 3 (mô phỏng viết bằng TypeScript với `fast*`) **đã đạt**; nhóm 4 (3D và cấu tạo phân tử) **đang làm**: phần phân tử xong, phần 3D chờ `fastgeo`.
-- **Đang chờ chủ dự án:** đóng gói `fastgeo` thành file `.tgz` đặt vào `vendor/` (lệnh ở `docs/technical/architecture.md`; AI không tìm thấy mã gốc) để làm ví dụ 3D của nhóm 4; có thể xem trước phần phân tử nước (xem nhật ký mới nhất). (Việc theo dõi bên dưới không chặn.)
+- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b) và M4 đã đóng** (02/12/2026). Đang ở **M5 (tương tác)**: nhóm 1 và nhóm 2 (âm thanh và video) **đã đạt**; nhóm 3 (mô phỏng viết bằng TypeScript với `fast*`) **đã đạt**; nhóm 4 (3D và cấu tạo phân tử) đã làm xong cả phân tử và 3D, **chờ bạn kiểm**.
+- **Đang chờ chủ dự án:** xác nhận M5 nhóm 4 (bảng 9 dòng trong [plan.md](plan.md); AI đã tự chạy phần làm được, kết quả ở nhật ký mới nhất; **nên tự xem và xoay phân tử nước và hình lập phương bằng trình duyệt của bạn**). (Việc theo dõi bên dưới không chặn.)
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** khi có `fastgeo.tgz`, làm ví dụ 3D của M5 nhóm 4; rồi chủ dự án kiểm cả nhóm.
+- **Việc tiếp theo theo lộ trình:** đóng M5 nhóm 4 khi chủ dự án xác nhận, rồi M5 nhóm 5 (xem tổng thể M5, đóng mốc).
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -50,12 +50,21 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M5.1 Mô phỏng trong khung cách ly | **Đạt** | 02/12/2026 | | `206c120` |
 | M5.2 Âm thanh và video | **Đạt** | 02/12/2026 | `065ea87` |
 | M5.3 Mô phỏng viết bằng TypeScript | **Đạt** | 02/12/2026 | `c8e83dc` |
-| M5.4 3D và cấu tạo phân tử | Đang làm (phân tử xong, 3D chờ `fastgeo`) | | `122a697` |
+| M5.4 3D và cấu tạo phân tử | Chờ bạn kiểm | | `122a697` |
 | M5 Tương tác | Đang làm | | |
 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: M5 nhóm 4, hình 3D bằng `fastgeo`
+
+- **Việc bạn giao:** tự đóng gói và đưa vào `vendor/`; bạn chỉ thư mục `D:\Docs Business\Web Packages`. AI chỉ **đọc** thư mục đó (không sửa gì ở đó). Đã đóng gói **`fastgeo` 2.4.0** thành `vendor/fastgeo-2.4.0.tgz` (587 KB, 168 file; gói không khai `files` nên có cả test và tài liệu, như nguồn của nó), cài vào `devDependencies` (`file:vendor/fastgeo-2.4.0.tgz`, khóa đúng). **Chưa đóng gói** `fastgraph.js`, `faststat.js` (nhóm này chưa cần; bạn muốn thì bảo).
+- **Đã làm:** hình **lập phương ABCD.EFGH** 3D xoay được trong bài "3D và phân tử": `cube.sim.ts` (kéo chuột hoặc hai thanh trượt Xoay, Nâng) và `cube-figure.ts` (dựng bằng `fastgeo`: `createFigure`, `drawSolid`, `drawPolygon` mặt cắt chéo ACGE; cạnh khuất tự nét đứt). Tài liệu: `syntax.md` (mục `fastgeo`, cách cài), `architecture.md`. Không đổi mã thư viện: gói giữ 0.29.0.
+- **Đã kiểm:** `npm run check` đạt (**759 test**; thêm `tests/solid.test.ts`: mặt cắt ACGE là hình chữ nhật diện tích a²√2 tính bằng tích có hướng; nhìn từ 4 hướng bất kỳ luôn đúng **3 cạnh khuất gặp nhau ở một đỉnh** (sự thật hình học của khối lập phương) và 8 nhãn đỉnh; gom được, tự đủ, dưới 2 MB). Cỡ file gom: khoảng **200 KB**. `npm run test:host` đạt **32 bước**. **Chạy thật** (bản build, mở thẳng địa chỉ mô phỏng, Chromium của ứng dụng): thấy hình lập phương có 3 cạnh khuất nét đứt, mặt cắt ACGE tô xanh; kéo chuột đổi Xoay từ 40° lên 117° và Nâng từ 25° lên 57° (thanh trượt cập nhật theo), vẫn đúng 3 cạnh khuất; bảng điều khiển không có lỗi.
+- **Nhận xét về `fastgeo`:** `package.json` khai lối vào `fastgeo/draw` trỏ tới `src/drivers/`, còn README ghi `src/draw/`: tài liệu của gói hơi lệch (không ảnh hưởng ví dụ này); AI không sửa gói. Màu nét vẽ cố định trong SVG (không dùng biến màu của theme sách), nên hình 3D không đổi màu theo chủ đề tối.
+- **Chưa kiểm:** khung nhúng trong trang bài (trình duyệt trong ứng dụng chặn khung từ địa chỉ có tiêu đề); xoay bằng cảm ứng (đã viết bằng sự kiện con trỏ, chưa thử trên điện thoại); Firefox, Safari; tắt JavaScript trong trình duyệt thật; dòng 5 và 6 của bảng nhóm 4 làm bằng test, chưa chạy tay.
+- **Tiếp theo:** chủ dự án kiểm bảng 9 dòng của nhóm 4 và xác nhận.
 
 ### 02/12/2026: M5 nhóm 4, phần phân tử xong; phần 3D chờ `fastgeo`
 
