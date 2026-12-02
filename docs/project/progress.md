@@ -7,7 +7,7 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `D:\Docs Business\Web Docs\mdx-book` (chuyển ngày 02/12/2026, giữ nguyên lịch sử git). Bản cũ ở `C:\Projects\mdx-book` và `D:\0. CSDL_Giao_Duc\mdx-book` chưa xóa; **chỉ làm việc ở vị trí mới**.
 - **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b), M4 và M5 đã đóng** (02/12/2026). **M6 (web bán sách) tạm dừng** theo yêu cầu của chủ dự án. Việc chen ngang **"Sách kiểm thử đầy đủ" `calculus-models` đã làm xong, chờ bạn kiểm** (đi hết Sổ kiểm tính năng ở trang cuối sách).
-- **Tốc độ trình đọc:** S0, F1, F2, F3-B, F5, G4, G2 đã làm, chờ bạn kiểm; còn Q1 (nhớ ngắn hạn `current.json`) chờ số đo với Supabase thật và `canReadMany` chờ web bán sách, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
+- **Tốc độ trình đọc:** S0, F1, F2, F3-B, F5, G4, G2 **Đạt** (chủ dự án xác nhận 02/12/2026). Còn lại, không làm lúc này: Q1 (nhớ ngắn hạn `current.json`) chờ số đo với Supabase thật và `canReadMany` chờ web bán sách, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
 - **Đang chờ chủ dự án:** kiểm sách `calculus-models` theo bảng 8 dòng trong [plan.md](plan.md) mục "Sách kiểm thử đầy đủ" và báo "Đạt" hoặc chỗ lỗi; quyết có làm tiếp M6 hay không. Việc theo dõi bên dưới không chặn; thêm F1 của [đánh giá M5](../reviews/2026-12-02-m5-overall.md) (xem khung mô phỏng trong trang bài bằng trình duyệt của bạn, ngay trong sách này).
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
 - **Việc tiếp theo theo lộ trình:** chủ dự án kiểm sách thử đầy đủ; sau khi bạn xác nhận Đạt (hoặc sau khi sửa lỗi bạn báo), bạn quyết làm tiếp M6 hay việc khác.
@@ -55,18 +55,24 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M5.5 Xem tổng thể M5 | **Đạt** | 02/12/2026 | `06df0da` |
 | M5 Tương tác | **Đạt** (đã đóng) | 02/12/2026 | `06df0da` |
 | Sách kiểm thử đầy đủ `calculus-models` | Chờ bạn kiểm | | `b595571` |
-| Tốc độ trình đọc S0 (thước đo, test chặn lùi) | Chờ bạn kiểm | | `709644a` |
-| Tốc độ trình đọc F1 (nhớ biên dịch theo cuốn) | Chờ bạn kiểm | | `3738f29` |
-| Tốc độ trình đọc F2 (nhớ hình và mô phỏng trên đĩa) | Chờ bạn kiểm | | `c4c699d` |
-| Tốc độ trình đọc F3-B (sửa lỗi tô màu mã lần đầu) | Chờ bạn kiểm | | `1474fe4` |
-| Tốc độ trình đọc F5 (ngừng dò khi tab ẩn) | Chờ bạn kiểm | | `ee6021a` |
-| Tốc độ trình đọc G4, G2 (hỏi quyền song song, yêu cầu nén) | Chờ bạn kiểm | | (xem nhật ký) |
+| Tốc độ trình đọc S0 (thước đo, test chặn lùi) | **Đạt** | 02/12/2026 | `709644a` |
+| Tốc độ trình đọc F1 (nhớ biên dịch theo cuốn) | **Đạt** | 02/12/2026 | `3738f29` |
+| Tốc độ trình đọc F2 (nhớ hình và mô phỏng trên đĩa) | **Đạt** | 02/12/2026 | `c4c699d` |
+| Tốc độ trình đọc F3-B (sửa lỗi tô màu mã lần đầu) | **Đạt** | 02/12/2026 | `1474fe4` |
+| Tốc độ trình đọc F5 (ngừng dò khi tab ẩn) | **Đạt** | 02/12/2026 | `ee6021a` |
+| Tốc độ trình đọc G4, G2 (hỏi quyền song song, yêu cầu nén) | **Đạt** | 02/12/2026 | (xem nhật ký) |
 | M6.1 Khung web và đọc sách qua cổng | Chưa làm (M6 tạm dừng) | | |
 | M6 Web bán sách | Tạm dừng | | |
 
 ## Nhật ký
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
+
+### 02/12/2026: chủ dự án xác nhận Đạt kế hoạch tốc độ trình đọc
+
+- **Đã làm:** chủ dự án thử và báo "nhanh hơn rồi, Đạt". Ghi trạng thái **Đạt** cho S0, F1, F2, F3-B, F5, G4, G2 trong bảng tổng quan, bản đánh giá và README đánh giá. Không đổi mã. **Hiểu lời xác nhận là về kế hoạch tốc độ**, không phải về sách `calculus-models` (vẫn **Chờ bạn kiểm**, chờ bạn nói riêng).
+- **Còn lại, không làm lúc này:** F4 (dữ liệu bài nhúng hai lần), G3 (đo trong trình duyệt), Q1 (nhớ ngắn hạn `current.json`) và `canReadMany`: để sau, khi có web thật hoặc web bán sách.
+- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm sách `calculus-models` theo bảng 8 dòng trong `plan.md`.
 
 ### 02/12/2026: tốc độ trình đọc, bước G4 và G2 (hỏi quyền song song, yêu cầu nén)
 
