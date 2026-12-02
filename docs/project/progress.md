@@ -65,6 +65,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 Mục mới nhất nằm trên. Các mục cũ giữ tên và đường dẫn file tại thời điểm ghi.
 
+### 02/12/2026: tốc độ trình đọc, bước F3 (dừng lại, chờ quyết)
+
+- **Đã làm:** chưa sửa mã. Trước khi làm F3 tôi đo lại: nạp 12 ngôn ngữ tô màu **không tốn đáng kể** (khoảng 49 ms); 1,7 giây ở phần 1 là biên dịch biểu thức chính quy của ngôn ngữ được dùng (C++ nặng nhất). Nên F3 như viết gần như không nhanh hơn. Đồng thời tìm ra **nguyên nhân lỗi tô màu mã ở bước S0**: bộ chuyển biểu thức chính quy dựng trễ biểu thức dài (`lazyCompileLength: 3000`), lần dùng đầu cho kết quả sai. Đặt dựng ngay thì đúng ngay lần đầu và nhanh hơn (C++ lần đầu 233 ms so với 608 ms). Ghi ở [bản đánh giá](../reviews/2026-12-02-reading-speed.md) mục 2.7 và đề xuất F3-B.
+- **Cách xem:** mở mục 2.7 của bản đánh giá.
+- **Đã kiểm:** đo thời gian từng ngôn ngữ trong tiến trình mới; so hai cấu hình `lazyCompileLength` trên cùng đoạn mã C++. **Chưa kiểm:** tác động đến toàn bộ 5 cuốn (chưa làm F3-B).
+- **Việc tiếp theo theo lộ trình:** chủ dự án kiểm sách `calculus-models`. Chờ bạn quyết F3-A, F3-B (khuyến nghị) hoặc để nguyên.
+
 ### 02/12/2026: tốc độ trình đọc, bước F2 (nhớ hình và mô phỏng trên đĩa)
 
 - **Đã làm:** thêm `src/compiler/disk-cache.ts`; `run-figure.ts` và `bundle-simulation.ts` nhớ kết quả chạy trong `.mdx-books/_cache/` (phương án A của kế hoạch). Mỗi hình vẫn chạy trong tiến trình riêng khi cần chạy. Quy tắc "không chắc thì không nhớ": không có `package-lock.json` cạnh `package.json` gần nhất, file mã có `../`, hình lỗi. `lesson.mdx` không nằm trong khóa nên sửa chữ không chạy lại hình. Test mới `tests/disk-cache.test.ts` (13 test); bộ test của dự án tắt bộ nhớ này qua `vitest.config.ts`. Lệnh `perf` thêm `--no-cache`. Ghi tiêu chí vào `plan.md`, `changelog.md`, `architecture.md`.
