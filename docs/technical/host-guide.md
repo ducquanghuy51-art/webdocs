@@ -189,18 +189,18 @@ Số đo ngày 02/12/2026 trên máy của chủ dự án, sách `calculus-model
 | Việc | Vì sao | Cách làm |
 |---|---|---|
 | **Bật nén gzip hoặc brotli** cho trang bài và mọi phản hồi dữ liệu | Một trang bài 219 đến 302 KB chưa nén; nén gzip còn khoảng 23 KB (nhỏ đi hơn 10 lần) vì dữ liệu bài lặp lại nhiều | Next.js tự nén khi dùng `next start`; nền tảng đứng trước (CDN, proxy, serverless) phải **không tắt** nén. Kiểm: `curl -H "Accept-Encoding: gzip" -I <địa chỉ trang bài>` có `content-encoding: gzip` (hoặc `br`) |
-| **`canRead` phải chạy được song song** | `gate.catalog` hỏi `canRead` cho các bài khóa của một cuốn **tối đa 8 yêu cầu cùng lúc** (từ bản sau 0.29.0; trước đó nối tiếp từng bài). Truy vấn cơ sở dữ liệu thông thường đều an toàn | Không dùng biến chung mà các cuộc gọi cùng lúc có thể ghi đè nhau |
+| **`canRead` phải chạy được song song** | `gate.catalog` hỏi `canRead` cho các bài khóa của một cuốn **tối đa 8 yêu cầu cùng lúc** (từ 0.30.0; trước đó nối tiếp từng bài). Truy vấn cơ sở dữ liệu thông thường đều an toàn | Không dùng biến chung mà các cuộc gọi cùng lúc có thể ghi đè nhau |
 | **Hạn chế số lần hỏi cơ sở dữ liệu cho mỗi lần mở trang** | Mỗi lần mở một bài, `catalog` (cho mục lục và dấu khóa) hỏi `canRead` cho **mọi bài không miễn phí**, và `lesson` hỏi thêm một lần: sách 20 bài là khoảng 15 truy vấn mỗi lần mở trang, dù chạy song song | Cho `canRead` đọc quyền của người đó **một lần mỗi yêu cầu** (ví dụ `AsyncLocalStorage` hoặc bộ nhớ theo yêu cầu) rồi trả lời cho cả cuốn từ kết quả đó; nếu cách này chưa đủ, nêu với chủ dự án để bàn tùy chọn `canReadMany` (hỏi một lần cho cả sách) |
 | **Lưu đệm bài miễn phí** | Phản hồi của bài `free` mang gợi ý `cache: "public"`; bài khóa là `private` | Đặt `Cache-Control` theo gợi ý đó; không bao giờ lưu đệm công khai bài khóa |
 | **Nơi lưu ở xa (Supabase)** | Mỗi lần mở bài cổng đọc đọc `current.json` (để người đọc thấy bản mới ngay lần mở sau); nội dung bài `rN` bất biến được nhớ trong bộ nhớ của tiến trình | Chạy web ở **vùng gần** bucket; chưa đo với Supabase thật, xem câu hỏi Q1 của bản đánh giá |
 
 Web xem trước (`npm run dev`) **không** phản ánh tốc độ này: nó biên dịch sách nguồn mỗi lần soạn; đo tốc độ đọc thật dùng `npm run build` rồi chạy bản build, đọc sách đã đăng (đường `/published/...`).
 
-## 9. Web có sẵn tiêu đề bảo mật chung (bài học từ FastDocs, 02/12/2026)
+## 9. Web có sẵn tiêu đề bảo mật chung (bài học từ một web bán sách đã gắn thử, 02/12/2026)
 
-Đã gắn thử vào FastDocs (Next.js **15.5**, React 19, thư mục `.published`): cài gói, `createReaderGate`, các đường `/api/.../asset|simulation|media`, `LessonView` trong khung đọc của web đều chạy được; **Next 15 dùng được**, không chỉ Next 16.
+Đã gắn thử vào một web bán sách có sẵn (Next.js **15.5**, React 19, thư mục `.published`): cài gói, `createReaderGate`, các đường `/api/.../asset|simulation|media`, `LessonView` trong khung đọc của web đều chạy được; **Next 15 dùng được**, không chỉ Next 16.
 
 **Cạm bẫy phải tránh:** nếu web đặt tiêu đề bảo mật cho **mọi** đường (ví dụ `headers()` trong `next.config` với `source: "/:path*"` và `Content-Security-Policy` riêng), tiêu đề đó **ghi đè** bộ tiêu đề của mô phỏng (mất chỉ thị `sandbox`, `default-src 'none'`...). Cách xử lý: loại đường trả mô phỏng khỏi quy tắc chung (`source: "/((?!api/mdx/simulation).*)"`), để đường đó chỉ mang `result.headers` nguyên văn (được thêm `X-Frame-Options: SAMEORIGIN`). Kiểm: lấy địa chỉ mô phỏng, xem tiêu đề `content-security-policy` phải bắt đầu bằng `sandbox allow-scripts`.
 
-Cách chia vai ở FastDocs: một `Viewer` (người dùng và thiết bị) có hàm `decide(mã sách)` nhớ kết quả trong một yêu cầu; `canRead` gọi `viewer.decide`, nên mở một trang chỉ hỏi dữ liệu quyền **một lần** dù `catalog` hỏi cho nhiều bài khóa.
+Cách chia vai ở web thử đó: một `Viewer` (người dùng và thiết bị) có hàm `decide(mã sách)` nhớ kết quả trong một yêu cầu; `canRead` gọi `viewer.decide`, nên mở một trang chỉ hỏi dữ liệu quyền **một lần** dù `catalog` hỏi cho nhiều bài khóa.
 
