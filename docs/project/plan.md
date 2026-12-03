@@ -1599,6 +1599,8 @@ Chủ dự án chọn đầu chương phương án 1 và xác nhận **Đạt** 
 
 ##### Chủ dự án tự kiểm (nhóm 3)
 
+**Dòng 6 đã xong:** chủ dự án chọn **phương án 1** cho cả khối bổ trợ ("Khung nét đứt") và bài tập ("Phiếu bài tập") ngày 03/12/2026; trang so `/notebook-blocks` đã gỡ (còn trong lịch sử git).
+
 | # | Thao tác | Phải thấy |
 |---|---|---|
 | 1 | `npm run dev`, mở `calculus-models`, chọn "Giao diện: notebook", lật qua các bài | Khối nội dung nào cũng có kiểu vở ô li; không còn khối trông như chữ trơn chưa dàn |
