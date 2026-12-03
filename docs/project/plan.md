@@ -1419,6 +1419,8 @@ Chủ dự án chọn phương án 1 cho khối bổ trợ và bài tập, và x
 
 ##### Chủ dự án tự kiểm (nhóm 4)
 
+**Dòng 8 đã xong:** chủ dự án chọn **phương án 1** cho cả trang sách ("Bìa bên trái"), thanh đi lại ("Đường kẻ") và màn hình khóa ("Vạch bên trái") ngày 03/12/2026; trang so `/modern-pages` đã gỡ (còn trong lịch sử git).
+
 | # | Thao tác | Phải thấy |
 |---|---|---|
 | 1 | `npm run dev`, mở trang sách `calculus-models`, chọn "Giao diện: modern" | Bìa, mô tả, nút đọc, mục lục theo kiểu `modern` |
