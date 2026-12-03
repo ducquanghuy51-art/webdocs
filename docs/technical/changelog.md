@@ -2,6 +2,10 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## 0.32.1: giao diện `notebook`, các khối (M8 nhóm 3)
+- Không phá vỡ: `FORMAT_VERSION` giữ 11; cú pháp, dữ liệu, quyền đọc, giao diện `classic`, `modern` không đổi.
+- `notebook` có kiểu cho mọi khối nội dung, bài tập, gợi ý, lời giải, nhiều cách giải, bảng, đoạn mã, danh sách, dẫn chiếu và ô xem nhanh, tài liệu tham khảo. Đi lại, trang sách, màn hình khóa, mô phỏng, âm thanh, video chưa có kiểu.
+
 ## 0.32.0: giao diện `notebook`, phần nền (M8 nhóm 2)
 - Không phá vỡ: `FORMAT_VERSION` giữ 11; cú pháp, quyền đọc, giao diện `classic`, `modern` không đổi.
 - `book.yaml` nhận `theme: notebook`; câu báo lỗi khi `theme` sai nay liệt kê ba giá trị. `book.json`, `manifest.json` ghi `"theme": "notebook"`. Web dùng gói cũ vẫn đọc được sách này nhưng hiện bằng `classic` mà không báo.

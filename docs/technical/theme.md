@@ -214,4 +214,14 @@ Hướng nhìn N-A "Vở ô li", chủ dự án chọn ngày 03/12/2026. Sách c
 - Tiêu đề, nhãn khối, dòng "Chương": Patrick Hand (chỉ một độ đậm); thân bài: Nunito (400, 700); mã: Source Code Pro. Cỡ chữ: 16, **18** (Vừa), 21, 24px. Không dùng chữ viết tay cho đoạn văn.
 - Cột đọc 36em; vùng đọc rộng từ 36em + 292px thì ghi chú ra lề phải.
 - Định nghĩa, định lý, ví dụ, lưu ý, hình: khung nét mảnh trên nền `--surface`, mỗi loại một màu viền và nhãn; hình viền `--line`. Đầu bài đóng khung như nhãn vở.
-- **Chưa có kiểu** (M8 nhóm 3, 4): các khối còn lại, bài tập, lời giải, đi lại, mục lục, tìm kiếm, tùy chọn đọc, trang sách, màn hình khóa, khối tương tác.
+- Cách phân biệt khối (nhóm 3, gói 0.32.1):
+
+| Khối | Cách trình bày |
+|---|---|
+| Định nghĩa; định lý, bổ đề, hệ quả; ví dụ; lưu ý; hình | Khung nét liền |
+| Mục tiêu, tổng kết, phương pháp, trực giác, ý tưởng chìa khóa, phân tích, nhận xét, cạm bẫy, trường hợp biên, phản ví dụ | Khung nét đứt, dấu hình trước nhãn (vuông, thoi, tròn, tam giác) |
+| Bài tập | Phiếu khung đậm, nhãn trên dải đầu phiếu; gợi ý, lời giải là các hàng đóng mở |
+| Chứng minh | Dòng đóng mở, dấu kết thúc |
+| Bảng | Kẻ đủ ô |
+
+- **Chưa có kiểu** (M8 nhóm 4): đi lại, mục lục, tìm kiếm, tùy chọn đọc, trang sách, danh sách định lý, màn hình khóa, mô phỏng, âm thanh, video. Vì ảnh bìa chưa có kiểu, **trang sách bị cuộn ngang trên điện thoại**.

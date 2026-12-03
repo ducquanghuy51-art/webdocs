@@ -82,7 +82,7 @@ preview:
 | `title` | Có | Tên sách |
 | `subtitle` | Không | Phụ đề |
 | `authors` | Không | Danh sách tác giả |
-| `theme` | Có | Giao diện của sách: `classic`, `modern` hoặc `notebook`. `notebook` mới có phần nền, nhiều khối chưa có kiểu (mốc M8) |
+| `theme` | Có | Giao diện của sách: `classic`, `modern` hoặc `notebook`. `notebook` chưa có kiểu cho trang sách, đi lại, khối tương tác (mốc M8) |
 | `description` | Không | Lời giới thiệu ở trang sách: **chữ trơn**, dòng trống ngăn đoạn; không định dạng, không công thức |
 | `cover` | Không | Ảnh bìa, đường dẫn tính từ thư mục sách và nằm trong thư mục đó. Cùng quy tắc định dạng, dung lượng như ảnh trong bài. Không khai thì trang sách dựng bìa chữ. **Ảnh bìa công khai**: người chưa mua cũng xem được |
 | `chapters` | Có | **Tên thư mục** chương, theo thứ tự đọc |

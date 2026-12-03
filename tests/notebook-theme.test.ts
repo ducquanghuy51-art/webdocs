@@ -268,3 +268,55 @@ describe("theme notebook: phông đi kèm", () => {
     }
   });
 });
+
+// M8 nhóm 3. Danh sách khối chép tay từ docs/authoring/syntax.md; mô phỏng, âm thanh, video
+// thuộc nhóm 4 (plan.md, "Nhóm 3: khối, bài tập, lời giải").
+describe("khối của theme notebook", () => {
+  const blocks = () => css("blocks.css");
+
+  it.each([
+    "epigraph", "lead", "objectives",
+    "definition", "theorem", "lemma", "corollary", "proof", "example",
+    "intuition", "keyidea", "analysis", "note", "pitfall", "edgecase", "counterexample", "method", "summary", "remark",
+    "equation", "solutions", "way", "steps", "step",
+    "exercise", "hint", "solution",
+    "table", "figure", "reference", "code", "ref-preview",
+  ])("khối %s có kiểu", (name) => {
+    expect(blocks()).toContain(`[data-block="${name}"]`);
+  });
+
+  it.each(["tablist", "tab", "way-title", "summary", "reveal", "level", "table-scroll", "ref", "source", "actions", "notice"])(
+    "phần %s có kiểu",
+    (name) => {
+      expect(blocks()).toContain(`[data-part="${name}"]`);
+    },
+  );
+
+  it.each(["string", "number", "function"])("đoạn mã tô màu loại %s", (kind) => {
+    expect(blocks()).toContain(`[data-tok="${kind}"]`);
+  });
+
+  it("danh sách trong bài có kiểu; tab và dòng đóng mở cao đủ để chạm; tiêu điểm nhìn thấy được", () => {
+    expect(blocks()).toMatch(/\[data-part="lesson"\] :is\(ol, ul\)/);
+    expect(blocks().match(/min-height: 44px/g)?.length ?? 0).toBeGreaterThanOrEqual(3);
+    expect(blocks()).toContain(":focus-visible");
+  });
+
+  it("bổ đề, hệ quả đóng khung như định lý", () => {
+    const text = blocks();
+    const at = text.indexOf("/* ---------- Khung nét mảnh");
+    const frame = text.slice(at, text.indexOf("{", at));
+    for (const name of ["lemma", "corollary"]) expect(frame).toContain(`[data-block="${name}"]`);
+  });
+
+  // Không thêm màu mới: mọi màu của khối lấy từ bảng màu đã kiểm tương phản ở trên.
+  it("không khai màu riêng ngoài bảng màu của theme", () => {
+    expect(blocks()).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+  });
+
+  // Theme tắt giả lập chữ đậm: chỉ dùng độ đậm đã nạp phông.
+  it("chỉ dùng độ đậm 400 và 700", () => {
+    const weights = new Set([...everything().matchAll(/^\s*font-weight:\s*(\d+)/gm)].map((m) => m[1]));
+    expect([...weights].filter((weight) => weight !== "400" && weight !== "700")).toEqual([]);
+  });
+});
