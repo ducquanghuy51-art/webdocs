@@ -4,13 +4,13 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
+- **Tài liệu kế hoạch thư viện:** 78 file nay nằm ở `docs/library-plans/` và đã vào git (`4147cbe`). Khi commit vẫn **thêm từng file**, không dùng `git add -A`.
 - **Vị trí dự án:** `D:\Docs Business\Web Docs\mdx-book` (chuyển ngày 02/12/2026, giữ nguyên lịch sử git). Bản cũ ở `C:\Projects\mdx-book` và `D:\0. CSDL_Giao_Duc\mdx-book` chưa xóa; **chỉ làm việc ở vị trí mới**.
-- **Giai đoạn:** các mốc M0 đến M5 (gồm M3b) đã đóng (02/12/2026); **M6 (web bán sách) đã đóng ngày 03/12/2026** ở mức dữ liệu giả trên máy, với web FastDocs có sẵn. Việc chen ngang "Sách kiểm thử đầy đủ" `calculus-models` đã Đạt (02/12/2026). Lộ trình còn dòng **"Về sau"**.
+- **Giai đoạn:** các mốc M0 đến M5 (gồm M3b) đã đóng (02/12/2026); **M6 (web bán sách) đã đóng ngày 03/12/2026** ở mức dữ liệu giả trên máy, với web FastDocs có sẵn; **M7 (theme `modern`) đã đóng ngày 03/12/2026**. Việc chen ngang "Sách kiểm thử đầy đủ" `calculus-models` đã Đạt (02/12/2026). Lộ trình còn dòng **"Về sau"**.
 - **Tốc độ trình đọc:** S0, F1, F2, F3-B, F5, G4, G2 **Đạt** (chủ dự án xác nhận 02/12/2026). Còn lại, không làm lúc này: Q1 (nhớ ngắn hạn `current.json`) chờ số đo với Supabase thật và `canReadMany` chờ web bán sách, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
-- **Đang chờ chủ dự án:** kiểm **F1 đến F3** đã sửa ([xem tổng thể M7](../reviews/2026-12-03-m7-overall.md), phần 2); còn lại của M7 nhóm 5: đọc đánh giá, đọc một cuốn bằng `modern`, rồi quyết đóng M7. Việc theo dõi bên dưới không chặn.
+- **Đang chờ chủ dự án:** chọn việc tiếp theo trong dòng "Về sau" của lộ trình. Việc theo dõi bên dưới không chặn.
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ đó AI không đọc, không chờ, không sửa dự án nào bên ngoài, trừ ngoại lệ sửa `fastdocs` để gắn mdx-books ([AGENTS.md](../../AGENTS.md) mục 1).
-- **Việc tiếp theo theo lộ trình:** M7 nhóm 5: chủ dự án kiểm F1 đến F3 và đọc thử một cuốn bằng `modern`; đạt thì đóng M7.
+- **Việc tiếp theo theo lộ trình:** dòng "Về sau" (`notebook`, lật trang, ghi chú, thanh toán tự động); chưa chọn, chưa có tiêu chí, chưa làm.
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật; (7) sau M6, trước khi bán thật: đăng nhập thật, Supabase thật (gồm lưu dấu đã học), thanh toán thật; **F5 của [xem tổng thể M6](../reviews/2026-12-03-m6-overall.md) phải xử lý trước khi mở thanh toán**; F3, F4, F6 và lỗi nút đè ở trang đọc sách cũ của FastDocs để sau; thử trên điện thoại thật, Firefox, Safari.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -71,9 +71,18 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M7.2 Theme `modern`: nền | **Đạt** | 03/12/2026 | `ccb60e1` |
 | M7.3 Theme `modern`: khối | **Đạt** | 03/12/2026 | `27d1556` |
 | M7.4 Theme `modern`: đi lại, trang sách | **Đạt** | 03/12/2026 | `78437cf` |
-| M7.5 Xem tổng thể M7 | Chờ bạn kiểm | | |
+| M7.5 Xem tổng thể M7 (gồm sửa F1–F3) | **Đạt** | 03/12/2026 | `e4eb621` |
+| M7 Theme `modern` | **Đạt** (đã đóng) | 03/12/2026 | `e4eb621` |
 
 ## Nhật ký
+
+### 03/12/2026: F1 đến F3 đạt, đóng M7
+
+- **Đã làm:** chủ dự án xác nhận F1–F3 **Đạt** và **đóng M7**. Ghi trạng thái vào bản đánh giá, `plan.md`, `progress.md`; sửa một dòng cũ ở "Hiện tại" về 78 file tài liệu (nay đã vào git). Không sửa mã.
+- **Cách xem:** `docs/project/plan.md` mục 5, dòng M7; [xem tổng thể M7](../reviews/2026-12-03-m7-overall.md) phần 3.
+- **Đã kiểm:** liên kết trạng thái trong ba tài liệu; không chạy lại test vì chỉ đổi tài liệu. **Chưa kiểm:** điện thoại thật, Firefox, Safari, bản in, trình đọc màn hình, Supabase thật, FastDocs.
+- **Lỗi, chỗ vướng:** không. F4–F7 để sau.
+- **Việc tiếp theo:** chọn việc trong dòng "Về sau" rồi viết tiêu chí.
 
 ### 03/12/2026: sửa F1 đến F3 của xem tổng thể M7 (Chờ bạn kiểm)
 

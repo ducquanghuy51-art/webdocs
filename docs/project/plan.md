@@ -217,7 +217,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M5. Tương tác** (**đã đóng 02/12/2026**) | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng (gồm thử iframe `sandbox` với bài đăng lên Supabase, chuyển từ M3 ngày 02/12/2026) | Mỗi loại có ví dụ trong sách mẫu |
 | **Sách kiểm thử đầy đủ** (chen ngang, **đạt 02/12/2026**) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
 | **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
-| **M7** | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đến 4 đạt; nhóm 5 đã đánh giá, chờ bạn kiểm |
+| **M7** (**đã đóng 03/12/2026**) | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đến 5 đạt |
 | **Về sau** | `notebook`, lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -1440,7 +1440,7 @@ Chủ dự án chọn phương án 1 cho khối bổ trợ và bài tập, và x
 
 Chủ dự án chọn phương án 1 cho trang sách, thanh đi lại, màn hình khóa, và xác nhận **Đạt** ngày 03/12/2026.
 
-#### Nhóm 5: xem tổng thể M7, đóng mốc (viết và được duyệt 03/12/2026; **đã đánh giá, chờ bạn kiểm**: [bản đánh giá](../reviews/2026-12-03-m7-overall.md))
+#### Nhóm 5: xem tổng thể M7, đóng mốc (viết và được duyệt 03/12/2026; **đạt, M7 đóng ngày 03/12/2026**: [bản đánh giá](../reviews/2026-12-03-m7-overall.md))
 
 **Việc AI làm:** viết bản đánh giá `docs/reviews/2026-12-03-m7-overall.md` (phần 1: phát hiện F1, F2... kèm bằng chứng). Khi đánh giá **không sửa mã hay nội dung**. Muốn sửa phát hiện nào thì bạn bảo lập kế hoạch sửa, duyệt rồi mới sửa.
 
@@ -1458,7 +1458,7 @@ Chủ dự án chọn phương án 1 cho trang sách, thanh đi lại, màn hìn
 
 **Chưa có:** sửa lỗi (cần kế hoạch được duyệt); gắn `modern` vào FastDocs; bản in.
 
-Kế hoạch sửa F1 đến F3 trước khi đóng mốc (duyệt 03/12/2026, đã sửa, chờ bạn kiểm): [xem tổng thể M7, phần 2](../reviews/2026-12-03-m7-overall.md#2-kế-hoạch-sửa).
+Kế hoạch sửa F1 đến F3 trước khi đóng mốc (duyệt 03/12/2026, đã sửa, đạt): [xem tổng thể M7, phần 2](../reviews/2026-12-03-m7-overall.md#2-kế-hoạch-sửa).
 
 ##### Chủ dự án tự kiểm (nhóm 5, cũng là điều kiện đóng M7)
 
