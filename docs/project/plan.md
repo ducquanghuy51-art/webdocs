@@ -1232,6 +1232,8 @@ Nếu bước nào trong bảng không làm được vì web lỗi, đó là m�
 
 Điện thoại thật, Firefox/Safari, Supabase thật, đăng nhập thật, thanh toán thật, tải nhiều người cùng lúc.
 
+**Trước khi đóng mốc (chủ dự án duyệt 03/12/2026):** sửa F1, F2 theo [kế hoạch ở bản đánh giá](../reviews/2026-12-03-m6-overall.md); đã sửa, chờ bạn kiểm.
+
 **Đóng mốc M6** chỉ khi chủ dự án xác nhận.
 
 ### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
