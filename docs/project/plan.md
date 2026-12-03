@@ -1373,6 +1373,8 @@ Chủ dự án xác nhận **Đạt** ngày 03/12/2026.
 
 ##### Chủ dự án tự kiểm (nhóm 3)
 
+**Dòng 6 đã xong:** chủ dự án chọn **phương án 1** cho cả khối bổ trợ ("Dấu hình") và bài tập ("Kẻ trên dưới") ngày 03/12/2026; trang so `/modern-blocks` đã gỡ (còn trong lịch sử git).
+
 | # | Thao tác | Phải thấy |
 |---|---|---|
 | 1 | `npm run dev`, mở `calculus-models`, chọn "Giao diện: modern", lật qua các bài | Khối nội dung nào cũng có kiểu M-A; không còn khối trông như chữ trơn chưa dàn |
