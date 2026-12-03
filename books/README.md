@@ -9,6 +9,6 @@ Thư mục này **không dành cho sách thật** (nơi để sách thật chưa
 | `calculus-intro` | Sách nhỏ cho đăng sách, quyền đọc và tìm kiếm: bìa, trang phụ, danh sách định lý, bài `free` và bài khóa | `publish`, `publish-ids`, `prune`, `versioning`, `reader-gate`, `search`, `supabase`, `m3-acceptance`, `extra-pages`, `test:host` |
 | `block-samples` | "Sách thử khối": mỗi loại khối, hình, ảnh, mô phỏng, âm thanh, 3D có một bài rời | `figures`, `images`, `media`, `simulation`, `simulation-ts`, `molecule`, `solid`, `test:host` |
 | `calculus-models` | **Sách kiểm thử đầy đủ** "Giải tích qua mô hình": mọi khối và tính năng trong một cuốn có bìa, 5 chương, đầu và cuối sách; trang "Sổ kiểm tính năng". Nội dung do AI soạn, **chỉ để kiểm tính năng, không để bán** | `calculus-models`, `test:host` |
-| `modern-sample` | Cuốn nhỏ khai `theme: modern` (M7 nhóm 2): 2 chương, trang đầu sách, ghi chú, định nghĩa, định lý, ví dụ, hình. Nội dung do AI soạn để thử giao diện | `modern-theme`, `test:host`, trang `/modern-opening` |
+| `modern-sample` | Cuốn nhỏ khai `theme: modern` (M7 nhóm 2): 2 chương, trang đầu sách, ghi chú, định nghĩa, định lý, ví dụ, hình. Nội dung do AI soạn để thử giao diện | `modern-theme`, `test:host` |
 
 Thêm một cuốn thử mới: tạo thư mục ngang hàng, ghi một dòng vào bảng này.

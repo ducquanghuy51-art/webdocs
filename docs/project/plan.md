@@ -1330,6 +1330,8 @@ Chỉ dựng kiểu cho phần đủ để so sánh: đầu bài, đoạn văn, 
 
 ##### Chủ dự án tự kiểm (nhóm 2)
 
+**Dòng 4 đã xong:** chủ dự án chọn đầu chương **phương án 1** "Dòng chữ" ngày 03/12/2026; trang so `/modern-opening` đã gỡ (còn trong lịch sử git).
+
 | # | Thao tác | Phải thấy |
 |---|---|---|
 | 1 | `npm run dev`, mở cuốn mẫu `modern`, vào một bài | Giao diện M-A: chữ Inter, định nghĩa, định lý, ví dụ, hình như bản đã chọn |
