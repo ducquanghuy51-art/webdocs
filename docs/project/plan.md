@@ -1472,7 +1472,7 @@ Kế hoạch sửa F1 đến F3 trước khi đóng mốc (duyệt 03/12/2026, �
 
 **Không kiểm được:** Firefox, Safari (trừ khi điện thoại thử dùng Safari), bản in, trình đọc màn hình, Supabase thật, FastDocs.
 
-### M8: theme `notebook` (duyệt 03/12/2026: N1-B, N2 đồng ý; nhóm 1 đến 4 đạt; tiêu chí nhóm 5 chờ duyệt)
+### M8: theme `notebook` (duyệt 03/12/2026: N1-B, N2 đồng ý; nhóm 1 đến 4 đạt; nhóm 5 chờ bạn kiểm)
 
 Việc lấy từ dòng "Về sau", chủ dự án yêu cầu viết tiêu chí ngày 03/12/2026. `notebook` là giao diện thứ ba cho nội dung sách, theo tinh thần **sổ tay, vở ghi** (tên ở dự án cũ: `so-tay`). `classic`, `modern` không đổi.
 
@@ -1672,7 +1672,7 @@ Chủ dự án chọn phương án 1 cho khối bổ trợ và bài tập, và x
 
 Chủ dự án chọn phương án 1 cho trang sách, thanh đi lại, màn hình khóa, và xác nhận **Đạt** ngày 03/12/2026.
 
-#### Nhóm 5: xem tổng thể M8, đóng mốc (viết 03/12/2026; **chờ bạn duyệt**, chưa làm)
+#### Nhóm 5: xem tổng thể M8, đóng mốc (viết và **duyệt ngày 03/12/2026**; [bản đánh giá](../reviews/2026-12-03-m8-overall.md) chờ bạn kiểm)
 
 **Việc AI làm:** viết bản đánh giá `docs/reviews/2026-12-03-m8-overall.md` (phần 1: phát hiện F1, F2... kèm bằng chứng). Khi đánh giá **không sửa mã hay nội dung**. Muốn sửa phát hiện nào thì bạn bảo lập kế hoạch sửa, duyệt rồi mới sửa.
 
