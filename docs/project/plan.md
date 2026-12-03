@@ -218,7 +218,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **Sách kiểm thử đầy đủ** (chen ngang, **đạt 02/12/2026**) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
 | **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
 | **M7** (**đã đóng 03/12/2026**) | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đến 5 đạt |
-| **M8** (đang làm; nhóm 1 đạt) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
+| **M8** (đang làm; nhóm 1, 2 đạt) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
 | **Về sau** | Lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -1472,7 +1472,7 @@ Kế hoạch sửa F1 đến F3 trước khi đóng mốc (duyệt 03/12/2026, �
 
 **Không kiểm được:** Firefox, Safari (trừ khi điện thoại thử dùng Safari), bản in, trình đọc màn hình, Supabase thật, FastDocs.
 
-### M8: theme `notebook` (duyệt 03/12/2026: N1-B, N2 đồng ý; nhóm 1 đạt; nhóm 2 chờ bạn kiểm)
+### M8: theme `notebook` (duyệt 03/12/2026: N1-B, N2 đồng ý; nhóm 1, 2 đạt; tiêu chí nhóm 3 chờ duyệt)
 
 Việc lấy từ dòng "Về sau", chủ dự án yêu cầu viết tiêu chí ngày 03/12/2026. `notebook` là giao diện thứ ba cho nội dung sách, theo tinh thần **sổ tay, vở ghi** (tên ở dự án cũ: `so-tay`). `classic`, `modern` không đổi.
 
@@ -1569,6 +1569,48 @@ Chỉ dựng kiểu cho phần đủ để so sánh: đầu bài, đoạn văn, 
 | 7 | `npm run check` | Đạt |
 
 **Không kiểm được:** điện thoại thật, Firefox, Safari, bản in, FastDocs.
+
+##### Nhóm 2: kết quả
+
+Chủ dự án chọn đầu chương phương án 1 và xác nhận **Đạt** ngày 03/12/2026.
+
+#### Nhóm 3: khối, bài tập, lời giải (viết 03/12/2026; **chờ bạn duyệt**, chưa làm)
+
+**Việc AI làm:** tạo kiểu `notebook` theo hướng N-A "Vở ô li" cho mọi khối nội dung còn thiếu:
+
+| Cụm | Khối |
+|---|---|
+| Kết quả toán | Bổ đề, hệ quả, chứng minh (đóng mở, dấu kết thúc) |
+| Mở bài và tổng kết | Lời đề từ, đoạn dẫn nhập (rà lại), mục tiêu, tổng kết |
+| Khối bổ trợ | Trực giác, ý tưởng chìa khóa, phân tích, lưu ý (rà lại), nhận xét, cạm bẫy, trường hợp biên, phản ví dụ, dạng toán và phương pháp |
+| Trình bày | Thuật toán từng bước, nhiều cách giải (tab) |
+| Bài tập | Bài tập, gợi ý, lời giải, mở lần lượt |
+| Chữ thường và dẫn chiếu | Danh sách, bảng, đoạn mã (gồm tô màu), chú thích, liên kết, dẫn chiếu và ô xem nhanh, tài liệu tham khảo |
+
+**Hai chi tiết nổi bật chưa xem ở nhóm 1:** (1) cách phân biệt các khối bổ trợ (nhiều loại; nếu đóng khung hết thì trang rất nặng); (2) kiểu của bài tập. Mỗi cái AI dựng 2 phương án đặt cạnh nhau trên trang `/notebook-blocks`, tạm dùng một, bạn chọn sau.
+
+**Không đổi:** cú pháp soạn bài, định dạng dữ liệu (vẫn 11), giao diện `classic`, `modern`, cách đóng mở gợi ý và lời giải. Không thêm thư viện. Gói tăng lên 0.32.1.
+
+**Đạt được:** trong `calculus-models` và `block-samples` xem bằng `notebook`, mọi khối nội dung, bài tập, lời giải đều có kiểu, đọc được ở ba màu và các cỡ khung.
+
+**Chưa có:** thanh đi lại, mục lục, tìm kiếm, bảng tùy chọn đọc, trang sách, bố cục trang phụ, danh sách định lý, màn hình khóa, mô phỏng, âm thanh, video (nhóm 4); bản in; gắn vào FastDocs.
+
+**Kiểm bằng cách nào:** test: danh sách khối chép từ [cú pháp](../authoring/syntax.md), khối nào cũng phải có kiểu trong CSS của `notebook`; mọi cặp màu chữ và nền mới đạt tương phản từ 4,5:1 ở ba chế độ, gồm cả trên đường kẻ ô; CSS không gọi dịch vụ ngoài; test của `classic`, `modern` vẫn đạt. `npm run check` và `npm run test:host` đạt. AI mở các bài của hai cuốn ở cỡ điện thoại, máy tính bảng, máy tính, với cỡ chữ "Vừa" và "Rất lớn", thử mở bài tập bằng bàn phím, và **xem riêng công thức có chữ tiếng Việt** (phân số, căn, gạch trên) có đè dấu không.
+
+##### Chủ dự án tự kiểm (nhóm 3)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | `npm run dev`, mở `calculus-models`, chọn "Giao diện: notebook", lật qua các bài | Khối nội dung nào cũng có kiểu vở ô li; không còn khối trông như chữ trơn chưa dàn |
+| 2 | Làm như trên với `block-samples` | Mỗi loại khối nhận ra được bằng nhãn chữ |
+| 3 | Ở một bài tập: mở lần lượt gợi ý, lời giải; đổi tab cách giải | Đúng thứ tự như ở `classic`; tab đang chọn thấy rõ |
+| 4 | Đổi ba màu; đổi khung điện thoại đến máy tính rộng; chọn cỡ "Rất lớn" | Chữ đọc rõ; không cuộn ngang cả trang (bảng, mã dài cuộn trong khung riêng) |
+| 5 | Bấm một dẫn chiếu | Ô xem nhanh theo kiểu `notebook`, đóng được |
+| 6 | Mở trang so `/notebook-blocks` | Hai phương án cho khối bổ trợ, hai cho bài tập; bạn chọn |
+| 7 | Chọn "Giao diện: classic", rồi "modern" | Y như trước |
+| 8 | `npm run check` | Đạt |
+
+**Không kiểm được:** điện thoại thật, Firefox, Safari, bản in, trình đọc màn hình, FastDocs.
 
 ### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
 
