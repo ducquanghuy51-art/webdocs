@@ -1,5 +1,5 @@
 /* Khối của theme "notebook", theo hướng nhìn N-A "Vở ô li": kết quả chính đóng khung nét liền,
-   khối bổ trợ khung nét đứt, bài tập là một phiếu. Mô phỏng, âm thanh, video thuộc M8 nhóm 4. */
+   khối bổ trợ khung nét đứt, bài tập là một phiếu. Mô phỏng, âm thanh, video ở book.css. */
 
 [data-style="notebook"] [data-block] > [data-part="head"] {
   display: flex;

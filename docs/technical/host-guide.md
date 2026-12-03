@@ -111,7 +111,7 @@ import { BookTheme } from "mdx-books/reader";
 - CSS của theme nạp **một lần** ở gốc. Ba giao diện `classic`, `modern`, `notebook`, cùng ba chế độ màu `paper`, `sepia`, `night`.
 - Sách chọn giao diện bằng `theme` trong `book.yaml`; `book.json` và `manifest.json` chỉ ghi trường `theme` khi khác `classic`. `BookTheme` đọc trường đó. **Không lồng** vùng giao diện này vào vùng kia (đừng để `ClassicTheme` ở gốc bọc cả sách `modern`).
 - Từ gói 0.31.3, `modern` có kiểu cho mọi phần trình đọc vẽ ra. Còn hai điều: bên trong mô phỏng không đổi theo chế độ màu; nút web chèn vào màn hình khóa do web tự tạo kiểu. Gói cũ hơn: trước 0.31.1 hiện sách `modern` bằng `classic` mà không báo; 0.31.1 và 0.31.2 mới có kiểu một phần.
-- `notebook` (từ gói 0.32.0; các khối và bài tập từ 0.32.1) **chưa đủ**: đi lại, trang sách, màn hình khóa, khối tương tác chưa có kiểu (mốc M8). Gói cũ hơn hiện sách `notebook` bằng `classic` mà không báo.
+- Từ gói 0.32.2, `notebook` có kiểu cho mọi phần trình đọc vẽ ra. Bên trong mô phỏng không đổi theo chế độ màu; nút web chèn vào màn hình khóa do web tự tạo kiểu. Gói trước 0.32.0 hiện sách `notebook` bằng `classic` mà không báo; gói 0.32.0 và 0.32.1 mới có kiểu một phần.
 - `READER_PREFERENCES_SCRIPT` đặt cỡ chữ và chủ đề người đọc đã chọn trước khi vẽ trang (tránh chớp).
 - Các thành phần cần chạy trên trình duyệt (`ReaderOptions`, `LessonDone`, `PreviewProvider`...) đã có sẵn `"use client"` trong gói; web không cấu hình thêm. Thành phần còn lại (`LessonView`, `BookPage`, `BookToc`, `LockedLesson`...) dùng được trong Server Component.
 

@@ -55,7 +55,7 @@ describe("gói mdx-books", () => {
   });
 
   it("có đủ CSS của theme notebook; phông của nó đi theo gói", () => {
-    for (const name of ["theme", "fonts", "layout", "blocks"]) expect(packed).toContain(`dist/reader/themes/notebook/${name}.css`);
+    for (const name of ["theme", "fonts", "layout", "blocks", "navigation", "book"]) expect(packed).toContain(`dist/reader/themes/notebook/${name}.css`);
     for (const name of ["patrick-hand", "nunito"]) expect(Object.keys(manifest.dependencies)).toContain(`@fontsource/${name}`);
   });
 

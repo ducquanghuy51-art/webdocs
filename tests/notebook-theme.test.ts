@@ -103,7 +103,7 @@ describe("cuốn mẫu notebook", () => {
   });
 });
 
-const FILES = ["theme.css", "fonts.css", "layout.css", "blocks.css"];
+const FILES = ["theme.css", "fonts.css", "layout.css", "blocks.css", "navigation.css", "book.css"];
 const css = (name: string) => readFileSync(path.join("src/reader/themes/notebook", name), "utf8").replaceAll("\r\n", "\n");
 const everything = () => FILES.map(css).join("\n");
 
@@ -266,6 +266,64 @@ describe("theme notebook: phông đi kèm", () => {
       const missing = vietnameseLetters().filter((letter) => !found.has(letter.codePointAt(0)!));
       expect(missing, `${family} ${weight} ${style}`).toEqual([]);
     }
+  });
+});
+
+// M8 nhóm 4. Danh sách phần chép tay từ các thành phần của trình đọc (trang sách, mục lục, chuyển bài,
+// tùy chọn đọc, tiến độ, tìm kiếm, màn hình khóa, danh sách định lý, mô phỏng, âm thanh, video).
+describe("đi lại, trang sách và khối tương tác của theme notebook", () => {
+  const rest = () => `${css("navigation.css")}\n${css("book.css")}`;
+
+  it("theme.css nạp cả hai file mới", () => {
+    expect(css("theme.css")).toContain('@import "./navigation.css";');
+    expect(css("theme.css")).toContain('@import "./book.css";');
+  });
+
+  it.each([
+    "book-link", "toc", "reader-options", "lesson-nav", "lesson-done", "book-page", "book-cover",
+    "search-form", "search-results", "simulation", "audio", "video",
+  ])("khối %s có kiểu", (name) => {
+    expect(rest()).toContain(`[data-block="${name}"]`);
+  });
+
+  it.each([
+    "nav-shell", "toolbar-row", "chapters", "chapter", "lessons", "sections", "lesson-link", "lock-label",
+    "done-mark", "done-count", "panel", "choices", "summary", "status", "next", "book-end", "direction", "name",
+    "book-shell", "book-intro", "book-info", "book-title", "subtitle", "authors", "start", "description", "contents",
+    "cover-title", "cover-subtitle", "cover-ornament", "cover-authors", "image", "missing-image",
+    "statements", "statement", "lock-card", "lock-title", "lock-text", "lock-action", "lock-back",
+    "lock-placeholder", "lock-line", "search-shell", "search-count", "search-message", "search-list",
+    "search-group", "search-item", "search-lesson", "search-where", "search-hits", "search-hit", "search-source",
+    "search-snippet", "frame", "unavailable", "caption", "player", "transcript", "action", "watch", "needs-script",
+  ])("phần %s có kiểu", (name) => {
+    expect(rest()).toContain(`[data-part="${name}"]`);
+  });
+
+  // 18px là khoảng đệm theme classic dành cho mục lục đứng riêng (xem tổng thể M7, F3).
+  it("mục lục đứng riêng, không nằm trong thanh công cụ, có khoảng đệm trên", () => {
+    expect(css("navigation.css")).toMatch(/\[data-style="notebook"\] \[data-nav="toc"\] \{\s*padding-top: 18px;\s*\}/);
+  });
+
+  // Thiếu quy tắc này thì ảnh bìa giữ cỡ gốc và đẩy trang sách cuộn ngang trên điện thoại (thấy ở nhóm 3).
+  it("ảnh bìa không rộng hơn khung bìa", () => {
+    expect(css("book.css")).toMatch(/\[data-block="book-cover"\] \[data-part="image"\] \{[^}]*width: 100%;/);
+  });
+
+  it("nút và dòng bấm cao đủ để chạm; tiêu điểm bàn phím nhìn thấy được", () => {
+    expect(css("navigation.css").match(/min-height: 44px/g)?.length ?? 0).toBeGreaterThanOrEqual(5);
+    expect(css("book.css").match(/min-height: 44px/g)?.length ?? 0).toBeGreaterThanOrEqual(6);
+    expect(css("navigation.css")).toContain(":focus-visible");
+    expect(css("book.css")).toContain(":focus-visible");
+  });
+
+  it("không khai màu riêng ngoài bảng màu của theme", () => {
+    expect(rest()).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+  });
+
+  // Viền của nút, ô nhập dùng --control: phần giao diện cần từ 3:1 so với giấy trắng đặt dưới nó.
+  it.each(["paper", "sepia", "night"])("chế độ %s: viền ô nhập, nút đủ rõ trên nền thẻ", (mode) => {
+    const colors = palette(mode);
+    expect(contrast(colors.get("--control")!, colors.get("--surface")!)).toBeGreaterThanOrEqual(3);
   });
 });
 

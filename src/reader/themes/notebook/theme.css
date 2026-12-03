@@ -1,9 +1,12 @@
 /* Theme "notebook": chữ và màu, theo hướng nhìn N-A "Vở ô li" chủ dự án chọn ngày 03/12/2026.
-   Bố cục và đầu bài ở layout.css; kiểu dáng các khối ở blocks.css. */
+   Bố cục và đầu bài ở layout.css; kiểu dáng các khối ở blocks.css; đi lại và tìm kiếm ở
+   navigation.css; trang sách, màn hình khóa và khối tương tác ở book.css. */
 @import "katex/dist/katex.min.css";
 @import "./fonts.css";
 @import "./layout.css";
 @import "./blocks.css";
+@import "./navigation.css";
+@import "./book.css";
 
 [data-style="notebook"] {
   --font-body: "Nunito", system-ui, sans-serif;

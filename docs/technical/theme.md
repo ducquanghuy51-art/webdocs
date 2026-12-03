@@ -224,4 +224,15 @@ Hướng nhìn N-A "Vở ô li", chủ dự án chọn ngày 03/12/2026. Sách c
 | Chứng minh | Dòng đóng mở, dấu kết thúc |
 | Bảng | Kẻ đủ ô |
 
-- **Chưa có kiểu** (M8 nhóm 4): đi lại, mục lục, tìm kiếm, tùy chọn đọc, trang sách, danh sách định lý, màn hình khóa, mô phỏng, âm thanh, video. Vì ảnh bìa chưa có kiểu, **trang sách bị cuộn ngang trên điện thoại**.
+- Đi lại, trang sách, khối tương tác (nhóm 4, gói 0.32.2; `navigation.css`, `book.css`):
+
+| Phần | Cách trình bày (phương án 1, đang dùng tạm, chờ chủ dự án chọn) |
+|---|---|
+| Hàng đầu trang, chuyển bài | Mỗi mục là một thẻ đóng khung trên giấy trắng; mở ra thành tờ giấy viền màu nhấn |
+| Trang sách | Bìa bên trái, thông tin bên phải trong một nhãn vở; mục lục là tờ đóng khung, mỗi bài một dòng kẻ đứt; hẹp thì xếp dọc |
+| Bìa chữ (sách không có ảnh) | Bìa vở màu mực, viền trong, chữ viết tay canh giữa |
+| Tìm kiếm, danh sách định lý | Mỗi kết quả là một thẻ đóng khung |
+| Màn hình khóa | Phiếu khung đậm |
+| Mô phỏng, âm thanh, video | Khung nét mảnh như hình |
+
+- Bên trong mô phỏng giữ nguyên như mô phỏng tự vẽ, không đổi theo chế độ màu. Chưa có kiểu cho bản in.
