@@ -4,7 +4,7 @@ Theo quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Lựa chọn nhỏ chưa
 
 | Ngày | Chọn gì | Vì sao | Xem ở đâu | Trạng thái |
 |---|---|---|---|---|
-| 03/12/2026 | Theme `modern`, hướng nhìn: ba phương án M-A "Phẳng", M-B "Thẻ", M-C "Tạp chí" | Chi tiết nổi bật, cần chọn bằng mắt | `npm run dev`, trang `/theme-drafts` | **Chờ chủ dự án chọn** |
+| 03/12/2026 | Theme `modern`, hướng nhìn: ba phương án M-A "Phẳng", M-B "Thẻ", M-C "Tạp chí" | Chi tiết nổi bật, cần chọn bằng mắt | `npm run dev`, trang `/theme-drafts` | **Chủ dự án đã chọn M-A** ngày 03/12/2026 |
 | 01/12/2026 | Công thức: HTML và phông KaTeX (phương án B) | Đã dựng hai phương án để so; chủ dự án chọn B | Mọi công thức | **Chủ dự án đã chốt B** |
 | 01/12/2026 | Cỡ công thức KaTeX 1,08 lần chữ thân bài (mặc định của KaTeX là 1,21) | Mặc định trông to hơn hẳn chữ EB Garamond; chọn bằng mắt | Mọi công thức | Đã áp dụng |
 | 01/12/2026 | Chiều cao chữ Việt trong công thức: đo theo nhóm, lấy giá trị lớn nhất mỗi nhóm | Chừa đủ chỗ cho dấu; một số chữ được chừa dư một chút | Bài có chữ Việt trong phân số, căn, khung | Đã áp dụng |

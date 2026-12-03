@@ -217,7 +217,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M5. Tương tác** (**đã đóng 02/12/2026**) | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng (gồm thử iframe `sandbox` với bài đăng lên Supabase, chuyển từ M3 ngày 02/12/2026) | Mỗi loại có ví dụ trong sách mẫu |
 | **Sách kiểm thử đầy đủ** (chen ngang, **đạt 02/12/2026**) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
 | **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
-| **M7** | Theme `modern`, xem mục "M7: theme `modern`" | Đang làm nhóm 1 |
+| **M7** | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đạt; nhóm 2 chờ duyệt tiêu chí |
 | **Về sau** | `notebook`, lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -1297,6 +1297,50 @@ Chỉ dựng kiểu cho phần đủ để so sánh: đầu bài, đoạn văn, 
 | 6 | `npm run check` | Đạt |
 
 **Không kiểm được:** điện thoại thật, Firefox, Safari, bản in.
+
+#### Nhóm 1: kết quả
+
+**Chủ dự án chọn M-A "Phẳng"** ngày 03/12/2026. Theo bảng chia nhóm ("Đạt khi: bạn chọn một phương án"), nhóm 1 **đạt**.
+
+#### Nhóm 2: nền, `theme: modern` dùng được (viết 03/12/2026; **chưa duyệt**)
+
+**Việc AI làm:**
+
+1. `book.yaml` nhận `theme: modern` bên cạnh `classic`; giá trị khác thì báo lỗi.
+2. Thư viện có thêm `mdx-books/themes/modern.css`; trình đọc tự áp đúng theme mà cuốn sách khai.
+3. Theme `modern` theo M-A: phông Inter (mã dùng Source Code Pro như `classic`), ba chế độ Giấy, Sepia, Đêm, bốn cỡ chữ (16, 18, 21, 24; "Vừa" là 18), cột đọc, ghi chú ra lề khi vùng đọc rộng (như `classic`), đầu bài, đoạn văn, tiêu đề, công thức, và bốn kiểu đã chọn (định nghĩa, định lý, ví dụ, hình).
+4. Đầu bài **đầu chương** là chi tiết nổi bật chưa xem ở nhóm 1: AI dựng 2 phương án đặt cạnh nhau, tạm dùng một, bạn chọn sau.
+5. `@fontsource/inter` chuyển thành thư viện đi kèm gói. Gỡ `@fontsource/be-vietnam-pro`, trang nháp `/theme-drafts` và test của nó (vẫn còn trong lịch sử git).
+6. Web xem trước có nút "Giao diện: theo sách, classic, modern" để thử một cuốn bất kỳ mà không sửa sách.
+
+##### Quyết định (cần duyệt)
+
+- **T4. Ghi theme vào dữ liệu sách đã đăng thế nào.** Khi viết T2, tôi ghi "phải tăng phiên bản định dạng". Xem lại [quy ước phiên bản](../technical/versioning.md): thêm một trường tùy chọn thì không phải tăng.
+  - **A (đề xuất): thêm trường tùy chọn `theme`,** chỉ ghi khi sách khai `modern`; giữ định dạng 11. Được: dữ liệu sách `classic` không đổi; web đang dùng gói cũ vẫn đọc được. Mất: web dùng gói cũ sẽ hiện sách `modern` bằng `classic` mà không báo gì.
+  - **B: tăng định dạng lên 12.** Được: web dùng gói cũ từ chối thẳng, không hiện sai giao diện. Mất: mọi sách đăng bằng gói mới đều bị gói cũ từ chối, kể cả sách `classic`; FastDocs phải nâng gói trước khi đăng lại bất cứ cuốn nào.
+- **T5. Cuốn nào dùng `theme: modern` để kiểm.**
+  - **A (đề xuất): tạo cuốn mẫu nhỏ `books/modern-sample`** (hai chương ngắn, có ghi chú, bốn khối đã có kiểu). Được: các cuốn `classic` không đổi; có sách thật cho test. Mất: thêm một cuốn trong `books/`.
+  - **B: chuyển `calculus-models` sang `modern`.** Được: xem ngay trên cuốn đầy đủ. Mất: đến hết nhóm 4 cuốn này trông dở dang; không còn nó để so ở `classic`.
+
+**Đạt được:** một cuốn khai `theme: modern` mở ra bằng giao diện M-A, đổi được màu và cỡ chữ; sách `classic` y như trước.
+
+**Chưa có:** kiểu cho các khối còn lại, bài tập, lời giải (nhóm 3); thanh đi lại, mục lục, tìm kiếm, bảng tùy chọn đọc, trang sách, trang phụ, khối tương tác (nhóm 4; trong lúc đó chúng hiện dạng thô của trình duyệt nhưng bấm được); gắn vào FastDocs.
+
+**Kiểm bằng cách nào:** test: trình biên dịch nhận `modern`, từ chối giá trị khác; dữ liệu sách `classic` không có trường mới; bản đăng và cổng đọc cho web biết theme của cuốn; độ tương phản của `modern.css` ở ba chế độ từ 4,5:1; không tải phông từ dịch vụ ngoài; gói đóng có đủ CSS và phông. `npm run check` và `npm run test:host` đạt. AI mở trang ở ba cỡ.
+
+##### Chủ dự án tự kiểm (nhóm 2)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | `npm run dev`, mở cuốn mẫu `modern`, vào một bài | Giao diện M-A: chữ Inter, định nghĩa, định lý, ví dụ, hình như bản đã chọn |
+| 2 | "Tùy chọn đọc": đổi ba màu, bốn cỡ chữ, rồi tải lại trang | Đổi ngay; tải lại vẫn giữ |
+| 3 | Đổi khung điện thoại, máy tính bảng, máy tính, máy tính rộng | Không cuộn ngang cả trang; ở khung rộng ghi chú nằm ở lề |
+| 4 | Mở trang so đầu chương AI nêu | Hai phương án; bạn chọn một |
+| 5 | Mở một cuốn `classic` | Y như trước |
+| 6 | Dùng nút "Giao diện" đổi một cuốn bất kỳ sang `modern` rồi về "theo sách" | Giao diện đổi theo; file sách không bị sửa |
+| 7 | `npm run check` | Đạt |
+
+**Không kiểm được:** điện thoại thật, Firefox, Safari, bản in, FastDocs.
 
 ### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
 
