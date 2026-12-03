@@ -215,8 +215,8 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M3b. Thư viện độc lập** | Quy ước phiên bản và ghi thay đổi; dự án mẫu `examples/host-next` chỉ dùng gói đã đóng; lệnh `npm run test:host` dựng và dò dự án mẫu thật; hướng dẫn tích hợp `host-guide.md`; gỡ phụ thuộc vào dự án cụ thể khỏi tài liệu đang dùng (chủ dự án cho phép làm ngay, 02/12/2026) | Một dự án Next.js tách biệt cài gói `.tgz`, đọc sách có khóa theo quyền, và `npm run test:host` đạt |
 | **M4. Tìm kiếm** (**đã đóng 02/12/2026**) | Tìm tiếng Việt có dấu và không dấu | Kết quả đúng đoạn, không lộ nội dung khóa |
 | **M5. Tương tác** (**đã đóng 02/12/2026**) | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng (gồm thử iframe `sandbox` với bài đăng lên Supabase, chuyển từ M3 ngày 02/12/2026) | Mỗi loại có ví dụ trong sách mẫu |
-| **Sách kiểm thử đầy đủ** (chen ngang, đã duyệt 02/12/2026, **chờ bạn kiểm**) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
-| **M6. Web bán sách** (**đang làm**; tạm dừng rồi làm tiếp 02/12/2026 với web FastDocs có sẵn, M6.1 đến M6.4 đã Đạt) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
+| **Sách kiểm thử đầy đủ** (chen ngang, **đạt 02/12/2026**) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
+| **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
 | **Về sau** | `modern`, `notebook`, lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -1183,7 +1183,9 @@ Gộp ngay lúc bấm đăng nhập cho mọi cuốn (cuốn chưa mở lại th
 
 Điện thoại thật, Firefox/Safari, Supabase thật, đăng nhập thật (chỉ vai giả lập).
 
-### M6: xem tổng thể (chủ dự án duyệt 03/12/2026, N1 chọn **cách A**; đã làm, **chờ bạn kiểm**; kết quả ở [bản đánh giá](../reviews/2026-12-03-m6-overall.md))
+### M6: xem tổng thể (chủ dự án duyệt 03/12/2026, N1 chọn **cách A**; đã làm; kết quả ở [bản đánh giá](../reviews/2026-12-03-m6-overall.md))
+
+**Kết quả: mốc M6 đóng ngày 03/12/2026** theo cách A, sau khi F1, F2 đạt; F3 đến F6 để sau. Chủ dự án không báo riêng kết quả từng dòng trong bảng tự kiểm của bước xem tổng thể. **Chưa được chứng minh:** đăng nhập thật, Supabase thật, thanh toán thật, điện thoại thật, Firefox, Safari; **F5 phải xử lý trước khi mở thanh toán thật.**
 
 M6.1 đến M6.4 đã Đạt. Bước này **rà lại cả mốc** theo điều kiện ở bảng lộ trình: **đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa**. Chỉ kiểm và ghi nhận, **không thêm tính năng, không sửa mã**.
 
@@ -1234,7 +1236,7 @@ Nếu bước nào trong bảng không làm được vì web lỗi, đó là m�
 
 **Trước khi đóng mốc (chủ dự án duyệt 03/12/2026):** sửa F1, F2 theo [kế hoạch ở bản đánh giá](../reviews/2026-12-03-m6-overall.md); **đã đạt ngày 03/12/2026**.
 
-**Đóng mốc M6** chỉ khi chủ dự án xác nhận.
+**Đóng mốc M6** chỉ khi chủ dự án xác nhận: **đã xác nhận 03/12/2026.**
 
 ### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
 

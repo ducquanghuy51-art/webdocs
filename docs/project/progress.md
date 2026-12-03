@@ -6,12 +6,12 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 - **78 file lạ trong `docs/`** (`PK-*.md`, `docs/README.md`, `docs/mdx-*.md`): chủ dự án quyết định **giữ nguyên** (02/12/2026). Chưa theo dõi, **không commit, không xóa**. Khi commit, **thêm từng file**, không dùng `git add -A`, để không đưa chúng vào git.
 - **Vị trí dự án:** `D:\Docs Business\Web Docs\mdx-book` (chuyển ngày 02/12/2026, giữ nguyên lịch sử git). Bản cũ ở `C:\Projects\mdx-book` và `D:\0. CSDL_Giao_Duc\mdx-book` chưa xóa; **chỉ làm việc ở vị trí mới**.
-- **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b), M4 và M5 đã đóng** (02/12/2026). **M6 (web bán sách) đang làm** với web FastDocs có sẵn: **M6.1 đến M6.4 đã Đạt** (M6.4 ngày 03/12/2026); mốc M6 chưa đóng. Việc chen ngang "Sách kiểm thử đầy đủ" `calculus-models` đã Đạt (02/12/2026).
+- **Giai đoạn:** các mốc M0 đến M5 (gồm M3b) đã đóng (02/12/2026); **M6 (web bán sách) đã đóng ngày 03/12/2026** ở mức dữ liệu giả trên máy, với web FastDocs có sẵn. Việc chen ngang "Sách kiểm thử đầy đủ" `calculus-models` đã Đạt (02/12/2026). Lộ trình còn dòng **"Về sau"**.
 - **Tốc độ trình đọc:** S0, F1, F2, F3-B, F5, G4, G2 **Đạt** (chủ dự án xác nhận 02/12/2026). Còn lại, không làm lúc này: Q1 (nhớ ngắn hạn `current.json`) chờ số đo với Supabase thật và `canReadMany` chờ web bán sách, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
-- **Đang chờ chủ dự án:** quyết **đóng mốc M6** (xem tổng thể đã làm, F1, F2 đã Đạt; F3 đến F6 để sau, F5 phải xử lý trước khi mở thanh toán thật). Việc theo dõi bên dưới không chặn.
-- **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** chủ dự án quyết đóng mốc M6.
-- **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật.
+- **Đang chờ chủ dự án:** chọn mốc kế tiếp (lộ trình còn "Về sau": `modern`, `notebook`, lật trang, ghi chú, thanh toán tự động). Việc theo dõi bên dưới không chặn.
+- **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ đó AI không đọc, không chờ, không sửa dự án nào bên ngoài, trừ ngoại lệ sửa `fastdocs` để gắn mdx-books ([AGENTS.md](../../AGENTS.md) mục 1).
+- **Việc tiếp theo theo lộ trình:** chủ dự án chọn mốc kế tiếp từ dòng "Về sau"; chưa làm gì khi chưa chọn.
+- **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật; (7) sau M6, trước khi bán thật: đăng nhập thật, Supabase thật (gồm lưu dấu đã học), thanh toán thật; **F5 của [xem tổng thể M6](../reviews/2026-12-03-m6-overall.md) phải xử lý trước khi mở thanh toán**; F3, F4, F6 và lỗi nút đè ở trang đọc sách cũ của FastDocs để sau; thử trên điện thoại thật, Firefox, Safari.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
 ## Bảng tổng quan
@@ -65,10 +65,18 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | Tốc độ trình đọc F3-B (sửa lỗi tô màu mã lần đầu) | **Đạt** | 02/12/2026 | `1474fe4` |
 | Tốc độ trình đọc F5 (ngừng dò khi tab ẩn) | **Đạt** | 02/12/2026 | `ee6021a` |
 | Tốc độ trình đọc G4, G2 (hỏi quyền song song, yêu cầu nén) | **Đạt** | 02/12/2026 | (xem nhật ký) |
-| M6 Web bán sách | **Đang làm** | 03/12/2026 | M6.1 đến M6.4 đã Đạt; xem tổng thể: chờ bạn kiểm |
-| M6 xem tổng thể | **Chờ bạn kiểm** | 03/12/2026 | (xem nhật ký) |
+| M6 Web bán sách | **Đạt** (đã đóng) | 03/12/2026 | `06fd675` (fastdocs) |
+| M6 xem tổng thể (gồm sửa F1, F2) | **Đạt** | 03/12/2026 | `06fd675` (fastdocs) |
 
 ## Nhật ký
+
+### 03/12/2026: đóng mốc M6
+
+- **Đã làm:** chủ dự án đóng mốc M6; cập nhật `plan.md` (lộ trình, mục xem tổng thể) và file này; sửa hai dòng cũ (trạng thái "Sách kiểm thử đầy đủ" ở lộ trình, câu về dự án bên ngoài).
+- **Cách xem:** mục "Hiện tại" và bảng tổng quan.
+- **Đã kiểm:** chỉ sửa tài liệu.
+- **Chưa được chứng minh:** đăng nhập, Supabase, thanh toán thật; điện thoại thật; Firefox, Safari.
+- **Việc tiếp theo:** chủ dự án chọn mốc kế tiếp từ dòng "Về sau".
 
 ### 03/12/2026: chủ dự án xác nhận Đạt F1, F2
 
