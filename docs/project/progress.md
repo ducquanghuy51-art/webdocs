@@ -8,9 +8,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **Vị trí dự án:** `D:\Docs Business\Web Docs\mdx-book` (chuyển ngày 02/12/2026, giữ nguyên lịch sử git). Bản cũ ở `C:\Projects\mdx-book` và `D:\0. CSDL_Giao_Duc\mdx-book` chưa xóa; **chỉ làm việc ở vị trí mới**.
 - **Giai đoạn:** mốc M0, M1, M2, **M3 (cùng M3b), M4 và M5 đã đóng** (02/12/2026). **M6 (web bán sách) đang làm** với web FastDocs có sẵn: **M6.1 đến M6.4 đã Đạt** (M6.4 ngày 03/12/2026); mốc M6 chưa đóng. Việc chen ngang "Sách kiểm thử đầy đủ" `calculus-models` đã Đạt (02/12/2026).
 - **Tốc độ trình đọc:** S0, F1, F2, F3-B, F5, G4, G2 **Đạt** (chủ dự án xác nhận 02/12/2026). Còn lại, không làm lúc này: Q1 (nhớ ngắn hạn `current.json`) chờ số đo với Supabase thật và `canReadMany` chờ web bán sách, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
-- **Đang chờ chủ dự án:** đọc [bản đánh giá xem tổng thể M6](../reviews/2026-12-03-m6-overall.md), tự kiểm bảng 7 dòng và quyết mã nào sửa trước khi đóng M6 (AI khuyên F1, F2). **F1: không đưa FastDocs lên mạng khi còn chạy dữ liệu giả.** Việc theo dõi bên dưới không chặn.
+- **Đang chờ chủ dự án:** duyệt [kế hoạch sửa F1, F2](../reviews/2026-12-03-m6-overall.md) sau xem tổng thể M6 và chọn Q1, Q2. **F1: không đưa FastDocs lên mạng khi còn chạy dữ liệu giả.** Việc theo dõi bên dưới không chặn.
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ nay AI không đọc, không chờ, không sửa dự án nào bên ngoài.
-- **Việc tiếp theo theo lộ trình:** chủ dự án quyết kế hoạch sửa sau xem tổng thể M6, rồi đóng mốc.
+- **Việc tiếp theo theo lộ trình:** chủ dự án duyệt kế hoạch F1, F2; sửa xong thì xem lại và đóng mốc M6.
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -69,6 +69,13 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M6 xem tổng thể | **Chờ bạn kiểm** | 03/12/2026 | (xem nhật ký) |
 
 ## Nhật ký
+
+### 03/12/2026: lập kế hoạch sửa F1, F2 sau xem tổng thể M6 (chờ duyệt)
+
+- **Đã làm:** viết phần 2, 3 của [bản đánh giá](../reviews/2026-12-03-m6-overall.md). F1 hóa ra rộng hơn: ngoài đường đổi vai còn `/auth/callback`, đăng nhập chỉ bằng email và cookie giả. Hai quyết định Q1, Q2. F3 đến F6 ghi Để sau. Chưa sửa mã.
+- **Cách xem:** mục 2 của bản đánh giá.
+- **Đã kiểm:** thử trên bản build của FastDocs: `/auth/callback?mockUserId=user-admin-001` và đăng nhập chỉ bằng email `admin@fastdocs.vn` đều đọc được bài khóa; dữ liệu đã trả lại. Lối cookie tự đặt chỉ đọc từ mã.
+- **Việc tiếp theo:** chủ dự án duyệt Q1, Q2 và bảo bắt đầu sửa.
 
 ### 03/12/2026: xem tổng thể M6 (Chờ bạn kiểm)
 
