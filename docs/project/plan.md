@@ -1556,6 +1556,8 @@ Chỉ dựng kiểu cho phần đủ để so sánh: đầu bài, đoạn văn, 
 
 ##### Chủ dự án tự kiểm (nhóm 2)
 
+**Dòng 4 đã xong:** chủ dự án chọn đầu chương **phương án 1** "Nhãn vở" ngày 03/12/2026; trang so `/notebook-opening` đã gỡ (còn trong lịch sử git).
+
 | # | Thao tác | Phải thấy |
 |---|---|---|
 | 1 | `npm run dev`, mở cuốn mẫu `notebook`, vào một bài | Giao diện N-A: nền kẻ ô, tiêu đề chữ viết tay, năm khối đóng khung |
