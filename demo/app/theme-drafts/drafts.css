@@ -1,0 +1,499 @@
+/*
+ * M8 nhóm 1: ba phương án nhìn cho theme `notebook`, CHỈ để chủ dự án so và chọn.
+ * Chưa phải theme của thư viện; file này nằm ở web xem trước và sẽ bỏ sau khi chọn.
+ * Chỉ tạo kiểu: đầu bài, đoạn văn, tiêu đề mục, định nghĩa, định lý, ví dụ, lưu ý, công thức, hình.
+ *
+ * Màu khai theo [data-draft][data-theme]; tests/theme-drafts.test.ts đọc các khối đó để tính độ tương phản.
+ */
+@import "@fontsource/patrick-hand/400.css";
+@import "@fontsource/itim/400.css";
+@import "@fontsource/nunito/400.css";
+@import "@fontsource/nunito/400-italic.css";
+@import "@fontsource/nunito/600.css";
+@import "@fontsource/nunito/700.css";
+@import "@fontsource/source-code-pro/400.css";
+
+/* ================= Màu ================= */
+
+[data-draft="a"][data-theme="paper"] {
+  color-scheme: light;
+  --bg: #fdfdf8;
+  --surface: #ffffff;
+  --tint: #eef3fb;
+  --code-bg: #f1f3f6;
+  --rule: #dfeaf6;
+  --marker: #fdf0a6;
+  --sticky: #fff6c9;
+  --text: #1f2733;
+  --muted: #434f61;
+  --line: #b7cbe4;
+  --accent: #1a519f;
+  --accent-2: #862865;
+  --accent-3: #0f5a45;
+  --warn: #8a3d06;
+  --margin: #e08a8a;
+}
+
+[data-draft="a"][data-theme="sepia"] {
+  color-scheme: light;
+  --bg: #f3e9d2;
+  --surface: #f8f0dd;
+  --tint: #ecdfc2;
+  --code-bg: #ebdfc3;
+  --rule: #e4d5b2;
+  --marker: #ecd880;
+  --sticky: #efdf9f;
+  --text: #30261a;
+  --muted: #4a3b25;
+  --line: #c4ac7e;
+  --accent: #153f7c;
+  --accent-2: #681f4c;
+  --accent-3: #094433;
+  --warn: #6d2f00;
+  --margin: #b5624e;
+}
+
+[data-draft="a"][data-theme="night"] {
+  color-scheme: dark;
+  --bg: #14181d;
+  --surface: #1a1f26;
+  --tint: #202834;
+  --code-bg: #1f252d;
+  --rule: #232d39;
+  --marker: #453a10;
+  --sticky: #35301a;
+  --text: #e1e6ec;
+  --muted: #b6bfcc;
+  --line: #3a4656;
+  --accent: #93c0ff;
+  --accent-2: #eca9d4;
+  --accent-3: #86d9bd;
+  --warn: #f5b97e;
+  --margin: #8a4a50;
+}
+
+[data-draft="b"][data-theme="paper"] {
+  color-scheme: light;
+  --bg: #fbf8ee;
+  --surface: #fffdf6;
+  --tint: #f2eddc;
+  --code-bg: #f1ede0;
+  --rule: #e3e6e4;
+  --marker: #ffe978;
+  --sticky: #fdf1bd;
+  --text: #26231f;
+  --muted: #48443c;
+  --line: #cfc8b4;
+  --accent: #1c4890;
+  --accent-2: #782a78;
+  --accent-3: #11573f;
+  --warn: #873a08;
+  --margin: #d9716b;
+}
+
+[data-draft="b"][data-theme="sepia"] {
+  color-scheme: light;
+  --bg: #f1e5c9;
+  --surface: #f6ecd5;
+  --tint: #e9dbb9;
+  --code-bg: #e7dabb;
+  --rule: #ded2b4;
+  --marker: #e8d070;
+  --sticky: #ebd993;
+  --text: #31271a;
+  --muted: #47381f;
+  --line: #c3ab7a;
+  --accent: #143a74;
+  --accent-2: #5f1f60;
+  --accent-3: #084331;
+  --warn: #6a2d00;
+  --margin: #ad5546;
+}
+
+[data-draft="b"][data-theme="night"] {
+  color-scheme: dark;
+  --bg: #171715;
+  --surface: #1e1e1b;
+  --tint: #272722;
+  --code-bg: #252521;
+  --rule: #2a2d30;
+  --marker: #4a4012;
+  --sticky: #36321c;
+  --text: #e6e3da;
+  --muted: #bbb7ab;
+  --line: #45443d;
+  --accent: #97bcff;
+  --accent-2: #dfaee6;
+  --accent-3: #8bd6b6;
+  --warn: #f2b87c;
+  --margin: #94504c;
+}
+
+[data-draft="c"][data-theme="paper"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --tint: #f4f4f0;
+  --code-bg: #f3f3ef;
+  --rule: #e8e8e2;
+  --marker: #ffe9a8;
+  --sticky: #fff3b8;
+  --text: #222226;
+  --muted: #46464e;
+  --line: #d9d9d0;
+  --accent: #2b4aa8;
+  --accent-2: #8c2457;
+  --accent-3: #0e5b4a;
+  --warn: #8b3b00;
+  --margin: #d0d0c4;
+}
+
+[data-draft="c"][data-theme="sepia"] {
+  color-scheme: light;
+  --bg: #f4ead5;
+  --surface: #f8f0de;
+  --tint: #ebdfc4;
+  --code-bg: #ebdfc4;
+  --rule: #e0d3b4;
+  --marker: #ead584;
+  --sticky: #efdd98;
+  --text: #32281b;
+  --muted: #49391f;
+  --line: #cdb789;
+  --accent: #1d3a86;
+  --accent-2: #6d1b44;
+  --accent-3: #084538;
+  --warn: #6e2e00;
+  --margin: #cdb789;
+}
+
+[data-draft="c"][data-theme="night"] {
+  color-scheme: dark;
+  --bg: #151518;
+  --surface: #1d1d21;
+  --tint: #26262b;
+  --code-bg: #232328;
+  --rule: #2d2d33;
+  --marker: #473d14;
+  --sticky: #38331d;
+  --text: #e4e4e8;
+  --muted: #b8b8c1;
+  --line: #3b3b43;
+  --accent: #a3b8ff;
+  --accent-2: #f0a6c6;
+  --accent-3: #82d8c4;
+  --warn: #f3b77d;
+  --margin: #3b3b43;
+}
+
+
+/* ================= Phần chung ================= */
+
+[data-style="notebook-draft"] {
+  --font-body: "Nunito", system-ui, sans-serif;
+  --font-hand: "Patrick Hand", "Nunito", cursive;
+  --font-code: "Source Code Pro", ui-monospace, monospace;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 32px;
+  font-synthesis: none;
+  container-type: inline-size;
+}
+
+[data-style="notebook-draft"] [data-part="shell"] {
+  display: flow-root;
+  max-width: calc(36em + 40px);
+  margin: 0 auto;
+  padding: 0 20px 48px;
+}
+
+[data-style="notebook-draft"] :is(h1, h2, h3, [data-part="chapter-title"]) {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+[data-style="notebook-draft"] :is(strong, b, th) {
+  font-weight: 700;
+}
+
+[data-style="notebook-draft"] a {
+  color: var(--accent);
+}
+
+[data-style="notebook-draft"] [data-part="lesson"] p,
+[data-style="notebook-draft"] [data-part="math"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+[data-style="notebook-draft"] [data-part="lesson"] p {
+  margin: 0 0 0.8em;
+  padding-right: 2px;
+}
+
+[data-style="notebook-draft"] [data-part="math-glue"] {
+  white-space: nowrap;
+}
+
+[data-style="notebook-draft"] [data-part="math-break"] {
+  white-space: normal;
+}
+
+[data-style="notebook-draft"] .katex {
+  font-size: 1.08em;
+}
+
+[data-style="notebook-draft"] .katex .text,
+[data-style="notebook-draft"] .katex .text .mord:not(.mathnormal, .mathbb, .mathcal, .mathfrak) {
+  font-family: var(--font-body);
+}
+
+[data-style="notebook-draft"] [data-part="note"] {
+  display: block;
+  margin: 0.6em 0;
+  padding-left: 0.9em;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+
+[data-style="notebook-draft"] [data-block]:not([data-block="chapter"]) {
+  margin: 32px 0;
+}
+
+[data-style="notebook-draft"] [data-block="chapter"] {
+  margin: 48px 0 32px;
+  text-align: left;
+}
+
+[data-style="notebook-draft"] [data-block="chapter"] p {
+  margin: 0;
+}
+
+[data-style="notebook-draft"] [data-block="chapter"] h1 {
+  margin: 0;
+  font-size: 2.3em;
+}
+
+[data-style="notebook-draft"] [data-part="chapter-title"] {
+  font-size: 2em;
+}
+
+[data-style="notebook-draft"] :is([data-part="chapter-line"], [data-part="kicker"]) {
+  color: var(--accent);
+  font-family: var(--font-hand);
+  font-size: 1.1em;
+}
+
+[data-style="notebook-draft"] [data-part="ornament"] {
+  display: none;
+}
+
+[data-style="notebook-draft"] h2 {
+  margin: 48px 0 16px;
+  font-size: 1.6em;
+}
+
+[data-style="notebook-draft"] [data-block="lead"] {
+  color: var(--muted);
+}
+
+[data-style="notebook-draft"] [data-block] > [data-part="head"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55em;
+  margin: 0 0 4px;
+}
+
+[data-style="notebook-draft"] :is([data-block="definition"], [data-block="theorem"], [data-block="example"], [data-block="note"]) > [data-part="head"] > [data-part="label"] {
+  color: var(--tone);
+  font-family: var(--font-hand);
+  font-size: 1.15em;
+}
+
+[data-style="notebook-draft"] [data-block] > [data-part="head"] > [data-part="title"] {
+  font-weight: 700;
+}
+
+[data-style="notebook-draft"] [data-block] > [data-part="body"] > :last-child {
+  margin-bottom: 0;
+}
+
+[data-style="notebook-draft"] :is([data-block="definition"], [data-block="theorem"], [data-block="example"], [data-block="note"]) {
+  --tone: var(--accent);
+}
+
+[data-style="notebook-draft"] [data-block="theorem"] {
+  --tone: var(--accent-2);
+}
+
+[data-style="notebook-draft"] [data-block="example"] {
+  --tone: var(--accent-3);
+}
+
+[data-style="notebook-draft"] [data-block="note"] {
+  --tone: var(--warn);
+}
+
+[data-style="notebook-draft"] [data-block="figure"] > [data-part="art"] {
+  margin: 0 auto;
+  color: var(--text);
+}
+
+[data-style="notebook-draft"] [data-block="figure"] > [data-part="art"] > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+[data-style="notebook-draft"] [data-block="figure"] > [data-part="art"] svg text {
+  font-family: var(--font-body);
+}
+
+[data-style="notebook-draft"] [data-block="figure"] > [data-part="caption"] {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.88em;
+  text-align: center;
+}
+
+[data-style="notebook-draft"] [data-block="figure"] > [data-part="caption"] > [data-part="body"] > p {
+  margin: 0;
+}
+
+/* Khối chưa tạo kiểu trong nhóm 1: chỉ giữ cho khỏi tràn ngang. */
+[data-style="notebook-draft"] :is([data-part="table-scroll"], [data-block="code"] > [data-part="body"]) {
+  overflow-x: auto;
+}
+
+[data-style="notebook-draft"] table {
+  border-collapse: collapse;
+}
+
+[data-style="notebook-draft"] :is(th, td) {
+  padding: 0.2em 0.6em;
+  border-bottom: 1px solid var(--line);
+}
+
+[data-style="notebook-draft"] code {
+  font-family: var(--font-code);
+}
+
+/* ================= N-A "Vở ô li": nền kẻ ô, khối đóng khung nét mảnh ================= */
+
+[data-draft="a"][data-style="notebook-draft"] {
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+[data-draft="a"] [data-block="chapter"] {
+  padding: 16px 20px 20px;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+[data-draft="a"] :is([data-block="definition"], [data-block="theorem"], [data-block="example"], [data-block="note"]) {
+  padding: 12px 18px 14px;
+  border: 1.5px solid var(--tone);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+/* ================= N-B "Sổ ghi chép": nền kẻ dòng, vạch lề, nhãn tô bút dạ ================= */
+
+[data-draft="b"][data-style="notebook-draft"] {
+  --font-hand: "Itim", "Nunito", cursive;
+}
+
+/* Kẻ dòng đi theo từng đoạn chữ, để chữ ngồi trên dòng. Kẻ đều cả trang thì đường kẻ
+   rơi vào giữa chữ, vì công thức, hình và khoảng cách khối không theo bội số của một dòng. */
+[data-draft="b"] [data-part="lesson"] :is(p, li) {
+  background-image: repeating-linear-gradient(transparent 0 30px, var(--rule) 30px 31px, transparent 31px 32px);
+}
+
+[data-draft="b"] [data-block="chapter"] p {
+  background-image: none;
+}
+
+[data-draft="b"] [data-part="shell"] {
+  position: relative;
+  max-width: calc(36em + 72px);
+  padding-left: 52px;
+}
+
+[data-draft="b"] [data-part="shell"]::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 34px;
+  width: 2px;
+  background: var(--margin);
+  content: "";
+}
+
+[data-draft="b"] [data-block="chapter"] {
+  padding-bottom: 16px;
+  border-bottom: 3px double var(--accent);
+}
+
+[data-draft="b"] :is([data-block="definition"], [data-block="theorem"], [data-block="example"], [data-block="note"]) > [data-part="head"] > [data-part="label"] {
+  padding: 0 0.35em;
+  background: linear-gradient(transparent 38%, var(--marker) 38% 92%, transparent 92%);
+}
+
+[data-draft="b"] h2 {
+  text-decoration: underline wavy var(--margin) 1.5px;
+  text-underline-offset: 8px;
+}
+
+/* ================= N-C "Giấy dán": nền trơn, khối phụ là mẩu giấy dán ================= */
+
+[data-draft="c"] [data-block="chapter"] {
+  padding-bottom: 16px;
+  border-bottom: 2px dashed var(--line);
+}
+
+[data-draft="c"] :is([data-block="definition"], [data-block="theorem"], [data-block="example"]) {
+  padding: 4px 0 4px 18px;
+  border-left: 2px dashed var(--tone);
+}
+
+[data-draft="c"] :is([data-block="note"], [data-block="lead"]) {
+  padding: 18px 20px 14px;
+  border-radius: 2px;
+  background: var(--sticky);
+  box-shadow: 0 6px 14px -8px rgb(0 0 0 / 0.45);
+  transform: rotate(-0.5deg);
+}
+
+[data-draft="c"] h2 {
+  display: table;
+  padding-bottom: 2px;
+  border-bottom: 3px solid var(--marker);
+}
+
+@container (max-width: 480px) {
+  [data-style="notebook-draft"] [data-block="chapter"] h1 {
+    font-size: 1.8em;
+  }
+
+  [data-draft="b"] [data-part="shell"] {
+    padding-left: 34px;
+    padding-right: 14px;
+  }
+
+  [data-draft="b"] [data-part="shell"]::before {
+    left: 18px;
+  }
+}

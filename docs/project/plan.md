@@ -218,7 +218,8 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **Sách kiểm thử đầy đủ** (chen ngang, **đạt 02/12/2026**) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
 | **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
 | **M7** (**đã đóng 03/12/2026**) | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đến 5 đạt |
-| **Về sau** | `notebook` (tiêu chí M8 chờ duyệt, xem mục "M8: theme `notebook`"), lật trang, ghi chú, thanh toán tự động cho web bán sách | |
+| **M8** (đang làm, nhóm 1) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
+| **Về sau** | Lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
 
@@ -1471,7 +1472,7 @@ Kế hoạch sửa F1 đến F3 trước khi đóng mốc (duyệt 03/12/2026, �
 
 **Không kiểm được:** Firefox, Safari (trừ khi điện thoại thử dùng Safari), bản in, trình đọc màn hình, Supabase thật, FastDocs.
 
-### M8: theme `notebook` (viết tiêu chí 03/12/2026; **chờ bạn duyệt**, chưa làm)
+### M8: theme `notebook` (duyệt 03/12/2026: N1-B, N2 đồng ý; đang làm nhóm 1)
 
 Việc lấy từ dòng "Về sau", chủ dự án yêu cầu viết tiêu chí ngày 03/12/2026. `notebook` là giao diện thứ ba cho nội dung sách, theo tinh thần **sổ tay, vở ghi** (tên ở dự án cũ: `so-tay`). `classic`, `modern` không đổi.
 
@@ -1479,12 +1480,12 @@ Việc lấy từ dòng "Về sau", chủ dự án yêu cầu viết tiêu chí 
 
 **Giữ như đã quyết ở M7:** sách chọn bằng `theme: notebook` trong `book.yaml`; dữ liệu đăng ghi vào trường tùy chọn `theme` đã có, giữ định dạng 11. Hệ quả: web dùng gói cũ sẽ hiện sách `notebook` bằng `classic` mà không báo. Ba chế độ màu vẫn là Giấy, Sepia, Đêm.
 
-#### Quyết định cần bạn duyệt
+#### Quyết định đã duyệt (03/12/2026: AI thiết kế mới, thêm ba phông)
 
 - **N1. Mẫu thiết kế lấy từ đâu:**
   - **A: bạn đưa bản cũ `so-tay`** (thư mục hoặc file CSS; AI chỉ đọc rồi chép vào dự án). Được: giữ đúng giao diện bạn đã quen. Mất: bạn phải tìm lại file.
   - **B (đề xuất nếu không còn bản cũ): AI thiết kế mới,** dựng 3 phương án để bạn chọn. Được: làm được ngay. Mất: không giống bản cũ.
-- **N2. Thêm phông (thư viện ngoài):** `@fontsource/patrick-hand`, `@fontsource/itim` (chữ kiểu viết tay, cho tiêu đề và nhãn) và `@fontsource/nunito` (chữ tròn, cho thân bài); cả ba bản 5.3.0, giấy phép OFL-1.1, đi kèm gói, không tải từ dịch vụ ngoài. Ở nhóm 1 chỉ là công cụ phát triển; nhóm 2 mới đưa phông được chọn vào gói. **Bộ chữ tiếng Việt của ba phông chưa được kiểm**: AI kiểm sau khi cài, phông nào thiếu dấu thì gỡ và báo bạn trước khi thay phông khác. Được: có đúng chất sổ tay. Mất: gói nặng thêm; chữ viết tay khó đọc nếu dùng cho đoạn dài, nên không dùng cho thân bài. Không đồng ý thì chỉ dùng Inter, EB Garamond đã có: không thêm gì, nhưng ít chất sổ tay.
+- **N2. Thêm phông (thư viện ngoài):** `@fontsource/patrick-hand`, `@fontsource/itim` (chữ kiểu viết tay, cho tiêu đề và nhãn) và `@fontsource/nunito` (chữ tròn, cho thân bài); cả ba bản 5.3.0, giấy phép OFL-1.1, đi kèm gói, không tải từ dịch vụ ngoài. Ở nhóm 1 chỉ là công cụ phát triển; nhóm 2 mới đưa phông được chọn vào gói. **Đã kiểm sau khi cài (03/12/2026): cả ba có đủ 134 chữ cái tiếng Việt có dấu** (Patrick Hand 400, Itim 400, Nunito 400, 400 nghiêng, 600, 700). Được: có đúng chất sổ tay. Mất: gói nặng thêm; chữ viết tay khó đọc nếu dùng cho đoạn dài, nên không dùng cho thân bài. Không đồng ý thì chỉ dùng Inter, EB Garamond đã có: không thêm gì, nhưng ít chất sổ tay.
 
 #### Chia nhóm
 

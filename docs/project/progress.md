@@ -8,9 +8,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **Vị trí dự án:** `D:\Docs Business\Web Docs\mdx-book` (chuyển ngày 02/12/2026, giữ nguyên lịch sử git). Bản cũ ở `C:\Projects\mdx-book` và `D:\0. CSDL_Giao_Duc\mdx-book` chưa xóa; **chỉ làm việc ở vị trí mới**.
 - **Giai đoạn:** các mốc M0 đến M5 (gồm M3b) đã đóng (02/12/2026); **M6 (web bán sách) đã đóng ngày 03/12/2026** ở mức dữ liệu giả trên máy, với web FastDocs có sẵn; **M7 (theme `modern`) đã đóng ngày 03/12/2026**. Việc chen ngang "Sách kiểm thử đầy đủ" `calculus-models` đã Đạt (02/12/2026). Lộ trình còn dòng **"Về sau"**.
 - **Tốc độ trình đọc:** S0, F1, F2, F3-B, F5, G4, G2 **Đạt** (chủ dự án xác nhận 02/12/2026). Còn lại, không làm lúc này: Q1 (nhớ ngắn hạn `current.json`) chờ số đo với Supabase thật và `canReadMany` chờ web bán sách, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
-- **Đang chờ chủ dự án:** duyệt **tiêu chí M8 (theme `notebook`)** trong `plan.md`, gồm hai quyết định N1 (mẫu thiết kế) và N2 (thêm ba phông). Việc theo dõi bên dưới không chặn.
+- **Đang chờ chủ dự án:** tự kiểm **M8 nhóm 1** và **chọn một phương án** nhìn cho `notebook` (trang `/theme-drafts`). Việc theo dõi bên dưới không chặn.
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ đó AI không đọc, không chờ, không sửa dự án nào bên ngoài, trừ ngoại lệ sửa `fastdocs` để gắn mdx-books ([AGENTS.md](../../AGENTS.md) mục 1).
-- **Việc tiếp theo theo lộ trình:** M8 nhóm 1 (chọn hướng nhìn `notebook`): tiêu chí đã viết, **chờ duyệt**; chưa viết mã.
+- **Việc tiếp theo theo lộ trình:** M8 nhóm 1 (chọn hướng nhìn `notebook`): **chờ bạn kiểm**; sau đó viết tiêu chí nhóm 2 (nền).
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật; (7) sau M6, trước khi bán thật: đăng nhập thật, Supabase thật (gồm lưu dấu đã học), thanh toán thật; **F5 của [xem tổng thể M6](../reviews/2026-12-03-m6-overall.md) phải xử lý trước khi mở thanh toán**; F3, F4, F6 và lỗi nút đè ở trang đọc sách cũ của FastDocs để sau; thử trên điện thoại thật, Firefox, Safari.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -73,9 +73,18 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M7.4 Theme `modern`: đi lại, trang sách | **Đạt** | 03/12/2026 | `78437cf` |
 | M7.5 Xem tổng thể M7 (gồm sửa F1–F3) | **Đạt** | 03/12/2026 | `e4eb621` |
 | M7 Theme `modern` | **Đạt** (đã đóng) | 03/12/2026 | `e4eb621` |
-| M8.1 Theme `notebook`: chọn hướng nhìn | Chưa làm | | |
+| M8.1 Theme `notebook`: chọn hướng nhìn | Chờ bạn kiểm | | |
 
 ## Nhật ký
+
+### 03/12/2026: M8 nhóm 1, ba phương án nhìn cho `notebook` (chờ bạn kiểm)
+
+- **Đã làm:** bạn duyệt tiêu chí (N1-B, N2). Cài ba phông làm công cụ phát triển (`@fontsource/patrick-hand`, `itim`, `nunito` 5.3.0). Dựng trang `/theme-drafts`: N-A "Vở ô li", N-B "Sổ ghi chép", N-C "Giấy dán", ba chế độ màu, khung nhiều cỡ. Bài dùng để so là "Hàm liên tục" của `calculus-models`; bài này không có khối "Lưu ý" nên cuối trang ghép thêm khối đó từ bài "Ý tưởng giới hạn" (không sửa nội dung sách). Không đổi thư viện, cú pháp, dữ liệu.
+- **Cách xem:** `npm run dev`, mở `http://localhost:3000/theme-drafts`. Phải thấy ba nút phương án, ba nút chế độ màu, một bài thật trong khung.
+- **Đã kiểm:** test mới `tests/theme-drafts.test.ts` (tương phản từ 4,5:1 trên mọi nền, cả đường kẻ, vệt bút dạ, giấy dán; 3 phương án x 3 chế độ); `npm run check` đạt; ba phông đủ 134 chữ cái tiếng Việt có dấu và nạp được trong trình duyệt; 3 phương án x 3 chế độ ở bề rộng 375, 768, 1280 không cuộn ngang trang; xem bằng mắt một số tổ hợp (A Giấy, B Sepia, C Giấy); bài đọc thường vẫn `classic`, `modern-sample` vẫn `modern`.
+- **Chưa kiểm:** chưa xem bằng mắt đủ cả 9 tổ hợp (chế độ Đêm và khung điện thoại chủ yếu kiểm bằng số đo); điện thoại thật, Firefox, Safari, bản in.
+- **Lỗi, chỗ vướng:** N-B lúc đầu kẻ đều cả trang, đường kẻ cắt ngang chữ; đã đổi sang kẻ theo đoạn chữ. Sau phân số cao trong một đoạn, dòng kẻ có thể lệch nhẹ so với dòng chữ. Các khối ngoài danh sách của nhóm 1 chưa tạo kiểu.
+- **Việc tiếp theo:** chủ dự án tự kiểm (bảng "Chủ dự án tự kiểm (nhóm 1)" trong `plan.md`) và chọn phương án.
 
 ### 03/12/2026: viết tiêu chí M8, theme `notebook`
 
