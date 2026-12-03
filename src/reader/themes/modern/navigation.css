@@ -38,6 +38,12 @@
   padding-bottom: 80px;
 }
 
+/* Mục lục đứng riêng (web dùng BookToc không có ReaderToolbar) cần khoảng đệm trên.
+   Trong thanh công cụ, quy tắc của hàng bên dưới bỏ khoảng này. */
+[data-style="modern"] [data-nav="toc"] {
+  padding-top: 18px;
+}
+
 /* ---------- Hàng đầu trang: trang sách, mục lục, tùy chọn đọc ---------- */
 
 [data-style="modern"] [data-nav="top"] {

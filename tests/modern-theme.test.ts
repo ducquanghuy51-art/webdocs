@@ -219,6 +219,11 @@ ${css("book.css")}`;
     expect(rest()).toContain(`[data-part="${name}"]`);
   });
 
+  // 18px là khoảng đệm theme classic dành cho mục lục đứng riêng (xem tổng thể M7, F3).
+  it("mục lục đứng riêng, không nằm trong thanh công cụ, có khoảng đệm trên", () => {
+    expect(css("navigation.css")).toMatch(/\[data-style="modern"\] \[data-nav="toc"\] \{\s*padding-top: 18px;\s*\}/);
+  });
+
   it("nút và dòng bấm cao đủ để chạm; tiêu điểm bàn phím nhìn thấy được", () => {
     expect(css("navigation.css").match(/min-height: 44px/g)?.length ?? 0).toBeGreaterThanOrEqual(5);
     expect(css("book.css").match(/min-height: 44px/g)?.length ?? 0).toBeGreaterThanOrEqual(6);

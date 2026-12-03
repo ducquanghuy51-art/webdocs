@@ -2,6 +2,10 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## 0.31.4: `modern`, khoảng đệm trên mục lục đứng riêng (xem tổng thể M7, F3)
+- Không phá vỡ: `FORMAT_VERSION` giữ 11; cú pháp, dữ liệu, giao diện `classic` không đổi.
+- Web dùng `BookToc` không bọc trong `ReaderToolbar` thì mục lục của `modern` có khoảng đệm trên 18px như `classic`. Mục lục trong thanh công cụ không đổi.
+
 ## 0.31.3: giao diện `modern`, đi lại, trang sách và khối tương tác (M7 nhóm 4)
 - Không phá vỡ: `FORMAT_VERSION` giữ 11; cú pháp, dữ liệu, quyền đọc, giao diện `classic` không đổi.
 - `modern` có kiểu cho đường về trang sách, mục lục, tùy chọn đọc, chuyển bài, đánh dấu đã học, trang sách và bìa, trang phụ, danh sách định lý, tìm kiếm, màn hình khóa (cả hai kiểu `card`, `blurred`), mô phỏng, âm thanh, video. Thêm biến màu `--control`, `--on-accent`, `--highlight`.
