@@ -1238,6 +1238,65 @@ Nếu bước nào trong bảng không làm được vì web lỗi, đó là m�
 
 **Đóng mốc M6** chỉ khi chủ dự án xác nhận: **đã xác nhận 03/12/2026.**
 
+### M7: theme `modern` (chủ dự án yêu cầu viết tiêu chí 03/12/2026; **chưa duyệt**)
+
+Việc đầu tiên lấy từ dòng "Về sau". `modern` là bộ giao diện thứ hai cho nội dung sách, bên cạnh `classic`. `classic` không đổi.
+
+**Một điều đã thấy khi viết tiêu chí:** mục 3.6 nói mẫu cũ nằm ở dự án cũ; trên máy này AI **không thấy** các thư mục cũ ghi trong `AGENTS.md` (`D:\0. Web Development`, `D:\1. mdx-books`). Vì vậy chưa có mẫu `hien-dai` để chép.
+
+#### Quyết định (cần duyệt)
+
+- **T1. Mẫu thiết kế lấy từ đâu:**
+  - **A: bạn đưa bản cũ `hien-dai`** (thư mục hoặc file CSS, AI chỉ đọc rồi chép vào dự án). Được: giữ đúng giao diện bạn đã quen. Mất: cần bạn tìm lại file.
+  - **B (đề xuất nếu bạn không còn bản cũ): AI thiết kế mới,** dựng 3 phương án đặt cạnh nhau để bạn chọn. Được: bắt đầu ngay, thấy sớm. Mất: không giống bản cũ.
+- **T2. Ai chọn giao diện:**
+  - **A (đề xuất): sách chọn,** bằng dòng `theme: modern` trong `book.yaml` (trường này đã có, hiện chỉ nhận `classic`). Được: người soạn quyết một lần. Mất: dữ liệu sách đã đăng hiện **không ghi theme**, nên phải thêm trường và tăng phiên bản định dạng; sách muốn dùng `modern` phải đăng lại.
+  - **B: người đọc chọn,** như chọn Giấy, Sepia, Đêm. Được: không đổi định dạng. Mất: người soạn không quyết được; mọi cuốn phải đẹp ở cả hai giao diện.
+- **T3. Thêm phông (thư viện ngoài, cần duyệt):** `@fontsource/be-vietnam-pro` và `@fontsource/inter` (giấy phép OFL, có tiếng Việt, đi kèm gói, không tải từ dịch vụ ngoài). Ở nhóm 1 chỉ là công cụ phát triển; nhóm 2 mới đưa phông được chọn vào gói. Không đồng ý thì dùng phông có sẵn của máy: không thêm gì, nhưng mỗi máy hiện một khác.
+
+#### Chia nhóm
+
+| Nhóm | Nội dung | Đạt khi |
+|---|---|---|
+| 1. Chọn hướng nhìn | Trang xem trước đặt 3 phương án cạnh nhau trên một bài thật | Bạn chọn một phương án |
+| 2. Nền | `theme: modern` dùng được (theo T2); phông, ba chế độ màu, bố cục, đầu bài | Một bài mở bằng `modern` |
+| 3. Khối | Mọi loại khối, bài tập, lời giải | Mọi khối của `calculus-models` có kiểu |
+| 4. Đi lại và trang sách | Thanh đi lại, mục lục, tìm kiếm, tùy chọn đọc, trang sách, trang phụ, khối tương tác | Đọc trọn một cuốn bằng `modern` |
+| 5. Xem tổng thể | Đánh giá, sửa nếu bạn duyệt, đóng mốc | Bạn duyệt |
+
+Mỗi nhóm từ 2 trở đi có tiêu chí riêng, duyệt trước khi làm. Gắn `modern` vào FastDocs **không** nằm trong mốc này.
+
+#### Nhóm 1: chọn hướng nhìn (viết theo T1-B)
+
+**Việc AI làm:** một trang trong web xem trước hiện **cùng một bài** của `calculus-models` theo 3 phương án, đổi qua lại được, có nút ba chế độ màu và khung điện thoại, máy tính bảng, máy tính:
+
+| Phương án | Tinh thần |
+|---|---|
+| M-A "Phẳng" | Chữ không chân, nền trơn, khối phân biệt bằng vạch màu và khoảng trắng |
+| M-B "Thẻ" | Chữ không chân, mỗi khối là một thẻ bo góc, nền nhạt |
+| M-C "Tạp chí" | Tiêu đề lớn đậm, thân bài thoáng, màu nhấn mạnh |
+
+Chỉ dựng kiểu cho phần đủ để so sánh: đầu bài, đoạn văn, tiêu đề mục, định nghĩa, định lý, ví dụ, công thức, hình. Khối còn lại hiện chưa có kiểu.
+
+**Đạt được:** bạn mở một trang, so được 3 phương án và chọn một (hoặc ghép: "chữ của A, khối của B"). Lựa chọn ghi vào `docs/technical/ui-choices.md`.
+
+**Chưa có:** `theme: modern` trong sách; thay đổi nào ở thư viện, cú pháp, định dạng dữ liệu; giao diện hoàn chỉnh.
+
+**Kiểm bằng cách nào:** test độ tương phản chữ và nền của cả 3 phương án, cả 3 chế độ màu, tính theo công thức WCAG viết trong test (chữ thường từ 4,5:1); test chữ ký giao diện `classic` hiện có vẫn đạt; `npm run check` đạt; AI mở trang bằng trình duyệt ở 3 cỡ.
+
+#### Chủ dự án tự kiểm (nhóm 1)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | `npm run dev` ở mdx-book, mở địa chỉ AI nêu | Một bài thật, ba nút chọn phương án M-A, M-B, M-C |
+| 2 | Bấm lần lượt ba phương án | Cùng nội dung, giao diện khác rõ; chữ tiếng Việt đủ dấu |
+| 3 | Ở mỗi phương án bấm ba chế độ màu | Chữ đọc rõ trên mọi nền |
+| 4 | Đổi khung điện thoại, máy tính bảng, máy tính | Không cuộn ngang cả trang, không chữ đè nhau |
+| 5 | Mở cùng bài bằng đường đọc thường | `classic` y như trước |
+| 6 | `npm run check` | Đạt |
+
+**Không kiểm được:** điện thoại thật, Firefox, Safari, bản in.
+
 ### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
 
 Chủ dự án yêu cầu: **tạm dừng web bán sách (M6)**, tạo **một cuốn sách hoàn chỉnh** để tự kiểm tra chi tiết **mọi tính năng hiện có**. Đây là việc chen ngang lộ trình do chủ dự án quyết; M6 giữ nguyên trạng thái "chờ duyệt" và được làm tiếp khi chủ dự án bảo.
