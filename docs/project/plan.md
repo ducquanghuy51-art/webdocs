@@ -217,7 +217,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M5. Tương tác** (**đã đóng 02/12/2026**) | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng (gồm thử iframe `sandbox` với bài đăng lên Supabase, chuyển từ M3 ngày 02/12/2026) | Mỗi loại có ví dụ trong sách mẫu |
 | **Sách kiểm thử đầy đủ** (chen ngang, **đạt 02/12/2026**) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
 | **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
-| **M7** | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1, 2 đạt; nhóm 3 chờ bạn kiểm |
+| **M7** | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1, 2, 3 đạt; tiêu chí nhóm 4 chờ bạn duyệt |
 | **Về sau** | `notebook`, lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -1387,6 +1387,52 @@ Chủ dự án xác nhận **Đạt** ngày 03/12/2026.
 | 8 | `npm run check` | Đạt |
 
 **Không kiểm được:** điện thoại thật, Firefox, Safari, bản in, trình đọc màn hình, FastDocs.
+
+##### Nhóm 3: kết quả
+
+Chủ dự án chọn phương án 1 cho khối bổ trợ và bài tập, và xác nhận **Đạt** ngày 03/12/2026.
+
+#### Nhóm 4: đi lại, trang sách, khối tương tác (viết 03/12/2026; **chờ bạn duyệt**)
+
+**Việc AI làm:** tạo kiểu `modern` cho mọi phần còn lại mà trình đọc vẽ ra:
+
+| Cụm | Phần |
+|---|---|
+| Đi lại | Đường về trang sách, hàng "Mục lục" và "Tùy chọn đọc", chuyển bài cuối trang, đánh dấu đã học, dấu ✓ và số bài đã học |
+| Trang sách | Bìa (có ảnh và không có ảnh), tên, tác giả, mô tả, nút "Bắt đầu đọc / Đọc tiếp", mục lục mở sẵn, nhãn "Khóa" |
+| Trang phụ | Đầu và cuối sách, danh sách định lý, ảnh trong bài và chỗ báo thiếu ảnh |
+| Tìm kiếm | Ô tìm, kết quả, đoạn trích |
+| Màn hình khóa | Bài trả phí khi người đọc chưa có quyền |
+| Khối tương tác | Khung mô phỏng, âm thanh, video và lời thoại (hình bên trong mô phỏng giữ nguyên như mô phỏng tự vẽ) |
+
+**Ba chi tiết nổi bật:** (1) trang sách; (2) thanh đi lại đầu và cuối bài; (3) màn hình khóa. Mỗi cái AI dựng 2 phương án đặt cạnh nhau trên một trang so, tạm dùng một, bạn chọn sau.
+
+**Làm theo hai đợt, mỗi đợt xem được ngay:** đợt a (đi lại, tùy chọn đọc, tìm kiếm), đợt b (trang sách, trang phụ, màn hình khóa, khối tương tác). Bạn kiểm một lần sau cả hai đợt.
+
+**Không đổi:** cú pháp soạn bài, định dạng dữ liệu (vẫn 11), giao diện `classic`, cách hoạt động và quyền đọc. Không thêm thư viện. Gói tăng lên 0.31.3.
+
+**Đạt được:** đọc trọn `calculus-models` bằng `modern`, từ trang sách đến trang cuối, không còn phần nào ở dạng thô; sách `modern` đã đăng có tìm kiếm và màn hình khóa cùng giao diện.
+
+**Chưa có:** mô phỏng đổi màu theo chế độ sáng, tối; bản in; gắn `modern` vào FastDocs; đánh giá tổng thể (nhóm 5).
+
+**Kiểm bằng cách nào:** test: danh sách phần mà trình đọc vẽ ra (viết tay trong test), phần nào cũng phải có kiểu trong CSS của `modern`; màu mới đạt tương phản từ 4,5:1 ở ba chế độ; nút và dòng bấm cao từ 44px; test chữ ký `classic` vẫn đạt; gói đóng có đủ file CSS mới. `npm run check` và `npm run test:host` đạt. AI mở mọi trang của `calculus-models` ở cỡ điện thoại, máy tính bảng, máy tính, và thử bằng bàn phím mục lục, tùy chọn đọc, tìm kiếm.
+
+##### Chủ dự án tự kiểm (nhóm 4)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | `npm run dev`, mở trang sách `calculus-models`, chọn "Giao diện: modern" | Bìa, mô tả, nút đọc, mục lục theo kiểu `modern` |
+| 2 | Bấm "Bắt đầu đọc", đi vài bài bằng nút chuyển bài và mục lục; đánh dấu đã học | Đi đúng bài; dấu ✓ và số bài đã học hiện ra, tải lại vẫn còn |
+| 3 | Mở "Tùy chọn đọc", đổi màu và cỡ chữ | Bảng tùy chọn rõ, đóng mở được, lựa chọn được giữ |
+| 4 | Mở bài có mô phỏng, âm thanh, video và trang danh sách định lý, tài liệu tham khảo | Khung và nút theo kiểu `modern`, dùng được |
+| 5 | Chạy `npm run book:publish -- books/modern-sample .published`, mở khu "Sách đã đăng", chọn "Khách chưa mua" | Bài đọc thử mở được; bài khóa hiện màn hình khóa, không lộ nội dung |
+| 6 | Tìm một từ có dấu rồi không dấu trong sách đó | Kết quả theo kiểu `modern` |
+| 7 | Đổi khung điện thoại đến máy tính rộng | Không cuộn ngang cả trang, nút bấm được |
+| 8 | Mở trang so AI nêu | Hai phương án cho mỗi chi tiết nổi bật; bạn chọn |
+| 9 | Chọn lại "Giao diện: classic" | Y như trước |
+| 10 | `npm run check` | Đạt |
+
+**Không kiểm được:** điện thoại thật, Firefox, Safari, bản in, trình đọc màn hình, Supabase thật, FastDocs.
 
 ### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
 
