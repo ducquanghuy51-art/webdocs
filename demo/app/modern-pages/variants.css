@@ -1,0 +1,70 @@
+/* M7 nhóm 4: các phương án 2, chỉ để so. Phương án 1 nằm trong theme
+   (src/reader/themes/modern/). Chọn xong thì bỏ thư mục này. */
+
+/* Nút giả của web bán sách ở màn hình khóa, dùng chung cho cả hai phương án. */
+[data-compare="lock"] [data-part="lock-action"] button {
+  min-height: 44px;
+  padding: 0 1.4em;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 600;
+}
+
+/* ---------- Trang sách, phương án 2 "Canh giữa" ---------- */
+
+[data-compare="book"][data-variant-choice="2"] [data-style="modern"] [data-part="book-intro"] {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+[data-compare="book"][data-variant-choice="2"] [data-style="modern"] [data-block="book-page"] [data-part="description"],
+[data-compare="book"][data-variant-choice="2"] [data-style="modern"] [data-part="contents"] h2 {
+  text-align: center;
+}
+
+[data-compare="book"][data-variant-choice="2"] [data-style="modern"] [data-part="contents"] [data-part="chapter"] {
+  text-align: center;
+}
+
+/* ---------- Thanh đi lại, phương án 2 "Ô bấm" ---------- */
+
+[data-compare="nav"][data-variant-choice="2"] [data-style="modern"] [data-nav="top"] > [data-part="toolbar-row"] {
+  gap: 8px;
+  padding-bottom: 8px;
+  border: 0;
+}
+
+[data-compare="nav"][data-variant-choice="2"] [data-style="modern"] [data-block="book-link"] > a,
+[data-compare="nav"][data-variant-choice="2"]
+  [data-style="modern"]
+  :is([data-block="toc"], [data-block="reader-options"])
+  [data-part="summary"] {
+  padding: 0 1em;
+  border-radius: 8px;
+  background: var(--code-bg);
+}
+
+[data-compare="nav"][data-variant-choice="2"] [data-style="modern"] [data-nav="lessons"] > [data-block="lesson-nav"]:not([data-block="chapter"]) {
+  border-top: 0;
+}
+
+[data-compare="nav"][data-variant-choice="2"] [data-style="modern"] [data-block="lesson-nav"] > a {
+  flex: 1 1 14em;
+  padding: 0.7em 1em;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* ---------- Màn hình khóa, phương án 2 "Khung nền giữa trang" ---------- */
+
+[data-compare="lock"][data-variant-choice="2"] [data-style="modern"] [data-part="lock-card"] {
+  padding: 1.8em 1.4em 1.2em;
+  border: 0;
+  border-radius: 12px;
+  background: var(--code-bg);
+  text-align: center;
+}

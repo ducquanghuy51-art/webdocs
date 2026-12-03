@@ -140,7 +140,7 @@ describe("theme modern", () => {
   });
 
   it("không tải phông từ dịch vụ ngoài; mọi gói phông là phụ thuộc của thư viện", () => {
-    const all = ["theme.css", "fonts.css", "layout.css", "blocks.css"].map(css).join("\n");
+    const all = ["theme.css", "fonts.css", "layout.css", "blocks.css", "navigation.css", "book.css"].map(css).join("\n");
     expect(all).not.toMatch(/https?:\/\//);
     const used = new Set([...css("fonts.css").matchAll(/@fontsource\/[a-z0-9-]+/g)].map((m) => m[0]));
     expect(used).toContain("@fontsource/inter");
@@ -149,7 +149,7 @@ describe("theme modern", () => {
   });
 
   it("mọi quy tắc chỉ áp trong vùng modern, không đụng classic", () => {
-    const all = ["theme.css", "fonts.css", "layout.css", "blocks.css"].map(css).join("\n");
+    const all = ["theme.css", "fonts.css", "layout.css", "blocks.css", "navigation.css", "book.css"].map(css).join("\n");
     expect(all).not.toContain('data-style="classic"');
   });
 });
@@ -185,5 +185,57 @@ describe("khối của theme modern", () => {
     expect(blocks()).toMatch(/\[data-part="lesson"\] :is\(ol, ul\)/);
     expect(blocks().match(/min-height: 44px/g)?.length ?? 0).toBeGreaterThanOrEqual(3);
     expect(blocks()).toContain(":focus-visible");
+  });
+});
+
+// M7 nhóm 4. Danh sách phần chép tay từ các thành phần của trình đọc (trang sách, mục lục, chuyển bài,
+// tùy chọn đọc, tiến độ, tìm kiếm, màn hình khóa, danh sách định lý, mô phỏng, âm thanh, video).
+describe("đi lại, trang sách và khối tương tác của theme modern", () => {
+  const rest = () => `${css("navigation.css")}
+${css("book.css")}`;
+
+  it("theme.css nạp cả hai file mới", () => {
+    expect(css("theme.css")).toContain('@import "./navigation.css";');
+    expect(css("theme.css")).toContain('@import "./book.css";');
+  });
+
+  it.each([
+    "book-link", "toc", "reader-options", "lesson-nav", "lesson-done", "book-page", "book-cover",
+    "search-form", "search-results", "simulation", "audio", "video",
+  ])("khối %s có kiểu", (name) => {
+    expect(rest()).toContain(`[data-block="${name}"]`);
+  });
+
+  it.each([
+    "nav-shell", "toolbar-row", "chapters", "chapter", "lessons", "sections", "lesson-link", "lock-label",
+    "done-mark", "done-count", "panel", "choices", "summary", "status", "next", "book-end", "direction", "name",
+    "book-shell", "book-intro", "book-info", "book-title", "subtitle", "authors", "start", "description", "contents",
+    "cover-title", "cover-subtitle", "cover-ornament", "cover-authors", "image", "missing-image",
+    "statements", "statement", "lock-card", "lock-title", "lock-text", "lock-action", "lock-back",
+    "lock-placeholder", "lock-line", "search-shell", "search-count", "search-message", "search-list",
+    "search-group", "search-item", "search-lesson", "search-where", "search-hits", "search-hit", "search-source",
+    "search-snippet", "frame", "unavailable", "caption", "player", "transcript", "action", "watch", "needs-script",
+  ])("phần %s có kiểu", (name) => {
+    expect(rest()).toContain(`[data-part="${name}"]`);
+  });
+
+  it("nút và dòng bấm cao đủ để chạm; tiêu điểm bàn phím nhìn thấy được", () => {
+    expect(css("navigation.css").match(/min-height: 44px/g)?.length ?? 0).toBeGreaterThanOrEqual(5);
+    expect(css("book.css").match(/min-height: 44px/g)?.length ?? 0).toBeGreaterThanOrEqual(6);
+    expect(css("navigation.css")).toContain(":focus-visible");
+    expect(css("book.css")).toContain(":focus-visible");
+  });
+
+  it.each(["paper", "sepia", "night"])("chế độ %s: chữ trên nút nhấn, trên nền tô sáng và viền ô nhập đủ rõ", (mode) => {
+    const theme = css("theme.css");
+    const selector = `[data-style="modern"][data-theme="${mode}"] {`;
+    const start = theme.indexOf(selector);
+    const body = theme.slice(start + selector.length, theme.indexOf("}", start));
+    const colors = new Map([...body.matchAll(/(--[a-z0-9-]+):\s*(#[0-9a-f]{6});/g)].map((m) => [m[1]!, m[2]!]));
+    const ratio = (front: string, back: string) => contrast(colors.get(front)!, colors.get(back)!);
+    expect(ratio("--on-accent", "--accent")).toBeGreaterThanOrEqual(4.5);
+    expect(ratio("--text", "--highlight")).toBeGreaterThanOrEqual(4.5);
+    // Viền của điều khiển: WCAG 1.4.11, từ 3:1.
+    expect(ratio("--control", "--bg")).toBeGreaterThanOrEqual(3);
   });
 });

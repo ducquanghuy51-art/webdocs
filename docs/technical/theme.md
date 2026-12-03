@@ -182,7 +182,8 @@ Hướng nhìn M-A "Phẳng", chủ dự án chọn ngày 03/12/2026. Sách ch�
 
 - Chữ thân bài và tiêu đề: Inter (đậm 600); mã: Source Code Pro. Cỡ chữ: 16, **18** (Vừa), 21, 24px. Test `tests/modern-theme.test.ts` giữ độ tương phản từ 4,5:1.
 - Cột đọc 36em; vùng đọc rộng từ 36em + 292px thì ghi chú ra lề phải.
-- Đã có kiểu: đầu bài, chữ thường, công thức, mọi khối nội dung, bài tập, bảng, đoạn mã, tài liệu tham khảo, dẫn chiếu và ô xem nhanh. **Chưa có** (nhóm 4): đi lại, mục lục, tìm kiếm, tùy chọn đọc, trang sách, danh sách định lý, mô phỏng, âm thanh, video.
+- Đã có kiểu cho mọi phần trình đọc vẽ ra: khối nội dung, bài tập (`blocks.css`); mục lục, tùy chọn đọc, chuyển bài, tìm kiếm (`navigation.css`); trang sách, bìa, trang phụ, danh sách định lý, màn hình khóa, mô phỏng, âm thanh, video (`book.css`). Hình bên trong mô phỏng không đổi theo chế độ màu; nút web chèn vào màn hình khóa do web tự tạo kiểu.
+- Điều khiển: nền `--accent` với chữ `--on-accent` cho nút chính và lựa chọn đang dùng; viền `--control` (từ 3:1); chữ khớp khi tìm tô nền `--highlight`.
 - Cách phân biệt khối (nhóm 3):
 
 | Khối | Cách trình bày |

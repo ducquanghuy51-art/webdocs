@@ -1,9 +1,12 @@
 /* Theme "modern": chữ và màu, theo hướng nhìn M-A "Phẳng" chủ dự án chọn ngày 03/12/2026.
-   Bố cục ở layout.css; kiểu dáng các khối ở blocks.css. */
+   Bố cục ở layout.css; kiểu dáng các khối ở blocks.css; đi lại và tìm kiếm ở navigation.css;
+   trang sách, màn hình khóa và khối tương tác ở book.css. */
 @import "katex/dist/katex.min.css";
 @import "./fonts.css";
 @import "./layout.css";
 @import "./blocks.css";
+@import "./navigation.css";
+@import "./book.css";
 
 [data-style="modern"] {
   --font-body: "Inter", system-ui, sans-serif;
@@ -38,6 +41,9 @@
   --accent-2: #7a3fb0;
   --accent-3: #0d6353;
   --warn: #9a4b00;
+  --control: #768292;
+  --on-accent: #ffffff;
+  --highlight: #ffe58a;
 }
 
 :root[data-reader-theme="sepia"] [data-style="modern"],
@@ -53,6 +59,9 @@
   --accent-2: #653090;
   --accent-3: #0b5445;
   --warn: #7c3a00;
+  --control: #7d6a45;
+  --on-accent: #fbf3e0;
+  --highlight: #ecd58a;
 }
 
 :root[data-reader-theme="night"] [data-style="modern"],
@@ -68,6 +77,9 @@
   --accent-2: #c8a2f2;
   --accent-3: #74d3bb;
   --warn: #f2b071;
+  --control: #6d788a;
+  --on-accent: #12151a;
+  --highlight: #54450f;
 }
 
 /* Cỡ chữ người đọc chọn. Cùng bốn mức với classic, giá trị riêng của modern. */
