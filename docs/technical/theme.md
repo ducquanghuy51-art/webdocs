@@ -169,3 +169,19 @@ Chiều cao đo từ EB Garamond. **Đổi phông chữ của theme thì phải 
 ## 6. Trang đối chiếu
 
 `/compare/<sách>/<bài>` đặt bản mới cạnh một trang dựng lại từ CSS mẫu cũ (`demo/app/reference/original-co-dien.css`, chép nguyên văn; CSS này trỏ tới phông STIX nên `@fontsource/stix-two-math` còn là công cụ phát triển, **không đi theo gói**). **Đây không phải trang cũ đang chạy:** cách ghép thẻ HTML của trang đối chiếu do dự án này viết. Công thức ở trang đối chiếu cũng dựng theo cách đang dùng, nên **không dùng nó để so phông công thức** với bản cũ. Khối, nhãn, bố cục ở bản mới còn khác vì chưa tới nhóm 2, 3.
+
+# Theme `modern` (M7, đang làm)
+
+Hướng nhìn M-A "Phẳng", chủ dự án chọn ngày 03/12/2026. Sách chọn bằng `theme: modern` trong `book.yaml`; web áp bằng `BookTheme` và nạp `mdx-books/themes/modern.css`. Mã ở `src/reader/themes/modern/`.
+
+| `theme` | Nền | Chữ | Màu nhấn | Định lý | Ví dụ |
+|---|---|---|---|---|---|
+| `paper` | `#ffffff` | `#1c2128` | `#1f5fbf` | `#7a3fb0` | `#0d6353` |
+| `sepia` | `#f4ead5` | `#33291c` | `#1b4a8c` | `#653090` | `#0b5445` |
+| `night` | `#12151a` | `#dce1e8` | `#82b1ff` | `#c8a2f2` | `#74d3bb` |
+
+- Chữ thân bài và tiêu đề: Inter (đậm 600); mã: Source Code Pro. Cỡ chữ: 16, **18** (Vừa), 21, 24px. Test `tests/modern-theme.test.ts` giữ độ tương phản từ 4,5:1.
+- Cột đọc 36em; vùng đọc rộng từ 36em + 292px thì ghi chú ra lề phải.
+- Đã có kiểu: đầu bài, đoạn văn, tiêu đề, công thức (cả công thức đánh số), đoạn dẫn nhập, định nghĩa, định lý, ví dụ, hình. **Chưa có:** các khối còn lại (nhóm 3); đi lại, mục lục, tìm kiếm, tùy chọn đọc, xem nhanh, trang sách, khối tương tác (nhóm 4).
+- Chiều cao chữ Việt trong công thức đo theo EB Garamond (mục 5); với Inter chữ không đè nét nhưng khoảng hở dưới `\overline` rất hẹp.
+- Web xem trước có nút "Giao diện: Theo sách, classic, modern" để thử một cuốn bất kỳ mà không sửa file.

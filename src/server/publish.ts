@@ -402,6 +402,7 @@ export async function publishBook(place: StoreLike, input: PublishInput, options
     ...(input.label !== undefined ? { label: input.label } : {}),
     publishedAt: (options.now?.() ?? new Date()).toISOString(),
     title: doc.title,
+    ...(doc.theme !== undefined ? { theme: doc.theme } : {}),
     ...(doc.subtitle !== undefined ? { subtitle: doc.subtitle } : {}),
     ...(doc.authors !== undefined ? { authors: doc.authors } : {}),
     ...(doc.description !== undefined ? { description: doc.description } : {}),

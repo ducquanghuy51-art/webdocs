@@ -1,0 +1,54 @@
+---
+id: slope
+title: Hệ số góc
+---
+
+<Lead>
+
+Đường thẳng đi lên nhanh hay chậm được đo bằng một con số duy nhất: hệ số góc.
+
+</Lead>
+
+## Định nghĩa
+
+<Definition id="def-linear" title="Hàm số bậc nhất">
+
+Hàm số bậc nhất là hàm có dạng $y = ax + b$ với $a \ne 0$.[^zero] Số $a$ gọi là **hệ số góc**.
+
+</Definition>
+
+[^zero]: Nếu $a = 0$ thì hàm trở thành hàm hằng $y = b$, đồ thị là đường thẳng nằm ngang.
+
+Lấy hai điểm khác nhau trên đồ thị, hệ số góc bằng độ thay đổi của $y$ chia cho độ thay đổi của $x$:
+
+<Equation id="eq-slope">
+
+$$
+a = \frac{y_2 - y_1}{x_2 - x_1}, \qquad x_1 \ne x_2.
+$$
+
+</Equation>
+
+<Figure id="fig-line" src="./line.fig.ts" alt="Đường thẳng đi lên qua hai điểm; đi sang phải một đơn vị thì đi lên hai đơn vị">
+
+Đường thẳng $y = 2x + 1$ đi qua $(0, 1)$ và $(1, 3)$.
+
+</Figure>
+
+## Tính đơn điệu
+
+<Theorem id="thm-monotone" title="Dấu của hệ số góc">
+
+Hàm số $y = ax + b$ đồng biến trên $\mathbb{R}$ khi $a > 0$ và nghịch biến trên $\mathbb{R}$ khi $a < 0$.
+
+</Theorem>
+
+Thật vậy, với $x_1 < x_2$ ta có $y_2 - y_1 = a(x_2 - x_1)$, nên $y_2 - y_1$ cùng dấu với $a$.[^sign]
+
+[^sign]: Vì $x_2 - x_1 > 0$.
+
+<Example id="ex-slope" title="Tính hệ số góc">
+
+Đường thẳng đi qua $(1, 2)$ và $(3, 8)$ có hệ số góc $a = \frac{8 - 2}{3 - 1} = 3$. Vì $a > 0$, hàm số đồng biến.
+
+</Example>

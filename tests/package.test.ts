@@ -54,6 +54,10 @@ describe("gói mdx-books", () => {
     for (const name of new Set(used)) expect(Object.keys(manifest.dependencies)).toContain(name);
   });
 
+  it("có đủ CSS của theme modern", () => {
+    for (const name of ["theme", "fonts", "layout", "blocks"]) expect(packed).toContain(`dist/reader/themes/modern/${name}.css`);
+  });
+
   it("không bắt dự án dùng thư viện tải thứ chỉ web xem trước cần", () => {
     expect(Object.keys(manifest.dependencies)).not.toContain("next");
     expect(Object.keys(manifest.dependencies)).not.toContain("react");

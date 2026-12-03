@@ -92,7 +92,9 @@ try {
   run("mdx-books publish (sách có mô phỏng)", process.execPath, [cli, "publish", path.join(root, "books", "block-samples"), store], { cwd: app });
   // Sách kiểm thử đầy đủ: chương 1 đọc thử, các chương khác khóa.
   run("mdx-books publish (sách kiểm thử đầy đủ)", process.execPath, [cli, "publish", path.join(root, "books", "calculus-models"), store], { cwd: app });
-  pass("đã đăng r1 vào thư mục tạm (sách mẫu, sách thử khối và sách kiểm thử đầy đủ)");
+  // Sách dùng giao diện modern (M7 nhóm 2).
+  run("mdx-books publish (sách mẫu modern)", process.execPath, [cli, "publish", path.join(root, "books", "modern-sample"), store], { cwd: app });
+  pass("đã đăng r1 vào thư mục tạm (sách mẫu, sách thử khối, sách kiểm thử đầy đủ và sách mẫu modern)");
 
   step("4. next build");
   const env = { ...process.env, MDX_PUBLISHED_DIR: store, NEXT_TELEMETRY_DISABLED: "1" };
@@ -133,6 +135,11 @@ try {
   const free = await get("/calculus-intro/limit-idea", { cookie: guest });
   expect(free.status === 200 && !free.text.includes("lock-card") && free.text.includes("Khái niệm tiến tới vô cùng nhỏ"), "khách phải đọc được bài đọc thử");
   pass("khách: đọc được bài đọc thử");
+
+  const modern = await get("/modern-sample/slope", { cookie: guest });
+  expect(modern.status === 200 && modern.text.includes('data-style="modern"') && !modern.text.includes('data-style="classic"'), "bài của sách modern phải nằm trong vùng giao diện modern");
+  expect(free.text.includes('data-style="classic"') && !free.text.includes('data-style="modern"'), "bài của sách classic phải nằm trong vùng giao diện classic");
+  pass("web dùng gói tự áp đúng giao diện của từng cuốn");
 
   const locked = await get("/calculus-intro/difference-quotient", { cookie: guest });
   expect(locked.status === 200 && locked.text.includes("lock-card"), "khách phải thấy màn hình khóa ở bài khóa");

@@ -33,7 +33,7 @@ export default async function PublishedLessonPage({
   const locked = new Set(catalog.status === "ok" ? catalog.locked : []);
 
   return (
-    <ThemedArea>
+    <ThemedArea book={catalog.status === "ok" ? catalog.book : undefined}>
       <main>
         <p data-part="links">
           <Link href={base}>← Trang sách</Link>

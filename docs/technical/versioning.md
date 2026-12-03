@@ -31,6 +31,6 @@ Quy tắc:
 
 ## 3. Điều thư viện hứa
 
-- Lối vào công khai: `mdx-books/core`, `/compiler`, `/reader`, `/server`, `/themes/classic.css`, lệnh `mdx-books`. Thứ không xuất ra từ các lối vào này không được hứa gì.
+- Lối vào công khai: `mdx-books/core`, `/compiler`, `/reader`, `/server`, `/themes/classic.css`, `/themes/modern.css`, lệnh `mdx-books`. Thứ không xuất ra từ các lối vào này không được hứa gì.
 - Tên thuộc tính `data-block`, `data-part` của thành phần đọc là phần của giao diện với theme: đổi tên là thay đổi phá vỡ.
 - Thay đổi phá vỡ chỉ xảy ra ở `0.X` tăng và luôn có dòng trong changelog.

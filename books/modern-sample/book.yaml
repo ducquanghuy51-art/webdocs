@@ -1,0 +1,17 @@
+id: modern-sample
+title: Sách mẫu giao diện modern
+authors:
+  - Nhóm biên soạn mdx-books
+description: |
+  Cuốn nhỏ để kiểm giao diện modern: hàm bậc nhất và hàm bậc hai.
+
+  Nội dung do AI soạn chỉ để thử cách hiển thị, chưa được chuyên gia duyệt và không dùng để bán.
+theme: modern
+front:
+  - preface
+chapters:
+  - chapter-01
+  - chapter-02
+preview:
+  - linear-functions
+  - modern-preface

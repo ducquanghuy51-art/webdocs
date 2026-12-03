@@ -4,6 +4,8 @@ Theo quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Lựa chọn nhỏ chưa
 
 | Ngày | Chọn gì | Vì sao | Xem ở đâu | Trạng thái |
 |---|---|---|---|---|
+| 03/12/2026 | `modern`, đầu bài đầu chương: phương án 1 "Dòng chữ" (chữ nhỏ "Chương I", tên chương lớn, kẻ ngang, tên bài) và phương án 2 "Số lớn" (số La Mã rất lớn canh giữa). Tạm dùng 1 | Chi tiết nổi bật. Số "I" bằng chữ không chân trông như một vạch, nên tạm dùng 1 | `npm run dev`, trang `/modern-opening` | **Chờ chủ dự án chọn** |
+| 03/12/2026 | `modern`: bốn cỡ chữ 16, 18, 21, 24px; cột đọc 36em; ghi chú lề rộng 218px | Theo tiêu chí nhóm 2 và hướng M-A | Sách `modern-sample` | Đã áp dụng |
 | 03/12/2026 | Theme `modern`, hướng nhìn: ba phương án M-A "Phẳng", M-B "Thẻ", M-C "Tạp chí" | Chi tiết nổi bật, cần chọn bằng mắt | `npm run dev`, trang `/theme-drafts` | **Chủ dự án đã chọn M-A** ngày 03/12/2026 |
 | 01/12/2026 | Công thức: HTML và phông KaTeX (phương án B) | Đã dựng hai phương án để so; chủ dự án chọn B | Mọi công thức | **Chủ dự án đã chốt B** |
 | 01/12/2026 | Cỡ công thức KaTeX 1,08 lần chữ thân bài (mặc định của KaTeX là 1,21) | Mặc định trông to hơn hẳn chữ EB Garamond; chọn bằng mắt | Mọi công thức | Đã áp dụng |

@@ -1,0 +1,155 @@
+// M7 nhóm 2. Đáp án mong đợi lấy từ plan.md ("Nhóm 2: nền, theme modern dùng được", T4-A);
+// công thức tương phản lấy từ chuẩn WCAG 2.1, viết lại ở đây.
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+import { CompileError } from "../src/compiler/errors";
+import { compileBook, type CompiledBook } from "../src/compiler/read-book";
+import { FORMAT_VERSION } from "../src/core/document";
+import type { PublishedManifest } from "../src/core/published";
+import { BookTheme } from "../src/reader/themes/book-theme";
+import { createReaderGate, localStore, publishBook } from "../src/server/index";
+
+const MODERN = "books/modern-sample";
+const CLASSIC = "books/calculus-intro";
+
+let work = "";
+beforeEach(() => {
+  work = mkdtempSync(path.join(tmpdir(), "mdx-books-modern-"));
+});
+afterEach(() => rmSync(work, { recursive: true, force: true }));
+
+async function publish(compiled: CompiledBook) {
+  const store = localStore(path.join(work, "store"));
+  const { book, lessons, assets, preview } = compiled;
+  await publishBook(store, { book, lessons, assets, preview });
+  const folder = path.join(work, "store", book.id, "versions", "r1");
+  const json = <T>(name: string) => JSON.parse(readFileSync(path.join(folder, name), "utf8")) as T;
+  const gate = createReaderGate<null>({ store, canRead: () => false });
+  return { json, catalog: await gate.catalog(book.id, null) };
+}
+
+describe("theme trong book.yaml", () => {
+  it("nhận modern và ghi vào dữ liệu sách; định dạng vẫn là 11", () => {
+    const { book } = compileBook(MODERN);
+    expect(book.theme).toBe("modern");
+    expect(FORMAT_VERSION).toBe(11);
+    expect(book.formatVersion).toBe(11);
+  });
+
+  it("sách classic không có thêm trường theme", () => {
+    expect(Object.keys(compileBook(CLASSIC).book)).not.toContain("theme");
+  });
+
+  it("giá trị khác bị từ chối, báo đúng file", () => {
+    const copy = path.join(work, "book");
+    cpSync(MODERN, copy, { recursive: true });
+    const file = path.join(copy, "book.yaml");
+    writeFileSync(file, readFileSync(file, "utf8").replace("theme: modern", "theme: abc"));
+    let error: unknown;
+    try {
+      compileBook(copy);
+    } catch (caught) {
+      error = caught;
+    }
+    expect(error).toBeInstanceOf(CompileError);
+    expect((error as CompileError).format()).toMatch(/book\.yaml\s+theme chỉ nhận "classic" hoặc "modern"\./);
+  });
+});
+
+describe("bản đăng và cổng đọc", () => {
+  it("sách modern: manifest, book.json và cổng đọc đều cho biết theme", async () => {
+    const { json, catalog } = await publish(compileBook(MODERN));
+    expect(json<PublishedManifest>("manifest.json").theme).toBe("modern");
+    expect(json<{ theme?: string }>("book.json").theme).toBe("modern");
+    expect(catalog.status === "ok" && catalog.book.theme).toBe("modern");
+  });
+
+  it("sách classic: không file nào có trường theme", async () => {
+    const { json } = await publish(compileBook(CLASSIC));
+    expect(Object.keys(json<object>("manifest.json"))).not.toContain("theme");
+    expect(Object.keys(json<object>("book.json"))).not.toContain("theme");
+  });
+});
+
+describe("vùng giao diện", () => {
+  it.each([
+    [{ theme: "modern" as const }, "modern"],
+    [{}, "classic"],
+    // Dữ liệu do bản mới hơn tạo ra: dùng classic.
+    [{ theme: "notebook" as unknown as "modern" }, "classic"],
+  ])("%j dùng giao diện %s", (book, style) => {
+    const html = renderToStaticMarkup(createElement(BookTheme, { book, theme: "night", children: "x" }));
+    expect(html).toBe(`<div data-style="${style}" data-theme="night">x</div>`);
+  });
+});
+
+const css = (name: string) => readFileSync(path.join("src/reader/themes/modern", name), "utf8").replaceAll("\r\n", "\n");
+
+function luminance(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map((start) => {
+    const channel = parseInt(hex.slice(start, start + 2), 16) / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  }) as [number, number, number];
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(first: string, second: string): number {
+  const [light, dark] = [luminance(first), luminance(second)].sort((a, b) => b - a) as [number, number];
+  return (light + 0.05) / (dark + 0.05);
+}
+
+describe("theme modern", () => {
+  it("công thức tương phản khớp các giá trị đã biết", () => {
+    expect(contrast("#000000", "#ffffff")).toBeCloseTo(21, 5);
+    expect(contrast("#777777", "#ffffff")).toBeCloseTo(4.48, 2);
+  });
+
+  it.each(["paper", "sepia", "night"])("chế độ %s: mọi màu chữ đạt từ 4,5:1 trên mọi nền", (mode) => {
+    const selector = `[data-style="modern"][data-theme="${mode}"] {`;
+    const theme = css("theme.css");
+    const start = theme.indexOf(selector);
+    expect(start).toBeGreaterThan(0);
+    // Chế độ người đọc chọn dùng chung đúng khối màu này.
+    expect(theme).toContain(`:root[data-reader-theme="${mode}"] [data-style="modern"],\n${selector}`);
+    const body = theme.slice(start + selector.length, theme.indexOf("}", start));
+    const colors = new Map([...body.matchAll(/(--[a-z0-9-]+):\s*(#[0-9a-f]{6});/g)].map((m) => [m[1]!, m[2]!]));
+    const failures: string[] = [];
+    for (const text of ["--text", "--muted", "--accent", "--accent-2", "--accent-3"]) {
+      for (const background of ["--bg", "--surface", "--code-bg"]) {
+        const front = colors.get(text);
+        const back = colors.get(background);
+        if (!front || !back) failures.push(`thiếu ${front ? background : text}`);
+        else if (contrast(front, back) < 4.5) failures.push(`${text} trên ${background}: ${contrast(front, back).toFixed(2)}`);
+      }
+    }
+    expect(failures).toEqual([]);
+  });
+
+  it.each([
+    ["small", 16],
+    ["medium", 18],
+    ["large", 21],
+    ["x-large", 24],
+  ])("cỡ chữ %s là %ipx", (id, px) => {
+    expect(css("theme.css")).toContain(`:root[data-reader-size="${id}"] [data-style="modern"] {\n  --font-size: ${px}px;`);
+  });
+
+  it("không tải phông từ dịch vụ ngoài; mọi gói phông là phụ thuộc của thư viện", () => {
+    const all = ["theme.css", "fonts.css", "layout.css", "blocks.css"].map(css).join("\n");
+    expect(all).not.toMatch(/https?:\/\//);
+    const used = new Set([...css("fonts.css").matchAll(/@fontsource\/[a-z0-9-]+/g)].map((m) => m[0]));
+    expect(used).toContain("@fontsource/inter");
+    const manifest = JSON.parse(readFileSync("package.json", "utf8")) as { dependencies: Record<string, string> };
+    for (const name of used) expect(Object.keys(manifest.dependencies)).toContain(name);
+  });
+
+  it("mọi quy tắc chỉ áp trong vùng modern, không đụng classic", () => {
+    const all = ["theme.css", "fonts.css", "layout.css", "blocks.css"].map(css).join("\n");
+    expect(all).not.toContain('data-style="classic"');
+  });
+});

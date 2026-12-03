@@ -1,0 +1,133 @@
+/* Theme "modern": chữ và màu, theo hướng nhìn M-A "Phẳng" chủ dự án chọn ngày 03/12/2026.
+   Bố cục ở layout.css; kiểu dáng các khối ở blocks.css. */
+@import "katex/dist/katex.min.css";
+@import "./fonts.css";
+@import "./layout.css";
+@import "./blocks.css";
+
+[data-style="modern"] {
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --font-ui: var(--font-body);
+  --font-code: "Source Code Pro", ui-monospace, monospace;
+
+  --font-size: 18px;
+
+  /* Bố cục tính theo bề rộng của vùng đọc (xem layout.css). */
+  container: mdx-reader / inline-size;
+  width: 100%;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--font-size);
+  line-height: 1.7;
+  font-synthesis: none;
+}
+
+:root[data-reader-theme="paper"] [data-style="modern"],
+[data-style="modern"][data-theme="paper"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --code-bg: #f3f5f7;
+  --text: #1c2128;
+  --muted: #55606e;
+  --line: #dfe3e8;
+  --accent: #1f5fbf;
+  --accent-2: #7a3fb0;
+  --accent-3: #0d6353;
+}
+
+:root[data-reader-theme="sepia"] [data-style="modern"],
+[data-style="modern"][data-theme="sepia"] {
+  color-scheme: light;
+  --bg: #f4ead5;
+  --surface: #f4ead5;
+  --code-bg: #ebdfc4;
+  --text: #33291c;
+  --muted: #5f503a;
+  --line: #d9c8a6;
+  --accent: #1b4a8c;
+  --accent-2: #653090;
+  --accent-3: #0b5445;
+}
+
+:root[data-reader-theme="night"] [data-style="modern"],
+[data-style="modern"][data-theme="night"] {
+  color-scheme: dark;
+  --bg: #12151a;
+  --surface: #12151a;
+  --code-bg: #1b2028;
+  --text: #dce1e8;
+  --muted: #9aa5b4;
+  --line: #2c333d;
+  --accent: #82b1ff;
+  --accent-2: #c8a2f2;
+  --accent-3: #74d3bb;
+}
+
+/* Cỡ chữ người đọc chọn. Cùng bốn mức với classic, giá trị riêng của modern. */
+:root[data-reader-size="small"] [data-style="modern"] {
+  --font-size: 16px;
+}
+
+:root[data-reader-size="medium"] [data-style="modern"] {
+  --font-size: 18px;
+}
+
+:root[data-reader-size="large"] [data-style="modern"] {
+  --font-size: 21px;
+}
+
+:root[data-reader-size="x-large"] [data-style="modern"] {
+  --font-size: 24px;
+}
+
+[data-style="modern"] :is(h1, h2, h3) {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+[data-style="modern"] h1 {
+  font-size: 2.1em;
+  letter-spacing: -0.015em;
+}
+
+[data-style="modern"] h2 {
+  margin: 2.4em 0 0.8em;
+  font-size: 1.35em;
+  letter-spacing: -0.01em;
+}
+
+[data-style="modern"] h3 {
+  margin: 1.8em 0 0.6em;
+  font-size: 1.1em;
+}
+
+[data-style="modern"] :is(strong, b, th) {
+  font-weight: 600;
+}
+
+[data-style="modern"] a {
+  color: var(--accent);
+}
+
+[data-style="modern"] :is(code, pre, kbd, samp) {
+  font-family: var(--font-code);
+  font-size: 0.88em;
+  background: var(--code-bg);
+  font-variant-ligatures: none;
+}
+
+[data-style="modern"] .katex {
+  font-size: 1.08em;
+}
+
+/* Chữ trong \text{...} dùng phông của bài; ký hiệu toán (kể cả $...$ lồng bên trong) giữ phông KaTeX. */
+[data-style="modern"] .katex .text,
+[data-style="modern"] .katex .text .mord:not(.mathnormal, .mathbb, .mathcal, .mathfrak) {
+  font-family: var(--font-body);
+}

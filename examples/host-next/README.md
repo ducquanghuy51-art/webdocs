@@ -1,6 +1,6 @@
 # Dự án mẫu: web Next.js dùng mdx-books
 
-Một web nhỏ **chỉ dùng gói đã đóng** (`mdx-books/core`, `/reader`, `/server`, `/themes/classic.css`), để chứng minh một dự án tách biệt cài và dùng được thư viện. Hướng dẫn đầy đủ: [host-guide.md](../../docs/technical/host-guide.md).
+Một web nhỏ **chỉ dùng gói đã đóng** (`mdx-books/core`, `/reader`, `/server`, `/themes/classic.css`, `/themes/modern.css`), để chứng minh một dự án tách biệt cài và dùng được thư viện. Hướng dẫn đầy đủ: [host-guide.md](../../docs/technical/host-guide.md).
 
 Không chạy trực tiếp ở thư mục này: `package.json` tham chiếu `mdx-books.tgz` nằm cạnh nó. Cách thử đầy đủ (đóng gói, cài, đăng sách, build, dò): chạy `npm run test:host` ở gốc dự án.
 

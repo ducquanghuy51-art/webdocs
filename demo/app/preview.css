@@ -1,5 +1,6 @@
 /* Kiểu của riêng web xem trước. Kiểu dáng của sách nằm trong theme, ở src/reader/themes/. */
-[data-style="classic"] {
+[data-style="classic"],
+[data-style="modern"] {
   min-height: 100vh;
 }
 

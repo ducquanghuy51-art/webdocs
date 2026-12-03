@@ -8,9 +8,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **Vị trí dự án:** `D:\Docs Business\Web Docs\mdx-book` (chuyển ngày 02/12/2026, giữ nguyên lịch sử git). Bản cũ ở `C:\Projects\mdx-book` và `D:\0. CSDL_Giao_Duc\mdx-book` chưa xóa; **chỉ làm việc ở vị trí mới**.
 - **Giai đoạn:** các mốc M0 đến M5 (gồm M3b) đã đóng (02/12/2026); **M6 (web bán sách) đã đóng ngày 03/12/2026** ở mức dữ liệu giả trên máy, với web FastDocs có sẵn. Việc chen ngang "Sách kiểm thử đầy đủ" `calculus-models` đã Đạt (02/12/2026). Lộ trình còn dòng **"Về sau"**.
 - **Tốc độ trình đọc:** S0, F1, F2, F3-B, F5, G4, G2 **Đạt** (chủ dự án xác nhận 02/12/2026). Còn lại, không làm lúc này: Q1 (nhớ ngắn hạn `current.json`) chờ số đo với Supabase thật và `canReadMany` chờ web bán sách, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
-- **Đang chờ chủ dự án:** duyệt tiêu chí **M7 nhóm 2** trong `plan.md` và chọn T4, T5. Việc theo dõi bên dưới không chặn.
+- **Đang chờ chủ dự án:** kiểm **M7 nhóm 2** (bảng trong `plan.md`) và chọn kiểu đầu chương ở `/modern-opening`. Việc theo dõi bên dưới không chặn.
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ đó AI không đọc, không chờ, không sửa dự án nào bên ngoài, trừ ngoại lệ sửa `fastdocs` để gắn mdx-books ([AGENTS.md](../../AGENTS.md) mục 1).
-- **Việc tiếp theo theo lộ trình:** M7 nhóm 1 đạt (chọn M-A). Kế tiếp: M7 nhóm 2 (nền `theme: modern`), **chờ duyệt tiêu chí**; chưa làm.
+- **Việc tiếp theo theo lộ trình:** M7 nhóm 2 (nền `theme: modern`) **chờ bạn kiểm**. Sau đó: viết tiêu chí nhóm 3 (khối), duyệt rồi mới làm.
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật; (7) sau M6, trước khi bán thật: đăng nhập thật, Supabase thật (gồm lưu dấu đã học), thanh toán thật; **F5 của [xem tổng thể M6](../reviews/2026-12-03-m6-overall.md) phải xử lý trước khi mở thanh toán**; F3, F4, F6 và lỗi nút đè ở trang đọc sách cũ của FastDocs để sau; thử trên điện thoại thật, Firefox, Safari.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -68,9 +68,20 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M6 Web bán sách | **Đạt** (đã đóng) | 03/12/2026 | `06fd675` (fastdocs) |
 | M6 xem tổng thể (gồm sửa F1, F2) | **Đạt** | 03/12/2026 | `06fd675` (fastdocs) |
 | M7.1 Theme `modern`: chọn hướng nhìn | **Đạt** (chọn M-A) | 03/12/2026 | `b7e2c4f` |
-| M7.2 Theme `modern`: nền | Chưa làm | | |
+| M7.2 Theme `modern`: nền | **Chờ bạn kiểm** | | |
 
 ## Nhật ký
+
+### 03/12/2026: M7 nhóm 2, nền của `theme: modern` (Chờ bạn kiểm)
+
+- **Đã làm:** chủ dự án duyệt tiêu chí theo đề xuất (T4-A, T5-A). `book.yaml` nhận `theme: modern`; `book.json`, `manifest.json` thêm trường tùy chọn `theme` (định dạng giữ 11). Theme mới `src/reader/themes/modern/`, thành phần `BookTheme`, lối vào `mdx-books/themes/modern.css`, phông Inter đi kèm gói; gói 0.31.1. Sách mẫu `books/modern-sample`. Web xem trước: nút "Giao diện", trang `/modern-opening` so hai kiểu đầu chương (đang dùng tạm phương án 1). Dự án mẫu `examples/host-next` áp giao diện theo từng cuốn. Gỡ trang nháp `/theme-drafts`, test của nó và phông Be Vietnam Pro.
+- **Cách xem:** `npm run dev` ở mdx-book, làm theo bảng "Chủ dự án tự kiểm (nhóm 2)" trong `plan.md`; trang so đầu chương: `/modern-opening`.
+- **Đã kiểm:** `npm run check` đạt (43 file, 826 test); `npm run test:host` đạt 37 bước, gồm bước mới "web dùng gói tự áp đúng giao diện của từng cuốn". Trình duyệt tích hợp: 4 trang của sách mẫu ở rộng 375, 768, 945, 1280 với cỡ "Vừa" và "Rất lớn" không cuộn ngang; ghi chú ra lề ở 1280; ba màu, bốn cỡ đổi và giữ sau khi tải lại; nút "Giao diện" đổi một cuốn `classic` sang `modern` và về; xem nhanh dẫn chiếu vẫn mở được (dạng thô); không lỗi console.
+- **Có sửa test cũ:** `tests/example-host.test.ts` cho phép thêm lối vào `mdx-books/themes/modern.css`; `tests/package.test.ts` thêm phép kiểm CSS `modern`.
+- **Chưa kiểm:** điện thoại thật, Firefox, Safari, bản in, FastDocs. Không xem bằng mắt đủ mọi trang ở mọi cỡ (phần lớn đo bằng mã).
+- **Chỗ cần biết:** chiều cao chữ Việt trong công thức vẫn đo theo EB Garamond. Thử bằng một cuốn tạm (đã xóa): với Inter chữ không đè lên nét, nhưng khoảng hở dưới đường `\overline` rất hẹp. Chưa cuốn nào trong `books/` dùng chữ Việt trong công thức.
+- **Sự cố khi làm:** AI xóa `demo/.next` và build trong lúc bạn đang chạy `npm run dev` ở cổng 3000 (AI không kiểm trước); Next.js báo thư mục bị xóa và tự khởi động lại hai lần, sau đó chạy bình thường. Nên tắt và chạy lại `npm run dev` một lần.
+- **Việc tiếp theo:** chủ dự án kiểm nhóm 2 và chọn kiểu đầu chương; sau đó viết tiêu chí nhóm 3 (khối).
 
 ### 03/12/2026: chọn M-A, viết tiêu chí M7 nhóm 2
 

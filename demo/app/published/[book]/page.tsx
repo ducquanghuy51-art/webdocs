@@ -22,7 +22,7 @@ export default async function PublishedBookPage({ params }: { params: Promise<{ 
   const base = `/published/${encodeURIComponent(id)}`;
 
   return (
-    <ThemedArea>
+    <ThemedArea book={catalog.status === "ok" ? catalog.book : undefined}>
       <main>
         <p data-part="links">
           <Link href="/">← Chọn sách</Link>

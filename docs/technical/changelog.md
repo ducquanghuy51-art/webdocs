@@ -2,6 +2,13 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## 0.31.1: giao diện `modern`, phần nền (M7 nhóm 2)
+- Không phá vỡ: `FORMAT_VERSION` giữ 11.
+- `book.yaml` nhận `theme: modern`. `book.json` và `manifest.json` có thêm trường **tùy chọn** `theme`, chỉ ghi khi khác `classic`. Web dùng gói cũ vẫn đọc được sách `modern` nhưng hiện bằng `classic` mà không báo.
+- Lối vào mới `mdx-books/themes/modern.css`; `mdx-books/reader` xuất thêm **`BookTheme`** (vùng giao diện theo `theme` của cuốn); `mdx-books/core` xuất `BOOK_THEMES`, `BookThemeId`. Gói kèm thêm phông Inter (`@fontsource/inter`, OFL-1.1).
+- Web muốn hiện đúng sách `modern`: nạp thêm CSS và bọc trang của cuốn bằng `BookTheme` (xem `host-guide.md` mục 3).
+- `modern` mới có chữ, màu, cột đọc, ghi chú lề, đầu bài, công thức, định nghĩa, định lý, ví dụ, hình; khối còn lại, đi lại, trang sách chưa có kiểu.
+
 ## 0.31.0: nút "Bắt đầu đọc / Đọc tiếp" cho web tự vẽ trang sách (M6.3)
 - Không phá vỡ: `FORMAT_VERSION` giữ 11. `mdx-books/reader` xuất thêm **`StartReading`** (vốn có sẵn trong `BookPage`): hiện "Bắt đầu đọc" (`start`) hoặc liên kết "Đọc tiếp" của bài chưa học đầu tiên (`resume[i]`, cùng thứ tự với `lessonIds`) theo dấu đã học; cần nằm trong `ProgressProvider` nếu web lưu tiến độ ở máy chủ. Web nên chỉ đưa vào `lessonIds` những bài người xem đọc được.
 

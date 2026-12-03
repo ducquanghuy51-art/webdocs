@@ -26,10 +26,10 @@ export default async function PublishedSearchPage({
   const query = typeof raw === "string" ? raw : "";
   const user = await currentUser();
   const base = `/published/${encodeURIComponent(id)}`;
-  const outcome = query ? await gate().search(id, query, user) : undefined;
+  const [catalog, outcome] = await Promise.all([gate().catalog(id, user), query ? gate().search(id, query, user) : undefined]);
 
   return (
-    <ThemedArea>
+    <ThemedArea book={catalog.status === "ok" ? catalog.book : undefined}>
       <main>
         <p data-part="links">
           <Link href={base}>← Trang sách</Link>

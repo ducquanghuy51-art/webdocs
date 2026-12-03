@@ -45,6 +45,7 @@
 | `label` | Nhãn người soạn ghi lúc đăng (ví dụ `1.1.0`); chỉ để hiện. Tối đa 60 ký tự, không xuống dòng. Không có thì bỏ khóa |
 | `publishedAt` | Giờ UTC, dạng ISO 8601 |
 | `title`, `subtitle`, `authors`, `description`, `cover` | Lấy từ `book.json` (trường nào sách không có thì không xuất hiện) |
+| `theme` | Tùy chọn (từ gói 0.31.1): giao diện của sách khi khác `classic`, hiện chỉ `"modern"`. Vắng nghĩa là `classic`. `book.json` ghi cùng quy tắc |
 | `front`, `chapters`, `back` | Danh mục theo thứ tự đọc. Mỗi trang là `{id, title, access}`; mỗi chương thêm `number` và `lessons` |
 | `stats` | `chapterCount`, `lessonCount` (bài trong chương, không tính trang phụ), `extraPageCount`, `exerciseCount`, `figureCount` |
 | `files` | Mọi file khác trong thư mục bản: `{path, bytes, sha256}`, sắp theo `path`, dùng dấu `/`. Từ 0.25.0 có `search-index.json` (chỉ mục tìm kiếm, xem [search.md](search.md); **chỉ máy chủ đọc**, không gửi xuống trình duyệt) |

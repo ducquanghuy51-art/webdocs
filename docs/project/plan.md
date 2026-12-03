@@ -217,7 +217,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M5. Tương tác** (**đã đóng 02/12/2026**) | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng (gồm thử iframe `sandbox` với bài đăng lên Supabase, chuyển từ M3 ngày 02/12/2026) | Mỗi loại có ví dụ trong sách mẫu |
 | **Sách kiểm thử đầy đủ** (chen ngang, **đạt 02/12/2026**) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
 | **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
-| **M7** | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đạt; nhóm 2 chờ duyệt tiêu chí |
+| **M7** | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đạt; nhóm 2 chờ bạn kiểm |
 | **Về sau** | `notebook`, lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -1302,7 +1302,7 @@ Chỉ dựng kiểu cho phần đủ để so sánh: đầu bài, đoạn văn, 
 
 **Chủ dự án chọn M-A "Phẳng"** ngày 03/12/2026. Theo bảng chia nhóm ("Đạt khi: bạn chọn một phương án"), nhóm 1 **đạt**.
 
-#### Nhóm 2: nền, `theme: modern` dùng được (viết 03/12/2026; **chưa duyệt**)
+#### Nhóm 2: nền, `theme: modern` dùng được (viết 03/12/2026; **duyệt theo đề xuất ngày 03/12/2026: T4-A, T5-A**)
 
 **Việc AI làm:**
 
@@ -1313,7 +1313,7 @@ Chỉ dựng kiểu cho phần đủ để so sánh: đầu bài, đoạn văn, 
 5. `@fontsource/inter` chuyển thành thư viện đi kèm gói. Gỡ `@fontsource/be-vietnam-pro`, trang nháp `/theme-drafts` và test của nó (vẫn còn trong lịch sử git).
 6. Web xem trước có nút "Giao diện: theo sách, classic, modern" để thử một cuốn bất kỳ mà không sửa sách.
 
-##### Quyết định (cần duyệt)
+##### Quyết định (đã chốt: T4-A, T5-A)
 
 - **T4. Ghi theme vào dữ liệu sách đã đăng thế nào.** Khi viết T2, tôi ghi "phải tăng phiên bản định dạng". Xem lại [quy ước phiên bản](../technical/versioning.md): thêm một trường tùy chọn thì không phải tăng.
   - **A (đề xuất): thêm trường tùy chọn `theme`,** chỉ ghi khi sách khai `modern`; giữ định dạng 11. Được: dữ liệu sách `classic` không đổi; web đang dùng gói cũ vẫn đọc được. Mất: web dùng gói cũ sẽ hiện sách `modern` bằng `classic` mà không báo gì.
@@ -1335,7 +1335,7 @@ Chỉ dựng kiểu cho phần đủ để so sánh: đầu bài, đoạn văn, 
 | 1 | `npm run dev`, mở cuốn mẫu `modern`, vào một bài | Giao diện M-A: chữ Inter, định nghĩa, định lý, ví dụ, hình như bản đã chọn |
 | 2 | "Tùy chọn đọc": đổi ba màu, bốn cỡ chữ, rồi tải lại trang | Đổi ngay; tải lại vẫn giữ |
 | 3 | Đổi khung điện thoại, máy tính bảng, máy tính, máy tính rộng | Không cuộn ngang cả trang; ở khung rộng ghi chú nằm ở lề |
-| 4 | Mở trang so đầu chương AI nêu | Hai phương án; bạn chọn một |
+| 4 | Mở trang so đầu chương `/modern-opening` | Hai phương án; bạn chọn một |
 | 5 | Mở một cuốn `classic` | Y như trước |
 | 6 | Dùng nút "Giao diện" đổi một cuốn bất kỳ sang `modern` rồi về "theo sách" | Giao diện đổi theo; file sách không bị sửa |
 | 7 | `npm run check` | Đạt |

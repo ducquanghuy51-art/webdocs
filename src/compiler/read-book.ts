@@ -6,6 +6,7 @@ import { LineCounter, parseDocument } from "yaml";
 import { assetPath, mediaPath, simulationPath, type ImageFile } from "../core/assets.ts";
 import { DEFAULT_LEVELS, ID_PATTERN, type Level } from "../core/blocks.ts";
 import {
+  BOOK_THEMES,
   FORMAT_VERSION,
   type BookDocument,
   type LessonDocument,
@@ -168,8 +169,9 @@ export function compileBook(bookFolder: string): CompiledBook {
   );
   const bookId = identifier(bookFile, meta);
   const bookTitle = text(bookFile, meta, "title");
-  if (meta.theme !== "classic") {
-    throw new CompileError(display(bookFile), 'theme hiện chỉ nhận "classic".');
+  const theme = BOOK_THEMES.find((id) => id === meta.theme);
+  if (!theme) {
+    throw new CompileError(display(bookFile), `theme chỉ nhận ${BOOK_THEMES.map((id) => `"${id}"`).join(" hoặc ")}.`);
   }
   const details: Pick<BookDocument, "subtitle" | "authors" | "description"> = {
     ...(meta.subtitle !== undefined ? { subtitle: text(bookFile, meta, "subtitle") } : {}),
@@ -334,6 +336,7 @@ export function compileBook(bookFolder: string): CompiledBook {
       formatVersion: FORMAT_VERSION,
       id: bookId,
       title: bookTitle,
+      ...(theme !== "classic" ? { theme } : {}),
       ...details,
       ...(cover ? { cover } : {}),
       ...(front.length ? { front: links(front) } : {}),

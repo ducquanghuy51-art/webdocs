@@ -86,20 +86,30 @@ Cài **đúng một phiên bản**, nâng khi đã đọc [changelog.md](changel
 
 ```jsx
 // app/layout.jsx
-import { ClassicTheme, READER_PREFERENCES_SCRIPT } from "mdx-books/reader";
+import { READER_PREFERENCES_SCRIPT } from "mdx-books/reader";
 import "mdx-books/themes/classic.css";
+import "mdx-books/themes/modern.css"; // chỉ cần nếu có sách khai `theme: modern`
 
 export default function RootLayout({ children }) {
   return (
     <html lang="vi" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: READER_PREFERENCES_SCRIPT }} /></head>
-      <body><ClassicTheme theme="paper">{children}</ClassicTheme></body>
+      <body>{children}</body>
     </html>
   );
 }
 ```
 
-- CSS của theme nạp **một lần** ở gốc. Ba chủ đề: `paper`, `sepia`, `night`.
+```jsx
+// trang sách, trang bài, trang tìm kiếm: bọc bằng vùng giao diện của cuốn đó
+import { BookTheme } from "mdx-books/reader";
+
+<BookTheme book={catalog.book} theme="paper">{/* LessonView, BookPage... */}</BookTheme>
+```
+
+- CSS của theme nạp **một lần** ở gốc. Hai giao diện `classic`, `modern`, cùng ba chế độ màu `paper`, `sepia`, `night`.
+- Sách chọn giao diện bằng `theme` trong `book.yaml`; `book.json` và `manifest.json` chỉ ghi trường `theme` khi khác `classic`. `BookTheme` đọc trường đó. **Không lồng** vùng giao diện này vào vùng kia (đừng để `ClassicTheme` ở gốc bọc cả sách `modern`).
+- `modern` hiện mới có phần nền (M7 nhóm 2): khối còn lại, thanh đi lại, trang sách chưa có kiểu.
 - `READER_PREFERENCES_SCRIPT` đặt cỡ chữ và chủ đề người đọc đã chọn trước khi vẽ trang (tránh chớp).
 - Các thành phần cần chạy trên trình duyệt (`ReaderOptions`, `LessonDone`, `PreviewProvider`...) đã có sẵn `"use client"` trong gói; web không cấu hình thêm. Thành phần còn lại (`LessonView`, `BookPage`, `BookToc`, `LockedLesson`...) dùng được trong Server Component.
 

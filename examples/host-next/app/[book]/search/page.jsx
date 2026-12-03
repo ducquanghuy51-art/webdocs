@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SearchForm, SearchResults, searchResultHref } from "mdx-books/reader";
+import { BookTheme, SearchForm, SearchResults, searchResultHref } from "mdx-books/reader";
 
 import { currentUser, gate } from "../../../lib/host";
 
@@ -10,8 +10,10 @@ export default async function SearchRoute({ params, searchParams }) {
   const { book } = await params;
   const raw = (await searchParams).q;
   const query = typeof raw === "string" ? raw : "";
-  const outcome = query ? await gate.search(book, query, await currentUser()) : undefined;
+  const user = await currentUser();
+  const [catalog, outcome] = await Promise.all([gate.catalog(book, user), query ? gate.search(book, query, user) : undefined]);
   return (
+    <BookTheme book={catalog.status === "ok" ? catalog.book : {}} theme="paper">
     <main>
       <p><Link href={`/${book}`}>← Trang sách</Link></p>
       <SearchForm action={`/${book}/search`} query={query} />
@@ -19,5 +21,6 @@ export default async function SearchRoute({ params, searchParams }) {
         <SearchResults outcome={outcome} query={query} resultHref={(row) => searchResultHref(row, (id) => `/${book}/${id}`)} />
       ) : null}
     </main>
+    </BookTheme>
   );
 }

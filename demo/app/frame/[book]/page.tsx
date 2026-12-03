@@ -5,7 +5,7 @@ import { ReaderOptions } from "../../../../src/reader/reader-options";
 import { ReaderToolbar } from "../../../../src/reader/reader-toolbar";
 import { AutoRefresh } from "../../../components/auto-refresh";
 import { ErrorBox } from "../../../components/error-box";
-import { ThemedArea } from "../../../components/theme-choice";
+import { TrialArea } from "../../../components/theme-choice";
 import { demoAssetUrl } from "../../../lib/asset-url";
 import { findBook, loadLibrary } from "../../../lib/books";
 
@@ -21,7 +21,7 @@ export default async function BookFramePage({ params }: { params: Promise<{ book
   const bookPath = encodeURIComponent(decodeURIComponent(book));
 
   return (
-    <ThemedArea>
+    <TrialArea book={entry?.ok ? entry.compiled.book : undefined}>
       <main>
         <AutoRefresh version={version} />
         {!entry ? <p>Không có cuốn sách này trong thư mục sách.</p> : null}
@@ -39,6 +39,6 @@ export default async function BookFramePage({ params }: { params: Promise<{ book
           </>
         ) : null}
       </main>
-    </ThemedArea>
+    </TrialArea>
   );
 }

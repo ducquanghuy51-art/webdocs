@@ -87,6 +87,11 @@ export interface StatementEntry {
   title?: InlineNode[];
 }
 
+/** Bộ giao diện của sách (`theme` trong `book.yaml`). */
+export const BOOK_THEMES = ["classic", "modern"] as const;
+
+export type BookThemeId = (typeof BOOK_THEMES)[number];
+
 export type PagePart = "front" | "back";
 
 export interface PageLink {
@@ -125,6 +130,8 @@ export interface BookDocument {
   formatVersion: number;
   id: string;
   title: string;
+  /** Chỉ ghi khi sách dùng giao diện khác `classic`; vắng nghĩa là `classic`. */
+  theme?: Exclude<BookThemeId, "classic">;
   subtitle?: string;
   authors?: string[];
   /** Lời giới thiệu, mỗi phần tử một đoạn chữ trơn. */

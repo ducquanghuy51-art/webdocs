@@ -7,7 +7,7 @@ import { ReaderToolbar } from "../../../../../src/reader/reader-toolbar";
 import { AutoRefresh } from "../../../../components/auto-refresh";
 import { DemoPreview } from "../../../../components/demo-preview";
 import { ErrorBox } from "../../../../components/error-box";
-import { ThemedArea } from "../../../../components/theme-choice";
+import { TrialArea } from "../../../../components/theme-choice";
 import { demoAssetUrl } from "../../../../lib/asset-url";
 import { demoMediaUrl, demoSimulationUrl } from "../../../../lib/simulation-url";
 import { loadLesson } from "../../../../lib/books";
@@ -28,7 +28,7 @@ export default async function LessonFramePage({
   const lessonHref = (id: string) => `/frame/${bookPath}/${encodeURIComponent(id)}`;
 
   return (
-    <ThemedArea>
+    <TrialArea book={bookData}>
       <main>
         <AutoRefresh version={version} />
         {entry && !entry.ok ? <ErrorBox problem={entry.problem} /> : null}
@@ -63,6 +63,6 @@ export default async function LessonFramePage({
           <p>Không tìm thấy bài này. Có thể id của bài hoặc thư mục sách đã đổi.</p>
         ) : null}
       </main>
-    </ThemedArea>
+    </TrialArea>
   );
 }

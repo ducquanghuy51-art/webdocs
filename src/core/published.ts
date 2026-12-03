@@ -63,6 +63,8 @@ export interface PublishedManifest {
   /** Giờ UTC theo ISO 8601. */
   publishedAt: string;
   title: string;
+  /** Như `BookDocument.theme`: vắng nghĩa là `classic`. */
+  theme?: BookDocument["theme"];
   subtitle?: string;
   authors?: string[];
   description?: string[];

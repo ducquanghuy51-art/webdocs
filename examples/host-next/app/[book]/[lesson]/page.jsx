@@ -1,4 +1,4 @@
-import { BookToc, LessonNav, LessonView, LockedLesson, ReaderOptions, ReaderToolbar } from "mdx-books/reader";
+import { BookTheme, BookToc, LessonNav, LessonView, LockedLesson, ReaderOptions, ReaderToolbar } from "mdx-books/reader";
 
 import { assetUrl, currentUser, gate, mediaUrl, simulationUrl } from "../../../lib/host";
 
@@ -14,6 +14,7 @@ export default async function LessonRoute({ params }) {
   const lessonHref = (id) => `/${book}/${id}`;
   const locked = new Set(catalog.locked);
   return (
+    <BookTheme book={catalog.book} theme="paper">
     <main>
       {result.status === "locked" ? (
         <>
@@ -37,5 +38,6 @@ export default async function LessonRoute({ params }) {
         </>
       )}
     </main>
+    </BookTheme>
   );
 }
