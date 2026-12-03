@@ -1,0 +1,154 @@
+/* Theme "notebook": chữ và màu, theo hướng nhìn N-A "Vở ô li" chủ dự án chọn ngày 03/12/2026.
+   Bố cục và đầu bài ở layout.css; kiểu dáng các khối ở blocks.css. */
+@import "katex/dist/katex.min.css";
+@import "./fonts.css";
+@import "./layout.css";
+@import "./blocks.css";
+
+[data-style="notebook"] {
+  --font-body: "Nunito", system-ui, sans-serif;
+  --font-heading: "Patrick Hand", "Nunito", cursive;
+  --font-ui: var(--font-body);
+  --font-code: "Source Code Pro", ui-monospace, monospace;
+
+  --font-size: 18px;
+  --grid: 24px;
+
+  /* Bố cục tính theo bề rộng của vùng đọc (xem layout.css). */
+  container: mdx-reader / inline-size;
+  width: 100%;
+
+  /* Giấy kẻ ô: hai lớp đường mảnh dọc và ngang. */
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: var(--grid) var(--grid);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--font-size);
+  line-height: 1.75;
+  font-synthesis: none;
+}
+
+/* ---------- Ba chế độ màu ---------- */
+
+:root[data-reader-theme="paper"] [data-style="notebook"],
+[data-style="notebook"][data-theme="paper"] {
+  color-scheme: light;
+  --bg: #fdfdf8;
+  --surface: #ffffff;
+  --code-bg: #f1f3f6;
+  --rule: #dfeaf6;
+  --text: #1f2733;
+  --muted: #434f61;
+  --line: #b7cbe4;
+  --accent: #1a519f;
+  --accent-2: #862865;
+  --accent-3: #0f5a45;
+  --warn: #8a3d06;
+  --control: #6b7a90;
+  --on-accent: #ffffff;
+  --highlight: #fdf0a6;
+}
+
+:root[data-reader-theme="sepia"] [data-style="notebook"],
+[data-style="notebook"][data-theme="sepia"] {
+  color-scheme: light;
+  --bg: #f3e9d2;
+  --surface: #f8f0dd;
+  --code-bg: #ebdfc3;
+  --rule: #e4d5b2;
+  --text: #30261a;
+  --muted: #4a3b25;
+  --line: #c4ac7e;
+  --accent: #153f7c;
+  --accent-2: #681f4c;
+  --accent-3: #094433;
+  --warn: #6d2f00;
+  --control: #7a6640;
+  --on-accent: #fbf3e0;
+  --highlight: #ecd880;
+}
+
+:root[data-reader-theme="night"] [data-style="notebook"],
+[data-style="notebook"][data-theme="night"] {
+  color-scheme: dark;
+  --bg: #14181d;
+  --surface: #1a1f26;
+  --code-bg: #1f252d;
+  --rule: #232d39;
+  --text: #e1e6ec;
+  --muted: #b6bfcc;
+  --line: #3a4656;
+  --accent: #93c0ff;
+  --accent-2: #eca9d4;
+  --accent-3: #86d9bd;
+  --warn: #f5b97e;
+  --control: #707c8e;
+  --on-accent: #14181d;
+  --highlight: #453a10;
+}
+
+/* Cỡ chữ người đọc chọn. Cùng bốn mức với hai theme kia. */
+:root[data-reader-size="small"] [data-style="notebook"] {
+  --font-size: 16px;
+}
+
+:root[data-reader-size="medium"] [data-style="notebook"] {
+  --font-size: 18px;
+}
+
+:root[data-reader-size="large"] [data-style="notebook"] {
+  --font-size: 21px;
+}
+
+:root[data-reader-size="x-large"] [data-style="notebook"] {
+  --font-size: 24px;
+}
+
+[data-style="notebook"] :is(h1, h2, h3) {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+[data-style="notebook"] h1 {
+  font-size: 2.3em;
+}
+
+[data-style="notebook"] h2 {
+  margin: 2em 0 0.7em;
+  font-size: 1.6em;
+}
+
+[data-style="notebook"] h3 {
+  margin: 1.6em 0 0.5em;
+  font-size: 1.3em;
+}
+
+[data-style="notebook"] :is(strong, b, th) {
+  font-weight: 700;
+}
+
+[data-style="notebook"] a {
+  color: var(--accent);
+}
+
+[data-style="notebook"] :is(code, pre, kbd, samp) {
+  font-family: var(--font-code);
+  font-size: 0.88em;
+  background: var(--code-bg);
+  font-variant-ligatures: none;
+}
+
+[data-style="notebook"] .katex {
+  font-size: 1.08em;
+}
+
+/* Chữ trong \text{...} dùng phông của bài; ký hiệu toán (kể cả $...$ lồng bên trong) giữ phông KaTeX. */
+[data-style="notebook"] .katex .text,
+[data-style="notebook"] .katex .text .mord:not(.mathnormal, .mathbb, .mathcal, .mathfrak) {
+  font-family: var(--font-body);
+}

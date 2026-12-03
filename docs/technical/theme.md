@@ -1,6 +1,6 @@
-# Theme `classic` và `modern`
+# Theme `classic`, `modern` và `notebook`
 
-Sách chọn giao diện bằng `theme` trong `book.yaml`. Các mục từ đầu đến hết mục 6 nói về `classic` (riêng cách dựng công thức ở mục 5 dùng chung cho cả hai); `modern` ở [phần cuối](#theme-modern-m7).
+Sách chọn giao diện bằng `theme` trong `book.yaml`. Các mục từ đầu đến hết mục 6 nói về `classic` (riêng cách dựng công thức ở mục 5 dùng chung cho mọi theme); `modern` ở [phần `modern`](#theme-modern-m7), `notebook` ở [phần cuối](#theme-notebook-m8).
 
 Tên ở dự án cũ của `classic`: `co-dien`. Theme này có chữ, màu, bố cục, kiểu dáng mọi khối, thanh đi lại, trang sách và trang phụ. Từng phần được chủ dự án xác nhận ở mốc ghi trong tiêu đề mục.
 
@@ -198,4 +198,20 @@ Hướng nhìn M-A "Phẳng", chủ dự án chọn ngày 03/12/2026. Sách ch�
 | Cạm bẫy, trường hợp biên, phản ví dụ | Dấu tam giác, màu `--warn` |
 | Bài tập | Kẻ màu nhấn ở trên, kẻ mảnh ở dưới; gợi ý và lời giải là các hàng đóng mở |
 - Chiều cao chữ Việt trong công thức đo theo EB Garamond (mục 5); với Inter chữ không đè nét nhưng khoảng hở dưới `\overline` rất hẹp.
-- Web xem trước có nút "Giao diện: Theo sách, classic, modern" để thử một cuốn bất kỳ mà không sửa file. Lựa chọn ghi cả vào cookie `mdx-demo-design`, nên máy chủ dựng đúng giao diện ngay từ lần vẽ đầu.
+- Web xem trước có nút "Giao diện: Theo sách, classic, modern, notebook" để thử một cuốn bất kỳ mà không sửa file. Lựa chọn ghi cả vào cookie `mdx-demo-design`, nên máy chủ dựng đúng giao diện ngay từ lần vẽ đầu.
+
+# Theme `notebook` (M8)
+
+Hướng nhìn N-A "Vở ô li", chủ dự án chọn ngày 03/12/2026. Sách chọn bằng `theme: notebook` trong `book.yaml`; web áp bằng `BookTheme` và nạp `mdx-books/themes/notebook.css`. Mã ở `src/reader/themes/notebook/`.
+
+| `theme` | Nền giấy | Đường kẻ ô | Chữ | Màu nhấn | Định lý | Ví dụ | Lưu ý |
+|---|---|---|---|---|---|---|---|
+| `paper` | `#fdfdf8` | `#dfeaf6` | `#1f2733` | `#1a519f` | `#862865` | `#0f5a45` | `#8a3d06` |
+| `sepia` | `#f3e9d2` | `#e4d5b2` | `#30261a` | `#153f7c` | `#681f4c` | `#094433` | `#6d2f00` |
+| `night` | `#14181d` | `#232d39` | `#e1e6ec` | `#93c0ff` | `#eca9d4` | `#86d9bd` | `#f5b97e` |
+
+- Giấy kẻ ô 24px (`--grid`, `--rule`). Chữ vẫn đạt từ 4,5:1 cả khi nằm đè lên đường kẻ (test `tests/notebook-theme.test.ts`).
+- Tiêu đề, nhãn khối, dòng "Chương": Patrick Hand (chỉ một độ đậm); thân bài: Nunito (400, 700); mã: Source Code Pro. Cỡ chữ: 16, **18** (Vừa), 21, 24px. Không dùng chữ viết tay cho đoạn văn.
+- Cột đọc 36em; vùng đọc rộng từ 36em + 292px thì ghi chú ra lề phải.
+- Định nghĩa, định lý, ví dụ, lưu ý, hình: khung nét mảnh trên nền `--surface`, mỗi loại một màu viền và nhãn; hình viền `--line`. Đầu bài đóng khung như nhãn vở.
+- **Chưa có kiểu** (M8 nhóm 3, 4): các khối còn lại, bài tập, lời giải, đi lại, mục lục, tìm kiếm, tùy chọn đọc, trang sách, màn hình khóa, khối tương tác.

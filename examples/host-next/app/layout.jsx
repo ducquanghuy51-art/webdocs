@@ -1,6 +1,7 @@
 import { READER_PREFERENCES_SCRIPT } from "mdx-books/reader";
 import "mdx-books/themes/classic.css";
 import "mdx-books/themes/modern.css";
+import "mdx-books/themes/notebook.css";
 
 export const metadata = { title: "Web mẫu dùng mdx-books" };
 

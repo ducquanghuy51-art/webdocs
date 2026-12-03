@@ -54,6 +54,11 @@ describe("gói mdx-books", () => {
     for (const name of new Set(used)) expect(Object.keys(manifest.dependencies)).toContain(name);
   });
 
+  it("có đủ CSS của theme notebook; phông của nó đi theo gói", () => {
+    for (const name of ["theme", "fonts", "layout", "blocks"]) expect(packed).toContain(`dist/reader/themes/notebook/${name}.css`);
+    for (const name of ["patrick-hand", "nunito"]) expect(Object.keys(manifest.dependencies)).toContain(`@fontsource/${name}`);
+  });
+
   it("có đủ CSS của theme modern", () => {
     for (const name of ["theme", "fonts", "layout", "blocks"]) expect(packed).toContain(`dist/reader/themes/modern/${name}.css`);
   });

@@ -39,7 +39,7 @@ describe("dự án mẫu examples/host-next", () => {
         const resolved = relative ? path.normalize(path.join(path.dirname(file), spec)).replaceAll("\\", "/") : spec;
         const ok = relative
           ? resolved.startsWith("examples/host-next/")
-          : /^(mdx-books(\/(core|compiler|reader|server|themes\/(classic|modern)\.css))?|next(\/.*)?|react|react-dom)$/.test(spec);
+          : /^(mdx-books(\/(core|compiler|reader|server|themes\/(classic|modern|notebook)\.css))?|next(\/.*)?|react|react-dom)$/.test(spec);
         if (!ok) bad.push(`${file}: ${spec}`);
       }
     }

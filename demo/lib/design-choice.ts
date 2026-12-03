@@ -6,6 +6,7 @@ export const DESIGNS = [
   { id: "book", label: "Theo sách" },
   { id: "classic", label: "classic" },
   { id: "modern", label: "modern" },
+  { id: "notebook", label: "notebook" },
 ] as const;
 
 export type DesignChoice = (typeof DESIGNS)[number]["id"];

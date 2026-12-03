@@ -2,6 +2,12 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## 0.32.0: giao diện `notebook`, phần nền (M8 nhóm 2)
+- Không phá vỡ: `FORMAT_VERSION` giữ 11; cú pháp, quyền đọc, giao diện `classic`, `modern` không đổi.
+- `book.yaml` nhận `theme: notebook`; câu báo lỗi khi `theme` sai nay liệt kê ba giá trị. `book.json`, `manifest.json` ghi `"theme": "notebook"`. Web dùng gói cũ vẫn đọc được sách này nhưng hiện bằng `classic` mà không báo.
+- Lối vào mới `mdx-books/themes/notebook.css`; `BookTheme` áp được `notebook`. Gói kèm thêm phông Patrick Hand và Nunito (`@fontsource/patrick-hand`, `@fontsource/nunito`, OFL-1.1).
+- `notebook` mới có giấy kẻ ô, ba chế độ màu, bốn cỡ chữ, cột đọc, ghi chú lề, đầu bài, công thức, định nghĩa, định lý, ví dụ, lưu ý, hình; khối còn lại, bài tập, đi lại, trang sách chưa có kiểu.
+
 ## 0.31.4: `modern`, khoảng đệm trên mục lục đứng riêng (xem tổng thể M7, F3)
 - Không phá vỡ: `FORMAT_VERSION` giữ 11; cú pháp, dữ liệu, giao diện `classic` không đổi.
 - Web dùng `BookToc` không bọc trong `ReaderToolbar` thì mục lục của `modern` có khoảng đệm trên 18px như `classic`. Mục lục trong thanh công cụ không đổi.

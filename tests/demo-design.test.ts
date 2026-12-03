@@ -8,11 +8,11 @@ import { TrialArea } from "../demo/components/theme-choice";
 import { designCookie, designFromCookies, parseDesign } from "../demo/lib/design-choice";
 
 describe("lựa chọn giao diện của web xem trước", () => {
-  it.each(["book", "classic", "modern"])("nhận giá trị %s", (value) => {
+  it.each(["book", "classic", "modern", "notebook"])("nhận giá trị %s", (value) => {
     expect(parseDesign(value)).toBe(value);
   });
 
-  it.each([undefined, null, "", "Modern", "notebook", "modern; x=1"])("giá trị lạ %s coi là theo sách", (value) => {
+  it.each([undefined, null, "", "Modern", "so-tay", "modern; x=1"])("giá trị lạ %s coi là theo sách", (value) => {
     expect(parseDesign(value)).toBe("book");
   });
 

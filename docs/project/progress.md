@@ -8,9 +8,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **Vị trí dự án:** `D:\Docs Business\Web Docs\mdx-book` (chuyển ngày 02/12/2026, giữ nguyên lịch sử git). Bản cũ ở `C:\Projects\mdx-book` và `D:\0. CSDL_Giao_Duc\mdx-book` chưa xóa; **chỉ làm việc ở vị trí mới**.
 - **Giai đoạn:** các mốc M0 đến M5 (gồm M3b) đã đóng (02/12/2026); **M6 (web bán sách) đã đóng ngày 03/12/2026** ở mức dữ liệu giả trên máy, với web FastDocs có sẵn; **M7 (theme `modern`) đã đóng ngày 03/12/2026**. Việc chen ngang "Sách kiểm thử đầy đủ" `calculus-models` đã Đạt (02/12/2026). Lộ trình còn dòng **"Về sau"**.
 - **Tốc độ trình đọc:** S0, F1, F2, F3-B, F5, G4, G2 **Đạt** (chủ dự án xác nhận 02/12/2026). Còn lại, không làm lúc này: Q1 (nhớ ngắn hạn `current.json`) chờ số đo với Supabase thật và `canReadMany` chờ web bán sách, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
-- **Đang chờ chủ dự án:** duyệt **tiêu chí M8 nhóm 2** (nền, `theme: notebook` dùng được) trong `plan.md`. Việc theo dõi bên dưới không chặn.
+- **Đang chờ chủ dự án:** tự kiểm **M8 nhóm 2** và chọn đầu chương `notebook` (trang `/notebook-opening`). Việc theo dõi bên dưới không chặn.
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ đó AI không đọc, không chờ, không sửa dự án nào bên ngoài, trừ ngoại lệ sửa `fastdocs` để gắn mdx-books ([AGENTS.md](../../AGENTS.md) mục 1).
-- **Việc tiếp theo theo lộ trình:** M8 nhóm 2 (nền): tiêu chí đã viết, **chờ duyệt**; chưa viết mã.
+- **Việc tiếp theo theo lộ trình:** M8 nhóm 2 (nền): **chờ bạn kiểm**; sau đó viết tiêu chí nhóm 3 (khối).
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật; (7) sau M6, trước khi bán thật: đăng nhập thật, Supabase thật (gồm lưu dấu đã học), thanh toán thật; **F5 của [xem tổng thể M6](../reviews/2026-12-03-m6-overall.md) phải xử lý trước khi mở thanh toán**; F3, F4, F6 và lỗi nút đè ở trang đọc sách cũ của FastDocs để sau; thử trên điện thoại thật, Firefox, Safari.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -74,9 +74,18 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M7.5 Xem tổng thể M7 (gồm sửa F1–F3) | **Đạt** | 03/12/2026 | `e4eb621` |
 | M7 Theme `modern` | **Đạt** (đã đóng) | 03/12/2026 | `e4eb621` |
 | M8.1 Theme `notebook`: chọn hướng nhìn | **Đạt** (chọn N-A) | 03/12/2026 | `02459e7` |
-| M8.2 Theme `notebook`: nền | Chưa làm | | |
+| M8.2 Theme `notebook`: nền (gói 0.32.0) | Chờ bạn kiểm | | |
 
 ## Nhật ký
+
+### 03/12/2026: M8 nhóm 2, nền của theme `notebook` (chờ bạn kiểm, gói 0.32.0)
+
+- **Đã làm:** bạn duyệt tiêu chí. `book.yaml` nhận `theme: notebook` (định dạng giữ 11). Thêm `src/reader/themes/notebook/` (giấy kẻ ô, ba chế độ, bốn cỡ chữ, cột đọc, ghi chú lề, đầu bài, công thức, năm khối đóng khung), lối vào `mdx-books/themes/notebook.css`. Patrick Hand, Nunito đi theo gói; gỡ Itim, trang `/theme-drafts` và test của nó. Cuốn mẫu `books/notebook-sample`. Web xem trước: nút "Giao diện" thêm `notebook`, trang `/notebook-opening`. Dự án mẫu và tài liệu cập nhật. Sửa ba chỗ trong test cũ vì chúng coi `notebook` là giá trị lạ và chờ câu báo lỗi cũ (nay liệt kê ba giá trị).
+- **Cách xem:** `npm run dev`, mở `http://localhost:3000/books/notebook-sample` và `/notebook-opening`; bảng tự kiểm ở `plan.md`, "Nhóm 2".
+- **Đã kiểm:** `npm run check` đạt; `npm run test:host` đạt (37 bước, có cuốn `notebook`). Máy chủ gửi đúng `data-style` cho cuốn `notebook`, `modern`, `classic` và khi đặt cookie xem thử. Trình duyệt: cuốn mẫu (trang sách và 4 trang) ở 320, 375, 768, 1280, 1600, hai cỡ chữ, không cuộn ngang; ghi chú ra lề từ 1280; đổi Đêm, cỡ Lớn bằng nút rồi tải lại vẫn giữ; theo dõi lúc đang nạp chỉ thấy `notebook`. Xem bằng mắt: Giấy (máy tính), Đêm (bài tập), Sepia (điện thoại, trang so đầu chương).
+- **Chưa kiểm:** điện thoại thật, Firefox, Safari, bản in, FastDocs; khoảnh khắc phông đang tải (trình duyệt có thể hiện phông máy trước); không xem bằng mắt mọi trang ở mọi chế độ.
+- **Lỗi, chỗ vướng:** hình trong cuốn mẫu lúc đầu vẽ đường thẳng không qua gốc tọa độ, thấy khi xem và đã sửa. Sau khi gỡ trang nháp, `npm run check` báo lỗi kiểu do file Next.js sinh cũ; `npm run build` một lần là hết.
+- **Việc tiếp theo:** chủ dự án tự kiểm và chọn đầu chương.
 
 ### 03/12/2026: M8 nhóm 1 đạt (chọn N-A), viết tiêu chí nhóm 2
 

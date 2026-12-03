@@ -1472,7 +1472,7 @@ Kế hoạch sửa F1 đến F3 trước khi đóng mốc (duyệt 03/12/2026, �
 
 **Không kiểm được:** Firefox, Safari (trừ khi điện thoại thử dùng Safari), bản in, trình đọc màn hình, Supabase thật, FastDocs.
 
-### M8: theme `notebook` (duyệt 03/12/2026: N1-B, N2 đồng ý; nhóm 1 đạt, tiêu chí nhóm 2 chờ duyệt)
+### M8: theme `notebook` (duyệt 03/12/2026: N1-B, N2 đồng ý; nhóm 1 đạt; nhóm 2 chờ bạn kiểm)
 
 Việc lấy từ dòng "Về sau", chủ dự án yêu cầu viết tiêu chí ngày 03/12/2026. `notebook` là giao diện thứ ba cho nội dung sách, theo tinh thần **sổ tay, vở ghi** (tên ở dự án cũ: `so-tay`). `classic`, `modern` không đổi.
 
@@ -1536,7 +1536,7 @@ Chỉ dựng kiểu cho phần đủ để so sánh: đầu bài, đoạn văn, 
 
 **Chủ dự án chọn N-A "Vở ô li"** ngày 03/12/2026. Theo bảng chia nhóm ("Đạt khi: bạn chọn một phương án"), nhóm 1 **đạt**.
 
-#### Nhóm 2: nền, `theme: notebook` dùng được (viết 03/12/2026; **chờ bạn duyệt**, chưa làm)
+#### Nhóm 2: nền, `theme: notebook` dùng được (viết và **duyệt ngày 03/12/2026**)
 
 **Việc AI làm:**
 

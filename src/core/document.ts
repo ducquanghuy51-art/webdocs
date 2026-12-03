@@ -88,7 +88,7 @@ export interface StatementEntry {
 }
 
 /** Bộ giao diện của sách (`theme` trong `book.yaml`). */
-export const BOOK_THEMES = ["classic", "modern"] as const;
+export const BOOK_THEMES = ["classic", "modern", "notebook"] as const;
 
 export type BookThemeId = (typeof BOOK_THEMES)[number];
 

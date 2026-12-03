@@ -1,5 +1,5 @@
 // Lối vào "mdx-books/reader". Web dùng thư viện phải nạp thêm "mdx-books/themes/classic.css",
-// và "mdx-books/themes/modern.css" nếu có sách dùng giao diện modern.
+// và "mdx-books/themes/modern.css", "mdx-books/themes/notebook.css" nếu có sách dùng giao diện đó.
 export { LessonView } from "./lesson-view.tsx";
 export { PreviewProvider, type PreviewLoader } from "./preview.tsx";
 export { BookToc } from "./book-toc.tsx";

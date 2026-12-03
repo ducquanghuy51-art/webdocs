@@ -1,0 +1,147 @@
+/* Khối của theme "notebook". M8 nhóm 2 mới có định nghĩa, định lý, ví dụ, lưu ý, hình, công thức và
+   đoạn dẫn nhập; các khối còn lại, bài tập, lời giải thuộc nhóm 3. */
+
+[data-style="notebook"] [data-block] > [data-part="head"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55em;
+  margin: 0 0 0.25em;
+}
+
+[data-style="notebook"] [data-block] > [data-part="head"] > [data-part="title"] {
+  font-weight: 700;
+}
+
+[data-style="notebook"] [data-block] > [data-part="body"] > :last-child {
+  margin-bottom: 0;
+}
+
+[data-style="notebook"] [data-block="lead"] {
+  color: var(--muted);
+  font-size: 1.05em;
+}
+
+/* ---------- Khung nét mảnh ---------- */
+
+[data-style="notebook"] :is([data-block="definition"], [data-block="theorem"], [data-block="example"], [data-block="note"], [data-block="figure"]) {
+  --tone: var(--accent);
+  padding: 12px 18px 14px;
+  border: 1.5px solid var(--tone);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+[data-style="notebook"] [data-block="theorem"] {
+  --tone: var(--accent-2);
+}
+
+[data-style="notebook"] [data-block="example"] {
+  --tone: var(--accent-3);
+}
+
+[data-style="notebook"] [data-block="note"] {
+  --tone: var(--warn);
+}
+
+[data-style="notebook"]
+  :is([data-block="definition"], [data-block="theorem"], [data-block="example"], [data-block="note"])
+  > [data-part="head"]
+  > [data-part="label"] {
+  color: var(--tone);
+  font-family: var(--font-heading);
+  font-size: 1.15em;
+}
+
+/* ---------- Công thức được đánh số ---------- */
+
+[data-style="notebook"] [data-block="equation"] {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+
+[data-style="notebook"] [data-block="equation"] > [data-part="body"] {
+  flex: 1;
+  min-width: 0;
+}
+
+[data-style="notebook"] [data-block="equation"] > [data-part="number"] {
+  flex: none;
+  color: var(--muted);
+}
+
+/* ---------- Hình ---------- */
+
+[data-style="notebook"] [data-block="figure"] {
+  --tone: var(--line);
+}
+
+/* Nét "nền" trong hình vẽ bằng mã phải trùng màu khung, không phải màu giấy ngoài khung. */
+[data-style="notebook"] [data-block="figure"] > [data-part="art"] {
+  --bg: var(--surface);
+  margin: 0 auto;
+  color: var(--text);
+}
+
+[data-style="notebook"] [data-block="figure"] > [data-part="art"] > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Chữ trong hình dùng phông của bài; CSS thắng thuộc tính khai trong SVG. */
+[data-style="notebook"] [data-block="figure"] > [data-part="art"] svg text {
+  font-family: var(--font-body);
+}
+
+[data-style="notebook"] [data-block="figure"] > [data-part="caption"] {
+  margin-top: 0.6em;
+  color: var(--muted);
+  font-size: 0.88em;
+  text-align: center;
+}
+
+[data-style="notebook"] [data-block="figure"] > [data-part="caption"] > [data-part="label"] {
+  color: var(--text);
+  font-weight: 700;
+}
+
+[data-style="notebook"] [data-block="figure"] > [data-part="caption"] > [data-part="body"] > p {
+  margin: 0.15em 0 0;
+}
+
+/* ---------- Khối chưa tạo kiểu: chỉ giữ cho khỏi tràn ngang ---------- */
+
+[data-style="notebook"] :is([data-part="table-scroll"], [data-block="code"] > [data-part="body"]) {
+  overflow-x: auto;
+}
+
+[data-style="notebook"] table {
+  border-collapse: collapse;
+}
+
+[data-style="notebook"] :is(th, td) {
+  padding: 0.3em 0.6em;
+  border-bottom: 1px solid var(--line);
+}
+
+[data-style="notebook"] [data-block="code"] > [data-part="body"] {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--code-bg);
+  font-size: calc(var(--font-size) * 0.78);
+}
+
+[data-style="notebook"] [data-block="code"] code {
+  background: none;
+  font-size: inherit;
+}
+
+[data-style="notebook"] :is([data-tok="string"], [data-tok="number"], [data-tok="function"]) {
+  color: var(--accent-2);
+}
+
+[data-style="notebook"] [data-block="step"]:not([data-block="chapter"]) {
+  margin: 0.5em 0;
+}

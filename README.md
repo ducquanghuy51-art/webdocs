@@ -19,7 +19,7 @@ Thư viện cá nhân hiển thị sách giáo dục, khoa học kỹ thuật th
 | Biết tìm kiếm hoạt động và giữ kín bài khóa thế nào | [Tìm kiếm](docs/technical/search.md) |
 | Tích hợp mdx-books vào một web bất kỳ | [Hướng dẫn tích hợp](docs/technical/host-guide.md), ví dụ chạy được ở [`examples/host-next`](examples/host-next/README.md) |
 | Biết khi nào nâng phiên bản gói và cái gì đã đổi | [Quy ước phiên bản](docs/technical/versioning.md), [Ghi thay đổi](docs/technical/changelog.md) |
-| Xem quy tắc giao diện `classic` và `modern`: màu, phông, công thức | [Theme](docs/technical/theme.md) |
+| Xem quy tắc giao diện `classic`, `modern`, `notebook`: màu, phông, công thức | [Theme](docs/technical/theme.md) |
 | Xem các lựa chọn nhỏ AI đã tự quyết | [Lựa chọn giao diện](docs/technical/ui-choices.md) |
 | Xem lại đánh giá và kế hoạch sửa | [Đánh giá và kế hoạch sửa](docs/reviews/README.md) |
 | Xem quy tắc AI phải theo | [AGENTS.md](AGENTS.md) |

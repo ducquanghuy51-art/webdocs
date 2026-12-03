@@ -25,7 +25,7 @@ type Mirror<T> = { load: () => T | undefined; save: (value: T) => void };
  * Một lựa chọn dùng chung cho trang ngoài và các khung nhúng: khi một trang đổi, trình
  * duyệt gửi sự kiện "storage" cho các khung cùng địa chỉ.
  */
-export function useStoredChoice<T extends string>(
+function useStoredChoice<T extends string>(
   key: string,
   isValid: (value: unknown) => value is T,
   fallback: T,
@@ -146,6 +146,6 @@ export function TrialArea({
   children: ReactNode;
 }) {
   const [design] = useDesignChoice(initialDesign);
-  const shown: ThemedBook = design === "book" ? book : design === "modern" ? { theme: "modern" } : {};
+  const shown: ThemedBook = design === "book" ? book : design === "classic" ? {} : { theme: design };
   return <ThemedArea book={shown}>{children}</ThemedArea>;
 }

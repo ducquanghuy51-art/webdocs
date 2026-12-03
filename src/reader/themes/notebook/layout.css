@@ -1,0 +1,180 @@
+/* Bố cục theme "notebook": một cột đọc, ghi chú ra lề khi vùng đọc rộng, đầu trang bài. */
+
+/* ---------- Cột đọc ---------- */
+
+[data-style="notebook"] [data-part="shell"] {
+  display: flow-root;
+  max-width: calc(36em + 40px);
+  margin: 0 auto;
+  padding: 0 20px 96px;
+}
+
+[data-style="notebook"] [data-part="lesson"] {
+  max-width: 36em;
+  margin: 0 auto;
+}
+
+[data-style="notebook"] [data-block]:not([data-block="chapter"]) {
+  margin: 1.7em 0;
+}
+
+[data-style="notebook"] [data-part="lesson"] p {
+  margin: 0 0 0.9em;
+}
+
+/* Công thức quá rộng được cuộn trong chỗ của nó, không đẩy cả trang. */
+[data-style="notebook"] [data-part="math"],
+[data-style="notebook"] [data-part="lesson"] p {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Chỉ số dưới của KaTeX nằm sát mép phải làm khung trong thò ra 2px. */
+[data-style="notebook"] [data-part="lesson"] p {
+  padding-right: 2px;
+}
+
+/* Dấu câu đi cùng phần cuối công thức (xem layout.css của classic). */
+[data-style="notebook"] [data-part="math-glue"] {
+  white-space: nowrap;
+}
+
+[data-style="notebook"] [data-part="math-break"] {
+  white-space: normal;
+}
+
+/* Ảnh, khung nhúng không rộng hơn cột. */
+[data-style="notebook"] [data-part="lesson"] :is(img, video, audio, iframe) {
+  max-width: 100%;
+}
+
+[data-style="notebook"] [data-part="lesson"] img {
+  height: auto;
+}
+
+/* ---------- Ghi chú ---------- */
+
+[data-style="notebook"] [data-part="note-ref"],
+[data-style="notebook"] [data-part="note-number"] {
+  color: var(--accent);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 0;
+}
+
+/* Màn hình hẹp: ghi chú nằm trong dòng, thụt vào. */
+[data-style="notebook"] [data-part="note"] {
+  display: block;
+  margin: 0.8em 0;
+  padding-left: 0.9em;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-size: calc(var(--font-size) * 0.82);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.6;
+  text-align: left;
+  text-transform: none;
+}
+
+[data-style="notebook"] [data-part="note-paragraph"] + [data-part="note-paragraph"] {
+  display: block;
+  margin-top: 0.4em;
+}
+
+/* Vùng đọc rộng: cột chữ lệch trái, ghi chú ở lề phải. Mốc = cột 36em + lề 260px + đệm 32px. */
+@container mdx-reader (min-width: calc(36em + 292px)) {
+  [data-style="notebook"] [data-part="shell"] {
+    box-sizing: content-box;
+    width: calc(36em + 260px);
+    max-width: none;
+    padding: 0 16px 96px;
+  }
+
+  [data-style="notebook"] [data-part="lesson"] {
+    margin: 0;
+  }
+
+  [data-style="notebook"] [data-part="note"] {
+    float: right;
+    clear: right;
+    width: 218px;
+    margin: 0.3em -260px 1em 0;
+  }
+
+  /* Đoạn có ghi chú không được cuộn riêng, nếu không ghi chú ở lề sẽ bị cắt mất. */
+  [data-style="notebook"] [data-part="lesson"] p:has([data-part="note"]) {
+    max-width: none;
+    overflow: visible;
+  }
+}
+
+/* ---------- Đầu trang bài: nhãn vở đóng khung ---------- */
+
+[data-style="notebook"] [data-block="chapter"] {
+  margin: 48px 0 32px;
+  padding: 16px 22px 20px;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+[data-style="notebook"] [data-block="chapter"] p {
+  margin: 0;
+}
+
+[data-style="notebook"] [data-block="chapter"] h1 {
+  margin: 0;
+}
+
+[data-style="notebook"] :is([data-part="chapter-line"], [data-part="kicker"]) {
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-size: 1.15em;
+}
+
+/* Bài đầu chương: "Chương I", tên chương lớn, đường kẻ đứt, rồi tên bài; cả bốn nằm trong khung đôi. */
+[data-style="notebook"] [data-variant="opening"] {
+  box-shadow:
+    inset 0 0 0 3px var(--surface),
+    inset 0 0 0 4px var(--accent);
+  padding: 22px 26px 24px;
+  text-align: center;
+}
+
+[data-style="notebook"] [data-variant="opening"] [data-part="chapter-title"] {
+  font-family: var(--font-heading);
+  font-size: 2.3em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+[data-style="notebook"] [data-variant="opening"] h1 {
+  margin-top: 0.6em;
+  padding-top: 0.5em;
+  border-top: 2px dashed var(--line);
+  font-size: 1.6em;
+}
+
+/* Họa tiết thuộc về classic. */
+[data-style="notebook"] [data-part="ornament"] {
+  display: none;
+}
+
+@container mdx-reader (max-width: 480px) {
+  [data-style="notebook"] [data-block="chapter"] {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  [data-style="notebook"] h1,
+  [data-style="notebook"] [data-variant="opening"] [data-part="chapter-title"] {
+    font-size: 1.8em;
+  }
+
+  [data-style="notebook"] [data-variant="opening"] h1 {
+    font-size: 1.4em;
+  }
+}

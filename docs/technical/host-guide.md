@@ -21,7 +21,7 @@ Thư viện làm hai nửa **ghép lại qua một hợp đồng**: định dạ
 |---|---|---|---|
 | 1. `store` (`openStore`) | Đọc file từ thư mục máy hoặc Supabase Storage | Đọc `current.json`, rồi file trong `versions/rN/` (chỉ file có trong `manifest.json`) | Thư viện |
 | 2. `gate` (`createReaderGate`) | Cổng đọc | Hỏi `canRead` (do **web** viết) rồi trả **dữ liệu thô** (JSON bài, byte ảnh, HTML mô phỏng...) hoặc `locked`; không bao giờ trả nội dung khi chưa được phép | Thư viện ép buộc, web quyết quyền |
-| 3. Thành phần `mdx-books/reader` | `LessonView`, `BookToc`, `BookPage`, `LockedLesson`, `SearchResults`... | Biến JSON thành HTML có sẵn `data-block`, `data-part`; theme của cuốn (CSS: `classic` hoặc `modern`) tô giao diện | Thư viện |
+| 3. Thành phần `mdx-books/reader` | `LessonView`, `BookToc`, `BookPage`, `LockedLesson`, `SearchResults`... | Biến JSON thành HTML có sẵn `data-block`, `data-part`; theme của cuốn (CSS: `classic`, `modern` hoặc `notebook`) tô giao diện | Thư viện |
 
 ### Web biết hiển thị thế nào
 
@@ -34,7 +34,7 @@ Bài đã đăng là một **cây khối** có kiểu rõ ràng, ví dụ (rút 
     { "type": "inlineMath", "tex": "f", "html": "<span class=\"katex\">...</span>" } ] } ] }
 ```
 
-`LessonView` duyệt cây này: mỗi `tag` (33 loại khối) có một thành phần React vẽ nó; chữ, bảng, mã, hình SVG và cả công thức (đã dựng sẵn thành HTML KaTeX trong trường `html`, nên web không chạy KaTeX) đều có sẵn trong cây. Web **không phải** biết "Định lý" trông thế nào: dùng `<LessonView lesson={...} />` là đủ. Giao diện chỉnh bằng CSS theme (`mdx-books/themes/classic.css`, `mdx-books/themes/modern.css`), nên đổi kiểu dáng không đụng nội dung sách.
+`LessonView` duyệt cây này: mỗi `tag` (33 loại khối) có một thành phần React vẽ nó; chữ, bảng, mã, hình SVG và cả công thức (đã dựng sẵn thành HTML KaTeX trong trường `html`, nên web không chạy KaTeX) đều có sẵn trong cây. Web **không phải** biết "Định lý" trông thế nào: dùng `<LessonView lesson={...} />` là đủ. Giao diện chỉnh bằng CSS theme (`mdx-books/themes/classic.css`, `mdx-books/themes/modern.css`, `mdx-books/themes/notebook.css`), nên đổi kiểu dáng không đụng nội dung sách.
 
 Với thứ không nằm trong JSON (ảnh, mô phỏng, âm thanh), bài chỉ ghi **tên file**; web cho `LessonView` biết địa chỉ nó nên gọi (`assetUrl`, `simulationUrl`, `mediaUrl`), và tự dựng các đường tương ứng, mỗi đường gọi `gate.asset`, `gate.simulation`, `gate.media`. Nhờ vậy ảnh, mô phỏng, âm thanh của bài khóa cũng bị cổng chặn như chữ.
 
@@ -89,6 +89,7 @@ Cài **đúng một phiên bản**, nâng khi đã đọc [changelog.md](changel
 import { READER_PREFERENCES_SCRIPT } from "mdx-books/reader";
 import "mdx-books/themes/classic.css";
 import "mdx-books/themes/modern.css"; // chỉ cần nếu có sách khai `theme: modern`
+import "mdx-books/themes/notebook.css"; // chỉ cần nếu có sách khai `theme: notebook`
 
 export default function RootLayout({ children }) {
   return (
@@ -107,9 +108,10 @@ import { BookTheme } from "mdx-books/reader";
 <BookTheme book={catalog.book} theme="paper">{/* LessonView, BookPage... */}</BookTheme>
 ```
 
-- CSS của theme nạp **một lần** ở gốc. Hai giao diện `classic`, `modern`, cùng ba chế độ màu `paper`, `sepia`, `night`.
+- CSS của theme nạp **một lần** ở gốc. Ba giao diện `classic`, `modern`, `notebook`, cùng ba chế độ màu `paper`, `sepia`, `night`.
 - Sách chọn giao diện bằng `theme` trong `book.yaml`; `book.json` và `manifest.json` chỉ ghi trường `theme` khi khác `classic`. `BookTheme` đọc trường đó. **Không lồng** vùng giao diện này vào vùng kia (đừng để `ClassicTheme` ở gốc bọc cả sách `modern`).
 - Từ gói 0.31.3, `modern` có kiểu cho mọi phần trình đọc vẽ ra. Còn hai điều: bên trong mô phỏng không đổi theo chế độ màu; nút web chèn vào màn hình khóa do web tự tạo kiểu. Gói cũ hơn: trước 0.31.1 hiện sách `modern` bằng `classic` mà không báo; 0.31.1 và 0.31.2 mới có kiểu một phần.
+- `notebook` (từ gói 0.32.0) **mới có phần nền**: nhiều khối, bài tập, đi lại, trang sách chưa có kiểu (mốc M8). Gói cũ hơn hiện sách `notebook` bằng `classic` mà không báo.
 - `READER_PREFERENCES_SCRIPT` đặt cỡ chữ và chủ đề người đọc đã chọn trước khi vẽ trang (tránh chớp).
 - Các thành phần cần chạy trên trình duyệt (`ReaderOptions`, `LessonDone`, `PreviewProvider`...) đã có sẵn `"use client"` trong gói; web không cấu hình thêm. Thành phần còn lại (`LessonView`, `BookPage`, `BookToc`, `LockedLesson`...) dùng được trong Server Component.
 

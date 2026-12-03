@@ -171,7 +171,8 @@ export function compileBook(bookFolder: string): CompiledBook {
   const bookTitle = text(bookFile, meta, "title");
   const theme = BOOK_THEMES.find((id) => id === meta.theme);
   if (!theme) {
-    throw new CompileError(display(bookFile), `theme chỉ nhận ${BOOK_THEMES.map((id) => `"${id}"`).join(" hoặc ")}.`);
+    const names = BOOK_THEMES.map((id) => `"${id}"`);
+    throw new CompileError(display(bookFile), `theme chỉ nhận ${names.slice(0, -1).join(", ")} hoặc ${names.at(-1)}.`);
   }
   const details: Pick<BookDocument, "subtitle" | "authors" | "description"> = {
     ...(meta.subtitle !== undefined ? { subtitle: text(bookFile, meta, "subtitle") } : {}),

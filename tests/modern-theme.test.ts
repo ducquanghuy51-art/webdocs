@@ -57,7 +57,7 @@ describe("theme trong book.yaml", () => {
       error = caught;
     }
     expect(error).toBeInstanceOf(CompileError);
-    expect((error as CompileError).format()).toMatch(/book\.yaml\s+theme chỉ nhận "classic" hoặc "modern"\./);
+    expect((error as CompileError).format()).toMatch(/book\.yaml\s+theme chỉ nhận "classic", "modern" hoặc "notebook"\./);
   });
 });
 
@@ -81,7 +81,7 @@ describe("vùng giao diện", () => {
     [{ theme: "modern" as const }, "modern"],
     [{}, "classic"],
     // Dữ liệu do bản mới hơn tạo ra: dùng classic.
-    [{ theme: "notebook" as unknown as "modern" }, "classic"],
+    [{ theme: "so-tay" as unknown as "modern" }, "classic"],
   ])("%j dùng giao diện %s", (book, style) => {
     const html = renderToStaticMarkup(createElement(BookTheme, { book, theme: "night", children: "x" }));
     expect(html).toBe(`<div data-style="${style}" data-theme="night">x</div>`);

@@ -1,0 +1,11 @@
+/* Phông đi kèm thư viện, không tải từ dịch vụ ngoài. Giấy phép OFL-1.1.
+   Theme tắt việc trình duyệt tự giả lập đậm, nghiêng. Patrick Hand chỉ có một độ đậm.
+   Phông ký hiệu toán đi theo CSS của KaTeX. */
+@import "@fontsource/patrick-hand/400.css";
+@import "@fontsource/nunito/400.css";
+@import "@fontsource/nunito/400-italic.css";
+@import "@fontsource/nunito/700.css";
+@import "@fontsource/nunito/700-italic.css";
+@import "@fontsource/source-code-pro/400.css";
+@import "@fontsource/source-code-pro/400-italic.css";
+@import "@fontsource/source-code-pro/600.css";
