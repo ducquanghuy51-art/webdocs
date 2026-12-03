@@ -218,7 +218,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **Sách kiểm thử đầy đủ** (chen ngang, **đạt 02/12/2026**) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
 | **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
 | **M7** (**đã đóng 03/12/2026**) | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đến 5 đạt |
-| **M8** (đang làm; nhóm 1, 2 đạt) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
+| **M8** (đang làm; nhóm 1, 2, 3 đạt) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
 | **Về sau** | Lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -1472,7 +1472,7 @@ Kế hoạch sửa F1 đến F3 trước khi đóng mốc (duyệt 03/12/2026, �
 
 **Không kiểm được:** Firefox, Safari (trừ khi điện thoại thử dùng Safari), bản in, trình đọc màn hình, Supabase thật, FastDocs.
 
-### M8: theme `notebook` (duyệt 03/12/2026: N1-B, N2 đồng ý; nhóm 1, 2 đạt; nhóm 3 chờ bạn kiểm)
+### M8: theme `notebook` (duyệt 03/12/2026: N1-B, N2 đồng ý; nhóm 1, 2, 3 đạt; tiêu chí nhóm 4 chờ duyệt)
 
 Việc lấy từ dòng "Về sau", chủ dự án yêu cầu viết tiêu chí ngày 03/12/2026. `notebook` là giao diện thứ ba cho nội dung sách, theo tinh thần **sổ tay, vở ghi** (tên ở dự án cũ: `so-tay`). `classic`, `modern` không đổi.
 
@@ -1613,6 +1613,58 @@ Chủ dự án chọn đầu chương phương án 1 và xác nhận **Đạt** 
 | 8 | `npm run check` | Đạt |
 
 **Không kiểm được:** điện thoại thật, Firefox, Safari, bản in, trình đọc màn hình, FastDocs.
+
+##### Nhóm 3: kết quả
+
+Chủ dự án chọn phương án 1 cho khối bổ trợ và bài tập, và xác nhận **Đạt** ngày 03/12/2026.
+
+#### Nhóm 4: đi lại, trang sách, khối tương tác (viết 03/12/2026; **chờ bạn duyệt**, chưa làm)
+
+**Việc AI làm:** tạo kiểu `notebook` theo hướng N-A "Vở ô li" cho mọi phần còn lại mà trình đọc vẽ ra:
+
+| Cụm | Phần |
+|---|---|
+| Đi lại | Đường về trang sách, hàng "Mục lục" và "Tùy chọn đọc", bảng tùy chọn đọc, chuyển bài cuối trang, đánh dấu đã học, dấu ✓ và số bài đã học |
+| Trang sách | Bìa (có ảnh và không có ảnh), tên, tác giả, mô tả, nút "Bắt đầu đọc / Đọc tiếp", mục lục mở sẵn, nhãn "Khóa" |
+| Trang phụ | Đầu và cuối sách, danh sách định lý, ảnh trong bài và chỗ báo thiếu ảnh |
+| Tìm kiếm | Ô tìm, kết quả, đoạn trích |
+| Màn hình khóa | Bài trả phí khi người đọc chưa có quyền |
+| Khối tương tác | Khung mô phỏng, âm thanh, video và lời thoại (hình bên trong mô phỏng giữ nguyên như mô phỏng tự vẽ) |
+
+**Ba chi tiết nổi bật:** (1) trang sách; (2) thanh đi lại đầu và cuối bài; (3) màn hình khóa. Mỗi cái AI dựng 2 phương án đặt cạnh nhau trên trang `/notebook-pages`, tạm dùng một, bạn chọn sau.
+
+**Sửa kèm, thuộc đúng phần này:**
+
+- Trang sách `calculus-models` bằng `notebook` hiện **cuộn ngang trên điện thoại** vì ảnh bìa (thấy ở nhóm 3); nhóm này phải hết.
+- Mục lục dùng riêng (web đặt `BookToc` không bọc trong thanh công cụ) có khoảng đệm trên 18px như `classic`, `modern`, để không lặp lỗi F3 của M7.
+- Các tài liệu đang ghi `notebook` chưa có kiểu cho trang sách, đi lại, khối tương tác phải sửa cho đúng.
+
+**Làm theo hai đợt, mỗi đợt xem được ngay:** đợt a (đi lại, tùy chọn đọc, tìm kiếm), đợt b (trang sách, trang phụ, màn hình khóa, khối tương tác). Bạn kiểm một lần sau cả hai đợt.
+
+**Không đổi:** cú pháp soạn bài, định dạng dữ liệu (vẫn 11), giao diện `classic`, `modern`, cách hoạt động và quyền đọc. Không thêm thư viện. Gói tăng lên 0.32.2.
+
+**Đạt được:** đọc trọn `calculus-models` bằng `notebook`, từ trang sách đến trang cuối, không còn phần nào ở dạng thô; sách `notebook-sample` đã đăng có tìm kiếm và màn hình khóa cùng giao diện.
+
+**Chưa có:** mô phỏng đổi màu theo chế độ sáng, tối; bản in; gắn `notebook` vào FastDocs; đánh giá tổng thể (nhóm 5).
+
+**Kiểm bằng cách nào:** test: danh sách phần mà trình đọc vẽ ra (viết tay trong test), phần nào cũng phải có kiểu trong CSS của `notebook`; màu mới đạt tương phản từ 4,5:1 ở ba chế độ, gồm cả trên đường kẻ ô; nút và dòng bấm cao từ 44px; test của `classic`, `modern` vẫn đạt; gói đóng có đủ file CSS mới. `npm run check` và `npm run test:host` đạt. AI mở mọi trang của `calculus-models` ở cỡ điện thoại, máy tính bảng, máy tính, xem cả **lúc trang đang nạp**, và thử bằng bàn phím mục lục, tùy chọn đọc, tìm kiếm.
+
+##### Chủ dự án tự kiểm (nhóm 4)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | `npm run dev`, mở trang sách `calculus-models`, chọn "Giao diện: notebook" | Bìa, mô tả, nút đọc, mục lục theo kiểu vở ô li |
+| 2 | Bấm "Bắt đầu đọc", đi vài bài bằng nút chuyển bài và mục lục; đánh dấu đã học | Đi đúng bài; dấu ✓ và số bài đã học hiện ra, tải lại vẫn còn |
+| 3 | Mở "Tùy chọn đọc", đổi màu và cỡ chữ | Bảng tùy chọn rõ, đóng mở được, lựa chọn được giữ |
+| 4 | Mở bài có mô phỏng, âm thanh, video và trang danh sách định lý, tài liệu tham khảo | Khung và nút theo kiểu `notebook`, dùng được |
+| 5 | Chạy `npm run book:publish -- books/notebook-sample .published`, mở khu "Sách đã đăng", chọn "Khách chưa mua" | Bài đọc thử mở được; bài khóa hiện màn hình khóa, không lộ nội dung |
+| 6 | Ở sách đã đăng đó, tìm "tỉ lệ" rồi "ti le" | Kết quả theo kiểu `notebook` |
+| 7 | Đổi khung điện thoại đến máy tính rộng, gồm trang sách `calculus-models` | Không cuộn ngang cả trang, nút bấm được |
+| 8 | Mở trang so `/notebook-pages` | Hai phương án cho mỗi chi tiết nổi bật; bạn chọn |
+| 9 | Chọn "Giao diện: classic", rồi "modern" | Y như trước |
+| 10 | `npm run check` | Đạt |
+
+**Không kiểm được:** điện thoại thật, Firefox, Safari, bản in, trình đọc màn hình, Supabase thật, FastDocs.
 
 ### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
 
