@@ -1458,7 +1458,7 @@ Chủ dự án chọn phương án 1 cho trang sách, thanh đi lại, màn hìn
 
 **Chưa có:** sửa lỗi (cần kế hoạch được duyệt); gắn `modern` vào FastDocs; bản in.
 
-Kế hoạch sửa F1 đến F3 trước khi đóng mốc (chờ duyệt): [xem tổng thể M7, phần 2](../reviews/2026-12-03-m7-overall.md#2-kế-hoạch-sửa).
+Kế hoạch sửa F1 đến F3 trước khi đóng mốc (duyệt 03/12/2026, đã sửa, chờ bạn kiểm): [xem tổng thể M7, phần 2](../reviews/2026-12-03-m7-overall.md#2-kế-hoạch-sửa).
 
 ##### Chủ dự án tự kiểm (nhóm 5, cũng là điều kiện đóng M7)
 

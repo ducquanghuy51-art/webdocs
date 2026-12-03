@@ -77,7 +77,7 @@ Quy tắc chính:
 
 Đầu file có `id` và `title`. Thân bài viết bằng Markdown cộng **các thẻ đã đăng ký** (33 loại khối như `Definition`, `Theorem`, `Example`, `Exercise`, `Figure`, `Simulation`, `Audio`, `Video`...) và thẻ dẫn chiếu `<Ref to="id" />`. Công thức viết bằng `$...$` và `$$...$$`. Chỉ dùng thẻ đã đăng ký, thuộc tính là giá trị tĩnh: **không** `import`, `export`, biểu thức JavaScript. Toàn bộ cú pháp ở [syntax.md](../authoring/syntax.md).
 
-File bài chỉ mô tả **nội dung là gì**; hình dáng do theme `classic` quyết định.
+File bài chỉ mô tả **nội dung là gì**; hình dáng do theme mà cuốn khai trong `book.yaml` (`classic` hoặc `modern`) quyết định.
 
 ### 4.3 Các loại nội dung kèm theo
 
@@ -208,7 +208,7 @@ Web dùng thư viện (ví dụ web bán sách) mỗi khi có yêu cầu:
 1. Dựng **cổng đọc** một lần: `createReaderGate({ store, canRead })`. `store` là kho (thư mục máy hoặc Supabase); `canRead` là hàm của web trả lời "người này có quyền đọc bài/cuốn này không" (hỏi bảng quyền đọc, đọc phiên đăng nhập...).
 2. Mọi đường lấy nội dung đều đi qua cổng: `catalog` (danh mục, nhãn Khóa), `lesson` (nội dung bài), `asset` (ảnh), `media` (âm thanh, có Range), `simulation` (mô phỏng, kèm tiêu đề bảo mật bắt buộc), `search` (tìm kiếm), `preview` (xem nhanh dẫn chiếu).
 3. Cổng đọc `current.json`, tìm đúng `versions/rN`, kiểm quyền **mỗi lần gọi** (không nhớ kết quả), rồi trả nội dung. Không có quyền hoặc kiểm quyền lỗi thì trả màn hình khóa, **không bao giờ** trả nội dung. Chỉ đọc file có trong `manifest.json`.
-4. Web hiển thị bằng trình đọc của thư viện (`LessonView`, `BookToc`, `BookPage`, `LockedLesson`) với theme `classic`: người đọc đổi chủ đề giấy/nâu vàng/đêm, cỡ chữ, đánh dấu "đã học", bấm dẫn chiếu để xem nhanh, tìm kiếm (có dấu và không dấu).
+4. Web hiển thị bằng trình đọc của thư viện (`LessonView`, `BookToc`, `BookPage`, `LockedLesson`) với theme mà cuốn khai (`classic` hoặc `modern`): người đọc đổi chủ đề giấy/nâu vàng/đêm, cỡ chữ, đánh dấu "đã học", bấm dẫn chiếu để xem nhanh, tìm kiếm (có dấu và không dấu).
 5. Khách chưa mua tìm kiếm chỉ khớp tên bài và tên chương của bài khóa, không lộ nội dung.
 
 Cơ chế chi tiết (ba tầng store, gate, thành phần React, và ranh giới thư viện với web): mục 0 của [host-guide.md](../technical/host-guide.md). Thêm: [reader-gate.md](../technical/reader-gate.md), ví dụ chạy được ở `examples/host-next`.

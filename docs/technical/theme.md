@@ -1,6 +1,8 @@
-# Theme `classic`
+# Theme `classic` và `modern`
 
-Tên ở dự án cũ: `co-dien`. Theme có chữ, màu, bố cục, kiểu dáng mọi khối, thanh đi lại, trang sách và trang phụ. Từng phần được chủ dự án xác nhận ở mốc ghi trong tiêu đề mục.
+Sách chọn giao diện bằng `theme` trong `book.yaml`. Các mục từ đầu đến hết mục 6 nói về `classic` (riêng cách dựng công thức ở mục 5 dùng chung cho cả hai); `modern` ở [phần cuối](#theme-modern-m7).
+
+Tên ở dự án cũ của `classic`: `co-dien`. Theme này có chữ, màu, bố cục, kiểu dáng mọi khối, thanh đi lại, trang sách và trang phụ. Từng phần được chủ dự án xác nhận ở mốc ghi trong tiêu đề mục.
 
 ## 1. Cách dùng
 
@@ -170,7 +172,7 @@ Chiều cao đo từ EB Garamond. **Đổi phông chữ của theme thì phải 
 
 `/compare/<sách>/<bài>` đặt bản mới cạnh một trang dựng lại từ CSS mẫu cũ (`demo/app/reference/original-co-dien.css`, chép nguyên văn; CSS này trỏ tới phông STIX nên `@fontsource/stix-two-math` còn là công cụ phát triển, **không đi theo gói**). **Đây không phải trang cũ đang chạy:** cách ghép thẻ HTML của trang đối chiếu do dự án này viết. Công thức ở trang đối chiếu cũng dựng theo cách đang dùng, nên **không dùng nó để so phông công thức** với bản cũ. Khối, nhãn, bố cục ở bản mới còn khác vì chưa tới nhóm 2, 3.
 
-# Theme `modern` (M7, đang làm)
+# Theme `modern` (M7)
 
 Hướng nhìn M-A "Phẳng", chủ dự án chọn ngày 03/12/2026. Sách chọn bằng `theme: modern` trong `book.yaml`; web áp bằng `BookTheme` và nạp `mdx-books/themes/modern.css`. Mã ở `src/reader/themes/modern/`.
 
