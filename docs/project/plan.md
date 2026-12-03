@@ -218,7 +218,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **Sách kiểm thử đầy đủ** (chen ngang, **đạt 02/12/2026**) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
 | **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
 | **M7** (**đã đóng 03/12/2026**) | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đến 5 đạt |
-| **M8** (đang làm, nhóm 1) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
+| **M8** (đang làm; nhóm 1 đạt) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
 | **Về sau** | Lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -1472,7 +1472,7 @@ Kế hoạch sửa F1 đến F3 trước khi đóng mốc (duyệt 03/12/2026, �
 
 **Không kiểm được:** Firefox, Safari (trừ khi điện thoại thử dùng Safari), bản in, trình đọc màn hình, Supabase thật, FastDocs.
 
-### M8: theme `notebook` (duyệt 03/12/2026: N1-B, N2 đồng ý; đang làm nhóm 1)
+### M8: theme `notebook` (duyệt 03/12/2026: N1-B, N2 đồng ý; nhóm 1 đạt, tiêu chí nhóm 2 chờ duyệt)
 
 Việc lấy từ dòng "Về sau", chủ dự án yêu cầu viết tiêu chí ngày 03/12/2026. `notebook` là giao diện thứ ba cho nội dung sách, theo tinh thần **sổ tay, vở ghi** (tên ở dự án cũ: `so-tay`). `classic`, `modern` không đổi.
 
@@ -1531,6 +1531,42 @@ Chỉ dựng kiểu cho phần đủ để so sánh: đầu bài, đoạn văn, 
 | 6 | `npm run check` | Đạt |
 
 **Không kiểm được:** điện thoại thật, Firefox, Safari, bản in.
+
+#### Nhóm 1: kết quả
+
+**Chủ dự án chọn N-A "Vở ô li"** ngày 03/12/2026. Theo bảng chia nhóm ("Đạt khi: bạn chọn một phương án"), nhóm 1 **đạt**.
+
+#### Nhóm 2: nền, `theme: notebook` dùng được (viết 03/12/2026; **chờ bạn duyệt**, chưa làm)
+
+**Việc AI làm:**
+
+1. `book.yaml` nhận `theme: notebook` bên cạnh `classic`, `modern`; giá trị khác vẫn báo lỗi. Giữ định dạng dữ liệu 11, gói lên 0.32.0.
+2. Thư viện có thêm `mdx-books/themes/notebook.css`; trình đọc tự áp đúng theme mà cuốn sách khai.
+3. Theme `notebook` theo N-A: nền kẻ ô mờ; tiêu đề và nhãn khối bằng Patrick Hand, thân bài Nunito, mã Source Code Pro; ba chế độ Giấy, Sepia, Đêm; bốn cỡ chữ (16, 18, 21, 24; "Vừa" là 18); cột đọc, ghi chú ra lề khi vùng đọc rộng; đầu bài, đoạn văn, tiêu đề mục, công thức; năm khối đã xem ở nhóm 1 (định nghĩa, định lý, ví dụ, lưu ý, hình) trong khung nét mảnh.
+4. Đầu bài **đầu chương** là chi tiết nổi bật chưa xem ở nhóm 1: AI dựng 2 phương án đặt cạnh nhau trên trang `/notebook-opening`, tạm dùng một, bạn chọn sau.
+5. Tạo cuốn mẫu nhỏ `books/notebook-sample` (hai chương ngắn, chỉ chữ và hình vẽ bằng mã): có ghi chú, năm khối trên, **một bài tập có lời giải** và **công thức có chữ tiếng Việt**. Nội dung do AI soạn chỉ để thử hiển thị, ghi rõ trong mô tả sách.
+6. `@fontsource/patrick-hand` và `@fontsource/nunito` chuyển thành thư viện đi kèm gói (đã duyệt ở N2). Gỡ `@fontsource/itim` (chỉ N-B dùng), trang nháp `/theme-drafts` và test của nó (vẫn còn trong lịch sử git).
+7. Nút "Giao diện" của web xem trước thêm `notebook`.
+
+**Đạt được:** một cuốn khai `theme: notebook` mở ra bằng giao diện N-A, đổi được màu và cỡ chữ; sách `classic`, `modern` y như trước.
+
+**Chưa có:** kiểu cho các khối còn lại, bài tập, lời giải (nhóm 3); thanh đi lại, mục lục, tìm kiếm, bảng tùy chọn đọc, trang sách, trang phụ, màn hình khóa, khối tương tác (nhóm 4; trong lúc đó chúng hiện dạng thô của trình duyệt nhưng bấm được); gắn vào FastDocs.
+
+**Kiểm bằng cách nào:** test: trình biên dịch nhận `notebook`, từ chối giá trị lạ; dữ liệu sách `classic` không đổi; bản đăng và cổng đọc cho web biết theme của cuốn; máy chủ web xem trước dựng đúng `notebook` ngay từ đầu; độ tương phản của `notebook.css` ở ba chế độ từ 4,5:1, gồm cả trên đường kẻ ô; phông đủ chữ tiếng Việt ở mọi độ đậm được dùng; không tải phông từ dịch vụ ngoài; gói đóng có đủ CSS và phông. `npm run check` và `npm run test:host` đạt. AI mở trang ở ba cỡ, xem cả **lúc trang đang nạp**.
+
+##### Chủ dự án tự kiểm (nhóm 2)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | `npm run dev`, mở cuốn mẫu `notebook`, vào một bài | Giao diện N-A: nền kẻ ô, tiêu đề chữ viết tay, năm khối đóng khung |
+| 2 | "Tùy chọn đọc": đổi ba màu, bốn cỡ chữ, rồi tải lại trang | Đổi ngay; tải lại vẫn giữ, không chớp giao diện khác |
+| 3 | Đổi khung điện thoại, máy tính bảng, máy tính, máy tính rộng | Không cuộn ngang cả trang; ở khung rộng ghi chú nằm ở lề |
+| 4 | Mở trang `/notebook-opening` | Hai phương án đầu chương; bạn chọn một |
+| 5 | Mở một cuốn `classic` và cuốn `modern-sample` | Y như trước |
+| 6 | Dùng nút "Giao diện" đổi một cuốn bất kỳ sang `notebook`, tải lại, rồi về "theo sách" | Giao diện đổi theo, không chớp; file sách không bị sửa |
+| 7 | `npm run check` | Đạt |
+
+**Không kiểm được:** điện thoại thật, Firefox, Safari, bản in, FastDocs.
 
 ### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
 
