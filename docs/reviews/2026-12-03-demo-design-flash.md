@@ -48,7 +48,7 @@ Claude Code (Claude Sonnet 5.5), 03/12/2026, mốc git `8d3930f`, gói 0.31.4.
 
 ## 2. Kế hoạch sửa
 
-Viết ngày 03/12/2026 theo yêu cầu "tìm cách khắc phục". **Chưa duyệt, chưa sửa gì.**
+Viết ngày 03/12/2026 theo yêu cầu "tìm cách khắc phục". **Duyệt cách A và sửa cùng ngày; F1 chờ bạn kiểm.**
 
 ### Các cách
 
@@ -64,7 +64,7 @@ Không đề xuất tắt hiệu ứng mở bài của `classic`: làm vậy tra
 
 | Mã | Xử lý | Làm gì, ở file nào (hoặc lý do) | Chủ dự án tự kiểm: thao tác, phải thấy | Trạng thái |
 |---|---|---|---|---|
-| F1 | Sửa | `demo/components/theme-choice.tsx`: nút "Giao diện" ghi cả `localStorage` (để các khung đổi theo ngay như cũ) lẫn cookie `mdx-demo-design`; khi mở trang mà đã có lựa chọn cũ nhưng chưa có cookie thì ghi cookie. `demo/lib/` thêm một hàm đọc cookie ở máy chủ, giá trị lạ coi là "Theo sách". `demo/app/frame/[book]/page.tsx`, `demo/app/frame/[book]/[lesson]/page.tsx`: truyền giá trị đó vào `TrialArea` làm giá trị đầu. Thêm test cho việc chọn giao diện | `npm run dev`, mở "Giải tích qua mô hình", vào bài "Con lắc đơn", bấm "modern", tải lại vài lần: ngay hình đầu tiên đã là `modern`, không còn bóng chữ giữa trang kiểu `classic`. Chuyển bài trong khung cũng vậy. Bấm "Theo sách": trở lại `classic`, đầu chương hiện dần như cũ | Chưa làm |
+| F1 | Sửa | `demo/components/theme-choice.tsx`: nút "Giao diện" ghi cả `localStorage` (để các khung đổi theo ngay như cũ) lẫn cookie `mdx-demo-design`; khi mở trang mà đã có lựa chọn cũ nhưng chưa có cookie thì ghi cookie. `demo/lib/` thêm một hàm đọc cookie ở máy chủ, giá trị lạ coi là "Theo sách". `demo/app/frame/[book]/page.tsx`, `demo/app/frame/[book]/[lesson]/page.tsx`: truyền giá trị đó vào `TrialArea` làm giá trị đầu. Thêm test cho việc chọn giao diện | `npm run dev`, mở "Giải tích qua mô hình", vào bài "Con lắc đơn", bấm "modern", tải lại vài lần: ngay hình đầu tiên đã là `modern`, không còn bóng chữ giữa trang kiểu `classic`. Chuyển bài trong khung cũng vậy. Bấm "Theo sách": trở lại `classic`, đầu chương hiện dần như cũ | Chờ bạn kiểm |
 | F2 | Không sửa | Hiệu ứng thuộc `classic` đã duyệt; hết F1 thì không còn chạy ở trang `modern` | — | — |
 
 - **Thứ tự sửa:** một đợt.
@@ -72,9 +72,11 @@ Không đề xuất tắt hiệu ứng mở bài của `classic`: làm vậy tra
 - **Ảnh hưởng tới lộ trình:** M7 đã đóng; đây là sửa lỗi của web xem trước, làm khi bạn duyệt. Không chen mốc nào đang làm.
 - **Cần chủ dự án duyệt thêm:** không (không thêm thư viện). Cookie chỉ chứa một trong ba chữ `book`, `classic`, `modern`.
 - **Cách tạm dùng khi chưa sửa:** xem `modern` bằng cuốn `modern-sample` với "Theo sách".
+- **Kết quả AI tự kiểm sau khi sửa:** `npm run check` đạt (44 file, 967 test; test mới `tests/demo-design.test.ts`). HTML máy chủ gửi theo đúng cookie, giá trị lạ thì theo sách. Trên trình duyệt (`npm run dev`), bấm nút "modern" rồi đo: trang bài và trang sách chỉ có `modern` từ lần vẽ đầu; trường hợp lựa chọn cũ chưa có cookie chớp một lần (`classic` ở 149ms, `modern` ở 213ms), lần sau hết; chuyển bài trong khung vẫn `modern`; bấm "Theo sách" trở lại `classic`. Chưa đo bản build, Firefox, Safari, điện thoại thật.
 
 ## 3. Quyết định của chủ dự án
 
 | Ngày | Quyết định: duyệt mã nào, làm lúc nào |
 |---|---|
-| 03/12/2026 | Yêu cầu đánh giá, chỉ nguyên nhân và tìm cách khắc phục. Chờ duyệt kế hoạch |
+| 03/12/2026 | Yêu cầu đánh giá, chỉ nguyên nhân và tìm cách khắc phục |
+| 03/12/2026 | Duyệt cách A, bảo sửa F1. F2 không sửa |

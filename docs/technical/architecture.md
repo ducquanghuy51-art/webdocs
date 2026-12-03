@@ -44,6 +44,7 @@ mdx-book/
     lib/
       books.ts          [B3]  nơi duy nhất trong demo biết thư mục sách
       asset-url.ts      [M2]  địa chỉ ảnh của web xem trước
+      design-choice.ts, design-server.ts  [M7]  lựa chọn của nút "Giao diện", ghi cả vào cookie để máy chủ dựng đúng ngay
 
   src/                        mã thư viện
     core/               [B2]  (mỗi thư mục core, compiler, reader có index.ts là lối vào, thêm ở B4)

@@ -11,6 +11,7 @@ import { TrialArea } from "../../../../components/theme-choice";
 import { demoAssetUrl } from "../../../../lib/asset-url";
 import { demoMediaUrl, demoSimulationUrl } from "../../../../lib/simulation-url";
 import { loadLesson } from "../../../../lib/books";
+import { requestedDesign } from "../../../../lib/design-server";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +29,7 @@ export default async function LessonFramePage({
   const lessonHref = (id: string) => `/frame/${bookPath}/${encodeURIComponent(id)}`;
 
   return (
-    <TrialArea book={bookData}>
+    <TrialArea book={bookData} initialDesign={await requestedDesign()}>
       <main>
         <AutoRefresh version={version} />
         {entry && !entry.ok ? <ErrorBox problem={entry.problem} /> : null}

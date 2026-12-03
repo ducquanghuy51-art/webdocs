@@ -8,7 +8,7 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **Vị trí dự án:** `D:\Docs Business\Web Docs\mdx-book` (chuyển ngày 02/12/2026, giữ nguyên lịch sử git). Bản cũ ở `C:\Projects\mdx-book` và `D:\0. CSDL_Giao_Duc\mdx-book` chưa xóa; **chỉ làm việc ở vị trí mới**.
 - **Giai đoạn:** các mốc M0 đến M5 (gồm M3b) đã đóng (02/12/2026); **M6 (web bán sách) đã đóng ngày 03/12/2026** ở mức dữ liệu giả trên máy, với web FastDocs có sẵn; **M7 (theme `modern`) đã đóng ngày 03/12/2026**. Việc chen ngang "Sách kiểm thử đầy đủ" `calculus-models` đã Đạt (02/12/2026). Lộ trình còn dòng **"Về sau"**.
 - **Tốc độ trình đọc:** S0, F1, F2, F3-B, F5, G4, G2 **Đạt** (chủ dự án xác nhận 02/12/2026). Còn lại, không làm lúc này: Q1 (nhớ ngắn hạn `current.json`) chờ số đo với Supabase thật và `canReadMany` chờ web bán sách, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
-- **Đang chờ chủ dự án:** duyệt kế hoạch sửa lỗi [chớp giao diện ở web xem trước](../reviews/2026-12-03-demo-design-flash.md); sau đó chọn việc tiếp theo trong dòng "Về sau" của lộ trình. Việc theo dõi bên dưới không chặn.
+- **Đang chờ chủ dự án:** kiểm bản sửa lỗi [chớp giao diện ở web xem trước](../reviews/2026-12-03-demo-design-flash.md) (F1); sau đó chọn việc tiếp theo trong dòng "Về sau" của lộ trình. Việc theo dõi bên dưới không chặn.
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ đó AI không đọc, không chờ, không sửa dự án nào bên ngoài, trừ ngoại lệ sửa `fastdocs` để gắn mdx-books ([AGENTS.md](../../AGENTS.md) mục 1).
 - **Việc tiếp theo theo lộ trình:** dòng "Về sau" (`notebook`, lật trang, ghi chú, thanh toán tự động); chưa chọn, chưa có tiêu chí, chưa làm.
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật; (7) sau M6, trước khi bán thật: đăng nhập thật, Supabase thật (gồm lưu dấu đã học), thanh toán thật; **F5 của [xem tổng thể M6](../reviews/2026-12-03-m6-overall.md) phải xử lý trước khi mở thanh toán**; F3, F4, F6 và lỗi nút đè ở trang đọc sách cũ của FastDocs để sau; thử trên điện thoại thật, Firefox, Safari.
@@ -75,6 +75,14 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M7 Theme `modern` | **Đạt** (đã đóng) | 03/12/2026 | `e4eb621` |
 
 ## Nhật ký
+
+### 03/12/2026: sửa lỗi chớp giao diện ở web xem trước (Chờ bạn kiểm)
+
+- **Đã làm:** chủ dự án duyệt cách A. Nút "Giao diện" ghi lựa chọn vào cả cookie `mdx-demo-design`; trang trong khung đọc cookie ở máy chủ và dựng đúng giao diện ngay. Chỉ sửa web xem trước, thêm `tests/demo-design.test.ts`; thư viện và gói không đổi.
+- **Cách xem:** `npm run dev`, mở bài "Con lắc đơn" của "Giải tích qua mô hình", bấm "modern", tải lại vài lần: hình đầu tiên đã là `modern`. Lựa chọn bấm từ trước khi sửa còn chớp thêm một lần.
+- **Đã kiểm:** `npm run check` (967 test) đạt; đo trên trình duyệt (chi tiết ở bản đánh giá). **Chưa kiểm:** bản build, Firefox, Safari, điện thoại thật.
+- **Lỗi, chỗ vướng:** không.
+- **Việc tiếp theo:** chủ dự án kiểm.
 
 ### 03/12/2026: đánh giá lỗi chớp giao diện ở web xem trước
 

@@ -9,6 +9,17 @@ import {
   isClassicThemeId,
   type ClassicThemeId,
 } from "../../src/reader/themes/classic/theme-root";
+import {
+  DESIGN_KEY,
+  DESIGNS,
+  designCookie,
+  designFromCookies,
+  isDesignChoice,
+  type DesignChoice,
+} from "../lib/design-choice";
+
+/** Bản ghi thứ hai của một lựa chọn, ở nơi máy chủ đọc được. Phải là đối tượng cố định. */
+type Mirror<T> = { load: () => T | undefined; save: (value: T) => void };
 
 /**
  * Một lựa chọn dùng chung cho trang ngoài và các khung nhúng: khi một trang đổi, trình
@@ -18,6 +29,7 @@ function useStoredChoice<T extends string>(
   key: string,
   isValid: (value: unknown) => value is T,
   fallback: T,
+  mirror?: Mirror<T>,
 ): [T, (value: T) => void] {
   const [choice, setChoice] = useState<T>(fallback);
 
@@ -25,7 +37,14 @@ function useStoredChoice<T extends string>(
     const read = () => {
       try {
         const stored = window.localStorage.getItem(key);
-        if (isValid(stored)) setChoice(stored);
+        if (isValid(stored)) {
+          setChoice(stored);
+          // Lựa chọn đã bấm từ trước mà máy chủ chưa biết thì ghi bù.
+          mirror?.save(stored);
+          return;
+        }
+        const mirrored = mirror?.load();
+        if (mirrored !== undefined) setChoice(mirrored);
       } catch {
         // Trình duyệt chặn lưu trữ: giữ giá trị mặc định.
       }
@@ -33,10 +52,12 @@ function useStoredChoice<T extends string>(
     read();
     window.addEventListener("storage", read);
     return () => window.removeEventListener("storage", read);
-  }, [key, isValid]);
+  }, [key, isValid, mirror]);
 
   const choose = (next: T) => {
     setChoice(next);
+    // Ghi trước localStorage: khung nhúng đổi theo sự kiện "storage" và có thể tải lại ngay.
+    mirror?.save(next);
     try {
       window.localStorage.setItem(key, next);
     } catch {
@@ -74,18 +95,16 @@ export function ThemeButtons({
   );
 }
 
-const DESIGNS = [
-  { id: "book", label: "Theo sách" },
-  { id: "classic", label: "classic" },
-  { id: "modern", label: "modern" },
-] as const;
-
-type DesignChoice = (typeof DESIGNS)[number]["id"];
-
-const isDesignChoice = (value: unknown): value is DesignChoice => DESIGNS.some((item) => item.id === value);
+const designMirror: Mirror<DesignChoice> = {
+  load: () => designFromCookies(document.cookie),
+  save: (design) => {
+    document.cookie = designCookie(design);
+  },
+};
 
 /** Giao diện đang xem thử ở web xem trước. Không sửa file sách. */
-const useDesignChoice = () => useStoredChoice<DesignChoice>("mdx-books.demo-design", isDesignChoice, "book");
+const useDesignChoice = (initial: DesignChoice = "book") =>
+  useStoredChoice<DesignChoice>(DESIGN_KEY, isDesignChoice, initial, designMirror);
 
 export function DesignButtons() {
   const [design, choose] = useDesignChoice();
@@ -113,9 +132,20 @@ export function ThemedArea({ book, children }: { book?: ThemedBook; children: Re
   );
 }
 
-/** Như `ThemedArea`, nhưng cho phép nút "Giao diện" đổi thử. Chỉ dùng cho khung xem trước bài, sách. */
-export function TrialArea({ book, children }: { book?: ThemedBook; children: ReactNode }) {
-  const [design] = useDesignChoice();
+/**
+ * Như `ThemedArea`, nhưng cho phép nút "Giao diện" đổi thử. Chỉ dùng cho khung xem trước bài, sách.
+ * `initialDesign` do máy chủ đọc từ cookie, để lần vẽ đầu đã đúng giao diện.
+ */
+export function TrialArea({
+  book,
+  initialDesign,
+  children,
+}: {
+  book?: ThemedBook;
+  initialDesign?: DesignChoice;
+  children: ReactNode;
+}) {
+  const [design] = useDesignChoice(initialDesign);
   const shown: ThemedBook = design === "book" ? book : design === "modern" ? { theme: "modern" } : {};
   return <ThemedArea book={shown}>{children}</ThemedArea>;
 }

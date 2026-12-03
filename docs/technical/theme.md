@@ -198,4 +198,4 @@ Hướng nhìn M-A "Phẳng", chủ dự án chọn ngày 03/12/2026. Sách ch�
 | Cạm bẫy, trường hợp biên, phản ví dụ | Dấu tam giác, màu `--warn` |
 | Bài tập | Kẻ màu nhấn ở trên, kẻ mảnh ở dưới; gợi ý và lời giải là các hàng đóng mở |
 - Chiều cao chữ Việt trong công thức đo theo EB Garamond (mục 5); với Inter chữ không đè nét nhưng khoảng hở dưới `\overline` rất hẹp.
-- Web xem trước có nút "Giao diện: Theo sách, classic, modern" để thử một cuốn bất kỳ mà không sửa file.
+- Web xem trước có nút "Giao diện: Theo sách, classic, modern" để thử một cuốn bất kỳ mà không sửa file. Lựa chọn ghi cả vào cookie `mdx-demo-design`, nên máy chủ dựng đúng giao diện ngay từ lần vẽ đầu.
