@@ -4,6 +4,8 @@ Theo quy tắc ở [AGENTS.md](../../AGENTS.md), mục "Lựa chọn nhỏ chưa
 
 | Ngày | Chọn gì | Vì sao | Xem ở đâu | Trạng thái |
 |---|---|---|---|---|
+| 03/12/2026 | `modern`, khối bổ trợ: phương án 1 "Dấu hình" (dấu vuông, thoi, tròn, tam giác trước nhãn màu) và phương án 2 "Nền nhạt" (mỗi nhóm một lớp nền). Tạm dùng 1 | Chi tiết nổi bật. Phương án 1 giữ đúng tinh thần M-A "Phẳng" | `npm run dev`, trang `/modern-blocks` | **Chờ chủ dự án chọn** |
+| 03/12/2026 | `modern`, bài tập: phương án 1 "Kẻ trên dưới" và phương án 2 "Khung viền" (khung bo góc, nút tròn cho gợi ý, lời giải). Tạm dùng 1 | Chi tiết nổi bật. Phương án 1 không đóng thẻ, đúng M-A | `npm run dev`, trang `/modern-blocks` | **Chờ chủ dự án chọn** |
 | 03/12/2026 | `modern`, đầu bài đầu chương: phương án 1 "Dòng chữ" (chữ nhỏ "Chương I", tên chương lớn, kẻ ngang, tên bài) và phương án 2 "Số lớn" (số La Mã rất lớn canh giữa). Tạm dùng 1 | Chi tiết nổi bật. Số "I" bằng chữ không chân trông như một vạch, nên tạm dùng 1 | Bài mở đầu mỗi chương của `modern-sample` | **Chủ dự án đã chọn phương án 1** ngày 03/12/2026; trang so `/modern-opening` đã gỡ |
 | 03/12/2026 | `modern`: bốn cỡ chữ 16, 18, 21, 24px; cột đọc 36em; ghi chú lề rộng 218px | Theo tiêu chí nhóm 2 và hướng M-A | Sách `modern-sample` | Đã áp dụng |
 | 03/12/2026 | Theme `modern`, hướng nhìn: ba phương án M-A "Phẳng", M-B "Thẻ", M-C "Tạp chí" | Chi tiết nổi bật, cần chọn bằng mắt | `npm run dev`, trang `/theme-drafts` | **Chủ dự án đã chọn M-A** ngày 03/12/2026 |

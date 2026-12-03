@@ -2,6 +2,11 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## 0.31.2: giao diện `modern`, các khối (M7 nhóm 3)
+- Không phá vỡ: `FORMAT_VERSION` giữ 11; cú pháp, dữ liệu, giao diện `classic` không đổi.
+- `modern` có kiểu cho mọi khối nội dung, bài tập, gợi ý, lời giải, nhiều cách giải, thuật toán từng bước, danh sách, bảng, đoạn mã, tài liệu tham khảo, dẫn chiếu và ô xem nhanh. Thêm biến màu `--warn` (nhóm khối "coi chừng").
+- Còn chưa có kiểu: đi lại, mục lục, tìm kiếm, tùy chọn đọc, trang sách, danh sách định lý, mô phỏng, âm thanh, video.
+
 ## 0.31.1: giao diện `modern`, phần nền (M7 nhóm 2)
 - Không phá vỡ: `FORMAT_VERSION` giữ 11.
 - `book.yaml` nhận `theme: modern`. `book.json` và `manifest.json` có thêm trường **tùy chọn** `theme`, chỉ ghi khi khác `classic`. Web dùng gói cũ vẫn đọc được sách `modern` nhưng hiện bằng `classic` mà không báo.

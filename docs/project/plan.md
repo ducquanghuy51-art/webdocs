@@ -217,7 +217,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M5. Tương tác** (**đã đóng 02/12/2026**) | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng (gồm thử iframe `sandbox` với bài đăng lên Supabase, chuyển từ M3 ngày 02/12/2026) | Mỗi loại có ví dụ trong sách mẫu |
 | **Sách kiểm thử đầy đủ** (chen ngang, **đạt 02/12/2026**) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
 | **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
-| **M7** | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1, 2 đạt; tiêu chí nhóm 3 chờ bạn duyệt |
+| **M7** | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1, 2 đạt; nhóm 3 chờ bạn kiểm |
 | **Về sau** | `notebook`, lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -1348,7 +1348,7 @@ Chỉ dựng kiểu cho phần đủ để so sánh: đầu bài, đoạn văn, 
 
 Chủ dự án xác nhận **Đạt** ngày 03/12/2026.
 
-#### Nhóm 3: khối, bài tập, lời giải (viết 03/12/2026; **chờ bạn duyệt**)
+#### Nhóm 3: khối, bài tập, lời giải (viết 03/12/2026; **duyệt theo đề xuất ngày 03/12/2026**)
 
 **Việc AI làm:** tạo kiểu `modern` theo hướng M-A "Phẳng" (vạch màu, khoảng trắng, không đóng thẻ) cho mọi khối nội dung còn thiếu:
 
@@ -1380,7 +1380,7 @@ Chủ dự án xác nhận **Đạt** ngày 03/12/2026.
 | 3 | Ở một bài tập: mở lần lượt gợi ý, lời giải; đổi tab cách giải | Đúng thứ tự như ở `classic`; tab đang chọn thấy rõ |
 | 4 | Đổi ba màu; đổi khung điện thoại đến máy tính rộng; chọn cỡ "Rất lớn" | Chữ đọc rõ; không cuộn ngang cả trang (bảng, mã dài cuộn trong khung riêng) |
 | 5 | Bấm một dẫn chiếu | Ô xem nhanh theo kiểu `modern`, đóng được |
-| 6 | Mở trang so AI nêu | Hai phương án cho khối bổ trợ, hai cho bài tập; bạn chọn |
+| 6 | Mở trang so `/modern-blocks` | Hai phương án cho khối bổ trợ, hai cho bài tập; bạn chọn |
 | 7 | Chọn lại "Giao diện: classic" | Y như trước |
 | 8 | `npm run check` | Đạt |
 

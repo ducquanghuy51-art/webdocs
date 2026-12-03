@@ -37,6 +37,7 @@
   --accent: #1f5fbf;
   --accent-2: #7a3fb0;
   --accent-3: #0d6353;
+  --warn: #9a4b00;
 }
 
 :root[data-reader-theme="sepia"] [data-style="modern"],
@@ -51,6 +52,7 @@
   --accent: #1b4a8c;
   --accent-2: #653090;
   --accent-3: #0b5445;
+  --warn: #7c3a00;
 }
 
 :root[data-reader-theme="night"] [data-style="modern"],
@@ -65,6 +67,7 @@
   --accent: #82b1ff;
   --accent-2: #c8a2f2;
   --accent-3: #74d3bb;
+  --warn: #f2b071;
 }
 
 /* Cỡ chữ người đọc chọn. Cùng bốn mức với classic, giá trị riêng của modern. */

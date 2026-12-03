@@ -8,9 +8,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **Vị trí dự án:** `D:\Docs Business\Web Docs\mdx-book` (chuyển ngày 02/12/2026, giữ nguyên lịch sử git). Bản cũ ở `C:\Projects\mdx-book` và `D:\0. CSDL_Giao_Duc\mdx-book` chưa xóa; **chỉ làm việc ở vị trí mới**.
 - **Giai đoạn:** các mốc M0 đến M5 (gồm M3b) đã đóng (02/12/2026); **M6 (web bán sách) đã đóng ngày 03/12/2026** ở mức dữ liệu giả trên máy, với web FastDocs có sẵn. Việc chen ngang "Sách kiểm thử đầy đủ" `calculus-models` đã Đạt (02/12/2026). Lộ trình còn dòng **"Về sau"**.
 - **Tốc độ trình đọc:** S0, F1, F2, F3-B, F5, G4, G2 **Đạt** (chủ dự án xác nhận 02/12/2026). Còn lại, không làm lúc này: Q1 (nhớ ngắn hạn `current.json`) chờ số đo với Supabase thật và `canReadMany` chờ web bán sách, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
-- **Đang chờ chủ dự án:** duyệt **tiêu chí M7 nhóm 3** (khối, bài tập, lời giải) trong `plan.md`. Việc theo dõi bên dưới không chặn.
+- **Đang chờ chủ dự án:** kiểm **M7 nhóm 3** (bảng trong `plan.md`) và chọn phương án ở trang `/modern-blocks`. Việc theo dõi bên dưới không chặn.
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ đó AI không đọc, không chờ, không sửa dự án nào bên ngoài, trừ ngoại lệ sửa `fastdocs` để gắn mdx-books ([AGENTS.md](../../AGENTS.md) mục 1).
-- **Việc tiếp theo theo lộ trình:** M7 nhóm 3 (khối của `modern`): tiêu chí đã viết, **chờ duyệt**; chưa viết mã.
+- **Việc tiếp theo theo lộ trình:** M7 nhóm 3 (khối của `modern`) **chờ bạn kiểm**. Sau đó: viết tiêu chí nhóm 4 (đi lại, trang sách), duyệt rồi mới làm.
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật; (7) sau M6, trước khi bán thật: đăng nhập thật, Supabase thật (gồm lưu dấu đã học), thanh toán thật; **F5 của [xem tổng thể M6](../reviews/2026-12-03-m6-overall.md) phải xử lý trước khi mở thanh toán**; F3, F4, F6 và lỗi nút đè ở trang đọc sách cũ của FastDocs để sau; thử trên điện thoại thật, Firefox, Safari.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -69,9 +69,17 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M6 xem tổng thể (gồm sửa F1, F2) | **Đạt** | 03/12/2026 | `06fd675` (fastdocs) |
 | M7.1 Theme `modern`: chọn hướng nhìn | **Đạt** (chọn M-A) | 03/12/2026 | `b7e2c4f` |
 | M7.2 Theme `modern`: nền | **Đạt** | 03/12/2026 | `ccb60e1` |
-| M7.3 Theme `modern`: khối | Chưa làm | | |
+| M7.3 Theme `modern`: khối | **Chờ bạn kiểm** | | |
 
 ## Nhật ký
+
+### 03/12/2026: M7 nhóm 3, kiểu cho các khối của `modern` (Chờ bạn kiểm)
+
+- **Đã làm:** chủ dự án duyệt tiêu chí nhóm 3 theo đề xuất. `modern` có kiểu cho mọi khối nội dung, bài tập, gợi ý, lời giải, tab cách giải, thuật toán, danh sách, bảng, đoạn mã, tài liệu tham khảo, dẫn chiếu và ô xem nhanh; thêm màu `--warn`. Trang so `/modern-blocks` có hai phương án cho khối bổ trợ và hai cho bài tập (đang dùng phương án 1). Gói 0.31.2; định dạng, cú pháp, `classic` không đổi; không thêm thư viện.
+- **Cách xem:** `npm run dev`, làm theo bảng "Chủ dự án tự kiểm (nhóm 3)" trong `plan.md`.
+- **Đã kiểm:** `npm run check` đạt (43 file, 873 test; test mới thấy hỏng trước khi viết kiểu); `npm run test:host` đạt (37 bước). Trình duyệt: 28 trang của `block-samples` và `calculus-models` xem bằng `modern` ở bề rộng 375, 768, 945, 1280 với cỡ "Vừa" và "Rất lớn", đã mở gợi ý, lời giải: không trang nào cuộn ngang; mở gợi ý bằng `Enter`, đổi tab bằng phím mũi tên; xem bằng mắt một số trang ở ba màu và ô xem nhanh; hai phương án ở trang so.
+- **Chưa kiểm:** không xem bằng mắt từng trang ở mọi màu; độ tương phản của phương án 2 "Nền nhạt" (chỉ kiểm nếu bạn chọn); điện thoại thật, Firefox, Safari, bản in, trình đọc màn hình, FastDocs.
+- **Việc tiếp theo:** chủ dự án kiểm nhóm 3 và chọn hai phương án; sau đó viết tiêu chí nhóm 4.
 
 ### 03/12/2026: M7 nhóm 2 đạt; viết tiêu chí M7 nhóm 3
 

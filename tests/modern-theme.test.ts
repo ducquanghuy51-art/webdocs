@@ -119,7 +119,7 @@ describe("theme modern", () => {
     const body = theme.slice(start + selector.length, theme.indexOf("}", start));
     const colors = new Map([...body.matchAll(/(--[a-z0-9-]+):\s*(#[0-9a-f]{6});/g)].map((m) => [m[1]!, m[2]!]));
     const failures: string[] = [];
-    for (const text of ["--text", "--muted", "--accent", "--accent-2", "--accent-3"]) {
+    for (const text of ["--text", "--muted", "--accent", "--accent-2", "--accent-3", "--warn"]) {
       for (const background of ["--bg", "--surface", "--code-bg"]) {
         const front = colors.get(text);
         const back = colors.get(background);
@@ -151,5 +151,39 @@ describe("theme modern", () => {
   it("mọi quy tắc chỉ áp trong vùng modern, không đụng classic", () => {
     const all = ["theme.css", "fonts.css", "layout.css", "blocks.css"].map(css).join("\n");
     expect(all).not.toContain('data-style="classic"');
+  });
+});
+
+// M7 nhóm 3. Danh sách khối chép tay từ docs/authoring/syntax.md; mô phỏng, âm thanh, video
+// thuộc nhóm 4 (plan.md, "Nhóm 3: khối, bài tập, lời giải").
+describe("khối của theme modern", () => {
+  const blocks = () => css("blocks.css");
+
+  it.each([
+    "epigraph", "lead", "objectives",
+    "definition", "theorem", "lemma", "corollary", "proof", "example",
+    "intuition", "keyidea", "analysis", "note", "pitfall", "edgecase", "counterexample", "method", "summary", "remark",
+    "equation", "solutions", "way", "steps", "step",
+    "exercise", "hint", "solution",
+    "table", "figure", "reference", "code", "ref-preview",
+  ])("khối %s có kiểu", (name) => {
+    expect(blocks()).toContain(`[data-block="${name}"]`);
+  });
+
+  it.each(["tablist", "tab", "way-title", "summary", "reveal", "level", "table-scroll", "ref", "source", "actions", "notice"])(
+    "phần %s có kiểu",
+    (name) => {
+      expect(blocks()).toContain(`[data-part="${name}"]`);
+    },
+  );
+
+  it.each(["string", "number", "function"])("đoạn mã tô màu loại %s", (kind) => {
+    expect(blocks()).toContain(`[data-tok="${kind}"]`);
+  });
+
+  it("danh sách trong bài có kiểu; tab và dòng đóng mở cao đủ để chạm; tiêu điểm nhìn thấy được", () => {
+    expect(blocks()).toMatch(/\[data-part="lesson"\] :is\(ol, ul\)/);
+    expect(blocks().match(/min-height: 44px/g)?.length ?? 0).toBeGreaterThanOrEqual(3);
+    expect(blocks()).toContain(":focus-visible");
   });
 });

@@ -174,14 +174,25 @@ Chiều cao đo từ EB Garamond. **Đổi phông chữ của theme thì phải 
 
 Hướng nhìn M-A "Phẳng", chủ dự án chọn ngày 03/12/2026. Sách chọn bằng `theme: modern` trong `book.yaml`; web áp bằng `BookTheme` và nạp `mdx-books/themes/modern.css`. Mã ở `src/reader/themes/modern/`.
 
-| `theme` | Nền | Chữ | Màu nhấn | Định lý | Ví dụ |
-|---|---|---|---|---|---|
-| `paper` | `#ffffff` | `#1c2128` | `#1f5fbf` | `#7a3fb0` | `#0d6353` |
-| `sepia` | `#f4ead5` | `#33291c` | `#1b4a8c` | `#653090` | `#0b5445` |
-| `night` | `#12151a` | `#dce1e8` | `#82b1ff` | `#c8a2f2` | `#74d3bb` |
+| `theme` | Nền | Chữ | Màu nhấn | Định lý | Ví dụ | Coi chừng |
+|---|---|---|---|---|---|---|
+| `paper` | `#ffffff` | `#1c2128` | `#1f5fbf` | `#7a3fb0` | `#0d6353` | `#9a4b00` |
+| `sepia` | `#f4ead5` | `#33291c` | `#1b4a8c` | `#653090` | `#0b5445` | `#7c3a00` |
+| `night` | `#12151a` | `#dce1e8` | `#82b1ff` | `#c8a2f2` | `#74d3bb` | `#f2b071` |
 
 - Chữ thân bài và tiêu đề: Inter (đậm 600); mã: Source Code Pro. Cỡ chữ: 16, **18** (Vừa), 21, 24px. Test `tests/modern-theme.test.ts` giữ độ tương phản từ 4,5:1.
 - Cột đọc 36em; vùng đọc rộng từ 36em + 292px thì ghi chú ra lề phải.
-- Đã có kiểu: đầu bài, đoạn văn, tiêu đề, công thức (cả công thức đánh số), đoạn dẫn nhập, định nghĩa, định lý, ví dụ, hình. **Chưa có:** các khối còn lại (nhóm 3); đi lại, mục lục, tìm kiếm, tùy chọn đọc, xem nhanh, trang sách, khối tương tác (nhóm 4).
+- Đã có kiểu: đầu bài, chữ thường, công thức, mọi khối nội dung, bài tập, bảng, đoạn mã, tài liệu tham khảo, dẫn chiếu và ô xem nhanh. **Chưa có** (nhóm 4): đi lại, mục lục, tìm kiếm, tùy chọn đọc, trang sách, danh sách định lý, mô phỏng, âm thanh, video.
+- Cách phân biệt khối (nhóm 3):
+
+| Khối | Cách trình bày |
+|---|---|
+| Định nghĩa; định lý, bổ đề, hệ quả; ví dụ | Vạch màu bên trái (màu nhấn; màu định lý; màu ví dụ) |
+| Mục tiêu, tổng kết | Dấu vuông trước nhãn, kẻ ngang trên và dưới |
+| Dạng toán và phương pháp | Dấu vuông, màu nhấn |
+| Trực giác, ý tưởng chìa khóa, phân tích | Dấu thoi, màu ví dụ |
+| Lưu ý, nhận xét | Dấu tròn, màu chữ phụ |
+| Cạm bẫy, trường hợp biên, phản ví dụ | Dấu tam giác, màu `--warn` |
+| Bài tập | Kẻ màu nhấn ở trên, kẻ mảnh ở dưới; gợi ý và lời giải là các hàng đóng mở |
 - Chiều cao chữ Việt trong công thức đo theo EB Garamond (mục 5); với Inter chữ không đè nét nhưng khoảng hở dưới `\overline` rất hẹp.
 - Web xem trước có nút "Giao diện: Theo sách, classic, modern" để thử một cuốn bất kỳ mà không sửa file.
