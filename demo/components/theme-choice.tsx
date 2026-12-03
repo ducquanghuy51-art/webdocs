@@ -13,7 +13,7 @@ import {
  * Một lựa chọn dùng chung cho trang ngoài và các khung nhúng: khi một trang đổi, trình
  * duyệt gửi sự kiện "storage" cho các khung cùng địa chỉ.
  */
-function useStoredChoice<T extends string>(
+export function useStoredChoice<T extends string>(
   key: string,
   isValid: (value: unknown) => value is T,
   fallback: T,

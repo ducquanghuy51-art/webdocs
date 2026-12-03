@@ -217,7 +217,8 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M5. Tương tác** (**đã đóng 02/12/2026**) | Video, âm thanh, component `fast*` tương tác, 3D, cấu tạo phân tử, mô phỏng (gồm thử iframe `sandbox` với bài đăng lên Supabase, chuyển từ M3 ngày 02/12/2026) | Mỗi loại có ví dụ trong sách mẫu |
 | **Sách kiểm thử đầy đủ** (chen ngang, **đạt 02/12/2026**) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
 | **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
-| **Về sau** | `modern`, `notebook`, lật trang, ghi chú, thanh toán tự động cho web bán sách | |
+| **M7** | Theme `modern`, xem mục "M7: theme `modern`" | Đang làm nhóm 1 |
+| **Về sau** | `notebook`, lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
 
@@ -1238,13 +1239,13 @@ Nếu bước nào trong bảng không làm được vì web lỗi, đó là m�
 
 **Đóng mốc M6** chỉ khi chủ dự án xác nhận: **đã xác nhận 03/12/2026.**
 
-### M7: theme `modern` (chủ dự án yêu cầu viết tiêu chí 03/12/2026; **chưa duyệt**)
+### M7: theme `modern` (viết tiêu chí và **duyệt theo đề xuất** ngày 03/12/2026: T1-B, T2-A, T3 đồng ý)
 
 Việc đầu tiên lấy từ dòng "Về sau". `modern` là bộ giao diện thứ hai cho nội dung sách, bên cạnh `classic`. `classic` không đổi.
 
 **Một điều đã thấy khi viết tiêu chí:** mục 3.6 nói mẫu cũ nằm ở dự án cũ; trên máy này AI **không thấy** các thư mục cũ ghi trong `AGENTS.md` (`D:\0. Web Development`, `D:\1. mdx-books`). Vì vậy chưa có mẫu `hien-dai` để chép.
 
-#### Quyết định (cần duyệt)
+#### Quyết định (đã chốt: T1-B, T2-A, T3 đồng ý thêm hai phông)
 
 - **T1. Mẫu thiết kế lấy từ đâu:**
   - **A: bạn đưa bản cũ `hien-dai`** (thư mục hoặc file CSS, AI chỉ đọc rồi chép vào dự án). Được: giữ đúng giao diện bạn đã quen. Mất: cần bạn tìm lại file.
