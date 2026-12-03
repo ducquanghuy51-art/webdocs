@@ -218,7 +218,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **Sách kiểm thử đầy đủ** (chen ngang, **đạt 02/12/2026**) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
 | **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
 | **M7** (**đã đóng 03/12/2026**) | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đến 5 đạt |
-| **M8** (đang làm; nhóm 1, 2, 3 đạt) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
+| **M8** (đang làm; nhóm 1 đến 4 đạt) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
 | **Về sau** | Lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -1472,7 +1472,7 @@ Kế hoạch sửa F1 đến F3 trước khi đóng mốc (duyệt 03/12/2026, �
 
 **Không kiểm được:** Firefox, Safari (trừ khi điện thoại thử dùng Safari), bản in, trình đọc màn hình, Supabase thật, FastDocs.
 
-### M8: theme `notebook` (duyệt 03/12/2026: N1-B, N2 đồng ý; nhóm 1, 2, 3 đạt; nhóm 4 chờ bạn kiểm)
+### M8: theme `notebook` (duyệt 03/12/2026: N1-B, N2 đồng ý; nhóm 1 đến 4 đạt; tiêu chí nhóm 5 chờ duyệt)
 
 Việc lấy từ dòng "Về sau", chủ dự án yêu cầu viết tiêu chí ngày 03/12/2026. `notebook` là giao diện thứ ba cho nội dung sách, theo tinh thần **sổ tay, vở ghi** (tên ở dự án cũ: `so-tay`). `classic`, `modern` không đổi.
 
@@ -1667,6 +1667,42 @@ Chủ dự án chọn phương án 1 cho khối bổ trợ và bài tập, và x
 | 10 | `npm run check` | Đạt |
 
 **Không kiểm được:** điện thoại thật, Firefox, Safari, bản in, trình đọc màn hình, Supabase thật, FastDocs.
+
+##### Nhóm 4: kết quả
+
+Chủ dự án chọn phương án 1 cho trang sách, thanh đi lại, màn hình khóa, và xác nhận **Đạt** ngày 03/12/2026.
+
+#### Nhóm 5: xem tổng thể M8, đóng mốc (viết 03/12/2026; **chờ bạn duyệt**, chưa làm)
+
+**Việc AI làm:** viết bản đánh giá `docs/reviews/2026-12-03-m8-overall.md` (phần 1: phát hiện F1, F2... kèm bằng chứng). Khi đánh giá **không sửa mã hay nội dung**. Muốn sửa phát hiện nào thì bạn bảo lập kế hoạch sửa, duyệt rồi mới sửa.
+
+| Xem gì | Bằng cách nào |
+|---|---|
+| `classic`, `modern` có bị đổi trong M8 không | So mã hai theme với mốc git trước M8 (`459f44f`) |
+| Mọi cuốn trong `books/` đọc được bằng `notebook` | AI mở từng trang bằng trình duyệt ở cỡ điện thoại, máy tính bảng, máy tính; ba chế độ màu; thêm cỡ chữ "Rất lớn" ở cỡ điện thoại |
+| Chữ đọc rõ trên trang thật | Đo màu chữ và nền ngay trên trang đã hiện, gồm chữ nằm đè lên đường kẻ ô (không chỉ đo bảng màu) |
+| Chữ Việt đủ dấu, không đè nhau | Xem tiêu đề, nhãn chữ viết tay và công thức có chữ tiếng Việt ở cuốn mẫu |
+| Dùng bằng bàn phím | Đi trọn một đường đọc: trang sách, mục lục, bài, bài tập, tìm kiếm (đi hết bằng phím Tab), bài khóa |
+| Lúc trang đang nạp | Trang máy chủ gửi đã đúng `notebook`, không hiện giao diện khác rồi mới đổi |
+| Không lộ bài khóa, gói cài được | `npm run check`, `npm run test:host`; dò câu của bài khóa ở sách `notebook-sample` đã đăng khi là khách |
+| `notebook` còn thiếu gì so với `classic`, `modern` | Liệt kê phần có kiểu ở hai theme kia mà `notebook` không có |
+| Chỗ đã thấy khi làm nhóm 4 | Dấu huyền lệch ở chữ "Chiều" trong mô phỏng "Con lắc đơn": tìm nguyên nhân, ghi thành phát hiện nếu đúng là lỗi |
+| Tài liệu khớp thực tế | Rà `theme.md`, `host-guide.md`, `book-structure.md`, `book-lifecycle.md`, `architecture.md`, `changelog.md`, `README.md` |
+
+**Đạt được:** một bản đánh giá nói rõ `notebook` dùng được đến đâu, còn hạn chế gì, cái nào nên sửa trước khi đóng.
+
+**Chưa có:** sửa lỗi (cần kế hoạch được duyệt); gắn `notebook` vào FastDocs; mô phỏng đổi màu theo chế độ; bản in.
+
+##### Chủ dự án tự kiểm (nhóm 5, cũng là điều kiện đóng M8)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Đọc bản đánh giá AI nêu | Mỗi phát hiện có bằng chứng; có mục "Chưa kiểm" |
+| 2 | `npm run dev`, đọc một cuốn bằng `notebook` từ trang sách đến trang cuối | Bạn chấp nhận được giao diện |
+| 3 | (Nếu có điều kiện) mở trên điện thoại thật cùng mạng Wi-Fi | Đọc được, bấm được; nếu không thử thì ghi là chưa kiểm |
+| 4 | Quyết: sửa phát hiện nào, hoặc đóng M8 | Quyết định được ghi vào bản đánh giá |
+
+**Không kiểm được:** Firefox, Safari (trừ khi điện thoại thử dùng Safari), bản in, trình đọc màn hình, Supabase thật, FastDocs.
 
 ### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
 
