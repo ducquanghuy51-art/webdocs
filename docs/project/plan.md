@@ -218,7 +218,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **Sách kiểm thử đầy đủ** (chen ngang, **đạt 02/12/2026**) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
 | **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
 | **M7** (**đã đóng 03/12/2026**) | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đến 5 đạt |
-| **Về sau** | `notebook`, lật trang, ghi chú, thanh toán tự động cho web bán sách | |
+| **Về sau** | `notebook` (tiêu chí M8 chờ duyệt, xem mục "M8: theme `notebook`"), lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
 
@@ -1470,6 +1470,66 @@ Kế hoạch sửa F1 đến F3 trước khi đóng mốc (duyệt 03/12/2026, �
 | 4 | Quyết: sửa phát hiện nào, hoặc đóng M7 | Quyết định được ghi vào bản đánh giá |
 
 **Không kiểm được:** Firefox, Safari (trừ khi điện thoại thử dùng Safari), bản in, trình đọc màn hình, Supabase thật, FastDocs.
+
+### M8: theme `notebook` (viết tiêu chí 03/12/2026; **chờ bạn duyệt**, chưa làm)
+
+Việc lấy từ dòng "Về sau", chủ dự án yêu cầu viết tiêu chí ngày 03/12/2026. `notebook` là giao diện thứ ba cho nội dung sách, theo tinh thần **sổ tay, vở ghi** (tên ở dự án cũ: `so-tay`). `classic`, `modern` không đổi.
+
+**Hai điều đã thấy khi viết tiêu chí:** (1) AI vẫn **không thấy** các thư mục cũ (`D:\0. Web Development`, `D:\1. mdx-books`) nên chưa có mẫu `so-tay` để chép. (2) Hiện **chưa cuốn sách nào cần** giao diện này; mốc này không đưa dự án gần hơn tới việc bán sách.
+
+**Giữ như đã quyết ở M7:** sách chọn bằng `theme: notebook` trong `book.yaml`; dữ liệu đăng ghi vào trường tùy chọn `theme` đã có, giữ định dạng 11. Hệ quả: web dùng gói cũ sẽ hiện sách `notebook` bằng `classic` mà không báo. Ba chế độ màu vẫn là Giấy, Sepia, Đêm.
+
+#### Quyết định cần bạn duyệt
+
+- **N1. Mẫu thiết kế lấy từ đâu:**
+  - **A: bạn đưa bản cũ `so-tay`** (thư mục hoặc file CSS; AI chỉ đọc rồi chép vào dự án). Được: giữ đúng giao diện bạn đã quen. Mất: bạn phải tìm lại file.
+  - **B (đề xuất nếu không còn bản cũ): AI thiết kế mới,** dựng 3 phương án để bạn chọn. Được: làm được ngay. Mất: không giống bản cũ.
+- **N2. Thêm phông (thư viện ngoài):** `@fontsource/patrick-hand`, `@fontsource/itim` (chữ kiểu viết tay, cho tiêu đề và nhãn) và `@fontsource/nunito` (chữ tròn, cho thân bài); cả ba bản 5.3.0, giấy phép OFL-1.1, đi kèm gói, không tải từ dịch vụ ngoài. Ở nhóm 1 chỉ là công cụ phát triển; nhóm 2 mới đưa phông được chọn vào gói. **Bộ chữ tiếng Việt của ba phông chưa được kiểm**: AI kiểm sau khi cài, phông nào thiếu dấu thì gỡ và báo bạn trước khi thay phông khác. Được: có đúng chất sổ tay. Mất: gói nặng thêm; chữ viết tay khó đọc nếu dùng cho đoạn dài, nên không dùng cho thân bài. Không đồng ý thì chỉ dùng Inter, EB Garamond đã có: không thêm gì, nhưng ít chất sổ tay.
+
+#### Chia nhóm
+
+| Nhóm | Nội dung | Đạt khi |
+|---|---|---|
+| 1. Chọn hướng nhìn | Trang xem trước đặt 3 phương án trên một bài thật | Bạn chọn một phương án |
+| 2. Nền | `theme: notebook` dùng được; phông, ba chế độ màu, bố cục, đầu bài; cuốn mẫu `books/notebook-sample` | Cuốn mẫu mở bằng `notebook` |
+| 3. Khối | Mọi loại khối, bài tập, lời giải | Mọi khối của `calculus-models` có kiểu |
+| 4. Đi lại và trang sách | Thanh đi lại, mục lục, tìm kiếm, tùy chọn đọc, trang sách, trang phụ, màn hình khóa, khối tương tác | Đọc trọn một cuốn bằng `notebook` |
+| 5. Xem tổng thể | Đánh giá, sửa nếu bạn duyệt, đóng mốc | Bạn duyệt |
+
+Mỗi nhóm từ 2 trở đi có tiêu chí riêng, duyệt trước khi làm. Gắn vào FastDocs **không** nằm trong mốc này.
+
+**Rút từ M7, sẽ ghi vào tiêu chí các nhóm sau:** cuốn mẫu có sẵn bài tập và chữ Việt trong công thức; nút "Giao diện" của web xem trước có thêm `notebook`; khi kiểm phải xem cả lúc trang **đang nạp**, không chỉ sau khi hiện xong.
+
+#### Nhóm 1: chọn hướng nhìn (viết theo N1-B)
+
+**Việc AI làm:** một trang trong web xem trước hiện **cùng một bài** của `calculus-models` theo 3 phương án, đổi qua lại được, có nút ba chế độ màu và khung điện thoại, máy tính bảng, máy tính:
+
+| Phương án | Tinh thần |
+|---|---|
+| N-A "Vở ô li" | Nền kẻ ô mờ, tiêu đề chữ viết tay, khối đóng khung nét mảnh |
+| N-B "Sổ ghi chép" | Nền kẻ dòng, vạch lề dọc, nhãn khối tô kiểu bút dạ quang |
+| N-C "Giấy dán" | Nền trơn, khối bổ trợ như mẩu giấy ghi chú dán vào trang |
+
+Chỉ dựng kiểu cho phần đủ để so sánh: đầu bài, đoạn văn, tiêu đề mục, định nghĩa, định lý, ví dụ, lưu ý, công thức, hình.
+
+**Đạt được:** bạn so được 3 phương án và chọn một (hoặc ghép: "nền của A, khối của B"). Lựa chọn ghi vào `docs/technical/ui-choices.md`.
+
+**Chưa có:** `theme: notebook` trong sách; thay đổi nào ở thư viện, cú pháp, định dạng dữ liệu; giao diện hoàn chỉnh.
+
+**Kiểm bằng cách nào:** test độ tương phản chữ trên nền, **gồm cả trên đường kẻ và nền tô**, cả 3 phương án, 3 chế độ màu, tính theo công thức WCAG viết trong test (chữ thường từ 4,5:1); test của `classic`, `modern` vẫn đạt; `npm run check` đạt; AI mở trang bằng trình duyệt ở 3 cỡ và xem chữ Việt có đủ dấu.
+
+##### Chủ dự án tự kiểm (nhóm 1)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | `npm run dev` ở mdx-book, mở địa chỉ AI nêu | Một bài thật, ba nút chọn N-A, N-B, N-C |
+| 2 | Bấm lần lượt ba phương án | Cùng nội dung, giao diện khác rõ; tiêu đề, nhãn, thân bài đủ dấu tiếng Việt |
+| 3 | Ở mỗi phương án bấm ba chế độ màu | Chữ đọc rõ, đường kẻ không làm rối chữ |
+| 4 | Đổi khung điện thoại, máy tính bảng, máy tính | Không cuộn ngang cả trang, không chữ đè nhau |
+| 5 | Mở cùng bài bằng đường đọc thường, và một bài `modern` | `classic`, `modern` y như trước |
+| 6 | `npm run check` | Đạt |
+
+**Không kiểm được:** điện thoại thật, Firefox, Safari, bản in.
 
 ### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
 
