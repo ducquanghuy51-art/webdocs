@@ -226,7 +226,7 @@ Hướng nhìn N-A "Vở ô li", chủ dự án chọn ngày 03/12/2026. Sách c
 
 - Đi lại, trang sách, khối tương tác (nhóm 4, gói 0.32.2; `navigation.css`, `book.css`):
 
-| Phần | Cách trình bày (phương án 1, đang dùng tạm, chờ chủ dự án chọn) |
+| Phần | Cách trình bày (phương án 1 của ba chi tiết, chủ dự án chọn ngày 03/12/2026) |
 |---|---|
 | Hàng đầu trang, chuyển bài | Mỗi mục là một thẻ đóng khung trên giấy trắng; mở ra thành tờ giấy viền màu nhấn |
 | Trang sách | Bìa bên trái, thông tin bên phải trong một nhãn vở; mục lục là tờ đóng khung, mỗi bài một dòng kẻ đứt; hẹp thì xếp dọc |

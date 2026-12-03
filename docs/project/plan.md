@@ -1651,6 +1651,8 @@ Chủ dự án chọn phương án 1 cho khối bổ trợ và bài tập, và x
 
 ##### Chủ dự án tự kiểm (nhóm 4)
 
+**Dòng 8 đã xong:** chủ dự án chọn **phương án 1** cho cả trang sách ("Nhãn vở bên bìa"), thanh đi lại ("Thẻ đóng khung") và màn hình khóa ("Phiếu đóng khung") ngày 03/12/2026; trang so `/notebook-pages` đã gỡ (còn trong lịch sử git).
+
 | # | Thao tác | Phải thấy |
 |---|---|---|
 | 1 | `npm run dev`, mở trang sách `calculus-models`, chọn "Giao diện: notebook" | Bìa, mô tả, nút đọc, mục lục theo kiểu vở ô li |
