@@ -92,7 +92,8 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 - **Đã làm:** `book:publish` vào `../fastdocs/.published`: `block-samples`, `calculus-models`, `derivative-showcase` lên **r2** (có `--allow-remove` đúng 9 mã khối đã gỡ cùng `fast*` cũ). `calculus-intro`, `derivative` không đổi trang nào nên giữ r1.
 - **Cách xem:** ở gốc Web Docs chạy `npm run dev`, mở http://localhost:3000, đăng nhập tài khoản mẫu, mở "Giải tích qua mô hình" và "Sách thử khối": không còn khối đồ thị cũ, các bài khác đọc bình thường.
 - **Đã kiểm:** `book:check` cả 5 sách: "Đăng được: không mất mã nào".
-- **Chưa kiểm:** chưa đọc sách đã đăng lại trên FastDocs bằng trình duyệt; chưa thử với Supabase thật. `fastdocs` còn thay đổi chưa commit (bạn tự commit).
+- **Đã mở xem (AI, vai Admin, chạy `next dev` ở :3000 rồi tắt):** `calculus-models` bài `continuity`, `tangent-line` và `block-samples` bài `sample-figures` đọc được, hình tay vẽ hiện đúng, không có khối lỗi.
+- **Chưa kiểm:** các bài còn lại của sách đăng lại; chưa thử với Supabase thật. Danh mục `/books` của FastDocs không liệt kê `calculus-models`, `block-samples` (chỉ mở được bằng địa chỉ `/read/<sách>/<bài>` với vai Admin). `fastdocs` còn thay đổi chưa commit (bạn tự commit).
 - **Việc tiếp theo:** chưa có bước được duyệt ("Về sau"); chủ dự án chọn.
 
 ### 07/12/2026: FastDocs nhận mdx-books 0.33.0
