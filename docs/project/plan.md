@@ -220,7 +220,8 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M7** (**đã đóng 03/12/2026**) | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đến 5 đạt |
 | **M8** (**đã đóng 07/12/2026**) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
 | **M9** (**đã đóng 07/12/2026**) | Web Docs chạy chung: lệnh chạy chung ở gốc, cập nhật FastDocs bằng một lệnh, gỡ tích hợp `fast*` cũ khỏi mdx-book, xem mục "M9: Web Docs chạy chung" | Nhóm 1 đến 3 đạt |
-| **Về sau** | Lật trang, ghi chú, thanh toán tự động cho web bán sách | |
+| **M10** (chờ duyệt tiêu chí) | Lật trang, xem mục "M10: lật trang" | Nhóm 1 đến 3 đạt |
+| **Về sau** | Ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
 
@@ -2782,6 +2783,51 @@ Bảng này cụ thể hóa dòng "3. Khối nền". Kiểu dáng lấy từ b�
 - Test tự động do chính AI viết, nên `npm run check` đạt **chưa đủ** chứng minh đúng. Các bảng trên là phần chủ dự án kiểm độc lập.
 - Các bảng trên không đánh giá được chất lượng mã bên trong. Muốn có ý kiến khác, có thể nhờ một công cụ AI khác đọc và nhận xét (chỉ đọc, không sửa).
 - Bước không đạt: AI sửa trong phạm vi bước đó. Nếu cần bỏ, dùng git quay về mốc của bước trước.
+
+### M10: lật trang (chờ duyệt, viết 07/12/2026)
+
+Việc lấy từ dòng "Về sau", chủ dự án chọn ngày 07/12/2026. **Lật trang** là một cách đọc thứ hai bên cạnh cuộn dọc: bài chia thành các "trang" bằng đúng một màn hình, bấm hoặc vuốt để sang trang. Cuộn dọc vẫn là mặc định, không đổi.
+
+**Phạm vi:** chỉ trình đọc (`reader`) của thư viện. Không đổi cú pháp bài, định dạng dữ liệu đăng, hay cú pháp `book.yaml`. Không gắn vào FastDocs trong mốc này; khi bạn chạy `sync:mdx-books`, FastDocs sẽ nhận nút mới cùng gói (lưu ý: đó là việc hiện ra, không phải việc của mốc).
+
+**Ba điều cần bạn quyết trước khi làm** (đã nêu hệ quả):
+
+- **L1. Cách chia trang.**
+  - **A (đề xuất): chia theo chiều cao màn hình.** Chữ chảy sang trang kế như sách giấy; cỡ chữ đổi hay xoay điện thoại thì chia lại. Khối không được cắt đôi (hình, bảng, công thức khối, khối mô phỏng, video, bài tập nằm trọn một trang). Mất: khối cao hơn một màn hình thì trang đó cuộn dọc bên trong.
+  - **B: mỗi mục (tiêu đề) một trang.** Đơn giản, ổn định. Mất: mục dài vẫn phải cuộn, mục ngắn để trống nhiều.
+- **L2. Hiệu ứng khi sang trang.** **(đề xuất) trượt ngang nhanh** (tự tắt khi máy bật "giảm chuyển động"). Cách khác: không hiệu ứng (nhanh nhất), hoặc lật 3D giả như giấy (đẹp nhưng nặng, dễ giật trên máy yếu, mất thêm một nhóm việc).
+- **L3. Nơi bật.** **(đề xuất) nút "Lật trang / Cuộn" trong bảng "Tùy chọn đọc"** (cùng chỗ với cỡ chữ và chế độ màu), nhớ lựa chọn như các tùy chọn đó. Mặc định vẫn là cuộn.
+
+#### Nhóm 1: nền (viết theo L1-A, L2 trượt, L3)
+
+**Việc AI làm:** chế độ lật trang cho một bài: chia trang, nút "Trước/Sau", phím mũi tên và Page Up/Down, vuốt ngang trên điện thoại, số trang "3 / 12", hết trang cuối của bài thì nút "Sau" sang bài kế (như thanh đi lại hiện có). Tùy chọn bật/tắt trong "Tùy chọn đọc". Cho cả ba theme (`classic`, `modern`, `notebook`) và ba chế độ màu.
+
+**Đạt được:** đọc trọn một bài của `calculus-models` bằng lật trang trên máy tính và khung điện thoại; không khối nào bị cắt đôi; đổi cỡ chữ thì chia lại và giữ đúng đoạn đang đọc; tắt lật trang thì về cuộn dọc như cũ.
+
+**Chưa có:** liên kết nội bộ, mục lục, tìm kiếm trong chế độ lật trang (nhóm 2); điện thoại thật.
+
+**Kiểm bằng cách nào:** test tính chia trang (khối không bị cắt; tổng trang đúng với dữ liệu mẫu do test tự dựng, không chép từ kết quả của mã); test phím, nút, số trang; test tùy chọn được nhớ và vẫn đúng khi đổi theme; test chế độ cuộn không đổi (các test cũ vẫn đạt); `npm run check`, `npm run test:host` đạt; AI mở bằng trình duyệt ở ba cỡ khung, ba theme, ba chế độ màu và xem cả lúc trang đang nạp.
+
+##### Chủ dự án tự kiểm (nhóm 1)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | `npm run dev` ở mdx-book, mở một bài, mở "Tùy chọn đọc", chọn "Lật trang" | Bài hiện từng trang, có "1 / N", nút Trước/Sau |
+| 2 | Bấm Sau, phím mũi tên phải, rồi Trước | Sang đúng trang, trượt nhanh; trang đầu không có Trước |
+| 3 | Đổi cỡ chữ | Số trang đổi, vẫn ở đoạn đang đọc |
+| 4 | Xem trang có hình, bảng, công thức khối | Không bị cắt đôi |
+| 5 | Sang trang cuối bấm Sau | Chuyển sang bài kế |
+| 6 | Chọn "Cuộn" | Về cuộn dọc như trước |
+
+#### Nhóm 2: ăn khớp với tính năng khác (tiêu chí viết kỹ khi nhóm 1 đạt)
+
+Mục lục, liên kết nội bộ (`#fig-...`, tham chiếu chéo), kết quả tìm kiếm, nhớ vị trí đọc, tiến độ, khối tương tác (mô phỏng, video, âm thanh, 3D), bài khóa và trang xem thử, in. Mỗi tính năng phải nhảy đúng trang chứa phần tử, không lộ nội dung khóa.
+
+#### Nhóm 3: xem tổng thể
+
+Đánh giá, sửa nếu bạn duyệt, đóng mốc.
+
+**Không kiểm được:** điện thoại thật, Firefox, Safari, trình đọc màn hình, FastDocs.
 
 ## 6. Rủi ro cần thử sớm
 
