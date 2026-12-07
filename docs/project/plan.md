@@ -219,7 +219,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
 | **M7** (**đã đóng 03/12/2026**) | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đến 5 đạt |
 | **M8** (**đã đóng 07/12/2026**) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
-| **M9** (nhóm 1 đến 3 đạt; nhóm 4 chờ bạn duyệt tiêu chí gỡ `fast*` cũ) | Web Docs chạy chung: lệnh chạy chung ở gốc, cập nhật FastDocs bằng một lệnh, gỡ tích hợp `fast*` cũ khỏi mdx-book, xem mục "M9: Web Docs chạy chung" | Nhóm 1 đến 3 đạt |
+| **M9** (**đã đóng 07/12/2026**) | Web Docs chạy chung: lệnh chạy chung ở gốc, cập nhật FastDocs bằng một lệnh, gỡ tích hợp `fast*` cũ khỏi mdx-book, xem mục "M9: Web Docs chạy chung" | Nhóm 1 đến 3 đạt |
 | **Về sau** | Lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -1705,7 +1705,7 @@ Chủ dự án chọn phương án 1 cho trang sách, thanh đi lại, màn hìn
 
 **Không kiểm được:** Firefox, Safari (trừ khi điện thoại thử dùng Safari), bản in, trình đọc màn hình, Supabase thật, FastDocs.
 
-### M9: Web Docs chạy chung (chủ dự án yêu cầu 07/12/2026; tiêu chí viết 07/12/2026, **chờ bạn duyệt**, chưa làm)
+### M9: Web Docs chạy chung (chủ dự án yêu cầu 07/12/2026; nhóm 1 đến 4 đạt; **đã đóng 07/12/2026**)
 
 **Bối cảnh.** Ngày 07/12/2026 thư mục `JS Packages` (thư viện `fast*`) được chuyển vào `D:\Docs Business\Web Docs`, nên thư mục này có ba dự án, mỗi dự án một kho git riêng: `mdx-book`, `fastdocs`, `JS Packages`. Chúng nối nhau bằng file đóng gói `.tgz` chép tay: `mdx-book/vendor/` giữ `fastgeo-2.4.0.tgz` và `fastcalc.js-1.0.0.tgz`; `fastdocs/vendor/` giữ `mdx-books-0.31.0.tgz` (trong khi `mdx-book` hiện là 0.32.3, tức FastDocs đang dùng bản cũ hơn). Mỗi lần sửa ở một dự án phải tự đóng gói, chép, cài lại ở dự án kia, rồi mở từng cửa sổ để chạy. Mốc này giảm công đó.
 
