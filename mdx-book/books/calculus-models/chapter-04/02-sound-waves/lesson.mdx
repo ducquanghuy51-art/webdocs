@@ -1,0 +1,68 @@
+---
+id: sound-waves
+title: Sóng âm
+---
+
+<Lead>
+
+Âm thanh là sự dao động của không khí. Một âm thuần chính là một hàm sin theo thời gian, và đạo hàm cho ta biết nó biến thiên nhanh đến đâu.
+
+</Lead>
+
+## Âm thuần
+
+Một âm thuần tần số $f$ (hertz, số dao động mỗi giây) có áp suất biến thiên theo $p(t) = A \sin(2\pi f t)$. Chu kỳ của nó là $T = \dfrac{1}{f}$.
+
+<Audio id="audio-tone" src="./tone.wav" title="Âm chuẩn 440 Hz" description="Một âm thuần có tần số 440 Hz (nốt la chuẩn) kéo dài một giây.">
+
+Bản ghi lời: một âm thuần, không có lời nói. Tần số 440 Hz tức là 440 dao động mỗi giây.
+
+</Audio>
+
+Với $f = 440$ Hz, chu kỳ là $T = \dfrac{1}{440} \approx 0{,}00227$ s, tức khoảng $2{,}27$ ms. Sóng truyền trong không khí với tốc độ khoảng $343$ m/s nên bước sóng là
+$$
+\lambda = \frac{v}{f} = \frac{343}{440} \approx 0{,}78\ \text{m}.
+$$
+
+<Table id="tbl-notes" title="Một vài nốt nhạc và tần số">
+
+| Nốt | Tần số (Hz) | Chu kỳ (ms) |
+|:---|---:|---:|
+| La (A4) | 440 | 2,27 |
+| La cao hơn một quãng tám (A5) | 880 | 1,14 |
+
+</Table>
+
+<KeyIdea>
+
+Lên một **quãng tám** nghĩa là **nhân đôi tần số**. A5 có tần số $2 \cdot 440 = 880$ Hz.
+
+</KeyIdea>
+
+## Độ biến thiên của sóng
+
+Đạo hàm của $\sin(2\pi f t)$ theo $t$ là $2\pi f \cos(2\pi f t)$: tần số càng cao thì sóng đổi nhanh càng mạnh, biên độ của đạo hàm tỉ lệ với $f$. Đó là lý do âm cao nghe "sắc" hơn.
+
+<Example id="ex-wavelength">
+
+Bước sóng của âm A5 (880 Hz) trong không khí là $\dfrac{343}{880} \approx 0{,}39$ m, bằng một nửa bước sóng của A4, đúng như mong đợi khi tần số nhân đôi.
+
+</Example>
+
+## Xem một bài giảng
+
+Video dưới đây (tiếng Anh) nói về cách nhìn giải tích bắt đầu từ hình học. Nó chỉ được tải khi bạn bấm nút.
+
+<Video id="video-essence" provider="youtube" video="WUvTyaaNkzM" title="Cốt lõi của giải tích" description="Video của kênh 3Blue1Brown (tiếng Anh): giới thiệu giải tích bắt đầu từ một câu hỏi hình học đơn giản về diện tích hình tròn." start="75">
+
+Mở video bằng nút ở trên; video do YouTube cung cấp, không nằm trong sách.
+
+</Video>
+
+<Summary title="Sóng âm">
+
+- Âm thuần: $p(t) = A\sin(2\pi f t)$, chu kỳ $T = 1/f$.
+- Bước sóng $\lambda = v/f$.
+- Lên một quãng tám là nhân đôi tần số.
+
+</Summary>

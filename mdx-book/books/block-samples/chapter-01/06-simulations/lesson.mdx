@@ -1,0 +1,16 @@
+---
+id: sample-simulations
+title: Mô phỏng
+---
+
+Mô phỏng là một file HTML tự đủ, chạy trong một khung cách ly (`sandbox`): mã trong đó không đọc được cookie, bộ nhớ hay nội dung trang chứa nó, và không gửi được dữ liệu ra ngoài.
+
+<Simulation id="sim-pendulum" src="./pendulum.html" title="Con lắc đơn" description="Một con lắc đơn dao động quanh vị trí thấp nhất; kéo thanh trượt để đổi chiều dài dây và xem chu kỳ thay đổi." height="420">
+
+Chu kỳ của con lắc nhỏ tỉ lệ với căn bậc hai của chiều dài dây.
+
+</Simulation>
+
+Khung dưới đây là mô phỏng **thử tấn công**: nó cố làm những việc mà mã xấu muốn làm. Kết quả đúng là mọi dòng đều ghi BỊ CHẶN.
+
+<Simulation id="sim-attack" src="./attack.html" title="Thử tấn công" description="Danh sách các việc bị cấm mà trang tự thử làm: đọc cookie, đọc bộ nhớ, đọc hoặc đổi trang cha, mở cửa sổ, chạy eval, gửi yêu cầu mạng, tải ảnh ngoài. Mỗi dòng ghi BỊ CHẶN hoặc THÀNH CÔNG." height="520" />

@@ -1,0 +1,119 @@
+/* Kiểu của riêng web xem trước. Kiểu dáng của sách nằm trong theme, ở src/reader/themes/. */
+[data-style="classic"],
+[data-style="modern"],
+[data-style="notebook"] {
+  min-height: 100vh;
+}
+
+[data-part="links"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+[data-part="compare"] {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+}
+
+[data-part="compare"] figure {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+[data-part="compare"] iframe {
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #888;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+/* Trang bài do theme dàn; chỉ các trang danh sách và thông báo lỗi dùng khung này. */
+main:not(:has([data-part="shell"], [data-part="book-shell"], [data-part="search-shell"])) {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+[data-part="error"] {
+  margin: 12px 0;
+  padding: 4px 16px;
+  border: 2px solid #b00020;
+}
+
+[data-part="preview"] {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 0 12px 12px;
+  box-sizing: border-box;
+}
+
+[data-part="toolbar"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+[data-part="toolbar"] button {
+  padding: 4px 12px;
+  font: 16px/1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+[data-part="toolbar"] button[aria-pressed="true"] {
+  font-weight: 700;
+  outline: 2px solid currentColor;
+}
+
+[data-part="stage"] {
+  flex: 1;
+  overflow: auto;
+}
+
+[data-part="device"] {
+  display: block;
+  /* Trừ viền 1px mỗi phía, để khung không làm sinh thêm thanh cuộn. */
+  height: calc(100% - 2px);
+  margin: 0 auto;
+  box-sizing: content-box;
+  border: 1px solid #888;
+}
+
+/* Công tắc giả lập người đọc (khu "Sách đã đăng"). */
+[data-part="access-switch"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font: 14px system-ui, sans-serif;
+}
+
+[data-part="access-switch"] button {
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid #8a7a5c;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+[data-part="access-switch"] button[aria-pressed="true"] {
+  background: #8a2a1f;
+  border-color: #8a2a1f;
+  color: #fff8ec;
+}

@@ -1,0 +1,88 @@
+---
+id: rate-of-change
+title: Tốc độ thay đổi tại một khoảnh khắc
+---
+
+<Epigraph source="Ghi chú của người soạn mẫu">
+
+Muốn biết một đường cong đang đi về đâu, hãy nhìn nó thật gần, đến khi nó trông như một đường thẳng.
+
+</Epigraph>
+
+<Lead>
+
+Một chiếc xe đi được quãng đường khác nhau trong những khoảng thời gian bằng nhau. Vận tốc trung bình cho ta biết cả chặng đường đã diễn ra thế nào, nhưng kim đồng hồ tốc độ lại chỉ một con số ở **đúng lúc này**. Chương này trả lời con số ấy được định nghĩa ra sao.
+
+</Lead>
+
+## Từ cát tuyến đến tiếp tuyến
+
+Xét hàm số $f(x) = x^2$ và hai điểm trên đồ thị có hoành độ $x_0$ và $x_0 + h$. Đường thẳng đi qua hai điểm ấy là một **cát tuyến**. Khi $h$ nhỏ dần, cát tuyến xoay quanh điểm thứ nhất và tiến tới một vị trí giới hạn.[^tangent]
+
+[^tangent]: Chữ “tiếp tuyến” ở đây không có nghĩa là đường thẳng chỉ chạm đồ thị đúng một lần. Tiếp tuyến có thể cắt đồ thị ở nơi khác.
+
+<Definition id="def-derivative" title="Đạo hàm tại một điểm">
+
+Cho hàm số $f$ xác định trên một khoảng chứa $x_0$. Nếu giới hạn sau tồn tại và hữu hạn thì giới hạn đó gọi là **đạo hàm** của $f$ tại $x_0$.
+
+<Equation id="eq-derivative">
+
+$$
+f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}
+$$
+
+</Equation>
+
+</Definition>
+
+Với $f(x) = x^2$, tử số bằng $2x_0 h + h^2$. Chia cho $h$ rồi cho $h$ tiến về 0, ta được $f'(x_0) = 2x_0$.
+
+## Đạo hàm và cực trị
+
+<Theorem id="thm-fermat" title="Fermat">
+
+Giả sử $f$ đạt cực trị địa phương tại điểm $x_0$ nằm bên trong một khoảng, và $f$ có đạo hàm tại đó. Khi ấy $f'(x_0) = 0$.
+
+</Theorem>
+
+<Proof>
+
+Giả sử $x_0$ là điểm cực đại. Với $h$ đủ nhỏ ta có $f(x_0 + h) \le f(x_0)$. Do đó thương sai phân không dương khi $h > 0$ và không âm khi $h < 0$. Cho $h$ tiến về 0 từ hai phía, đạo hàm vừa không dương vừa không âm, nên bằng 0. Trường hợp cực tiểu chứng minh tương tự.
+
+</Proof>
+
+<Pitfall>
+
+Chiều ngược lại **sai**. Hàm $f(x) = x^3$ có đạo hàm bằng 0 tại $x = 0$ nhưng không đạt cực trị ở đó.
+
+</Pitfall>
+
+## Tính gần đúng bằng máy
+
+Máy tính không lấy được giới hạn, nhưng có thể thay bằng một giá trị $h$ nhỏ. Công thức sai phân trung tâm thường chính xác hơn sai phân một phía.
+
+```python
+def dao_ham(f, x, h=1e-5):
+    # sai phân trung tâm
+    return (f(x + h) - f(x - h)) / (2 * h)
+
+print(dao_ham(lambda t: t * t, 3.0))  # xấp xỉ 6
+```
+
+<Exercise id="exr-cubic" level="basic">
+
+Cho $f(x) = x^3 - 3x$. Tính đạo hàm của hàm số tại $x = 2$.
+
+<Hint>
+
+Đạo hàm của $x^3$ là $3x^2$.
+
+</Hint>
+
+<Solution>
+
+Đạo hàm là $3x^2 - 3$, tại $x = 2$ bằng $9$.
+
+</Solution>
+
+</Exercise>

@@ -1,0 +1,52 @@
+---
+id: how-to-test
+title: Hướng dẫn kiểm thử
+---
+
+Trang này chỉ cách mở sách này bằng các lệnh thật của dự án mdx-books. Mở cửa sổ PowerShell ở thư mục dự án rồi chạy từng lệnh.
+
+## 1. Kiểm sách có biên dịch được không
+
+```bash
+npm run book:build -- books/calculus-models
+```
+
+Kết quả phải thấy: lệnh kết thúc không báo lỗi, in số chương, bài và khối của sách.
+
+## 2. Mở web xem trước
+
+```bash
+npm run dev
+```
+
+Mở `http://localhost:3000` rồi chọn "Giải tích qua mô hình". Đây là bản đọc **nguồn soạn**: mọi bài đều mở được, kể cả bài khóa, để người soạn xem.
+
+## 3. Đăng sách ra thư mục tạm và thử cổng đọc
+
+```bash
+npm run book:publish -- books/calculus-models .published 1.0.0
+```
+
+Rồi mở lại web xem trước, vào mục **"Sách đã đăng"**, chọn sách và đổi công tắc "Xem như":
+
+- **Khách chưa mua**: đọc được chương 1, Lời nói đầu, trang này, Bảng ký hiệu và Sổ kiểm tính năng; bài khác hiện màn hình khóa.
+- **Người đã mua**: đọc hết.
+
+## 4. Chạy kiểm tự động
+
+```bash
+npm run check
+npm run test:host
+```
+
+`check` gồm kiểm kiểu, toàn bộ test và dựng web. `test:host` dựng một web thật tách biệt, đăng sách vào đó và dò bằng HTTP (khách, người mua, tìm kiếm, mô phỏng, âm thanh).
+
+## 5. Đi từng dòng của Sổ kiểm tính năng
+
+Trang cuối sách, "Sổ kiểm tính năng", liệt kê từng tính năng, nơi xem và điều phải thấy. Bạn đánh dấu từng dòng; dòng nào không đúng thì ghi lại để báo.
+
+<Note>
+
+Mô phỏng chạy trong khung cách ly. Nếu trình duyệt của bạn chặn khung nhúng, hãy thử trình duyệt khác; đây là điều đã biết ở trình duyệt trong ứng dụng Claude.
+
+</Note>

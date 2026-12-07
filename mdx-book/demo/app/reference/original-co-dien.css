@@ -1,0 +1,108 @@
+/* A · SÁCH CỔ ĐIỂN: cột chữ hẹp, ghi chú ở lề, không dùng hộp, phân cấp bằng chữ. */
+.design-a { font: 21px/1.65 'EB Garamond', 'Palatino Linotype', serif; }
+.design-a.theme-giay { --bg: #f7f2e6; --text: #2a231a; --muted: #6a5d49; --line: #d8ccb0; --accent: #8a2a1f; --accent-2: #2f5560; --on-accent: #fff8ec; --code-bg: #efe7d4; --control: #8a7a5c; }
+.design-a.theme-sepia { --bg: #ecdcbc; --text: #33261a; --muted: #5f4a31; --line: #c9ae80; --accent: #7a2418; --accent-2: #244a54; --on-accent: #fbefd6; --code-bg: #e3d0aa; --control: #7d6540; }
+.design-a.theme-dem { --bg: #17140f; --text: #ddd3c0; --muted: #a39780; --line: #3d3527; --accent: #e08b72; --accent-2: #8fbdc4; --on-accent: #1b130c; --code-bg: #211c14; --control: #7a6e58; }
+
+.design-a .shell { max-width: 980px; margin: 0 auto; padding: 0 24px 96px; }
+.design-a .toc { text-align: center; font-size: 0.82em; color: var(--muted); padding: 20px 0 0; }
+.design-a .toc p { text-transform: uppercase; letter-spacing: 0.12em; margin: 0 0 4px; }
+.design-a .toc ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.6em; }
+
+/* Bố cục “lề sách”: một trục lệch trái; cột chữ và lề ghi chú làm thành một khối canh giữa trang.
+   Mục lục dùng chữ nhỏ hơn nên bề rộng đặt bằng px: 609px = 29em của thân bài 21px. */
+.design-a article { max-width: 29em; margin: 0 auto; }
+.design-a .toc { max-width: 609px; margin: 0 auto; }
+@media (min-width: 960px) {
+  .design-a .shell { box-sizing: content-box; width: calc(29em + 300px); max-width: none; padding: 0 24px 96px; }
+  .design-a article, .design-a .toc { margin: 0; }
+  .design-a .note { float: right; clear: right; width: 220px; margin: 0.3em -260px 1em 0; }
+}
+
+.design-a .chapter { text-align: center; margin: 72px 0 48px; }
+.design-a .chapter-kicker { margin: 0; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3em; }
+.design-a .chapter-kicker span:first-child { display: block; }
+.design-a .chapter-roman { display: block; font-size: 4.2em; line-height: 1.1; letter-spacing: 0.08em; color: var(--accent); }
+.design-a .chapter-arabic { display: none; }
+.design-a h1 { font-weight: 400; font-size: 2.7em; margin: 0.1em 0; letter-spacing: 0.04em; }
+.design-a .chapter-subtitle { margin: 0; font-style: italic; color: var(--muted); }
+.design-a .ornament { width: 240px; margin-top: 22px; fill: none; stroke: var(--accent); stroke-width: 1.1; }
+.design-a .ornament circle { fill: var(--accent); stroke: none; }
+
+.design-a .epigraph { margin: 0 0 40px 28%; font-size: 0.88em; font-style: italic; text-align: right; }
+.design-a .epigraph blockquote { margin: 0; }
+.design-a .epigraph figcaption { font-style: normal; text-transform: uppercase; color: var(--muted); }
+
+.design-a .lead > p::first-letter, .design-a .lead::first-letter { float: left; font-size: 3.5em; line-height: 0.95; padding: 0.06em 0.12em 0 0; color: var(--accent); }
+.design-a article > p { text-align: justify; hyphens: manual; margin: 0; }
+.design-a article > p + p { text-indent: 1.6em; }
+.design-a article > .equation + p, .design-a article > p { margin-bottom: 0.2em; }
+
+.design-a h2 { font-weight: 400; letter-spacing: 0.02em; font-size: 1.32em; line-height: 1.35; text-align: center; margin: 2.6em 0 1.1em; }
+.design-a .note { font-size: 0.78em; line-height: 1.55; font-style: italic; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; }
+@media (max-width: 959px) { .design-a .note { margin: 1em 0 1em 1.6em; } }
+
+.design-a .block { margin: 1.8em 0; }
+.design-a .block-label { text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: var(--accent); }
+.design-a .block-title { font-style: italic; }
+.design-a .block-title::before { content: '('; }
+.design-a .block-title::after { content: ')'; }
+.design-a .block-theorem .block-body { font-style: italic; }
+/* Kiểu khối “vạch lề”: định nghĩa vạch mảnh, định lý vạch đậm, cạm bẫy vạch đôi kèm dấu bàn tay. */
+.design-a .block-definition, .design-a .block-theorem { border-left: 1px solid var(--accent); padding-left: 1em; }
+.design-a .block-theorem { border-left-width: 4px; }
+.design-a .block-pitfall { border-left: 4px double var(--accent); padding-left: 1em; }
+.design-a .block-pitfall .block-label::before { content: '☞  ' / ''; font-family: 'co-dien Math', serif; }
+.design-a .proof summary { font-style: italic; }
+.design-a .proof > div { text-align: justify; }
+/* Dấu ∎ nằm cuối dòng cuối của đoạn cuối, thay cho phần tử .qed đứng riêng. */
+.design-a .proof > div > p:last-of-type::after { content: '∎' / 'Hết chứng minh'; float: right; margin-left: 0.8em; }
+.design-a .proof > div:has(> p) .qed { display: none; }
+
+.design-a .code pre { border-left: 1px solid var(--accent); }
+.design-a .code figcaption { text-align: right; font-style: italic; }
+
+
+/* Chỉ nạp độ đậm 400 và 600; tránh để trình duyệt giả lập đậm 700. */
+.design-a strong, .design-a b { font-weight: 600; }
+
+/* Kiểu nhãn N1: chữ hoa thật, cỡ nhỏ, giãn nhẹ. Chỉ cho nhãn ngắn. */
+.design-a .toc p, .design-a .epigraph figcaption, .design-a .block-label { font-size: 0.8em; letter-spacing: 0.07em; }
+.design-a .chapter-kicker { font-size: 0.8em; letter-spacing: 0.25em; }
+.design-a .chapter-roman { font-size: 5.25em; }
+
+/* Phông công thức. Khai báo lại không kèm unicode-range, vì gói Fontsource giới hạn ở chữ Latin. */
+@font-face { font-family: 'co-dien Math'; src: url('@fontsource/stix-two-math/files/stix-two-math-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+.design-a math { font-family: 'co-dien Math', math; }
+@media (max-width: 599px) { .design-a .proof > div { text-align: left; } }
+
+/* Hình “nét khắc” là kiểu mặc định. Bài tập: tách bằng hai đường kẻ đôi, không đóng hộp. */
+.design-a .hinh { margin: 2em 0; }
+.design-a .bai-tap { margin: 2.6em 0; padding: 1em 0; border-top: 3px double var(--control); border-bottom: 3px double var(--control); }
+
+/* Chi tiết đã chốt ở vòng 6. Trang vòng 6 (.vong6) tự bật tắt từng phương án. */
+.design-a .ornament .dac { fill: var(--accent); stroke: none; }
+
+/* Mục lục: mỗi mục một dòng, canh trái trong khối đặt giữa cột. */
+.design-a:not(.vong6) .toc ol { display: block; width: fit-content; max-width: 100%; margin: 0.4em auto 0; text-align: left; }
+
+/* Dấu đóng mở cộng, trừ. Trạng thái đóng mở vẫn do thẻ details báo. */
+.design-a:not(.vong6) summary { list-style: none; }
+.design-a:not(.vong6) summary::-webkit-details-marker { display: none; }
+.design-a:not(.vong6) summary::before { content: '+' / ''; display: inline-block; width: 1.1em; font-style: normal; color: var(--accent); }
+.design-a:not(.vong6) details[open] > summary::before { content: '−' / ''; }
+
+/* Mở chương: chạy một lần, dưới một giây, không chặn đọc; tắt khi người đọc chọn giảm chuyển động. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .design-a:not(.vong6) .chapter > :not(.ornament) { animation: hien 0.5s ease-out both; }
+  .design-a:not(.vong6) .chapter > :nth-child(2) { animation-delay: 0.1s; }
+  .design-a:not(.vong6) .chapter > :nth-child(3) { animation-delay: 0.2s; }
+  .design-a:not(.vong6) .ornament path[pathLength] { stroke-dasharray: 1; animation: ve-net 0.55s 0.3s ease-out both; }
+  .design-a:not(.vong6) .ornament :is(circle, .dac) { animation: hien-mo 0.3s 0.65s ease-out both; }
+}
+@keyframes hien { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes hien-mo { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ve-net { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Mẫu này không hiện nhãn chữ của ghi chú. */
+.design-a .note-label { display: none; }

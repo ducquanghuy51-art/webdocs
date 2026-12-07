@@ -1,0 +1,78 @@
+---
+id: limit-idea
+title: Khái niệm tiến tới vô cùng nhỏ
+---
+
+<Lead>
+
+Khi $x$ tiến càng lúc càng gần $x_0$, giá trị $f(x)$ có tiến ổn định về một số thực $L$ hay không? Đó là câu hỏi trung tâm của giới hạn.
+
+</Lead>
+
+## Ý tưởng trực quan
+
+Xét hàm số $f(x) = \frac{x^2 - 1}{x - 1}$. Hàm không xác định tại $x = 1$, nhưng khi $x$ càng gần $1$ thì $f(x)$ càng gần $2$, như đồ thị ở <Ref to="fig-hole" />.
+
+<Figure id="fig-hole" src="./hole.fig.ts" alt="Đường thẳng đi lên, thủng một điểm tại hoành độ 1, tung độ 2">
+
+Đồ thị là một đường thẳng bị thủng một điểm tại hoành độ 1.
+
+</Figure>
+
+<Definition id="def-limit" title="Giới hạn hữu hạn">
+
+Cho $f$ xác định trên một khoảng quanh $x_0$, có thể trừ chính $x_0$.[^domain] Ta nói $f$ có giới hạn $L$ khi $x$ tiến tới $x_0$, viết $\lim_{x \to x_0} f(x) = L$, nếu
+
+<Equation id="eq-limit-definition">
+
+$$
+\begin{gathered} \forall \varepsilon > 0 \;\, \exists \delta > 0 : \\ 0 < |x - x_0| < \delta \Rightarrow |f(x) - L| < \varepsilon \end{gathered}
+$$
+
+</Equation>
+
+</Definition>
+
+[^domain]: Hàm $f$ không cần xác định tại $x_0$: điều kiện $0 < |x - x_0|$ trong <Ref to="eq-limit-definition" /> đã loại điểm đó.
+
+## Tính chất cơ bản
+
+<Theorem id="thm-sum-limit" title="Giới hạn của tổng">
+
+Nếu $\lim_{x \to x_0} f(x) = L$ và $\lim_{x \to x_0} g(x) = M$ thì
+
+$$
+\lim_{x \to x_0} (f(x) + g(x)) = L + M.
+$$
+
+</Theorem>
+
+<Proof>
+
+Cho $\varepsilon > 0$. Áp dụng <Ref to="def-limit" /> với số $\frac{\varepsilon}{2}$, ta được $\delta_1 > 0$ cho $f$ và $\delta_2 > 0$ cho $g$. Lấy $\delta = \min(\delta_1, \delta_2)$. Khi $0 < |x - x_0| < \delta$, bất đẳng thức tam giác cho
+
+<Equation id="eq-triangle">
+
+$$
+|f(x) + g(x) - L - M| \le |f(x) - L| + |g(x) - M| < \varepsilon
+$$
+
+</Equation>
+
+</Proof>
+
+<Example id="ex-hole" title="Giới hạn tại điểm không xác định">
+
+Với $x \ne 1$ ta có $\frac{x^2 - 1}{x - 1} = x + 1$. Theo <Ref to="thm-sum-limit" />, giới hạn khi $x \to 1$ bằng $1 + 1 = 2$, đúng như <Ref to="fig-hole" /> cho thấy.
+
+</Example>
+
+<Exercise id="exr-limit" title="Khử dạng không xác định">
+
+Tính $\lim_{x \to 2} \frac{x^2 - 4}{x - 2}$. Hãy làm như <Ref to="ex-hole" />.
+
+</Exercise>
+
+Ở chương sau, <Ref to="def-point-derivative" /> dùng đúng khái niệm giới hạn này.
+
+Muốn đọc thêm, xem <Ref to="ref-sample-a" /> (tài liệu giữ chỗ).

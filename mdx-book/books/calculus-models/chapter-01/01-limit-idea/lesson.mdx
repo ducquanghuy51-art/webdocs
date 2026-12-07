@@ -1,0 +1,110 @@
+---
+id: limit-idea
+title: Ý tưởng giới hạn
+---
+
+<Epigraph source="Ghi chú của người soạn sách thử">
+
+Muốn biết một đường cong đang đi về đâu, hãy nhìn nó thật gần.
+
+</Epigraph>
+
+<Lead>
+
+Một chiếc xe không thể "đứng yên" và "chạy" cùng lúc, nhưng ta vẫn nói được xe đang chạy nhanh bao nhiêu **tại đúng một thời điểm**. Giới hạn là ý tưởng toán học đứng sau câu nói ấy: nhìn xem giá trị đang tiến tới đâu khi ta tiến sát một điểm, dù chưa chạm tới nó.
+
+</Lead>
+
+<Objectives>
+
+- Hiểu giới hạn của hàm số tại một điểm theo nghĩa "tiến sát".
+- Tính được giới hạn bằng bảng giá trị và bằng rút gọn.
+- Nhận ra rằng giá trị tại điểm và giới hạn tại điểm là hai chuyện khác nhau.
+
+</Objectives>
+
+## Tiến sát một điểm
+
+Xét hàm số $f(x) = \dfrac{x^2 - 1}{x - 1}$. Tại $x = 1$ hàm **không xác định** vì mẫu bằng $0$. Nhưng với $x$ rất gần $1$ thì sao? <Ref to="tbl-near-one" /> cho thấy giá trị của $f$ khi $x$ tiến sát $1$ từ hai phía.
+
+<Table id="tbl-near-one" title="Giá trị của $f(x) = \dfrac{x^2-1}{x-1}$ gần $x = 1$">
+
+| $x$ | 0,9 | 0,99 | 0,999 | 1,001 | 1,01 | 1,1 |
+|---|---:|---:|---:|---:|---:|---:|
+| $f(x)$ | 1,9 | 1,99 | 1,999 | 2,001 | 2,01 | 2,1 |
+
+</Table>
+
+Các giá trị dồn về $2$ từ cả hai phía. Đồ thị của hàm là đường thẳng $y = x + 1$ bị khuyết một điểm tại $x = 1$.
+
+<Intuition>
+
+Hãy tưởng tượng bước dọc theo đồ thị về phía $x = 1$. Dù chỗ $x = 1$ có một cái "hố", ta vẫn thấy rõ độ cao mình sẽ đạt tới nếu hố được lấp: độ cao đó là $2$.
+
+</Intuition>
+
+## Định nghĩa
+
+<Definition id="def-limit" title="Giới hạn của hàm số">
+
+Ta nói hàm $f$ có **giới hạn** $L$ khi $x$ tiến tới $a$, viết là
+$$
+\lim_{x \to a} f(x) = L,
+$$
+nếu giá trị $f(x)$ có thể gần $L$ tùy ý bằng cách lấy $x$ đủ gần $a$ (nhưng $x \neq a$).
+
+</Definition>
+
+Chú ý cụm "$x \neq a$": giới hạn **không quan tâm** giá trị của $f$ tại chính $a$. Đây là điểm dễ nhầm nhất.
+
+<Pitfall>
+
+"Giới hạn bằng $2$" **không** có nghĩa "$f(1) = 2$". Ở ví dụ trên $f(1)$ còn không tồn tại, vậy mà giới hạn vẫn là $2$.
+
+</Pitfall>
+
+<Note>
+
+Giới hạn là khái niệm của hai phía: $x$ có thể tiến tới $a$ từ bên trái hoặc từ bên phải. Cả hai phía phải cho cùng một số thì giới hạn mới tồn tại.[^sides]
+
+</Note>
+
+[^sides]: Với hàm $\dfrac{|x|}{x}$, giá trị là $-1$ ở phía trái $0$ và $1$ ở phía phải $0$, nên không có giới hạn tại $0$.
+
+## Tính bằng rút gọn
+
+Bảng giá trị chỉ gợi ý. Muốn chắc chắn, ta rút gọn: với $x \neq 1$,
+
+<Equation id="eq-factor">
+
+$$
+\frac{x^2 - 1}{x - 1} = \frac{(x - 1)(x + 1)}{x - 1} = x + 1.
+$$
+
+</Equation>
+
+Từ <Ref to="eq-factor" />, khi $x \to 1$ thì $x + 1 \to 2$.
+
+<Example id="ex-limit-factor">
+
+Tính $\displaystyle\lim_{x \to 3} \frac{x^2 - 9}{x - 3}$.
+
+Với $x \neq 3$: $\dfrac{x^2 - 9}{x - 3} = x + 3$, nên giới hạn là $3 + 3 = 6$.
+
+</Example>
+
+<EdgeCase title="Hàm không có giới hạn">
+
+Hàm $\dfrac{1}{x}$ tại $x = 0$: giá trị tăng vô hạn khi $x \to 0^+$ và giảm vô hạn khi $x \to 0^-$. Không có số $L$ nào để các giá trị dồn về, nên **không có giới hạn** hữu hạn.
+
+</EdgeCase>
+
+<Summary title="Giới hạn của hàm số">
+
+- Giới hạn nói về hành vi **gần** $a$, không phải tại $a$.
+- Cần cả hai phía cùng tiến về một số.
+- Dạng $\dfrac{0}{0}$ thường xử lý bằng cách rút gọn nhân tử chung.
+
+</Summary>
+
+Muốn xem thêm cách nhìn hình học, bạn có thể đọc [trang giới thiệu giải tích trên Wikipedia](https://vi.wikipedia.org/wiki/Gi%E1%BA%A3i_t%C3%ADch_to%C3%A1n_h%E1%BB%8Dc). Cách trình bày chặt chẽ hơn xem <Ref to="ref-stewart" />.

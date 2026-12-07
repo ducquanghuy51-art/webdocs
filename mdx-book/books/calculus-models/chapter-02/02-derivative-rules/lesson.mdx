@@ -1,0 +1,108 @@
+---
+id: derivative-rules
+title: Quy tắc tính đạo hàm
+---
+
+<Lead>
+
+Tính đạo hàm bằng định nghĩa cho từng hàm thì rất chậm. May mắn là vài quy tắc nhỏ cho phép tính đạo hàm của hầu hết các hàm gặp thường ngày, chỉ bằng đại số.
+
+</Lead>
+
+## Các quy tắc
+
+<Theorem id="thm-derivative-rules" title="Quy tắc tính đạo hàm">
+
+Với $u$, $v$ khả vi và $c$ là hằng số:
+
+1. $(x^n)' = n x^{n-1}$ với số nguyên dương $n$;
+2. $(c\,u)' = c\,u'$ và $(u + v)' = u' + v'$;
+3. $(u v)' = u' v + u v'$ (quy tắc tích).
+
+</Theorem>
+
+<Table id="tbl-rules" title="Bảng quy tắc thường dùng">
+
+| Hàm | Đạo hàm | Ghi chú |
+|:---|:---:|---:|
+| $c$ | $0$ | hằng số |
+| $x^n$ | $n x^{n-1}$ | lũy thừa |
+| $c\,u$ | $c\,u'$ | nhân hằng số |
+| $u + v$ | $u' + v'$ | tổng |
+| $u v$ | $u' v + u v'$ | tích |
+
+</Table>
+
+<Proof>
+
+Ta chứng minh quy tắc tích. Viết
+$$
+\frac{u(x+h)v(x+h) - u(x)v(x)}{h} = \frac{u(x+h) - u(x)}{h}\, v(x+h) + u(x)\, \frac{v(x+h) - v(x)}{h}.
+$$
+Cho $h \to 0$: thương thứ nhất tiến tới $u'(x)$, $v(x+h) \to v(x)$ vì $v$ liên tục, thương thứ hai tiến tới $v'(x)$. Cộng lại được $u'v + uv'$.
+
+</Proof>
+
+<Pitfall>
+
+$(uv)'$ **không** bằng $u'v'$. Thử với $u = v = x$: $(x \cdot x)' = 2x$ nhưng $u'v' = 1$.
+
+</Pitfall>
+
+## Ví dụ có nhiều cách giải
+
+<Example id="ex-product-rule">
+
+Tính đạo hàm của $F(x) = (x^2 + 1)(x^3 - x)$.
+
+<Solutions>
+
+<Way title="Dùng quy tắc tích">
+
+Với $u = x^2 + 1$ và $v = x^3 - x$: $u' = 2x$, $v' = 3x^2 - 1$. Do đó
+$F' = 2x(x^3 - x) + (x^2 + 1)(3x^2 - 1) = 5x^4 - 1$.
+
+</Way>
+
+<Way title="Nhân ra rồi đạo hàm">
+
+Nhân ra: $F(x) = x^5 - x$. Đạo hàm từng số hạng: $F'(x) = 5x^4 - 1$.
+
+</Way>
+
+</Solutions>
+
+Hai cách cho cùng kết quả. Tại $x = 1$: $F'(1) = 5 - 1 = 4$.
+
+</Example>
+
+<Remark>
+
+Khi có thể nhân ra thành đa thức đơn giản thì nên nhân trước. Quy tắc tích thật sự cần thiết khi một thừa số không viết gọn được thành đa thức.
+
+</Remark>
+
+## Kiểm bằng số
+
+Đạo hàm tính được bằng công thức cần được kiểm. Cách rẻ nhất là so với thương sai phân đối xứng:
+
+```javascript
+// Đạo hàm xấp xỉ bằng sai phân đối xứng
+function derivative(f, x, h = 1e-6) {
+  return (f(x + h) - f(x - h)) / (2 * h);
+}
+
+const F = (x) => (x * x + 1) * (x ** 3 - x);
+console.log(derivative(F, 1)); // gần 4
+console.log(derivative(F, 2)); // gần 79
+```
+
+Công thức $F'(x) = 5x^4 - 1$ cho $F'(2) = 5 \cdot 16 - 1 = 79$, khớp với kết quả số.
+
+<Summary title="Quy tắc tính đạo hàm">
+
+- Lũy thừa: hạ số mũ xuống làm hệ số, giảm số mũ đi $1$.
+- Tổng và hằng số: tách từng phần.
+- Tích: $u'v + uv'$.
+
+</Summary>

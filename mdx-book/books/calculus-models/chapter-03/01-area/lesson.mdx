@@ -1,0 +1,94 @@
+---
+id: area
+title: Diện tích dưới đường cong
+---
+
+<Lead>
+
+Diện tích hình chữ nhật là dài nhân rộng. Còn diện tích dưới một đường cong thì sao? Ý tưởng của Archimedes và của giải tích: cắt vùng đó thành nhiều dải mỏng gần như hình chữ nhật, cộng lại, rồi cho các dải mỏng đến vô cùng.
+
+</Lead>
+
+<Objectives>
+
+- Hiểu tổng Riemann là xấp xỉ diện tích bằng các hình chữ nhật.
+- Tính được tổng Riemann cho một hàm đơn giản.
+- Nhận ra tích phân là giới hạn của các tổng đó.
+
+</Objectives>
+
+## Tổng Riemann
+
+Cần tìm diện tích dưới đồ thị $y = x^2$ từ $x = 0$ đến $x = 1$. Chia $[0, 1]$ thành $n$ đoạn bằng nhau, mỗi đoạn rộng $\dfrac{1}{n}$, và dựng hình chữ nhật có chiều cao bằng giá trị của hàm ở **đầu mút phải**. <Ref to="fig-riemann" /> minh họa với $n = 4$.
+
+<Figure id="fig-riemann" src="./images/riemann.png" alt="Bốn hình chữ nhật xanh rộng bằng nhau dưới đường parabol y bằng x bình phương từ 0 đến 1; chiều cao tăng dần, hình chữ nhật cuối cao bằng 1">
+
+Bốn hình chữ nhật với đầu mút phải xấp xỉ diện tích dưới $y = x^2$ trên $[0, 1]$.
+
+</Figure>
+
+<Definition id="def-riemann-sum" title="Tổng Riemann bên phải">
+
+Với $f$ trên $[a, b]$ chia thành $n$ đoạn rộng $\Delta x = \dfrac{b - a}{n}$, **tổng Riemann bên phải** là
+$$
+R_n = \sum_{i=1}^{n} f(x_i)\, \Delta x, \qquad x_i = a + i\,\Delta x.
+$$
+
+</Definition>
+
+<Example id="ex-riemann-four">
+
+Với $f(x) = x^2$ trên $[0, 1]$ và $n = 4$: các đầu mút phải là $\tfrac14, \tfrac12, \tfrac34, 1$ và
+$$
+R_4 = \frac{1}{4}\left(\frac{1}{16} + \frac{4}{16} + \frac{9}{16} + \frac{16}{16}\right) = \frac{30}{64} = 0{,}46875.
+$$
+
+</Example>
+
+Vì $x^2$ tăng nên đầu mút phải cho kết quả **lớn hơn** diện tích thật. Đầu mút trái cho kết quả nhỏ hơn: $L_4 = 0{,}21875$. Diện tích thật nằm giữa hai số này.
+
+## Tăng số hình chữ nhật
+
+<Table id="tbl-riemann-sums" title="Tổng Riemann bên phải của $x^2$ trên $[0, 1]$">
+
+| $n$ | $R_n$ |
+|---:|---:|
+| 4 | 0,46875 |
+| 10 | 0,385 |
+| 100 | 0,33835 |
+| 1000 | 0,3338335 |
+
+</Table>
+
+Các giá trị giảm dần và dồn về $\dfrac{1}{3} = 0{,}3333\ldots$ Đó chính là giá trị của tích phân.
+
+<KeyIdea>
+
+**Tích phân xác định** là giới hạn của tổng Riemann khi số hình chữ nhật tiến tới vô cùng: $\displaystyle\int_a^b f(x)\,dx = \lim_{n \to \infty} R_n$.
+
+</KeyIdea>
+
+Chương trình Python tính các tổng trong <Ref to="tbl-riemann-sums" />:
+
+```python
+def right_sum(f, a, b, n):
+    dx = (b - a) / n
+    return sum(f(a + i * dx) for i in range(1, n + 1)) * dx
+
+for n in (4, 10, 100, 1000):
+    print(n, right_sum(lambda x: x * x, 0, 1, n))
+```
+
+<Note>
+
+Tổng Riemann trông giống tổng của dãy số ở chương 1: tăng $n$ cho dãy $R_n$, và tích phân chính là **giới hạn của dãy** ấy.
+
+</Note>
+
+<Summary title="Diện tích và tổng Riemann">
+
+- Xấp xỉ diện tích bằng các hình chữ nhật mỏng.
+- Tăng số hình chữ nhật thì xấp xỉ tốt dần.
+- Tích phân là giới hạn của các tổng Riemann.
+
+</Summary>

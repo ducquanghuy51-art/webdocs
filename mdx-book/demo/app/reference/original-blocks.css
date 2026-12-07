@@ -1,0 +1,56 @@
+/* Vòng 4: phần chung cho cả ba kiểu. Chữ, màu, bố cục theo phong-cach.css. */
+.khoi [data-block] { margin: 1.8em 0; }
+.khoi [data-part='head'] { display: flex; flex-wrap: wrap; gap: 0.6em; align-items: baseline; margin: 0 0 0.3em; }
+.khoi [data-part='label'] { font-size: 0.8em; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); }
+.khoi [data-part='title'] { font-style: italic; }
+.khoi [data-part='title']::before { content: '('; }
+.khoi [data-part='title']::after { content: ')'; }
+.khoi [data-part='body'] > p { margin: 0 0 0.4em; }
+.khoi [data-part='body'] > :last-child { margin-bottom: 0; }
+.design-a.khoi article > p { margin: 0.2em 0; }
+
+/* Chứng minh: dấu ∎ nằm cuối dòng cuối cùng, không đứng riêng một dòng nếu còn chỗ. */
+.khoi [data-block='proof'] > summary { font-style: italic; }
+.khoi [data-block='proof'] [data-part='body'] { text-align: justify; padding-top: 0.2em; }
+.khoi [data-block='proof'] [data-part='body'] > p:last-child::after { content: '∎' / 'Hết chứng minh'; float: right; margin-left: 0.8em; }
+
+/* Ghi chú: ở lề theo bố cục “lề sách”. */
+.khoi [data-block='note'] { font-size: 0.78em; line-height: 1.55; font-style: italic; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; }
+@media (min-width: 960px) { .khoi [data-block='note'] { float: right; clear: right; width: 220px; margin: 0.3em -260px 1em 0; } }
+@media (max-width: 959px) { .khoi [data-block='note'] { margin: 1em 0 1em 1.6em; } }
+
+/* Danh sách. */
+.khoi article ol, .khoi article ul { padding-left: 1.6em; margin: 0.6em 0; }
+.khoi article li { padding-left: 0.3em; }
+.khoi article li::marker { color: var(--accent); }
+.khoi article ul { list-style-type: '– '; }
+
+/* Bảng theo lối sách in: chỉ kẻ ngang. */
+.khoi .bang { overflow-x: auto; margin: 1.4em 0; }
+.khoi table { width: 100%; border-collapse: collapse; font-size: 0.9em; line-height: 1.4; font-variant-numeric: lining-nums tabular-nums; border-top: 1.5px solid var(--text); border-bottom: 1.5px solid var(--text); }
+.khoi thead th { font-weight: 400; font-style: italic; border-bottom: 1px solid var(--control); vertical-align: bottom; }
+.khoi th, .khoi td { padding: 0.3em 0.6em; }
+
+/* K1 · Thuần chữ. */
+.k1 [data-block='theorem'] [data-part='body'] { font-style: italic; }
+.k1 [data-block='pitfall'] { border-top: 3px double var(--control); border-bottom: 3px double var(--control); padding: 0.7em 0; }
+
+/* K2 · Vạch lề. */
+.k2 [data-block='definition'], .k2 [data-block='theorem'] { border-left: 1px solid var(--accent); padding-left: 1em; }
+.k2 [data-block='theorem'] { border-left-width: 4px; }
+.k2 [data-block='theorem'] [data-part='body'] { font-style: italic; }
+.k2 [data-block='example'] { margin-left: 1.6em; font-size: 0.92em; }
+.k2 [data-block='pitfall'] { border-left: 4px double var(--accent); padding-left: 1em; }
+.k2 [data-block='pitfall'] [data-part='label']::before { content: '☞  ' / ''; }
+
+/* K3 · Kẻ ngang. */
+.k3 [data-block='theorem'] { border-top: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); background: var(--code-bg); padding: 0.8em 1em; }
+.k3 [data-block='theorem'] [data-part='body'] { font-style: italic; }
+.k3 [data-block='definition'] { border-top: 1.5px solid var(--accent); padding-top: 0.6em; }
+.k3 [data-block='example'] { margin-left: 1.6em; font-size: 0.92em; }
+.k3 [data-block='pitfall'] { border-top: 3px double var(--control); border-bottom: 3px double var(--control); padding: 0.7em 0; }
+.k3 [data-block='pitfall'] [data-part='label']::before { content: '☞  ' / ''; }
+
+/* Giữ cột đọc 29em: vong1.css đặt max-width theo biến --cot mà trang này không dùng. */
+.design-a.v1.khoi .shell article { max-width: 29em; }
+@media (max-width: 599px) { .khoi [data-block='proof'] [data-part='body'] { text-align: left; } }

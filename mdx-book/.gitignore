@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.mdx-books/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+*.log
+.env*
+.pack/
+.published/
+# Next.js tự sinh mỗi lần chạy dev hoặc build
+demo/AGENTS.md

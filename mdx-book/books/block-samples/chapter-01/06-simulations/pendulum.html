@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Con lắc đơn</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; font: 15px/1.4 "Times New Roman", serif; background: #faf6ea; color: #2a231a; }
+  .wrap { padding: 8px 12px; }
+  canvas { display: block; width: 100%; height: auto; background: #fffdf6; border: 1px solid #d8ccb0; }
+  label { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+  input[type="range"] { flex: 1; min-width: 0; }
+  output { min-width: 5.5em; text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="c" width="640" height="320" aria-label="Con lắc đơn đang dao động"></canvas>
+  <label for="len">Chiều dài dây <input id="len" type="range" min="0.5" max="2" step="0.05" value="1"> <output id="out"></output></label>
+</div>
+<script>
+(function () {
+  var canvas = document.getElementById("c");
+  var ctx = canvas.getContext("2d");
+  var slider = document.getElementById("len");
+  var out = document.getElementById("out");
+  var g = 9.81;
+  var theta = 0.9;   // góc lệch ban đầu (rad)
+  var omega = 0;     // vận tốc góc
+  var last = null;
+
+  function length() { return parseFloat(slider.value); }
+  function show() { var L = length(); out.textContent = L.toFixed(2) + " m, T ≈ " + (2 * Math.PI * Math.sqrt(L / g)).toFixed(2) + " s"; }
+  slider.addEventListener("input", show);
+  show();
+
+  // Tích phân bằng Runge-Kutta bậc 4 cho theta'' = -(g/L) sin(theta).
+  function step(dt) {
+    var L = length();
+    function acc(t) { return -(g / L) * Math.sin(t); }
+    var k1t = omega, k1w = acc(theta);
+    var k2t = omega + 0.5 * dt * k1w, k2w = acc(theta + 0.5 * dt * k1t);
+    var k3t = omega + 0.5 * dt * k2w, k3w = acc(theta + 0.5 * dt * k2t);
+    var k4t = omega + dt * k3w, k4w = acc(theta + dt * k3t);
+    theta += dt * (k1t + 2 * k2t + 2 * k3t + k4t) / 6;
+    omega += dt * (k1w + 2 * k2w + 2 * k3w + k4w) / 6;
+  }
+
+  function draw() {
+    var w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    var px = w / 2, py = 30;
+    var scale = (h - 70) / 2;          // 2 m ứng với phần cao còn lại
+    var r = length() * scale;
+    var x = px + r * Math.sin(theta), y = py + r * Math.cos(theta);
+    ctx.strokeStyle = "#8a7a5c"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(px - 40, py); ctx.lineTo(px + 40, py); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+    ctx.fillStyle = "#8a2a1f";
+    ctx.beginPath(); ctx.arc(x, y, 16, 0, 2 * Math.PI); ctx.fill();
+  }
+
+  function frame(now) {
+    if (last !== null) {
+      var elapsed = Math.min((now - last) / 1000, 0.05);
+      for (var i = 0; i < 5; i++) step(elapsed / 5);
+    }
+    last = now;
+    draw();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

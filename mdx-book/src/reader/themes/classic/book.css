@@ -1,0 +1,683 @@
+/* Trang sách, bìa và ảnh (M2 nhóm 4). Theo tinh thần classic: chữ, đường kẻ mảnh,
+   không tô nền, không bóng đổ. */
+
+/* ---------- Ảnh trong bài: không phóng quá cỡ gốc, không rộng quá cột ---------- */
+
+[data-style="classic"] [data-block="figure"] > [data-part="image"] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+[data-style="classic"] [data-part="missing-image"] {
+  padding: 1em;
+  border: 1px dashed var(--control);
+  color: var(--muted);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* ---------- Khung trang sách ---------- */
+
+[data-style="classic"] [data-part="book-shell"] {
+  display: flow-root;
+  max-width: calc(29em + 32px);
+  margin: 0 auto;
+  padding: 0 16px 72px;
+}
+
+[data-style="classic"] [data-block="book-page"]:not([data-block="chapter"]) {
+  margin: 2em 0 0;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+[data-style="classic"] [data-part="book-title"] {
+  margin: 0.8em 0 0.2em;
+  font-size: 2em;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+[data-style="classic"] [data-block="book-page"] [data-part="subtitle"] {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+[data-style="classic"] [data-block="book-page"] [data-part="authors"] {
+  margin: 0.6em 0 0;
+  font-size: 0.85em;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] [data-block="book-page"] [data-part="start"] {
+  display: inline-block;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin-top: 1.4em;
+  padding: 0 1.6em;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  line-height: 42px;
+  text-decoration: none;
+}
+
+[data-style="classic"] [data-block="book-page"] [data-part="start"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[data-style="classic"] [data-block="book-page"] [data-part="description"] {
+  margin: 2.4em 0 0;
+  padding-top: 1.4em;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+
+[data-style="classic"] [data-block="book-page"] [data-part="description"] p {
+  margin: 0 0 0.8em;
+}
+
+/* ---------- Mục lục của trang sách: mở sẵn ---------- */
+
+[data-style="classic"] [data-part="contents"] {
+  margin-top: 2.4em;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+[data-style="classic"] [data-part="contents"] h2 {
+  margin: 1.2em 0 0.6em;
+  color: var(--accent);
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] [data-part="contents"] ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+[data-style="classic"] [data-part="contents"] [data-part="chapter"] {
+  display: block;
+  margin-top: 1.2em;
+  color: var(--muted);
+  font-style: italic;
+}
+
+[data-style="classic"] [data-part="contents"] [data-part="lessons"] {
+  padding-left: 1.2em;
+}
+
+[data-style="classic"] [data-part="contents"] [data-part="lesson-link"] {
+  display: inline-block;
+  padding: 0.3em 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+[data-style="classic"] [data-part="contents"] [data-part="lesson-link"]:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+[data-style="classic"] [data-part="contents"] [data-part="done-count"] {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+@media (pointer: coarse) {
+  [data-style="classic"] [data-part="contents"] [data-part="lesson-link"] {
+    min-height: 44px;
+    align-content: center;
+  }
+}
+
+/* ---------- Bìa ---------- */
+
+[data-style="classic"] [data-block="book-cover"]:not([data-block="chapter"]) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 15rem;
+  margin: 0 auto;
+}
+
+[data-style="classic"] [data-block="book-cover"] [data-part="image"] {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+/* Bìa chữ: khung hai đường kẻ mảnh, tên sách, họa tiết hình thoi. */
+[data-style="classic"] [data-block="book-cover"][data-variant="text"]:not([data-block="chapter"]) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8em;
+  aspect-ratio: 2 / 3;
+  padding: 1.4em 1em;
+  border: 4px double var(--control);
+  text-align: center;
+}
+
+[data-style="classic"] [data-part="cover-title"] {
+  font-size: 1.5em;
+  line-height: 1.25;
+}
+
+[data-style="classic"] [data-part="cover-subtitle"] {
+  color: var(--muted);
+  font-size: 0.8em;
+  font-style: italic;
+}
+
+[data-style="classic"] [data-part="cover-ornament"] {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+[data-style="classic"] [data-part="cover-authors"] {
+  font-size: 0.7em;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Trang sách không có lề ghi chú: hàng tùy chọn phía trên đứng giữa, thẳng với cột của nó.
+   Lặp [data-part] để thắng quy tắc của bố cục rộng ở trang bài. */
+[data-style="classic"] [data-part="nav-shell"][data-nav="top"]:has(~ [data-part="book-shell"]) {
+  box-sizing: border-box;
+  width: auto;
+  max-width: calc(29em + 32px);
+}
+
+[data-style="classic"] [data-nav="top"]:has(~ [data-part="book-shell"]) > [data-part="toolbar-row"] {
+  margin: 0 auto;
+}
+
+/* ---------- Trang phụ đầu, cuối sách (M2 nhóm 5) ---------- */
+
+/* Đầu trang chỉ có tiêu đề. */
+[data-style="classic"] [data-block="chapter"][data-variant="page"] {
+  margin: 2.4em 0 1.8em;
+  text-align: center;
+}
+
+/* Trong mục lục, trang phụ đứng sát lề như tên chương và cách phần bên cạnh bằng đường kẻ. */
+[data-style="classic"] :is([data-block="toc"], [data-part="contents"]) li[data-matter] > [data-part="lessons"] {
+  padding-left: 0;
+}
+
+[data-style="classic"] :is([data-block="toc"], [data-part="contents"]) li[data-matter="front"] {
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid var(--line);
+}
+
+[data-style="classic"] :is([data-block="toc"], [data-part="contents"]) li[data-matter="back"] {
+  margin-top: 0.8em;
+  padding-top: 0.4em;
+  border-top: 1px solid var(--line);
+}
+
+/* Tài liệu tham khảo: số bên trái, nội dung thẳng một cột. */
+[data-style="classic"] [data-block="reference"]:not([data-block="chapter"]) {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr);
+  margin: 0.6em 0;
+  overflow-wrap: break-word;
+}
+
+[data-style="classic"] [data-block="reference"] > [data-part="number"] {
+  color: var(--accent);
+}
+
+[data-style="classic"] [data-block="reference"] > [data-part="body"] p {
+  margin: 0 0 0.4em;
+  text-align: left;
+  text-indent: 0;
+}
+
+/* ---------- Danh sách định lý ---------- */
+
+[data-style="classic"] [data-part="statements"] h2 {
+  font-size: 1.1em;
+  font-style: italic;
+}
+
+[data-style="classic"] [data-part="statements"] ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Mỗi mục một dòng chữ, như mục lục. */
+[data-style="classic"] [data-part="statements"] [data-part="statement"] {
+  display: block;
+  padding: 0.3em 0 0.3em 1.2em;
+  color: inherit;
+  overflow-wrap: break-word;
+  text-decoration: none;
+}
+
+[data-style="classic"] [data-part="statements"] [data-part="statement"] > [data-part="label"] {
+  color: var(--accent);
+}
+
+[data-style="classic"] [data-part="statements"] [data-part="statement"] > [data-part="title"] {
+  margin-left: 0.3em;
+}
+
+[data-style="classic"] [data-part="statements"] [data-part="statement"] > [data-part="title"]::before {
+  content: "(";
+}
+
+[data-style="classic"] [data-part="statements"] [data-part="statement"] > [data-part="title"]::after {
+  content: ")";
+}
+
+[data-style="classic"] [data-part="statements"] a[data-part="statement"]:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+@media (pointer: coarse) {
+  [data-style="classic"] [data-part="statements"] [data-part="statement"] {
+    min-height: 44px;
+    align-content: center;
+  }
+}
+
+/* ---------- Màn hình khóa (M3 nhóm 4) và nhãn "Khóa" ở mục lục ---------- */
+
+[data-style="classic"] [data-part="lock-label"] {
+  margin-left: 0.6em;
+  padding: 0 0.45em;
+  border: 1px solid var(--control);
+  color: var(--muted);
+  font-size: 0.7em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: 0.15em;
+  white-space: nowrap;
+}
+
+[data-style="classic"] [data-part="lesson-link"][data-locked="true"] {
+  color: var(--muted);
+}
+
+[data-style="classic"] [data-part="lock-card"] {
+  box-sizing: border-box;
+  max-width: 24em;
+  margin: 2.4em auto 3em;
+  padding: 1.6em 1.4em 1.4em;
+  border-top: 2px solid var(--accent);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+[data-style="classic"] [data-part="lock-title"] {
+  margin: 0;
+  font-size: 1.15em;
+  font-weight: 600;
+}
+
+[data-style="classic"] [data-part="lock-text"] {
+  margin: 0.6em 0 0;
+  color: var(--muted);
+}
+
+[data-style="classic"] [data-part="lock-action"] {
+  margin-top: 1.2em;
+}
+
+[data-style="classic"] [data-part="lock-back"] {
+  display: inline-block;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin-top: 1.2em;
+  padding: 0.7em 0.2em;
+  color: var(--accent);
+  font-size: 0.9em;
+}
+
+[data-style="classic"] [data-part="lock-back"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Phương án 2, "khung mờ": vạch xám như các dòng văn (không phải chữ thật), thẻ nổi lên đè một phần. */
+[data-style="classic"] [data-locked="true"][data-variant="blurred"] [data-part="lock-placeholder"] {
+  display: grid;
+  gap: 0.9em;
+  margin-top: 1.8em;
+  opacity: 0.55;
+}
+
+[data-style="classic"] [data-part="lock-line"] {
+  display: block;
+  height: 0.7em;
+  background: var(--line);
+}
+
+[data-style="classic"] [data-part="lock-line"]:nth-child(3n) {
+  width: 82%;
+}
+
+[data-style="classic"] [data-part="lock-line"]:nth-child(4n + 2) {
+  width: 91%;
+}
+
+[data-style="classic"] [data-part="lock-line"]:last-child {
+  width: 55%;
+}
+
+[data-style="classic"] [data-locked="true"][data-variant="blurred"] [data-part="lock-card"] {
+  position: relative;
+  margin-top: -5.5em;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+}
+
+/* ---------- Tìm kiếm (M4 nhóm 2): biểu mẫu và kết quả ---------- */
+
+[data-style="classic"] [data-part="search-shell"] {
+  display: flow-root;
+  box-sizing: border-box;
+  max-width: calc(29em + 32px);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+[data-style="classic"] [data-block="search-form"] {
+  display: flex;
+  gap: 8px;
+  margin: 1.2em 0;
+}
+
+[data-style="classic"] [data-block="search-form"] input[type="search"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.3em 0.7em;
+  border: 1px solid var(--control);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+[data-style="classic"] [data-block="search-form"] button {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.3em 1.1em;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+[data-style="classic"] [data-block="search-form"] :is(input, button):focus-visible,
+[data-style="classic"] [data-block="search-results"] a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[data-style="classic"] [data-block="search-results"] {
+  margin: 0 0 3em;
+  overflow-wrap: anywhere;
+}
+
+[data-style="classic"] [data-part="search-count"],
+[data-style="classic"] [data-part="search-message"] {
+  margin: 0 0 1em;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+[data-style="classic"] [data-part="search-list"],
+[data-style="classic"] [data-part="search-hits"] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-style="classic"] [data-part="search-group"],
+[data-style="classic"] [data-part="search-item"] {
+  padding: 0.9em 0;
+  border-top: 1px solid var(--line);
+}
+
+[data-style="classic"] [data-part="search-lesson"] {
+  margin: 0;
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+[data-style="classic"] [data-part="search-lesson"] a {
+  color: inherit;
+  text-decoration: none;
+}
+
+[data-style="classic"] [data-part="search-lesson"] a:hover {
+  text-decoration: underline;
+}
+
+[data-style="classic"] [data-part="search-where"] {
+  margin: 0.1em 0 0.4em;
+  color: var(--muted);
+  font-size: 0.8em;
+  letter-spacing: 0.04em;
+}
+
+[data-style="classic"] [data-part="search-hit"] a {
+  display: block;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.4em 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+[data-style="classic"] [data-part="search-hit"] a:hover [data-part="search-snippet"] {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+}
+
+[data-style="classic"] [data-part="search-source"] {
+  display: block;
+  color: var(--accent);
+  font-size: 0.72em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] [data-part="search-snippet"] {
+  font-size: 0.95em;
+}
+
+[data-style="classic"] [data-block="search-results"] mark {
+  background: var(--highlight);
+  color: inherit;
+  padding: 0 0.1em;
+}
+
+/* Phương án 2, danh sách phẳng: tên bài nhỏ phía trên mỗi đoạn. */
+[data-style="classic"] [data-block="search-results"][data-variant="flat"] [data-part="search-where"] {
+  margin-bottom: 0;
+}
+
+/* ---------- Mô phỏng trong khung cách ly (M5 nhóm 1) ---------- */
+
+[data-style="classic"] [data-block="simulation"] {
+  margin: 1.6em 0;
+}
+
+[data-style="classic"] [data-block="simulation"] [data-part="head"] {
+  margin-bottom: 0.5em;
+  color: var(--muted);
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] [data-block="simulation"] [data-part="title"] {
+  margin-left: 0.6em;
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.25em;
+}
+
+[data-style="classic"] [data-block="simulation"] [data-part="frame"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+[data-style="classic"] [data-block="simulation"] [data-part="unavailable"] {
+  margin: 0;
+  padding: 1em;
+  border: 1px dashed var(--control);
+  color: var(--muted);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+[data-style="classic"] [data-block="simulation"] [data-part="description"] {
+  margin: 0.6em 0 0;
+  color: var(--muted);
+  font-size: 0.88em;
+  font-style: italic;
+}
+
+[data-style="classic"] [data-block="simulation"] [data-part="caption"] {
+  margin-top: 0.5em;
+  font-size: 0.9em;
+}
+
+/* ---------- Âm thanh và video (M5 nhóm 2) ---------- */
+
+[data-style="classic"] :is([data-block="audio"], [data-block="video"]) {
+  margin: 1.6em 0;
+}
+
+[data-style="classic"] [data-block="audio"] [data-part="head"] {
+  margin-bottom: 0.5em;
+  color: var(--muted);
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] :is([data-block="audio"], [data-block="video"]) [data-part="title"] {
+  margin-left: 0.6em;
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.25em;
+}
+
+[data-style="classic"] [data-block="audio"] [data-part="player"] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+}
+
+[data-style="classic"] [data-block="audio"] [data-part="unavailable"] {
+  margin: 0;
+  padding: 1em;
+  border: 1px dashed var(--control);
+  color: var(--muted);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+[data-style="classic"] [data-block="audio"] [data-part="transcript"] {
+  margin-top: 0.6em;
+  font-size: 0.92em;
+}
+
+[data-style="classic"] [data-block="audio"] [data-part="transcript"] summary,
+[data-style="classic"] [data-block="video"] summary {
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0.5em 0;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+[data-style="classic"] [data-block="video"] [data-part="player"] {
+  border: 1px solid var(--line);
+  padding: 0 0.8em;
+}
+
+[data-style="classic"] [data-block="video"] summary [data-part="head"] {
+  display: contents;
+}
+
+[data-style="classic"] [data-block="video"] summary [data-part="label"] {
+  color: var(--muted);
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] [data-block="video"] summary [data-part="action"] {
+  margin-left: 0.8em;
+  color: var(--accent);
+  font-size: 0.9em;
+}
+
+[data-style="classic"] [data-block="video"] [data-part="frame"] {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  margin: 0.4em 0 0.8em;
+  border: 0;
+  background: var(--surface);
+}
+
+[data-style="classic"] :is([data-block="audio"], [data-block="video"]) [data-part="description"] {
+  margin: 0.6em 0 0;
+  color: var(--muted);
+  font-size: 0.88em;
+  font-style: italic;
+}
+
+[data-style="classic"] [data-block="video"] [data-part="watch"] {
+  margin: 0.3em 0 0;
+  font-size: 0.85em;
+}
+
+[data-style="classic"] [data-block="video"] [data-part="watch"] a {
+  display: inline-block;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0.6em 0;
+  color: var(--accent);
+}
+
+[data-style="classic"] [data-block="video"] [data-part="caption"] {
+  margin-top: 0.3em;
+  font-size: 0.9em;
+}

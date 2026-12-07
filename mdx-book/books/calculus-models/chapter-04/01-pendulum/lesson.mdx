@@ -1,0 +1,73 @@
+---
+id: pendulum
+title: Con lắc đơn
+---
+
+<Lead>
+
+Từ chương này, giải tích bước ra khỏi trang giấy để mô tả thế giới. Ta bắt đầu với vật dao động quen thuộc nhất: con lắc đơn, một quả nặng treo vào sợi dây, đung đưa qua lại.
+
+</Lead>
+
+## Chu kỳ của con lắc
+
+Với dao động nhỏ, chu kỳ (thời gian cho một lần đi và về) của con lắc đơn dài $L$ là
+
+<Equation id="eq-pendulum-period">
+
+$$
+T = 2\pi \sqrt{\frac{L}{g}},
+$$
+
+</Equation>
+
+trong đó $g \approx 9{,}81\ \text{m/s}^2$ là gia tốc rơi tự do. Công thức <Ref to="eq-pendulum-period" /> có một hệ quả bất ngờ: chu kỳ **không phụ thuộc khối lượng** quả nặng, chỉ phụ thuộc chiều dài dây.
+
+<Table id="tbl-pendulum-periods" title="Chu kỳ con lắc theo chiều dài dây ($g = 9{,}81\ \text{m/s}^2$)">
+
+| $L$ (m) | $T$ (s) |
+|---:|---:|
+| 1 | 2,006 |
+| 2 | 2,837 |
+
+</Table>
+
+Gấp đôi chiều dài dây thì chu kỳ tăng lên $\sqrt{2} \approx 1{,}414$ lần chứ không phải gấp đôi: $2{,}006 \cdot 1{,}414 \approx 2{,}837$.
+
+<Simulation id="sim-pendulum" src="./pendulum.html" title="Con lắc đơn" description="Một con lắc đơn dao động quanh vị trí thấp nhất; kéo thanh trượt để đổi chiều dài dây và xem chu kỳ thay đổi." height="420">
+
+Chu kỳ của con lắc nhỏ tỉ lệ với căn bậc hai của chiều dài dây.
+
+</Simulation>
+
+<Intuition>
+
+Dây dài thì quả nặng có đường đi dài hơn và lực kéo về yếu hơn ở cùng độ lệch, nên mỗi dao động chậm hơn.
+
+</Intuition>
+
+## Vì sao có căn bậc hai?
+
+Với góc lệch nhỏ $\theta$ (tính bằng radian), $\sin\theta \approx \theta$ và phương trình chuyển động trở thành $\theta'' = -\dfrac{g}{L}\theta$. Nghiệm có dạng $\theta(t) = \theta_0 \cos\left(\sqrt{g/L}\,t\right)$, có chu kỳ $2\pi/\sqrt{g/L}$, chính là <Ref to="eq-pendulum-period" />. Đạo hàm cấp hai xuất hiện ở đây: đó là cách giải tích gắn với vật lý.[^approx]
+
+[^approx]: Xấp xỉ $\sin\theta \approx \theta$ có sai số dưới $1\%$ khi $\theta$ nhỏ hơn khoảng $0{,}25$ rad (khoảng $14^\circ$).
+
+<Note>
+
+Đây là **mô hình**: ta bỏ qua ma sát không khí và giả sử dao động nhỏ. Mô hình tốt không phải mô hình đúng tuyệt đối, mà là mô hình đúng đủ cho mục đích của ta.
+
+</Note>
+
+## Thử tấn công
+
+Mô phỏng chạy mã trong một khung cách ly. Khung dưới đây cố làm tám việc mà mã xấu muốn làm; mọi dòng phải ghi **BỊ CHẶN**.
+
+<Simulation id="sim-attack" src="./attack.html" title="Thử tấn công" description="Danh sách các việc bị cấm mà trang tự thử làm: đọc cookie, đọc bộ nhớ, đọc hoặc đổi trang cha, mở cửa sổ, chạy eval, gửi yêu cầu mạng, tải ảnh ngoài. Mỗi dòng ghi BỊ CHẶN hoặc THÀNH CÔNG." height="520" />
+
+<Summary title="Con lắc đơn">
+
+- $T = 2\pi\sqrt{L/g}$ cho dao động nhỏ.
+- Chu kỳ không phụ thuộc khối lượng.
+- Mô hình đúng nhờ xấp xỉ $\sin\theta \approx \theta$.
+
+</Summary>

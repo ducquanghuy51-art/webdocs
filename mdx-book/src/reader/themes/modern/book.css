@@ -1,0 +1,450 @@
+/* Trang sách, trang phụ, màn hình khóa và khối tương tác của theme "modern". */
+
+/* ---------- Ảnh trong bài ---------- */
+
+[data-style="modern"] [data-block="figure"] > [data-part="image"] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+[data-style="modern"] [data-part="missing-image"] {
+  padding: 1em;
+  border: 1px dashed var(--control);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* ---------- Trang sách: bìa bên trái, thông tin bên phải; hẹp thì xếp dọc ---------- */
+
+[data-style="modern"] [data-part="book-shell"] {
+  box-sizing: border-box;
+  display: flow-root;
+  max-width: calc(36em + 40px);
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+[data-style="modern"] [data-block="book-page"]:not([data-block="chapter"]) {
+  margin: 2em 0 0;
+  overflow-wrap: break-word;
+}
+
+[data-style="modern"] [data-part="book-intro"] {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.8em;
+}
+
+[data-style="modern"] [data-part="book-info"] {
+  flex: 1;
+  min-width: 0;
+}
+
+[data-style="modern"] [data-part="book-title"] {
+  margin: 0;
+  font-size: 2.1em;
+}
+
+[data-style="modern"] [data-block="book-page"] [data-part="subtitle"] {
+  margin: 0.4em 0 0;
+  color: var(--muted);
+  font-size: 1.1em;
+}
+
+[data-style="modern"] [data-block="book-page"] [data-part="authors"] {
+  margin: 0.7em 0 0;
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+[data-style="modern"] [data-block="book-page"] [data-part="start"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1.2em;
+  padding: 0 1.5em;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+[data-style="modern"] [data-block="book-page"] [data-part="description"] {
+  margin: 2em 0 0;
+}
+
+[data-style="modern"] [data-block="book-page"] [data-part="description"] p {
+  margin: 0 0 0.8em;
+}
+
+/* ---------- Mục lục của trang sách: mở sẵn, mỗi bài một hàng ---------- */
+
+[data-style="modern"] [data-part="contents"] {
+  margin-top: 2.4em;
+  line-height: 1.45;
+}
+
+[data-style="modern"] [data-part="contents"] h2 {
+  margin: 0 0 0.5em;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--accent);
+  font-size: 1.15em;
+}
+
+[data-style="modern"] [data-part="contents"] [data-part="chapter"] {
+  padding: 1.3em 0 0.3em;
+}
+
+[data-style="modern"] [data-part="contents"] [data-part="lesson-link"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.4em 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+
+[data-style="modern"] [data-part="contents"] [data-part="lesson-link"]:hover {
+  color: var(--accent);
+}
+
+[data-style="modern"] [data-part="contents"] [data-part="lesson-link"][data-locked="true"] {
+  color: var(--muted);
+}
+
+[data-style="modern"] [data-part="contents"] li[data-matter] [data-part="lesson-link"] {
+  border-bottom: 0;
+}
+
+[data-style="modern"] :is([data-block="book-page"] [data-part="start"], [data-part="contents"] [data-part="lesson-link"]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Bìa ---------- */
+
+[data-style="modern"] [data-block="book-cover"]:not([data-block="chapter"]) {
+  flex: none;
+  box-sizing: border-box;
+  width: 12rem;
+  max-width: 100%;
+  margin: 0;
+}
+
+[data-style="modern"] [data-block="book-cover"] [data-part="image"] {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+/* Bìa chữ: nền màu nhấn, chữ canh trái. */
+[data-style="modern"] [data-block="book-cover"][data-variant="text"]:not([data-block="chapter"]) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  aspect-ratio: 2 / 3;
+  padding: 1.2em 1em;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+[data-style="modern"] [data-part="cover-title"] {
+  font-size: 1.35em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+[data-style="modern"] [data-part="cover-subtitle"] {
+  font-size: 0.78em;
+}
+
+[data-style="modern"] [data-part="cover-ornament"] {
+  width: 2.4em;
+  height: 3px;
+  background: currentColor;
+}
+
+[data-style="modern"] [data-part="cover-authors"] {
+  margin-top: auto;
+  font-size: 0.72em;
+  font-weight: 600;
+}
+
+@container mdx-reader (max-width: 560px) {
+  [data-style="modern"] [data-part="book-intro"] {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.3em;
+  }
+
+  [data-style="modern"] [data-block="book-cover"]:not([data-block="chapter"]) {
+    width: 10rem;
+  }
+
+  [data-style="modern"] [data-part="book-title"] {
+    font-size: 1.7em;
+  }
+}
+
+/* Trang sách không có lề ghi chú: hàng tùy chọn phía trên đứng thẳng với cột của nó.
+   Lặp [data-part] để thắng quy tắc của bố cục rộng ở trang bài. */
+[data-style="modern"] [data-part="nav-shell"][data-nav="top"]:has(~ [data-part="book-shell"]) {
+  box-sizing: border-box;
+  width: auto;
+  max-width: calc(36em + 40px);
+  padding: 10px 20px 0;
+}
+
+[data-style="modern"] [data-nav="top"]:has(~ [data-part="book-shell"]) > [data-part="toolbar-row"] {
+  margin: 0 auto;
+}
+
+/* ---------- Trang phụ đầu, cuối sách và danh sách định lý ---------- */
+
+[data-style="modern"] [data-block="chapter"][data-variant="page"] {
+  margin: 48px 0 32px;
+}
+
+[data-style="modern"] [data-part="statements"] h2 {
+  font-size: 1.1em;
+}
+
+[data-style="modern"] [data-part="statements"] ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-style="modern"] [data-part="statements"] [data-part="statement"] {
+  display: block;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.55em 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  overflow-wrap: break-word;
+  text-decoration: none;
+}
+
+[data-style="modern"] [data-part="statements"] [data-part="statement"] > [data-part="label"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+[data-style="modern"] [data-part="statements"] [data-part="statement"] > [data-part="title"] {
+  margin-left: 0.4em;
+}
+
+[data-style="modern"] [data-part="statements"] a[data-part="statement"]:hover > [data-part="title"] {
+  text-decoration: underline;
+}
+
+[data-style="modern"] [data-part="statements"] a[data-part="statement"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Màn hình khóa ---------- */
+
+[data-style="modern"] [data-part="lock-card"] {
+  box-sizing: border-box;
+  margin: 2em 0 3em;
+  padding: 0.2em 0 0.2em 1.2em;
+  border-left: 3px solid var(--accent);
+  overflow-wrap: break-word;
+}
+
+[data-style="modern"] [data-part="lesson"] [data-part="lock-title"] {
+  margin: 0;
+  font-size: 1.2em;
+  font-weight: 600;
+}
+
+[data-style="modern"] [data-part="lesson"] [data-part="lock-text"] {
+  margin: 0.5em 0 0;
+  color: var(--muted);
+}
+
+[data-style="modern"] [data-part="lock-action"] {
+  margin-top: 1em;
+}
+
+[data-style="modern"] [data-part="lock-back"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.8em;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+[data-style="modern"] [data-part="lock-back"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Kiểu "khung mờ": vạch xám như các dòng văn (không phải chữ thật), thẻ nổi lên đè một phần. */
+[data-style="modern"] [data-locked="true"][data-variant="blurred"] [data-part="lock-placeholder"] {
+  display: grid;
+  gap: 0.9em;
+  margin-top: 1.8em;
+  opacity: 0.7;
+}
+
+[data-style="modern"] [data-part="lock-line"] {
+  display: block;
+  height: 0.7em;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+[data-style="modern"] [data-part="lock-line"]:nth-child(3n) {
+  width: 82%;
+}
+
+[data-style="modern"] [data-part="lock-line"]:nth-child(4n + 2) {
+  width: 91%;
+}
+
+[data-style="modern"] [data-part="lock-line"]:last-child {
+  width: 55%;
+}
+
+[data-style="modern"] [data-locked="true"][data-variant="blurred"] [data-part="lock-card"] {
+  position: relative;
+  margin-top: -5em;
+  padding: 1em 1.2em;
+  background: var(--bg);
+}
+
+/* ---------- Mô phỏng, âm thanh, video ---------- */
+
+[data-style="modern"] :is([data-block="simulation"], [data-block="audio"]) > [data-part="head"],
+[data-style="modern"] [data-block="video"] summary[data-part="head"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.6em;
+  margin: 0 0 0.5em;
+}
+
+[data-style="modern"] :is([data-block="simulation"], [data-block="audio"], [data-block="video"]) [data-part="head"] > [data-part="label"] {
+  color: var(--accent);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+[data-style="modern"] :is([data-block="simulation"], [data-block="audio"], [data-block="video"]) [data-part="title"] {
+  font-weight: 600;
+}
+
+[data-style="modern"] [data-block="simulation"] [data-part="frame"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+[data-style="modern"] [data-part="unavailable"],
+[data-style="modern"] [data-part="needs-script"] {
+  margin: 0;
+  padding: 1em;
+  border: 1px dashed var(--control);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+[data-style="modern"] :is([data-block="simulation"], [data-block="audio"], [data-block="video"]) > [data-part="description"] {
+  margin: 0.6em 0 0;
+  color: var(--muted);
+  font-size: 0.86em;
+}
+
+[data-style="modern"] :is([data-block="simulation"], [data-block="video"]) > [data-part="caption"] {
+  margin-top: 0.4em;
+  font-size: 0.9em;
+}
+
+[data-style="modern"] [data-block="audio"] > [data-part="player"] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+}
+
+[data-style="modern"] [data-block="audio"] > [data-part="transcript"] {
+  margin-top: 0.5em;
+  font-size: 0.92em;
+}
+
+[data-style="modern"] [data-block="audio"] > [data-part="transcript"] > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  align-content: center;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Video: một hàng bấm để xem; khung chỉ có sau khi bấm. */
+[data-style="modern"] [data-block="video"] > [data-part="player"] {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+[data-style="modern"] [data-block="video"] summary[data-part="head"] {
+  box-sizing: border-box;
+  min-height: 52px;
+  margin: 0;
+  cursor: pointer;
+}
+
+[data-style="modern"] [data-block="video"] [data-part="action"] {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+[data-style="modern"] [data-block="video"] [data-part="frame"] {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 0.4em 0 0.8em;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+[data-style="modern"] [data-block="video"] > [data-part="watch"] {
+  margin: 0.2em 0 0;
+  font-size: 0.86em;
+}
+
+[data-style="modern"] [data-block="video"] > [data-part="watch"] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+[data-style="modern"] :is([data-block="video"] summary, [data-block="audio"] summary, [data-block="video"] [data-part="watch"] a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

@@ -1,0 +1,36 @@
+// Ảnh có sẵn (M2 nhóm 4). Thư viện **không đặt địa chỉ ảnh**: web đưa vào hàm `assetUrl`.
+import type { ImageFile } from "../core/assets.ts";
+import type { AssetUrl } from "./links.ts";
+
+interface BookImageProps {
+  image: ImageFile;
+  /** `null`: ảnh của cả cuốn (bìa). */
+  lessonId: string | null;
+  alt: string;
+  assetUrl?: AssetUrl;
+  /** Ảnh ở đầu trang tải ngay; ảnh trong bài tải khi gần tới. */
+  eager?: boolean;
+}
+
+export function BookImage({ image, lessonId, alt, assetUrl, eager }: BookImageProps) {
+  // Web quên đưa hàm địa chỉ thì báo ngay tại chỗ, không âm thầm bỏ ảnh.
+  if (!assetUrl) {
+    return (
+      <p data-part="missing-image">
+        <span>Chưa hiện được ảnh vì trang web chưa khai địa chỉ ảnh.</span> {alt}
+      </p>
+    );
+  }
+  return (
+    <img
+      data-part="image"
+      src={assetUrl({ lessonId, file: image.file })}
+      alt={alt}
+      // Ghi sẵn kích thước để trang không giật khi ảnh tải xong.
+      width={image.width}
+      height={image.height}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  );
+}

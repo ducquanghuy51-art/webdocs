@@ -1,0 +1,17 @@
+id: notebook-sample
+title: Sách mẫu giao diện notebook
+authors:
+  - Nhóm biên soạn mdx-books
+description: |
+  Cuốn nhỏ để kiểm giao diện notebook: tỉ lệ thuận và định lý Pythagore.
+
+  Nội dung do AI soạn chỉ để thử cách hiển thị, chưa được chuyên gia duyệt và không dùng để bán.
+theme: notebook
+front:
+  - preface
+chapters:
+  - chapter-01
+  - chapter-02
+preview:
+  - direct-proportion
+  - notebook-preface

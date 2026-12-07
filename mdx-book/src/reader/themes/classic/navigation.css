@@ -1,0 +1,500 @@
+/* Mục lục và nút chuyển bài (M2 nhóm 1). Theo tinh thần bản mẫu cũ: mục lục ở đầu trang,
+   canh giữa, chữ nhỏ màu phụ; không đóng hộp, không tô nền. */
+
+/* ---------- Khung: thẳng hàng với cột chữ của bài ---------- */
+
+[data-style="classic"] [data-part="nav-shell"] {
+  display: flow-root;
+  max-width: calc(29em + 32px);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+[data-style="classic"] [data-part="nav-shell"] > [data-block]:not([data-block="chapter"]) {
+  max-width: 29em;
+  margin: 0 auto;
+}
+
+/* Cùng mốc với bố cục bài ở layout.css. */
+@container mdx-reader (min-width: calc(29em + 332px)) {
+  [data-style="classic"] [data-part="nav-shell"] {
+    box-sizing: content-box;
+    width: calc(29em + 300px);
+    max-width: none;
+  }
+
+  [data-style="classic"] [data-part="nav-shell"] > [data-block]:not([data-block="chapter"]) {
+    margin: 0;
+  }
+}
+
+/* Phần chừa trống cuối bài chuyển xuống dưới nút đánh dấu hoặc nút chuyển bài. */
+[data-style="classic"] [data-part="shell"]:has(+ :is([data-nav="lessons"], [data-nav="done"])) {
+  padding-bottom: 0;
+}
+
+[data-style="classic"] [data-nav="done"]:last-child {
+  padding-bottom: 72px;
+}
+
+/* ---------- Mục lục ---------- */
+
+[data-style="classic"] [data-nav="toc"] {
+  padding-top: 18px;
+}
+
+[data-style="classic"] [data-block="toc"] {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Thu nhỏ chữ ở bên trong: nếu đặt trên chính khung thì bề rộng 29em bị thu theo,
+   mục lục lệch khỏi cột chữ. */
+[data-style="classic"] [data-block="toc"] > * {
+  font-size: 0.82em;
+}
+
+[data-style="classic"] [data-block="toc"] [data-part="summary"] {
+  width: fit-content;
+  min-height: 44px;
+  margin: 0 auto;
+  align-content: center;
+  color: var(--accent);
+  font-size: 0.9em;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] [data-block="toc"] summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+[data-style="classic"] [data-block="toc"] summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Dấu cộng, trừ chỉ là trang trí; trạng thái đóng mở do thẻ details báo. */
+[data-style="classic"] [data-block="toc"] summary::after {
+  content: " +" / "";
+}
+
+[data-style="classic"] [data-block="toc"] details[open] > summary::after {
+  content: " −" / "";
+}
+
+[data-style="classic"] [data-block="toc"] :is(ol, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Danh sách canh trái, cả khối canh giữa. */
+[data-style="classic"] [data-block="toc"] [data-part="chapters"] {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.4em auto 0;
+}
+
+[data-style="classic"] [data-block="toc"] [data-part="chapters"] > li + li {
+  margin-top: 0.9em;
+}
+
+[data-style="classic"] [data-block="toc"] [data-part="chapter"] {
+  color: var(--text);
+  font-style: italic;
+}
+
+[data-style="classic"] [data-block="toc"] [data-part="lessons"] {
+  padding-left: 1.2em;
+}
+
+[data-style="classic"] [data-block="toc"] [data-part="sections"] {
+  padding-left: 1.4em;
+}
+
+[data-style="classic"] [data-block="toc"] [data-part="sections"] > [data-level="3"] {
+  padding-left: 1.2em;
+}
+
+[data-style="classic"] [data-block="toc"] a {
+  display: block;
+  padding: 0.2em 0;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+[data-style="classic"] [data-block="toc"] a:hover {
+  text-decoration: underline;
+}
+
+[data-style="classic"] [data-block="toc"] a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Màn hình cảm ứng: mỗi liên kết đủ cao cho ngón tay. */
+@media (pointer: coarse) {
+  [data-style="classic"] [data-block="toc"] a {
+    min-height: 44px;
+    align-content: center;
+  }
+}
+
+/* ---------- Chuyển bài: đường kẻ mảnh, hai liên kết ở hai đầu ---------- */
+
+[data-style="classic"] [data-nav="lessons"] {
+  padding-bottom: 72px;
+}
+
+[data-style="classic"] [data-nav="lessons"] > [data-block="lesson-nav"]:not([data-block="chapter"]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1em 2em;
+  margin-top: 3em;
+  padding-top: 1em;
+  border-top: 1px solid var(--line);
+}
+
+[data-style="classic"] [data-block="lesson-nav"] > a {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  min-height: 44px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+[data-style="classic"] [data-block="lesson-nav"] > :is([data-part="next"], [data-part="book-end"]) {
+  margin-left: auto;
+  text-align: right;
+}
+
+[data-style="classic"] [data-block="lesson-nav"] [data-part="direction"] {
+  color: var(--muted);
+  font-size: 0.75em;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] [data-block="lesson-nav"] > a:hover [data-part="name"] {
+  text-decoration: underline;
+}
+
+[data-style="classic"] :is([data-block="toc"] a, [data-block="toc"] summary, [data-block="lesson-nav"] > a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Hàng đầu trang: mục lục và tùy chọn đọc ---------- */
+
+[data-style="classic"] [data-nav="top"] {
+  padding-top: 18px;
+}
+
+[data-style="classic"] [data-nav="top"] > [data-part="toolbar-row"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0 1.6em;
+  max-width: 29em;
+  margin: 0 auto;
+}
+
+@container mdx-reader (min-width: calc(29em + 332px)) {
+  [data-style="classic"] [data-nav="top"] > [data-part="toolbar-row"] {
+    margin: 0;
+  }
+}
+
+/* Mục lục, tùy chọn nằm trong hàng thì bỏ khung canh riêng của chúng. */
+[data-style="classic"] [data-part="toolbar-row"] > [data-part="nav-shell"] {
+  box-sizing: border-box;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+[data-style="classic"] [data-part="toolbar-row"] > [data-part="nav-shell"] > [data-block]:not([data-block="chapter"]) {
+  margin: 0;
+}
+
+/* Mở ra thì chiếm cả hàng, để nội dung có đủ chỗ. */
+[data-style="classic"] [data-part="toolbar-row"] > :has(details[open]) {
+  flex-basis: 100%;
+}
+
+/* ---------- Tùy chọn đọc ---------- */
+
+[data-style="classic"] [data-block="reader-options"] {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+[data-style="classic"] [data-block="reader-options"] > * {
+  font-size: 0.82em;
+}
+
+[data-style="classic"] [data-block="reader-options"] summary {
+  width: fit-content;
+  min-height: 44px;
+  margin: 0 auto;
+  align-content: center;
+  color: var(--accent);
+  font-size: 0.9em;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+
+[data-style="classic"] [data-block="reader-options"] summary::-webkit-details-marker {
+  display: none;
+}
+
+[data-style="classic"] [data-block="reader-options"] summary::after {
+  content: " +" / "";
+}
+
+[data-style="classic"] [data-block="reader-options"] details[open] > summary::after {
+  content: " −" / "";
+}
+
+[data-style="classic"] [data-block="reader-options"] [data-part="panel"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2em 2.4em;
+}
+
+[data-style="classic"] [data-block="reader-options"] [data-part="choices"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 1.1em;
+}
+
+/* Chữ trơn; lựa chọn đang dùng được gạch chân màu nhấn. */
+[data-style="classic"] [data-block="reader-options"] button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+[data-style="classic"] [data-block="reader-options"] button[aria-pressed="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+
+/* ---------- Đánh dấu đã học ---------- */
+
+[data-style="classic"] [data-nav="done"] > [data-block="lesson-done"]:not([data-block="chapter"]) {
+  margin-top: 3em;
+  text-align: center;
+}
+
+[data-style="classic"] [data-block="lesson-done"] button {
+  min-height: 44px;
+  padding: 0 1.4em;
+  border: 1px solid var(--accent);
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85em;
+  cursor: pointer;
+}
+
+[data-style="classic"] [data-block="lesson-done"] button[aria-pressed="true"] {
+  font-weight: 600;
+}
+
+[data-style="classic"] [data-block="lesson-done"] [data-part="status"] {
+  margin: 0.4em 0 0;
+  color: var(--accent);
+  font-size: 0.8em;
+}
+
+/* Nút chuyển bài đứng sát hơn khi ngay trên nó là nút đánh dấu. */
+[data-style="classic"] [data-nav="done"] + [data-nav="lessons"] > [data-block="lesson-nav"]:not([data-block="chapter"]) {
+  margin-top: 1.6em;
+}
+
+[data-style="classic"] [data-part="done-mark"] {
+  margin-left: 0.5em;
+  color: var(--accent);
+}
+
+[data-style="classic"] [data-part="done-count"] {
+  margin: 0;
+  text-align: center;
+  font-style: italic;
+}
+
+[data-style="classic"] :is([data-block="reader-options"] summary, [data-block="reader-options"] button, [data-block="lesson-done"] button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Xem nhanh dẫn chiếu: nền của chủ đề, đường kẻ mảnh ---------- */
+
+[data-style="classic"] [data-block="ref-preview"]:not([data-block="chapter"]) {
+  box-sizing: border-box;
+  padding: 0 1em 0.8em;
+  border: 1px solid var(--control);
+  background: var(--bg);
+  color: var(--text);
+  font-size: calc(var(--font-size) * 0.9);
+  line-height: 1.6;
+  text-align: left;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* Ô nổi. */
+[data-style="classic"] [data-block="ref-preview"][popover]:not([data-block="chapter"]) {
+  position: fixed;
+  inset: auto;
+  top: 12px;
+  left: 12px;
+  width: min(34rem, calc(100vw - 24px));
+  max-height: min(60vh, calc(100vh - 24px));
+  margin: 0;
+  z-index: 10;
+}
+
+/* Màn hình hẹp: tấm hiện từ mép dưới. Cùng mốc với preview-position.ts. */
+@media (max-width: 599px) {
+  [data-style="classic"] [data-block="ref-preview"][popover]:not([data-block="chapter"]) {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    max-height: 70vh;
+    border-width: 2px 0 0;
+  }
+}
+
+/* Hàng nút đứng yên ở trên khi cuộn nội dung dài. */
+[data-style="classic"] [data-block="ref-preview"] > [data-part="actions"] {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1em;
+  margin-bottom: 0.6em;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+[data-style="classic"] [data-block="ref-preview"] > [data-part="actions"] > button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85em;
+  text-align: left;
+  cursor: pointer;
+}
+
+[data-style="classic"] [data-block="ref-preview"] > [data-part="actions"] > [data-part="go"] {
+  font-weight: 600;
+}
+
+[data-style="classic"] [data-block="ref-preview"] [data-part="content"] > :is(*, [data-block]:not([data-block="chapter"])) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+[data-style="classic"] [data-block="ref-preview"] [data-part="content"] p {
+  margin: 0.3em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-right: 2px;
+  text-align: left;
+  text-indent: 0;
+}
+
+[data-style="classic"] [data-block="ref-preview"] [data-part="math"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Trong ô, ghi chú luôn nằm trong dòng, không đẩy ra lề. */
+[data-style="classic"] [data-block="ref-preview"] [data-part="note"] {
+  float: none;
+  width: auto;
+  margin: 0.6em 0 0.6em 1em;
+}
+
+[data-style="classic"] [data-block="ref-preview"] [data-part="notice"] {
+  color: var(--muted);
+  font-style: italic;
+}
+
+[data-style="classic"] [data-block="ref-preview"] [data-part="chapter-line"] {
+  color: var(--muted);
+  font-size: 0.85em;
+  font-style: italic;
+}
+
+[data-style="classic"] [data-block="ref-preview"] [data-part="lesson-name"] {
+  font-size: 1.2em;
+}
+
+[data-style="classic"] [data-block="ref-preview"]:focus {
+  outline: none;
+}
+
+[data-style="classic"] :is([data-block="ref-preview"]:focus-visible, [data-block="ref-preview"] button:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* ---------- Đường về trang sách (bản rà soát M2, F1) ---------- */
+
+[data-style="classic"] [data-block="book-link"]:not([data-block="chapter"]) {
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Cùng cỡ và kiểu chữ với dòng "Mục lục" đứng cạnh. */
+[data-style="classic"] [data-block="book-link"] > a {
+  display: inline-block;
+  min-height: 44px;
+  align-content: center;
+  color: var(--accent);
+  font-size: calc(0.82em * 0.9);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+[data-style="classic"] [data-block="book-link"] > a:hover {
+  text-decoration: underline;
+}
+
+[data-style="classic"] [data-block="book-link"] > a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

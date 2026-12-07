@@ -1,0 +1,598 @@
+/* Khối của theme "modern", theo hướng nhìn M-A "Phẳng": phân biệt bằng vạch màu, dấu nhỏ và
+   khoảng trắng. Mô phỏng, âm thanh, video thuộc M7 nhóm 4. */
+
+[data-style="modern"] [data-block] > [data-part="head"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55em;
+  margin: 0 0 0.5em;
+}
+
+[data-style="modern"] [data-block] > [data-part="head"] > [data-part="title"] {
+  font-weight: 600;
+}
+
+[data-style="modern"] [data-block] > [data-part="body"] > :last-child {
+  margin-bottom: 0;
+}
+
+[data-style="modern"] [data-block="lead"] {
+  color: var(--muted);
+  font-size: 1.1em;
+}
+
+/* ---------- Định nghĩa, định lý, bổ đề, hệ quả, ví dụ: vạch màu bên trái ---------- */
+
+[data-style="modern"] :is([data-block="definition"], [data-block="theorem"], [data-block="lemma"], [data-block="corollary"], [data-block="example"]) {
+  --tone: var(--accent);
+  padding: 0.15em 0 0.15em 1.1em;
+  border-left: 3px solid var(--tone);
+}
+
+[data-style="modern"] :is([data-block="theorem"], [data-block="lemma"], [data-block="corollary"]) {
+  --tone: var(--accent-2);
+}
+
+[data-style="modern"] [data-block="example"] {
+  --tone: var(--accent-3);
+}
+
+[data-style="modern"]
+  :is([data-block="definition"], [data-block="theorem"], [data-block="lemma"], [data-block="corollary"], [data-block="example"])
+  > [data-part="head"]
+  > [data-part="label"] {
+  color: var(--tone);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+/* ---------- Công thức được đánh số ---------- */
+
+[data-style="modern"] [data-block="equation"] {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+
+[data-style="modern"] [data-block="equation"] > [data-part="body"] {
+  flex: 1;
+  min-width: 0;
+}
+
+[data-style="modern"] [data-block="equation"] > [data-part="number"] {
+  flex: none;
+  color: var(--muted);
+}
+
+/* ---------- Hình ---------- */
+
+[data-style="modern"] [data-block="figure"] > [data-part="art"] {
+  margin: 0 auto;
+  color: var(--text);
+}
+
+[data-style="modern"] [data-block="figure"] > [data-part="art"] > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Chữ trong hình dùng phông của bài; CSS thắng thuộc tính khai trong SVG. */
+[data-style="modern"] [data-block="figure"] > [data-part="art"] svg text {
+  font-family: var(--font-body);
+}
+
+[data-style="modern"] [data-block="figure"] > [data-part="caption"] {
+  margin-top: 0.7em;
+  color: var(--muted);
+  font-size: 0.88em;
+  text-align: center;
+}
+
+[data-style="modern"] [data-block="figure"] > [data-part="caption"] > [data-part="label"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+[data-style="modern"] [data-block="figure"] > [data-part="caption"] > [data-part="body"] > p {
+  margin: 0.15em 0 0;
+}
+
+/* Nhãn của mọi khối có đầu khối. */
+[data-style="modern"] [data-block] > [data-part="head"] > [data-part="label"] {
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+[data-style="modern"] [data-part="level"] {
+  color: var(--muted);
+  font-size: 0.82em;
+  font-weight: 500;
+}
+
+/* ---------- Chứng minh, gợi ý, lời giải: dòng đóng mở ---------- */
+
+[data-style="modern"] :is([data-block="proof"], [data-block="hint"], [data-block="solution"]) > [data-part="summary"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.45em;
+  box-sizing: border-box;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+[data-style="modern"]
+  :is([data-block="proof"], [data-block="hint"], [data-block="solution"])
+  > [data-part="summary"]::-webkit-details-marker {
+  display: none;
+}
+
+/* Dấu cộng, trừ chỉ là trang trí; trạng thái đóng mở do thẻ details báo. */
+[data-style="modern"] :is([data-block="proof"], [data-block="hint"], [data-block="solution"]) > [data-part="summary"]::before {
+  content: "+" / "";
+  width: 1em;
+  color: var(--accent);
+  font-size: 1.15em;
+  text-align: center;
+}
+
+[data-style="modern"]
+  :is([data-block="proof"], [data-block="hint"], [data-block="solution"])[open]
+  > [data-part="summary"]::before {
+  content: "−" / "";
+}
+
+[data-style="modern"] [data-block="proof"] > [data-part="summary"] {
+  width: fit-content;
+  color: var(--muted);
+}
+
+[data-style="modern"] [data-block="proof"] > [data-part="body"] {
+  padding-left: 1.45em;
+}
+
+/* Dấu kết thúc nằm cuối dòng cuối; chứng minh kết thúc bằng công thức, danh sách thì ở dòng riêng. */
+[data-style="modern"] [data-block="proof"] > [data-part="body"] > p:last-child::after {
+  content: "∎" / "Hết chứng minh";
+  float: right;
+  margin-left: 0.8em;
+  color: var(--muted);
+}
+
+[data-style="modern"] [data-block="proof"] > [data-part="body"]:not(:has(> p:last-child))::after {
+  content: "∎" / "Hết chứng minh";
+  display: block;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* ---------- Khối bổ trợ: dấu hình nhỏ trước nhãn, mỗi nhóm một hình và một màu ---------- */
+
+[data-style="modern"]
+  :is(
+    [data-block="objectives"], [data-block="method"], [data-block="summary"], [data-block="intuition"],
+    [data-block="keyidea"], [data-block="analysis"], [data-block="note"], [data-block="remark"],
+    [data-block="pitfall"], [data-block="edgecase"], [data-block="counterexample"]
+  ) {
+  --tone: var(--accent);
+}
+
+[data-style="modern"] :is([data-block="intuition"], [data-block="keyidea"], [data-block="analysis"]) {
+  --tone: var(--accent-3);
+}
+
+[data-style="modern"] :is([data-block="note"], [data-block="remark"]) {
+  --tone: var(--muted);
+}
+
+[data-style="modern"] :is([data-block="pitfall"], [data-block="edgecase"], [data-block="counterexample"]) {
+  --tone: var(--warn);
+}
+
+[data-style="modern"]
+  :is(
+    [data-block="objectives"], [data-block="method"], [data-block="summary"], [data-block="intuition"],
+    [data-block="keyidea"], [data-block="analysis"], [data-block="note"], [data-block="remark"],
+    [data-block="pitfall"], [data-block="edgecase"], [data-block="counterexample"]
+  )
+  > [data-part="head"]
+  > [data-part="label"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  color: var(--tone);
+}
+
+/* Hình vẽ bằng CSS, không phụ thuộc phông của máy: vuông (khung bài), thoi (ý tưởng), tròn (ghi
+   thêm), tam giác (coi chừng). Loại khối đã có ở nhãn chữ. */
+[data-style="modern"]
+  :is(
+    [data-block="objectives"], [data-block="method"], [data-block="summary"], [data-block="intuition"],
+    [data-block="keyidea"], [data-block="analysis"], [data-block="note"], [data-block="remark"],
+    [data-block="pitfall"], [data-block="edgecase"], [data-block="counterexample"]
+  )
+  > [data-part="head"]
+  > [data-part="label"]::before {
+  content: "";
+  flex: none;
+  width: 0.65em;
+  height: 0.65em;
+  background: var(--tone);
+}
+
+[data-style="modern"]
+  :is([data-block="intuition"], [data-block="keyidea"], [data-block="analysis"])
+  > [data-part="head"]
+  > [data-part="label"]::before {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  width: 0.8em;
+  height: 0.8em;
+}
+
+[data-style="modern"] :is([data-block="note"], [data-block="remark"]) > [data-part="head"] > [data-part="label"]::before {
+  border-radius: 50%;
+}
+
+[data-style="modern"]
+  :is([data-block="pitfall"], [data-block="edgecase"], [data-block="counterexample"])
+  > [data-part="head"]
+  > [data-part="label"]::before {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  width: 0.8em;
+  height: 0.75em;
+}
+
+/* Mục tiêu và tổng kết mở, đóng bài: kẻ ngang trên và dưới. */
+[data-style="modern"] :is([data-block="objectives"], [data-block="summary"]):not([data-block="chapter"]) {
+  padding: 0.9em 0;
+  border-top: 2px solid var(--tone);
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- Lời đề từ, đoạn dẫn nhập ---------- */
+
+[data-style="modern"] [data-block="epigraph"]:not([data-block="chapter"]) {
+  margin: 0 0 2em auto;
+  max-width: 26em;
+  color: var(--muted);
+  font-style: italic;
+  text-align: right;
+}
+
+[data-style="modern"] [data-part="lesson"] [data-block="epigraph"] p {
+  margin: 0 0 0.35em;
+}
+
+[data-style="modern"] [data-part="lesson"] [data-block="epigraph"] [data-part="source"] {
+  margin: 0;
+  font-size: 0.82em;
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ---------- Danh sách ---------- */
+
+[data-style="modern"] [data-part="lesson"] :is(ol, ul) {
+  margin: 0.6em 0 0.9em;
+  padding-left: 1.5em;
+}
+
+[data-style="modern"] [data-part="lesson"] li {
+  padding-left: 0.25em;
+}
+
+[data-style="modern"] [data-part="lesson"] li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+[data-style="modern"] [data-part="lesson"] li > p {
+  margin: 0.2em 0;
+}
+
+/* ---------- Thuật toán từng bước ---------- */
+
+[data-style="modern"] [data-block="steps"] > [data-part="body"] {
+  margin: 0;
+}
+
+[data-style="modern"] [data-block="step"]:not([data-block="chapter"]) {
+  margin: 0.65em 0;
+}
+
+/* ---------- Nhiều cách giải: tab gạch chân ---------- */
+
+[data-style="modern"] [data-block="solutions"]:not([data-block="chapter"]) {
+  margin: 1em 0;
+}
+
+[data-style="modern"] [data-part="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.3em;
+  margin-bottom: 0.8em;
+  border-bottom: 1px solid var(--line);
+}
+
+[data-style="modern"] [data-part="tab"] {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.2em 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.92em;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+[data-style="modern"] [data-part="tab"][aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+[data-style="modern"] [data-block="way"]:not([data-block="chapter"]) {
+  margin: 0;
+}
+
+/* Khi chưa có tab, các cách giải đứng lần lượt, mỗi cách có tên riêng. */
+[data-style="modern"] [data-block="way"] + [data-block="way"]:not([hidden]):has(> [data-part="way-title"]) {
+  margin-top: 1.1em;
+}
+
+[data-style="modern"] [data-part="way-title"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- Bài tập: kẻ trên và dưới, gợi ý và lời giải là các hàng đóng mở ---------- */
+
+[data-style="modern"] [data-block="exercise"]:not([data-block="chapter"]) {
+  margin: 2.4em 0;
+  padding-top: 0.9em;
+  border-top: 2px solid var(--accent);
+  border-bottom: 1px solid var(--line);
+}
+
+[data-style="modern"] [data-block="exercise"] > [data-part="head"] > [data-part="label"] {
+  color: var(--accent);
+}
+
+[data-style="modern"] [data-block="exercise"] > [data-part="body"] {
+  padding-bottom: 0.9em;
+}
+
+[data-style="modern"] :is([data-block="hint"], [data-block="solution"]):not([data-block="chapter"]) {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+[data-style="modern"] [data-part="reveal"] > :is([data-block="hint"], [data-block="solution"]) > [data-part="body"] {
+  padding: 0.2em 0 0.8em 1.45em;
+}
+
+/* ---------- Bảng: chỉ kẻ ngang ---------- */
+
+[data-style="modern"] [data-part="table-scroll"] {
+  margin: 1.4em 0;
+  overflow-x: auto;
+}
+
+[data-style="modern"] table {
+  width: 100%;
+  border-collapse: collapse;
+  border-bottom: 1px solid var(--muted);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+[data-style="modern"] :is(th, td) {
+  padding: 0.45em 0.7em;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+[data-style="modern"] table thead th {
+  border-bottom: 2px solid var(--muted);
+  vertical-align: bottom;
+}
+
+[data-style="modern"] [data-block="table"]:not([data-block="chapter"]) {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+[data-style="modern"] [data-block="table"] > [data-part="head"] > [data-part="label"] {
+  color: var(--accent);
+}
+
+[data-style="modern"] [data-block="table"] [data-part="table-scroll"] {
+  margin: 0;
+}
+
+/* ---------- Đoạn mã ---------- */
+
+[data-style="modern"] [data-block="code"] > [data-part="body"] {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--code-bg);
+  font-size: calc(var(--font-size) * 0.78);
+  line-height: 1.65;
+}
+
+[data-style="modern"] [data-block="code"] code {
+  background: none;
+  font-size: inherit;
+}
+
+[data-style="modern"] [data-tok="string"] {
+  color: var(--accent-3);
+}
+
+[data-style="modern"] [data-tok="number"] {
+  color: var(--accent-2);
+}
+
+[data-style="modern"] [data-tok="function"] {
+  color: var(--accent);
+}
+
+/* ---------- Dẫn chiếu, tài liệu tham khảo ---------- */
+
+[data-style="modern"] [data-part="ref"] {
+  font-weight: 500;
+}
+
+[data-style="modern"] a[data-part="ref"] {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+[data-style="modern"] [data-block="reference"]:not([data-block="chapter"]) {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr);
+  margin: 0.7em 0;
+  overflow-wrap: break-word;
+}
+
+[data-style="modern"] [data-block="reference"] > [data-part="number"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+[data-style="modern"] [data-block="reference"] > [data-part="body"] p {
+  margin: 0 0 0.4em;
+}
+
+/* ---------- Ô xem nhanh dẫn chiếu ---------- */
+
+[data-style="modern"] [data-block="ref-preview"]:not([data-block="chapter"]) {
+  box-sizing: border-box;
+  padding: 0 1.1em 0.9em;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.22);
+  color: var(--text);
+  font-size: calc(var(--font-size) * 0.9);
+  line-height: 1.6;
+  text-align: left;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+[data-style="modern"] [data-block="ref-preview"][popover]:not([data-block="chapter"]) {
+  position: fixed;
+  inset: auto;
+  top: 12px;
+  left: 12px;
+  width: min(34rem, calc(100vw - 24px));
+  max-height: min(60vh, calc(100vh - 24px));
+  margin: 0;
+  z-index: 10;
+}
+
+/* Màn hình hẹp: tấm hiện từ mép dưới. Cùng mốc với preview-position.ts. */
+@media (max-width: 599px) {
+  [data-style="modern"] [data-block="ref-preview"][popover]:not([data-block="chapter"]) {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    max-height: 70vh;
+    border-width: 1px 0 0;
+    border-radius: 14px 14px 0 0;
+  }
+}
+
+/* Hàng nút đứng yên ở trên khi cuộn nội dung dài. */
+[data-style="modern"] [data-block="ref-preview"] > [data-part="actions"] {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1em;
+  margin-bottom: 0.7em;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+[data-style="modern"] [data-block="ref-preview"] > [data-part="actions"] > button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+[data-style="modern"] [data-block="ref-preview"] [data-part="content"] > :is(*, [data-block]:not([data-block="chapter"])) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+[data-style="modern"] [data-block="ref-preview"] [data-part="content"] p {
+  margin: 0.35em 0;
+  padding-right: 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+[data-style="modern"] [data-block="ref-preview"] [data-part="math"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Trong ô, ghi chú luôn nằm trong dòng, không đẩy ra lề. */
+[data-style="modern"] [data-block="ref-preview"] [data-part="note"] {
+  float: none;
+  width: auto;
+  margin: 0.6em 0;
+}
+
+[data-style="modern"] [data-block="ref-preview"] :is([data-part="notice"], [data-part="chapter-line"]) {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+[data-style="modern"] [data-block="ref-preview"] [data-part="lesson-name"] {
+  font-size: 1.2em;
+  font-weight: 600;
+}
+
+[data-style="modern"] [data-block="ref-preview"]:focus {
+  outline: none;
+}
+
+/* ---------- Tiêu điểm bàn phím ---------- */
+
+[data-style="modern"]
+  :is(
+    [data-part="summary"], [data-part="tab"], [data-block="way"], [data-part="table-scroll"],
+    [data-block="code"] > [data-part="body"], [data-part="ref"]
+  ):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[data-style="modern"] :is([data-block="ref-preview"]:focus-visible, [data-block="ref-preview"] button:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}

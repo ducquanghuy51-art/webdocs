@@ -1,0 +1,94 @@
+/* Chế độ "Lật trang" (M10), dùng chung cho mọi theme. Chỉ có tác dụng khi người đọc chọn
+   "Lật trang" trong Tùy chọn đọc (thẻ <html> có data-reader-view="paged"). Màu và phông lấy từ
+   biến của theme. Chiều cao một trang (--page-height) do page-turner.tsx đặt theo cửa sổ. */
+
+:root[data-reader-view="paged"] [data-style] [data-part="shell"] {
+  padding-bottom: 12px;
+}
+
+/* Bài xếp thành các cột ngang, mỗi cột một trang; chữ chảy từ cột này sang cột kế. */
+:root[data-reader-view="paged"] [data-style] [data-part="lesson"]:not([data-locked]) {
+  columns: 1;
+  column-fill: auto;
+  column-gap: 48px;
+  height: var(--page-height, 75dvh);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+/* Đoạn văn được phép chảy qua trang: ở chế độ cuộn, đoạn văn có thanh cuộn ngang riêng nên
+   trình duyệt coi như một khối không chia được. Công thức khối vẫn cuộn ngang trong chỗ của nó. */
+:root[data-reader-view="paged"] [data-style] [data-part="lesson"]:not([data-locked]) p {
+  overflow: visible;
+}
+
+/* Khối không được cắt đôi giữa hai trang. Khối cao hơn một trang thì cuộn dọc trong chính nó. */
+:root[data-reader-view="paged"] [data-style] [data-part="lesson"]:not([data-locked]) :is(
+    [data-block="figure"],
+    [data-block="table"],
+    [data-block="equation"],
+    [data-block="simulation"],
+    [data-block="audio"],
+    [data-block="video"],
+    [data-block="exercise"],
+    [data-block="reference"],
+    [data-block="step"],
+    [data-part="math"]
+  ) {
+  break-inside: avoid;
+  max-height: var(--page-height, 75dvh);
+  overflow-y: auto;
+}
+
+/* Tiêu đề không bị bỏ lại cuối trang một mình. */
+:root[data-reader-view="paged"] [data-style] [data-part="lesson"]:not([data-locked]) :is(h1, h2, h3, h4) {
+  break-after: avoid;
+}
+
+/* ---------- Thanh lật trang ---------- */
+
+[data-style] [data-part="pager"] nav[data-block="pager"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  max-width: 29em;
+  margin: 0 auto;
+  padding: 8px 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.8em;
+  color: var(--muted);
+}
+
+[data-style] [data-part="pager"] nav[data-block="pager"] [data-part="count"] {
+  min-width: 5em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-style] [data-part="pager"] nav[data-block="pager"] button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 1em;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+[data-style] [data-part="pager"] nav[data-block="pager"] button:hover:not(:disabled) {
+  background: var(--control);
+}
+
+[data-style] [data-part="pager"] nav[data-block="pager"] button:disabled {
+  color: var(--muted);
+  opacity: 0.45;
+  cursor: default;
+}
+
+[data-style] [data-part="pager"] nav[data-block="pager"] button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

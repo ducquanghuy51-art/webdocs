@@ -1,0 +1,117 @@
+---
+id: sample-exercises
+title: Bài tập
+---
+
+Bài này thử cách mở gợi ý và lời giải. Mỗi bài tập có một cách ghép khác nhau.
+
+<Exercise id="exr-tenth-term" level="basic">
+
+Cấp số cộng $(u_n)$ có $u_1 = 3$ và $d = 4$. Tính $u_{10}$.
+
+<Solution title="Dùng số hạng tổng quát">
+
+$u_{10} = u_1 + 9d = 3 + 9 \cdot 4 = 39$.
+
+</Solution>
+
+</Exercise>
+
+<Exercise id="exr-sum-twenty" level="applied" title="Tổng $20$ số hạng đầu">
+
+Cấp số cộng $(u_n)$ có $u_1 = 5$ và $d = 3$. Tính tổng $20$ số hạng đầu.
+
+<Hint>
+
+Tổng $n$ số hạng đầu cần số hạng đầu và số hạng thứ $n$.
+
+</Hint>
+
+<Hint>
+
+Số hạng nào còn chưa biết? Hãy tính nó từ $u_1$ và $d$.
+
+</Hint>
+
+<Hint>
+
+Từ $u_1$ đến $u_{20}$ có $19$ bước, mỗi bước thêm $d$.
+
+</Hint>
+
+<Solution title="Tính số hạng cuối trước">
+
+Ta có $u_{20} = 5 + 19 \cdot 3 = 62$. Vậy $S_{20} = \dfrac{20 \cdot (5 + 62)}{2} = 670$.
+
+</Solution>
+
+<Solution>
+
+Thay $u_n = u_1 + (n - 1)d$ vào công thức tổng, rồi thay số.[^direct]
+
+<Equation id="eq-sum-direct">
+
+$$
+S_{20} = \frac{20 \cdot (2 \cdot 5 + 19 \cdot 3)}{2} = 670
+$$
+
+</Equation>
+
+</Solution>
+
+</Exercise>
+
+[^direct]: Cách này không cần tính riêng $u_{20}$.
+
+Đẳng thức <Ref to="eq-sum-direct" /> nằm trong lời giải thứ hai của <Ref to="exr-sum-twenty" />.
+
+<Exercise id="exr-three-numbers" level="advanced">
+
+Ba số lập thành cấp số cộng có tổng bằng $15$ và tích bằng $80$. Tìm ba số đó.
+
+<Hint>
+
+Gọi ba số là $a - d$, $a$, $a + d$.
+
+</Hint>
+
+</Exercise>
+
+<Exercise id="exr-two-terms">
+
+Cấp số cộng $(u_n)$ có $u_3 = 7$ và $u_8 = 22$. Tìm $u_1$ và $d$.
+
+<Solution title="Dùng hiệu hai số hạng">
+
+<Steps>
+
+<Step>
+
+Từ $u_8$ đến $u_3$ cách nhau $5$ bước, nên $5d = 22 - 7 = 15$, suy ra $d = 3$.
+
+</Step>
+
+<Step>
+
+Khi đó $u_1 = u_3 - 2d = 7 - 6 = 1$.
+
+</Step>
+
+</Steps>
+
+</Solution>
+
+<Solution title="Lập hệ phương trình">
+
+Ta có $u_1 + 2d = 7$ và $u_1 + 7d = 22$. Trừ từng vế được $5d = 15$, nên $d = 3$ và
+$u_1 = 1$.
+
+</Solution>
+
+</Exercise>
+
+<Exercise id="exr-find-difference" level="basic">
+
+Tìm công sai của cấp số cộng $2, 6, 10, 14, \ldots$
+
+</Exercise>

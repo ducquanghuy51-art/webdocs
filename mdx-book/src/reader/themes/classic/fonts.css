@@ -1,0 +1,10 @@
+/* Phông đi kèm thư viện, không tải từ dịch vụ ngoài. Giấy phép OFL-1.1.
+   Chỉ nạp độ đậm 400 và 600; theme tắt việc trình duyệt tự giả lập đậm, nghiêng.
+   Phông ký hiệu toán đi theo CSS của KaTeX. */
+@import "@fontsource/eb-garamond/400.css";
+@import "@fontsource/eb-garamond/400-italic.css";
+@import "@fontsource/eb-garamond/600.css";
+@import "@fontsource/eb-garamond/600-italic.css";
+@import "@fontsource/source-code-pro/400.css";
+@import "@fontsource/source-code-pro/400-italic.css";
+@import "@fontsource/source-code-pro/600.css";

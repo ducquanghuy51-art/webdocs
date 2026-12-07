@@ -1,0 +1,113 @@
+---
+id: optimization
+title: Cực trị và tối ưu
+---
+
+<Lead>
+
+Bài toán "làm sao để lớn nhất" hay "nhỏ nhất" xuất hiện khắp nơi: diện tích, chi phí, thời gian. Đạo hàm cho ta một công cụ gọn: tại điểm cao nhất hay thấp nhất của một đường cong trơn, tiếp tuyến nằm ngang.
+
+</Lead>
+
+## Điểm dừng
+
+<Theorem id="thm-fermat" title="Điều kiện cần của cực trị">
+
+Nếu $f$ khả vi và đạt giá trị lớn nhất hoặc nhỏ nhất tại một điểm $c$ **bên trong** khoảng đang xét thì $f'(c) = 0$.
+
+</Theorem>
+
+<EdgeCase title="Đạo hàm bằng 0 nhưng không là cực trị">
+
+Hàm $x^3$ có $f'(0) = 0$ nhưng luôn tăng, nên $0$ không là cực đại hay cực tiểu. Điều kiện $f'(c) = 0$ chỉ là **điều kiện cần**.
+
+</EdgeCase>
+
+<Counterexample>
+
+Hàm $f(x) = x$ trên đoạn $[0, 1]$ đạt lớn nhất tại $x = 1$ nhưng $f'(1) = 1 \neq 0$. Điểm cực trị nằm ở **đầu mút**, không phải bên trong khoảng, nên định lý không áp dụng.
+
+</Counterexample>
+
+## Phương pháp
+
+<Method id="method-optimize" title="Giải bài toán tối ưu">
+
+<Steps>
+
+<Step>
+
+Chọn biến và viết đại lượng cần tối ưu thành hàm một biến.
+
+</Step>
+
+<Step>
+
+Tìm khoảng giá trị hợp lý của biến.
+
+</Step>
+
+<Step>
+
+Giải $f'(x) = 0$ và so giá trị tại điểm dừng với giá trị ở đầu mút.
+
+</Step>
+
+<Step>
+
+Trả lời bằng ngôn ngữ của bài toán, kèm đơn vị.
+
+</Step>
+
+</Steps>
+
+</Method>
+
+<Example id="ex-rectangle">
+
+Trong các hình chữ nhật có chu vi $20$, hình nào có diện tích lớn nhất?
+
+Gọi một cạnh là $x$ thì cạnh kia là $10 - x$, với $0 < x < 10$. Diện tích $A(x) = x(10 - x) = 10x - x^2$, có $A'(x) = 10 - 2x$. Giải $A'(x) = 0$ được $x = 5$ và $A(5) = 25$. Hình vuông cạnh $5$ có diện tích lớn nhất, bằng $25$.
+
+</Example>
+
+<Example id="ex-fence">
+
+Một người có $100$ m hàng rào, muốn rào ba cạnh của một mảnh đất hình chữ nhật dựa vào bức tường sẵn có. Diện tích lớn nhất là bao nhiêu?
+
+Gọi hai cạnh vuông góc với tường dài $x$ thì cạnh song song dài $100 - 2x$, diện tích $S(x) = x(100 - 2x)$ với $0 < x < 50$. Có $S'(x) = 100 - 4x$, bằng $0$ tại $x = 25$. Khi đó cạnh còn lại là $50$ và $S(25) = 1250$ (m²).
+
+</Example>
+
+<Table id="tbl-fence-values" title="Diện tích mảnh đất rào ba cạnh theo $x$">
+
+| $x$ (m) | 10 | 20 | 25 | 30 | 40 |
+|---:|---:|---:|---:|---:|---:|
+| $S(x)$ (m²) | 800 | 1200 | 1250 | 1200 | 800 |
+
+</Table>
+
+Bảng cho thấy $S$ đạt đỉnh ở $x = 25$ và đối xứng hai bên, khớp với kết quả đạo hàm.
+
+Chương trình TypeScript dưới đây dò tìm giá trị lớn nhất bằng cách thử nhiều $x$, không cần đạo hàm:
+
+```typescript
+// Dò giá trị lớn nhất của S(x) = x(100 - 2x) trên lưới điểm
+function area(x: number): number {
+  return x * (100 - 2 * x);
+}
+
+let bestX = 0;
+for (let x = 0; x <= 50; x += 0.5) {
+  if (area(x) > area(bestX)) bestX = x;
+}
+console.log(bestX, area(bestX)); // 25 1250
+```
+
+<Summary title="Tối ưu hóa">
+
+- Đưa bài toán về hàm một biến trên một khoảng.
+- Tìm điểm dừng $f'(x) = 0$, rồi so với đầu mút.
+- Luôn kiểm bằng bảng giá trị hoặc cách làm khác.
+
+</Summary>

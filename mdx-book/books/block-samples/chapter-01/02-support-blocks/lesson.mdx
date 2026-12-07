@@ -1,0 +1,201 @@
+---
+id: support-blocks
+title: Khối bổ trợ
+---
+
+<Objectives>
+
+- Nhận ra một cấp số cộng.
+- Tìm được vị trí của một số hạng và tính tổng nhiều số hạng đầu.
+
+</Objectives>
+
+## Làm quen
+
+<Intuition>
+
+Cấp số cộng giống một cầu thang đều: mỗi lần bước sang số hạng kế tiếp, ta lên thêm
+đúng một đoạn $d$.
+
+</Intuition>
+
+<Note>
+
+Công sai lấy **số hạng sau trừ số hạng trước**: $d = u_{n+1} - u_n$.
+
+</Note>
+
+<Pitfall>
+
+Số hạng thứ $n$ là $u_1 + (n - 1)d$, **không phải** $u_1 + nd$: từ $u_1$ đến $u_n$
+chỉ có $n - 1$ bước.
+
+</Pitfall>
+
+<EdgeCase title="Công sai bằng 0">
+
+Dãy $5, 5, 5, \ldots$ vẫn là cấp số cộng, với $d = 0$.
+
+</EdgeCase>
+
+<Counterexample>
+
+Hai hiệu đầu bằng nhau chưa đủ. Dãy bắt đầu bằng $1, 2, 3, 5$ có
+$u_2 - u_1 = u_3 - u_2 = 1$ nhưng $u_4 - u_3 = 2$.
+
+</Counterexample>
+
+## Kết quả bổ trợ
+
+<Lemma id="lem-difference" title="Hiệu hai số hạng">
+
+Trong cấp số cộng $(u_n)$ công sai $d$, với mọi $m, n \ge 1$ ta có
+$u_n - u_m = (n - m)d$.
+
+</Lemma>
+
+<Proof>
+
+Theo công thức số hạng tổng quát,
+$u_n - u_m = (n - 1)d - (m - 1)d = (n - m)d$.
+
+</Proof>
+
+<Corollary id="cor-middle">
+
+Với mọi $k \ge 2$: $u_k = \dfrac{u_{k-1} + u_{k+1}}{2}$.
+
+</Corollary>
+
+<Remark>
+
+Theo <Ref to="lem-difference" />, nếu $d > 0$ thì dãy tăng, nếu $d < 0$ thì dãy giảm.
+
+</Remark>
+
+## Dạng toán và cách làm
+
+<Method id="method-check" title="Chứng minh một dãy là cấp số cộng">
+
+Chứng tỏ hiệu $u_{n+1} - u_n$ không phụ thuộc vào $n$.
+
+<Steps>
+
+<Step>
+
+Viết biểu thức của $u_{n+1}$ bằng cách thay $n$ bởi $n + 1$.
+
+</Step>
+
+<Step>
+
+Rút gọn hiệu $u_{n+1} - u_n$.
+
+</Step>
+
+<Step>
+
+Kết luận: hiệu là hằng số thì dãy là cấp số cộng.
+
+</Step>
+
+</Steps>
+
+</Method>
+
+<Steps title="Tìm vị trí của số $101$ khi $u_1 = 2$, $d = 3$">
+
+<Step>
+
+Lập phương trình $2 + (n - 1) \cdot 3 = 101$.[^position]
+
+</Step>
+
+<Step>
+
+Giải ra $n - 1 = 33$, nên $n = 34$.
+
+</Step>
+
+</Steps>
+
+[^position]: Nghiệm $n$ phải là số nguyên dương; nếu không, số đang xét không thuộc dãy.
+
+## Nhiều cách giải
+
+<KeyIdea>
+
+Các số hạng cách đều hai đầu của dãy có tổng bằng nhau.
+
+</KeyIdea>
+
+<Analysis>
+
+Muốn dùng công thức tính tổng thì phải biết trước dãy có bao nhiêu số hạng.
+
+</Analysis>
+
+<Example id="ex-odd-sum">
+
+Tính $S = 1 + 3 + 5 + \cdots + 99$.
+
+<Solutions>
+
+<Way title="Dùng công thức tổng">
+
+<Steps>
+
+<Step>
+
+Số số hạng là $\dfrac{99 - 1}{2} + 1 = 50$.
+
+</Step>
+
+<Step>
+
+Vậy $S = \dfrac{50 \cdot (1 + 99)}{2} = 2500$.
+
+</Step>
+
+</Steps>
+
+</Way>
+
+<Way title="Ghép từng cặp đầu và cuối">
+
+Ghép số đầu với số cuối, số thứ hai với số kề cuối, và tiếp tục như vậy.[^pairs]
+
+<Equation id="eq-pairs">
+
+$$
+S = 25 \cdot (1 + 99) = 2500
+$$
+
+</Equation>
+
+</Way>
+
+<Way title="Viết mỗi số lẻ thành hiệu hai bình phương liên tiếp">
+
+Vì $2k - 1 = k^2 - (k - 1)^2$, cộng lần lượt với $k$ từ $1$ đến $50$ thì các số hạng
+ở giữa triệt tiêu, còn lại $S = 50^2 = 2500$.
+
+</Way>
+
+</Solutions>
+
+</Example>
+
+[^pairs]: Có $50$ số hạng nên ghép được đúng $25$ cặp.
+
+Cách ghép cặp cho đẳng thức <Ref to="eq-pairs" />. Phương pháp kiểm tra dãy đã nêu ở
+<Ref to="method-check" />.
+
+<Summary title="Cấp số cộng">
+
+| Cần tính | Công thức |
+|---|---|
+| Số hạng thứ $n$ | $u_n = u_1 + (n - 1)d$ |
+| Tổng $n$ số hạng đầu | $S_n = \dfrac{n(u_1 + u_n)}{2}$ |
+
+</Summary>
