@@ -2,6 +2,11 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## 0.33.0: gỡ tích hợp `fastcalc.js`, `fastgeo` cũ (M9 nhóm 4)
+- Phá vỡ (chỉ với người soạn dùng `fastcalcTheme`): `FigureContext` không còn `fastcalcTheme` (bảng màu xếp theo vai của `fastcalc.js`); file hình `*.fig.ts` chỉ còn nhận `colors` và `idPrefix`. Cách chuyển: dùng `colors` trực tiếp, hoặc tự dựng bảng màu cho thư viện bạn dùng từ `colors`. Cơ chế `*.fig.ts`, `*.sim.ts` giữ nguyên; thông báo lỗi màu sai không còn nhắc `fastcalcTheme`. `FORMAT_VERSION` giữ 11; dữ liệu, quyền đọc, ba giao diện không đổi.
+- Dự án bỏ `fastcalc.js`, `fastgeo` khỏi `devDependencies` và hai file `.tgz` trong `vendor/`. Sách mẫu bỏ các khối đồ thị, tiếp tuyến, mô phỏng parabol và hình lập phương 3D dùng hai thư viện đó (10 file); bài `block-samples/04-figures` còn một ví dụ SVG viết tay; `calculus-models` bỏ ba dòng B11, C3, C5 của Sổ kiểm tính năng.
+- Chờ bản `fastcalc`, `fastgeo` mới trong `JS Packages` (vẽ đồ thị hàm số, hình khối) rồi gắn lại ở mốc riêng.
+
 ## 0.32.3: phông trong khung mô phỏng đủ chữ tiếng Việt (xem tổng thể M8, F2)
 - Không phá vỡ: `FORMAT_VERSION` giữ 11; cú pháp, quyền đọc, ba giao diện không đổi.
 - Khung mặc định của mô phỏng `*.sim.ts` không còn khai Georgia (thiếu phần lớn chữ Việt có dấu trên Windows): phông là "EB Garamond", "Times New Roman", "Liberation Serif", serif. Mô phỏng đã đăng phải đăng lại mới có phông mới. Hình `fastgeo` bên trong mô phỏng vẫn dùng phông mặc định của thư viện đó (Georgia).

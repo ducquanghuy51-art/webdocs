@@ -104,7 +104,7 @@ Bài tập và lời giải có kiểu từ nhóm 5, xem mục "Bài tập".
 
 Canh giữa; số hình và chú thích ở dưới, chú thích nghiêng màu phụ. Hình phóng tối đa 1,5 lần bề rộng khai trong `viewBox`, thu vừa cột khi màn hình hẹp. Chữ trong hình dùng phông thân bài.
 
-| Màu công cụ đưa vào | Biến của theme | Trong `fastcalcTheme` dùng cho |
+| Màu công cụ đưa vào | Biến của theme | Thường dùng cho |
 |---|---|---|
 | `text` | `--text` | Chữ, số |
 | `muted` | `--muted` | Trục, tiệm cận |

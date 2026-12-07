@@ -8,7 +8,7 @@ import { bundleSimulation } from "../src/compiler/bundle-simulation";
 
 describe("phông trong khung mô phỏng", () => {
   it("khung mặc định của mô phỏng .sim.ts không dùng Georgia, có Times New Roman đủ chữ Việt", () => {
-    const html = bundleSimulation(path.resolve("books/block-samples/chapter-01/06-simulations/parabola.sim.ts")).toString("utf8");
+    const html = bundleSimulation(path.resolve("books/block-samples/chapter-01/08-3d-molecules/water.sim.ts")).toString("utf8");
     const family = /body\{font-family:([^;}]*)/.exec(html)?.[1] ?? "";
     expect(family).not.toBe("");
     expect(family).not.toContain("Georgia");

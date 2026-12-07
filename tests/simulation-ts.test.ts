@@ -72,16 +72,6 @@ describe("gom *.sim.ts", () => {
     expect(html).not.toContain("<!--");
   });
 
-  it("mô phỏng dùng fastcalc.js thật: gom được, đủ nhỏ, không còn tham chiếu ngoài", () => {
-    const lesson = compileBook("books/block-samples").lessons.find((l) => l.id === "sample-simulations")!;
-    expect(JSON.stringify(lesson)).toContain("sim-parabola");
-    const result = compileBook("books/block-samples");
-    const big = [...result.assets.values()].filter((a) => a.lessonId === "sample-simulations" && a.path.includes("simulations/") && a.bytes.toString("utf8").includes("parabola"));
-    expect(big).toHaveLength(1);
-    expect(big[0]!.bytes.length).toBeLessThan(2 * 1024 * 1024);
-    expect(checkSelfContained(big[0]!.bytes.toString("utf8"))).toBeUndefined();
-  }, 60_000);
-
   it("không đổi FORMAT_VERSION (vẫn là mô phỏng HTML)", () => {
     expect(FORMAT_VERSION).toBe(11);
   });

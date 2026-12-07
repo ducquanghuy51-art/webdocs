@@ -18,14 +18,14 @@ Các dự án nối nhau bằng **file đóng gói `.tgz` chép tay** vào thư 
 
 | Dự án dùng | Lấy gì | Từ đâu | Phiên bản đang gắn |
 |---|---|---|---|
-| `mdx-book` | `fastgeo` | `mdx-book/vendor/fastgeo-2.4.0.tgz` (`devDependencies`, chỉ để dựng sách mẫu) | 2.4.0 |
-| `mdx-book` | `fastcalc.js` | `mdx-book/vendor/fastcalc.js-1.0.0.tgz` (`devDependencies`) | 1.0.0 |
+| `mdx-book` | `fastgeo` | **đã gỡ ngày 07/12/2026** (trước đó `vendor/fastgeo-2.4.0.tgz`) | không còn |
+| `mdx-book` | `fastcalc.js` | **đã gỡ ngày 07/12/2026** (trước đó `vendor/fastcalc.js-1.0.0.tgz`) | không còn |
 | `fastdocs` | `mdx-books` | `fastdocs/vendor/mdx-books-0.31.0.tgz` (`dependencies`) | **0.31.0**, trong khi `mdx-book` là 0.32.3 (đã chậm hai bản) |
 | `JS Packages` | không dùng dự án nào ở trên | | |
 
 `fastdocs` đọc sách đã đăng ở thư mục `fastdocs/.published` (biến `MDX_PUBLISHED_DIR=.published`). `mdx-book` có thư mục `.published` **riêng** (git bỏ qua cả hai). Hai bản không giống nhau: `fastdocs/.published` có `block-samples`, `calculus-intro`, `calculus-models`, `derivative`, `derivative-showcase`; `mdx-book/.published` có `calculus-models`, `modern-sample`, `notebook-sample`. Muốn FastDocs thấy sách `notebook-sample` thì phải đăng lại và chép sang, hiện làm tay.
 
-## Chưa rõ nguồn của `fastgeo` và `fastcalc.js`
+## Chưa rõ nguồn của `fastgeo` và `fastcalc.js` (lịch sử; hai gói đã gỡ khỏi `mdx-book`)
 
 Hai `.tgz` trong `mdx-book/vendor/` **không khớp** với `JS Packages`:
 
@@ -51,7 +51,7 @@ Gốc `D:\Docs Business\Web Docs` có `package.json` **chỉ chứa lệnh** (kh
 
 **"Luôn dùng bản mới nhất"** làm thế nào: `dev` và `check` so *dấu vân* (mã trong `mdx-book/src`, `package.json`, `tsconfig.build.json`) và số phiên bản với bản FastDocs đã gắn (ghi ở `.sync/mdx-books.json`). Khác thì tự chạy đồng bộ; giống thì bỏ qua. Lệnh **không đổi số phiên bản** của `mdx-book`, không commit, không push. Sau khi gắn, `fastdocs` có file đang sửa (`package.json`, `package-lock.json`, `vendor/*.tgz`): bạn tự commit ở kho `fastdocs` khi muốn.
 
-Chưa làm (để nhóm sau): gắn `fastgeo`, `fastcalc` từ `JS Packages` (nhóm 4).
+Không gắn `fastgeo`, `fastcalc` từ `JS Packages` lúc này: nhóm 4 đã gỡ hẳn tích hợp cũ khỏi `mdx-book` (07/12/2026); gắn lại là mốc riêng khi `plot`/`draw` mới của `JS Packages` dùng được.
 
 ## Lệnh chạy và cổng của từng dự án
 

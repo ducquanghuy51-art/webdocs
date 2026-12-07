@@ -99,7 +99,6 @@ describe("chương mẫu", () => {
     expect(blocksOf(lesson!.blocks).map((b) => `${b.tag} ${b.number ?? "-"}`)).toEqual([
       "Epigraph -",
       "Lead -",
-      "Figure 1.1",
       "Definition 1.1",
       "Equation 1.1",
       "Theorem 1.2",
@@ -111,11 +110,5 @@ describe("chương mẫu", () => {
     ]);
     expect(lesson!.blocks.filter((b) => b.type === "heading")).toHaveLength(3);
     expect(lesson!.blocks.filter((b) => b.type === "code")).toHaveLength(1);
-    const figure = blocksOf(lesson!.blocks).find((b) => b.tag === "Figure")!;
-    for (const label of [">A<", ">B<", ">cát tuyến<", ">tiếp tuyến<", "stroke-dasharray"]) {
-      expect(figure.figure!.svg).toContain(label);
-    }
-    // Chỉ còn hai chấm A và B.
-    expect(figure.figure!.svg.match(/<circle/g)).toHaveLength(2);
   }, 60_000);
 });

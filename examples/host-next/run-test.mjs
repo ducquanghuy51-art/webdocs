@@ -217,10 +217,10 @@ try {
   const simBase = "/block-samples/sample-simulations";
   const buyerSim = await get(simBase, { cookie: buyer });
   const frames = [...buyerSim.text.matchAll(/<iframe[^>]*>/g)].map((m) => m[0]);
-  expect(buyerSim.status === 200 && frames.length === 3, `trang bài mô phỏng của người mua phải có đúng 3 khung (có ${frames.length})`);
+  expect(buyerSim.status === 200 && frames.length === 2, `trang bài mô phỏng của người mua phải có đúng 2 khung (có ${frames.length})`);
   expect(frames.every((tag) => tag.includes('sandbox="allow-scripts"')) && !buyerSim.text.includes("allow-same-origin"), "mọi khung mô phỏng phải là sandbox=\"allow-scripts\" và không có allow-same-origin");
   expect(frames.every((tag) => tag.includes('referrerPolicy="no-referrer"') && tag.includes('allow=""')), "khung mô phỏng phải có referrerPolicy và allow rỗng");
-  pass("người mua: trang bài có 3 khung sandbox=allow-scripts, không allow-same-origin");
+  pass("người mua: trang bài có 2 khung sandbox=allow-scripts, không allow-same-origin");
 
   const simUrls = frames.map((tag) => /src="([^"]+)"/.exec(tag)[1].replaceAll("&amp;", "&"));
   const guestSim = await get(simBase, { cookie: guest });
@@ -242,12 +242,6 @@ try {
     expect((await asBuyer.text()).includes("<script"), "nội dung mô phỏng không đúng");
   }
   pass("người mua: lấy được mô phỏng, đủ tiêu đề bảo mật (sandbox, connect-src none, nosniff, no-referrer, no-store)");
-
-  // Mô phỏng thứ ba viết bằng TypeScript (parabola.sim.ts), do compiler gom cùng fastcalc.js thành một file HTML.
-  const bundled = await fetch(`${BASE}${simUrls[2]}`, { headers: { cookie: buyer } });
-  const bundledHtml = await bundled.text();
-  expect(bundled.status === 200 && bundledHtml.startsWith("<!doctype html>") && bundledHtml.includes('<div id="root">') && bundledHtml.includes("parabola") && !/<script[^>]*\ssrc=/.test(bundledHtml), "mô phỏng đã gom (*.sim.ts) phải là một HTML tự đủ, có mã của parabol, không nạp script ngoài");
-  pass(`người mua: mô phỏng viết bằng TypeScript đã gom thành một HTML tự đủ (${Math.round(bundledHtml.length / 1024)} KB)`);
 
   // Phân tử nước 3D (3Dmol.js gom trong mô phỏng): khách bị chặn, người mua lấy được kèm đủ tiêu đề bảo mật.
   const moleculePage = await get("/block-samples/sample-3d-molecules", { cookie: buyer });
@@ -346,7 +340,7 @@ try {
   const pendulumFrames = await framesOf("pendulum");
   expect(pendulumFrames.length === 2 && pendulumFrames.every((tag) => tag.includes('sandbox="allow-scripts"')), "sách kiểm thử: bài con lắc của người mua có đúng 2 khung sandbox");
   const modelUrls = [...pendulumFrames, ...(await framesOf("tangent-line")), ...(await framesOf("molecules-solids"))].map((tag) => /src="([^"]+)"/.exec(tag)[1].replaceAll("&amp;", "&"));
-  expect(modelUrls.length === 5, `sách kiểm thử phải có 5 mô phỏng (có ${modelUrls.length})`);
+  expect(modelUrls.length === 3, `sách kiểm thử phải có 3 mô phỏng (có ${modelUrls.length})`);
   for (const url of modelUrls) {
     const asGuest = await fetch(`${BASE}${url}`, { headers: { cookie: guest } });
     expect(asGuest.status === 403 && !(await asGuest.text()).includes("<script"), `sách kiểm thử: khách phải bị từ chối mô phỏng (nhận ${asGuest.status})`);
@@ -354,7 +348,7 @@ try {
     const csp = asBuyer.headers.get("content-security-policy") ?? "";
     expect(asBuyer.status === 200 && csp.startsWith("sandbox allow-scripts;") && csp.includes("connect-src 'none'"), `sách kiểm thử: người mua phải lấy được mô phỏng kèm tiêu đề bảo mật (nhận ${asBuyer.status})`);
   }
-  pass("sách kiểm thử: 5 mô phỏng (HTML, fastcalc, 3Dmol, fastgeo, thử tấn công): khách 403, người mua 200 kèm tiêu đề bảo mật");
+  pass("sách kiểm thử: 3 mô phỏng (HTML, 3Dmol, thử tấn công): khách 403, người mua 200 kèm tiêu đề bảo mật");
 
   const sound = await get(`${models}/sound-waves`, { cookie: buyer });
   const modelsAudio = /<audio[^>]*\ssrc="([^"]+)"/.exec(sound.text)?.[1].replaceAll("&amp;", "&");

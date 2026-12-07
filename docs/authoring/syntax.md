@@ -559,25 +559,19 @@ File xuất mặc định một hàm **trả về chuỗi SVG** (được dùng 
 
 | Tên | Dùng để |
 |---|---|
-| `colors` | Màu của bảng: `text`, `muted`, `line`, `accent`, `accent2`, `background`. Dùng cho thư viện vẽ bất kỳ |
-| `fastcalcTheme` | Cùng bảng màu, xếp sẵn theo các vai màu của `fastcalc.js` |
+| `colors` | Màu của bảng: `text`, `muted`, `line`, `accent`, `accent2`, `background`. Dùng cho SVG viết tay hoặc thư viện vẽ bất kỳ |
 | `idPrefix` | Chuỗi mà mọi mã (`id`) bên trong SVG phải bắt đầu bằng; mỗi hình một chuỗi khác |
 
 ```ts
-import { FastCalc } from "fastcalc.js";
-import { renderSvgString } from "fastcalc.js/svg";
 import type { FigureContext } from "mdx-books/core";
 
-export default function figure({ colors, fastcalcTheme, idPrefix }: FigureContext) {
-  const calc = new FastCalc({ locale: "en" });
-  calc.newFunction({ name: "f", expression: "x^2" });
-  const scene = calc.plot("f", {
-    range: [-3, 3],
-    theme: fastcalcTheme,
-    viewport: { xMin: -3, xMax: 3, yMin: -1, yMax: 9.5, yLabel: "" },
-    yClip: 100,
-  });
-  return renderSvgString(scene, { idPrefix, openMarkerFill: colors.background });
+export default function figure({ colors }: FigureContext) {
+  const { muted, accent, text } = colors;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+    <path d="M20 163H290M58 190V8" fill="none" stroke="${muted}" stroke-width="1"/>
+    <path d="M30 163L282 10" fill="none" stroke="${accent}" stroke-width="2.5"/>
+    <text x="66" y="18" fill="${text}" font-size="13">y</text>
+  </svg>`;
 }
 ```
 
@@ -585,7 +579,7 @@ Ví dụ chạy thật: `books/block-samples/chapter-01/04-figures/`.
 
 - **Nên ghi kiểu `: FigureContext`** bằng `import type`. Dự án Next.js kiểm kiểu cả file `.ts` trong thư mục sách; không ghi kiểu thì build của dự án đó báo lỗi. Node bỏ dòng `import type` khi chạy.
 - File chỉ dùng cú pháp TypeScript mà Node bỏ đi được (khai kiểu); không dùng `enum`, `namespace`. Cần **Node 22.18 trở lên**.
-- Gói mà file hình nạp (như `fastcalc.js`) phải được cài trong dự án chứa thư mục sách.
+- Gói mà file hình nạp (nếu có) phải được cài trong dự án chứa thư mục sách.
 - Màu `colors` là **mã đánh dấu**; công cụ đổi thành màu của theme sau khi nhận SVG. Đừng tính toán trên các mã này.
 - **Chỉ dùng màu trong bảng**, `none` hoặc `currentColor`. Màu khác làm build dừng.
 - SVG chỉ được dùng thẻ và thuộc tính vẽ hình: không mã chạy, không thuộc tính sự kiện, không `style`, không liên kết hay tài nguyên ngoài. Thẻ `<svg>` phải có `viewBox`.
@@ -593,15 +587,7 @@ Ví dụ chạy thật: `books/block-samples/chapter-01/04-figures/`.
 - Hình hiện canh giữa, phóng tối đa 1,5 lần bề rộng khai trong `viewBox`, và thu vừa cột trên màn hình hẹp.
 - Mỗi lần chạy tối đa 20 giây. **File hình là mã chạy trên máy người soạn: chỉ build sách mà bạn tin.**
 
-**Ba hạn chế của `fastcalc.js` 1.0.0** đã gặp khi thử (thuộc thư viện đó, công cụ không sửa hộ):
-
-| Hạn chế | Cách tránh |
-|---|---|
-| Tên trục tung nằm sát mép trên nên bị cắt nửa chữ; số chia ở đúng `yMax` cũng vậy | Đặt `yLabel: ""`; chọn `yMax` không trùng số chia |
-| Nhãn điểm in thành mã công thức, ví dụ `\sqrt{2}` | `labels: false` (mất mọi nhãn điểm) |
-| Hai trục dùng chung đơn vị; khoảng y lớn gấp nhiều lần khoảng x thì hình hẹp | Chọn hai khoảng gần bằng nhau |
-
-Nên khai đủ `xMin`, `xMax`, `yMin`, `yMax` và `yClip`; để thư viện tự chọn khung thì đồ thị có thể bị cắt.
+Hiện dự án chưa gắn thư viện vẽ đồ thị hay hình hình học nào (đã gỡ `fastcalc.js` và `fastgeo` cũ ngày 07/12/2026; chờ bản mới trong `JS Packages`). Hình `*.fig.ts` hiện viết bằng SVG tay hoặc thư viện bạn tự cài.
 
 ### `Simulation`: mô phỏng trong khung cách ly
 
@@ -630,24 +616,21 @@ Phần bên trong thẻ là chú thích, có thể để trống (`<Simulation .
 - Một file `.html`, **tối đa 2 MB**. Viết `<script>` và `<style>` thẳng trong file; ảnh nhúng bằng `data:`.
 - **Không tải gì từ nơi khác:** thuộc tính `src`, `href`, `action`, `srcset`..., `url(...)` và `@import` trong CSS chỉ được trỏ tới `data:`, `blob:` hoặc `#`; không dùng thẻ `<base>`. Compiler báo lỗi kèm số dòng trong file mô phỏng. Kiểm này chỉ giúp người soạn; chốt chặn thật là tiêu đề bảo mật khi web trả file (`connect-src 'none'`: cấm gửi dữ liệu ra ngoài; không `eval`).
 - Mô phỏng tự quyết màu và cỡ chữ; chưa nhận chủ đề sáng/tối từ trình đọc.
-- **Chữ tiếng Việt trong mô phỏng `.html`:** đừng khai phông Georgia. Trên Windows nó thiếu phần lớn chữ có dấu (ví dụ "ề", "ố", "ả"), nên dấu bị lệch. Dùng "Times New Roman" hoặc để phông mặc định. Khung của mô phỏng `.sim.ts` đã dùng phông mặc định đủ dấu. Hình vẽ bằng `fastgeo` có phông mặc định riêng là Georgia, nhãn tiếng Việt trong đó có thể lệch dấu (xem [xem tổng thể M8](../reviews/2026-12-03-m8-overall.md), F2).
+- **Chữ tiếng Việt trong mô phỏng `.html`:** đừng khai phông Georgia. Trên Windows nó thiếu phần lớn chữ có dấu (ví dụ "ề", "ố", "ả"), nên dấu bị lệch. Dùng "Times New Roman" hoặc để phông mặc định. Khung của mô phỏng `.sim.ts` đã dùng phông mặc định đủ dấu. Thư viện vẽ hình bạn tự cài có thể khai phông riêng (từng gặp `fastgeo` cũ khai Georgia, xem [xem tổng thể M8](../reviews/2026-12-03-m8-overall.md), F2): kiểm nhãn tiếng Việt khi gắn thư viện mới.
 - Mô phỏng không có chỗ lưu trạng thái giữa các lần mở.
 
 **Bài khóa:** file mô phỏng đi theo quyền đọc của bài chứa nó, như ảnh.
 
-**Mô phỏng viết bằng TypeScript (`*.sim.ts`).** Thay vì tự viết cả file HTML, viết một file TypeScript và dùng thư viện `fast*`; compiler gom nó thành đúng một file HTML tự đủ (mọi quy tắc "tự đủ" ở trên vẫn áp dụng cho kết quả, cỡ tối đa 2 MB tính **sau khi gom**).
+**Mô phỏng viết bằng TypeScript (`*.sim.ts`).** Thay vì tự viết cả file HTML, viết một file TypeScript và dùng thư viện bạn cài (ví dụ `3dmol`); compiler gom nó thành đúng một file HTML tự đủ (mọi quy tắc "tự đủ" ở trên vẫn áp dụng cho kết quả, cỡ tối đa 2 MB tính **sau khi gom**).
 
 ```mdx
-<Simulation id="sim-parabola" src="./parabola.sim.ts" title="Parabol y = ax² + bx + c"
-  description="Kéo ba thanh trượt a, b, c để xem parabol đổi dạng." height="460" />
+<Simulation id="sim-water" src="./water.sim.ts" title="Phân tử nước H₂O"
+  description="Mô hình quả cầu và que của phân tử nước; kéo chuột để xoay." height="380" />
 ```
 
 ```ts
-import { FastCalc } from "fastcalc.js";
-import { renderSvgString } from "fastcalc.js/svg";
-
 export default function mount(root: HTMLElement, context: { colors: Record<string, string>; width: number; height: number }) {
-  // dựng giao diện trong root, vẽ bằng thư viện fast*
+  // dựng giao diện trong root, vẽ bằng thư viện bạn đã cài
 }
 ```
 
@@ -677,9 +660,7 @@ export default function mount(root: HTMLElement) {
 - 3D cần WebGL của trình duyệt. Thư viện nào cần `eval`, web worker hay tải ngoài thì **không chạy được** trong khung (tiêu đề bảo mật cố ý cấm); đừng nới tiêu đề, chọn thư viện khác hoặc bỏ tính năng đó.
 - Công thức cấu tạo 2D (SMILES) chưa có ví dụ.
 
-**Hình 3D bằng `fastgeo`.** `fastgeo` (không có trên npm) được đóng gói như `fastcalc.js`: file `.tgz` trong `vendor/`, cài bằng `npm install --save-dev --save-exact ./vendor/fastgeo-2.4.0.tgz`. Trong file `.sim.ts`: `import { createFigure, createWorkspace } from "fastgeo"`; dựng `createFigure(createWorkspace(), { projection: "ortho", view: [góc quay, góc nâng] })`, thêm điểm 3D, `drawSolid({ faces })`, rồi `figure.render()` trả về chuỗi SVG; cạnh khuất tự nét đứt. Vẽ lại với góc mới mỗi khi người đọc kéo chuột (ví dụ `cube.sim.ts`: hình lập phương ABCD.EFGH với mặt cắt chéo ACGE). Cỡ file gom khoảng 200 KB.
-
-**Ví dụ:** `books/block-samples/chapter-01/06-simulations/` có con lắc đơn (`pendulum.html`), mô phỏng **thử tấn công** (`attack.html`), nơi trang tự thử làm các việc bị cấm và ghi BỊ CHẶN hay THÀNH CÔNG cho từng việc, và parabol ba thanh trượt viết bằng TypeScript với `fastcalc.js` (`parabola.sim.ts`). Thư mục `08-3d-molecules/` có phân tử nước 3D xoay được (`water.sim.ts`, dùng `3dmol`, dữ liệu trong `water-data.ts`) và hình lập phương 3D xoay được (`cube.sim.ts`, dùng `fastgeo`, phần vẽ trong `cube-figure.ts`).
+**Ví dụ:** `books/block-samples/chapter-01/06-simulations/` có con lắc đơn (`pendulum.html`), mô phỏng **thử tấn công** (`attack.html`), nơi trang tự thử làm các việc bị cấm và ghi BỊ CHẶN hay THÀNH CÔNG cho từng việc, Thư mục `08-3d-molecules/` có phân tử nước 3D xoay được (`water.sim.ts`, dùng `3dmol`, dữ liệu trong `water-data.ts`).
 ### `Audio` và `Video`: âm thanh và video
 
 **`Audio`: âm thanh tự lưu.** File nằm trong thư mục bài và đi theo sách (qua cổng đọc như ảnh).

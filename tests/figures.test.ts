@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { checkSvg } from "../src/compiler/check-svg";
 import { CompileError } from "../src/compiler/errors";
-import { FASTCALC_THEME, FIGURE_COLORS } from "../src/compiler/figure-palette";
+import { FIGURE_COLORS } from "../src/compiler/figure-palette";
 import { compileBook } from "../src/compiler/read-book";
 import type { BlockNode, ContentBlock, InlineNode, LessonDocument } from "../src/core/document";
 import { LessonView } from "../src/reader/lesson-view";
@@ -107,9 +107,9 @@ describe("thẻ Figure", () => {
 });
 
 describe("chạy file hình", () => {
-  it("nhận bảng màu, theme cho fastcalc và tiền tố mã riêng cho từng hình", () => {
+  it("nhận bảng màu và tiền tố mã riêng cho từng hình", () => {
     const file = plain(
-      'return `<svg viewBox="0 0 10 10"><title id="${context.idPrefix}-t">${context.idPrefix} ${context.fastcalcTheme.slots.axis.stroke === context.colors.muted}</title></svg>`;',
+      'return `<svg viewBox="0 0 10 10"><title id="${context.idPrefix}-t">${context.idPrefix} ${context.colors.muted.startsWith("#")}</title></svg>`;',
     );
     const lesson = one(`${figure()}\n\n${figure()}`, { "a.fig.ts": file });
     const svgs = blocksOf(lesson.blocks).map((b) => b.figure!.svg);
@@ -199,11 +199,6 @@ describe("kiểm SVG", () => {
     expect(width).toBe(302.5);
   });
 
-  it("theme cho fastcalc khai đủ 9 vai màu", () => {
-    expect(Object.keys(FASTCALC_THEME.slots).sort()).toEqual(
-      ["asymptote", "axis", "canvas", "curvePrimary", "curveSecondary", "grid", "label", "point", "region"],
-    );
-  });
 });
 
 describe("hiển thị", () => {
@@ -221,11 +216,11 @@ describe("hiển thị", () => {
   });
 });
 
-describe("sách thử dùng fastcalc.js thật", () => {
+describe("sách thử khối: hình viết tay", () => {
   it("mọi hình chỉ dùng màu của theme, và mã bên trong không trùng", () => {
     const lesson = compileBook("books/block-samples").lessons.find((l) => l.id === "sample-figures")!;
     const svgs = blocksOf(lesson.blocks).filter((b) => b.tag === "Figure").map((b) => b.figure!.svg);
-    expect(svgs).toHaveLength(3);
+    expect(svgs).toHaveLength(2);
     const all = svgs.join("");
     expect(all).not.toMatch(/\s(fill|stroke)="/);
     for (const style of all.matchAll(/style="([^"]*)"/g)) {
@@ -233,7 +228,7 @@ describe("sách thử dùng fastcalc.js thật", () => {
     }
     const ids = [...all.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
     expect(new Set(ids).size).toBe(ids.length);
-    // Hình thử nhiều thành phần có đường cong, tiếp tuyến, điểm và chữ.
-    for (const tag of ["<polyline", "<line", "<circle", "<text"]) expect(svgs[1]).toContain(tag);
+    // Hình mẫu viết tay có đường, nét và chữ.
+    for (const tag of ["<path", "<text"]) expect(svgs[0]).toContain(tag);
   }, 60_000);
 });

@@ -38,8 +38,8 @@ function colorValue(element: string, name: string, value: string): string {
   const variable = COLOR_VARIABLES.get(value.toLowerCase());
   if (!variable) {
     throw new Error(
-      `<${element}> có ${name}="${value}" không thuộc bảng màu. Chỉ dùng màu trong colors hoặc ` +
-        `fastcalcTheme, none, currentColor. Chấm rỗng: truyền openMarkerFill: colors.background.`,
+      `<${element}> có ${name}="${value}" không thuộc bảng màu. Chỉ dùng màu trong colors, none hoặc ` +
+        `currentColor. Chấm rỗng: tô bằng colors.background.`,
     );
   }
   return variable;

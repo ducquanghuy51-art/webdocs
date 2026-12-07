@@ -38,7 +38,7 @@ describe("mô phỏng phân tử trong sách mẫu", () => {
     const lesson = result.lessons.find((l) => l.id === "sample-3d-molecules")!;
     expect(JSON.stringify(lesson)).toContain("sim-water");
     const sims = [...result.assets.values()].filter((a) => a.lessonId === "sample-3d-molecules");
-    expect(sims).toHaveLength(2); // phân tử nước và hình lập phương (tests/solid.test.ts)
+    expect(sims).toHaveLength(1); // phân tử nước
     const water = sims.find((sim) => sim.bytes.toString("utf8").includes("3Dmol"));
     expect(water).toBeDefined();
     expect(water!.bytes.length).toBeLessThan(2 * 1024 * 1024);

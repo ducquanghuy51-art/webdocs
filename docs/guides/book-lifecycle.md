@@ -40,7 +40,7 @@ Ba điều cần nhớ:
 
 1. Cài Node 22 và `npm install` ở thư mục dự án.
 2. Nếu sách có `*.sim.ts` (mô phỏng viết bằng TypeScript): `esbuild` đã có ở dự án; ở dự án khác cần `npm install esbuild`.
-3. Các thư viện `fast*` (ví dụ `fastcalc.js`, `fastgeo`) và `3dmol` mà hình hay mô phỏng dùng phải được cài cùng dự án chạy lệnh.
+3. Các thư viện mà hình hay mô phỏng dùng (ví dụ `3dmol`) phải được cài cùng dự án chạy lệnh.
 4. Muốn đăng thật: tạo bucket Supabase **riêng tư**, tạo khóa quản trị, đặt `MDX_BOOKS_SUPABASE_URL` và `MDX_BOOKS_SUPABASE_KEY` ở máy soạn (xem mục 8). Làm sau cũng được; đăng thử lên thư mục máy không cần.
 
 ## 4. Giai đoạn B: soạn sách
@@ -84,9 +84,9 @@ File bài chỉ mô tả **nội dung là gì**; hình dáng do theme mà cuốn
 | Loại | Cách làm | Khi biên dịch thành |
 |---|---|---|
 | Ảnh có sẵn | `<Figure src="./images/a.png" alt="...">` | Tệp ảnh trong bản đăng (tên theo mã băm) |
-| Hình dựng bằng mã | `<Figure src="./x.fig.ts" alt="...">`; file `export default function` trả về SVG (dùng `fastcalc.js`) | **SVG nằm sẵn trong JSON bài**; mã `.fig.ts` chạy lúc biên dịch, không chạy lúc đọc |
+| Hình dựng bằng mã | `<Figure src="./x.fig.ts" alt="...">`; file `export default function` trả về SVG | **SVG nằm sẵn trong JSON bài**; mã `.fig.ts` chạy lúc biên dịch, không chạy lúc đọc |
 | Mô phỏng HTML | `<Simulation src="./a.html" ...>`; file HTML tự đủ (≤ 2 MB, không nạp từ mạng) | Một file HTML trong `simulations/` |
-| Mô phỏng TypeScript | `<Simulation src="./a.sim.ts" ...>`; esbuild gom cùng thư viện (`fastcalc.js`, `3dmol`, `fastgeo`...) | Một file HTML tự đủ trong `simulations/` |
+| Mô phỏng TypeScript | `<Simulation src="./a.sim.ts" ...>`; esbuild gom cùng thư viện (ví dụ `3dmol`) | Một file HTML tự đủ trong `simulations/` |
 | Âm thanh | `<Audio src="./tone.wav" ...>` (wav, mp3, m4a, ogg; ≤ 10 MB) | Tệp trong `media/` |
 | Video | `<Video provider="youtube" video="<mã>" ...>` | Chỉ lưu **mã video**; video do YouTube hay Vimeo cung cấp, chỉ tải khi người đọc bấm |
 | Bài tập | `<Exercise id level>` gồm `Hint`, `Solution` | Nằm trong JSON bài |

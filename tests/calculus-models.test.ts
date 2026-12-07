@@ -79,12 +79,12 @@ describe("sách kiểm thử đầy đủ: cấu trúc", () => {
     expect(book.cover).toBeTruthy();
   });
 
-  it("dùng đủ các loại tài sản: ảnh bìa, ảnh trong bài, ba mô phỏng HTML hoặc TypeScript, âm thanh", () => {
+  it("dùng đủ các loại tài sản: ảnh bìa, ảnh trong bài, mô phỏng HTML hoặc TypeScript, âm thanh", () => {
     const files = compiled.assets.map((a) => `${a.lessonId ?? "-"}:${path.extname(a.file)}`);
     expect(files).toContain("-:.png");
     expect(files).toContain("area:.png");
     const sims = compiled.assets.filter((a) => a.path.startsWith("simulations/"));
-    expect(sims.map((a) => a.lessonId).sort()).toEqual(["molecules-solids", "molecules-solids", "pendulum", "pendulum", "tangent-line"]);
+    expect(sims.map((a) => a.lessonId).sort()).toEqual(["molecules-solids", "pendulum", "pendulum"]);
     expect(compiled.assets.some((a) => a.lessonId === "sound-waves" && a.file.endsWith(".wav"))).toBe(true);
   });
 
@@ -283,7 +283,7 @@ describe("sách kiểm thử đầy đủ: đăng, cổng đọc và tìm kiếm
 
   it("khách không lấy được mô phỏng và âm thanh của bài khóa; người mua lấy được kèm tiêu đề bảo mật", async () => {
     const sims = compiled.assets.filter((a) => a.path.startsWith("simulations/"));
-    expect(sims.length).toBe(5);
+    expect(sims.length).toBe(3);
     for (const sim of sims) {
       expect(await gate.simulation(BOOK, sim.lessonId!, sim.file, "guest"), sim.path).toEqual({ status: "locked" });
       const ok = await gate.simulation(BOOK, sim.lessonId!, sim.file, "buyer");

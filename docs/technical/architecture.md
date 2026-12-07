@@ -111,7 +111,6 @@ mdx-book/
                               (trang chọn sách trên demo: B3)
   examples/             [M3b] dự án mẫu chỉ dùng gói đã đóng: host-next (web Next.js nhỏ) và run-test.mjs (npm run test:host: đóng gói, cài, build, dò)
   tests/                [B2]  kiểm tra tự động; `tests/perf/perf.ts` là lệnh đo tốc độ (npm run perf), `tests/support/compile-baseline.json` là bản ghi cho `compile-baseline.test.ts`
-  vendor/               [B4]  gói fast*.tgz (hiện có fastcalc.js)
   dist/                 [B4]  bản dựng để đóng gói, không đưa vào git
   .pack/                [B4]  gói mdx-books.tgz, không đưa vào git
 
@@ -184,8 +183,7 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (l�
 - `build:lib` chép thêm các file `.css` của theme vào `dist/`. Phông là phụ thuộc của gói.
 - Các file chạy trên trình duyệt (ví dụ `solutions-tabs.tsx`, `exercise-reveal.tsx`, `preview.tsx`, `progress.tsx`) mở đầu bằng `"use client"` và dòng này được giữ trong `dist/`, nên web Next.js dùng thư viện không phải cấu hình thêm (đã thử ở dự án thử, gói 0.9.0). Vì các file này dùng `window`, `document`, `tsconfig.build.json` khai thêm thư viện kiểu `dom`; khai báo này áp cho cả `src/`, nên trình biên dịch không còn tự chặn mã `core`, `compiler` lỡ dùng đối tượng trình duyệt.
 - `"private": true` để không lỡ đăng lên npm.
-- Thư viện **không phụ thuộc vào `fast*`**: chỉ file hình và mô phỏng `*.sim.ts` trong sách nạp chúng. `peerDependencies` chỉ có `react` và `esbuild` **tùy chọn** (khóa 0.28.2; chỉ máy người soạn dùng `*.sim.ts` cần cài, nó được tìm từ thư mục sách như `fast*`). Dự án nào biên dịch sách có hình thì tự cài `fast*` từ `.tgz`. Dự án này cài `fastcalc.js` và `fastgeo` (từ `vendor/*.tgz`) cùng `3dmol` làm công cụ phát triển, chỉ để dựng sách mẫu.
-- Đóng gói `fast*`: `npm pack <thư mục gốc> --pack-destination vendor --ignore-scripts`. Lệnh lấy `dist/` có sẵn, không dựng lại.
+- Thư viện **không phụ thuộc vào `fast*`**: chỉ file hình và mô phỏng `*.sim.ts` trong sách nạp chúng. `peerDependencies` chỉ có `react` và `esbuild` **tùy chọn** (khóa 0.28.2; chỉ máy người soạn dùng `*.sim.ts` cần cài, nó được tìm từ thư mục sách như `fast*`). Dự án nào biên dịch sách có hình hay mô phỏng dùng thư viện thì tự cài thư viện đó. Dự án này cài `3dmol` làm công cụ phát triển, chỉ để dựng sách mẫu. (Đã gỡ `fastcalc.js` và `fastgeo` cũ ngày 07/12/2026; chờ bản mới trong `JS Packages`.)
 - Dựng lại gói mà giữ nguyên số phiên bản thì ở dự án dùng gói phải chạy lại lệnh cài file `.tgz` đó. **Chưa thử** trường hợp cập nhật này.
 
 ## Đi lại trong sách (M2 nhóm 1)
@@ -374,7 +372,7 @@ Còn chưa kiểm chứng:
 
 - Chạy ổn định trên exFAT khi dự án lớn dần (không còn thuộc dự án này từ khi chuyển sang NTFS; vẫn đúng với máy khác dùng exFAT).
 - Cài gói trên máy khác hoặc trên Vercel. Trên cùng máy này, dự án thử đã cài lần đầu (M0 bước 4) và cập nhật lên phiên bản mới nhiều lần, tới gói 0.17.0.
-- Soi toàn bộ khai báo kiểu (`skipLibCheck: false`) ở dự án thử báo 7 lỗi, không lỗi nào thuộc `mdx-books`, `fastcalc.js` hay mã dự án thử theo phép lọc theo đường dẫn; các lỗi được in ra nằm trong file của Next.js. Dự án thử dùng mặc định `skipLibCheck: true`.
+- Soi toàn bộ khai báo kiểu (`skipLibCheck: false`) ở dự án thử báo 7 lỗi, không lỗi nào thuộc `mdx-books` hay mã dự án thử theo phép lọc theo đường dẫn; các lỗi được in ra nằm trong file của Next.js. Dự án thử dùng mặc định `skipLibCheck: true`.
 - `npm audit` báo 3 mục mức thấp: `remark-math` kéo theo KaTeX 0.16.47 qua `micromark-extension-math`. Dự án dựng công thức bằng KaTeX 0.19.1; theo hiểu biết hiện tại bản cũ không được gọi để dựng, **chưa kiểm chứng bằng công cụ**. Không dùng `npm audit fix --force` vì sẽ hạ `remark-math` về bản cũ.
 
 Ở M0 bước 2, AI đã thử: mã trong `src/` dùng thư viện ngoài, chạy được qua cả lệnh và web demo.
