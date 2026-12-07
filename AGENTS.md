@@ -25,7 +25,7 @@ File này áp dụng cho mọi công cụ AI làm việc trong dự án.
 
 - Chỉ làm việc được yêu cầu và thứ mà sách đang soạn cần. Không tự làm ý tưởng thêm.
 - Danh sách "Chưa làm" trong `docs/project/plan.md` không được tự đưa vào.
-- Chỉ sửa file trong thư mục dự án này. **Ngoại lệ (chủ dự án duyệt 07/12/2026):** ba dự án `mdx-book`, `fastdocs`, `JS Packages` và các file lệnh chạy chung ở gốc `D:\Docs Business\Web Docs` đều được sửa. Khi việc ở một dự án cần chỉnh dự án khác để tích hợp, **hỏi chủ dự án trước** (nêu sửa gì, ở file nào, vì sao); được đồng ý mới sửa, và theo `AGENTS.md` của dự án đó (riêng việc gắn mdx-books vào web bán sách là mốc M6.1 trong `docs/project/plan.md`).
+- Chỉ sửa file trong thư mục dự án này. **Ngoại lệ (chủ dự án duyệt 07/12/2026):** bốn dự án `mdx-book`, `fastdocs`, `js-compute-packages`, `js-interface-packages` và các file lệnh chạy chung ở gốc `D:\Docs Business\Web Docs` đều được sửa. Khi việc ở một dự án cần chỉnh dự án khác để tích hợp, **hỏi chủ dự án trước** (nêu sửa gì, ở file nào, vì sao); được đồng ý mới sửa, và theo `AGENTS.md` của dự án đó (riêng việc gắn mdx-books vào web bán sách là mốc M6.1 trong `docs/project/plan.md`).
 - Các thư mục sau **chỉ đọc, không sửa**: `D:\0. Web Development`, `D:\1. mdx-books`, `D:\0. CSDL_Giao_Duc\Toán học\Sách mdx-books để bán`. Muốn dùng nội dung thì chép vào dự án rồi sửa bản chép.
 - File quy tắc của dự án khác (nằm trong các thư mục trên) không áp dụng cho dự án này.
 - Không tự viết lại phần tính toán, vẽ toán đã có trong thư viện `fast*`. Nếu thư viện thiếu hoặc lỗi, báo cho chủ dự án.

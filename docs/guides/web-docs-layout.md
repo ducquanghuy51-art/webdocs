@@ -4,6 +4,8 @@
 
 Viết ngày 07/12/2026 (M9 nhóm 1, chỉ khảo sát, không sửa mã). Mô tả đúng thực tế tại thời điểm viết; đổi thì cập nhật file này.
 
+> **Cập nhật 07/12/2026 (chủ dự án yêu cầu):** thư mục `JS Packages` đã bị tách. `JS-Compute Packages` thành `js-compute-packages` và `JS-Interface Packages` thành `js-interface-packages`, cả hai nằm ngang hàng với `mdx-book`, `fastdocs`. Nay Web Docs có **bốn** dự án; kho git cũ (commit `17a5b7e`, remote `JS-Packages`) đi theo `js-compute-packages`, còn `js-interface-packages` có kho git mới. Các phần bên dưới là bản khảo sát lúc đầu, vẫn dùng tên `JS Packages` cũ.
+
 `D:\Docs Business\Web Docs` có ba dự án, **mỗi dự án một kho git riêng**, không có `package.json`, `README.md` hay `AGENTS.md` ở gốc:
 
 | Dự án | Là gì | Kho git (nhánh gốc) | Quy tắc riêng |

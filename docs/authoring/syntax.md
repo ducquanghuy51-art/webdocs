@@ -587,7 +587,7 @@ Ví dụ chạy thật: `books/block-samples/chapter-01/04-figures/`.
 - Hình hiện canh giữa, phóng tối đa 1,5 lần bề rộng khai trong `viewBox`, và thu vừa cột trên màn hình hẹp.
 - Mỗi lần chạy tối đa 20 giây. **File hình là mã chạy trên máy người soạn: chỉ build sách mà bạn tin.**
 
-Hiện dự án chưa gắn thư viện vẽ đồ thị hay hình hình học nào (đã gỡ `fastcalc.js` và `fastgeo` cũ ngày 07/12/2026; chờ bản mới trong `JS Packages`). Hình `*.fig.ts` hiện viết bằng SVG tay hoặc thư viện bạn tự cài.
+Hiện dự án chưa gắn thư viện vẽ đồ thị hay hình hình học nào (đã gỡ `fastcalc.js` và `fastgeo` cũ ngày 07/12/2026; chờ bản mới trong `js-compute-packages`). Hình `*.fig.ts` hiện viết bằng SVG tay hoặc thư viện bạn tự cài.
 
 ### `Simulation`: mô phỏng trong khung cách ly
 

@@ -87,6 +87,14 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 ## Nhật ký
 
+### 07/12/2026: tách `JS Packages` thành hai dự án ngang hàng (chờ bạn kiểm)
+
+- **Đã làm (theo yêu cầu của bạn):** `JS Packages/JS-Compute Packages` thành `js-compute-packages`, `JS Packages/JS-Interface Packages` thành `js-interface-packages`, cả hai ngang hàng với `mdx-book`, `fastdocs`; thư mục `JS Packages` đã xóa. Kho git cũ (lịch sử, remote `JS-Packages`) đi theo `js-compute-packages` (commit `5fbfcc2`); `js-interface-packages` có kho git mới (commit `fa33690`, chưa có remote). Sửa đường dẫn trong `Remotion-Components` (`vite.config.ts`, `tsconfig.json`, `remotion.config.js`), `scripts/status.mjs` và các `AGENTS.md`, README gốc, `docs/guides/web-docs-layout.md`. Nay Web Docs có **bốn** dự án.
+- **Cách xem:** `npm run status` ở gốc Web Docs: hiện đủ bốn dự án, mỗi dự án một kho git.
+- **Đã kiểm:** `Remotion-Components`: kiểm kiểu (`tsc`) đạt, 149 test đạt với đường dẫn mới. `npm run status` chạy đúng.
+- **Chưa kiểm:** chưa chạy `npm run check` ở gốc; chưa chạy `vite build`/`dev` của Remotion. Kho `js-compute-packages` vẫn trỏ remote cũ trên mạng, chưa push; `js-interface-packages` chưa có remote (bạn tạo khi muốn). Các tài liệu lịch sử vẫn ghi tên `JS Packages` cũ.
+- **Việc tiếp theo:** chưa có bước được duyệt ("Về sau"); chủ dự án chọn.
+
 ### 07/12/2026: đăng lại sách vào FastDocs (chờ bạn kiểm)
 
 - **Đã làm:** `book:publish` vào `../fastdocs/.published`: `block-samples`, `calculus-models`, `derivative-showcase` lên **r2** (có `--allow-remove` đúng 9 mã khối đã gỡ cùng `fast*` cũ). `calculus-intro`, `derivative` không đổi trang nào nên giữ r1.
