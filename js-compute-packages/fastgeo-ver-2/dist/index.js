@@ -1,0 +1,20 @@
+export { VERSION, VERSION_DATE, requireVersion, configureGlobal, getGlobalSetup, } from './core/config.js';
+export { FastGeoContext, createContext, defaultContext } from './core/context.js';
+export { 
+// 2a: 10 Core Entity Constructors
+createPoint, createLine, createLine3D, createCircle, createArc, createSector, createTriangle, createVector, createConic, createPlane, createSphere, 
+// 2b: 10 Derived & Olympic Geometry Constructors
+createMidpoint, createDivideSegment, createAngleBisector, createAngleBisectorFoot, createPerpendicularLine, createParallelLine, createPerpendicularBisector, createMedian, createAltitude, createMidsegment, createRealizedTriangle, createPointCoordinates, createTriangleCenter, createSymmedianFoot, createSpecialCircle, createCircleDiameter, createCircleFromPoints, createTriangleTouchpoint, createTheoremLine, createConjugatePoint, createSimilarityCenter, createOrthopole, createMiquelPoint, createArcMidpoint, projectPointOnLine, projectPointOnPlane, fromBarycentric, 
+// 2c: 6 Geometric Transformations
+transformGeo, translate, rotate, reflect, homothety, invert, 
+// 6: Entity Formatter
+formatGeo, } from './core/entities.js';
+export { 
+// 3a: 10 Measurement, Evaluation & Inspection Functions
+computeDistance, computeAngle, computeArea, computePolygonArea, computePower, computeTangentLength, evalExpr, getValue, getTypeOf, toBarycentric, computeTriangleSides, computePointToSegmentDistance, isPointOnSegment, computePolygonPerimeter, computeTriangleLengths, computeChordLength, computeCircularSegmentArea, computeAnnulusArea, computeSegmentRatio, computeTrigRatios, solveRightTriangle, computeRegularPolygon, computeQuadrilateralMetrics, computeDotProduct, computeCrossProduct, computeTripleProduct, computeTetrahedronVolume, computeParallelepipedVolume, computeSphereSectionRadius, computeFocalRadii, computeSolidMetrics, computeDistanceExtrema, solveLinePlaneExtrema, 
+// 3b: Advanced Algorithms & Solvers
+computeBitangents, computeParallelTangents, computeTangentCircles, computeTangentPoints, computeTangentLines, createChordOfLength, createSecant, computeConicFoci, computeConicAsymptotes, computeConicDirectrices, intersectLines, intersectLinePlane, intersectPlanes, intersectSpherePlane, intersectLineCircle, intersectLineSphere, intersectLineConic, intersectCircles, computeLocusSamples, computeRadicalAxis, computeRadicalCenter, computeSweep, solveGeo, solveOptimization, 
+// 3c: 11 Predicates & Theorem Assertions
+isCollinear, isConcurrent, isConcyclic, isDefined, isInside, isParallel, isPerpendicular, isTangent, isType, checkValue, assertRelation, } from './compute/index.js';
+export { buildScene, createSceneBuilder, createFigure, createProjector3D, project3D, shapeLayer, markLayer, labelLayer, } from './ir/index.js';
+export { buildLegend, renderLegend } from './serialization/index.js';

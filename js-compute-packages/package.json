@@ -1,0 +1,26 @@
+{
+  "name": "fast-ecosystem-workspace",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "workspaces": [
+    "fastgeo-ver-2",
+    "fastcalc-ver-2",
+    "fastgraph-ver-2",
+    "faststats-ver-2"
+  ],
+  "scripts": {
+    "verify:structure": "node verify-structure.mjs",
+    "lint:all": "node scripts/run-all.mjs lint",
+    "typecheck:all": "node scripts/run-all.mjs typecheck",
+    "test:all": "node scripts/run-all.mjs test",
+    "build:all": "node scripts/run-all.mjs build",
+    "verify:pkg:all": "node scripts/run-all.mjs verify:pkg",
+    "verify:all": "node verify-structure.mjs && node scripts/run-all.mjs lint && node scripts/run-all.mjs test && node scripts/run-all.mjs build",
+    "atlas:dev": "npm --prefix JSAtlas run dev",
+    "atlas:build": "npm --prefix JSAtlas run lint && npm --prefix JSAtlas run build",
+    "atlas:verify": "npm --prefix JSAtlas run sync:libraries && npm --prefix JSAtlas run verify:examples"
+  }
+}

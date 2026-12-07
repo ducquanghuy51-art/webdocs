@@ -1,0 +1,66 @@
+import { FastGeoError, FASTGEO_ERROR_CODES } from '../../errors/index.js';
+const ID_PATTERN = /^[A-Za-z][A-Za-z0-9_-]*$/;
+export function assertPlainObject(value, operation) {
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+        throw new FastGeoError(FASTGEO_ERROR_CODES.INVALID_OPTION, operation, 'Expected a plain options object.', { reason: 'not-plain-object' });
+    }
+    const proto = Object.getPrototypeOf(value);
+    if (proto !== Object.prototype && proto !== null) {
+        throw new FastGeoError(FASTGEO_ERROR_CODES.INVALID_OPTION, operation, 'Expected a plain options object.', { reason: 'non-plain-prototype' });
+    }
+}
+export function rejectUnknownKeys(obj, allowedKeys, operation) {
+    const allowed = new Set(allowedKeys);
+    const keys = Object.keys(obj);
+    for (let i = 0; i < keys.length; i += 1) {
+        const key = keys[i];
+        if (key !== undefined && !allowed.has(key)) {
+            throw new FastGeoError(FASTGEO_ERROR_CODES.INVALID_OPTION, operation, `Unexpected option "${key}". Use a declared key.`, { reason: 'unknown-option', key, allowed: allowedKeys });
+        }
+    }
+}
+export function validateId(id, operation, reserved = []) {
+    if (typeof id !== 'string' || !ID_PATTERN.test(id)) {
+        throw new FastGeoError(FASTGEO_ERROR_CODES.INVALID_ID, operation, `Identifier "${String(id)}" must match /^[A-Za-z][A-Za-z0-9_-]*$/.`, { reason: 'invalid-id-format', id });
+    }
+    if (reserved.includes(id)) {
+        throw new FastGeoError(FASTGEO_ERROR_CODES.INVALID_ID, operation, `Identifier "${id}" is a reserved keyword.`, { reason: 'reserved-id', id });
+    }
+    return id;
+}
+export function validateEntityKind(entity, allowedKinds, operation) {
+    if (entity === null || typeof entity !== 'object' || !('kind' in entity)) {
+        throw new FastGeoError(FASTGEO_ERROR_CODES.WRONG_KIND, operation, 'Expected a valid entity with a "kind" field.', { reason: 'missing-kind', allowedKinds });
+    }
+    const kind = entity.kind;
+    if (typeof kind !== 'string' || !allowedKinds.includes(kind)) {
+        throw new FastGeoError(FASTGEO_ERROR_CODES.WRONG_KIND, operation, `Unsupported entity kind "${String(kind)}".`, { reason: 'wrong-kind', kind, allowedKinds });
+    }
+}
+export function validateFinite(value, operation, field = 'value') {
+    if (typeof value !== 'number' || !Number.isFinite(value)) {
+        throw new FastGeoError(FASTGEO_ERROR_CODES.INVALID_INPUT, operation, `Field "${field}" must be a finite number.`, { reason: 'non-finite-number', field, value });
+    }
+    return value;
+}
+export function validateRange(range, operation) {
+    if (!Array.isArray(range) || range.length !== 2) {
+        throw new FastGeoError(FASTGEO_ERROR_CODES.INVALID_INPUT, operation, 'Range must be a 2-element tuple [min, max].', { reason: 'invalid-range-shape' });
+    }
+    const min = validateFinite(range[0], operation, 'range[0]');
+    const max = validateFinite(range[1], operation, 'range[1]');
+    if (min >= max) {
+        throw new FastGeoError(FASTGEO_ERROR_CODES.INVALID_INPUT, operation, `Range must satisfy min < max (received [${min}, ${max}]).`, { reason: 'degenerate-range', min, max });
+    }
+    return [min, max];
+}
+export function checkAborted(signal, operation) {
+    if (signal?.aborted) {
+        throw new FastGeoError(FASTGEO_ERROR_CODES.ABORTED, operation, 'Operation aborted via AbortSignal.', { reason: 'aborted' });
+    }
+}
+export function enforceLimit(value, max, operation, field) {
+    if (value > max) {
+        throw new FastGeoError(FASTGEO_ERROR_CODES.LIMIT_EXCEEDED, operation, `${field} (${value}) exceeds limit (${max}).`, { reason: 'limit-exceeded', field, value, max });
+    }
+}

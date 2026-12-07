@@ -1,0 +1,20 @@
+# fast*.js Mathematical & STEM Ecosystem
+
+> Zero-dependency, pure ESM libraries for Node.js (`>=20.11.0`) and browsers, sharing a unified `src/`, `tests/`, `docs/`, `api/`, `plans/`, and `examples/` architecture.
+
+## Libraries
+
+- **Geometry (`fastgeo.js` / `fastgeo`):** Analytic 2D/3D geometry engine and SVG/driver layer (`fastgeo.js/llms.txt`, `fastgeo.js/docs/`).
+- **Calculus (`fastcalc.js` / `fastcalc.js`):** Real-variable calculus, analysis, and renderer-neutral 2D/3D math graphics (`fastcalc.js/llms.txt`, `fastcalc.js/docs/`).
+- **Graph Theory (`fastgraph.js` / `@fastgraph/core`):** Exact-arithmetic (`BigRat`) graph algorithms, discrete geometry, THPT exam generation, and TikZ/SVG/Canvas drivers (`fastgraph.js/llms.txt`, `fastgraph.js/docs/`).
+- **Statistics (`faststat.js` / `faststats-js`):** Deterministic statistical computation engine, SceneIR, SVG/Canvas drivers, and LaTeX/TikZ codegen (`faststat.js/llms.txt`, `faststat.js/docs/`).
+
+## Root Workspace Commands
+
+```bash
+npm run verify:structure  # Validate structure, naming, metadata, exports, and markdown links
+npm run lint:all          # Run lint across all 4 projects
+npm run test:all          # Run tests across all 4 projects
+npm run build:all         # Build all 4 projects
+npm run verify:all        # Run full ecosystem verification
+```

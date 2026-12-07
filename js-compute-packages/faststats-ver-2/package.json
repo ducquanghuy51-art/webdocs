@@ -1,0 +1,49 @@
+{
+  "name": "faststats",
+  "version": "2.0.0",
+  "description": "FastStats v2 — Pure Functional Statistics, Probability & Plotting Library",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./ir": {
+      "types": "./dist/ir/index.d.ts",
+      "import": "./dist/ir/index.js"
+    },
+    "./svg": {
+      "types": "./dist/drivers/svg/index.d.ts",
+      "import": "./dist/drivers/svg/index.js"
+    },
+    "./canvas": {
+      "types": "./dist/drivers/canvas/index.d.ts",
+      "import": "./dist/drivers/canvas/index.js"
+    },
+    "./themes": {
+      "types": "./dist/themes/index.d.ts",
+      "import": "./dist/themes/index.js"
+    },
+    "./errors": {
+      "types": "./dist/errors/index.d.ts",
+      "import": "./dist/errors/index.js"
+    },
+    "./serialization": {
+      "types": "./dist/serialization/index.d.ts",
+      "import": "./dist/serialization/index.js"
+    },
+    "./types": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/types/index.js"
+    }
+  },
+  "scripts": {
+    "lint": "..\\JSAtlas\\node_modules\\.bin\\tsc.cmd --noEmit -p tsconfig.json",
+    "build": "..\\JSAtlas\\node_modules\\.bin\\tsc.cmd -p tsconfig.json",
+    "test": "..\\JSAtlas\\node_modules\\.bin\\tsc.cmd -p tsconfig.test.json && node --test dist-test/tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  }
+}

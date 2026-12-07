@@ -1,0 +1,11 @@
+import { type ExprNode } from '../internal/parser/index.js';
+import type { AlgebraicExtremumOptions, AlgebraicExtremumResult, BigRat, ComputeCoord2DOptions, Coord2DExactPoint, Coord2DInput, Coord2DResult, InequalityTemplateSpec, LineParabolaInput, LineParabolaOptions, LineParabolaResult, NumberInput, VerifyInequalityOptions, VerifyInequalityResult } from '../types/index.js';
+import { type PolyMap } from './algebra.js';
+export declare function parseExactRatInput(input: NumberInput, operation: string, field: string): BigRat;
+export declare function makeExactPointFromRats(x: BigRat, y: BigRat): Coord2DExactPoint;
+export declare function computeCoord2D(input: Coord2DInput, options?: ComputeCoord2DOptions): Coord2DResult;
+export declare function polyMapToUnivariateInXWithParamCoeffs(poly: PolyMap, xVar: string, paramVar: string | null, maxDegX: number, operation: string, label: string): (readonly BigRat[])[];
+export declare function coeffsToAstNode(coeffs: readonly BigRat[], varName: string): ExprNode;
+export declare function computeLineParabola(spec: LineParabolaInput, options?: LineParabolaOptions): LineParabolaResult;
+export declare function computeAlgebraicExtremum(expr: string, options?: AlgebraicExtremumOptions): AlgebraicExtremumResult;
+export declare function verifyInequality(input: string | InequalityTemplateSpec, options?: VerifyInequalityOptions): VerifyInequalityResult;
