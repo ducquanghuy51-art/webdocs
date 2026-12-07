@@ -33,7 +33,7 @@ export function LessonView({ lesson, lessonHref, linkComponent, assetUrl, simula
         <LessonHeader lesson={lesson} />
         {renderBlocks(lesson.blocks, context)}
       </article>
-      <PageTurner />
+      <PageTurner lessonId={lesson.id} />
     </div>
   );
 }

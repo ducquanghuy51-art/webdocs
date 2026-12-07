@@ -5,7 +5,17 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { clampPage, keyToPageStep, pageCount, pageOfOffset, pageStep, swipeToPageStep } from "../src/reader/paging";
+import {
+  KEY_OWNER_SELECTOR,
+  clampPage,
+  keyBelongsToBlock,
+  keyToPageStep,
+  pageCount,
+  pageOfOffset,
+  pageStep,
+  snapPage,
+  swipeToPageStep,
+} from "../src/reader/paging";
 import { PageTurner } from "../src/reader/page-turner";
 import { READER_PREFERENCES_SCRIPT, READER_VIEWS, isReaderViewId } from "../src/reader/preferences";
 import { ReaderOptions } from "../src/reader/reader-options";
@@ -127,5 +137,74 @@ describe("CSS lật trang", () => {
 
   it("không ghi cứng màu hay phông", () => {
     expect(css("paged.css")).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(|font-family:(?!\s*var\()/i);
+  });
+});
+
+// ---- M10 nhóm 2 ----
+
+describe("trang gần nhất khi trình duyệt tự cuộn", () => {
+  it("làm tròn tới ranh giới trang (bước 648, 4 trang)", () => {
+    expect(snapPage(0, 648, 4)).toBe(0);
+    expect(snapPage(300, 648, 4)).toBe(0); // 300 < 324: gần trang 0
+    expect(snapPage(330, 648, 4)).toBe(1); // 330 > 324: gần trang 1
+    expect(snapPage(1296, 648, 4)).toBe(2);
+    expect(snapPage(99999, 648, 4)).toBe(3);
+    expect(snapPage(-40, 648, 4)).toBe(0);
+  });
+});
+
+describe("phím thuộc về khối khác", () => {
+  // Mô phỏng `element.closest(selector)`: phần tử cho biết nó nằm trong những bộ chọn nào.
+  const inside = (...selectors: string[]) => ({
+    closest: (selector: string) => (selectors.some((s) => selector.split(", ").includes(s)) ? {} : null),
+  });
+
+  it.each([
+    ["ô nhập", "input"],
+    ["hàng tab", "[role='tab']"],
+    ["thanh trượt", "[role='slider']"],
+    ["video", "[data-block='video']"],
+    ["âm thanh", "audio"],
+    ["mô phỏng", "[data-block='simulation']"],
+    ["khung nhúng", "iframe"],
+    ["ô xem nhanh", "[popover]"],
+  ])("%s dùng phím mũi tên của riêng nó", (_name, selector) => {
+    expect(KEY_OWNER_SELECTOR.split(", ")).toContain(selector);
+    expect(keyBelongsToBlock(inside(selector))).toBe(true);
+  });
+
+  it("đoạn văn, nút thường và nền trang thì vẫn lật trang", () => {
+    expect(keyBelongsToBlock(inside("p"))).toBe(false);
+    expect(keyBelongsToBlock(null)).toBe(false);
+    expect(keyBelongsToBlock({})).toBe(false);
+  });
+});
+
+describe("màn hình khóa không bị lật trang", () => {
+  it("mọi luật lật trang loại bài khóa (data-locked)", () => {
+    const paged = css("paged.css");
+    const lessonRules = paged.split("}").filter((rule) => rule.includes('[data-part="lesson"]'));
+    expect(lessonRules.length).toBeGreaterThan(0);
+    for (const rule of lessonRules) expect(rule).toContain(":not([data-locked])");
+  });
+
+  it("khi mã chưa chạy, bài không có thanh lật trang; màn hình khóa không chứa chữ nào của bài", async () => {
+    const { compileBook } = await import("../src/compiler/read-book");
+    const { LessonView } = await import("../src/reader/lesson-view");
+    const { LockedLesson } = await import("../src/reader/locked-lesson");
+    const { lessons } = compileBook("books/derivative");
+    const lesson = lessons[1]!;
+    expect(renderToStaticMarkup(createElement(LessonView, { lesson }))).not.toContain('data-part="pager"');
+    const locked = renderToStaticMarkup(
+      createElement(LockedLesson, {
+        page: { id: lesson.id, title: lesson.title, chapterNumber: 1, chapterTitle: "Chương" },
+      }),
+    );
+    expect(locked).toContain('data-locked="true"');
+    // Mọi đoạn chữ của bài (lấy từ HTML bài mở khóa) đều không có mặt trong màn hình khóa.
+    const body = renderToStaticMarkup(createElement(LessonView, { lesson }));
+    const paragraphs = [...body.matchAll(/<p[^>]*>([^<]{25,})</g)].map((m) => m[1]!);
+    expect(paragraphs.length).toBeGreaterThan(0);
+    for (const text of paragraphs) expect(locked).not.toContain(text);
   });
 });

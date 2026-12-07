@@ -2,6 +2,13 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## 0.34.1: lật trang ăn khớp với liên kết, phím và bài khóa (M10 nhóm 2)
+- Không phá vỡ: `FORMAT_VERSION` giữ 11; không đổi cú pháp, dữ liệu, quyền đọc. Chế độ cuộn không đổi.
+- Bấm liên kết nội bộ (hình, bảng, mục trong "Mục lục" của bài, nút "Đi tới" của ô xem nhanh) hoặc mở bài bằng địa chỉ có `#đích` (kết quả tìm kiếm) thì sang đúng trang chứa đích. Bấm Tab tới phần tử ở trang khác thì trang đổi theo; trình duyệt tự cuộn làm lệch thì kéo về ranh giới trang gần nhất.
+- Phím ← → Page Up/Down không lật trang khi đang ở ô nhập, hàng tab (nhiều cách giải), thanh trượt, video, âm thanh, mô phỏng hay khi ô xem nhanh đang mở.
+- Chia lại trang khi đổi tab nhiều cách giải, mở gợi ý, lời giải hay chứng minh, và khi chuyển bài mà thành phần không bị dựng lại (`PageTurner` nhận `lessonId` từ `LessonView`).
+- Sửa: màn hình khóa (`data-locked`) không bị áp kiểu lật trang. Lật trang không thêm dữ liệu hay yêu cầu mạng nào.
+
 ## 0.34.0: chế độ lật trang, phần nền (M10 nhóm 1)
 - Không phá vỡ: `FORMAT_VERSION` giữ 11; cú pháp, dữ liệu, quyền đọc, ba giao diện không đổi. Mặc định vẫn là cuộn dọc.
 - "Tùy chọn đọc" thêm nhóm nút **Cách đọc**: Cuộn, Lật trang. Chọn "Lật trang" thì bài chia thành các trang bằng một màn hình; bấm nút Trước/Sau, phím ← →, Page Up/Down hoặc vuốt ngang để sang trang; thanh hiện "3 / 12"; trang cuối bấm "Bài sau" để sang bài kế (dùng liên kết "Bài sau" của `LessonNav`). Lựa chọn nhớ như cỡ chữ (`mdx-books.view`, thuộc tính `data-reader-view` trên `<html>`); `READER_PREFERENCES_SCRIPT` đặt nó trước khi vẽ.

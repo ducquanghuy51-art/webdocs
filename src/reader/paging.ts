@@ -47,3 +47,37 @@ export function swipeToPageStep(dx: number, dy: number, minDistance = 48): -1 | 
   if (Math.abs(dx) < minDistance || Math.abs(dx) < Math.abs(dy) * 1.5) return 0;
   return dx < 0 ? 1 : -1;
 }
+
+/** Trang gần nhất với vị trí cuộn hiện tại; dùng khi trình duyệt tự cuộn (Tab, liên kết) làm lệch trang. */
+export function snapPage(scrollLeft: number, step: number, count: number): number {
+  return clampPage(Math.round(scrollLeft / Math.max(1, step)), count);
+}
+
+/**
+ * Phần tử mà phím mũi tên thuộc về chính nó, không phải để lật trang: ô nhập, hàng tab (nhiều cách
+ * giải, lời giải), thanh trượt, video, âm thanh, mô phỏng, ô xem nhanh đang mở.
+ */
+export const KEY_OWNER_SELECTOR = [
+  "input",
+  "textarea",
+  "select",
+  "[contenteditable='']",
+  "[contenteditable='true']",
+  "[role='tab']",
+  "[role='tablist']",
+  "[role='slider']",
+  "[role='listbox']",
+  "[role='menu']",
+  "video",
+  "audio",
+  "iframe",
+  "[data-block='video']",
+  "[data-block='audio']",
+  "[data-block='simulation']",
+  "[popover]",
+].join(", ");
+
+/** `target` thuộc một khối tự dùng phím mũi tên thì phím không lật trang. */
+export function keyBelongsToBlock(target: { closest?: (selector: string) => unknown } | null): boolean {
+  return typeof target?.closest === "function" && target.closest(KEY_OWNER_SELECTOR) !== null;
+}

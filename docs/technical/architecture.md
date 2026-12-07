@@ -237,6 +237,8 @@ Thiếu đoạn này thì lựa chọn vẫn được áp, nhưng chỉ sau khi 
 
 Chọn "Cách đọc → Lật trang" trong Tùy chọn đọc thì `<html>` có `data-reader-view="paged"`. CSS (`themes/paged.css`, nạp từ ba file giao diện) xếp thân bài thành các cột ngang cao bằng một màn hình (`--page-height`, do `page-turner.tsx` tính theo cửa sổ và chỗ còn lại dưới đầu trang); mỗi cột là một trang. `PageTurner` (đặt trong `LessonView`) cuộn ngang từng trang, tính lại khi đổi cỡ chữ, chủ đề, kích thước cửa sổ, đóng mở mục lục, và giữ đoạn đang đọc. Hình, bảng, công thức khối, mô phỏng, video, âm thanh, bài tập không bị cắt giữa hai trang; khối cao hơn một trang cuộn dọc trong chính nó. Đoạn văn được chảy qua trang. Chọn "Cuộn" thì mọi thứ về như cũ.
 
+**Nhóm 2 (gói 0.34.1):** `PageTurner` tự sang đúng trang khi người đọc đi tới một chỗ khác trong bài: bấm liên kết `#...` (kể cả "Đi tới" của ô xem nhanh), mở bài bằng địa chỉ có `#đích`, hoặc Tab tới một phần tử (sự kiện `focusin`). Trình duyệt tự cuộn tới đích theo kiểu "gần nhất" nên làm lệch ranh giới trang; sau khi cuộn dừng, thành phần kéo về trang gần nhất (`snapPage`). Phím mũi tên không lật trang khi đích phím thuộc một khối tự dùng chúng (`KEY_OWNER_SELECTOR` trong `paging.ts`: ô nhập, tab, thanh trượt, video, âm thanh, mô phỏng, ô xem nhanh). Bài khóa (`LockedLesson`, `data-locked`) không bị áp CSS lật trang. Chia lại trang khi nội dung bài đổi (đóng/mở `<details>`, đổi tab, hiện gợi ý) nhờ `MutationObserver`.
+
 ## Xem nhanh dẫn chiếu (M2 nhóm 3)
 
 Nội dung đích **không nằm trong JSON của bài đang đọc**, vì nó có thể thuộc bài người đọc chưa mua. Web làm hai phần.

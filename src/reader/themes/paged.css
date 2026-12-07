@@ -7,7 +7,7 @@
 }
 
 /* Bài xếp thành các cột ngang, mỗi cột một trang; chữ chảy từ cột này sang cột kế. */
-:root[data-reader-view="paged"] [data-style] [data-part="lesson"] {
+:root[data-reader-view="paged"] [data-style] [data-part="lesson"]:not([data-locked]) {
   columns: 1;
   column-fill: auto;
   column-gap: 48px;
@@ -18,12 +18,12 @@
 
 /* Đoạn văn được phép chảy qua trang: ở chế độ cuộn, đoạn văn có thanh cuộn ngang riêng nên
    trình duyệt coi như một khối không chia được. Công thức khối vẫn cuộn ngang trong chỗ của nó. */
-:root[data-reader-view="paged"] [data-style] [data-part="lesson"] p {
+:root[data-reader-view="paged"] [data-style] [data-part="lesson"]:not([data-locked]) p {
   overflow: visible;
 }
 
 /* Khối không được cắt đôi giữa hai trang. Khối cao hơn một trang thì cuộn dọc trong chính nó. */
-:root[data-reader-view="paged"] [data-style] [data-part="lesson"] :is(
+:root[data-reader-view="paged"] [data-style] [data-part="lesson"]:not([data-locked]) :is(
     [data-block="figure"],
     [data-block="table"],
     [data-block="equation"],
@@ -41,7 +41,7 @@
 }
 
 /* Tiêu đề không bị bỏ lại cuối trang một mình. */
-:root[data-reader-view="paged"] [data-style] [data-part="lesson"] :is(h1, h2, h3, h4) {
+:root[data-reader-view="paged"] [data-style] [data-part="lesson"]:not([data-locked]) :is(h1, h2, h3, h4) {
   break-after: avoid;
 }
 
