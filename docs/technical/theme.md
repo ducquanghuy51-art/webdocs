@@ -131,6 +131,10 @@ Mục lục và nút chuyển bài nằm thẳng với cột chữ. **Mục lụ
 
 **Nút:** chữ trơn, lựa chọn đang dùng gạch chân màu nhấn; cao ít nhất 44px. Nút đánh dấu đã học viền mảnh màu nhấn, không tô nền. Mục lục thêm dấu ✓ và dòng "Đã học x/y bài". Khi mã chưa chạy, các phần này không hiện.
 
+## Lật trang (M10 nhóm 1, chờ chủ dự án kiểm)
+
+Dùng chung cho ba giao diện (`themes/paged.css`), chỉ lấy màu, phông từ biến của giao diện. Trang là một cột bằng cột đọc, cao bằng chỗ còn lại của cửa sổ (tối thiểu 320px), khe giữa hai cột 48px. Thanh "← Trước | 3 / 12 | Sau →" dưới bài, nút cao ít nhất 44px, viền mảnh. Chi tiết kỹ thuật ở [architecture.md](architecture.md).
+
 ## Xem nhanh (M2 nhóm 3, chủ dự án xác nhận đạt ngày 01/12/2026)
 
 Ô dùng nền của chủ đề, đường kẻ mảnh, không bóng đổ đậm; hai nút "Đi tới", "Đóng" ở đầu ô; nội dung dài thì cuộn bên trong. **Chỗ đặt** (chủ dự án chọn ngày 01/12/2026): ô nổi gần dẫn chiếu; hẹp hơn 600px thì là tấm ở mép dưới. CSS ở cuối `navigation.css`.

@@ -2,6 +2,13 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## 0.34.0: chế độ lật trang, phần nền (M10 nhóm 1)
+- Không phá vỡ: `FORMAT_VERSION` giữ 11; cú pháp, dữ liệu, quyền đọc, ba giao diện không đổi. Mặc định vẫn là cuộn dọc.
+- "Tùy chọn đọc" thêm nhóm nút **Cách đọc**: Cuộn, Lật trang. Chọn "Lật trang" thì bài chia thành các trang bằng một màn hình; bấm nút Trước/Sau, phím ← →, Page Up/Down hoặc vuốt ngang để sang trang; thanh hiện "3 / 12"; trang cuối bấm "Bài sau" để sang bài kế (dùng liên kết "Bài sau" của `LessonNav`). Lựa chọn nhớ như cỡ chữ (`mdx-books.view`, thuộc tính `data-reader-view` trên `<html>`); `READER_PREFERENCES_SCRIPT` đặt nó trước khi vẽ.
+- Web không phải làm gì thêm: `LessonView` tự kèm thanh lật trang, CSS nằm sẵn trong ba file giao diện (thêm `themes/paged.css`). Điều kiện: bài và `LessonNav` nằm cùng một trang, để chuyển bài hoạt động.
+- Chưa có: nhảy đúng trang khi bấm mục lục, liên kết nội bộ, kết quả tìm kiếm, nhớ vị trí đọc (M10 nhóm 2). Khối cao hơn một màn hình cuộn dọc trong chính nó.
+- Thêm xuất `READER_VIEWS`, kiểu `ReaderViewId` ở `mdx-books/reader`.
+
 ## 0.33.0: gỡ tích hợp `fastcalc.js`, `fastgeo` cũ (M9 nhóm 4)
 - Phá vỡ (chỉ với người soạn dùng `fastcalcTheme`): `FigureContext` không còn `fastcalcTheme` (bảng màu xếp theo vai của `fastcalc.js`); file hình `*.fig.ts` chỉ còn nhận `colors` và `idPrefix`. Cách chuyển: dùng `colors` trực tiếp, hoặc tự dựng bảng màu cho thư viện bạn dùng từ `colors`. Cơ chế `*.fig.ts`, `*.sim.ts` giữ nguyên; thông báo lỗi màu sai không còn nhắc `fastcalcTheme`. `FORMAT_VERSION` giữ 11; dữ liệu, quyền đọc, ba giao diện không đổi.
 - Dự án bỏ `fastcalc.js`, `fastgeo` khỏi `devDependencies` và hai file `.tgz` trong `vendor/`. Sách mẫu bỏ các khối đồ thị, tiếp tuyến, mô phỏng parabol và hình lập phương 3D dùng hai thư viện đó (10 file); bài `block-samples/04-figures` còn một ví dụ SVG viết tay; `calculus-models` bỏ ba dòng B11, C3, C5 của Sổ kiểm tính năng.

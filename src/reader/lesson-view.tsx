@@ -1,6 +1,7 @@
 import type { LessonDocument } from "../core/document.ts";
 import { LessonHeader } from "./lesson-header.tsx";
 import type { AssetUrl, LessonHref, LinkComponent, MediaUrl, SimulationUrl } from "./links.ts";
+import { PageTurner } from "./page-turner.tsx";
 import { renderBlocks, type BlockContext } from "./render-blocks.tsx";
 import { lessonSections } from "./sections.ts";
 interface LessonViewProps {
@@ -32,6 +33,7 @@ export function LessonView({ lesson, lessonHref, linkComponent, assetUrl, simula
         <LessonHeader lesson={lesson} />
         {renderBlocks(lesson.blocks, context)}
       </article>
+      <PageTurner />
     </div>
   );
 }

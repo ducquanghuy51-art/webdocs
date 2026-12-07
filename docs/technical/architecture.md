@@ -88,7 +88,9 @@ mdx-book/
       lesson-nav.tsx    [M2]  chuyển bài trước, bài sau
       reader-toolbar.tsx [M2] hàng đầu trang: mục lục và tùy chọn đọc
       reader-options.tsx [M2] nút chủ đề, cỡ chữ (chạy trên trình duyệt)
-      preferences.ts    [M2]  bốn cỡ chữ, đoạn mã chạy trước khi vẽ
+      preferences.ts    [M2]  bốn cỡ chữ, cách đọc, đoạn mã chạy trước khi vẽ
+      page-turner.tsx   [M10] chế độ lật trang: thanh Trước/Sau, phím, vuốt (chạy trên trình duyệt)
+      paging.ts         [M10] số trang, trang chứa một điểm, phím và vuốt (không dùng React)
       preferences-store.ts [M2] đọc, ghi, áp lựa chọn (chạy trên trình duyệt)
       progress.tsx      [M2]  nút đã học, dấu ✓, số đếm (chạy trên trình duyệt)
       progress-state.ts [M2]  trạng thái tiến độ dùng chung, không dùng React
@@ -226,10 +228,14 @@ Thiếu đoạn này thì lựa chọn vẫn được áp, nhưng chỉ sau khi 
 <LessonNav ... />
 ```
 
-- **Chủ đề, cỡ chữ** lưu trong trình duyệt, đặt thành `data-reader-theme`, `data-reader-size` trên `<html>`; lựa chọn của người đọc thắng `theme` mà web đặt ở `BookTheme` hoặc `ClassicTheme`.
+- **Chủ đề, cỡ chữ, cách đọc** lưu trong trình duyệt, đặt thành `data-reader-theme`, `data-reader-size`, `data-reader-view` trên `<html>`; lựa chọn của người đọc thắng `theme` mà web đặt ở `BookTheme` hoặc `ClassicTheme`.
 - **Bài đã học** mặc định lưu trong trình duyệt. Thay nơi lưu bằng `<ProgressProvider store={...}>`, đặt trong một thành phần `"use client"` của web; `store` gồm `load(bookId)`, `setDone(bookId, lessonId, done)` và tùy chọn `subscribe`. Được trả về lời hứa (`Promise`); `setDone` ném lỗi thì giao diện trả lại như cũ và báo người đọc. Nên giữ một đối tượng `store` cố định, không tạo mới mỗi lần vẽ.
 - Đã thử ở dự án thử với kho riêng giả lập, gói 0.13.0. **Chưa thử với cơ sở dữ liệu thật.**
 - Vùng giao diện (`BookTheme`, `ClassicTheme`) là **vùng đo bề rộng** (CSS container): bố cục rộng bật theo bề rộng vùng đọc và cỡ chữ, không theo cửa sổ. Vùng này chiếm hết chỗ được cấp; đặt nó trong khung tự co theo nội dung thì bố cục sẽ sai. Phần tử `position: fixed` bên trong sẽ bám theo vùng này thay vì cửa sổ. Cần trình duyệt hỗ trợ CSS container queries (Chrome, Edge 105; Safari 16; Firefox 110, theo hiểu biết hiện tại).
+
+## Lật trang (M10 nhóm 1)
+
+Chọn "Cách đọc → Lật trang" trong Tùy chọn đọc thì `<html>` có `data-reader-view="paged"`. CSS (`themes/paged.css`, nạp từ ba file giao diện) xếp thân bài thành các cột ngang cao bằng một màn hình (`--page-height`, do `page-turner.tsx` tính theo cửa sổ và chỗ còn lại dưới đầu trang); mỗi cột là một trang. `PageTurner` (đặt trong `LessonView`) cuộn ngang từng trang, tính lại khi đổi cỡ chữ, chủ đề, kích thước cửa sổ, đóng mở mục lục, và giữ đoạn đang đọc. Hình, bảng, công thức khối, mô phỏng, video, âm thanh, bài tập không bị cắt giữa hai trang; khối cao hơn một trang cuộn dọc trong chính nó. Đoạn văn được chảy qua trang. Chọn "Cuộn" thì mọi thứ về như cũ.
 
 ## Xem nhanh dẫn chiếu (M2 nhóm 3)
 

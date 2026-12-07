@@ -6,6 +6,7 @@
 @import "./blocks.css";
 @import "./navigation.css";
 @import "./book.css";
+@import "../paged.css";
 
 [data-style="classic"] {
   --font-body: "EB Garamond", "Palatino Linotype", Georgia, serif;

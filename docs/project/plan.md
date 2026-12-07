@@ -220,7 +220,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M7** (**đã đóng 03/12/2026**) | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đến 5 đạt |
 | **M8** (**đã đóng 07/12/2026**) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
 | **M9** (**đã đóng 07/12/2026**) | Web Docs chạy chung: lệnh chạy chung ở gốc, cập nhật FastDocs bằng một lệnh, gỡ tích hợp `fast*` cũ khỏi mdx-book, xem mục "M9: Web Docs chạy chung" | Nhóm 1 đến 3 đạt |
-| **M10** (chờ duyệt tiêu chí) | Lật trang, xem mục "M10: lật trang" | Nhóm 1 đến 3 đạt |
+| **M10** (đang làm; nhóm 1 chờ bạn kiểm) | Lật trang, xem mục "M10: lật trang" | Nhóm 1 đến 3 đạt |
 | **Về sau** | Ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -2784,7 +2784,7 @@ Bảng này cụ thể hóa dòng "3. Khối nền". Kiểu dáng lấy từ b�
 - Các bảng trên không đánh giá được chất lượng mã bên trong. Muốn có ý kiến khác, có thể nhờ một công cụ AI khác đọc và nhận xét (chỉ đọc, không sửa).
 - Bước không đạt: AI sửa trong phạm vi bước đó. Nếu cần bỏ, dùng git quay về mốc của bước trước.
 
-### M10: lật trang (chờ duyệt, viết 07/12/2026)
+### M10: lật trang (duyệt 07/12/2026 với L1-A, L2 trượt ngang, L3 như đề xuất; nhóm 1 chờ bạn kiểm)
 
 Việc lấy từ dòng "Về sau", chủ dự án chọn ngày 07/12/2026. **Lật trang** là một cách đọc thứ hai bên cạnh cuộn dọc: bài chia thành các "trang" bằng đúng một màn hình, bấm hoặc vuốt để sang trang. Cuộn dọc vẫn là mặc định, không đổi.
 
@@ -2798,7 +2798,7 @@ Việc lấy từ dòng "Về sau", chủ dự án chọn ngày 07/12/2026. **L�
 - **L2. Hiệu ứng khi sang trang.** **(đề xuất) trượt ngang nhanh** (tự tắt khi máy bật "giảm chuyển động"). Cách khác: không hiệu ứng (nhanh nhất), hoặc lật 3D giả như giấy (đẹp nhưng nặng, dễ giật trên máy yếu, mất thêm một nhóm việc).
 - **L3. Nơi bật.** **(đề xuất) nút "Lật trang / Cuộn" trong bảng "Tùy chọn đọc"** (cùng chỗ với cỡ chữ và chế độ màu), nhớ lựa chọn như các tùy chọn đó. Mặc định vẫn là cuộn.
 
-#### Nhóm 1: nền (viết theo L1-A, L2 trượt, L3)
+#### Nhóm 1: nền (viết theo L1-A, L2 trượt, L3; **làm xong 07/12/2026, gói 0.34.0, chờ bạn kiểm**)
 
 **Việc AI làm:** chế độ lật trang cho một bài: chia trang, nút "Trước/Sau", phím mũi tên và Page Up/Down, vuốt ngang trên điện thoại, số trang "3 / 12", hết trang cuối của bài thì nút "Sau" sang bài kế (như thanh đi lại hiện có). Tùy chọn bật/tắt trong "Tùy chọn đọc". Cho cả ba theme (`classic`, `modern`, `notebook`) và ba chế độ màu.
 

@@ -8,7 +8,13 @@ export { LessonNav } from "./lesson-nav.tsx";
 export { LockedLesson, type LockedLessonPage } from "./locked-lesson.tsx";
 export { ReaderToolbar } from "./reader-toolbar.tsx";
 export { ReaderOptions } from "./reader-options.tsx";
-export { READER_PREFERENCES_SCRIPT, TEXT_SIZES, type TextSizeId } from "./preferences.ts";
+export {
+  READER_PREFERENCES_SCRIPT,
+  READER_VIEWS,
+  TEXT_SIZES,
+  type ReaderViewId,
+  type TextSizeId,
+} from "./preferences.ts";
 export { DoneCount, DoneMark, LessonDone, ProgressProvider, StartReading } from "./progress.tsx";
 export { browserProgressStore, type ProgressStore } from "./progress-store.ts";
 export type { AssetUrl, LessonHref, LinkComponent, MediaUrl, SimulationUrl } from "./links.ts";

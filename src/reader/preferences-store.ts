@@ -5,9 +5,11 @@
 import { useSyncExternalStore } from "react";
 
 import {
+  isReaderViewId,
   isTextSizeId,
   PREFERENCE_ATTRIBUTES,
   PREFERENCE_KEYS,
+  type ReaderViewId,
   type TextSizeId,
 } from "./preferences.ts";
 import { isClassicThemeId, type ClassicThemeId } from "./themes/classic/theme-root.tsx";
@@ -16,9 +18,11 @@ export interface ReaderPreferences {
   /** `null`: người đọc chưa chọn, dùng mặc định của web. */
   theme: ClassicThemeId | null;
   textSize: TextSizeId | null;
+  /** `null`: chưa chọn, đọc bằng cách cuộn. */
+  view: ReaderViewId | null;
 }
 
-const NONE: ReaderPreferences = { theme: null, textSize: null };
+const NONE: ReaderPreferences = { theme: null, textSize: null, view: null };
 const listeners = new Set<() => void>();
 /** `null` cho tới khi đọc lần đầu. */
 let current: ReaderPreferences | null = null;
@@ -34,15 +38,17 @@ function stored(key: string): string | null {
 function load(): ReaderPreferences {
   const theme = stored(PREFERENCE_KEYS.theme);
   const textSize = stored(PREFERENCE_KEYS.textSize);
+  const view = stored(PREFERENCE_KEYS.view);
   return {
     theme: isClassicThemeId(theme) ? theme : null,
     textSize: isTextSizeId(textSize) ? textSize : null,
+    view: isReaderViewId(view) ? view : null,
   };
 }
 
 function apply(preferences: ReaderPreferences) {
   const root = document.documentElement;
-  for (const name of ["theme", "textSize"] as const) {
+  for (const name of ["theme", "textSize", "view"] as const) {
     const value = preferences[name];
     if (value) root.setAttribute(PREFERENCE_ATTRIBUTES[name], value);
     else root.removeAttribute(PREFERENCE_ATTRIBUTES[name]);
@@ -75,7 +81,7 @@ function subscribe(listener: () => void) {
 
 function choose(change: Partial<ReaderPreferences>) {
   const next = { ...(current ?? NONE), ...change };
-  for (const name of ["theme", "textSize"] as const) {
+  for (const name of ["theme", "textSize", "view"] as const) {
     const value = change[name];
     if (!value) continue;
     try {
