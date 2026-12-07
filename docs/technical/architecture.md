@@ -102,6 +102,7 @@ mdx-book/
       code-view.tsx     [M1]  hiện đoạn mã
       themes/classic/   [M1]  theme.css, layout.css, blocks.css, navigation.css [M2], book.css [M2], fonts.css, theme-root.tsx (xem theme.md)
       themes/modern/    [M7]  theme.css, layout.css, blocks.css, navigation.css, book.css, fonts.css (xem theme.md)
+      themes/notebook/  [M8]  theme.css, layout.css, blocks.css, navigation.css, book.css, fonts.css (xem theme.md)
       themes/book-theme.tsx [M7] BookTheme: vùng giao diện theo `theme` của cuốn
     server/             [M3]  publish.ts (so mã, đăng, liệt kê, quay lại, kiểm bản đăng; mọi hàm async), store.ts (giao diện nơi lưu + bản thư mục máy), supabase-store.ts (bản Supabase, fetch), open-store.ts (đọc `supabase://`, biến môi trường, file cấu hình), reader-gate.ts (cổng đọc: ép quyền đọc ở mọi lối ra, gồm tìm kiếm; xem reader-gate.md), core/search.ts (tìm kiếm: chuẩn hóa tiếng Việt, chỉ mục, xếp hạng; xem search.md), reader/search.tsx (SearchForm, SearchResults, searchResultHref), reader/simulation-view.tsx (khung mô phỏng `sandbox`), reader/audio-view.tsx, reader/video-view.tsx và video-player.tsx (khung video chỉ dựng khi bấm), compiler/read-audio.ts (kiểm âm thanh theo nội dung), compiler/read-simulation.ts (đọc và kiểm file mô phỏng tự đủ), compiler/bundle-simulation.ts (gom `*.sim.ts` thành HTML bằng esbuild trong tiến trình riêng; mã người soạn không chạy lúc build), prune.ts (dọn bản cũ), source-info.ts (đọc git), index.ts; sau này: quyền đọc, tìm kiếm
     core/published.ts   [M3]  kiểu manifest, con trỏ current.json, hàm danh mục/quyền đọc/số liệu dùng chung
@@ -123,7 +124,7 @@ mdx-book/
       book-structure.md       cấu trúc một cuốn sách
     technical/                phát triển, vận hành
       architecture.md         file này
-      theme.md          [M1]  quy tắc hai theme classic, modern
+      theme.md          [M1]  quy tắc ba theme classic, modern, notebook
       ui-choices.md     [M1]  lựa chọn nhỏ AI đã tự quyết
       operations.md           sổ tay đăng sách: đăng, quay lại, dọn, sao lưu (có lệnh thật)
       publish-format.md [M3]  hợp đồng thư mục sách đã đăng, manifest, lệnh publish/versions/rollback
@@ -179,7 +180,7 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (l�
 
 - Trong `src/`, dòng `import` giữa các file phải ghi đuôi `.ts` hoặc `.tsx`. Khi dựng, TypeScript đổi thành `.js` (`rewriteRelativeImportExtensions`). Thiếu đuôi thì `build:lib` báo lỗi.
 - Gói gồm `dist/`, `package.json`, `README.md`. Lối vào: `mdx-books/core`, `mdx-books/compiler` (chỉ chạy trên Node), `mdx-books/reader`. Lệnh: `mdx-books build <thư mục sách>`, ghi JSON vào `.mdx-books/` tại thư mục đang đứng; `mdx-books new ...` tạo sách, chương, bài.
-- Dự án dùng thư viện tự cài `react` 19, nạp `mdx-books/themes/classic.css` (thêm `mdx-books/themes/modern.css` nếu có sách `modern`) và bọc trang của cuốn trong `BookTheme` (chỉ dùng `classic` thì `ClassicTheme` cũng được). CSS của KaTeX đã được CSS theme nạp sẵn. Thư viện yêu cầu **Node 22.18 trở lên**: file hình `*.fig.ts` cần Node chạy thẳng được TypeScript (theo hiểu biết hiện tại là từ 22.18; **mới thử trên 22.20.0**), và bộ dựng công thức cần từ 22.12. Mọi kiểu dáng của sách nằm trong theme và đi theo gói; `demo/preview.css` chỉ là khung của web xem trước. Web dùng thư viện **không giới hạn bề rộng** vùng chứa bài, vì `LessonView` tự dàn cột và lề.
+- Dự án dùng thư viện tự cài `react` 19, nạp `mdx-books/themes/classic.css` (thêm `mdx-books/themes/modern.css`, `mdx-books/themes/notebook.css` nếu có sách `modern`, `notebook`) và bọc trang của cuốn trong `BookTheme` (chỉ dùng `classic` thì `ClassicTheme` cũng được). CSS của KaTeX đã được CSS theme nạp sẵn. Thư viện yêu cầu **Node 22.18 trở lên**: file hình `*.fig.ts` cần Node chạy thẳng được TypeScript (theo hiểu biết hiện tại là từ 22.18; **mới thử trên 22.20.0**), và bộ dựng công thức cần từ 22.12. Mọi kiểu dáng của sách nằm trong theme và đi theo gói; `demo/preview.css` chỉ là khung của web xem trước. Web dùng thư viện **không giới hạn bề rộng** vùng chứa bài, vì `LessonView` tự dàn cột và lề.
 - `build:lib` chép thêm các file `.css` của theme vào `dist/`. Phông là phụ thuộc của gói.
 - Các file chạy trên trình duyệt (ví dụ `solutions-tabs.tsx`, `exercise-reveal.tsx`, `preview.tsx`, `progress.tsx`) mở đầu bằng `"use client"` và dòng này được giữ trong `dist/`, nên web Next.js dùng thư viện không phải cấu hình thêm (đã thử ở dự án thử, gói 0.9.0). Vì các file này dùng `window`, `document`, `tsconfig.build.json` khai thêm thư viện kiểu `dom`; khai báo này áp cho cả `src/`, nên trình biên dịch không còn tự chặn mã `core`, `compiler` lỡ dùng đối tượng trình duyệt.
 - `"private": true` để không lỡ đăng lên npm.

@@ -2,6 +2,10 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## 0.32.3: phông trong khung mô phỏng đủ chữ tiếng Việt (xem tổng thể M8, F2)
+- Không phá vỡ: `FORMAT_VERSION` giữ 11; cú pháp, quyền đọc, ba giao diện không đổi.
+- Khung mặc định của mô phỏng `*.sim.ts` không còn khai Georgia (thiếu phần lớn chữ Việt có dấu trên Windows): phông là "EB Garamond", "Times New Roman", "Liberation Serif", serif. Mô phỏng đã đăng phải đăng lại mới có phông mới. Hình `fastgeo` bên trong mô phỏng vẫn dùng phông mặc định của thư viện đó (Georgia).
+
 ## 0.32.2: giao diện `notebook`, đi lại, trang sách và khối tương tác (M8 nhóm 4)
 - Không phá vỡ: `FORMAT_VERSION` giữ 11; cú pháp, dữ liệu, quyền đọc, giao diện `classic`, `modern` không đổi.
 - `notebook` có kiểu cho mục lục, tùy chọn đọc, chuyển bài, đánh dấu đã học, tìm kiếm, trang sách và bìa, trang phụ, danh sách định lý, màn hình khóa, mô phỏng, âm thanh, video. Trang sách có ảnh bìa không còn cuộn ngang trên điện thoại.

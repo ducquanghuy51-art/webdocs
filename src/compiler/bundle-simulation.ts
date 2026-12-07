@@ -89,7 +89,7 @@ function page(js: string): string {
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     "<title>Mô phỏng</title>",
-    `<style>:root{--text:#1a1a1a;--bg:#ffffff;--muted:#555555;--line:#d4d4d4;--accent:#1a4f8b;--accent-2:#a33b2b}html,body{margin:0;height:100%}body{font-family:"EB Garamond",Georgia,"Times New Roman",serif;background:#ffffff;color:#1a1a1a}#root{width:100%;height:100%;box-sizing:border-box}</style>`,
+    `<style>:root{--text:#1a1a1a;--bg:#ffffff;--muted:#555555;--line:#d4d4d4;--accent:#1a4f8b;--accent-2:#a33b2b}html,body{margin:0;height:100%}body{font-family:"EB Garamond","Times New Roman","Liberation Serif",serif;background:#ffffff;color:#1a1a1a}#root{width:100%;height:100%;box-sizing:border-box}</style>`,
     "</head>",
     '<body><div id="root"></div>',
     `<script>${escapeForScript(js)}</script>`,

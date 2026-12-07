@@ -630,6 +630,7 @@ Phần bên trong thẻ là chú thích, có thể để trống (`<Simulation .
 - Một file `.html`, **tối đa 2 MB**. Viết `<script>` và `<style>` thẳng trong file; ảnh nhúng bằng `data:`.
 - **Không tải gì từ nơi khác:** thuộc tính `src`, `href`, `action`, `srcset`..., `url(...)` và `@import` trong CSS chỉ được trỏ tới `data:`, `blob:` hoặc `#`; không dùng thẻ `<base>`. Compiler báo lỗi kèm số dòng trong file mô phỏng. Kiểm này chỉ giúp người soạn; chốt chặn thật là tiêu đề bảo mật khi web trả file (`connect-src 'none'`: cấm gửi dữ liệu ra ngoài; không `eval`).
 - Mô phỏng tự quyết màu và cỡ chữ; chưa nhận chủ đề sáng/tối từ trình đọc.
+- **Chữ tiếng Việt trong mô phỏng `.html`:** đừng khai phông Georgia. Trên Windows nó thiếu phần lớn chữ có dấu (ví dụ "ề", "ố", "ả"), nên dấu bị lệch. Dùng "Times New Roman" hoặc để phông mặc định. Khung của mô phỏng `.sim.ts` đã dùng phông mặc định đủ dấu. Hình vẽ bằng `fastgeo` có phông mặc định riêng là Georgia, nhãn tiếng Việt trong đó có thể lệch dấu (xem [xem tổng thể M8](../reviews/2026-12-03-m8-overall.md), F2).
 - Mô phỏng không có chỗ lưu trạng thái giữa các lần mở.
 
 **Bài khóa:** file mô phỏng đi theo quyền đọc của bài chứa nó, như ảnh.
