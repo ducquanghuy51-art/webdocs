@@ -219,7 +219,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
 | **M7** (**đã đóng 03/12/2026**) | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đến 5 đạt |
 | **M8** (**đã đóng 07/12/2026**) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
-| **M9** (chờ bạn duyệt tiêu chí) | Web Docs chạy chung: lệnh chạy chung ở gốc, cập nhật FastDocs bằng một lệnh, xem mục "M9: Web Docs chạy chung" | Nhóm 1 đến 3 đạt |
+| **M9** (nhóm 1 đến 3 đạt; nhóm 4 chờ bạn duyệt tiêu chí gỡ `fast*` cũ) | Web Docs chạy chung: lệnh chạy chung ở gốc, cập nhật FastDocs bằng một lệnh, gỡ tích hợp `fast*` cũ khỏi mdx-book, xem mục "M9: Web Docs chạy chung" | Nhóm 1 đến 3 đạt |
 | **Về sau** | Lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -1769,7 +1769,7 @@ Quy tắc: `sync:mdx-books` không đổi số phiên bản của `mdx-book` (đ
 | 2 | Xem `git diff` của `mdx-book/AGENTS.md` | Chỉ các dòng bạn đã duyệt |
 | 3 | Mở phiên mới ở thư mục `Web Docs` và hỏi "chạy cả hai web thế nào" | Trả lời đúng lệnh `npm run dev` ở gốc |
 
-#### Nhóm 4: chuyển sang `fastgeo`, `fastcalc` trong `JS Packages` (chủ dự án yêu cầu 07/12/2026; **chờ bạn duyệt**, chưa làm)
+#### Nhóm 4: gỡ tích hợp `fast*` cũ khỏi mdx-book (chủ dự án yêu cầu 07/12/2026; bước 1 đánh giá xong; bước 2 đổi từ "chuyển" thành "gỡ", **chờ bạn duyệt**, chưa làm)
 
 **Vì sao chưa làm thẳng được (AI đã tra, 07/12/2026):** bản trong `JS Packages` (`fastgeo-ver-2` 2.0.0, `fastcalc-ver-2` 2.0.0) là **bản viết lại, không dùng thay trực tiếp** được cho hai bản `mdx-book` đang dùng (`fastgeo` 2.4.0, `fastcalc.js` 1.0.0):
 - Tên gói `fastcalc` (không còn `.js`).
@@ -1780,10 +1780,20 @@ Hậu quả nếu chuyển: phải viết lại mười file nội dung sách m�
 
 **Cách làm đề xuất, chia hai bước, mỗi bước chờ bạn xác nhận:**
 1. **Đánh giá, không sửa mã:** AI so từng chỗ sách mẫu dùng thư viện cũ với bản mới trong `JS Packages` (hàm nào có, thiếu, đổi cách gọi), thử dựng lại vài hình trong thư mục tạm, rồi viết bản đánh giá vào `docs/reviews/` kèm kế hoạch. Bạn quyết chuyển hay chưa.
-2. **Chuyển (chỉ khi bạn duyệt kế hoạch):** `mdx-book` cài `fastgeo`, `fastcalc` từ thư mục `JS Packages` thay cho `vendor/*.tgz`; viết lại mười file hình; sách dựng ra vẫn đủ hình và mô phỏng; `npm run check`, `test:host` đạt. `JS Packages` được sửa (từ 07/12/2026) nhưng chỉ khi bạn duyệt trong kế hoạch của bước này; thư viện thiếu hàm thì AI báo và đề xuất sửa gì ở đâu, không tự sửa (`AGENTS.md` mục 1).
-3. **Luôn dùng bản mới nhất (yêu cầu 07/12/2026, làm cùng bước 2):** thêm lệnh `npm run sync:fast-libs` ở gốc Web Docs: dựng và đóng gói `fastgeo`, `fastcalc` từ `JS Packages`, gắn vào `mdx-book`, cài lại; **tự chạy trước `dev` và `check`** khi mã thư viện mới hơn bản đã gắn (so dấu vân), như `sync:mdx-books` ở nhóm 2. Chỉ gắn hai gói mà `mdx-book` dùng; `fastgraph`, `faststats` thêm khi sách cần (hỏi bạn). Đây là gắn **bản hiện có trong thư mục**, không phải tải bản mới từ mạng; lệnh không đổi số phiên bản của thư viện. Hệ quả cần biết: khi `JS Packages` đổi cách gọi hàm, sách mẫu và test của `mdx-book` có thể hỏng ngay lần chạy kế tiếp; lệnh `check` sẽ báo rõ lỗi do thư viện nào; bạn chọn sửa sách hay chờ thư viện sửa.
+2. **Gỡ tích hợp `fast*` cũ (chủ dự án quyết 07/12/2026, thay cho "chuyển"; chờ bạn duyệt tiêu chí dưới đây).** Chưa tích hợp `fast*` mới: bạn sẽ phát triển phần vẽ đồ thị hàm số và hình khối (`plot`/`draw`) của `JS Packages` sau, rồi mới có mốc riêng gắn lại. Hủy kế hoạch lệnh `sync:fast-libs` và việc "luôn dùng bản mới nhất của `fast*`" (làm lại khi có bản dùng được). `JS Packages` không sửa.
 
-**Chưa có:** việc chuyển. Nhóm 4 làm **sau nhóm 2** vì nhóm 2 không phụ thuộc nó.
+**Gỡ gồm:**
+- `package.json`: bỏ `fastcalc.js`, `fastgeo` khỏi `devDependencies`; xóa `vendor/fastcalc.js-1.0.0.tgz`, `vendor/fastgeo-2.4.0.tgz` (thư mục `vendor/` rỗng thì xóa); `package-lock.json` cập nhật. `3dmol` giữ (không thuộc `fast*`).
+- Hợp đồng hình: bỏ `fastcalcTheme` khỏi `FigureContext` (`src/core/figure-context.ts`), bỏ `FASTCALC_THEME` (`src/compiler/figure-palette.ts`) và chỗ truyền nó (`run-figure.ts`), sửa lời gợi ý trong `check-svg.ts`. Cơ chế `.fig.ts`, `.sim.ts` giữ nguyên: vẫn nhận bảng màu `colors`, `idPrefix` và dùng được với bất kỳ mã tự viết.
+- Sách mẫu, **bỏ các khối dùng `fast*` và xóa file của chúng** (10 file): `block-samples`: `04-figures/terms.fig.ts`, `parabola.fig.ts`, `06-simulations/parabola.sim.ts`, `08-3d-molecules/cube.sim.ts` và `cube-figure.ts`; `calculus-models`: `01-limit-idea/hole.fig.ts`, `03-continuity/bisect.fig.ts`, `01-tangent-line/tangent.fig.ts` và `parabola.sim.ts`, `03-molecules-solids/cube.sim.ts` và `cube-figure.ts`; `derivative-showcase`: `secant.fig.ts`. Khối `Figure`/`Simulation` tương ứng trong các `lesson.mdx` bị gỡ, **và chỉ sửa đúng những câu nhắc "xem hình"/"kéo thanh" tới khối đó** (không đổi nội dung chuyên môn; chỗ nào nghi cần xem lại thì báo bạn). Bài `block-samples/04-figures` mất cả hai hình: để lại **một** khối `Figure` làm ví dụ cơ chế, dùng SVG viết tay tối thiểu (như `modern-sample/.../line.fig.ts`), không vẽ toán.
+- Giữ nguyên các ví dụ không dùng `fast*`: `calculus-intro/.../hole.fig.ts`, `modern-sample` `line.fig.ts`, `notebook-sample` `proportion.fig.ts`, các mô phỏng `water.sim.ts` (3Dmol), `pendulum.html`, `attack.html`.
+- Test: bỏ hoặc sửa các test **chỉ** kiểm phần đã gỡ, nêu rõ từng test (`tests/figures.test.ts`: hai test nhắc `fastcalcTheme`/"9 vai màu" và khối "sách thử dùng fastcalc.js thật" chuyển sang kiểm các hình viết tay còn lại; `tests/simulation-ts.test.ts` 1 test fastcalc; `tests/solid.test.ts` xóa; `tests/simulation-font.test.ts` đổi file mẫu sang `water.sim.ts`). Các test còn lại không đổi; số test giảm là bình thường, báo con số trước và sau. Không tắt hay nới test nào để cho qua.
+- Tài liệu: `docs/authoring/syntax.md` (12 chỗ), `docs/technical/theme.md`, `architecture.md`, `docs/guides/book-lifecycle.md`, `web-docs-layout.md`, `changelog.md`; gói lên **0.33.0** (bỏ `fastcalcTheme` là đổi hợp đồng công khai, theo `versioning.md`; `FORMAT_VERSION` giữ 11 nếu không đổi dữ liệu); cập nhật `tests/support/compile-baseline.json` cho các cuốn có đổi.
+- Không đụng: `JS Packages`, FastDocs (sau khi gỡ, chạy `npm run sync:mdx-books` ở gốc để FastDocs nhận 0.33.0 là việc riêng, hỏi bạn); sách đã đăng ở `.published` (muốn có bản mới phải đăng lại, hỏi bạn).
+
+**Hậu quả bạn cần biết:** `calculus-models` và `block-samples` (cuốn thử đủ tính năng) mất 8 ví dụ hình và mô phỏng toán; Sổ kiểm tính năng của `calculus-models` phải bỏ các dòng tương ứng. Cho tới khi có `fast*` mới, sách mẫu không có ví dụ đồ thị hàm số hay khối đa diện 3D; người soạn sách vẫn tự viết được hình `.fig.ts`.
+
+**Chưa có:** tích hợp `fast*` mới; lệnh `sync:fast-libs`. Nhóm 4 làm **sau nhóm 3**.
 
 ##### Chủ dự án tự kiểm (nhóm 4, bước 1)
 
@@ -1791,7 +1801,11 @@ Hậu quả nếu chuyển: phải viết lại mười file nội dung sách m�
 |---|---|---|
 | 1 | Mở bản đánh giá trong `docs/reviews/` | Bảng từng hàm cũ và hàm mới tương ứng (có, thiếu, đổi); danh sách file sách phải sửa; rủi ro và công sức |
 | 2 | `git status` ở `mdx-book` | Chỉ thấy file tài liệu mới; không đổi `books/`, `src/`, `package.json` |
-| 3 | (Sau bước 2, nếu duyệt) `npm run status` ở gốc, rồi `npm run dev` | Hiện phiên bản `fastgeo`, `fastcalc` mà `mdx-book` đang dùng và của `JS Packages`: bằng nhau; sách mẫu có hình, mô phỏng, hình 3D vẫn hiện |
+| 3 | Sau bước 2 (khi được duyệt): `git grep -nE "fastcalc|fastgeo" -- package.json src tests books` ở `mdx-book` | Không in dòng nào (tài liệu lịch sử và bản đánh giá còn nhắc là bình thường) |
+| 4 | `npm run check` rồi `npm run test:host` ở `mdx-book` | Đạt; báo số test trước (1135) và sau, kèm danh sách test bị bỏ hoặc sửa |
+| 5 | `npm run dev` ở `mdx-book`, mở "Giải tích qua mô hình" từ trang sách đến cuối, và "Sách thử khối" | Mọi bài mở được, không báo lỗi; không còn hình đồ thị, tiếp tuyến, hình lập phương; còn hình `calculus-intro`, mô phỏng con lắc, thử tấn công, phân tử nước 3Dmol |
+| 6 | Mở `books/block-samples/chapter-01/04-figures` | Còn đúng một khối `Figure` làm ví dụ, hiện được ở cả ba giao diện |
+| 7 | `git status` ở `JS Packages` và `fastdocs` | Không đổi gì do bước này |
 
 **Không kiểm được ở mốc này:** Vercel và Supabase thật, điện thoại thật, thanh toán. **Thứ tự:** nhóm 1, rồi 2, rồi 3, rồi 4; mỗi nhóm xong chờ bạn xác nhận mới sang nhóm sau. Mốc đóng khi cả bốn nhóm đạt.
 

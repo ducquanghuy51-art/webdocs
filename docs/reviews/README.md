@@ -17,7 +17,7 @@ Bản mới nhất nằm trên. Cột "Tình trạng" dùng một trong các gi�
 
 | Ngày | Chủ đề | Kết luận một dòng | Tình trạng |
 |---|---|---|---|
-| 07/12/2026 | [Chuyển sang `fastgeo`, `fastcalc` của `JS Packages`](2026-12-07-fast-libs-migration.md) | Bản trong `JS Packages` là bản viết lại, chưa có vẽ đồ thị hàm số và khối 3D như sách mẫu đang dùng; chưa chuyển được bằng cách thay gói, phải viết lại 10 file sách và đổi hợp đồng hình | Đã đánh giá |
+| 07/12/2026 | [Chuyển sang `fastgeo`, `fastcalc` của `JS Packages`](2026-12-07-fast-libs-migration.md) | Bản trong `JS Packages` là bản viết lại, chưa có vẽ đồ thị hàm số và khối 3D như sách mẫu đang dùng; chưa chuyển được bằng cách thay gói; chủ dự án quyết gỡ hẳn tích hợp cũ, chưa gắn mới | Đã đánh giá; tiêu chí gỡ chờ duyệt |
 | 03/12/2026 | [Xem tổng thể M8](2026-12-03-m8-overall.md) | `notebook` đọc được mọi cuốn mẫu, không thấy lỗi chặn hay lộ bài khóa, `classic` và `modern` không bị sửa; hai tài liệu còn ghi cũ (F1), chữ Việt có hai dấu bị lệch trong mô phỏng ở cả ba giao diện (F2); bốn ghi nhận không chặn; đã lập kế hoạch sửa F1, F2; F3 đến F6 để sau | F1, F2 đạt; F3 đến F6 để sau |
 | 03/12/2026 | [Chớp giao diện `classic` khi xem thử bằng `modern`](2026-12-03-demo-design-flash.md) | Do nút "Giao diện" của web xem trước: máy chủ gửi `classic` rồi mã mới đổi; hiệu ứng mở bài tạo bóng mờ; theme và thư viện không lỗi; đã sửa theo cách A: ghi lựa chọn vào cookie, F1 đạt | Đã đóng |
 | 03/12/2026 | [Xem tổng thể M7](2026-12-03-m7-overall.md) | `modern` đọc được mọi cuốn mẫu, không thấy lỗi chặn hay lộ bài khóa, `classic` không bị sửa; tài liệu còn ghi cũ (F1, F2), mục lục dùng riêng thiếu khoảng đệm (F3); bốn ghi nhận không chặn; đã sửa F1 đến F3 (0.31.4, đạt), F4 đến F7 để sau; M7 đã đóng | Đã đóng |

@@ -48,4 +48,4 @@ Chưa viết (chỉ viết khi chủ dự án yêu cầu).
 
 | Ngày | Quyết định |
 |---|---|
-| | Chờ chủ dự án đọc đánh giá và chọn hướng |
+| 07/12/2026 | Không chuyển sang `fast*` mới lúc này. **Gỡ hẳn tích hợp `fast*` cũ** khỏi `mdx-book`; chủ dự án sẽ tự phát triển phần `plot`/`draw` của `JS Packages` rồi mới gắn lại (mốc riêng). Với 10 file sách mẫu: bỏ các khối dùng `fast*` (không viết lại bằng SVG tay). Tiêu chí viết ở `plan.md`, M9 nhóm 4 bước 2; chờ duyệt |

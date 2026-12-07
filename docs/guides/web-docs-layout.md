@@ -82,6 +82,7 @@ Chưa làm (để nhóm sau): gắn `fastgeo`, `fastcalc` từ `JS Packages` (nh
 ## Quyết định của chủ dự án (07/12/2026)
 
 1. Chuyển sang dùng `fastgeo`, `fastcalc` trong `JS Packages` và luôn dùng bản mới nhất ở đó (yêu cầu thêm 07/12/2026, lệnh `sync:fast-libs`): **đã quyết hướng**, nhưng bản trong `JS Packages` là bản viết lại, không có `FastCalc` và `createWorkspace` mà sách mẫu đang dùng; làm thành nhóm 4 của M9 (đánh giá trước, rồi mới chuyển).
+1b. (Cập nhật 07/12/2026, sau đánh giá) Không gắn `fast*` mới lúc này; gỡ hẳn tích hợp `fast*` cũ khỏi `mdx-book` (nhóm 4 bước 2, chờ duyệt tiêu chí); lệnh `sync:fast-libs` hủy. Chủ dự án sẽ phát triển `plot`/`draw` của `JS Packages` trước.
 2. FastDocs luôn dùng mdx-books mới nhất: làm trong nhóm 2 (lệnh gốc tự gắn bản mới trước `dev` và `check`).
 
 ## Câu hỏi đã hỏi chủ dự án (nay đã trả lời)
