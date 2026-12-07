@@ -1,8 +1,2 @@
 # Dau van ban mdx-books da gan, lenh tu tao
 .sync/
-
-# Bon du an co kho git rieng, khong dua vao kho goc
-/mdx-book/
-/fastdocs/
-/js-compute-packages/
-/js-interface-packages/
