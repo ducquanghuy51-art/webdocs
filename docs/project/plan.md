@@ -218,7 +218,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **Sách kiểm thử đầy đủ** (chen ngang, **đạt 02/12/2026**) | Một cuốn hoàn chỉnh `calculus-models` dùng mọi tính năng hiện có, kèm Sổ kiểm tính năng | Chủ dự án đi hết sổ kiểm; test phủ mọi khối |
 | **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
 | **M7** (**đã đóng 03/12/2026**) | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đến 5 đạt |
-| **M8** (đang làm; nhóm 1 đến 4 đạt) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
+| **M8** (**đã đóng 07/12/2026**) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
 | **Về sau** | Lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -1472,7 +1472,7 @@ Kế hoạch sửa F1 đến F3 trước khi đóng mốc (duyệt 03/12/2026, �
 
 **Không kiểm được:** Firefox, Safari (trừ khi điện thoại thử dùng Safari), bản in, trình đọc màn hình, Supabase thật, FastDocs.
 
-### M8: theme `notebook` (duyệt 03/12/2026: N1-B, N2 đồng ý; nhóm 1 đến 4 đạt; nhóm 5 chờ bạn kiểm)
+### M8: theme `notebook` (duyệt 03/12/2026: N1-B, N2 đồng ý; nhóm 1 đến 5 đạt; **đã đóng 07/12/2026**)
 
 Việc lấy từ dòng "Về sau", chủ dự án yêu cầu viết tiêu chí ngày 03/12/2026. `notebook` là giao diện thứ ba cho nội dung sách, theo tinh thần **sổ tay, vở ghi** (tên ở dự án cũ: `so-tay`). `classic`, `modern` không đổi.
 
@@ -1672,7 +1672,7 @@ Chủ dự án chọn phương án 1 cho khối bổ trợ và bài tập, và x
 
 Chủ dự án chọn phương án 1 cho trang sách, thanh đi lại, màn hình khóa, và xác nhận **Đạt** ngày 03/12/2026.
 
-#### Nhóm 5: xem tổng thể M8, đóng mốc (viết và **duyệt ngày 03/12/2026**; [bản đánh giá](../reviews/2026-12-03-m8-overall.md) chờ bạn kiểm)
+#### Nhóm 5: xem tổng thể M8, đóng mốc (viết và **duyệt ngày 03/12/2026**; **đạt, đóng M8 ngày 07/12/2026**; [bản đánh giá](../reviews/2026-12-03-m8-overall.md): F1, F2 đạt, F3 đến F6 để sau)
 
 **Việc AI làm:** viết bản đánh giá `docs/reviews/2026-12-03-m8-overall.md` (phần 1: phát hiện F1, F2... kèm bằng chứng). Khi đánh giá **không sửa mã hay nội dung**. Muốn sửa phát hiện nào thì bạn bảo lập kế hoạch sửa, duyệt rồi mới sửa.
 
