@@ -17,6 +17,7 @@ Bản mới nhất nằm trên. Cột "Tình trạng" dùng một trong các gi�
 
 | Ngày | Chủ đề | Kết luận một dòng | Tình trạng |
 |---|---|---|---|
+| 07/12/2026 | [Xem tổng thể M10](2026-12-07-m10-overall.md) | Lật trang chạy trên 46 bài mẫu, không khối bị cắt, không lộ bài khóa, Cuộn không đổi; bốn ghi nhận không chặn (in ra giấy, nạp lỗi, giật lần vẽ đầu, thanh địa chỉ điện thoại); chưa có kế hoạch sửa | Đã đánh giá |
 | 07/12/2026 | [Chuyển sang `fastgeo`, `fastcalc` của `JS Packages`](2026-12-07-fast-libs-migration.md) | Bản trong `JS Packages` là bản viết lại, chưa có vẽ đồ thị hàm số và khối 3D như sách mẫu đang dùng; chưa chuyển được bằng cách thay gói; chủ dự án quyết gỡ hẳn tích hợp cũ, chưa gắn mới; đã gỡ (0.33.0) | Đã đóng |
 | 03/12/2026 | [Xem tổng thể M8](2026-12-03-m8-overall.md) | `notebook` đọc được mọi cuốn mẫu, không thấy lỗi chặn hay lộ bài khóa, `classic` và `modern` không bị sửa; hai tài liệu còn ghi cũ (F1), chữ Việt có hai dấu bị lệch trong mô phỏng ở cả ba giao diện (F2); bốn ghi nhận không chặn; đã lập kế hoạch sửa F1, F2; F3 đến F6 để sau | F1, F2 đạt; F3 đến F6 để sau |
 | 03/12/2026 | [Chớp giao diện `classic` khi xem thử bằng `modern`](2026-12-03-demo-design-flash.md) | Do nút "Giao diện" của web xem trước: máy chủ gửi `classic` rồi mã mới đổi; hiệu ứng mở bài tạo bóng mờ; theme và thư viện không lỗi; đã sửa theo cách A: ghi lựa chọn vào cookie, F1 đạt | Đã đóng |
