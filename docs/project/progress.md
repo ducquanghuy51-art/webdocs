@@ -8,9 +8,9 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 - **Vị trí dự án:** `D:\Docs Business\Web Docs\mdx-book` (chuyển ngày 02/12/2026, giữ nguyên lịch sử git). Bản cũ ở `C:\Projects\mdx-book` và `D:\0. CSDL_Giao_Duc\mdx-book` chưa xóa; **chỉ làm việc ở vị trí mới**.
 - **Giai đoạn:** các mốc M0 đến M5 (gồm M3b) đã đóng (02/12/2026); **M6 (web bán sách) đã đóng ngày 03/12/2026** ở mức dữ liệu giả trên máy, với web FastDocs có sẵn; **M7 (theme `modern`) đã đóng ngày 03/12/2026**; **M8 (theme `notebook`) đã đóng ngày 07/12/2026**. Việc chen ngang "Sách kiểm thử đầy đủ" `calculus-models` đã Đạt (02/12/2026). Lộ trình còn dòng **"Về sau"**.
 - **Tốc độ trình đọc:** S0, F1, F2, F3-B, F5, G4, G2 **Đạt** (chủ dự án xác nhận 02/12/2026). Còn lại, không làm lúc này: Q1 (nhớ ngắn hạn `current.json`) chờ số đo với Supabase thật và `canReadMany` chờ web bán sách, chờ bạn bảo. Xem [kế hoạch](../reviews/2026-12-02-reading-speed.md) và [plan.md](plan.md) mục "Tốc độ trình đọc".
-- **Đang chờ chủ dự án:** kiểm **M9 nhóm 3** (hồ sơ gốc Web Docs, bảng tự kiểm trong `plan.md` mục "M9"). Việc theo dõi bên dưới không chặn.
+- **Đang chờ chủ dự án:** đọc [bản đánh giá M9 nhóm 4](../reviews/2026-12-07-fast-libs-migration.md) và chọn hướng. Việc theo dõi bên dưới không chặn.
 - **Quyết định mới (02/12/2026):** chủ dự án yêu cầu mdx-books **phát triển độc lập, không phụ thuộc FastDocs** và cho phép sửa kế hoạch. Đã ghi vào `plan.md` mục 1 và mốc **M3b (thư viện độc lập)**; M3b **đã đạt** (02/12/2026). Từ đó AI không đọc, không chờ, không sửa dự án nào bên ngoài, trừ ngoại lệ sửa `fastdocs` để gắn mdx-books ([AGENTS.md](../../AGENTS.md) mục 1).
-- **Việc tiếp theo theo lộ trình:** M9 nhóm 3 (hồ sơ gốc) đã làm, **chờ bạn kiểm**; sau đó nhóm 4 (đánh giá `fast*` của `JS Packages`).
+- **Việc tiếp theo theo lộ trình:** M9 nhóm 4 bước 1 (đánh giá `fast*` của `JS Packages`) đã làm, **chờ bạn kiểm và chọn hướng**; bước 2 (chuyển) chỉ làm khi bạn duyệt kế hoạch.
 - **Việc theo dõi (không chặn lộ trình, làm khi có điều kiện):** (1) khi có Supabase thật: dòng 7, 8, 9, 10 của bảng nhóm 5 (đăng, đọc, sửa, dọn trên Supabase thật, theo [sổ tay](../technical/operations.md)); (2) tạo kho git riêng tư trên mạng và bảo AI đẩy lên (dòng 12; F10); (3) chọn phương án màn hình khóa (`ui-choices.md`, F12); (4) quyết việc cần sửa sau [đánh giá M3](../reviews/2026-12-02-m3-overall.md): AI khuyên F7 (cache ảnh `free`) và F9 (`demo/AGENTS.md` do Next.js tự sinh) làm sớm vì rẻ, F4, F5, F8, F11 để sau. (5) chọn phương án trình bày kết quả tìm kiếm (`ui-choices.md`); (6) quyết việc cần sửa sau [đánh giá M4](../reviews/2026-12-02-m4-overall.md): F3 (kênh thời gian), F2 (hiệu năng) đáng nghĩ tới trước khi bán sách thật; (7) sau M6, trước khi bán thật: đăng nhập thật, Supabase thật (gồm lưu dấu đã học), thanh toán thật; **F5 của [xem tổng thể M6](../reviews/2026-12-03-m6-overall.md) phải xử lý trước khi mở thanh toán**; F3, F4, F6 và lỗi nút đè ở trang đọc sách cũ của FastDocs để sau; thử trên điện thoại thật, Firefox, Safari.
 - **Đang vướng:** không có lỗi chặn. `fastcalc.js` 1.0.0 có ba hạn chế (tên trục tung bị cắt, nhãn điểm hiện mã công thức, hai trục chung đơn vị), cách tránh ghi ở `docs/authoring/syntax.md`. Lỗi đồ thị bị cắt ở phép thử M0 là do không khai khung nhìn.
 
@@ -81,10 +81,18 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M8 Theme `notebook` | **Đạt** (đã đóng) | 07/12/2026 | `f98919f` |
 | M9.1 Web Docs: khảo sát cách ba dự án nối nhau | **Đạt** | 07/12/2026 | `11c4150` |
 | M9.2 Web Docs: lệnh chạy chung ở gốc | **Đạt** | 07/12/2026 | `ba7d923` (mdx-book); file ở gốc Web Docs chưa trong git |
-| M9.3 Web Docs: hồ sơ làm việc ở gốc | Chờ bạn kiểm | | |
-| M9.4 Web Docs: chuyển sang `fastgeo`, `fastcalc` của `JS Packages` (đánh giá trước) | Chưa làm | | |
+| M9.3 Web Docs: hồ sơ làm việc ở gốc | **Đạt** | 07/12/2026 | `514fc6b` |
+| M9.4 Web Docs: chuyển sang `fastgeo`, `fastcalc` của `JS Packages` (đánh giá trước) | Chờ bạn kiểm (bước 1: đánh giá) | | |
 
 ## Nhật ký
+
+### 07/12/2026: M9 nhóm 4 bước 1, đánh giá `fast*` của `JS Packages` (chờ bạn kiểm)
+
+- **Đã làm:** nhóm 3 được xác nhận Đạt. Viết [bản đánh giá](../reviews/2026-12-07-fast-libs-migration.md) (F1 đến F8). Kết luận: bản trong `JS Packages` là bản viết lại, chưa có vẽ đồ thị hàm số (thử bằng tay chỉ ra một chấm nhãn, không có đường cong) và chưa có khối 3D như `fastgeo` 2.4.0; chưa chuyển được bằng cách thay gói. Không sửa mã, sách hay `JS Packages`; `git status` của `mdx-book` sạch ngoài tài liệu.
+- **Cách xem:** mở bản đánh giá; xem ảnh so sánh nếu cần: `C:\Users\nguye\AppData\Local\Temp\fastlab\compare.png` (tạm, có thể mất).
+- **Đã kiểm:** đọc `package.json`, `.d.ts`, mã nguồn của hai thư viện mới; chạy thử dựng parabol và hàm từng khúc bằng bản cũ và bản mới, chụp so sánh.
+- **Chưa kiểm:** kế hoạch của `JS Packages` có thêm lớp vẽ đồ thị không; dựng thử hình lập phương; cài lại `node_modules` của `JS Packages`.
+- **Việc tiếp theo:** bạn đọc đánh giá và chọn hướng (chờ lớp vẽ đồ thị ở `JS Packages`, hoặc viết lại sách mẫu, hoặc bổ sung vào `JS Packages`); rồi mới có kế hoạch sửa (phần 2).
 
 ### 07/12/2026: M9 nhóm 3, đổi quy tắc "ba dự án đều sửa được, chuyển dự án thì hỏi" (chờ bạn kiểm)
 
