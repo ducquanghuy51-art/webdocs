@@ -1,4 +1,4 @@
-// Tóm tắt: mỗi kho git đang ở đâu, FastDocs dùng bản mdx-books nào.
+// Tóm tắt: mỗi dự án đang sửa gì, FastDocs dùng bản mdx-books nào.
 import { FASTDOCS, MDX_BOOK, ROOT, fs, mdxBooksIsStale, mdxBooksVersionInFastdocs, path, readJson, spawnSync } from "./common.mjs";
 
 function git(cwd, args) {
@@ -13,8 +13,8 @@ for (const dir of [MDX_BOOK, FASTDOCS, path.join(ROOT, "js-compute-packages"), p
     continue;
   }
   const branch = git(dir, ["rev-parse", "--abbrev-ref", "HEAD"]);
-  const changes = git(dir, ["status", "--porcelain"]).split("\n").filter(Boolean).length;
-  const last = git(dir, ["log", "--oneline", "-1"]);
+  const changes = git(dir, ["status", "--porcelain", "--", "."]).split("\n").filter(Boolean).length;
+  const last = git(dir, ["log", "--oneline", "-1", "--", "."]);
   console.log(`${name.padEnd(22)} nhánh ${branch}, ${changes} file đang sửa, commit mới nhất: ${last}`);
 }
 
