@@ -1736,11 +1736,11 @@ Chủ dự án chọn phương án 1 cho trang sách, thanh đi lại, màn hìn
 | Lệnh (chạy ở gốc Web Docs) | Làm gì |
 |---|---|
 | `npm run dev` | Mở cùng lúc web bán sách FastDocs (cổng 3000) và trang xem sách của mdx-book (cổng khác, không đụng cổng 3000), ghi rõ địa chỉ từng bên; một Ctrl+C tắt cả hai |
-| `npm run sync:mdx-books` | Đóng gói mdx-books từ `mdx-book`, chép vào `fastdocs/vendor/`, cập nhật tham chiếu trong `fastdocs/package.json` và cài lại; thay cho việc làm tay. In ra phiên bản đã gắn |
+| `npm run sync:mdx-books` | Đóng gói mdx-books từ `mdx-book`, chép vào `fastdocs/vendor/` (xóa bản `.tgz` cũ), cập nhật tham chiếu trong `fastdocs/package.json` và cài lại; thay cho việc làm tay. In ra phiên bản đã gắn. **Tự chạy trước `dev` và `check`** khi mã của `mdx-book` mới hơn bản đã gắn (so dấu vân của `src/` và `package.json`), nên FastDocs **luôn dùng bản mới nhất** mỗi khi bạn chạy từ gốc; không có thay đổi thì bỏ qua, không đóng gói lại |
 | `npm run check` | Chạy kiểm tra (kiểm kiểu, test, build) của `mdx-book` rồi `fastdocs`, dừng và báo rõ ở dự án nào lỗi |
 | `npm run status` | Tóm tắt: nhánh và số file đang sửa của từng kho git; phiên bản mdx-books mà FastDocs đang dùng so với bản mới nhất ở `mdx-book` |
 
-Quy tắc: lệnh gốc chỉ **gọi** lệnh có sẵn của từng dự án, không sao chép logic; không `git add`, không commit, không push, không đăng sách; `sync:mdx-books` chỉ sửa `fastdocs/vendor/` và `fastdocs/package.json`, `package-lock.json` (áp dụng ngoại lệ của `AGENTS.md` mục 1 cho `fastdocs`). Nếu nhóm 1 cho thấy `fastgeo`/`fastcalc.js` đóng gói được từ `JS Packages`, **hỏi bạn** trước khi thêm lệnh tương ứng; không sửa mã trong `JS Packages`.
+Quy tắc: `sync:mdx-books` không đổi số phiên bản của `mdx-book` (đó là việc của bạn và AI theo `versioning.md`), chỉ gắn bản hiện có; lệnh gốc chỉ **gọi** lệnh có sẵn của từng dự án, không sao chép logic; không `git add`, không commit, không push, không đăng sách; `sync:mdx-books` chỉ sửa `fastdocs/vendor/` và `fastdocs/package.json`, `package-lock.json` (áp dụng ngoại lệ của `AGENTS.md` mục 1 cho `fastdocs`). Nếu nhóm 1 cho thấy `fastgeo`/`fastcalc.js` đóng gói được từ `JS Packages`, **hỏi bạn** trước khi thêm lệnh tương ứng; không sửa mã trong `JS Packages`.
 
 **Đạt được:** chỉ một thư mục để làm việc, một lệnh mở cả hai trang, một lệnh cập nhật FastDocs lên bản mdx-books mới nhất. **Chưa có:** workspaces, gộp git, đổi cách đăng FastDocs lên Vercel, lệnh cho `JS Packages`.
 
@@ -1749,7 +1749,8 @@ Quy tắc: lệnh gốc chỉ **gọi** lệnh có sẵn của từng dự án, 
 | # | Thao tác (ở `D:\Docs Business\Web Docs`) | Phải thấy |
 |---|---|---|
 | 1 | `npm run status` | Ba dòng, mỗi kho một dòng; FastDocs đang dùng 0.31.0, mdx-book là 0.32.3 |
-| 2 | `npm run sync:mdx-books` | Báo đã gắn mdx-books 0.32.3 vào FastDocs; `fastdocs/vendor/` có `.tgz` mới; `npm run status` hiện hai bên cùng bản |
+| 2 | `npm run sync:mdx-books` | Báo đã gắn mdx-books 0.32.3 vào FastDocs; `fastdocs/vendor/` chỉ còn một `.tgz` (bản 0.32.3); `npm run status` hiện hai bên cùng bản |
+| 2b | Sửa một dòng chữ vô hại trong `mdx-book/src` (ví dụ chú thích), rồi `npm run dev` ở gốc | Lệnh tự đóng gói và gắn lại trước khi mở (báo rõ); lần mở kế tiếp không sửa gì thì bỏ qua bước đó. Hoàn lại dòng đã sửa |
 | 3 | `npm run dev`, mở hai địa chỉ AI in ra | Web bán sách mở được; trang xem sách mở được; đăng nhập thử bằng tài khoản mẫu và đọc một cuốn đã có quyền |
 | 4 | Bấm Ctrl+C một lần | Cả hai máy chủ tắt, không còn cổng nào bị giữ |
 | 5 | `npm run check` | Cả hai dự án đạt; nếu cố ý làm hỏng một test thì lệnh dừng và nói đúng dự án |
@@ -1768,7 +1769,29 @@ Quy tắc: lệnh gốc chỉ **gọi** lệnh có sẵn của từng dự án, 
 | 2 | Xem `git diff` của `mdx-book/AGENTS.md` | Chỉ các dòng bạn đã duyệt |
 | 3 | Mở phiên mới ở thư mục `Web Docs` và hỏi "chạy cả hai web thế nào" | Trả lời đúng lệnh `npm run dev` ở gốc |
 
-**Không kiểm được ở mốc này:** Vercel và Supabase thật, điện thoại thật, thanh toán. **Thứ tự:** nhóm 1, rồi 2, rồi 3; mỗi nhóm xong chờ bạn xác nhận mới sang nhóm sau. Mốc đóng khi cả ba nhóm đạt.
+#### Nhóm 4: chuyển sang `fastgeo`, `fastcalc` trong `JS Packages` (chủ dự án yêu cầu 07/12/2026; **chờ bạn duyệt**, chưa làm)
+
+**Vì sao chưa làm thẳng được (AI đã tra, 07/12/2026):** bản trong `JS Packages` (`fastgeo-ver-2` 2.0.0, `fastcalc-ver-2` 2.0.0) là **bản viết lại, không dùng thay trực tiếp** được cho hai bản `mdx-book` đang dùng (`fastgeo` 2.4.0, `fastcalc.js` 1.0.0):
+- Tên gói `fastcalc` (không còn `.js`).
+- Các sách mẫu viết `import { FastCalc } from "fastcalc.js"` và `import { createFigure, createWorkspace } from "fastgeo"`. Bản mới **không có** `FastCalc` (có `FastCalcContext`, `createContext`) và **không có** `createWorkspace`. Mười file hình và mô phỏng trong `books/` (`*.fig.ts`, `*.sim.ts`, `cube-figure.ts`) dùng chúng.
+- Thư viện gắn sẵn "bảng 9 vai màu của fastcalc.js" (`figure-palette.ts`, `figure-context.ts`) cho hình.
+
+Hậu quả nếu chuyển: phải viết lại mười file nội dung sách mẫu và có thể đổi hình trên trang (đụng nội dung sách, phải được duyệt), và kiểm lại toàn bộ hình, mô phỏng, hình 3D trong ba giao diện.
+
+**Cách làm đề xuất, chia hai bước, mỗi bước chờ bạn xác nhận:**
+1. **Đánh giá, không sửa mã:** AI so từng chỗ sách mẫu dùng thư viện cũ với bản mới trong `JS Packages` (hàm nào có, thiếu, đổi cách gọi), thử dựng lại vài hình trong thư mục tạm, rồi viết bản đánh giá vào `docs/reviews/` kèm kế hoạch. Bạn quyết chuyển hay chưa.
+2. **Chuyển (chỉ khi bạn duyệt kế hoạch):** `mdx-book` cài `fastgeo`, `fastcalc` từ thư mục `JS Packages` thay cho `vendor/*.tgz`; viết lại mười file hình; sách dựng ra vẫn đủ hình và mô phỏng; `npm run check`, `test:host` đạt. Không sửa mã trong `JS Packages`: nếu thư viện thiếu hàm, AI chỉ báo (`AGENTS.md` mục 1).
+
+**Chưa có:** việc chuyển. Nhóm 4 làm **sau nhóm 2** vì nhóm 2 không phụ thuộc nó.
+
+##### Chủ dự án tự kiểm (nhóm 4, bước 1)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Mở bản đánh giá trong `docs/reviews/` | Bảng từng hàm cũ và hàm mới tương ứng (có, thiếu, đổi); danh sách file sách phải sửa; rủi ro và công sức |
+| 2 | `git status` ở `mdx-book` | Chỉ thấy file tài liệu mới; không đổi `books/`, `src/`, `package.json` |
+
+**Không kiểm được ở mốc này:** Vercel và Supabase thật, điện thoại thật, thanh toán. **Thứ tự:** nhóm 1, rồi 2, rồi 3, rồi 4; mỗi nhóm xong chờ bạn xác nhận mới sang nhóm sau. Mốc đóng khi cả bốn nhóm đạt.
 
 ### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
 

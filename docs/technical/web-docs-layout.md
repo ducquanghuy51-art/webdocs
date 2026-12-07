@@ -62,7 +62,12 @@ Thư viện mdx-books **không phụ thuộc** vào `fast*` khi chạy; chỉ s�
 - `JS Packages/JS-Compute Packages/verify-structure.mjs` dòng 6 và 83 còn tên cũ `fastgeo.js`, `fastcalc.js`, `fastgraph.js`, `faststat.js`; thư mục thật là `fastgeo-ver-2`... nên `npm run verify:structure` báo lỗi `ENOENT`. Có từ trước khi chuyển thư mục; chưa sửa (ngoài phạm vi).
 - `JS-Compute Packages/node_modules` hầu như trống (không có `.bin`), chưa cài lại sau khi chuyển; chưa kiểm cài lại có chạy được không.
 
-## Câu hỏi cho chủ dự án
+## Quyết định của chủ dự án (07/12/2026)
+
+1. Chuyển sang dùng `fastgeo`, `fastcalc` trong `JS Packages`: **đã quyết hướng**, nhưng bản trong `JS Packages` là bản viết lại, không có `FastCalc` và `createWorkspace` mà sách mẫu đang dùng; làm thành nhóm 4 của M9 (đánh giá trước, rồi mới chuyển).
+2. FastDocs luôn dùng mdx-books mới nhất: làm trong nhóm 2 (lệnh gốc tự gắn bản mới trước `dev` và `check`).
+
+## Câu hỏi đã hỏi chủ dự án (nay đã trả lời)
 
 1. `fastgeo` 2.4.0 và `fastcalc.js` 1.0.0 trong `mdx-book/vendor/` lấy từ đâu (thư mục nào, hay tải về)? Có muốn sau này chúng sinh ra từ `JS Packages` không? (Nếu có, cần bàn riêng vì đổi phiên bản và có thể đổi hình trong sách.)
 2. FastDocs đang chậm hai bản mdx-books (0.31.0 so với 0.32.3). Chấp nhận để lệnh `sync:mdx-books` ở nhóm 2 nâng lên bản mới nhất khi bạn chạy lần đầu?
