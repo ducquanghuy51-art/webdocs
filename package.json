@@ -1,0 +1,12 @@
+{
+  "name": "web-docs-root",
+  "private": true,
+  "description": "Lệnh chạy chung cho mdx-book, fastdocs, js-compute-packages, js-interface-packages. Chỉ có lệnh: không thư viện, không workspaces.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "sync:mdx-books": "node scripts/sync-mdx-books.mjs --force",
+    "check": "node scripts/check.mjs",
+    "status": "node scripts/status.mjs"
+  }
+}
