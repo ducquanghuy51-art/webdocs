@@ -22,4 +22,4 @@ Chạy ở thư mục này (`D:\Docs Business\Web Docs`):
 
 Lệnh gốc không commit, không push, không đăng sách. Ba dự án nối nhau thế nào, chỗ còn làm tay: [mdx-book/docs/guides/web-docs-layout.md](mdx-book/docs/guides/web-docs-layout.md).
 
-Gốc này không phải kho git. `.sync/` (dấu vân bản đã gắn) do lệnh tự tạo, không cần giữ.
+Gốc này là kho git riêng, chỉ giữ file chung; bốn thư mục dự án được bỏ qua trong `.gitignore`. `.sync/` (dấu vân bản đã gắn) do lệnh tự tạo, không cần giữ.
