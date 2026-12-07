@@ -219,6 +219,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M6. Web bán sách** (**đã đóng 03/12/2026**, ở mức dữ liệu giả trên máy; làm với web FastDocs có sẵn, M6.1 đến M6.4) | Gắn thư viện vào web bán sách: khung và đọc qua cổng, tài khoản, quyền đọc và tủ sách, trang giới thiệu; **chưa có thanh toán** | Đăng nhập, mua (cấp quyền bằng tay), đọc, không lộ bài khóa |
 | **M7** (**đã đóng 03/12/2026**) | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đến 5 đạt |
 | **M8** (**đã đóng 07/12/2026**) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
+| **M9** (chờ bạn duyệt tiêu chí) | Web Docs chạy chung: lệnh chạy chung ở gốc, cập nhật FastDocs bằng một lệnh, xem mục "M9: Web Docs chạy chung" | Nhóm 1 đến 3 đạt |
 | **Về sau** | Lật trang, ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -1703,6 +1704,71 @@ Chủ dự án chọn phương án 1 cho trang sách, thanh đi lại, màn hìn
 | 4 | Quyết: sửa phát hiện nào, hoặc đóng M8 | Quyết định được ghi vào bản đánh giá |
 
 **Không kiểm được:** Firefox, Safari (trừ khi điện thoại thử dùng Safari), bản in, trình đọc màn hình, Supabase thật, FastDocs.
+
+### M9: Web Docs chạy chung (chủ dự án yêu cầu 07/12/2026; tiêu chí viết 07/12/2026, **chờ bạn duyệt**, chưa làm)
+
+**Bối cảnh.** Ngày 07/12/2026 thư mục `JS Packages` (thư viện `fast*`) được chuyển vào `D:\Docs Business\Web Docs`, nên thư mục này có ba dự án, mỗi dự án một kho git riêng: `mdx-book`, `fastdocs`, `JS Packages`. Chúng nối nhau bằng file đóng gói `.tgz` chép tay: `mdx-book/vendor/` giữ `fastgeo-2.4.0.tgz` và `fastcalc.js-1.0.0.tgz`; `fastdocs/vendor/` giữ `mdx-books-0.31.0.tgz` (trong khi `mdx-book` hiện là 0.32.3, tức FastDocs đang dùng bản cũ hơn). Mỗi lần sửa ở một dự án phải tự đóng gói, chép, cài lại ở dự án kia, rồi mở từng cửa sổ để chạy. Mốc này giảm công đó.
+
+**Đã chốt với chủ dự án (07/12/2026):** chuyển thư mục nguyên trạng, giữ ba kho git riêng; tích hợp mức **"lệnh chạy chung, ít đụng"**: ba dự án vẫn độc lập, không dùng npm workspaces, không gộp git.
+
+**Chủ dự án cần duyệt thêm (đổi phạm vi, theo `AGENTS.md` mục 3 "Duyệt trước"):**
+1. Cho phép AI làm việc trong cả `D:\Docs Business\Web Docs` (mở phiên làm việc ở thư mục này), sửa `AGENTS.md` mục 1 và mục 5 cho khớp (xem nhóm 3).
+2. Thêm ở gốc Web Docs một file `package.json` **chỉ có lệnh**, không có thư viện, không workspaces. Đây là file cấu hình công cụ bắt buộc đặt ở gốc.
+
+#### Nhóm 1: khảo sát, chưa sửa gì
+
+**Việc AI làm:** đọc và ghi thành `docs/technical/web-docs-layout.md` (kèm dòng vào `README.md` và `docs/technical/README.md`): ba dự án nối nhau thế nào; mỗi `.tgz` đến từ đâu, phiên bản nào; cổng và lệnh chạy của từng dự án; chỗ nào hay phải làm tay. Đặc biệt trả lời: `fastgeo` và `fastcalc.js` trong `mdx-book/vendor/` (2.4.0 và 1.0.0) có sinh ra được từ `JS Packages` không (thư mục `fastgeo-ver-2` và `fastcalc-ver-2` hiện ghi 2.0.0). Không sửa mã. Cũng ghi nhận lỗi có sẵn: `JS Packages/JS-Compute Packages/verify-structure.mjs` còn tìm tên thư mục cũ `fastgeo.js`.
+
+**Đạt được:** một bản mô tả đúng thực tế, làm căn cứ cho nhóm 2. **Chưa có:** lệnh mới.
+
+##### Chủ dự án tự kiểm (nhóm 1)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Mở `docs/technical/web-docs-layout.md` | Có bảng "ai dùng gì của ai", phiên bản từng `.tgz`, cổng, lệnh chạy; có mục "Chưa rõ" nếu AI không tra được nguồn |
+| 2 | Đối chiếu một dòng bất kỳ với thực tế (ví dụ mở `fastdocs/package.json`) | Khớp |
+| 3 | `git status` ở cả ba dự án | Không dự án nào có file sửa ngoài tài liệu mới |
+
+#### Nhóm 2: lệnh chạy chung ở gốc Web Docs
+
+**Việc AI làm:** tạo `D:\Docs Business\Web Docs\package.json` (chỉ lệnh) và script kèm theo. Các lệnh (tên có thể đổi khi làm, đổi phải báo):
+
+| Lệnh (chạy ở gốc Web Docs) | Làm gì |
+|---|---|
+| `npm run dev` | Mở cùng lúc web bán sách FastDocs (cổng 3000) và trang xem sách của mdx-book (cổng khác, không đụng cổng 3000), ghi rõ địa chỉ từng bên; một Ctrl+C tắt cả hai |
+| `npm run sync:mdx-books` | Đóng gói mdx-books từ `mdx-book`, chép vào `fastdocs/vendor/`, cập nhật tham chiếu trong `fastdocs/package.json` và cài lại; thay cho việc làm tay. In ra phiên bản đã gắn |
+| `npm run check` | Chạy kiểm tra (kiểm kiểu, test, build) của `mdx-book` rồi `fastdocs`, dừng và báo rõ ở dự án nào lỗi |
+| `npm run status` | Tóm tắt: nhánh và số file đang sửa của từng kho git; phiên bản mdx-books mà FastDocs đang dùng so với bản mới nhất ở `mdx-book` |
+
+Quy tắc: lệnh gốc chỉ **gọi** lệnh có sẵn của từng dự án, không sao chép logic; không `git add`, không commit, không push, không đăng sách; `sync:mdx-books` chỉ sửa `fastdocs/vendor/` và `fastdocs/package.json`, `package-lock.json` (áp dụng ngoại lệ của `AGENTS.md` mục 1 cho `fastdocs`). Nếu nhóm 1 cho thấy `fastgeo`/`fastcalc.js` đóng gói được từ `JS Packages`, **hỏi bạn** trước khi thêm lệnh tương ứng; không sửa mã trong `JS Packages`.
+
+**Đạt được:** chỉ một thư mục để làm việc, một lệnh mở cả hai trang, một lệnh cập nhật FastDocs lên bản mdx-books mới nhất. **Chưa có:** workspaces, gộp git, đổi cách đăng FastDocs lên Vercel, lệnh cho `JS Packages`.
+
+##### Chủ dự án tự kiểm (nhóm 2)
+
+| # | Thao tác (ở `D:\Docs Business\Web Docs`) | Phải thấy |
+|---|---|---|
+| 1 | `npm run status` | Ba dòng, mỗi kho một dòng; FastDocs đang dùng 0.31.0, mdx-book là 0.32.3 |
+| 2 | `npm run sync:mdx-books` | Báo đã gắn mdx-books 0.32.3 vào FastDocs; `fastdocs/vendor/` có `.tgz` mới; `npm run status` hiện hai bên cùng bản |
+| 3 | `npm run dev`, mở hai địa chỉ AI in ra | Web bán sách mở được; trang xem sách mở được; đăng nhập thử bằng tài khoản mẫu và đọc một cuốn đã có quyền |
+| 4 | Bấm Ctrl+C một lần | Cả hai máy chủ tắt, không còn cổng nào bị giữ |
+| 5 | `npm run check` | Cả hai dự án đạt; nếu cố ý làm hỏng một test thì lệnh dừng và nói đúng dự án |
+
+#### Nhóm 3: hồ sơ làm việc ở gốc Web Docs
+
+**Việc AI làm (sửa `AGENTS.md` chỉ sau khi bạn duyệt riêng từng dòng thay đổi):** thêm `README.md` và `AGENTS.md` ở gốc Web Docs, ngắn, chỉ nói: ba dự án là gì, lệnh chạy chung, dự án nào đọc `AGENTS.md` riêng của mình (quy tắc của từng dự án vẫn giữ, khi sửa trong dự án nào thì theo quy tắc dự án đó); thư mục `JS Packages` chỉ đọc và đóng gói, không sửa mã thư viện nếu chưa được duyệt. Cập nhật `AGENTS.md` của `mdx-book` mục 1 (phạm vi) cho khớp việc làm từ gốc Web Docs; sửa `docs/technical/web-docs-layout.md`, `README.md`, `progress.md`.
+
+**Đạt được:** mở phiên ở `Web Docs`, AI biết ngay ba dự án và lệnh chung. **Chưa có:** tích hợp sâu hơn (workspaces, một kho git); việc đó chỉ bàn lại khi bạn yêu cầu.
+
+##### Chủ dự án tự kiểm (nhóm 3)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Đọc `Web Docs/README.md` và `Web Docs/AGENTS.md` | Dưới một trang mỗi file; không mâu thuẫn với `AGENTS.md` của từng dự án |
+| 2 | Xem `git diff` của `mdx-book/AGENTS.md` | Chỉ các dòng bạn đã duyệt |
+| 3 | Mở phiên mới ở thư mục `Web Docs` và hỏi "chạy cả hai web thế nào" | Trả lời đúng lệnh `npm run dev` ở gốc |
+
+**Không kiểm được ở mốc này:** Vercel và Supabase thật, điện thoại thật, thanh toán. **Thứ tự:** nhóm 1, rồi 2, rồi 3; mỗi nhóm xong chờ bạn xác nhận mới sang nhóm sau. Mốc đóng khi cả ba nhóm đạt.
 
 ### Sách kiểm thử đầy đủ (chủ dự án yêu cầu 02/12/2026; tạm dừng M6; **đã duyệt ngày 02/12/2026, theo đúng đề xuất**)
 
