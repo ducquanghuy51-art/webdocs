@@ -1,5 +1,7 @@
 # Thư mục Web Docs: ba dự án nối nhau thế nào
 
+> Tài liệu này nằm ở `docs/guides/` (không phải `docs/technical/`) vì nói về dự án web bên ngoài; tài liệu kỹ thuật của thư viện giữ độc lập với web nào (test `tests/example-host.test.ts` chặn).
+
 Viết ngày 07/12/2026 (M9 nhóm 1, chỉ khảo sát, không sửa mã). Mô tả đúng thực tế tại thời điểm viết; đổi thì cập nhật file này.
 
 `D:\Docs Business\Web Docs` có ba dự án, **mỗi dự án một kho git riêng**, không có `package.json`, `README.md` hay `AGENTS.md` ở gốc:
@@ -36,6 +38,21 @@ Kho `JS Packages` chỉ có một commit (`17a5b7e`, "initial commit") nên git 
 
 Thư viện mdx-books **không phụ thuộc** vào `fast*` khi chạy; chỉ sách có hình và mô phỏng nạp chúng (`architecture.md`).
 
+## Lệnh chạy chung ở gốc Web Docs (M9 nhóm 2, 07/12/2026)
+
+Gốc `D:\Docs Business\Web Docs` có `package.json` **chỉ chứa lệnh** (không thư viện, không workspaces) và thư mục `scripts/`. Gốc **không phải kho git**, nên các file này chưa nằm trong git nào; `.sync/` (dấu vân bản đã gắn) bị bỏ qua bằng `.gitignore` ở gốc.
+
+| Lệnh (chạy ở gốc) | Làm gì |
+|---|---|
+| `npm run dev` | Tự gắn mdx-books mới nhất nếu cần, rồi mở **FastDocs ở `http://localhost:3000`** và **trang xem sách mdx-book ở `http://localhost:3100`**; dòng log có nhãn `[fastdocs]`, `[mdx-book]`. Ctrl+C một lần tắt cả hai. Cổng 3000 phải đang trống (tắt `npm run dev` riêng ở từng dự án trước) |
+| `npm run sync:mdx-books` | Đóng gói `mdx-book` (`npm run pack:lib`), chép `.tgz` vào `fastdocs/vendor/` (xóa `.tgz` mdx-books cũ), sửa `fastdocs/package.json`, `npm install` ở `fastdocs`. Luôn làm, kể cả khi không đổi gì |
+| `npm run check` | Gắn mdx-books mới nhất nếu cần, rồi `npm run check` ở `mdx-book`, rồi `typecheck`, `test`, `build` ở `fastdocs`; dừng và nói rõ ở bước nào lỗi |
+| `npm run status` | Mỗi kho một dòng (nhánh, số file đang sửa, commit mới nhất) và FastDocs đang dùng mdx-books nào so với `mdx-book` |
+
+**"Luôn dùng bản mới nhất"** làm thế nào: `dev` và `check` so *dấu vân* (mã trong `mdx-book/src`, `package.json`, `tsconfig.build.json`) và số phiên bản với bản FastDocs đã gắn (ghi ở `.sync/mdx-books.json`). Khác thì tự chạy đồng bộ; giống thì bỏ qua. Lệnh **không đổi số phiên bản** của `mdx-book`, không commit, không push. Sau khi gắn, `fastdocs` có file đang sửa (`package.json`, `package-lock.json`, `vendor/*.tgz`): bạn tự commit ở kho `fastdocs` khi muốn.
+
+Chưa làm (để nhóm sau): gắn `fastgeo`, `fastcalc` từ `JS Packages` (nhóm 4).
+
 ## Lệnh chạy và cổng của từng dự án
 
 | Dự án | Lệnh | Việc | Cổng |
@@ -49,7 +66,7 @@ Thư viện mdx-books **không phụ thuộc** vào `fast*` khi chạy; chỉ s�
 | `fastdocs` | `npm run check`: không có; dùng `npm run typecheck`, `npm test`, `npm run build` | | |
 | `fastdocs` | `npm run seed:mock`, `npm run seed:mdx-books` | Dữ liệu giả và 5 sách mẫu | |
 
-**Hai web cùng mặc định cổng 3000**, nên không chạy cùng lúc được nếu không đổi cổng. Bước M9.2 phải xử lý.
+**Hai web cùng mặc định cổng 3000**, nên không chạy cùng lúc được nếu không đổi cổng. Lệnh gốc `npm run dev` giải quyết bằng cách mở FastDocs ở 3000 và mdx-book ở 3100.
 
 ## Chỗ hay phải làm tay
 

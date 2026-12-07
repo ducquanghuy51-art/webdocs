@@ -20,7 +20,7 @@ Thư viện cá nhân hiển thị sách giáo dục, khoa học kỹ thuật th
 | Tích hợp mdx-books vào một web bất kỳ | [Hướng dẫn tích hợp](docs/technical/host-guide.md), ví dụ chạy được ở [`examples/host-next`](examples/host-next/README.md) |
 | Biết khi nào nâng phiên bản gói và cái gì đã đổi | [Quy ước phiên bản](docs/technical/versioning.md), [Ghi thay đổi](docs/technical/changelog.md) |
 | Xem quy tắc giao diện `classic`, `modern`, `notebook`: màu, phông, công thức | [Theme](docs/technical/theme.md) |
-| Biết ba dự án trong Web Docs (mdx-book, fastdocs, JS Packages) nối nhau thế nào | [Web Docs: ba dự án nối nhau](docs/technical/web-docs-layout.md) |
+| Biết các dự án nằm cạnh mdx-book trong thư mục Web Docs nối nhau thế nào, và lệnh chạy chung | [Thư mục Web Docs](docs/guides/web-docs-layout.md) |
 | Xem các lựa chọn nhỏ AI đã tự quyết | [Lựa chọn giao diện](docs/technical/ui-choices.md) |
 | Xem lại đánh giá và kế hoạch sửa | [Đánh giá và kế hoạch sửa](docs/reviews/README.md) |
 | Xem quy tắc AI phải theo | [AGENTS.md](AGENTS.md) |

@@ -1717,7 +1717,7 @@ Chủ dự án chọn phương án 1 cho trang sách, thanh đi lại, màn hìn
 
 #### Nhóm 1: khảo sát, chưa sửa gì
 
-**Việc AI làm:** đọc và ghi thành `docs/technical/web-docs-layout.md` (kèm dòng vào `README.md` và `docs/technical/README.md`): ba dự án nối nhau thế nào; mỗi `.tgz` đến từ đâu, phiên bản nào; cổng và lệnh chạy của từng dự án; chỗ nào hay phải làm tay. Đặc biệt trả lời: `fastgeo` và `fastcalc.js` trong `mdx-book/vendor/` (2.4.0 và 1.0.0) có sinh ra được từ `JS Packages` không (thư mục `fastgeo-ver-2` và `fastcalc-ver-2` hiện ghi 2.0.0). Không sửa mã. Cũng ghi nhận lỗi có sẵn: `JS Packages/JS-Compute Packages/verify-structure.mjs` còn tìm tên thư mục cũ `fastgeo.js`.
+**Việc AI làm:** đọc và ghi thành `docs/guides/web-docs-layout.md` (kèm dòng vào `README.md` và `docs/technical/README.md`): ba dự án nối nhau thế nào; mỗi `.tgz` đến từ đâu, phiên bản nào; cổng và lệnh chạy của từng dự án; chỗ nào hay phải làm tay. Đặc biệt trả lời: `fastgeo` và `fastcalc.js` trong `mdx-book/vendor/` (2.4.0 và 1.0.0) có sinh ra được từ `JS Packages` không (thư mục `fastgeo-ver-2` và `fastcalc-ver-2` hiện ghi 2.0.0). Không sửa mã. Cũng ghi nhận lỗi có sẵn: `JS Packages/JS-Compute Packages/verify-structure.mjs` còn tìm tên thư mục cũ `fastgeo.js`.
 
 **Đạt được:** một bản mô tả đúng thực tế, làm căn cứ cho nhóm 2. **Chưa có:** lệnh mới.
 
@@ -1725,7 +1725,7 @@ Chủ dự án chọn phương án 1 cho trang sách, thanh đi lại, màn hìn
 
 | # | Thao tác | Phải thấy |
 |---|---|---|
-| 1 | Mở `docs/technical/web-docs-layout.md` | Có bảng "ai dùng gì của ai", phiên bản từng `.tgz`, cổng, lệnh chạy; có mục "Chưa rõ" nếu AI không tra được nguồn |
+| 1 | Mở `docs/guides/web-docs-layout.md` | Có bảng "ai dùng gì của ai", phiên bản từng `.tgz`, cổng, lệnh chạy; có mục "Chưa rõ" nếu AI không tra được nguồn |
 | 2 | Đối chiếu một dòng bất kỳ với thực tế (ví dụ mở `fastdocs/package.json`) | Khớp |
 | 3 | `git status` ở cả ba dự án | Không dự án nào có file sửa ngoài tài liệu mới |
 
@@ -1757,7 +1757,7 @@ Quy tắc: `sync:mdx-books` không đổi số phiên bản của `mdx-book` (đ
 
 #### Nhóm 3: hồ sơ làm việc ở gốc Web Docs
 
-**Việc AI làm (sửa `AGENTS.md` chỉ sau khi bạn duyệt riêng từng dòng thay đổi):** thêm `README.md` và `AGENTS.md` ở gốc Web Docs, ngắn, chỉ nói: ba dự án là gì, lệnh chạy chung, dự án nào đọc `AGENTS.md` riêng của mình (quy tắc của từng dự án vẫn giữ, khi sửa trong dự án nào thì theo quy tắc dự án đó); thư mục `JS Packages` chỉ đọc và đóng gói, không sửa mã thư viện nếu chưa được duyệt. Cập nhật `AGENTS.md` của `mdx-book` mục 1 (phạm vi) cho khớp việc làm từ gốc Web Docs; sửa `docs/technical/web-docs-layout.md`, `README.md`, `progress.md`.
+**Việc AI làm (sửa `AGENTS.md` chỉ sau khi bạn duyệt riêng từng dòng thay đổi):** thêm `README.md` và `AGENTS.md` ở gốc Web Docs, ngắn, chỉ nói: ba dự án là gì, lệnh chạy chung, dự án nào đọc `AGENTS.md` riêng của mình (quy tắc của từng dự án vẫn giữ, khi sửa trong dự án nào thì theo quy tắc dự án đó); thư mục `JS Packages` chỉ đọc và đóng gói, không sửa mã thư viện nếu chưa được duyệt. Cập nhật `AGENTS.md` của `mdx-book` mục 1 (phạm vi) cho khớp việc làm từ gốc Web Docs; sửa `docs/guides/web-docs-layout.md`, `README.md`, `progress.md`.
 
 **Đạt được:** mở phiên ở `Web Docs`, AI biết ngay ba dự án và lệnh chung. **Chưa có:** tích hợp sâu hơn (workspaces, một kho git); việc đó chỉ bàn lại khi bạn yêu cầu.
 
