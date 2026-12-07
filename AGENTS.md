@@ -17,6 +17,7 @@ File này áp dụng cho mọi công cụ AI làm việc trong dự án.
 - **Không đề xuất lặt vặt, không rẽ sang việc ngoài bước hiện tại.** Ý tưởng chưa cần thì không nêu giữa chừng.
 - Chỉ nêu việc ngoài bước hiện tại khi nó đang chặn công việc, hoặc nếu bỏ qua sẽ gây lỗi, mất dữ liệu, lộ nội dung. Nói ngắn, kèm lý do.
 - Chủ dự án hỏi sang chuyện khác: trả lời đúng câu hỏi, rồi quay lại bước đang làm.
+- Khi chuyển sang làm ở dự án khác trong Web Docs, nêu ngắn các chỗ cần chỉnh ở dự án kia để tích hợp và hỏi chủ dự án; đây không tính là việc lặt vặt ngoài lộ trình. Không tự làm.
 - Muốn đổi lộ trình thì phải được chủ dự án đồng ý.
 - **Cuối mỗi phiên làm việc và mỗi báo cáo, tự khuyến nghị việc làm tiếp, không đợi hỏi.** Khuyến nghị gồm: đang ở bước nào; **một** việc kế tiếp lấy đúng từ lộ trình trong `docs/project/plan.md`; chủ dự án cần làm hoặc quyết gì (nếu có). Không kèm danh sách việc phụ, sửa vặt hay ý tưởng ngoài lộ trình. Bước hiện tại chưa xong thì việc kế tiếp là hoàn thành nó.
 
@@ -24,8 +25,8 @@ File này áp dụng cho mọi công cụ AI làm việc trong dự án.
 
 - Chỉ làm việc được yêu cầu và thứ mà sách đang soạn cần. Không tự làm ý tưởng thêm.
 - Danh sách "Chưa làm" trong `docs/project/plan.md` không được tự đưa vào.
-- Chỉ sửa file trong thư mục dự án này. **Ngoại lệ (chủ dự án duyệt 02/12/2026):** được sửa trong `D:\Docs Business\Web Docs\fastdocs`, chỉ cho việc gắn mdx-books vào web bán sách (mốc M6.1 trong `docs/project/plan.md`); ở đó áp dụng thêm `AGENTS.md` của FastDocs. **Ngoại lệ (chủ dự án duyệt 07/12/2026):** được tạo và sửa ở gốc `D:\Docs Business\Web Docs` các file lệnh chạy chung (`package.json`, `scripts/`, `README.md`, `AGENTS.md`); và ở `fastdocs` được sửa `vendor/`, `package.json`, `package-lock.json` khi gắn mdx-books mới (lệnh `sync:mdx-books`).
-- Các thư mục sau **chỉ đọc, không sửa**: `D:\0. Web Development`, `D:\1. mdx-books`, `D:\0. CSDL_Giao_Duc\Toán học\Sách mdx-books để bán`, `D:\Docs Business\Web Docs\JS Packages`. Muốn dùng nội dung thì chép vào dự án rồi sửa bản chép.
+- Chỉ sửa file trong thư mục dự án này. **Ngoại lệ (chủ dự án duyệt 07/12/2026):** ba dự án `mdx-book`, `fastdocs`, `JS Packages` và các file lệnh chạy chung ở gốc `D:\Docs Business\Web Docs` đều được sửa. Khi việc ở một dự án cần chỉnh dự án khác để tích hợp, **hỏi chủ dự án trước** (nêu sửa gì, ở file nào, vì sao); được đồng ý mới sửa, và theo `AGENTS.md` của dự án đó (riêng việc gắn mdx-books vào web bán sách là mốc M6.1 trong `docs/project/plan.md`).
+- Các thư mục sau **chỉ đọc, không sửa**: `D:\0. Web Development`, `D:\1. mdx-books`, `D:\0. CSDL_Giao_Duc\Toán học\Sách mdx-books để bán`. Muốn dùng nội dung thì chép vào dự án rồi sửa bản chép.
 - File quy tắc của dự án khác (nằm trong các thư mục trên) không áp dụng cho dự án này.
 - Không tự viết lại phần tính toán, vẽ toán đã có trong thư viện `fast*`. Nếu thư viện thiếu hoặc lỗi, báo cho chủ dự án.
 

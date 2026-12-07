@@ -1757,7 +1757,7 @@ Quy tắc: `sync:mdx-books` không đổi số phiên bản của `mdx-book` (đ
 
 #### Nhóm 3: hồ sơ làm việc ở gốc Web Docs
 
-**Việc AI làm (sửa `AGENTS.md` chỉ sau khi bạn duyệt riêng từng dòng thay đổi):** thêm `README.md` và `AGENTS.md` ở gốc Web Docs, ngắn, chỉ nói: ba dự án là gì, lệnh chạy chung, dự án nào đọc `AGENTS.md` riêng của mình (quy tắc của từng dự án vẫn giữ, khi sửa trong dự án nào thì theo quy tắc dự án đó); thư mục `JS Packages` chỉ đọc và đóng gói, không sửa mã thư viện nếu chưa được duyệt. Cập nhật `AGENTS.md` của `mdx-book` mục 1 (phạm vi) cho khớp việc làm từ gốc Web Docs; sửa `docs/guides/web-docs-layout.md`, `README.md`, `progress.md`.
+**Việc AI làm (sửa `AGENTS.md` chỉ sau khi bạn duyệt riêng từng dòng thay đổi):** thêm `README.md` và `AGENTS.md` ở gốc Web Docs, ngắn, chỉ nói: ba dự án là gì, lệnh chạy chung, dự án nào đọc `AGENTS.md` riêng của mình (quy tắc của từng dự án vẫn giữ, khi sửa trong dự án nào thì theo quy tắc dự án đó); cả ba dự án đều được sửa; khi chuyển dự án thì hỏi chủ dự án có cần chỉnh phần tích hợp ở dự án kia không (đổi ngày 07/12/2026 theo yêu cầu; trước đó ghi `JS Packages` chỉ đọc). Cập nhật `AGENTS.md` của `mdx-book` mục 1 (phạm vi) cho khớp việc làm từ gốc Web Docs; sửa `docs/guides/web-docs-layout.md`, `README.md`, `progress.md`.
 
 **Đạt được:** mở phiên ở `Web Docs`, AI biết ngay ba dự án và lệnh chung. **Chưa có:** tích hợp sâu hơn (workspaces, một kho git); việc đó chỉ bàn lại khi bạn yêu cầu.
 
@@ -1780,7 +1780,7 @@ Hậu quả nếu chuyển: phải viết lại mười file nội dung sách m�
 
 **Cách làm đề xuất, chia hai bước, mỗi bước chờ bạn xác nhận:**
 1. **Đánh giá, không sửa mã:** AI so từng chỗ sách mẫu dùng thư viện cũ với bản mới trong `JS Packages` (hàm nào có, thiếu, đổi cách gọi), thử dựng lại vài hình trong thư mục tạm, rồi viết bản đánh giá vào `docs/reviews/` kèm kế hoạch. Bạn quyết chuyển hay chưa.
-2. **Chuyển (chỉ khi bạn duyệt kế hoạch):** `mdx-book` cài `fastgeo`, `fastcalc` từ thư mục `JS Packages` thay cho `vendor/*.tgz`; viết lại mười file hình; sách dựng ra vẫn đủ hình và mô phỏng; `npm run check`, `test:host` đạt. Không sửa mã trong `JS Packages`: nếu thư viện thiếu hàm, AI chỉ báo (`AGENTS.md` mục 1).
+2. **Chuyển (chỉ khi bạn duyệt kế hoạch):** `mdx-book` cài `fastgeo`, `fastcalc` từ thư mục `JS Packages` thay cho `vendor/*.tgz`; viết lại mười file hình; sách dựng ra vẫn đủ hình và mô phỏng; `npm run check`, `test:host` đạt. `JS Packages` được sửa (từ 07/12/2026) nhưng chỉ khi bạn duyệt trong kế hoạch của bước này; thư viện thiếu hàm thì AI báo và đề xuất sửa gì ở đâu, không tự sửa (`AGENTS.md` mục 1).
 3. **Luôn dùng bản mới nhất (yêu cầu 07/12/2026, làm cùng bước 2):** thêm lệnh `npm run sync:fast-libs` ở gốc Web Docs: dựng và đóng gói `fastgeo`, `fastcalc` từ `JS Packages`, gắn vào `mdx-book`, cài lại; **tự chạy trước `dev` và `check`** khi mã thư viện mới hơn bản đã gắn (so dấu vân), như `sync:mdx-books` ở nhóm 2. Chỉ gắn hai gói mà `mdx-book` dùng; `fastgraph`, `faststats` thêm khi sách cần (hỏi bạn). Đây là gắn **bản hiện có trong thư mục**, không phải tải bản mới từ mạng; lệnh không đổi số phiên bản của thư viện. Hệ quả cần biết: khi `JS Packages` đổi cách gọi hàm, sách mẫu và test của `mdx-book` có thể hỏng ngay lần chạy kế tiếp; lệnh `check` sẽ báo rõ lỗi do thư viện nào; bạn chọn sửa sách hay chờ thư viện sửa.
 
 **Chưa có:** việc chuyển. Nhóm 4 làm **sau nhóm 2** vì nhóm 2 không phụ thuộc nó.

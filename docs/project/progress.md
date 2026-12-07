@@ -86,6 +86,14 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 ## Nhật ký
 
+### 07/12/2026: M9 nhóm 3, đổi quy tắc "ba dự án đều sửa được, chuyển dự án thì hỏi" (chờ bạn kiểm)
+
+- **Đã làm:** bạn duyệt bốn thay đổi. Sửa `mdx-book/AGENTS.md` (mục 1: ba dự án đều sửa được, hỏi trước khi chỉnh dự án khác; bỏ `JS Packages` khỏi danh sách chỉ đọc; mục "Bám lộ trình": thêm dòng hỏi khi chuyển dự án, không tính là việc lặt vặt). Sửa `AGENTS.md` gốc Web Docs. Thêm cùng một quy tắc vào cuối `fastdocs/AGENTS.md` (mục 11) và `JS Packages/JS-Compute Packages/AGENTS.md`. Cập nhật `plan.md` (nhóm 3 và nhóm 4 bước 2) cho khớp.
+- **Cách xem:** `git diff HEAD~1 -- AGENTS.md` ở mdx-book; mở cuối hai file `AGENTS.md` của `fastdocs` và `JS Packages`.
+- **Đã kiểm:** diff ở mdx-book; `npm test` xem dòng dưới.
+- **Chưa kiểm:** chưa mở phiên mới ở `fastdocs` hoặc `JS Packages` để thử AI có hỏi khi chuyển dự án. Hai kho đó có thay đổi chưa commit (`fastdocs`: cũng có thay đổi gắn mdx-books 0.32.3 từ nhóm 2; `JS Packages`: chỉ `AGENTS.md`); bạn tự commit.
+- **Việc tiếp theo:** bạn kiểm nhóm 3; rồi nhóm 4 bước 1.
+
 ### 07/12/2026: M9 nhóm 3, hồ sơ gốc Web Docs (chờ bạn kiểm)
 
 - **Đã làm:** bạn duyệt ba dòng đề xuất. Tạo `D:\Docs Business\Web Docs\AGENTS.md` (15 dòng). Sửa `AGENTS.md` của mdx-book: mục 1 thêm ngoại lệ gốc Web Docs và `fastdocs/vendor`, thêm `JS Packages` vào danh sách chỉ đọc; mục 5 làm rõ "một `package.json`" chỉ áp dụng cho `mdx-book`. Chỉ 3 dòng đổi (`git diff`).
