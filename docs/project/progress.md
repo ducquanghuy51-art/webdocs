@@ -86,6 +86,11 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 ## Nhật ký
 
+### 07/12/2026: M9 nhóm 4, thêm yêu cầu "mdx-book luôn dùng bản mới nhất của `JS Packages`" (chờ duyệt)
+
+- **Đã làm:** ghi vào `plan.md` nhóm 4 bước 3: lệnh `sync:fast-libs` tự chạy trước `dev`, `check`, chỉ cho `fastgeo`, `fastcalc`; nêu hệ quả (thư viện đổi cách gọi thì sách mẫu có thể hỏng). Chưa sửa mã.
+- **Việc tiếp theo:** bạn duyệt tiêu chí M9 và xác nhận nhóm 1; rồi nhóm 2.
+
 ### 07/12/2026: M9, sửa tiêu chí theo hai yêu cầu mới (chờ duyệt)
 
 - **Đã làm:** bạn yêu cầu (1) dùng `fastgeo`, `fastcalc` của `JS Packages`, (2) FastDocs luôn dùng mdx-books mới nhất. Tra: bản trong `JS Packages` (2.0.0) là bản viết lại, không có `FastCalc`, `createWorkspace` mà mười file sách mẫu đang dùng, nên chuyển không thẳng được. Sửa `plan.md`: nhóm 2 thêm tự gắn bản mới trước `dev`, `check`; thêm nhóm 4 (đánh giá rồi mới chuyển). Cập nhật `web-docs-layout.md`. Không sửa mã.

@@ -1781,6 +1781,7 @@ Hậu quả nếu chuyển: phải viết lại mười file nội dung sách m�
 **Cách làm đề xuất, chia hai bước, mỗi bước chờ bạn xác nhận:**
 1. **Đánh giá, không sửa mã:** AI so từng chỗ sách mẫu dùng thư viện cũ với bản mới trong `JS Packages` (hàm nào có, thiếu, đổi cách gọi), thử dựng lại vài hình trong thư mục tạm, rồi viết bản đánh giá vào `docs/reviews/` kèm kế hoạch. Bạn quyết chuyển hay chưa.
 2. **Chuyển (chỉ khi bạn duyệt kế hoạch):** `mdx-book` cài `fastgeo`, `fastcalc` từ thư mục `JS Packages` thay cho `vendor/*.tgz`; viết lại mười file hình; sách dựng ra vẫn đủ hình và mô phỏng; `npm run check`, `test:host` đạt. Không sửa mã trong `JS Packages`: nếu thư viện thiếu hàm, AI chỉ báo (`AGENTS.md` mục 1).
+3. **Luôn dùng bản mới nhất (yêu cầu 07/12/2026, làm cùng bước 2):** thêm lệnh `npm run sync:fast-libs` ở gốc Web Docs: dựng và đóng gói `fastgeo`, `fastcalc` từ `JS Packages`, gắn vào `mdx-book`, cài lại; **tự chạy trước `dev` và `check`** khi mã thư viện mới hơn bản đã gắn (so dấu vân), như `sync:mdx-books` ở nhóm 2. Chỉ gắn hai gói mà `mdx-book` dùng; `fastgraph`, `faststats` thêm khi sách cần (hỏi bạn). Đây là gắn **bản hiện có trong thư mục**, không phải tải bản mới từ mạng; lệnh không đổi số phiên bản của thư viện. Hệ quả cần biết: khi `JS Packages` đổi cách gọi hàm, sách mẫu và test của `mdx-book` có thể hỏng ngay lần chạy kế tiếp; lệnh `check` sẽ báo rõ lỗi do thư viện nào; bạn chọn sửa sách hay chờ thư viện sửa.
 
 **Chưa có:** việc chuyển. Nhóm 4 làm **sau nhóm 2** vì nhóm 2 không phụ thuộc nó.
 
@@ -1790,6 +1791,7 @@ Hậu quả nếu chuyển: phải viết lại mười file nội dung sách m�
 |---|---|---|
 | 1 | Mở bản đánh giá trong `docs/reviews/` | Bảng từng hàm cũ và hàm mới tương ứng (có, thiếu, đổi); danh sách file sách phải sửa; rủi ro và công sức |
 | 2 | `git status` ở `mdx-book` | Chỉ thấy file tài liệu mới; không đổi `books/`, `src/`, `package.json` |
+| 3 | (Sau bước 2, nếu duyệt) `npm run status` ở gốc, rồi `npm run dev` | Hiện phiên bản `fastgeo`, `fastcalc` mà `mdx-book` đang dùng và của `JS Packages`: bằng nhau; sách mẫu có hình, mô phỏng, hình 3D vẫn hiện |
 
 **Không kiểm được ở mốc này:** Vercel và Supabase thật, điện thoại thật, thanh toán. **Thứ tự:** nhóm 1, rồi 2, rồi 3, rồi 4; mỗi nhóm xong chờ bạn xác nhận mới sang nhóm sau. Mốc đóng khi cả bốn nhóm đạt.
 
