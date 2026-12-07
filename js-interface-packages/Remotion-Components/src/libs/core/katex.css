@@ -1,0 +1,8 @@
+@import 'katex/dist/katex.min.css';
+
+/* Keep Vietnamese diacritics inside \text{...} aligned with the active VideoTheme UI font instead of falling back to Times New Roman */
+.katex .text,
+.katex .textrm,
+.katex .textsf {
+  font-family: var(--remotion-ui-font, "Plus Jakarta Sans", system-ui, -apple-system, sans-serif);
+}

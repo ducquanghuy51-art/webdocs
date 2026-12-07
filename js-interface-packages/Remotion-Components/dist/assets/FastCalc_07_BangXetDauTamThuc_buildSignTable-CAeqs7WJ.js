@@ -1,0 +1,85 @@
+var e=`import React, {useMemo} from 'react';
+import {Sequence} from 'remotion';
+import {Fade, Latex, StageLayout, useVideoTheme} from '@lib/core';
+import {SlideFrame, TitleCard} from '@lib/general';
+import {SignTable} from '@lib/math';
+import {buildSignTable, createFunction, solveEquation} from 'fastcalc';
+import {fromFastCalcSignTable} from '../adapters/jsCompute';
+
+export const SIGN_QUADRATIC_DURATION_FRAMES = 220;
+
+const SignQuadraticScene: React.FC = () => {
+  const theme = useVideoTheme();
+  const data = useMemo(() => {
+    const eq = solveEquation('x^2 - 2*x - 1 = 0');
+    const r1 = eq.solutions[0]?.latex ?? '1 - \\\\sqrt{2}';
+    const r2 = eq.solutions[1]?.latex ?? '1 + \\\\sqrt{2}';
+
+    const quad = createFunction('x^2 - 4*x + 3', {id: 'st-quad'});
+    const autoTable = fromFastCalcSignTable(buildSignTable(quad, [-2, 6]), 'x^2 - 4x + 3');
+    return {r1, r2, autoTable};
+  }, []);
+
+  return (
+    <SlideFrame title="Bảng xét dấu Tam thức bậc hai" subtitle="solveEquation + buildSignTable → <SignTable />">
+      <div style={{display: 'flex', flexDirection: 'column', gap: 28, alignItems: 'center', width: '100%'}}>
+        <Fade inFrames={12}>
+          <div style={{display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center'}}>
+            <Latex
+              latex={\`f(x) = x^2 - 2x - 1 \\\\quad (\\\\text{nghiệm: } \${data.r1},\\\\; \${data.r2})\`}
+              mathStyle="display"
+              fontSize={26}
+              color={theme.colors.textPrimary}
+            />
+            <SignTable
+              width={1120}
+              xValues={['-\\\\infty', data.r1, data.r2, '+\\\\infty']}
+              highlightSigns="+"
+              rows={[
+                {label: 'x^2 - 2x - 1', marks: ['0', '0'], signs: ['+', '-', '+']},
+              ]}
+              delayFrames={6}
+              staggerFrames={12}
+            />
+          </div>
+        </Fade>
+        <Fade inFrames={14} delayFrames={42}>
+          <div style={{display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center'}}>
+            <Latex
+              latex="g(x) = x^2 - 4x + 3 \\le 0 \\quad (\\text{từ buildSignTable})"
+              mathStyle="display"
+              fontSize={26}
+              color={theme.colors.textPrimary}
+            />
+            <SignTable
+              width={1120}
+              xValues={data.autoTable.xValues}
+              rows={data.autoTable.rows}
+              highlightSigns="-"
+              delayFrames={46}
+              staggerFrames={12}
+            />
+          </div>
+        </Fade>
+      </div>
+    </SlideFrame>
+  );
+};
+
+export const SignTableQuadraticFastCalc: React.FC = () => (
+  <StageLayout>
+    <Sequence from={0} durationInFrames={50}>
+      <TitleCard
+        title="SignTable · Tam thức bậc hai"
+        subtitle="Nghiệm vô tỷ và tập nghiệm bất phương trình bậc hai"
+        fadeInFrames={14}
+        fadeOutEndFrames={10}
+        totalFrames={50}
+      />
+    </Sequence>
+    <Sequence from={50} durationInFrames={SIGN_QUADRATIC_DURATION_FRAMES - 50}>
+      <SignQuadraticScene />
+    </Sequence>
+  </StageLayout>
+);
+`;export{e as default};

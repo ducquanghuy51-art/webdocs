@@ -1,0 +1,114 @@
+import React, {useMemo} from 'react';
+import {Sequence} from 'remotion';
+import {Fade, StageLayout, useVideoTheme} from '@lib/core';
+import {SplitFrame, TitleCard} from '@lib/general';
+import {
+  GeoCircle,
+  GeoSegment,
+  GeometryCanvas,
+  GeoPoint,
+  StepDerivation,
+  type DerivationStep,
+  type GeoBoundableInput,
+} from '@lib/math';
+import {computeDistance, createCircle, createPoint, rotate} from 'fastgeo';
+
+export const HSG_PTOLEMY_DURATION_FRAMES = 230;
+
+const HsgPtolemyScene: React.FC = () => {
+  const theme = useVideoTheme();
+  const palette = theme.colors.seriesPalette;
+
+  const model = useMemo(() => {
+    const O = createPoint('O', 0, 0);
+    const R = 2.4;
+    const circle = createCircle('omega', O, R);
+    const ptAt = (id: string, deg: number) =>
+      rotate(createPoint(`${id}0`, R, 0), (deg * Math.PI) / 180, O);
+
+    const A = ptAt('A', 135);
+    const B = ptAt('B', 25);
+    const C = ptAt('C', -45);
+    const D = ptAt('D', -145);
+
+    const ab = computeDistance(A, B).value ?? 0;
+    const cd = computeDistance(C, D).value ?? 0;
+    const ad = computeDistance(A, D).value ?? 0;
+    const bc = computeDistance(B, C).value ?? 0;
+    const ac = computeDistance(A, C).value ?? 0;
+    const bd = computeDistance(B, D).value ?? 0;
+
+    const lhs = ab * cd + ad * bc;
+    const rhs = ac * bd;
+
+    const bounds: GeoBoundableInput[] = [circle];
+    return {A, B, C, D, circle, bounds, lhs, rhs};
+  }, []);
+
+  const steps: DerivationStep[] = [
+    {
+      id: 'ptolemy',
+      left: 'AB\\cdot CD + AD\\cdot BC',
+      relation: '=',
+      right: 'AC\\cdot BD',
+      note: 'Tứ giác nội tiếp ABCD đạt dấu bằng trong bất đẳng thức Ptolemy.',
+      accent: 'highlight',
+      delayFrames: 8,
+    },
+    {
+      id: 'verify',
+      left: `${model.lhs.toFixed(3)}`,
+      relation: '=',
+      right: `${model.rhs.toFixed(3)}`,
+      note: 'Hai vế trùng khớp hoàn toàn bằng computeDistance của fastgeo.',
+      accent: 'result',
+      delayFrames: 64,
+    },
+  ];
+
+  return (
+    <SplitFrame
+      ratio={[1.2, 1]}
+      left={
+        <Fade inFrames={12}>
+          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa định lý Ptolemy bằng fastgeo">
+            <GeoCircle circle={model.circle} stroke={theme.colors.textMuted} dashed strokeWidth={1.8} delayFrames={4} durationFrames={22} label="(O)" />
+            <GeoSegment from={model.A} to={model.B} color={palette[0]} strokeWidth={2.5} delayFrames={10} durationFrames={20} />
+            <GeoSegment from={model.C} to={model.D} color={palette[0]} strokeWidth={2.5} delayFrames={12} durationFrames={20} />
+            <GeoSegment from={model.A} to={model.D} color={palette[2]} strokeWidth={2.5} delayFrames={14} durationFrames={20} />
+            <GeoSegment from={model.B} to={model.C} color={palette[2]} strokeWidth={2.5} delayFrames={16} durationFrames={20} />
+            <GeoSegment from={model.A} to={model.C} color={palette[1]} strokeWidth={2.5} delayFrames={36} durationFrames={20} />
+            <GeoSegment from={model.B} to={model.D} color={palette[1]} strokeWidth={2.5} delayFrames={40} durationFrames={20} />
+
+            <GeoPoint at={model.A} label="A" color={theme.colors.textPrimary} radius={6} delayFrames={8} />
+            <GeoPoint at={model.B} label="B" color={theme.colors.textPrimary} radius={6} delayFrames={10} />
+            <GeoPoint at={model.C} label="C" color={theme.colors.textPrimary} radius={6} delayFrames={12} />
+            <GeoPoint at={model.D} label="D" color={theme.colors.textPrimary} radius={6} delayFrames={14} />
+          </GeometryCanvas>
+        </Fade>
+      }
+      right={
+        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
+          <StepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
+          <Fade delayFrames={76} inFrames={18}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+              <div>Hình học HSG · 3.2 Định lý Ptolemy (100% fastgeo)</div>
+              <strong style={{color: theme.colors.success}}>AB·CD + AD·BC = {model.lhs.toFixed(4)} = AC·BD ({model.rhs.toFixed(4)})</strong>
+            </div>
+          </Fade>
+        </div>
+      }
+    />
+  );
+};
+
+export const HsgPtolemy: React.FC = () => (
+  <StageLayout>
+    <Sequence from={0} durationInFrames={50}>
+      <TitleCard title="Định lý Ptolemy" subtitle="AB·CD + AD·BC = AC·BD trong tứ giác nội tiếp" fadeInFrames={15} fadeOutEndFrames={10} totalFrames={50} />
+    </Sequence>
+    <Sequence from={50} durationInFrames={HSG_PTOLEMY_DURATION_FRAMES - 50}>
+      <HsgPtolemyScene />
+    </Sequence>
+  </StageLayout>
+);

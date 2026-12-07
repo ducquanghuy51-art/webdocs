@@ -1,0 +1,6 @@
+{
+  "name": "Definite Integral Remotion Video",
+  "description": "A 6-second 1920x1080 30fps Remotion animation explaining the definite integral of f(x) = x² from x=0 to x=2.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

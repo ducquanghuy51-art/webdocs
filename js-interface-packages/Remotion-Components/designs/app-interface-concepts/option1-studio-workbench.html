@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Option 1 — Studio Workbench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 1440px; height: 900px; overflow: hidden;
+    background: #0B0D11; color: #F1F5F9;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .app { display: flex; flex-direction: column; width: 1440px; height: 900px; }
+
+  /* Top Header */
+  .header {
+    height: 50px; flex-shrink: 0;
+    background: #10131A; border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 26px; height: 26px; border-radius: 7px;
+    background: linear-gradient(135deg, #0EA5E9, #2563EB);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 10px rgba(14,165,233,0.35);
+  }
+  .brand-title { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; color: #F8FAFC; }
+  .mode-tabs {
+    display: flex; align-items: center; gap: 2px; margin-left: 16px;
+    background: #090B0F; padding: 3px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.07);
+  }
+  .mode-tab {
+    padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    color: #94A3B8; display: flex; align-items: center; gap: 6px;
+  }
+  .mode-tab.active { background: #1E2430; color: #F8FAFC; box-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  .count-pill { font-size: 10px; color: #64748B; font-weight: 500; }
+  .mode-tab.active .count-pill { color: #38BDF8; }
+
+  .search-bar {
+    width: 340px; height: 32px; background: #090B0F;
+    border: 1px solid rgba(255,255,255,0.09); border-radius: 8px;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 10px;
+    color: #64748B; font-size: 12px;
+  }
+  .kbd {
+    font-size: 10px; padding: 2px 6px; border-radius: 4px;
+    background: #171B24; border: 1px solid rgba(255,255,255,0.08); color: #94A3B8;
+  }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .btn-ghost {
+    height: 30px; padding: 0 10px; border-radius: 7px; font-size: 12px; font-weight: 500;
+    color: #CBD5E1; background: #171B24; border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .btn-primary {
+    height: 30px; padding: 0 12px; border-radius: 7px; font-size: 12px; font-weight: 600;
+    color: #090B0F; background: #38BDF8;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* Body 3-pane */
+  .body { flex: 1; display: flex; min-height: 0; }
+
+  /* Left Sidebar */
+  .sidebar {
+    width: 264px; flex-shrink: 0; background: #0F1218;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    display: flex; flex-direction: column;
+  }
+  .sidebar-filters {
+    padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .filter-row { display: flex; gap: 4px; }
+  .chip {
+    flex: 1; text-align: center; padding: 4px 0; border-radius: 6px;
+    font-size: 11px; font-weight: 500; color: #94A3B8; background: #161A23;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .chip.active { background: rgba(56,189,248,0.14); color: #38BDF8; border-color: rgba(56,189,248,0.35); }
+  .filter-select {
+    height: 28px; background: #161A23; border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 6px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; color: #CBD5E1;
+  }
+
+  .tree { flex: 1; padding: 10px 8px; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+  .tree-group {
+    padding: 6px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+    color: #94A3B8; display: flex; align-items: center; justify-content: space-between;
+  }
+  .tree-group.open { color: #E2E8F0; }
+  .tree-items { padding-left: 12px; display: flex; flex-direction: column; gap: 2px; margin-bottom: 6px; }
+  .tree-item {
+    padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 500;
+    color: #94A3B8; display: flex; align-items: center; justify-content: space-between;
+  }
+  .tree-item.active {
+    background: rgba(56,189,248,0.12); color: #38BDF8; font-weight: 600;
+    border-left: 2px solid #38BDF8;
+  }
+  .badge-fast {
+    font-size: 9px; padding: 1px 5px; border-radius: 4px;
+    background: rgba(16,185,129,0.14); color: #34D399; font-weight: 600;
+  }
+
+  /* Center Stage */
+  .stage-area {
+    flex: 1; min-width: 0; background: #090B0F;
+    background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: flex; flex-direction: column; padding: 16px 24px; gap: 14px;
+  }
+  .stage-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(16,19,26,0.9); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 6px 10px;
+  }
+  .seg { display: flex; gap: 2px; background: #0B0D11; padding: 2px; border-radius: 7px; }
+  .seg-btn { padding: 4px 9px; border-radius: 5px; font-size: 11px; color: #94A3B8; font-weight: 500; }
+  .seg-btn.active { background: #1E2430; color: #F8FAFC; font-weight: 600; }
+  .theme-dots { display: flex; align-items: center; gap: 6px; padding: 0 8px; }
+  .dot { width: 14px; height: 14px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.2); }
+  .dot.active { box-shadow: 0 0 0 2px #0B0D11, 0 0 0 3.5px #38BDF8; }
+
+  .player-wrap {
+    flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0;
+  }
+  .player-frame {
+    width: 100%; max-width: 780px; aspect-ratio: 16/9;
+    background: #0F141D; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    display: flex; flex-direction: column; overflow: hidden; position: relative;
+  }
+  .player-content {
+    flex: 1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; padding: 26px 30px; align-items: center;
+  }
+  .player-controls {
+    height: 36px; background: rgba(9,11,15,0.88); border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 12px; padding: 0 14px;
+  }
+  .scrubber { flex: 1; height: 4px; background: #1E293B; border-radius: 99px; position: relative; }
+  .scrubber-fill { width: 42%; height: 100%; background: #38BDF8; border-radius: 99px; }
+
+  /* Right Inspector */
+  .inspector {
+    width: 336px; flex-shrink: 0; background: #0F1218;
+    border-left: 1px solid rgba(255,255,255,0.08);
+    display: flex; flex-direction: column;
+  }
+  .insp-tabs {
+    display: flex; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 0 12px; gap: 16px;
+  }
+  .insp-tab {
+    padding: 12px 2px; font-size: 12px; font-weight: 600; color: #64748B;
+    border-bottom: 2px solid transparent;
+  }
+  .insp-tab.active { color: #38BDF8; border-bottom-color: #38BDF8; }
+  .insp-body { padding: 14px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+  .insp-meta {
+    background: #141821; border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; padding: 12px;
+  }
+  .prop-list { display: flex; flex-direction: column; gap: 8px; }
+  .prop-row {
+    background: #141821; border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .prop-head { display: flex; align-items: center; justify-content: space-between; }
+  .prop-name { font-size: 12px; font-weight: 600; color: #E2E8F0; }
+  .prop-type { font-size: 10px; color: #38BDF8; background: rgba(56,189,248,0.1); padding: 2px 6px; border-radius: 4px; }
+  .prop-desc { font-size: 11px; color: #94A3B8; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+      </div>
+      <span class="brand-title">Remotion Studio</span>
+      <div class="mode-tabs">
+        <div class="mode-tab active">Examples <span class="count-pill mono">104</span></div>
+        <div class="mode-tab">Components <span class="count-pill mono">155</span></div>
+      </div>
+    </div>
+
+    <div class="search-bar">
+      <span style="display:flex;align-items:center;gap:8px;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        Tìm bài giảng, định lý, @lib/*...
+      </span>
+      <span class="kbd mono">Ctrl K</span>
+    </div>
+
+    <div class="header-actions">
+      <div class="btn-ghost">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+        Grid View
+      </div>
+      <div class="btn-primary">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        Copy Usage
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+    <aside class="sidebar">
+      <div class="sidebar-filters">
+        <div class="filter-row">
+          <div class="chip active">All</div>
+          <div class="chip mono">16:9</div>
+          <div class="chip mono">9:16</div>
+          <div class="chip mono">4:5</div>
+          <div class="chip mono">1:1</div>
+        </div>
+        <div class="filter-select">
+          <span>Cấp độ: <strong>Tất cả (104)</strong></span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </div>
+
+      <div class="tree">
+        <div class="tree-group open">
+          <span>▾ Hình học HSG</span>
+          <span class="mono" style="font-size:10px;color:#64748B;">18</span>
+        </div>
+        <div class="tree-items">
+          <div class="tree-item"><span>Định lý Menelaus</span><span class="badge-fast">fast*</span></div>
+          <div class="tree-item"><span>Trục đẳng phương</span><span class="badge-fast">fast*</span></div>
+          <div class="tree-item active"><span>Định lý Ptolemy</span><span class="badge-fast">fast*</span></div>
+          <div class="tree-item"><span>Đường tròn Euler 9 điểm</span><span class="badge-fast">fast*</span></div>
+          <div class="tree-item"><span>Định lý Feuerbach</span><span class="badge-fast">fast*</span></div>
+        </div>
+        <div class="tree-group"><span>▸ Hình học THCS</span><span class="mono" style="font-size:10px;color:#64748B;">17</span></div>
+        <div class="tree-group"><span>▸ Hình học THPT</span><span class="mono" style="font-size:10px;color:#64748B;">16</span></div>
+        <div class="tree-group"><span>▸ Hình học Olympiad</span><span class="mono" style="font-size:10px;color:#64748B;">24</span></div>
+        <div class="tree-group"><span>▸ Giải tích (FastCalc)</span><span class="mono" style="font-size:10px;color:#64748B;">10</span></div>
+        <div class="tree-group"><span>▸ Tổng hợp &amp; Xác suất</span><span class="mono" style="font-size:10px;color:#64748B;">19</span></div>
+      </div>
+    </aside>
+
+    <main class="stage-area">
+      <div class="stage-toolbar">
+        <div class="seg mono">
+          <div class="seg-btn active">16:9</div>
+          <div class="seg-btn">9:16</div>
+          <div class="seg-btn">4:5</div>
+          <div class="seg-btn">1:1</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="theme-dots">
+            <span class="dot active" style="background:#0B0D11"></span>
+            <span class="dot" style="background:#F8FAFC"></span>
+            <span class="dot" style="background:#FAF5E8"></span>
+            <span class="dot" style="background:#000000"></span>
+          </div>
+          <div class="btn-ghost" style="height:26px;font-size:11px;">HUD Overlay</div>
+          <div class="btn-ghost" style="height:26px;font-size:11px;">Replay</div>
+        </div>
+      </div>
+
+      <div class="player-wrap">
+        <div class="player-frame">
+          <div class="player-content">
+            <!-- Geometry SVG -->
+            <svg viewBox="0 0 280 240" width="100%" height="100%">
+              <circle cx="140" cy="120" r="88" fill="rgba(56,189,248,0.05)" stroke="#38BDF8" stroke-width="2" />
+              <polygon points="90,48 214,72 195,190 66,158" fill="rgba(56,189,248,0.08)" stroke="#E2E8F0" stroke-width="2" />
+              <line x1="90" y1="48" x2="195" y2="190" stroke="#F59E0B" stroke-width="2.2" stroke-dasharray="5 3" />
+              <line x1="214" y1="72" x2="66" y2="158" stroke="#F59E0B" stroke-width="2.2" stroke-dasharray="5 3" />
+              <circle cx="90" cy="48" r="4" fill="#38BDF8" />
+              <circle cx="214" cy="72" r="4" fill="#38BDF8" />
+              <circle cx="195" cy="190" r="4" fill="#38BDF8" />
+              <circle cx="66" cy="158" r="4" fill="#38BDF8" />
+              <text x="76" y="40" fill="#F8FAFC" font-size="13" font-weight="600">A</text>
+              <text x="220" y="72" fill="#F8FAFC" font-size="13" font-weight="600">B</text>
+              <text x="201" y="203" fill="#F8FAFC" font-size="13" font-weight="600">C</text>
+              <text x="48" y="164" fill="#F8FAFC" font-size="13" font-weight="600">D</text>
+            </svg>
+            <!-- Formula Panel -->
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#38BDF8;font-weight:700;">Tứ giác nội tiếp</div>
+              <div style="font-size:20px;font-weight:700;color:#F8FAFC;line-height:1.25;">Định lý Ptolemy</div>
+              <div style="font-size:12px;color:#94A3B8;line-height:1.5;">Tích hai đường chéo bằng tổng tích hai cặp cạnh đối tương ứng.</div>
+              <div class="mono" style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);border-radius:8px;padding:10px 12px;font-size:13px;color:#FCD34D;font-weight:600;">
+                AC · BD = AB · CD + AD · BC
+              </div>
+            </div>
+          </div>
+          <div class="player-controls">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#F8FAFC"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <div class="scrubber"><div class="scrubber-fill"></div></div>
+            <span class="mono" style="font-size:11px;color:#94A3B8;">126 / 300f · 30fps</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="inspector">
+      <div class="insp-tabs">
+        <div class="insp-tab active">Props</div>
+        <div class="insp-tab">Code &amp; API</div>
+        <div class="insp-tab">Scenes (4)</div>
+      </div>
+      <div class="insp-body">
+        <div class="insp-meta">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-size:13px;font-weight:700;color:#F8FAFC;">Định lý Ptolemy</span>
+            <span class="badge-fast">100% fastgeo</span>
+          </div>
+          <div class="mono" style="font-size:10px;color:#64748B;">src/examples/FastGeo_HSG_02c_DinhLyPtolemy.tsx</div>
+          <div class="mono" style="font-size:11px;color:#94A3B8;margin-top:6px;">1920×1080 · 30fps · 10.0s</div>
+        </div>
+
+        <div style="font-size:11px;font-weight:600;color:#64748B;text-transform:uppercase;letter-spacing:0.06em;">Component Inputs</div>
+        <div class="prop-list">
+          <div class="prop-row">
+            <div class="prop-head"><span class="prop-name mono">circleRadius</span><span class="prop-type mono">number</span></div>
+            <div class="prop-desc">Bán kính đường tròn ngoại tiếp tứ giác ABCD (mặc định: 260).</div>
+          </div>
+          <div class="prop-row">
+            <div class="prop-head"><span class="prop-name mono">showDiagonals</span><span class="prop-type mono">boolean</span></div>
+            <div class="prop-desc">Hiển thị hai đường chéo AC, BD kèm nhãn độ dài.</div>
+          </div>
+          <div class="prop-row">
+            <div class="prop-head"><span class="prop-name mono">highlightColor</span><span class="prop-type mono">string</span></div>
+            <div class="prop-desc">Màu nhấn đọc từ <code class="mono" style="color:#CBD5E1;">useVideoTheme()</code>.</div>
+          </div>
+          <div class="prop-row">
+            <div class="prop-head"><span class="prop-name mono">safeArea</span><span class="prop-type mono">'broadcast' | 'social'</span></div>
+            <div class="prop-desc">Tự điều chỉnh vùng an toàn khi chuyển sang 9:16.</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>
