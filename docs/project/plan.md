@@ -220,7 +220,7 @@ Thứ tự M0 và M1 đã đổi để có trang xem sớm. Đóng gói, đăng 
 | **M7** (**đã đóng 03/12/2026**) | Theme `modern`, xem mục "M7: theme `modern`" | Nhóm 1 đến 5 đạt |
 | **M8** (**đã đóng 07/12/2026**) | Theme `notebook`, xem mục "M8: theme `notebook`" | Nhóm 1 đến 5 đạt |
 | **M9** (**đã đóng 07/12/2026**) | Web Docs chạy chung: lệnh chạy chung ở gốc, cập nhật FastDocs bằng một lệnh, gỡ tích hợp `fast*` cũ khỏi mdx-book, xem mục "M9: Web Docs chạy chung" | Nhóm 1 đến 3 đạt |
-| **M10** (đang làm; nhóm 1 chờ bạn kiểm) | Lật trang, xem mục "M10: lật trang" | Nhóm 1 đến 3 đạt |
+| **M10** (đang làm; nhóm 1 Đạt, nhóm 2 chờ duyệt) | Lật trang, xem mục "M10: lật trang" | Nhóm 1 đến 3 đạt |
 | **Về sau** | Ghi chú, thanh toán tự động cho web bán sách | |
 
 **Bản dùng được đầu tiên gồm M0, M1, M2.**
@@ -2784,7 +2784,7 @@ Bảng này cụ thể hóa dòng "3. Khối nền". Kiểu dáng lấy từ b�
 - Các bảng trên không đánh giá được chất lượng mã bên trong. Muốn có ý kiến khác, có thể nhờ một công cụ AI khác đọc và nhận xét (chỉ đọc, không sửa).
 - Bước không đạt: AI sửa trong phạm vi bước đó. Nếu cần bỏ, dùng git quay về mốc của bước trước.
 
-### M10: lật trang (duyệt 07/12/2026 với L1-A, L2 trượt ngang, L3 như đề xuất; nhóm 1 chờ bạn kiểm)
+### M10: lật trang (duyệt 07/12/2026 với L1-A, L2 trượt ngang, L3 như đề xuất; nhóm 1 Đạt; nhóm 2 chờ duyệt tiêu chí)
 
 Việc lấy từ dòng "Về sau", chủ dự án chọn ngày 07/12/2026. **Lật trang** là một cách đọc thứ hai bên cạnh cuộn dọc: bài chia thành các "trang" bằng đúng một màn hình, bấm hoặc vuốt để sang trang. Cuộn dọc vẫn là mặc định, không đổi.
 
@@ -2798,7 +2798,7 @@ Việc lấy từ dòng "Về sau", chủ dự án chọn ngày 07/12/2026. **L�
 - **L2. Hiệu ứng khi sang trang.** **(đề xuất) trượt ngang nhanh** (tự tắt khi máy bật "giảm chuyển động"). Cách khác: không hiệu ứng (nhanh nhất), hoặc lật 3D giả như giấy (đẹp nhưng nặng, dễ giật trên máy yếu, mất thêm một nhóm việc).
 - **L3. Nơi bật.** **(đề xuất) nút "Lật trang / Cuộn" trong bảng "Tùy chọn đọc"** (cùng chỗ với cỡ chữ và chế độ màu), nhớ lựa chọn như các tùy chọn đó. Mặc định vẫn là cuộn.
 
-#### Nhóm 1: nền (viết theo L1-A, L2 trượt, L3; **làm xong 07/12/2026, gói 0.34.0, chờ bạn kiểm**)
+#### Nhóm 1: nền (viết theo L1-A, L2 trượt, L3; **Đạt 07/12/2026, gói 0.34.0**)
 
 **Việc AI làm:** chế độ lật trang cho một bài: chia trang, nút "Trước/Sau", phím mũi tên và Page Up/Down, vuốt ngang trên điện thoại, số trang "3 / 12", hết trang cuối của bài thì nút "Sau" sang bài kế (như thanh đi lại hiện có). Tùy chọn bật/tắt trong "Tùy chọn đọc". Cho cả ba theme (`classic`, `modern`, `notebook`) và ba chế độ màu.
 
@@ -2819,9 +2819,41 @@ Việc lấy từ dòng "Về sau", chủ dự án chọn ngày 07/12/2026. **L�
 | 5 | Sang trang cuối bấm Sau | Chuyển sang bài kế |
 | 6 | Chọn "Cuộn" | Về cuộn dọc như trước |
 
-#### Nhóm 2: ăn khớp với tính năng khác (tiêu chí viết kỹ khi nhóm 1 đạt)
+#### Nhóm 2: ăn khớp với tính năng khác (tiêu chí viết 07/12/2026, chờ duyệt)
 
-Mục lục, liên kết nội bộ (`#fig-...`, tham chiếu chéo), kết quả tìm kiếm, nhớ vị trí đọc, tiến độ, khối tương tác (mô phỏng, video, âm thanh, 3D), bài khóa và trang xem thử, in. Mỗi tính năng phải nhảy đúng trang chứa phần tử, không lộ nội dung khóa.
+**Khảo sát trước khi viết:** trình đọc hiện **không có** tính năng "nhớ vị trí đang đọc" (chỉ có "đã học" từng bài), nên mục "nhớ vị trí đọc" trong bản nháp trước **bỏ ra**: làm mới sẽ là thêm tính năng, không thuộc mốc này. Bản in không thuộc mốc (mục 1: chưa làm in).
+
+**Việc AI làm:**
+
+1. **Nhảy đúng trang.** Bấm liên kết nội bộ (`Hình 1.1`, `Bảng 2.1`, tham chiếu chéo, mục trong "Mục lục" của bài, "Đi tới" ở ô xem nhanh) thì sang trang chứa đích, số trang đúng, đích hiện trong màn hình. Mở bài bằng địa chỉ có `#đích` (từ kết quả tìm kiếm, mục lục sách) thì vào thẳng trang đó. Đích nằm trong tab hay gợi ý đang ẩn thì mở phần đó trước (như chế độ cuộn).
+2. **Số trang luôn khớp màn hình.** Trang đổi vì lý do khác (bấm Tab tới một nút ở trang khác, trình duyệt tự cuộn tới ô đang chọn) thì số trang đổi theo.
+3. **Không giành phím của khối khác.** Phím ← → khi đang ở trong ô nhập, video, âm thanh, thanh trượt, hay hàng tab (nhiều cách giải, lời giải) thì dành cho khối đó, không lật trang.
+4. **Khối tương tác.** Mô phỏng, video, âm thanh, hình 3D, cấu tạo phân tử nằm trọn một trang, chạy bình thường, không bị cắt hay che bởi thanh lật trang. Ô xem nhanh dẫn chiếu hiện đủ, không bị cắt ở mép trang.
+5. **Tiến độ.** Nút "Đánh dấu đã học" và "Bài sau" vẫn dùng được (nằm dưới thanh lật trang như hiện nay, kéo trang xuống để thấy); đánh dấu xong, mục lục sách hiện ✓ như chế độ cuộn.
+6. **Bài khóa và xem thử.** Bài chưa có quyền hiện màn hình khóa như cũ khi bật lật trang; chế độ lật trang **không đưa thêm nội dung bài khóa** xuống máy (không thêm dữ liệu, không thêm yêu cầu mạng).
+7. **Ba theme, ba chế độ màu, điện thoại** như nhóm 1.
+
+**Đạt được:** đọc trọn `calculus-models` (cả bài có bảng, hình, mô phỏng, nhiều cách giải, ô xem nhanh) bằng lật trang, đi qua mọi liên kết nội bộ mà không lạc trang.
+
+**Chưa có:** nhớ vị trí đang đọc; bản in; điện thoại thật.
+
+**Kiểm bằng cách nào:** test hàm tìm trang chứa đích (đáp án tính tay: đích ở hoành độ nào thì trang nào); test phím bị bỏ qua đúng ở các phần tử nêu trên; test chế độ lật trang không sinh thêm dữ liệu cho bài khóa (khung HTML bài khóa ở hai chế độ giống nhau); `npm run check`, `npm run test:host` đạt; AI mở trình duyệt đi qua từng liên kết nội bộ của `calculus-models` và `block-samples` ở lật trang, thử Tab, thử phím trong tab lời giải và video, xem ba theme và khung điện thoại.
+
+##### Chủ dự án tự kiểm (nhóm 2)
+
+| # | Thao tác | Phải thấy |
+|---|---|---|
+| 1 | Bật Lật trang, mở bài "Tiếp tuyến và đạo hàm", ở trang 1 bấm liên kết "Bảng 2.1" | Sang đúng trang có Bảng 2.1; số trang đổi |
+| 2 | Mở "Mục lục" của bài, bấm một mục `##` ở cuối bài | Sang trang chứa mục đó |
+| 3 | Ở trang sau, tải lại trang (F5) | Vẫn ở chế độ lật trang, về trang 1 của bài (không có tính năng nhớ vị trí) |
+| 4 | Dùng ô Tìm, bấm một kết quả trỏ vào giữa bài | Mở bài ở đúng trang chứa đoạn đó |
+| 5 | Bài có tab "Nhiều cách giải": bấm vào tab, bấm ← → | Đổi tab, **không** lật trang |
+| 6 | Bấm Tab nhiều lần cho tới nút ở trang sau | Trang đổi theo, số trang đúng |
+| 7 | Mở bài có video hoặc mô phỏng | Hiện trọn trên một trang, chạy được |
+| 8 | Sang trang cuối, kéo xuống bấm "Đánh dấu đã học", mở mục lục sách | Hiện ✓ |
+| 9 | Khách mở bài khóa khi đang ở Lật trang | Chỉ màn hình khóa, không chữ nào của bài |
+
+**Không kiểm được:** điện thoại thật, Firefox, Safari, trình đọc màn hình.
 
 #### Nhóm 3: xem tổng thể
 
