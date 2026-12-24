@@ -1,6 +1,6 @@
 # Kế hoạch `plan-081`: Chương trình chuẩn hóa triệt để JSAtlas và 12 package
 
-- **Trạng thái:** 🟡 GĐ0–GĐ5 hoàn tất; GĐ6–GĐ8 chưa bắt đầu.
+- **Trạng thái:** 🟡 GĐ0–GĐ6 hoàn tất; GĐ7–GĐ8 chưa bắt đầu.
 - **Ngày tạo:** 2026-12-21
 - **Phạm vi:** JSAtlas và 12 package trong `js-compute-packages`; downstream integrations được kiểm kê/điều phối trước breaking release, thay đổi code dự án khác cần kế hoạch và sự đồng thuận riêng
 - **Tiền nhiệm (Trước đó):** [rev-110 — Kiểm toán chuẩn hóa toàn bộ 12 package JSAtlas](../reviews/rev-110_2026-12-21_kiem-toan-chuan-hoa-toan-bo-12-goi-jsatlas.md) · [plan-080 — GĐ1 hợp đồng SceneIR/SVG/Canvas](plan-080_2026-12-21_chuan-hoa-hop-dong-sceneir-va-renderer-12-goi.md)
@@ -119,14 +119,14 @@ These are **consumer identities**, not edits to those projects. The user confirm
 - [x] Đóng R110-08 đến R110-11; tạo gate ngăn drift tái diễn.
 - **Nghiệm thu:** Plan-084 ordering/API-manifest/test-runner/performance gates sẵn sàng; downstream register đủ owner và budget gate có evidence. Đạt theo [rev-113](../reviews/rev-113_2026-12-24_nghiem-thu-plan-081-gd5.md); phát hành major còn chờ xác nhận downstream.
 
-### Giai đoạn 6 — Integrated cross-package acceptance — ⬜ Chưa bắt đầu
+### Giai đoạn 6 — Integrated cross-package acceptance — ✅ Hoàn thành
 
-- [ ] Chạy đúng thứ tự: package lint/typecheck → package tests → package build → API/SceneIR validators → JSAtlas sync → all-output-kind examples → JSAtlas lint/build → browser matrix.
-- [ ] Xác nhận mọi generated catalog được sinh idempotent từ source mới và không còn stale module caches.
-- [ ] Browser-check representative graphics/output route ở từng domain; tất cả 12 package được route/sample smoke, SVG/Canvas/SceneIR/error/no-preview states được quan sát.
-- [ ] Đo route loading/bundle budget và so baseline; kiểm keyboard/accessible labels, responsive preview, counts và source badges.
-- [ ] Xác nhận upstream package export tables, `api-surface.json`, guides, MWE registry, catalog, examples, worker và UI đều trỏ cùng contract version.
-- **Nghiệm thu:** Toàn bộ R110-01…R110-11 có evidence link; suite không có skipped package/kind; mọi exception đã bị xóa hoặc chương trình còn mở.
+- [x] Chạy đúng thứ tự: package lint/typecheck → package tests → package build → API/SceneIR validators → JSAtlas sync → all-output-kind examples → JSAtlas lint/build → browser matrix.
+- [x] Xác nhận mọi generated catalog được sinh idempotent từ source mới và không còn stale module caches.
+- [x] Browser-check representative graphics/output route ở từng domain; tất cả 12 package được route/sample smoke, SVG/Canvas/SceneIR/error/no-preview states được quan sát.
+- [x] Đo route loading/bundle budget và so baseline; kiểm keyboard/accessible labels, responsive preview, counts và source badges.
+- [x] Xác nhận upstream package export tables, `api-surface.json`, guides, MWE registry, catalog, examples, worker và UI đều trỏ cùng contract version.
+- **Nghiệm thu:** Toàn bộ R110-01…R110-11 có evidence link; suite không có skipped package/kind; mọi exception đã bị xóa hoặc chương trình còn mở. Đạt theo [rev-114](../reviews/rev-114_2026-12-24_nghiem-thu-plan-081-gd6.md).
 
 ### Giai đoạn 7 — Breaking release/cutover gate — ⬜ Chưa bắt đầu
 

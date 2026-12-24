@@ -86,42 +86,36 @@ Hỗ trợ kiểm tra tương phản WCAG trực tiếp qua `contrastRatio(spec.
 ## 2. Đầu ra Đồ họa Trung gian (`./ir`) & Drivers (`./svg`, `./canvas`)
 
 ### 2.1. `SceneIR` (Cấu trúc trung gian thống nhất)
-Hàm `buildScene(input, options)` của cả 4 gói đều trả về `SceneIR`:
+Hợp đồng chuẩn tắc là [design-003](../design/api/design-003_2026-12-21_sceneir-svg-canvas-contract.md). Mọi builder của 12 gói trả cùng một envelope, đủ mười khóa, bất biến sâu:
 
 ```ts
-export type Point2D = readonly [x: number, y: number];
-
-export interface Bounds {
-  readonly x: readonly [number, number];
-  readonly y: readonly [number, number];
+export interface SceneViewport {
+  readonly x: readonly [min: number, max: number];
+  readonly y: readonly [min: number, max: number];
+  readonly padding: readonly [top: number, right: number, bottom: number, left: number];
 }
 
-export interface Viewport {
-  readonly width: number;
-  readonly height: number;
-  readonly padding: number;
-  readonly bounds: Bounds;
-  readonly grid: boolean;
-  readonly xTicks: { readonly step: number; readonly values: readonly number[] };
-  readonly yTicks: { readonly step: number; readonly values: readonly number[] };
-}
-
-export interface Layer {
-  readonly kind: 'layer';
+export interface SceneLayerBase {
   readonly id: string;
-  readonly primitives: readonly ScenePrimitive[];
+  readonly kind: string;
+  readonly visible: boolean;
 }
 
 export interface SceneIR {
-  readonly kind: 'scene';
-  readonly theme: string;
-  readonly title?: string;
+  readonly kind: 'scene-ir';
+  readonly schemaVersion: 1;
+  readonly packageId: PackageId;
   readonly width: number;
   readonly height: number;
-  readonly viewport: Viewport;
-  readonly layers: readonly Layer[];
+  readonly themeId: string;
+  readonly viewport: SceneViewport;
+  readonly layers: readonly SceneLayer[];
+  readonly title: string | null;
+  readonly metadata: Readonly<Record<string, SceneMetadataValue>>;
 }
 ```
+
+`SceneLayer` là union riêng của từng gói, mở rộng `SceneLayerBase`. Renderer chỉ nhận scene đúng `packageId` của nó; shape khác bị từ chối.
 
 5 loại `ScenePrimitive` nằm trong `layer.primitives` (phân biệt bằng `kind`):
 - `'line'`: `{ from: Point2D, to: Point2D, stroke?, width?, dash?, opacity? }`
@@ -143,11 +137,13 @@ export interface SceneIR {
   Dùng để render lớp phủ KaTeX (`<foreignObject>` hoặc HTML overlay tuyệt đối theo tọa độ `pixel`) trên React / Remotion / SlideKit.
 
 ### 2.3. Driver đầu ra (`./svg`, `./canvas`)
-- **`renderSvg(sceneOrTarget, options?)` (`./svg`):** Trả về `string` (`<svg ...>...</svg>`), chạy được ở cả Browser và SSR/Node. `options` gồm `{ theme?, includeBackground?, ariaLabel?, className? }`.
-- **`renderCanvas(sceneOrTarget, target, options?)` (`./canvas`):** Nhận `HTMLCanvasElement` hoặc `Canvas2DContextLike`, trả về `CanvasRenderSummary`:
+- **`renderSvg(scene, options?)`** trả `string`, chạy được ở Browser và SSR/Node. `options`: `{ themeId?, background?, scale?, title?, description? }`.
+- **`renderCanvas(scene, target, options?)`** nhận canvas hoặc 2D context. `options`: `{ themeId?, background?, scale?, clear? }`. Trả:
   ```ts
-  { readonly width: number; readonly height: number; readonly drawCalls: number }
+  { readonly width: number; readonly height: number; readonly drawCalls: number; readonly layersRendered: number }
   ```
+- **Class tương ứng:** `new SvgDriver(defaults?).renderToString(scene, options?)` và `new CanvasDriver(defaults?).render(scene, target, options?)`.
+- `background: null` là nền trong suốt. Khóa tùy chọn lạ bị từ chối (`INVALID_OPTION`).
 
 ---
 
@@ -218,7 +214,7 @@ export interface SceneIR {
 
 1. **Tách bước Tính toán → `SceneIR` → Render:**
    - Gọi hàm tính toán (`create*`, `compute*`, `dijkstra`, `stat*`) trong `useMemo` (hoặc hàm thuần ngoài component).
-   - Truyền thực thể vào `buildScene(target, { width, height, theme })` để lấy `SceneIR`, rồi gọi `renderSvg(scene, { theme, includeBackground: false })` hoặc `renderCanvas(scene, canvasOrCtx, { dpr })`.
+   - Truyền thực thể vào `buildScene(target, { width, height, theme })` để lấy `SceneIR`, rồi gọi `renderSvg(scene, { themeId, background: null })` hoặc `renderCanvas(scene, canvasOrCtx, { scale })`.
 2. **Dùng `getSceneLatexLabels(scene)` cho công thức KaTeX:**
    - Nếu cần chữ toán sắc nét bằng KaTeX thay cho `<text>` SVG thuần, đọc tọa độ `pixel` từ `getSceneLatexLabels(scene)` và phủ lớp KaTeX lên trên.
 3. **Luôn bọc kiểm tra lỗi bằng `isFast*Error`:**

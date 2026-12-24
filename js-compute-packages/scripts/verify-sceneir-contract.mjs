@@ -122,6 +122,27 @@ for (const packageId of packages) {
       [{ ...scene, viewport: { ...scene.viewport, x: [1, 0] } }, 'INVALID_SCENE'],
       [{ ...scene, layers: [{ id: 'future', kind: 'future', visible: true, primitives: [] }] }, 'UNSUPPORTED_LAYER'],
     ];
+    // Các dạng SceneIR cũ liệt kê ở rev-110: phải bị từ chối, không được đoán shape.
+    const { kind: _kind, ...noKind } = scene;
+    const { schemaVersion: _schemaVersion, ...noVersion } = scene;
+    const { packageId: _packageId, themeId: _themeId, ...anonymous } = scene;
+    const legacyScenes = [
+      { ...scene, kind: 'scene' },
+      noKind,
+      { ...noVersion, version: '2.0' },
+      noVersion,
+      { ...anonymous, themeId: scene.themeId, package: packageId },
+      { ...anonymous, packageId, theme: 'sgk-vietnam' },
+      { ...anonymous, packageId, theme: { id: 'sgk-vietnam' } },
+      { ...scene, latexLabels: [] },
+      { ...scene, meta: {} },
+      { ...scene, viewport: { width: 640, height: 400, bounds: { x: [0, 1], y: [0, 1] } } },
+    ];
+    for (const legacy of legacyScenes) {
+      const rejected = (error) => typeof error.code === 'string' && error.code !== 'RENDER_FAILED';
+      assert.throws(() => svg.renderSvg(legacy), rejected);
+      assert.throws(() => canvas.renderCanvas(legacy, createContext()), rejected);
+    }
     for (const [invalid, code] of invalidScenes) {
       assert.throws(() => svg.renderSvg(invalid), (error) => error.code === code);
       assert.throws(() => canvas.renderCanvas(invalid, createContext()), (error) => error.code === code);

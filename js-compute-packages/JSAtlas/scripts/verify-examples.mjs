@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkItem, loadCatalog, publicItems } from './lib/check-catalog.mjs';
 import { readPackageDeclarations } from './lib/declarations.mjs';
-import { previewOfResult, runExample } from './lib/run-example.mjs';
+import { crossMediumRenders, previewOfResult, runExample } from './lib/run-example.mjs';
 import { assertCanvasSummary, assertSceneIr, assertSvgDocument } from '../src/runtime/outputContract.mjs';
 import { LIBRARY_EXAMPLES_MAP } from './library-examples/index.mjs';
 import { composeFullExampleCode } from './library-examples/helpers.mjs';
@@ -112,6 +112,12 @@ for (const [libId, examples] of Object.entries(LIBRARY_EXAMPLES_MAP)) {
     }
   }
 }
+
+report.crossMedium = Object.fromEntries(crossMediumRenders);
+for (const id of PACKAGE_IDS.filter((p) => !only || p === only)) {
+  if (!report.crossMedium[id]) failureLines.push(`${id}: [RENDER] không có scene nào được render ở cả SVG và Canvas`);
+}
+console.log(`\nScene render cả SVG và Canvas: ${Object.entries(report.crossMedium).map(([k, v]) => `${k} ${v}`).join(', ')}`);
 
 const cell = (c) => `${c.pass}/${c.total}` + (c.fail ? ` (fail ${c.fail})` : '') + (c.skipped ? ` (skipped ${c.skipped})` : '');
 for (const [id, s] of Object.entries(report.packages)) {

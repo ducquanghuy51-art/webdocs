@@ -118,6 +118,24 @@ async function assertRenderable(scene, packageId) {
   assertSceneIr(scene, packageId);
   const { renderSvg } = await loadSpecifier(`${packageId}/svg`);
   assertSvgDocument(renderSvg(scene), 'renderSvg(scene)');
+  // Cùng một scene phải vẽ được ở cả hai môi trường.
+  const { renderCanvas } = await loadSpecifier(`${packageId}/canvas`);
+  const summary = renderCanvas(scene, recordingContext());
+  assertCanvasSummary(summary, 'renderCanvas(scene)');
+  if (scene.layers.some((layer) => layer.visible && layer.primitives?.length) && !(summary.drawCalls > 0)) {
+    throw new ContractError('CANVAS_NO_DRAW', 'renderCanvas(scene)', 'SVG dựng được nhưng Canvas không vẽ gì');
+  }
+  crossMediumRenders.set(packageId, (crossMediumRenders.get(packageId) ?? 0) + 1);
+}
+
+/** Số scene đã render cả SVG và Canvas, theo gói. */
+export const crossMediumRenders = new Map();
+
+function recordingContext() {
+  return new Proxy({}, {
+    get: (target, key) => (key === 'getContext' ? undefined : key in target ? target[key] : () => {}),
+    set: (target, key, value) => { target[key] = value; return true; },
+  });
 }
 
 /**

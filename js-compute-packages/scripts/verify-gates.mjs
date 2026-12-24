@@ -1,6 +1,6 @@
-// Chạy mọi gate theo thứ tự của plan-081 và ghi bằng chứng. Dừng ở gate đầu tiên bị fail.
+// Chạy mọi gate theo thứ tự của plan-081 GĐ6 và ghi bằng chứng. Dừng ở gate đầu tiên bị fail.
 //   node scripts/verify-gates.mjs [--no-browser]
-// Kết quả: artifacts/gates.json, artifacts/<gate>.log, artifacts/examples.json, artifacts/browser.json
+// Kết quả: artifacts/acceptance.json, artifacts/gates.json, artifacts/<gate>.log, artifacts/examples.json, artifacts/browser.json
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -17,11 +17,13 @@ const npm = (...args) => ['npm', args];
 const node = (...args) => [process.execPath, args];
 const gates = [
   ['lint', npm('run', 'lint:all')],
+  ['typecheck', npm('run', 'typecheck:all')],
   ['test', npm('run', 'test:all')],
   ['build', npm('run', 'build:all')],
   ['runner-smoke', npm('run', 'test:runner-smoke')],
   ['api-surface', npm('run', 'api:verify')],
   ['sceneir', npm('run', 'verify:sceneir')],
+  ['sync', node('scripts/verify-sync.mjs')],
   ['catalog-order', npm('run', 'guide:verify-order')],
   ['examples', node('JSAtlas/scripts/verify-examples.mjs', `--json=${path.join(out, 'examples.json')}`)],
   ['contract-fixtures', node('JSAtlas/scripts/verify-contract-fixtures.mjs')],
@@ -30,6 +32,8 @@ const gates = [
   ...(withBrowser ? [['browser', node('JSAtlas/scripts/browser-acceptance.mjs', `--json=${path.join(out, 'browser.json')}`)]] : []),
   ['structure', npm('run', 'verify:structure')],
   ['downstream', npm('run', 'downstream:verify')],
+  // Đối chiếu cuối cần báo cáo trình duyệt.
+  ...(withBrowser ? [['acceptance', node('scripts/verify-acceptance.mjs')]] : []),
 ];
 
 const report = {

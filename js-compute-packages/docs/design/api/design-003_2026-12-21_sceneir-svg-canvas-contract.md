@@ -4,7 +4,7 @@
 **Ngày lập:** 2026-12-21  
 **Áp dụng:** 12 package `fast*` và JSAtlas trong workspace JS-Compute Packages  
 **Căn cứ:** Giai đoạn 1 của [plan-080](../../../../docs/plans/plan-080_2026-12-21_chuan-hoa-hop-dong-sceneir-va-renderer-12-goi.md), phát hiện tại [rev-109](../../../../docs/reviews/rev-109_2026-12-21_kiem-toan-luong-do-hoa-va-svg-ir-jsatlas.md)  
-**Trạng thái:** Hợp đồng đích được chốt; triển khai thuộc GĐ2–GĐ4 của plan-080
+**Trạng thái:** Đã triển khai ở 12 gói và JSAtlas (plan-082, plan-083); SceneIR `schemaVersion: 1`
 
 ## 1. Quyết định chuẩn tắc
 

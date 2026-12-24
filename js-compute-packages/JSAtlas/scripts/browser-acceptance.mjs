@@ -11,26 +11,30 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const jsonPath = process.argv.find((arg) => arg.startsWith('--json='))?.slice(7);
 const axeSource = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 
-/** Mỗi gói: một route đồ họa và một route dữ liệu. */
+/** Mỗi gói: route đồ họa, route dữ liệu; gói có route đồ họa trả SVG/Canvas thì thêm một route builder SceneIR. */
 const ROUTES = {
-  fastgeo: ['renderSvg', 'computeArea'],
-  fastcalc: ['renderSvg', 'computeDerivative'],
-  fastgraph: ['renderSvg', 'dijkstra'],
-  faststats: ['renderSvg', 'statMean'],
+  fastgeo: ['renderSvg', 'computeArea', 'buildScene'],
+  fastcalc: ['renderSvg', 'computeDerivative', 'buildScene'],
+  fastgraph: ['renderSvg', 'dijkstra', 'buildScene'],
+  faststats: ['renderSvg', 'statMean', 'buildScene'],
   fastmechanicdynamics: ['buildProjectileScene', 'solveProjectileMotion'],
   fastthermodynamics: ['buildPistonScene', 'solveIdealGas'],
   fastelectromagnetics: ['buildElectricFieldScene', 'solveRlcSeries'],
-  fastnuclearquantum: ['buildBohrEnergyScene', 'computeDeBroglie'],
+  fastnuclearquantum: ['buildBohrEnergyScene', 'computeDeBroglie', 'buildRadioactiveDecayScene'],
   fastgeneralchemistry: ['buildGalvaniCellScene', 'computeAqueousPh'],
-  fastinorganicchemistry: ['renderCanvas', 'toCsv'],
+  fastinorganicchemistry: ['renderCanvas', 'toCsv', 'buildCrystalLatticeScene'],
   fastorganicchemistry: ['buildMechanismScene', 'toCsv'],
   fastappliedchemistry: ['buildEsterApparatusScene', 'toCsv'],
 };
 
+const manifest = JSON.parse(
+  fs.readFileSync(path.join(root, 'src/data/libraries/manifest.ts'), 'utf8').split('readonly LibraryManifestEntry[] = ')[1].replace(/;\s*$/, '')
+);
+
 const server = await preview({ root, preview: { port: 0, host: '127.0.0.1' }, logLevel: 'silent' });
 const base = server.resolvedUrls.local[0];
 const browser = await chromium.launch();
-const report = { browser: browser.version(), routes: [], interactions: [], accessibility: [], performance: [], failures: [] };
+const report = { browser: browser.version(), routes: [], counts: [], states: [], interactions: [], accessibility: [], performance: [], failures: [] };
 const check = (ok, label) => {
   if (!ok) report.failures.push(label);
 };
@@ -58,12 +62,28 @@ try {
 
   for (const [pkg, names] of Object.entries(ROUTES)) {
     for (const name of names) {
-      const row = { package: pkg, symbol: name, status: '', canvasPixels: null };
+      const row = { package: pkg, symbol: name, status: '', canvasPixels: null, badge: null, sceneIr: null, overflow390: null };
       report.routes.push(row);
       try {
         await open(pkg, name);
         row.status = (await status().innerText()).replace(/\s+/g, ' ');
         check(row.status.startsWith('Hoàn tất'), `${pkg}/${name}: ${row.status}`);
+        // Nhãn import phải đúng đường dẫn mà snippet dùng (R110-06).
+        const main = await page.locator('main').innerText();
+        row.badge = main.match(new RegExp(`import (${pkg}(?:/[a-z]+)?)\\b(?!['"])`))?.[1] ?? null;
+        check(row.badge !== null && main.includes(`from '${row.badge}'`), `${pkg}/${name}: nhãn import '${row.badge}' không khớp snippet`);
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.waitForTimeout(200);
+        row.overflow390 = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        check(row.overflow390 <= 0, `${pkg}/${name}: tràn ngang ${row.overflow390}px ở 390px`);
+        await page.setViewportSize({ width: 1440, height: 900 });
+        const irTab = page.getByRole('tab', { name: 'SceneIR', exact: true });
+        if (await irTab.count()) {
+          await irTab.click();
+          const json = JSON.parse(await page.getByRole('region', { name: 'Dữ liệu kết quả' }).innerText());
+          row.sceneIr = `${json.kind}@${json.schemaVersion}:${json.packageId}`;
+          check(row.sceneIr === `scene-ir@1:${pkg}`, `${pkg}/${name}: SceneIR ${row.sceneIr}`);
+        }
         const tab = page.getByRole('tab', { name: 'Canvas', exact: true });
         if (await tab.count()) {
           await tab.click();
@@ -83,6 +103,54 @@ try {
       }
     }
   }
+
+  // Số đếm ở bộ chọn phải đúng cả khi catalog chưa nạp lẫn sau khi nạp (R110-07).
+  const optionCounts = () =>
+    page.locator('#jsatlas-library-picker').first().evaluate((select) =>
+      Object.fromEntries([...select.options].map((o) => [o.value, Number(o.textContent.match(/(\d+) API runtime/)?.[1])]))
+    );
+  await page.goto(base);
+  await page.reload();
+  await page.locator('main h1').waitFor();
+  const initialCounts = await optionCounts();
+  for (const entry of manifest) {
+    await page.locator('#jsatlas-library-picker').first().selectOption(entry.id);
+    await page.getByText(new RegExp(`[1-9]\\d* nhóm · ${entry.runtimeApiCount}`)).first().waitFor({ timeout: 10000 }).catch(() => {});
+    const loaded = (await optionCounts())[entry.id];
+    const onPage = await page.getByText(new RegExp(`[1-9]\\d* nhóm · ${entry.runtimeApiCount}`)).count();
+    report.counts.push({ package: entry.id, manifest: entry.runtimeApiCount, beforeLoad: initialCounts[entry.id], afterLoad: loaded, onPage: onPage > 0 });
+    check(initialCounts[entry.id] === entry.runtimeApiCount && loaded === entry.runtimeApiCount && onPage > 0, `${entry.id}: số đếm lệch`);
+  }
+  check(manifest.length === 12 && Object.keys(initialCounts).length === 12, 'bộ chọn không đủ 12 gói');
+
+  // Trạng thái lỗi và không-có-preview.
+  const state = (name, ok) => {
+    report.states.push({ name, ok });
+    check(ok, `trạng thái: ${name}`);
+  };
+  const tabNames = () => page.getByRole('tab').allInnerTexts();
+  await open('fastgeo', 'buildScene');
+  await page.getByRole('button', { name: 'Chỉnh sửa' }).click();
+  const run = async (code, expected) => {
+    await page.locator('textarea').first().fill(code);
+    await page.getByRole('button', { name: 'Chạy lại' }).click();
+    await page.getByRole('status').filter({ hasText: expected }).first().waitFor({ timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(300);
+    return (await status().innerText().catch(() => '')) + ' ' + (await page.locator('main').innerText());
+  };
+  const legacy = await run("return { kind: 'scene', layers: [], theme: 'x' };", 'Có lỗi');
+  state('SceneIR dạng cũ báo lỗi có mã', legacy.includes('[INVALID_SCENE]') && !(await tabNames()).includes('SVG'));
+  const foreign = await run("import { createSceneBuilder } from 'fastcalc/ir';\nreturn createSceneBuilder().build();", 'Có lỗi');
+  state('SceneIR sai gói báo lỗi', foreign.includes('[PACKAGE_ID_MISMATCH]'));
+  await run("import { buildScene } from 'fastgeo/ir';\nreturn { exported: typeof buildScene };", 'Hoàn tất');
+  const tabs = await tabNames();
+  state('dữ liệu thuần không có preview hình', !tabs.some((t) => ['SVG', 'Canvas', 'SceneIR'].includes(t)) && tabs.includes('Data / JSON'));
+  await page.goto(`${base}#/fastgeo`);
+  await page.reload();
+  await page.getByLabel('Tìm API theo tên, mô tả, chữ ký, tham số hoặc kiểu').first().fill('SceneIR');
+  await page.getByRole('navigation', { name: 'Danh mục API' }).first().getByRole('button', { name: /^SceneIR(\s|$|TYPE)/ }).first().click();
+  await page.getByRole('heading', { level: 1, name: 'SceneIR', exact: true }).waitFor();
+  state('kiểu tĩnh không có runner', (await page.getByText('không có giá trị thực thi runtime').count()) > 0 && (await page.getByRole('tab').count()) === 0);
 
   const interaction = (name, ok) => {
     report.interactions.push({ name, ok });
@@ -180,8 +248,13 @@ try {
   await new Promise((resolve) => server.httpServer.close(resolve));
 }
 
+check(new Set(report.routes.filter((r) => r.sceneIr).map((r) => r.package)).size === 12, 'SceneIR chưa được quan sát ở đủ 12 gói');
+
 if (jsonPath) fs.writeFileSync(jsonPath, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Route: ${report.routes.filter((r) => r.status.startsWith('Hoàn tất')).length}/${report.routes.length}`);
+console.log(`Số đếm: ${report.counts.filter((c) => c.onPage && c.beforeLoad === c.manifest && c.afterLoad === c.manifest).length}/${report.counts.length}`);
+console.log(`Trạng thái: ${report.states.filter((i) => i.ok).length}/${report.states.length}`);
+console.log(`SceneIR quan sát: ${new Set(report.routes.filter((r) => r.sceneIr).map((r) => r.package)).size}/12 gói`);
 console.log(`Thao tác: ${report.interactions.filter((i) => i.ok).length}/${report.interactions.length}`);
 console.log(`axe-core: ${report.accessibility.filter((a) => a.violations.length === 0).length}/${report.accessibility.length} trang không vi phạm`);
 for (const row of report.performance) console.log(`  ${row.name}: ${row.requests} request · ${row.wireKiB} KiB truyền · ${row.rawKiB} KiB giải nén · ${row.ms} ms`);
