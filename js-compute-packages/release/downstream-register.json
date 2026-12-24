@@ -1,0 +1,872 @@
+{
+  "$comment": "owner và releaseAcknowledgement sửa tay; scan do scripts/downstream-register.mjs sinh.",
+  "targetVersion": "3.0.0",
+  "releaseOrder": [
+    "12 gói fast*: chuẩn bị 3.0.0, chưa publish",
+    "Từng dự án downstream sửa theo AGENTS.md của dự án đó, chạy typecheck và test với bản 3.0.0",
+    "Mỗi owner đặt releaseAcknowledgement = migrated, hoặc acknowledged nếu chấp nhận lịch chuyển đổi sau",
+    "npm run release:check đạt thì publish đồng loạt 12 gói"
+  ],
+  "contracts": [
+    "SceneIR v1 là đầu vào duy nhất của renderSvg/renderCanvas",
+    "Tùy chọn render: themeId, background, scale, title, description (SVG), clear (Canvas); khóa lạ bị từ chối",
+    "buildScene từ chối đối tượng không vẽ được; fitViewport từ chối bounds sai dạng"
+  ],
+  "projects": {
+    "js-interface-packages/remotion-studio": {
+      "owner": "ducquanghuy51-art (xác nhận trong hội thoại, plan-081 GĐ1)",
+      "releaseAcknowledgement": "pending",
+      "scan": {
+        "dependencies": [
+          "fastappliedchemistry",
+          "fastcalc",
+          "fastelectromagnetics",
+          "fastgeneralchemistry",
+          "fastgeo",
+          "fastgraph",
+          "fastinorganicchemistry",
+          "fastmechanicdynamics",
+          "fastnuclearquantum",
+          "fastorganicchemistry",
+          "faststats",
+          "fastthermodynamics"
+        ],
+        "importers": {
+          "examples/fast-compute-showcase/FastComputeShowcase.tsx": [
+            "fastappliedchemistry",
+            "fastappliedchemistry/ir",
+            "fastcalc",
+            "fastcalc/ir",
+            "fastelectromagnetics",
+            "fastelectromagnetics/ir",
+            "fastgeneralchemistry",
+            "fastgeneralchemistry/ir",
+            "fastgeo",
+            "fastgeo/ir",
+            "fastgraph",
+            "fastgraph/ir",
+            "fastinorganicchemistry",
+            "fastinorganicchemistry/ir",
+            "fastmechanicdynamics",
+            "fastmechanicdynamics/ir",
+            "fastnuclearquantum",
+            "fastnuclearquantum/ir",
+            "fastorganicchemistry",
+            "fastorganicchemistry/ir",
+            "faststats",
+            "faststats/ir",
+            "fastthermodynamics",
+            "fastthermodynamics/ir"
+          ],
+          "examples/videos/FastAppliedChemistry_01_TachMucNangLuongCFT_buildCrystalFieldScene.tsx": [
+            "fastappliedchemistry"
+          ],
+          "examples/videos/FastCalc_01_DaoHamTichPhan_computeDerivative.tsx": [
+            "fastcalc"
+          ],
+          "examples/videos/FastCalc_02_KhaoSatHamSo_buildVariationModel.tsx": [
+            "fastcalc"
+          ],
+          "examples/videos/FastCalc_03_ChuoiFourier_computeFourierSeries.tsx": [
+            "fastcalc"
+          ],
+          "examples/videos/FastCalc_04_BangBienThienDaThuc_buildVariationModel.tsx": [
+            "fastcalc"
+          ],
+          "examples/videos/FastCalc_05_BangBienThienPhanThuc_buildVariationModel.tsx": [
+            "fastcalc"
+          ],
+          "examples/videos/FastCalc_06_BangBienThienCanThucLog_VariationTable.tsx": [
+            "fastcalc"
+          ],
+          "examples/videos/FastCalc_07_BangXetDauTamThuc_buildSignTable.tsx": [
+            "fastcalc"
+          ],
+          "examples/videos/FastCalc_08_BangXetDauTichThuong_SignTable.tsx": [
+            "fastcalc"
+          ],
+          "examples/videos/FastCalc_09_BatPhuongTrinhCanThuc_SignTable.tsx": [
+            "fastcalc"
+          ],
+          "examples/videos/FastCalc_10_TiepTuyenTaiDiem_solveTangentLines.tsx": [
+            "fastcalc"
+          ],
+          "examples/videos/FastCalc_11_TiepTuyenHeSoGoc_solveTangentLines.tsx": [
+            "fastcalc"
+          ],
+          "examples/videos/FastCalc_12_TiepTuyenQuaDiem_solveTangentLines.tsx": [
+            "fastcalc"
+          ],
+          "examples/videos/FastCalc_13_TichPhanXacDinh_computeIntegral.tsx": [
+            "fastcalc"
+          ],
+          "examples/videos/FastCalc_FastGraph_FastStats_01_ThongKeDoThi_dijkstra.tsx": [
+            "fastcalc",
+            "fastgraph",
+            "fastgraph/ir",
+            "faststats"
+          ],
+          "examples/videos/FastElectromagnetics_01_SongDienTu_buildEmWaveScene.tsx": [
+            "fastelectromagnetics"
+          ],
+          "examples/videos/FastGeneralChemistry_01_NguyenTuBohr_buildBohrAtomScene.tsx": [
+            "fastgeneralchemistry"
+          ],
+          "examples/videos/FastGeo_01_DuongSimson_createTheoremLine.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_02_DuongEuler_createTheoremLine.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_03_DiemMiquel_createMiquelPoint.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_04_IMO2024_Bai4_isTangent.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_05_IMO2025_Bai2_isTangent.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_06_HSG_DinhLyCeva_intersectLines.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_01a_DinhLyMenelaus_intersectLines.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_01b_DinhLyVanAubel_intersectLines.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_01c_DinhLyGergonne_intersectLines.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_01d_BoDeHinhThang_intersectLines.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_01e_DinhLyCarnot_intersectLines.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_02a_PhuongTichTrucDangPhuong_computeRadicalAxis.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_02b_TamDangPhuong_computeRadicalAxis.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_02c_DinhLyPtolemy_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_02d_PtolemyMoRong_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_02e_DinhLyCasey_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_02f_BoDeHaruki_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_03b_DuongTronEuler_createSpecialCircle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_03c_DinhLyFeuerbach_createSpecialCircle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_03e_DuongThangSteiner_createSpecialCircle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_03g_HeThucEulerOI_createSpecialCircle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_03h_DuongDoiTrungLemoine_createSymmedianFoot.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_HSG_03i_SawayamaThebault_createSpecialCircle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_01a_HangDiemDieuHoa_createPoint.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_01b_TuGiacDieuHoa_intersectLineCircle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_01c_CucDoiCucLaHire_intersectLineCircle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_01d_DinhLyBrocard_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_01e_DinhLyPascal_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_01f_DinhLyBrianchon_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_01g_DinhLyDesargues_intersectLines.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_01h_DinhLyPappus_intersectLines.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_02a_DuongThangNewtonGauss_intersectLines.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_02b_TrucTamTuGiacToanPhan_intersectLines.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_02c_TrucCucOrthopole_createOrthopole.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_02d_DinhLyDrozFarny_intersectLines.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_02e_DiemHumptyDumpty_isConcyclic.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_03a_PhepNghichDao_invert.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_03b_NghichDaoDoiXung_createSpecialCircle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_03c_PhepViTuQuay_createCircleFromPoints.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_03d_MongeDAlembert_createSimilarityCenter.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_03e_BoDeArchimedes_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_03f_DuongTronMixtilinear_createSpecialCircle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_03g_DinhLyConBuom_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_03h_DinhLyJacobi_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_03i_DinhLyNapoleon_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_03j_DinhLyMorley_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Oly_03k_MannheimSondat_intersectLines.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THCS_01_TamGiacTuGiac_createTriangle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THCS_01a_TongBaGocTamGiac_createTriangle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THCS_01b_DinhLyThales_createTriangle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THCS_01c_BonDuongDongQuy_createSpecialCircle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THCS_01d_BatDangThucTamGiac_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THCS_01e_TamGiacDongDang_homothety.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THCS_01f_HeThucLuongTamGiacVuong_createTriangle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THCS_01g_DuongTrungBinh_createLine.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THCS_01h_DuongPhanGiac_intersectLines.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THCS_02_DuongTron_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THCS_02a_DuongKinhDayCung_intersectLineCircle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THCS_02b_GocTiepTuyenDayCung_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THCS_02c_GocTrongNgoaiDuongTron_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THCS_02d_HaiTiepTuyenCatNhau_intersectLines.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THCS_02e_TuGiacNoiTiep_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THCS_02f_CatTuyenTiepTuyen_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THPT_01a_DinhLyCosin_rotate.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THPT_01b_DinhLySin_createSpecialCircle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THPT_01c_DuongTrungTuyen_createTriangle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THPT_01d_DienTichHeron_createSpecialCircle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THPT_02a_QuyTacTrongTamVector_createTriangleCenter.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THPT_02b_HeThucEulerVector_createSpecialCircle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THPT_02c_DinhLyLeibniz_createTriangleCenter.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THPT_02d_TichVoHuongChieuVuongGoc_createLine.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THPT_02e_PhepBienHinhPhang_homothety.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THPT_02f_BaDuongConic_createConic.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THPT_03a_GiaoTuyenSongSong_createVector.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THPT_03b_BaMatPhangCatNhau_createLine3D.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THPT_03c_ThalesKhongGian_createPoint.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THPT_03d_BaDuongVuongGoc_createPoint.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THPT_03e_TiSoTheTich_createPoint.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_THPT_03f_GiaiTichOxyz_createPoint.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastGeo_Vertical_01_PythagoreShorts_createTriangle.tsx": [
+            "fastgeo"
+          ],
+          "examples/videos/FastInorganicChemistry_01_PhucChatBatDien_buildComplexGeometryScene.tsx": [
+            "fastinorganicchemistry"
+          ],
+          "examples/videos/FastMechanicDynamics_01_NemXien_buildProjectileScene.tsx": [
+            "fastmechanicdynamics"
+          ],
+          "examples/videos/FastNuclearQuantum_01_QuangDienBohr_buildBohrEnergyScene.tsx": [
+            "fastnuclearquantum"
+          ],
+          "examples/videos/FastOrganicChemistry_01_PhanTuHuuCo_buildMoleculeScene.tsx": [
+            "fastorganicchemistry"
+          ],
+          "examples/videos/FastStats_01_XacSuatThongKe_statSummary.tsx": [
+            "faststats"
+          ],
+          "examples/videos/FastStats_02_KiemDinhGiaThuyet_statHypothesisTest.tsx": [
+            "faststats"
+          ],
+          "examples/videos/FastStats_03_PhanPhoiDongThoi_statJointRV.tsx": [
+            "faststats"
+          ],
+          "examples/videos/FastThermodynamics_01_ChuTrinhCarnot_buildPVDiagramScene.tsx": [
+            "fastthermodynamics"
+          ],
+          "src/app/showcase/registry.tsx": [
+            "fastcalc",
+            "fastgeo",
+            "fastgraph",
+            "fastgraph/ir",
+            "faststats"
+          ],
+          "src/lib/compute/engines/chemistry.ts": [
+            "fastappliedchemistry",
+            "fastappliedchemistry/ir",
+            "fastgeneralchemistry",
+            "fastgeneralchemistry/ir",
+            "fastgeo/types",
+            "fastinorganicchemistry",
+            "fastinorganicchemistry/ir",
+            "fastorganicchemistry",
+            "fastorganicchemistry/ir"
+          ],
+          "src/lib/compute/engines/math/fastcalc.ts": [
+            "fastcalc"
+          ],
+          "src/lib/compute/engines/math/fastgeo.ts": [
+            "fastgeo/types"
+          ],
+          "src/lib/compute/engines/math/fastgraph.ts": [
+            "fastgeo/types",
+            "fastgraph",
+            "fastgraph/ir"
+          ],
+          "src/lib/compute/engines/math/faststats.ts": [
+            "fastgeo/types",
+            "faststats",
+            "faststats/ir"
+          ],
+          "src/lib/compute/engines/physics.ts": [
+            "fastelectromagnetics",
+            "fastelectromagnetics/ir",
+            "fastgeo/types",
+            "fastmechanicdynamics",
+            "fastmechanicdynamics/ir",
+            "fastnuclearquantum/ir",
+            "fastthermodynamics",
+            "fastthermodynamics/ir"
+          ],
+          "src/lib/compute/views/fast-scene-view.tsx": [
+            "fastcalc/types"
+          ],
+          "src/lib/domains/charts/faststats/StatContinuousDistExplorer.tsx": [
+            "faststats"
+          ],
+          "tests/app/showcase/classification.test.ts": [
+            "fastcalc",
+            "fastgeo",
+            "fastgraph",
+            "faststats"
+          ],
+          "tests/lib/compute/jsCompute.test.tsx": [
+            "fastcalc",
+            "fastgeo",
+            "fastgeo/ir",
+            "fastgraph",
+            "faststats"
+          ],
+          "tests/lib/domains/domainVisuals.test.tsx": [
+            "fastcalc",
+            "faststats"
+          ],
+          "tests/lib/geoBounds.test.tsx": [
+            "fastgeo"
+          ],
+          "tests/lib/mathBounds.test.tsx": [
+            "fastcalc"
+          ],
+          "tests/lib/variationTableAudit.test.tsx": [
+            "fastcalc"
+          ]
+        },
+        "breakingCalls": []
+      }
+    },
+    "js-interface-packages/slidekit-studio": {
+      "owner": "ducquanghuy51-art (xác nhận trong hội thoại, plan-081 GĐ1)",
+      "releaseAcknowledgement": "pending",
+      "scan": {
+        "dependencies": [
+          "fastappliedchemistry",
+          "fastcalc",
+          "fastelectromagnetics",
+          "fastgeneralchemistry",
+          "fastgeo",
+          "fastgraph",
+          "fastinorganicchemistry",
+          "fastmechanicdynamics",
+          "fastnuclearquantum",
+          "fastorganicchemistry",
+          "faststats",
+          "fastthermodynamics"
+        ],
+        "importers": {
+          "examples/decks/cau-tao-nguyen-tu-bohr/cau-tao-nguyen-tu-bohr.compute.ts": [
+            "fastgeneralchemistry",
+            "fastgeneralchemistry/ir",
+            "fastgeneralchemistry/svg"
+          ],
+          "examples/decks/chu-trinh-carnot/chu-trinh-carnot.compute.ts": [
+            "fastthermodynamics",
+            "fastthermodynamics/ir",
+            "fastthermodynamics/svg"
+          ],
+          "examples/decks/chuan-do-va-pin-dien-hoa/chuan-do-va-pin-dien-hoa.compute.ts": [
+            "fastappliedchemistry",
+            "fastappliedchemistry/ir",
+            "fastappliedchemistry/svg"
+          ],
+          "examples/decks/este-etyl-axetat/este-etyl-axetat.compute.ts": [
+            "fastorganicchemistry",
+            "fastorganicchemistry/ir",
+            "fastorganicchemistry/svg"
+          ],
+          "examples/decks/imo-2025-p2/imo-2025-p2.compute.ts": [
+            "fastgeo",
+            "fastgeo/ir",
+            "fastgeo/svg"
+          ],
+          "examples/decks/nem-xien-co-hoc/nem-xien-co-hoc.compute.ts": [
+            "fastmechanicdynamics",
+            "fastmechanicdynamics/ir",
+            "fastmechanicdynamics/svg"
+          ],
+          "examples/decks/phuc-chat-bat-dien/phuc-chat-bat-dien.compute.ts": [
+            "fastinorganicchemistry",
+            "fastinorganicchemistry/ir",
+            "fastinorganicchemistry/svg"
+          ],
+          "examples/decks/quang-dien-bohr/quang-dien-bohr.compute.ts": [
+            "fastnuclearquantum",
+            "fastnuclearquantum/ir",
+            "fastnuclearquantum/svg"
+          ],
+          "examples/decks/song-dien-tu/song-dien-tu.compute.ts": [
+            "fastelectromagnetics",
+            "fastelectromagnetics/ir",
+            "fastelectromagnetics/svg"
+          ],
+          "examples/decks/tich-phan-gauss/tich-phan-gauss.compute.ts": [
+            "fastcalc",
+            "faststats"
+          ],
+          "examples/fast-compute-showcase/fast-compute-showcase.compute.ts": [
+            "fastappliedchemistry",
+            "fastappliedchemistry/ir",
+            "fastappliedchemistry/svg",
+            "fastcalc",
+            "fastcalc/ir",
+            "fastcalc/svg",
+            "fastelectromagnetics",
+            "fastelectromagnetics/ir",
+            "fastelectromagnetics/svg",
+            "fastgeneralchemistry",
+            "fastgeneralchemistry/ir",
+            "fastgeneralchemistry/svg",
+            "fastgeo",
+            "fastgeo/ir",
+            "fastgeo/svg",
+            "fastgraph",
+            "fastgraph/ir",
+            "fastgraph/svg",
+            "fastinorganicchemistry",
+            "fastinorganicchemistry/ir",
+            "fastinorganicchemistry/svg",
+            "fastmechanicdynamics",
+            "fastmechanicdynamics/ir",
+            "fastmechanicdynamics/svg",
+            "fastnuclearquantum",
+            "fastnuclearquantum/ir",
+            "fastnuclearquantum/svg",
+            "fastorganicchemistry",
+            "fastorganicchemistry/ir",
+            "fastorganicchemistry/svg",
+            "faststats",
+            "faststats/ir",
+            "faststats/svg",
+            "fastthermodynamics",
+            "fastthermodynamics/ir",
+            "fastthermodynamics/svg"
+          ],
+          "src/lib/compute/engines/chemistry.ts": [
+            "fastappliedchemistry",
+            "fastappliedchemistry/ir",
+            "fastappliedchemistry/svg",
+            "fastcalc/types",
+            "fastgeneralchemistry",
+            "fastgeneralchemistry/ir",
+            "fastgeneralchemistry/svg",
+            "fastinorganicchemistry",
+            "fastinorganicchemistry/ir",
+            "fastinorganicchemistry/svg",
+            "fastorganicchemistry",
+            "fastorganicchemistry/ir",
+            "fastorganicchemistry/svg"
+          ],
+          "src/lib/compute/engines/math.ts": [
+            "fastcalc",
+            "fastcalc/ir",
+            "fastcalc/svg",
+            "fastcalc/types",
+            "fastgeo",
+            "fastgeo/ir",
+            "fastgeo/svg",
+            "fastgraph",
+            "fastgraph/ir",
+            "fastgraph/svg",
+            "faststats",
+            "faststats/ir",
+            "faststats/svg"
+          ],
+          "src/lib/compute/engines/physics.ts": [
+            "fastcalc/types",
+            "fastelectromagnetics",
+            "fastelectromagnetics/ir",
+            "fastelectromagnetics/svg",
+            "fastmechanicdynamics",
+            "fastmechanicdynamics/ir",
+            "fastmechanicdynamics/svg",
+            "fastnuclearquantum",
+            "fastnuclearquantum/ir",
+            "fastnuclearquantum/svg",
+            "fastthermodynamics",
+            "fastthermodynamics/ir",
+            "fastthermodynamics/svg"
+          ],
+          "src/lib/compute/runtime/scene-helpers.ts": [
+            "fastcalc/ir",
+            "fastcalc/types",
+            "faststats/types"
+          ],
+          "src/lib/compute/theme/theme-mapper.ts": [
+            "fastcalc/themes"
+          ],
+          "src/lib/compute/views/fast-scene-view.tsx": [
+            "fastcalc/types"
+          ],
+          "src/lib/compute/views/fast-table-view.tsx": [
+            "faststats/types"
+          ],
+          "tests/app/components/liveDeckInspectorUtils.test.ts": [
+            "fastcalc"
+          ],
+          "tests/app/data/deck-mdx.test.ts": [
+            "fastcalc",
+            "fastgeo",
+            "faststats"
+          ],
+          "tests/lib/compute/compute-adapters.test.ts": [
+            "fastcalc/canvas",
+            "fastcalc/ir"
+          ]
+        },
+        "breakingCalls": [
+          {
+            "file": "examples/decks/cau-tao-nguyen-tu-bohr/cau-tao-nguyen-tu-bohr.compute.ts",
+            "line": 11,
+            "call": "renderSvg",
+            "key": "includeBackground"
+          },
+          {
+            "file": "examples/decks/chu-trinh-carnot/chu-trinh-carnot.compute.ts",
+            "line": 22,
+            "call": "renderSvg",
+            "key": "includeBackground"
+          },
+          {
+            "file": "examples/decks/chuan-do-va-pin-dien-hoa/chuan-do-va-pin-dien-hoa.compute.ts",
+            "line": 19,
+            "call": "renderSvg",
+            "key": "theme"
+          },
+          {
+            "file": "examples/decks/chuan-do-va-pin-dien-hoa/chuan-do-va-pin-dien-hoa.compute.ts",
+            "line": 19,
+            "call": "renderSvg",
+            "key": "includeBackground"
+          },
+          {
+            "file": "examples/decks/este-etyl-axetat/este-etyl-axetat.compute.ts",
+            "line": 8,
+            "call": "renderSvg",
+            "key": "theme"
+          },
+          {
+            "file": "examples/decks/este-etyl-axetat/este-etyl-axetat.compute.ts",
+            "line": 8,
+            "call": "renderSvg",
+            "key": "includeBackground"
+          },
+          {
+            "file": "examples/decks/imo-2025-p2/imo-2025-p2.compute.ts",
+            "line": 113,
+            "call": "renderSvg",
+            "key": "theme"
+          },
+          {
+            "file": "examples/decks/imo-2025-p2/imo-2025-p2.compute.ts",
+            "line": 114,
+            "call": "renderSvg",
+            "key": "includeBackground"
+          },
+          {
+            "file": "examples/decks/nem-xien-co-hoc/nem-xien-co-hoc.compute.ts",
+            "line": 21,
+            "call": "renderSvg",
+            "key": "includeBackground"
+          },
+          {
+            "file": "examples/decks/phuc-chat-bat-dien/phuc-chat-bat-dien.compute.ts",
+            "line": 19,
+            "call": "renderSvg",
+            "key": "theme"
+          },
+          {
+            "file": "examples/decks/phuc-chat-bat-dien/phuc-chat-bat-dien.compute.ts",
+            "line": 19,
+            "call": "renderSvg",
+            "key": "includeBackground"
+          },
+          {
+            "file": "examples/decks/quang-dien-bohr/quang-dien-bohr.compute.ts",
+            "line": 35,
+            "call": "renderSvg",
+            "key": "includeBackground"
+          },
+          {
+            "file": "examples/decks/song-dien-tu/song-dien-tu.compute.ts",
+            "line": 20,
+            "call": "renderSvg",
+            "key": "includeBackground"
+          }
+        ]
+      }
+    },
+    "js-interface-packages/mdx-book-studio": {
+      "owner": "ducquanghuy51-art (xác nhận trong hội thoại, plan-081 GĐ1)",
+      "releaseAcknowledgement": "pending",
+      "scan": {
+        "dependencies": [
+          "fastappliedchemistry",
+          "fastcalc",
+          "fastelectromagnetics",
+          "fastgeneralchemistry",
+          "fastgeo",
+          "fastgraph",
+          "fastinorganicchemistry",
+          "fastmechanicdynamics",
+          "fastnuclearquantum",
+          "fastorganicchemistry",
+          "faststats",
+          "fastthermodynamics"
+        ],
+        "importers": {
+          "examples/fast-compute-showcase/ch-01-fast-compute/fast-figures-demo/bohr-atom-mg.fig.ts": [
+            "fastgeneralchemistry/ir"
+          ],
+          "examples/fast-compute-showcase/ch-01-fast-compute/fast-figures-demo/bohr-energy.fig.ts": [
+            "fastnuclearquantum/ir"
+          ],
+          "examples/fast-compute-showcase/ch-01-fast-compute/fast-figures-demo/bohr-mg-domain.fig.ts": [
+            "fastgeneralchemistry"
+          ],
+          "examples/fast-compute-showcase/ch-01-fast-compute/fast-figures-demo/carnot-cycle.fig.ts": [
+            "fastthermodynamics",
+            "fastthermodynamics/ir"
+          ],
+          "examples/fast-compute-showcase/ch-01-fast-compute/fast-figures-demo/complex-geometry.fig.ts": [
+            "fastinorganicchemistry",
+            "fastinorganicchemistry/ir"
+          ],
+          "examples/fast-compute-showcase/ch-01-fast-compute/fast-figures-demo/crystal-field.fig.ts": [
+            "fastappliedchemistry",
+            "fastappliedchemistry/ir"
+          ],
+          "examples/fast-compute-showcase/ch-01-fast-compute/fast-figures-demo/em-wave.fig.ts": [
+            "fastelectromagnetics",
+            "fastelectromagnetics/ir"
+          ],
+          "examples/fast-compute-showcase/ch-01-fast-compute/fast-figures-demo/ethyl-acetate.fig.ts": [
+            "fastorganicchemistry",
+            "fastorganicchemistry/ir"
+          ],
+          "examples/fast-compute-showcase/ch-01-fast-compute/fast-figures-demo/euler-triangle.fig.ts": [
+            "fastgeo",
+            "fastgeo/ir"
+          ],
+          "examples/fast-compute-showcase/ch-01-fast-compute/fast-figures-demo/integral-area.fig.ts": [
+            "fastcalc",
+            "fastcalc/ir"
+          ],
+          "examples/fast-compute-showcase/ch-01-fast-compute/fast-figures-demo/projectile-motion.fig.ts": [
+            "fastmechanicdynamics",
+            "fastmechanicdynamics/ir"
+          ],
+          "examples/fast-compute-showcase/ch-01-fast-compute/fast-figures-demo/score-distribution.fig.ts": [
+            "faststats",
+            "faststats/ir"
+          ],
+          "examples/fast-compute-showcase/ch-01-fast-compute/fast-figures-demo/shortest-path.fig.ts": [
+            "fastgraph",
+            "fastgraph/ir"
+          ],
+          "src/lib/compute/engines/chemistry.ts": [
+            "fastappliedchemistry",
+            "fastappliedchemistry/ir",
+            "fastappliedchemistry/svg",
+            "fastgeneralchemistry/ir",
+            "fastgeneralchemistry/svg",
+            "fastinorganicchemistry",
+            "fastinorganicchemistry/ir",
+            "fastinorganicchemistry/svg",
+            "fastorganicchemistry",
+            "fastorganicchemistry/ir",
+            "fastorganicchemistry/svg"
+          ],
+          "src/lib/compute/engines/math.ts": [
+            "fastcalc",
+            "fastcalc/ir",
+            "fastcalc/svg",
+            "fastgeo",
+            "fastgeo/ir",
+            "fastgeo/svg",
+            "fastgraph",
+            "fastgraph/ir",
+            "fastgraph/svg",
+            "faststats",
+            "faststats/ir",
+            "faststats/svg"
+          ],
+          "src/lib/compute/engines/physics.ts": [
+            "fastelectromagnetics",
+            "fastelectromagnetics/ir",
+            "fastelectromagnetics/svg",
+            "fastmechanicdynamics",
+            "fastmechanicdynamics/ir",
+            "fastmechanicdynamics/svg",
+            "fastnuclearquantum/ir",
+            "fastnuclearquantum/svg",
+            "fastthermodynamics",
+            "fastthermodynamics/ir",
+            "fastthermodynamics/svg"
+          ],
+          "tests/fast-scene-view.test.tsx": [
+            "fastcalc/ir",
+            "fastelectromagnetics",
+            "fastelectromagnetics/ir",
+            "fastmechanicdynamics",
+            "fastmechanicdynamics/ir",
+            "fastnuclearquantum/ir",
+            "fastthermodynamics",
+            "fastthermodynamics/ir"
+          ]
+        },
+        "breakingCalls": []
+      }
+    },
+    "js-interface-packages/scene-renderer": {
+      "owner": "ducquanghuy51-art (xác nhận trong hội thoại, plan-081 GĐ1)",
+      "releaseAcknowledgement": "pending",
+      "scan": {
+        "dependencies": [
+          "fastcalc"
+        ],
+        "importers": {
+          "src/error-box.tsx": [
+            "fastcalc/errors"
+          ],
+          "src/hit-test.ts": [
+            "fastcalc/types"
+          ],
+          "src/theme-bridge.ts": [
+            "fastcalc/themes"
+          ],
+          "src/types.ts": [
+            "fastcalc/types"
+          ],
+          "src/UnifiedSceneView.tsx": [
+            "fastcalc/types"
+          ],
+          "tests/scene-renderer.test.ts": [
+            "fastcalc/ir"
+          ]
+        },
+        "breakingCalls": []
+      }
+    }
+  }
+}

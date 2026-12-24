@@ -35,7 +35,11 @@
     "atlas:build": "npm --prefix JSAtlas run lint && npm --prefix JSAtlas run build",
     "atlas:sync": "node JSAtlas/scripts/sync-js-libraries.mjs",
     "atlas:verify": "npm --prefix JSAtlas run sync:libraries && npm --prefix JSAtlas run verify:examples",
-    "verify:sceneir": "node scripts/verify-sceneir-contract.mjs"
+    "verify:sceneir": "node scripts/verify-sceneir-contract.mjs",
+    "downstream:sync": "node scripts/downstream-register.mjs",
+    "downstream:verify": "node scripts/downstream-register.mjs --check && node --test scripts/downstream-register.test.mjs",
+    "release:check": "node scripts/downstream-register.mjs --release",
+    "verify:gates": "node scripts/verify-gates.mjs"
   },
   "devDependencies": {
     "@types/node": "22.20.8",

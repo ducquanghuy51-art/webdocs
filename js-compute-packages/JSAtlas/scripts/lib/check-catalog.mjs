@@ -18,9 +18,20 @@ const VISUAL_CODES = new Set([
 const EXECUTION_CODES = new Set(['TARGET_ONLY_THREW', 'MISSING_MWE']);
 
 /** Đọc catalog đã sinh (`export const X: JsLibrary = {...};`). */
+const literal = (source) => {
+  const start = source.indexOf('= {') + 2;
+  return JSON.parse(source.slice(start, source.indexOf('\n};', start) + 2));
+};
+
+/** Đọc catalog đã sinh, ghép lại các phần nếu catalog được chia chunk. */
 export function readCatalog(file) {
   const source = fs.readFileSync(file, 'utf8');
-  return JSON.parse(source.slice(source.indexOf('= {') + 2, source.lastIndexOf(';')));
+  const library = literal(source);
+  for (const [, name] of source.matchAll(/from '\.\/([\w-]+-part\d+)\.ts'/g)) {
+    const part = literal(fs.readFileSync(path.join(path.dirname(file), `${name}.ts`), 'utf8'));
+    for (const group of library.majorGroups.flatMap((major) => major.groups)) group.items.push(...(part[group.id] ?? []));
+  }
+  return library;
 }
 
 export function publicItems(library) {

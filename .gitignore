@@ -28,3 +28,6 @@ npm-debug.log*
 .cursor/
 .mdx-books/_cache/
 .cloud-handoff/
+
+# Bằng chứng do npm run verify:gates sinh ra.
+js-compute-packages/artifacts/

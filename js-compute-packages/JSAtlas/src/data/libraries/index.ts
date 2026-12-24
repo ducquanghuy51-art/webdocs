@@ -1,29 +1,24 @@
 import type { JsApiItem, JsGroup, JsLibrary, JsMajorGroup } from '../../types/atlas';
-import { fastgeoLibrary } from './fastgeo';
 import { LIBRARY_MANIFEST } from './manifest';
 
 /** Thư viện chưa tải: metadata lấy từ manifest sinh bởi sync, không chép tay. */
-const stubLibraries: JsLibrary[] = LIBRARY_MANIFEST.map((entry) =>
-  entry.id === fastgeoLibrary.id
-    ? fastgeoLibrary
-    : {
-        id: entry.id,
-        name: entry.name,
-        packageName: entry.packageName,
-        version: entry.version,
-        description: entry.description,
-        majorGroups: [],
-      }
-);
+const stubLibraries: JsLibrary[] = LIBRARY_MANIFEST.map((entry) => ({
+  id: entry.id,
+  name: entry.name,
+  packageName: entry.packageName,
+  version: entry.version,
+  description: entry.description,
+  majorGroups: [],
+}));
 
 export const JS_LIBRARIES: JsLibrary[] = stubLibraries;
 
-export const DEFAULT_LIBRARY_ID = fastgeoLibrary.id;
+export const DEFAULT_LIBRARY_ID = 'fastgeo';
 
-const loadedLibrariesMap = new Map<string, JsLibrary>([[fastgeoLibrary.id, fastgeoLibrary]]);
+const loadedLibrariesMap = new Map<string, JsLibrary>();
 
 const libraryLoaders: Record<string, () => Promise<JsLibrary>> = {
-  fastgeo: async () => fastgeoLibrary,
+  fastgeo: async () => (await import('./fastgeo')).fastgeoLibrary,
   fastcalc: async () => (await import('./fastcalc')).fastcalcLibrary,
   fastgraph: async () => (await import('./fastgraph')).fastgraphLibrary,
   faststats: async () => (await import('./faststats')).faststatsLibrary,
@@ -41,7 +36,7 @@ export function getLibraryById(libraryId: string): JsLibrary {
   return (
     loadedLibrariesMap.get(libraryId) ??
     stubLibraries.find((l) => l.id === libraryId) ??
-    fastgeoLibrary
+    stubLibraries[0]!
   );
 }
 
@@ -53,7 +48,7 @@ export async function loadLibraryById(libraryId: string): Promise<JsLibrary> {
   const existing = loadedLibrariesMap.get(libraryId);
   if (existing) return existing;
   const loader = libraryLoaders[libraryId];
-  if (!loader) return fastgeoLibrary;
+  if (!loader) throw new Error(`Không có thư viện '${libraryId}'.`);
   const loaded = await loader();
   loadedLibrariesMap.set(libraryId, loaded);
   return loaded;

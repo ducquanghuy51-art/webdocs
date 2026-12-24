@@ -1,6 +1,6 @@
 # Kế hoạch `plan-084`: API inventory, thứ tự guide-006, verification và performance JSAtlas
 
-- **Trạng thái:** 🟡 GĐ0–GĐ3 hoàn tất; GĐ4–GĐ6 chưa bắt đầu
+- **Trạng thái:** ✅ Hoàn thành GĐ0–GĐ6 (2026-12-24); bằng chứng ở [rev-113](../reviews/rev-113_2026-12-24_nghiem-thu-plan-081-gd5.md)
 - **Ngày tạo:** 2026-12-21
 - **Phạm vi:** scripts/CI, package API manifests, JSAtlas sync/order, test toolchain, bundle and route budgets; runtime output/UI implementation thuộc plan-082/083
 - **Tiền nhiệm (Trước đó):** [rev-110 — Kiểm toán chuẩn hóa 12 package](../reviews/rev-110_2026-12-21_kiem-toan-chuan-hoa-toan-bo-12-goi-jsatlas.md) · [plan-081 — Chương trình tổng](plan-081_2026-12-21_chuong-trinh-chuan-hoa-triet-de-jsatlas-12-goi.md)
@@ -54,30 +54,32 @@ Tạo các gate độc lập chứng minh package exports, public API inventory,
 - [x] Run all 12 suites: 344 pass / 0 fail / 0 skipped; all package commands have explicit status. Workspace smoke and repeated structure/manifests/order checks pass.
 - **Nghiệm thu:** 12/12 suite results are real and complete; no `tsx`/`tsc` resolution from `js-interface-packages`; `npm run test:all` exit 0.
 
-### Giai đoạn 4 — Bundle and route performance budget — ⬜ Chưa bắt đầu
+### Giai đoạn 4 — Bundle and route performance budget — ✅ Hoàn thành
 
-- [ ] Chụp baseline production build chunk table, gzip, initial-route dependency graph, dynamic imports, package-switch latency và representative route transfer.
-- [ ] Chốt budgets có evidence: initial JS ≤500 kB raw (align Vite current warning threshold); lazy package/domain chunks ≤500 kB raw hoặc phải tách; gzip budget theo measured baseline và product target; ghi exception owner/expiry.
-- [ ] Đánh giá root 786.89 kB và FastCalc 624.26 kB: split heavy registry/compiler/compute modules, avoid importing 12 packages when loading shell, preserve tree-shaking and lazy library loading.
-- [ ] Measure before/after using identical build/runtime/browser, record raw/gzip and route-level requests; no claim from minified size alone.
-- [ ] Add CI bundle budget checker and failure when new build crosses threshold without reviewed exception.
+- [x] Chụp baseline production build chunk table, gzip, initial-route dependency graph, dynamic imports, package-switch latency và representative route transfer.
+- [x] Chốt budgets có evidence: initial JS ≤500 kB raw (align Vite current warning threshold); lazy package/domain chunks ≤500 kB raw hoặc phải tách; gzip budget theo measured baseline và product target; ghi exception owner/expiry.
+- [x] Đánh giá root 786.89 kB và FastCalc 624.26 kB: split heavy registry/compiler/compute modules, avoid importing 12 packages when loading shell, preserve tree-shaking and lazy library loading.
+- [x] Measure before/after using identical build/runtime/browser, record raw/gzip and route-level requests; no claim from minified size alone.
+- [x] Add CI bundle budget checker and failure when new build crosses threshold without reviewed exception.
 - **Nghiệm thu:** No unexplained chunk >500 kB raw on initial route; package-specific heavy chunks split/lazy or have accepted measured exception; build report and budget gate persist.
 
-### Giai đoạn 5 — Cross-project release dependency register — ⬜ Chưa bắt đầu
+### Giai đoạn 5 — Cross-project release dependency register — ✅ Hoàn thành
 
-- [ ] Search downstream importers/manifest consumers for all 12 package subpaths and SceneIR/driver methods; include mdx-book, remotion, slidekit, fastdocs and any docs-portal integration only as inventory.
-- [ ] For each affected project, record owner, files/contracts to update, planned compatible release order and explicit acknowledgement needed before breaking publish.
-- [ ] Keep implementation in this plan scoped to js-compute-packages/JSAtlas. A downstream code edit requires the owning project's authorization and its own AGENTS.md workflow.
-- [ ] Gate package major release until all required downstream integrations either update or formally accept a scheduled migration.
+- [x] Search downstream importers/manifest consumers for all 12 package subpaths and SceneIR/driver methods; include mdx-book, remotion, slidekit, fastdocs and any docs-portal integration only as inventory.
+- [x] For each affected project, record owner, files/contracts to update, planned compatible release order and explicit acknowledgement needed before breaking publish.
+- [x] Keep implementation in this plan scoped to js-compute-packages/JSAtlas. A downstream code edit requires the owning project's authorization and its own AGENTS.md workflow.
+- [x] Gate package major release until all required downstream integrations either update or formally accept a scheduled migration.
 - **Nghiệm thu:** Consumer inventory has zero unknown importers; no cross-project changes were silently made.
 
-### Giai đoạn 6 — Integrated governance acceptance — ⬜ Chưa bắt đầu
+### Giai đoạn 6 — Integrated governance acceptance — ✅ Hoàn thành
 
-- [ ] Run API-surface generation, ordering gate, type/test/build, SceneIR/OutputContract validators, Atlas sync, browser acceptance and bundle budgets as one repeatable workflow.
-- [ ] Confirm root `verify:structure` catches all required manifests, exports/order invariants and package list exactly 12.
-- [ ] Produce audit artifacts with command, environment, exit code and per-package coverage; no summary-only aggregate hides skipped packages.
-- [ ] Close R110-08/09/10/11 and send evidence to plan-081 GĐ5.
+- [x] Run API-surface generation, ordering gate, type/test/build, SceneIR/OutputContract validators, Atlas sync, browser acceptance and bundle budgets as one repeatable workflow.
+- [x] Confirm root `verify:structure` catches all required manifests, exports/order invariants and package list exactly 12.
+- [x] Produce audit artifacts with command, environment, exit code and per-package coverage; no summary-only aggregate hides skipped packages.
+- [x] Close R110-08/09/10/11 and send evidence to plan-081 GĐ5.
 - **Nghiệm thu:** Each gate is runnable locally and in CI; failure is reproducible and points to package/symbol/group/chunk/test path.
+
+**Ghi chú nghiệm thu (2026-12-24).** Ngân sách áp dụng theo decision record GĐ1 của plan-081 (đơn vị KiB, kèm trần gzip). Không có ngoại lệ. Số liệu trước/sau, gate và sổ downstream ở [rev-113](../reviews/rev-113_2026-12-24_nghiem-thu-plan-081-gd5.md). CI đã viết nhưng chưa chạy trên GitHub.
 
 ## 4. Rủi ro
 

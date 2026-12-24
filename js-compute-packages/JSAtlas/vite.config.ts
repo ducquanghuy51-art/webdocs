@@ -9,6 +9,24 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   worker: {
     format: 'es',
+    rollupOptions: {
+      output: {
+        // Tách mã tính toán theo module nguồn để mỗi chunk của sandbox nằm trong ngân sách.
+        manualChunks: (id) => {
+          const match = /\/(fastcalc|fastgeo)\/dist\/(compute|core)\/([\w-]+)\.js$/.exec(id);
+          return match ? `${match[1]}-${match[2]}-${match[3]}` : undefined;
+        },
+      },
+    },
+  },
+  build: {
+    manifest: true,
+    rollupOptions: {
+      output: {
+        // Mỗi phần catalog sinh ra là một chunk riêng (xem sync-js-libraries.mjs).
+        manualChunks: (id) => /\/data\/libraries\/([\w-]+-part\d+)\.ts$/.exec(id)?.[1],
+      },
+    },
   },
   resolve: {
     alias: {

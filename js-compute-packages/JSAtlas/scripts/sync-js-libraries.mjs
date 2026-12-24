@@ -1429,6 +1429,56 @@ function slugify(str) {
     .replace(/^-|-$/g, '');
 }
 
+/** Catalog lớn hơn ngưỡng được chia thành nhiều chunk để mỗi chunk nằm trong ngân sách bundle. */
+const SPLIT_ABOVE = 440 * 1024;
+const PART_LIMIT = 300 * 1024;
+const emittedParts = new Set();
+
+function emitCatalog(meta, library) {
+  const header = "import type { JsLibrary } from '../../types/atlas';";
+  const declaration = (value) => `export const ${meta.exportName}: JsLibrary = ${JSON.stringify(value, null, 2)};`;
+  if (Buffer.byteLength(JSON.stringify(library)) <= SPLIT_ABOVE) {
+    emit(`${meta.id}.ts`, `${header}\n\n${declaration(library)}\n`);
+    return;
+  }
+
+  const parts = [{}];
+  let size = 0;
+  const skeleton = {
+    ...library,
+    majorGroups: library.majorGroups.map((major) => ({
+      ...major,
+      groups: major.groups.map((group) => {
+        for (const item of group.items) {
+          const bytes = Buffer.byteLength(JSON.stringify(item));
+          if (size + bytes > PART_LIMIT && size > 0) {
+            parts.push({});
+            size = 0;
+          }
+          (parts[parts.length - 1][group.id] ??= []).push(item);
+          size += bytes;
+        }
+        return { ...group, items: [] };
+      }),
+    })),
+  };
+
+  const names = parts.map((_, index) => `${meta.id}-part${index + 1}`);
+  parts.forEach((part, index) => {
+    emittedParts.add(`${names[index]}.ts`);
+    emit(
+      `${names[index]}.ts`,
+      `// Sinh tự động bởi scripts/sync-js-libraries.mjs — không sửa tay.\nimport type { JsApiItem } from '../../types/atlas';\n\nexport const items: Record<string, JsApiItem[]> = ${JSON.stringify(part, null, 2)};\n`
+    );
+  });
+  const imports = names.map((name, index) => `import { items as part${index + 1} } from './${name}.ts';`).join('\n');
+  const spread = names.map((_, index) => `...(part${index + 1}[group.id] ?? [])`).join(', ');
+  emit(
+    `${meta.id}.ts`,
+    `${header}\n${imports}\n\n${declaration(skeleton)}\n\nfor (const group of ${meta.exportName}.majorGroups.flatMap((major) => major.groups)) {\n  group.items.push(${spread});\n}\n`
+  );
+}
+
 const manifestEntries = [];
 function emit(fileName, content) {
   const outputPath = path.join(outDir, fileName);
@@ -1794,11 +1844,7 @@ for (const meta of LIB_META) {
     internalCount: stats.internalCount,
   });
 
-  const tsContent = `import type { JsLibrary } from '../../types/atlas';
-
-export const ${meta.exportName}: JsLibrary = ${JSON.stringify(libraryObj, null, 2)};
-`;
-  emit(`${meta.id}.ts`, tsContent);
+  emitCatalog(meta, libraryObj);
   const distSummary = computeGroups.map((g) => `${g.name.split(' ')[0]}:${g.items.length}`).join(' | ');
   const warnSuffix =
     (millerWarnings.length ? ` [MILLER>15: ${millerWarnings.map((g) => `${g.name}(${g.items.length})`).join(', ')}]` : '') +
@@ -1825,6 +1871,12 @@ export interface LibraryManifestEntry {
 export const LIBRARY_MANIFEST: readonly LibraryManifestEntry[] = ${JSON.stringify(manifestEntries, null, 2)};
 `
 );
+
+for (const fileName of fs.readdirSync(outDir)) {
+  if (!/-part\d+\.ts$/.test(fileName) || emittedParts.has(fileName)) continue;
+  if (checkMode) generatedFileMismatches.push(`${fileName} is no longer generated; run npm run atlas:sync`);
+  else fs.rmSync(path.join(outDir, fileName));
+}
 
 if (exampleFailures.length > 0) {
   console.error(`\n${exampleFailures.length} MWE không chạy được:`);

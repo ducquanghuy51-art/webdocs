@@ -33,13 +33,12 @@ await withLibraries([], async (api) => {
   const ids = api.JS_LIBRARIES.map((library) => library.id);
   assert.equal(ids.length, 12);
   for (const id of ids) {
-    const eager = id === api.DEFAULT_LIBRARY_ID;
     const stub = api.getLibraryById(id);
-    assert.equal(api.getLoadedLibraryById(id) !== undefined, eager, `${id}: trạng thái chưa tải`);
+    assert.equal(api.getLoadedLibraryById(id), undefined, `${id}: trạng thái chưa tải`);
     assert.ok(api.countRuntimeApis(stub) > 0, `${id}: số API khi chưa tải`);
 
     const pending = api.loadLibraryById(id);
-    assert.equal(api.getLoadedLibraryById(id) !== undefined, eager, `${id}: đang tải chưa được ghi cache`);
+    assert.equal(api.getLoadedLibraryById(id), undefined, `${id}: đang tải chưa được ghi cache`);
     const loaded = await pending;
     assert.equal(loaded.id, id);
     assert.ok(loaded.majorGroups.length > 0, `${id}: không có nhóm sau khi tải`);

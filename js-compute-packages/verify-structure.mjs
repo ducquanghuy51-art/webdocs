@@ -19,6 +19,17 @@ const projects = [
   'fastappliedchemistry',
 ];
 
+// Danh sách gói đúng bằng 12: thư mục fast* lạ hoặc thiếu đều là lỗi.
+const found = readdirSync(root, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && entry.name.startsWith('fast') && existsSync(join(root, entry.name, 'package.json')))
+  .map((entry) => entry.name);
+const unlisted = found.filter((name) => !projects.includes(name));
+const missing = projects.filter((name) => !found.includes(name));
+if (projects.length !== 12 || unlisted.length > 0 || missing.length > 0) {
+  console.error(`[FAIL] package list: ngoài danh sách [${unlisted}], thiếu [${missing}]`);
+  process.exit(1);
+}
+
 const requiredSubpaths = [
   '.',
   './ir',
