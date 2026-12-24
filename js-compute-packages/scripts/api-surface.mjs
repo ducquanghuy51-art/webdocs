@@ -32,6 +32,11 @@ function getKind(symbol, declarations) {
   return 'unknown';
 }
 
+/** TypeScript ghi đường dẫn tuyệt đối trong import("…"); manifest phải giống nhau trên mọi máy. */
+function portable(text) {
+  return text.replaceAll(`import("${root.replaceAll(path.sep, '/')}/`, 'import("');
+}
+
 function declarationDetails(checker, target, exportName) {
   const declarations = target.getDeclarations() ?? [];
   const kind = getKind(target, declarations);
@@ -46,12 +51,12 @@ function declarationDetails(checker, target, exportName) {
     const callable = hasCallSignature ? checker.getSignatureFromDeclaration(declaration) : undefined;
     if (callable) {
       signatures.push({
-        signature: checker.signatureToString(callable, declaration, ts.TypeFormatFlags.NoTruncation),
-        returnType: checker.typeToString(
+        signature: portable(checker.signatureToString(callable, declaration, ts.TypeFormatFlags.NoTruncation)),
+        returnType: portable(checker.typeToString(
           checker.getReturnTypeOfSignature(callable),
           declaration,
           ts.TypeFormatFlags.NoTruncation,
-        ),
+        )),
       });
     }
   }
@@ -60,10 +65,10 @@ function declarationDetails(checker, target, exportName) {
     const declaration = declarations[0];
     if (declaration && kind !== 'type') {
       const type = checker.getTypeOfSymbolAtLocation(target, declaration);
-      signatures.push({ signature: checker.typeToString(type, declaration, ts.TypeFormatFlags.NoTruncation) });
+      signatures.push({ signature: portable(checker.typeToString(type, declaration, ts.TypeFormatFlags.NoTruncation)) });
     } else if (declaration) {
       const type = checker.getDeclaredTypeOfSymbol(target);
-      signatures.push({ signature: checker.typeToString(type, declaration, ts.TypeFormatFlags.NoTruncation) });
+      signatures.push({ signature: portable(checker.typeToString(type, declaration, ts.TypeFormatFlags.NoTruncation)) });
     }
   }
 
