@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSInterface Studio Shell — Mẫu Giao diện Thống nhất (Remotion · SlideKit · MDX-Book)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #fafafa;
+      --bg-surface: #ffffff;
+      --bg-muted: #f4f4f5;
+      --bg-subtle: #e4e4e7;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --ink: #09090b;
+      --ink-2: #3f3f46;
+      --ink-3: #71717a;
+      --accent: #18181b;
+      --accent-ink: #ffffff;
+      --brand: #2563eb;
+      --brand-soft: #eff6ff;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --radius: 8px;
+      --radius-lg: 12px;
+    }
+
+    html.dark {
+      --bg-app: #0b0f17;
+      --bg-surface: #111827;
+      --bg-muted: #182032;
+      --bg-subtle: #1f2937;
+      --border: #1f2937;
+      --border-strong: #374151;
+      --ink: #f9fafb;
+      --ink-2: #d1d5db;
+      --ink-3: #9ca3af;
+      --accent: #f9fafb;
+      --accent-ink: #09090b;
+      --brand: #60a5fa;
+      --brand-soft: rgba(59, 130, 246, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-app);
+      color: var(--ink);
+      font-size: 13.5px;
+      line-height: 1.5;
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; padding: 0; }
+    .mono { font-family: var(--font-mono); }
+    .serif { font-family: var(--font-serif); }
+
+    /* Shell Layout */
+    .shell {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 312px;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      user-select: none;
+    }
+
+    .sidebar-head {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge-atlas {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    /* Studio Switcher */
+    .switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+    }
+
+    .switcher-btn {
+      padding: 6px 4px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      transition: background 0.14s, color 0.14s;
+    }
+
+    .switcher-btn:hover { color: var(--ink); }
+    .switcher-btn.active {
+      background: var(--bg-surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .switcher-port {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+
+    .search-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius);
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      color: var(--ink-3);
+      font-size: 12.5px;
+      transition: border-color 0.15s;
+    }
+
+    .search-trigger:hover { border-color: var(--border-strong); color: var(--ink-2); }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--ink-3);
+    }
+
+    /* Sidebar Nav */
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .nav-section-label {
+      padding: 0 8px;
+      margin: 0 0 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      text-align: left;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .nav-item:hover { background: var(--bg-muted); color: var(--ink); }
+    .nav-item.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .nav-item-left span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      flex-shrink: 0;
+    }
+
+    .nav-item.active .nav-count { color: var(--accent-ink); opacity: 0.78; }
+
+    /* Template Tree */
+    .tree-group { margin-bottom: 2px; }
+    .tree-children {
+      margin: 3px 0 6px 14px;
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .style-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+    .style-btn:hover { background: var(--bg-muted); color: var(--ink); }
+    .style-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dev-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-2);
+      padding: 4px 2px;
+    }
+
+    .agents-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: var(--radius);
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .agents-btn:hover { border-color: var(--border-strong); }
+
+    /* Main Column */
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    /* TopBar */
+    .topbar {
+      height: 54px;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      min-width: 0;
+      overflow: hidden;
+    }
+    .breadcrumb .bc-current {
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .breadcrumb .bc-link:hover { color: var(--ink); }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: var(--radius);
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-3);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-2);
+    }
+    .icon-btn:hover { background: var(--bg-muted); color: var(--ink); }
+    .icon-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+    /* Workspace split: Stage + Inspector */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .stage-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* FilterRibbon */
+    .filter-ribbon {
+      padding: 9px 18px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      height: 27px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .chip:hover { background: var(--bg-muted); color: var(--ink); }
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .select-mini {
+      height: 27px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+
+    /* Scrollable Stage Body */
+    .stage-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px 32px;
+    }
+
+    /* Overview Dashboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
+    .kpi-value { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; }
+    .kpi-sub { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+
+    /* Cards Grid (Examples & Components) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.14s, transform 0.14s;
+      text-align: left;
+    }
+    .card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+
+    .book-cover {
+      height: 118px;
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(128, 128, 128, 0.22);
+    }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+    }
+
+    /* Stage Frame */
+    .stage-frame-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stage-canvas {
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+      transition: width 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Canonical Themes for Stage Canvas */
+    .theme-editorial {
+      --st-bg: #fffdf9;
+      --st-surface: #f7f3eb;
+      --st-ink: #1c1917;
+      --st-muted: #57534e;
+      --st-border: #e7e0d3;
+      --st-primary: #9a3412;
+      --st-accent: #1d4ed8;
+      --st-font: var(--font-serif);
+    }
+    .theme-modern {
+      --st-bg: #ffffff;
+      --st-surface: #f4f6fb;
+      --st-ink: #0f172a;
+      --st-muted: #475569;
+      --st-border: #dbe3f0;
+      --st-primary: #2563eb;
+      --st-accent: #0ea5e9;
+      --st-font: var(--font-sans);
+    }
+    .theme-blueprint {
+      --st-bg: #0b192e;
+      --st-surface: #122643;
+      --st-ink: #f0f7ff;
+      --st-muted: #93c5fd;
+      --st-border: #1e3a5f;
+      --st-primary: #38bdf8;
+      --st-accent: #fbbf24;
+      --st-font: var(--font-sans);
+    }
+    .theme-chalkboard {
+      --st-bg: #14221b;
+      --st-surface: #1b2e25;
+      --st-ink: #f4f7f2;
+      --st-muted: #a7c4b5;
+      --st-border: #2c4639;
+      --st-primary: #facc15;
+      --st-accent: #4ade80;
+      --st-font: var(--font-sans);
+    }
+
+    .stage-canvas {
+      background: var(--st-bg);
+      color: var(--st-ink);
+      border-color: var(--st-border);
+    }
+
+    /* Timeline Bar (Remotion) */
+    .timeline-bar {
+      width: 100%;
+      max-width: 820px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .play-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Right Inspector */
+    .inspector {
+      width: 316px;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .inspector-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 10px 0;
+      gap: 4px;
+    }
+
+    .ins-tab {
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+      border-bottom: 2px solid transparent;
+      text-align: center;
+    }
+    .ins-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .inspector-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-3);
+      margin-bottom: 5px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      font-size: 12.5px;
+    }
+
+    .code-box {
+      background: #0d1117;
+      color: #e6edf3;
+      border-radius: 8px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+      border: 1px solid #30363d;
+    }
+
+    .btn-outline {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-outline:hover { background: var(--bg-muted); }
+
+    /* Status bar */
+    .statusbar {
+      height: 28px;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.52);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 80px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: min(580px, 92vw);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-list { max-height: 340px; overflow-y: auto; padding: 6px; }
+    .modal-item {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      font-size: 13px;
+    }
+    .modal-item:hover { background: var(--bg-muted); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="brand-row">
+          <div class="brand-mark">
+            <div class="brand-icon" id="brandIcon"></div>
+            <div class="brand-title" id="brandTitle">Remotion Studio</div>
+          </div>
+          <span class="badge-atlas">JSAtlas Sync</span>
+        </div>
+
+        <!-- Studio Switcher -->
+        <div class="switcher" role="tablist" aria-label="Chuyển ứng dụng Studio">
+          <button type="button" class="switcher-btn active" data-studio="remotion">
+            <span>Remotion</span>
+            <span class="switcher-port">:3001</span>
+          </button>
+          <button type="button" class="switcher-btn" data-studio="slidekit">
+            <span>SlideKit</span>
+            <span class="switcher-port">:3002</span>
+          </button>
+          <button type="button" class="switcher-btn" data-studio="mdxbook">
+            <span>MDX-Book</span>
+            <span class="switcher-port">:3003</span>
+          </button>
+        </div>
+
+        <!-- Ctrl+K Search -->
+        <button type="button" class="search-trigger" id="openSearchBtn">
+          <span style="display:flex;align-items:center;gap:7px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Tìm nhanh...</span>
+          </span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+      <div class="sidebar-foot">
+        <label class="dev-toggle">
+          <span>Chế độ Dev (hiện <span class="mono">Core</span>)</span>
+          <input type="checkbox" id="devModeToggle" />
+        </label>
+        <button type="button" class="agents-btn" id="openAgentsBtn">
+          <span class="mono">AGENTS.md</span>
+          <span style="color:var(--ink-3);font-weight:500;">Quy chuẩn 6 ngăn</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="main-col">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="breadcrumb" id="breadcrumb"></div>
+
+        <div class="topbar-controls">
+          <!-- 4 Canonical Theme Swatches -->
+          <div class="seg-group" id="themeSwatches" role="group" aria-label="4 Phong cách chuẩn"></div>
+
+          <!-- Studio-specific Viewport / Aspect -->
+          <div class="seg-group" id="viewportGroup" role="group" aria-label="Khung hiển thị"></div>
+
+          <!-- Dark/Light Shell Toggle (JSAtlas) -->
+          <button type="button" class="icon-btn" id="shellThemeBtn" title="Đổi nền Sáng/Tối vỏ Studio"></button>
+
+          <!-- Toggle Inspector -->
+          <button type="button" class="icon-btn active" id="inspectorToggleBtn" title="Bật/tắt Inspector phải"></button>
+        </div>
+      </header>
+
+      <!-- WORKSPACE -->
+      <div class="workspace">
+        <div class="stage-area">
+          <!-- FilterRibbon -->
+          <div class="filter-ribbon" id="filterRibbon"></div>
+
+          <!-- Main Stage -->
+          <div class="stage-scroll" id="stageBody"></div>
+        </div>
+
+        <!-- RIGHT INSPECTOR -->
+        <aside class="inspector" id="inspectorPanel">
+          <div class="inspector-tabs">
+            <button type="button" class="ins-tab active" data-instab="props">Props (Live)</button>
+            <button type="button" class="ins-tab" data-instab="code">Mã nguồn / MDX</button>
+          </div>
+          <div class="inspector-body" id="inspectorBody"></div>
+        </aside>
+      </div>
+
+      <!-- STATUS BAR -->
+      <footer class="statusbar">
+        <span id="statusLeft"></span>
+        <span class="mono">40/40 Canonical · 28/28 Templates · 4 Themes · WCAG AA</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Ctrl+K Search Modal -->
+  <div class="modal-backdrop" id="searchModal">
+    <div class="modal-box">
+      <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="modalSearchInput" type="text" placeholder="Tìm template, component, bài mẫu..." style="flex:1;border:none;outline:none;background:transparent;font-size:13.5px;" />
+        <button type="button" class="kbd" id="closeSearchBtn">ESC</button>
+      </div>
+      <div class="modal-list" id="modalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- AGENTS.md Modal -->
+  <div class="modal-backdrop" id="agentsModal">
+    <div class="modal-box">
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+        <span class="mono" style="font-weight:700;">AGENTS.md — Quy chuẩn Thống nhất 3 Studio</span>
+        <button type="button" class="btn-outline" id="closeAgentsBtn">Đóng</button>
+      </div>
+      <div style="padding:16px;font-size:13px;line-height:1.6;color:var(--ink-2);">
+        <p style="margin-top:0;"><strong>1. Kiến trúc 1 Nguồn Chân lý — 3 Hình thái:</strong> Toàn bộ 40 component miền dùng chung lõi vẽ SVG tại <code class="mono">@webdocs/domain-visuals/renderers</code>.</p>
+        <p><strong>2. Từ điển 4 Trụ cột thống nhất:</strong> <em>Tổng quan Studio</em> · <em>Examples</em> · <em>Templates (28)</em> · <em>Components (5 ngăn)</em> · <em>Studio Lab</em>.</p>
+        <p style="margin-bottom:0;"><strong>3. 4 Phong cách chuẩn (WCAG AA):</strong> <span class="mono">editorial</span>, <span class="mono">modern</span>, <span class="mono">blueprint</span>, <span class="mono">chalkboard</span>.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const THEMES = [
+      { id: 'editorial', label: 'Editorial', tone: 'Light', swatch: '#9a3412' },
+      { id: 'modern', label: 'Modern', tone: 'Light', swatch: '#2563eb' },
+      { id: 'blueprint', label: 'Blueprint', tone: 'Dark', swatch: '#38bdf8' },
+      { id: 'chalkboard', label: 'Chalkboard', tone: 'Dark', swatch: '#facc15' },
+    ];
+
+    const STUDIO_META = {
+      remotion: {
+        name: 'Remotion Studio',
+        mediumLabel: 'Video Toán · Khoa học',
+        prefix: 'Video',
+        viewports: ['16:9', '9:16', '4:5', '1:1'],
+        defaultViewport: '16:9',
+        examplesTitle: 'Examples & Bài giảng Video',
+        labName: 'Player & Frame Timeline Lab',
+        examples: [
+          { id: 'ex-1', title: 'Khảo sát Hàm bậc ba & Bảng biến thiên', subject: 'Toán', pkg: 'fastcalc', tag: 'THPT · 16:9', desc: 'Minh họa đồng bộ đạo hàm, cực trị và đồ thị bằng CalcVariationTable.' },
+          { id: 'ex-2', title: 'Khoảng tin cậy & Kiểm định giả thuyết', subject: 'Thống kê', pkg: 'faststats', tag: 'FastStats · 16:9', desc: 'Bài giảng trực quan về Forest Plot và vùng bác bỏ H0.' },
+          { id: 'ex-3', title: 'Dao động điều hòa & Va chạm đàn hồi', subject: 'Vật lý', pkg: 'fastmechanicdynamics', tag: 'THPT · 9:16', desc: 'Bảo toàn động lượng 1D trên MechCollisionTrack.' },
+        ],
+      },
+      slidekit: {
+        name: 'SlideKit Studio',
+        mediumLabel: 'Bài trình chiếu Tương tác',
+        prefix: 'Slide',
+        viewports: ['16:9', 'Split', 'Print PDF'],
+        defaultViewport: '16:9',
+        examplesTitle: 'Live Decks (Bài giảng Slide mẫu)',
+        labName: 'Transitions, Animations & MDX Compiler',
+        examples: [
+          { id: 'ex-1', title: 'Giải tích 12: Cực trị & Bảng biến thiên', subject: 'Toán', pkg: 'fastcalc', tag: '8 Slides · Deck', desc: 'Bộ slide hoàn chỉnh kèm Magic Move và tính toán trực tiếp từ FastCalc.' },
+          { id: 'ex-2', title: 'Xác suất & Khoảng tin cậy 95%', subject: 'Thống kê', pkg: 'faststats', tag: '6 Slides · Deck', desc: 'Trình bày bảng tóm tắt số liệu và biểu đồ khoảng tin cậy.' },
+          { id: 'ex-3', title: 'Giản đồ pha P-T & Động học phản ứng', subject: 'Hóa học', pkg: 'fastgeneralchemistry', tag: '7 Slides · Deck', desc: 'Slide bài giảng Hóa học tích hợp đồ thị SVG sắc nét.' },
+        ],
+      },
+      mdxbook: {
+        name: 'MDX-Book Studio',
+        mediumLabel: 'Sách giáo khoa & Tài liệu MDX',
+        prefix: 'Book',
+        viewports: ['Web', 'Tablet 768', 'Mobile 390', 'In A4 (794px)'],
+        defaultViewport: 'Web',
+        examplesTitle: 'Thư viện Sách mẫu (MDX Books)',
+        labName: 'Book Reader, TOC & Print A4 Lab',
+        examples: [
+          { id: 'ex-1', title: 'Chuyên đề Hàm số & Ứng dụng Đạo hàm', subject: 'Toán', pkg: 'fastcalc', tag: '6 Chương · 18 Bài', desc: 'Sách giáo khoa điện tử tích hợp Bảng biến thiên và Đường tròn đơn vị.' },
+          { id: 'ex-2', title: 'Nhập môn Thống kê Suy diễn (FastStats)', subject: 'Thống kê', pkg: 'faststats', tag: '4 Chương · 12 Bài', desc: 'Kèm thẻ <DomainFigure> tự sinh từ kết quả tính toán JS thuần.' },
+          { id: 'ex-3', title: 'Cơ học Cổ điển & Định luật Bảo toàn', subject: 'Vật lý', pkg: 'fastmechanicdynamics', tag: '5 Chương · 15 Bài', desc: 'Hỗ trợ đầy đủ chế độ đọc Web, Tablet và dàn trang In A4 chuẩn.' },
+        ],
+      },
+    };
+
+    const TEMPLATES = [
+      { id: 'tpl-intro', code: '01', name: 'Giới thiệu bài học (Lesson Intro)', subject: 'Toán', desc: 'Mở đầu bài giảng với badge chương, tiêu đề lớn và mục tiêu trọng tâm.' },
+      { id: 'tpl-theorem', code: '02', name: 'Định nghĩa & Định lý (Formal Theory)', subject: 'Toán', desc: 'Trình bày phát biểu hình thức, công thức nổi bật và các điều kiện biên.' },
+      { id: 'tpl-variation', code: '03', name: 'Phân tích Bảng biến thiên', subject: 'Toán', desc: 'Kết hợp bảng biến thiên SVG và nhận xét cực trị, khoảng đơn điệu.' },
+      { id: 'tpl-stats', code: '04', name: 'Trực quan Khoảng tin cậy', subject: 'Thống kê', desc: 'Đối chiếu nhiều mẫu và đường tham chiếu θ₀ theo chuẩn FastStats.' },
+    ];
+
+    const COMPONENTS = [
+      { id: 'cmp-vt', slot: 'domains', name: 'VariationTable', subject: 'Toán', pkg: 'fastcalc', desc: 'Bảng biến thiên hàm số (Core Renderer dùng chung 3 studio).' },
+      { id: 'cmp-uc', slot: 'domains', name: 'UnitCircle', subject: 'Toán', pkg: 'fastcalc', desc: 'Đường tròn đơn vị, góc quét và các đoạn sin/cos/tan/cot.' },
+      { id: 'cmp-ci', slot: 'domains', name: 'ConfidenceIntervalPlot', subject: 'Thống kê', pkg: 'faststats', desc: 'Biểu đồ Forest Plot khoảng tin cậy cho nhiều nhóm mẫu.' },
+      { id: 'cmp-callout', slot: 'primitives', name: 'CalloutBox', subject: 'Toán', pkg: 'standalone', desc: 'Hộp định lý / chú ý ngữ nghĩa hỗ trợ 4 phong cách.' },
+      { id: 'cmp-split', slot: 'layouts', name: 'SplitLayout (60/40)', subject: 'Toán', pkg: 'standalone', desc: 'Khung chia 2 cột chuẩn mực giữa hình vẽ và giải thích.' },
+      { id: 'cmp-fast', slot: 'compute', name: 'FastSceneView', subject: 'Thống kê', pkg: 'faststats', desc: 'Cổng kết nối trực tiếp SceneIR từ js-compute-packages.' },
+      { id: 'cmp-core', slot: 'core', name: 'CoreRendererShell', subject: 'Toán', pkg: 'standalone', desc: 'Vỏ lõi gắn theme và tiến độ medium cho mọi renderer.' },
+    ];
+
+    const state = {
+      studio: 'mdxbook',
+      pillar: 'templates', // 'overview' | 'examples' | 'templates' | 'components' | 'lab'
+      componentSlot: 'domains',
+      templateId: 'tpl-theorem',
+      themeId: 'editorial',
+      viewport: 'Web',
+      viewMode: 'stage', // 'stage' | 'grid'
+      subjectFilter: 'Tất cả',
+      pkgFilter: 'all',
+      shellDark: false,
+      inspectorOpen: true,
+      inspectorTab: 'props',
+      devMode: false,
+      frame: 90,
+      playing: false,
+      slideIndex: 1,
+      liveProps: {
+        title: 'Định lý Giá trị Trung bình & Cực trị',
+        subtitle: 'Khảo sát sự biến thiên của hàm số y = x³ - 3x + 2 trên ℝ',
+        angleDeg: 45,
+        showGrid: true,
+        visualKind: 'variation', // 'variation' | 'unitcircle' | 'ci'
+      },
+      expandedTemplates: { 'tpl-theorem': true, 'tpl-variation': true },
+    };
+
+    let animTimer = null;
+
+    function el(id) { return document.getElementById(id); }
+
+    function setStudio(nextStudio) {
+      state.studio = nextStudio;
+      state.viewport = STUDIO_META[nextStudio].defaultViewport;
+      if (state.playing) togglePlay(false);
+      render();
+    }
+
+    function togglePlay(force) {
+      state.playing = typeof force === 'boolean' ? force : !state.playing;
+      if (state.playing) {
+        animTimer = setInterval(() => {
+          state.frame = (state.frame + 3) % 181;
+          state.liveProps.angleDeg = Math.round((state.frame / 180) * 360);
+          renderStageBody();
+          if (state.inspectorTab === 'props') renderInspector();
+        }, 60);
+      } else if (animTimer) {
+        clearInterval(animTimer);
+        animTimer = null;
+      }
+      renderStageBody();
+    }
+
+    function renderSidebar() {
+      const meta = STUDIO_META[state.studio];
+      el('brandTitle').textContent = meta.name;
+      const icons = {
+        remotion: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+        slidekit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+        mdxbook: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+      };
+      el('brandIcon').innerHTML = icons[state.studio];
+
+      document.querySelectorAll('.switcher-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.studio === state.studio);
+      });
+
+      const slots = [
+        { id: 'domains', label: 'Domains (Chuyên ngành)', count: '40+' },
+        { id: 'primitives', label: 'Primitives (Nguyên tử)', count: state.studio === 'mdxbook' ? '18' : '34+' },
+        { id: 'layouts', label: 'Layouts (Khung bố cục)', count: '5' },
+        { id: 'compute', label: 'Compute (js-compute)', count: '2' },
+      ];
+      if (state.devMode) slots.push({ id: 'core', label: 'Core (Dev Runtime)', count: '6' });
+
+      const tplTreeHtml = TEMPLATES.map((t) => {
+        const exp = Boolean(state.expandedTemplates[t.id] || state.templateId === t.id);
+        return `
+          <div class="tree-group">
+            <button type="button" class="nav-item" data-toggle-tpl="${t.id}" style="padding:5px 8px;font-size:12.5px;">
+              <span class="nav-item-left">
+                <span class="mono" style="font-size:10.5px;color:var(--ink-3);">${t.code}</span>
+                <span>${t.name}</span>
+              </span>
+              <span style="font-size:10px;color:var(--ink-3);">${exp ? '▾' : '▸'}</span>
+            </button>
+            ${exp ? `
+              <div class="tree-children">
+                ${THEMES.map((th) => {
+                  const isActive = state.pillar === 'templates' && state.templateId === t.id && state.themeId === th.id;
+                  return `
+                    <button type="button" class="style-btn ${isActive ? 'active' : ''}" data-pick-tpl="${t.id}" data-pick-theme="${th.id}">
+                      <span style="display:flex;align-items:center;gap:7px;">
+                        <span class="swatch-dot" style="background:${th.swatch};"></span>
+                        <span>${th.label}</span>
+                      </span>
+                      <span style="font-size:10.5px;opacity:0.7;">${th.tone}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      el('sidebarNav').innerHTML = `
+        <div>
+          <div class="nav-section-label"><span>Điều hướng chung</span></div>
+          <button type="button" class="nav-item ${state.pillar === 'overview' ? 'active' : ''}" data-pillar="overview">
+            <span class="nav-item-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span>Tổng quan Studio</span>
+            </span>
+          </button>
+          <button type="button" class="nav-item ${state.pillar === 'examples' ? 'active' : ''}" data-pillar="examples">
+            <span class="nav-item-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span>Examples</span>
+            </span>
+            <span class="nav-count">${meta.examples.length}</span>
+          </button>
+        </div>
+
+        <div>
+          <div class="nav-section-label"><span>Templates</span><span class="mono">28</span></div>
+          ${tplTreeHtml}
+        </div>
+
+        <div>
+          <div class="nav-section-label"><span>Components (5 ngăn)</span></div>
+          ${slots.map((s) => `
+            <button type="button" class="nav-item ${state.pillar === 'components' && state.componentSlot === s.id ? 'active' : ''}" data-pillar="components" data-slot="${s.id}">
+              <span class="nav-item-left"><span>${s.label}</span></span>
+              <span class="nav-count">${s.count}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div>
+          <div class="nav-section-label"><span>Studio Lab</span></div>
+          <button type="button" class="nav-item ${state.pillar === 'lab' ? 'active' : ''}" data-pillar="lab">
+            <span class="nav-item-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+              <span>${meta.labName}</span>
+            </span>
+          </button>
+        </div>
+      `;
+
+      el('sidebarNav').querySelectorAll('[data-pillar]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.pillar = b.dataset.pillar;
+          if (b.dataset.slot) state.componentSlot = b.dataset.slot;
+          render();
+        });
+      });
+
+      el('sidebarNav').querySelectorAll('[data-toggle-tpl]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const id = b.dataset.toggleTpl;
+          state.expandedTemplates[id] = !state.expandedTemplates[id];
+          renderSidebar();
+        });
+      });
+
+      el('sidebarNav').querySelectorAll('[data-pick-tpl]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.pillar = 'templates';
+          state.templateId = b.dataset.pickTpl;
+          state.themeId = b.dataset.pickTheme;
+          state.viewMode = 'stage';
+          render();
+        });
+      });
+    }
+
+    function renderTopBar() {
+      const meta = STUDIO_META[state.studio];
+      const tpl = TEMPLATES.find((t) => t.id === state.templateId) || TEMPLATES[0];
+      const th = THEMES.find((x) => x.id === state.themeId) || THEMES[0];
+      const pillarName = {
+        overview: 'Tổng quan Studio',
+        examples: 'Examples',
+        templates: `Templates / ${tpl.code}. ${tpl.name}`,
+        components: `Components / ${state.componentSlot}`,
+        lab: `Studio Lab / ${meta.labName}`,
+      }[state.pillar];
+
+      el('breadcrumb').innerHTML = `
+        <button type="button" class="bc-link" id="bcHome">${meta.name}</button>
+        <span>/</span>
+        <span class="bc-current">${pillarName}${state.pillar === 'templates' ? ` / ${th.label}` : ''}</span>
+      `;
+      el('bcHome').addEventListener('click', () => { state.pillar = 'overview'; render(); });
+
+      el('themeSwatches').innerHTML = THEMES.map((t) => `
+        <button type="button" class="seg-btn ${state.themeId === t.id ? 'active' : ''}" data-theme="${t.id}">
+          <span class="swatch-dot" style="background:${t.swatch};"></span>
+          <span>${t.label}</span>
+        </button>
+      `).join('');
+      el('themeSwatches').querySelectorAll('[data-theme]').forEach((b) => {
+        b.addEventListener('click', () => { state.themeId = b.dataset.theme; render(); });
+      });
+
+      el('viewportGroup').innerHTML = meta.viewports.map((vp) => `
+        <button type="button" class="seg-btn ${state.viewport === vp ? 'active' : ''}" data-vp="${vp}">${vp}</button>
+      `).join('');
+      el('viewportGroup').querySelectorAll('[data-vp]').forEach((b) => {
+        b.addEventListener('click', () => { state.viewport = b.dataset.vp; renderStageBody(); renderTopBar(); });
+      });
+
+      el('shellThemeBtn').innerHTML = state.shellDark
+        ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+        : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+      el('inspectorToggleBtn').classList.toggle('active', state.inspectorOpen);
+      el('inspectorToggleBtn').innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>';
+      el('inspectorPanel').style.display = state.inspectorOpen ? 'flex' : 'none';
+    }
+
+    function renderFilterRibbon() {
+      const subjects = ['Tất cả', 'Toán', 'Thống kê', 'Vật lý', 'Hóa học'];
+      el('filterRibbon').innerHTML = `
+        <div class="chip-row">
+          ${subjects.map((s) => `
+            <button type="button" class="chip ${state.subjectFilter === s ? 'active' : ''}" data-subj="${s}">${s}</button>
+          `).join('')}
+        </div>
+        <div class="chip-row">
+          <select class="select-mini" id="pkgSelect" aria-label="Lọc theo gói js-compute">
+            <option value="all" ${state.pkgFilter === 'all' ? 'selected' : ''}>Mọi gói js-compute</option>
+            <option value="fastcalc" ${state.pkgFilter === 'fastcalc' ? 'selected' : ''}>FastCalc</option>
+            <option value="faststats" ${state.pkgFilter === 'faststats' ? 'selected' : ''}>FastStats</option>
+            <option value="fastmechanicdynamics" ${state.pkgFilter === 'fastmechanicdynamics' ? 'selected' : ''}>FastMech</option>
+            <option value="standalone" ${state.pkgFilter === 'standalone' ? 'selected' : ''}>Standalone UI</option>
+          </select>
+          <div class="seg-group">
+            <button type="button" class="seg-btn ${state.viewMode === 'stage' ? 'active' : ''}" data-vmode="stage">Stage</button>
+            <button type="button" class="seg-btn ${state.viewMode === 'grid' ? 'active' : ''}" data-vmode="grid">Grid</button>
+          </div>
+        </div>
+      `;
+      el('filterRibbon').querySelectorAll('[data-subj]').forEach((b) => {
+        b.addEventListener('click', () => { state.subjectFilter = b.dataset.subj; renderStageBody(); renderFilterRibbon(); });
+      });
+      el('pkgSelect').addEventListener('change', (e) => { state.pkgFilter = e.target.value; renderStageBody(); });
+      el('filterRibbon').querySelectorAll('[data-vmode]').forEach((b) => {
+        b.addEventListener('click', () => { state.viewMode = b.dataset.vmode; renderStageBody(); renderFilterRibbon(); });
+      });
+    }
+
+    function renderSvgVisual() {
+      const kind = state.liveProps.visualKind;
+      if (kind === 'unitcircle') {
+        const deg = Number(state.liveProps.angleDeg) || 45;
+        const rad = (deg * Math.PI) / 180;
+        const cx = 190, cy = 110, r = 74;
+        const px = (cx + r * Math.cos(rad)).toFixed(1);
+        const py = (cy - r * Math.sin(rad)).toFixed(1);
+        return `
+          <svg viewBox="0 0 380 220" width="100%" style="display:block;max-height:220px;">
+            ${state.liveProps.showGrid ? `<line x1="40" y1="${cy}" x2="340" y2="${cy}" stroke="var(--st-border)" stroke-width="1.5"/><line x1="${cx}" y1="16" x2="${cx}" y2="204" stroke="var(--st-border)" stroke-width="1.5"/>` : ''}
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--st-muted)" stroke-width="1.8"/>
+            <line x1="${cx}" y1="${cy}" x2="${px}" y2="${cy}" stroke="var(--st-accent)" stroke-width="3"/>
+            <line x1="${px}" y1="${cy}" x2="${px}" y2="${py}" stroke="var(--st-primary)" stroke-width="3"/>
+            <line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="var(--st-ink)" stroke-width="2.2"/>
+            <circle cx="${px}" cy="${py}" r="5.5" fill="var(--st-primary)"/>
+            <text x="16" y="28" fill="var(--st-ink)" font-size="12" font-family="var(--font-mono)">θ = ${deg}° · cos = ${Math.cos(rad).toFixed(2)} · sin = ${Math.sin(rad).toFixed(2)}</text>
+          </svg>
+        `;
+      }
+      if (kind === 'ci') {
+        const items = [
+          { label: 'Nhóm A', est: 5.2, lo: 3.9, hi: 6.5 },
+          { label: 'Nhóm B', est: 6.8, lo: 5.4, hi: 8.2 },
+          { label: 'Nhóm C', est: 4.5, lo: 3.2, hi: 5.8 },
+        ];
+        const toX = (v) => 110 + ((v - 2) / 8) * 340;
+        return `
+          <svg viewBox="0 0 490 190" width="100%" style="display:block;max-height:190px;">
+            <line x1="110" y1="158" x2="460" y2="158" stroke="var(--st-muted)" stroke-width="1.6"/>
+            <line x1="${toX(5)}" y1="20" x2="${toX(5)}" y2="158" stroke="var(--st-accent)" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <text x="${toX(5)}" y="174" text-anchor="middle" fill="var(--st-accent)" font-size="11" font-family="var(--font-mono)">θ₀ = 5.0</text>
+            ${items.map((it, i) => {
+              const y = 44 + i * 42;
+              return `
+                <text x="98" y="${y + 4}" text-anchor="end" fill="var(--st-ink)" font-size="12" font-weight="600">${it.label}</text>
+                <line x1="${toX(it.lo)}" y1="${y}" x2="${toX(it.hi)}" y2="${y}" stroke="var(--st-primary)" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="${toX(it.est)}" cy="${y}" r="5" fill="var(--st-primary)"/>
+              `;
+            }).join('')}
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 540 195" width="100%" style="display:block;max-height:195px;">
+          <rect x="16" y="14" width="508" height="166" rx="8" fill="var(--st-surface)" stroke="var(--st-border)" stroke-width="1.5"/>
+          <line x1="88" y1="14" x2="88" y2="180" stroke="var(--st-border)" stroke-width="1.4"/>
+          <line x1="16" y1="54" x2="524" y2="54" stroke="var(--st-border)" stroke-width="1.2"/>
+          <line x1="16" y1="94" x2="524" y2="94" stroke="var(--st-border)" stroke-width="1.2"/>
+          <text x="52" y="38" text-anchor="middle" fill="var(--st-ink)" font-size="13" font-weight="700">x</text>
+          <text x="52" y="78" text-anchor="middle" fill="var(--st-ink)" font-size="13" font-weight="700">y'</text>
+          <text x="52" y="140" text-anchor="middle" fill="var(--st-ink)" font-size="13" font-weight="700">y</text>
+          <text x="120" y="38" text-anchor="middle" fill="var(--st-muted)" font-size="12">-∞</text>
+          <text x="235" y="38" text-anchor="middle" fill="var(--st-ink)" font-size="13" font-weight="700">-1</text>
+          <text x="365" y="38" text-anchor="middle" fill="var(--st-ink)" font-size="13" font-weight="700">1</text>
+          <text x="488" y="38" text-anchor="middle" fill="var(--st-muted)" font-size="12">+∞</text>
+          <text x="178" y="78" text-anchor="middle" fill="var(--st-accent)" font-size="14" font-weight="700">+</text>
+          <text x="235" y="78" text-anchor="middle" fill="var(--st-muted)" font-size="12">0</text>
+          <text x="300" y="78" text-anchor="middle" fill="var(--st-primary)" font-size="14" font-weight="700">-</text>
+          <text x="365" y="78" text-anchor="middle" fill="var(--st-muted)" font-size="12">0</text>
+          <text x="426" y="78" text-anchor="middle" fill="var(--st-accent)" font-size="14" font-weight="700">+</text>
+          <path d="M 132 162 L 222 114" stroke="var(--st-primary)" stroke-width="2.4" fill="none"/>
+          <path d="M 248 114 L 352 162" stroke="var(--st-primary)" stroke-width="2.4" fill="none"/>
+          <path d="M 378 162 L 472 114" stroke="var(--st-primary)" stroke-width="2.4" fill="none"/>
+          <text x="235" y="112" text-anchor="middle" fill="var(--st-ink)" font-size="13" font-weight="700">4</text>
+          <text x="365" y="168" text-anchor="middle" fill="var(--st-ink)" font-size="13" font-weight="700">0</text>
+        </svg>
+      `;
+    }
+
+    function renderStageFrame() {
+      const meta = STUDIO_META[state.studio];
+      const thClass = `theme-${state.themeId}`;
+      const widthMap = {
+        '16:9': '820px',
+        '9:16': '390px',
+        '4:5': '460px',
+        '1:1': '520px',
+        'Split': '860px',
+        'Print PDF': '780px',
+        'Web': '820px',
+        'Tablet 768': '700px',
+        'Mobile 390': '390px',
+        'In A4 (794px)': '794px',
+      };
+      const w = widthMap[state.viewport] || '820px';
+
+      let innerHtml = '';
+      if (state.studio === 'mdxbook') {
+        innerHtml = `
+          <div style="padding:${state.viewport === 'In A4 (794px)' ? '38px 46px' : '28px 34px'};font-family:var(--st-font);">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--st-border);padding-bottom:10px;margin-bottom:18px;">
+              <span class="mono" style="font-size:11px;color:var(--st-muted);letter-spacing:0.06em;">CHƯƠNG 1 · GIẢI TÍCH 12</span>
+              <span class="mono" style="font-size:11px;color:var(--st-primary);">${state.viewport === 'In A4 (794px)' ? 'KHỔ IN A4 · TRANG 12' : 'CHẾ ĐỘ ĐỌC CHUẨN'}</span>
+            </div>
+            <h2 style="margin:0 0 8px;font-size:24px;line-height:1.25;">${state.liveProps.title}</h2>
+            <p style="margin:0 0 18px;color:var(--st-muted);font-size:15px;">${state.liveProps.subtitle}</p>
+            <div style="background:var(--st-surface);border-left:4px solid var(--st-primary);padding:14px 16px;border-radius:0 8px 8px 0;margin-bottom:18px;">
+              <div style="font-size:12px;font-weight:700;color:var(--st-primary);margin-bottom:4px;">ĐỊNH LÝ CƠ BẢN (BookCallout)</div>
+              <div style="font-size:14.5px;">Nếu hàm số <em>f</em> liên tục trên khoảng <em>K</em> và có đạo hàm đổi dấu qua <em>x₀</em> thì <em>x₀</em> là điểm cực trị.</div>
+            </div>
+            <div style="border:1px solid var(--st-border);border-radius:10px;padding:12px;background:var(--st-bg);">
+              ${renderSvgVisual()}
+              <div style="text-align:center;font-size:12px;color:var(--st-muted);margin-top:8px;">Hình 1.1 — Nguồn vẽ đồng bộ từ <span class="mono">@webdocs/domain-visuals/renderers</span></div>
+            </div>
+          </div>
+        `;
+      } else if (state.studio === 'slidekit') {
+        innerHtml = `
+          <div style="padding:28px 34px;min-height:420px;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--st-font);">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <span class="mono" style="font-size:11px;padding:3px 8px;border-radius:4px;background:var(--st-surface);border:1px solid var(--st-border);color:var(--st-primary);">SLIDE ${state.slideIndex} / 5 · ${state.themeId.toUpperCase()}</span>
+                <span class="mono" style="font-size:11px;color:var(--st-muted);">16:9 KEYNOTE</span>
+              </div>
+              <h2 style="margin:0 0 6px;font-size:26px;line-height:1.2;">${state.liveProps.title}</h2>
+              <p style="margin:0 0 18px;color:var(--st-muted);font-size:14.5px;">${state.liveProps.subtitle}</p>
+            </div>
+            <div style="display:grid;grid-template-columns:${state.viewport === 'Split' ? '1.35fr 1fr' : '1fr'};gap:16px;align-items:center;">
+              <div style="border:1px solid var(--st-border);border-radius:10px;padding:10px;">${renderSvgVisual()}</div>
+              ${state.viewport === 'Split' ? `<div style="background:var(--st-surface);padding:14px;border-radius:10px;border:1px solid var(--st-border);font-size:13px;"><strong>Ghi chú giảng dạy:</strong><p style="color:var(--st-muted);margin:6px 0 0;">Dùng phím mũi tên hoặc chuyển sang Print PDF để xuất bài giảng.</p></div>` : ''}
+            </div>
+          </div>
+        `;
+      } else {
+        const pct = Math.round((state.frame / 180) * 100);
+        innerHtml = `
+          <div style="padding:26px 30px;min-height:400px;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--st-font);">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="mono" style="font-size:11px;color:var(--st-primary);font-weight:700;">VIDEO SCENE · ${state.viewport}</span>
+                <span class="mono" style="font-size:11px;color:var(--st-muted);">Frame ${state.frame} / 180 (${pct}%)</span>
+              </div>
+              <h2 style="margin:0 0 6px;font-size:24px;line-height:1.2;">${state.liveProps.title}</h2>
+              <p style="margin:0 0 16px;color:var(--st-muted);font-size:14px;">${state.liveProps.subtitle}</p>
+            </div>
+            <div style="border:1px solid var(--st-border);border-radius:10px;padding:10px;">${renderSvgVisual()}</div>
+            <div style="height:4px;background:var(--st-surface);border-radius:4px;overflow:hidden;margin-top:14px;">
+              <div style="width:${pct}%;height:100%;background:var(--st-primary);transition:width 0.08s linear;"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="stage-frame-wrap">
+          <div class="stage-canvas ${thClass}" style="width:min(${w}, 100%);">
+            ${innerHtml}
+          </div>
+          ${state.studio === 'remotion' ? `
+            <div class="timeline-bar">
+              <button type="button" class="play-btn" id="playToggleBtn">${state.playing ? 'Tạm dừng' : 'Phát thử'}</button>
+              <input type="range" id="frameRange" min="0" max="180" value="${state.frame}" style="flex:1;" />
+              <span class="mono" style="font-size:11.5px;color:var(--ink-3);min-width:74px;text-align:right;">${state.frame} / 180 f</span>
+            </div>
+          ` : ''}
+          ${state.studio === 'slidekit' ? `
+            <div class="timeline-bar" style="justify-content:space-between;">
+              <button type="button" class="btn-outline" id="prevSlideBtn">← Slide trước</button>
+              <span class="mono" style="font-size:12px;">Slide ${state.slideIndex} / 5</span>
+              <button type="button" class="btn-outline" id="nextSlideBtn">Slide tiếp →</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderStageBody() {
+      const meta = STUDIO_META[state.studio];
+      const body = el('stageBody');
+
+      if (state.pillar === 'overview') {
+        body.innerHTML = `
+          <div style="max-width:980px;margin:0 auto;">
+            <h1 style="margin:0 0 6px;font-size:22px;letter-spacing:-0.02em;">${meta.name} — Giao diện Thống nhất</h1>
+            <p style="margin:0 0 18px;color:var(--ink-3);">${meta.mediumLabel} · Đồng bộ hoàn toàn cấu trúc 4 trụ cột &amp; 4 phong cách theo chuẩn JSAtlas.</p>
+            <div class="kpi-grid">
+              <div class="kpi-card"><div class="kpi-label">Canonical Domain Visuals</div><div class="kpi-value">40</div><div class="kpi-sub">Dùng chung 1 lõi SVG</div></div>
+              <div class="kpi-card"><div class="kpi-label">Templates Mục đích</div><div class="kpi-value">28</div><div class="kpi-sub">× 4 Phong cách chuẩn</div></div>
+              <div class="kpi-card"><div class="kpi-label">Examples Hoàn chỉnh</div><div class="kpi-value">${meta.examples.length}</div><div class="kpi-sub">Bài giảng &amp; Deck mẫu</div></div>
+              <div class="kpi-card"><div class="kpi-label">WCAG AA Contrast</div><div class="kpi-value">100%</div><div class="kpi-sub">Đã khóa Geometry Gate</div></div>
+            </div>
+            <h3 style="margin:0 0 10px;font-size:14px;">Truy cập nhanh</h3>
+            <div class="cards-grid">
+              <button type="button" class="card" data-jump="examples">
+                <div style="font-weight:700;">1. ${meta.examplesTitle}</div>
+                <div style="font-size:12.5px;color:var(--ink-3);">Xem các bài giảng, slide deck và sách mẫu hoàn chỉnh.</div>
+              </button>
+              <button type="button" class="card" data-jump="templates">
+                <div style="font-weight:700;">2. 28 Templates × 4 Phong cách</div>
+                <div style="font-size:12.5px;color:var(--ink-3);">Thử ngay Editorial, Modern, Blueprint, Chalkboard trên cùng sân khấu.</div>
+              </button>
+              <button type="button" class="card" data-jump="components">
+                <div style="font-weight:700;">3. Components (5 Ngăn Chuẩn)</div>
+                <div style="font-size:12.5px;color:var(--ink-3);">Duyệt Domains, Primitives, Layouts, Compute và Core.</div>
+              </button>
+            </div>
+          </div>
+        `;
+        body.querySelectorAll('[data-jump]').forEach((b) => {
+          b.addEventListener('click', () => { state.pillar = b.dataset.jump; render(); });
+        });
+        return;
+      }
+
+      if (state.pillar === 'examples' && state.viewMode === 'grid') {
+        const list = meta.examples.filter((x) =>
+          (state.subjectFilter === 'Tất cả' || x.subject === state.subjectFilter) &&
+          (state.pkgFilter === 'all' || x.pkg === state.pkgFilter)
+        );
+        body.innerHTML = `
+          <div style="max-width:1040px;margin:0 auto;">
+            <h2 style="margin:0 0 14px;font-size:18px;">${meta.examplesTitle}</h2>
+            <div class="cards-grid">
+              ${list.map((x, idx) => `
+                <button type="button" class="card" data-open-ex="${x.id}">
+                  ${state.studio === 'mdxbook' ? `
+                    <div class="book-cover theme-${THEMES[idx % 4].id}" style="background:var(--st-bg);color:var(--st-ink);">
+                      <span class="mono" style="font-size:10px;color:var(--st-primary);">MDX BOOK · ${x.tag}</span>
+                      <div class="serif" style="font-size:16px;font-weight:700;line-height:1.25;">${x.title}</div>
+                    </div>
+                  ` : ''}
+                  <div style="font-weight:700;font-size:14.5px;">${x.title}</div>
+                  <div style="font-size:12.5px;color:var(--ink-3);">${x.desc}</div>
+                  <div class="tag-row"><span class="tag">${x.subject}</span><span class="tag">${x.pkg}</span><span class="tag">${x.tag}</span></div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        body.querySelectorAll('[data-open-ex]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const ex = meta.examples.find((e) => e.id === b.dataset.openEx);
+            if (ex) {
+              state.liveProps.title = ex.title;
+              state.liveProps.subtitle = ex.desc;
+              state.liveProps.visualKind = ex.pkg === 'faststats' ? 'ci' : 'variation';
+              state.viewMode = 'stage';
+              render();
+            }
+          });
+        });
+        return;
+      }
+
+      if (state.pillar === 'components' && state.viewMode === 'grid') {
+        const list = COMPONENTS.filter((c) =>
+          c.slot === state.componentSlot &&
+          (state.subjectFilter === 'Tất cả' || c.subject === state.subjectFilter) &&
+          (state.pkgFilter === 'all' || c.pkg === state.pkgFilter)
+        );
+        body.innerHTML = `
+          <div style="max-width:1040px;margin:0 auto;">
+            <h2 style="margin:0 0 14px;font-size:18px;">Components · Ngăn <span class="mono">${state.componentSlot}</span></h2>
+            <div class="cards-grid">
+              ${list.map((c) => `
+                <button type="button" class="card" data-open-cmp="${c.id}">
+                  <div class="mono" style="font-size:13.5px;font-weight:700;color:var(--brand);">${meta.prefix}${c.name}</div>
+                  <div style="font-size:12.5px;color:var(--ink-3);">${c.desc}</div>
+                  <div class="tag-row"><span class="tag">${c.subject}</span><span class="tag">${c.pkg}</span></div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        body.querySelectorAll('[data-open-cmp]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const cmp = COMPONENTS.find((c) => c.id === b.dataset.openCmp);
+            if (cmp) {
+              state.liveProps.title = `${meta.prefix}${cmp.name}`;
+              state.liveProps.subtitle = cmp.desc;
+              state.liveProps.visualKind = cmp.id === 'cmp-uc' ? 'unitcircle' : cmp.id === 'cmp-ci' ? 'ci' : 'variation';
+              state.viewMode = 'stage';
+              render();
+            }
+          });
+        });
+        return;
+      }
+
+      body.innerHTML = renderStageFrame();
+      if (state.studio === 'remotion') {
+        el('playToggleBtn')?.addEventListener('click', () => togglePlay());
+        el('frameRange')?.addEventListener('input', (e) => {
+          state.frame = Number(e.target.value);
+          state.liveProps.angleDeg = Math.round((state.frame / 180) * 360);
+          renderStageBody();
+          if (state.inspectorTab === 'props') renderInspector();
+        });
+      }
+      if (state.studio === 'slidekit') {
+        el('prevSlideBtn')?.addEventListener('click', () => {
+          state.slideIndex = state.slideIndex > 1 ? state.slideIndex - 1 : 5;
+          renderStageBody();
+        });
+        el('nextSlideBtn')?.addEventListener('click', () => {
+          state.slideIndex = state.slideIndex < 5 ? state.slideIndex + 1 : 1;
+          renderStageBody();
+        });
+      }
+    }
+
+    function renderInspector() {
+      const meta = STUDIO_META[state.studio];
+      document.querySelectorAll('.ins-tab').forEach((t) => {
+        t.classList.toggle('active', t.dataset.instab === state.inspectorTab);
+      });
+
+      const body = el('inspectorBody');
+      if (state.inspectorTab === 'props') {
+        body.innerHTML = `
+          <div>
+            <label class="field-label">Biểu đồ / Trực quan trên Stage</label>
+            <select class="field-input" id="insKind">
+              <option value="variation" ${state.liveProps.visualKind === 'variation' ? 'selected' : ''}>VariationTable (Bảng biến thiên)</option>
+              <option value="unitcircle" ${state.liveProps.visualKind === 'unitcircle' ? 'selected' : ''}>UnitCircle (Đường tròn đơn vị)</option>
+              <option value="ci" ${state.liveProps.visualKind === 'ci' ? 'selected' : ''}>ConfidenceIntervalPlot (Khoảng tin cậy)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Tiêu đề (title)</label>
+            <input class="field-input" id="insTitle" type="text" value="${state.liveProps.title.replace(/"/g, '&quot;')}" />
+          </div>
+          <div>
+            <label class="field-label">Phụ đề (subtitle)</label>
+            <textarea class="field-input" id="insSub" rows="2">${state.liveProps.subtitle}</textarea>
+          </div>
+          ${state.liveProps.visualKind === 'unitcircle' ? `
+            <div>
+              <label class="field-label">Góc quét θ: <span class="mono">${state.liveProps.angleDeg}°</span></label>
+              <input id="insAngle" type="range" min="0" max="360" value="${state.liveProps.angleDeg}" style="width:100%;" />
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;">
+              <input type="checkbox" id="insGrid" ${state.liveProps.showGrid ? 'checked' : ''} />
+              Hiển thị trục tọa độ
+            </label>
+          ` : ''}
+          <button type="button" class="btn-outline" id="insResetBtn" style="justify-content:center;">Đặt lại mặc định</button>
+        `;
+        el('insKind').addEventListener('change', (e) => { state.liveProps.visualKind = e.target.value; renderStageBody(); renderInspector(); });
+        el('insTitle').addEventListener('input', (e) => { state.liveProps.title = e.target.value; renderStageBody(); });
+        el('insSub').addEventListener('input', (e) => { state.liveProps.subtitle = e.target.value; renderStageBody(); });
+        el('insAngle')?.addEventListener('input', (e) => { state.liveProps.angleDeg = Number(e.target.value); renderStageBody(); });
+        el('insGrid')?.addEventListener('change', (e) => { state.liveProps.showGrid = e.target.checked; renderStageBody(); });
+        el('insResetBtn').addEventListener('click', () => {
+          state.liveProps = {
+            title: 'Định lý Giá trị Trung bình & Cực trị',
+            subtitle: 'Khảo sát sự biến thiên của hàm số y = x³ - 3x + 2 trên ℝ',
+            angleDeg: 45,
+            showGrid: true,
+            visualKind: 'variation',
+          };
+          renderStageBody();
+          renderInspector();
+        });
+      } else {
+        const snippet = state.studio === 'mdxbook'
+          ? `<DomainFigure\n  domain="math"\n  component="${state.liveProps.visualKind === 'unitcircle' ? 'UnitCircleView' : state.liveProps.visualKind === 'ci' ? 'ConfidenceIntervalPlotView' : 'VariationTableView'}"\n  theme="${state.themeId}"\n  title="${state.liveProps.title}"\n/>`
+          : `<${meta.prefix}${state.liveProps.visualKind === 'unitcircle' ? 'UnitCircle' : state.liveProps.visualKind === 'ci' ? 'ConfidenceIntervalPlot' : 'VariationTable'}\n  theme="${state.themeId}"\n  title="${state.liveProps.title}"\n/>`;
+        body.innerHTML = `
+          <div style="font-size:12px;color:var(--ink-3);">Mã nguồn chuẩn của <strong>${meta.name}</strong> (dùng chung lõi <span class="mono">@webdocs/domain-visuals</span>):</div>
+          <div class="code-box" id="codeSnippetBox">${snippet.replace(/</g, '&lt;')}</div>
+          <button type="button" class="btn-outline" id="copySnippetBtn" style="justify-content:center;">Sao chép đoạn mã</button>
+        `;
+        el('copySnippetBtn').addEventListener('click', () => {
+          if (navigator.clipboard) navigator.clipboard.writeText(snippet);
+          el('copySnippetBtn').textContent = 'Đã sao chép ✓';
+          setTimeout(() => { if (el('copySnippetBtn')) el('copySnippetBtn').textContent = 'Sao chép đoạn mã'; }, 1400);
+        });
+      }
+    }
+
+    function render() {
+      document.documentElement.classList.toggle('dark', state.shellDark);
+      renderSidebar();
+      renderTopBar();
+      renderFilterRibbon();
+      renderStageBody();
+      if (state.inspectorOpen) renderInspector();
+      el('statusLeft').textContent = `${STUDIO_META[state.studio].name} · Theme: ${state.themeId} · Khung: ${state.viewport}`;
+    }
+
+    // Global Event Wiring
+    document.querySelectorAll('.switcher-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setStudio(btn.dataset.studio));
+    });
+
+    el('shellThemeBtn').addEventListener('click', () => {
+      state.shellDark = !state.shellDark;
+      render();
+    });
+
+    el('inspectorToggleBtn').addEventListener('click', () => {
+      state.inspectorOpen = !state.inspectorOpen;
+      renderTopBar();
+    });
+
+    document.querySelectorAll('.ins-tab').forEach((t) => {
+      t.addEventListener('click', () => {
+        state.inspectorTab = t.dataset.instab;
+        renderInspector();
+      });
+    });
+
+    el('devModeToggle').addEventListener('change', (e) => {
+      state.devMode = e.target.checked;
+      if (!state.devMode && state.componentSlot === 'core') state.componentSlot = 'domains';
+      render();
+    });
+
+    // Search Modal (Ctrl+K)
+    function openSearch() {
+      el('searchModal').classList.add('open');
+      el('modalSearchInput').value = '';
+      renderSearchResults('');
+      setTimeout(() => el('modalSearchInput').focus(), 20);
+    }
+    function closeSearch() { el('searchModal').classList.remove('open'); }
+    function renderSearchResults(q) {
+      const term = q.trim().toLowerCase();
+      const items = [
+        ...TEMPLATES.map((t) => ({ kind: 'Template', title: `${t.code}. ${t.name}`, action: () => { state.pillar = 'templates'; state.templateId = t.id; state.viewMode = 'stage'; } })),
+        ...COMPONENTS.map((c) => ({ kind: `Component (${c.slot})`, title: `${STUDIO_META[state.studio].prefix}${c.name}`, action: () => { state.pillar = 'components'; state.componentSlot = c.slot; state.viewMode = 'grid'; } })),
+        ...STUDIO_META[state.studio].examples.map((e) => ({ kind: 'Example', title: e.title, action: () => { state.pillar = 'examples'; state.viewMode = 'grid'; } })),
+      ].filter((x) => !term || x.title.toLowerCase().includes(term) || x.kind.toLowerCase().includes(term));
+
+      el('modalSearchResults').innerHTML = items.map((x, idx) => `
+        <button type="button" class="modal-item" data-sidx="${idx}">
+          <span>${x.title}</span>
+          <span class="tag">${x.kind}</span>
+        </button>
+      `).join('');
+      el('modalSearchResults').querySelectorAll('[data-sidx]').forEach((b) => {
+        b.addEventListener('click', () => { items[Number(b.dataset.sidx)].action(); closeSearch(); render(); });
+      });
+    }
+
+    el('openSearchBtn').addEventListener('click', openSearch);
+    el('closeSearchBtn').addEventListener('click', closeSearch);
+    el('modalSearchInput').addEventListener('input', (e) => renderSearchResults(e.target.value));
+    el('searchModal').addEventListener('click', (e) => { if (e.target === el('searchModal')) closeSearch(); });
+
+    el('openAgentsBtn').addEventListener('click', () => el('agentsModal').classList.add('open'));
+    el('closeAgentsBtn').addEventListener('click', () => el('agentsModal').classList.remove('open'));
+    el('agentsModal').addEventListener('click', (e) => { if (e.target === el('agentsModal')) el('agentsModal').classList.remove('open'); });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+      if (e.key === 'Escape') { closeSearch(); el('agentsModal').classList.remove('open'); }
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,2 +1,30 @@
 # Dau van ban mdx-books da gan, lenh tu tao
 .sync/
+
+# Cache & dependencies
+_cache/
+node_modules/
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# Kết quả build và bộ nhớ đệm có thể tạo lại trong checkout mới.
+**/dist/
+**/dist-test/
+**/.next/
+**/.pack/
+**/.vite/
+**/coverage/
+**/*.tsbuildinfo
+
+# Cài đặt AI và trạng thái của máy phát triển cá nhân.
+.21st/
+.agents/
+.claude/
+.codex/
+.cursor/
+.mdx-books/_cache/
+.cloud-handoff/

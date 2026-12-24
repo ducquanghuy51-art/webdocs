@@ -16,6 +16,7 @@ const CSP_DIRECTIVES = [
 // Next.js configuration for FastDocs with Production Security Headers
 // Cấu hình Next.js và HTTP Security Headers cho FastDocs
 const nextConfig: NextConfig = {
+  transpilePackages: ["mdx-books"],
   images: {
     unoptimized: true,
   },

@@ -1,12 +1,23 @@
 {
   "name": "web-docs-root",
   "private": true,
-  "description": "Lệnh chạy chung cho mdx-book, fastdocs, js-compute-packages, js-interface-packages. Chỉ có lệnh: không thư viện, không workspaces.",
+  "description": "Lệnh chạy chung cho mdx-book-studio, fastdocs, js-compute-packages, js-interface-packages. Chỉ có lệnh: không thư viện, không workspaces.",
   "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
+    "cloud:doctor": "node scripts/cloud-workspace.mjs doctor",
+    "cloud:setup": "node scripts/cloud-workspace.mjs setup",
+    "cloud:check": "node scripts/cloud-workspace.mjs check",
+    "cloud:smoke": "node scripts/cloud-smoke.mjs",
+    "verify:interface-symmetry": "node scripts/verify-interface-symmetry.mjs",
     "dev": "node scripts/dev.mjs",
+    "portal": "node scripts/portal.mjs",
     "sync:mdx-books": "node scripts/sync-mdx-books.mjs --force",
     "check": "node scripts/check.mjs",
+    "verify:ecosystem": "node scripts/verify-ecosystem-ci.mjs",
+    "verify:ecosystem:browser": "node scripts/verify-ecosystem-ci.mjs --with-browser-gate",
     "status": "node scripts/status.mjs"
   }
 }

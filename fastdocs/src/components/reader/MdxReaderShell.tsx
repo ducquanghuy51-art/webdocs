@@ -1,12 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { browserProgressStore, DoneCount, DoneMark, LessonDone, ProgressProvider } from "mdx-books/reader";
-import { useEffect, useState, type ReactNode } from "react";
+import { browserProgressStore, BookDoneCount, BookDoneMark, BookLessonDone, ProgressProvider } from "mdx-books/reader";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { apiFetch } from "@/lib/api/client";
 import { serverProgressStore } from "@/lib/mdx-books/progress-store";
 import type { SecureSearchResultItem } from "@/lib/mdx-books/search";
 import { WatermarkOverlay } from "./WatermarkOverlay";
+import {
+  clampReaderFontSize,
+  isInteractiveInput,
+  persistReaderFontSize,
+  persistReaderTheme,
+} from "./reader-utils";
 
 export interface MdxTocGroup {
   title: string;
@@ -46,11 +52,6 @@ function classicSize(px: number): "small" | "medium" | "large" | "x-large" {
 /** Cách đọc của mdx-books: lựa chọn lưu theo máy ở khóa này, thư viện đọc lại khi có sự kiện "storage". */
 const VIEW_KEY = "mdx-books.view";
 
-function isInteractiveInput(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  return ["INPUT", "TEXTAREA", "BUTTON", "SELECT", "A"].includes(target.tagName.toUpperCase()) || target.isContentEditable;
-}
-
 /**
  * Vỏ phòng đọc cho sách đã đăng bằng mdx-books: giữ thanh công cụ, mục lục, tìm kiếm, chủ đề, cỡ chữ,
  * watermark và chặn sao chép bài khóa của FastDocs; phần ruột bài là `children` (do thư viện vẽ, theme classic).
@@ -78,6 +79,8 @@ export function MdxReaderShell({
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SecureSearchResultItem[]>([]);
   const [searching, setSearching] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   // Theme classic đọc cỡ chữ từ thuộc tính trên thẻ <html>.
   useEffect(() => {
@@ -105,6 +108,10 @@ export function MdxReaderShell({
         setTocOpen(false);
         setSearchOpen(false);
         setDisplayOpen(false);
+      } else if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !isInteractiveInput(e.target)) {
+        e.preventDefault();
+        setSearchOpen(true);
+        window.setTimeout(() => searchInputRef.current?.focus(), 0);
       }
     }
     window.addEventListener("keydown", onKeyDown);
@@ -113,14 +120,13 @@ export function MdxReaderShell({
 
   function changeTheme(value: "giay" | "sepia" | "dem") {
     setTheme(value);
-    document.getElementById("reader-theme-root")?.setAttribute("data-book-theme", value);
-    document.cookie = `fd_reader_theme=${value}; path=/; max-age=31536000; samesite=lax`;
+    persistReaderTheme(value);
   }
 
   function changeFontSize(delta: number) {
-    const value = Math.max(16, Math.min(24, fontSizePx + delta));
+    const value = clampReaderFontSize(fontSizePx, delta);
     setFontSizePx(value);
-    document.cookie = `fd_reader_font_size=${value}; path=/; max-age=31536000; samesite=lax`;
+    persistReaderFontSize(value);
   }
 
   function changeView(value: "scroll" | "paged") {
@@ -144,6 +150,7 @@ export function MdxReaderShell({
         `/api/books/${bookSlug}/search?q=${encodeURIComponent(query)}`
       );
       setResults(data.results);
+      setHasSearched(true);
     } finally {
       setSearching(false);
     }
@@ -160,29 +167,31 @@ export function MdxReaderShell({
   // Cỡ chữ và nền: máy rộng nằm trên thanh, điện thoại gom vào bảng mở bằng nút "Aa" (F2, xem tổng thể M6).
   const displayControls = (
     <>
-      <button type="button" onClick={() => changeFontSize(-2)} aria-label="Giảm cỡ chữ" className="min-h-[36px] min-w-[36px] rounded border text-xs font-semibold" style={line}>
+      <button type="button" onClick={() => changeFontSize(-2)} aria-label="Giảm cỡ chữ" className="min-h-[44px] min-w-[44px] rounded border text-xs font-semibold" style={line}>
         A-
       </button>
-      <button type="button" onClick={() => changeFontSize(2)} aria-label="Tăng cỡ chữ" className="min-h-[36px] min-w-[36px] rounded border text-xs font-semibold" style={line}>
+      <button type="button" onClick={() => changeFontSize(2)} aria-label="Tăng cỡ chữ" className="min-h-[44px] min-w-[44px] rounded border text-xs font-semibold" style={line}>
         A+
       </button>
+      <span aria-hidden="true" className="mx-0.5 hidden h-5 w-px sm:inline-block" style={{ backgroundColor: "var(--book-line)" }} />
       {(["giay", "sepia", "dem"] as const).map((t) => (
         <button
           key={t}
           type="button"
           onClick={() => changeTheme(t)}
-          className="min-h-[36px] rounded border px-2 text-[11px] font-semibold"
-          style={theme === t ? { backgroundColor: "var(--book-accent)", borderColor: "var(--book-accent)", color: "#FFF9F2" } : line}
+          className="min-h-[44px] rounded border px-2.5 text-[11px] font-semibold"
+          style={theme === t ? { backgroundColor: "var(--book-accent)", borderColor: "var(--book-accent)", color: "var(--book-on-accent)" } : line}
         >
           {t === "giay" ? "Giấy" : t === "sepia" ? "Sepia" : "Đêm"}
         </button>
       ))}
+      <span aria-hidden="true" className="mx-0.5 hidden h-5 w-px sm:inline-block" style={{ backgroundColor: "var(--book-line)" }} />
       <button
         type="button"
         onClick={() => changeView(paged ? "scroll" : "paged")}
         aria-pressed={paged}
-        className="min-h-[36px] whitespace-nowrap rounded border px-2 text-[11px] font-semibold"
-        style={paged ? { backgroundColor: "var(--book-accent)", borderColor: "var(--book-accent)", color: "#FFF9F2" } : line}
+        className="min-h-[44px] whitespace-nowrap rounded border px-2.5 text-[11px] font-semibold"
+        style={paged ? { backgroundColor: "var(--book-accent)", borderColor: "var(--book-accent)", color: "var(--book-on-accent)" } : line}
       >
         Lật trang
       </button>
@@ -236,17 +245,26 @@ export function MdxReaderShell({
           <div className="mx-auto max-w-3xl space-y-3">
             <form onSubmit={submitSearch} className="flex gap-2">
               <input
+                ref={searchInputRef}
                 type="search"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Tìm định lý, khái niệm trong sách..."
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setHasSearched(false);
+                }}
+                placeholder="Tìm định lý, khái niệm trong sách... (nhấn / để mở nhanh)"
                 className="min-h-[44px] flex-1 rounded border px-3 text-sm outline-none"
                 style={{ backgroundColor: "var(--book-bg)", color: "var(--book-text)", ...line }}
               />
-              <button type="submit" disabled={searching} className="min-h-[44px] rounded px-4 text-xs font-semibold" style={{ backgroundColor: "var(--book-accent)", color: "#FFF9F2" }}>
+              <button type="submit" disabled={searching} className="min-h-[44px] rounded px-4 text-xs font-semibold" style={{ backgroundColor: "var(--book-accent)", color: "var(--book-on-accent)" }}>
                 {searching ? "..." : "Tìm"}
               </button>
             </form>
+            {hasSearched && !searching && results.length === 0 && (
+              <p className="text-xs" style={{ color: "var(--book-muted)" }}>
+                Không tìm thấy nội dung phù hợp với &ldquo;{query}&rdquo;. Hãy thử từ khóa ngắn hoặc khác hơn.
+              </p>
+            )}
             {results.length > 0 && (
               <ul className="space-y-2 text-sm">
                 {results.map((item) => (
@@ -266,9 +284,9 @@ export function MdxReaderShell({
       )}
 
       <main className="relative z-20 mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-        <div data-style="classic" data-theme={CLASSIC_THEME[theme]} data-lesson={lessonId}>
+        <div data-style="editorial" data-theme={CLASSIC_THEME[theme]} data-lesson={lessonId}>
           {children}
-          {showDone && <LessonDone bookId={bookSlug} lessonId={lessonId} />}
+          {showDone && <BookLessonDone bookId={bookSlug} lessonId={lessonId} />}
         </div>
         <nav aria-label="Điều hướng bài học" className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t pt-6" style={line}>
           {prev ? (
@@ -279,7 +297,7 @@ export function MdxReaderShell({
             <span />
           )}
           {next && (
-            <Link href={`/read/${bookSlug}/${next.id}`} className="inline-flex min-h-[44px] items-center rounded px-5 text-sm font-semibold" style={{ backgroundColor: "var(--book-accent)", color: "#FFF9F2" }}>
+            <Link href={`/read/${bookSlug}/${next.id}`} className="inline-flex min-h-[44px] items-center rounded px-5 text-sm font-semibold" style={{ backgroundColor: "var(--book-accent)", color: "var(--book-on-accent)" }}>
               Bài tiếp theo →
             </Link>
           )}
@@ -297,7 +315,7 @@ export function MdxReaderShell({
               </button>
             </div>
             <div className="mb-3 text-xs" style={{ color: "var(--book-muted)" }}>
-              <DoneCount bookId={bookSlug} lessonIds={markableIds} />
+              <BookDoneCount bookId={bookSlug} lessonIds={markableIds} />
             </div>
             <div className="space-y-4 text-sm">
               {toc.map((group) => (
@@ -316,7 +334,7 @@ export function MdxReaderShell({
                         >
                           <span className="truncate">{l.title}</span>
                           <span className="ml-2 flex items-center gap-1.5 text-[10px]" style={{ color: "var(--book-muted)" }}>
-                            {group.markable && !l.locked && <DoneMark bookId={bookSlug} lessonId={l.id} />}
+                            {group.markable && !l.locked && <BookDoneMark bookId={bookSlug} lessonId={l.id} />}
                             {l.locked ? "Khóa" : "Mở"}
                           </span>
                         </Link>

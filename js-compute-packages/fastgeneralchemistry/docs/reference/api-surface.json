@@ -1,0 +1,1519 @@
+{
+  "schemaVersion": "3.0",
+  "package": "fastgeneralchemistry",
+  "packageId": "fastgeneralchemistry",
+  "version": "2.0.0",
+  "generatedFrom": "package.json exports + TypeScript declaration entrypoints",
+  "totalRuntimeSymbols": 86,
+  "uniqueRuntimeSymbols": 86,
+  "contractReferences": {
+    "scene": "design-003",
+    "graphicsSubpaths": [
+      "./ir",
+      "./svg",
+      "./canvas"
+    ],
+    "schemaVersion": 1
+  },
+  "subpaths": {
+    ".": {
+      "declaration": "dist/index.d.ts",
+      "symbols": [
+        "VERSION",
+        "VERSION_DATE",
+        "requireVersion",
+        "configureGlobal",
+        "getGlobalSetup",
+        "resetGlobalSetup",
+        "createContext",
+        "defaultContext",
+        "CHEMISTRY_CONSTANTS",
+        "STANDARD_ENTHALPIES",
+        "BOND_ENERGIES",
+        "ACID_BASE_CONSTANTS",
+        "STANDARD_POTENTIALS",
+        "getElementData",
+        "listElements",
+        "parseChemicalFormula",
+        "convertUnit",
+        "ParsedFormula",
+        "StandardPotentialEntry",
+        "createElement",
+        "createElectronConfig",
+        "createMolecule",
+        "createChemicalEquation",
+        "createReactionThermodynamics",
+        "createAqueousSolution",
+        "createElectrochemicalCell",
+        "createElectrolyticCell",
+        "computeElectronConfiguration",
+        "locateInPeriodicTable",
+        "comparePeriodicTrends",
+        "classifyChemicalBond",
+        "analyzeLewisAndVsepr",
+        "analyzeIntermolecularForces",
+        "computeOxidationStates",
+        "balanceRedoxEquation",
+        "computeReactionEnthalpy",
+        "computeReactionRate",
+        "computeChemicalEquilibrium",
+        "predictLeChatelierShift",
+        "computeAqueousPh",
+        "computeTitrationCurve",
+        "predictRedoxSpontaneity",
+        "computeGalvaniCell",
+        "computeElectrolysis",
+        "EnthalpyInput",
+        "ReactionRateInput",
+        "EquilibriumSpeciesSpec",
+        "ChemicalEquilibriumInput",
+        "AqueousPhInput",
+        "BatteryPresetId"
+      ],
+      "symbolKinds": {
+        "VERSION": "const",
+        "VERSION_DATE": "const",
+        "requireVersion": "function",
+        "configureGlobal": "function",
+        "getGlobalSetup": "function",
+        "resetGlobalSetup": "function",
+        "createContext": "function",
+        "defaultContext": "const",
+        "CHEMISTRY_CONSTANTS": "const",
+        "STANDARD_ENTHALPIES": "const",
+        "BOND_ENERGIES": "const",
+        "ACID_BASE_CONSTANTS": "const",
+        "STANDARD_POTENTIALS": "const",
+        "getElementData": "function",
+        "listElements": "function",
+        "parseChemicalFormula": "function",
+        "convertUnit": "function",
+        "ParsedFormula": "type",
+        "StandardPotentialEntry": "type",
+        "createElement": "function",
+        "createElectronConfig": "function",
+        "createMolecule": "function",
+        "createChemicalEquation": "function",
+        "createReactionThermodynamics": "function",
+        "createAqueousSolution": "function",
+        "createElectrochemicalCell": "function",
+        "createElectrolyticCell": "function",
+        "computeElectronConfiguration": "function",
+        "locateInPeriodicTable": "function",
+        "comparePeriodicTrends": "function",
+        "classifyChemicalBond": "function",
+        "analyzeLewisAndVsepr": "function",
+        "analyzeIntermolecularForces": "function",
+        "computeOxidationStates": "function",
+        "balanceRedoxEquation": "function",
+        "computeReactionEnthalpy": "function",
+        "computeReactionRate": "function",
+        "computeChemicalEquilibrium": "function",
+        "predictLeChatelierShift": "function",
+        "computeAqueousPh": "function",
+        "computeTitrationCurve": "function",
+        "predictRedoxSpontaneity": "function",
+        "computeGalvaniCell": "function",
+        "computeElectrolysis": "function",
+        "EnthalpyInput": "type",
+        "ReactionRateInput": "type",
+        "EquilibriumSpeciesSpec": "type",
+        "ChemicalEquilibriumInput": "type",
+        "AqueousPhInput": "type",
+        "BatteryPresetId": "type"
+      },
+      "signatures": {
+        "VERSION": [
+          {
+            "signature": "\"2.0.0\""
+          }
+        ],
+        "VERSION_DATE": [
+          {
+            "signature": "\"2026-12-12\""
+          }
+        ],
+        "requireVersion": [
+          {
+            "signature": "(minVersion: string): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "configureGlobal": [
+          {
+            "signature": "(options: GlobalSetupOptions): GlobalSetup",
+            "returnType": "GlobalSetup"
+          }
+        ],
+        "getGlobalSetup": [
+          {
+            "signature": "(): GlobalSetup",
+            "returnType": "GlobalSetup"
+          }
+        ],
+        "resetGlobalSetup": [
+          {
+            "signature": "(): GlobalSetup",
+            "returnType": "GlobalSetup"
+          }
+        ],
+        "createContext": [
+          {
+            "signature": "(options?: ContextOptions): FastGeneralChemistryContext",
+            "returnType": "FastGeneralChemistryContext"
+          }
+        ],
+        "defaultContext": [
+          {
+            "signature": "FastGeneralChemistryContext"
+          }
+        ],
+        "CHEMISTRY_CONSTANTS": [
+          {
+            "signature": "Readonly<{ readonly N_A: 6.02214076e+23; readonly R: 8.314462618; readonly R_L_ATM: 0.082057366; readonly R_L_BAR: 0.083144626; readonly F: 96485.33212; readonly T_0: 298.15; readonly T_ICE: 273.15; readonly P_STD_BAR_PA: 100000; readonly P_ATM_PA: 101325; readonly V_M_25C_1BAR: 24.79; readonly V_M_0C_1ATM: 22.414; readonly K_W_298: 1e-14; readonly NERNST_298: 0.05916; readonly CAL_TO_J: 4.184; }>"
+          }
+        ],
+        "STANDARD_ENTHALPIES": [
+          {
+            "signature": "Readonly<Record<string, number>>"
+          }
+        ],
+        "BOND_ENERGIES": [
+          {
+            "signature": "Readonly<Record<string, number>>"
+          }
+        ],
+        "ACID_BASE_CONSTANTS": [
+          {
+            "signature": "Readonly<Record<string, { readonly kind: \"weak-acid\" | \"weak-base\"; readonly k: number; readonly pK: number; readonly name: string; }>>"
+          }
+        ],
+        "STANDARD_POTENTIALS": [
+          {
+            "signature": "Readonly<Record<string, StandardPotentialEntry>>"
+          }
+        ],
+        "getElementData": [
+          {
+            "signature": "(identifier: number | string): ElementRecord",
+            "returnType": "ElementRecord"
+          }
+        ],
+        "listElements": [
+          {
+            "signature": "(filter?: { readonly period?: number | undefined; readonly group?: number | undefined; readonly block?: ElementBlock | undefined; readonly category?: ElementCategory | undefined; }): readonly ElementRecord[]",
+            "returnType": "readonly ElementRecord[]"
+          }
+        ],
+        "parseChemicalFormula": [
+          {
+            "signature": "(rawFormula: string): ParsedFormula",
+            "returnType": "ParsedFormula"
+          }
+        ],
+        "convertUnit": [
+          {
+            "signature": "(value: number, from: UnitKind, to: UnitKind, options?: { readonly molarMass?: number | undefined; }): UnitConversionResult",
+            "returnType": "UnitConversionResult"
+          }
+        ],
+        "ParsedFormula": [
+          {
+            "signature": "ParsedFormula"
+          }
+        ],
+        "StandardPotentialEntry": [
+          {
+            "signature": "StandardPotentialEntry"
+          }
+        ],
+        "createElement": [
+          {
+            "signature": "(id: Identifier, atomicNumberOrSymbol: number | string, meta?: Readonly<Record<string, unknown>> | undefined): ElementEntity",
+            "returnType": "ElementEntity"
+          }
+        ],
+        "createElectronConfig": [
+          {
+            "signature": "(id: Identifier, atomicNumberOrSymbol: number | string, charge?: number): ElectronConfigEntity",
+            "returnType": "ElectronConfigEntity"
+          }
+        ],
+        "createMolecule": [
+          {
+            "signature": "(id: Identifier, formula: string, options?: { readonly name?: string | undefined; readonly bonds?: readonly MoleculeBond[] | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): MoleculeEntity",
+            "returnType": "MoleculeEntity"
+          }
+        ],
+        "createChemicalEquation": [
+          {
+            "signature": "(id: Identifier, spec: { readonly reactants: readonly { readonly formula: string; readonly coefficient?: number | undefined; readonly state?: \"s\" | \"l\" | \"g\" | \"aq\" | undefined; }[]; readonly products: readonly { readonly formula: string; readonly coefficient?: number | undefined; readonly state?: \"s\" | \"l\" | \"g\" | \"aq\" | undefined; }[]; readonly reversible?: boolean | undefined; }): ChemicalEquationEntity",
+            "returnType": "ChemicalEquationEntity"
+          }
+        ],
+        "createReactionThermodynamics": [
+          {
+            "signature": "(id: Identifier, spec: { readonly equation: string; readonly deltaH298Kj: number; readonly activationEnergyKj?: number | undefined; readonly catalyzedEaKj?: number | undefined; readonly deltaS298J?: number | undefined; }): ReactionThermodynamicsEntity",
+            "returnType": "ReactionThermodynamicsEntity"
+          }
+        ],
+        "createAqueousSolution": [
+          {
+            "signature": "(id: Identifier, spec: { readonly soluteFormula: string; readonly soluteKind: SoluteKind; readonly molarity: number; readonly volumeL?: number | undefined; readonly ka?: number | undefined; readonly kb?: number | undefined; readonly conjugateMolarity?: number | undefined; readonly temperatureK?: number | undefined; }): AqueousSolutionEntity",
+            "returnType": "AqueousSolutionEntity"
+          }
+        ],
+        "createElectrochemicalCell": [
+          {
+            "signature": "(id: Identifier, spec: { readonly leftCouple: string | { readonly couple: string; readonly concentrationM?: number | undefined; readonly e0Volt?: number | undefined; readonly electrons?: number | undefined; }; readonly rightCouple: string | { readonly couple: string; readonly concentrationM?: number | undefined; readonly e0Volt?: number | undefined; readonly electrons?: number | undefined; }; readonly temperatureK?: number | undefined; }): ElectrochemicalCellEntity",
+            "returnType": "ElectrochemicalCellEntity"
+          }
+        ],
+        "createElectrolyticCell": [
+          {
+            "signature": "(id: Identifier, spec: { readonly mode: \"molten\" | \"aqueous\"; readonly electrolyte: string; readonly molarity?: number | undefined; readonly volumeL?: number | undefined; readonly electrodeType?: \"inert\" | \"active\" | undefined; readonly anodeMaterial?: string | undefined; readonly cathodeMaterial?: string | undefined; readonly currentA: number; readonly timeSeconds: number; readonly efficiency?: number | undefined; }): ElectrolyticCellEntity",
+            "returnType": "ElectrolyticCellEntity"
+          }
+        ],
+        "computeElectronConfiguration": [
+          {
+            "signature": "(atomicNumberOrSymbol: number | string, charge?: number): ElectronConfigEntity",
+            "returnType": "ElectronConfigEntity"
+          }
+        ],
+        "locateInPeriodicTable": [
+          {
+            "signature": "(atomicNumberOrSymbol: number | string): PeriodicLocationResult",
+            "returnType": "PeriodicLocationResult"
+          }
+        ],
+        "comparePeriodicTrends": [
+          {
+            "signature": "(identifiers: readonly (number | string)[]): PeriodicTrendComparison",
+            "returnType": "PeriodicTrendComparison"
+          }
+        ],
+        "classifyChemicalBond": [
+          {
+            "signature": "(elementA: number | string, elementB: number | string, options?: { readonly isCoordinate?: boolean | undefined; }): ChemicalBondAnalysis",
+            "returnType": "ChemicalBondAnalysis"
+          }
+        ],
+        "analyzeLewisAndVsepr": [
+          {
+            "signature": "(formula: string): LewisVseprResult",
+            "returnType": "LewisVseprResult"
+          }
+        ],
+        "analyzeIntermolecularForces": [
+          {
+            "signature": "(formulas: readonly string[]): IntermolecularAnalysisResult",
+            "returnType": "IntermolecularAnalysisResult"
+          }
+        ],
+        "computeOxidationStates": [
+          {
+            "signature": "(formula: string, overrideCharge?: number): OxidationStateResult",
+            "returnType": "OxidationStateResult"
+          }
+        ],
+        "balanceRedoxEquation": [
+          {
+            "signature": "(equation: string, options?: { readonly medium?: \"neutral\" | \"acidic\" | \"basic\" | undefined; }): BalancedRedoxResult",
+            "returnType": "BalancedRedoxResult"
+          }
+        ],
+        "computeReactionEnthalpy": [
+          {
+            "signature": "(input: EnthalpyInput): EnthalpyReactionResult",
+            "returnType": "EnthalpyReactionResult"
+          }
+        ],
+        "computeReactionRate": [
+          {
+            "signature": "(input: ReactionRateInput): ReactionRateResult",
+            "returnType": "ReactionRateResult"
+          }
+        ],
+        "computeChemicalEquilibrium": [
+          {
+            "signature": "(input: ChemicalEquilibriumInput): ChemicalEquilibriumResult",
+            "returnType": "ChemicalEquilibriumResult"
+          }
+        ],
+        "predictLeChatelierShift": [
+          {
+            "signature": "(spec: { readonly deltaHKj: number; readonly deltaNGas: number; readonly disturbance: \"increase-reactant\" | \"decrease-reactant\" | \"increase-product\" | \"decrease-product\" | \"increase-pressure\" | \"decrease-pressure\" | \"increase-temperature\" | \"decrease-temperature\" | \"add-catalyst\"; }): LeChatelierResult",
+            "returnType": "LeChatelierResult"
+          }
+        ],
+        "computeAqueousPh": [
+          {
+            "signature": "(input: AqueousPhInput): AqueousPhResult",
+            "returnType": "AqueousPhResult"
+          }
+        ],
+        "computeTitrationCurve": [
+          {
+            "signature": "(spec: { readonly analyteFormula: string; readonly analyteKind: \"strong-acid\" | \"weak-acid\"; readonly analyteMolarity: number; readonly analyteVolumeMl: number; readonly ka?: number | undefined; readonly titrantFormula?: string | undefined; readonly titrantMolarity: number; readonly maxVolumeMl?: number | undefined; readonly steps?: number | undefined; }): TitrationCurveResult",
+            "returnType": "TitrationCurveResult"
+          }
+        ],
+        "predictRedoxSpontaneity": [
+          {
+            "signature": "(oxidizingCoupleKey: string, reducingCoupleKey: string): RedoxSpontaneityResult",
+            "returnType": "RedoxSpontaneityResult"
+          }
+        ],
+        "computeGalvaniCell": [
+          {
+            "signature": "(input: ElectrochemicalCellEntity | { readonly preset: BatteryPresetId; } | { readonly anodeCouple: string; readonly cathodeCouple: string; readonly anodeConcentrationM?: number | undefined; readonly cathodeConcentrationM?: number | undefined; readonly temperatureK?: number | undefined; }): GalvaniCellResult",
+            "returnType": "GalvaniCellResult"
+          }
+        ],
+        "computeElectrolysis": [
+          {
+            "signature": "(input: ElectrolyticCellEntity | { readonly mode: \"molten\" | \"aqueous\"; readonly electrolyte: string; readonly currentA: number; readonly timeSeconds: number; readonly electrodeType?: \"inert\" | \"active\" | undefined; readonly molarity?: number | undefined; readonly volumeL?: number | undefined; readonly efficiency?: number | undefined; }): ElectrolysisResult",
+            "returnType": "ElectrolysisResult"
+          }
+        ],
+        "EnthalpyInput": [
+          {
+            "signature": "EnthalpyInput"
+          }
+        ],
+        "ReactionRateInput": [
+          {
+            "signature": "ReactionRateInput"
+          }
+        ],
+        "EquilibriumSpeciesSpec": [
+          {
+            "signature": "EquilibriumSpeciesSpec"
+          }
+        ],
+        "ChemicalEquilibriumInput": [
+          {
+            "signature": "ChemicalEquilibriumInput"
+          }
+        ],
+        "AqueousPhInput": [
+          {
+            "signature": "AqueousPhInput"
+          }
+        ],
+        "BatteryPresetId": [
+          {
+            "signature": "BatteryPresetId"
+          }
+        ]
+      }
+    },
+    "./ir": {
+      "declaration": "dist/ir/index.d.ts",
+      "symbols": [
+        "fitViewport",
+        "toViewportPoint",
+        "niceTicks",
+        "axesLayer",
+        "legendLayer",
+        "getSceneLatexLabels",
+        "hitTestScene",
+        "createSceneBuilder",
+        "buildScene",
+        "buildBohrAtomScene",
+        "buildOrbitalBoxScene",
+        "buildMoleculeGeometryScene",
+        "buildEnergyProfileScene",
+        "buildKineticsEquilibriumScene",
+        "buildTitrationCurveScene",
+        "buildGalvaniCellScene",
+        "buildElectrolyticCellScene",
+        "PackageId",
+        "SceneIR",
+        "SceneViewport",
+        "SceneLayer",
+        "SceneLayerBase",
+        "SceneMetadataValue",
+        "SceneBuilder"
+      ],
+      "symbolKinds": {
+        "fitViewport": "function",
+        "toViewportPoint": "function",
+        "niceTicks": "function",
+        "axesLayer": "function",
+        "legendLayer": "function",
+        "getSceneLatexLabels": "function",
+        "hitTestScene": "function",
+        "createSceneBuilder": "function",
+        "buildScene": "function",
+        "buildBohrAtomScene": "function",
+        "buildOrbitalBoxScene": "function",
+        "buildMoleculeGeometryScene": "function",
+        "buildEnergyProfileScene": "function",
+        "buildKineticsEquilibriumScene": "function",
+        "buildTitrationCurveScene": "function",
+        "buildGalvaniCellScene": "function",
+        "buildElectrolyticCellScene": "function",
+        "PackageId": "type",
+        "SceneIR": "type",
+        "SceneViewport": "type",
+        "SceneLayer": "type",
+        "SceneLayerBase": "type",
+        "SceneMetadataValue": "type",
+        "SceneBuilder": "type"
+      },
+      "signatures": {
+        "fitViewport": [
+          {
+            "signature": "(bounds: Bounds2D, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly padding?: Partial<ViewportPadding> | undefined; }): Viewport",
+            "returnType": "Viewport"
+          }
+        ],
+        "toViewportPoint": [
+          {
+            "signature": "(point: Point2D, viewport: Viewport): Point2D",
+            "returnType": "Point2D"
+          }
+        ],
+        "niceTicks": [
+          {
+            "signature": "(min: number, max: number, maxTicks?: number): readonly number[]",
+            "returnType": "readonly number[]"
+          }
+        ],
+        "axesLayer": [
+          {
+            "signature": "(viewport: Viewport, themeId?: ThemeId, options?: { readonly grid?: boolean | undefined; readonly xLabel?: string | undefined; readonly yLabel?: string | undefined; readonly xTicks?: readonly number[] | undefined; readonly yTicks?: readonly number[] | undefined; }): SceneLayer",
+            "returnType": "SceneLayer"
+          }
+        ],
+        "legendLayer": [
+          {
+            "signature": "(items: readonly { readonly label: string; readonly color: string; readonly dash?: readonly number[] | undefined; }[], viewport: Viewport, themeId?: ThemeId, options?: { readonly xFraction?: number | undefined; readonly yFraction?: number | undefined; }): SceneLayer",
+            "returnType": "SceneLayer"
+          }
+        ],
+        "getSceneLatexLabels": [
+          {
+            "signature": "(scene: SceneIR): readonly LatexLabel[]",
+            "returnType": "readonly LatexLabel[]"
+          }
+        ],
+        "hitTestScene": [
+          {
+            "signature": "(scene: SceneIR, point: Point2D, tolerancePx?: number): readonly HitTestResult[]",
+            "returnType": "readonly HitTestResult[]"
+          },
+          {
+            "signature": "(scene: SceneIR, px: number, py: number, tolerancePx?: number): readonly HitTestResult[]",
+            "returnType": "readonly HitTestResult[]"
+          }
+        ],
+        "createSceneBuilder": [
+          {
+            "signature": "(options?: SceneBuilderOptions): SceneBuilder",
+            "returnType": "SceneBuilder"
+          }
+        ],
+        "buildScene": [
+          {
+            "signature": "(layers: readonly SceneLayer[], options?: SceneBuilderOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildBohrAtomScene": [
+          {
+            "signature": "(atomicNumberOrSymbol: number | string, options?: { readonly charge?: number | undefined; readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildOrbitalBoxScene": [
+          {
+            "signature": "(atomicNumberOrSymbol: number | string, options?: { readonly charge?: number | undefined; readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildMoleculeGeometryScene": [
+          {
+            "signature": "(formula: string, options?: { readonly showHydrogenBond?: boolean | undefined; readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildEnergyProfileScene": [
+          {
+            "signature": "(spec: { readonly title?: string | undefined; readonly reactantsLabel?: string | undefined; readonly productsLabel?: string | undefined; readonly deltaHKj: number; readonly eaUncatalyzedKj: number; readonly eaCatalyzedKj?: number | undefined; }, options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildKineticsEquilibriumScene": [
+          {
+            "signature": "(spec: { readonly reactantLabel: string; readonly productLabel: string; readonly initialReactantM: number; readonly equilibriumReactantM: number; readonly equilibriumProductM: number; readonly rateConstant?: number | undefined; readonly maxTime?: number | undefined; }, options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildTitrationCurveScene": [
+          {
+            "signature": "(spec: { readonly analyteFormula: string; readonly analyteKind: \"strong-acid\" | \"weak-acid\"; readonly analyteMolarity: number; readonly analyteVolumeMl: number; readonly ka?: number | undefined; readonly titrantFormula?: string | undefined; readonly titrantMolarity: number; }, options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildGalvaniCellScene": [
+          {
+            "signature": "(spec?: { readonly anodeCouple?: string | undefined; readonly cathodeCouple?: string | undefined; readonly anodeConcentrationM?: number | undefined; readonly cathodeConcentrationM?: number | undefined; }, options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildElectrolyticCellScene": [
+          {
+            "signature": "(spec: { readonly mode: \"molten\" | \"aqueous\"; readonly electrolyte: string; readonly currentA: number; readonly timeSeconds: number; readonly electrodeType?: \"inert\" | \"active\" | undefined; }, options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "PackageId"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneBuilder": [
+          {
+            "signature": "SceneBuilder"
+          }
+        ]
+      }
+    },
+    "./svg": {
+      "declaration": "dist/drivers/svg/index.d.ts",
+      "symbols": [
+        "renderSvg",
+        "SvgRenderOptions",
+        "RenderOptions",
+        "SvgDriver"
+      ],
+      "symbolKinds": {
+        "renderSvg": "function",
+        "SvgRenderOptions": "type",
+        "RenderOptions": "type",
+        "SvgDriver": "class"
+      },
+      "signatures": {
+        "renderSvg": [
+          {
+            "signature": "(scene: SceneIR, options?: SvgRenderOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgDriver": [
+          {
+            "signature": "typeof SvgDriver"
+          }
+        ]
+      }
+    },
+    "./canvas": {
+      "declaration": "dist/drivers/canvas/index.d.ts",
+      "symbols": [
+        "renderCanvas",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "CanvasLike",
+        "Canvas2DContextLike",
+        "RenderOptions",
+        "CanvasDriver"
+      ],
+      "symbolKinds": {
+        "renderCanvas": "function",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "CanvasLike": "type",
+        "Canvas2DContextLike": "type",
+        "RenderOptions": "type",
+        "CanvasDriver": "class"
+      },
+      "signatures": {
+        "renderCanvas": [
+          {
+            "signature": "(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+            "returnType": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "CanvasDriver": [
+          {
+            "signature": "typeof CanvasDriver"
+          }
+        ]
+      }
+    },
+    "./themes": {
+      "declaration": "dist/themes/index.d.ts",
+      "symbols": [
+        "isThemeId",
+        "relativeLuminance",
+        "contrastRatio",
+        "isWcagAA",
+        "getTheme",
+        "defineTheme",
+        "resolveTheme",
+        "withTheme",
+        "resolveContrastSafeColor",
+        "toThemeCssVars",
+        "listThemes",
+        "THEME_IDS",
+        "THEMES"
+      ],
+      "symbolKinds": {
+        "isThemeId": "function",
+        "relativeLuminance": "function",
+        "contrastRatio": "function",
+        "isWcagAA": "function",
+        "getTheme": "function",
+        "defineTheme": "function",
+        "resolveTheme": "function",
+        "withTheme": "function",
+        "resolveContrastSafeColor": "function",
+        "toThemeCssVars": "function",
+        "listThemes": "function",
+        "THEME_IDS": "const",
+        "THEMES": "const"
+      },
+      "signatures": {
+        "isThemeId": [
+          {
+            "signature": "(value: unknown): value is ThemeId",
+            "returnType": "boolean"
+          }
+        ],
+        "relativeLuminance": [
+          {
+            "signature": "(hex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "contrastRatio": [
+          {
+            "signature": "(foregroundHex: string, backgroundHex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "isWcagAA": [
+          {
+            "signature": "(foregroundHex: string, backgroundHex: string, largeText?: boolean): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "getTheme": [
+          {
+            "signature": "(id: ThemeId | string): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "defineTheme": [
+          {
+            "signature": "(id: string, spec: ThemeSpec): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "resolveTheme": [
+          {
+            "signature": "(idOrSpec?: ThemeId | ThemeSpec | string | undefined, overrides?: Partial<Omit<ThemeSpec, \"slots\">> & { readonly slots?: Partial<ThemeSpec[\"slots\"]>; }): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "withTheme": [
+          {
+            "signature": "<T>(themeOrId: ThemeId | ThemeSpec | string, fn: (active: ThemeSpec) => T): T",
+            "returnType": "T"
+          }
+        ],
+        "resolveContrastSafeColor": [
+          {
+            "signature": "(preferred: string, fallback: string, background: string, minRatio?: number): string",
+            "returnType": "string"
+          }
+        ],
+        "toThemeCssVars": [
+          {
+            "signature": "(themeOrId?: ThemeId | ThemeSpec | string): Readonly<Record<string, string>>",
+            "returnType": "Readonly<Record<string, string>>"
+          }
+        ],
+        "listThemes": [
+          {
+            "signature": "(): readonly ThemeSpec[]",
+            "returnType": "readonly ThemeSpec[]"
+          }
+        ],
+        "THEME_IDS": [
+          {
+            "signature": "readonly ThemeId[]"
+          }
+        ],
+        "THEMES": [
+          {
+            "signature": "Readonly<Record<ThemeId, ThemeSpec>>"
+          }
+        ]
+      }
+    },
+    "./errors": {
+      "declaration": "dist/errors/index.d.ts",
+      "symbols": [
+        "isFastGeneralChemistryErrorCode",
+        "isFastGeneralChemistryError",
+        "createError",
+        "FASTGENERALCHEMISTRY_ERROR_CODES",
+        "FastGeneralChemistryError"
+      ],
+      "symbolKinds": {
+        "isFastGeneralChemistryErrorCode": "function",
+        "isFastGeneralChemistryError": "function",
+        "createError": "function",
+        "FASTGENERALCHEMISTRY_ERROR_CODES": "const",
+        "FastGeneralChemistryError": "class"
+      },
+      "signatures": {
+        "isFastGeneralChemistryErrorCode": [
+          {
+            "signature": "(value: unknown): value is ErrorCode",
+            "returnType": "boolean"
+          }
+        ],
+        "isFastGeneralChemistryError": [
+          {
+            "signature": "(value: unknown): value is FastGeneralChemistryError",
+            "returnType": "boolean"
+          }
+        ],
+        "createError": [
+          {
+            "signature": "(code: ErrorCode, operation: string, message: string, details?: ErrorDetails | undefined): FastGeneralChemistryError",
+            "returnType": "FastGeneralChemistryError"
+          }
+        ],
+        "FASTGENERALCHEMISTRY_ERROR_CODES": [
+          {
+            "signature": "readonly ErrorCode[]"
+          }
+        ],
+        "FastGeneralChemistryError": [
+          {
+            "signature": "typeof FastGeneralChemistryError"
+          }
+        ]
+      }
+    },
+    "./serialization": {
+      "declaration": "dist/serialization/index.d.ts",
+      "symbols": [
+        "encodeJson",
+        "decodeJsonEnvelope",
+        "decodeJson",
+        "toTable",
+        "toCsv"
+      ],
+      "symbolKinds": {
+        "encodeJson": "function",
+        "decodeJsonEnvelope": "function",
+        "decodeJson": "function",
+        "toTable": "function",
+        "toCsv": "function"
+      },
+      "signatures": {
+        "encodeJson": [
+          {
+            "signature": "<T>(target: T, pretty?: boolean): string",
+            "returnType": "string"
+          }
+        ],
+        "decodeJsonEnvelope": [
+          {
+            "signature": "<T = unknown>(json: string): SerializedEnvelope<T>",
+            "returnType": "SerializedEnvelope<T>"
+          }
+        ],
+        "decodeJson": [
+          {
+            "signature": "<T = unknown>(json: string): Readonly<T>",
+            "returnType": "Readonly<T>"
+          }
+        ],
+        "toTable": [
+          {
+            "signature": "(rows: readonly Readonly<Record<string, string | number | boolean | null>>[], options?: { readonly title?: string | undefined; readonly columns?: readonly TableColumn[] | undefined; }): TableData",
+            "returnType": "TableData"
+          }
+        ],
+        "toCsv": [
+          {
+            "signature": "(table: TableData): string",
+            "returnType": "string"
+          }
+        ]
+      }
+    },
+    "./types": {
+      "declaration": "dist/types/index.d.ts",
+      "symbols": [
+        "Identifier",
+        "LocaleId",
+        "AngleUnit",
+        "BaseEntity",
+        "Payload",
+        "MathValue",
+        "BigRat",
+        "GlobalSetupOptions",
+        "GlobalSetup",
+        "FastGeneralChemistryContext",
+        "ContextOptions",
+        "ErrorCode",
+        "ErrorDetails",
+        "ThemeId",
+        "ThemeMeta",
+        "ThemeSlots",
+        "ThemeSpec",
+        "Point2D",
+        "Bounds2D",
+        "ViewportPadding",
+        "Viewport",
+        "LatexLabel",
+        "ScenePrimitive",
+        "SceneLayer",
+        "PackageId",
+        "SceneViewport",
+        "SceneMetadataValue",
+        "SceneLayerBase",
+        "SceneIR",
+        "SceneBuilderOptions",
+        "RenderOptions",
+        "SvgRenderOptions",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "Canvas2DContextLike",
+        "HitTestResult",
+        "TableColumn",
+        "TableData",
+        "SerializedEnvelope",
+        "ElementBlock",
+        "ElementCategory",
+        "ElementGroupFamily",
+        "ElementRecord",
+        "ElementEntity",
+        "SpinArrow",
+        "SubshellOccupancy",
+        "ElectronConfigEntity",
+        "BondOrder",
+        "MoleculeBond",
+        "MoleculeAtom",
+        "MoleculeEntity",
+        "EquationSpecies",
+        "ChemicalEquationEntity",
+        "ReactionThermodynamicsEntity",
+        "SoluteKind",
+        "AqueousSolutionEntity",
+        "ElectrodeHalfCell",
+        "ElectrochemicalCellEntity",
+        "ElectrolyticCellEntity",
+        "UnitKind",
+        "UnitConversionResult",
+        "PeriodicLocationResult",
+        "PeriodicTrendComparison",
+        "BondClassification",
+        "ChemicalBondAnalysis",
+        "HybridizationType",
+        "VseprGeometry",
+        "LewisVseprResult",
+        "IntermolecularForceEntry",
+        "IntermolecularAnalysisResult",
+        "OxidationStateResult",
+        "RedoxHalfReaction",
+        "BalancedRedoxResult",
+        "EnthalpyReactionResult",
+        "ReactionRateResult",
+        "IceRow",
+        "ChemicalEquilibriumResult",
+        "LeChatelierResult",
+        "AqueousPhResult",
+        "TitrationPoint",
+        "TitrationCurveResult",
+        "RedoxSpontaneityResult",
+        "GalvaniCellResult",
+        "ElectrolysisResult",
+        "CanvasLike"
+      ],
+      "symbolKinds": {
+        "Identifier": "type",
+        "LocaleId": "type",
+        "AngleUnit": "type",
+        "BaseEntity": "type",
+        "Payload": "type",
+        "MathValue": "type",
+        "BigRat": "type",
+        "GlobalSetupOptions": "type",
+        "GlobalSetup": "type",
+        "FastGeneralChemistryContext": "type",
+        "ContextOptions": "type",
+        "ErrorCode": "type",
+        "ErrorDetails": "type",
+        "ThemeId": "type",
+        "ThemeMeta": "type",
+        "ThemeSlots": "type",
+        "ThemeSpec": "type",
+        "Point2D": "type",
+        "Bounds2D": "type",
+        "ViewportPadding": "type",
+        "Viewport": "type",
+        "LatexLabel": "type",
+        "ScenePrimitive": "type",
+        "SceneLayer": "type",
+        "PackageId": "type",
+        "SceneViewport": "type",
+        "SceneMetadataValue": "type",
+        "SceneLayerBase": "type",
+        "SceneIR": "type",
+        "SceneBuilderOptions": "type",
+        "RenderOptions": "type",
+        "SvgRenderOptions": "type",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "Canvas2DContextLike": "type",
+        "HitTestResult": "type",
+        "TableColumn": "type",
+        "TableData": "type",
+        "SerializedEnvelope": "type",
+        "ElementBlock": "type",
+        "ElementCategory": "type",
+        "ElementGroupFamily": "type",
+        "ElementRecord": "type",
+        "ElementEntity": "type",
+        "SpinArrow": "type",
+        "SubshellOccupancy": "type",
+        "ElectronConfigEntity": "type",
+        "BondOrder": "type",
+        "MoleculeBond": "type",
+        "MoleculeAtom": "type",
+        "MoleculeEntity": "type",
+        "EquationSpecies": "type",
+        "ChemicalEquationEntity": "type",
+        "ReactionThermodynamicsEntity": "type",
+        "SoluteKind": "type",
+        "AqueousSolutionEntity": "type",
+        "ElectrodeHalfCell": "type",
+        "ElectrochemicalCellEntity": "type",
+        "ElectrolyticCellEntity": "type",
+        "UnitKind": "type",
+        "UnitConversionResult": "type",
+        "PeriodicLocationResult": "type",
+        "PeriodicTrendComparison": "type",
+        "BondClassification": "type",
+        "ChemicalBondAnalysis": "type",
+        "HybridizationType": "type",
+        "VseprGeometry": "type",
+        "LewisVseprResult": "type",
+        "IntermolecularForceEntry": "type",
+        "IntermolecularAnalysisResult": "type",
+        "OxidationStateResult": "type",
+        "RedoxHalfReaction": "type",
+        "BalancedRedoxResult": "type",
+        "EnthalpyReactionResult": "type",
+        "ReactionRateResult": "type",
+        "IceRow": "type",
+        "ChemicalEquilibriumResult": "type",
+        "LeChatelierResult": "type",
+        "AqueousPhResult": "type",
+        "TitrationPoint": "type",
+        "TitrationCurveResult": "type",
+        "RedoxSpontaneityResult": "type",
+        "GalvaniCellResult": "type",
+        "ElectrolysisResult": "type",
+        "CanvasLike": "type"
+      },
+      "signatures": {
+        "Identifier": [
+          {
+            "signature": "string"
+          }
+        ],
+        "LocaleId": [
+          {
+            "signature": "LocaleId"
+          }
+        ],
+        "AngleUnit": [
+          {
+            "signature": "AngleUnit"
+          }
+        ],
+        "BaseEntity": [
+          {
+            "signature": "BaseEntity<K>"
+          }
+        ],
+        "Payload": [
+          {
+            "signature": "Readonly<{ readonly kind: K; } & T>"
+          }
+        ],
+        "MathValue": [
+          {
+            "signature": "MathValue"
+          }
+        ],
+        "BigRat": [
+          {
+            "signature": "BigRat"
+          }
+        ],
+        "GlobalSetupOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "GlobalSetup": [
+          {
+            "signature": "GlobalSetup"
+          }
+        ],
+        "FastGeneralChemistryContext": [
+          {
+            "signature": "FastGeneralChemistryContext"
+          }
+        ],
+        "ContextOptions": [
+          {
+            "signature": "ContextOptions"
+          }
+        ],
+        "ErrorCode": [
+          {
+            "signature": "ErrorCode"
+          }
+        ],
+        "ErrorDetails": [
+          {
+            "signature": "ErrorDetails"
+          }
+        ],
+        "ThemeId": [
+          {
+            "signature": "ThemeId"
+          }
+        ],
+        "ThemeMeta": [
+          {
+            "signature": "ThemeMeta"
+          }
+        ],
+        "ThemeSlots": [
+          {
+            "signature": "ThemeSlots"
+          }
+        ],
+        "ThemeSpec": [
+          {
+            "signature": "ThemeSpec"
+          }
+        ],
+        "Point2D": [
+          {
+            "signature": "Point2D"
+          }
+        ],
+        "Bounds2D": [
+          {
+            "signature": "Bounds2D"
+          }
+        ],
+        "ViewportPadding": [
+          {
+            "signature": "ViewportPadding"
+          }
+        ],
+        "Viewport": [
+          {
+            "signature": "Viewport"
+          }
+        ],
+        "LatexLabel": [
+          {
+            "signature": "LatexLabel"
+          }
+        ],
+        "ScenePrimitive": [
+          {
+            "signature": "ScenePrimitive"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "PackageId"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneBuilderOptions": [
+          {
+            "signature": "SceneBuilderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "HitTestResult": [
+          {
+            "signature": "HitTestResult"
+          }
+        ],
+        "TableColumn": [
+          {
+            "signature": "TableColumn"
+          }
+        ],
+        "TableData": [
+          {
+            "signature": "TableData"
+          }
+        ],
+        "SerializedEnvelope": [
+          {
+            "signature": "SerializedEnvelope<T>"
+          }
+        ],
+        "ElementBlock": [
+          {
+            "signature": "ElementBlock"
+          }
+        ],
+        "ElementCategory": [
+          {
+            "signature": "ElementCategory"
+          }
+        ],
+        "ElementGroupFamily": [
+          {
+            "signature": "ElementGroupFamily"
+          }
+        ],
+        "ElementRecord": [
+          {
+            "signature": "ElementRecord"
+          }
+        ],
+        "ElementEntity": [
+          {
+            "signature": "ElementEntity"
+          }
+        ],
+        "SpinArrow": [
+          {
+            "signature": "SpinArrow"
+          }
+        ],
+        "SubshellOccupancy": [
+          {
+            "signature": "SubshellOccupancy"
+          }
+        ],
+        "ElectronConfigEntity": [
+          {
+            "signature": "ElectronConfigEntity"
+          }
+        ],
+        "BondOrder": [
+          {
+            "signature": "BondOrder"
+          }
+        ],
+        "MoleculeBond": [
+          {
+            "signature": "MoleculeBond"
+          }
+        ],
+        "MoleculeAtom": [
+          {
+            "signature": "MoleculeAtom"
+          }
+        ],
+        "MoleculeEntity": [
+          {
+            "signature": "MoleculeEntity"
+          }
+        ],
+        "EquationSpecies": [
+          {
+            "signature": "EquationSpecies"
+          }
+        ],
+        "ChemicalEquationEntity": [
+          {
+            "signature": "ChemicalEquationEntity"
+          }
+        ],
+        "ReactionThermodynamicsEntity": [
+          {
+            "signature": "ReactionThermodynamicsEntity"
+          }
+        ],
+        "SoluteKind": [
+          {
+            "signature": "SoluteKind"
+          }
+        ],
+        "AqueousSolutionEntity": [
+          {
+            "signature": "AqueousSolutionEntity"
+          }
+        ],
+        "ElectrodeHalfCell": [
+          {
+            "signature": "ElectrodeHalfCell"
+          }
+        ],
+        "ElectrochemicalCellEntity": [
+          {
+            "signature": "ElectrochemicalCellEntity"
+          }
+        ],
+        "ElectrolyticCellEntity": [
+          {
+            "signature": "ElectrolyticCellEntity"
+          }
+        ],
+        "UnitKind": [
+          {
+            "signature": "UnitKind"
+          }
+        ],
+        "UnitConversionResult": [
+          {
+            "signature": "UnitConversionResult"
+          }
+        ],
+        "PeriodicLocationResult": [
+          {
+            "signature": "PeriodicLocationResult"
+          }
+        ],
+        "PeriodicTrendComparison": [
+          {
+            "signature": "PeriodicTrendComparison"
+          }
+        ],
+        "BondClassification": [
+          {
+            "signature": "BondClassification"
+          }
+        ],
+        "ChemicalBondAnalysis": [
+          {
+            "signature": "ChemicalBondAnalysis"
+          }
+        ],
+        "HybridizationType": [
+          {
+            "signature": "HybridizationType"
+          }
+        ],
+        "VseprGeometry": [
+          {
+            "signature": "VseprGeometry"
+          }
+        ],
+        "LewisVseprResult": [
+          {
+            "signature": "LewisVseprResult"
+          }
+        ],
+        "IntermolecularForceEntry": [
+          {
+            "signature": "IntermolecularForceEntry"
+          }
+        ],
+        "IntermolecularAnalysisResult": [
+          {
+            "signature": "IntermolecularAnalysisResult"
+          }
+        ],
+        "OxidationStateResult": [
+          {
+            "signature": "OxidationStateResult"
+          }
+        ],
+        "RedoxHalfReaction": [
+          {
+            "signature": "RedoxHalfReaction"
+          }
+        ],
+        "BalancedRedoxResult": [
+          {
+            "signature": "BalancedRedoxResult"
+          }
+        ],
+        "EnthalpyReactionResult": [
+          {
+            "signature": "EnthalpyReactionResult"
+          }
+        ],
+        "ReactionRateResult": [
+          {
+            "signature": "ReactionRateResult"
+          }
+        ],
+        "IceRow": [
+          {
+            "signature": "IceRow"
+          }
+        ],
+        "ChemicalEquilibriumResult": [
+          {
+            "signature": "ChemicalEquilibriumResult"
+          }
+        ],
+        "LeChatelierResult": [
+          {
+            "signature": "LeChatelierResult"
+          }
+        ],
+        "AqueousPhResult": [
+          {
+            "signature": "AqueousPhResult"
+          }
+        ],
+        "TitrationPoint": [
+          {
+            "signature": "TitrationPoint"
+          }
+        ],
+        "TitrationCurveResult": [
+          {
+            "signature": "TitrationCurveResult"
+          }
+        ],
+        "RedoxSpontaneityResult": [
+          {
+            "signature": "RedoxSpontaneityResult"
+          }
+        ],
+        "GalvaniCellResult": [
+          {
+            "signature": "GalvaniCellResult"
+          }
+        ],
+        "ElectrolysisResult": [
+          {
+            "signature": "ElectrolysisResult"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ]
+      }
+    }
+  }
+}

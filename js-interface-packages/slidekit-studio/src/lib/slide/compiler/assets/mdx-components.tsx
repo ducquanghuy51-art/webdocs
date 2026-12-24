@@ -1,0 +1,459 @@
+'use client';
+
+import type { ComponentPropsWithoutRef, ComponentType } from 'react';
+import { SlideDeck } from '../../stage/shell/SlideDeck';
+import { SlideStage } from '../../stage/view/SlideStage';
+import { Step } from '../../../core/state/StepContext';
+import { AnimationSequence } from '../../../core/animation';
+import {
+  KineticText,
+  MotionBlock,
+  SvgPathDraw,
+} from '../../../primitives/animation';
+import { ArchitectureNodeCanvas, BeforeAfterCompare, BentoShowcaseGrid, BlueprintSpecSheet, CalloutBox, CodeBlock, ConnectorAnnotation, CycleRadialDiagram, DeviceMockupFrame, DiagramFrame, EditorialTheoremCard, EquationDerivation, FocusSpotlightLens, FootnoteReferenceBar, HierarchyTreeGraph, LiquidGlassPanel, LiveFormulaInspector, MarginaliaLayout, MathBlock, MatrixQuadrant2x2, MediaMaskFrame, ProcessChevronFlow, QuotePullBlock, StepItem, SumiInkAnnotation, TimelineRail, VennOverlapDiagram } from '../../../primitives';
+import { BarChartBlock, DataTableBlock, DiffCodeBlock, DonutGaugeRing, KpiMetricTile, LineAreaChart, ProgressBenchmarkBar, ScatterPlotMatrix, TerminalBlock } from '../../../domains';
+import {
+  LessonIntroBlueprint,
+  LessonIntroEditorial,
+  LessonIntroKinetic,
+} from '../../templates/opening/lesson-intro';
+import {
+  AgendaRoadmapBlueprint,
+  AgendaRoadmapEditorial,
+  AgendaRoadmapKinetic,
+} from '../../templates/opening/agenda-roadmap';
+import {
+  SectionDividerBlueprint,
+  SectionDividerEditorial,
+  SectionDividerKinetic,
+} from '../../templates/opening/section-divider';
+import {
+  ConceptDefinitionBlueprint,
+  ConceptDefinitionEditorial,
+  ConceptDefinitionKinetic,
+} from '../../templates/theory/concept-definition';
+import {
+  IntuitionAnalogyBlueprint,
+  IntuitionAnalogyEditorial,
+  IntuitionAnalogyKinetic,
+} from '../../templates/theory/intuition-analogy';
+import {
+  KeyTakeawayQuoteBlueprint,
+  KeyTakeawayQuoteEditorial,
+  KeyTakeawayQuoteKinetic,
+} from '../../templates/theory/key-takeaway-quote';
+import {
+  SplitComparisonBlueprint,
+  SplitComparisonEditorial,
+  SplitComparisonKinetic,
+} from '../../templates/analysis/split-comparison';
+import {
+  PillarGridBlueprint,
+  PillarGridEditorial,
+  PillarGridKinetic,
+} from '../../templates/analysis/pillar-grid';
+import {
+  VisualSpotlightBlueprint,
+  VisualSpotlightEditorial,
+  VisualSpotlightKinetic,
+} from '../../templates/analysis/visual-spotlight';
+import {
+  TimelineEvolutionBlueprint,
+  TimelineEvolutionEditorial,
+  TimelineEvolutionKinetic,
+} from '../../templates/analysis/timeline-evolution';
+import {
+  StepDerivationBlueprint,
+  StepDerivationEditorial,
+  StepDerivationKinetic,
+} from '../../templates/practice/step-derivation';
+import {
+  CodeWalkthroughBlueprint,
+  CodeWalkthroughEditorial,
+  CodeWalkthroughKinetic,
+} from '../../templates/practice/code-walkthrough';
+import {
+  WorkedExampleBlueprint,
+  WorkedExampleEditorial,
+  WorkedExampleKinetic,
+} from '../../templates/practice/worked-example';
+import {
+  SummaryChecklistBlueprint,
+  SummaryChecklistEditorial,
+  SummaryChecklistKinetic,
+} from '../../templates/practice/summary-checklist';
+import {
+  NarrativeHookBlueprint,
+  NarrativeHookEditorial,
+  NarrativeHookKinetic,
+} from '../../templates/opening/narrative-hook';
+import {
+  DataStoryChartBlueprint,
+  DataStoryChartEditorial,
+  DataStoryChartKinetic,
+} from '../../templates/analysis/data-story-chart';
+import {
+  ProcessFrameworkBlueprint,
+  ProcessFrameworkEditorial,
+  ProcessFrameworkKinetic,
+} from '../../templates/analysis/process-framework';
+import {
+  ClosingQaBlueprint,
+  ClosingQaEditorial,
+  ClosingQaKinetic,
+} from '../../templates/practice/closing-qa';
+import {
+  TheoremProofBlueprint,
+  TheoremProofEditorial,
+  TheoremProofKinetic,
+} from '../../templates/theory/theorem-proof';
+import {
+  FunctionAnalysisBlueprint,
+  FunctionAnalysisEditorial,
+  FunctionAnalysisKinetic,
+} from '../../templates/stem/function-analysis';
+import {
+  PhysicsForceDiagramBlueprint,
+  PhysicsForceDiagramEditorial,
+  PhysicsForceDiagramKinetic,
+} from '../../templates/stem/physics-force-diagram';
+import {
+  PhysicsExperimentLabBlueprint,
+  PhysicsExperimentLabEditorial,
+  PhysicsExperimentLabKinetic,
+} from '../../templates/stem/physics-experiment-lab';
+import {
+  ChemistryReactionBlueprint,
+  ChemistryReactionEditorial,
+  ChemistryReactionKinetic,
+} from '../../templates/stem/chemistry-reaction';
+import {
+  ChemistryMolecularBlueprint,
+  ChemistryMolecularEditorial,
+  ChemistryMolecularKinetic,
+} from '../../templates/stem/chemistry-molecular';
+import {
+  AlgorithmTraceBlueprint,
+  AlgorithmTraceEditorial,
+  AlgorithmTraceKinetic,
+} from '../../templates/stem/algorithm-trace';
+import {
+  SystemArchitectureBlueprint,
+  SystemArchitectureEditorial,
+  SystemArchitectureKinetic,
+} from '../../templates/practice/system-architecture';
+import {
+  SlideVariationTable,
+  SlideSignTable,
+  SlideNumberLine,
+  SlideForceVector,
+  SlideElectricCircuit,
+  SlideEnergyLevel,
+  SlideBohrAtom,
+  SlideOrbitalBox,
+  SlideEnergyProfile,
+  SlideBoxPlot,
+  SlideHistogram,
+  SlideScatterRegression,
+  SlideCodeWindow,
+  SlideCodeDiff,
+  SlideTraceTable,
+  SlideCoordinatePlane,
+  SlideGeometryCanvas,
+  SlideGraphCanvas,
+  SlideRayOpticsBench,
+  SlideThermoCycleDiagram,
+  SlidePeriodicTableHighlight,
+  SlideMoleculeDiagram,
+  SlideTitrationBench,
+  SlideElectrochemicalCell,
+  SlideBarChart,
+  SlideLineChart,
+  SlideConfidenceIntervalPlot,
+  SlideHypothesisTestStage,
+  SlideDiscretePMFChart,
+  SlideSummaryStatsPanel,
+  SlideContingencyTable,
+  SlideUnitCircle,
+  SlideRiemannSum,
+  SlideStepDerivationBoard,
+  SlideVectorField2D,
+  SlideWaveInterference,
+  SlideSpringOscillator,
+  SlideCollisionTrack,
+  SlidePhaseDiagramPT,
+  SlideReactionKineticsPlot,
+} from '../../../domains';
+
+export type MdxComponentMap = Record<string, ComponentType<any>>;
+
+/**
+ * Default typography and slide component mapping ready for Next.js App Router `@next/mdx`
+ * or any client-side MDX provider.
+ */
+export const slideMdxComponents: MdxComponentMap = {
+  // Engine primitives & Animation Engine v2
+  SlideStage,
+  SlideDeck,
+  Step,
+  AnimationSequence,
+  MotionBlock,
+  KineticText,
+  SvgPathDraw,
+
+  // Domain-specific visuals (@webdocs/domain-visuals wrappers)
+  SlideVariationTable,
+  SlideSignTable,
+  SlideNumberLine,
+  SlideForceVector,
+  SlideElectricCircuit,
+  SlideEnergyLevel,
+  SlideBohrAtom,
+  SlideOrbitalBox,
+  SlideEnergyProfile,
+  SlideBoxPlot,
+  SlideHistogram,
+  SlideScatterRegression,
+  SlideCodeWindow,
+  SlideCodeDiff,
+  SlideTraceTable,
+  SlideCoordinatePlane,
+  SlideGeometryCanvas,
+  SlideGraphCanvas,
+  SlideRayOpticsBench,
+  SlideThermoCycleDiagram,
+  SlidePeriodicTableHighlight,
+  SlideMoleculeDiagram,
+  SlideTitrationBench,
+  SlideElectrochemicalCell,
+  SlideBarChart,
+  SlideLineChart,
+  SlideConfidenceIntervalPlot,
+  SlideHypothesisTestStage,
+  SlideDiscretePMFChart,
+  SlideSummaryStatsPanel,
+  SlideContingencyTable,
+  SlideUnitCircle,
+  SlideRiemannSum,
+  SlideStepDerivationBoard,
+  SlideVectorField2D,
+  SlideWaveInterference,
+  SlideSpringOscillator,
+  SlideCollisionTrack,
+  SlidePhaseDiagramPT,
+  SlideReactionKineticsPlot,
+
+  // Style-neutral & surface-adaptive slide primitives (All 5 groups: 36 components)
+  MathBlock,
+  EquationDerivation,
+  CodeBlock,
+  DiffCodeBlock,
+  TerminalBlock,
+  StepItem,
+  DiagramFrame,
+  BarChartBlock,
+  LineAreaChart,
+  DonutGaugeRing,
+  ScatterPlotMatrix,
+  DataTableBlock,
+  KpiMetricTile,
+  ProgressBenchmarkBar,
+  ProcessChevronFlow,
+  HierarchyTreeGraph,
+  CycleRadialDiagram,
+  MatrixQuadrant2x2,
+  VennOverlapDiagram,
+  TimelineRail,
+  ConnectorAnnotation,
+  MediaMaskFrame,
+  DeviceMockupFrame,
+  BeforeAfterCompare,
+  CalloutBox,
+  QuotePullBlock,
+  FootnoteReferenceBar,
+  EditorialTheoremCard,
+  MarginaliaLayout,
+  SumiInkAnnotation,
+  LiquidGlassPanel,
+  BentoShowcaseGrid,
+  FocusSpotlightLens,
+  BlueprintSpecSheet,
+  ArchitectureNodeCanvas,
+  LiveFormulaInspector,
+
+  // Registered Slide Components (Full Library: 26 Purposes × 3 Styles = 78 Components)
+  LessonIntroEditorial,
+  LessonIntroKinetic,
+  LessonIntroBlueprint,
+
+  AgendaRoadmapEditorial,
+  AgendaRoadmapKinetic,
+  AgendaRoadmapBlueprint,
+
+  SectionDividerEditorial,
+  SectionDividerKinetic,
+  SectionDividerBlueprint,
+
+  ConceptDefinitionEditorial,
+  ConceptDefinitionKinetic,
+  ConceptDefinitionBlueprint,
+
+  IntuitionAnalogyEditorial,
+  IntuitionAnalogyKinetic,
+  IntuitionAnalogyBlueprint,
+
+  KeyTakeawayQuoteEditorial,
+  KeyTakeawayQuoteKinetic,
+  KeyTakeawayQuoteBlueprint,
+
+  SplitComparisonEditorial,
+  SplitComparisonKinetic,
+  SplitComparisonBlueprint,
+
+  PillarGridEditorial,
+  PillarGridKinetic,
+  PillarGridBlueprint,
+
+  VisualSpotlightEditorial,
+  VisualSpotlightKinetic,
+  VisualSpotlightBlueprint,
+
+  TimelineEvolutionEditorial,
+  TimelineEvolutionKinetic,
+  TimelineEvolutionBlueprint,
+
+  StepDerivationEditorial,
+  StepDerivationKinetic,
+  StepDerivationBlueprint,
+
+  CodeWalkthroughEditorial,
+  CodeWalkthroughKinetic,
+  CodeWalkthroughBlueprint,
+
+  WorkedExampleEditorial,
+  WorkedExampleKinetic,
+  WorkedExampleBlueprint,
+
+  SummaryChecklistEditorial,
+  SummaryChecklistKinetic,
+  SummaryChecklistBlueprint,
+
+  NarrativeHookEditorial,
+  NarrativeHookKinetic,
+  NarrativeHookBlueprint,
+
+  DataStoryChartEditorial,
+  DataStoryChartKinetic,
+  DataStoryChartBlueprint,
+
+  ProcessFrameworkEditorial,
+  ProcessFrameworkKinetic,
+  ProcessFrameworkBlueprint,
+
+  ClosingQaEditorial,
+  ClosingQaKinetic,
+  ClosingQaBlueprint,
+
+  TheoremProofEditorial,
+  TheoremProofKinetic,
+  TheoremProofBlueprint,
+
+  FunctionAnalysisEditorial,
+  FunctionAnalysisKinetic,
+  FunctionAnalysisBlueprint,
+
+  PhysicsForceDiagramEditorial,
+  PhysicsForceDiagramKinetic,
+  PhysicsForceDiagramBlueprint,
+
+  PhysicsExperimentLabEditorial,
+  PhysicsExperimentLabKinetic,
+  PhysicsExperimentLabBlueprint,
+
+  ChemistryReactionEditorial,
+  ChemistryReactionKinetic,
+  ChemistryReactionBlueprint,
+
+  ChemistryMolecularEditorial,
+  ChemistryMolecularKinetic,
+  ChemistryMolecularBlueprint,
+
+  AlgorithmTraceEditorial,
+  AlgorithmTraceKinetic,
+  AlgorithmTraceBlueprint,
+
+  SystemArchitectureEditorial,
+  SystemArchitectureKinetic,
+  SystemArchitectureBlueprint,
+
+  // Presentation-scaled prose primitives (calibrated for 1280x720 stage)
+  h1: (props: ComponentPropsWithoutRef<'h1'>) => (
+    <h1
+      {...props}
+      className={`font-serif text-[48px] leading-[1.14] font-semibold tracking-[-0.02em] text-zinc-900 mb-5 ${props.className ?? ''}`}
+    />
+  ),
+  h2: (props: ComponentPropsWithoutRef<'h2'>) => (
+    <h2
+      {...props}
+      className={`text-[32px] leading-[1.22] font-bold tracking-[-0.02em] text-zinc-900 mb-4 ${props.className ?? ''}`}
+    />
+  ),
+  h3: (props: ComponentPropsWithoutRef<'h3'>) => (
+    <h3
+      {...props}
+      className={`text-[22px] leading-[1.3] font-semibold text-zinc-800 mb-3 ${props.className ?? ''}`}
+    />
+  ),
+  p: (props: ComponentPropsWithoutRef<'p'>) => (
+    <p
+      {...props}
+      className={`text-[19px] leading-[1.6] text-zinc-600 mb-4 ${props.className ?? ''}`}
+    />
+  ),
+  ul: (props: ComponentPropsWithoutRef<'ul'>) => (
+    <ul
+      {...props}
+      className={`list-disc pl-7 space-y-2.5 text-[18px] leading-[1.55] text-zinc-700 mb-5 ${props.className ?? ''}`}
+    />
+  ),
+  ol: (props: ComponentPropsWithoutRef<'ol'>) => (
+    <ol
+      {...props}
+      className={`list-decimal pl-7 space-y-2.5 text-[18px] leading-[1.55] text-zinc-700 mb-5 ${props.className ?? ''}`}
+    />
+  ),
+  blockquote: (props: ComponentPropsWithoutRef<'blockquote'>) => (
+    <blockquote
+      {...props}
+      className={`my-6 py-4 px-6 border-y border-zinc-300 font-serif italic text-[24px] leading-[1.45] text-zinc-800 ${props.className ?? ''}`}
+    />
+  ),
+  code: (props: ComponentPropsWithoutRef<'code'>) => (
+    <code
+      {...props}
+      className={`font-mono text-[0.88em] px-1.5 py-0.5 rounded bg-zinc-900/5 text-zinc-900 ${props.className ?? ''}`}
+    />
+  ),
+  pre: (props: ComponentPropsWithoutRef<'pre'>) => (
+    <pre
+      {...props}
+      className={`font-mono text-[15px] leading-[1.6] p-5 rounded-xl bg-zinc-950 text-zinc-100 overflow-x-auto my-5 ${props.className ?? ''}`}
+    />
+  ),
+  hr: (props: ComponentPropsWithoutRef<'hr'>) => (
+    <hr {...props} className={`my-8 border-zinc-200 ${props.className ?? ''}`} />
+  ),
+};
+
+/**
+ * Next.js App Router compatible hook/factory for `mdx-components.tsx`.
+ */
+export function useMDXComponents(components: MdxComponentMap = {}): MdxComponentMap {
+  return {
+    ...slideMdxComponents,
+    ...components,
+  };
+}
+
+export { useMDXComponents as useSlideMDXComponents };

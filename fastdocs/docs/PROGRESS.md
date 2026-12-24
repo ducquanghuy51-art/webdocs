@@ -103,6 +103,8 @@ Quy ước trạng thái: `Chưa bắt đầu` · `Đang thực hiện` · `Ch�
 | [rev-006](./reviews/rev-006_2026-12-01_kiem-dinh-chuyen-sau-kinetic-library.md) | 2026-12-01 | Kiểm định chuyên sâu `Kinetic Library` (16/16 trang) | `3` (`P0`) / `4` (`P1`) / `1` (`P2`) | [fix-rev-006](./plans/fix-rev-006_2026-12-01_khac-phuc-kinetic-library.md) | `Đã sửa & Kiểm chứng` |
 | [rev-007](./reviews/rev-007_2026-12-01_kiem-toan-mobile-kinetic-library.md) | 2026-12-01 | Kiểm toán toàn diện Mobile `375px` (`Kinetic Library`) | `2` (`P0`) / `3` (`P1`) / `0` (`P2`) | [fix-rev-007](./plans/fix-rev-007_2026-12-01_khac-phuc-mobile-kinetic-library.md) | `Đã sửa & Kiểm chứng` |
 | [rev-008](./reviews/rev-008_2026-12-01_nghiem-thu-m5-prelaunch.md) | 2026-12-01 | Kiểm định Pre-Launch M5 (Tầng 1, 2, 2B, Headers & Bundle) | `0` / `0` / `0` | — (Còn Tầng 3 & SOP 4 trên hạ tầng thật) | `Đã duyệt M5` |
+| [rev-027](../../docs/reviews/rev-027_2026-12-16_danh-gia-giao-dien-fastdocs-impeccable-ui-ux-pro-max.md) | 2026-12-16 | Đánh giá UI/UX `FastDocs` theo `impeccable` & `ui-ux-pro-max` | `0` / `4` / `4` | [fix-rev-027](./plans/fix-rev-027_2026-12-16_khac-phuc-giao-dien-fastdocs.md) | `Đã sửa & Kiểm chứng` |
+| [rev-029](../../docs/reviews/rev-029_2026-12-17_audit-hieu-nang-va-refactor-fastdocs.md) | 2026-12-17 | Audit hiệu năng & refactor `FastDocs` (`AUD-01`–`AUD-06`) | `0` / `3` / `3` | [fix-rev-029](./plans/fix-rev-029_2026-12-17_toi-uu-hieu-nang-va-refactor-fastdocs.md) | `Đã sửa & Kiểm chứng` |
 
 ---
 

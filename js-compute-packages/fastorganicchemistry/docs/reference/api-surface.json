@@ -1,0 +1,1673 @@
+{
+  "schemaVersion": "3.0",
+  "package": "fastorganicchemistry",
+  "packageId": "fastorganicchemistry",
+  "version": "2.0.0",
+  "generatedFrom": "package.json exports + TypeScript declaration entrypoints",
+  "totalRuntimeSymbols": 86,
+  "uniqueRuntimeSymbols": 86,
+  "contractReferences": {
+    "scene": "design-003",
+    "graphicsSubpaths": [
+      "./ir",
+      "./svg",
+      "./canvas"
+    ],
+    "schemaVersion": 1
+  },
+  "subpaths": {
+    ".": {
+      "declaration": "dist/index.d.ts",
+      "symbols": [
+        "VERSION",
+        "VERSION_DATE",
+        "requireVersion",
+        "configureGlobal",
+        "getGlobalSetup",
+        "createContext",
+        "defaultContext",
+        "ORGANIC_CONSTANTS",
+        "computeDegreeOfUnsaturation",
+        "createOrganicFormula",
+        "createFunctionalGroup",
+        "createOrganicMolecule",
+        "createPresetMolecule",
+        "createIrSpectrum",
+        "createMsSpectrum",
+        "createPolymer",
+        "createReactionScheme",
+        "CreateOrganicMoleculeSpec",
+        "CreatePolymerSpec",
+        "PresetMoleculeName",
+        "classifyOrganicCompound",
+        "selectPurificationMethod",
+        "determineEmpiricalFormula",
+        "determineMolecularFormula",
+        "analyzeIrSpectrum",
+        "analyzeMsSpectrum",
+        "enumerateIsomers",
+        "nameIupac",
+        "analyzeAlkaneHalogenation",
+        "computeCrackingAndOctane",
+        "predictMarkovnikovAddition",
+        "predictAreneSubstitution",
+        "predictZaitsevElimination",
+        "analyzeAlcoholProperties",
+        "analyzePhenolReactivity",
+        "analyzeCarbonylTests",
+        "compareAcidStrength",
+        "computeFischerEsterification",
+        "computeEsterHydrolysis",
+        "analyzeLipidIndices",
+        "analyzeSurfactantMicelle",
+        "analyzeCarbohydrate",
+        "analyzeAmine",
+        "computeAminoAcidIsoelectric",
+        "analyzePeptideHydrolysis",
+        "analyzePolymer",
+        "hasCisTransIsomerism",
+        "givesTollensTest",
+        "givesIodoformTest",
+        "givesBiuretReaction",
+        "dissolvesCuOH2",
+        "SupportedAlkaneName",
+        "CarbohydrateType",
+        "CarbohydrateYieldOptions",
+        "CommonAmineName",
+        "CisTransSpec"
+      ],
+      "symbolKinds": {
+        "VERSION": "const",
+        "VERSION_DATE": "const",
+        "requireVersion": "function",
+        "configureGlobal": "function",
+        "getGlobalSetup": "function",
+        "createContext": "function",
+        "defaultContext": "const",
+        "ORGANIC_CONSTANTS": "const",
+        "computeDegreeOfUnsaturation": "function",
+        "createOrganicFormula": "function",
+        "createFunctionalGroup": "function",
+        "createOrganicMolecule": "function",
+        "createPresetMolecule": "function",
+        "createIrSpectrum": "function",
+        "createMsSpectrum": "function",
+        "createPolymer": "function",
+        "createReactionScheme": "function",
+        "CreateOrganicMoleculeSpec": "type",
+        "CreatePolymerSpec": "type",
+        "PresetMoleculeName": "type",
+        "classifyOrganicCompound": "function",
+        "selectPurificationMethod": "function",
+        "determineEmpiricalFormula": "function",
+        "determineMolecularFormula": "function",
+        "analyzeIrSpectrum": "function",
+        "analyzeMsSpectrum": "function",
+        "enumerateIsomers": "function",
+        "nameIupac": "function",
+        "analyzeAlkaneHalogenation": "function",
+        "computeCrackingAndOctane": "function",
+        "predictMarkovnikovAddition": "function",
+        "predictAreneSubstitution": "function",
+        "predictZaitsevElimination": "function",
+        "analyzeAlcoholProperties": "function",
+        "analyzePhenolReactivity": "function",
+        "analyzeCarbonylTests": "function",
+        "compareAcidStrength": "function",
+        "computeFischerEsterification": "function",
+        "computeEsterHydrolysis": "function",
+        "analyzeLipidIndices": "function",
+        "analyzeSurfactantMicelle": "function",
+        "analyzeCarbohydrate": "function",
+        "analyzeAmine": "function",
+        "computeAminoAcidIsoelectric": "function",
+        "analyzePeptideHydrolysis": "function",
+        "analyzePolymer": "function",
+        "hasCisTransIsomerism": "function",
+        "givesTollensTest": "function",
+        "givesIodoformTest": "function",
+        "givesBiuretReaction": "function",
+        "dissolvesCuOH2": "function",
+        "SupportedAlkaneName": "type",
+        "CarbohydrateType": "type",
+        "CarbohydrateYieldOptions": "type",
+        "CommonAmineName": "type",
+        "CisTransSpec": "type"
+      },
+      "signatures": {
+        "VERSION": [
+          {
+            "signature": "\"2.0.0\""
+          }
+        ],
+        "VERSION_DATE": [
+          {
+            "signature": "\"2026-12-12\""
+          }
+        ],
+        "requireVersion": [
+          {
+            "signature": "(minVersion: string): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "configureGlobal": [
+          {
+            "signature": "(options: GlobalSetupOptions): GlobalSetupState",
+            "returnType": "GlobalSetupState"
+          }
+        ],
+        "getGlobalSetup": [
+          {
+            "signature": "(): GlobalSetupState",
+            "returnType": "GlobalSetupState"
+          }
+        ],
+        "createContext": [
+          {
+            "signature": "(options?: GlobalSetupOptions): FastOrganicChemistryContext",
+            "returnType": "FastOrganicChemistryContext"
+          }
+        ],
+        "defaultContext": [
+          {
+            "signature": "FastOrganicChemistryContext"
+          }
+        ],
+        "ORGANIC_CONSTANTS": [
+          {
+            "signature": "Readonly<{ atomicMasses: { C: number; H: number; O: number; N: number; Cl: number; Br: number; I: number; F: number; S: number; Na: number; K: number; Ag: number; Cu: number; }; molarVolumeDkcL: number; molarVolumeStpL: number; standardBondAnglesDeg: { sp3: number; sp2: number; sp: number; }; irBands: ({ group: \"alcohol\"; bond: string; minCm: number; maxCm: number; shape: \"broad\"; } | { group: \"carboxylic_acid\"; bond: string; minCm: number; maxCm: number; shape: \"broad\"; } | { group: \"amine\"; bond: string; minCm: number; maxCm: number; shape: \"medium\"; } | { group: \"alkyne\"; bond: string; minCm: number; maxCm: number; shape: \"sharp\"; } | { group: \"carboxylic_acid\"; bond: string; minCm: number; maxCm: number; shape: \"sharp\"; } | { group: \"ester\"; bond: string; minCm: number; maxCm: number; shape: \"sharp\"; } | { group: \"aldehyde\"; bond: string; minCm: number; maxCm: number; shape: \"sharp\"; } | { group: \"ketone\"; bond: string; minCm: number; maxCm: number; shape: \"sharp\"; } | { group: \"alkene\"; bond: string; minCm: number; maxCm: number; shape: \"medium\"; } | { group: \"arene\"; bond: string; minCm: number; maxCm: number; shape: \"sharp\"; })[]; }>"
+          }
+        ],
+        "computeDegreeOfUnsaturation": [
+          {
+            "signature": "(counts: ElementCounts): number",
+            "returnType": "number"
+          }
+        ],
+        "createOrganicFormula": [
+          {
+            "signature": "(id: string, counts: ElementCounts, meta?: Readonly<Record<string, unknown>>): OrganicFormulaEntity",
+            "returnType": "OrganicFormulaEntity"
+          }
+        ],
+        "createFunctionalGroup": [
+          {
+            "signature": "(id: string, groupType: FunctionalGroupType, position?: number): FunctionalGroupEntity",
+            "returnType": "FunctionalGroupEntity"
+          }
+        ],
+        "createOrganicMolecule": [
+          {
+            "signature": "(id: string, spec: CreateOrganicMoleculeSpec): OrganicMoleculeEntity",
+            "returnType": "OrganicMoleculeEntity"
+          }
+        ],
+        "createPresetMolecule": [
+          {
+            "signature": "(id: string, preset: PresetMoleculeName): OrganicMoleculeEntity",
+            "returnType": "OrganicMoleculeEntity"
+          }
+        ],
+        "createIrSpectrum": [
+          {
+            "signature": "(id: string, compoundName: string, peaks: readonly IrPeak[]): IrSpectrumEntity",
+            "returnType": "IrSpectrumEntity"
+          }
+        ],
+        "createMsSpectrum": [
+          {
+            "signature": "(id: string, compoundName: string, fragments: readonly MsFragment[]): MsSpectrumEntity",
+            "returnType": "MsSpectrumEntity"
+          }
+        ],
+        "createPolymer": [
+          {
+            "signature": "(id: string, spec: CreatePolymerSpec): PolymerEntity",
+            "returnType": "PolymerEntity"
+          }
+        ],
+        "createReactionScheme": [
+          {
+            "signature": "(id: string, title: string, steps: readonly ReactionSchemeStep[]): ReactionSchemeEntity",
+            "returnType": "ReactionSchemeEntity"
+          }
+        ],
+        "CreateOrganicMoleculeSpec": [
+          {
+            "signature": "CreateOrganicMoleculeSpec"
+          }
+        ],
+        "CreatePolymerSpec": [
+          {
+            "signature": "CreatePolymerSpec"
+          }
+        ],
+        "PresetMoleculeName": [
+          {
+            "signature": "PresetMoleculeName"
+          }
+        ],
+        "classifyOrganicCompound": [
+          {
+            "signature": "(entity: OrganicMoleculeEntity | OrganicFormulaEntity): ClassificationResult",
+            "returnType": "ClassificationResult"
+          }
+        ],
+        "selectPurificationMethod": [
+          {
+            "signature": "(input: PurificationInput): PurificationRecommendation",
+            "returnType": "PurificationRecommendation"
+          }
+        ],
+        "determineEmpiricalFormula": [
+          {
+            "signature": "(input: ElementalAnalysisInput): EmpiricalFormulaResult",
+            "returnType": "EmpiricalFormulaResult"
+          }
+        ],
+        "determineMolecularFormula": [
+          {
+            "signature": "(empirical: EmpiricalFormulaResult, molarMassOrMs: number | MsSpectrumEntity): MolecularFormulaResult",
+            "returnType": "MolecularFormulaResult"
+          }
+        ],
+        "analyzeIrSpectrum": [
+          {
+            "signature": "(spectrum: IrSpectrumEntity): IrAnalysisResult",
+            "returnType": "IrAnalysisResult"
+          }
+        ],
+        "analyzeMsSpectrum": [
+          {
+            "signature": "(spectrum: MsSpectrumEntity): MsAnalysisResult",
+            "returnType": "MsAnalysisResult"
+          }
+        ],
+        "enumerateIsomers": [
+          {
+            "signature": "(formulaOrEntity: string | OrganicFormulaEntity, options?: { readonly filterGroup?: FunctionalGroupType | undefined; }): IsomerEnumerationResult",
+            "returnType": "IsomerEnumerationResult"
+          }
+        ],
+        "nameIupac": [
+          {
+            "signature": "(spec: IupacNameSpec): IupacNameResult",
+            "returnType": "IupacNameResult"
+          }
+        ],
+        "analyzeAlkaneHalogenation": [
+          {
+            "signature": "(alkaneName: SupportedAlkaneName, halogen?: \"Cl2\" | \"Br2\"): AlkaneHalogenationResult",
+            "returnType": "AlkaneHalogenationResult"
+          }
+        ],
+        "computeCrackingAndOctane": [
+          {
+            "signature": "(input: CrackingOctaneInput): CrackingOctaneResult",
+            "returnType": "CrackingOctaneResult"
+          }
+        ],
+        "predictMarkovnikovAddition": [
+          {
+            "signature": "(input: MarkovnikovInput): MarkovnikovResult",
+            "returnType": "MarkovnikovResult"
+          }
+        ],
+        "predictAreneSubstitution": [
+          {
+            "signature": "(substituent: \"-H\" | \"-CH3\" | \"-C2H5\" | \"-OH\" | \"-NH2\" | \"-Cl\" | \"-NO2\" | \"-COOH\" | \"-CHO\", electrophile?: \"Br2/FeBr3\" | \"HNO3/H2SO4\" | \"H2SO4\"): AreneSubstitutionResult",
+            "returnType": "AreneSubstitutionResult"
+          }
+        ],
+        "predictZaitsevElimination": [
+          {
+            "signature": "(input: ZaitsevInput): ZaitsevResult",
+            "returnType": "ZaitsevResult"
+          }
+        ],
+        "analyzeAlcoholProperties": [
+          {
+            "signature": "(input: AlcoholAnalysisInput): AlcoholAnalysisResult",
+            "returnType": "AlcoholAnalysisResult"
+          }
+        ],
+        "analyzePhenolReactivity": [
+          {
+            "signature": "(): PhenolReactivityResult",
+            "returnType": "PhenolReactivityResult"
+          }
+        ],
+        "analyzeCarbonylTests": [
+          {
+            "signature": "(input: CarbonylTestInput): CarbonylTestResult",
+            "returnType": "CarbonylTestResult"
+          }
+        ],
+        "compareAcidStrength": [
+          {
+            "signature": "(acids: readonly AcidStrengthItem[]): AcidStrengthComparisonResult",
+            "returnType": "AcidStrengthComparisonResult"
+          }
+        ],
+        "computeFischerEsterification": [
+          {
+            "signature": "(input: FischerEsterificationInput): FischerEsterificationResult",
+            "returnType": "FischerEsterificationResult"
+          }
+        ],
+        "computeEsterHydrolysis": [
+          {
+            "signature": "(input: EsterHydrolysisInput): EsterHydrolysisResult",
+            "returnType": "EsterHydrolysisResult"
+          }
+        ],
+        "analyzeLipidIndices": [
+          {
+            "signature": "(input: LipidIndicesInput): LipidIndicesResult",
+            "returnType": "LipidIndicesResult"
+          }
+        ],
+        "analyzeSurfactantMicelle": [
+          {
+            "signature": "(input: SurfactantInput): SurfactantAnalysisResult",
+            "returnType": "SurfactantAnalysisResult"
+          }
+        ],
+        "analyzeCarbohydrate": [
+          {
+            "signature": "(type: CarbohydrateType, yieldOptions?: CarbohydrateYieldOptions): CarbohydrateAnalysisResult",
+            "returnType": "CarbohydrateAnalysisResult"
+          }
+        ],
+        "analyzeAmine": [
+          {
+            "signature": "(amineName: CommonAmineName): AmineAnalysisResult",
+            "returnType": "AmineAnalysisResult"
+          }
+        ],
+        "computeAminoAcidIsoelectric": [
+          {
+            "signature": "(input: AminoAcidIsoelectricInput): AminoAcidIsoelectricResult",
+            "returnType": "AminoAcidIsoelectricResult"
+          }
+        ],
+        "analyzePeptideHydrolysis": [
+          {
+            "signature": "(input: PeptideHydrolysisInput): PeptideHydrolysisResult",
+            "returnType": "PeptideHydrolysisResult"
+          }
+        ],
+        "analyzePolymer": [
+          {
+            "signature": "(input: PolymerAnalysisInput): PolymerAnalysisResult",
+            "returnType": "PolymerAnalysisResult"
+          }
+        ],
+        "hasCisTransIsomerism": [
+          {
+            "signature": "(spec: CisTransSpec): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "givesTollensTest": [
+          {
+            "signature": "(spec: { readonly hasAldehydeGroup?: boolean | undefined; readonly isFormateOrFormicAcid?: boolean | undefined; readonly isFructose?: boolean | undefined; }): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "givesIodoformTest": [
+          {
+            "signature": "(spec: { readonly hasMethylKetone?: boolean | undefined; readonly isEthanal?: boolean | undefined; readonly isEthanol?: boolean | undefined; readonly hasMethylSecondaryAlcohol?: boolean | undefined; }): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "givesBiuretReaction": [
+          {
+            "signature": "(peptideOrResidueCount: readonly string[] | number): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "dissolvesCuOH2": [
+          {
+            "signature": "(spec: { readonly vicinalOhCount?: number | undefined; readonly isCarboxylicAcid?: boolean | undefined; readonly isProteinOrTripeptide?: boolean | undefined; }): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "SupportedAlkaneName": [
+          {
+            "signature": "SupportedAlkaneName"
+          }
+        ],
+        "CarbohydrateType": [
+          {
+            "signature": "CarbohydrateType"
+          }
+        ],
+        "CarbohydrateYieldOptions": [
+          {
+            "signature": "CarbohydrateYieldOptions"
+          }
+        ],
+        "CommonAmineName": [
+          {
+            "signature": "CommonAmineName"
+          }
+        ],
+        "CisTransSpec": [
+          {
+            "signature": "CisTransSpec"
+          }
+        ]
+      }
+    },
+    "./ir": {
+      "declaration": "dist/ir/index.d.ts",
+      "symbols": [
+        "fitViewport",
+        "toViewportPoint",
+        "niceTicks",
+        "axesLayer",
+        "legendLayer",
+        "getSceneLatexLabels",
+        "hitTestScene",
+        "createSceneBuilder",
+        "moleculeLayer",
+        "buildMoleculeScene",
+        "buildIrSpectrumScene",
+        "buildMsSpectrumScene",
+        "buildMechanismScene",
+        "buildScene",
+        "PackageId",
+        "SceneIR",
+        "SceneViewport",
+        "SceneLayer",
+        "SceneLayerBase",
+        "SceneMetadataValue",
+        "SceneBuilder",
+        "MechanismDiagramType"
+      ],
+      "symbolKinds": {
+        "fitViewport": "function",
+        "toViewportPoint": "function",
+        "niceTicks": "function",
+        "axesLayer": "function",
+        "legendLayer": "function",
+        "getSceneLatexLabels": "function",
+        "hitTestScene": "function",
+        "createSceneBuilder": "function",
+        "moleculeLayer": "function",
+        "buildMoleculeScene": "function",
+        "buildIrSpectrumScene": "function",
+        "buildMsSpectrumScene": "function",
+        "buildMechanismScene": "function",
+        "buildScene": "function",
+        "PackageId": "type",
+        "SceneIR": "type",
+        "SceneViewport": "type",
+        "SceneLayer": "type",
+        "SceneLayerBase": "type",
+        "SceneMetadataValue": "type",
+        "SceneBuilder": "type",
+        "MechanismDiagramType": "type"
+      },
+      "signatures": {
+        "fitViewport": [
+          {
+            "signature": "(bounds: ViewportBounds, options: { readonly width: number; readonly height: number; readonly padding?: readonly [number, number, number, number] | undefined; }): InternalViewport",
+            "returnType": "InternalViewport"
+          }
+        ],
+        "toViewportPoint": [
+          {
+            "signature": "(point: Point2D, viewport: InternalViewport): Point2D",
+            "returnType": "Point2D"
+          }
+        ],
+        "niceTicks": [
+          {
+            "signature": "(min: number, max: number, targetCount?: number): readonly number[]",
+            "returnType": "readonly number[]"
+          }
+        ],
+        "axesLayer": [
+          {
+            "signature": "(viewport: InternalViewport, themeOrId?: ThemeId | ThemeSpec, options?: { readonly xLabel?: string | undefined; readonly yLabel?: string | undefined; readonly showGrid?: boolean | undefined; readonly reverseX?: boolean | undefined; }): SceneLayer",
+            "returnType": "SceneLayer"
+          }
+        ],
+        "legendLayer": [
+          {
+            "signature": "(entries: readonly { readonly label: string; readonly color: string; }[], viewport: InternalViewport, themeOrId?: ThemeId | ThemeSpec): SceneLayer",
+            "returnType": "SceneLayer"
+          }
+        ],
+        "getSceneLatexLabels": [
+          {
+            "signature": "(scene: SceneIR): readonly SceneLatexLabel[]",
+            "returnType": "readonly SceneLatexLabel[]"
+          }
+        ],
+        "hitTestScene": [
+          {
+            "signature": "(scene: SceneIR, pixelPoint: Point2D, tolerancePx?: number): Readonly<{ readonly layerId: string; readonly primitiveId: string; readonly type: ScenePrimitive[\"type\"]; }> | null",
+            "returnType": "Readonly<{ readonly layerId: string; readonly primitiveId: string; readonly type: ScenePrimitive[\"type\"]; }> | null"
+          }
+        ],
+        "createSceneBuilder": [
+          {
+            "signature": "(options?: SceneBuilderOptions): SceneBuilder",
+            "returnType": "SceneBuilder"
+          }
+        ],
+        "moleculeLayer": [
+          {
+            "signature": "(molecule: OrganicMoleculeEntity, themeOrId?: ThemeId | ThemeSpec, options?: { readonly skeletal?: boolean | undefined; }): readonly SceneLayer[]",
+            "returnType": "readonly SceneLayer[]"
+          }
+        ],
+        "buildMoleculeScene": [
+          {
+            "signature": "(molecule: OrganicMoleculeEntity, options?: SceneBuilderOptions & { readonly skeletal?: boolean | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildIrSpectrumScene": [
+          {
+            "signature": "(spectrum: IrSpectrumEntity, options?: SceneBuilderOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildMsSpectrumScene": [
+          {
+            "signature": "(spectrum: MsSpectrumEntity, options?: SceneBuilderOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildMechanismScene": [
+          {
+            "signature": "(mechanism: MechanismDiagramType | ReactionSchemeEntity | PolymerEntity, options?: SceneBuilderOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildScene": [
+          {
+            "signature": "(input: readonly SceneLayer[] | OrganicMoleculeEntity | IrSpectrumEntity | MsSpectrumEntity | ReactionSchemeEntity | PolymerEntity, options?: SceneBuilderOptions & { readonly bounds?: ViewportBounds | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "PackageId"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneBuilder": [
+          {
+            "signature": "SceneBuilder"
+          }
+        ],
+        "MechanismDiagramType": [
+          {
+            "signature": "MechanismDiagramType"
+          }
+        ]
+      }
+    },
+    "./svg": {
+      "declaration": "dist/drivers/svg/index.d.ts",
+      "symbols": [
+        "renderSvg",
+        "SvgRenderOptions",
+        "RenderOptions",
+        "SvgDriver"
+      ],
+      "symbolKinds": {
+        "renderSvg": "function",
+        "SvgRenderOptions": "type",
+        "RenderOptions": "type",
+        "SvgDriver": "class"
+      },
+      "signatures": {
+        "renderSvg": [
+          {
+            "signature": "(scene: SceneIR, options?: SvgRenderOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgDriver": [
+          {
+            "signature": "typeof SvgDriver"
+          }
+        ]
+      }
+    },
+    "./canvas": {
+      "declaration": "dist/drivers/canvas/index.d.ts",
+      "symbols": [
+        "renderCanvas",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "CanvasLike",
+        "Canvas2DContextLike",
+        "RenderOptions",
+        "CanvasDriver"
+      ],
+      "symbolKinds": {
+        "renderCanvas": "function",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "CanvasLike": "type",
+        "Canvas2DContextLike": "type",
+        "RenderOptions": "type",
+        "CanvasDriver": "class"
+      },
+      "signatures": {
+        "renderCanvas": [
+          {
+            "signature": "(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+            "returnType": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "CanvasDriver": [
+          {
+            "signature": "typeof CanvasDriver"
+          }
+        ]
+      }
+    },
+    "./themes": {
+      "declaration": "dist/themes/index.d.ts",
+      "symbols": [
+        "relativeLuminance",
+        "contrastRatio",
+        "isWcagAA",
+        "getTheme",
+        "defineTheme",
+        "resolveTheme",
+        "withTheme",
+        "resolveContrastSafeColor",
+        "toThemeCssVars",
+        "THEME_IDS",
+        "THEMES"
+      ],
+      "symbolKinds": {
+        "relativeLuminance": "function",
+        "contrastRatio": "function",
+        "isWcagAA": "function",
+        "getTheme": "function",
+        "defineTheme": "function",
+        "resolveTheme": "function",
+        "withTheme": "function",
+        "resolveContrastSafeColor": "function",
+        "toThemeCssVars": "function",
+        "THEME_IDS": "const",
+        "THEMES": "const"
+      },
+      "signatures": {
+        "relativeLuminance": [
+          {
+            "signature": "(hex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "contrastRatio": [
+          {
+            "signature": "(hexA: string, hexB: string): number",
+            "returnType": "number"
+          }
+        ],
+        "isWcagAA": [
+          {
+            "signature": "(foregroundHex: string, backgroundHex: string, largeText?: boolean): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "getTheme": [
+          {
+            "signature": "(id: ThemeId | string): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "defineTheme": [
+          {
+            "signature": "(id: string, spec: ThemeSpec): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "resolveTheme": [
+          {
+            "signature": "(themeOrId?: ThemeId | ThemeSpec | string, overrides?: Partial<Omit<ThemeSpec, \"slots\">> & { readonly slots?: Partial<ThemeSpec[\"slots\"]>; }): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "withTheme": [
+          {
+            "signature": "<T>(themeOrId: ThemeId | ThemeSpec | string, fn: (active: ThemeSpec) => T): T",
+            "returnType": "T"
+          }
+        ],
+        "resolveContrastSafeColor": [
+          {
+            "signature": "(preferred: string, fallback: string, background: string, minRatio?: number): string",
+            "returnType": "string"
+          }
+        ],
+        "toThemeCssVars": [
+          {
+            "signature": "(themeOrId?: ThemeId | ThemeSpec | string): Readonly<Record<string, string>>",
+            "returnType": "Readonly<Record<string, string>>"
+          }
+        ],
+        "THEME_IDS": [
+          {
+            "signature": "readonly ThemeId[]"
+          }
+        ],
+        "THEMES": [
+          {
+            "signature": "Readonly<Record<ThemeId, ThemeSpec>>"
+          }
+        ]
+      }
+    },
+    "./errors": {
+      "declaration": "dist/errors/index.d.ts",
+      "symbols": [
+        "isFastOrganicChemistryError",
+        "isFastOrganicChemistryErrorCode",
+        "FAST_ORGANIC_CHEMISTRY_ERROR_CODES",
+        "FastOrganicChemistryError"
+      ],
+      "symbolKinds": {
+        "isFastOrganicChemistryError": "function",
+        "isFastOrganicChemistryErrorCode": "function",
+        "FAST_ORGANIC_CHEMISTRY_ERROR_CODES": "const",
+        "FastOrganicChemistryError": "class"
+      },
+      "signatures": {
+        "isFastOrganicChemistryError": [
+          {
+            "signature": "(value: unknown): value is FastOrganicChemistryError",
+            "returnType": "boolean"
+          }
+        ],
+        "isFastOrganicChemistryErrorCode": [
+          {
+            "signature": "(value: unknown): value is ErrorCode",
+            "returnType": "boolean"
+          }
+        ],
+        "FAST_ORGANIC_CHEMISTRY_ERROR_CODES": [
+          {
+            "signature": "readonly ErrorCode[]"
+          }
+        ],
+        "FastOrganicChemistryError": [
+          {
+            "signature": "typeof FastOrganicChemistryError"
+          }
+        ]
+      }
+    },
+    "./serialization": {
+      "declaration": "dist/serialization/index.d.ts",
+      "symbols": [
+        "encodeJson",
+        "decodeJson",
+        "createDataTable",
+        "toCsv",
+        "toMarkdownTable"
+      ],
+      "symbolKinds": {
+        "encodeJson": "function",
+        "decodeJson": "function",
+        "createDataTable": "function",
+        "toCsv": "function",
+        "toMarkdownTable": "function"
+      },
+      "signatures": {
+        "encodeJson": [
+          {
+            "signature": "(target: unknown): string",
+            "returnType": "string"
+          }
+        ],
+        "decodeJson": [
+          {
+            "signature": "<T = unknown>(json: string): Readonly<T>",
+            "returnType": "Readonly<T>"
+          }
+        ],
+        "createDataTable": [
+          {
+            "signature": "(title: string, columns: readonly DataTableColumn[], rows: readonly Readonly<Record<string, string | number | boolean | null>>[]): DataTable",
+            "returnType": "DataTable"
+          }
+        ],
+        "toCsv": [
+          {
+            "signature": "(table: DataTable): string",
+            "returnType": "string"
+          }
+        ],
+        "toMarkdownTable": [
+          {
+            "signature": "(table: DataTable): string",
+            "returnType": "string"
+          }
+        ]
+      }
+    },
+    "./types": {
+      "declaration": "dist/types/index.d.ts",
+      "symbols": [
+        "Identifier",
+        "AngleUnit",
+        "LocaleCode",
+        "BaseEntity",
+        "Payload",
+        "MathValue",
+        "BigRat",
+        "GlobalSetupOptions",
+        "GlobalSetupState",
+        "FastOrganicChemistryContext",
+        "ErrorCode",
+        "ErrorDetails",
+        "ThemeId",
+        "ThemeMode",
+        "ThemeMeta",
+        "ThemeSlots",
+        "ThemeSpec",
+        "Point2D",
+        "ViewportBounds",
+        "InternalViewport",
+        "SceneLinePrimitive",
+        "ScenePolylinePrimitive",
+        "SceneCirclePrimitive",
+        "SceneRectPrimitive",
+        "SceneArrowPrimitive",
+        "SceneTextPrimitive",
+        "ScenePrimitive",
+        "SceneLayer",
+        "SceneLatexLabel",
+        "PackageId",
+        "SceneViewport",
+        "SceneMetadataValue",
+        "SceneLayerBase",
+        "SceneIR",
+        "SceneBuilderOptions",
+        "RenderOptions",
+        "SvgRenderOptions",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "Canvas2DContextLike",
+        "DataTableColumn",
+        "DataTable",
+        "OrganicElementSymbol",
+        "FunctionalGroupType",
+        "ElementCounts",
+        "FullElementCounts",
+        "OrganicFormulaEntity",
+        "FunctionalGroupEntity",
+        "BondOrder",
+        "MoleculeAtom",
+        "MoleculeBond",
+        "OrganicMoleculeEntity",
+        "IrPeak",
+        "IrSpectrumEntity",
+        "MsFragment",
+        "MsSpectrumEntity",
+        "PolymerMechanism",
+        "PolymerMaterialClass",
+        "PolymerEntity",
+        "ReactionSchemeStep",
+        "ReactionSchemeEntity",
+        "ClassificationResult",
+        "PurificationInput",
+        "PurificationRecommendation",
+        "ElementalAnalysisInput",
+        "EmpiricalFormulaResult",
+        "MolecularFormulaResult",
+        "IrBandMatch",
+        "IrAnalysisResult",
+        "MsAnalysisResult",
+        "IsomerRecord",
+        "IsomerEnumerationResult",
+        "IupacNameSpec",
+        "IupacNameResult",
+        "AlkaneHalogenationResult",
+        "CrackingOctaneInput",
+        "CrackingOctaneResult",
+        "MarkovnikovInput",
+        "MarkovnikovResult",
+        "AreneSubstitutionResult",
+        "ZaitsevInput",
+        "ZaitsevResult",
+        "AlcoholAnalysisInput",
+        "AlcoholAnalysisResult",
+        "PhenolReactivityResult",
+        "CarbonylTestInput",
+        "CarbonylTestResult",
+        "AcidStrengthItem",
+        "AcidStrengthComparisonResult",
+        "FischerEsterificationInput",
+        "FischerEsterificationResult",
+        "EsterHydrolysisInput",
+        "EsterHydrolysisResult",
+        "LipidIndicesInput",
+        "LipidIndicesResult",
+        "SurfactantInput",
+        "SurfactantAnalysisResult",
+        "CarbohydrateAnalysisResult",
+        "AmineAnalysisResult",
+        "AminoAcidIsoelectricInput",
+        "AminoAcidIsoelectricResult",
+        "PeptideHydrolysisInput",
+        "PeptideHydrolysisResult",
+        "PolymerAnalysisInput",
+        "PolymerAnalysisResult",
+        "CanvasLike"
+      ],
+      "symbolKinds": {
+        "Identifier": "type",
+        "AngleUnit": "type",
+        "LocaleCode": "type",
+        "BaseEntity": "type",
+        "Payload": "type",
+        "MathValue": "type",
+        "BigRat": "type",
+        "GlobalSetupOptions": "type",
+        "GlobalSetupState": "type",
+        "FastOrganicChemistryContext": "type",
+        "ErrorCode": "type",
+        "ErrorDetails": "type",
+        "ThemeId": "type",
+        "ThemeMode": "type",
+        "ThemeMeta": "type",
+        "ThemeSlots": "type",
+        "ThemeSpec": "type",
+        "Point2D": "type",
+        "ViewportBounds": "type",
+        "InternalViewport": "type",
+        "SceneLinePrimitive": "type",
+        "ScenePolylinePrimitive": "type",
+        "SceneCirclePrimitive": "type",
+        "SceneRectPrimitive": "type",
+        "SceneArrowPrimitive": "type",
+        "SceneTextPrimitive": "type",
+        "ScenePrimitive": "type",
+        "SceneLayer": "type",
+        "SceneLatexLabel": "type",
+        "PackageId": "type",
+        "SceneViewport": "type",
+        "SceneMetadataValue": "type",
+        "SceneLayerBase": "type",
+        "SceneIR": "type",
+        "SceneBuilderOptions": "type",
+        "RenderOptions": "type",
+        "SvgRenderOptions": "type",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "Canvas2DContextLike": "type",
+        "DataTableColumn": "type",
+        "DataTable": "type",
+        "OrganicElementSymbol": "type",
+        "FunctionalGroupType": "type",
+        "ElementCounts": "type",
+        "FullElementCounts": "type",
+        "OrganicFormulaEntity": "type",
+        "FunctionalGroupEntity": "type",
+        "BondOrder": "type",
+        "MoleculeAtom": "type",
+        "MoleculeBond": "type",
+        "OrganicMoleculeEntity": "type",
+        "IrPeak": "type",
+        "IrSpectrumEntity": "type",
+        "MsFragment": "type",
+        "MsSpectrumEntity": "type",
+        "PolymerMechanism": "type",
+        "PolymerMaterialClass": "type",
+        "PolymerEntity": "type",
+        "ReactionSchemeStep": "type",
+        "ReactionSchemeEntity": "type",
+        "ClassificationResult": "type",
+        "PurificationInput": "type",
+        "PurificationRecommendation": "type",
+        "ElementalAnalysisInput": "type",
+        "EmpiricalFormulaResult": "type",
+        "MolecularFormulaResult": "type",
+        "IrBandMatch": "type",
+        "IrAnalysisResult": "type",
+        "MsAnalysisResult": "type",
+        "IsomerRecord": "type",
+        "IsomerEnumerationResult": "type",
+        "IupacNameSpec": "type",
+        "IupacNameResult": "type",
+        "AlkaneHalogenationResult": "type",
+        "CrackingOctaneInput": "type",
+        "CrackingOctaneResult": "type",
+        "MarkovnikovInput": "type",
+        "MarkovnikovResult": "type",
+        "AreneSubstitutionResult": "type",
+        "ZaitsevInput": "type",
+        "ZaitsevResult": "type",
+        "AlcoholAnalysisInput": "type",
+        "AlcoholAnalysisResult": "type",
+        "PhenolReactivityResult": "type",
+        "CarbonylTestInput": "type",
+        "CarbonylTestResult": "type",
+        "AcidStrengthItem": "type",
+        "AcidStrengthComparisonResult": "type",
+        "FischerEsterificationInput": "type",
+        "FischerEsterificationResult": "type",
+        "EsterHydrolysisInput": "type",
+        "EsterHydrolysisResult": "type",
+        "LipidIndicesInput": "type",
+        "LipidIndicesResult": "type",
+        "SurfactantInput": "type",
+        "SurfactantAnalysisResult": "type",
+        "CarbohydrateAnalysisResult": "type",
+        "AmineAnalysisResult": "type",
+        "AminoAcidIsoelectricInput": "type",
+        "AminoAcidIsoelectricResult": "type",
+        "PeptideHydrolysisInput": "type",
+        "PeptideHydrolysisResult": "type",
+        "PolymerAnalysisInput": "type",
+        "PolymerAnalysisResult": "type",
+        "CanvasLike": "type"
+      },
+      "signatures": {
+        "Identifier": [
+          {
+            "signature": "string"
+          }
+        ],
+        "AngleUnit": [
+          {
+            "signature": "AngleUnit"
+          }
+        ],
+        "LocaleCode": [
+          {
+            "signature": "LocaleCode"
+          }
+        ],
+        "BaseEntity": [
+          {
+            "signature": "BaseEntity<K>"
+          }
+        ],
+        "Payload": [
+          {
+            "signature": "Readonly<{ readonly kind: K; } & T>"
+          }
+        ],
+        "MathValue": [
+          {
+            "signature": "MathValue"
+          }
+        ],
+        "BigRat": [
+          {
+            "signature": "BigRat"
+          }
+        ],
+        "GlobalSetupOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "GlobalSetupState": [
+          {
+            "signature": "GlobalSetupState"
+          }
+        ],
+        "FastOrganicChemistryContext": [
+          {
+            "signature": "FastOrganicChemistryContext"
+          }
+        ],
+        "ErrorCode": [
+          {
+            "signature": "ErrorCode"
+          }
+        ],
+        "ErrorDetails": [
+          {
+            "signature": "ErrorDetails"
+          }
+        ],
+        "ThemeId": [
+          {
+            "signature": "ThemeId"
+          }
+        ],
+        "ThemeMode": [
+          {
+            "signature": "ThemeMode"
+          }
+        ],
+        "ThemeMeta": [
+          {
+            "signature": "ThemeMeta"
+          }
+        ],
+        "ThemeSlots": [
+          {
+            "signature": "ThemeSlots"
+          }
+        ],
+        "ThemeSpec": [
+          {
+            "signature": "ThemeSpec"
+          }
+        ],
+        "Point2D": [
+          {
+            "signature": "Point2D"
+          }
+        ],
+        "ViewportBounds": [
+          {
+            "signature": "ViewportBounds"
+          }
+        ],
+        "InternalViewport": [
+          {
+            "signature": "InternalViewport"
+          }
+        ],
+        "SceneLinePrimitive": [
+          {
+            "signature": "SceneLinePrimitive"
+          }
+        ],
+        "ScenePolylinePrimitive": [
+          {
+            "signature": "ScenePolylinePrimitive"
+          }
+        ],
+        "SceneCirclePrimitive": [
+          {
+            "signature": "SceneCirclePrimitive"
+          }
+        ],
+        "SceneRectPrimitive": [
+          {
+            "signature": "SceneRectPrimitive"
+          }
+        ],
+        "SceneArrowPrimitive": [
+          {
+            "signature": "SceneArrowPrimitive"
+          }
+        ],
+        "SceneTextPrimitive": [
+          {
+            "signature": "SceneTextPrimitive"
+          }
+        ],
+        "ScenePrimitive": [
+          {
+            "signature": "ScenePrimitive"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "SceneLatexLabel": [
+          {
+            "signature": "SceneLatexLabel"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "PackageId"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneBuilderOptions": [
+          {
+            "signature": "SceneBuilderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "DataTableColumn": [
+          {
+            "signature": "DataTableColumn"
+          }
+        ],
+        "DataTable": [
+          {
+            "signature": "DataTable"
+          }
+        ],
+        "OrganicElementSymbol": [
+          {
+            "signature": "OrganicElementSymbol"
+          }
+        ],
+        "FunctionalGroupType": [
+          {
+            "signature": "FunctionalGroupType"
+          }
+        ],
+        "ElementCounts": [
+          {
+            "signature": "ElementCounts"
+          }
+        ],
+        "FullElementCounts": [
+          {
+            "signature": "FullElementCounts"
+          }
+        ],
+        "OrganicFormulaEntity": [
+          {
+            "signature": "OrganicFormulaEntity"
+          }
+        ],
+        "FunctionalGroupEntity": [
+          {
+            "signature": "FunctionalGroupEntity"
+          }
+        ],
+        "BondOrder": [
+          {
+            "signature": "BondOrder"
+          }
+        ],
+        "MoleculeAtom": [
+          {
+            "signature": "MoleculeAtom"
+          }
+        ],
+        "MoleculeBond": [
+          {
+            "signature": "MoleculeBond"
+          }
+        ],
+        "OrganicMoleculeEntity": [
+          {
+            "signature": "OrganicMoleculeEntity"
+          }
+        ],
+        "IrPeak": [
+          {
+            "signature": "IrPeak"
+          }
+        ],
+        "IrSpectrumEntity": [
+          {
+            "signature": "IrSpectrumEntity"
+          }
+        ],
+        "MsFragment": [
+          {
+            "signature": "MsFragment"
+          }
+        ],
+        "MsSpectrumEntity": [
+          {
+            "signature": "MsSpectrumEntity"
+          }
+        ],
+        "PolymerMechanism": [
+          {
+            "signature": "PolymerMechanism"
+          }
+        ],
+        "PolymerMaterialClass": [
+          {
+            "signature": "PolymerMaterialClass"
+          }
+        ],
+        "PolymerEntity": [
+          {
+            "signature": "PolymerEntity"
+          }
+        ],
+        "ReactionSchemeStep": [
+          {
+            "signature": "ReactionSchemeStep"
+          }
+        ],
+        "ReactionSchemeEntity": [
+          {
+            "signature": "ReactionSchemeEntity"
+          }
+        ],
+        "ClassificationResult": [
+          {
+            "signature": "ClassificationResult"
+          }
+        ],
+        "PurificationInput": [
+          {
+            "signature": "PurificationInput"
+          }
+        ],
+        "PurificationRecommendation": [
+          {
+            "signature": "PurificationRecommendation"
+          }
+        ],
+        "ElementalAnalysisInput": [
+          {
+            "signature": "ElementalAnalysisInput"
+          }
+        ],
+        "EmpiricalFormulaResult": [
+          {
+            "signature": "EmpiricalFormulaResult"
+          }
+        ],
+        "MolecularFormulaResult": [
+          {
+            "signature": "MolecularFormulaResult"
+          }
+        ],
+        "IrBandMatch": [
+          {
+            "signature": "IrBandMatch"
+          }
+        ],
+        "IrAnalysisResult": [
+          {
+            "signature": "IrAnalysisResult"
+          }
+        ],
+        "MsAnalysisResult": [
+          {
+            "signature": "MsAnalysisResult"
+          }
+        ],
+        "IsomerRecord": [
+          {
+            "signature": "IsomerRecord"
+          }
+        ],
+        "IsomerEnumerationResult": [
+          {
+            "signature": "IsomerEnumerationResult"
+          }
+        ],
+        "IupacNameSpec": [
+          {
+            "signature": "IupacNameSpec"
+          }
+        ],
+        "IupacNameResult": [
+          {
+            "signature": "IupacNameResult"
+          }
+        ],
+        "AlkaneHalogenationResult": [
+          {
+            "signature": "AlkaneHalogenationResult"
+          }
+        ],
+        "CrackingOctaneInput": [
+          {
+            "signature": "CrackingOctaneInput"
+          }
+        ],
+        "CrackingOctaneResult": [
+          {
+            "signature": "CrackingOctaneResult"
+          }
+        ],
+        "MarkovnikovInput": [
+          {
+            "signature": "MarkovnikovInput"
+          }
+        ],
+        "MarkovnikovResult": [
+          {
+            "signature": "MarkovnikovResult"
+          }
+        ],
+        "AreneSubstitutionResult": [
+          {
+            "signature": "AreneSubstitutionResult"
+          }
+        ],
+        "ZaitsevInput": [
+          {
+            "signature": "ZaitsevInput"
+          }
+        ],
+        "ZaitsevResult": [
+          {
+            "signature": "ZaitsevResult"
+          }
+        ],
+        "AlcoholAnalysisInput": [
+          {
+            "signature": "AlcoholAnalysisInput"
+          }
+        ],
+        "AlcoholAnalysisResult": [
+          {
+            "signature": "AlcoholAnalysisResult"
+          }
+        ],
+        "PhenolReactivityResult": [
+          {
+            "signature": "PhenolReactivityResult"
+          }
+        ],
+        "CarbonylTestInput": [
+          {
+            "signature": "CarbonylTestInput"
+          }
+        ],
+        "CarbonylTestResult": [
+          {
+            "signature": "CarbonylTestResult"
+          }
+        ],
+        "AcidStrengthItem": [
+          {
+            "signature": "AcidStrengthItem"
+          }
+        ],
+        "AcidStrengthComparisonResult": [
+          {
+            "signature": "AcidStrengthComparisonResult"
+          }
+        ],
+        "FischerEsterificationInput": [
+          {
+            "signature": "FischerEsterificationInput"
+          }
+        ],
+        "FischerEsterificationResult": [
+          {
+            "signature": "FischerEsterificationResult"
+          }
+        ],
+        "EsterHydrolysisInput": [
+          {
+            "signature": "EsterHydrolysisInput"
+          }
+        ],
+        "EsterHydrolysisResult": [
+          {
+            "signature": "EsterHydrolysisResult"
+          }
+        ],
+        "LipidIndicesInput": [
+          {
+            "signature": "LipidIndicesInput"
+          }
+        ],
+        "LipidIndicesResult": [
+          {
+            "signature": "LipidIndicesResult"
+          }
+        ],
+        "SurfactantInput": [
+          {
+            "signature": "SurfactantInput"
+          }
+        ],
+        "SurfactantAnalysisResult": [
+          {
+            "signature": "SurfactantAnalysisResult"
+          }
+        ],
+        "CarbohydrateAnalysisResult": [
+          {
+            "signature": "CarbohydrateAnalysisResult"
+          }
+        ],
+        "AmineAnalysisResult": [
+          {
+            "signature": "AmineAnalysisResult"
+          }
+        ],
+        "AminoAcidIsoelectricInput": [
+          {
+            "signature": "AminoAcidIsoelectricInput"
+          }
+        ],
+        "AminoAcidIsoelectricResult": [
+          {
+            "signature": "AminoAcidIsoelectricResult"
+          }
+        ],
+        "PeptideHydrolysisInput": [
+          {
+            "signature": "PeptideHydrolysisInput"
+          }
+        ],
+        "PeptideHydrolysisResult": [
+          {
+            "signature": "PeptideHydrolysisResult"
+          }
+        ],
+        "PolymerAnalysisInput": [
+          {
+            "signature": "PolymerAnalysisInput"
+          }
+        ],
+        "PolymerAnalysisResult": [
+          {
+            "signature": "PolymerAnalysisResult"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ]
+      }
+    }
+  }
+}

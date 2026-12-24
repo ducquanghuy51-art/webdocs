@@ -6,13 +6,25 @@
     "node": ">=20.11.0"
   },
   "workspaces": [
-    "fastgeo-ver-2",
-    "fastcalc-ver-2",
-    "fastgraph-ver-2",
-    "faststats-ver-2"
+    "fastgeo",
+    "fastcalc",
+    "fastgraph",
+    "faststats",
+    "fastmechanicdynamics",
+    "fastthermodynamics",
+    "fastelectromagnetics",
+    "fastnuclearquantum",
+    "fastgeneralchemistry",
+    "fastinorganicchemistry",
+    "fastorganicchemistry",
+    "fastappliedchemistry"
   ],
   "scripts": {
     "verify:structure": "node verify-structure.mjs",
+    "api:sync": "node scripts/api-surface.mjs",
+    "api:verify": "node scripts/api-surface.mjs --check",
+    "guide:verify-order": "node JSAtlas/scripts/sync-js-libraries.mjs --check",
+    "test:runner-smoke": "node scripts/test-runner-smoke.mjs",
     "lint:all": "node scripts/run-all.mjs lint",
     "typecheck:all": "node scripts/run-all.mjs typecheck",
     "test:all": "node scripts/run-all.mjs test",
@@ -21,6 +33,12 @@
     "verify:all": "node verify-structure.mjs && node scripts/run-all.mjs lint && node scripts/run-all.mjs test && node scripts/run-all.mjs build",
     "atlas:dev": "npm --prefix JSAtlas run dev",
     "atlas:build": "npm --prefix JSAtlas run lint && npm --prefix JSAtlas run build",
-    "atlas:verify": "npm --prefix JSAtlas run sync:libraries && npm --prefix JSAtlas run verify:examples"
+    "atlas:sync": "node JSAtlas/scripts/sync-js-libraries.mjs",
+    "atlas:verify": "npm --prefix JSAtlas run sync:libraries && npm --prefix JSAtlas run verify:examples",
+    "verify:sceneir": "node scripts/verify-sceneir-contract.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
   }
 }

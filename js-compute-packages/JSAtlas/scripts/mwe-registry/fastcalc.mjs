@@ -19,7 +19,33 @@ import { renderSvg } from 'fastcalc/svg';
 
 const f = createFunction('x^3 - x', { id: 'svgCubic' });
 const svg = renderSvg(f, { theme: 'swiss-editorial', includeBackground: true });
-return { isSvg: svg.startsWith('<svg'), length: svg.length };`,
+return { svg };`,
+    scenarios: [
+      {
+        id: 'visual',
+        label: 'Đồ thị đa thức bậc ba (swiss-editorial)',
+        kind: 'visual',
+        code: `import { createFunction } from 'fastcalc';
+import { renderSvg } from 'fastcalc/svg';
+
+const f = createFunction('x^3 - x', { id: 'svgCubic' });
+const svg = renderSvg(f, { theme: 'swiss-editorial', includeBackground: true });
+return { svg };`,
+        expectedOutput: 'Chuỗi SVG đồ thị y = x³ - x có 3 nghiệm (-1, 0, 1)',
+      },
+      {
+        id: 'visual-sgk',
+        label: 'Hàm lượng giác (theme sgk-vietnam)',
+        kind: 'visual',
+        code: `import { createFunction } from 'fastcalc';
+import { renderSvg } from 'fastcalc/svg';
+
+const f = createFunction('sin(x)', { id: 'svgSin' });
+const svg = renderSvg(f, { theme: 'sgk-vietnam', includeBackground: true });
+return { svg };`,
+        expectedOutput: 'Chuỗi SVG đồ thị y = sin(x) theo hệ màu SGK Việt Nam',
+      },
+    ],
   },
   BigRatMath: {
     title: 'Số học hữu tỉ chính xác BigRatMath',
@@ -178,6 +204,47 @@ return {
   radExtraneous: rad.extraneousRoots.map((s) => s.exact),
   ratValid: rat.solutions.map((s) => s.exact),
 };`,
+    scenarios: [
+      {
+        id: 'compute',
+        label: 'Bậc hai, vô tỉ & phân thức',
+        kind: 'compute',
+        code: `import { solveEquation } from 'fastcalc';
+
+const quad = solveEquation('x^2 - 2*x - 1 = 0');
+const rad = solveEquation('sqrt(x + 2) = x');
+return {
+  quadRoots: quad.solutions.map((s) => s.exact),
+  vietaSum: quad.vieta?.sumOfRoots.exact,
+  radValid: rad.solutions.map((s) => s.exact),
+  radExtraneous: rad.extraneousRoots.map((s) => s.exact),
+};`,
+        expectedOutput: 'quadRoots: ["1 - sqrt(2)", "1 + sqrt(2)"], radValid: ["2"], radExtraneous: ["-1"]',
+      },
+      {
+        id: 'visual',
+        label: 'Vẽ đồ thị parabol minh họa nghiệm (SVG)',
+        kind: 'visual',
+        code: `import { createFunction, solveEquation } from 'fastcalc';
+import { renderSvg } from 'fastcalc/svg';
+
+const eq = solveEquation('x^2 - 2*x - 1 = 0');
+const f = createFunction('x^2 - 2*x - 1', { id: 'parabolaRoots' });
+const svg = renderSvg(f, { theme: 'sgk-vietnam', includeBackground: true });
+return { svg, roots: eq.solutions.map((s) => s.exact) };`,
+        expectedOutput: 'SVG parabol y = x² - 2x - 1 cắt trục hoành tại 1 ± √2',
+      },
+      {
+        id: 'edge',
+        label: 'Phương trình vô nghiệm (Δ < 0)',
+        kind: 'edge',
+        code: `import { solveEquation } from 'fastcalc';
+
+const res = solveEquation('x^2 + x + 1 = 0');
+return { count: res.solutions.length, status: res.status };`,
+        expectedOutput: 'count: 0 (vô nghiệm thực)',
+      },
+    ],
   },
   solveInequality: {
     title: 'Giải bất phương trình & hệ bất phương trình 1 ẩn',
@@ -537,6 +604,41 @@ return {
   sinDerivAt0: dSin.value,
   order3At2: d5.exactValue?.exact,
 };`,
+    scenarios: [
+      {
+        id: 'compute',
+        label: 'Đạo hàm cấp 1 và cấp 3 chính xác',
+        kind: 'compute',
+        code: `import { computeDerivative } from 'fastcalc';
+
+const d1 = computeDerivative('(2*x + 1)/(x - 1)', { at: 3 });
+const d5 = computeDerivative('x^5 - 2*x^3', { order: 3, at: 2 });
+return { ratDerivExpr: d1.expr, ratDerivAt3: d1.exactValue?.exact, order3At2: d5.exactValue?.exact };`,
+        expectedOutput: 'ratDerivAt3: "-3/4", order3At2: "228"',
+      },
+      {
+        id: 'visual',
+        label: 'Vẽ đồ thị hàm đạo hàm f\'(x) ra SVG',
+        kind: 'visual',
+        code: `import { deriveDerivative } from 'fastcalc';
+import { renderSvg } from 'fastcalc/svg';
+
+const df = deriveDerivative('x^3 - 3*x', { id: 'derivPlot' });
+const svg = renderSvg(df, { theme: 'sgk-vietnam', includeBackground: true });
+return { svg, expr: df.expr };`,
+        expectedOutput: 'SVG parabol đạo hàm y\' = 3x² - 3',
+      },
+      {
+        id: 'edge',
+        label: 'Đạo hàm cấp cao hơn bậc đa thức',
+        kind: 'edge',
+        code: `import { computeDerivative } from 'fastcalc';
+
+const d = computeDerivative('x^2 + 5*x - 1', { order: 3, at: 10 });
+return { expr: d.expr, value: d.value };`,
+        expectedOutput: 'expr: "0", value: 0',
+      },
+    ],
   },
   deriveDerivative: {
     title: 'Sinh thực thể hàm đạo hàm FunctionEntity f^(n)(x)',

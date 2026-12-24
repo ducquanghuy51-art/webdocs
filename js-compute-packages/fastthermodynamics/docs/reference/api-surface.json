@@ -1,0 +1,1588 @@
+{
+  "schemaVersion": "3.0",
+  "package": "fastthermodynamics",
+  "packageId": "fastthermodynamics",
+  "version": "2.0.0",
+  "generatedFrom": "package.json exports + TypeScript declaration entrypoints",
+  "totalRuntimeSymbols": 93,
+  "uniqueRuntimeSymbols": 93,
+  "contractReferences": {
+    "scene": "design-003",
+    "graphicsSubpaths": [
+      "./ir",
+      "./svg",
+      "./canvas"
+    ],
+    "schemaVersion": 1
+  },
+  "subpaths": {
+    ".": {
+      "declaration": "dist/index.d.ts",
+      "symbols": [
+        "VERSION",
+        "VERSION_DATE",
+        "requireVersion",
+        "configureGlobal",
+        "getGlobalSetup",
+        "createContext",
+        "defaultContext",
+        "THERMO_CONSTANTS",
+        "celsiusToKelvin",
+        "kelvinToCelsius",
+        "convertPressure",
+        "convertVolume",
+        "convertEnergy",
+        "formatMathValue",
+        "createGasState",
+        "createGasSample",
+        "createThermoProcess",
+        "createThermoCycle",
+        "createThermalBody",
+        "createPhaseMaterial",
+        "WATER_MATERIAL",
+        "solveIdealGas",
+        "solveBoyle",
+        "solveCharles",
+        "solveGayLussac",
+        "solveDaltonMixture",
+        "solveConnectedVessels",
+        "solveMercuryTube",
+        "solvePistonEquilibrium",
+        "computeKineticTheory",
+        "computeMolarHeats",
+        "computeInternalEnergy",
+        "computeEntropyChange",
+        "solveThermoProcess",
+        "solveThermoCycle",
+        "createCarnotCycle",
+        "createOttoCycle",
+        "createDieselCycle",
+        "solveCarnotCycle",
+        "solveHeatEngine",
+        "solveRefrigerator",
+        "isValidGasState",
+        "isIsothermal",
+        "isAdiabatic",
+        "isCycleClosed",
+        "solveThermalEquilibrium",
+        "solvePhaseTransition",
+        "computeBoilingPoint",
+        "computeHumidity",
+        "computeThermalExpansion",
+        "computeHeatConduction"
+      ],
+      "symbolKinds": {
+        "VERSION": "const",
+        "VERSION_DATE": "const",
+        "requireVersion": "function",
+        "configureGlobal": "function",
+        "getGlobalSetup": "function",
+        "createContext": "function",
+        "defaultContext": "const",
+        "THERMO_CONSTANTS": "const",
+        "celsiusToKelvin": "function",
+        "kelvinToCelsius": "function",
+        "convertPressure": "function",
+        "convertVolume": "function",
+        "convertEnergy": "function",
+        "formatMathValue": "function",
+        "createGasState": "function",
+        "createGasSample": "function",
+        "createThermoProcess": "function",
+        "createThermoCycle": "function",
+        "createThermalBody": "function",
+        "createPhaseMaterial": "function",
+        "WATER_MATERIAL": "const",
+        "solveIdealGas": "function",
+        "solveBoyle": "function",
+        "solveCharles": "function",
+        "solveGayLussac": "function",
+        "solveDaltonMixture": "function",
+        "solveConnectedVessels": "function",
+        "solveMercuryTube": "function",
+        "solvePistonEquilibrium": "function",
+        "computeKineticTheory": "function",
+        "computeMolarHeats": "function",
+        "computeInternalEnergy": "function",
+        "computeEntropyChange": "function",
+        "solveThermoProcess": "function",
+        "solveThermoCycle": "function",
+        "createCarnotCycle": "function",
+        "createOttoCycle": "function",
+        "createDieselCycle": "function",
+        "solveCarnotCycle": "function",
+        "solveHeatEngine": "function",
+        "solveRefrigerator": "function",
+        "isValidGasState": "function",
+        "isIsothermal": "function",
+        "isAdiabatic": "function",
+        "isCycleClosed": "function",
+        "solveThermalEquilibrium": "function",
+        "solvePhaseTransition": "function",
+        "computeBoilingPoint": "function",
+        "computeHumidity": "function",
+        "computeThermalExpansion": "function",
+        "computeHeatConduction": "function"
+      },
+      "signatures": {
+        "VERSION": [
+          {
+            "signature": "\"2.0.0\""
+          }
+        ],
+        "VERSION_DATE": [
+          {
+            "signature": "\"2026-12-12\""
+          }
+        ],
+        "requireVersion": [
+          {
+            "signature": "(minVersion: string): true",
+            "returnType": "true"
+          }
+        ],
+        "configureGlobal": [
+          {
+            "signature": "(options: GlobalSetupOptions): GlobalSetup",
+            "returnType": "GlobalSetup"
+          }
+        ],
+        "getGlobalSetup": [
+          {
+            "signature": "(): GlobalSetup",
+            "returnType": "GlobalSetup"
+          }
+        ],
+        "createContext": [
+          {
+            "signature": "(options?: GlobalSetupOptions): FastThermodynamicsContext",
+            "returnType": "FastThermodynamicsContext"
+          }
+        ],
+        "defaultContext": [
+          {
+            "signature": "FastThermodynamicsContext"
+          }
+        ],
+        "THERMO_CONSTANTS": [
+          {
+            "signature": "ThermoConstants"
+          }
+        ],
+        "celsiusToKelvin": [
+          {
+            "signature": "(celsius: number): number",
+            "returnType": "number"
+          }
+        ],
+        "kelvinToCelsius": [
+          {
+            "signature": "(kelvin: number): number",
+            "returnType": "number"
+          }
+        ],
+        "convertPressure": [
+          {
+            "signature": "(value: number, from: PressureUnit, to: PressureUnit): number",
+            "returnType": "number"
+          }
+        ],
+        "convertVolume": [
+          {
+            "signature": "(value: number, from: VolumeUnit, to: VolumeUnit): number",
+            "returnType": "number"
+          }
+        ],
+        "convertEnergy": [
+          {
+            "signature": "(value: number, from: EnergyUnit, to: EnergyUnit): number",
+            "returnType": "number"
+          }
+        ],
+        "formatMathValue": [
+          {
+            "signature": "(value: number | null, unit?: string, precision?: number, exact?: string): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "createGasState": [
+          {
+            "signature": "(id: Identifier, input: GasStateInput): GasState",
+            "returnType": "GasState"
+          }
+        ],
+        "createGasSample": [
+          {
+            "signature": "(id: Identifier, input: GasSampleInput): GasSample",
+            "returnType": "GasSample"
+          }
+        ],
+        "createThermoProcess": [
+          {
+            "signature": "(id: Identifier, input: ThermoProcessInput): ThermoProcess",
+            "returnType": "ThermoProcess"
+          }
+        ],
+        "createThermoCycle": [
+          {
+            "signature": "(id: Identifier, input: ThermoCycleInput): ThermoCycle",
+            "returnType": "ThermoCycle"
+          }
+        ],
+        "createThermalBody": [
+          {
+            "signature": "(id: Identifier, input: ThermalBodyInput): ThermalBody",
+            "returnType": "ThermalBody"
+          }
+        ],
+        "createPhaseMaterial": [
+          {
+            "signature": "(id: Identifier, input: PhaseMaterialInput): PhaseMaterial",
+            "returnType": "PhaseMaterial"
+          }
+        ],
+        "WATER_MATERIAL": [
+          {
+            "signature": "PhaseMaterial"
+          }
+        ],
+        "solveIdealGas": [
+          {
+            "signature": "(input: GasStateInput, id?: string): IdealGasResult",
+            "returnType": "IdealGasResult"
+          }
+        ],
+        "solveBoyle": [
+          {
+            "signature": "(initial: GasState, target: { readonly p?: number | undefined; readonly V?: number | undefined; }): IsoProcessResult",
+            "returnType": "IsoProcessResult"
+          }
+        ],
+        "solveCharles": [
+          {
+            "signature": "(initial: GasState, target: { readonly p?: number | undefined; readonly T?: number | undefined; }): IsoProcessResult",
+            "returnType": "IsoProcessResult"
+          }
+        ],
+        "solveGayLussac": [
+          {
+            "signature": "(initial: GasState, target: { readonly V?: number | undefined; readonly T?: number | undefined; }): IsoProcessResult",
+            "returnType": "IsoProcessResult"
+          }
+        ],
+        "solveDaltonMixture": [
+          {
+            "signature": "(sample: GasSample, volume: number, temperature: number): DaltonMixtureResult",
+            "returnType": "DaltonMixtureResult"
+          }
+        ],
+        "solveConnectedVessels": [
+          {
+            "signature": "(input: ConnectedVesselsInput): ConnectedVesselsResult",
+            "returnType": "ConnectedVesselsResult"
+          }
+        ],
+        "solveMercuryTube": [
+          {
+            "signature": "(input: MercuryTubeInput): MercuryTubeResult",
+            "returnType": "MercuryTubeResult"
+          }
+        ],
+        "solvePistonEquilibrium": [
+          {
+            "signature": "(input: PistonEquilibriumInput): PistonEquilibriumResult",
+            "returnType": "PistonEquilibriumResult"
+          }
+        ],
+        "computeKineticTheory": [
+          {
+            "signature": "(state: GasState, molarMass?: number): KineticTheoryResult",
+            "returnType": "KineticTheoryResult"
+          }
+        ],
+        "computeMolarHeats": [
+          {
+            "signature": "(dof: number): MolarHeatsResult",
+            "returnType": "MolarHeatsResult"
+          }
+        ],
+        "computeInternalEnergy": [
+          {
+            "signature": "(state: GasState): InternalEnergyResult",
+            "returnType": "InternalEnergyResult"
+          }
+        ],
+        "computeEntropyChange": [
+          {
+            "signature": "(from: GasState, to: GasState): EntropyResult",
+            "returnType": "EntropyResult"
+          }
+        ],
+        "solveThermoProcess": [
+          {
+            "signature": "(process: ThermoProcess, options?: { readonly signConvention?: SignConvention | undefined; }): ProcessSolutionResult",
+            "returnType": "ProcessSolutionResult"
+          }
+        ],
+        "solveThermoCycle": [
+          {
+            "signature": "(cycle: ThermoCycle, options?: { readonly signConvention?: SignConvention | undefined; }): CycleSolutionResult",
+            "returnType": "CycleSolutionResult"
+          }
+        ],
+        "createCarnotCycle": [
+          {
+            "signature": "(id: string, params: { readonly Th: number; readonly Tc: number; readonly V1: number; readonly V2: number; readonly n?: number | undefined; readonly i?: number | undefined; }): ThermoCycle",
+            "returnType": "ThermoCycle"
+          }
+        ],
+        "createOttoCycle": [
+          {
+            "signature": "(id: string, params: { readonly p1: number; readonly V1: number; readonly T1: number; readonly compressionRatio: number; readonly peakTemperature: number; readonly i?: number | undefined; }): ThermoCycle",
+            "returnType": "ThermoCycle"
+          }
+        ],
+        "createDieselCycle": [
+          {
+            "signature": "(id: string, params: { readonly p1: number; readonly V1: number; readonly T1: number; readonly compressionRatio: number; readonly cutoffRatio: number; readonly i?: number | undefined; }): ThermoCycle",
+            "returnType": "ThermoCycle"
+          }
+        ],
+        "solveCarnotCycle": [
+          {
+            "signature": "(Th: number, Tc: number, options?: { readonly Qh?: number | undefined; readonly W?: number | undefined; }): CarnotResult",
+            "returnType": "CarnotResult"
+          }
+        ],
+        "solveHeatEngine": [
+          {
+            "signature": "(input: { readonly Qh?: number | undefined; readonly Qc?: number | undefined; readonly W?: number | undefined; readonly Th?: number | undefined; readonly Tc?: number | undefined; }): HeatEngineResult",
+            "returnType": "HeatEngineResult"
+          }
+        ],
+        "solveRefrigerator": [
+          {
+            "signature": "(input: { readonly mode?: \"refrigerator\" | \"heat-pump\" | undefined; readonly Qc?: number | undefined; readonly Qh?: number | undefined; readonly W?: number | undefined; readonly Th?: number | undefined; readonly Tc?: number | undefined; }): RefrigeratorResult",
+            "returnType": "RefrigeratorResult"
+          }
+        ],
+        "isValidGasState": [
+          {
+            "signature": "(state: GasState, tolerance?: number): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "isIsothermal": [
+          {
+            "signature": "(a: GasState, b: GasState, tolerance?: number): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "isAdiabatic": [
+          {
+            "signature": "(a: GasState, b: GasState, tolerance?: number): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "isCycleClosed": [
+          {
+            "signature": "(cycle: ThermoCycle): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "solveThermalEquilibrium": [
+          {
+            "signature": "(bodies: readonly ThermalBody[], options?: ThermalEquilibriumOptions): ThermalEquilibriumResult",
+            "returnType": "ThermalEquilibriumResult"
+          }
+        ],
+        "solvePhaseTransition": [
+          {
+            "signature": "(input: PhaseTransitionInput): PhaseTransitionResult",
+            "returnType": "PhaseTransitionResult"
+          }
+        ],
+        "computeBoilingPoint": [
+          {
+            "signature": "(material: PhaseMaterial, pressurePa: number, referencePressurePa?: number): BoilingPointResult",
+            "returnType": "BoilingPointResult"
+          }
+        ],
+        "computeHumidity": [
+          {
+            "signature": "(input: HumidityInput): HumidityResult",
+            "returnType": "HumidityResult"
+          }
+        ],
+        "computeThermalExpansion": [
+          {
+            "signature": "(input: ThermalExpansionInput): ThermalExpansionResult",
+            "returnType": "ThermalExpansionResult"
+          }
+        ],
+        "computeHeatConduction": [
+          {
+            "signature": "(input: HeatConductionInput): HeatConductionResult",
+            "returnType": "HeatConductionResult"
+          }
+        ]
+      }
+    },
+    "./ir": {
+      "declaration": "dist/ir/index.d.ts",
+      "symbols": [
+        "niceTicks",
+        "fitViewport",
+        "toViewportPoint",
+        "axesLayer",
+        "legendLayer",
+        "getSceneLatexLabels",
+        "hitTestScene",
+        "buildScene",
+        "createSceneBuilder",
+        "buildStateDiagramScene",
+        "buildPVDiagramScene",
+        "buildPistonScene",
+        "buildConnectedVesselsScene",
+        "buildMercuryTubeScene",
+        "buildHeatEngineScene",
+        "buildPhaseDiagramScene",
+        "PackageId",
+        "SceneIR",
+        "SceneViewport",
+        "SceneLayer",
+        "SceneLayerBase",
+        "SceneMetadataValue",
+        "SceneBuilder"
+      ],
+      "symbolKinds": {
+        "niceTicks": "function",
+        "fitViewport": "function",
+        "toViewportPoint": "function",
+        "axesLayer": "function",
+        "legendLayer": "function",
+        "getSceneLatexLabels": "function",
+        "hitTestScene": "function",
+        "buildScene": "function",
+        "createSceneBuilder": "function",
+        "buildStateDiagramScene": "function",
+        "buildPVDiagramScene": "function",
+        "buildPistonScene": "function",
+        "buildConnectedVesselsScene": "function",
+        "buildMercuryTubeScene": "function",
+        "buildHeatEngineScene": "function",
+        "buildPhaseDiagramScene": "function",
+        "PackageId": "type",
+        "SceneIR": "type",
+        "SceneViewport": "type",
+        "SceneLayer": "type",
+        "SceneLayerBase": "type",
+        "SceneMetadataValue": "type",
+        "SceneBuilder": "type"
+      },
+      "signatures": {
+        "niceTicks": [
+          {
+            "signature": "(min: number, max: number, count?: number): readonly number[]",
+            "returnType": "readonly number[]"
+          }
+        ],
+        "fitViewport": [
+          {
+            "signature": "(bounds: Bounds2D, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly padding?: Partial<ViewportPadding> | undefined; }): Viewport",
+            "returnType": "Viewport"
+          }
+        ],
+        "toViewportPoint": [
+          {
+            "signature": "(pt: Point2D, viewport: Viewport): Point2D",
+            "returnType": "Point2D"
+          }
+        ],
+        "axesLayer": [
+          {
+            "signature": "(viewport: Viewport, themeId?: ThemeId, options?: { readonly grid?: boolean | undefined; readonly xLabel?: string | undefined; readonly yLabel?: string | undefined; readonly xLatex?: string | undefined; readonly yLatex?: string | undefined; }): SceneLayer",
+            "returnType": "SceneLayer"
+          }
+        ],
+        "legendLayer": [
+          {
+            "signature": "(items: readonly { readonly label: string; readonly color: string; readonly dash?: readonly number[] | undefined; }[], viewport: Viewport, themeId?: ThemeId): SceneLayer",
+            "returnType": "SceneLayer"
+          }
+        ],
+        "getSceneLatexLabels": [
+          {
+            "signature": "(scene: SceneIR): readonly LatexLabel[]",
+            "returnType": "readonly LatexLabel[]"
+          }
+        ],
+        "hitTestScene": [
+          {
+            "signature": "(scene: SceneIR, screenPoint: Point2D, tolerance?: number): HitTestResult",
+            "returnType": "HitTestResult"
+          }
+        ],
+        "buildScene": [
+          {
+            "signature": "(layers: readonly SceneLayer[], options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; readonly bounds?: Bounds2D | undefined; readonly padding?: Partial<ViewportPadding> | undefined; readonly title?: string | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "createSceneBuilder": [
+          {
+            "signature": "(options?: SceneBuilderOptions): SceneBuilder",
+            "returnType": "SceneBuilder"
+          }
+        ],
+        "buildStateDiagramScene": [
+          {
+            "signature": "(input: ThermoProcess | ThermoCycle | ProcessSolutionResult | CycleSolutionResult, options?: { readonly plane?: \"pV\" | \"pT\" | \"VT\" | undefined; readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; readonly showWorkArea?: boolean | undefined; readonly showIsotherms?: boolean | undefined; readonly title?: string | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildPVDiagramScene": [
+          {
+            "signature": "(input: ThermoProcess | ThermoCycle | ProcessSolutionResult | CycleSolutionResult, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; readonly showWorkArea?: boolean | undefined; readonly showIsotherms?: boolean | undefined; readonly title?: string | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildPistonScene": [
+          {
+            "signature": "(params: { readonly initial: GasState; readonly final?: GasState | undefined; readonly equilibrium?: PistonEquilibriumResult | undefined; readonly input?: PistonEquilibriumInput | undefined; }, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildConnectedVesselsScene": [
+          {
+            "signature": "(input: ConnectedVesselsInput, result: ConnectedVesselsResult, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildMercuryTubeScene": [
+          {
+            "signature": "(input: MercuryTubeInput, result: MercuryTubeResult, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildHeatEngineScene": [
+          {
+            "signature": "(params: { readonly Th: number; readonly Tc: number; readonly Qh: number; readonly Qc: number; readonly W: number; readonly efficiency?: number | undefined; } | HeatEngineResult, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildPhaseDiagramScene": [
+          {
+            "signature": "(result: PhaseTransitionResult, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; readonly title?: string | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "PackageId"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneBuilder": [
+          {
+            "signature": "SceneBuilder"
+          }
+        ]
+      }
+    },
+    "./svg": {
+      "declaration": "dist/drivers/svg/index.d.ts",
+      "symbols": [
+        "renderSvg",
+        "SvgRenderOptions",
+        "RenderOptions",
+        "SvgDriver"
+      ],
+      "symbolKinds": {
+        "renderSvg": "function",
+        "SvgRenderOptions": "type",
+        "RenderOptions": "type",
+        "SvgDriver": "class"
+      },
+      "signatures": {
+        "renderSvg": [
+          {
+            "signature": "(scene: SceneIR, options?: SvgRenderOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgDriver": [
+          {
+            "signature": "typeof SvgDriver"
+          }
+        ]
+      }
+    },
+    "./canvas": {
+      "declaration": "dist/drivers/canvas/index.d.ts",
+      "symbols": [
+        "renderCanvas",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "CanvasLike",
+        "Canvas2DContextLike",
+        "RenderOptions",
+        "CanvasDriver"
+      ],
+      "symbolKinds": {
+        "renderCanvas": "function",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "CanvasLike": "type",
+        "Canvas2DContextLike": "type",
+        "RenderOptions": "type",
+        "CanvasDriver": "class"
+      },
+      "signatures": {
+        "renderCanvas": [
+          {
+            "signature": "(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+            "returnType": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "CanvasDriver": [
+          {
+            "signature": "typeof CanvasDriver"
+          }
+        ]
+      }
+    },
+    "./themes": {
+      "declaration": "dist/themes/index.d.ts",
+      "symbols": [
+        "relativeLuminance",
+        "contrastRatio",
+        "isWcagAA",
+        "defineTheme",
+        "getTheme",
+        "resolveTheme",
+        "withTheme",
+        "resolveContrastSafeColor",
+        "toThemeCssVars",
+        "listThemes",
+        "THEME_IDS",
+        "THEMES"
+      ],
+      "symbolKinds": {
+        "relativeLuminance": "function",
+        "contrastRatio": "function",
+        "isWcagAA": "function",
+        "defineTheme": "function",
+        "getTheme": "function",
+        "resolveTheme": "function",
+        "withTheme": "function",
+        "resolveContrastSafeColor": "function",
+        "toThemeCssVars": "function",
+        "listThemes": "function",
+        "THEME_IDS": "const",
+        "THEMES": "const"
+      },
+      "signatures": {
+        "relativeLuminance": [
+          {
+            "signature": "(hex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "contrastRatio": [
+          {
+            "signature": "(foregroundHex: string, backgroundHex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "isWcagAA": [
+          {
+            "signature": "(foregroundHex: string, backgroundHex: string, largeText?: boolean): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "defineTheme": [
+          {
+            "signature": "(id: string, spec: ThemeSpec): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "getTheme": [
+          {
+            "signature": "(id: ThemeId): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "resolveTheme": [
+          {
+            "signature": "(themeOrId?: ThemeId | ThemeSpec | string): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "withTheme": [
+          {
+            "signature": "<T>(themeOrId: ThemeId | ThemeSpec | string, fn: (active: ThemeSpec) => T): T",
+            "returnType": "T"
+          }
+        ],
+        "resolveContrastSafeColor": [
+          {
+            "signature": "(preferred: string, fallback: string, background: string, minRatio?: number): string",
+            "returnType": "string"
+          }
+        ],
+        "toThemeCssVars": [
+          {
+            "signature": "(themeOrId?: ThemeId | ThemeSpec | string): Readonly<Record<string, string>>",
+            "returnType": "Readonly<Record<string, string>>"
+          }
+        ],
+        "listThemes": [
+          {
+            "signature": "(): readonly ThemeSpec[]",
+            "returnType": "readonly ThemeSpec[]"
+          }
+        ],
+        "THEME_IDS": [
+          {
+            "signature": "readonly [\"sgk-vietnam\", \"nordic-textbook\", \"ams-classic\", \"swiss-editorial\", \"architect-sketch\", \"manuscript-parchment\", \"exam-universal\", \"blueprint-cad\", \"chalkboard-atelier\", \"cinema-dark\", \"obsidian-glass\", \"risograph-studio\"]"
+          }
+        ],
+        "THEMES": [
+          {
+            "signature": "Readonly<Record<ThemeId, ThemeSpec>>"
+          }
+        ]
+      }
+    },
+    "./errors": {
+      "declaration": "dist/errors/index.d.ts",
+      "symbols": [
+        "isFastThermodynamicsError",
+        "isFastThermodynamicsErrorCode",
+        "FASTTHERMODYNAMICS_ERROR_CODES",
+        "FastThermodynamicsError"
+      ],
+      "symbolKinds": {
+        "isFastThermodynamicsError": "function",
+        "isFastThermodynamicsErrorCode": "function",
+        "FASTTHERMODYNAMICS_ERROR_CODES": "const",
+        "FastThermodynamicsError": "class"
+      },
+      "signatures": {
+        "isFastThermodynamicsError": [
+          {
+            "signature": "(value: unknown): value is FastThermodynamicsError",
+            "returnType": "boolean"
+          }
+        ],
+        "isFastThermodynamicsErrorCode": [
+          {
+            "signature": "(value: unknown): value is ErrorCode",
+            "returnType": "boolean"
+          }
+        ],
+        "FASTTHERMODYNAMICS_ERROR_CODES": [
+          {
+            "signature": "readonly [\"INVALID_OPTION\", \"INVALID_SCENE\", \"SCHEMA_VERSION_UNSUPPORTED\", \"PACKAGE_ID_MISMATCH\", \"INVALID_CANVAS_TARGET\", \"UNSUPPORTED_LAYER\", \"RENDER_FAILED\", \"INVALID_ID\", \"MISSING_FIELD\", \"NOT_FOUND\", \"DUPLICATE_ID\", \"WRONG_KIND\", \"INVALID_INPUT\", \"PARSE_ERROR\", \"COMPUTATION_FAILED\", \"LIMIT_EXCEEDED\", \"ABORTED\", \"IO_ERROR\"]"
+          }
+        ],
+        "FastThermodynamicsError": [
+          {
+            "signature": "typeof FastThermodynamicsError"
+          }
+        ]
+      }
+    },
+    "./serialization": {
+      "declaration": "dist/serialization/index.d.ts",
+      "symbols": [
+        "encodeJson",
+        "decodeJson",
+        "toTable",
+        "toCsv",
+        "formatStateTable",
+        "formatCycleTable"
+      ],
+      "symbolKinds": {
+        "encodeJson": "function",
+        "decodeJson": "function",
+        "toTable": "function",
+        "toCsv": "function",
+        "formatStateTable": "function",
+        "formatCycleTable": "function"
+      },
+      "signatures": {
+        "encodeJson": [
+          {
+            "signature": "<T>(target: T, pretty?: number): string",
+            "returnType": "string"
+          }
+        ],
+        "decodeJson": [
+          {
+            "signature": "<T = unknown>(json: string): T",
+            "returnType": "T"
+          }
+        ],
+        "toTable": [
+          {
+            "signature": "(title: string, columns: readonly TableColumn[], rows: readonly Readonly<Record<string, string | number | boolean | null>>[]): ThermoTable",
+            "returnType": "ThermoTable"
+          }
+        ],
+        "toCsv": [
+          {
+            "signature": "(table: ThermoTable): string",
+            "returnType": "string"
+          }
+        ],
+        "formatStateTable": [
+          {
+            "signature": "(states: readonly GasState[], title?: string): ThermoTable",
+            "returnType": "ThermoTable"
+          }
+        ],
+        "formatCycleTable": [
+          {
+            "signature": "(solution: CycleSolutionResult): ThermoTable",
+            "returnType": "ThermoTable"
+          }
+        ]
+      }
+    },
+    "./types": {
+      "declaration": "dist/types/index.d.ts",
+      "symbols": [
+        "Identifier",
+        "AngleUnit",
+        "SignConvention",
+        "BaseEntity",
+        "Payload",
+        "MathValue",
+        "BigRat",
+        "GlobalSetupOptions",
+        "GlobalSetup",
+        "FastThermodynamicsContext",
+        "PressureUnit",
+        "VolumeUnit",
+        "EnergyUnit",
+        "TemperatureUnit",
+        "ThermoConstants",
+        "GasAtomicity",
+        "GasState",
+        "GasStateInput",
+        "GasComponent",
+        "GasSample",
+        "GasSampleInput",
+        "ProcessType",
+        "ThermoProcess",
+        "ThermoProcessInput",
+        "CycleKind",
+        "ThermoCycle",
+        "ThermoCycleInput",
+        "ThermalBody",
+        "ThermalBodyInput",
+        "PhaseMaterial",
+        "PhaseMaterialInput",
+        "IdealGasResult",
+        "IsoProcessResult",
+        "DaltonPartialPressure",
+        "DaltonMixtureResult",
+        "ConnectedVesselsInput",
+        "ConnectedVesselsResult",
+        "TubeOrientation",
+        "MercuryTubeInput",
+        "MercuryTubeResult",
+        "PistonEquilibriumInput",
+        "PistonEquilibriumResult",
+        "KineticTheoryResult",
+        "MolarHeatsResult",
+        "InternalEnergyResult",
+        "ProcessSolutionResult",
+        "CycleSolutionResult",
+        "CarnotResult",
+        "HeatEngineResult",
+        "RefrigeratorResult",
+        "EntropyResult",
+        "ThermalEquilibriumOptions",
+        "ThermalEquilibriumResult",
+        "PhaseTransitionInput",
+        "PhaseSegment",
+        "PhaseTransitionResult",
+        "BoilingPointResult",
+        "HumidityInput",
+        "HumidityResult",
+        "ThermalExpansionInput",
+        "ThermalExpansionResult",
+        "ConductionLayer",
+        "HeatConductionInput",
+        "HeatConductionResult",
+        "ErrorCode",
+        "ErrorDetails",
+        "ThemeId",
+        "ThemeMeta",
+        "ThemeSlots",
+        "ThemeSpec",
+        "Point2D",
+        "Bounds2D",
+        "ViewportPadding",
+        "Viewport",
+        "StrokeStyle",
+        "FillStyle",
+        "Primitive",
+        "SceneLayer",
+        "LatexLabel",
+        "PackageId",
+        "SceneViewport",
+        "SceneMetadataValue",
+        "SceneLayerBase",
+        "SceneIR",
+        "SceneBuilderOptions",
+        "HitTestResult",
+        "RenderOptions",
+        "SvgRenderOptions",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "Canvas2DContextLike",
+        "EncodedEnvelope",
+        "TableColumn",
+        "ThermoTable",
+        "CanvasLike"
+      ],
+      "symbolKinds": {
+        "Identifier": "type",
+        "AngleUnit": "type",
+        "SignConvention": "type",
+        "BaseEntity": "type",
+        "Payload": "type",
+        "MathValue": "type",
+        "BigRat": "type",
+        "GlobalSetupOptions": "type",
+        "GlobalSetup": "type",
+        "FastThermodynamicsContext": "type",
+        "PressureUnit": "type",
+        "VolumeUnit": "type",
+        "EnergyUnit": "type",
+        "TemperatureUnit": "type",
+        "ThermoConstants": "type",
+        "GasAtomicity": "type",
+        "GasState": "type",
+        "GasStateInput": "type",
+        "GasComponent": "type",
+        "GasSample": "type",
+        "GasSampleInput": "type",
+        "ProcessType": "type",
+        "ThermoProcess": "type",
+        "ThermoProcessInput": "type",
+        "CycleKind": "type",
+        "ThermoCycle": "type",
+        "ThermoCycleInput": "type",
+        "ThermalBody": "type",
+        "ThermalBodyInput": "type",
+        "PhaseMaterial": "type",
+        "PhaseMaterialInput": "type",
+        "IdealGasResult": "type",
+        "IsoProcessResult": "type",
+        "DaltonPartialPressure": "type",
+        "DaltonMixtureResult": "type",
+        "ConnectedVesselsInput": "type",
+        "ConnectedVesselsResult": "type",
+        "TubeOrientation": "type",
+        "MercuryTubeInput": "type",
+        "MercuryTubeResult": "type",
+        "PistonEquilibriumInput": "type",
+        "PistonEquilibriumResult": "type",
+        "KineticTheoryResult": "type",
+        "MolarHeatsResult": "type",
+        "InternalEnergyResult": "type",
+        "ProcessSolutionResult": "type",
+        "CycleSolutionResult": "type",
+        "CarnotResult": "type",
+        "HeatEngineResult": "type",
+        "RefrigeratorResult": "type",
+        "EntropyResult": "type",
+        "ThermalEquilibriumOptions": "type",
+        "ThermalEquilibriumResult": "type",
+        "PhaseTransitionInput": "type",
+        "PhaseSegment": "type",
+        "PhaseTransitionResult": "type",
+        "BoilingPointResult": "type",
+        "HumidityInput": "type",
+        "HumidityResult": "type",
+        "ThermalExpansionInput": "type",
+        "ThermalExpansionResult": "type",
+        "ConductionLayer": "type",
+        "HeatConductionInput": "type",
+        "HeatConductionResult": "type",
+        "ErrorCode": "type",
+        "ErrorDetails": "type",
+        "ThemeId": "type",
+        "ThemeMeta": "type",
+        "ThemeSlots": "type",
+        "ThemeSpec": "type",
+        "Point2D": "type",
+        "Bounds2D": "type",
+        "ViewportPadding": "type",
+        "Viewport": "type",
+        "StrokeStyle": "type",
+        "FillStyle": "type",
+        "Primitive": "type",
+        "SceneLayer": "type",
+        "LatexLabel": "type",
+        "PackageId": "type",
+        "SceneViewport": "type",
+        "SceneMetadataValue": "type",
+        "SceneLayerBase": "type",
+        "SceneIR": "type",
+        "SceneBuilderOptions": "type",
+        "HitTestResult": "type",
+        "RenderOptions": "type",
+        "SvgRenderOptions": "type",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "Canvas2DContextLike": "type",
+        "EncodedEnvelope": "type",
+        "TableColumn": "type",
+        "ThermoTable": "type",
+        "CanvasLike": "type"
+      },
+      "signatures": {
+        "Identifier": [
+          {
+            "signature": "string"
+          }
+        ],
+        "AngleUnit": [
+          {
+            "signature": "AngleUnit"
+          }
+        ],
+        "SignConvention": [
+          {
+            "signature": "SignConvention"
+          }
+        ],
+        "BaseEntity": [
+          {
+            "signature": "BaseEntity<K>"
+          }
+        ],
+        "Payload": [
+          {
+            "signature": "Readonly<{ readonly kind: K; } & T>"
+          }
+        ],
+        "MathValue": [
+          {
+            "signature": "MathValue"
+          }
+        ],
+        "BigRat": [
+          {
+            "signature": "BigRat"
+          }
+        ],
+        "GlobalSetupOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "GlobalSetup": [
+          {
+            "signature": "GlobalSetup"
+          }
+        ],
+        "FastThermodynamicsContext": [
+          {
+            "signature": "FastThermodynamicsContext"
+          }
+        ],
+        "PressureUnit": [
+          {
+            "signature": "PressureUnit"
+          }
+        ],
+        "VolumeUnit": [
+          {
+            "signature": "VolumeUnit"
+          }
+        ],
+        "EnergyUnit": [
+          {
+            "signature": "EnergyUnit"
+          }
+        ],
+        "TemperatureUnit": [
+          {
+            "signature": "TemperatureUnit"
+          }
+        ],
+        "ThermoConstants": [
+          {
+            "signature": "ThermoConstants"
+          }
+        ],
+        "GasAtomicity": [
+          {
+            "signature": "GasAtomicity"
+          }
+        ],
+        "GasState": [
+          {
+            "signature": "GasState"
+          }
+        ],
+        "GasStateInput": [
+          {
+            "signature": "GasStateInput"
+          }
+        ],
+        "GasComponent": [
+          {
+            "signature": "GasComponent"
+          }
+        ],
+        "GasSample": [
+          {
+            "signature": "GasSample"
+          }
+        ],
+        "GasSampleInput": [
+          {
+            "signature": "GasSampleInput"
+          }
+        ],
+        "ProcessType": [
+          {
+            "signature": "ProcessType"
+          }
+        ],
+        "ThermoProcess": [
+          {
+            "signature": "ThermoProcess"
+          }
+        ],
+        "ThermoProcessInput": [
+          {
+            "signature": "ThermoProcessInput"
+          }
+        ],
+        "CycleKind": [
+          {
+            "signature": "CycleKind"
+          }
+        ],
+        "ThermoCycle": [
+          {
+            "signature": "ThermoCycle"
+          }
+        ],
+        "ThermoCycleInput": [
+          {
+            "signature": "ThermoCycleInput"
+          }
+        ],
+        "ThermalBody": [
+          {
+            "signature": "ThermalBody"
+          }
+        ],
+        "ThermalBodyInput": [
+          {
+            "signature": "ThermalBodyInput"
+          }
+        ],
+        "PhaseMaterial": [
+          {
+            "signature": "PhaseMaterial"
+          }
+        ],
+        "PhaseMaterialInput": [
+          {
+            "signature": "PhaseMaterialInput"
+          }
+        ],
+        "IdealGasResult": [
+          {
+            "signature": "IdealGasResult"
+          }
+        ],
+        "IsoProcessResult": [
+          {
+            "signature": "IsoProcessResult"
+          }
+        ],
+        "DaltonPartialPressure": [
+          {
+            "signature": "DaltonPartialPressure"
+          }
+        ],
+        "DaltonMixtureResult": [
+          {
+            "signature": "DaltonMixtureResult"
+          }
+        ],
+        "ConnectedVesselsInput": [
+          {
+            "signature": "ConnectedVesselsInput"
+          }
+        ],
+        "ConnectedVesselsResult": [
+          {
+            "signature": "ConnectedVesselsResult"
+          }
+        ],
+        "TubeOrientation": [
+          {
+            "signature": "TubeOrientation"
+          }
+        ],
+        "MercuryTubeInput": [
+          {
+            "signature": "MercuryTubeInput"
+          }
+        ],
+        "MercuryTubeResult": [
+          {
+            "signature": "MercuryTubeResult"
+          }
+        ],
+        "PistonEquilibriumInput": [
+          {
+            "signature": "PistonEquilibriumInput"
+          }
+        ],
+        "PistonEquilibriumResult": [
+          {
+            "signature": "PistonEquilibriumResult"
+          }
+        ],
+        "KineticTheoryResult": [
+          {
+            "signature": "KineticTheoryResult"
+          }
+        ],
+        "MolarHeatsResult": [
+          {
+            "signature": "MolarHeatsResult"
+          }
+        ],
+        "InternalEnergyResult": [
+          {
+            "signature": "InternalEnergyResult"
+          }
+        ],
+        "ProcessSolutionResult": [
+          {
+            "signature": "ProcessSolutionResult"
+          }
+        ],
+        "CycleSolutionResult": [
+          {
+            "signature": "CycleSolutionResult"
+          }
+        ],
+        "CarnotResult": [
+          {
+            "signature": "CarnotResult"
+          }
+        ],
+        "HeatEngineResult": [
+          {
+            "signature": "HeatEngineResult"
+          }
+        ],
+        "RefrigeratorResult": [
+          {
+            "signature": "RefrigeratorResult"
+          }
+        ],
+        "EntropyResult": [
+          {
+            "signature": "EntropyResult"
+          }
+        ],
+        "ThermalEquilibriumOptions": [
+          {
+            "signature": "ThermalEquilibriumOptions"
+          }
+        ],
+        "ThermalEquilibriumResult": [
+          {
+            "signature": "ThermalEquilibriumResult"
+          }
+        ],
+        "PhaseTransitionInput": [
+          {
+            "signature": "PhaseTransitionInput"
+          }
+        ],
+        "PhaseSegment": [
+          {
+            "signature": "PhaseSegment"
+          }
+        ],
+        "PhaseTransitionResult": [
+          {
+            "signature": "PhaseTransitionResult"
+          }
+        ],
+        "BoilingPointResult": [
+          {
+            "signature": "BoilingPointResult"
+          }
+        ],
+        "HumidityInput": [
+          {
+            "signature": "HumidityInput"
+          }
+        ],
+        "HumidityResult": [
+          {
+            "signature": "HumidityResult"
+          }
+        ],
+        "ThermalExpansionInput": [
+          {
+            "signature": "ThermalExpansionInput"
+          }
+        ],
+        "ThermalExpansionResult": [
+          {
+            "signature": "ThermalExpansionResult"
+          }
+        ],
+        "ConductionLayer": [
+          {
+            "signature": "ConductionLayer"
+          }
+        ],
+        "HeatConductionInput": [
+          {
+            "signature": "HeatConductionInput"
+          }
+        ],
+        "HeatConductionResult": [
+          {
+            "signature": "HeatConductionResult"
+          }
+        ],
+        "ErrorCode": [
+          {
+            "signature": "ErrorCode"
+          }
+        ],
+        "ErrorDetails": [
+          {
+            "signature": "ErrorDetails"
+          }
+        ],
+        "ThemeId": [
+          {
+            "signature": "ThemeId"
+          }
+        ],
+        "ThemeMeta": [
+          {
+            "signature": "ThemeMeta"
+          }
+        ],
+        "ThemeSlots": [
+          {
+            "signature": "ThemeSlots"
+          }
+        ],
+        "ThemeSpec": [
+          {
+            "signature": "ThemeSpec"
+          }
+        ],
+        "Point2D": [
+          {
+            "signature": "Point2D"
+          }
+        ],
+        "Bounds2D": [
+          {
+            "signature": "Bounds2D"
+          }
+        ],
+        "ViewportPadding": [
+          {
+            "signature": "ViewportPadding"
+          }
+        ],
+        "Viewport": [
+          {
+            "signature": "Viewport"
+          }
+        ],
+        "StrokeStyle": [
+          {
+            "signature": "StrokeStyle"
+          }
+        ],
+        "FillStyle": [
+          {
+            "signature": "FillStyle"
+          }
+        ],
+        "Primitive": [
+          {
+            "signature": "Primitive"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "LatexLabel": [
+          {
+            "signature": "LatexLabel"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "PackageId"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneBuilderOptions": [
+          {
+            "signature": "SceneBuilderOptions"
+          }
+        ],
+        "HitTestResult": [
+          {
+            "signature": "HitTestResult"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "EncodedEnvelope": [
+          {
+            "signature": "EncodedEnvelope<T>"
+          }
+        ],
+        "TableColumn": [
+          {
+            "signature": "TableColumn"
+          }
+        ],
+        "ThermoTable": [
+          {
+            "signature": "ThermoTable"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ]
+      }
+    }
+  }
+}

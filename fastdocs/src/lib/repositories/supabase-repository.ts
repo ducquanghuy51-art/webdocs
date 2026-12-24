@@ -230,6 +230,17 @@ export class SupabaseRepository implements AppRepository {
     return (data ?? []).map(mapPlan);
   }
 
+  async listAllActiveBookPlans(): Promise<PricingPlanRecord[]> {
+    const { data, error } = await this.db
+      .from("pricing_plans")
+      .select("*")
+      .not("book_id", "is", null)
+      .eq("is_active", true)
+      .order("sort_order", { ascending: true });
+    if (error) throw new Error(error.message);
+    return (data ?? []).map(mapPlan);
+  }
+
   async listPricingPlansForCombo(comboId: string): Promise<PricingPlanRecord[]> {
     const { data, error } = await this.db
       .from("pricing_plans")

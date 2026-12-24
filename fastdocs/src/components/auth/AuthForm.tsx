@@ -1,10 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ClientApiError, apiFetch } from "@/lib/api/client";
-import { createSupabaseBrowserClient } from "@/lib/auth/supabase-browser";
+import { useAuthActions } from "./useAuthActions";
 
 interface AuthFormProps {
   mode: "login" | "register";
@@ -20,167 +18,39 @@ interface AuthFormProps {
  * Biểu mẫu đăng nhập/đăng ký 3 phương thức chuẩn Editorial Spark
  */
 export function AuthForm({ mode, isMockMode, unavailable, nextPath, reason }: AuthFormProps) {
-  const router = useRouter();
   const [authMethod, setAuthMethod] = useState<"password" | "magic">("password");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [noticeMsg, setNoticeMsg] = useState<string | null>(null);
 
   const isRegister = mode === "register";
   const safeNext = nextPath.startsWith("/") && !nextPath.startsWith("//") ? nextPath : "/";
+  const {
+    loading,
+    errorMsg,
+    noticeMsg,
+    submitPasswordOrMock,
+    submitMagicLink,
+    loginWithGoogle,
+    quickMockSignIn,
+  } = useAuthActions({ mode, isMockMode, safeNext });
 
   async function handlePasswordOrMockSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setErrorMsg(null);
-    setNoticeMsg(null);
-    setLoading(true);
-
-    try {
-      if (isMockMode) {
-        await apiFetch("/api/auth/session-sync", {
-          method: "POST",
-          body: JSON.stringify({
-            email: email.trim(),
-            fullName: isRegister ? fullName.trim() : undefined,
-            mode,
-          }),
-        });
-        router.push(safeNext);
-        router.refresh();
-        return;
-      }
-
-      const supabase = createSupabaseBrowserClient();
-      if (isRegister) {
-        const { data, error } = await supabase.auth.signUp({
-          email: email.trim(),
-          password,
-          options: {
-            data: { full_name: fullName.trim() || undefined },
-          },
-        });
-        if (error) throw new Error(error.message);
-        if (!data.session) {
-          setNoticeMsg(
-            "Đã gửi email xác nhận. Vui lòng kiểm tra hộp thư để hoàn tất đăng ký."
-          );
-          return;
-        }
-      } else {
-        const { error } = await supabase.auth.signInWithPassword({
-          email: email.trim(),
-          password,
-        });
-        if (error) throw new Error("Email hoặc mật khẩu chưa chính xác.");
-      }
-
-      await apiFetch("/api/auth/session-sync", { method: "POST" });
-      router.push(safeNext);
-      router.refresh();
-    } catch (err) {
-      if (err instanceof ClientApiError) {
-        setErrorMsg(err.message);
-      } else if (err instanceof Error) {
-        setErrorMsg(err.message);
-      } else {
-        setErrorMsg("Đăng nhập không thành công. Vui lòng thử lại.");
-      }
-    } finally {
-      setLoading(false);
-    }
+    await submitPasswordOrMock({ email, password, fullName });
   }
 
   async function handleMagicLinkSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setErrorMsg(null);
-    setNoticeMsg(null);
-    setLoading(true);
-
-    try {
-      if (isMockMode) {
-        const targetEmail = email.trim() || "hocvien@fastdocs.vn";
-        window.location.href = `/auth/callback?email=${encodeURIComponent(
-          targetEmail
-        )}&next=${encodeURIComponent(safeNext)}`;
-        return;
-      }
-
-      const supabase = createSupabaseBrowserClient();
-      const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(
-        safeNext
-      )}`;
-      const { error } = await supabase.auth.signInWithOtp({
-        email: email.trim(),
-        options: { emailRedirectTo: redirectTo },
-      });
-      if (error) throw new Error(error.message);
-
-      setNoticeMsg(
-        "Đã gửi liên kết đăng nhập một lần tới email của bạn. Vui lòng mở hộp thư để tiếp tục."
-      );
-    } catch (err) {
-      setErrorMsg(
-        err instanceof Error
-          ? err.message
-          : "Không thể gửi liên kết đăng nhập. Vui lòng thử lại."
-      );
-    } finally {
-      setLoading(false);
-    }
+    await submitMagicLink(email);
   }
 
   async function handleGoogleLogin() {
-    setErrorMsg(null);
-    setNoticeMsg(null);
-
-    if (isMockMode) {
-      window.location.href = `/auth/callback?mockUserId=user-student-001&next=${encodeURIComponent(
-        safeNext
-      )}`;
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const supabase = createSupabaseBrowserClient();
-      const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(
-        safeNext
-      )}`;
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo },
-      });
-      if (error) throw new Error(error.message);
-    } catch (err) {
-      setErrorMsg(
-        err instanceof Error ? err.message : "Không thể kết nối Google OAuth."
-      );
-      setLoading(false);
-    }
+    await loginWithGoogle();
   }
 
   async function handleQuickMockSignIn(sampleEmail: string) {
-    setErrorMsg(null);
-    setLoading(true);
-    try {
-      await apiFetch("/api/auth/session-sync", {
-        method: "POST",
-        body: JSON.stringify({ email: sampleEmail, mode: "login" }),
-      });
-      router.push(safeNext);
-      router.refresh();
-    } catch (err) {
-      setErrorMsg(
-        err instanceof ClientApiError
-          ? err.message
-          : "Không thể đăng nhập tài khoản mẫu."
-      );
-    } finally {
-      setLoading(false);
-    }
+    await quickMockSignIn(sampleEmail);
   }
 
   if (unavailable) {

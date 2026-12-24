@@ -1,0 +1,3511 @@
+{
+  "schemaVersion": "3.0",
+  "package": "fastgeo",
+  "packageId": "fastgeo",
+  "version": "2.0.0",
+  "generatedFrom": "package.json exports + TypeScript declaration entrypoints",
+  "totalRuntimeSymbols": 170,
+  "uniqueRuntimeSymbols": 160,
+  "contractReferences": {
+    "scene": "design-003",
+    "graphicsSubpaths": [
+      "./ir",
+      "./svg",
+      "./canvas"
+    ],
+    "schemaVersion": 1
+  },
+  "subpaths": {
+    ".": {
+      "declaration": "dist/index.d.ts",
+      "symbols": [
+        "VERSION",
+        "VERSION_DATE",
+        "requireVersion",
+        "configureGlobal",
+        "getGlobalSetup",
+        "FastGeoContext",
+        "createContext",
+        "defaultContext",
+        "createPoint",
+        "createLine",
+        "createLine3D",
+        "createCircle",
+        "createArc",
+        "createSector",
+        "createTriangle",
+        "createVector",
+        "createConic",
+        "createPlane",
+        "createSphere",
+        "createMidpoint",
+        "createDivideSegment",
+        "createAngleBisector",
+        "createAngleBisectorFoot",
+        "createPerpendicularLine",
+        "createParallelLine",
+        "createPerpendicularBisector",
+        "createMedian",
+        "createAltitude",
+        "createMidsegment",
+        "createRealizedTriangle",
+        "createPointCoordinates",
+        "createTriangleCenter",
+        "createSymmedianFoot",
+        "createSpecialCircle",
+        "createCircleDiameter",
+        "createCircleFromPoints",
+        "createTriangleTouchpoint",
+        "createTheoremLine",
+        "createConjugatePoint",
+        "createSimilarityCenter",
+        "createOrthopole",
+        "createMiquelPoint",
+        "createArcMidpoint",
+        "projectPointOnLine",
+        "projectPointOnPlane",
+        "fromBarycentric",
+        "transformGeo",
+        "translate",
+        "rotate",
+        "reflect",
+        "homothety",
+        "invert",
+        "formatGeo",
+        "computeDistance",
+        "computeAngle",
+        "computeArea",
+        "computePolygonArea",
+        "computePower",
+        "computeTangentLength",
+        "evalExpr",
+        "getValue",
+        "getTypeOf",
+        "toBarycentric",
+        "computeTriangleSides",
+        "computePointToSegmentDistance",
+        "isPointOnSegment",
+        "computePolygonPerimeter",
+        "computeTriangleLengths",
+        "computeChordLength",
+        "computeCircularSegmentArea",
+        "computeAnnulusArea",
+        "computeSegmentRatio",
+        "computeTrigRatios",
+        "solveRightTriangle",
+        "computeRegularPolygon",
+        "computeQuadrilateralMetrics",
+        "computeDotProduct",
+        "computeCrossProduct",
+        "computeTripleProduct",
+        "computeTetrahedronVolume",
+        "computeParallelepipedVolume",
+        "computeSphereSectionRadius",
+        "computeFocalRadii",
+        "computeSolidMetrics",
+        "computeDistanceExtrema",
+        "solveLinePlaneExtrema",
+        "computeBitangents",
+        "computeParallelTangents",
+        "computeTangentCircles",
+        "computeTangentPoints",
+        "computeTangentLines",
+        "createChordOfLength",
+        "createSecant",
+        "computeConicFoci",
+        "computeConicAsymptotes",
+        "computeConicDirectrices",
+        "intersectLines",
+        "intersectLinePlane",
+        "intersectPlanes",
+        "intersectSpherePlane",
+        "intersectLineCircle",
+        "intersectLineSphere",
+        "intersectLineConic",
+        "intersectCircles",
+        "computeLocusSamples",
+        "computeRadicalAxis",
+        "computeRadicalCenter",
+        "computeSweep",
+        "solveGeo",
+        "solveOptimization",
+        "isCollinear",
+        "isConcurrent",
+        "isConcyclic",
+        "isDefined",
+        "isInside",
+        "isParallel",
+        "isPerpendicular",
+        "isTangent",
+        "isType",
+        "checkValue",
+        "assertRelation",
+        "buildScene",
+        "createSceneBuilder",
+        "createFigure",
+        "createProjector3D",
+        "project3D",
+        "shapeLayer",
+        "markLayer",
+        "labelLayer",
+        "buildLegend",
+        "renderLegend",
+        "Identifier",
+        "CoreEntityKind",
+        "BaseEntity",
+        "Payload",
+        "MathValue",
+        "BigRat",
+        "AbortSignalLike",
+        "ErrorCode",
+        "ErrorDetails",
+        "GlobalSetupOptions",
+        "ContextOptions",
+        "ContextSettings",
+        "ScopeOptions",
+        "ConfigureGlobalFn",
+        "ContextStore",
+        "Stroke",
+        "ThemeSlot",
+        "ThemeMeta",
+        "ThemeSlots",
+        "ThemeSpec",
+        "ThemeId",
+        "Point2D",
+        "Bounds",
+        "TickSet",
+        "ViewportOptions",
+        "Viewport",
+        "LinePrimitive",
+        "PolylinePrimitive",
+        "CirclePrimitive",
+        "RectPrimitive",
+        "TextPrimitive",
+        "ScenePrimitive",
+        "Layer",
+        "PackageId",
+        "SceneViewport",
+        "SceneMetadataValue",
+        "SceneLayerBase",
+        "SceneLayer",
+        "LegendItem",
+        "SceneOptions",
+        "SceneIR",
+        "HitTestResult",
+        "LatexLabel",
+        "RenderOptions",
+        "SvgRenderOptions",
+        "Canvas2DContextLike",
+        "CanvasLike",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "Table",
+        "TableOptions",
+        "DelimitedOptions",
+        "GeoEntityKind",
+        "Point3D",
+        "PointEntity",
+        "LineEntity",
+        "CircleEntity",
+        "ArcEntity",
+        "SectorKind",
+        "SectorEntity",
+        "TriangleEntity",
+        "VectorEntity",
+        "ConicType",
+        "ConicEntity",
+        "PlaneEntity",
+        "SphereEntity",
+        "GeoEntity",
+        "TriangleCenterKind",
+        "SpecialCircleKind",
+        "TangentCircleProblemKind",
+        "ApolloniusContactMode",
+        "TriangleVertexKind",
+        "TriangleSideKind",
+        "TouchpointCircleKind",
+        "TheoremLineKind",
+        "BitangentBranch",
+        "ConjugateKind",
+        "RandomPointMode",
+        "RandomPointsSpec",
+        "SimilarityCenterKind",
+        "RotateAxisSpec",
+        "RotateOptions",
+        "InversionSpec",
+        "CoordinateSystemKind",
+        "RelationKind",
+        "InsideOptions",
+        "CheckValueOptions",
+        "AssertRelationOptions",
+        "AssertResult",
+        "Projector3DOptions",
+        "Projector3D",
+        "LegendSpec",
+        "TriangleLengthKind",
+        "SpecialQuadrilateralKind",
+        "TrigRatiosResult",
+        "RightTriangleInput",
+        "RightTriangleMetrics",
+        "RegularPolygonSpec",
+        "RegularPolygonMetrics",
+        "SpecialQuadrilateralSpec",
+        "QuadrilateralMetrics",
+        "VectorInput",
+        "SolidKind",
+        "SolidSpec",
+        "SolidMetrics",
+        "DistanceExtremaResult",
+        "LinePlaneExtremaObjective",
+        "LinePlaneExtremaOptions",
+        "LinePlaneExtremaResult",
+        "OptimizeOptions",
+        "IntersectionDomain",
+        "IntersectionSelector",
+        "AngleUnit",
+        "ComputeAngleOptions",
+        "AreaOptions",
+        "SegmentRatioMode",
+        "SegmentRatioOptions",
+        "ValueFormatKind",
+        "GetValueOptions",
+        "ExprScopeValue",
+        "GeoSolveSpec",
+        "RealizeTriangleSpec",
+        "RealizeCircleSpec",
+        "RealizeSphereSpec",
+        "RealizeRegularPolygonSpec",
+        "RealizePointSpec",
+        "RealizeSpec"
+      ],
+      "symbolKinds": {
+        "VERSION": "const",
+        "VERSION_DATE": "const",
+        "requireVersion": "function",
+        "configureGlobal": "const",
+        "getGlobalSetup": "function",
+        "FastGeoContext": "class",
+        "createContext": "function",
+        "defaultContext": "const",
+        "createPoint": "function",
+        "createLine": "function",
+        "createLine3D": "function",
+        "createCircle": "function",
+        "createArc": "function",
+        "createSector": "function",
+        "createTriangle": "function",
+        "createVector": "function",
+        "createConic": "function",
+        "createPlane": "function",
+        "createSphere": "function",
+        "createMidpoint": "function",
+        "createDivideSegment": "function",
+        "createAngleBisector": "function",
+        "createAngleBisectorFoot": "function",
+        "createPerpendicularLine": "function",
+        "createParallelLine": "function",
+        "createPerpendicularBisector": "function",
+        "createMedian": "function",
+        "createAltitude": "function",
+        "createMidsegment": "function",
+        "createRealizedTriangle": "function",
+        "createPointCoordinates": "function",
+        "createTriangleCenter": "function",
+        "createSymmedianFoot": "function",
+        "createSpecialCircle": "function",
+        "createCircleDiameter": "function",
+        "createCircleFromPoints": "function",
+        "createTriangleTouchpoint": "function",
+        "createTheoremLine": "function",
+        "createConjugatePoint": "function",
+        "createSimilarityCenter": "function",
+        "createOrthopole": "function",
+        "createMiquelPoint": "function",
+        "createArcMidpoint": "function",
+        "projectPointOnLine": "function",
+        "projectPointOnPlane": "function",
+        "fromBarycentric": "function",
+        "transformGeo": "function",
+        "translate": "function",
+        "rotate": "function",
+        "reflect": "function",
+        "homothety": "function",
+        "invert": "function",
+        "formatGeo": "function",
+        "computeDistance": "function",
+        "computeAngle": "function",
+        "computeArea": "function",
+        "computePolygonArea": "function",
+        "computePower": "function",
+        "computeTangentLength": "function",
+        "evalExpr": "function",
+        "getValue": "function",
+        "getTypeOf": "function",
+        "toBarycentric": "function",
+        "computeTriangleSides": "function",
+        "computePointToSegmentDistance": "function",
+        "isPointOnSegment": "function",
+        "computePolygonPerimeter": "function",
+        "computeTriangleLengths": "function",
+        "computeChordLength": "function",
+        "computeCircularSegmentArea": "function",
+        "computeAnnulusArea": "function",
+        "computeSegmentRatio": "function",
+        "computeTrigRatios": "function",
+        "solveRightTriangle": "function",
+        "computeRegularPolygon": "function",
+        "computeQuadrilateralMetrics": "function",
+        "computeDotProduct": "function",
+        "computeCrossProduct": "function",
+        "computeTripleProduct": "function",
+        "computeTetrahedronVolume": "function",
+        "computeParallelepipedVolume": "function",
+        "computeSphereSectionRadius": "function",
+        "computeFocalRadii": "function",
+        "computeSolidMetrics": "function",
+        "computeDistanceExtrema": "function",
+        "solveLinePlaneExtrema": "function",
+        "computeBitangents": "function",
+        "computeParallelTangents": "function",
+        "computeTangentCircles": "function",
+        "computeTangentPoints": "function",
+        "computeTangentLines": "function",
+        "createChordOfLength": "function",
+        "createSecant": "function",
+        "computeConicFoci": "function",
+        "computeConicAsymptotes": "function",
+        "computeConicDirectrices": "function",
+        "intersectLines": "function",
+        "intersectLinePlane": "function",
+        "intersectPlanes": "function",
+        "intersectSpherePlane": "function",
+        "intersectLineCircle": "function",
+        "intersectLineSphere": "function",
+        "intersectLineConic": "function",
+        "intersectCircles": "function",
+        "computeLocusSamples": "function",
+        "computeRadicalAxis": "function",
+        "computeRadicalCenter": "function",
+        "computeSweep": "function",
+        "solveGeo": "function",
+        "solveOptimization": "function",
+        "isCollinear": "function",
+        "isConcurrent": "function",
+        "isConcyclic": "function",
+        "isDefined": "function",
+        "isInside": "function",
+        "isParallel": "function",
+        "isPerpendicular": "function",
+        "isTangent": "function",
+        "isType": "function",
+        "checkValue": "function",
+        "assertRelation": "function",
+        "buildScene": "function",
+        "createSceneBuilder": "function",
+        "createFigure": "const",
+        "createProjector3D": "function",
+        "project3D": "function",
+        "shapeLayer": "function",
+        "markLayer": "function",
+        "labelLayer": "function",
+        "buildLegend": "function",
+        "renderLegend": "function",
+        "Identifier": "type",
+        "CoreEntityKind": "type",
+        "BaseEntity": "type",
+        "Payload": "type",
+        "MathValue": "type",
+        "BigRat": "type",
+        "AbortSignalLike": "type",
+        "ErrorCode": "type",
+        "ErrorDetails": "type",
+        "GlobalSetupOptions": "type",
+        "ContextOptions": "type",
+        "ContextSettings": "type",
+        "ScopeOptions": "type",
+        "ConfigureGlobalFn": "type",
+        "ContextStore": "type",
+        "Stroke": "type",
+        "ThemeSlot": "type",
+        "ThemeMeta": "type",
+        "ThemeSlots": "type",
+        "ThemeSpec": "type",
+        "ThemeId": "type",
+        "Point2D": "type",
+        "Bounds": "type",
+        "TickSet": "type",
+        "ViewportOptions": "type",
+        "Viewport": "type",
+        "LinePrimitive": "type",
+        "PolylinePrimitive": "type",
+        "CirclePrimitive": "type",
+        "RectPrimitive": "type",
+        "TextPrimitive": "type",
+        "ScenePrimitive": "type",
+        "Layer": "type",
+        "PackageId": "type",
+        "SceneViewport": "type",
+        "SceneMetadataValue": "type",
+        "SceneLayerBase": "type",
+        "SceneLayer": "type",
+        "LegendItem": "type",
+        "SceneOptions": "type",
+        "SceneIR": "type",
+        "HitTestResult": "type",
+        "LatexLabel": "type",
+        "RenderOptions": "type",
+        "SvgRenderOptions": "type",
+        "Canvas2DContextLike": "type",
+        "CanvasLike": "type",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "Table": "type",
+        "TableOptions": "type",
+        "DelimitedOptions": "type",
+        "GeoEntityKind": "type",
+        "Point3D": "type",
+        "PointEntity": "type",
+        "LineEntity": "type",
+        "CircleEntity": "type",
+        "ArcEntity": "type",
+        "SectorKind": "type",
+        "SectorEntity": "type",
+        "TriangleEntity": "type",
+        "VectorEntity": "type",
+        "ConicType": "type",
+        "ConicEntity": "type",
+        "PlaneEntity": "type",
+        "SphereEntity": "type",
+        "GeoEntity": "type",
+        "TriangleCenterKind": "type",
+        "SpecialCircleKind": "type",
+        "TangentCircleProblemKind": "type",
+        "ApolloniusContactMode": "type",
+        "TriangleVertexKind": "type",
+        "TriangleSideKind": "type",
+        "TouchpointCircleKind": "type",
+        "TheoremLineKind": "type",
+        "BitangentBranch": "type",
+        "ConjugateKind": "type",
+        "RandomPointMode": "type",
+        "RandomPointsSpec": "type",
+        "SimilarityCenterKind": "type",
+        "RotateAxisSpec": "type",
+        "RotateOptions": "type",
+        "InversionSpec": "type",
+        "CoordinateSystemKind": "type",
+        "RelationKind": "type",
+        "InsideOptions": "type",
+        "CheckValueOptions": "type",
+        "AssertRelationOptions": "type",
+        "AssertResult": "type",
+        "Projector3DOptions": "type",
+        "Projector3D": "type",
+        "LegendSpec": "type",
+        "TriangleLengthKind": "type",
+        "SpecialQuadrilateralKind": "type",
+        "TrigRatiosResult": "type",
+        "RightTriangleInput": "type",
+        "RightTriangleMetrics": "type",
+        "RegularPolygonSpec": "type",
+        "RegularPolygonMetrics": "type",
+        "SpecialQuadrilateralSpec": "type",
+        "QuadrilateralMetrics": "type",
+        "VectorInput": "type",
+        "SolidKind": "type",
+        "SolidSpec": "type",
+        "SolidMetrics": "type",
+        "DistanceExtremaResult": "type",
+        "LinePlaneExtremaObjective": "type",
+        "LinePlaneExtremaOptions": "type",
+        "LinePlaneExtremaResult": "type",
+        "OptimizeOptions": "type",
+        "IntersectionDomain": "type",
+        "IntersectionSelector": "type",
+        "AngleUnit": "type",
+        "ComputeAngleOptions": "type",
+        "AreaOptions": "type",
+        "SegmentRatioMode": "type",
+        "SegmentRatioOptions": "type",
+        "ValueFormatKind": "type",
+        "GetValueOptions": "type",
+        "ExprScopeValue": "type",
+        "GeoSolveSpec": "type",
+        "RealizeTriangleSpec": "type",
+        "RealizeCircleSpec": "type",
+        "RealizeSphereSpec": "type",
+        "RealizeRegularPolygonSpec": "type",
+        "RealizePointSpec": "type",
+        "RealizeSpec": "type"
+      },
+      "signatures": {
+        "VERSION": [
+          {
+            "signature": "\"2.0.0\""
+          }
+        ],
+        "VERSION_DATE": [
+          {
+            "signature": "\"2026-12-05\""
+          }
+        ],
+        "requireVersion": [
+          {
+            "signature": "(minVersion: string): void",
+            "returnType": "void"
+          }
+        ],
+        "configureGlobal": [
+          {
+            "signature": "ConfigureGlobalFn"
+          }
+        ],
+        "getGlobalSetup": [
+          {
+            "signature": "(): ContextSettings",
+            "returnType": "ContextSettings"
+          }
+        ],
+        "FastGeoContext": [
+          {
+            "signature": "typeof FastGeoContext"
+          }
+        ],
+        "createContext": [
+          {
+            "signature": "<T extends BaseEntity<CoreEntityKind> = BaseEntity<CoreEntityKind>>(options?: ContextOptions): FastGeoContext<T>",
+            "returnType": "FastGeoContext<T>"
+          }
+        ],
+        "defaultContext": [
+          {
+            "signature": "FastGeoContext<BaseEntity<CoreEntityKind>>"
+          }
+        ],
+        "createPoint": [
+          {
+            "signature": "(options: CreatePointOptions): PointEntity",
+            "returnType": "PointEntity"
+          },
+          {
+            "signature": "(id: Identifier, x: number, y: number, zOrOpts?: number | BaseOpts, opts?: BaseOpts): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "createLine": [
+          {
+            "signature": "(options: CreateLineOptions): LineEntity",
+            "returnType": "LineEntity"
+          },
+          {
+            "signature": "(id: Identifier, p1: PointInput, p2: PointInput, options?: BaseOpts & { readonly segment?: boolean | undefined; }): LineEntity",
+            "returnType": "LineEntity"
+          }
+        ],
+        "createLine3D": [
+          {
+            "signature": "(options: CreateLine3DOptions): LineEntity",
+            "returnType": "LineEntity"
+          },
+          {
+            "signature": "(id: Identifier, point: PointInput, direction: VectorEntity | Point3D, options?: BaseOpts & { readonly segment?: boolean | undefined; }): LineEntity",
+            "returnType": "LineEntity"
+          }
+        ],
+        "createCircle": [
+          {
+            "signature": "(options: CreateCircleOptions): CircleEntity",
+            "returnType": "CircleEntity"
+          },
+          {
+            "signature": "(id: Identifier, center: PointInput, radiusOrPoint: number | PointInput, options?: BaseOpts): CircleEntity",
+            "returnType": "CircleEntity"
+          }
+        ],
+        "createArc": [
+          {
+            "signature": "(options: CreateArcOptions): ArcEntity",
+            "returnType": "ArcEntity"
+          },
+          {
+            "signature": "(id: Identifier, center: PointInput, radius: number, startAngle: number, endAngle: number, options?: BaseOpts & { readonly anticlockwise?: boolean | undefined; }): ArcEntity",
+            "returnType": "ArcEntity"
+          }
+        ],
+        "createSector": [
+          {
+            "signature": "(options: CreateSectorOptions): SectorEntity",
+            "returnType": "SectorEntity"
+          },
+          {
+            "signature": "(id: Identifier, center: PointInput, radius: number, startAngle: number, endAngle: number, options?: BaseOpts & { readonly anticlockwise?: boolean | undefined; readonly sectorType?: SectorKind | undefined; readonly innerRadius?: number | undefined; }): SectorEntity",
+            "returnType": "SectorEntity"
+          }
+        ],
+        "createTriangle": [
+          {
+            "signature": "(options: CreateTriangleOptions): TriangleEntity",
+            "returnType": "TriangleEntity"
+          },
+          {
+            "signature": "(id: Identifier, A: PointInput, B: PointInput, C: PointInput, options?: BaseOpts): TriangleEntity",
+            "returnType": "TriangleEntity"
+          }
+        ],
+        "createVector": [
+          {
+            "signature": "(options: CreateVectorOptions): VectorEntity",
+            "returnType": "VectorEntity"
+          },
+          {
+            "signature": "(id: Identifier, dx: number, dy: number, dzOrOpts?: number | (BaseOpts & { readonly origin?: PointInput | undefined; }), opts?: BaseOpts & { readonly origin?: PointInput | undefined; }): VectorEntity",
+            "returnType": "VectorEntity"
+          }
+        ],
+        "createConic": [
+          {
+            "signature": "(options: CreateConicOptions): ConicEntity",
+            "returnType": "ConicEntity"
+          }
+        ],
+        "createPlane": [
+          {
+            "signature": "(options: CreatePlaneOptions): PlaneEntity",
+            "returnType": "PlaneEntity"
+          },
+          {
+            "signature": "(id: Identifier, point: PointInput, normal: Point3D, options?: BaseOpts): PlaneEntity",
+            "returnType": "PlaneEntity"
+          }
+        ],
+        "createSphere": [
+          {
+            "signature": "(options: CreateSphereOptions): SphereEntity",
+            "returnType": "SphereEntity"
+          },
+          {
+            "signature": "(id: Identifier, center: PointInput, radiusOrPoint: number | PointInput, options?: BaseOpts): SphereEntity",
+            "returnType": "SphereEntity"
+          }
+        ],
+        "createMidpoint": [
+          {
+            "signature": "(id: Identifier, p1: PointInput, p2: PointInput, options?: BaseOpts): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "createDivideSegment": [
+          {
+            "signature": "(id: Identifier, p1: PointInput, p2: PointInput, ratio: number, options?: BaseOpts): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "createAngleBisector": [
+          {
+            "signature": "(id: Identifier, aInput: PointInput, bVertexInput: PointInput, cInput: PointInput, options?: BaseOpts & { readonly external?: boolean | undefined; }): LineEntity",
+            "returnType": "LineEntity"
+          },
+          {
+            "signature": "(id: Identifier, line1: LineEntity, line2: LineEntity, options?: LineBisectorOptions): LineEntity",
+            "returnType": "LineEntity"
+          }
+        ],
+        "createAngleBisectorFoot": [
+          {
+            "signature": "(id: Identifier, triangle: TriangleEntity, options?: BisectorFootTriangleOptions): PointEntity",
+            "returnType": "PointEntity"
+          },
+          {
+            "signature": "(id: Identifier, aInput: PointInput, bVertexInput: PointInput, cInput: PointInput, options?: BisectorFootPointsOptions): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "createPerpendicularLine": [
+          {
+            "signature": "(id: Identifier, line: LineEntity, throughPoint: PointInput, options?: BaseOpts): LineEntity",
+            "returnType": "LineEntity"
+          },
+          {
+            "signature": "(id: Identifier, line1: LineEntity, line2: LineEntity, options?: TheoremLineOptions): LineEntity",
+            "returnType": "LineEntity"
+          }
+        ],
+        "createParallelLine": [
+          {
+            "signature": "(id: Identifier, line: LineEntity, throughPoint: PointInput, options?: BaseOpts): LineEntity",
+            "returnType": "LineEntity"
+          }
+        ],
+        "createPerpendicularBisector": [
+          {
+            "signature": "(id: Identifier, line: LineEntity, options?: BaseOpts): LineEntity",
+            "returnType": "LineEntity"
+          },
+          {
+            "signature": "(id: Identifier, p1: PointInput, p2: PointInput, options?: BaseOpts): LineEntity",
+            "returnType": "LineEntity"
+          }
+        ],
+        "createMedian": [
+          {
+            "signature": "(id: Identifier, triangle: TriangleEntity, options?: TriangleLineOptions): LineEntity",
+            "returnType": "LineEntity"
+          }
+        ],
+        "createAltitude": [
+          {
+            "signature": "(id: Identifier, triangle: TriangleEntity, options?: TriangleLineOptions): LineEntity",
+            "returnType": "LineEntity"
+          }
+        ],
+        "createMidsegment": [
+          {
+            "signature": "(id: Identifier, triangle: TriangleEntity, options?: TriangleLineOptions): LineEntity",
+            "returnType": "LineEntity"
+          },
+          {
+            "signature": "(id: Identifier, a: PointInput, b: PointInput, c: PointInput, d: PointInput, options?: MidsegmentQuadOptions): LineEntity",
+            "returnType": "LineEntity"
+          }
+        ],
+        "createRealizedTriangle": [
+          {
+            "signature": "(options: Omit<RealizeTriangleSpec, \"kind\" | \"register\">): TriangleEntity",
+            "returnType": "TriangleEntity"
+          },
+          {
+            "signature": "(id: Identifier, a: number, b: number, c: number, options?: BaseOpts): TriangleEntity",
+            "returnType": "TriangleEntity"
+          }
+        ],
+        "createPointCoordinates": [
+          {
+            "signature": "(id: Identifier, triangle: TriangleEntity, coords: readonly [number, number, number], system?: CoordinateSystemKind, options?: BaseOpts): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "createTriangleCenter": [
+          {
+            "signature": "(id: Identifier, triangle: TriangleEntity, centerType: TriangleCenterKind, options?: BaseOpts & { readonly vertex?: TriangleVertexKind | undefined; readonly point?: PointInput | undefined; }): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "createSymmedianFoot": [
+          {
+            "signature": "(id: Identifier, triangle: TriangleEntity, options?: BaseOpts & { readonly vertex?: TriangleVertexKind | undefined; }): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "createSpecialCircle": [
+          {
+            "signature": "(id: Identifier, target: SpecialCircleTarget, circleType: SpecialCircleKind, options?: SpecialCircleOptions): CircleEntity",
+            "returnType": "CircleEntity"
+          }
+        ],
+        "createCircleDiameter": [
+          {
+            "signature": "(id: Identifier, line: LineEntity, options?: BaseOpts): CircleEntity",
+            "returnType": "CircleEntity"
+          },
+          {
+            "signature": "(id: Identifier, p1: PointInput, p2: PointInput, options?: BaseOpts): CircleEntity",
+            "returnType": "CircleEntity"
+          }
+        ],
+        "createCircleFromPoints": [
+          {
+            "signature": "(id: Identifier, p1: PointInput, p2: PointInput, p3: PointInput, options?: BaseOpts): CircleEntity",
+            "returnType": "CircleEntity"
+          }
+        ],
+        "createTriangleTouchpoint": [
+          {
+            "signature": "(id: Identifier, triangle: TriangleEntity, circleType: TouchpointCircleKind, options?: BaseOpts & { readonly vertex?: TriangleVertexKind | undefined; readonly side?: TriangleSideKind | undefined; }): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "createTheoremLine": [
+          {
+            "signature": "(id: Identifier, target: TheoremLineTarget, lineType: TheoremLineKind, options?: TheoremLineOptions): LineEntity",
+            "returnType": "LineEntity"
+          }
+        ],
+        "createConjugatePoint": [
+          {
+            "signature": "(id: Identifier, target: ConjugateTarget, conjugateType: ConjugateKind, options?: BaseOpts): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "createSimilarityCenter": [
+          {
+            "signature": "(id: Identifier, c1: CircleEntity | SphereEntity, c2: CircleEntity | SphereEntity, options?: BaseOpts & { readonly kind?: SimilarityCenterKind | undefined; }): PointEntity",
+            "returnType": "PointEntity"
+          },
+          {
+            "signature": "(id: Identifier, seg1: SpiralSegmentSpec, seg2: SpiralSegmentSpec, options?: BaseOpts & { readonly kind?: SimilarityCenterKind | undefined; }): PointEntity",
+            "returnType": "PointEntity"
+          },
+          {
+            "signature": "(id: Identifier, target: SpiralCenterObjectTarget, options?: BaseOpts & { readonly kind?: SimilarityCenterKind | undefined; }): PointEntity",
+            "returnType": "PointEntity"
+          },
+          {
+            "signature": "(id: Identifier, a: PointInput, b: PointInput, c: PointInput, d: PointInput, options?: BaseOpts & { readonly kind?: SimilarityCenterKind | undefined; }): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "createOrthopole": [
+          {
+            "signature": "(id: Identifier, triangle: TriangleEntity, line: LineEntity, options?: BaseOpts): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "createMiquelPoint": [
+          {
+            "signature": "(options: CreateMiquelOptions): PointEntity",
+            "returnType": "PointEntity"
+          },
+          {
+            "signature": "(id: Identifier, a: PointInput, b: PointInput, c: PointInput, d: PointInput, options?: BaseOpts): PointEntity",
+            "returnType": "PointEntity"
+          },
+          {
+            "signature": "(id: Identifier, l1: LineEntity, l2: LineEntity, l3: LineEntity, l4: LineEntity, options?: BaseOpts): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "createArcMidpoint": [
+          {
+            "signature": "(id: Identifier, triangle: TriangleEntity, options?: BaseOpts & { readonly vertex?: TriangleVertexKind | undefined; readonly external?: boolean | undefined; }): PointEntity",
+            "returnType": "PointEntity"
+          },
+          {
+            "signature": "(id: Identifier, circle: CircleEntity, p1: PointInput, p2: PointInput, options?: BaseOpts & { readonly major?: boolean | undefined; readonly refPoint?: PointInput | undefined; readonly which?: 1 | 2 | undefined; }): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "projectPointOnLine": [
+          {
+            "signature": "(id: Identifier, point: PointInput, line: LineEntity, options?: BaseOpts): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "projectPointOnPlane": [
+          {
+            "signature": "(id: Identifier, point: PointInput, plane: PlaneEntity, options?: BaseOpts): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "fromBarycentric": [
+          {
+            "signature": "(id: Identifier, triangle: TriangleEntity, u: number, v: number, w: number, options?: BaseOpts): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "transformGeo": [
+          {
+            "signature": "(entity: GeoEntity, spec: TransformSpec): GeoEntity",
+            "returnType": "GeoEntity"
+          }
+        ],
+        "translate": [
+          {
+            "signature": "<T extends GeoEntity>(entity: T, vector: VectorInput): T",
+            "returnType": "T"
+          },
+          {
+            "signature": "<T extends GeoEntity>(entity: T, dx: number, dy: number, dz?: number): T",
+            "returnType": "T"
+          }
+        ],
+        "rotate": [
+          {
+            "signature": "<T extends GeoEntity>(entity: T, angle: number, centerOrTarget?: RotateTarget): T",
+            "returnType": "T"
+          }
+        ],
+        "reflect": [
+          {
+            "signature": "<T extends GeoEntity>(entity: T, axis: ReflectTarget): T",
+            "returnType": "T"
+          }
+        ],
+        "homothety": [
+          {
+            "signature": "<T extends GeoEntity>(entity: T, center: PointInput, k: number): T",
+            "returnType": "T"
+          }
+        ],
+        "invert": [
+          {
+            "signature": "(entity: PointEntity | LineEntity | CircleEntity | PlaneEntity | SphereEntity, circleOrSphere: InvertTarget): PointEntity | LineEntity | CircleEntity | PlaneEntity | SphereEntity",
+            "returnType": "PointEntity | LineEntity | CircleEntity | PlaneEntity | SphereEntity"
+          }
+        ],
+        "formatGeo": [
+          {
+            "signature": "(entityOrValue: GeoEntity | MathValue | number, options?: FormatGeoOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "computeDistance": [
+          {
+            "signature": "(a: PointInput | LineEntity | PlaneEntity, b: PointInput | LineEntity | PlaneEntity): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "computeAngle": [
+          {
+            "signature": "(a: PointInput, b: PointInput, c: PointInput, options?: ComputeAngleOptions): MathValue",
+            "returnType": "MathValue"
+          },
+          {
+            "signature": "(a: VectorEntity | LineEntity | PlaneEntity, b: VectorEntity | LineEntity | PlaneEntity, options?: ComputeAngleOptions): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "computeArea": [
+          {
+            "signature": "(entity: TriangleEntity | CircleEntity | SectorEntity | ConicEntity, options?: AreaOptions): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "computePolygonArea": [
+          {
+            "signature": "(points: readonly PointInput[], options?: AreaOptions): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "computePower": [
+          {
+            "signature": "(point: PointInput, circleOrSphere: CircleEntity | SphereEntity): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "computeTangentLength": [
+          {
+            "signature": "(point: PointInput, circleOrSphere: CircleEntity | SphereEntity): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "evalExpr": [
+          {
+            "signature": "(expr: string, scope?: Readonly<Record<string, ExprScopeValue>>): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "getValue": [
+          {
+            "signature": "(entity: GeoEntity, property: string, options?: GetValueOptions): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "getTypeOf": [
+          {
+            "signature": "(entity: unknown): CoreEntityKind | \"unknown\"",
+            "returnType": "CoreEntityKind | \"unknown\""
+          }
+        ],
+        "toBarycentric": [
+          {
+            "signature": "(triangle: TriangleEntity, point: PointInput): readonly [number, number, number]",
+            "returnType": "readonly [number, number, number]"
+          }
+        ],
+        "computeTriangleSides": [
+          {
+            "signature": "(triangle: TriangleEntity): readonly [MathValue, MathValue, MathValue]",
+            "returnType": "readonly [MathValue, MathValue, MathValue]"
+          }
+        ],
+        "computePointToSegmentDistance": [
+          {
+            "signature": "(point: PointInput, a: PointInput, b: PointInput): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "isPointOnSegment": [
+          {
+            "signature": "(point: PointInput, segmentLine: LineEntity, toleranceOrOptions?: number | InsideOptions): boolean",
+            "returnType": "boolean"
+          },
+          {
+            "signature": "(point: PointInput, a: PointInput, b: PointInput, toleranceOrOptions?: number | InsideOptions): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "computePolygonPerimeter": [
+          {
+            "signature": "(points: readonly PointInput[]): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "computeTriangleLengths": [
+          {
+            "signature": "(triangle: TriangleEntity, kind: TriangleLengthKind): readonly [MathValue, MathValue, MathValue]",
+            "returnType": "readonly [MathValue, MathValue, MathValue]"
+          }
+        ],
+        "computeChordLength": [
+          {
+            "signature": "(arcOrSector: ArcEntity | SectorEntity): MathValue",
+            "returnType": "MathValue"
+          },
+          {
+            "signature": "(circleOrSphere: CircleEntity | SphereEntity, line: LineEntity, options?: ChordLengthLineOptions): MathValue",
+            "returnType": "MathValue"
+          },
+          {
+            "signature": "(circleOrRadius: CircleEntity | SphereEntity | number, distanceOrAngle: number, options?: ChordLengthNumericOptions): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "computeCircularSegmentArea": [
+          {
+            "signature": "(arcOrSector: ArcEntity | SectorEntity): MathValue",
+            "returnType": "MathValue"
+          },
+          {
+            "signature": "(circle: CircleEntity, line: LineEntity, options?: CircularSegmentOptions): MathValue",
+            "returnType": "MathValue"
+          },
+          {
+            "signature": "(radius: number, centralAngle: number): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "computeAnnulusArea": [
+          {
+            "signature": "(outerRadius: number, innerRadius: number): MathValue",
+            "returnType": "MathValue"
+          },
+          {
+            "signature": "(outerCircle: CircleEntity, innerCircle: CircleEntity, options?: ChordLengthLineOptions): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "computeSegmentRatio": [
+          {
+            "signature": "(seg1: LineEntity, seg2: LineEntity, options?: SegmentRatioOptions): MathValue",
+            "returnType": "MathValue"
+          },
+          {
+            "signature": "(a: PointInput, b: PointInput, c: PointInput, options?: SegmentRatioOptions): MathValue",
+            "returnType": "MathValue"
+          },
+          {
+            "signature": "(a: PointInput, b: PointInput, c: PointInput, d: PointInput, options?: SegmentRatioOptions): MathValue",
+            "returnType": "MathValue"
+          },
+          {
+            "signature": "(l1: LineEntity, l2: LineEntity, l3: LineEntity, l4: LineEntity, options?: SegmentRatioOptions): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "computeTrigRatios": [
+          {
+            "signature": "(angle: number | MathValue, options?: { readonly unit?: AngleUnit | undefined; }): TrigRatiosResult",
+            "returnType": "TrigRatiosResult"
+          },
+          {
+            "signature": "(a: PointInput, vertex: PointInput, c: PointInput, options?: ComputeAngleOptions): TrigRatiosResult",
+            "returnType": "TrigRatiosResult"
+          },
+          {
+            "signature": "(a: VectorEntity | LineEntity | PlaneEntity, b: VectorEntity | LineEntity | PlaneEntity, options?: ComputeAngleOptions): TrigRatiosResult",
+            "returnType": "TrigRatiosResult"
+          }
+        ],
+        "solveRightTriangle": [
+          {
+            "signature": "(input: TriangleEntity | RightTriangleInput): RightTriangleMetrics",
+            "returnType": "RightTriangleMetrics"
+          }
+        ],
+        "computeRegularPolygon": [
+          {
+            "signature": "(sides: number, spec: RegularPolygonSpec): RegularPolygonMetrics",
+            "returnType": "RegularPolygonMetrics"
+          }
+        ],
+        "computeQuadrilateralMetrics": [
+          {
+            "signature": "(kind: SpecialQuadrilateralKind, spec: SpecialQuadrilateralSpec): QuadrilateralMetrics",
+            "returnType": "QuadrilateralMetrics"
+          }
+        ],
+        "computeDotProduct": [
+          {
+            "signature": "(u: VectorInput, v: VectorInput): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "computeCrossProduct": [
+          {
+            "signature": "(u: VectorInput, v: VectorInput, options?: CrossProductOptions): VectorEntity",
+            "returnType": "VectorEntity"
+          }
+        ],
+        "computeTripleProduct": [
+          {
+            "signature": "(u: VectorInput, v: VectorInput, w: VectorInput): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "computeTetrahedronVolume": [
+          {
+            "signature": "(a: PointInput, b: PointInput, c: PointInput, d: PointInput, options?: { readonly signed?: boolean | undefined; }): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "computeParallelepipedVolume": [
+          {
+            "signature": "(u: VectorInput, v: VectorInput, w: VectorInput): MathValue",
+            "returnType": "MathValue"
+          },
+          {
+            "signature": "(a: PointInput, b: PointInput, c: PointInput, d: PointInput): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "computeSphereSectionRadius": [
+          {
+            "signature": "(sphere: SphereEntity, plane: PlaneEntity, options?: ChordLengthLineOptions): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "computeFocalRadii": [
+          {
+            "signature": "(conic: ConicEntity, point: PointInput, options?: FocalRadiiOptions): readonly MathValue[]",
+            "returnType": "readonly MathValue[]"
+          }
+        ],
+        "computeSolidMetrics": [
+          {
+            "signature": "(kind: SolidKind, spec: SolidSpec): SolidMetrics",
+            "returnType": "SolidMetrics"
+          }
+        ],
+        "computeDistanceExtrema": [
+          {
+            "signature": "(point: PointInput, target: CircleEntity | SphereEntity | ConicEntity, options?: IntersectionPointsOptions): DistanceExtremaResult",
+            "returnType": "DistanceExtremaResult"
+          }
+        ],
+        "solveLinePlaneExtrema": [
+          {
+            "signature": "(target: LineEntity | PlaneEntity, points: readonly PointInput[], options?: LinePlaneExtremaOptions): LinePlaneExtremaResult",
+            "returnType": "LinePlaneExtremaResult"
+          }
+        ],
+        "computeBitangents": [
+          {
+            "signature": "(c1: CircleEntity, c2: CircleEntity, options?: BitangentsOptions): readonly LineEntity[]",
+            "returnType": "readonly LineEntity[]"
+          }
+        ],
+        "computeParallelTangents": [
+          {
+            "signature": "(directionOrLine: DirectionTargetInput, target: CircleEntity | ConicEntity, options?: ParallelTangentsOptions): readonly LineEntity[]",
+            "returnType": "readonly LineEntity[]"
+          }
+        ],
+        "computeTangentCircles": [
+          {
+            "signature": "(spec: TangentCirclesSpec, options?: TangentCirclesOptions): readonly CircleEntity[]",
+            "returnType": "readonly CircleEntity[]"
+          }
+        ],
+        "computeTangentPoints": [
+          {
+            "signature": "(point: PointInput, target: CircleEntity | ConicEntity, options?: IntersectionPointsOptions): readonly PointEntity[]",
+            "returnType": "readonly PointEntity[]"
+          }
+        ],
+        "computeTangentLines": [
+          {
+            "signature": "(point: PointInput, target: CircleEntity | ConicEntity, options?: IntersectionPointsOptions): readonly LineEntity[]",
+            "returnType": "readonly LineEntity[]"
+          }
+        ],
+        "createChordOfLength": [
+          {
+            "signature": "(id: Identifier, circle: CircleEntity, length: number, options?: CreateChordOfLengthOptions): LineEntity",
+            "returnType": "LineEntity"
+          }
+        ],
+        "createSecant": [
+          {
+            "signature": "(id: Identifier, point: PointInput, target: CircleEntity | ConicEntity, options?: CreateSecantOptions): LineEntity",
+            "returnType": "LineEntity"
+          }
+        ],
+        "computeConicFoci": [
+          {
+            "signature": "(conic: ConicEntity, options?: IntersectionPointsOptions): readonly PointEntity[]",
+            "returnType": "readonly PointEntity[]"
+          }
+        ],
+        "computeConicAsymptotes": [
+          {
+            "signature": "(conic: ConicEntity, options?: IntersectionPointsOptions): readonly LineEntity[]",
+            "returnType": "readonly LineEntity[]"
+          }
+        ],
+        "computeConicDirectrices": [
+          {
+            "signature": "(conic: ConicEntity, options?: IntersectionPointsOptions): readonly LineEntity[]",
+            "returnType": "readonly LineEntity[]"
+          }
+        ],
+        "intersectLines": [
+          {
+            "signature": "(id: Identifier, l1: LineEntity, l2: LineEntity, options?: IntersectLinesOptions): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "intersectLinePlane": [
+          {
+            "signature": "(id: Identifier, line: LineEntity, plane: PlaneEntity, options?: IntersectLinePlaneOptions): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "intersectPlanes": [
+          {
+            "signature": "(id: Identifier, p1: PlaneEntity, p2: PlaneEntity, options?: IntersectLinesOptions): LineEntity",
+            "returnType": "LineEntity"
+          }
+        ],
+        "intersectSpherePlane": [
+          {
+            "signature": "(id: Identifier, sphere: SphereEntity, plane: PlaneEntity, options?: IntersectLinesOptions): CircleEntity",
+            "returnType": "CircleEntity"
+          }
+        ],
+        "intersectLineCircle": [
+          {
+            "signature": "(line: LineEntity, circle: CircleEntity, options?: IntersectLineQueryOptions): readonly PointEntity[]",
+            "returnType": "readonly PointEntity[]"
+          }
+        ],
+        "intersectLineSphere": [
+          {
+            "signature": "(line: LineEntity, sphere: SphereEntity, options?: IntersectLineQueryOptions): readonly PointEntity[]",
+            "returnType": "readonly PointEntity[]"
+          }
+        ],
+        "intersectLineConic": [
+          {
+            "signature": "(line: LineEntity, conic: ConicEntity, options?: IntersectLineQueryOptions): readonly PointEntity[]",
+            "returnType": "readonly PointEntity[]"
+          }
+        ],
+        "intersectCircles": [
+          {
+            "signature": "(c1: CircleEntity, c2: CircleEntity, options?: IntersectQueryOptions): readonly PointEntity[]",
+            "returnType": "readonly PointEntity[]"
+          }
+        ],
+        "computeLocusSamples": [
+          {
+            "signature": "(fn: (t: number) => PointInput, range: readonly [number, number], steps?: number, options?: LocusOptions): readonly PointEntity[]",
+            "returnType": "readonly PointEntity[]"
+          },
+          {
+            "signature": "(spec: RandomPointsSpec, count?: number, options?: LocusRandomOptions): readonly PointEntity[]",
+            "returnType": "readonly PointEntity[]"
+          }
+        ],
+        "computeRadicalAxis": [
+          {
+            "signature": "(c1: CircleEntity, c2: CircleEntity): LineEntity",
+            "returnType": "LineEntity"
+          }
+        ],
+        "computeRadicalCenter": [
+          {
+            "signature": "(c1: CircleEntity, c2: CircleEntity, c3: CircleEntity): PointEntity",
+            "returnType": "PointEntity"
+          }
+        ],
+        "computeSweep": [
+          {
+            "signature": "<T>(fn: (t: number) => T, range: readonly [number, number], steps?: number, options?: SweepOptions): readonly Readonly<{ t: number; value: T; }>[]",
+            "returnType": "readonly Readonly<{ t: number; value: T; }>[]"
+          }
+        ],
+        "solveGeo": [
+          {
+            "signature": "(spec: GeoSolveSpec): MathValue | TrigRatiosResult | readonly [number, number, number]",
+            "returnType": "readonly [number, number, number] | MathValue | TrigRatiosResult"
+          },
+          {
+            "signature": "(objective: (params: readonly number[]) => number, initialGuess: readonly number[], options?: SolveOptions): SolveResult",
+            "returnType": "SolveResult"
+          }
+        ],
+        "solveOptimization": [
+          {
+            "signature": "(objective: (params: readonly number[]) => number, bounds: readonly (readonly [number, number])[], options?: OptimizeOptions): OptimizeResult",
+            "returnType": "OptimizeResult"
+          }
+        ],
+        "isCollinear": [
+          {
+            "signature": "(points: readonly PointInput[], tolerance?: number): boolean",
+            "returnType": "boolean"
+          },
+          {
+            "signature": "(p1: PointInput, p2: PointInput, p3: PointInput, ...rest: readonly (PointInput | number)[]): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "isConcurrent": [
+          {
+            "signature": "(lines: readonly LineEntity[], tolerance?: number): boolean",
+            "returnType": "boolean"
+          },
+          {
+            "signature": "(l1: LineEntity, l2: LineEntity, l3: LineEntity, ...rest: readonly (LineEntity | number)[]): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "isConcyclic": [
+          {
+            "signature": "(points: readonly PointInput[], tolerance?: number): boolean",
+            "returnType": "boolean"
+          },
+          {
+            "signature": "(p1: PointInput, p2: PointInput, p3: PointInput, p4: PointInput, ...rest: readonly (PointInput | number)[]): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "isDefined": [
+          {
+            "signature": "(value: unknown, prop?: string): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "isInside": [
+          {
+            "signature": "(point: PointInput, region: CircleEntity | TriangleEntity | SphereEntity | ConicEntity | readonly PointInput[], toleranceOrOptions?: number | InsideOptions): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "isParallel": [
+          {
+            "signature": "(a: LineEntity | VectorEntity | PlaneEntity, b: LineEntity | VectorEntity | PlaneEntity, tolerance?: number): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "isPerpendicular": [
+          {
+            "signature": "(a: LineEntity | VectorEntity | PlaneEntity, b: LineEntity | VectorEntity | PlaneEntity, tolerance?: number): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "isTangent": [
+          {
+            "signature": "(a: LineEntity | CircleEntity | PlaneEntity | SphereEntity | ConicEntity, b: LineEntity | CircleEntity | SphereEntity | PlaneEntity | ConicEntity, tolerance?: number): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "isType": [
+          {
+            "signature": "(entity: unknown, kind: CoreEntityKind | string | readonly (CoreEntityKind | string)[]): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "checkValue": [
+          {
+            "signature": "(actual: number | MathValue | BigRat, expected: number | MathValue | BigRat, toleranceOrOptions?: number | CheckValueOptions): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "assertRelation": [
+          {
+            "signature": "(relation: RelationKind, args: readonly unknown[], options?: AssertRelationOptions): AssertResult",
+            "returnType": "AssertResult"
+          }
+        ],
+        "buildScene": [
+          {
+            "signature": "(input?: BuildSceneInput, options?: SceneOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "createSceneBuilder": [
+          {
+            "signature": "(options?: SceneOptions): SceneBuilder",
+            "returnType": "SceneBuilder"
+          }
+        ],
+        "createFigure": [
+          {
+            "signature": "(options?: SceneOptions) => SceneBuilder"
+          }
+        ],
+        "createProjector3D": [
+          {
+            "signature": "(options?: Projector3DOptions): Projector3D",
+            "returnType": "Projector3D"
+          }
+        ],
+        "project3D": [
+          {
+            "signature": "(point: Point3D | PointEntity, projector?: Projector3D): Point2D",
+            "returnType": "Point2D"
+          }
+        ],
+        "shapeLayer": [
+          {
+            "signature": "(entities: readonly GeoEntity[], themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "markLayer": [
+          {
+            "signature": "(marks: readonly (MarkSpec | PointEntity)[], themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "labelLayer": [
+          {
+            "signature": "(labels: readonly LabelSpec[], themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "buildLegend": [
+          {
+            "signature": "(items: readonly LegendItem[], options?: BuildLegendOptions): LegendSpec",
+            "returnType": "LegendSpec"
+          }
+        ],
+        "renderLegend": [
+          {
+            "signature": "(legendOrItems: LegendSpec | readonly LegendItem[], format?: \"svg\" | \"markdown\" | \"text\"): string",
+            "returnType": "string"
+          }
+        ],
+        "Identifier": [
+          {
+            "signature": "string"
+          }
+        ],
+        "CoreEntityKind": [
+          {
+            "signature": "CoreEntityKind"
+          }
+        ],
+        "BaseEntity": [
+          {
+            "signature": "BaseEntity<K>"
+          }
+        ],
+        "Payload": [
+          {
+            "signature": "Readonly<{ readonly kind: K; } & T>"
+          }
+        ],
+        "MathValue": [
+          {
+            "signature": "MathValue"
+          }
+        ],
+        "BigRat": [
+          {
+            "signature": "BigRat"
+          }
+        ],
+        "AbortSignalLike": [
+          {
+            "signature": "AbortSignalLike"
+          }
+        ],
+        "ErrorCode": [
+          {
+            "signature": "ErrorCode"
+          }
+        ],
+        "ErrorDetails": [
+          {
+            "signature": "Readonly<Record<string, unknown>>"
+          }
+        ],
+        "GlobalSetupOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "ContextOptions": [
+          {
+            "signature": "ContextOptions"
+          }
+        ],
+        "ContextSettings": [
+          {
+            "signature": "ContextSettings"
+          }
+        ],
+        "ScopeOptions": [
+          {
+            "signature": "ScopeOptions"
+          }
+        ],
+        "ConfigureGlobalFn": [
+          {
+            "signature": "ConfigureGlobalFn"
+          }
+        ],
+        "ContextStore": [
+          {
+            "signature": "ContextStore<T>"
+          }
+        ],
+        "Stroke": [
+          {
+            "signature": "Stroke"
+          }
+        ],
+        "ThemeSlot": [
+          {
+            "signature": "ThemeSlot"
+          }
+        ],
+        "ThemeMeta": [
+          {
+            "signature": "ThemeMeta"
+          }
+        ],
+        "ThemeSlots": [
+          {
+            "signature": "ThemeSlots"
+          }
+        ],
+        "ThemeSpec": [
+          {
+            "signature": "ThemeSpec"
+          }
+        ],
+        "ThemeId": [
+          {
+            "signature": "ThemeId"
+          }
+        ],
+        "Point2D": [
+          {
+            "signature": "Point2D"
+          }
+        ],
+        "Bounds": [
+          {
+            "signature": "Bounds"
+          }
+        ],
+        "TickSet": [
+          {
+            "signature": "TickSet"
+          }
+        ],
+        "ViewportOptions": [
+          {
+            "signature": "ViewportOptions"
+          }
+        ],
+        "Viewport": [
+          {
+            "signature": "Viewport"
+          }
+        ],
+        "LinePrimitive": [
+          {
+            "signature": "LinePrimitive"
+          }
+        ],
+        "PolylinePrimitive": [
+          {
+            "signature": "PolylinePrimitive"
+          }
+        ],
+        "CirclePrimitive": [
+          {
+            "signature": "CirclePrimitive"
+          }
+        ],
+        "RectPrimitive": [
+          {
+            "signature": "RectPrimitive"
+          }
+        ],
+        "TextPrimitive": [
+          {
+            "signature": "TextPrimitive"
+          }
+        ],
+        "ScenePrimitive": [
+          {
+            "signature": "ScenePrimitive"
+          }
+        ],
+        "Layer": [
+          {
+            "signature": "Layer"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "\"fastgeo\""
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "LegendItem": [
+          {
+            "signature": "LegendItem"
+          }
+        ],
+        "SceneOptions": [
+          {
+            "signature": "SceneOptions"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "HitTestResult": [
+          {
+            "signature": "HitTestResult"
+          }
+        ],
+        "LatexLabel": [
+          {
+            "signature": "LatexLabel"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "Table": [
+          {
+            "signature": "Table"
+          }
+        ],
+        "TableOptions": [
+          {
+            "signature": "TableOptions"
+          }
+        ],
+        "DelimitedOptions": [
+          {
+            "signature": "DelimitedOptions"
+          }
+        ],
+        "GeoEntityKind": [
+          {
+            "signature": "CoreEntityKind"
+          }
+        ],
+        "Point3D": [
+          {
+            "signature": "Point3D"
+          }
+        ],
+        "PointEntity": [
+          {
+            "signature": "PointEntity"
+          }
+        ],
+        "LineEntity": [
+          {
+            "signature": "LineEntity"
+          }
+        ],
+        "CircleEntity": [
+          {
+            "signature": "CircleEntity"
+          }
+        ],
+        "ArcEntity": [
+          {
+            "signature": "ArcEntity"
+          }
+        ],
+        "SectorKind": [
+          {
+            "signature": "SectorKind"
+          }
+        ],
+        "SectorEntity": [
+          {
+            "signature": "SectorEntity"
+          }
+        ],
+        "TriangleEntity": [
+          {
+            "signature": "TriangleEntity"
+          }
+        ],
+        "VectorEntity": [
+          {
+            "signature": "VectorEntity"
+          }
+        ],
+        "ConicType": [
+          {
+            "signature": "ConicType"
+          }
+        ],
+        "ConicEntity": [
+          {
+            "signature": "ConicEntity"
+          }
+        ],
+        "PlaneEntity": [
+          {
+            "signature": "PlaneEntity"
+          }
+        ],
+        "SphereEntity": [
+          {
+            "signature": "SphereEntity"
+          }
+        ],
+        "GeoEntity": [
+          {
+            "signature": "GeoEntity"
+          }
+        ],
+        "TriangleCenterKind": [
+          {
+            "signature": "TriangleCenterKind"
+          }
+        ],
+        "SpecialCircleKind": [
+          {
+            "signature": "SpecialCircleKind"
+          }
+        ],
+        "TangentCircleProblemKind": [
+          {
+            "signature": "TangentCircleProblemKind"
+          }
+        ],
+        "ApolloniusContactMode": [
+          {
+            "signature": "ApolloniusContactMode"
+          }
+        ],
+        "TriangleVertexKind": [
+          {
+            "signature": "TriangleVertexKind"
+          }
+        ],
+        "TriangleSideKind": [
+          {
+            "signature": "TriangleSideKind"
+          }
+        ],
+        "TouchpointCircleKind": [
+          {
+            "signature": "TouchpointCircleKind"
+          }
+        ],
+        "TheoremLineKind": [
+          {
+            "signature": "TheoremLineKind"
+          }
+        ],
+        "BitangentBranch": [
+          {
+            "signature": "BitangentBranch"
+          }
+        ],
+        "ConjugateKind": [
+          {
+            "signature": "ConjugateKind"
+          }
+        ],
+        "RandomPointMode": [
+          {
+            "signature": "RandomPointMode"
+          }
+        ],
+        "RandomPointsSpec": [
+          {
+            "signature": "RandomPointsSpec"
+          }
+        ],
+        "SimilarityCenterKind": [
+          {
+            "signature": "SimilarityCenterKind"
+          }
+        ],
+        "RotateAxisSpec": [
+          {
+            "signature": "RotateAxisSpec"
+          }
+        ],
+        "RotateOptions": [
+          {
+            "signature": "RotateOptions"
+          }
+        ],
+        "InversionSpec": [
+          {
+            "signature": "InversionSpec"
+          }
+        ],
+        "CoordinateSystemKind": [
+          {
+            "signature": "CoordinateSystemKind"
+          }
+        ],
+        "RelationKind": [
+          {
+            "signature": "RelationKind"
+          }
+        ],
+        "InsideOptions": [
+          {
+            "signature": "InsideOptions"
+          }
+        ],
+        "CheckValueOptions": [
+          {
+            "signature": "CheckValueOptions"
+          }
+        ],
+        "AssertRelationOptions": [
+          {
+            "signature": "AssertRelationOptions"
+          }
+        ],
+        "AssertResult": [
+          {
+            "signature": "AssertResult"
+          }
+        ],
+        "Projector3DOptions": [
+          {
+            "signature": "Projector3DOptions"
+          }
+        ],
+        "Projector3D": [
+          {
+            "signature": "Projector3D"
+          }
+        ],
+        "LegendSpec": [
+          {
+            "signature": "LegendSpec"
+          }
+        ],
+        "TriangleLengthKind": [
+          {
+            "signature": "TriangleLengthKind"
+          }
+        ],
+        "SpecialQuadrilateralKind": [
+          {
+            "signature": "SpecialQuadrilateralKind"
+          }
+        ],
+        "TrigRatiosResult": [
+          {
+            "signature": "TrigRatiosResult"
+          }
+        ],
+        "RightTriangleInput": [
+          {
+            "signature": "RightTriangleInput"
+          }
+        ],
+        "RightTriangleMetrics": [
+          {
+            "signature": "RightTriangleMetrics"
+          }
+        ],
+        "RegularPolygonSpec": [
+          {
+            "signature": "RegularPolygonSpec"
+          }
+        ],
+        "RegularPolygonMetrics": [
+          {
+            "signature": "RegularPolygonMetrics"
+          }
+        ],
+        "SpecialQuadrilateralSpec": [
+          {
+            "signature": "SpecialQuadrilateralSpec"
+          }
+        ],
+        "QuadrilateralMetrics": [
+          {
+            "signature": "QuadrilateralMetrics"
+          }
+        ],
+        "VectorInput": [
+          {
+            "signature": "VectorInput"
+          }
+        ],
+        "SolidKind": [
+          {
+            "signature": "SolidKind"
+          }
+        ],
+        "SolidSpec": [
+          {
+            "signature": "SolidSpec"
+          }
+        ],
+        "SolidMetrics": [
+          {
+            "signature": "SolidMetrics"
+          }
+        ],
+        "DistanceExtremaResult": [
+          {
+            "signature": "DistanceExtremaResult"
+          }
+        ],
+        "LinePlaneExtremaObjective": [
+          {
+            "signature": "LinePlaneExtremaObjective"
+          }
+        ],
+        "LinePlaneExtremaOptions": [
+          {
+            "signature": "LinePlaneExtremaOptions"
+          }
+        ],
+        "LinePlaneExtremaResult": [
+          {
+            "signature": "LinePlaneExtremaResult"
+          }
+        ],
+        "OptimizeOptions": [
+          {
+            "signature": "OptimizeOptions"
+          }
+        ],
+        "IntersectionDomain": [
+          {
+            "signature": "IntersectionDomain"
+          }
+        ],
+        "IntersectionSelector": [
+          {
+            "signature": "IntersectionSelector"
+          }
+        ],
+        "AngleUnit": [
+          {
+            "signature": "AngleUnit"
+          }
+        ],
+        "ComputeAngleOptions": [
+          {
+            "signature": "ComputeAngleOptions"
+          }
+        ],
+        "AreaOptions": [
+          {
+            "signature": "AreaOptions"
+          }
+        ],
+        "SegmentRatioMode": [
+          {
+            "signature": "SegmentRatioMode"
+          }
+        ],
+        "SegmentRatioOptions": [
+          {
+            "signature": "SegmentRatioOptions"
+          }
+        ],
+        "ValueFormatKind": [
+          {
+            "signature": "ValueFormatKind"
+          }
+        ],
+        "GetValueOptions": [
+          {
+            "signature": "GetValueOptions"
+          }
+        ],
+        "ExprScopeValue": [
+          {
+            "signature": "ExprScopeValue"
+          }
+        ],
+        "GeoSolveSpec": [
+          {
+            "signature": "GeoSolveSpec"
+          }
+        ],
+        "RealizeTriangleSpec": [
+          {
+            "signature": "RealizeTriangleSpec"
+          }
+        ],
+        "RealizeCircleSpec": [
+          {
+            "signature": "RealizeCircleSpec"
+          }
+        ],
+        "RealizeSphereSpec": [
+          {
+            "signature": "RealizeSphereSpec"
+          }
+        ],
+        "RealizeRegularPolygonSpec": [
+          {
+            "signature": "RealizeRegularPolygonSpec"
+          }
+        ],
+        "RealizePointSpec": [
+          {
+            "signature": "RealizePointSpec"
+          }
+        ],
+        "RealizeSpec": [
+          {
+            "signature": "RealizeSpec"
+          }
+        ]
+      }
+    },
+    "./ir": {
+      "declaration": "dist/ir/index.d.ts",
+      "symbols": [
+        "niceTicks",
+        "fitViewport",
+        "toViewportPoint",
+        "axesLayer",
+        "legendLayer",
+        "buildScene",
+        "createSceneBuilder",
+        "hitTestScene",
+        "getSceneLatexLabels",
+        "createProjector3D",
+        "project3D",
+        "shapeLayer",
+        "markLayer",
+        "labelLayer",
+        "PackageId",
+        "SceneIR",
+        "SceneViewport",
+        "SceneLayer",
+        "SceneLayerBase",
+        "SceneMetadataValue",
+        "BuildSceneInput",
+        "SceneBuilder",
+        "createFigure",
+        "MarkSpec",
+        "LabelSpec"
+      ],
+      "symbolKinds": {
+        "niceTicks": "function",
+        "fitViewport": "function",
+        "toViewportPoint": "function",
+        "axesLayer": "function",
+        "legendLayer": "function",
+        "buildScene": "function",
+        "createSceneBuilder": "function",
+        "hitTestScene": "function",
+        "getSceneLatexLabels": "function",
+        "createProjector3D": "function",
+        "project3D": "function",
+        "shapeLayer": "function",
+        "markLayer": "function",
+        "labelLayer": "function",
+        "PackageId": "type",
+        "SceneIR": "type",
+        "SceneViewport": "type",
+        "SceneLayer": "type",
+        "SceneLayerBase": "type",
+        "SceneMetadataValue": "type",
+        "BuildSceneInput": "type",
+        "SceneBuilder": "type",
+        "createFigure": "const",
+        "MarkSpec": "type",
+        "LabelSpec": "type"
+      },
+      "signatures": {
+        "niceTicks": [
+          {
+            "signature": "(span: readonly [number, number], count?: number): TickSet",
+            "returnType": "TickSet"
+          }
+        ],
+        "fitViewport": [
+          {
+            "signature": "(boundsOrPoints: Bounds | readonly Point2D[], options?: ViewportOptions): Viewport",
+            "returnType": "Viewport"
+          }
+        ],
+        "toViewportPoint": [
+          {
+            "signature": "(viewport: Viewport, pt: Point2D): Point2D",
+            "returnType": "Point2D"
+          }
+        ],
+        "axesLayer": [
+          {
+            "signature": "(viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "legendLayer": [
+          {
+            "signature": "(items: readonly LegendItem[], viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "buildScene": [
+          {
+            "signature": "(input?: BuildSceneInput, options?: SceneOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "createSceneBuilder": [
+          {
+            "signature": "(options?: SceneOptions): SceneBuilder",
+            "returnType": "SceneBuilder"
+          }
+        ],
+        "hitTestScene": [
+          {
+            "signature": "(scene: SceneIR, pixelPoint: Point2D, tolerance?: number): HitTestResult",
+            "returnType": "HitTestResult"
+          }
+        ],
+        "getSceneLatexLabels": [
+          {
+            "signature": "(scene: SceneIR): readonly LatexLabel[]",
+            "returnType": "readonly LatexLabel[]"
+          }
+        ],
+        "createProjector3D": [
+          {
+            "signature": "(options?: Projector3DOptions): Projector3D",
+            "returnType": "Projector3D"
+          }
+        ],
+        "project3D": [
+          {
+            "signature": "(point: Point3D | PointEntity, projector?: Projector3D): Point2D",
+            "returnType": "Point2D"
+          }
+        ],
+        "shapeLayer": [
+          {
+            "signature": "(entities: readonly GeoEntity[], themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "markLayer": [
+          {
+            "signature": "(marks: readonly (MarkSpec | PointEntity)[], themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "labelLayer": [
+          {
+            "signature": "(labels: readonly LabelSpec[], themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "\"fastgeo\""
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "BuildSceneInput": [
+          {
+            "signature": "BuildSceneInput"
+          }
+        ],
+        "SceneBuilder": [
+          {
+            "signature": "SceneBuilder"
+          }
+        ],
+        "createFigure": [
+          {
+            "signature": "(options?: SceneOptions) => SceneBuilder"
+          }
+        ],
+        "MarkSpec": [
+          {
+            "signature": "MarkSpec"
+          }
+        ],
+        "LabelSpec": [
+          {
+            "signature": "LabelSpec"
+          }
+        ]
+      }
+    },
+    "./svg": {
+      "declaration": "dist/drivers/svg/index.d.ts",
+      "symbols": [
+        "renderSvg",
+        "SvgRenderOptions",
+        "RenderOptions",
+        "SvgDriver"
+      ],
+      "symbolKinds": {
+        "renderSvg": "function",
+        "SvgRenderOptions": "type",
+        "RenderOptions": "type",
+        "SvgDriver": "class"
+      },
+      "signatures": {
+        "renderSvg": [
+          {
+            "signature": "(scene: SceneIR, options?: SvgRenderOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgDriver": [
+          {
+            "signature": "typeof SvgDriver"
+          }
+        ]
+      }
+    },
+    "./canvas": {
+      "declaration": "dist/drivers/canvas/index.d.ts",
+      "symbols": [
+        "renderCanvas",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "CanvasLike",
+        "Canvas2DContextLike",
+        "RenderOptions",
+        "CanvasDriver"
+      ],
+      "symbolKinds": {
+        "renderCanvas": "function",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "CanvasLike": "type",
+        "Canvas2DContextLike": "type",
+        "RenderOptions": "type",
+        "CanvasDriver": "class"
+      },
+      "signatures": {
+        "renderCanvas": [
+          {
+            "signature": "(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+            "returnType": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "CanvasDriver": [
+          {
+            "signature": "typeof CanvasDriver"
+          }
+        ]
+      }
+    },
+    "./themes": {
+      "declaration": "dist/themes/index.d.ts",
+      "symbols": [
+        "relativeLuminance",
+        "contrastRatio",
+        "resolveContrastSafeColor",
+        "getTheme",
+        "defineTheme",
+        "resolveTheme",
+        "withTheme",
+        "toThemeCssVars",
+        "THEME_IDS",
+        "THEMES"
+      ],
+      "symbolKinds": {
+        "relativeLuminance": "function",
+        "contrastRatio": "function",
+        "resolveContrastSafeColor": "function",
+        "getTheme": "function",
+        "defineTheme": "function",
+        "resolveTheme": "function",
+        "withTheme": "function",
+        "toThemeCssVars": "function",
+        "THEME_IDS": "const",
+        "THEMES": "const"
+      },
+      "signatures": {
+        "relativeLuminance": [
+          {
+            "signature": "(hex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "contrastRatio": [
+          {
+            "signature": "(fg: string, bg: string): number",
+            "returnType": "number"
+          }
+        ],
+        "resolveContrastSafeColor": [
+          {
+            "signature": "(preferred: string, fallback: string, background: string, minRatio?: number): string",
+            "returnType": "string"
+          }
+        ],
+        "getTheme": [
+          {
+            "signature": "(id: string): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "defineTheme": [
+          {
+            "signature": "(id: string, spec: ThemeSpec): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "resolveTheme": [
+          {
+            "signature": "(themeOrId?: string | ThemeSpec, overrides?: Partial<Omit<ThemeSpec, \"slots\">> & { readonly slots?: Partial<ThemeSpec[\"slots\"]>; }): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "withTheme": [
+          {
+            "signature": "<T>(themeOrId: string | ThemeSpec, fn: (active: ThemeSpec) => T): T",
+            "returnType": "T"
+          }
+        ],
+        "toThemeCssVars": [
+          {
+            "signature": "(themeOrId?: string | ThemeSpec): Readonly<Record<string, string>>",
+            "returnType": "Readonly<Record<string, string>>"
+          }
+        ],
+        "THEME_IDS": [
+          {
+            "signature": "readonly ThemeId[]"
+          }
+        ],
+        "THEMES": [
+          {
+            "signature": "Readonly<Record<ThemeId, ThemeSpec>>"
+          }
+        ]
+      }
+    },
+    "./errors": {
+      "declaration": "dist/errors/index.d.ts",
+      "symbols": [
+        "isFastGeoError",
+        "isFastGeoErrorCode",
+        "FASTGEO_ERROR_CODES",
+        "FastGeoError"
+      ],
+      "symbolKinds": {
+        "isFastGeoError": "function",
+        "isFastGeoErrorCode": "function",
+        "FASTGEO_ERROR_CODES": "const",
+        "FastGeoError": "class"
+      },
+      "signatures": {
+        "isFastGeoError": [
+          {
+            "signature": "(value: unknown): value is FastGeoError",
+            "returnType": "boolean"
+          }
+        ],
+        "isFastGeoErrorCode": [
+          {
+            "signature": "(value: unknown): value is ErrorCode",
+            "returnType": "boolean"
+          }
+        ],
+        "FASTGEO_ERROR_CODES": [
+          {
+            "signature": "Readonly<Record<ErrorCode, ErrorCode>>"
+          }
+        ],
+        "FastGeoError": [
+          {
+            "signature": "typeof FastGeoError"
+          }
+        ]
+      }
+    },
+    "./serialization": {
+      "declaration": "dist/serialization/index.d.ts",
+      "symbols": [
+        "encodeJson",
+        "decodeJson",
+        "exportTable",
+        "exportDelimited",
+        "buildLegend",
+        "renderLegend",
+        "BuildLegendOptions"
+      ],
+      "symbolKinds": {
+        "encodeJson": "function",
+        "decodeJson": "function",
+        "exportTable": "function",
+        "exportDelimited": "function",
+        "buildLegend": "function",
+        "renderLegend": "function",
+        "BuildLegendOptions": "type"
+      },
+      "signatures": {
+        "encodeJson": [
+          {
+            "signature": "(target: unknown): string",
+            "returnType": "string"
+          }
+        ],
+        "decodeJson": [
+          {
+            "signature": "<T = unknown>(json: string): Readonly<T>",
+            "returnType": "Readonly<T>"
+          }
+        ],
+        "exportTable": [
+          {
+            "signature": "(records: readonly Record<string, string | number | boolean | null>[], options?: TableOptions): Table",
+            "returnType": "Table"
+          }
+        ],
+        "exportDelimited": [
+          {
+            "signature": "(tableOrRecords: Table | readonly Record<string, string | number | boolean | null>[], options?: DelimitedOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "buildLegend": [
+          {
+            "signature": "(items: readonly LegendItem[], options?: BuildLegendOptions): LegendSpec",
+            "returnType": "LegendSpec"
+          }
+        ],
+        "renderLegend": [
+          {
+            "signature": "(legendOrItems: LegendSpec | readonly LegendItem[], format?: \"svg\" | \"markdown\" | \"text\"): string",
+            "returnType": "string"
+          }
+        ],
+        "BuildLegendOptions": [
+          {
+            "signature": "BuildLegendOptions"
+          }
+        ]
+      }
+    },
+    "./types": {
+      "declaration": "dist/types/index.d.ts",
+      "symbols": [
+        "Identifier",
+        "CoreEntityKind",
+        "BaseEntity",
+        "Payload",
+        "MathValue",
+        "BigRat",
+        "AbortSignalLike",
+        "ErrorCode",
+        "ErrorDetails",
+        "GlobalSetupOptions",
+        "ContextOptions",
+        "ContextSettings",
+        "ScopeOptions",
+        "ConfigureGlobalFn",
+        "ContextStore",
+        "Stroke",
+        "ThemeSlot",
+        "ThemeMeta",
+        "ThemeSlots",
+        "ThemeSpec",
+        "ThemeId",
+        "Point2D",
+        "Bounds",
+        "TickSet",
+        "ViewportOptions",
+        "Viewport",
+        "LinePrimitive",
+        "PolylinePrimitive",
+        "CirclePrimitive",
+        "RectPrimitive",
+        "TextPrimitive",
+        "ScenePrimitive",
+        "Layer",
+        "PackageId",
+        "SceneViewport",
+        "SceneMetadataValue",
+        "SceneLayerBase",
+        "SceneLayer",
+        "LegendItem",
+        "SceneOptions",
+        "SceneIR",
+        "HitTestResult",
+        "LatexLabel",
+        "RenderOptions",
+        "SvgRenderOptions",
+        "Canvas2DContextLike",
+        "CanvasLike",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "Table",
+        "TableOptions",
+        "DelimitedOptions",
+        "GeoEntityKind",
+        "Point3D",
+        "PointEntity",
+        "LineEntity",
+        "CircleEntity",
+        "ArcEntity",
+        "SectorKind",
+        "SectorEntity",
+        "TriangleEntity",
+        "VectorEntity",
+        "ConicType",
+        "ConicEntity",
+        "PlaneEntity",
+        "SphereEntity",
+        "GeoEntity",
+        "TriangleCenterKind",
+        "SpecialCircleKind",
+        "TangentCircleProblemKind",
+        "ApolloniusContactMode",
+        "TriangleVertexKind",
+        "TriangleSideKind",
+        "TouchpointCircleKind",
+        "TheoremLineKind",
+        "BitangentBranch",
+        "ConjugateKind",
+        "RandomPointMode",
+        "RandomPointsSpec",
+        "SimilarityCenterKind",
+        "RotateAxisSpec",
+        "RotateOptions",
+        "InversionSpec",
+        "CoordinateSystemKind",
+        "RelationKind",
+        "InsideOptions",
+        "CheckValueOptions",
+        "AssertRelationOptions",
+        "AssertResult",
+        "Projector3DOptions",
+        "Projector3D",
+        "LegendSpec",
+        "TriangleLengthKind",
+        "SpecialQuadrilateralKind",
+        "TrigRatiosResult",
+        "RightTriangleInput",
+        "RightTriangleMetrics",
+        "RegularPolygonSpec",
+        "RegularPolygonMetrics",
+        "SpecialQuadrilateralSpec",
+        "QuadrilateralMetrics",
+        "VectorInput",
+        "SolidKind",
+        "SolidSpec",
+        "SolidMetrics",
+        "DistanceExtremaResult",
+        "LinePlaneExtremaObjective",
+        "LinePlaneExtremaOptions",
+        "LinePlaneExtremaResult",
+        "OptimizeOptions",
+        "IntersectionDomain",
+        "IntersectionSelector",
+        "AngleUnit",
+        "ComputeAngleOptions",
+        "AreaOptions",
+        "SegmentRatioMode",
+        "SegmentRatioOptions",
+        "ValueFormatKind",
+        "GetValueOptions",
+        "ExprScopeValue",
+        "GeoSolveSpec",
+        "RealizeTriangleSpec",
+        "RealizeCircleSpec",
+        "RealizeSphereSpec",
+        "RealizeRegularPolygonSpec",
+        "RealizePointSpec",
+        "RealizeSpec"
+      ],
+      "symbolKinds": {
+        "Identifier": "type",
+        "CoreEntityKind": "type",
+        "BaseEntity": "type",
+        "Payload": "type",
+        "MathValue": "type",
+        "BigRat": "type",
+        "AbortSignalLike": "type",
+        "ErrorCode": "type",
+        "ErrorDetails": "type",
+        "GlobalSetupOptions": "type",
+        "ContextOptions": "type",
+        "ContextSettings": "type",
+        "ScopeOptions": "type",
+        "ConfigureGlobalFn": "type",
+        "ContextStore": "type",
+        "Stroke": "type",
+        "ThemeSlot": "type",
+        "ThemeMeta": "type",
+        "ThemeSlots": "type",
+        "ThemeSpec": "type",
+        "ThemeId": "type",
+        "Point2D": "type",
+        "Bounds": "type",
+        "TickSet": "type",
+        "ViewportOptions": "type",
+        "Viewport": "type",
+        "LinePrimitive": "type",
+        "PolylinePrimitive": "type",
+        "CirclePrimitive": "type",
+        "RectPrimitive": "type",
+        "TextPrimitive": "type",
+        "ScenePrimitive": "type",
+        "Layer": "type",
+        "PackageId": "type",
+        "SceneViewport": "type",
+        "SceneMetadataValue": "type",
+        "SceneLayerBase": "type",
+        "SceneLayer": "type",
+        "LegendItem": "type",
+        "SceneOptions": "type",
+        "SceneIR": "type",
+        "HitTestResult": "type",
+        "LatexLabel": "type",
+        "RenderOptions": "type",
+        "SvgRenderOptions": "type",
+        "Canvas2DContextLike": "type",
+        "CanvasLike": "type",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "Table": "type",
+        "TableOptions": "type",
+        "DelimitedOptions": "type",
+        "GeoEntityKind": "type",
+        "Point3D": "type",
+        "PointEntity": "type",
+        "LineEntity": "type",
+        "CircleEntity": "type",
+        "ArcEntity": "type",
+        "SectorKind": "type",
+        "SectorEntity": "type",
+        "TriangleEntity": "type",
+        "VectorEntity": "type",
+        "ConicType": "type",
+        "ConicEntity": "type",
+        "PlaneEntity": "type",
+        "SphereEntity": "type",
+        "GeoEntity": "type",
+        "TriangleCenterKind": "type",
+        "SpecialCircleKind": "type",
+        "TangentCircleProblemKind": "type",
+        "ApolloniusContactMode": "type",
+        "TriangleVertexKind": "type",
+        "TriangleSideKind": "type",
+        "TouchpointCircleKind": "type",
+        "TheoremLineKind": "type",
+        "BitangentBranch": "type",
+        "ConjugateKind": "type",
+        "RandomPointMode": "type",
+        "RandomPointsSpec": "type",
+        "SimilarityCenterKind": "type",
+        "RotateAxisSpec": "type",
+        "RotateOptions": "type",
+        "InversionSpec": "type",
+        "CoordinateSystemKind": "type",
+        "RelationKind": "type",
+        "InsideOptions": "type",
+        "CheckValueOptions": "type",
+        "AssertRelationOptions": "type",
+        "AssertResult": "type",
+        "Projector3DOptions": "type",
+        "Projector3D": "type",
+        "LegendSpec": "type",
+        "TriangleLengthKind": "type",
+        "SpecialQuadrilateralKind": "type",
+        "TrigRatiosResult": "type",
+        "RightTriangleInput": "type",
+        "RightTriangleMetrics": "type",
+        "RegularPolygonSpec": "type",
+        "RegularPolygonMetrics": "type",
+        "SpecialQuadrilateralSpec": "type",
+        "QuadrilateralMetrics": "type",
+        "VectorInput": "type",
+        "SolidKind": "type",
+        "SolidSpec": "type",
+        "SolidMetrics": "type",
+        "DistanceExtremaResult": "type",
+        "LinePlaneExtremaObjective": "type",
+        "LinePlaneExtremaOptions": "type",
+        "LinePlaneExtremaResult": "type",
+        "OptimizeOptions": "type",
+        "IntersectionDomain": "type",
+        "IntersectionSelector": "type",
+        "AngleUnit": "type",
+        "ComputeAngleOptions": "type",
+        "AreaOptions": "type",
+        "SegmentRatioMode": "type",
+        "SegmentRatioOptions": "type",
+        "ValueFormatKind": "type",
+        "GetValueOptions": "type",
+        "ExprScopeValue": "type",
+        "GeoSolveSpec": "type",
+        "RealizeTriangleSpec": "type",
+        "RealizeCircleSpec": "type",
+        "RealizeSphereSpec": "type",
+        "RealizeRegularPolygonSpec": "type",
+        "RealizePointSpec": "type",
+        "RealizeSpec": "type"
+      },
+      "signatures": {
+        "Identifier": [
+          {
+            "signature": "string"
+          }
+        ],
+        "CoreEntityKind": [
+          {
+            "signature": "CoreEntityKind"
+          }
+        ],
+        "BaseEntity": [
+          {
+            "signature": "BaseEntity<K>"
+          }
+        ],
+        "Payload": [
+          {
+            "signature": "Readonly<{ readonly kind: K; } & T>"
+          }
+        ],
+        "MathValue": [
+          {
+            "signature": "MathValue"
+          }
+        ],
+        "BigRat": [
+          {
+            "signature": "BigRat"
+          }
+        ],
+        "AbortSignalLike": [
+          {
+            "signature": "AbortSignalLike"
+          }
+        ],
+        "ErrorCode": [
+          {
+            "signature": "ErrorCode"
+          }
+        ],
+        "ErrorDetails": [
+          {
+            "signature": "Readonly<Record<string, unknown>>"
+          }
+        ],
+        "GlobalSetupOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "ContextOptions": [
+          {
+            "signature": "ContextOptions"
+          }
+        ],
+        "ContextSettings": [
+          {
+            "signature": "ContextSettings"
+          }
+        ],
+        "ScopeOptions": [
+          {
+            "signature": "ScopeOptions"
+          }
+        ],
+        "ConfigureGlobalFn": [
+          {
+            "signature": "ConfigureGlobalFn"
+          }
+        ],
+        "ContextStore": [
+          {
+            "signature": "ContextStore<T>"
+          }
+        ],
+        "Stroke": [
+          {
+            "signature": "Stroke"
+          }
+        ],
+        "ThemeSlot": [
+          {
+            "signature": "ThemeSlot"
+          }
+        ],
+        "ThemeMeta": [
+          {
+            "signature": "ThemeMeta"
+          }
+        ],
+        "ThemeSlots": [
+          {
+            "signature": "ThemeSlots"
+          }
+        ],
+        "ThemeSpec": [
+          {
+            "signature": "ThemeSpec"
+          }
+        ],
+        "ThemeId": [
+          {
+            "signature": "ThemeId"
+          }
+        ],
+        "Point2D": [
+          {
+            "signature": "Point2D"
+          }
+        ],
+        "Bounds": [
+          {
+            "signature": "Bounds"
+          }
+        ],
+        "TickSet": [
+          {
+            "signature": "TickSet"
+          }
+        ],
+        "ViewportOptions": [
+          {
+            "signature": "ViewportOptions"
+          }
+        ],
+        "Viewport": [
+          {
+            "signature": "Viewport"
+          }
+        ],
+        "LinePrimitive": [
+          {
+            "signature": "LinePrimitive"
+          }
+        ],
+        "PolylinePrimitive": [
+          {
+            "signature": "PolylinePrimitive"
+          }
+        ],
+        "CirclePrimitive": [
+          {
+            "signature": "CirclePrimitive"
+          }
+        ],
+        "RectPrimitive": [
+          {
+            "signature": "RectPrimitive"
+          }
+        ],
+        "TextPrimitive": [
+          {
+            "signature": "TextPrimitive"
+          }
+        ],
+        "ScenePrimitive": [
+          {
+            "signature": "ScenePrimitive"
+          }
+        ],
+        "Layer": [
+          {
+            "signature": "Layer"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "\"fastgeo\""
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "LegendItem": [
+          {
+            "signature": "LegendItem"
+          }
+        ],
+        "SceneOptions": [
+          {
+            "signature": "SceneOptions"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "HitTestResult": [
+          {
+            "signature": "HitTestResult"
+          }
+        ],
+        "LatexLabel": [
+          {
+            "signature": "LatexLabel"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "Table": [
+          {
+            "signature": "Table"
+          }
+        ],
+        "TableOptions": [
+          {
+            "signature": "TableOptions"
+          }
+        ],
+        "DelimitedOptions": [
+          {
+            "signature": "DelimitedOptions"
+          }
+        ],
+        "GeoEntityKind": [
+          {
+            "signature": "CoreEntityKind"
+          }
+        ],
+        "Point3D": [
+          {
+            "signature": "Point3D"
+          }
+        ],
+        "PointEntity": [
+          {
+            "signature": "PointEntity"
+          }
+        ],
+        "LineEntity": [
+          {
+            "signature": "LineEntity"
+          }
+        ],
+        "CircleEntity": [
+          {
+            "signature": "CircleEntity"
+          }
+        ],
+        "ArcEntity": [
+          {
+            "signature": "ArcEntity"
+          }
+        ],
+        "SectorKind": [
+          {
+            "signature": "SectorKind"
+          }
+        ],
+        "SectorEntity": [
+          {
+            "signature": "SectorEntity"
+          }
+        ],
+        "TriangleEntity": [
+          {
+            "signature": "TriangleEntity"
+          }
+        ],
+        "VectorEntity": [
+          {
+            "signature": "VectorEntity"
+          }
+        ],
+        "ConicType": [
+          {
+            "signature": "ConicType"
+          }
+        ],
+        "ConicEntity": [
+          {
+            "signature": "ConicEntity"
+          }
+        ],
+        "PlaneEntity": [
+          {
+            "signature": "PlaneEntity"
+          }
+        ],
+        "SphereEntity": [
+          {
+            "signature": "SphereEntity"
+          }
+        ],
+        "GeoEntity": [
+          {
+            "signature": "GeoEntity"
+          }
+        ],
+        "TriangleCenterKind": [
+          {
+            "signature": "TriangleCenterKind"
+          }
+        ],
+        "SpecialCircleKind": [
+          {
+            "signature": "SpecialCircleKind"
+          }
+        ],
+        "TangentCircleProblemKind": [
+          {
+            "signature": "TangentCircleProblemKind"
+          }
+        ],
+        "ApolloniusContactMode": [
+          {
+            "signature": "ApolloniusContactMode"
+          }
+        ],
+        "TriangleVertexKind": [
+          {
+            "signature": "TriangleVertexKind"
+          }
+        ],
+        "TriangleSideKind": [
+          {
+            "signature": "TriangleSideKind"
+          }
+        ],
+        "TouchpointCircleKind": [
+          {
+            "signature": "TouchpointCircleKind"
+          }
+        ],
+        "TheoremLineKind": [
+          {
+            "signature": "TheoremLineKind"
+          }
+        ],
+        "BitangentBranch": [
+          {
+            "signature": "BitangentBranch"
+          }
+        ],
+        "ConjugateKind": [
+          {
+            "signature": "ConjugateKind"
+          }
+        ],
+        "RandomPointMode": [
+          {
+            "signature": "RandomPointMode"
+          }
+        ],
+        "RandomPointsSpec": [
+          {
+            "signature": "RandomPointsSpec"
+          }
+        ],
+        "SimilarityCenterKind": [
+          {
+            "signature": "SimilarityCenterKind"
+          }
+        ],
+        "RotateAxisSpec": [
+          {
+            "signature": "RotateAxisSpec"
+          }
+        ],
+        "RotateOptions": [
+          {
+            "signature": "RotateOptions"
+          }
+        ],
+        "InversionSpec": [
+          {
+            "signature": "InversionSpec"
+          }
+        ],
+        "CoordinateSystemKind": [
+          {
+            "signature": "CoordinateSystemKind"
+          }
+        ],
+        "RelationKind": [
+          {
+            "signature": "RelationKind"
+          }
+        ],
+        "InsideOptions": [
+          {
+            "signature": "InsideOptions"
+          }
+        ],
+        "CheckValueOptions": [
+          {
+            "signature": "CheckValueOptions"
+          }
+        ],
+        "AssertRelationOptions": [
+          {
+            "signature": "AssertRelationOptions"
+          }
+        ],
+        "AssertResult": [
+          {
+            "signature": "AssertResult"
+          }
+        ],
+        "Projector3DOptions": [
+          {
+            "signature": "Projector3DOptions"
+          }
+        ],
+        "Projector3D": [
+          {
+            "signature": "Projector3D"
+          }
+        ],
+        "LegendSpec": [
+          {
+            "signature": "LegendSpec"
+          }
+        ],
+        "TriangleLengthKind": [
+          {
+            "signature": "TriangleLengthKind"
+          }
+        ],
+        "SpecialQuadrilateralKind": [
+          {
+            "signature": "SpecialQuadrilateralKind"
+          }
+        ],
+        "TrigRatiosResult": [
+          {
+            "signature": "TrigRatiosResult"
+          }
+        ],
+        "RightTriangleInput": [
+          {
+            "signature": "RightTriangleInput"
+          }
+        ],
+        "RightTriangleMetrics": [
+          {
+            "signature": "RightTriangleMetrics"
+          }
+        ],
+        "RegularPolygonSpec": [
+          {
+            "signature": "RegularPolygonSpec"
+          }
+        ],
+        "RegularPolygonMetrics": [
+          {
+            "signature": "RegularPolygonMetrics"
+          }
+        ],
+        "SpecialQuadrilateralSpec": [
+          {
+            "signature": "SpecialQuadrilateralSpec"
+          }
+        ],
+        "QuadrilateralMetrics": [
+          {
+            "signature": "QuadrilateralMetrics"
+          }
+        ],
+        "VectorInput": [
+          {
+            "signature": "VectorInput"
+          }
+        ],
+        "SolidKind": [
+          {
+            "signature": "SolidKind"
+          }
+        ],
+        "SolidSpec": [
+          {
+            "signature": "SolidSpec"
+          }
+        ],
+        "SolidMetrics": [
+          {
+            "signature": "SolidMetrics"
+          }
+        ],
+        "DistanceExtremaResult": [
+          {
+            "signature": "DistanceExtremaResult"
+          }
+        ],
+        "LinePlaneExtremaObjective": [
+          {
+            "signature": "LinePlaneExtremaObjective"
+          }
+        ],
+        "LinePlaneExtremaOptions": [
+          {
+            "signature": "LinePlaneExtremaOptions"
+          }
+        ],
+        "LinePlaneExtremaResult": [
+          {
+            "signature": "LinePlaneExtremaResult"
+          }
+        ],
+        "OptimizeOptions": [
+          {
+            "signature": "OptimizeOptions"
+          }
+        ],
+        "IntersectionDomain": [
+          {
+            "signature": "IntersectionDomain"
+          }
+        ],
+        "IntersectionSelector": [
+          {
+            "signature": "IntersectionSelector"
+          }
+        ],
+        "AngleUnit": [
+          {
+            "signature": "AngleUnit"
+          }
+        ],
+        "ComputeAngleOptions": [
+          {
+            "signature": "ComputeAngleOptions"
+          }
+        ],
+        "AreaOptions": [
+          {
+            "signature": "AreaOptions"
+          }
+        ],
+        "SegmentRatioMode": [
+          {
+            "signature": "SegmentRatioMode"
+          }
+        ],
+        "SegmentRatioOptions": [
+          {
+            "signature": "SegmentRatioOptions"
+          }
+        ],
+        "ValueFormatKind": [
+          {
+            "signature": "ValueFormatKind"
+          }
+        ],
+        "GetValueOptions": [
+          {
+            "signature": "GetValueOptions"
+          }
+        ],
+        "ExprScopeValue": [
+          {
+            "signature": "ExprScopeValue"
+          }
+        ],
+        "GeoSolveSpec": [
+          {
+            "signature": "GeoSolveSpec"
+          }
+        ],
+        "RealizeTriangleSpec": [
+          {
+            "signature": "RealizeTriangleSpec"
+          }
+        ],
+        "RealizeCircleSpec": [
+          {
+            "signature": "RealizeCircleSpec"
+          }
+        ],
+        "RealizeSphereSpec": [
+          {
+            "signature": "RealizeSphereSpec"
+          }
+        ],
+        "RealizeRegularPolygonSpec": [
+          {
+            "signature": "RealizeRegularPolygonSpec"
+          }
+        ],
+        "RealizePointSpec": [
+          {
+            "signature": "RealizePointSpec"
+          }
+        ],
+        "RealizeSpec": [
+          {
+            "signature": "RealizeSpec"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -4,10 +4,11 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --port=3001 --host=0.0.0.0",
+    "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
+    "benchmark:search": "node scripts/benchmark-api-search.mjs",
     "sync:libraries": "node scripts/sync-js-libraries.mjs",
     "verify:examples": "node scripts/verify-examples.mjs"
   },

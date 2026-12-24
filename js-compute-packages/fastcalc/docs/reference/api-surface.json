@@ -1,0 +1,5916 @@
+{
+  "schemaVersion": "3.0",
+  "package": "fastcalc",
+  "packageId": "fastcalc",
+  "version": "2.0.0",
+  "generatedFrom": "package.json exports + TypeScript declaration entrypoints",
+  "totalRuntimeSymbols": 192,
+  "uniqueRuntimeSymbols": 175,
+  "contractReferences": {
+    "scene": "design-003",
+    "graphicsSubpaths": [
+      "./ir",
+      "./svg",
+      "./canvas"
+    ],
+    "schemaVersion": 1
+  },
+  "subpaths": {
+    ".": {
+      "declaration": "dist/index.d.ts",
+      "symbols": [
+        "VERSION",
+        "VERSION_DATE",
+        "requireVersion",
+        "configureGlobal",
+        "getGlobalSetup",
+        "FastCalcContext",
+        "createContext",
+        "defaultContext",
+        "BigRatMath",
+        "classifyNumber",
+        "isInNumberSet",
+        "evaluateExact",
+        "simplifyRadical",
+        "createIntervalSet",
+        "computeIntervalOp",
+        "simplifyExpression",
+        "expandExpression",
+        "formatLatex",
+        "createPolynomial",
+        "computePolynomial",
+        "computePolynomialOp",
+        "solveEquation",
+        "solveInequality",
+        "solveSystem",
+        "solveExpLogEquation",
+        "solveExpLogInequality",
+        "computeCoord2D",
+        "computeLineParabola",
+        "computeAlgebraicExtremum",
+        "verifyInequality",
+        "computeQuadraticSignCondition",
+        "computeLinearFeasibleRegion",
+        "solveLinearProgram2D",
+        "convertAngle",
+        "computePeriod",
+        "transformTrig",
+        "solveTrigEquation",
+        "createSequence",
+        "computeSequenceAnalysis",
+        "computeProgression",
+        "computeFiniteDifferences",
+        "transformSequence",
+        "convertRepeatingDecimal",
+        "checkProgression",
+        "computeSequenceSum",
+        "findSequenceIndex",
+        "verifyInduction",
+        "computeIterativeSequence",
+        "solveLinearFractionalSequence",
+        "computeStolzLimit",
+        "computeRiemannLimit",
+        "computeSequenceAsymptotic",
+        "computeComplex",
+        "computeComplexLocus",
+        "computeContinuousDistribution",
+        "welfordStats",
+        "encodeJson",
+        "decodeJson",
+        "exportTable",
+        "exportDelimited",
+        "buildVariationModel",
+        "buildSignTable",
+        "buildPiecewiseTable",
+        "VariationModel",
+        "parseExpression",
+        "evaluateAst",
+        "compileExpression",
+        "extractVariables",
+        "MAX_EXPRESSION_LENGTH",
+        "MAX_AST_DEPTH",
+        "ExprNode",
+        "FastCalcError",
+        "FASTCALC_ERROR_CODES",
+        "isFastCalcError",
+        "isFastCalcErrorCode",
+        "buildScene",
+        "createSceneBuilder",
+        "renderSvg",
+        "SvgDriver",
+        "renderCanvas",
+        "CanvasDriver",
+        "createFunction",
+        "createPiecewise",
+        "createParametric",
+        "createPolar",
+        "createImplicit",
+        "createConic",
+        "createPolyline",
+        "createSpline",
+        "createAccumulation",
+        "createComposite",
+        "createTransform",
+        "derivePiecewiseBranch",
+        "deriveParams",
+        "formatNumber",
+        "ScalarFn",
+        "FunctionEntity",
+        "PiecewiseBranch",
+        "PiecewiseEntity",
+        "ParametricEntity",
+        "PolarEntity",
+        "ImplicitEntity",
+        "ConicType",
+        "ConicEntity",
+        "PolylineEntity",
+        "SplineMode",
+        "SplineEntity",
+        "CreateFunctionOptions",
+        "PiecewiseBranchInput",
+        "CreatePiecewiseOptions",
+        "CreateParametricOptions",
+        "CreatePolarOptions",
+        "CreateImplicitOptions",
+        "CreateConicSpec",
+        "CreateConicOptions",
+        "CreatePolylineOptions",
+        "CreateSplineOptions",
+        "CreateAccumulationOptions",
+        "CreateCompositeOptions",
+        "TransformKind",
+        "CreateTransformOptions",
+        "DerivePiecewiseBranchOptions",
+        "DerivedParamsResult",
+        "FormatNumberOptions",
+        "computeArea",
+        "computeDomain",
+        "computeLineRelation",
+        "computeValueTable",
+        "computeSymmetry",
+        "computeSummary",
+        "computeIntegral",
+        "computeRiemann",
+        "computeArcLength",
+        "computeAsymptotes",
+        "computeCentroid",
+        "computeConcavity",
+        "computeConic",
+        "computeCurveIntersections",
+        "computeCurvePath",
+        "computeDifferentiability",
+        "computeInverse",
+        "computeKinematics",
+        "computeNormal",
+        "computeOptimum",
+        "computeParamCondition",
+        "computeParametricAnalysis",
+        "computeSolid",
+        "computeSolutionsAt",
+        "computeSpecialPoints",
+        "computeSurfaceArea",
+        "computeTangents",
+        "computeTaylor",
+        "computeVariationTable",
+        "solveOdeRk4",
+        "solveOde",
+        "computeRange",
+        "computeDerivative",
+        "deriveDerivative",
+        "computeDifferential",
+        "solveTangentLines",
+        "solveParametricCalculus",
+        "computeLimit",
+        "computeContinuity",
+        "computeSequenceLimit",
+        "computeIntervalContinuity",
+        "verifyIntermediateValue",
+        "LimitStatus",
+        "ComputeLimitOptions",
+        "LimitResult",
+        "ComputeContinuityOptions",
+        "ContinuityResult",
+        "EvaluableTarget",
+        "ComputeAreaOptions",
+        "AreaResult",
+        "ComputeDomainOptions",
+        "DomainResult",
+        "LineSpec",
+        "ComputeLineRelationOptions",
+        "LineRelationResult",
+        "ComputeValueTableOptions",
+        "ValueTableRow",
+        "ValueTableResult",
+        "ComputeSymmetryOptions",
+        "SymmetryResult",
+        "ComputeSummaryOptions",
+        "SummaryResult",
+        "ComputeIntegralOptions",
+        "IntegralResult",
+        "RiemannMethod",
+        "ComputeRiemannOptions",
+        "RiemannInterval",
+        "RiemannResult",
+        "ComputeArcLengthOptions",
+        "ArcLengthResult",
+        "ComputeAsymptotesOptions",
+        "ObliqueAsymptote",
+        "AsymptotesResult",
+        "ComputeCentroidOptions",
+        "CentroidResult",
+        "ConcavityInterval",
+        "ComputeConcavityOptions",
+        "ConcavityResult",
+        "ConicAnalysisResult",
+        "ComputeCurveIntersectionsOptions",
+        "ComputeCurvePathOptions",
+        "ComputeDifferentiabilityOptions",
+        "DifferentiabilityResult",
+        "ComputeInverseOptions",
+        "InverseResult",
+        "ComputeKinematicsOptions",
+        "KinematicsResult",
+        "ComputeNormalOptions",
+        "LineEquationResult",
+        "ComputeOptimumOptions",
+        "OptimumResult",
+        "ComputeParamConditionOptions",
+        "ParamConditionResult",
+        "ComputeParametricAnalysisOptions",
+        "ParametricAnalysisResult",
+        "ComputeSolidOptions",
+        "SolidResult",
+        "ComputeSolutionsAtOptions",
+        "ComputeSpecialPointsOptions",
+        "SpecialPointsResult",
+        "ComputeSurfaceAreaOptions",
+        "SurfaceAreaResult",
+        "ComputeTangentsOptions",
+        "ComputeTaylorOptions",
+        "TaylorResult",
+        "VariationInterval",
+        "VariationPoint",
+        "ComputeVariationTableOptions",
+        "VariationTableResult",
+        "OdeRhs",
+        "SlopeFieldOptions",
+        "SlopeFieldPoint",
+        "SolveOdeRk4Options",
+        "OdeResult",
+        "SolveOdeOptions",
+        "computeAntiderivative",
+        "deriveAntiderivative",
+        "computeCrossSectionVolume",
+        "solveIntegralEquation",
+        "computePolarAnalysis",
+        "computeImplicitAnalysis",
+        "computeSimpleInterest",
+        "computeCompoundInterest",
+        "computeSavingsPlan",
+        "computeLoanSchedule",
+        "computeAnnuity",
+        "compareFinancialPlans",
+        "SimpleInterestOptions",
+        "SimpleInterestResult",
+        "CompoundInterestOptions",
+        "CompoundInterestResult",
+        "SavingsPlanOptions",
+        "SavingsPlanResult",
+        "LoanScheduleOptions",
+        "LoanScheduleRow",
+        "LoanScheduleResult",
+        "AnnuityOptions",
+        "AnnuityResult",
+        "FinancialPlanSummary",
+        "ComparePlansResult",
+        "verifyMeanValueTheorem",
+        "verifyDarbouxProperty",
+        "computeTaylorRemainder",
+        "computeLhopitalSteps",
+        "computePolynomialInterpolation",
+        "computeSturmRootsCount",
+        "verifyGaussLucasTheorem",
+        "MeanValueTheoremOptions",
+        "MeanValueTheoremResult",
+        "DarbouxOptions",
+        "DarbouxResult",
+        "TaylorRemainderOptions",
+        "TaylorRemainderResult",
+        "LhopitalStep",
+        "LhopitalStepsResult",
+        "PolyInterpSpec",
+        "PolyInterpResult",
+        "SturmRootsResult",
+        "ComplexRoot",
+        "GaussLucasResult",
+        "computeInfiniteSeries",
+        "computePowerSeries",
+        "computeFourierSeries",
+        "computeInfiniteProduct",
+        "TestVerdict",
+        "InfiniteSeriesOptions",
+        "InfiniteSeriesResult",
+        "PowerSeriesOptions",
+        "PowerSeriesResult",
+        "FourierSeriesOptions",
+        "FourierSeriesResult",
+        "InfiniteProductOptions",
+        "InfiniteProductResult",
+        "Identifier",
+        "CoreEntityKind",
+        "BaseEntity",
+        "Payload",
+        "MathValue",
+        "BigRat",
+        "AbortSignalLike",
+        "ErrorCode",
+        "ErrorDetails",
+        "AngleUnit",
+        "GlobalSetupOptions",
+        "ContextOptions",
+        "ContextSettings",
+        "ContextStore",
+        "Stroke",
+        "ThemeSlot",
+        "ThemeMeta",
+        "ThemeSlots",
+        "ThemeSpec",
+        "ThemeId",
+        "Point2D",
+        "Bounds",
+        "TickSet",
+        "ViewportOptions",
+        "Viewport",
+        "LinePrimitive",
+        "PolylinePrimitive",
+        "CirclePrimitive",
+        "RectPrimitive",
+        "TextPrimitive",
+        "ScenePrimitive",
+        "Layer",
+        "PackageId",
+        "SceneViewport",
+        "SceneMetadataValue",
+        "SceneLayerBase",
+        "SceneLayer",
+        "LegendItem",
+        "SceneOptions",
+        "SceneIR",
+        "HitTestResult",
+        "LatexLabel",
+        "RenderOptions",
+        "SvgRenderOptions",
+        "Canvas2DContextLike",
+        "CanvasLike",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "Table",
+        "TableOptions",
+        "DelimitedOptions",
+        "NumberSetId",
+        "NumberInput",
+        "NumberClassificationResult",
+        "SimplifyRadicalOptions",
+        "RadicalResult",
+        "RealInterval",
+        "RealIntervalInput",
+        "CreateIntervalSetOptions",
+        "IntervalSetEntity",
+        "IntervalSetInput",
+        "IntervalOpKind",
+        "ExactEvalResult",
+        "SimplifiedExpressionResult",
+        "CreatePolynomialOptions",
+        "PolynomialEntity",
+        "PolynomialInput",
+        "ComputePolynomialOptions",
+        "RationalFactor",
+        "VietaSummary",
+        "PolynomialAnalysisResult",
+        "PolynomialOpKind",
+        "PolynomialOpResult",
+        "ExactScalar",
+        "EquationType",
+        "EquationSolutionStatus",
+        "QuadraticSpec",
+        "SolveEquationOptions",
+        "EquationVietaResult",
+        "EquationSolveResult",
+        "SolveInequalityOptions",
+        "InequalitySignSegment",
+        "InequalitySolveResult",
+        "LinearSystemMatrixSpec",
+        "SolveSystemOptions",
+        "SystemType",
+        "SystemSolveResult",
+        "Coord2DPointInput",
+        "Coord2DInput",
+        "ComputeCoord2DOptions",
+        "Coord2DExactPoint",
+        "Coord2DLineSummary",
+        "Coord2DResult",
+        "LineParabolaInput",
+        "LineParabolaOptions",
+        "LineParabolaRelation",
+        "LineParabolaParamTangentCase",
+        "LineParabolaParamAnalysis",
+        "LineParabolaResult",
+        "AlgebraicExtremumOptions",
+        "ExtremumBoundResult",
+        "AlgebraicExtremumResult",
+        "InequalityTemplateSpec",
+        "VerifyInequalityOptions",
+        "InequalityProofMethod",
+        "VerifyInequalityResult",
+        "GraphTransformSpec",
+        "TransformInput",
+        "DomainConditionKind",
+        "DomainCondition",
+        "ComputeRangeOptions",
+        "RangeAnalysisMethod",
+        "RangeResult",
+        "QuadraticSignRelation",
+        "QuadraticSignConditionInput",
+        "QuadraticSignTarget",
+        "QuadraticSignConditionOptions",
+        "QuadraticDegenerateCase",
+        "QuadraticSignConditionResult",
+        "LinearConstraintOp",
+        "LinearHalfPlaneSpec",
+        "LinearConstraintInput",
+        "LinearFeasibleRegionOptions",
+        "LinearRecessionRay",
+        "LinearFeasibleEdge",
+        "FeasibleRegionStatus",
+        "LinearFeasibleRegionResult",
+        "LinearProgramGoal",
+        "LinearObjectiveInput",
+        "LinearProgram2DSpec",
+        "LinearProgram2DOptions",
+        "LinearVertexEvaluation",
+        "LinearProgramOptimum",
+        "LinearProgramStatus",
+        "LinearProgram2DResult",
+        "AngleConversionUnit",
+        "ConvertAngleDms",
+        "ConvertAngleTrigValues",
+        "ConvertAngleOptions",
+        "ConvertAngleResult",
+        "ComputePeriodOptions",
+        "PeriodComponentSummary",
+        "PeriodResult",
+        "TrigTransformMode",
+        "TrigTransformOptions",
+        "TrigTransformResult",
+        "TrigEquationType",
+        "TrigEquationStatus",
+        "TrigSolutionFamily",
+        "TrigEquationOptions",
+        "TrigEquationResult",
+        "SequenceMode",
+        "SequenceMonotonicity",
+        "SequenceRecurrenceIndexConvention",
+        "SequenceRecurrenceSpec",
+        "SequenceProgressionSpec",
+        "SequenceSpec",
+        "CreateSequenceOptions",
+        "SequenceEntity",
+        "SequenceTarget",
+        "SequenceAnalysisOptions",
+        "SequenceAnalysisResult",
+        "ProgressionType",
+        "ProgressionSpec",
+        "ProgressionOptions",
+        "ProgressionBranch",
+        "ProgressionResult",
+        "ComputeDerivativeOptions",
+        "DeriveDerivativeOptions",
+        "DerivativeResult",
+        "ComputeDifferentialOptions",
+        "DifferentialResult",
+        "TangentLineMode",
+        "TangentLineItem",
+        "SolveTangentLinesOptions",
+        "TangentLinesResult",
+        "SymmetryAxisInfo",
+        "SymmetryCenterInfo",
+        "VariationModelColumn",
+        "ParametricCalculusMode",
+        "ParametricCalculusSpec",
+        "SolveParametricCalculusOptions",
+        "ParametricCalculusCase",
+        "ParametricCalculusResult",
+        "ComputeAntiderivativeOptions",
+        "DeriveAntiderivativeOptions",
+        "AntiderivativeResult",
+        "CrossSectionShape",
+        "ComputeCrossSectionVolumeOptions",
+        "CrossSectionVolumeResult",
+        "IntegralEquationMode",
+        "SolveIntegralEquationSpec",
+        "SolveIntegralEquationOptions",
+        "IntegralEquationResult",
+        "SequenceLimitStatus",
+        "ComputeSequenceLimitOptions",
+        "SequenceLimitResult",
+        "IntervalDiscontinuityPoint",
+        "ComputeIntervalContinuityOptions",
+        "IntervalContinuityResult",
+        "VerifyIntermediateValueOptions",
+        "IntermediateValueResult",
+        "ExpLogEquationType",
+        "ExpLogEquationOptions",
+        "ExpLogEquationResult",
+        "ExpLogInequalityOptions",
+        "ExpLogInequalityResult",
+        "ComplexInput",
+        "ComplexNumberResult",
+        "ComplexOperationKind",
+        "ComputeComplexOptions",
+        "ComplexAnalysisResult",
+        "ComplexLocusType",
+        "ComplexLocusExtremumSpec",
+        "ComputeComplexLocusOptions",
+        "ComplexLocusExtremumItem",
+        "ComplexLocusResult",
+        "ConicLineEquation",
+        "ComputeConicOptions",
+        "PolarTangentInfo",
+        "ComputePolarAnalysisOptions",
+        "PolarAnalysisResult",
+        "ComputeImplicitAnalysisOptions",
+        "ImplicitTangentInfo",
+        "ImplicitAnalysisResult",
+        "ContinuousDistributionFamily",
+        "ContinuousDistributionFamilySpec",
+        "ComputeContinuousDistributionOptions",
+        "ContinuousDistributionResult",
+        "WelfordStatsResult"
+      ],
+      "symbolKinds": {
+        "VERSION": "const",
+        "VERSION_DATE": "const",
+        "requireVersion": "function",
+        "configureGlobal": "function",
+        "getGlobalSetup": "function",
+        "FastCalcContext": "class",
+        "createContext": "function",
+        "defaultContext": "const",
+        "BigRatMath": "const",
+        "classifyNumber": "function",
+        "isInNumberSet": "function",
+        "evaluateExact": "function",
+        "simplifyRadical": "function",
+        "createIntervalSet": "function",
+        "computeIntervalOp": "function",
+        "simplifyExpression": "function",
+        "expandExpression": "function",
+        "formatLatex": "function",
+        "createPolynomial": "function",
+        "computePolynomial": "function",
+        "computePolynomialOp": "function",
+        "solveEquation": "function",
+        "solveInequality": "function",
+        "solveSystem": "function",
+        "solveExpLogEquation": "function",
+        "solveExpLogInequality": "function",
+        "computeCoord2D": "function",
+        "computeLineParabola": "function",
+        "computeAlgebraicExtremum": "function",
+        "verifyInequality": "function",
+        "computeQuadraticSignCondition": "function",
+        "computeLinearFeasibleRegion": "function",
+        "solveLinearProgram2D": "function",
+        "convertAngle": "function",
+        "computePeriod": "function",
+        "transformTrig": "function",
+        "solveTrigEquation": "function",
+        "createSequence": "function",
+        "computeSequenceAnalysis": "function",
+        "computeProgression": "function",
+        "computeFiniteDifferences": "function",
+        "transformSequence": "function",
+        "convertRepeatingDecimal": "function",
+        "checkProgression": "function",
+        "computeSequenceSum": "function",
+        "findSequenceIndex": "function",
+        "verifyInduction": "function",
+        "computeIterativeSequence": "function",
+        "solveLinearFractionalSequence": "function",
+        "computeStolzLimit": "function",
+        "computeRiemannLimit": "function",
+        "computeSequenceAsymptotic": "function",
+        "computeComplex": "function",
+        "computeComplexLocus": "function",
+        "computeContinuousDistribution": "function",
+        "welfordStats": "function",
+        "encodeJson": "function",
+        "decodeJson": "function",
+        "exportTable": "function",
+        "exportDelimited": "function",
+        "buildVariationModel": "function",
+        "buildSignTable": "function",
+        "buildPiecewiseTable": "function",
+        "VariationModel": "type",
+        "parseExpression": "function",
+        "evaluateAst": "function",
+        "compileExpression": "function",
+        "extractVariables": "function",
+        "MAX_EXPRESSION_LENGTH": "const",
+        "MAX_AST_DEPTH": "const",
+        "ExprNode": "type",
+        "FastCalcError": "class",
+        "FASTCALC_ERROR_CODES": "const",
+        "isFastCalcError": "function",
+        "isFastCalcErrorCode": "function",
+        "buildScene": "function",
+        "createSceneBuilder": "function",
+        "renderSvg": "function",
+        "SvgDriver": "class",
+        "renderCanvas": "function",
+        "CanvasDriver": "class",
+        "createFunction": "function",
+        "createPiecewise": "function",
+        "createParametric": "function",
+        "createPolar": "function",
+        "createImplicit": "function",
+        "createConic": "function",
+        "createPolyline": "function",
+        "createSpline": "function",
+        "createAccumulation": "function",
+        "createComposite": "function",
+        "createTransform": "function",
+        "derivePiecewiseBranch": "function",
+        "deriveParams": "function",
+        "formatNumber": "function",
+        "ScalarFn": "type",
+        "FunctionEntity": "type",
+        "PiecewiseBranch": "type",
+        "PiecewiseEntity": "type",
+        "ParametricEntity": "type",
+        "PolarEntity": "type",
+        "ImplicitEntity": "type",
+        "ConicType": "type",
+        "ConicEntity": "type",
+        "PolylineEntity": "type",
+        "SplineMode": "type",
+        "SplineEntity": "type",
+        "CreateFunctionOptions": "type",
+        "PiecewiseBranchInput": "type",
+        "CreatePiecewiseOptions": "type",
+        "CreateParametricOptions": "type",
+        "CreatePolarOptions": "type",
+        "CreateImplicitOptions": "type",
+        "CreateConicSpec": "type",
+        "CreateConicOptions": "type",
+        "CreatePolylineOptions": "type",
+        "CreateSplineOptions": "type",
+        "CreateAccumulationOptions": "type",
+        "CreateCompositeOptions": "type",
+        "TransformKind": "type",
+        "CreateTransformOptions": "type",
+        "DerivePiecewiseBranchOptions": "type",
+        "DerivedParamsResult": "type",
+        "FormatNumberOptions": "type",
+        "computeArea": "function",
+        "computeDomain": "function",
+        "computeLineRelation": "function",
+        "computeValueTable": "function",
+        "computeSymmetry": "function",
+        "computeSummary": "function",
+        "computeIntegral": "function",
+        "computeRiemann": "function",
+        "computeArcLength": "function",
+        "computeAsymptotes": "function",
+        "computeCentroid": "function",
+        "computeConcavity": "function",
+        "computeConic": "function",
+        "computeCurveIntersections": "function",
+        "computeCurvePath": "function",
+        "computeDifferentiability": "function",
+        "computeInverse": "function",
+        "computeKinematics": "function",
+        "computeNormal": "function",
+        "computeOptimum": "function",
+        "computeParamCondition": "function",
+        "computeParametricAnalysis": "function",
+        "computeSolid": "function",
+        "computeSolutionsAt": "function",
+        "computeSpecialPoints": "function",
+        "computeSurfaceArea": "function",
+        "computeTangents": "function",
+        "computeTaylor": "function",
+        "computeVariationTable": "function",
+        "solveOdeRk4": "function",
+        "solveOde": "function",
+        "computeRange": "function",
+        "computeDerivative": "function",
+        "deriveDerivative": "function",
+        "computeDifferential": "function",
+        "solveTangentLines": "function",
+        "solveParametricCalculus": "function",
+        "computeLimit": "function",
+        "computeContinuity": "function",
+        "computeSequenceLimit": "function",
+        "computeIntervalContinuity": "function",
+        "verifyIntermediateValue": "function",
+        "LimitStatus": "type",
+        "ComputeLimitOptions": "type",
+        "LimitResult": "type",
+        "ComputeContinuityOptions": "type",
+        "ContinuityResult": "type",
+        "EvaluableTarget": "type",
+        "ComputeAreaOptions": "type",
+        "AreaResult": "type",
+        "ComputeDomainOptions": "type",
+        "DomainResult": "type",
+        "LineSpec": "type",
+        "ComputeLineRelationOptions": "type",
+        "LineRelationResult": "type",
+        "ComputeValueTableOptions": "type",
+        "ValueTableRow": "type",
+        "ValueTableResult": "type",
+        "ComputeSymmetryOptions": "type",
+        "SymmetryResult": "type",
+        "ComputeSummaryOptions": "type",
+        "SummaryResult": "type",
+        "ComputeIntegralOptions": "type",
+        "IntegralResult": "type",
+        "RiemannMethod": "type",
+        "ComputeRiemannOptions": "type",
+        "RiemannInterval": "type",
+        "RiemannResult": "type",
+        "ComputeArcLengthOptions": "type",
+        "ArcLengthResult": "type",
+        "ComputeAsymptotesOptions": "type",
+        "ObliqueAsymptote": "type",
+        "AsymptotesResult": "type",
+        "ComputeCentroidOptions": "type",
+        "CentroidResult": "type",
+        "ConcavityInterval": "type",
+        "ComputeConcavityOptions": "type",
+        "ConcavityResult": "type",
+        "ConicAnalysisResult": "type",
+        "ComputeCurveIntersectionsOptions": "type",
+        "ComputeCurvePathOptions": "type",
+        "ComputeDifferentiabilityOptions": "type",
+        "DifferentiabilityResult": "type",
+        "ComputeInverseOptions": "type",
+        "InverseResult": "type",
+        "ComputeKinematicsOptions": "type",
+        "KinematicsResult": "type",
+        "ComputeNormalOptions": "type",
+        "LineEquationResult": "type",
+        "ComputeOptimumOptions": "type",
+        "OptimumResult": "type",
+        "ComputeParamConditionOptions": "type",
+        "ParamConditionResult": "type",
+        "ComputeParametricAnalysisOptions": "type",
+        "ParametricAnalysisResult": "type",
+        "ComputeSolidOptions": "type",
+        "SolidResult": "type",
+        "ComputeSolutionsAtOptions": "type",
+        "ComputeSpecialPointsOptions": "type",
+        "SpecialPointsResult": "type",
+        "ComputeSurfaceAreaOptions": "type",
+        "SurfaceAreaResult": "type",
+        "ComputeTangentsOptions": "type",
+        "ComputeTaylorOptions": "type",
+        "TaylorResult": "type",
+        "VariationInterval": "type",
+        "VariationPoint": "type",
+        "ComputeVariationTableOptions": "type",
+        "VariationTableResult": "type",
+        "OdeRhs": "type",
+        "SlopeFieldOptions": "type",
+        "SlopeFieldPoint": "type",
+        "SolveOdeRk4Options": "type",
+        "OdeResult": "type",
+        "SolveOdeOptions": "type",
+        "computeAntiderivative": "function",
+        "deriveAntiderivative": "function",
+        "computeCrossSectionVolume": "function",
+        "solveIntegralEquation": "function",
+        "computePolarAnalysis": "function",
+        "computeImplicitAnalysis": "function",
+        "computeSimpleInterest": "function",
+        "computeCompoundInterest": "function",
+        "computeSavingsPlan": "function",
+        "computeLoanSchedule": "function",
+        "computeAnnuity": "function",
+        "compareFinancialPlans": "function",
+        "SimpleInterestOptions": "type",
+        "SimpleInterestResult": "type",
+        "CompoundInterestOptions": "type",
+        "CompoundInterestResult": "type",
+        "SavingsPlanOptions": "type",
+        "SavingsPlanResult": "type",
+        "LoanScheduleOptions": "type",
+        "LoanScheduleRow": "type",
+        "LoanScheduleResult": "type",
+        "AnnuityOptions": "type",
+        "AnnuityResult": "type",
+        "FinancialPlanSummary": "type",
+        "ComparePlansResult": "type",
+        "verifyMeanValueTheorem": "function",
+        "verifyDarbouxProperty": "function",
+        "computeTaylorRemainder": "function",
+        "computeLhopitalSteps": "function",
+        "computePolynomialInterpolation": "function",
+        "computeSturmRootsCount": "function",
+        "verifyGaussLucasTheorem": "function",
+        "MeanValueTheoremOptions": "type",
+        "MeanValueTheoremResult": "type",
+        "DarbouxOptions": "type",
+        "DarbouxResult": "type",
+        "TaylorRemainderOptions": "type",
+        "TaylorRemainderResult": "type",
+        "LhopitalStep": "type",
+        "LhopitalStepsResult": "type",
+        "PolyInterpSpec": "type",
+        "PolyInterpResult": "type",
+        "SturmRootsResult": "type",
+        "ComplexRoot": "type",
+        "GaussLucasResult": "type",
+        "computeInfiniteSeries": "function",
+        "computePowerSeries": "function",
+        "computeFourierSeries": "function",
+        "computeInfiniteProduct": "function",
+        "TestVerdict": "type",
+        "InfiniteSeriesOptions": "type",
+        "InfiniteSeriesResult": "type",
+        "PowerSeriesOptions": "type",
+        "PowerSeriesResult": "type",
+        "FourierSeriesOptions": "type",
+        "FourierSeriesResult": "type",
+        "InfiniteProductOptions": "type",
+        "InfiniteProductResult": "type",
+        "Identifier": "type",
+        "CoreEntityKind": "type",
+        "BaseEntity": "type",
+        "Payload": "type",
+        "MathValue": "type",
+        "BigRat": "type",
+        "AbortSignalLike": "type",
+        "ErrorCode": "type",
+        "ErrorDetails": "type",
+        "AngleUnit": "type",
+        "GlobalSetupOptions": "type",
+        "ContextOptions": "type",
+        "ContextSettings": "type",
+        "ContextStore": "type",
+        "Stroke": "type",
+        "ThemeSlot": "type",
+        "ThemeMeta": "type",
+        "ThemeSlots": "type",
+        "ThemeSpec": "type",
+        "ThemeId": "type",
+        "Point2D": "type",
+        "Bounds": "type",
+        "TickSet": "type",
+        "ViewportOptions": "type",
+        "Viewport": "type",
+        "LinePrimitive": "type",
+        "PolylinePrimitive": "type",
+        "CirclePrimitive": "type",
+        "RectPrimitive": "type",
+        "TextPrimitive": "type",
+        "ScenePrimitive": "type",
+        "Layer": "type",
+        "PackageId": "type",
+        "SceneViewport": "type",
+        "SceneMetadataValue": "type",
+        "SceneLayerBase": "type",
+        "SceneLayer": "type",
+        "LegendItem": "type",
+        "SceneOptions": "type",
+        "SceneIR": "type",
+        "HitTestResult": "type",
+        "LatexLabel": "type",
+        "RenderOptions": "type",
+        "SvgRenderOptions": "type",
+        "Canvas2DContextLike": "type",
+        "CanvasLike": "type",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "Table": "type",
+        "TableOptions": "type",
+        "DelimitedOptions": "type",
+        "NumberSetId": "type",
+        "NumberInput": "type",
+        "NumberClassificationResult": "type",
+        "SimplifyRadicalOptions": "type",
+        "RadicalResult": "type",
+        "RealInterval": "type",
+        "RealIntervalInput": "type",
+        "CreateIntervalSetOptions": "type",
+        "IntervalSetEntity": "type",
+        "IntervalSetInput": "type",
+        "IntervalOpKind": "type",
+        "ExactEvalResult": "type",
+        "SimplifiedExpressionResult": "type",
+        "CreatePolynomialOptions": "type",
+        "PolynomialEntity": "type",
+        "PolynomialInput": "type",
+        "ComputePolynomialOptions": "type",
+        "RationalFactor": "type",
+        "VietaSummary": "type",
+        "PolynomialAnalysisResult": "type",
+        "PolynomialOpKind": "type",
+        "PolynomialOpResult": "type",
+        "ExactScalar": "type",
+        "EquationType": "type",
+        "EquationSolutionStatus": "type",
+        "QuadraticSpec": "type",
+        "SolveEquationOptions": "type",
+        "EquationVietaResult": "type",
+        "EquationSolveResult": "type",
+        "SolveInequalityOptions": "type",
+        "InequalitySignSegment": "type",
+        "InequalitySolveResult": "type",
+        "LinearSystemMatrixSpec": "type",
+        "SolveSystemOptions": "type",
+        "SystemType": "type",
+        "SystemSolveResult": "type",
+        "Coord2DPointInput": "type",
+        "Coord2DInput": "type",
+        "ComputeCoord2DOptions": "type",
+        "Coord2DExactPoint": "type",
+        "Coord2DLineSummary": "type",
+        "Coord2DResult": "type",
+        "LineParabolaInput": "type",
+        "LineParabolaOptions": "type",
+        "LineParabolaRelation": "type",
+        "LineParabolaParamTangentCase": "type",
+        "LineParabolaParamAnalysis": "type",
+        "LineParabolaResult": "type",
+        "AlgebraicExtremumOptions": "type",
+        "ExtremumBoundResult": "type",
+        "AlgebraicExtremumResult": "type",
+        "InequalityTemplateSpec": "type",
+        "VerifyInequalityOptions": "type",
+        "InequalityProofMethod": "type",
+        "VerifyInequalityResult": "type",
+        "GraphTransformSpec": "type",
+        "TransformInput": "type",
+        "DomainConditionKind": "type",
+        "DomainCondition": "type",
+        "ComputeRangeOptions": "type",
+        "RangeAnalysisMethod": "type",
+        "RangeResult": "type",
+        "QuadraticSignRelation": "type",
+        "QuadraticSignConditionInput": "type",
+        "QuadraticSignTarget": "type",
+        "QuadraticSignConditionOptions": "type",
+        "QuadraticDegenerateCase": "type",
+        "QuadraticSignConditionResult": "type",
+        "LinearConstraintOp": "type",
+        "LinearHalfPlaneSpec": "type",
+        "LinearConstraintInput": "type",
+        "LinearFeasibleRegionOptions": "type",
+        "LinearRecessionRay": "type",
+        "LinearFeasibleEdge": "type",
+        "FeasibleRegionStatus": "type",
+        "LinearFeasibleRegionResult": "type",
+        "LinearProgramGoal": "type",
+        "LinearObjectiveInput": "type",
+        "LinearProgram2DSpec": "type",
+        "LinearProgram2DOptions": "type",
+        "LinearVertexEvaluation": "type",
+        "LinearProgramOptimum": "type",
+        "LinearProgramStatus": "type",
+        "LinearProgram2DResult": "type",
+        "AngleConversionUnit": "type",
+        "ConvertAngleDms": "type",
+        "ConvertAngleTrigValues": "type",
+        "ConvertAngleOptions": "type",
+        "ConvertAngleResult": "type",
+        "ComputePeriodOptions": "type",
+        "PeriodComponentSummary": "type",
+        "PeriodResult": "type",
+        "TrigTransformMode": "type",
+        "TrigTransformOptions": "type",
+        "TrigTransformResult": "type",
+        "TrigEquationType": "type",
+        "TrigEquationStatus": "type",
+        "TrigSolutionFamily": "type",
+        "TrigEquationOptions": "type",
+        "TrigEquationResult": "type",
+        "SequenceMode": "type",
+        "SequenceMonotonicity": "type",
+        "SequenceRecurrenceIndexConvention": "type",
+        "SequenceRecurrenceSpec": "type",
+        "SequenceProgressionSpec": "type",
+        "SequenceSpec": "type",
+        "CreateSequenceOptions": "type",
+        "SequenceEntity": "type",
+        "SequenceTarget": "type",
+        "SequenceAnalysisOptions": "type",
+        "SequenceAnalysisResult": "type",
+        "ProgressionType": "type",
+        "ProgressionSpec": "type",
+        "ProgressionOptions": "type",
+        "ProgressionBranch": "type",
+        "ProgressionResult": "type",
+        "ComputeDerivativeOptions": "type",
+        "DeriveDerivativeOptions": "type",
+        "DerivativeResult": "type",
+        "ComputeDifferentialOptions": "type",
+        "DifferentialResult": "type",
+        "TangentLineMode": "type",
+        "TangentLineItem": "type",
+        "SolveTangentLinesOptions": "type",
+        "TangentLinesResult": "type",
+        "SymmetryAxisInfo": "type",
+        "SymmetryCenterInfo": "type",
+        "VariationModelColumn": "type",
+        "ParametricCalculusMode": "type",
+        "ParametricCalculusSpec": "type",
+        "SolveParametricCalculusOptions": "type",
+        "ParametricCalculusCase": "type",
+        "ParametricCalculusResult": "type",
+        "ComputeAntiderivativeOptions": "type",
+        "DeriveAntiderivativeOptions": "type",
+        "AntiderivativeResult": "type",
+        "CrossSectionShape": "type",
+        "ComputeCrossSectionVolumeOptions": "type",
+        "CrossSectionVolumeResult": "type",
+        "IntegralEquationMode": "type",
+        "SolveIntegralEquationSpec": "type",
+        "SolveIntegralEquationOptions": "type",
+        "IntegralEquationResult": "type",
+        "SequenceLimitStatus": "type",
+        "ComputeSequenceLimitOptions": "type",
+        "SequenceLimitResult": "type",
+        "IntervalDiscontinuityPoint": "type",
+        "ComputeIntervalContinuityOptions": "type",
+        "IntervalContinuityResult": "type",
+        "VerifyIntermediateValueOptions": "type",
+        "IntermediateValueResult": "type",
+        "ExpLogEquationType": "type",
+        "ExpLogEquationOptions": "type",
+        "ExpLogEquationResult": "type",
+        "ExpLogInequalityOptions": "type",
+        "ExpLogInequalityResult": "type",
+        "ComplexInput": "type",
+        "ComplexNumberResult": "type",
+        "ComplexOperationKind": "type",
+        "ComputeComplexOptions": "type",
+        "ComplexAnalysisResult": "type",
+        "ComplexLocusType": "type",
+        "ComplexLocusExtremumSpec": "type",
+        "ComputeComplexLocusOptions": "type",
+        "ComplexLocusExtremumItem": "type",
+        "ComplexLocusResult": "type",
+        "ConicLineEquation": "type",
+        "ComputeConicOptions": "type",
+        "PolarTangentInfo": "type",
+        "ComputePolarAnalysisOptions": "type",
+        "PolarAnalysisResult": "type",
+        "ComputeImplicitAnalysisOptions": "type",
+        "ImplicitTangentInfo": "type",
+        "ImplicitAnalysisResult": "type",
+        "ContinuousDistributionFamily": "type",
+        "ContinuousDistributionFamilySpec": "type",
+        "ComputeContinuousDistributionOptions": "type",
+        "ContinuousDistributionResult": "type",
+        "WelfordStatsResult": "type"
+      },
+      "signatures": {
+        "VERSION": [
+          {
+            "signature": "\"2.0.0\""
+          }
+        ],
+        "VERSION_DATE": [
+          {
+            "signature": "\"2026-12-05\""
+          }
+        ],
+        "requireVersion": [
+          {
+            "signature": "(minVersion: string): void",
+            "returnType": "void"
+          }
+        ],
+        "configureGlobal": [
+          {
+            "signature": "(options: GlobalSetupOptions): ContextSettings",
+            "returnType": "ContextSettings"
+          }
+        ],
+        "getGlobalSetup": [
+          {
+            "signature": "(): ContextSettings",
+            "returnType": "ContextSettings"
+          }
+        ],
+        "FastCalcContext": [
+          {
+            "signature": "typeof FastCalcContext"
+          }
+        ],
+        "createContext": [
+          {
+            "signature": "<T extends BaseEntity<CoreEntityKind> = BaseEntity<CoreEntityKind>>(options?: ContextOptions): FastCalcContext<T>",
+            "returnType": "FastCalcContext<T>"
+          }
+        ],
+        "defaultContext": [
+          {
+            "signature": "FastCalcContext<BaseEntity<CoreEntityKind>>"
+          }
+        ],
+        "BigRatMath": [
+          {
+            "signature": "Readonly<{ parse: typeof ratParse; normalize: typeof ratNormalize; add: typeof ratAdd; sub: typeof ratSub; mul: typeof ratMul; div: typeof ratDiv; pow: typeof ratPow; abs: typeof ratAbs; neg: typeof ratNeg; compare: typeof ratCompare; equals: typeof ratEquals; gcd: typeof gcdBigInt; lcm: typeof lcmBigInt; toNumber: typeof ratToNumber; toString: typeof ratToString; toMixed: typeof ratToMixed; kahanSum: typeof kahanSum; welfordStats: typeof welfordStats; }>"
+          }
+        ],
+        "classifyNumber": [
+          {
+            "signature": "(input: NumberInput): NumberClassificationResult",
+            "returnType": "NumberClassificationResult"
+          }
+        ],
+        "isInNumberSet": [
+          {
+            "signature": "(input: NumberInput, set: NumberSetId): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "evaluateExact": [
+          {
+            "signature": "(exprOrAst: string | ExprNode, vars?: Readonly<Record<string, NumberInput>>): ExactEvalResult",
+            "returnType": "ExactEvalResult"
+          }
+        ],
+        "simplifyRadical": [
+          {
+            "signature": "(radicand: NumberInput, options?: SimplifyRadicalOptions): RadicalResult",
+            "returnType": "RadicalResult"
+          }
+        ],
+        "createIntervalSet": [
+          {
+            "signature": "(input: string | readonly RealIntervalInput[], options?: CreateIntervalSetOptions): IntervalSetEntity",
+            "returnType": "IntervalSetEntity"
+          }
+        ],
+        "computeIntervalOp": [
+          {
+            "signature": "(a: IntervalSetInput, op: IntervalOpKind, b?: IntervalSetInput, options?: CreateIntervalSetOptions): IntervalSetEntity",
+            "returnType": "IntervalSetEntity"
+          }
+        ],
+        "simplifyExpression": [
+          {
+            "signature": "(exprOrAst: string | ExprNode): SimplifiedExpressionResult",
+            "returnType": "SimplifiedExpressionResult"
+          }
+        ],
+        "expandExpression": [
+          {
+            "signature": "(exprOrAst: string | ExprNode): SimplifiedExpressionResult",
+            "returnType": "SimplifiedExpressionResult"
+          }
+        ],
+        "formatLatex": [
+          {
+            "signature": "(target: string | ExprNode | PolynomialEntity | IntervalSetEntity | BigRat): string",
+            "returnType": "string"
+          }
+        ],
+        "createPolynomial": [
+          {
+            "signature": "(coeffsOrExpr: readonly NumberInput[] | string, options?: CreatePolynomialOptions): PolynomialEntity",
+            "returnType": "PolynomialEntity"
+          }
+        ],
+        "computePolynomial": [
+          {
+            "signature": "(polyInput: PolynomialInput, options?: ComputePolynomialOptions): PolynomialAnalysisResult",
+            "returnType": "PolynomialAnalysisResult"
+          }
+        ],
+        "computePolynomialOp": [
+          {
+            "signature": "(aInput: PolynomialInput, op: PolynomialOpKind, bInput: PolynomialInput): PolynomialOpResult",
+            "returnType": "PolynomialOpResult"
+          }
+        ],
+        "solveEquation": [
+          {
+            "signature": "(target: string | PolynomialEntity | QuadraticSpec, options?: SolveEquationOptions): EquationSolveResult",
+            "returnType": "EquationSolveResult"
+          }
+        ],
+        "solveInequality": [
+          {
+            "signature": "(input: string | readonly string[], options?: SolveInequalityOptions): InequalitySolveResult",
+            "returnType": "InequalitySolveResult"
+          }
+        ],
+        "solveSystem": [
+          {
+            "signature": "(equations: readonly string[] | LinearSystemMatrixSpec, options?: SolveSystemOptions): SystemSolveResult",
+            "returnType": "SystemSolveResult"
+          }
+        ],
+        "solveExpLogEquation": [
+          {
+            "signature": "(target: string, options?: ExpLogEquationOptions): ExpLogEquationResult",
+            "returnType": "ExpLogEquationResult"
+          }
+        ],
+        "solveExpLogInequality": [
+          {
+            "signature": "(input: string | readonly string[], options?: ExpLogInequalityOptions): ExpLogInequalityResult",
+            "returnType": "ExpLogInequalityResult"
+          }
+        ],
+        "computeCoord2D": [
+          {
+            "signature": "(input: Coord2DInput, options?: ComputeCoord2DOptions): Coord2DResult",
+            "returnType": "Coord2DResult"
+          }
+        ],
+        "computeLineParabola": [
+          {
+            "signature": "(spec: LineParabolaInput, options?: LineParabolaOptions): LineParabolaResult",
+            "returnType": "LineParabolaResult"
+          }
+        ],
+        "computeAlgebraicExtremum": [
+          {
+            "signature": "(expr: string, options?: AlgebraicExtremumOptions): AlgebraicExtremumResult",
+            "returnType": "AlgebraicExtremumResult"
+          }
+        ],
+        "verifyInequality": [
+          {
+            "signature": "(input: string | InequalityTemplateSpec, options?: VerifyInequalityOptions): VerifyInequalityResult",
+            "returnType": "VerifyInequalityResult"
+          }
+        ],
+        "computeQuadraticSignCondition": [
+          {
+            "signature": "(target: QuadraticSignTarget, options?: QuadraticSignConditionOptions): QuadraticSignConditionResult",
+            "returnType": "QuadraticSignConditionResult"
+          }
+        ],
+        "computeLinearFeasibleRegion": [
+          {
+            "signature": "(constraints: readonly LinearConstraintInput[], options?: LinearFeasibleRegionOptions): LinearFeasibleRegionResult",
+            "returnType": "LinearFeasibleRegionResult"
+          }
+        ],
+        "solveLinearProgram2D": [
+          {
+            "signature": "(spec: LinearProgram2DSpec, options?: LinearProgram2DOptions): LinearProgram2DResult",
+            "returnType": "LinearProgram2DResult"
+          }
+        ],
+        "convertAngle": [
+          {
+            "signature": "(input: NumberInput | string, options?: ConvertAngleOptions): ConvertAngleResult",
+            "returnType": "ConvertAngleResult"
+          }
+        ],
+        "computePeriod": [
+          {
+            "signature": "(target: ScalarTarget, options?: ComputePeriodOptions): PeriodResult",
+            "returnType": "PeriodResult"
+          }
+        ],
+        "transformTrig": [
+          {
+            "signature": "(expr: string, options?: TrigTransformOptions): TrigTransformResult",
+            "returnType": "TrigTransformResult"
+          }
+        ],
+        "solveTrigEquation": [
+          {
+            "signature": "(target: string, options?: TrigEquationOptions): TrigEquationResult",
+            "returnType": "TrigEquationResult"
+          }
+        ],
+        "createSequence": [
+          {
+            "signature": "(spec: SequenceSpec, options?: CreateSequenceOptions): SequenceEntity",
+            "returnType": "SequenceEntity"
+          }
+        ],
+        "computeSequenceAnalysis": [
+          {
+            "signature": "(target: SequenceTarget, options?: SequenceAnalysisOptions): SequenceAnalysisResult",
+            "returnType": "SequenceAnalysisResult"
+          }
+        ],
+        "computeProgression": [
+          {
+            "signature": "(spec: ProgressionSpec, options?: ProgressionOptions): ProgressionResult",
+            "returnType": "ProgressionResult"
+          }
+        ],
+        "computeFiniteDifferences": [
+          {
+            "signature": "(targetOrValues: SequenceEntity | readonly (number | string | BigRat)[], options?: FiniteDifferencesOptions): FiniteDifferencesResult",
+            "returnType": "FiniteDifferencesResult"
+          }
+        ],
+        "transformSequence": [
+          {
+            "signature": "(seq: SequenceEntity, spec: SequenceTransformSpec): SequenceEntity",
+            "returnType": "SequenceEntity"
+          }
+        ],
+        "convertRepeatingDecimal": [
+          {
+            "signature": "(input: string): RepeatingDecimalResult",
+            "returnType": "RepeatingDecimalResult"
+          }
+        ],
+        "checkProgression": [
+          {
+            "signature": "(items: readonly (number | string)[], options?: { readonly variable?: string | undefined; }): CheckProgressionResult",
+            "returnType": "CheckProgressionResult"
+          }
+        ],
+        "computeSequenceSum": [
+          {
+            "signature": "(spec: SequenceSumSpec): SequenceSumResult",
+            "returnType": "SequenceSumResult"
+          }
+        ],
+        "findSequenceIndex": [
+          {
+            "signature": "(seq: SequenceEntity, options: FindSequenceIndexOptions): number | null",
+            "returnType": "number | null"
+          }
+        ],
+        "verifyInduction": [
+          {
+            "signature": "(spec: InductionSpec): InductionResult",
+            "returnType": "InductionResult"
+          }
+        ],
+        "computeIterativeSequence": [
+          {
+            "signature": "(fnOrExpr: string | ((x: number) => number), options: IterativeSequenceOptions): IterativeSequenceResult",
+            "returnType": "IterativeSequenceResult"
+          }
+        ],
+        "solveLinearFractionalSequence": [
+          {
+            "signature": "(spec: LinearFractionalSeqSpec, options?: { readonly count?: number | undefined; }): LinearFractionalSeqResult",
+            "returnType": "LinearFractionalSeqResult"
+          }
+        ],
+        "computeStolzLimit": [
+          {
+            "signature": "(aSeqOrFn: SequenceEntity | ((n: number) => number), bSeqOrFn: SequenceEntity | ((n: number) => number), options?: { readonly nValues?: readonly number[] | undefined; readonly tolerance?: number | undefined; }): StolzLimitResult",
+            "returnType": "StolzLimitResult"
+          }
+        ],
+        "computeRiemannLimit": [
+          {
+            "signature": "(fExprOrFn: string | ((x: number) => number), options?: { readonly range?: readonly [number, number] | undefined; readonly steps?: number | undefined; }): RiemannLimitResult",
+            "returnType": "RiemannLimitResult"
+          }
+        ],
+        "computeSequenceAsymptotic": [
+          {
+            "signature": "(target: SequenceEntity | string, options?: { readonly n1?: number | undefined; readonly n2?: number | undefined; }): SequenceAsymptoticResult",
+            "returnType": "SequenceAsymptoticResult"
+          }
+        ],
+        "computeComplex": [
+          {
+            "signature": "(input: ComplexInput, options?: ComputeComplexOptions): ComplexAnalysisResult",
+            "returnType": "ComplexAnalysisResult"
+          }
+        ],
+        "computeComplexLocus": [
+          {
+            "signature": "(locusInput: ComplexLocusInput, options?: ComputeComplexLocusOptions): ComplexLocusResult",
+            "returnType": "ComplexLocusResult"
+          }
+        ],
+        "computeContinuousDistribution": [
+          {
+            "signature": "(spec: ProbabilityTarget | ContinuousDistributionFamilySpec, options?: ComputeContinuousDistributionOptions): ContinuousDistributionResult",
+            "returnType": "ContinuousDistributionResult"
+          }
+        ],
+        "welfordStats": [
+          {
+            "signature": "(values: readonly number[]): Readonly<{ n: number; mean: number; m2: number; varPop: number; varSample: number; }>",
+            "returnType": "Readonly<{ n: number; mean: number; m2: number; varPop: number; varSample: number; }>"
+          }
+        ],
+        "encodeJson": [
+          {
+            "signature": "(target: unknown): string",
+            "returnType": "string"
+          }
+        ],
+        "decodeJson": [
+          {
+            "signature": "<T = unknown>(json: string): Readonly<T>",
+            "returnType": "Readonly<T>"
+          }
+        ],
+        "exportTable": [
+          {
+            "signature": "(records: readonly Record<string, string | number | boolean | null>[], options?: TableOptions): Table",
+            "returnType": "Table"
+          }
+        ],
+        "exportDelimited": [
+          {
+            "signature": "(tableOrRecords: Table | readonly Record<string, string | number | boolean | null>[], options?: DelimitedOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "buildVariationModel": [
+          {
+            "signature": "(targetOrTable: VariationTableResult | EvaluableTarget, range?: readonly [number, number]): VariationModel",
+            "returnType": "VariationModel"
+          }
+        ],
+        "buildSignTable": [
+          {
+            "signature": "(target: EvaluableTarget, range?: readonly [number, number]): Table",
+            "returnType": "Table"
+          }
+        ],
+        "buildPiecewiseTable": [
+          {
+            "signature": "(piecewise: PiecewiseEntity): Table",
+            "returnType": "Table"
+          }
+        ],
+        "VariationModel": [
+          {
+            "signature": "VariationModel"
+          }
+        ],
+        "parseExpression": [
+          {
+            "signature": "(expr: string): ExprNode",
+            "returnType": "ExprNode"
+          }
+        ],
+        "evaluateAst": [
+          {
+            "signature": "(node: ExprNode, vars?: Readonly<Record<string, number>>, angleUnit?: \"rad\" | \"deg\"): number",
+            "returnType": "number"
+          }
+        ],
+        "compileExpression": [
+          {
+            "signature": "(expr: string, angleUnit?: \"rad\" | \"deg\"): (vars?: Readonly<Record<string, number>>) => number",
+            "returnType": "(vars?: Readonly<Record<string, number>>) => number"
+          }
+        ],
+        "extractVariables": [
+          {
+            "signature": "(node: ExprNode): readonly string[]",
+            "returnType": "readonly string[]"
+          }
+        ],
+        "MAX_EXPRESSION_LENGTH": [
+          {
+            "signature": "512"
+          }
+        ],
+        "MAX_AST_DEPTH": [
+          {
+            "signature": "32"
+          }
+        ],
+        "ExprNode": [
+          {
+            "signature": "ExprNode"
+          }
+        ],
+        "FastCalcError": [
+          {
+            "signature": "typeof FastCalcError"
+          }
+        ],
+        "FASTCALC_ERROR_CODES": [
+          {
+            "signature": "Readonly<Record<ErrorCode, ErrorCode>>"
+          }
+        ],
+        "isFastCalcError": [
+          {
+            "signature": "(value: unknown): value is FastCalcError",
+            "returnType": "boolean"
+          }
+        ],
+        "isFastCalcErrorCode": [
+          {
+            "signature": "(value: unknown): value is ErrorCode",
+            "returnType": "boolean"
+          }
+        ],
+        "buildScene": [
+          {
+            "signature": "(input?: BuildSceneInput, options?: SceneOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "createSceneBuilder": [
+          {
+            "signature": "(options?: SceneOptions): SceneBuilder",
+            "returnType": "SceneBuilder"
+          }
+        ],
+        "renderSvg": [
+          {
+            "signature": "(scene: SceneIR, options?: SvgRenderOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "SvgDriver": [
+          {
+            "signature": "typeof SvgDriver"
+          }
+        ],
+        "renderCanvas": [
+          {
+            "signature": "(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+            "returnType": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasDriver": [
+          {
+            "signature": "typeof CanvasDriver"
+          }
+        ],
+        "createFunction": [
+          {
+            "signature": "(exprOrFn: string | ScalarFn, options?: CreateFunctionOptions): FunctionEntity",
+            "returnType": "FunctionEntity"
+          }
+        ],
+        "createPiecewise": [
+          {
+            "signature": "(branches: readonly PiecewiseBranchInput[], options?: CreatePiecewiseOptions): PiecewiseEntity",
+            "returnType": "PiecewiseEntity"
+          }
+        ],
+        "createParametric": [
+          {
+            "signature": "(xExprOrFn: string | ScalarFn, yExprOrFn: string | ScalarFn, options?: CreateParametricOptions): ParametricEntity",
+            "returnType": "ParametricEntity"
+          }
+        ],
+        "createPolar": [
+          {
+            "signature": "(rExprOrFn: string | ScalarFn, options?: CreatePolarOptions): PolarEntity",
+            "returnType": "PolarEntity"
+          }
+        ],
+        "createImplicit": [
+          {
+            "signature": "(exprOrFn: string | ((x: number, y: number, params?: Readonly<Record<string, number>>) => number), options?: CreateImplicitOptions): ImplicitEntity",
+            "returnType": "ImplicitEntity"
+          }
+        ],
+        "createConic": [
+          {
+            "signature": "(spec: CreateConicSpec, options?: CreateConicOptions): ConicEntity",
+            "returnType": "ConicEntity"
+          }
+        ],
+        "createPolyline": [
+          {
+            "signature": "(points: readonly Point2D[], options?: CreatePolylineOptions): PolylineEntity",
+            "returnType": "PolylineEntity"
+          }
+        ],
+        "createSpline": [
+          {
+            "signature": "(points: readonly Point2D[], options?: CreateSplineOptions): SplineEntity",
+            "returnType": "SplineEntity"
+          }
+        ],
+        "createAccumulation": [
+          {
+            "signature": "(integrand: string | ScalarFn | FunctionEntity | PiecewiseEntity, options?: CreateAccumulationOptions): FunctionEntity",
+            "returnType": "FunctionEntity"
+          }
+        ],
+        "createComposite": [
+          {
+            "signature": "(outer: string | ScalarFn | FunctionEntity | PiecewiseEntity, inner: string | ScalarFn | FunctionEntity | PiecewiseEntity, options?: CreateCompositeOptions): FunctionEntity",
+            "returnType": "FunctionEntity"
+          }
+        ],
+        "createTransform": [
+          {
+            "signature": "(target: string | ScalarFn | FunctionEntity | PiecewiseEntity, transform: TransformInput, options?: CreateTransformOptions): FunctionEntity",
+            "returnType": "FunctionEntity"
+          }
+        ],
+        "derivePiecewiseBranch": [
+          {
+            "signature": "(piecewise: PiecewiseEntity, branchIndex: number, options?: DerivePiecewiseBranchOptions): FunctionEntity",
+            "returnType": "FunctionEntity"
+          }
+        ],
+        "deriveParams": [
+          {
+            "signature": "(target: string | FunctionEntity | ParametricEntity | PolarEntity | ImplicitEntity, provided?: Readonly<Record<string, number>>, excludeVars?: readonly string[]): DerivedParamsResult",
+            "returnType": "DerivedParamsResult"
+          }
+        ],
+        "formatNumber": [
+          {
+            "signature": "(value: number, options?: FormatNumberOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "ScalarFn": [
+          {
+            "signature": "ScalarFn"
+          }
+        ],
+        "FunctionEntity": [
+          {
+            "signature": "FunctionEntity"
+          }
+        ],
+        "PiecewiseBranch": [
+          {
+            "signature": "PiecewiseBranch"
+          }
+        ],
+        "PiecewiseEntity": [
+          {
+            "signature": "PiecewiseEntity"
+          }
+        ],
+        "ParametricEntity": [
+          {
+            "signature": "ParametricEntity"
+          }
+        ],
+        "PolarEntity": [
+          {
+            "signature": "PolarEntity"
+          }
+        ],
+        "ImplicitEntity": [
+          {
+            "signature": "ImplicitEntity"
+          }
+        ],
+        "ConicType": [
+          {
+            "signature": "ConicType"
+          }
+        ],
+        "ConicEntity": [
+          {
+            "signature": "ConicEntity"
+          }
+        ],
+        "PolylineEntity": [
+          {
+            "signature": "PolylineEntity"
+          }
+        ],
+        "SplineMode": [
+          {
+            "signature": "SplineMode"
+          }
+        ],
+        "SplineEntity": [
+          {
+            "signature": "SplineEntity"
+          }
+        ],
+        "CreateFunctionOptions": [
+          {
+            "signature": "CreateFunctionOptions"
+          }
+        ],
+        "PiecewiseBranchInput": [
+          {
+            "signature": "PiecewiseBranchInput"
+          }
+        ],
+        "CreatePiecewiseOptions": [
+          {
+            "signature": "CreatePiecewiseOptions"
+          }
+        ],
+        "CreateParametricOptions": [
+          {
+            "signature": "CreateParametricOptions"
+          }
+        ],
+        "CreatePolarOptions": [
+          {
+            "signature": "CreatePolarOptions"
+          }
+        ],
+        "CreateImplicitOptions": [
+          {
+            "signature": "CreateImplicitOptions"
+          }
+        ],
+        "CreateConicSpec": [
+          {
+            "signature": "CreateConicSpec"
+          }
+        ],
+        "CreateConicOptions": [
+          {
+            "signature": "CreateConicOptions"
+          }
+        ],
+        "CreatePolylineOptions": [
+          {
+            "signature": "CreatePolylineOptions"
+          }
+        ],
+        "CreateSplineOptions": [
+          {
+            "signature": "CreateSplineOptions"
+          }
+        ],
+        "CreateAccumulationOptions": [
+          {
+            "signature": "CreateAccumulationOptions"
+          }
+        ],
+        "CreateCompositeOptions": [
+          {
+            "signature": "CreateCompositeOptions"
+          }
+        ],
+        "TransformKind": [
+          {
+            "signature": "TransformKind"
+          }
+        ],
+        "CreateTransformOptions": [
+          {
+            "signature": "CreateTransformOptions"
+          }
+        ],
+        "DerivePiecewiseBranchOptions": [
+          {
+            "signature": "DerivePiecewiseBranchOptions"
+          }
+        ],
+        "DerivedParamsResult": [
+          {
+            "signature": "DerivedParamsResult"
+          }
+        ],
+        "FormatNumberOptions": [
+          {
+            "signature": "FormatNumberOptions"
+          }
+        ],
+        "computeArea": [
+          {
+            "signature": "(target: EvaluableTarget | PolarEntity, options: ComputeAreaOptions): AreaResult",
+            "returnType": "AreaResult"
+          }
+        ],
+        "computeDomain": [
+          {
+            "signature": "(target: EvaluableTarget, options?: ComputeDomainOptions): DomainResult",
+            "returnType": "DomainResult"
+          }
+        ],
+        "computeLineRelation": [
+          {
+            "signature": "(target: EvaluableTarget | LineSpec, options: ComputeLineRelationOptions): LineRelationResult",
+            "returnType": "LineRelationResult"
+          }
+        ],
+        "computeValueTable": [
+          {
+            "signature": "(target: EvaluableTarget, options?: ComputeValueTableOptions): ValueTableResult",
+            "returnType": "ValueTableResult"
+          }
+        ],
+        "computeSymmetry": [
+          {
+            "signature": "(target: EvaluableTarget, options?: ComputeSymmetryOptions): SymmetryResult",
+            "returnType": "SymmetryResult"
+          }
+        ],
+        "computeSummary": [
+          {
+            "signature": "(target: EvaluableTarget, options?: ComputeSummaryOptions): SummaryResult",
+            "returnType": "SummaryResult"
+          }
+        ],
+        "computeIntegral": [
+          {
+            "signature": "(target: EvaluableTarget, options: ComputeIntegralOptions): IntegralResult",
+            "returnType": "IntegralResult"
+          }
+        ],
+        "computeRiemann": [
+          {
+            "signature": "(target: EvaluableTarget, options: ComputeRiemannOptions): RiemannResult",
+            "returnType": "RiemannResult"
+          }
+        ],
+        "computeArcLength": [
+          {
+            "signature": "(target: EvaluableTarget | ParametricEntity | PolarEntity, options?: ComputeArcLengthOptions): ArcLengthResult",
+            "returnType": "ArcLengthResult"
+          }
+        ],
+        "computeAsymptotes": [
+          {
+            "signature": "(target: EvaluableTarget, options?: ComputeAsymptotesOptions): AsymptotesResult",
+            "returnType": "AsymptotesResult"
+          }
+        ],
+        "computeCentroid": [
+          {
+            "signature": "(target: EvaluableTarget, options: ComputeCentroidOptions): CentroidResult",
+            "returnType": "CentroidResult"
+          }
+        ],
+        "computeConcavity": [
+          {
+            "signature": "(target: EvaluableTarget, options: ComputeConcavityOptions): ConcavityResult",
+            "returnType": "ConcavityResult"
+          }
+        ],
+        "computeConic": [
+          {
+            "signature": "(conic: ConicEntity, options?: ComputeConicOptions): ConicAnalysisResult",
+            "returnType": "FullConicAnalysisResult"
+          }
+        ],
+        "computeCurveIntersections": [
+          {
+            "signature": "(fTarget: EvaluableTarget, gTarget: EvaluableTarget, options: ComputeCurveIntersectionsOptions): readonly Point2D[]",
+            "returnType": "readonly Point2D[]"
+          }
+        ],
+        "computeCurvePath": [
+          {
+            "signature": "(target: EvaluableTarget | ParametricEntity | PolarEntity | SplineEntity | ImplicitEntity | ConicEntity, options?: ComputeCurvePathOptions): readonly Point2D[]",
+            "returnType": "readonly Point2D[]"
+          }
+        ],
+        "computeDifferentiability": [
+          {
+            "signature": "(target: EvaluableTarget, options: ComputeDifferentiabilityOptions): DifferentiabilityResult",
+            "returnType": "DifferentiabilityResult"
+          }
+        ],
+        "computeInverse": [
+          {
+            "signature": "(target: EvaluableTarget, options?: ComputeInverseOptions): InverseResult",
+            "returnType": "InverseResult"
+          }
+        ],
+        "computeKinematics": [
+          {
+            "signature": "(target: ParametricEntity | EvaluableTarget, options: ComputeKinematicsOptions): KinematicsResult",
+            "returnType": "KinematicsResult"
+          }
+        ],
+        "computeNormal": [
+          {
+            "signature": "(target: EvaluableTarget, options: ComputeNormalOptions): LineEquationResult",
+            "returnType": "LineEquationResult"
+          }
+        ],
+        "computeOptimum": [
+          {
+            "signature": "(target: EvaluableTarget, options: ComputeOptimumOptions): OptimumResult",
+            "returnType": "OptimumResult"
+          }
+        ],
+        "computeParamCondition": [
+          {
+            "signature": "(exprOrFn: string | ScalarFn | FunctionEntity, options: ComputeParamConditionOptions): ParamConditionResult",
+            "returnType": "ParamConditionResult"
+          }
+        ],
+        "computeParametricAnalysis": [
+          {
+            "signature": "(entity: ParametricEntity, options?: ComputeParametricAnalysisOptions): ParametricAnalysisResult",
+            "returnType": "ParametricAnalysisResult"
+          }
+        ],
+        "computeSolid": [
+          {
+            "signature": "(target: EvaluableTarget, options: ComputeSolidOptions): SolidResult",
+            "returnType": "SolidResult"
+          }
+        ],
+        "computeSolutionsAt": [
+          {
+            "signature": "(target: EvaluableTarget, options: ComputeSolutionsAtOptions): readonly number[]",
+            "returnType": "readonly number[]"
+          }
+        ],
+        "computeSpecialPoints": [
+          {
+            "signature": "(target: EvaluableTarget, options: ComputeSpecialPointsOptions): SpecialPointsResult",
+            "returnType": "SpecialPointsResult"
+          }
+        ],
+        "computeSurfaceArea": [
+          {
+            "signature": "(target: EvaluableTarget, options: ComputeSurfaceAreaOptions): SurfaceAreaResult",
+            "returnType": "SurfaceAreaResult"
+          }
+        ],
+        "computeTangents": [
+          {
+            "signature": "(target: EvaluableTarget | PolarEntity, options: ComputeTangentsOptions): LineEquationResult",
+            "returnType": "LineEquationResult"
+          }
+        ],
+        "computeTaylor": [
+          {
+            "signature": "(target: EvaluableTarget, options?: ComputeTaylorOptions): TaylorResult",
+            "returnType": "TaylorResult"
+          }
+        ],
+        "computeVariationTable": [
+          {
+            "signature": "(target: EvaluableTarget, options?: ComputeVariationTableOptions): VariationTableResult",
+            "returnType": "VariationTableResult"
+          }
+        ],
+        "solveOdeRk4": [
+          {
+            "signature": "(rhs: OdeRhs, options: SolveOdeRk4Options): OdeResult",
+            "returnType": "OdeResult"
+          }
+        ],
+        "solveOde": [
+          {
+            "signature": "(rhs: OdeRhs, options: SolveOdeOptions): OdeResult",
+            "returnType": "OdeResult"
+          }
+        ],
+        "computeRange": [
+          {
+            "signature": "(target: ScalarTarget, options?: ComputeRangeOptions): RangeResult",
+            "returnType": "RangeResult"
+          }
+        ],
+        "computeDerivative": [
+          {
+            "signature": "(target: ScalarTarget, options?: ComputeDerivativeOptions): DerivativeResult",
+            "returnType": "DerivativeResult"
+          }
+        ],
+        "deriveDerivative": [
+          {
+            "signature": "(target: ScalarTarget, options?: DeriveDerivativeOptions): FunctionEntity",
+            "returnType": "FunctionEntity"
+          }
+        ],
+        "computeDifferential": [
+          {
+            "signature": "(target: ScalarTarget, options?: ComputeDifferentialOptions): DifferentialResult",
+            "returnType": "DifferentialResult"
+          }
+        ],
+        "solveTangentLines": [
+          {
+            "signature": "(target: ScalarTarget, options: SolveTangentLinesOptions): TangentLinesResult",
+            "returnType": "TangentLinesResult"
+          }
+        ],
+        "solveParametricCalculus": [
+          {
+            "signature": "(target: string | ParametricCalculusSpec, options?: SolveParametricCalculusOptions): ParametricCalculusResult",
+            "returnType": "ParametricCalculusResult"
+          }
+        ],
+        "computeLimit": [
+          {
+            "signature": "(target: ScalarTarget, options: ComputeLimitOptions): LimitResult",
+            "returnType": "LimitResult"
+          }
+        ],
+        "computeContinuity": [
+          {
+            "signature": "(target: ScalarTarget, options: ComputeContinuityOptions): ContinuityResult",
+            "returnType": "ContinuityResult"
+          }
+        ],
+        "computeSequenceLimit": [
+          {
+            "signature": "(target: SequenceTarget, options?: ComputeSequenceLimitOptions): SequenceLimitResult",
+            "returnType": "SequenceLimitResult"
+          }
+        ],
+        "computeIntervalContinuity": [
+          {
+            "signature": "(target: ScalarTarget, options: ComputeIntervalContinuityOptions): IntervalContinuityResult",
+            "returnType": "IntervalContinuityResult"
+          }
+        ],
+        "verifyIntermediateValue": [
+          {
+            "signature": "(target: ScalarTarget, options: VerifyIntermediateValueOptions): IntermediateValueResult",
+            "returnType": "IntermediateValueResult"
+          }
+        ],
+        "LimitStatus": [
+          {
+            "signature": "LimitStatus"
+          }
+        ],
+        "ComputeLimitOptions": [
+          {
+            "signature": "ComputeLimitOptions"
+          }
+        ],
+        "LimitResult": [
+          {
+            "signature": "LimitResult"
+          }
+        ],
+        "ComputeContinuityOptions": [
+          {
+            "signature": "ComputeContinuityOptions"
+          }
+        ],
+        "ContinuityResult": [
+          {
+            "signature": "ContinuityResult"
+          }
+        ],
+        "EvaluableTarget": [
+          {
+            "signature": "EvaluableTarget"
+          }
+        ],
+        "ComputeAreaOptions": [
+          {
+            "signature": "ComputeAreaOptions"
+          }
+        ],
+        "AreaResult": [
+          {
+            "signature": "AreaResult"
+          }
+        ],
+        "ComputeDomainOptions": [
+          {
+            "signature": "ComputeDomainOptions"
+          }
+        ],
+        "DomainResult": [
+          {
+            "signature": "DomainResult"
+          }
+        ],
+        "LineSpec": [
+          {
+            "signature": "LineSpec"
+          }
+        ],
+        "ComputeLineRelationOptions": [
+          {
+            "signature": "ComputeLineRelationOptions"
+          }
+        ],
+        "LineRelationResult": [
+          {
+            "signature": "LineRelationResult"
+          }
+        ],
+        "ComputeValueTableOptions": [
+          {
+            "signature": "ComputeValueTableOptions"
+          }
+        ],
+        "ValueTableRow": [
+          {
+            "signature": "ValueTableRow"
+          }
+        ],
+        "ValueTableResult": [
+          {
+            "signature": "ValueTableResult"
+          }
+        ],
+        "ComputeSymmetryOptions": [
+          {
+            "signature": "ComputeSymmetryOptions"
+          }
+        ],
+        "SymmetryResult": [
+          {
+            "signature": "SymmetryResult"
+          }
+        ],
+        "ComputeSummaryOptions": [
+          {
+            "signature": "ComputeSummaryOptions"
+          }
+        ],
+        "SummaryResult": [
+          {
+            "signature": "SummaryResult"
+          }
+        ],
+        "ComputeIntegralOptions": [
+          {
+            "signature": "ComputeIntegralOptions"
+          }
+        ],
+        "IntegralResult": [
+          {
+            "signature": "IntegralResult"
+          }
+        ],
+        "RiemannMethod": [
+          {
+            "signature": "RiemannMethod"
+          }
+        ],
+        "ComputeRiemannOptions": [
+          {
+            "signature": "ComputeRiemannOptions"
+          }
+        ],
+        "RiemannInterval": [
+          {
+            "signature": "RiemannInterval"
+          }
+        ],
+        "RiemannResult": [
+          {
+            "signature": "RiemannResult"
+          }
+        ],
+        "ComputeArcLengthOptions": [
+          {
+            "signature": "ComputeArcLengthOptions"
+          }
+        ],
+        "ArcLengthResult": [
+          {
+            "signature": "ArcLengthResult"
+          }
+        ],
+        "ComputeAsymptotesOptions": [
+          {
+            "signature": "ComputeAsymptotesOptions"
+          }
+        ],
+        "ObliqueAsymptote": [
+          {
+            "signature": "ObliqueAsymptote"
+          }
+        ],
+        "AsymptotesResult": [
+          {
+            "signature": "AsymptotesResult"
+          }
+        ],
+        "ComputeCentroidOptions": [
+          {
+            "signature": "ComputeCentroidOptions"
+          }
+        ],
+        "CentroidResult": [
+          {
+            "signature": "CentroidResult"
+          }
+        ],
+        "ConcavityInterval": [
+          {
+            "signature": "ConcavityInterval"
+          }
+        ],
+        "ComputeConcavityOptions": [
+          {
+            "signature": "ComputeConcavityOptions"
+          }
+        ],
+        "ConcavityResult": [
+          {
+            "signature": "ConcavityResult"
+          }
+        ],
+        "ConicAnalysisResult": [
+          {
+            "signature": "FullConicAnalysisResult"
+          }
+        ],
+        "ComputeCurveIntersectionsOptions": [
+          {
+            "signature": "ComputeCurveIntersectionsOptions"
+          }
+        ],
+        "ComputeCurvePathOptions": [
+          {
+            "signature": "ComputeCurvePathOptions"
+          }
+        ],
+        "ComputeDifferentiabilityOptions": [
+          {
+            "signature": "ComputeDifferentiabilityOptions"
+          }
+        ],
+        "DifferentiabilityResult": [
+          {
+            "signature": "DifferentiabilityResult"
+          }
+        ],
+        "ComputeInverseOptions": [
+          {
+            "signature": "ComputeInverseOptions"
+          }
+        ],
+        "InverseResult": [
+          {
+            "signature": "InverseResult"
+          }
+        ],
+        "ComputeKinematicsOptions": [
+          {
+            "signature": "ComputeKinematicsOptions"
+          }
+        ],
+        "KinematicsResult": [
+          {
+            "signature": "KinematicsResult"
+          }
+        ],
+        "ComputeNormalOptions": [
+          {
+            "signature": "ComputeNormalOptions"
+          }
+        ],
+        "LineEquationResult": [
+          {
+            "signature": "LineEquationResult"
+          }
+        ],
+        "ComputeOptimumOptions": [
+          {
+            "signature": "ComputeOptimumOptions"
+          }
+        ],
+        "OptimumResult": [
+          {
+            "signature": "OptimumResult"
+          }
+        ],
+        "ComputeParamConditionOptions": [
+          {
+            "signature": "ComputeParamConditionOptions"
+          }
+        ],
+        "ParamConditionResult": [
+          {
+            "signature": "ParamConditionResult"
+          }
+        ],
+        "ComputeParametricAnalysisOptions": [
+          {
+            "signature": "ComputeParametricAnalysisOptions"
+          }
+        ],
+        "ParametricAnalysisResult": [
+          {
+            "signature": "ParametricAnalysisResult"
+          }
+        ],
+        "ComputeSolidOptions": [
+          {
+            "signature": "ComputeSolidOptions"
+          }
+        ],
+        "SolidResult": [
+          {
+            "signature": "SolidResult"
+          }
+        ],
+        "ComputeSolutionsAtOptions": [
+          {
+            "signature": "ComputeSolutionsAtOptions"
+          }
+        ],
+        "ComputeSpecialPointsOptions": [
+          {
+            "signature": "ComputeSpecialPointsOptions"
+          }
+        ],
+        "SpecialPointsResult": [
+          {
+            "signature": "SpecialPointsResult"
+          }
+        ],
+        "ComputeSurfaceAreaOptions": [
+          {
+            "signature": "ComputeSurfaceAreaOptions"
+          }
+        ],
+        "SurfaceAreaResult": [
+          {
+            "signature": "SurfaceAreaResult"
+          }
+        ],
+        "ComputeTangentsOptions": [
+          {
+            "signature": "ComputeTangentsOptions"
+          }
+        ],
+        "ComputeTaylorOptions": [
+          {
+            "signature": "ComputeTaylorOptions"
+          }
+        ],
+        "TaylorResult": [
+          {
+            "signature": "TaylorResult"
+          }
+        ],
+        "VariationInterval": [
+          {
+            "signature": "VariationInterval"
+          }
+        ],
+        "VariationPoint": [
+          {
+            "signature": "VariationPoint"
+          }
+        ],
+        "ComputeVariationTableOptions": [
+          {
+            "signature": "ComputeVariationTableOptions"
+          }
+        ],
+        "VariationTableResult": [
+          {
+            "signature": "VariationTableResult"
+          }
+        ],
+        "OdeRhs": [
+          {
+            "signature": "OdeRhs"
+          }
+        ],
+        "SlopeFieldOptions": [
+          {
+            "signature": "SlopeFieldOptions"
+          }
+        ],
+        "SlopeFieldPoint": [
+          {
+            "signature": "SlopeFieldPoint"
+          }
+        ],
+        "SolveOdeRk4Options": [
+          {
+            "signature": "SolveOdeRk4Options"
+          }
+        ],
+        "OdeResult": [
+          {
+            "signature": "OdeResult"
+          }
+        ],
+        "SolveOdeOptions": [
+          {
+            "signature": "SolveOdeOptions"
+          }
+        ],
+        "computeAntiderivative": [
+          {
+            "signature": "(target: ScalarTarget, options?: ComputeAntiderivativeOptions): AntiderivativeResult",
+            "returnType": "AntiderivativeResult"
+          }
+        ],
+        "deriveAntiderivative": [
+          {
+            "signature": "(target: ScalarTarget, options?: DeriveAntiderivativeOptions): FunctionEntity",
+            "returnType": "FunctionEntity"
+          }
+        ],
+        "computeCrossSectionVolume": [
+          {
+            "signature": "(target: ScalarTarget, options: ComputeCrossSectionVolumeOptions): CrossSectionVolumeResult",
+            "returnType": "CrossSectionVolumeResult"
+          }
+        ],
+        "solveIntegralEquation": [
+          {
+            "signature": "(specOrEquation: string | SolveIntegralEquationSpec, optionsArg?: SolveIntegralEquationOptions): IntegralEquationResult",
+            "returnType": "IntegralEquationResult"
+          }
+        ],
+        "computePolarAnalysis": [
+          {
+            "signature": "(polar: PolarEntity, options?: ComputePolarAnalysisOptions): PolarAnalysisResult",
+            "returnType": "PolarAnalysisResult"
+          }
+        ],
+        "computeImplicitAnalysis": [
+          {
+            "signature": "(target: ImplicitEntity | string, options?: ComputeImplicitAnalysisOptions): ImplicitAnalysisResult",
+            "returnType": "ImplicitAnalysisResult"
+          }
+        ],
+        "computeSimpleInterest": [
+          {
+            "signature": "(options: SimpleInterestOptions): SimpleInterestResult",
+            "returnType": "SimpleInterestResult"
+          }
+        ],
+        "computeCompoundInterest": [
+          {
+            "signature": "(options: CompoundInterestOptions): CompoundInterestResult",
+            "returnType": "CompoundInterestResult"
+          }
+        ],
+        "computeSavingsPlan": [
+          {
+            "signature": "(options: SavingsPlanOptions): SavingsPlanResult",
+            "returnType": "SavingsPlanResult"
+          }
+        ],
+        "computeLoanSchedule": [
+          {
+            "signature": "(options: LoanScheduleOptions): LoanScheduleResult",
+            "returnType": "LoanScheduleResult"
+          }
+        ],
+        "computeAnnuity": [
+          {
+            "signature": "(options: AnnuityOptions): AnnuityResult",
+            "returnType": "AnnuityResult"
+          }
+        ],
+        "compareFinancialPlans": [
+          {
+            "signature": "(planA: FinancialPlanSummary, planB: FinancialPlanSummary, options?: { readonly goal?: \"maximize-balance\" | \"minimize-cost\" | undefined; }): ComparePlansResult",
+            "returnType": "ComparePlansResult"
+          }
+        ],
+        "SimpleInterestOptions": [
+          {
+            "signature": "SimpleInterestOptions"
+          }
+        ],
+        "SimpleInterestResult": [
+          {
+            "signature": "SimpleInterestResult"
+          }
+        ],
+        "CompoundInterestOptions": [
+          {
+            "signature": "CompoundInterestOptions"
+          }
+        ],
+        "CompoundInterestResult": [
+          {
+            "signature": "CompoundInterestResult"
+          }
+        ],
+        "SavingsPlanOptions": [
+          {
+            "signature": "SavingsPlanOptions"
+          }
+        ],
+        "SavingsPlanResult": [
+          {
+            "signature": "SavingsPlanResult"
+          }
+        ],
+        "LoanScheduleOptions": [
+          {
+            "signature": "LoanScheduleOptions"
+          }
+        ],
+        "LoanScheduleRow": [
+          {
+            "signature": "LoanScheduleRow"
+          }
+        ],
+        "LoanScheduleResult": [
+          {
+            "signature": "LoanScheduleResult"
+          }
+        ],
+        "AnnuityOptions": [
+          {
+            "signature": "AnnuityOptions"
+          }
+        ],
+        "AnnuityResult": [
+          {
+            "signature": "AnnuityResult"
+          }
+        ],
+        "FinancialPlanSummary": [
+          {
+            "signature": "FinancialPlanSummary"
+          }
+        ],
+        "ComparePlansResult": [
+          {
+            "signature": "ComparePlansResult"
+          }
+        ],
+        "verifyMeanValueTheorem": [
+          {
+            "signature": "(target: ScalarTarget, options: MeanValueTheoremOptions): MeanValueTheoremResult",
+            "returnType": "MeanValueTheoremResult"
+          }
+        ],
+        "verifyDarbouxProperty": [
+          {
+            "signature": "(target: ScalarTarget, options: DarbouxOptions): DarbouxResult",
+            "returnType": "DarbouxResult"
+          }
+        ],
+        "computeTaylorRemainder": [
+          {
+            "signature": "(target: ScalarTarget, options: TaylorRemainderOptions): TaylorRemainderResult",
+            "returnType": "TaylorRemainderResult"
+          }
+        ],
+        "computeLhopitalSteps": [
+          {
+            "signature": "(numExpr: string, denExpr: string, options?: { readonly at?: number | undefined; readonly maxOrder?: number | undefined; }): LhopitalStepsResult",
+            "returnType": "LhopitalStepsResult"
+          }
+        ],
+        "computePolynomialInterpolation": [
+          {
+            "signature": "(spec: PolyInterpSpec): PolyInterpResult",
+            "returnType": "PolyInterpResult"
+          }
+        ],
+        "computeSturmRootsCount": [
+          {
+            "signature": "(coeffsAscending: readonly (number | string | BigRat)[], range: readonly [number, number]): SturmRootsResult",
+            "returnType": "SturmRootsResult"
+          }
+        ],
+        "verifyGaussLucasTheorem": [
+          {
+            "signature": "(coeffsAscending: readonly number[]): GaussLucasResult",
+            "returnType": "GaussLucasResult"
+          }
+        ],
+        "MeanValueTheoremOptions": [
+          {
+            "signature": "MeanValueTheoremOptions"
+          }
+        ],
+        "MeanValueTheoremResult": [
+          {
+            "signature": "MeanValueTheoremResult"
+          }
+        ],
+        "DarbouxOptions": [
+          {
+            "signature": "DarbouxOptions"
+          }
+        ],
+        "DarbouxResult": [
+          {
+            "signature": "DarbouxResult"
+          }
+        ],
+        "TaylorRemainderOptions": [
+          {
+            "signature": "TaylorRemainderOptions"
+          }
+        ],
+        "TaylorRemainderResult": [
+          {
+            "signature": "TaylorRemainderResult"
+          }
+        ],
+        "LhopitalStep": [
+          {
+            "signature": "LhopitalStep"
+          }
+        ],
+        "LhopitalStepsResult": [
+          {
+            "signature": "LhopitalStepsResult"
+          }
+        ],
+        "PolyInterpSpec": [
+          {
+            "signature": "PolyInterpSpec"
+          }
+        ],
+        "PolyInterpResult": [
+          {
+            "signature": "PolyInterpResult"
+          }
+        ],
+        "SturmRootsResult": [
+          {
+            "signature": "SturmRootsResult"
+          }
+        ],
+        "ComplexRoot": [
+          {
+            "signature": "ComplexRoot"
+          }
+        ],
+        "GaussLucasResult": [
+          {
+            "signature": "GaussLucasResult"
+          }
+        ],
+        "computeInfiniteSeries": [
+          {
+            "signature": "(termExprOrFn: IndexFn, options?: InfiniteSeriesOptions): InfiniteSeriesResult",
+            "returnType": "InfiniteSeriesResult"
+          }
+        ],
+        "computePowerSeries": [
+          {
+            "signature": "(coeffExprOrFn: IndexFn, options?: PowerSeriesOptions): PowerSeriesResult",
+            "returnType": "PowerSeriesResult"
+          }
+        ],
+        "computeFourierSeries": [
+          {
+            "signature": "(target: ScalarTarget, options?: FourierSeriesOptions): FourierSeriesResult",
+            "returnType": "FourierSeriesResult"
+          }
+        ],
+        "computeInfiniteProduct": [
+          {
+            "signature": "(termOrFactor: IndexFn, options?: InfiniteProductOptions): InfiniteProductResult",
+            "returnType": "InfiniteProductResult"
+          }
+        ],
+        "TestVerdict": [
+          {
+            "signature": "TestVerdict"
+          }
+        ],
+        "InfiniteSeriesOptions": [
+          {
+            "signature": "InfiniteSeriesOptions"
+          }
+        ],
+        "InfiniteSeriesResult": [
+          {
+            "signature": "InfiniteSeriesResult"
+          }
+        ],
+        "PowerSeriesOptions": [
+          {
+            "signature": "PowerSeriesOptions"
+          }
+        ],
+        "PowerSeriesResult": [
+          {
+            "signature": "PowerSeriesResult"
+          }
+        ],
+        "FourierSeriesOptions": [
+          {
+            "signature": "FourierSeriesOptions"
+          }
+        ],
+        "FourierSeriesResult": [
+          {
+            "signature": "FourierSeriesResult"
+          }
+        ],
+        "InfiniteProductOptions": [
+          {
+            "signature": "InfiniteProductOptions"
+          }
+        ],
+        "InfiniteProductResult": [
+          {
+            "signature": "InfiniteProductResult"
+          }
+        ],
+        "Identifier": [
+          {
+            "signature": "string"
+          }
+        ],
+        "CoreEntityKind": [
+          {
+            "signature": "CoreEntityKind"
+          }
+        ],
+        "BaseEntity": [
+          {
+            "signature": "BaseEntity<K>"
+          }
+        ],
+        "Payload": [
+          {
+            "signature": "Readonly<{ readonly kind: K; } & T>"
+          }
+        ],
+        "MathValue": [
+          {
+            "signature": "MathValue"
+          }
+        ],
+        "BigRat": [
+          {
+            "signature": "BigRat"
+          }
+        ],
+        "AbortSignalLike": [
+          {
+            "signature": "AbortSignalLike"
+          }
+        ],
+        "ErrorCode": [
+          {
+            "signature": "ErrorCode"
+          }
+        ],
+        "ErrorDetails": [
+          {
+            "signature": "Readonly<Record<string, unknown>>"
+          }
+        ],
+        "AngleUnit": [
+          {
+            "signature": "AngleUnit"
+          }
+        ],
+        "GlobalSetupOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "ContextOptions": [
+          {
+            "signature": "ContextOptions"
+          }
+        ],
+        "ContextSettings": [
+          {
+            "signature": "ContextSettings"
+          }
+        ],
+        "ContextStore": [
+          {
+            "signature": "ContextStore<T>"
+          }
+        ],
+        "Stroke": [
+          {
+            "signature": "Stroke"
+          }
+        ],
+        "ThemeSlot": [
+          {
+            "signature": "ThemeSlot"
+          }
+        ],
+        "ThemeMeta": [
+          {
+            "signature": "ThemeMeta"
+          }
+        ],
+        "ThemeSlots": [
+          {
+            "signature": "ThemeSlots"
+          }
+        ],
+        "ThemeSpec": [
+          {
+            "signature": "ThemeSpec"
+          }
+        ],
+        "ThemeId": [
+          {
+            "signature": "ThemeId"
+          }
+        ],
+        "Point2D": [
+          {
+            "signature": "Point2D"
+          }
+        ],
+        "Bounds": [
+          {
+            "signature": "Bounds"
+          }
+        ],
+        "TickSet": [
+          {
+            "signature": "TickSet"
+          }
+        ],
+        "ViewportOptions": [
+          {
+            "signature": "ViewportOptions"
+          }
+        ],
+        "Viewport": [
+          {
+            "signature": "Viewport"
+          }
+        ],
+        "LinePrimitive": [
+          {
+            "signature": "LinePrimitive"
+          }
+        ],
+        "PolylinePrimitive": [
+          {
+            "signature": "PolylinePrimitive"
+          }
+        ],
+        "CirclePrimitive": [
+          {
+            "signature": "CirclePrimitive"
+          }
+        ],
+        "RectPrimitive": [
+          {
+            "signature": "RectPrimitive"
+          }
+        ],
+        "TextPrimitive": [
+          {
+            "signature": "TextPrimitive"
+          }
+        ],
+        "ScenePrimitive": [
+          {
+            "signature": "ScenePrimitive"
+          }
+        ],
+        "Layer": [
+          {
+            "signature": "Layer"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "\"fastcalc\""
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "LegendItem": [
+          {
+            "signature": "LegendItem"
+          }
+        ],
+        "SceneOptions": [
+          {
+            "signature": "SceneOptions"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "HitTestResult": [
+          {
+            "signature": "HitTestResult"
+          }
+        ],
+        "LatexLabel": [
+          {
+            "signature": "LatexLabel"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "Table": [
+          {
+            "signature": "Table"
+          }
+        ],
+        "TableOptions": [
+          {
+            "signature": "TableOptions"
+          }
+        ],
+        "DelimitedOptions": [
+          {
+            "signature": "DelimitedOptions"
+          }
+        ],
+        "NumberSetId": [
+          {
+            "signature": "NumberSetId"
+          }
+        ],
+        "NumberInput": [
+          {
+            "signature": "NumberInput"
+          }
+        ],
+        "NumberClassificationResult": [
+          {
+            "signature": "NumberClassificationResult"
+          }
+        ],
+        "SimplifyRadicalOptions": [
+          {
+            "signature": "SimplifyRadicalOptions"
+          }
+        ],
+        "RadicalResult": [
+          {
+            "signature": "RadicalResult"
+          }
+        ],
+        "RealInterval": [
+          {
+            "signature": "RealInterval"
+          }
+        ],
+        "RealIntervalInput": [
+          {
+            "signature": "RealIntervalInput"
+          }
+        ],
+        "CreateIntervalSetOptions": [
+          {
+            "signature": "CreateIntervalSetOptions"
+          }
+        ],
+        "IntervalSetEntity": [
+          {
+            "signature": "IntervalSetEntity"
+          }
+        ],
+        "IntervalSetInput": [
+          {
+            "signature": "IntervalSetInput"
+          }
+        ],
+        "IntervalOpKind": [
+          {
+            "signature": "IntervalOpKind"
+          }
+        ],
+        "ExactEvalResult": [
+          {
+            "signature": "ExactEvalResult"
+          }
+        ],
+        "SimplifiedExpressionResult": [
+          {
+            "signature": "SimplifiedExpressionResult"
+          }
+        ],
+        "CreatePolynomialOptions": [
+          {
+            "signature": "CreatePolynomialOptions"
+          }
+        ],
+        "PolynomialEntity": [
+          {
+            "signature": "PolynomialEntity"
+          }
+        ],
+        "PolynomialInput": [
+          {
+            "signature": "PolynomialInput"
+          }
+        ],
+        "ComputePolynomialOptions": [
+          {
+            "signature": "ComputePolynomialOptions"
+          }
+        ],
+        "RationalFactor": [
+          {
+            "signature": "RationalFactor"
+          }
+        ],
+        "VietaSummary": [
+          {
+            "signature": "VietaSummary"
+          }
+        ],
+        "PolynomialAnalysisResult": [
+          {
+            "signature": "PolynomialAnalysisResult"
+          }
+        ],
+        "PolynomialOpKind": [
+          {
+            "signature": "PolynomialOpKind"
+          }
+        ],
+        "PolynomialOpResult": [
+          {
+            "signature": "PolynomialOpResult"
+          }
+        ],
+        "ExactScalar": [
+          {
+            "signature": "ExactScalar"
+          }
+        ],
+        "EquationType": [
+          {
+            "signature": "EquationType"
+          }
+        ],
+        "EquationSolutionStatus": [
+          {
+            "signature": "EquationSolutionStatus"
+          }
+        ],
+        "QuadraticSpec": [
+          {
+            "signature": "QuadraticSpec"
+          }
+        ],
+        "SolveEquationOptions": [
+          {
+            "signature": "SolveEquationOptions"
+          }
+        ],
+        "EquationVietaResult": [
+          {
+            "signature": "EquationVietaResult"
+          }
+        ],
+        "EquationSolveResult": [
+          {
+            "signature": "EquationSolveResult"
+          }
+        ],
+        "SolveInequalityOptions": [
+          {
+            "signature": "SolveInequalityOptions"
+          }
+        ],
+        "InequalitySignSegment": [
+          {
+            "signature": "InequalitySignSegment"
+          }
+        ],
+        "InequalitySolveResult": [
+          {
+            "signature": "InequalitySolveResult"
+          }
+        ],
+        "LinearSystemMatrixSpec": [
+          {
+            "signature": "LinearSystemMatrixSpec"
+          }
+        ],
+        "SolveSystemOptions": [
+          {
+            "signature": "SolveSystemOptions"
+          }
+        ],
+        "SystemType": [
+          {
+            "signature": "SystemType"
+          }
+        ],
+        "SystemSolveResult": [
+          {
+            "signature": "SystemSolveResult"
+          }
+        ],
+        "Coord2DPointInput": [
+          {
+            "signature": "Coord2DPointInput"
+          }
+        ],
+        "Coord2DInput": [
+          {
+            "signature": "Coord2DInput"
+          }
+        ],
+        "ComputeCoord2DOptions": [
+          {
+            "signature": "ComputeCoord2DOptions"
+          }
+        ],
+        "Coord2DExactPoint": [
+          {
+            "signature": "Coord2DExactPoint"
+          }
+        ],
+        "Coord2DLineSummary": [
+          {
+            "signature": "Coord2DLineSummary"
+          }
+        ],
+        "Coord2DResult": [
+          {
+            "signature": "Coord2DResult"
+          }
+        ],
+        "LineParabolaInput": [
+          {
+            "signature": "LineParabolaInput"
+          }
+        ],
+        "LineParabolaOptions": [
+          {
+            "signature": "LineParabolaOptions"
+          }
+        ],
+        "LineParabolaRelation": [
+          {
+            "signature": "LineParabolaRelation"
+          }
+        ],
+        "LineParabolaParamTangentCase": [
+          {
+            "signature": "LineParabolaParamTangentCase"
+          }
+        ],
+        "LineParabolaParamAnalysis": [
+          {
+            "signature": "LineParabolaParamAnalysis"
+          }
+        ],
+        "LineParabolaResult": [
+          {
+            "signature": "LineParabolaResult"
+          }
+        ],
+        "AlgebraicExtremumOptions": [
+          {
+            "signature": "AlgebraicExtremumOptions"
+          }
+        ],
+        "ExtremumBoundResult": [
+          {
+            "signature": "ExtremumBoundResult"
+          }
+        ],
+        "AlgebraicExtremumResult": [
+          {
+            "signature": "AlgebraicExtremumResult"
+          }
+        ],
+        "InequalityTemplateSpec": [
+          {
+            "signature": "InequalityTemplateSpec"
+          }
+        ],
+        "VerifyInequalityOptions": [
+          {
+            "signature": "VerifyInequalityOptions"
+          }
+        ],
+        "InequalityProofMethod": [
+          {
+            "signature": "InequalityProofMethod"
+          }
+        ],
+        "VerifyInequalityResult": [
+          {
+            "signature": "VerifyInequalityResult"
+          }
+        ],
+        "GraphTransformSpec": [
+          {
+            "signature": "GraphTransformSpec"
+          }
+        ],
+        "TransformInput": [
+          {
+            "signature": "TransformInput"
+          }
+        ],
+        "DomainConditionKind": [
+          {
+            "signature": "DomainConditionKind"
+          }
+        ],
+        "DomainCondition": [
+          {
+            "signature": "DomainCondition"
+          }
+        ],
+        "ComputeRangeOptions": [
+          {
+            "signature": "ComputeRangeOptions"
+          }
+        ],
+        "RangeAnalysisMethod": [
+          {
+            "signature": "RangeAnalysisMethod"
+          }
+        ],
+        "RangeResult": [
+          {
+            "signature": "RangeResult"
+          }
+        ],
+        "QuadraticSignRelation": [
+          {
+            "signature": "QuadraticSignRelation"
+          }
+        ],
+        "QuadraticSignConditionInput": [
+          {
+            "signature": "QuadraticSignConditionInput"
+          }
+        ],
+        "QuadraticSignTarget": [
+          {
+            "signature": "QuadraticSignTarget"
+          }
+        ],
+        "QuadraticSignConditionOptions": [
+          {
+            "signature": "QuadraticSignConditionOptions"
+          }
+        ],
+        "QuadraticDegenerateCase": [
+          {
+            "signature": "QuadraticDegenerateCase"
+          }
+        ],
+        "QuadraticSignConditionResult": [
+          {
+            "signature": "QuadraticSignConditionResult"
+          }
+        ],
+        "LinearConstraintOp": [
+          {
+            "signature": "LinearConstraintOp"
+          }
+        ],
+        "LinearHalfPlaneSpec": [
+          {
+            "signature": "LinearHalfPlaneSpec"
+          }
+        ],
+        "LinearConstraintInput": [
+          {
+            "signature": "LinearConstraintInput"
+          }
+        ],
+        "LinearFeasibleRegionOptions": [
+          {
+            "signature": "LinearFeasibleRegionOptions"
+          }
+        ],
+        "LinearRecessionRay": [
+          {
+            "signature": "LinearRecessionRay"
+          }
+        ],
+        "LinearFeasibleEdge": [
+          {
+            "signature": "LinearFeasibleEdge"
+          }
+        ],
+        "FeasibleRegionStatus": [
+          {
+            "signature": "FeasibleRegionStatus"
+          }
+        ],
+        "LinearFeasibleRegionResult": [
+          {
+            "signature": "LinearFeasibleRegionResult"
+          }
+        ],
+        "LinearProgramGoal": [
+          {
+            "signature": "LinearProgramGoal"
+          }
+        ],
+        "LinearObjectiveInput": [
+          {
+            "signature": "LinearObjectiveInput"
+          }
+        ],
+        "LinearProgram2DSpec": [
+          {
+            "signature": "LinearProgram2DSpec"
+          }
+        ],
+        "LinearProgram2DOptions": [
+          {
+            "signature": "LinearProgram2DOptions"
+          }
+        ],
+        "LinearVertexEvaluation": [
+          {
+            "signature": "LinearVertexEvaluation"
+          }
+        ],
+        "LinearProgramOptimum": [
+          {
+            "signature": "LinearProgramOptimum"
+          }
+        ],
+        "LinearProgramStatus": [
+          {
+            "signature": "LinearProgramStatus"
+          }
+        ],
+        "LinearProgram2DResult": [
+          {
+            "signature": "LinearProgram2DResult"
+          }
+        ],
+        "AngleConversionUnit": [
+          {
+            "signature": "AngleConversionUnit"
+          }
+        ],
+        "ConvertAngleDms": [
+          {
+            "signature": "ConvertAngleDms"
+          }
+        ],
+        "ConvertAngleTrigValues": [
+          {
+            "signature": "ConvertAngleTrigValues"
+          }
+        ],
+        "ConvertAngleOptions": [
+          {
+            "signature": "ConvertAngleOptions"
+          }
+        ],
+        "ConvertAngleResult": [
+          {
+            "signature": "ConvertAngleResult"
+          }
+        ],
+        "ComputePeriodOptions": [
+          {
+            "signature": "ComputePeriodOptions"
+          }
+        ],
+        "PeriodComponentSummary": [
+          {
+            "signature": "PeriodComponentSummary"
+          }
+        ],
+        "PeriodResult": [
+          {
+            "signature": "PeriodResult"
+          }
+        ],
+        "TrigTransformMode": [
+          {
+            "signature": "TrigTransformMode"
+          }
+        ],
+        "TrigTransformOptions": [
+          {
+            "signature": "TrigTransformOptions"
+          }
+        ],
+        "TrigTransformResult": [
+          {
+            "signature": "TrigTransformResult"
+          }
+        ],
+        "TrigEquationType": [
+          {
+            "signature": "TrigEquationType"
+          }
+        ],
+        "TrigEquationStatus": [
+          {
+            "signature": "TrigEquationStatus"
+          }
+        ],
+        "TrigSolutionFamily": [
+          {
+            "signature": "TrigSolutionFamily"
+          }
+        ],
+        "TrigEquationOptions": [
+          {
+            "signature": "TrigEquationOptions"
+          }
+        ],
+        "TrigEquationResult": [
+          {
+            "signature": "TrigEquationResult"
+          }
+        ],
+        "SequenceMode": [
+          {
+            "signature": "SequenceMode"
+          }
+        ],
+        "SequenceMonotonicity": [
+          {
+            "signature": "SequenceMonotonicity"
+          }
+        ],
+        "SequenceRecurrenceIndexConvention": [
+          {
+            "signature": "SequenceRecurrenceIndexConvention"
+          }
+        ],
+        "SequenceRecurrenceSpec": [
+          {
+            "signature": "SequenceRecurrenceSpec"
+          }
+        ],
+        "SequenceProgressionSpec": [
+          {
+            "signature": "SequenceProgressionSpec"
+          }
+        ],
+        "SequenceSpec": [
+          {
+            "signature": "SequenceSpec"
+          }
+        ],
+        "CreateSequenceOptions": [
+          {
+            "signature": "CreateSequenceOptions"
+          }
+        ],
+        "SequenceEntity": [
+          {
+            "signature": "SequenceEntity"
+          }
+        ],
+        "SequenceTarget": [
+          {
+            "signature": "SequenceTarget"
+          }
+        ],
+        "SequenceAnalysisOptions": [
+          {
+            "signature": "SequenceAnalysisOptions"
+          }
+        ],
+        "SequenceAnalysisResult": [
+          {
+            "signature": "SequenceAnalysisResult"
+          }
+        ],
+        "ProgressionType": [
+          {
+            "signature": "ProgressionType"
+          }
+        ],
+        "ProgressionSpec": [
+          {
+            "signature": "ProgressionSpec"
+          }
+        ],
+        "ProgressionOptions": [
+          {
+            "signature": "ProgressionOptions"
+          }
+        ],
+        "ProgressionBranch": [
+          {
+            "signature": "ProgressionBranch"
+          }
+        ],
+        "ProgressionResult": [
+          {
+            "signature": "ProgressionResult"
+          }
+        ],
+        "ComputeDerivativeOptions": [
+          {
+            "signature": "ComputeDerivativeOptions"
+          }
+        ],
+        "DeriveDerivativeOptions": [
+          {
+            "signature": "DeriveDerivativeOptions"
+          }
+        ],
+        "DerivativeResult": [
+          {
+            "signature": "DerivativeResult"
+          }
+        ],
+        "ComputeDifferentialOptions": [
+          {
+            "signature": "ComputeDifferentialOptions"
+          }
+        ],
+        "DifferentialResult": [
+          {
+            "signature": "DifferentialResult"
+          }
+        ],
+        "TangentLineMode": [
+          {
+            "signature": "TangentLineMode"
+          }
+        ],
+        "TangentLineItem": [
+          {
+            "signature": "TangentLineItem"
+          }
+        ],
+        "SolveTangentLinesOptions": [
+          {
+            "signature": "SolveTangentLinesOptions"
+          }
+        ],
+        "TangentLinesResult": [
+          {
+            "signature": "TangentLinesResult"
+          }
+        ],
+        "SymmetryAxisInfo": [
+          {
+            "signature": "SymmetryAxisInfo"
+          }
+        ],
+        "SymmetryCenterInfo": [
+          {
+            "signature": "SymmetryCenterInfo"
+          }
+        ],
+        "VariationModelColumn": [
+          {
+            "signature": "VariationModelColumn"
+          }
+        ],
+        "ParametricCalculusMode": [
+          {
+            "signature": "ParametricCalculusMode"
+          }
+        ],
+        "ParametricCalculusSpec": [
+          {
+            "signature": "ParametricCalculusSpec"
+          }
+        ],
+        "SolveParametricCalculusOptions": [
+          {
+            "signature": "SolveParametricCalculusOptions"
+          }
+        ],
+        "ParametricCalculusCase": [
+          {
+            "signature": "ParametricCalculusCase"
+          }
+        ],
+        "ParametricCalculusResult": [
+          {
+            "signature": "ParametricCalculusResult"
+          }
+        ],
+        "ComputeAntiderivativeOptions": [
+          {
+            "signature": "ComputeAntiderivativeOptions"
+          }
+        ],
+        "DeriveAntiderivativeOptions": [
+          {
+            "signature": "DeriveAntiderivativeOptions"
+          }
+        ],
+        "AntiderivativeResult": [
+          {
+            "signature": "AntiderivativeResult"
+          }
+        ],
+        "CrossSectionShape": [
+          {
+            "signature": "CrossSectionShape"
+          }
+        ],
+        "ComputeCrossSectionVolumeOptions": [
+          {
+            "signature": "ComputeCrossSectionVolumeOptions"
+          }
+        ],
+        "CrossSectionVolumeResult": [
+          {
+            "signature": "CrossSectionVolumeResult"
+          }
+        ],
+        "IntegralEquationMode": [
+          {
+            "signature": "IntegralEquationMode"
+          }
+        ],
+        "SolveIntegralEquationSpec": [
+          {
+            "signature": "SolveIntegralEquationSpec"
+          }
+        ],
+        "SolveIntegralEquationOptions": [
+          {
+            "signature": "SolveIntegralEquationOptions"
+          }
+        ],
+        "IntegralEquationResult": [
+          {
+            "signature": "IntegralEquationResult"
+          }
+        ],
+        "SequenceLimitStatus": [
+          {
+            "signature": "SequenceLimitStatus"
+          }
+        ],
+        "ComputeSequenceLimitOptions": [
+          {
+            "signature": "ComputeSequenceLimitOptions"
+          }
+        ],
+        "SequenceLimitResult": [
+          {
+            "signature": "SequenceLimitResult"
+          }
+        ],
+        "IntervalDiscontinuityPoint": [
+          {
+            "signature": "IntervalDiscontinuityPoint"
+          }
+        ],
+        "ComputeIntervalContinuityOptions": [
+          {
+            "signature": "ComputeIntervalContinuityOptions"
+          }
+        ],
+        "IntervalContinuityResult": [
+          {
+            "signature": "IntervalContinuityResult"
+          }
+        ],
+        "VerifyIntermediateValueOptions": [
+          {
+            "signature": "VerifyIntermediateValueOptions"
+          }
+        ],
+        "IntermediateValueResult": [
+          {
+            "signature": "IntermediateValueResult"
+          }
+        ],
+        "ExpLogEquationType": [
+          {
+            "signature": "ExpLogEquationType"
+          }
+        ],
+        "ExpLogEquationOptions": [
+          {
+            "signature": "ExpLogEquationOptions"
+          }
+        ],
+        "ExpLogEquationResult": [
+          {
+            "signature": "ExpLogEquationResult"
+          }
+        ],
+        "ExpLogInequalityOptions": [
+          {
+            "signature": "ExpLogInequalityOptions"
+          }
+        ],
+        "ExpLogInequalityResult": [
+          {
+            "signature": "ExpLogInequalityResult"
+          }
+        ],
+        "ComplexInput": [
+          {
+            "signature": "ComplexInput"
+          }
+        ],
+        "ComplexNumberResult": [
+          {
+            "signature": "ComplexNumberResult"
+          }
+        ],
+        "ComplexOperationKind": [
+          {
+            "signature": "ComplexOperationKind"
+          }
+        ],
+        "ComputeComplexOptions": [
+          {
+            "signature": "ComputeComplexOptions"
+          }
+        ],
+        "ComplexAnalysisResult": [
+          {
+            "signature": "ComplexAnalysisResult"
+          }
+        ],
+        "ComplexLocusType": [
+          {
+            "signature": "ComplexLocusType"
+          }
+        ],
+        "ComplexLocusExtremumSpec": [
+          {
+            "signature": "ComplexLocusExtremumSpec"
+          }
+        ],
+        "ComputeComplexLocusOptions": [
+          {
+            "signature": "ComputeComplexLocusOptions"
+          }
+        ],
+        "ComplexLocusExtremumItem": [
+          {
+            "signature": "ComplexLocusExtremumItem"
+          }
+        ],
+        "ComplexLocusResult": [
+          {
+            "signature": "ComplexLocusResult"
+          }
+        ],
+        "ConicLineEquation": [
+          {
+            "signature": "ConicLineEquation"
+          }
+        ],
+        "ComputeConicOptions": [
+          {
+            "signature": "ComputeConicOptions"
+          }
+        ],
+        "PolarTangentInfo": [
+          {
+            "signature": "PolarTangentInfo"
+          }
+        ],
+        "ComputePolarAnalysisOptions": [
+          {
+            "signature": "ComputePolarAnalysisOptions"
+          }
+        ],
+        "PolarAnalysisResult": [
+          {
+            "signature": "PolarAnalysisResult"
+          }
+        ],
+        "ComputeImplicitAnalysisOptions": [
+          {
+            "signature": "ComputeImplicitAnalysisOptions"
+          }
+        ],
+        "ImplicitTangentInfo": [
+          {
+            "signature": "ImplicitTangentInfo"
+          }
+        ],
+        "ImplicitAnalysisResult": [
+          {
+            "signature": "ImplicitAnalysisResult"
+          }
+        ],
+        "ContinuousDistributionFamily": [
+          {
+            "signature": "ContinuousDistributionFamily"
+          }
+        ],
+        "ContinuousDistributionFamilySpec": [
+          {
+            "signature": "ContinuousDistributionFamilySpec"
+          }
+        ],
+        "ComputeContinuousDistributionOptions": [
+          {
+            "signature": "ComputeContinuousDistributionOptions"
+          }
+        ],
+        "ContinuousDistributionResult": [
+          {
+            "signature": "ContinuousDistributionResult"
+          }
+        ],
+        "WelfordStatsResult": [
+          {
+            "signature": "WelfordStatsResult"
+          }
+        ]
+      }
+    },
+    "./ir": {
+      "declaration": "dist/ir/index.d.ts",
+      "symbols": [
+        "niceTicks",
+        "fitViewport",
+        "toViewportPoint",
+        "axesLayer",
+        "legendLayer",
+        "buildScene",
+        "createSceneBuilder",
+        "hitTestScene",
+        "getSceneLatexLabels",
+        "PackageId",
+        "SceneIR",
+        "SceneViewport",
+        "SceneLayer",
+        "SceneLayerBase",
+        "SceneMetadataValue",
+        "BuildSceneInput",
+        "SceneBuilder"
+      ],
+      "symbolKinds": {
+        "niceTicks": "function",
+        "fitViewport": "function",
+        "toViewportPoint": "function",
+        "axesLayer": "function",
+        "legendLayer": "function",
+        "buildScene": "function",
+        "createSceneBuilder": "function",
+        "hitTestScene": "function",
+        "getSceneLatexLabels": "function",
+        "PackageId": "type",
+        "SceneIR": "type",
+        "SceneViewport": "type",
+        "SceneLayer": "type",
+        "SceneLayerBase": "type",
+        "SceneMetadataValue": "type",
+        "BuildSceneInput": "type",
+        "SceneBuilder": "type"
+      },
+      "signatures": {
+        "niceTicks": [
+          {
+            "signature": "(span: readonly [number, number], count?: number): TickSet",
+            "returnType": "TickSet"
+          }
+        ],
+        "fitViewport": [
+          {
+            "signature": "(boundsOrPoints: Bounds | readonly Point2D[], options?: ViewportOptions): Viewport",
+            "returnType": "Viewport"
+          }
+        ],
+        "toViewportPoint": [
+          {
+            "signature": "(viewport: Viewport, pt: Point2D): Point2D",
+            "returnType": "Point2D"
+          }
+        ],
+        "axesLayer": [
+          {
+            "signature": "(viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "legendLayer": [
+          {
+            "signature": "(items: readonly LegendItem[], viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "buildScene": [
+          {
+            "signature": "(input?: BuildSceneInput, options?: SceneOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "createSceneBuilder": [
+          {
+            "signature": "(options?: SceneOptions): SceneBuilder",
+            "returnType": "SceneBuilder"
+          }
+        ],
+        "hitTestScene": [
+          {
+            "signature": "(scene: SceneIR, pixelPoint: Point2D, tolerance?: number): HitTestResult",
+            "returnType": "HitTestResult"
+          }
+        ],
+        "getSceneLatexLabels": [
+          {
+            "signature": "(scene: SceneIR): readonly LatexLabel[]",
+            "returnType": "readonly LatexLabel[]"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "\"fastcalc\""
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "BuildSceneInput": [
+          {
+            "signature": "BuildSceneInput"
+          }
+        ],
+        "SceneBuilder": [
+          {
+            "signature": "SceneBuilder"
+          }
+        ]
+      }
+    },
+    "./svg": {
+      "declaration": "dist/drivers/svg/index.d.ts",
+      "symbols": [
+        "renderSvg",
+        "SvgRenderOptions",
+        "RenderOptions",
+        "SvgDriver"
+      ],
+      "symbolKinds": {
+        "renderSvg": "function",
+        "SvgRenderOptions": "type",
+        "RenderOptions": "type",
+        "SvgDriver": "class"
+      },
+      "signatures": {
+        "renderSvg": [
+          {
+            "signature": "(scene: SceneIR, options?: SvgRenderOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgDriver": [
+          {
+            "signature": "typeof SvgDriver"
+          }
+        ]
+      }
+    },
+    "./canvas": {
+      "declaration": "dist/drivers/canvas/index.d.ts",
+      "symbols": [
+        "renderCanvas",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "CanvasLike",
+        "Canvas2DContextLike",
+        "RenderOptions",
+        "CanvasDriver"
+      ],
+      "symbolKinds": {
+        "renderCanvas": "function",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "CanvasLike": "type",
+        "Canvas2DContextLike": "type",
+        "RenderOptions": "type",
+        "CanvasDriver": "class"
+      },
+      "signatures": {
+        "renderCanvas": [
+          {
+            "signature": "(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+            "returnType": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "CanvasDriver": [
+          {
+            "signature": "typeof CanvasDriver"
+          }
+        ]
+      }
+    },
+    "./themes": {
+      "declaration": "dist/themes/index.d.ts",
+      "symbols": [
+        "relativeLuminance",
+        "contrastRatio",
+        "resolveContrastSafeColor",
+        "getTheme",
+        "defineTheme",
+        "resolveTheme",
+        "withTheme",
+        "toThemeCssVars",
+        "THEME_IDS",
+        "THEMES"
+      ],
+      "symbolKinds": {
+        "relativeLuminance": "function",
+        "contrastRatio": "function",
+        "resolveContrastSafeColor": "function",
+        "getTheme": "function",
+        "defineTheme": "function",
+        "resolveTheme": "function",
+        "withTheme": "function",
+        "toThemeCssVars": "function",
+        "THEME_IDS": "const",
+        "THEMES": "const"
+      },
+      "signatures": {
+        "relativeLuminance": [
+          {
+            "signature": "(hex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "contrastRatio": [
+          {
+            "signature": "(fg: string, bg: string): number",
+            "returnType": "number"
+          }
+        ],
+        "resolveContrastSafeColor": [
+          {
+            "signature": "(preferred: string, fallback: string, background: string, minRatio?: number): string",
+            "returnType": "string"
+          }
+        ],
+        "getTheme": [
+          {
+            "signature": "(id: string): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "defineTheme": [
+          {
+            "signature": "(id: string, spec: ThemeSpec): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "resolveTheme": [
+          {
+            "signature": "(themeOrId?: string | ThemeSpec, overrides?: Partial<Omit<ThemeSpec, \"slots\">> & { readonly slots?: Partial<ThemeSpec[\"slots\"]>; }): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "withTheme": [
+          {
+            "signature": "<T>(themeOrId: string | ThemeSpec, fn: (active: ThemeSpec) => T): T",
+            "returnType": "T"
+          }
+        ],
+        "toThemeCssVars": [
+          {
+            "signature": "(themeOrId?: string | ThemeSpec): Readonly<Record<string, string>>",
+            "returnType": "Readonly<Record<string, string>>"
+          }
+        ],
+        "THEME_IDS": [
+          {
+            "signature": "readonly ThemeId[]"
+          }
+        ],
+        "THEMES": [
+          {
+            "signature": "Readonly<Record<ThemeId, ThemeSpec>>"
+          }
+        ]
+      }
+    },
+    "./errors": {
+      "declaration": "dist/errors/index.d.ts",
+      "symbols": [
+        "isFastCalcError",
+        "isFastCalcErrorCode",
+        "FASTCALC_ERROR_CODES",
+        "FastCalcError"
+      ],
+      "symbolKinds": {
+        "isFastCalcError": "function",
+        "isFastCalcErrorCode": "function",
+        "FASTCALC_ERROR_CODES": "const",
+        "FastCalcError": "class"
+      },
+      "signatures": {
+        "isFastCalcError": [
+          {
+            "signature": "(value: unknown): value is FastCalcError",
+            "returnType": "boolean"
+          }
+        ],
+        "isFastCalcErrorCode": [
+          {
+            "signature": "(value: unknown): value is ErrorCode",
+            "returnType": "boolean"
+          }
+        ],
+        "FASTCALC_ERROR_CODES": [
+          {
+            "signature": "Readonly<Record<ErrorCode, ErrorCode>>"
+          }
+        ],
+        "FastCalcError": [
+          {
+            "signature": "typeof FastCalcError"
+          }
+        ]
+      }
+    },
+    "./serialization": {
+      "declaration": "dist/serialization/index.d.ts",
+      "symbols": [
+        "encodeJson",
+        "decodeJson",
+        "exportTable",
+        "exportDelimited",
+        "buildVariationModel",
+        "buildSignTable",
+        "buildPiecewiseTable",
+        "VariationModel"
+      ],
+      "symbolKinds": {
+        "encodeJson": "function",
+        "decodeJson": "function",
+        "exportTable": "function",
+        "exportDelimited": "function",
+        "buildVariationModel": "function",
+        "buildSignTable": "function",
+        "buildPiecewiseTable": "function",
+        "VariationModel": "type"
+      },
+      "signatures": {
+        "encodeJson": [
+          {
+            "signature": "(target: unknown): string",
+            "returnType": "string"
+          }
+        ],
+        "decodeJson": [
+          {
+            "signature": "<T = unknown>(json: string): Readonly<T>",
+            "returnType": "Readonly<T>"
+          }
+        ],
+        "exportTable": [
+          {
+            "signature": "(records: readonly Record<string, string | number | boolean | null>[], options?: TableOptions): Table",
+            "returnType": "Table"
+          }
+        ],
+        "exportDelimited": [
+          {
+            "signature": "(tableOrRecords: Table | readonly Record<string, string | number | boolean | null>[], options?: DelimitedOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "buildVariationModel": [
+          {
+            "signature": "(targetOrTable: VariationTableResult | EvaluableTarget, range?: readonly [number, number]): VariationModel",
+            "returnType": "VariationModel"
+          }
+        ],
+        "buildSignTable": [
+          {
+            "signature": "(target: EvaluableTarget, range?: readonly [number, number]): Table",
+            "returnType": "Table"
+          }
+        ],
+        "buildPiecewiseTable": [
+          {
+            "signature": "(piecewise: PiecewiseEntity): Table",
+            "returnType": "Table"
+          }
+        ],
+        "VariationModel": [
+          {
+            "signature": "VariationModel"
+          }
+        ]
+      }
+    },
+    "./types": {
+      "declaration": "dist/types/index.d.ts",
+      "symbols": [
+        "Identifier",
+        "CoreEntityKind",
+        "BaseEntity",
+        "Payload",
+        "MathValue",
+        "BigRat",
+        "AbortSignalLike",
+        "ErrorCode",
+        "ErrorDetails",
+        "AngleUnit",
+        "GlobalSetupOptions",
+        "ContextOptions",
+        "ContextSettings",
+        "ContextStore",
+        "Stroke",
+        "ThemeSlot",
+        "ThemeMeta",
+        "ThemeSlots",
+        "ThemeSpec",
+        "ThemeId",
+        "Point2D",
+        "Bounds",
+        "TickSet",
+        "ViewportOptions",
+        "Viewport",
+        "LinePrimitive",
+        "PolylinePrimitive",
+        "CirclePrimitive",
+        "RectPrimitive",
+        "TextPrimitive",
+        "ScenePrimitive",
+        "Layer",
+        "PackageId",
+        "SceneViewport",
+        "SceneMetadataValue",
+        "SceneLayerBase",
+        "SceneLayer",
+        "LegendItem",
+        "SceneOptions",
+        "SceneIR",
+        "HitTestResult",
+        "LatexLabel",
+        "RenderOptions",
+        "SvgRenderOptions",
+        "Canvas2DContextLike",
+        "CanvasLike",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "Table",
+        "TableOptions",
+        "DelimitedOptions",
+        "NumberSetId",
+        "NumberInput",
+        "NumberClassificationResult",
+        "SimplifyRadicalOptions",
+        "RadicalResult",
+        "RealInterval",
+        "RealIntervalInput",
+        "CreateIntervalSetOptions",
+        "IntervalSetEntity",
+        "IntervalSetInput",
+        "IntervalOpKind",
+        "ExactEvalResult",
+        "SimplifiedExpressionResult",
+        "CreatePolynomialOptions",
+        "PolynomialEntity",
+        "PolynomialInput",
+        "ComputePolynomialOptions",
+        "RationalFactor",
+        "VietaSummary",
+        "PolynomialAnalysisResult",
+        "PolynomialOpKind",
+        "PolynomialOpResult",
+        "ExactScalar",
+        "EquationType",
+        "EquationSolutionStatus",
+        "QuadraticSpec",
+        "SolveEquationOptions",
+        "EquationVietaResult",
+        "EquationSolveResult",
+        "SolveInequalityOptions",
+        "InequalitySignSegment",
+        "InequalitySolveResult",
+        "LinearSystemMatrixSpec",
+        "SolveSystemOptions",
+        "SystemType",
+        "SystemSolveResult",
+        "Coord2DPointInput",
+        "Coord2DInput",
+        "ComputeCoord2DOptions",
+        "Coord2DExactPoint",
+        "Coord2DLineSummary",
+        "Coord2DResult",
+        "LineParabolaInput",
+        "LineParabolaOptions",
+        "LineParabolaRelation",
+        "LineParabolaParamTangentCase",
+        "LineParabolaParamAnalysis",
+        "LineParabolaResult",
+        "AlgebraicExtremumOptions",
+        "ExtremumBoundResult",
+        "AlgebraicExtremumResult",
+        "InequalityTemplateSpec",
+        "VerifyInequalityOptions",
+        "InequalityProofMethod",
+        "VerifyInequalityResult",
+        "GraphTransformSpec",
+        "TransformInput",
+        "DomainConditionKind",
+        "DomainCondition",
+        "ComputeRangeOptions",
+        "RangeAnalysisMethod",
+        "RangeResult",
+        "QuadraticSignRelation",
+        "QuadraticSignConditionInput",
+        "QuadraticSignTarget",
+        "QuadraticSignConditionOptions",
+        "QuadraticDegenerateCase",
+        "QuadraticSignConditionResult",
+        "LinearConstraintOp",
+        "LinearHalfPlaneSpec",
+        "LinearConstraintInput",
+        "LinearFeasibleRegionOptions",
+        "LinearRecessionRay",
+        "LinearFeasibleEdge",
+        "FeasibleRegionStatus",
+        "LinearFeasibleRegionResult",
+        "LinearProgramGoal",
+        "LinearObjectiveInput",
+        "LinearProgram2DSpec",
+        "LinearProgram2DOptions",
+        "LinearVertexEvaluation",
+        "LinearProgramOptimum",
+        "LinearProgramStatus",
+        "LinearProgram2DResult",
+        "AngleConversionUnit",
+        "ConvertAngleDms",
+        "ConvertAngleTrigValues",
+        "ConvertAngleOptions",
+        "ConvertAngleResult",
+        "ComputePeriodOptions",
+        "PeriodComponentSummary",
+        "PeriodResult",
+        "TrigTransformMode",
+        "TrigTransformOptions",
+        "TrigTransformResult",
+        "TrigEquationType",
+        "TrigEquationStatus",
+        "TrigSolutionFamily",
+        "TrigEquationOptions",
+        "TrigEquationResult",
+        "SequenceMode",
+        "SequenceMonotonicity",
+        "SequenceRecurrenceIndexConvention",
+        "SequenceRecurrenceSpec",
+        "SequenceProgressionSpec",
+        "SequenceSpec",
+        "CreateSequenceOptions",
+        "SequenceEntity",
+        "SequenceTarget",
+        "SequenceAnalysisOptions",
+        "SequenceAnalysisResult",
+        "ProgressionType",
+        "ProgressionSpec",
+        "ProgressionOptions",
+        "ProgressionBranch",
+        "ProgressionResult",
+        "ComputeDerivativeOptions",
+        "DeriveDerivativeOptions",
+        "DerivativeResult",
+        "ComputeDifferentialOptions",
+        "DifferentialResult",
+        "TangentLineMode",
+        "TangentLineItem",
+        "SolveTangentLinesOptions",
+        "TangentLinesResult",
+        "SymmetryAxisInfo",
+        "SymmetryCenterInfo",
+        "VariationModelColumn",
+        "ParametricCalculusMode",
+        "ParametricCalculusSpec",
+        "SolveParametricCalculusOptions",
+        "ParametricCalculusCase",
+        "ParametricCalculusResult",
+        "ComputeAntiderivativeOptions",
+        "DeriveAntiderivativeOptions",
+        "AntiderivativeResult",
+        "CrossSectionShape",
+        "ComputeCrossSectionVolumeOptions",
+        "CrossSectionVolumeResult",
+        "IntegralEquationMode",
+        "SolveIntegralEquationSpec",
+        "SolveIntegralEquationOptions",
+        "IntegralEquationResult",
+        "SequenceLimitStatus",
+        "ComputeSequenceLimitOptions",
+        "SequenceLimitResult",
+        "IntervalDiscontinuityPoint",
+        "ComputeIntervalContinuityOptions",
+        "IntervalContinuityResult",
+        "VerifyIntermediateValueOptions",
+        "IntermediateValueResult",
+        "ExpLogEquationType",
+        "ExpLogEquationOptions",
+        "ExpLogEquationResult",
+        "ExpLogInequalityOptions",
+        "ExpLogInequalityResult",
+        "ComplexInput",
+        "ComplexNumberResult",
+        "ComplexOperationKind",
+        "ComputeComplexOptions",
+        "ComplexAnalysisResult",
+        "ComplexLocusType",
+        "ComplexLocusExtremumSpec",
+        "ComputeComplexLocusOptions",
+        "ComplexLocusExtremumItem",
+        "ComplexLocusResult",
+        "ConicLineEquation",
+        "ComputeConicOptions",
+        "PolarTangentInfo",
+        "ComputePolarAnalysisOptions",
+        "PolarAnalysisResult",
+        "ComputeImplicitAnalysisOptions",
+        "ImplicitTangentInfo",
+        "ImplicitAnalysisResult",
+        "ContinuousDistributionFamily",
+        "ContinuousDistributionFamilySpec",
+        "ComputeContinuousDistributionOptions",
+        "ContinuousDistributionResult",
+        "WelfordStatsResult"
+      ],
+      "symbolKinds": {
+        "Identifier": "type",
+        "CoreEntityKind": "type",
+        "BaseEntity": "type",
+        "Payload": "type",
+        "MathValue": "type",
+        "BigRat": "type",
+        "AbortSignalLike": "type",
+        "ErrorCode": "type",
+        "ErrorDetails": "type",
+        "AngleUnit": "type",
+        "GlobalSetupOptions": "type",
+        "ContextOptions": "type",
+        "ContextSettings": "type",
+        "ContextStore": "type",
+        "Stroke": "type",
+        "ThemeSlot": "type",
+        "ThemeMeta": "type",
+        "ThemeSlots": "type",
+        "ThemeSpec": "type",
+        "ThemeId": "type",
+        "Point2D": "type",
+        "Bounds": "type",
+        "TickSet": "type",
+        "ViewportOptions": "type",
+        "Viewport": "type",
+        "LinePrimitive": "type",
+        "PolylinePrimitive": "type",
+        "CirclePrimitive": "type",
+        "RectPrimitive": "type",
+        "TextPrimitive": "type",
+        "ScenePrimitive": "type",
+        "Layer": "type",
+        "PackageId": "type",
+        "SceneViewport": "type",
+        "SceneMetadataValue": "type",
+        "SceneLayerBase": "type",
+        "SceneLayer": "type",
+        "LegendItem": "type",
+        "SceneOptions": "type",
+        "SceneIR": "type",
+        "HitTestResult": "type",
+        "LatexLabel": "type",
+        "RenderOptions": "type",
+        "SvgRenderOptions": "type",
+        "Canvas2DContextLike": "type",
+        "CanvasLike": "type",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "Table": "type",
+        "TableOptions": "type",
+        "DelimitedOptions": "type",
+        "NumberSetId": "type",
+        "NumberInput": "type",
+        "NumberClassificationResult": "type",
+        "SimplifyRadicalOptions": "type",
+        "RadicalResult": "type",
+        "RealInterval": "type",
+        "RealIntervalInput": "type",
+        "CreateIntervalSetOptions": "type",
+        "IntervalSetEntity": "type",
+        "IntervalSetInput": "type",
+        "IntervalOpKind": "type",
+        "ExactEvalResult": "type",
+        "SimplifiedExpressionResult": "type",
+        "CreatePolynomialOptions": "type",
+        "PolynomialEntity": "type",
+        "PolynomialInput": "type",
+        "ComputePolynomialOptions": "type",
+        "RationalFactor": "type",
+        "VietaSummary": "type",
+        "PolynomialAnalysisResult": "type",
+        "PolynomialOpKind": "type",
+        "PolynomialOpResult": "type",
+        "ExactScalar": "type",
+        "EquationType": "type",
+        "EquationSolutionStatus": "type",
+        "QuadraticSpec": "type",
+        "SolveEquationOptions": "type",
+        "EquationVietaResult": "type",
+        "EquationSolveResult": "type",
+        "SolveInequalityOptions": "type",
+        "InequalitySignSegment": "type",
+        "InequalitySolveResult": "type",
+        "LinearSystemMatrixSpec": "type",
+        "SolveSystemOptions": "type",
+        "SystemType": "type",
+        "SystemSolveResult": "type",
+        "Coord2DPointInput": "type",
+        "Coord2DInput": "type",
+        "ComputeCoord2DOptions": "type",
+        "Coord2DExactPoint": "type",
+        "Coord2DLineSummary": "type",
+        "Coord2DResult": "type",
+        "LineParabolaInput": "type",
+        "LineParabolaOptions": "type",
+        "LineParabolaRelation": "type",
+        "LineParabolaParamTangentCase": "type",
+        "LineParabolaParamAnalysis": "type",
+        "LineParabolaResult": "type",
+        "AlgebraicExtremumOptions": "type",
+        "ExtremumBoundResult": "type",
+        "AlgebraicExtremumResult": "type",
+        "InequalityTemplateSpec": "type",
+        "VerifyInequalityOptions": "type",
+        "InequalityProofMethod": "type",
+        "VerifyInequalityResult": "type",
+        "GraphTransformSpec": "type",
+        "TransformInput": "type",
+        "DomainConditionKind": "type",
+        "DomainCondition": "type",
+        "ComputeRangeOptions": "type",
+        "RangeAnalysisMethod": "type",
+        "RangeResult": "type",
+        "QuadraticSignRelation": "type",
+        "QuadraticSignConditionInput": "type",
+        "QuadraticSignTarget": "type",
+        "QuadraticSignConditionOptions": "type",
+        "QuadraticDegenerateCase": "type",
+        "QuadraticSignConditionResult": "type",
+        "LinearConstraintOp": "type",
+        "LinearHalfPlaneSpec": "type",
+        "LinearConstraintInput": "type",
+        "LinearFeasibleRegionOptions": "type",
+        "LinearRecessionRay": "type",
+        "LinearFeasibleEdge": "type",
+        "FeasibleRegionStatus": "type",
+        "LinearFeasibleRegionResult": "type",
+        "LinearProgramGoal": "type",
+        "LinearObjectiveInput": "type",
+        "LinearProgram2DSpec": "type",
+        "LinearProgram2DOptions": "type",
+        "LinearVertexEvaluation": "type",
+        "LinearProgramOptimum": "type",
+        "LinearProgramStatus": "type",
+        "LinearProgram2DResult": "type",
+        "AngleConversionUnit": "type",
+        "ConvertAngleDms": "type",
+        "ConvertAngleTrigValues": "type",
+        "ConvertAngleOptions": "type",
+        "ConvertAngleResult": "type",
+        "ComputePeriodOptions": "type",
+        "PeriodComponentSummary": "type",
+        "PeriodResult": "type",
+        "TrigTransformMode": "type",
+        "TrigTransformOptions": "type",
+        "TrigTransformResult": "type",
+        "TrigEquationType": "type",
+        "TrigEquationStatus": "type",
+        "TrigSolutionFamily": "type",
+        "TrigEquationOptions": "type",
+        "TrigEquationResult": "type",
+        "SequenceMode": "type",
+        "SequenceMonotonicity": "type",
+        "SequenceRecurrenceIndexConvention": "type",
+        "SequenceRecurrenceSpec": "type",
+        "SequenceProgressionSpec": "type",
+        "SequenceSpec": "type",
+        "CreateSequenceOptions": "type",
+        "SequenceEntity": "type",
+        "SequenceTarget": "type",
+        "SequenceAnalysisOptions": "type",
+        "SequenceAnalysisResult": "type",
+        "ProgressionType": "type",
+        "ProgressionSpec": "type",
+        "ProgressionOptions": "type",
+        "ProgressionBranch": "type",
+        "ProgressionResult": "type",
+        "ComputeDerivativeOptions": "type",
+        "DeriveDerivativeOptions": "type",
+        "DerivativeResult": "type",
+        "ComputeDifferentialOptions": "type",
+        "DifferentialResult": "type",
+        "TangentLineMode": "type",
+        "TangentLineItem": "type",
+        "SolveTangentLinesOptions": "type",
+        "TangentLinesResult": "type",
+        "SymmetryAxisInfo": "type",
+        "SymmetryCenterInfo": "type",
+        "VariationModelColumn": "type",
+        "ParametricCalculusMode": "type",
+        "ParametricCalculusSpec": "type",
+        "SolveParametricCalculusOptions": "type",
+        "ParametricCalculusCase": "type",
+        "ParametricCalculusResult": "type",
+        "ComputeAntiderivativeOptions": "type",
+        "DeriveAntiderivativeOptions": "type",
+        "AntiderivativeResult": "type",
+        "CrossSectionShape": "type",
+        "ComputeCrossSectionVolumeOptions": "type",
+        "CrossSectionVolumeResult": "type",
+        "IntegralEquationMode": "type",
+        "SolveIntegralEquationSpec": "type",
+        "SolveIntegralEquationOptions": "type",
+        "IntegralEquationResult": "type",
+        "SequenceLimitStatus": "type",
+        "ComputeSequenceLimitOptions": "type",
+        "SequenceLimitResult": "type",
+        "IntervalDiscontinuityPoint": "type",
+        "ComputeIntervalContinuityOptions": "type",
+        "IntervalContinuityResult": "type",
+        "VerifyIntermediateValueOptions": "type",
+        "IntermediateValueResult": "type",
+        "ExpLogEquationType": "type",
+        "ExpLogEquationOptions": "type",
+        "ExpLogEquationResult": "type",
+        "ExpLogInequalityOptions": "type",
+        "ExpLogInequalityResult": "type",
+        "ComplexInput": "type",
+        "ComplexNumberResult": "type",
+        "ComplexOperationKind": "type",
+        "ComputeComplexOptions": "type",
+        "ComplexAnalysisResult": "type",
+        "ComplexLocusType": "type",
+        "ComplexLocusExtremumSpec": "type",
+        "ComputeComplexLocusOptions": "type",
+        "ComplexLocusExtremumItem": "type",
+        "ComplexLocusResult": "type",
+        "ConicLineEquation": "type",
+        "ComputeConicOptions": "type",
+        "PolarTangentInfo": "type",
+        "ComputePolarAnalysisOptions": "type",
+        "PolarAnalysisResult": "type",
+        "ComputeImplicitAnalysisOptions": "type",
+        "ImplicitTangentInfo": "type",
+        "ImplicitAnalysisResult": "type",
+        "ContinuousDistributionFamily": "type",
+        "ContinuousDistributionFamilySpec": "type",
+        "ComputeContinuousDistributionOptions": "type",
+        "ContinuousDistributionResult": "type",
+        "WelfordStatsResult": "type"
+      },
+      "signatures": {
+        "Identifier": [
+          {
+            "signature": "string"
+          }
+        ],
+        "CoreEntityKind": [
+          {
+            "signature": "CoreEntityKind"
+          }
+        ],
+        "BaseEntity": [
+          {
+            "signature": "BaseEntity<K>"
+          }
+        ],
+        "Payload": [
+          {
+            "signature": "Readonly<{ readonly kind: K; } & T>"
+          }
+        ],
+        "MathValue": [
+          {
+            "signature": "MathValue"
+          }
+        ],
+        "BigRat": [
+          {
+            "signature": "BigRat"
+          }
+        ],
+        "AbortSignalLike": [
+          {
+            "signature": "AbortSignalLike"
+          }
+        ],
+        "ErrorCode": [
+          {
+            "signature": "ErrorCode"
+          }
+        ],
+        "ErrorDetails": [
+          {
+            "signature": "Readonly<Record<string, unknown>>"
+          }
+        ],
+        "AngleUnit": [
+          {
+            "signature": "AngleUnit"
+          }
+        ],
+        "GlobalSetupOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "ContextOptions": [
+          {
+            "signature": "ContextOptions"
+          }
+        ],
+        "ContextSettings": [
+          {
+            "signature": "ContextSettings"
+          }
+        ],
+        "ContextStore": [
+          {
+            "signature": "ContextStore<T>"
+          }
+        ],
+        "Stroke": [
+          {
+            "signature": "Stroke"
+          }
+        ],
+        "ThemeSlot": [
+          {
+            "signature": "ThemeSlot"
+          }
+        ],
+        "ThemeMeta": [
+          {
+            "signature": "ThemeMeta"
+          }
+        ],
+        "ThemeSlots": [
+          {
+            "signature": "ThemeSlots"
+          }
+        ],
+        "ThemeSpec": [
+          {
+            "signature": "ThemeSpec"
+          }
+        ],
+        "ThemeId": [
+          {
+            "signature": "ThemeId"
+          }
+        ],
+        "Point2D": [
+          {
+            "signature": "Point2D"
+          }
+        ],
+        "Bounds": [
+          {
+            "signature": "Bounds"
+          }
+        ],
+        "TickSet": [
+          {
+            "signature": "TickSet"
+          }
+        ],
+        "ViewportOptions": [
+          {
+            "signature": "ViewportOptions"
+          }
+        ],
+        "Viewport": [
+          {
+            "signature": "Viewport"
+          }
+        ],
+        "LinePrimitive": [
+          {
+            "signature": "LinePrimitive"
+          }
+        ],
+        "PolylinePrimitive": [
+          {
+            "signature": "PolylinePrimitive"
+          }
+        ],
+        "CirclePrimitive": [
+          {
+            "signature": "CirclePrimitive"
+          }
+        ],
+        "RectPrimitive": [
+          {
+            "signature": "RectPrimitive"
+          }
+        ],
+        "TextPrimitive": [
+          {
+            "signature": "TextPrimitive"
+          }
+        ],
+        "ScenePrimitive": [
+          {
+            "signature": "ScenePrimitive"
+          }
+        ],
+        "Layer": [
+          {
+            "signature": "Layer"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "\"fastcalc\""
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "LegendItem": [
+          {
+            "signature": "LegendItem"
+          }
+        ],
+        "SceneOptions": [
+          {
+            "signature": "SceneOptions"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "HitTestResult": [
+          {
+            "signature": "HitTestResult"
+          }
+        ],
+        "LatexLabel": [
+          {
+            "signature": "LatexLabel"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "Table": [
+          {
+            "signature": "Table"
+          }
+        ],
+        "TableOptions": [
+          {
+            "signature": "TableOptions"
+          }
+        ],
+        "DelimitedOptions": [
+          {
+            "signature": "DelimitedOptions"
+          }
+        ],
+        "NumberSetId": [
+          {
+            "signature": "NumberSetId"
+          }
+        ],
+        "NumberInput": [
+          {
+            "signature": "NumberInput"
+          }
+        ],
+        "NumberClassificationResult": [
+          {
+            "signature": "NumberClassificationResult"
+          }
+        ],
+        "SimplifyRadicalOptions": [
+          {
+            "signature": "SimplifyRadicalOptions"
+          }
+        ],
+        "RadicalResult": [
+          {
+            "signature": "RadicalResult"
+          }
+        ],
+        "RealInterval": [
+          {
+            "signature": "RealInterval"
+          }
+        ],
+        "RealIntervalInput": [
+          {
+            "signature": "RealIntervalInput"
+          }
+        ],
+        "CreateIntervalSetOptions": [
+          {
+            "signature": "CreateIntervalSetOptions"
+          }
+        ],
+        "IntervalSetEntity": [
+          {
+            "signature": "IntervalSetEntity"
+          }
+        ],
+        "IntervalSetInput": [
+          {
+            "signature": "IntervalSetInput"
+          }
+        ],
+        "IntervalOpKind": [
+          {
+            "signature": "IntervalOpKind"
+          }
+        ],
+        "ExactEvalResult": [
+          {
+            "signature": "ExactEvalResult"
+          }
+        ],
+        "SimplifiedExpressionResult": [
+          {
+            "signature": "SimplifiedExpressionResult"
+          }
+        ],
+        "CreatePolynomialOptions": [
+          {
+            "signature": "CreatePolynomialOptions"
+          }
+        ],
+        "PolynomialEntity": [
+          {
+            "signature": "PolynomialEntity"
+          }
+        ],
+        "PolynomialInput": [
+          {
+            "signature": "PolynomialInput"
+          }
+        ],
+        "ComputePolynomialOptions": [
+          {
+            "signature": "ComputePolynomialOptions"
+          }
+        ],
+        "RationalFactor": [
+          {
+            "signature": "RationalFactor"
+          }
+        ],
+        "VietaSummary": [
+          {
+            "signature": "VietaSummary"
+          }
+        ],
+        "PolynomialAnalysisResult": [
+          {
+            "signature": "PolynomialAnalysisResult"
+          }
+        ],
+        "PolynomialOpKind": [
+          {
+            "signature": "PolynomialOpKind"
+          }
+        ],
+        "PolynomialOpResult": [
+          {
+            "signature": "PolynomialOpResult"
+          }
+        ],
+        "ExactScalar": [
+          {
+            "signature": "ExactScalar"
+          }
+        ],
+        "EquationType": [
+          {
+            "signature": "EquationType"
+          }
+        ],
+        "EquationSolutionStatus": [
+          {
+            "signature": "EquationSolutionStatus"
+          }
+        ],
+        "QuadraticSpec": [
+          {
+            "signature": "QuadraticSpec"
+          }
+        ],
+        "SolveEquationOptions": [
+          {
+            "signature": "SolveEquationOptions"
+          }
+        ],
+        "EquationVietaResult": [
+          {
+            "signature": "EquationVietaResult"
+          }
+        ],
+        "EquationSolveResult": [
+          {
+            "signature": "EquationSolveResult"
+          }
+        ],
+        "SolveInequalityOptions": [
+          {
+            "signature": "SolveInequalityOptions"
+          }
+        ],
+        "InequalitySignSegment": [
+          {
+            "signature": "InequalitySignSegment"
+          }
+        ],
+        "InequalitySolveResult": [
+          {
+            "signature": "InequalitySolveResult"
+          }
+        ],
+        "LinearSystemMatrixSpec": [
+          {
+            "signature": "LinearSystemMatrixSpec"
+          }
+        ],
+        "SolveSystemOptions": [
+          {
+            "signature": "SolveSystemOptions"
+          }
+        ],
+        "SystemType": [
+          {
+            "signature": "SystemType"
+          }
+        ],
+        "SystemSolveResult": [
+          {
+            "signature": "SystemSolveResult"
+          }
+        ],
+        "Coord2DPointInput": [
+          {
+            "signature": "Coord2DPointInput"
+          }
+        ],
+        "Coord2DInput": [
+          {
+            "signature": "Coord2DInput"
+          }
+        ],
+        "ComputeCoord2DOptions": [
+          {
+            "signature": "ComputeCoord2DOptions"
+          }
+        ],
+        "Coord2DExactPoint": [
+          {
+            "signature": "Coord2DExactPoint"
+          }
+        ],
+        "Coord2DLineSummary": [
+          {
+            "signature": "Coord2DLineSummary"
+          }
+        ],
+        "Coord2DResult": [
+          {
+            "signature": "Coord2DResult"
+          }
+        ],
+        "LineParabolaInput": [
+          {
+            "signature": "LineParabolaInput"
+          }
+        ],
+        "LineParabolaOptions": [
+          {
+            "signature": "LineParabolaOptions"
+          }
+        ],
+        "LineParabolaRelation": [
+          {
+            "signature": "LineParabolaRelation"
+          }
+        ],
+        "LineParabolaParamTangentCase": [
+          {
+            "signature": "LineParabolaParamTangentCase"
+          }
+        ],
+        "LineParabolaParamAnalysis": [
+          {
+            "signature": "LineParabolaParamAnalysis"
+          }
+        ],
+        "LineParabolaResult": [
+          {
+            "signature": "LineParabolaResult"
+          }
+        ],
+        "AlgebraicExtremumOptions": [
+          {
+            "signature": "AlgebraicExtremumOptions"
+          }
+        ],
+        "ExtremumBoundResult": [
+          {
+            "signature": "ExtremumBoundResult"
+          }
+        ],
+        "AlgebraicExtremumResult": [
+          {
+            "signature": "AlgebraicExtremumResult"
+          }
+        ],
+        "InequalityTemplateSpec": [
+          {
+            "signature": "InequalityTemplateSpec"
+          }
+        ],
+        "VerifyInequalityOptions": [
+          {
+            "signature": "VerifyInequalityOptions"
+          }
+        ],
+        "InequalityProofMethod": [
+          {
+            "signature": "InequalityProofMethod"
+          }
+        ],
+        "VerifyInequalityResult": [
+          {
+            "signature": "VerifyInequalityResult"
+          }
+        ],
+        "GraphTransformSpec": [
+          {
+            "signature": "GraphTransformSpec"
+          }
+        ],
+        "TransformInput": [
+          {
+            "signature": "TransformInput"
+          }
+        ],
+        "DomainConditionKind": [
+          {
+            "signature": "DomainConditionKind"
+          }
+        ],
+        "DomainCondition": [
+          {
+            "signature": "DomainCondition"
+          }
+        ],
+        "ComputeRangeOptions": [
+          {
+            "signature": "ComputeRangeOptions"
+          }
+        ],
+        "RangeAnalysisMethod": [
+          {
+            "signature": "RangeAnalysisMethod"
+          }
+        ],
+        "RangeResult": [
+          {
+            "signature": "RangeResult"
+          }
+        ],
+        "QuadraticSignRelation": [
+          {
+            "signature": "QuadraticSignRelation"
+          }
+        ],
+        "QuadraticSignConditionInput": [
+          {
+            "signature": "QuadraticSignConditionInput"
+          }
+        ],
+        "QuadraticSignTarget": [
+          {
+            "signature": "QuadraticSignTarget"
+          }
+        ],
+        "QuadraticSignConditionOptions": [
+          {
+            "signature": "QuadraticSignConditionOptions"
+          }
+        ],
+        "QuadraticDegenerateCase": [
+          {
+            "signature": "QuadraticDegenerateCase"
+          }
+        ],
+        "QuadraticSignConditionResult": [
+          {
+            "signature": "QuadraticSignConditionResult"
+          }
+        ],
+        "LinearConstraintOp": [
+          {
+            "signature": "LinearConstraintOp"
+          }
+        ],
+        "LinearHalfPlaneSpec": [
+          {
+            "signature": "LinearHalfPlaneSpec"
+          }
+        ],
+        "LinearConstraintInput": [
+          {
+            "signature": "LinearConstraintInput"
+          }
+        ],
+        "LinearFeasibleRegionOptions": [
+          {
+            "signature": "LinearFeasibleRegionOptions"
+          }
+        ],
+        "LinearRecessionRay": [
+          {
+            "signature": "LinearRecessionRay"
+          }
+        ],
+        "LinearFeasibleEdge": [
+          {
+            "signature": "LinearFeasibleEdge"
+          }
+        ],
+        "FeasibleRegionStatus": [
+          {
+            "signature": "FeasibleRegionStatus"
+          }
+        ],
+        "LinearFeasibleRegionResult": [
+          {
+            "signature": "LinearFeasibleRegionResult"
+          }
+        ],
+        "LinearProgramGoal": [
+          {
+            "signature": "LinearProgramGoal"
+          }
+        ],
+        "LinearObjectiveInput": [
+          {
+            "signature": "LinearObjectiveInput"
+          }
+        ],
+        "LinearProgram2DSpec": [
+          {
+            "signature": "LinearProgram2DSpec"
+          }
+        ],
+        "LinearProgram2DOptions": [
+          {
+            "signature": "LinearProgram2DOptions"
+          }
+        ],
+        "LinearVertexEvaluation": [
+          {
+            "signature": "LinearVertexEvaluation"
+          }
+        ],
+        "LinearProgramOptimum": [
+          {
+            "signature": "LinearProgramOptimum"
+          }
+        ],
+        "LinearProgramStatus": [
+          {
+            "signature": "LinearProgramStatus"
+          }
+        ],
+        "LinearProgram2DResult": [
+          {
+            "signature": "LinearProgram2DResult"
+          }
+        ],
+        "AngleConversionUnit": [
+          {
+            "signature": "AngleConversionUnit"
+          }
+        ],
+        "ConvertAngleDms": [
+          {
+            "signature": "ConvertAngleDms"
+          }
+        ],
+        "ConvertAngleTrigValues": [
+          {
+            "signature": "ConvertAngleTrigValues"
+          }
+        ],
+        "ConvertAngleOptions": [
+          {
+            "signature": "ConvertAngleOptions"
+          }
+        ],
+        "ConvertAngleResult": [
+          {
+            "signature": "ConvertAngleResult"
+          }
+        ],
+        "ComputePeriodOptions": [
+          {
+            "signature": "ComputePeriodOptions"
+          }
+        ],
+        "PeriodComponentSummary": [
+          {
+            "signature": "PeriodComponentSummary"
+          }
+        ],
+        "PeriodResult": [
+          {
+            "signature": "PeriodResult"
+          }
+        ],
+        "TrigTransformMode": [
+          {
+            "signature": "TrigTransformMode"
+          }
+        ],
+        "TrigTransformOptions": [
+          {
+            "signature": "TrigTransformOptions"
+          }
+        ],
+        "TrigTransformResult": [
+          {
+            "signature": "TrigTransformResult"
+          }
+        ],
+        "TrigEquationType": [
+          {
+            "signature": "TrigEquationType"
+          }
+        ],
+        "TrigEquationStatus": [
+          {
+            "signature": "TrigEquationStatus"
+          }
+        ],
+        "TrigSolutionFamily": [
+          {
+            "signature": "TrigSolutionFamily"
+          }
+        ],
+        "TrigEquationOptions": [
+          {
+            "signature": "TrigEquationOptions"
+          }
+        ],
+        "TrigEquationResult": [
+          {
+            "signature": "TrigEquationResult"
+          }
+        ],
+        "SequenceMode": [
+          {
+            "signature": "SequenceMode"
+          }
+        ],
+        "SequenceMonotonicity": [
+          {
+            "signature": "SequenceMonotonicity"
+          }
+        ],
+        "SequenceRecurrenceIndexConvention": [
+          {
+            "signature": "SequenceRecurrenceIndexConvention"
+          }
+        ],
+        "SequenceRecurrenceSpec": [
+          {
+            "signature": "SequenceRecurrenceSpec"
+          }
+        ],
+        "SequenceProgressionSpec": [
+          {
+            "signature": "SequenceProgressionSpec"
+          }
+        ],
+        "SequenceSpec": [
+          {
+            "signature": "SequenceSpec"
+          }
+        ],
+        "CreateSequenceOptions": [
+          {
+            "signature": "CreateSequenceOptions"
+          }
+        ],
+        "SequenceEntity": [
+          {
+            "signature": "SequenceEntity"
+          }
+        ],
+        "SequenceTarget": [
+          {
+            "signature": "SequenceTarget"
+          }
+        ],
+        "SequenceAnalysisOptions": [
+          {
+            "signature": "SequenceAnalysisOptions"
+          }
+        ],
+        "SequenceAnalysisResult": [
+          {
+            "signature": "SequenceAnalysisResult"
+          }
+        ],
+        "ProgressionType": [
+          {
+            "signature": "ProgressionType"
+          }
+        ],
+        "ProgressionSpec": [
+          {
+            "signature": "ProgressionSpec"
+          }
+        ],
+        "ProgressionOptions": [
+          {
+            "signature": "ProgressionOptions"
+          }
+        ],
+        "ProgressionBranch": [
+          {
+            "signature": "ProgressionBranch"
+          }
+        ],
+        "ProgressionResult": [
+          {
+            "signature": "ProgressionResult"
+          }
+        ],
+        "ComputeDerivativeOptions": [
+          {
+            "signature": "ComputeDerivativeOptions"
+          }
+        ],
+        "DeriveDerivativeOptions": [
+          {
+            "signature": "DeriveDerivativeOptions"
+          }
+        ],
+        "DerivativeResult": [
+          {
+            "signature": "DerivativeResult"
+          }
+        ],
+        "ComputeDifferentialOptions": [
+          {
+            "signature": "ComputeDifferentialOptions"
+          }
+        ],
+        "DifferentialResult": [
+          {
+            "signature": "DifferentialResult"
+          }
+        ],
+        "TangentLineMode": [
+          {
+            "signature": "TangentLineMode"
+          }
+        ],
+        "TangentLineItem": [
+          {
+            "signature": "TangentLineItem"
+          }
+        ],
+        "SolveTangentLinesOptions": [
+          {
+            "signature": "SolveTangentLinesOptions"
+          }
+        ],
+        "TangentLinesResult": [
+          {
+            "signature": "TangentLinesResult"
+          }
+        ],
+        "SymmetryAxisInfo": [
+          {
+            "signature": "SymmetryAxisInfo"
+          }
+        ],
+        "SymmetryCenterInfo": [
+          {
+            "signature": "SymmetryCenterInfo"
+          }
+        ],
+        "VariationModelColumn": [
+          {
+            "signature": "VariationModelColumn"
+          }
+        ],
+        "ParametricCalculusMode": [
+          {
+            "signature": "ParametricCalculusMode"
+          }
+        ],
+        "ParametricCalculusSpec": [
+          {
+            "signature": "ParametricCalculusSpec"
+          }
+        ],
+        "SolveParametricCalculusOptions": [
+          {
+            "signature": "SolveParametricCalculusOptions"
+          }
+        ],
+        "ParametricCalculusCase": [
+          {
+            "signature": "ParametricCalculusCase"
+          }
+        ],
+        "ParametricCalculusResult": [
+          {
+            "signature": "ParametricCalculusResult"
+          }
+        ],
+        "ComputeAntiderivativeOptions": [
+          {
+            "signature": "ComputeAntiderivativeOptions"
+          }
+        ],
+        "DeriveAntiderivativeOptions": [
+          {
+            "signature": "DeriveAntiderivativeOptions"
+          }
+        ],
+        "AntiderivativeResult": [
+          {
+            "signature": "AntiderivativeResult"
+          }
+        ],
+        "CrossSectionShape": [
+          {
+            "signature": "CrossSectionShape"
+          }
+        ],
+        "ComputeCrossSectionVolumeOptions": [
+          {
+            "signature": "ComputeCrossSectionVolumeOptions"
+          }
+        ],
+        "CrossSectionVolumeResult": [
+          {
+            "signature": "CrossSectionVolumeResult"
+          }
+        ],
+        "IntegralEquationMode": [
+          {
+            "signature": "IntegralEquationMode"
+          }
+        ],
+        "SolveIntegralEquationSpec": [
+          {
+            "signature": "SolveIntegralEquationSpec"
+          }
+        ],
+        "SolveIntegralEquationOptions": [
+          {
+            "signature": "SolveIntegralEquationOptions"
+          }
+        ],
+        "IntegralEquationResult": [
+          {
+            "signature": "IntegralEquationResult"
+          }
+        ],
+        "SequenceLimitStatus": [
+          {
+            "signature": "SequenceLimitStatus"
+          }
+        ],
+        "ComputeSequenceLimitOptions": [
+          {
+            "signature": "ComputeSequenceLimitOptions"
+          }
+        ],
+        "SequenceLimitResult": [
+          {
+            "signature": "SequenceLimitResult"
+          }
+        ],
+        "IntervalDiscontinuityPoint": [
+          {
+            "signature": "IntervalDiscontinuityPoint"
+          }
+        ],
+        "ComputeIntervalContinuityOptions": [
+          {
+            "signature": "ComputeIntervalContinuityOptions"
+          }
+        ],
+        "IntervalContinuityResult": [
+          {
+            "signature": "IntervalContinuityResult"
+          }
+        ],
+        "VerifyIntermediateValueOptions": [
+          {
+            "signature": "VerifyIntermediateValueOptions"
+          }
+        ],
+        "IntermediateValueResult": [
+          {
+            "signature": "IntermediateValueResult"
+          }
+        ],
+        "ExpLogEquationType": [
+          {
+            "signature": "ExpLogEquationType"
+          }
+        ],
+        "ExpLogEquationOptions": [
+          {
+            "signature": "ExpLogEquationOptions"
+          }
+        ],
+        "ExpLogEquationResult": [
+          {
+            "signature": "ExpLogEquationResult"
+          }
+        ],
+        "ExpLogInequalityOptions": [
+          {
+            "signature": "ExpLogInequalityOptions"
+          }
+        ],
+        "ExpLogInequalityResult": [
+          {
+            "signature": "ExpLogInequalityResult"
+          }
+        ],
+        "ComplexInput": [
+          {
+            "signature": "ComplexInput"
+          }
+        ],
+        "ComplexNumberResult": [
+          {
+            "signature": "ComplexNumberResult"
+          }
+        ],
+        "ComplexOperationKind": [
+          {
+            "signature": "ComplexOperationKind"
+          }
+        ],
+        "ComputeComplexOptions": [
+          {
+            "signature": "ComputeComplexOptions"
+          }
+        ],
+        "ComplexAnalysisResult": [
+          {
+            "signature": "ComplexAnalysisResult"
+          }
+        ],
+        "ComplexLocusType": [
+          {
+            "signature": "ComplexLocusType"
+          }
+        ],
+        "ComplexLocusExtremumSpec": [
+          {
+            "signature": "ComplexLocusExtremumSpec"
+          }
+        ],
+        "ComputeComplexLocusOptions": [
+          {
+            "signature": "ComputeComplexLocusOptions"
+          }
+        ],
+        "ComplexLocusExtremumItem": [
+          {
+            "signature": "ComplexLocusExtremumItem"
+          }
+        ],
+        "ComplexLocusResult": [
+          {
+            "signature": "ComplexLocusResult"
+          }
+        ],
+        "ConicLineEquation": [
+          {
+            "signature": "ConicLineEquation"
+          }
+        ],
+        "ComputeConicOptions": [
+          {
+            "signature": "ComputeConicOptions"
+          }
+        ],
+        "PolarTangentInfo": [
+          {
+            "signature": "PolarTangentInfo"
+          }
+        ],
+        "ComputePolarAnalysisOptions": [
+          {
+            "signature": "ComputePolarAnalysisOptions"
+          }
+        ],
+        "PolarAnalysisResult": [
+          {
+            "signature": "PolarAnalysisResult"
+          }
+        ],
+        "ComputeImplicitAnalysisOptions": [
+          {
+            "signature": "ComputeImplicitAnalysisOptions"
+          }
+        ],
+        "ImplicitTangentInfo": [
+          {
+            "signature": "ImplicitTangentInfo"
+          }
+        ],
+        "ImplicitAnalysisResult": [
+          {
+            "signature": "ImplicitAnalysisResult"
+          }
+        ],
+        "ContinuousDistributionFamily": [
+          {
+            "signature": "ContinuousDistributionFamily"
+          }
+        ],
+        "ContinuousDistributionFamilySpec": [
+          {
+            "signature": "ContinuousDistributionFamilySpec"
+          }
+        ],
+        "ComputeContinuousDistributionOptions": [
+          {
+            "signature": "ComputeContinuousDistributionOptions"
+          }
+        ],
+        "ContinuousDistributionResult": [
+          {
+            "signature": "ContinuousDistributionResult"
+          }
+        ],
+        "WelfordStatsResult": [
+          {
+            "signature": "WelfordStatsResult"
+          }
+        ]
+      }
+    }
+  }
+}

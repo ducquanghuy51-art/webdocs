@@ -6,8 +6,10 @@ tsconfig.tsbuildinfo
 
 # Local runtime & secrets / Dữ liệu chạy local và bí mật
 .local-data/
+.env
 .env.local
 .env.*.local
+!.env.example
 
 # OS & logs / Hệ điều hành và log
 .DS_Store

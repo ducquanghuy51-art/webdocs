@@ -1,0 +1,126 @@
+{
+  "name": "mdx-books",
+  "version": "0.34.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "mdx-books": "dist/lib/book/compiler/cli/cli.js"
+  },
+  "exports": {
+    "./core": {
+      "types": "./dist/schema/index.d.ts",
+      "default": "./dist/schema/index.js"
+    },
+    "./schema": {
+      "types": "./dist/schema/index.d.ts",
+      "default": "./dist/schema/index.js"
+    },
+    "./compiler": {
+      "types": "./dist/lib/book/compiler/index.d.ts",
+      "default": "./dist/lib/book/compiler/index.js"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "default": "./dist/server/index.js"
+    },
+    "./reader": {
+      "types": "./dist/lib/index.d.ts",
+      "default": "./dist/lib/index.js"
+    },
+    "./lib": {
+      "types": "./dist/lib/index.d.ts",
+      "default": "./dist/lib/index.js"
+    },
+    "./themes/editorial.css": {
+      "default": "./dist/lib/book/themes/editorial/theme.css"
+    },
+    "./themes/modern.css": {
+      "default": "./dist/lib/book/themes/modern/theme.css"
+    },
+    "./themes/blueprint.css": {
+      "default": "./dist/lib/book/themes/blueprint/theme.css"
+    },
+    "./themes/chalkboard.css": {
+      "default": "./dist/lib/book/themes/chalkboard/theme.css"
+    }
+  },
+  "scripts": {
+    "dev": "vite --port=3102 --host=0.0.0.0",
+    "preview:lan": "vite build && vite preview --host 0.0.0.0 --port 3112",
+    "build": "vite build",
+    "build:lib": "node scripts/build-lib.mjs",
+    "pack:lib": "npm run build:lib && node -e \"fs.mkdirSync('.pack',{recursive:true})\" && npm pack --pack-destination .pack",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --dir tests",
+    "test:host": "node tests/host-next/run-test.mjs",
+    "book:build": "tsx src/lib/book/compiler/cli/cli.ts build",
+    "book:new": "tsx src/lib/book/compiler/cli/cli.ts new",
+    "book:publish": "tsx src/lib/book/compiler/cli/cli.ts publish",
+    "book:check": "tsx src/lib/book/compiler/cli/cli.ts check",
+    "book:prune": "tsx src/lib/book/compiler/cli/cli.ts prune",
+    "book:versions": "tsx src/lib/book/compiler/cli/cli.ts versions",
+    "book:rollback": "tsx src/lib/book/compiler/cli/cli.ts rollback",
+    "perf": "tsx tests/perf/perf.ts",
+    "verify:geometry": "node scripts/verify-book-geometry.mjs",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource/eb-garamond": "5.3.0",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/nunito": "5.3.0",
+    "@fontsource/patrick-hand": "5.3.0",
+    "@fontsource/source-code-pro": "5.3.1",
+    "@webdocs/domain-visuals": "file:../domain-visuals",
+    "@webdocs/scene-renderer": "file:../scene-renderer",
+    "@webdocs/studio-shell": "file:../studio-shell",
+    "katex": "0.19.1",
+    "remark-frontmatter": "5.0.0",
+    "remark-gfm": "4.0.1",
+    "remark-math": "6.0.0",
+    "remark-mdx": "3.1.1",
+    "remark-parse": "11.0.0",
+    "shiki": "4.6.0",
+    "unified": "11.0.5",
+    "yaml": "2.9.1"
+  },
+  "peerDependencies": {
+    "esbuild": "0.28.2",
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "esbuild": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@fontsource/stix-two-math": "5.3.0",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "3dmol": "3.0.0",
+    "esbuild": "0.28.2",
+    "fastcalc": "file:../../js-compute-packages/fastcalc",
+    "fastappliedchemistry": "file:../../js-compute-packages/fastappliedchemistry",
+    "fastelectromagnetics": "file:../../js-compute-packages/fastelectromagnetics",
+    "fastgeneralchemistry": "file:../../js-compute-packages/fastgeneralchemistry",
+    "fastgeo": "file:../../js-compute-packages/fastgeo",
+    "fastgraph": "file:../../js-compute-packages/fastgraph",
+    "fastinorganicchemistry": "file:../../js-compute-packages/fastinorganicchemistry",
+    "fastmechanicdynamics": "file:../../js-compute-packages/fastmechanicdynamics",
+    "fastnuclearquantum": "file:../../js-compute-packages/fastnuclearquantum",
+    "fastorganicchemistry": "file:../../js-compute-packages/fastorganicchemistry",
+    "faststats": "file:../../js-compute-packages/faststats",
+    "fastthermodynamics": "file:../../js-compute-packages/fastthermodynamics",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

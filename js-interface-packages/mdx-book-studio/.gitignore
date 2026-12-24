@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.mdx-books/
+dist/
+dist-app/
+# Next.js tự sinh mỗi lần chạy dev hoặc build
+next-env.d.ts
+*.tsbuildinfo
+*.log
+.env*
+.pack/
+.published/
+.claude/
+.DS_Store
+Thumbs.db

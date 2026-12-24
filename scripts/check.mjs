@@ -4,7 +4,7 @@ import { syncMdxBooks } from "./sync-mdx-books.mjs";
 import { run } from "./common.mjs";
 
 const steps = [
-  ["mdx-book", MDX_BOOK, ["run", "check"]],
+  ["mdx-book-studio", MDX_BOOK, ["run", "check"]],
   ["fastdocs (kiểm kiểu)", FASTDOCS, ["run", "typecheck"]],
   ["fastdocs (test)", FASTDOCS, ["test"]],
   ["fastdocs (build)", FASTDOCS, ["run", "build"]],
@@ -20,4 +20,4 @@ for (const [label, cwd, args] of steps) {
     process.exit(1);
   }
 }
-console.log("\n✔ Đạt cả hai dự án: mdx-book và fastdocs.");
+console.log("\n✔ Đạt cả hai dự án: mdx-book-studio và fastdocs.");

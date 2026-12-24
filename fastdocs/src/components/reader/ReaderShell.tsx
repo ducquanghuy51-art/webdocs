@@ -7,6 +7,12 @@ import type { BookManifest, LessonDocument } from "@/lib/mdx-books/contracts";
 import { ReaderBridge } from "@/lib/mdx-books/reader-bridge";
 import type { SecureSearchResultItem } from "@/lib/mdx-books/search";
 import { WatermarkOverlay } from "./WatermarkOverlay";
+import {
+  clampReaderFontSize,
+  isInteractiveInput,
+  persistReaderFontSize,
+  persistReaderTheme,
+} from "./reader-utils";
 
 interface ReaderShellProps {
   manifest: BookManifest;
@@ -17,19 +23,6 @@ interface ReaderShellProps {
   nextSlug: string | null;
   isAuthenticated: boolean;
   watermark: { email: string; shortUserId: string } | null;
-}
-
-function isInteractiveInput(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  const tag = target.tagName.toUpperCase();
-  return (
-    tag === "INPUT" ||
-    tag === "TEXTAREA" ||
-    tag === "BUTTON" ||
-    tag === "SELECT" ||
-    tag === "A" ||
-    target.isContentEditable
-  );
 }
 
 /**
@@ -152,15 +145,13 @@ export function ReaderShell({
 
   function changeTheme(nextTheme: "giay" | "sepia" | "dem") {
     setTheme(nextTheme);
-    const root = document.getElementById("reader-theme-root");
-    if (root) root.setAttribute("data-book-theme", nextTheme);
-    document.cookie = `fd_reader_theme=${nextTheme}; path=/; max-age=31536000; samesite=lax`;
+    persistReaderTheme(nextTheme);
   }
 
   function changeFontSize(delta: number) {
-    const next = Math.max(16, Math.min(24, fontSizePx + delta));
+    const next = clampReaderFontSize(fontSizePx, delta);
     setFontSizePx(next);
-    document.cookie = `fd_reader_font_size=${next}; path=/; max-age=31536000; samesite=lax`;
+    persistReaderFontSize(next);
   }
 
   async function handleSearchSubmit(e: React.FormEvent) {

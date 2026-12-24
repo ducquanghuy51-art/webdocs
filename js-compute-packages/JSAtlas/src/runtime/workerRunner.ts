@@ -17,6 +17,8 @@ export interface SandboxRunResult {
   ok: boolean;
   durationMs: number;
   svg?: string;
+  sceneIr?: unknown;
+  sceneIrJson?: string;
   metrics?: SandboxMetricItem[];
   table?: SandboxTableData;
   swatches?: SandboxSwatchItem[];
@@ -24,6 +26,11 @@ export interface SandboxRunResult {
   errorCode?: string;
   errorName?: string;
   errorMessage?: string;
+}
+
+export interface RunInSandboxOptions {
+  timeoutMs?: number;
+  theme?: string;
 }
 
 const DEFAULT_TIMEOUT_MS = 3000;
@@ -49,8 +56,14 @@ function resetWorker() {
 
 export function runInSandbox(
   code: string,
-  timeoutMs = DEFAULT_TIMEOUT_MS
+  timeoutOrOptions: number | RunInSandboxOptions = DEFAULT_TIMEOUT_MS
 ): Promise<SandboxRunResult> {
+  const timeoutMs =
+    typeof timeoutOrOptions === 'number'
+      ? timeoutOrOptions
+      : (timeoutOrOptions.timeoutMs ?? DEFAULT_TIMEOUT_MS);
+  const theme = typeof timeoutOrOptions === 'number' ? undefined : timeoutOrOptions.theme;
+
   return new Promise((resolve) => {
     const worker = getWorker();
     const id = ++requestCounter;
@@ -88,6 +101,6 @@ export function runInSandbox(
 
     worker.addEventListener('message', handleMessage);
     worker.addEventListener('error', handleError);
-    worker.postMessage({ id, code });
+    worker.postMessage({ id, code, theme });
   });
 }

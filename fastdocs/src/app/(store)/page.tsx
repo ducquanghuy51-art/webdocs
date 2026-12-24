@@ -21,22 +21,26 @@ export default async function StoreHomePage() {
   const repo = createRepository();
   const contentSource = createBookContentSource();
 
-  const [seriesList, books, combos, manifest] = await Promise.all([
+  const [seriesList, books, combos, allBookPlans, manifest] = await Promise.all([
     repo.listSeries(),
     repo.listBooks(),
     repo.listCombos(),
+    repo.listAllActiveBookPlans(),
     contentSource.getManifest("ly-thuyet-do-thi-olympic").catch(() => null),
   ]);
 
   const seriesMap = new Map(seriesList.map((s) => [s.id, s]));
+  const plansByBook = new Map<string, typeof allBookPlans>();
+  for (const plan of allBookPlans) {
+    if (!plan.bookId) continue;
+    const list = plansByBook.get(plan.bookId);
+    if (list) list.push(plan);
+    else plansByBook.set(plan.bookId, [plan]);
+  }
 
-  const bookPrices = await Promise.all(
-    books.map(async (b) => ({
-      bookId: b.id,
-      lowest: getLowestPlanPrice(await repo.listPricingPlansForBook(b.id)),
-    }))
+  const priceMap = new Map(
+    books.map((b) => [b.id, getLowestPlanPrice(plansByBook.get(b.id) ?? [])])
   );
-  const priceMap = new Map(bookPrices.map((p) => [p.bookId, p.lowest]));
 
   const featuredBook = books.find((b) => b.status === "published") ?? books[0];
   const featuredSeries = featuredBook ? seriesMap.get(featuredBook.seriesId) : undefined;
@@ -48,13 +52,11 @@ export default async function StoreHomePage() {
     const comboPlans = await repo.listPricingPlansForCombo(featuredCombo.id);
     comboLowestPrice = getLowestPlanPrice(comboPlans);
     if (comboLowestPrice !== null) {
-      const individualPrices = await Promise.all(
-        featuredCombo.bookIds.map(async (bid) => {
-          const plans = await repo.listPricingPlansForBook(bid);
-          const lifetime = plans.find((p) => p.durationDays === null);
-          return lifetime?.priceVnd ?? plans[0]?.priceVnd ?? 0;
-        })
-      );
+      const individualPrices = featuredCombo.bookIds.map((bid) => {
+        const plans = plansByBook.get(bid) ?? [];
+        const lifetime = plans.find((p) => p.durationDays === null);
+        return lifetime?.priceVnd ?? plans[0]?.priceVnd ?? 0;
+      });
       const savings = calculateComboSavings(comboLowestPrice, individualPrices);
       if (savings.savingsVnd > 0) {
         comboSavingsText = `Tiết kiệm ${formatVnd(savings.savingsVnd)} (${savings.savingsPercent}%)`;
@@ -125,7 +127,7 @@ export default async function StoreHomePage() {
               <Link
                 key={series.id}
                 href={`/books?series=${series.id}`}
-                className="inline-flex min-h-[36px] items-center gap-2 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors hover:border-[var(--store-muted)]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors hover:border-[var(--store-muted)]"
                 style={{
                   backgroundColor: "var(--store-surface)",
                   borderColor: "var(--store-border)",
@@ -195,7 +197,7 @@ export default async function StoreHomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
           {books.map((book) => (
             <BookCard
               key={book.id}
@@ -225,7 +227,7 @@ export default async function StoreHomePage() {
             <div className="lg:col-span-7">
               <p
                 className="text-xs font-semibold uppercase tracking-widest"
-                style={{ color: "var(--store-accent)" }}
+                style={{ color: "var(--ink-band-accent)" }}
               >
                 Combo tiết kiệm trọn bộ
               </p>

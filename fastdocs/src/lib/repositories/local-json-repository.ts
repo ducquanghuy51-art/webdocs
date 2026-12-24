@@ -144,6 +144,13 @@ export class LocalJsonRepository implements AppRepository {
       .sort((a, b) => a.sortOrder - b.sortOrder);
   }
 
+  async listAllActiveBookPlans(): Promise<PricingPlanRecord[]> {
+    const db = await this.readDb();
+    return db.pricingPlans
+      .filter((p) => Boolean(p.bookId) && p.isActive)
+      .sort((a, b) => a.sortOrder - b.sortOrder);
+  }
+
   async listPricingPlansForCombo(comboId: string): Promise<PricingPlanRecord[]> {
     const db = await this.readDb();
     return db.pricingPlans

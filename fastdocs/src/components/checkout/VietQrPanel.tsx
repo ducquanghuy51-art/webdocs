@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import { ClientApiError, apiFetch } from "@/lib/api/client";
 import { formatVnd } from "@/lib/catalog/catalog-helpers";
 import type { OrderRecord } from "@/lib/repositories/types";
+import { useOrderPolling } from "./useOrderPolling";
+import { VietQrConfirmModal } from "./VietQrConfirmModal";
 
 interface VietQrPanelProps {
   initialOrder: OrderRecord;
@@ -44,81 +46,12 @@ export function VietQrPanel({
   backHref,
 }: VietQrPanelProps) {
   const router = useRouter();
-  const [order, setOrder] = useState<OrderRecord>(initialOrder);
+  const { order, setOrder, countdown, pollStatus } = useOrderPolling(initialOrder);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [countdown, setCountdown] = useState<string>(() =>
-    formatCountdown(Date.parse(initialOrder.expiresAt) - Date.now())
-  );
   const [modalOpen, setModalOpen] = useState(false);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
-  const pollStatus = useCallback(async () => {
-    try {
-      const data = await apiFetch<{
-        id: string;
-        status: OrderRecord["status"];
-        confirmedAt: string | null;
-        rejectedAt: string | null;
-        rejectionReason: string | null;
-      }>(`/api/orders/${order.id}/status`);
-
-      setOrder((prev) => ({
-        ...prev,
-        status: data.status,
-        confirmedAt: data.confirmedAt,
-        rejectedAt: data.rejectedAt,
-        rejectionReason: data.rejectionReason,
-      }));
-    } catch {
-      // Ignore transient polling failures
-    }
-  }, [order.id]);
-
-  // Countdown timer for pending orders
-  useEffect(() => {
-    if (order.status !== "pending") return;
-    const tick = () => {
-      const left = Date.parse(order.expiresAt) - Date.now();
-      setCountdown(formatCountdown(left));
-      if (left <= 0) {
-        void pollStatus();
-      }
-    };
-    tick();
-    const timer = setInterval(tick, 1000);
-    return () => clearInterval(timer);
-  }, [order.status, order.expiresAt, pollStatus]);
-
-  // Visibility-aware 15s polling when reported_paid (stops after 30 minutes)
-  useEffect(() => {
-    if (order.status !== "reported_paid") return;
-    const startedAt = Date.now();
-    const maxDurationMs = 30 * 60 * 1000;
-
-    const interval = setInterval(() => {
-      if (Date.now() - startedAt > maxDurationMs) {
-        clearInterval(interval);
-        return;
-      }
-      if (document.visibilityState === "visible") {
-        void pollStatus();
-      }
-    }, 15000);
-
-    function onVisibility() {
-      if (document.visibilityState === "visible") {
-        void pollStatus();
-      }
-    }
-    document.addEventListener("visibilitychange", onVisibility);
-
-    return () => {
-      clearInterval(interval);
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [order.status, pollStatus]);
 
   async function handleCopy(key: string, value: string) {
     try {
@@ -550,91 +483,16 @@ export function VietQrPanel({
         </section>
       </div>
 
-      {/* 2-Step Confirmation Modal */}
-      {modalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Xác nhận đã chuyển khoản"
-        >
-          <div
-            className="fixed inset-0 bg-black/50"
-            onClick={() => !busy && setModalOpen(false)}
-          />
-          <div
-            className="relative z-10 w-full max-w-md rounded-md border p-6"
-            style={{
-              backgroundColor: "var(--store-surface)",
-              borderColor: "var(--store-border)",
-              color: "var(--store-text)",
-            }}
-          >
-            <h2 className="font-serif-display text-2xl font-bold">
-              Xác nhận đã chuyển khoản?
-            </h2>
-            <p className="mt-2 text-sm" style={{ color: "var(--store-muted)" }}>
-              Vui lòng chỉ xác nhận sau khi ứng dụng ngân hàng đã báo chuyển{" "}
-              <strong style={{ color: "var(--store-text)" }}>
-                {formatVnd(order.amountVnd)}
-              </strong>{" "}
-              với nội dung{" "}
-              <strong className="font-mono-code" style={{ color: "var(--store-text)" }}>
-                {order.orderCode}
-              </strong>{" "}
-              thành công.
-            </p>
-
-            <div className="mt-4">
-              <label htmlFor="ck-note" className="mb-1 block text-xs font-medium">
-                Ghi chú người chuyển (tùy chọn, vd: Nguyen Van A - 4321)
-              </label>
-              <input
-                id="ck-note"
-                type="text"
-                maxLength={200}
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                placeholder="Tên chủ TK hoặc 4 số cuối STK"
-                className="w-full rounded-md border px-3 py-2 text-sm outline-none"
-                style={{
-                  backgroundColor: "var(--store-bg)",
-                  borderColor: "var(--store-border)",
-                  color: "var(--store-text)",
-                }}
-              />
-            </div>
-
-            <div className="mt-5 flex flex-wrap justify-end gap-2">
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => setModalOpen(false)}
-                className="min-h-[44px] rounded-md border px-4 text-xs font-semibold"
-                style={{
-                  backgroundColor: "var(--store-surface-subtle)",
-                  borderColor: "var(--store-border)",
-                  color: "var(--store-text)",
-                }}
-              >
-                Chưa, để tôi kiểm tra lại
-              </button>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={handleConfirmReportPaid}
-                className="min-h-[44px] rounded-md px-4 text-xs font-semibold disabled:opacity-60"
-                style={{
-                  backgroundColor: "var(--store-accent)",
-                  color: "var(--store-on-accent)",
-                }}
-              >
-                {busy ? "Đang gửi..." : "Đúng, tôi đã chuyển tiền"}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <VietQrConfirmModal
+        open={modalOpen}
+        busy={busy}
+        amountVnd={order.amountVnd}
+        orderCode={order.orderCode}
+        note={note}
+        onChangeNote={setNote}
+        onClose={() => setModalOpen(false)}
+        onConfirm={handleConfirmReportPaid}
+      />
     </div>
   );
 }

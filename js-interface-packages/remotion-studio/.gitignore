@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+dist-libs/
+src/lib/core/dist/
+src/lib/layouts/dist/
+src/lib/domains/*/dist/
+out/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
