@@ -7,8 +7,6 @@ import type { FastSceneBlock } from "../../../schema/blocks.ts";
 import type { BookThemeId } from "../../../schema/document.ts";
 import { useBookStyle } from "../../core/runtime/book-style-context.tsx";
 
-type UnifiedSceneProp = Parameters<typeof UnifiedSceneView>[0]["scene"];
-
 const BOOK_TO_UNIFIED_THEME: Record<BookThemeId, InterfaceThemeName> = {
   editorial: "book-classic",
   modern: "book-modern",
@@ -51,7 +49,7 @@ export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
       <div data-part="fast-scene-interactive">
         {fastScene.scene ? (
           <UnifiedSceneView
-            scene={fastScene.scene as unknown as UnifiedSceneProp}
+            scene={fastScene.scene}
             theme={unifiedTheme}
             playback={hasSteps && !showAll ? { stepIndex, progress: 1 } : { progress: 1 }}
             latexOverlay={{ enabled: true, mode: "dom-overlay" }}
@@ -77,7 +75,7 @@ export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
           aria-label={fastScene.alt}
         >
           <UnifiedSceneView
-            scene={fastScene.scene as unknown as UnifiedSceneProp}
+            scene={fastScene.scene}
             theme={unifiedTheme}
             playback={{ progress: 1 }}
             latexOverlay={{ enabled: true, mode: "dom-overlay" }}

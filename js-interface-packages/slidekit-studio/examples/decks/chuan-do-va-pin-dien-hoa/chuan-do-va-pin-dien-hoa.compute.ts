@@ -16,7 +16,7 @@ export function computeChuanDoVaPinDienHoaDeckData() {
   });
   const cft = analyzeComplexCFT(complex);
   const scene = buildCrystalFieldScene(cft, { theme: 'sgk-vietnam' });
-  const svg = renderSvg(scene, { theme: 'sgk-vietnam', includeBackground: false });
+  const svg = renderSvg(scene, { themeId: 'sgk-vietnam', background: null });
 
   return {
     spinState: cft.spinState,

@@ -1,6 +1,7 @@
 import { computeDomain, computeIntegral, computeValueTable, createFunction } from 'fastcalc';
 import { createSceneBuilder as createCalcSceneBuilder } from 'fastcalc/ir';
-import type { Point2D, SceneIR } from 'fastcalc/types';
+import type { SceneIR } from '@webdocs/scene-renderer';
+import type { Point2D } from 'fastcalc/types';
 import { renderSvg as renderCalcSvg } from 'fastcalc/svg';
 import { createCircleFromPoints, createLine, createPoint, createTriangle, createTriangleCenter } from 'fastgeo';
 import { createProjector3D, createSceneBuilder, fitViewport as fitGeoViewport, project3D, shapeLayer as geoShapeLayer } from 'fastgeo/ir';
@@ -100,8 +101,8 @@ export function computeFastCalcPlot(options: FastCalcPlotOptions): FastCalcPlotO
 
   const scene = builder.build();
   const svg = renderCalcSvg(scene, {
-    theme,
-    includeBackground: options.includeBackground ?? false,
+    themeId: theme,
+    background: options.includeBackground ? undefined : null,
   });
   return {
     svg,
@@ -162,7 +163,7 @@ export function computeFastCalcIntegralVisual(options: {
       .map((r) => [r.x, r.y as number]);
     builder.addPolyline({ id: 'riemann-curve', points: pts, stroke: spec.slots.accent, width: 2.6 });
     const scene = builder.build();
-    return { scene, svg: renderCalcSvg(scene, { theme, includeBackground: false }) };
+    return { scene, svg: renderCalcSvg(scene, { themeId: theme, background: null }) };
   }
 
   if (options.preset === 'signed-area-sine') {
@@ -206,7 +207,7 @@ export function computeFastCalcIntegralVisual(options: {
     builder.addText({ id: 'lbl-pos', at: [Math.PI / 2, 0.45], text: '+2', align: 'middle', fontSize: 13 });
     builder.addText({ id: 'lbl-neg', at: [1.5 * Math.PI, -0.45], text: '-2', align: 'middle', fontSize: 13 });
     const scene = builder.build();
-    return { scene, svg: renderCalcSvg(scene, { theme, includeBackground: false }) };
+    return { scene, svg: renderCalcSvg(scene, { themeId: theme, background: null }) };
   }
 
   // 'two-curves-area': y = 2x and y = x^2
@@ -239,7 +240,7 @@ export function computeFastCalcIntegralVisual(options: {
   builder.addText({ id: 'lbl-2x', at: [1.5, 3.4], text: 'y = 2x', align: 'end', fontSize: 12 });
   builder.addText({ id: 'lbl-x2', at: [1.7, 2.2], text: 'y = x^2', align: 'start', fontSize: 12 });
   const scene = builder.build();
-  return { scene, svg: renderCalcSvg(scene, { theme, includeBackground: false }) };
+  return { scene, svg: renderCalcSvg(scene, { themeId: theme, background: null }) };
 }
 
 export interface FastGeoTheoremOptions {
@@ -292,8 +293,8 @@ export function computeFastGeoFigure(options: FastGeoTheoremOptions = {}): FastG
     .build();
   void vp;
   const svg = renderGeoSvg(scene, {
-    theme,
-    includeBackground: options.includeBackground ?? false,
+    themeId: theme,
+    background: options.includeBackground ? undefined : null,
   });
 
   return {
@@ -355,7 +356,7 @@ export function computeFastGeo3dCube(options: {
   });
 
   const scene = builder.build();
-  const svg = renderGeoSvg(scene, { theme, includeBackground: false });
+  const svg = renderGeoSvg(scene, { themeId: theme, background: null });
   return { scene, svg };
 }
 
@@ -461,8 +462,8 @@ export function computeFastGraphTrace(options: FastGraphDijkstraOptions = {}): F
     theme,
   });
   const svg = renderGraphSvg(scene, {
-    theme,
-    includeBackground: options.includeBackground ?? false,
+    themeId: theme,
+    background: options.includeBackground ? undefined : null,
   });
 
   return {
@@ -513,8 +514,8 @@ export function computeFastStatsSummary(options: FastStatsChartOptions): FastSta
     { width, height, theme, bounds: vp.bounds },
   );
   const svg = renderStatsSvg(scene, {
-    theme,
-    includeBackground: options.includeBackground ?? false,
+    themeId: theme,
+    background: options.includeBackground ? undefined : null,
   });
 
   return {

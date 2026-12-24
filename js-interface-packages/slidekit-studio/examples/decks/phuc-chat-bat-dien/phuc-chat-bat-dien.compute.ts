@@ -16,7 +16,7 @@ export function computePhucChatBatDienDeckData() {
   });
   const analyzed = analyzeCoordinationComplex(complex);
   const scene = buildComplexGeometryScene(complex, { theme: 'sgk-vietnam' });
-  const svg = renderSvg(scene, { theme: 'sgk-vietnam', includeBackground: false });
+  const svg = renderSvg(scene, { themeId: 'sgk-vietnam', background: null });
 
   return {
     formula: complex.formula,

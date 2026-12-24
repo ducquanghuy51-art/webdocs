@@ -2,19 +2,47 @@ import type {
   HitTestResult,
   LatexLabel,
   Point2D,
-  SceneIR,
   ThemeId,
   ThemeSpec,
   Viewport,
 } from 'fastcalc/types';
 
-export type SceneLayer = SceneIR['layers'][number];
+/**
+ * Lớp của SceneIR nhìn từ renderer. Mỗi gói có union primitive riêng, nên ở đây chỉ
+ * đòi phần chung; renderer đọc từng trường theo `kind`.
+ */
+export interface SceneLayer {
+  readonly id: string;
+  readonly kind: string;
+  readonly visible: boolean;
+  readonly primitives: readonly { readonly kind?: string; readonly id?: string }[];
+}
+
+/**
+ * SceneIR v1 của cả 12 gói `fast*` (design-003). Scene của gói nào cũng gán được vào kiểu này;
+ * muốn gọi `renderSvg` của một gói thì phải giữ kiểu riêng của gói đó.
+ */
+export interface SceneIR {
+  readonly kind: 'scene-ir';
+  readonly schemaVersion: 1;
+  readonly packageId: FastComputePackageId;
+  readonly width: number;
+  readonly height: number;
+  readonly themeId: string;
+  readonly viewport: {
+    readonly x: readonly [min: number, max: number];
+    readonly y: readonly [min: number, max: number];
+    readonly padding: readonly [top: number, right: number, bottom: number, left: number];
+  };
+  readonly layers: readonly SceneLayer[];
+  readonly title: string | null;
+  readonly metadata: Readonly<Record<string, unknown>>;
+}
 
 export type {
   HitTestResult,
   LatexLabel,
   Point2D,
-  SceneIR,
   ThemeId,
   ThemeSpec,
   Viewport,
@@ -142,6 +170,8 @@ export interface UnifiedLatexOverlayItem {
   yPx: number;
   xPercent: number;
   yPercent: number;
+  /** Canh ngang của nhãn so với điểm neo. */
+  align: 'start' | 'middle' | 'end';
 }
 
 /**

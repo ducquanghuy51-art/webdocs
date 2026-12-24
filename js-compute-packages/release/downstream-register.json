@@ -388,7 +388,6 @@
             "fastappliedchemistry/ir",
             "fastgeneralchemistry",
             "fastgeneralchemistry/ir",
-            "fastgeo/types",
             "fastinorganicchemistry",
             "fastinorganicchemistry/ir",
             "fastorganicchemistry",
@@ -401,27 +400,21 @@
             "fastgeo/types"
           ],
           "src/lib/compute/engines/math/fastgraph.ts": [
-            "fastgeo/types",
             "fastgraph",
             "fastgraph/ir"
           ],
           "src/lib/compute/engines/math/faststats.ts": [
-            "fastgeo/types",
             "faststats",
             "faststats/ir"
           ],
           "src/lib/compute/engines/physics.ts": [
             "fastelectromagnetics",
             "fastelectromagnetics/ir",
-            "fastgeo/types",
             "fastmechanicdynamics",
             "fastmechanicdynamics/ir",
             "fastnuclearquantum/ir",
             "fastthermodynamics",
             "fastthermodynamics/ir"
-          ],
-          "src/lib/compute/views/fast-scene-view.tsx": [
-            "fastcalc/types"
           ],
           "src/lib/domains/charts/faststats/StatContinuousDistExplorer.tsx": [
             "faststats"
@@ -566,7 +559,6 @@
             "fastappliedchemistry",
             "fastappliedchemistry/ir",
             "fastappliedchemistry/svg",
-            "fastcalc/types",
             "fastgeneralchemistry",
             "fastgeneralchemistry/ir",
             "fastgeneralchemistry/svg",
@@ -593,7 +585,6 @@
             "faststats/svg"
           ],
           "src/lib/compute/engines/physics.ts": [
-            "fastcalc/types",
             "fastelectromagnetics",
             "fastelectromagnetics/ir",
             "fastelectromagnetics/svg",
@@ -615,9 +606,6 @@
           "src/lib/compute/theme/theme-mapper.ts": [
             "fastcalc/themes"
           ],
-          "src/lib/compute/views/fast-scene-view.tsx": [
-            "fastcalc/types"
-          ],
           "src/lib/compute/views/fast-table-view.tsx": [
             "faststats/types"
           ],
@@ -634,86 +622,7 @@
             "fastcalc/ir"
           ]
         },
-        "breakingCalls": [
-          {
-            "file": "examples/decks/cau-tao-nguyen-tu-bohr/cau-tao-nguyen-tu-bohr.compute.ts",
-            "line": 11,
-            "call": "renderSvg",
-            "key": "includeBackground"
-          },
-          {
-            "file": "examples/decks/chu-trinh-carnot/chu-trinh-carnot.compute.ts",
-            "line": 22,
-            "call": "renderSvg",
-            "key": "includeBackground"
-          },
-          {
-            "file": "examples/decks/chuan-do-va-pin-dien-hoa/chuan-do-va-pin-dien-hoa.compute.ts",
-            "line": 19,
-            "call": "renderSvg",
-            "key": "theme"
-          },
-          {
-            "file": "examples/decks/chuan-do-va-pin-dien-hoa/chuan-do-va-pin-dien-hoa.compute.ts",
-            "line": 19,
-            "call": "renderSvg",
-            "key": "includeBackground"
-          },
-          {
-            "file": "examples/decks/este-etyl-axetat/este-etyl-axetat.compute.ts",
-            "line": 8,
-            "call": "renderSvg",
-            "key": "theme"
-          },
-          {
-            "file": "examples/decks/este-etyl-axetat/este-etyl-axetat.compute.ts",
-            "line": 8,
-            "call": "renderSvg",
-            "key": "includeBackground"
-          },
-          {
-            "file": "examples/decks/imo-2025-p2/imo-2025-p2.compute.ts",
-            "line": 113,
-            "call": "renderSvg",
-            "key": "theme"
-          },
-          {
-            "file": "examples/decks/imo-2025-p2/imo-2025-p2.compute.ts",
-            "line": 114,
-            "call": "renderSvg",
-            "key": "includeBackground"
-          },
-          {
-            "file": "examples/decks/nem-xien-co-hoc/nem-xien-co-hoc.compute.ts",
-            "line": 21,
-            "call": "renderSvg",
-            "key": "includeBackground"
-          },
-          {
-            "file": "examples/decks/phuc-chat-bat-dien/phuc-chat-bat-dien.compute.ts",
-            "line": 19,
-            "call": "renderSvg",
-            "key": "theme"
-          },
-          {
-            "file": "examples/decks/phuc-chat-bat-dien/phuc-chat-bat-dien.compute.ts",
-            "line": 19,
-            "call": "renderSvg",
-            "key": "includeBackground"
-          },
-          {
-            "file": "examples/decks/quang-dien-bohr/quang-dien-bohr.compute.ts",
-            "line": 35,
-            "call": "renderSvg",
-            "key": "includeBackground"
-          },
-          {
-            "file": "examples/decks/song-dien-tu/song-dien-tu.compute.ts",
-            "line": 20,
-            "call": "renderSvg",
-            "key": "includeBackground"
-          }
-        ]
+        "breakingCalls": []
       }
     },
     "js-interface-packages/mdx-book-studio": {
@@ -850,6 +759,12 @@
             "fastcalc/errors"
           ],
           "src/hit-test.ts": [
+            "fastcalc/types"
+          ],
+          "src/latex-overlay.ts": [
+            "fastcalc/types"
+          ],
+          "src/primitive.ts": [
             "fastcalc/types"
           ],
           "src/theme-bridge.ts": [

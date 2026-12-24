@@ -32,7 +32,7 @@ export function computeQuangDienBohrDeckData() {
     maxLevelN: BOHR_MAX_LEVEL,
     theme: 'sgk-vietnam',
   });
-  const svg = renderSvg(scene, { includeBackground: false });
+  const svg = renderSvg(scene, { background: null });
 
   return {
     bohrEnergyEv: Number(bohrState.energyEv.toFixed(3)),

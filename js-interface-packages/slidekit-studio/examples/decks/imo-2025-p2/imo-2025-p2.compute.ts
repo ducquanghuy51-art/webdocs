@@ -110,8 +110,8 @@ export function computeImo2025P2DeckData(): Imo2025P2RuntimeOutput {
     .build();
 
   const svg = renderSvg(scene, {
-    theme,
-    includeBackground: false,
+    themeId: theme,
+    background: null,
   });
 
   return {

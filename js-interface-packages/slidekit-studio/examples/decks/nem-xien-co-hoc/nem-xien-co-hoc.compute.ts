@@ -18,7 +18,7 @@ export function computeNemXienCoHocDeckData() {
     height: 300,
     theme: 'sgk-vietnam',
   });
-  const svg = renderSvg(scene, { includeBackground: false });
+  const svg = renderSvg(scene, { background: null });
 
   return {
     range: Number(result.range.toFixed(2)),

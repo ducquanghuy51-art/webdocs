@@ -22,6 +22,7 @@ export default function () {
     .setViewport({ x: [-0.6, 2.6], y: [-0.5, 5.2] })
     .addPolyline({ id: "curve-x2", points: curvePts, width: 2.2 })
     .addLayer({
+      kind: "layer",
       id: "integral-area",
       label: "Miền tích phân [0, 2]",
       primitives: [

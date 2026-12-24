@@ -5,12 +5,11 @@ import { useReducedMotion } from 'motion/react';
 import {
   UnifiedSceneView,
   type InterfaceThemeName,
-  type SceneIR as UnifiedSceneIR,
+  type SceneIR,
   type ScenePlaybackState,
   FastComputeErrorBox,
   type ThemeId,
 } from '@webdocs/scene-renderer';
-import type { SceneIR } from 'fastcalc/types';
 import { useSlideStep } from '../../core/state/StepContext';
 import { extractInteractiveSceneMetadata } from '../runtime/scene-helpers';
 import type { SlideComputeStyleId } from '../theme/theme-mapper';
@@ -161,7 +160,7 @@ export function FastSceneView({
     return (
       <div className={`relative w-full h-full select-none flex items-center justify-center ${className}`}>
         <UnifiedSceneView
-          scene={scene as unknown as UnifiedSceneIR}
+          scene={scene}
           fallbackSvg={svg}
           theme={resolvedTheme}
           playback={

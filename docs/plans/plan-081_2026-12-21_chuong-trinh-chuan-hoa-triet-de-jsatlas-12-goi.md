@@ -1,6 +1,6 @@
 # Kế hoạch `plan-081`: Chương trình chuẩn hóa triệt để JSAtlas và 12 package
 
-- **Trạng thái:** 🟡 GĐ0–GĐ6 hoàn tất; GĐ7–GĐ8 chưa bắt đầu.
+- **Trạng thái:** 🟡 GĐ0–GĐ6 hoàn tất; GĐ7 đang làm (đã chuyển bốn dự án downstream, chưa phát hành); GĐ8 chưa bắt đầu.
 - **Ngày tạo:** 2026-12-21
 - **Phạm vi:** JSAtlas và 12 package trong `js-compute-packages`; downstream integrations được kiểm kê/điều phối trước breaking release, thay đổi code dự án khác cần kế hoạch và sự đồng thuận riêng
 - **Tiền nhiệm (Trước đó):** [rev-110 — Kiểm toán chuẩn hóa toàn bộ 12 package JSAtlas](../reviews/rev-110_2026-12-21_kiem-toan-chuan-hoa-toan-bo-12-goi-jsatlas.md) · [plan-080 — GĐ1 hợp đồng SceneIR/SVG/Canvas](plan-080_2026-12-21_chuan-hoa-hop-dong-sceneir-va-renderer-12-goi.md)
@@ -128,8 +128,9 @@ These are **consumer identities**, not edits to those projects. The user confirm
 - [x] Xác nhận upstream package export tables, `api-surface.json`, guides, MWE registry, catalog, examples, worker và UI đều trỏ cùng contract version.
 - **Nghiệm thu:** Toàn bộ R110-01…R110-11 có evidence link; suite không có skipped package/kind; mọi exception đã bị xóa hoặc chương trình còn mở. Đạt theo [rev-114](../reviews/rev-114_2026-12-24_nghiem-thu-plan-081-gd6.md).
 
-### Giai đoạn 7 — Breaking release/cutover gate — ⬜ Chưa bắt đầu
+### Giai đoạn 7 — Breaking release/cutover gate — 🟡 Đang làm
 
+- [x] Chuyển `scene-renderer` và ba studio sang SceneIR v1; còn mở ghi ở [rev-115](../reviews/rev-115_2026-12-24_chuyen-doi-downstream-sang-hop-dong-sceneir-v1.md).
 - [ ] Thu xác nhận chuyển đổi từ owner của downstream consumers; phát hành migration notes chính xác cho đổi signature/type/schema.
 - [ ] Tăng major version cho packages nếu public contract đổi theo semver; publish khi downstream readiness và các gates đã pass.
 - [ ] Không ship compatibility adapter/alias/fallback; old SceneIR input bị reject rõ với error code mới.

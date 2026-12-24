@@ -17,7 +17,7 @@ export function computeSongDienTuDeckData() {
     height: 300,
     theme: 'sgk-vietnam',
   });
-  const svg = renderSvg(scene, { includeBackground: false });
+  const svg = renderSvg(scene, { background: null });
 
   return {
     wavelengthM: Number(analyzed.wavelength.toFixed(3)),

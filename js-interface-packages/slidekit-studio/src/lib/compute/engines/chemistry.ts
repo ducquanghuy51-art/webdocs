@@ -1,4 +1,4 @@
-import type { SceneIR } from 'fastcalc/types';
+import type { SceneIR } from '@webdocs/scene-renderer';
 import { computeElectronConfiguration } from 'fastgeneralchemistry';
 import { buildBohrAtomScene } from 'fastgeneralchemistry/ir';
 import { renderSvg as renderGeneralChemSvg } from 'fastgeneralchemistry/svg';
@@ -31,10 +31,10 @@ export function computeFastGeneralBohr(
   const z = options.atomicNumberZ ?? 12;
   const cfg = computeElectronConfiguration(z);
   const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
-  const scene = buildBohrAtomScene(z, { theme: theme as never }) as unknown as SceneIR;
-  const svg = renderGeneralChemSvg(scene as never, {
-    theme: theme as never,
-    includeBackground: options.includeBackground ?? false,
+  const scene = buildBohrAtomScene(z, { theme });
+  const svg = renderGeneralChemSvg(scene, {
+    themeId: theme,
+    background: options.includeBackground ? undefined : null,
   });
   return {
     svg,
@@ -69,10 +69,10 @@ export function computeFastInorganicComplex(
   });
   const analyzed = analyzeCoordinationComplex(complex);
   const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
-  const scene = buildComplexGeometryScene(complex, { theme: theme as never }) as unknown as SceneIR;
-  const svg = renderInorganicChemSvg(scene as never, {
-    theme: theme as never,
-    includeBackground: options.includeBackground ?? false,
+  const scene = buildComplexGeometryScene(complex, { theme });
+  const svg = renderInorganicChemSvg(scene, {
+    themeId: theme,
+    background: options.includeBackground ? undefined : null,
   });
   return {
     svg,
@@ -100,10 +100,10 @@ export function computeFastOrganicMolecule(
 ): FastOrganicMoleculeOutput {
   const mol = createPresetMolecule('org_slide', options.preset ?? 'ethyl-acetate');
   const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
-  const scene = buildMoleculeScene(mol, { theme: theme as never }) as unknown as SceneIR;
-  const svg = renderOrganicChemSvg(scene as never, {
-    theme: theme as never,
-    includeBackground: options.includeBackground ?? false,
+  const scene = buildMoleculeScene(mol, { theme });
+  const svg = renderOrganicChemSvg(scene, {
+    themeId: theme,
+    background: options.includeBackground ? undefined : null,
   });
   return {
     svg,
@@ -141,10 +141,10 @@ export function computeFastAppliedCft(
   });
   const cft = analyzeComplexCFT(complex);
   const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
-  const scene = buildCrystalFieldScene(cft, { theme: theme as never }) as unknown as SceneIR;
-  const svg = renderAppliedChemSvg(scene as never, {
-    theme: theme as never,
-    includeBackground: options.includeBackground ?? false,
+  const scene = buildCrystalFieldScene(cft, { theme });
+  const svg = renderAppliedChemSvg(scene, {
+    themeId: theme,
+    background: options.includeBackground ? undefined : null,
   });
   return {
     svg,

@@ -1,4 +1,4 @@
-import type {SceneIR} from 'fastgeo/types';
+import type {SceneIR} from '@webdocs/scene-renderer';
 import {solveProjectileMotion} from 'fastmechanicdynamics';
 import {buildProjectileScene} from 'fastmechanicdynamics/ir';
 import {createCarnotCycle} from 'fastthermodynamics';
@@ -27,7 +27,7 @@ export function buildFastMechanicsProjectileScene(options: {
     width: options.width ?? 820,
     height: options.height ?? 520,
     theme: (options.theme ?? 'cinema-dark') as never,
-  }) as unknown as SceneIR;
+  });
 }
 
 /** Build `SceneIR` for a Carnot cycle p-V diagram via `fastthermodynamics` for `<FastSceneView />`. */
@@ -50,7 +50,7 @@ export function buildFastThermoCarnotScene(options: {
     width: options.width ?? 820,
     height: options.height ?? 520,
     theme: (options.theme ?? 'cinema-dark') as never,
-  }) as unknown as SceneIR;
+  });
 }
 
 /** Build `SceneIR` for an electromagnetic wave via `fastelectromagnetics` for `<FastSceneView />`. */
@@ -70,7 +70,7 @@ export function buildFastEmWaveScene(options?: {
     width: options?.width ?? 820,
     height: options?.height ?? 520,
     theme: (options?.theme ?? 'cinema-dark') as never,
-  }) as unknown as SceneIR;
+  });
 }
 
 /** Build `SceneIR` for Bohr hydrogen energy levels via `fastnuclearquantum` for `<FastSceneView />`. */
@@ -87,7 +87,7 @@ export function buildFastNuclearBohrScene(options?: {
     width: options?.width ?? 820,
     height: options?.height ?? 520,
     theme: (options?.theme ?? 'cinema-dark') as never,
-  }) as unknown as SceneIR;
+  });
 }
 
 /** Convert hydrogen-like Bohr energy levels into EnergyLevelViewProps. */

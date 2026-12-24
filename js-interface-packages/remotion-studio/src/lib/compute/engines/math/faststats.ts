@@ -28,7 +28,7 @@ import {
   type SymbolicStepsResult,
 } from 'faststats';
 import {buildScene as buildFastStatsIrScene, type BuildSceneInput} from 'faststats/ir';
-import type {SceneIR} from 'fastgeo/types';
+import type {SceneIR} from '@webdocs/scene-renderer';
 import {
   adaptStatsRegressionToScatterProps,
   adaptStatsSummaryToBoxGroup,
@@ -435,5 +435,5 @@ export function buildFastStatsScene(
   return buildFastStatsIrScene(input, {
     theme: (options?.theme ?? 'cinema-dark') as never,
     title: options?.title ?? 'FastStats Scene',
-  }) as unknown as SceneIR;
+  });
 }

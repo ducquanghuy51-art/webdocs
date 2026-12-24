@@ -4,6 +4,7 @@ import type { HitTestResult, ScenePrimitive } from 'fastcalc/types';
 import { hitTestUnifiedScene } from './hit-test';
 import { extractLatexOverlays } from './latex-overlay';
 import { computePrimitiveReveal, resolveScenePlayback } from './playback';
+import { normalizePrimitive } from './primitive';
 import { resolveUnifiedTheme } from './theme-bridge';
 import type { UnifiedSceneRendererProps } from './types';
 import {
@@ -37,6 +38,9 @@ function renderKatexHtml(latex: string): string {
   }
 }
 
+const LATEX_SHIFT = { start: '0', middle: '-50%', end: '-100%' } as const;
+const LATEX_ORIGIN = { start: 'left center', middle: 'center', end: 'right center' } as const;
+
 export function UnifiedSceneView({
   scene,
   fallbackSvg,
@@ -64,7 +68,8 @@ export function UnifiedSceneView({
   const allPrimitives = useMemo(() => {
     const out: Array<{ layerId: string; prim: ScenePrimitive }> = [];
     for (const layer of scopedScene.layers) {
-      for (const prim of layer.primitives) {
+      if (!layer.visible) continue;
+      for (const prim of layer.primitives as readonly ScenePrimitive[]) {
         out.push({ layerId: layer.id, prim });
       }
     }
@@ -137,15 +142,10 @@ export function UnifiedSceneView({
         {(() => {
           let runningIdx = 0;
           const total = allPrimitives.length;
-          return scopedScene.layers.map((layer, layerIdx) => (
+          return scopedScene.layers.filter((layer) => layer.visible).map((layer, layerIdx) => (
             <g key={`${layer.id}-${layerIdx}`} data-layer={layer.id}>
-              {layer.primitives.map((rawPrim, idx) => {
-                const prim = rawPrim.kind
-                  ? rawPrim
-                  : ({
-                      ...(rawPrim as unknown as Record<string, unknown>),
-                      kind: (rawPrim as unknown as { type?: string }).type,
-                    } as unknown as typeof rawPrim);
+              {(layer.primitives as readonly ScenePrimitive[]).map((rawPrim, idx) => {
+                const prim = normalizePrimitive(rawPrim, scopedScene);
                 const reveal = computePrimitiveReveal(runningIdx, total, clampedProgress);
                 runningIdx += 1;
                 if (!reveal.visible) return null;
@@ -156,6 +156,7 @@ export function UnifiedSceneView({
                 const effectiveOpacity = baseOpacity * reveal.opacity;
 
                 const space = (prim as unknown as { coordinateSpace?: 'world' | 'screen' }).coordinateSpace;
+                const textStyle = prim as unknown as { fontWeight?: string | number; baseline?: string };
                 switch (prim.kind) {
                   case 'line': {
                     const p1 = resolveScenePoint(scopedScene, prim.from, space);
@@ -283,6 +284,12 @@ export function UnifiedSceneView({
                         fill={prim.fill ?? themeRes.spec.slots.ink}
                         fontSize={prim.fontSize ?? 12}
                         textAnchor={prim.align ?? 'middle'}
+                        fontWeight={textStyle.fontWeight === 'semibold' ? 600 : textStyle.fontWeight === 'medium' ? 500 : textStyle.fontWeight}
+                        dominantBaseline={
+                          textStyle.baseline === 'middle' ? 'central' : textStyle.baseline === 'top' ? 'hanging' : undefined
+                        }
+                        dx={prim.dx}
+                        dy={prim.dy}
                         opacity={effectiveOpacity}
                       >
                         {prim.text}
@@ -567,7 +574,7 @@ export function UnifiedSceneView({
           latexItems.map((item, idx) => (
             <foreignObject
               key={`${item.id}-${idx}`}
-              x={item.xPx - 60}
+              x={item.xPx - (item.align === 'start' ? 0 : item.align === 'end' ? 120 : 60)}
               y={item.yPx - 16}
               width={120}
               height={32}
@@ -577,7 +584,7 @@ export function UnifiedSceneView({
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'center',
+                  justifyContent: item.align === 'start' ? 'flex-start' : item.align === 'end' ? 'flex-end' : 'center',
                   fontSize: `${13 * overlayScale}px`,
                   color: themeRes.spec.slots.ink,
                 }}
@@ -595,7 +602,8 @@ export function UnifiedSceneView({
               position: 'absolute',
               left: `${item.xPercent}%`,
               top: `${item.yPercent}%`,
-              transform: `translate(-50%, -50%) scale(${overlayScale})`,
+              transform: `translate(${LATEX_SHIFT[item.align]}, -50%) scale(${overlayScale})`,
+              transformOrigin: LATEX_ORIGIN[item.align],
               pointerEvents: 'none',
               whiteSpace: 'nowrap',
               fontSize: '13px',

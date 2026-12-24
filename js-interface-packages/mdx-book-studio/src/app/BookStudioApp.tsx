@@ -1048,17 +1048,26 @@ export function BookStudioApp() {
                               width: 480,
                               height: 220,
                               scene: {
+                                kind: "scene-ir",
+                                schemaVersion: 1,
+                                packageId: "fastcalc",
                                 width: 480,
                                 height: 220,
+                                themeId: "sgk-vietnam",
+                                viewport: { x: [-3, 3], y: [-3, 3], padding: [20, 20, 20, 20] },
                                 layers: [
                                   {
+                                    kind: "layer",
                                     id: "curve",
-                                    elements: [
-                                      { kind: "path", d: "M 40 180 Q 140 30 240 110 T 440 40", stroke: resolveBookTheme(resolvedCanonicalTheme).accent, strokeWidth: 3, fill: "none" },
+                                    visible: true,
+                                    primitives: [
+                                      { kind: "polyline", id: "f", points: Array.from({ length: 41 }, (_, i) => { const x = -2.2 + i * 0.11; return [x, (x * x * x - 3 * x) / 2]; }), stroke: resolveBookTheme(resolvedCanonicalTheme).accent, width: 3 },
                                     ],
                                   },
                                 ],
-                              } as any,
+                                title: null,
+                                metadata: {},
+                              },
                               alt: "Minh họa SceneIR trong sách",
                               steps: ["Vẽ đường cong hàm số f(x) từ fastcalc"],
                             } as any}

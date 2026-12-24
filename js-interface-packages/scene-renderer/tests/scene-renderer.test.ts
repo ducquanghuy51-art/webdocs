@@ -26,11 +26,12 @@ import {
 } from '../src/index';
 
 function buildSampleScene() {
-  return createSceneBuilder({ width: 560, height: 360, theme: 'sgk-vietnam', grid: false })
+  return createSceneBuilder({ width: 560, height: 360, theme: 'sgk-vietnam', grid: false, showAxes: false })
     .setViewport({ x: [-2, 2], y: [-2, 2] }, { padding: 20 })
     .addLine({ id: 'l1', from: [-1, 0], to: [1, 0] })
     .addText({ id: 'lbl1', at: [0, 1], text: 'f(x)', latex: '\\int_{-1}^{1} f(x)\\,dx' })
     .addLayer({
+      kind: 'layer',
       id: 'step-2',
       primitives: [{ kind: 'circle', id: 'c1', center: [0, 0], radiusPx: 24 }],
     })
@@ -157,8 +158,8 @@ test('physics packages: SceneIR from all 4 physics packages works with shared vi
 test('hitTestUnifiedScene: handles duplicate layer.id ("axes") and all primitive shapes cleanly', () => {
   const dupScene = createSceneBuilder({ width: 400, height: 240, theme: 'sgk-vietnam', grid: false })
     .setViewport({ x: [-2, 2], y: [-2, 2] })
-    .addLayer({ id: 'axes', primitives: [{ kind: 'line', id: 'ax1', from: [-2, 0], to: [2, 0] }] })
-    .addLayer({ id: 'axes', primitives: [{ kind: 'line', id: 'ax1', from: [0, -2], to: [0, 2] }] })
+    .addLayer({ kind: 'layer', id: 'axes', primitives: [{ kind: 'line', id: 'ax1', from: [-2, 0], to: [2, 0] }] })
+    .addLayer({ kind: 'layer', id: 'axes', primitives: [{ kind: 'line', id: 'ax1', from: [0, -2], to: [0, 2] }] })
     .build();
 
   const playback = resolveScenePlayback(dupScene, { progress: 1 });
@@ -494,4 +495,44 @@ test('4 CanonicalThemeId (editorial, modern, blueprint, chalkboard) resolve clea
       assert.ok(medRes.passesWcagAa, `${id}/${medium} failed WCAG AA`);
     }
   }
+});
+
+test('lớp visible: false không được vẽ, không bắt con trỏ và không phủ công thức', async () => {
+  const React = await import('react');
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const { UnifiedSceneView } = await import('../src/UnifiedSceneView');
+
+  const base = buildSampleScene() as unknown as SceneIR;
+  const hidden: SceneIR = { ...base, layers: base.layers.map((layer) => ({ ...layer, visible: false })) };
+  const metrics = resolveSceneViewportMetrics(hidden);
+
+  assert.equal(extractLatexOverlays(hidden, metrics).length, 0);
+  assert.equal(hitTestUnifiedScene(hidden, [280, 180], 100).hit, false);
+  const markup = renderToStaticMarkup(React.createElement(UnifiedSceneView, { scene: hidden }));
+  assert.ok(!markup.includes('data-layer='));
+});
+
+test('primitive kiểu object của các gói: stroke/fill, coordSpace và cx/cy/r được vẽ đúng', async () => {
+  const React = await import('react');
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const { UnifiedSceneView } = await import('../src/UnifiedSceneView');
+
+  const base = buildSampleScene() as unknown as SceneIR;
+  const scene: SceneIR = {
+    ...base,
+    layers: [
+      {
+        kind: 'primitives',
+        id: 'object-paint',
+        visible: true,
+        primitives: [
+          { kind: 'circle', id: 'c', cx: 100, cy: 80, r: 5, coordSpace: 'screen', stroke: { color: '#123456', width: 3 } },
+        ] as SceneIR['layers'][number]['primitives'],
+      },
+    ],
+  };
+
+  const markup = renderToStaticMarkup(React.createElement(UnifiedSceneView, { scene }));
+  assert.match(markup, /<circle cx="100" cy="80" r="5" fill="none" stroke="#123456" stroke-width="3"/);
+  assert.equal(hitTestUnifiedScene(scene, [105, 80], 4).targetId, 'c');
 });

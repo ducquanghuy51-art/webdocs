@@ -5,7 +5,7 @@ import { renderSvg } from 'fastorganicchemistry/svg';
 export function computeEsteEtylAxetatDeckData() {
   const mol = createPresetMolecule('org_deck', 'ethyl-acetate');
   const scene = buildMoleculeScene(mol, { theme: 'sgk-vietnam' });
-  const svg = renderSvg(scene, { theme: 'sgk-vietnam', includeBackground: false });
+  const svg = renderSvg(scene, { themeId: 'sgk-vietnam', background: null });
 
   return {
     iupacName: mol.iupacName,

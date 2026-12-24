@@ -1,4 +1,5 @@
 import type { ScenePrimitive } from 'fastcalc/types';
+import { normalizePrimitive } from './primitive';
 import type { HitTestResult, Point2D, SceneIR } from './types';
 import { projectScenePoint } from './viewport';
 
@@ -31,22 +32,28 @@ function distToPolyline(p: Point2D, pts: readonly Point2D[], closed = false): nu
 function primitiveDistancePx(scene: SceneIR, prim: ScenePrimitive, pixelPoint: Point2D): number {
   const raw = prim as unknown as Record<string, unknown>;
   const kind = String(raw.kind ?? '');
+  const toPx = (point: AnyPoint): Point2D =>
+    raw.coordinateSpace === 'screen' && point
+      ? Array.isArray(point)
+        ? [point[0], point[1]]
+        : [(point as { x: number }).x, (point as { y: number }).y]
+      : projectScenePoint(scene, point);
 
   if (kind === 'line' || kind === 'arrow') {
-    const p1 = projectScenePoint(scene, raw.from as AnyPoint);
-    const p2 = projectScenePoint(scene, raw.to as AnyPoint);
+    const p1 = toPx(raw.from as AnyPoint);
+    const p2 = toPx(raw.to as AnyPoint);
     return distPointToSegment(pixelPoint, p1, p2);
   }
 
   if (kind === 'polyline' || kind === 'polygon') {
     const rawPts = Array.isArray(raw.points) ? (raw.points as AnyPoint[]) : [];
-    const pts = rawPts.map((pt) => projectScenePoint(scene, pt));
+    const pts = rawPts.map(toPx);
     const closed = kind === 'polygon' || Boolean(raw.closed);
     return distToPolyline(pixelPoint, pts, closed);
   }
 
   if (kind === 'circle' || kind === 'arc') {
-    const center = projectScenePoint(scene, raw.center as AnyPoint);
+    const center = toPx(raw.center as AnyPoint);
     const radius =
       (typeof raw.radiusPx === 'number' ? raw.radiusPx : undefined) ??
       (typeof raw.radius === 'number' ? raw.radius : undefined) ??
@@ -80,7 +87,7 @@ function primitiveDistancePx(scene: SceneIR, prim: ScenePrimitive, pixelPoint: P
   if (kind === 'text' || kind === 'symbol') {
     const at = (raw.at ?? raw.position ?? raw.point) as AnyPoint;
     if (!at) return Infinity;
-    const pos = projectScenePoint(scene, at);
+    const pos = toPx(at);
     return Math.hypot(pixelPoint[0] - pos[0], pixelPoint[1] - pos[1]);
   }
 
@@ -100,7 +107,9 @@ export function hitTestUnifiedScene(
   let bestHit: HitTestResult = { hit: false, distance: Infinity };
 
   for (const layer of scene.layers) {
-    for (const prim of layer.primitives) {
+    if (!layer.visible) continue;
+    for (const item of layer.primitives) {
+      const prim = normalizePrimitive(item, scene);
       const dist = primitiveDistancePx(scene, prim, pixelPoint);
       if (dist <= tolerancePx && dist < bestDistance) {
         bestDistance = dist;

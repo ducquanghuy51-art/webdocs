@@ -337,20 +337,29 @@ export function isFastComputeEngine(value: string): value is FastComputeEngine {
 }
 
 export interface FastSceneLayer {
+  kind: string;
   id: string;
+  visible: boolean;
   label?: string;
-  primitives: readonly unknown[];
+  primitives: readonly { readonly kind?: string; readonly id?: string }[];
 }
 
-/** Cấu trúc tương thích SceneIR từ fastcalc/ir, không tạo phụ thuộc biên dịch lên fastcalc trong gói core. */
+/** SceneIR v1 của js-compute-packages, khai cấu trúc để gói core không phụ thuộc biên dịch lên fastcalc. */
 export interface FastScenePayload {
-  version?: string;
+  kind: "scene-ir";
+  schemaVersion: 1;
+  packageId: FastComputeEngine;
   width: number;
   height: number;
-  theme: string;
+  themeId: string;
+  viewport: {
+    readonly x: readonly [number, number];
+    readonly y: readonly [number, number];
+    readonly padding: readonly [number, number, number, number];
+  };
   layers: readonly FastSceneLayer[];
-  viewport?: Record<string, unknown>;
-  [key: string]: unknown;
+  title: string | null;
+  metadata: Readonly<Record<string, unknown>>;
 }
 
 /** Khối hình vẽ SceneIR do compiler tạo từ js-compute-packages ở build-time (plan-008). */

@@ -1,7 +1,7 @@
 import React from 'react';
 import {UnifiedSceneView} from '@webdocs/scene-renderer';
 import {useRenderCapabilities, useSafeFrame, useVideoTheme} from '@lib/core';
-import type {SceneIR} from 'fastcalc/types';
+import type {SceneIR} from '@webdocs/scene-renderer';
 import {resolveVideoUnifiedTheme} from '../theme/theme-mapper';
 import {computeScenePlaybackProgress} from '../runtime/scene-helpers';
 

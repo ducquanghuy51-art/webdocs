@@ -1,4 +1,4 @@
-import type { SceneIR } from 'fastcalc/types';
+import type { SceneIR } from '@webdocs/scene-renderer';
 import { solveProjectileMotion } from 'fastmechanicdynamics';
 import { buildProjectileScene } from 'fastmechanicdynamics/ir';
 import { renderSvg as renderMechanicsSvg } from 'fastmechanicdynamics/svg';
@@ -50,10 +50,10 @@ export function computeFastMechanicsProjectile(
   const scene = buildProjectileScene(result, {
     width: options.width ?? 520,
     height: options.height ?? 300,
-    theme: theme as never,
-  }) as unknown as SceneIR;
-  const svg = renderMechanicsSvg(scene as never, {
-    includeBackground: options.includeBackground ?? false,
+    theme,
+  });
+  const svg = renderMechanicsSvg(scene, {
+    background: options.includeBackground ? undefined : null,
   });
 
   return {
@@ -97,10 +97,10 @@ export function computeFastThermoCarnot(
   const scene = buildPVDiagramScene(carnot, {
     width: options.width ?? 520,
     height: options.height ?? 300,
-    theme: theme as never,
-  }) as unknown as SceneIR;
-  const svg = renderThermoSvg(scene as never, {
-    includeBackground: options.includeBackground ?? false,
+    theme,
+  });
+  const svg = renderThermoSvg(scene, {
+    background: options.includeBackground ? undefined : null,
   });
 
   return {
@@ -137,10 +137,10 @@ export function computeFastEmWave(options: FastEmWaveOptions = {}): FastEmWaveOu
   const scene = buildEmWaveScene(analyzed, {
     width: options.width ?? 520,
     height: options.height ?? 300,
-    theme: theme as never,
-  }) as unknown as SceneIR;
-  const svg = renderEmSvg(scene as never, {
-    includeBackground: options.includeBackground ?? false,
+    theme,
+  });
+  const svg = renderEmSvg(scene, {
+    background: options.includeBackground ? undefined : null,
   });
 
   return {
@@ -195,10 +195,10 @@ export function computeFastNuclearBohr(
     maxLevelN: maxN,
     width: options.width ?? 520,
     height: options.height ?? 300,
-    theme: theme as never,
-  }) as unknown as SceneIR;
-  const svg = renderNuclearSvg(scene as never, {
-    includeBackground: options.includeBackground ?? false,
+    theme,
+  });
+  const svg = renderNuclearSvg(scene, {
+    background: options.includeBackground ? undefined : null,
   });
 
   return {

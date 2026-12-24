@@ -55,7 +55,7 @@ export function computeFastComputeShowcaseEnvelopes(): ComputeResultEnvelope[] {
     return {
       engine: 'fastcalc',
       scene: scene as unknown as ComputeResultEnvelope['scene'],
-      svg: renderCalcSvg(scene, { includeBackground: false }),
+      svg: renderCalcSvg(scene, { background: null }),
       metrics: { columns: model.columns.length },
     };
   });
@@ -75,7 +75,7 @@ export function computeFastComputeShowcaseEnvelopes(): ComputeResultEnvelope[] {
     return {
       engine: 'fastgeo',
       scene: scene as unknown as ComputeResultEnvelope['scene'],
-      svg: renderGeoSvg(scene, { includeBackground: false }),
+      svg: renderGeoSvg(scene, { background: null }),
       metrics: { centroidX: Number(centroid.x.toFixed(2)) },
     };
   });
@@ -91,7 +91,7 @@ export function computeFastComputeShowcaseEnvelopes(): ComputeResultEnvelope[] {
     return {
       engine: 'fastgraph',
       scene: scene as unknown as ComputeResultEnvelope['scene'],
-      svg: renderGraphSvg(scene, { includeBackground: false }),
+      svg: renderGraphSvg(scene, { background: null }),
       metrics: { distance: shortest.distance },
     };
   });
@@ -122,7 +122,7 @@ export function computeFastComputeShowcaseEnvelopes(): ComputeResultEnvelope[] {
       engine: 'faststats',
       scene: scene as unknown as ComputeResultEnvelope['scene'],
       table,
-      svg: renderStatsSvg(scene, { includeBackground: false }),
+      svg: renderStatsSvg(scene, { background: null }),
       metrics: { mean: Number(mean.toFixed(2)) },
     };
   });
@@ -134,7 +134,7 @@ export function computeFastComputeShowcaseEnvelopes(): ComputeResultEnvelope[] {
     return {
       engine: 'fastmechanicdynamics',
       scene: scene as unknown as ComputeResultEnvelope['scene'],
-      svg: renderMechSvg(scene, { includeBackground: false }),
+      svg: renderMechSvg(scene, { background: null }),
       metrics: { range: Number(proj.range.toFixed(2)) },
     };
   });
@@ -147,7 +147,7 @@ export function computeFastComputeShowcaseEnvelopes(): ComputeResultEnvelope[] {
     return {
       engine: 'fastthermodynamics',
       scene: scene as unknown as ComputeResultEnvelope['scene'],
-      svg: renderThermoSvg(scene, { includeBackground: false }),
+      svg: renderThermoSvg(scene, { background: null }),
       metrics: { efficiency: Number(sol.efficiency.toFixed(3)) },
     };
   });
@@ -159,7 +159,7 @@ export function computeFastComputeShowcaseEnvelopes(): ComputeResultEnvelope[] {
     return {
       engine: 'fastelectromagnetics',
       scene: scene as unknown as ComputeResultEnvelope['scene'],
-      svg: renderEmSvg(scene, { includeBackground: false }),
+      svg: renderEmSvg(scene, { background: null }),
       metrics: { wavelengthM: Number(wave.wavelength.toFixed(2)) },
     };
   });
@@ -171,7 +171,7 @@ export function computeFastComputeShowcaseEnvelopes(): ComputeResultEnvelope[] {
     return {
       engine: 'fastnuclearquantum',
       scene: scene as unknown as ComputeResultEnvelope['scene'],
-      svg: renderNuclearSvg(scene, { includeBackground: false }),
+      svg: renderNuclearSvg(scene, { background: null }),
       metrics: { energyEv: Number(bohr.energyEv.toFixed(2)) },
     };
   });
@@ -189,7 +189,7 @@ export function computeFastComputeShowcaseEnvelopes(): ComputeResultEnvelope[] {
         component: 'BohrAtomView',
         data: props as unknown as Record<string, unknown>,
       },
-      svg: renderGenChemSvg(scene, { theme: 'sgk-vietnam', includeBackground: false }),
+      svg: renderGenChemSvg(scene, { themeId: 'sgk-vietnam', background: null }),
       metrics: { symbol: cfg.symbol },
     };
   });
@@ -212,7 +212,7 @@ export function computeFastComputeShowcaseEnvelopes(): ComputeResultEnvelope[] {
     return {
       engine: 'fastinorganicchemistry',
       scene: scene as unknown as ComputeResultEnvelope['scene'],
-      svg: renderInorgSvg(scene, { theme: 'sgk-vietnam', includeBackground: false }),
+      svg: renderInorgSvg(scene, { themeId: 'sgk-vietnam', background: null }),
       metrics: { geometry: analyzed.geometry },
     };
   });
@@ -224,7 +224,7 @@ export function computeFastComputeShowcaseEnvelopes(): ComputeResultEnvelope[] {
     return {
       engine: 'fastorganicchemistry',
       scene: scene as unknown as ComputeResultEnvelope['scene'],
-      svg: renderOrgSvg(scene, { theme: 'sgk-vietnam', includeBackground: false }),
+      svg: renderOrgSvg(scene, { themeId: 'sgk-vietnam', background: null }),
       metrics: { iupacName: mol.iupacName },
     };
   });
@@ -247,7 +247,7 @@ export function computeFastComputeShowcaseEnvelopes(): ComputeResultEnvelope[] {
     return {
       engine: 'fastappliedchemistry',
       scene: scene as unknown as ComputeResultEnvelope['scene'],
-      svg: renderAppliedSvg(scene, { theme: 'sgk-vietnam', includeBackground: false }),
+      svg: renderAppliedSvg(scene, { themeId: 'sgk-vietnam', background: null }),
       metrics: { spinState: cft.spinState },
     };
   });

@@ -4,7 +4,7 @@ import type {
   GraphEdgeData,
   GraphNodeData,
 } from '@lib/math';
-import type {SceneIR} from 'fastgeo/types';
+import type {SceneIR} from '@webdocs/scene-renderer';
 import {createGraph, dijkstra} from 'fastgraph';
 import {buildScene as buildFastGraphScene} from 'fastgraph/ir';
 
@@ -114,5 +114,5 @@ export function buildFastGraphDijkstraScene(options?: {theme?: string}): SceneIR
   return buildFastGraphScene(graph, {
     theme: (options?.theme ?? 'cinema-dark') as never,
     title: 'Dijkstra A → D',
-  }) as unknown as SceneIR;
+  });
 }

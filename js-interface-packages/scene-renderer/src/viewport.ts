@@ -9,30 +9,11 @@ export interface NormalizedPadding {
 }
 
 /**
- * Chuẩn hóa padding của SceneIR (hỗ trợ cả number, tuple [t, r, b, l], lẫn { top, right, bottom, left }).
+ * Đọc padding [trên, phải, dưới, trái] của SceneIR.
  */
-export function normalizeViewportPadding(padding: unknown): NormalizedPadding {
-  if (typeof padding === 'number' && Number.isFinite(padding)) {
-    const p = Math.max(0, padding);
-    return { top: p, right: p, bottom: p, left: p, max: p };
-  }
-  if (Array.isArray(padding)) {
-    const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, v) : 0);
-    const top = num(padding[0]);
-    const right = num(padding[1]);
-    const bottom = num(padding[2]);
-    const left = num(padding[3]);
-    return { top, right, bottom, left, max: Math.max(top, right, bottom, left) };
-  }
-  if (padding && typeof padding === 'object') {
-    const obj = padding as Record<string, unknown>;
-    const top = typeof obj.top === 'number' && Number.isFinite(obj.top) ? Math.max(0, obj.top) : 0;
-    const right = typeof obj.right === 'number' && Number.isFinite(obj.right) ? Math.max(0, obj.right) : 0;
-    const bottom = typeof obj.bottom === 'number' && Number.isFinite(obj.bottom) ? Math.max(0, obj.bottom) : 0;
-    const left = typeof obj.left === 'number' && Number.isFinite(obj.left) ? Math.max(0, obj.left) : 0;
-    return { top, right, bottom, left, max: Math.max(top, right, bottom, left) };
-  }
-  return { top: 0, right: 0, bottom: 0, left: 0, max: 0 };
+export function normalizeViewportPadding(padding: SceneIR['viewport']['padding']): NormalizedPadding {
+  const [top, right, bottom, left] = padding;
+  return { top, right, bottom, left, max: Math.max(top, right, bottom, left) };
 }
 
 /**

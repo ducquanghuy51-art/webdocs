@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { createSceneBuilder, hitTestScene, toViewportPoint } from 'fastcalc/ir';
+import { projectScenePoint } from '@webdocs/scene-renderer';
+import { createSceneBuilder, hitTestScene } from 'fastcalc/ir';
 import { renderCanvas } from 'fastcalc/canvas';
 import { FastSceneView } from '../../../src/lib/compute/views/fast-scene-view';
 import { FastComputeErrorBox, isAnyFastError } from '@webdocs/scene-renderer';
@@ -137,7 +138,7 @@ test('hitTestScene detects primitives inside SceneIR', () => {
     .setViewport({ x: [-5, 5], y: [-5, 5] })
     .addCircle({ id: 'pt-origin', center: [0, 0], radiusPx: 8 })
     .build();
-  const px = toViewportPoint(scene.viewport, [0, 0]);
+  const px = projectScenePoint(scene, [0, 0]);
   const hit = hitTestScene(scene, [px[0] + 1, px[1] + 1], 14);
   assert.equal(hit.hit, true);
   assert.equal(hit.targetId, 'pt-origin');

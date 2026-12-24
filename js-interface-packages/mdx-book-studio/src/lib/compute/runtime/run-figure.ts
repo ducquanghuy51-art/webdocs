@@ -16,6 +16,7 @@ import type {
   FastSceneBlock,
   FastScenePayload,
 } from "../../../schema/blocks.ts";
+import { FAST_COMPUTE_ENGINES } from "../../../schema/blocks.ts";
 import {
   adaptAppliedCellToProps,
   adaptAppliedTitrationToProps,
@@ -134,7 +135,7 @@ function runFigureProcess(file: string, context: string): string {
 }
 
 const FAST_RUNNER = `
-const [file, context, fastcalcSvgUrl] = process.argv.slice(1);
+const [file, context, svgUrls] = process.argv.slice(1);
 const done = (result) => process.stdout.write(${JSON.stringify(MARK)} + JSON.stringify(result), () => process.exit(0));
 try {
   const mod = await import(file);
@@ -148,7 +149,10 @@ try {
     } else {
       let svg = raw && typeof raw === "object" && typeof raw.svg === "string" ? raw.svg : "";
       if (!svg) {
-        const { renderSvg } = await import(fastcalcSvgUrl);
+        // Mỗi gói chỉ dựng SVG cho SceneIR của chính nó (PACKAGE_ID_MISMATCH).
+        const url = JSON.parse(svgUrls)[scene.packageId];
+        if (!url) throw new Error("SceneIR thiếu packageId của một trong 12 gói js-compute-packages.");
+        const { renderSvg } = await import(url);
         svg = renderSvg(scene);
       }
       const steps = raw && typeof raw === "object" && Array.isArray(raw.steps)
@@ -190,7 +194,7 @@ function runFastFigureProcess(file: string, context: string): RawFastFigureOutpu
       "--",
       pathToFileURL(file).href,
       context,
-      import.meta.resolve("fastcalc/svg"),
+      JSON.stringify(Object.fromEntries(FAST_COMPUTE_ENGINES.map((id) => [id, import.meta.resolve(`${id}/svg`)]))),
     ],
     {
       cwd: path.dirname(file),

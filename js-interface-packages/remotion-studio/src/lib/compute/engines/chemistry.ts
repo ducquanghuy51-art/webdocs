@@ -1,4 +1,4 @@
-import type {SceneIR} from 'fastgeo/types';
+import type {SceneIR} from '@webdocs/scene-renderer';
 import {computeElectronConfiguration} from 'fastgeneralchemistry';
 import {buildBohrAtomScene} from 'fastgeneralchemistry/ir';
 import {createCoordinationComplex as createInorganicComplex} from 'fastinorganicchemistry';
@@ -17,7 +17,7 @@ export function buildFastGeneralBohrScene(options?: {
 }): SceneIR {
   return buildBohrAtomScene(options?.atomicNumberZ ?? 12, {
     theme: (options?.theme ?? 'cinema-dark') as never,
-  }) as unknown as SceneIR;
+  });
 }
 
 /** Build `SceneIR` for an octahedral coordination complex via `fastinorganicchemistry` for `<FastSceneView />`. */
@@ -32,7 +32,7 @@ export function buildFastInorganicComplexScene(options?: {theme?: string}): Scen
   });
   return buildComplexGeometryScene(complex, {
     theme: (options?.theme ?? 'cinema-dark') as never,
-  }) as unknown as SceneIR;
+  });
 }
 
 /** Build `SceneIR` for a 2D organic molecule via `fastorganicchemistry` for `<FastSceneView />`. */
@@ -43,7 +43,7 @@ export function buildFastOrganicMoleculeScene(options?: {
   const mol = createPresetMolecule('org_remotion', options?.preset ?? 'ethyl-acetate');
   return buildMoleculeScene(mol, {
     theme: (options?.theme ?? 'cinema-dark') as never,
-  }) as unknown as SceneIR;
+  });
 }
 
 /** Build `SceneIR` for a CFT d-orbital splitting diagram via `fastappliedchemistry` for `<FastSceneView />`. */
@@ -62,7 +62,7 @@ export function buildFastAppliedCftScene(options?: {theme?: string}): SceneIR {
   const cft = analyzeComplexCFT(complex);
   return buildCrystalFieldScene(cft, {
     theme: (options?.theme ?? 'cinema-dark') as never,
-  }) as unknown as SceneIR;
+  });
 }
 
 /** Convert fastgeneralchemistry electron configuration into BohrAtomViewProps. */

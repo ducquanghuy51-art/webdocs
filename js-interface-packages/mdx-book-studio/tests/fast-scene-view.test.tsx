@@ -136,15 +136,19 @@ describe("Giai đoạn 3: FastSceneView & tích hợp renderBookBlocks", () => {
       }
 
       const dupAxesScene = {
-        version: "2.0.0",
+        kind: "scene-ir",
+        schemaVersion: 1,
+        packageId: "fastcalc",
         width: 400,
         height: 240,
-        theme: "sgk-vietnam",
-        viewport: { width: 400, height: 240, padding: 20, bounds: { x: [-2, 2], y: [-2, 2] } },
+        themeId: "sgk-vietnam",
+        viewport: { x: [-2, 2], y: [-2, 2], padding: [20, 20, 20, 20] },
         layers: [
-          { id: "axes", primitives: [{ kind: "line", id: "x", from: [-2, 0], to: [2, 0] }] },
-          { id: "axes", primitives: [{ kind: "line", id: "y", from: [0, -2], to: [0, 2] }] },
+          { kind: "layer", id: "axes", visible: true, primitives: [{ kind: "line", id: "x", from: [-2, 0], to: [2, 0] }] },
+          { kind: "layer", id: "axes", visible: true, primitives: [{ kind: "line", id: "y", from: [0, -2], to: [0, 2] }] },
         ],
+        title: null,
+        metadata: {},
       };
       const dupHtml = renderToStaticMarkup(
         <BookTheme book={{ theme: "editorial" }} theme="light">

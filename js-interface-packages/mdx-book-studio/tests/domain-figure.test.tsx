@@ -231,8 +231,8 @@ describe("Kiểm tra schema từng component của <DomainFigure>", () => {
       adapter: "organic-molecule",
       payload: {
         atoms: [
-          { id: "c1", symbol: "C", x: 0, y: 0 },
-          { id: "o1", symbol: "O", x: 40, y: 0 },
+          { id: "c1", element: "C", x: 0, y: 0 },
+          { id: "o1", element: "O", x: 40, y: 0 },
         ],
         bonds: [{ from: "c1", to: "o1", order: 2 }],
       },

@@ -15,9 +15,9 @@ import {
   adaptThermoCycleToProps,
   adaptVariationModelToProps,
 } from '@webdocs/domain-visuals/adapters';
-import { sliceSceneByStep } from '@webdocs/scene-renderer';
+import { sliceSceneByStep, type SceneIR } from '@webdocs/scene-renderer';
 import { getSceneLatexLabels } from 'fastcalc/ir';
-import type { LatexLabel, SceneIR } from 'fastcalc/types';
+import type { LatexLabel } from 'fastcalc/types';
 import type { Table as FastTable } from 'faststats/types';
 import type { DataTableColumn, DataTableRow, PrimitiveSurface } from '../../primitives';
 import type { SlideComputeStyleId } from '../theme/theme-mapper';
@@ -39,8 +39,10 @@ export function extractInteractiveSceneMetadata(
     typeof visibleLayerCount === 'number'
       ? sliceSceneByStep(scene, visibleLayerCount - 1)
       : scene;
-  const latexLabels = getSceneLatexLabels(scopedScene);
-  return { visibleLayers: scopedScene.layers, latexLabels };
+  const visibleLayers = scopedScene.layers.filter((layer) => layer.visible);
+  // getSceneLatexLabels chỉ đọc primitive và viewport, giống nhau ở cả 12 gói.
+  const latexLabels = getSceneLatexLabels({ ...scopedScene, layers: visibleLayers } as unknown as Parameters<typeof getSceneLatexLabels>[0]);
+  return { visibleLayers, latexLabels };
 }
 
 export function parseFastStatsCsv(csv?: string, fallback?: number[]): number[] {

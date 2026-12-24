@@ -95,6 +95,8 @@ Khi chạy trong sandbox bị giới hạn, registry npm và loopback local bị
 - [ ] Ghi trạng thái nghiệm thu vào kế hoạch và chỉ mục docs/plans/README.md.
 - [ ] Tiếp tục plan-081 Giai đoạn 4 theo plan-083.
 
+**Cập nhật 24/12/2026:** lỗi lệch hợp đồng SceneIR ở MDX Book, Remotion và SlideKit đã được sửa; phần còn mở ghi ở [rev-115](../reviews/rev-115_2026-12-24_chuyen-doi-downstream-sang-hop-dong-sceneir-v1.md).
+
 ## 4. Trạng thái đích sau khi hoàn tất kế hoạch
 
 | Vấn đề | Trạng thái đích | Bằng chứng nghiệm thu |

@@ -8,7 +8,7 @@ export function computeCauTaoNguyenTuBohrDeckData() {
   const config = computeElectronConfiguration(ATOMIC_NUMBER_Z);
   const periodic = locateInPeriodicTable(ATOMIC_NUMBER_Z);
   const scene = buildBohrAtomScene(ATOMIC_NUMBER_Z, { theme: 'sgk-vietnam' });
-  const svg = renderSvg(scene, { includeBackground: false });
+  const svg = renderSvg(scene, { background: null });
 
   return {
     atomicNumberZ: ATOMIC_NUMBER_Z,
