@@ -9,15 +9,15 @@ export const FASTSTAT_MWES = {
   },
   renderCanvas: {
     summary: "Vẽ SceneIR lên Canvas 2D.",
-    exampleCode: "import { createSeries } from 'faststats';\nimport { buildScene, chartLayer, fitViewport } from 'faststats/ir';\nimport { renderCanvas } from 'faststats/canvas';\nconst pressure = createSeries('barometer_hpa', [{ t: 1, y: 1012 }, { t: 2, y: 1015 }, { t: 3, y: 1009 }]);\nconst viewport = fitViewport({ x: [0, 4], y: [1005, 1018] }, { width: 480, height: 300 });\nconst scene = buildScene([chartLayer(pressure, 'line', viewport)], { width: 480, height: 300, bounds: viewport.bounds });\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nreturn { summary: renderCanvas(scene, ctx, { themeId: 'nordic-textbook' }), scene };",
+    exampleCode: "import { createRaw } from 'faststats';\nimport { buildScene } from 'faststats/ir';\nimport { renderCanvas } from 'faststats/canvas';\nconst context = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {{}}]));\nreturn renderCanvas(buildScene(createRaw('Times', [12, 15, 15, 18, 21, 22, 22, 22, 30])), context);",
   },
   SvgDriver: {
     summary: "Dùng SvgDriver với tùy chọn mặc định cho SceneIR.",
-    exampleCode: "import { createSeries } from 'faststats';\nimport { buildScene, chartLayer, fitViewport } from 'faststats/ir';\nimport { SvgDriver } from 'faststats/svg';\nconst pressure = createSeries('barometer_hpa', [{ t: 1, y: 1012 }, { t: 2, y: 1015 }, { t: 3, y: 1009 }]);\nconst viewport = fitViewport({ x: [0, 4], y: [1005, 1018] }, { width: 480, height: 300 });\nconst scene = buildScene([chartLayer(pressure, 'line', viewport)], { width: 480, height: 300, bounds: viewport.bounds });\nconst driver = new SvgDriver({ background: '#ffffff' });\nreturn driver.renderToString(scene, { description: 'Kết xuất từ SvgDriver' });",
+    exampleCode: "import { createRaw } from 'faststats';\nimport { buildScene } from 'faststats/ir';\nimport { SvgDriver } from 'faststats/svg';\nconst driver = new SvgDriver();\nreturn driver.renderToString(buildScene(createRaw('Masses', [48, 50, 51, 53, 53, 57, 61])));",
   },
   renderSvg: {
     summary: "Dựng SceneIR rồi xuất SVG bằng renderSvg.",
-    exampleCode: "import { createSeries } from 'faststats';\nimport { buildScene, chartLayer, fitViewport } from 'faststats/ir';\nimport { renderSvg } from 'faststats/svg';\nconst pressure = createSeries('barometer_hpa', [{ t: 1, y: 1012 }, { t: 2, y: 1015 }, { t: 3, y: 1009 }]);\nconst viewport = fitViewport({ x: [0, 4], y: [1005, 1018] }, { width: 480, height: 300 });\nconst scene = buildScene([chartLayer(pressure, 'line', viewport)], { width: 480, height: 300, bounds: viewport.bounds });\nreturn renderSvg(scene, { themeId: 'swiss-editorial' });",
+    exampleCode: "import { createRaw } from 'faststats';\nimport { buildScene } from 'faststats/ir';\nimport { renderSvg } from 'faststats/svg';\nreturn renderSvg(buildScene(createRaw('Heights', [150, 152, 155, 158, 158, 160, 163, 170])), { title: 'renderSvg' });",
   },
   createRaw: {
     title: 'Khởi tạo tập dữ liệu thô (RawDataset)',
@@ -73,15 +73,7 @@ return { mean: statMean(ds), stdDev: statStdDev(ds) };`,
     title: 'Dựng SceneIR và render SVG biểu đồ thống kê',
     summary: 'Biến đổi Dataset thành SceneIR trung gian để render SVG hoặc Canvas.',
     signature: 'buildScene(input?: BuildSceneInput, options?: SceneOptions): SceneIR',
-    exampleCode: `import { createRaw } from 'faststats';
-import { buildScene, chartLayer, fitViewport } from 'faststats/ir';
-import { SvgDriver } from 'faststats/svg';
-
-const ds = createRaw([4, 7, 9, 11, 12, 15, 18, 21], { id: 'HistData' });
-const vp = fitViewport({ x: [0, 25], y: [0, 5] });
-const layer = chartLayer(ds, 'histogram', vp);
-const scene = buildScene([layer], { bounds: vp.bounds });
-return { svg: new SvgDriver().renderToString(scene) };`,
+    exampleCode: "import { createRaw } from 'faststats';\nimport { buildScene } from 'faststats/ir';\nconst scores = createRaw('Scores', [4, 5, 5, 6, 6, 6, 7, 8, 9]);\nreturn buildScene(scores, { width: 480, height: 320 });",
     scenarios: [
       {
         id: 'visual',

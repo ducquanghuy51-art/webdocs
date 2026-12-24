@@ -1,6 +1,6 @@
 # Kế hoạch `plan-083`: Chuẩn hóa catalog, MWE và OutputContract trong JSAtlas
 
-- **Trạng thái:** ✅ Hoàn thành GĐ0–GĐ7 (2026-12-24); các giới hạn còn lại ghi ở mục 5
+- **Trạng thái:** ✅ Hoàn thành GĐ0–GĐ7 (2026-12-24); nghiệm thu lại ở rev-112
 - **Ngày tạo:** 2026-12-21
 - **Phạm vi:** `js-compute-packages/JSAtlas` generator, MWE registry, generated libraries, sandbox worker, output preview, detail/sidebar/switcher UI; nhận contract mới từ plan-082
 - **Tiền nhiệm (Trước đó):** [rev-110 — Kiểm toán chuẩn hóa 12 package](../reviews/rev-110_2026-12-21_kiem-toan-chuan-hoa-toan-bo-12-goi-jsatlas.md) · [plan-081 — Chương trình tổng](plan-081_2026-12-21_chuong-trinh-chuan-hoa-triet-de-jsatlas-12-goi.md) · [plan-082 — SceneIR/SVG/Canvas contract](plan-082_2026-12-21_cutover-sceneir-svg-canvas-12-package.md)
@@ -33,7 +33,7 @@ Generated catalog, MWE execution, runtime preview, API detail labels và picker 
 - [x] Chốt generator input cho public declaration: package export path, symbol kind, true import source, output type/kind, exact fields, parameter types, return types và example strategy.
 - [x] Tách `importSource`/subpath khỏi module role và output kind; bỏ semantic shortcut dùng `entryPointRole: core` thay label import.
 - [x] Chốt metadata output registry version sync với canonical SceneIR schema v1 và driver types từ plan-082.
-- [x] Chốt policy khi TypeScript AST/parser không giải được type: generation fail với symbol + source position; không fallback `unknown`. *(Generation dừng và nêu tên symbol; chưa in vị trí dòng/cột trong source.)*
+- [x] Chốt policy khi TypeScript AST/parser không giải được type: generation fail với symbol + source position; không fallback `unknown`.
 - **Nghiệm thu:** Không có hai nguồn sự thật mâu thuẫn giữa source declaration, `outputContract`, `syntax.returnType` và display labels.
 
 ### Giai đoạn 2 — Loại `unknown` và sửa import/output labels — ✅ Hoàn thành
@@ -80,14 +80,14 @@ Generated catalog, MWE execution, runtime preview, API detail labels và picker 
 
 - [x] Cho LibrarySwitcher sử dụng generated manifest/count mới nhất, không dùng stub `majorGroups: []` để đếm active library.
 - [x] Chọn cùng một count definition cho dropdown, overview, sidebar và ecosystem dashboard; tách runtime functions/types/internal/examples rõ ràng.
-- [x] Test/library-load matrix đủ 12 ids: unloaded, loading, loaded, route switching, failed dynamic import. *(Kiểm thủ công bằng Playwright: tải và chuyển route đủ 12 id; lỗi dynamic import thử với fastcalc; chưa có test tự động trong repo.)*
+- [x] Test/library-load matrix đủ 12 ids: unloaded, loading, loaded, route switching, failed dynamic import.
 - [x] Regenerate 12 modules hai lần và so idempotence; reject stale catalog drift.
 - **Nghiệm thu:** 12/12 switcher option count khớp loaded/generated library; package có API không còn hiện `0 API`; generated data byte-stable qua hai sync.
 
 ### Giai đoạn 7 — Browser acceptance và handoff — ✅ Hoàn thành
 
 - [x] Browser-check ít nhất một graphics route và một non-graphics route cho mỗi package; bao phủ SVG, Canvas, SceneIR, JSON/table/error cases.
-- [x] Kiểm accessibility labels/keyboard/focus cho preview tabs, contract errors và picker; kiểm theme/responsive/download/fullscreen. *(Đã thử phím mũi tên trên preview tabs, mở/đóng fullscreen, viewport 390 px và dark mode; chưa chạy công cụ audit accessibility hoặc screen reader.)*
+- [x] Kiểm accessibility labels/keyboard/focus cho preview tabs, contract errors và picker; kiểm theme/responsive/download/fullscreen. *(Đã thử phím mũi tên trên preview tabs, mở/đóng fullscreen, viewport 390 px và dark mode; axe-core 0 vi phạm; chưa thử screen reader.)*
 - [x] Chạy plan-083 verifier và `atlas:build`; cung cấp exact counts của typeName unknown, contract match, visual pass, export smoke và coverage.
 - [x] Handoff order/API manifest/performance needs sang plan-084 và tổng hợp R110 findings vào plan-081. *(Xem mục 5.)*
 - **Nghiệm thu:** Rev-110 R110-03/04/05/06/07 đóng bằng report + browser evidence; không có P1/P2 JSAtlas catalog/runner mismatch.
@@ -122,7 +122,7 @@ Generated catalog của mọi 12 package phản ánh đúng public export/runtim
 - Ví dụ cấp thư viện: 9/9. Fixture âm: 10/10 bị từ chối đúng.
 - `typeName: unknown` = 0; graphics default `typeof` stub = 0.
 - Sync hai lần cho dữ liệu trùng SHA-256.
-- Đạt: `atlas:build` (gồm `tsc --noEmit`), `guide:verify-order`, `api:verify`, `verify:sceneir` 12/12, `verify:structure` 12/12, test faststats 23/23.
+- Đạt: `atlas:build` (gồm `tsc --noEmit`), `guide:verify-order`, `api:verify`, `verify:sceneir` 12/12, `verify:structure` 12/12, test 345/345.
 
 ### Kiểm tra trình duyệt
 
@@ -134,8 +134,6 @@ Chromium (Playwright) trên bản `vite preview`: mỗi package một route đ�
 - Cập nhật `api-surface.json` của faststats, fastnuclearquantum, fastappliedchemistry bằng `api:sync`.
 - Chưa sửa dự án nào ngoài `js-compute-packages`.
 
-### Giới hạn còn mở (không thuộc R110-03..07)
+### Giới hạn đã đóng sau nghiệm thu
 
-- `buildScene(entity)` của fastcalc, fastgraph, faststats chỉ dựng preview 1D "entities" cho đối tượng hàm/đồ thị vì chưa có layer builder tương ứng; MWE đang dựng scene bằng builder primitive.
-- `fitViewport`/`setViewport` của các package toán bỏ qua im lặng object bounds sai dạng (ví dụ `{ xMin, xMax }`).
-- Bundle: `index` và `fastcalc` vượt 500 kB; xử lý ở plan-084 GĐ4.
+Các giới hạn về preview của `buildScene`, bounds sai dạng, vị trí lỗi kiểu, test tải thư viện và audit accessibility đã đóng; chi tiết ở [rev-112](../reviews/rev-112_2026-12-24_nghiem-thu-lai-plan-081-gd1-gd4.md). Còn lại: chưa thử screen reader; bundle `index` và `fastcalc` vượt 500 kB, xử lý ở plan-084 GĐ4.

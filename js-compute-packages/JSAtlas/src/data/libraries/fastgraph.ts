@@ -4909,7 +4909,7 @@ export const fastgraphLibrary: JsLibrary = {
                 },
                 "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
               },
-              "exampleCode": "import { buildScene } from 'fastgraph/ir';\nconst ring = { kind: 'layer', id: 'ring', primitives: Array.from({ length: 5 }, (_, i) => {\n  const at = (k) => [3 * Math.cos((2 * Math.PI * k) / 5), 3 * Math.sin((2 * Math.PI * k) / 5)];\n  return { kind: 'line', id: 'e' + i, from: at(i), to: at(i + 1) };\n}) };\nreturn buildScene(ring, { theme: 'ams-classic', title: 'Chu trình C5', showAxes: false });",
+              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { buildScene } from 'fastgraph/ir';\nconst flow = createGraph('Flow', { directed: true, weighted: true, edges: ['S->A/4', 'S->B/2', 'A->T/3', 'B->T/5'] });\nreturn buildScene(flow, { width: 480, height: 320 });",
               "exampleOutput": "scene-ir",
               "exampleCaption": "Kết quả ví dụ: SceneIR v1, xem trước bằng renderer SVG của package."
             },
@@ -5098,7 +5098,7 @@ export const fastgraphLibrary: JsLibrary = {
                 },
                 "consumerHint": "Canvas 2D được vẽ lên target truyền vào; giá trị trả về là CanvasRenderSummary."
               },
-              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { createSceneBuilder } from 'fastgraph/ir';\nimport { renderCanvas } from 'fastgraph/canvas';\nconst graph = createGraph('Delta', { vertices: ['A', 'B', 'C', 'D'], edges: ['A--B', 'B--C', 'C--A', 'C--D'] });\nconst place = Object.fromEntries(graph.vertices.map((v, i) => [v, [Math.cos((2 * Math.PI * i) / graph.vertices.length), Math.sin((2 * Math.PI * i) / graph.vertices.length)]]));\nconst builder = createSceneBuilder({ title: 'Đồ thị Delta', width: 420, height: 420, showAxes: false })\n  .setViewport({ x: [-1.4, 1.4], y: [-1.4, 1.4] });\nfor (const edge of graph.edges) builder.addLine({ id: edge.id, from: place[edge.from], to: place[edge.to], stroke: '#475569' });\nfor (const v of graph.vertices) builder.addCircle({ id: v, center: place[v], radiusPx: 12, fill: '#dbeafe', stroke: '#1d4ed8' });\nconst scene = builder.build();\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nreturn { summary: renderCanvas(scene, ctx, { themeId: 'nordic-textbook' }), scene };",
+              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { buildScene } from 'fastgraph/ir';\nimport { renderCanvas } from 'fastgraph/canvas';\nconst context = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {{}}]));\nreturn renderCanvas(buildScene(createGraph('Star', 'O--P,O--Q,O--R,O--S')), context);",
               "exampleOutput": "canvas",
               "exampleCaption": "Kết quả ví dụ: CanvasRenderSummary sau khi vẽ lên target mẫu."
             },
@@ -5586,7 +5586,7 @@ export const fastgraphLibrary: JsLibrary = {
                 },
                 "consumerHint": "Chuỗi <svg> hoàn chỉnh; nhúng trực tiếp hoặc ghi ra tệp."
               },
-              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { createSceneBuilder } from 'fastgraph/ir';\nimport { renderSvg } from 'fastgraph/svg';\nconst graph = createGraph('Delta', { vertices: ['A', 'B', 'C', 'D'], edges: ['A--B', 'B--C', 'C--A', 'C--D'] });\nconst place = Object.fromEntries(graph.vertices.map((v, i) => [v, [Math.cos((2 * Math.PI * i) / graph.vertices.length), Math.sin((2 * Math.PI * i) / graph.vertices.length)]]));\nconst builder = createSceneBuilder({ title: 'Đồ thị Delta', width: 420, height: 420, showAxes: false })\n  .setViewport({ x: [-1.4, 1.4], y: [-1.4, 1.4] });\nfor (const edge of graph.edges) builder.addLine({ id: edge.id, from: place[edge.from], to: place[edge.to], stroke: '#475569' });\nfor (const v of graph.vertices) builder.addCircle({ id: v, center: place[v], radiusPx: 12, fill: '#dbeafe', stroke: '#1d4ed8' });\nconst scene = builder.build();\nreturn renderSvg(scene, { themeId: 'swiss-editorial' });",
+              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { buildScene } from 'fastgraph/ir';\nimport { renderSvg } from 'fastgraph/svg';\nreturn renderSvg(buildScene(createGraph('Ring', 'A--B,B--C,C--D,D--E,E--A')), { title: 'renderSvg' });",
               "exampleOutput": "svg",
               "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
             },
@@ -5644,7 +5644,7 @@ export const fastgraphLibrary: JsLibrary = {
                 },
                 "consumerHint": "Chuỗi <svg> hoàn chỉnh; nhúng trực tiếp hoặc ghi ra tệp."
               },
-              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { createSceneBuilder } from 'fastgraph/ir';\nimport { SvgDriver } from 'fastgraph/svg';\nconst graph = createGraph('Delta', { vertices: ['A', 'B', 'C', 'D'], edges: ['A--B', 'B--C', 'C--A', 'C--D'] });\nconst place = Object.fromEntries(graph.vertices.map((v, i) => [v, [Math.cos((2 * Math.PI * i) / graph.vertices.length), Math.sin((2 * Math.PI * i) / graph.vertices.length)]]));\nconst builder = createSceneBuilder({ title: 'Đồ thị Delta', width: 420, height: 420, showAxes: false })\n  .setViewport({ x: [-1.4, 1.4], y: [-1.4, 1.4] });\nfor (const edge of graph.edges) builder.addLine({ id: edge.id, from: place[edge.from], to: place[edge.to], stroke: '#475569' });\nfor (const v of graph.vertices) builder.addCircle({ id: v, center: place[v], radiusPx: 12, fill: '#dbeafe', stroke: '#1d4ed8' });\nconst scene = builder.build();\nconst driver = new SvgDriver({ background: '#ffffff' });\nreturn driver.renderToString(scene, { description: 'Kết xuất từ SvgDriver' });",
+              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { buildScene } from 'fastgraph/ir';\nimport { SvgDriver } from 'fastgraph/svg';\nconst driver = new SvgDriver();\nreturn driver.renderToString(buildScene(createGraph('Path', 'U--V,V--W,W--X')));",
               "exampleOutput": "svg",
               "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
             }

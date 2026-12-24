@@ -102,7 +102,7 @@ export function EcosystemDashboard({ libraries, onSelectLibrary }: EcosystemDash
                 <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                   {cluster.title}
                 </h2>
-                <span className="text-xs font-mono text-neutral-400">{cluster.badge}</span>
+                <span className="text-xs font-mono text-neutral-600 dark:text-neutral-400">{cluster.badge}</span>
               </div>
 
               <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">

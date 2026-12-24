@@ -15,7 +15,7 @@ interface JsCodeBlockProps {
 
 const TOKEN_CLASSES: Record<string, string> = {
   keyword: 'text-purple-600 dark:text-purple-400 font-medium',
-  string: 'text-emerald-600 dark:text-emerald-400',
+  string: 'text-emerald-700 dark:text-emerald-400',
   number: 'text-amber-600 dark:text-amber-400',
   comment: 'text-neutral-500 dark:text-neutral-400 italic',
   identifier: 'text-neutral-800 dark:text-neutral-200',
@@ -133,7 +133,7 @@ export function JsCodeBlock({
           className={`w-full resize-y bg-transparent p-4 font-mono text-xs leading-relaxed text-neutral-900 focus:outline-none dark:text-neutral-100 sm:text-sm ${maxHeight ? 'js-code-scroll' : ''}`}
         />
       ) : (
-        <pre className={`p-4 font-mono text-xs leading-relaxed sm:text-sm ${maxHeight ? 'js-code-scroll' : 'overflow-x-auto'}`}>
+        <pre tabIndex={0} aria-label="Khung cuộn mã nguồn" role="region" className={`atlas-focus-ring p-4 font-mono text-xs leading-relaxed sm:text-sm ${maxHeight ? 'js-code-scroll' : 'overflow-x-auto'}`}>
           <code>
             {tokens.map((tok, idx) => (
               <span key={idx} className={TOKEN_CLASSES[tok.type]}>

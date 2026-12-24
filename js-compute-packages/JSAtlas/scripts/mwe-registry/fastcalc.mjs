@@ -3,7 +3,7 @@ export const FASTCALC_MWES = {
     "exampleCode": "import { createSceneBuilder } from 'fastcalc/ir';\nreturn createSceneBuilder({ title: 'Builder Demo', width: 400, height: 300 })\n  .setViewport({ x: [-2, 2], y: [-1, 4] })\n  .addPolyline({ id: 'curve', points: [[-2, 4], [-1, 1], [0, 0], [1, 1], [2, 4]], stroke: '#2563eb' })\n  .addLegend([{ label: 'y = x²', color: '#2563eb' }])\n  .build();",
   },
   "buildScene": {
-    "exampleCode": "import { buildScene, fitViewport, axesLayer } from 'fastcalc/ir';\nconst viewport = fitViewport({ x: [-3, 3], y: [-3, 7] });\nconst parabola = { kind: 'layer', id: 'parabola', primitives: [{ kind: 'polyline', id: 'p', points: Array.from({ length: 31 }, (_, i) => [-3 + i / 5, (-3 + i / 5) ** 2 - 2]) }] };\nreturn buildScene([parabola], { title: 'y = x² − 2', width: 480, height: 320, bounds: viewport.bounds });",
+    "exampleCode": "import { createFunction } from 'fastcalc';\nimport { buildScene } from 'fastcalc/ir';\nconst cubic = createFunction('x^3 - 3*x', { id: 'Cubic' });\nreturn buildScene(cubic, { width: 480, height: 320 });",
   },
   hitTestScene: {
     summary: "Tìm primitive dưới con trỏ trên SceneIR.",
@@ -15,11 +15,11 @@ export const FASTCALC_MWES = {
   },
   renderCanvas: {
     summary: "Vẽ SceneIR lên Canvas 2D.",
-    exampleCode: "import { createFunction } from 'fastcalc';\nimport { createSceneBuilder } from 'fastcalc/ir';\nimport { renderCanvas } from 'fastcalc/canvas';\nconst cubic = createFunction('x^3 - x', { id: 'cubic' });\nconst points = Array.from({ length: 41 }, (_, i) => [-2 + i / 10, cubic.evaluate(-2 + i / 10)]);\nconst scene = createSceneBuilder({ title: 'y = x³ − x', width: 480, height: 320 })\n  .setViewport({ x: [-2, 2], y: [-6, 6] })\n  .addPolyline({ id: 'curve', points, stroke: '#2563eb' })\n  .build();\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nreturn { summary: renderCanvas(scene, ctx, { themeId: 'nordic-textbook' }), scene };",
+    exampleCode: "import { createFunction } from 'fastcalc';\nimport { buildScene } from 'fastcalc/ir';\nimport { renderCanvas } from 'fastcalc/canvas';\nconst context = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {{}}]));\nreturn renderCanvas(buildScene([createFunction('sin(x)', { id: 'Sine' }), createFunction('cos(x)', { id: 'Cosine' })]), context);",
   },
   SvgDriver: {
     summary: "Dùng SvgDriver với tùy chọn mặc định cho SceneIR.",
-    exampleCode: "import { createFunction } from 'fastcalc';\nimport { createSceneBuilder } from 'fastcalc/ir';\nimport { SvgDriver } from 'fastcalc/svg';\nconst cubic = createFunction('x^3 - x', { id: 'cubic' });\nconst points = Array.from({ length: 41 }, (_, i) => [-2 + i / 10, cubic.evaluate(-2 + i / 10)]);\nconst scene = createSceneBuilder({ title: 'y = x³ − x', width: 480, height: 320 })\n  .setViewport({ x: [-2, 2], y: [-6, 6] })\n  .addPolyline({ id: 'curve', points, stroke: '#2563eb' })\n  .build();\nconst driver = new SvgDriver({ background: '#ffffff' });\nreturn driver.renderToString(scene, { description: 'Kết xuất từ SvgDriver' });",
+    exampleCode: "import { createFunction } from 'fastcalc';\nimport { buildScene } from 'fastcalc/ir';\nimport { SvgDriver } from 'fastcalc/svg';\nconst driver = new SvgDriver();\nreturn driver.renderToString(buildScene(createFunction('exp(-x^2)', { id: 'Bell' })));",
   },
   FastCalcContext: {
     title: 'Khởi tạo ngữ cảnh giải tích FastCalcContext',
@@ -35,7 +35,7 @@ return { stored: isolated.list(), range: summary.range, roots: summary.roots };`
   renderSvg: {
     title: 'Vẽ đồ thị hàm số ra chuỗi SVG',
     summary: "Dựng SceneIR rồi xuất SVG bằng renderSvg.",
-    exampleCode: "import { createFunction } from 'fastcalc';\nimport { createSceneBuilder } from 'fastcalc/ir';\nimport { renderSvg } from 'fastcalc/svg';\nconst cubic = createFunction('x^3 - x', { id: 'cubic' });\nconst points = Array.from({ length: 41 }, (_, i) => [-2 + i / 10, cubic.evaluate(-2 + i / 10)]);\nconst scene = createSceneBuilder({ title: 'y = x³ − x', width: 480, height: 320 })\n  .setViewport({ x: [-2, 2], y: [-6, 6] })\n  .addPolyline({ id: 'curve', points, stroke: '#2563eb' })\n  .build();\nreturn renderSvg(scene, { themeId: 'swiss-editorial' });",
+    exampleCode: "import { createFunction } from 'fastcalc';\nimport { buildScene } from 'fastcalc/ir';\nimport { renderSvg } from 'fastcalc/svg';\nreturn renderSvg(buildScene(createFunction('1/(x - 1)', { id: 'Pole' })), { title: 'renderSvg' });",
   },
   BigRatMath: {
     title: 'Số học hữu tỉ chính xác BigRatMath',

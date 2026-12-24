@@ -188,7 +188,7 @@ export function Sidebar({
           />
 
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-neutral-600 dark:text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchQuery}
@@ -303,13 +303,13 @@ export function Sidebar({
                   >
                     <span className="flex items-center gap-1.5 min-w-0">
                       {isMajorOpen ? (
-                        <ChevronDown className="w-3.5 h-3.5 shrink-0 text-neutral-400" />
+                        <ChevronDown className="w-3.5 h-3.5 shrink-0 text-neutral-600 dark:text-neutral-400" />
                       ) : (
-                        <ChevronRight className="w-3.5 h-3.5 shrink-0 text-neutral-400" />
+                        <ChevronRight className="w-3.5 h-3.5 shrink-0 text-neutral-600 dark:text-neutral-400" />
                       )}
                       <span className="truncate">{majorGroup.name}</span>
                     </span>
-                    <span className="text-[11px] font-mono text-neutral-400 shrink-0">
+                    <span className="text-[11px] font-mono text-neutral-600 dark:text-neutral-400 shrink-0">
                       {countMajorGroupItems(majorGroup)}
                     </span>
                   </button>
@@ -335,13 +335,13 @@ export function Sidebar({
                             >
                               <span className="flex items-center gap-1.5 min-w-0">
                                 {isGroupOpen ? (
-                                  <ChevronDown className="w-3 h-3 shrink-0 text-neutral-400" />
+                                  <ChevronDown className="w-3 h-3 shrink-0 text-neutral-600 dark:text-neutral-400" />
                                 ) : (
-                                  <ChevronRight className="w-3 h-3 shrink-0 text-neutral-400" />
+                                  <ChevronRight className="w-3 h-3 shrink-0 text-neutral-600 dark:text-neutral-400" />
                                 )}
                                 <span className="truncate">{group.name}</span>
                               </span>
-                              <span className="text-[10px] font-mono text-neutral-400 shrink-0">
+                              <span className="text-[10px] font-mono text-neutral-600 dark:text-neutral-400 shrink-0">
                                 {group.items.length}
                               </span>
                             </button>
@@ -372,7 +372,7 @@ export function Sidebar({
                                         <div className="min-w-0 flex-1">
                                           <div className="truncate">{item.name}</div>
                                           {normalizedQuery && item.semanticIdentity && (
-                                            <div className="truncate text-[10px] font-sans text-neutral-400 dark:text-neutral-500">
+                                            <div className="truncate text-[10px] font-sans text-neutral-600 dark:text-neutral-400">
                                               [{item.semanticIdentity.packagePrefix}] {item.semanticIdentity.intent} · {item.semanticIdentity.targetObject}
                                             </div>
                                           )}

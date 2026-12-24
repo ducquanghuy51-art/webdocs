@@ -1298,7 +1298,7 @@ function outputKindOf(name, declared, groupKey) {
 
 function buildOutputContract(name, declared, groupKey) {
   if (/(?<!['"\w])unknown(?!['"\w])/.test(declared.typeName)) {
-    throw new Error(`${name}: declaration trả 'unknown'; khai báo kiểu cụ thể trong package.`);
+    throw new Error(`${name}: declaration trả 'unknown' (${declared.source}); khai báo kiểu cụ thể trong package.`);
   }
   const kind = outputKindOf(name, declared, groupKey);
   return {

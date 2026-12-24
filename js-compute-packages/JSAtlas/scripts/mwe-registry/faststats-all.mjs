@@ -856,17 +856,6 @@ const layer = axesLayer(vp, 'nordic-textbook');
 return { layerId: layer.id, primitiveCount: layer.primitives.length };`,
   },
 
-  buildScene: {
-    symbol: 'buildScene',
-    subpath: './ir',
-    kind: 'function',
-    code: `import { createRaw } from 'faststats';
-import { buildScene } from 'faststats/ir';
-const sales = createRaw('quarterly_units', [120, 145, 162, 138, 175, 190]);
-const scene = buildScene(sales, { title: 'Quarterly Units', width: 600, height: 400 });
-return { kind: scene.kind, layerCount: scene.layers.length };`,
-  },
-
   chartLayer: {
     symbol: 'chartLayer',
     subpath: './ir',

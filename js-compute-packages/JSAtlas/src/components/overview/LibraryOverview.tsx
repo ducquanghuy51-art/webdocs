@@ -119,7 +119,6 @@ export function LibraryOverview({
                     key={group.id}
                     type="button"
                     onClick={() => onOpenGroup(group.id)}
-                    aria-label={`Mở nhóm ${group.name}, ${group.items.length} mục`}
                     className="flex min-h-10 items-center justify-between gap-2 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-[#0b0f17] px-3 py-2 text-left text-sm text-neutral-800 dark:text-neutral-200 transition-colors hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                   >
                     <span className="truncate font-medium">{group.name}</span>

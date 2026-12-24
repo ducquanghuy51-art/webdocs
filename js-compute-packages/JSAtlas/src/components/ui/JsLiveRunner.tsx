@@ -477,7 +477,7 @@ export function JsLiveRunner({
               )}
 
               {activeTab === 'scene-ir' && result.sceneIrJson && (
-                <pre className="text-xs font-mono text-neutral-800 dark:text-neutral-200 overflow-x-auto max-h-96 leading-relaxed bg-neutral-50 dark:bg-neutral-900/60 p-3 rounded border border-neutral-200 dark:border-neutral-800">
+                <pre tabIndex={0} role="region" aria-label="Dữ liệu kết quả" className="atlas-focus-ring text-xs font-mono text-neutral-800 dark:text-neutral-200 overflow-x-auto max-h-96 leading-relaxed bg-neutral-50 dark:bg-neutral-900/60 p-3 rounded border border-neutral-200 dark:border-neutral-800">
                   {result.sceneIrJson}
                 </pre>
               )}
@@ -552,7 +552,7 @@ export function JsLiveRunner({
               )}
 
               {activeTab === 'json' && (
-                <pre className="text-xs font-mono text-neutral-800 dark:text-neutral-200 overflow-x-auto max-h-96 leading-relaxed">
+                <pre tabIndex={0} role="region" aria-label="Dữ liệu kết quả" className="atlas-focus-ring text-xs font-mono text-neutral-800 dark:text-neutral-200 overflow-x-auto max-h-96 leading-relaxed">
                   {result.json}
                 </pre>
               )}

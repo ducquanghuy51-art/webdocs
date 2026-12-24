@@ -60,6 +60,7 @@ export function TopBar({
           <button
             type="button"
             onClick={onOpenEcosystem}
+            aria-label="12 gói"
             className="inline-flex items-center gap-1 hover:text-neutral-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
           >
             <LayoutGrid className="w-3.5 h-3.5" />

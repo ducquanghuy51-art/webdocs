@@ -12,6 +12,7 @@ import {
   niceTicks,
   toViewportPoint,
   } from '../src/ir/index.js';
+import { createCategorical, createRaw } from '../src/core/factories.js';
 import { toInternalViewport } from '../src/internal/scene-viewport.js';
 import { renderSvg, SvgDriver } from '../src/drivers/svg/index.js';
 import { CanvasDriver, renderCanvas } from '../src/drivers/canvas/index.js';
@@ -119,9 +120,19 @@ test('faststats v2 SvgDriver & renderSvg (SSR-safe + direct entity)', () => {
   assert.ok(svg.includes('A &amp; B &lt;Test&gt;'));
   assert.ok(svg.endsWith('</svg>'));
 
-  const entity = { kind: 'function', id: 'E1' } as unknown as BaseEntity<CoreEntityKind>;
-  const directSvg = renderSvg(buildScene(entity));
-  assert.ok(directSvg.includes('<circle'));
+  const entity = createRaw('R1', [1, 2, 2, 3, 3, 3, 4]);
+  const scene2 = buildScene(entity);
+  assert.ok(scene2.layers.some((layer) => layer.id === 'entity-0-R1' && layer.primitives.length > 0));
+  assert.ok(renderSvg(scene2).includes('<polygon') || renderSvg(scene2).includes('<path'));
+  const bars = renderSvg(buildScene(createCategorical('C1', [{ label: 'Xanh', count: 3 }, { label: 'Đỏ', count: 5 }])));
+  assert.ok(bars.includes('>Xanh</text>') && bars.includes('>5</text>'));
+
+  const unknown = { kind: 'function', id: 'E1' } as unknown as BaseEntity<CoreEntityKind>;
+  assert.throws(() => buildScene(unknown), (e: unknown) => isFastStatsError(e));
+  assert.throws(
+    () => fitViewport({ xMin: -1, xMax: 1 } as unknown as { x: [number, number]; y: [number, number] }),
+    (e: unknown) => isFastStatsError(e) && e.code === 'INVALID_INPUT',
+  );
 });
 
 test('faststats v2 CanvasDriver & renderCanvas (CanvasLike & direct Context2D)', () => {

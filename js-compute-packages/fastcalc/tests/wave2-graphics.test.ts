@@ -12,6 +12,7 @@ import {
   niceTicks,
   toViewportPoint,
   } from '../src/ir/index.js';
+import { createConic, createFunction, createImplicit, createParametric, createPiecewise, createPolar, createPolyline, createSpline } from '../src/core/factories.js';
 import { toInternalViewport } from '../src/internal/scene-viewport.js';
 import { renderSvg, SvgDriver } from '../src/drivers/svg/index.js';
 import { CanvasDriver, renderCanvas } from '../src/drivers/canvas/index.js';
@@ -119,9 +120,10 @@ test('fastcalc v2 SvgDriver & renderSvg (SSR-safe + direct entity)', () => {
   assert.ok(svg.includes('A &amp; B &lt;Test&gt;'));
   assert.ok(svg.endsWith('</svg>'));
 
-  const entity = { kind: 'function', id: 'E1' } as unknown as BaseEntity<CoreEntityKind>;
-  const directSvg = renderSvg(buildScene(entity));
-  assert.ok(directSvg.includes('<circle'));
+  const directSvg = renderSvg(buildScene(createFunction('x^2', { id: 'E1' })));
+  assert.ok(directSvg.includes('<polyline') || directSvg.includes('<path'));
+  const unknown = { kind: 'function', id: 'E2' } as unknown as BaseEntity<CoreEntityKind>;
+  assert.throws(() => buildScene(unknown), (e: unknown) => isFastCalcError(e) && e.code === 'WRONG_KIND');
 });
 
 test('fastcalc v2 CanvasDriver & renderCanvas (CanvasLike & direct Context2D)', () => {
@@ -145,5 +147,30 @@ test('fastcalc v2 CanvasDriver & renderCanvas (CanvasLike & direct Context2D)', 
   assert.throws(
     () => renderCanvas(scene, {} as unknown as Canvas2DContextLike),
     (e: unknown) => isFastCalcError(e) && e.code === 'INVALID_CANVAS_TARGET',
+  );
+});
+
+test('fastcalc v2 buildScene draws each entity kind as real curves', () => {
+  const entities = [
+    createFunction('1/x', { id: 'F' }),
+    createPiecewise([{ range: [-2, 0], expr: 'x' }, { range: [0, 2], expr: 'x^2' }], { id: 'P' }),
+    createParametric('cos(t)', 'sin(t)', { id: 'Q', tRange: [0, 6.28] }),
+    createPolar('1 + cos(theta)', { id: 'R' }),
+    createImplicit('x^2 + y^2 - 4', { id: 'I' }),
+    createConic({ type: 'circle', radius: 2 }, { id: 'K' }),
+    createPolyline([[0, 0], [1, 2]], { id: 'L' }),
+    createSpline([[0, 0], [1, 2], [2, 0]], { id: 'S' }),
+  ];
+  for (const entity of entities) {
+    const layer = buildScene(entity).layers.find((item) => item.id === `entity-0-${entity.id}`);
+    assert.ok(layer && layer.primitives.length > 0, entity.kind);
+    assert.ok(layer.primitives.every((primitive) => primitive.kind === 'polyline'), entity.kind);
+  }
+  // Nhánh hai phía của tiệm cận không được nối với nhau.
+  const pole = buildScene(entities[0]!).layers.at(-1)!;
+  assert.ok(pole.primitives.length >= 2);
+  assert.throws(
+    () => fitViewport({ xMin: -1, xMax: 1 } as unknown as { x: [number, number]; y: [number, number] }),
+    (e: unknown) => isFastCalcError(e) && e.code === 'INVALID_INPUT',
   );
 });

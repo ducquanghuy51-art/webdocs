@@ -96,6 +96,15 @@ export function fitViewport(
   let yMin = -5;
   let yMax = 5;
 
+  if (!Array.isArray(boundsOrPoints) && (typeof boundsOrPoints !== 'object' || boundsOrPoints === null || !('x' in boundsOrPoints) || !('y' in boundsOrPoints))) {
+    throw new FastGeoError(
+      FASTGEO_ERROR_CODES.INVALID_INPUT,
+      'fitViewport',
+      'Expected bounds { x: [min, max], y: [min, max] } or an array of points.',
+      { reason: 'invalid-bounds' },
+    );
+  }
+
   if (isBounds(boundsOrPoints)) {
     const [bx0, bx1] = validateRange(boundsOrPoints.x, 'fitViewport');
     const [by0, by1] = validateRange(boundsOrPoints.y, 'fitViewport');

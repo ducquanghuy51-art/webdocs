@@ -88,6 +88,15 @@ export function fitViewport(
   let yMin = -5;
   let yMax = 5;
 
+  if (!Array.isArray(boundsOrPoints) && (typeof boundsOrPoints !== 'object' || boundsOrPoints === null || !('x' in boundsOrPoints) || !('y' in boundsOrPoints))) {
+    throw new FastStatsError(
+      FASTSTATS_ERROR_CODES.INVALID_INPUT,
+      'fitViewport',
+      'Expected bounds { x: [min, max], y: [min, max] } or an array of points.',
+      { reason: 'invalid-bounds' },
+    );
+  }
+
   if (isBounds(boundsOrPoints)) {
     const [bx0, bx1] = validateRange(boundsOrPoints.x, 'fitViewport');
     const [by0, by1] = validateRange(boundsOrPoints.y, 'fitViewport');
@@ -341,31 +350,70 @@ function isLayer(val: unknown): val is Layer {
   return val !== null && typeof val === 'object' && !Array.isArray(val) && (val as { kind?: unknown }).kind === 'layer';
 }
 
-function entityPreviewLayer(entities: readonly BaseEntity<CoreEntityKind>[], theme: ThemeSpec): Layer {
-  const primitives: ScenePrimitive[] = entities.map((e, idx) => ({
-    kind: 'circle',
-    id: e.id,
-    center: [(idx - (entities.length - 1) / 2) * 1.5, 0],
-    radiusPx: 6,
-    fill: theme.slots.series[idx % theme.slots.series.length] ?? theme.slots.primary,
-    stroke: theme.slots.ink,
-    width: 1.5,
-  }));
-  for (let i = 0; i < entities.length; i += 1) {
-    const e = entities[i];
-    if (!e) continue;
-    primitives.push({
-      kind: 'text',
-      id: `${e.id}-label`,
-      at: [(i - (entities.length - 1) / 2) * 1.5, 0],
-      text: `${e.id} (${e.kind})`,
-      fill: theme.slots.ink,
-      fontSize: 11,
-      align: 'middle',
-      dy: -12,
-    });
+const DEFAULT_CHART: Readonly<Record<CoreEntityKind, ChartKind>> = {
+  raw: 'histogram',
+  freq: 'bar',
+  grouped: 'histogram',
+  categorical: 'bar',
+  bivariate: 'scatter',
+  contingency: 'bar',
+  series: 'line',
+  'multi-series': 'line',
+  rv: 'pmf',
+};
+
+/** Charts laid out on category slots: axis ticks would collide with the category names. */
+function hasCategoryAxis(dataset: BaseEntity<CoreEntityKind>): boolean {
+  return dataset.kind === 'categorical' || dataset.kind === 'freq' || dataset.kind === 'contingency';
+}
+
+function primitivePoints(primitive: ScenePrimitive): readonly Point2D[] {
+  switch (primitive.kind) {
+    case 'line':
+      return [primitive.from, primitive.to];
+    case 'polyline':
+      return primitive.points;
+    case 'circle':
+      return [primitive.center];
+    case 'text':
+      return [primitive.at];
+    default:
+      return [];
   }
-  return deepFreeze({ kind: 'layer', id: 'entities', primitives });
+}
+
+/** Draw each dataset with the chart that suits its kind and report the data extent. */
+function datasetLayers(datasets: readonly BaseEntity<CoreEntityKind>[], theme: ThemeSpec): { layers: Layer[]; bounds: Bounds } {
+  // The default charts do not read the viewport, so any placeholder works here.
+  const placeholder = fitViewport({ x: [0, 1], y: [0, 1] });
+  const layers = datasets.map((dataset, index): Layer => {
+    const chart = chartLayer(dataset as Dataset, DEFAULT_CHART[dataset.kind], placeholder, theme);
+    const values: ScenePrimitive[] = [];
+    if (hasCategoryAxis(dataset)) {
+      for (const bar of chart.primitives) {
+        if (bar.kind !== 'polyline' || bar.closed !== true) continue;
+        const left = bar.points[3]!;
+        const right = bar.points[2]!;
+        values.push({ kind: 'text', id: `${bar.id}-value`, at: [(left[0] + right[0]) / 2, right[1]], text: String(right[1]), fill: theme.slots.ink, fontSize: 10, align: 'middle', dy: -4 });
+      }
+    }
+    return deepFreeze({ kind: 'layer', id: `entity-${index}-${dataset.id}`, primitives: [...chart.primitives, ...values] });
+  });
+
+  const points = layers.flatMap((layer) => layer.primitives.flatMap(primitivePoints));
+  const fromZero = datasets.some((dataset) => ['histogram', 'bar', 'pmf'].includes(DEFAULT_CHART[dataset.kind]));
+  const range = (values: number[]): [number, number] => {
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const pad = (max - min || 2) * 0.12;
+    return [min - pad, max + pad];
+  };
+  const ys = points.map(([, y]) => y);
+  if (fromZero) ys.push(0);
+  const bounds: Bounds = points.length > 0
+    ? { x: range(points.map(([x]) => x)), y: range(ys) }
+    : { x: [-5, 5], y: [-5, 5] };
+  return { layers, bounds };
 }
 
 export type BuildSceneInput =
@@ -393,33 +441,24 @@ export function buildScene(input: BuildSceneInput = [], options: SceneOptions = 
   }
 
   const theme = resolveTheme(options.theme ?? 'sgk-vietnam');
-  const viewport = fitViewport(options.bounds ?? { x: [-5, 5], y: [-5, 5] }, {
+  const items: readonly unknown[] = Array.isArray(input) ? input : [input];
+  const given = items.filter(isLayer);
+  const datasets = items.filter((item) => !isLayer(item)) as BaseEntity<CoreEntityKind>[];
+  if (datasets.some((dataset) => !isValidDataset(dataset))) {
+    throw new FastStatsError(FASTSTATS_ERROR_CODES.INVALID_SCENE, 'buildScene', 'Expected a canonical SceneIR, layer or dataset.');
+  }
+  const drawn = datasetLayers(datasets, theme);
+  const viewport = fitViewport(options.bounds ?? drawn.bounds, {
     width: options.width,
     height: options.height,
     grid: options.grid,
   });
 
   const layers: Layer[] = [];
-  if (options.showAxes ?? true) {
+  if (options.showAxes ?? !datasets.some(hasCategoryAxis)) {
     layers.push(axesLayer(viewport, theme));
   }
-
-  if (isLayer(input)) {
-    layers.push(input);
-  } else if (Array.isArray(input)) {
-    if (input.length > 0) {
-      const first = input[0];
-      if (isLayer(first)) {
-        for (const l of input) {
-          if (isLayer(l)) layers.push(l);
-        }
-      } else {
-        layers.push(entityPreviewLayer(input as readonly BaseEntity<CoreEntityKind>[], theme));
-      }
-    }
-  } else if (input !== null && typeof input === 'object' && 'kind' in input && 'id' in input) {
-    layers.push(entityPreviewLayer([input as BaseEntity<CoreEntityKind>], theme));
-  }
+  layers.push(...given, ...drawn.layers);
 
   return createSceneEnvelope(theme.id, options.title ?? null, viewport, layers);
 }

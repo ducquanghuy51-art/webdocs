@@ -91,6 +91,8 @@ These are **consumer identities**, not edits to those projects. The user confirm
 
 **Verification report contract.** Each row identifies `packageId`, exported symbol, example/scenario ID, declared output kind, actual output kind, contract validation result, render result (including draw count where applicable), error code/details, skipped status/reason, and source/catalog links. Aggregate counts must expose denominators per package and output kind; any required skip or mismatch fails the gate.
 
+**Bổ sung 2026-12-24.** Kiểm kê downstream ở mức symbol và danh sách chỗ phải sửa trước `3.0.0` ở [rev-112](../reviews/rev-112_2026-12-24_nghiem-thu-lai-plan-081-gd1-gd4.md). GĐ1–GĐ4 được chạy lại đạt trong cùng tài liệu.
+
 ### Giai đoạn 2 — Verification foundation trước breaking change — ✅ Hoàn thành
 
 - [x] Thực hiện nền tảng của [plan-084](plan-084_2026-12-21_governance-verification-performance-jsatlas.md): GĐ1 API surface generator, GĐ2 guide-006 ordering gate và GĐ3 test/toolchain determinism.
@@ -112,7 +114,7 @@ These are **consumer identities**, not edits to those projects. The user confirm
 - **Nghiệm thu:** Plan-083 validator và browser acceptance đạt; không còn preview/caption/catalog mismatch. Bằng chứng và giới hạn còn mở ở mục 5 của plan-083.
 
 ### Giai đoạn 5 — Governance, integrated verification và performance — ⬜ Chưa bắt đầu
-  qaỨ2
+
 - [ ] Hoàn tất plan-084 GĐ4–GĐ5: bundle baseline/budgets và downstream release register.
 - [ ] Đóng R110-08 đến R110-11; tạo gate ngăn drift tái diễn.
 - **Nghiệm thu:** Plan-084 ordering/API-manifest/test-runner/performance gates sẵn sàng; downstream register đủ owner và budget gate có evidence.

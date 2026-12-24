@@ -238,7 +238,7 @@ export function ApiDetail({
               </h2>
               <div className="flex items-center gap-2">
                 {!isInternal && item.kind !== 'type' && (
-                  <span className="text-[11px] font-mono text-neutral-400">
+                  <span className="text-[11px] font-mono text-neutral-600 dark:text-neutral-400">
                     Ctrl+Enter để chạy
                   </span>
                 )}

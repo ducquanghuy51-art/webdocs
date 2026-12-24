@@ -48,7 +48,11 @@ export function readPackageDeclarations(pkgDir) {
     const symbols = new Map();
     for (const exported of checker.getExportsOfModule(moduleSymbol)) {
       const name = exported.getName();
-      symbols.set(name, describeSymbol(checker, exported, `${pkgJson.name} ${subpath} ${name}`));
+      const target = exported.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported;
+      symbols.set(name, {
+        ...describeSymbol(checker, exported, `${pkgJson.name} ${subpath} ${name}`),
+        source: position(target.valueDeclaration ?? target.declarations?.[0]),
+      });
     }
     result.set(subpath, symbols);
   }

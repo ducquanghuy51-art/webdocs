@@ -12,6 +12,7 @@ import {
   niceTicks,
   toViewportPoint,
   } from '../src/ir/index.js';
+import { createGraph } from '../src/core/factories.js';
 import { toInternalViewport } from '../src/internal/scene-viewport.js';
 import { renderSvg, SvgDriver } from '../src/drivers/svg/index.js';
 import { CanvasDriver, renderCanvas } from '../src/drivers/canvas/index.js';
@@ -119,9 +120,18 @@ test('fastgraph v2 SvgDriver & renderSvg (SSR-safe + direct entity)', () => {
   assert.ok(svg.includes('A &amp; B &lt;Test&gt;'));
   assert.ok(svg.endsWith('</svg>'));
 
-  const entity = { kind: 'function', id: 'E1' } as unknown as BaseEntity<CoreEntityKind>;
+  const entity = createGraph('G1', { directed: true, weighted: true, edges: ['A->B/4', 'B->C/2'] });
   const directSvg = renderSvg(buildScene(entity));
   assert.ok(directSvg.includes('<circle'));
+  assert.ok(directSvg.includes('>A</text>'));
+  assert.ok(directSvg.includes('>4</text>'));
+
+  const unknown = { kind: 'function', id: 'E1' } as unknown as BaseEntity<CoreEntityKind>;
+  assert.throws(() => buildScene(unknown), (e: unknown) => isFastGraphError(e));
+  assert.throws(
+    () => fitViewport({ xMin: -1, xMax: 1 } as unknown as { x: [number, number]; y: [number, number] }),
+    (e: unknown) => isFastGraphError(e) && e.code === 'INVALID_INPUT',
+  );
 });
 
 test('fastgraph v2 CanvasDriver & renderCanvas (CanvasLike & direct Context2D)', () => {

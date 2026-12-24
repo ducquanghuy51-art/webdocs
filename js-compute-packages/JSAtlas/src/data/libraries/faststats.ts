@@ -5648,9 +5648,9 @@ export const faststatsLibrary: JsLibrary = {
                 },
                 "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
               },
-              "exampleCode": "import { createRaw } from 'faststats';\nimport { buildScene, chartLayer, fitViewport } from 'faststats/ir';\nimport { SvgDriver } from 'faststats/svg';\n\nconst ds = createRaw([4, 7, 9, 11, 12, 15, 18, 21], { id: 'HistData' });\nconst vp = fitViewport({ x: [0, 25], y: [0, 5] });\nconst layer = chartLayer(ds, 'histogram', vp);\nconst scene = buildScene([layer], { bounds: vp.bounds });\nreturn { svg: new SvgDriver().renderToString(scene) };",
-              "exampleOutput": "svg",
-              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG).",
+              "exampleCode": "import { createRaw } from 'faststats';\nimport { buildScene } from 'faststats/ir';\nconst scores = createRaw('Scores', [4, 5, 5, 6, 6, 6, 7, 8, 9]);\nreturn buildScene(scores, { width: 480, height: 320 });",
+              "exampleOutput": "scene-ir",
+              "exampleCaption": "Kết quả ví dụ: SceneIR v1, xem trước bằng renderer SVG của package.",
               "scenarios": [
                 {
                   "id": "visual",
@@ -5946,7 +5946,7 @@ export const faststatsLibrary: JsLibrary = {
                 },
                 "consumerHint": "Canvas 2D được vẽ lên target truyền vào; giá trị trả về là CanvasRenderSummary."
               },
-              "exampleCode": "import { createSeries } from 'faststats';\nimport { buildScene, chartLayer, fitViewport } from 'faststats/ir';\nimport { renderCanvas } from 'faststats/canvas';\nconst pressure = createSeries('barometer_hpa', [{ t: 1, y: 1012 }, { t: 2, y: 1015 }, { t: 3, y: 1009 }]);\nconst viewport = fitViewport({ x: [0, 4], y: [1005, 1018] }, { width: 480, height: 300 });\nconst scene = buildScene([chartLayer(pressure, 'line', viewport)], { width: 480, height: 300, bounds: viewport.bounds });\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nreturn { summary: renderCanvas(scene, ctx, { themeId: 'nordic-textbook' }), scene };",
+              "exampleCode": "import { createRaw } from 'faststats';\nimport { buildScene } from 'faststats/ir';\nimport { renderCanvas } from 'faststats/canvas';\nconst context = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {{}}]));\nreturn renderCanvas(buildScene(createRaw('Times', [12, 15, 15, 18, 21, 22, 22, 22, 30])), context);",
               "exampleOutput": "canvas",
               "exampleCaption": "Kết quả ví dụ: CanvasRenderSummary sau khi vẽ lên target mẫu."
             },
@@ -6459,7 +6459,7 @@ export const faststatsLibrary: JsLibrary = {
                 },
                 "consumerHint": "Chuỗi <svg> hoàn chỉnh; nhúng trực tiếp hoặc ghi ra tệp."
               },
-              "exampleCode": "import { createSeries } from 'faststats';\nimport { buildScene, chartLayer, fitViewport } from 'faststats/ir';\nimport { renderSvg } from 'faststats/svg';\nconst pressure = createSeries('barometer_hpa', [{ t: 1, y: 1012 }, { t: 2, y: 1015 }, { t: 3, y: 1009 }]);\nconst viewport = fitViewport({ x: [0, 4], y: [1005, 1018] }, { width: 480, height: 300 });\nconst scene = buildScene([chartLayer(pressure, 'line', viewport)], { width: 480, height: 300, bounds: viewport.bounds });\nreturn renderSvg(scene, { themeId: 'swiss-editorial' });",
+              "exampleCode": "import { createRaw } from 'faststats';\nimport { buildScene } from 'faststats/ir';\nimport { renderSvg } from 'faststats/svg';\nreturn renderSvg(buildScene(createRaw('Heights', [150, 152, 155, 158, 158, 160, 163, 170])), { title: 'renderSvg' });",
               "exampleOutput": "svg",
               "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
             },
@@ -6517,7 +6517,7 @@ export const faststatsLibrary: JsLibrary = {
                 },
                 "consumerHint": "Chuỗi <svg> hoàn chỉnh; nhúng trực tiếp hoặc ghi ra tệp."
               },
-              "exampleCode": "import { createSeries } from 'faststats';\nimport { buildScene, chartLayer, fitViewport } from 'faststats/ir';\nimport { SvgDriver } from 'faststats/svg';\nconst pressure = createSeries('barometer_hpa', [{ t: 1, y: 1012 }, { t: 2, y: 1015 }, { t: 3, y: 1009 }]);\nconst viewport = fitViewport({ x: [0, 4], y: [1005, 1018] }, { width: 480, height: 300 });\nconst scene = buildScene([chartLayer(pressure, 'line', viewport)], { width: 480, height: 300, bounds: viewport.bounds });\nconst driver = new SvgDriver({ background: '#ffffff' });\nreturn driver.renderToString(scene, { description: 'Kết xuất từ SvgDriver' });",
+              "exampleCode": "import { createRaw } from 'faststats';\nimport { buildScene } from 'faststats/ir';\nimport { SvgDriver } from 'faststats/svg';\nconst driver = new SvgDriver();\nreturn driver.renderToString(buildScene(createRaw('Masses', [48, 50, 51, 53, 53, 57, 61])));",
               "exampleOutput": "svg",
               "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
             }

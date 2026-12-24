@@ -1,3 +1,4 @@
+import { entityBounds, entityLayers } from './entity-layers.js';
 import { isCanonicalSceneIR } from '../internal/scene-viewport.js';
 export type { PackageId, SceneIR, SceneViewport, SceneLayer, SceneLayerBase, SceneMetadataValue } from '../types/index.js';
 import { FastGraphError, FASTGRAPH_ERROR_CODES } from '../errors/index.js';
@@ -81,6 +82,15 @@ export function fitViewport(
   let xMax = 5;
   let yMin = -5;
   let yMax = 5;
+
+  if (!Array.isArray(boundsOrPoints) && (typeof boundsOrPoints !== 'object' || boundsOrPoints === null || !('x' in boundsOrPoints) || !('y' in boundsOrPoints))) {
+    throw new FastGraphError(
+      FASTGRAPH_ERROR_CODES.INVALID_INPUT,
+      'fitViewport',
+      'Expected bounds { x: [min, max], y: [min, max] } or an array of points.',
+      { reason: 'invalid-bounds' },
+    );
+  }
 
   if (isBounds(boundsOrPoints)) {
     const [bx0, bx1] = validateRange(boundsOrPoints.x, 'fitViewport');
@@ -335,33 +345,6 @@ function isLayer(val: unknown): val is Layer {
   return val !== null && typeof val === 'object' && !Array.isArray(val) && (val as { kind?: unknown }).kind === 'layer';
 }
 
-function entityPreviewLayer(entities: readonly BaseEntity<CoreEntityKind>[], theme: ThemeSpec): Layer {
-  const primitives: ScenePrimitive[] = entities.map((e, idx) => ({
-    kind: 'circle',
-    id: e.id,
-    center: [(idx - (entities.length - 1) / 2) * 1.5, 0],
-    radiusPx: 6,
-    fill: theme.slots.series[idx % theme.slots.series.length] ?? theme.slots.primary,
-    stroke: theme.slots.ink,
-    width: 1.5,
-  }));
-  for (let i = 0; i < entities.length; i += 1) {
-    const e = entities[i];
-    if (!e) continue;
-    primitives.push({
-      kind: 'text',
-      id: `${e.id}-label`,
-      at: [(i - (entities.length - 1) / 2) * 1.5, 0],
-      text: `${e.id} (${e.kind})`,
-      fill: theme.slots.ink,
-      fontSize: 11,
-      align: 'middle',
-      dy: -12,
-    });
-  }
-  return deepFreeze({ kind: 'layer', id: 'entities', primitives });
-}
-
 export type BuildSceneInput =
   | SceneIR
   | Layer
@@ -384,35 +367,24 @@ export function buildScene(input: BuildSceneInput = [], options: SceneOptions = 
   }
 
   const theme = resolveTheme(options.theme ?? 'sgk-vietnam');
-  const viewport = fitViewport(options.bounds ?? { x: [-5, 5], y: [-5, 5] }, {
+  const items: readonly unknown[] = Array.isArray(input) ? input : [input];
+  const given = items.filter(isLayer);
+  const entities = items.filter((item) => !isLayer(item)) as BaseEntity<CoreEntityKind>[];
+  if (entities.some((entity) => entity === null || typeof entity !== 'object' || !('kind' in entity) || !('id' in entity))) {
+    throw new FastGraphError(FASTGRAPH_ERROR_CODES.INVALID_SCENE, 'buildScene', 'Expected a canonical SceneIR, layer or entity.');
+  }
+  const fallback: Bounds = entities.length > 0 ? entityBounds(entities) : { x: [-5, 5], y: [-5, 5] };
+  const viewport = fitViewport(options.bounds ?? fallback, {
     width: options.width,
     height: options.height,
     grid: options.grid,
   });
 
   const layers: Layer[] = [];
-  if (options.showAxes ?? true) {
+  if (options.showAxes ?? entities.length === 0) {
     layers.push(axesLayer(viewport, theme));
   }
-
-  if (isLayer(input)) {
-    layers.push(input);
-  } else if (Array.isArray(input)) {
-    if (input.length > 0) {
-      const first = input[0];
-      if (isLayer(first)) {
-        for (const l of input) {
-          if (isLayer(l)) layers.push(l);
-        }
-      } else {
-        layers.push(entityPreviewLayer(input as readonly BaseEntity<CoreEntityKind>[], theme));
-      }
-    }
-  } else if (input !== null && typeof input === 'object' && 'kind' in input && 'id' in input) {
-    layers.push(entityPreviewLayer([input as BaseEntity<CoreEntityKind>], theme));
-  } else if (input !== null && typeof input === 'object') {
-    throw new FastGraphError(FASTGRAPH_ERROR_CODES.INVALID_SCENE, 'buildScene', 'Expected a canonical SceneIR, layer or entity.');
-  }
+  layers.push(...given, ...entityLayers(entities, viewport.bounds, theme, viewport));
 
   return createSceneEnvelope(theme.id, options.title ?? null, viewport, layers);
 }
