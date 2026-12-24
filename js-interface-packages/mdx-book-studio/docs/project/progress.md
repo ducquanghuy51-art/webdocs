@@ -4,7 +4,7 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
-- **Chuyển sang SceneIR v1 (24/12/2026):** đã sửa compiler hình, kiểu dữ liệu, hình demo; typecheck, build, verify:geometry đạt, test 1196/1196 (đã sửa test theme chalkboard, giao diện không đổi). Đã sửa lỗi bảng phấn khó đọc ở chế độ giấy trắng và ngà, chờ bạn kiểm. Chưa phát hành.
+- **Chuyển sang SceneIR v1 (24/12/2026):** đã sửa compiler hình, kiểu dữ liệu, hình demo; typecheck, build, verify:geometry đạt, test 1196/1196 (đã sửa test theme chalkboard, giao diện không đổi). Đã sửa lỗi bảng phấn khó đọc ở chế độ giấy trắng và ngà. **Đạt** (chủ dự án xác nhận 24/12/2026). Chưa phát hành.
 - **Tài liệu kế hoạch thư viện:** 78 file nay nằm ở `docs/library-plans/` và đã vào git (`4147cbe`). Khi commit vẫn **thêm từng file**, không dùng `git add -A`.
 - **Vị trí dự án:** `D:\Docs Business\Web Docs\mdx-book` (chuyển ngày 02/12/2026, giữ nguyên lịch sử git). Bản cũ ở `C:\Projects\mdx-book` và `D:\0. CSDL_Giao_Duc\mdx-book` chưa xóa; **chỉ làm việc ở vị trí mới**.
 - **Giai đoạn:** các mốc M0 đến M5 (gồm M3b) đã đóng (02/12/2026); **M6 (web bán sách) đã đóng ngày 03/12/2026** ở mức dữ liệu giả trên máy, với web FastDocs có sẵn; **M7 (theme `modern`) đã đóng ngày 03/12/2026**; **M8 (theme `notebook`) đã đóng ngày 07/12/2026**; **M9 (Web Docs chạy chung) đã đóng ngày 07/12/2026**; **M10 (lật trang) đã đóng ngày 07/12/2026**. Việc chen ngang "Sách kiểm thử đầy đủ" `calculus-models` đã Đạt (02/12/2026). Lộ trình còn dòng **"Về sau"**.
@@ -89,11 +89,11 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M10.2 Lật trang: ăn khớp với tính năng khác (gói 0.34.1) | **Đạt** | 07/12/2026 | `16c03a3` |
 | M10.3 Lật trang: xem tổng thể | **Đạt** | 07/12/2026 | `257cb53` |
 | M10 Lật trang | **Đạt** (đã đóng) | 07/12/2026 | `257cb53` |
-| Chuyển sang SceneIR v1 của js-compute-packages | **Chờ bạn kiểm** | | |
+| Chuyển sang SceneIR v1 của js-compute-packages | **Đạt** | 24/12/2026 | `0669be7` |
 
 ## Nhật ký
 
-### 24/12/2026: chuyển sang SceneIR v1 (chờ bạn kiểm)
+### 24/12/2026: chuyển sang SceneIR v1 (Đạt)
 
 - Sửa test theme chalkboard: khung bảng phấn đặt `--surface` là màu bảng; ảnh ba chế độ đọc không đổi.
 - Sửa bảng phấn khó đọc: khung đặt trọn bộ biến màu của bảng, ở mọi chế độ đọc chữ nhấn màu vàng.
