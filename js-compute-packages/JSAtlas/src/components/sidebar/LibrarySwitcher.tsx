@@ -1,5 +1,5 @@
 import { ChevronDown, Layers } from 'lucide-react';
-import { countLibraryItems } from '../../data/libraries';
+import { countRuntimeApis } from '../../data/libraries';
 import type { JsLibrary } from '../../types/atlas';
 
 interface LibrarySwitcherProps {
@@ -39,12 +39,9 @@ export function LibrarySwitcher({ libraries, activeLibrary, onSelectLibrary }: L
               {group.ids.map((id) => {
                 const library = libraries.find((entry) => entry.id === id);
                 if (!library) return null;
-                const itemCount = library.stats
-                  ? `${library.stats.computeCount} hàm tính`
-                  : `${countLibraryItems(library)} API`;
                 return (
                   <option key={library.id} value={library.id}>
-                    {`${library.name} · v${library.version} · ${itemCount}`}
+                    {`${library.name} · v${library.version} · ${countRuntimeApis(library)} API runtime`}
                   </option>
                 );
               })}

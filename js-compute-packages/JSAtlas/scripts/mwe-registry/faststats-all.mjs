@@ -918,20 +918,6 @@ const labels = getSceneLatexLabels(scene);
 return { labelCount: labels.length, latex: labels[0]?.latex };`,
   },
 
-  hitTestScene: {
-    symbol: 'hitTestScene',
-    subpath: './ir',
-    kind: 'function',
-    code: `import { createSceneBuilder, hitTestScene, toViewportPoint } from 'faststats/ir';
-const scene = createSceneBuilder({ width: 500, height: 300 })
-  .setViewport({ x: [0, 10], y: [0, 10] })
-  .addCircle({ id: 'target_pt', center: [5, 5], radiusPx: 6, fill: '#dc2626' })
-  .build();
-const px = toViewportPoint(scene.viewport, [5, 5]);
-const hit = hitTestScene(scene, px, 10);
-return { hit: hit.hit, targetId: hit.targetId };`,
-  },
-
   legendLayer: {
     symbol: 'legendLayer',
     subpath: './ir',
@@ -970,79 +956,6 @@ return { px, py };`,
 
   // =========================================================================
   // SVG subpath: 'faststats/svg' (2 runtime symbols)
-  // =========================================================================
-  SvgDriver: {
-    symbol: 'SvgDriver',
-    subpath: './svg',
-    kind: 'class',
-    code: `import { createRaw } from 'faststats';
-import { SvgDriver } from 'faststats/svg';
-const driver = new SvgDriver({ theme: 'nordic-textbook', includeBackground: true });
-const depths = createRaw('ocean_depths_m', [120, 145, 160, 138, 172, 155]);
-const svg = driver.renderToString(depths, { ariaLabel: 'Ocean depth histogram' });
-return { isSvg: svg.startsWith('<svg'), length: svg.length };`,
-  },
-
-  renderSvg: {
-    symbol: 'renderSvg',
-    subpath: './svg',
-    kind: 'function',
-    code: `import { createSeries } from 'faststats';
-import { renderSvg } from 'faststats/svg';
-const pressure = createSeries('barometer_hpa', [
-  { t: 1, y: 1012 },
-  { t: 2, y: 1015 },
-  { t: 3, y: 1011 },
-  { t: 4, y: 1009 },
-]);
-const svg = renderSvg(pressure, { theme: 'swiss-editorial', className: 'pressure-chart' });
-return { hasSvgTag: svg.includes('<svg'), length: svg.length };`,
-  },
-
-  // =========================================================================
-  // Canvas subpath: 'faststats/canvas' (2 runtime symbols)
-  // =========================================================================
-  CanvasDriver: {
-    symbol: 'CanvasDriver',
-    subpath: './canvas',
-    kind: 'class',
-    code: `import { createRaw } from 'faststats';
-import { CanvasDriver } from 'faststats/canvas';
-const mockCtx = {
-  fillStyle: '', strokeStyle: '', lineWidth: 1, font: '12px sans-serif',
-  textAlign: 'left', textBaseline: 'alphabetic',
-  save() {}, restore() {}, setTransform() {}, clearRect() {},
-  beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, arc() {}, rect() {}, clip() {},
-  fill() {}, stroke() {}, fillRect() {}, strokeRect() {}, fillText() {}, setLineDash() {},
-};
-const scores = createRaw('bio_lab_scores', [74, 81, 79, 85, 90, 77]);
-const driver = new CanvasDriver({ theme: 'ams-classic', dpr: 1 });
-const summary = driver.render(scores, mockCtx);
-return { width: summary.width, drawCalls: summary.drawCalls };`,
-  },
-
-  renderCanvas: {
-    symbol: 'renderCanvas',
-    subpath: './canvas',
-    kind: 'function',
-    code: `import { createBivariate } from 'faststats';
-import { renderCanvas } from 'faststats/canvas';
-const mockCtx = {
-  fillStyle: '', strokeStyle: '', lineWidth: 1, font: '12px sans-serif',
-  textAlign: 'left', textBaseline: 'alphabetic',
-  save() {}, restore() {}, setTransform() {}, clearRect() {},
-  beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, arc() {}, rect() {}, clip() {},
-  fill() {}, stroke() {}, fillRect() {}, strokeRect() {}, fillText() {}, setLineDash() {},
-};
-const scatter = createBivariate('dose_response', [
-  { x: 1, y: 12 }, { x: 2, y: 24 }, { x: 3, y: 31 }, { x: 4, y: 45 },
-]);
-const summary = renderCanvas(scatter, mockCtx, { theme: 'cinema-dark', clear: true });
-return { height: summary.height, drawCalls: summary.drawCalls };`,
-  },
-
-  // =========================================================================
-  // Themes subpath: 'faststats/themes' (10 runtime symbols)
   // =========================================================================
   THEMES: {
     symbol: 'THEMES',

@@ -25,6 +25,10 @@ const OUTPUT_KIND_LABELS: Record<OutputDataKind, string> = {
   boolean: 'Boolean (Kiểm định)',
   json: 'JSON / Object',
   void: 'Void (Thiết lập)',
+  string: 'Chuỗi',
+  number: 'Số',
+  function: 'Hàm',
+  'type-only': 'Chỉ kiểu',
 };
 
 const SCENARIO_KIND_BADGE: Record<string, string> = {
@@ -115,9 +119,9 @@ export function ApiDetail({
           <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300">
             {item.kind}
           </span>
-          {item.entryPointRole === 'core' && (
-            <span className="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70">
-              CORE
+          {item.importSource && (
+            <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70">
+              import {item.importSource === 'package' ? library.packageName : `${library.packageName}${item.importSource}`}
             </span>
           )}
         </div>
@@ -149,7 +153,7 @@ export function ApiDetail({
                       <th className="break-words px-2 py-2 font-medium sm:px-3 sm:py-2.5">Tham số</th>
                       <th className="break-words px-2 py-2 font-medium sm:px-3 sm:py-2.5">Kiểu</th>
                       <th className="break-words px-2 py-2 font-medium sm:px-3 sm:py-2.5">Bắt buộc</th>
-                      <th className="break-words px-2 py-2 font-medium sm:px-3 sm:py-2.5">Mô tả</th>
+                      {item.syntax.parameters.some((p) => p.description) && <th className="break-words px-2 py-2 font-medium sm:px-3 sm:py-2.5">Mô tả</th>}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-neutral-200 bg-white dark:divide-neutral-800 dark:bg-[#111827]">
@@ -158,7 +162,7 @@ export function ApiDetail({
                         <td className="break-words px-2 py-2 font-mono font-semibold text-neutral-900 dark:text-white sm:px-3 sm:py-2.5">{param.name}</td>
                         <td className="break-words px-2 py-2 font-mono text-blue-700 dark:text-blue-300 sm:px-3 sm:py-2.5">{param.type}</td>
                         <td className="break-words px-2 py-2 text-neutral-600 dark:text-neutral-300 sm:px-3 sm:py-2.5">{param.required ? 'Có' : 'Tùy chọn'}</td>
-                        <td className="break-words px-2 py-2 text-neutral-700 dark:text-neutral-300 sm:px-3 sm:py-2.5">{param.description}</td>
+                        {item.syntax.parameters.some((p) => p.description) && <td className="break-words px-2 py-2 text-neutral-700 dark:text-neutral-300 sm:px-3 sm:py-2.5">{param.description}</td>}
                       </tr>
                     ))}
                   </tbody>

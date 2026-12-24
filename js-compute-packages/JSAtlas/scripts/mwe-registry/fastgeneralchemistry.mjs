@@ -1,15 +1,18 @@
 export const FASTGENERALCHEMISTRY_MWES = {
+  "decodeJsonEnvelope": {
+    "exampleCode": "import { encodeJson, decodeJsonEnvelope } from 'fastgeneralchemistry/serialization';\nreturn decodeJsonEnvelope(encodeJson({ element: 'Fe', atomicNumber: 26 }));"
+  },
   "VERSION": {
     "title": "VERSION & VERSION_DATE",
     "summary": "Hằng số phiên bản SemVer (2.0.0) và ngày phát hành chuẩn của gói fastgeneralchemistry.",
     "signature": "export const VERSION: \"2.0.0\"; export const VERSION_DATE: \"2026-12-12\";",
-    "exampleCode": "import { VERSION, VERSION_DATE } from 'fastgeneralchemistry';\n\nreturn {\n  metrics: [\n    { label: 'Phiên bản', value: VERSION },\n    { label: 'Ngày phát hành', value: VERSION_DATE },\n  ],\n  result: { VERSION, VERSION_DATE },\n};"
+    "exampleCode": "import { VERSION } from 'fastgeneralchemistry';\nreturn { version: VERSION, major: Number(VERSION.split('.')[0]) };"
   },
   "VERSION_DATE": {
     "title": "VERSION & VERSION_DATE",
     "summary": "Hằng số phiên bản SemVer (2.0.0) và ngày phát hành chuẩn của gói fastgeneralchemistry.",
     "signature": "export const VERSION: \"2.0.0\"; export const VERSION_DATE: \"2026-12-12\";",
-    "exampleCode": "import { VERSION, VERSION_DATE } from 'fastgeneralchemistry';\n\nreturn {\n  metrics: [\n    { label: 'Phiên bản', value: VERSION },\n    { label: 'Ngày phát hành', value: VERSION_DATE },\n  ],\n  result: { VERSION, VERSION_DATE },\n};"
+    "exampleCode": "import { VERSION_DATE } from 'fastgeneralchemistry';\nreturn { released: VERSION_DATE, year: new Date(VERSION_DATE).getFullYear() };"
   },
   "requireVersion": {
     "title": "requireVersion(minVersion)",
@@ -21,31 +24,31 @@ export const FASTGENERALCHEMISTRY_MWES = {
     "title": "configureGlobal & getGlobalSetup",
     "summary": "Đọc, cập nhật và đặt lại thiết lập toàn cục bất biến (locale, theme, precision, tolerance).",
     "signature": "function configureGlobal(options: GlobalSetupOptions): GlobalSetup",
-    "exampleCode": "import { configureGlobal, getGlobalSetup, resetGlobalSetup } from 'fastgeneralchemistry';\n\nconst updated = configureGlobal({ locale: 'vi', theme: 'nordic-textbook', precision: 5 });\nconst current = getGlobalSetup();\nconst restored = resetGlobalSetup();\n\nreturn {\n  metrics: [\n    { label: 'Theme cập nhật', value: updated.theme },\n    { label: 'Precision', value: String(current.precision) },\n    { label: 'Sau khi reset', value: restored.theme },\n  ],\n  result: { updated, restored },\n};"
+    "exampleCode": "import { configureGlobal, resetGlobalSetup } from 'fastgeneralchemistry';\nconst applied = configureGlobal({ theme: 'exam-universal', tolerance: 1e-6 });\nresetGlobalSetup();\nreturn applied;"
   },
   "getGlobalSetup": {
     "title": "configureGlobal & getGlobalSetup",
     "summary": "Đọc, cập nhật và đặt lại thiết lập toàn cục bất biến (locale, theme, precision, tolerance).",
     "signature": "function configureGlobal(options: GlobalSetupOptions): GlobalSetup",
-    "exampleCode": "import { configureGlobal, getGlobalSetup, resetGlobalSetup } from 'fastgeneralchemistry';\n\nconst updated = configureGlobal({ locale: 'vi', theme: 'nordic-textbook', precision: 5 });\nconst current = getGlobalSetup();\nconst restored = resetGlobalSetup();\n\nreturn {\n  metrics: [\n    { label: 'Theme cập nhật', value: updated.theme },\n    { label: 'Precision', value: String(current.precision) },\n    { label: 'Sau khi reset', value: restored.theme },\n  ],\n  result: { updated, restored },\n};"
+    "exampleCode": "import { getGlobalSetup } from 'fastgeneralchemistry';\nconst { locale, theme, tolerance } = getGlobalSetup();\nreturn { locale, theme, tolerance };"
   },
   "resetGlobalSetup": {
     "title": "configureGlobal & getGlobalSetup",
     "summary": "Đọc, cập nhật và đặt lại thiết lập toàn cục bất biến (locale, theme, precision, tolerance).",
     "signature": "function configureGlobal(options: GlobalSetupOptions): GlobalSetup",
-    "exampleCode": "import { configureGlobal, getGlobalSetup, resetGlobalSetup } from 'fastgeneralchemistry';\n\nconst updated = configureGlobal({ locale: 'vi', theme: 'nordic-textbook', precision: 5 });\nconst current = getGlobalSetup();\nconst restored = resetGlobalSetup();\n\nreturn {\n  metrics: [\n    { label: 'Theme cập nhật', value: updated.theme },\n    { label: 'Precision', value: String(current.precision) },\n    { label: 'Sau khi reset', value: restored.theme },\n  ],\n  result: { updated, restored },\n};"
+    "exampleCode": "import { configureGlobal, resetGlobalSetup } from 'fastgeneralchemistry';\nconfigureGlobal({ seed: 7 });\nreturn resetGlobalSetup();"
   },
   "createContext": {
     "title": "createContext(options?) & defaultContext",
     "summary": "Khởi tạo ngữ cảnh tính toán hóa lý bất biến (nhiệt độ T, áp suất P, độ chính xác, theme).",
     "signature": "function createContext(options?: ContextOptions): FastGeneralChemistryContext",
-    "exampleCode": "import { createContext, defaultContext } from 'fastgeneralchemistry';\n\nconst labCtx = createContext({ temperatureK: 310.15, pressureBar: 1.0, theme: 'sgk-vietnam', precision: 4 });\nreturn {\n  metrics: [\n    { label: 'Default T₀', value: String(defaultContext.temperatureK), unit: 'K' },\n    { label: 'Custom T', value: String(labCtx.temperatureK), unit: 'K' },\n    { label: 'Frozen', value: String(Object.isFrozen(labCtx)) },\n  ],\n  result: { defaultContext, labCtx },\n};"
+    "exampleCode": "import { createContext } from 'fastgeneralchemistry';\nconst context = createContext();\nreturn { instance: context.constructor.name, isolated: createContext() !== context };"
   },
   "defaultContext": {
     "title": "createContext(options?) & defaultContext",
     "summary": "Khởi tạo ngữ cảnh tính toán hóa lý bất biến (nhiệt độ T, áp suất P, độ chính xác, theme).",
     "signature": "function createContext(options?: ContextOptions): FastGeneralChemistryContext",
-    "exampleCode": "import { createContext, defaultContext } from 'fastgeneralchemistry';\n\nconst labCtx = createContext({ temperatureK: 310.15, pressureBar: 1.0, theme: 'sgk-vietnam', precision: 4 });\nreturn {\n  metrics: [\n    { label: 'Default T₀', value: String(defaultContext.temperatureK), unit: 'K' },\n    { label: 'Custom T', value: String(labCtx.temperatureK), unit: 'K' },\n    { label: 'Frozen', value: String(Object.isFrozen(labCtx)) },\n  ],\n  result: { defaultContext, labCtx },\n};"
+    "exampleCode": "import { defaultContext } from 'fastgeneralchemistry';\nreturn { instance: defaultContext.constructor.name, frozen: Object.isFrozen(defaultContext) };"
   },
   "CHEMISTRY_CONSTANTS": {
     "title": "CHEMISTRY_CONSTANTS",
@@ -57,37 +60,37 @@ export const FASTGENERALCHEMISTRY_MWES = {
     "title": "Bảng tra cứu Nhiệt tạo thành, E_b, Ka/Kb & E°",
     "summary": "Kho dữ liệu chuẩn ΔfH°₂₉₈, năng lượng liên kết Eb, hằng số Ka/Kb và dãy thế điện cực chuẩn E°.",
     "signature": "export const STANDARD_ENTHALPIES, BOND_ENERGIES, ACID_BASE_CONSTANTS, STANDARD_POTENTIALS",
-    "exampleCode": "import { STANDARD_ENTHALPIES, BOND_ENERGIES, ACID_BASE_CONSTANTS, STANDARD_POTENTIALS } from 'fastgeneralchemistry';\nimport { toTable } from 'fastgeneralchemistry/serialization';\n\nconst rows = Object.values(STANDARD_POTENTIALS).slice(0, 12).map((e) => ({\n  couple: e.couple,\n  e0Volt: e.e0Volt,\n  electrons: e.electrons,\n  halfReaction: e.halfReaction,\n}));\n\nreturn {\n  metrics: [\n    { label: 'Số chất ΔfH°₂₉₈', value: String(Object.keys(STANDARD_ENTHALPIES).length) },\n    { label: 'Số liên kết Eb', value: String(Object.keys(BOND_ENERGIES).length) },\n    { label: 'Số acid/base Ka/Kb', value: String(Object.keys(ACID_BASE_CONSTANTS).length) },\n    { label: 'Số cặp E°', value: String(Object.keys(STANDARD_POTENTIALS).length) },\n  ],\n  table: toTable(rows, { title: 'Dãy thế điện cực chuẩn E° (298.15 K)' }),\n  result: { enthalpies: Object.keys(STANDARD_ENTHALPIES).length, potentials: Object.keys(STANDARD_POTENTIALS).length },\n};"
+    "exampleCode": "import { STANDARD_ENTHALPIES } from 'fastgeneralchemistry';\nreturn Object.entries(STANDARD_ENTHALPIES).slice(0, 5).map(([substance, value]) => ({ substance, value }));"
   },
   "BOND_ENERGIES": {
     "title": "Bảng tra cứu Nhiệt tạo thành, E_b, Ka/Kb & E°",
     "summary": "Kho dữ liệu chuẩn ΔfH°₂₉₈, năng lượng liên kết Eb, hằng số Ka/Kb và dãy thế điện cực chuẩn E°.",
     "signature": "export const STANDARD_ENTHALPIES, BOND_ENERGIES, ACID_BASE_CONSTANTS, STANDARD_POTENTIALS",
-    "exampleCode": "import { STANDARD_ENTHALPIES, BOND_ENERGIES, ACID_BASE_CONSTANTS, STANDARD_POTENTIALS } from 'fastgeneralchemistry';\nimport { toTable } from 'fastgeneralchemistry/serialization';\n\nconst rows = Object.values(STANDARD_POTENTIALS).slice(0, 12).map((e) => ({\n  couple: e.couple,\n  e0Volt: e.e0Volt,\n  electrons: e.electrons,\n  halfReaction: e.halfReaction,\n}));\n\nreturn {\n  metrics: [\n    { label: 'Số chất ΔfH°₂₉₈', value: String(Object.keys(STANDARD_ENTHALPIES).length) },\n    { label: 'Số liên kết Eb', value: String(Object.keys(BOND_ENERGIES).length) },\n    { label: 'Số acid/base Ka/Kb', value: String(Object.keys(ACID_BASE_CONSTANTS).length) },\n    { label: 'Số cặp E°', value: String(Object.keys(STANDARD_POTENTIALS).length) },\n  ],\n  table: toTable(rows, { title: 'Dãy thế điện cực chuẩn E° (298.15 K)' }),\n  result: { enthalpies: Object.keys(STANDARD_ENTHALPIES).length, potentials: Object.keys(STANDARD_POTENTIALS).length },\n};"
+    "exampleCode": "import { BOND_ENERGIES } from 'fastgeneralchemistry';\nreturn Object.entries(BOND_ENERGIES).slice(0, 5).map(([bond, value]) => ({ bond, value }));"
   },
   "ACID_BASE_CONSTANTS": {
     "title": "Bảng tra cứu Nhiệt tạo thành, E_b, Ka/Kb & E°",
     "summary": "Kho dữ liệu chuẩn ΔfH°₂₉₈, năng lượng liên kết Eb, hằng số Ka/Kb và dãy thế điện cực chuẩn E°.",
     "signature": "export const STANDARD_ENTHALPIES, BOND_ENERGIES, ACID_BASE_CONSTANTS, STANDARD_POTENTIALS",
-    "exampleCode": "import { STANDARD_ENTHALPIES, BOND_ENERGIES, ACID_BASE_CONSTANTS, STANDARD_POTENTIALS } from 'fastgeneralchemistry';\nimport { toTable } from 'fastgeneralchemistry/serialization';\n\nconst rows = Object.values(STANDARD_POTENTIALS).slice(0, 12).map((e) => ({\n  couple: e.couple,\n  e0Volt: e.e0Volt,\n  electrons: e.electrons,\n  halfReaction: e.halfReaction,\n}));\n\nreturn {\n  metrics: [\n    { label: 'Số chất ΔfH°₂₉₈', value: String(Object.keys(STANDARD_ENTHALPIES).length) },\n    { label: 'Số liên kết Eb', value: String(Object.keys(BOND_ENERGIES).length) },\n    { label: 'Số acid/base Ka/Kb', value: String(Object.keys(ACID_BASE_CONSTANTS).length) },\n    { label: 'Số cặp E°', value: String(Object.keys(STANDARD_POTENTIALS).length) },\n  ],\n  table: toTable(rows, { title: 'Dãy thế điện cực chuẩn E° (298.15 K)' }),\n  result: { enthalpies: Object.keys(STANDARD_ENTHALPIES).length, potentials: Object.keys(STANDARD_POTENTIALS).length },\n};"
+    "exampleCode": "import { ACID_BASE_CONSTANTS } from 'fastgeneralchemistry';\nreturn Object.entries(ACID_BASE_CONSTANTS).slice(0, 5).map(([species, value]) => ({ species, value }));"
   },
   "STANDARD_POTENTIALS": {
     "title": "Bảng tra cứu Nhiệt tạo thành, E_b, Ka/Kb & E°",
     "summary": "Kho dữ liệu chuẩn ΔfH°₂₉₈, năng lượng liên kết Eb, hằng số Ka/Kb và dãy thế điện cực chuẩn E°.",
     "signature": "export const STANDARD_ENTHALPIES, BOND_ENERGIES, ACID_BASE_CONSTANTS, STANDARD_POTENTIALS",
-    "exampleCode": "import { STANDARD_ENTHALPIES, BOND_ENERGIES, ACID_BASE_CONSTANTS, STANDARD_POTENTIALS } from 'fastgeneralchemistry';\nimport { toTable } from 'fastgeneralchemistry/serialization';\n\nconst rows = Object.values(STANDARD_POTENTIALS).slice(0, 12).map((e) => ({\n  couple: e.couple,\n  e0Volt: e.e0Volt,\n  electrons: e.electrons,\n  halfReaction: e.halfReaction,\n}));\n\nreturn {\n  metrics: [\n    { label: 'Số chất ΔfH°₂₉₈', value: String(Object.keys(STANDARD_ENTHALPIES).length) },\n    { label: 'Số liên kết Eb', value: String(Object.keys(BOND_ENERGIES).length) },\n    { label: 'Số acid/base Ka/Kb', value: String(Object.keys(ACID_BASE_CONSTANTS).length) },\n    { label: 'Số cặp E°', value: String(Object.keys(STANDARD_POTENTIALS).length) },\n  ],\n  table: toTable(rows, { title: 'Dãy thế điện cực chuẩn E° (298.15 K)' }),\n  result: { enthalpies: Object.keys(STANDARD_ENTHALPIES).length, potentials: Object.keys(STANDARD_POTENTIALS).length },\n};"
+    "exampleCode": "import { STANDARD_POTENTIALS } from 'fastgeneralchemistry';\nreturn Object.entries(STANDARD_POTENTIALS).slice(0, 5).map(([couple, value]) => ({ couple, value }));"
   },
   "getElementData": {
     "title": "getElementData(id) & listElements(filter?)",
     "summary": "Tra cứu dữ liệu chuẩn của bất kỳ nguyên tố nào trong 118 nguyên tố (theo Z hoặc ký hiệu) và lọc theo chu kỳ/nhóm/họ.",
     "signature": "function getElementData(identifier: number | string): ElementRecord",
-    "exampleCode": "import { getElementData, listElements } from 'fastgeneralchemistry';\nimport { toTable } from 'fastgeneralchemistry/serialization';\n\nconst fe = getElementData('Fe');\nconst period3 = listElements({ period: 3 });\nconst rows = period3.map((e) => ({\n  Z: e.atomicNumber,\n  symbol: e.symbol,\n  mass: e.atomicMass,\n  chi: e.electronegativity ?? '-',\n  radiusPm: e.atomicRadiusPm,\n  I1_kJ: e.firstIonizationKjMol,\n  group: e.groupLabel,\n}));\n\nreturn {\n  metrics: [\n    { label: 'Tổng số nguyên tố', value: String(listElements().length) },\n    { label: 'Fe (Z)', value: String(fe.atomicNumber) },\n    { label: 'Độ âm điện Fe', value: String(fe.electronegativity) },\n    { label: 'Chu kỳ 3', value: String(period3.length), unit: 'nguyên tố' },\n  ],\n  table: toTable(rows, { title: 'Các nguyên tố Chu kỳ 3' }),\n  result: { fe, period3Count: period3.length },\n};"
+    "exampleCode": "import { getElementData } from 'fastgeneralchemistry';\nreturn getElementData('Cu');"
   },
   "listElements": {
     "title": "getElementData(id) & listElements(filter?)",
     "summary": "Tra cứu dữ liệu chuẩn của bất kỳ nguyên tố nào trong 118 nguyên tố (theo Z hoặc ký hiệu) và lọc theo chu kỳ/nhóm/họ.",
     "signature": "function getElementData(identifier: number | string): ElementRecord",
-    "exampleCode": "import { getElementData, listElements } from 'fastgeneralchemistry';\nimport { toTable } from 'fastgeneralchemistry/serialization';\n\nconst fe = getElementData('Fe');\nconst period3 = listElements({ period: 3 });\nconst rows = period3.map((e) => ({\n  Z: e.atomicNumber,\n  symbol: e.symbol,\n  mass: e.atomicMass,\n  chi: e.electronegativity ?? '-',\n  radiusPm: e.atomicRadiusPm,\n  I1_kJ: e.firstIonizationKjMol,\n  group: e.groupLabel,\n}));\n\nreturn {\n  metrics: [\n    { label: 'Tổng số nguyên tố', value: String(listElements().length) },\n    { label: 'Fe (Z)', value: String(fe.atomicNumber) },\n    { label: 'Độ âm điện Fe', value: String(fe.electronegativity) },\n    { label: 'Chu kỳ 3', value: String(period3.length), unit: 'nguyên tố' },\n  ],\n  table: toTable(rows, { title: 'Các nguyên tố Chu kỳ 3' }),\n  result: { fe, period3Count: period3.length },\n};"
+    "exampleCode": "import { listElements } from 'fastgeneralchemistry';\nreturn listElements({ period: 3 }).map((e) => e.symbol);"
   },
   "parseChemicalFormula": {
     "title": "parseChemicalFormula(formula)",
@@ -255,109 +258,109 @@ export const FASTGENERALCHEMISTRY_MWES = {
     "title": "12 ThemeId Chuẩn (./themes)",
     "summary": "Danh sách đầy đủ 12 ThemeId thống nhất ánh xạ 1-1 sang Slidekit-Studio, Remotion-Studio và MDX-Book-Studio.",
     "signature": "export const THEME_IDS: readonly ThemeId[]; export function listThemes(): readonly ThemeSpec[];",
-    "exampleCode": "import { listThemes, contrastRatio } from 'fastgeneralchemistry/themes';\nimport { toTable } from 'fastgeneralchemistry/serialization';\n\nconst all = listThemes();\nconst rows = all.map((t) => ({\n  id: t.id,\n  name: t.meta.name,\n  mode: t.meta.mode,\n  printSafe: t.meta.printSafe ? 'Có' : 'Không',\n  inkOnCanvas: contrastRatio(t.slots.ink, t.slots.canvas),\n}));\n\nreturn {\n  swatches: all,\n  metrics: [\n    { label: 'Tổng số Theme', value: String(all.length) },\n    { label: 'Theme sáng', value: String(all.filter((t) => t.meta.mode === 'light').length) },\n    { label: 'Theme tối', value: String(all.filter((t) => t.meta.mode === 'dark').length) },\n  ],\n  table: toTable(rows, { title: 'Bảng kiểm định 12 Theme chuẩn WCAG AA' }),\n  result: { count: all.length, ids: all.map((t) => t.id) },\n};"
+    "exampleCode": "import { THEME_IDS } from 'fastgeneralchemistry/themes';\nreturn [...THEME_IDS];"
   },
   "THEMES": {
     "title": "12 ThemeId Chuẩn (./themes)",
     "summary": "Danh sách đầy đủ 12 ThemeId thống nhất ánh xạ 1-1 sang Slidekit-Studio, Remotion-Studio và MDX-Book-Studio.",
     "signature": "export const THEME_IDS: readonly ThemeId[]; export function listThemes(): readonly ThemeSpec[];",
-    "exampleCode": "import { listThemes, contrastRatio } from 'fastgeneralchemistry/themes';\nimport { toTable } from 'fastgeneralchemistry/serialization';\n\nconst all = listThemes();\nconst rows = all.map((t) => ({\n  id: t.id,\n  name: t.meta.name,\n  mode: t.meta.mode,\n  printSafe: t.meta.printSafe ? 'Có' : 'Không',\n  inkOnCanvas: contrastRatio(t.slots.ink, t.slots.canvas),\n}));\n\nreturn {\n  swatches: all,\n  metrics: [\n    { label: 'Tổng số Theme', value: String(all.length) },\n    { label: 'Theme sáng', value: String(all.filter((t) => t.meta.mode === 'light').length) },\n    { label: 'Theme tối', value: String(all.filter((t) => t.meta.mode === 'dark').length) },\n  ],\n  table: toTable(rows, { title: 'Bảng kiểm định 12 Theme chuẩn WCAG AA' }),\n  result: { count: all.length, ids: all.map((t) => t.id) },\n};"
+    "exampleCode": "import { THEMES } from 'fastgeneralchemistry/themes';\nreturn Object.values(THEMES).map((theme) => ({ id: theme.id, ink: theme.slots.ink }));"
   },
   "listThemes": {
     "title": "12 ThemeId Chuẩn (./themes)",
     "summary": "Danh sách đầy đủ 12 ThemeId thống nhất ánh xạ 1-1 sang Slidekit-Studio, Remotion-Studio và MDX-Book-Studio.",
     "signature": "export const THEME_IDS: readonly ThemeId[]; export function listThemes(): readonly ThemeSpec[];",
-    "exampleCode": "import { listThemes, contrastRatio } from 'fastgeneralchemistry/themes';\nimport { toTable } from 'fastgeneralchemistry/serialization';\n\nconst all = listThemes();\nconst rows = all.map((t) => ({\n  id: t.id,\n  name: t.meta.name,\n  mode: t.meta.mode,\n  printSafe: t.meta.printSafe ? 'Có' : 'Không',\n  inkOnCanvas: contrastRatio(t.slots.ink, t.slots.canvas),\n}));\n\nreturn {\n  swatches: all,\n  metrics: [\n    { label: 'Tổng số Theme', value: String(all.length) },\n    { label: 'Theme sáng', value: String(all.filter((t) => t.meta.mode === 'light').length) },\n    { label: 'Theme tối', value: String(all.filter((t) => t.meta.mode === 'dark').length) },\n  ],\n  table: toTable(rows, { title: 'Bảng kiểm định 12 Theme chuẩn WCAG AA' }),\n  result: { count: all.length, ids: all.map((t) => t.id) },\n};"
+    "exampleCode": "import { listThemes } from 'fastgeneralchemistry/themes';\nreturn listThemes().map((theme) => theme.meta.name);"
   },
   "getTheme": {
     "title": "getTheme(id), resolveTheme(id?) & isThemeId(val)",
     "summary": "Truy xuất ThemeSpec bất biến theo mã ThemeId và kiểm tra type guard isThemeId.",
     "signature": "function getTheme(id: ThemeId): ThemeSpec; function resolveTheme(id?: ThemeId): ThemeSpec;",
-    "exampleCode": "import { getTheme, resolveTheme, isThemeId } from 'fastgeneralchemistry/themes';\nimport { buildBohrAtomScene } from 'fastgeneralchemistry/ir';\n\nconst blueprint = getTheme('blueprint-cad');\nconst fallback = resolveTheme();\nconst scene = buildBohrAtomScene('Cu', { theme: blueprint.id });\n\nreturn {\n  scene,\n  swatches: [fallback, blueprint],\n  metrics: [\n    { label: 'isThemeId(\"blueprint-cad\")', value: String(isThemeId('blueprint-cad')) },\n    { label: 'isThemeId(\"fake\")', value: String(isThemeId('fake')) },\n    { label: 'Mặc định', value: fallback.id },\n  ],\n  result: { blueprint, fallback },\n};"
+    "exampleCode": "import { getTheme } from 'fastgeneralchemistry/themes';\nconst theme = getTheme('blueprint-cad');\nreturn { id: theme.id, mode: theme.meta.mode };"
   },
   "resolveTheme": {
     "title": "getTheme(id), resolveTheme(id?) & isThemeId(val)",
     "summary": "Truy xuất ThemeSpec bất biến theo mã ThemeId và kiểm tra type guard isThemeId.",
     "signature": "function getTheme(id: ThemeId): ThemeSpec; function resolveTheme(id?: ThemeId): ThemeSpec;",
-    "exampleCode": "import { getTheme, resolveTheme, isThemeId } from 'fastgeneralchemistry/themes';\nimport { buildBohrAtomScene } from 'fastgeneralchemistry/ir';\n\nconst blueprint = getTheme('blueprint-cad');\nconst fallback = resolveTheme();\nconst scene = buildBohrAtomScene('Cu', { theme: blueprint.id });\n\nreturn {\n  scene,\n  swatches: [fallback, blueprint],\n  metrics: [\n    { label: 'isThemeId(\"blueprint-cad\")', value: String(isThemeId('blueprint-cad')) },\n    { label: 'isThemeId(\"fake\")', value: String(isThemeId('fake')) },\n    { label: 'Mặc định', value: fallback.id },\n  ],\n  result: { blueprint, fallback },\n};"
+    "exampleCode": "import { resolveTheme } from 'fastgeneralchemistry/themes';\nconst theme = resolveTheme('ams-classic', { showBackground: false });\nreturn { id: theme.id, showBackground: theme.showBackground };"
   },
   "isThemeId": {
     "title": "getTheme(id), resolveTheme(id?) & isThemeId(val)",
     "summary": "Truy xuất ThemeSpec bất biến theo mã ThemeId và kiểm tra type guard isThemeId.",
     "signature": "function getTheme(id: ThemeId): ThemeSpec; function resolveTheme(id?: ThemeId): ThemeSpec;",
-    "exampleCode": "import { getTheme, resolveTheme, isThemeId } from 'fastgeneralchemistry/themes';\nimport { buildBohrAtomScene } from 'fastgeneralchemistry/ir';\n\nconst blueprint = getTheme('blueprint-cad');\nconst fallback = resolveTheme();\nconst scene = buildBohrAtomScene('Cu', { theme: blueprint.id });\n\nreturn {\n  scene,\n  swatches: [fallback, blueprint],\n  metrics: [\n    { label: 'isThemeId(\"blueprint-cad\")', value: String(isThemeId('blueprint-cad')) },\n    { label: 'isThemeId(\"fake\")', value: String(isThemeId('fake')) },\n    { label: 'Mặc định', value: fallback.id },\n  ],\n  result: { blueprint, fallback },\n};"
+    "exampleCode": "import { isThemeId } from 'fastgeneralchemistry/themes';\nreturn ['sgk-vietnam', 'neon-lab'].filter((id) => isThemeId(id));"
   },
   "contrastRatio": {
     "title": "contrastRatio(fg, bg) & isWcagAA(fg, bg)",
     "summary": "Tính độ chói tương đối và tỷ lệ tương phản màu theo tiêu chuẩn WCAG 2.1 (đạt AA >= 4.5).",
     "signature": "function contrastRatio(foregroundHex: string, backgroundHex: string): number",
-    "exampleCode": "import { contrastRatio, relativeLuminance, isWcagAA, getTheme } from 'fastgeneralchemistry/themes';\n\nconst sgk = getTheme('sgk-vietnam');\nconst chalk = getTheme('chalkboard-atelier');\nconst r1 = contrastRatio(sgk.slots.ink, sgk.slots.canvas);\nconst r2 = contrastRatio(chalk.slots.ink, chalk.slots.canvas);\n\nreturn {\n  swatches: [sgk, chalk],\n  metrics: [\n    { label: 'SGK Việt Nam contrast', value: `${r1}:1 (AA: ${isWcagAA(sgk.slots.ink, sgk.slots.canvas)})` },\n    { label: 'Chalkboard contrast', value: `${r2}:1 (AA: ${isWcagAA(chalk.slots.ink, chalk.slots.canvas)})` },\n    { label: 'Luminance #0F172A', value: relativeLuminance('#0F172A').toFixed(4) },\n  ],\n  result: { sgkRatio: r1, chalkRatio: r2 },\n};"
+    "exampleCode": "import { contrastRatio } from 'fastgeneralchemistry/themes';\nreturn contrastRatio('#0f172a', '#f8fafc');"
   },
   "relativeLuminance": {
     "title": "contrastRatio(fg, bg) & isWcagAA(fg, bg)",
     "summary": "Tính độ chói tương đối và tỷ lệ tương phản màu theo tiêu chuẩn WCAG 2.1 (đạt AA >= 4.5).",
     "signature": "function contrastRatio(foregroundHex: string, backgroundHex: string): number",
-    "exampleCode": "import { contrastRatio, relativeLuminance, isWcagAA, getTheme } from 'fastgeneralchemistry/themes';\n\nconst sgk = getTheme('sgk-vietnam');\nconst chalk = getTheme('chalkboard-atelier');\nconst r1 = contrastRatio(sgk.slots.ink, sgk.slots.canvas);\nconst r2 = contrastRatio(chalk.slots.ink, chalk.slots.canvas);\n\nreturn {\n  swatches: [sgk, chalk],\n  metrics: [\n    { label: 'SGK Việt Nam contrast', value: `${r1}:1 (AA: ${isWcagAA(sgk.slots.ink, sgk.slots.canvas)})` },\n    { label: 'Chalkboard contrast', value: `${r2}:1 (AA: ${isWcagAA(chalk.slots.ink, chalk.slots.canvas)})` },\n    { label: 'Luminance #0F172A', value: relativeLuminance('#0F172A').toFixed(4) },\n  ],\n  result: { sgkRatio: r1, chalkRatio: r2 },\n};"
+    "exampleCode": "import { relativeLuminance } from 'fastgeneralchemistry/themes';\nreturn { white: relativeLuminance('#ffffff'), phenolphthalein: relativeLuminance('#db2777') };"
   },
   "isWcagAA": {
     "title": "contrastRatio(fg, bg) & isWcagAA(fg, bg)",
     "summary": "Tính độ chói tương đối và tỷ lệ tương phản màu theo tiêu chuẩn WCAG 2.1 (đạt AA >= 4.5).",
     "signature": "function contrastRatio(foregroundHex: string, backgroundHex: string): number",
-    "exampleCode": "import { contrastRatio, relativeLuminance, isWcagAA, getTheme } from 'fastgeneralchemistry/themes';\n\nconst sgk = getTheme('sgk-vietnam');\nconst chalk = getTheme('chalkboard-atelier');\nconst r1 = contrastRatio(sgk.slots.ink, sgk.slots.canvas);\nconst r2 = contrastRatio(chalk.slots.ink, chalk.slots.canvas);\n\nreturn {\n  swatches: [sgk, chalk],\n  metrics: [\n    { label: 'SGK Việt Nam contrast', value: `${r1}:1 (AA: ${isWcagAA(sgk.slots.ink, sgk.slots.canvas)})` },\n    { label: 'Chalkboard contrast', value: `${r2}:1 (AA: ${isWcagAA(chalk.slots.ink, chalk.slots.canvas)})` },\n    { label: 'Luminance #0F172A', value: relativeLuminance('#0F172A').toFixed(4) },\n  ],\n  result: { sgkRatio: r1, chalkRatio: r2 },\n};"
+    "exampleCode": "import { isWcagAA } from 'fastgeneralchemistry/themes';\nreturn { body: isWcagAA('#1e293b', '#ffffff'), paleYellow: isWcagAA('#fde047', '#ffffff') };"
   },
   "createSceneBuilder": {
     "title": "createSceneBuilder(options) & buildScene(layers, options)",
     "summary": "Bộ dựng SceneIR bất biến theo phong cách fluent với hệ trục tọa độ, lưới, layers tách bước và nhãn KaTeX.",
     "signature": "function createSceneBuilder(options?: SceneBuilderOptions): SceneBuilder",
-    "exampleCode": "import { createSceneBuilder } from 'fastgeneralchemistry/ir';\n\nconst pts = Array.from({ length: 41 }, (_, i) => {\n  const t = i * 0.5;\n  return [t, Number((1.0 * Math.exp(-0.18 * t)).toFixed(4))];\n});\n\nconst scene = createSceneBuilder({ width: 580, height: 320, theme: 'sgk-vietnam', showAxes: true, grid: true })\n  .setViewport({ x: [0, 20], y: [0, 1.1] })\n  .addPolyline({ id: 'decay_curve', points: pts, stroke: '#0369A1', width: 2.6 })\n  .addText({ id: 'lbl_rate', at: [8, 0.72], text: 'Phản ứng bậc 1: [A] = [A]₀·e^(-kt)', latex: '[A]_t = [A]_0 e^{-kt}', color: '#C2410C', fontWeight: 'bold' })\n  .build();\n\nreturn {\n  scene,\n  metrics: [\n    { label: 'Số lớp (layers)', value: String(scene.layers.length) },\n    { label: 'Số nhãn KaTeX', value: String(scene.latexLabels.length) },\n  ],\n  result: { version: scene.version, layers: scene.layers.map((l) => l.id) },\n};"
+    "exampleCode": "import { createSceneBuilder, getSceneLatexLabels } from 'fastgeneralchemistry/ir';\nconst points = Array.from({ length: 41 }, (_, i) => [i * 0.5, Math.exp(-0.09 * i)]);\nconst scene = createSceneBuilder({ width: 580, height: 320, theme: 'sgk-vietnam', showAxes: true, grid: true })\n  .setViewport({ x: [0, 20], y: [0, 1.1] })\n  .addPolyline({ id: 'decay', points, stroke: '#0369a1', strokeWidth: 2.6 })\n  .addText({ id: 'rate', at: [8, 0.72], text: 'Phản ứng bậc 1', latex: '[A]_t = [A]_0 e^{-kt}' })\n  .build();\nreturn { scene, latex: getSceneLatexLabels(scene).map((label) => label.latex) };"
   },
   "buildScene": {
     "title": "createSceneBuilder(options) & buildScene(layers, options)",
     "summary": "Bộ dựng SceneIR bất biến theo phong cách fluent với hệ trục tọa độ, lưới, layers tách bước và nhãn KaTeX.",
     "signature": "function createSceneBuilder(options?: SceneBuilderOptions): SceneBuilder",
-    "exampleCode": "import { createSceneBuilder } from 'fastgeneralchemistry/ir';\n\nconst pts = Array.from({ length: 41 }, (_, i) => {\n  const t = i * 0.5;\n  return [t, Number((1.0 * Math.exp(-0.18 * t)).toFixed(4))];\n});\n\nconst scene = createSceneBuilder({ width: 580, height: 320, theme: 'sgk-vietnam', showAxes: true, grid: true })\n  .setViewport({ x: [0, 20], y: [0, 1.1] })\n  .addPolyline({ id: 'decay_curve', points: pts, stroke: '#0369A1', width: 2.6 })\n  .addText({ id: 'lbl_rate', at: [8, 0.72], text: 'Phản ứng bậc 1: [A] = [A]₀·e^(-kt)', latex: '[A]_t = [A]_0 e^{-kt}', color: '#C2410C', fontWeight: 'bold' })\n  .build();\n\nreturn {\n  scene,\n  metrics: [\n    { label: 'Số lớp (layers)', value: String(scene.layers.length) },\n    { label: 'Số nhãn KaTeX', value: String(scene.latexLabels.length) },\n  ],\n  result: { version: scene.version, layers: scene.layers.map((l) => l.id) },\n};"
+    "exampleCode": "import { buildScene, fitViewport, axesLayer } from 'fastgeneralchemistry/ir';\nconst viewport = fitViewport({ x: [0, 20], y: [0, 1.1] }, { width: 580, height: 320 });\nconst axes = axesLayer(viewport, 'sgk-vietnam', { xLabel: 't (s)', yLabel: '[A] (M)' });\nreturn buildScene([axes], { width: 580, height: 320, bounds: { x: [0, 20], y: [0, 1.1] } });"
   },
   "fitViewport": {
     "title": "Bộ hàm tiện ích SceneIR bắt buộc",
     "summary": "Đầy đủ 7 hàm tiện ích đồ họa chuẩn guide-003: tính khung nhìn, chiếu tọa độ, chia vạch đẹp, lớp trục, chú giải, hit-test và trích xuất KaTeX.",
     "signature": "fitViewport, toViewportPoint, niceTicks, axesLayer, legendLayer, hitTestScene, getSceneLatexLabels",
-    "exampleCode": "import { fitViewport, toViewportPoint, niceTicks, axesLayer, legendLayer, buildScene, hitTestScene, getSceneLatexLabels } from 'fastgeneralchemistry/ir';\n\nconst vp = fitViewport({ x: [0, 10], y: [0, 100] }, { width: 560, height: 320 });\nconst ticks = niceTicks(0, 100, 6);\nconst pt = toViewportPoint([5, 50], vp);\nconst scene = buildScene(\n  [\n    axesLayer(vp, 'nordic-textbook', { xLabel: 'Thời gian (s)', yLabel: 'Hiệu suất (%)' }),\n    {\n      id: 'data',\n      label: 'Đường cong mẫu',\n      primitives: [\n        { kind: 'circle', id: 'p_mid', center: [5, 50], radius: 0.35, fill: '#D97706' },\n        { kind: 'text', id: 'lbl', at: [5.4, 56], text: 'H = 50% tại t = 5s', latex: 'H = 50\\%' },\n      ],\n    },\n    legendLayer([{ label: 'Hiệu suất H(%)', color: '#D97706' }], vp, 'nordic-textbook'),\n  ],\n  { width: 560, height: 320, theme: 'nordic-textbook', bounds: vp.bounds },\n);\nconst hits = hitTestScene(scene, pt[0], pt[1], 18);\nconst latex = getSceneLatexLabels(scene);\n\nreturn {\n  scene,\n  metrics: [\n    { label: 'Vạch chia y', value: ticks.join(', ') },\n    { label: 'Tọa độ pixel [5,50]', value: `(${pt[0]}, ${pt[1]})` },\n    { label: 'HitTest trúng', value: String(hits.length) },\n    { label: 'Nhãn KaTeX', value: String(latex.length) },\n  ],\n  result: { ticks, pt, hits, latex },\n};"
+    "exampleCode": "import { fitViewport } from 'fastgeneralchemistry/ir';\nreturn fitViewport({ x: [0, 25], y: [0, 14] }, { width: 560, height: 320 });"
   },
   "toViewportPoint": {
     "title": "Bộ hàm tiện ích SceneIR bắt buộc",
     "summary": "Đầy đủ 7 hàm tiện ích đồ họa chuẩn guide-003: tính khung nhìn, chiếu tọa độ, chia vạch đẹp, lớp trục, chú giải, hit-test và trích xuất KaTeX.",
     "signature": "fitViewport, toViewportPoint, niceTicks, axesLayer, legendLayer, hitTestScene, getSceneLatexLabels",
-    "exampleCode": "import { fitViewport, toViewportPoint, niceTicks, axesLayer, legendLayer, buildScene, hitTestScene, getSceneLatexLabels } from 'fastgeneralchemistry/ir';\n\nconst vp = fitViewport({ x: [0, 10], y: [0, 100] }, { width: 560, height: 320 });\nconst ticks = niceTicks(0, 100, 6);\nconst pt = toViewportPoint([5, 50], vp);\nconst scene = buildScene(\n  [\n    axesLayer(vp, 'nordic-textbook', { xLabel: 'Thời gian (s)', yLabel: 'Hiệu suất (%)' }),\n    {\n      id: 'data',\n      label: 'Đường cong mẫu',\n      primitives: [\n        { kind: 'circle', id: 'p_mid', center: [5, 50], radius: 0.35, fill: '#D97706' },\n        { kind: 'text', id: 'lbl', at: [5.4, 56], text: 'H = 50% tại t = 5s', latex: 'H = 50\\%' },\n      ],\n    },\n    legendLayer([{ label: 'Hiệu suất H(%)', color: '#D97706' }], vp, 'nordic-textbook'),\n  ],\n  { width: 560, height: 320, theme: 'nordic-textbook', bounds: vp.bounds },\n);\nconst hits = hitTestScene(scene, pt[0], pt[1], 18);\nconst latex = getSceneLatexLabels(scene);\n\nreturn {\n  scene,\n  metrics: [\n    { label: 'Vạch chia y', value: ticks.join(', ') },\n    { label: 'Tọa độ pixel [5,50]', value: `(${pt[0]}, ${pt[1]})` },\n    { label: 'HitTest trúng', value: String(hits.length) },\n    { label: 'Nhãn KaTeX', value: String(latex.length) },\n  ],\n  result: { ticks, pt, hits, latex },\n};"
+    "exampleCode": "import { fitViewport, toViewportPoint } from 'fastgeneralchemistry/ir';\nconst viewport = fitViewport({ x: [0, 25], y: [0, 14] }, { width: 560, height: 320 });\nreturn { equivalencePoint: toViewportPoint([12.5, 8.72], viewport) };"
   },
   "niceTicks": {
     "title": "Bộ hàm tiện ích SceneIR bắt buộc",
     "summary": "Đầy đủ 7 hàm tiện ích đồ họa chuẩn guide-003: tính khung nhìn, chiếu tọa độ, chia vạch đẹp, lớp trục, chú giải, hit-test và trích xuất KaTeX.",
     "signature": "fitViewport, toViewportPoint, niceTicks, axesLayer, legendLayer, hitTestScene, getSceneLatexLabels",
-    "exampleCode": "import { fitViewport, toViewportPoint, niceTicks, axesLayer, legendLayer, buildScene, hitTestScene, getSceneLatexLabels } from 'fastgeneralchemistry/ir';\n\nconst vp = fitViewport({ x: [0, 10], y: [0, 100] }, { width: 560, height: 320 });\nconst ticks = niceTicks(0, 100, 6);\nconst pt = toViewportPoint([5, 50], vp);\nconst scene = buildScene(\n  [\n    axesLayer(vp, 'nordic-textbook', { xLabel: 'Thời gian (s)', yLabel: 'Hiệu suất (%)' }),\n    {\n      id: 'data',\n      label: 'Đường cong mẫu',\n      primitives: [\n        { kind: 'circle', id: 'p_mid', center: [5, 50], radius: 0.35, fill: '#D97706' },\n        { kind: 'text', id: 'lbl', at: [5.4, 56], text: 'H = 50% tại t = 5s', latex: 'H = 50\\%' },\n      ],\n    },\n    legendLayer([{ label: 'Hiệu suất H(%)', color: '#D97706' }], vp, 'nordic-textbook'),\n  ],\n  { width: 560, height: 320, theme: 'nordic-textbook', bounds: vp.bounds },\n);\nconst hits = hitTestScene(scene, pt[0], pt[1], 18);\nconst latex = getSceneLatexLabels(scene);\n\nreturn {\n  scene,\n  metrics: [\n    { label: 'Vạch chia y', value: ticks.join(', ') },\n    { label: 'Tọa độ pixel [5,50]', value: `(${pt[0]}, ${pt[1]})` },\n    { label: 'HitTest trúng', value: String(hits.length) },\n    { label: 'Nhãn KaTeX', value: String(latex.length) },\n  ],\n  result: { ticks, pt, hits, latex },\n};"
+    "exampleCode": "import { niceTicks } from 'fastgeneralchemistry/ir';\nreturn { ph: niceTicks(0, 14, 8), volumeMl: niceTicks(0, 25, 6) };"
   },
   "axesLayer": {
     "title": "Bộ hàm tiện ích SceneIR bắt buộc",
     "summary": "Đầy đủ 7 hàm tiện ích đồ họa chuẩn guide-003: tính khung nhìn, chiếu tọa độ, chia vạch đẹp, lớp trục, chú giải, hit-test và trích xuất KaTeX.",
     "signature": "fitViewport, toViewportPoint, niceTicks, axesLayer, legendLayer, hitTestScene, getSceneLatexLabels",
-    "exampleCode": "import { fitViewport, toViewportPoint, niceTicks, axesLayer, legendLayer, buildScene, hitTestScene, getSceneLatexLabels } from 'fastgeneralchemistry/ir';\n\nconst vp = fitViewport({ x: [0, 10], y: [0, 100] }, { width: 560, height: 320 });\nconst ticks = niceTicks(0, 100, 6);\nconst pt = toViewportPoint([5, 50], vp);\nconst scene = buildScene(\n  [\n    axesLayer(vp, 'nordic-textbook', { xLabel: 'Thời gian (s)', yLabel: 'Hiệu suất (%)' }),\n    {\n      id: 'data',\n      label: 'Đường cong mẫu',\n      primitives: [\n        { kind: 'circle', id: 'p_mid', center: [5, 50], radius: 0.35, fill: '#D97706' },\n        { kind: 'text', id: 'lbl', at: [5.4, 56], text: 'H = 50% tại t = 5s', latex: 'H = 50\\%' },\n      ],\n    },\n    legendLayer([{ label: 'Hiệu suất H(%)', color: '#D97706' }], vp, 'nordic-textbook'),\n  ],\n  { width: 560, height: 320, theme: 'nordic-textbook', bounds: vp.bounds },\n);\nconst hits = hitTestScene(scene, pt[0], pt[1], 18);\nconst latex = getSceneLatexLabels(scene);\n\nreturn {\n  scene,\n  metrics: [\n    { label: 'Vạch chia y', value: ticks.join(', ') },\n    { label: 'Tọa độ pixel [5,50]', value: `(${pt[0]}, ${pt[1]})` },\n    { label: 'HitTest trúng', value: String(hits.length) },\n    { label: 'Nhãn KaTeX', value: String(latex.length) },\n  ],\n  result: { ticks, pt, hits, latex },\n};"
+    "exampleCode": "import { fitViewport, axesLayer, buildScene } from 'fastgeneralchemistry/ir';\nconst viewport = fitViewport({ x: [0, 25], y: [0, 14] }, { width: 560, height: 320 });\nconst axes = axesLayer(viewport, 'nordic-textbook', { xLabel: 'V NaOH (mL)', yLabel: 'pH' });\nreturn buildScene([axes], { width: 560, height: 320 });"
   },
   "legendLayer": {
     "title": "Bộ hàm tiện ích SceneIR bắt buộc",
     "summary": "Đầy đủ 7 hàm tiện ích đồ họa chuẩn guide-003: tính khung nhìn, chiếu tọa độ, chia vạch đẹp, lớp trục, chú giải, hit-test và trích xuất KaTeX.",
     "signature": "fitViewport, toViewportPoint, niceTicks, axesLayer, legendLayer, hitTestScene, getSceneLatexLabels",
-    "exampleCode": "import { fitViewport, toViewportPoint, niceTicks, axesLayer, legendLayer, buildScene, hitTestScene, getSceneLatexLabels } from 'fastgeneralchemistry/ir';\n\nconst vp = fitViewport({ x: [0, 10], y: [0, 100] }, { width: 560, height: 320 });\nconst ticks = niceTicks(0, 100, 6);\nconst pt = toViewportPoint([5, 50], vp);\nconst scene = buildScene(\n  [\n    axesLayer(vp, 'nordic-textbook', { xLabel: 'Thời gian (s)', yLabel: 'Hiệu suất (%)' }),\n    {\n      id: 'data',\n      label: 'Đường cong mẫu',\n      primitives: [\n        { kind: 'circle', id: 'p_mid', center: [5, 50], radius: 0.35, fill: '#D97706' },\n        { kind: 'text', id: 'lbl', at: [5.4, 56], text: 'H = 50% tại t = 5s', latex: 'H = 50\\%' },\n      ],\n    },\n    legendLayer([{ label: 'Hiệu suất H(%)', color: '#D97706' }], vp, 'nordic-textbook'),\n  ],\n  { width: 560, height: 320, theme: 'nordic-textbook', bounds: vp.bounds },\n);\nconst hits = hitTestScene(scene, pt[0], pt[1], 18);\nconst latex = getSceneLatexLabels(scene);\n\nreturn {\n  scene,\n  metrics: [\n    { label: 'Vạch chia y', value: ticks.join(', ') },\n    { label: 'Tọa độ pixel [5,50]', value: `(${pt[0]}, ${pt[1]})` },\n    { label: 'HitTest trúng', value: String(hits.length) },\n    { label: 'Nhãn KaTeX', value: String(latex.length) },\n  ],\n  result: { ticks, pt, hits, latex },\n};"
+    "exampleCode": "import { fitViewport, legendLayer, buildScene } from 'fastgeneralchemistry/ir';\nconst viewport = fitViewport({ x: [0, 10], y: [0, 1] }, { width: 520, height: 300 });\nconst legend = legendLayer([{ label: '[N2O4]', color: '#1d4ed8' }, { label: '[NO2]', color: '#b45309' }], viewport, 'ams-classic');\nreturn buildScene([legend], { width: 520, height: 300 });"
   },
   "hitTestScene": {
     "title": "Bộ hàm tiện ích SceneIR bắt buộc",
     "summary": "Đầy đủ 7 hàm tiện ích đồ họa chuẩn guide-003: tính khung nhìn, chiếu tọa độ, chia vạch đẹp, lớp trục, chú giải, hit-test và trích xuất KaTeX.",
     "signature": "fitViewport, toViewportPoint, niceTicks, axesLayer, legendLayer, hitTestScene, getSceneLatexLabels",
-    "exampleCode": "import { fitViewport, toViewportPoint, niceTicks, axesLayer, legendLayer, buildScene, hitTestScene, getSceneLatexLabels } from 'fastgeneralchemistry/ir';\n\nconst vp = fitViewport({ x: [0, 10], y: [0, 100] }, { width: 560, height: 320 });\nconst ticks = niceTicks(0, 100, 6);\nconst pt = toViewportPoint([5, 50], vp);\nconst scene = buildScene(\n  [\n    axesLayer(vp, 'nordic-textbook', { xLabel: 'Thời gian (s)', yLabel: 'Hiệu suất (%)' }),\n    {\n      id: 'data',\n      label: 'Đường cong mẫu',\n      primitives: [\n        { kind: 'circle', id: 'p_mid', center: [5, 50], radius: 0.35, fill: '#D97706' },\n        { kind: 'text', id: 'lbl', at: [5.4, 56], text: 'H = 50% tại t = 5s', latex: 'H = 50\\%' },\n      ],\n    },\n    legendLayer([{ label: 'Hiệu suất H(%)', color: '#D97706' }], vp, 'nordic-textbook'),\n  ],\n  { width: 560, height: 320, theme: 'nordic-textbook', bounds: vp.bounds },\n);\nconst hits = hitTestScene(scene, pt[0], pt[1], 18);\nconst latex = getSceneLatexLabels(scene);\n\nreturn {\n  scene,\n  metrics: [\n    { label: 'Vạch chia y', value: ticks.join(', ') },\n    { label: 'Tọa độ pixel [5,50]', value: `(${pt[0]}, ${pt[1]})` },\n    { label: 'HitTest trúng', value: String(hits.length) },\n    { label: 'Nhãn KaTeX', value: String(latex.length) },\n  ],\n  result: { ticks, pt, hits, latex },\n};"
+    "exampleCode": "import { createSceneBuilder, hitTestScene, fitViewport, toViewportPoint } from 'fastgeneralchemistry/ir';\nconst bounds = { x: [0, 4], y: [0, 4] };\nconst scene = createSceneBuilder({ width: 400, height: 300 }).setViewport(bounds)\n  .addCircle({ id: 'electron', center: [2, 2], radius: 8, radiusInPixels: true })\n  .build();\nconst viewport = fitViewport(bounds, { width: 400, height: 300, padding: scene.viewport.padding });\nreturn hitTestScene(scene, toViewportPoint([2, 2], viewport), 12);"
   },
   "getSceneLatexLabels": {
     "title": "Bộ hàm tiện ích SceneIR bắt buộc",
     "summary": "Đầy đủ 7 hàm tiện ích đồ họa chuẩn guide-003: tính khung nhìn, chiếu tọa độ, chia vạch đẹp, lớp trục, chú giải, hit-test và trích xuất KaTeX.",
     "signature": "fitViewport, toViewportPoint, niceTicks, axesLayer, legendLayer, hitTestScene, getSceneLatexLabels",
-    "exampleCode": "import { fitViewport, toViewportPoint, niceTicks, axesLayer, legendLayer, buildScene, hitTestScene, getSceneLatexLabels } from 'fastgeneralchemistry/ir';\n\nconst vp = fitViewport({ x: [0, 10], y: [0, 100] }, { width: 560, height: 320 });\nconst ticks = niceTicks(0, 100, 6);\nconst pt = toViewportPoint([5, 50], vp);\nconst scene = buildScene(\n  [\n    axesLayer(vp, 'nordic-textbook', { xLabel: 'Thời gian (s)', yLabel: 'Hiệu suất (%)' }),\n    {\n      id: 'data',\n      label: 'Đường cong mẫu',\n      primitives: [\n        { kind: 'circle', id: 'p_mid', center: [5, 50], radius: 0.35, fill: '#D97706' },\n        { kind: 'text', id: 'lbl', at: [5.4, 56], text: 'H = 50% tại t = 5s', latex: 'H = 50\\%' },\n      ],\n    },\n    legendLayer([{ label: 'Hiệu suất H(%)', color: '#D97706' }], vp, 'nordic-textbook'),\n  ],\n  { width: 560, height: 320, theme: 'nordic-textbook', bounds: vp.bounds },\n);\nconst hits = hitTestScene(scene, pt[0], pt[1], 18);\nconst latex = getSceneLatexLabels(scene);\n\nreturn {\n  scene,\n  metrics: [\n    { label: 'Vạch chia y', value: ticks.join(', ') },\n    { label: 'Tọa độ pixel [5,50]', value: `(${pt[0]}, ${pt[1]})` },\n    { label: 'HitTest trúng', value: String(hits.length) },\n    { label: 'Nhãn KaTeX', value: String(latex.length) },\n  ],\n  result: { ticks, pt, hits, latex },\n};"
+    "exampleCode": "import { buildEnergyProfileScene, getSceneLatexLabels, createSceneBuilder } from 'fastgeneralchemistry/ir';\nconst scene = createSceneBuilder({ width: 420, height: 260 })\n  .setViewport({ x: [0, 10], y: [0, 10] })\n  .addText({ id: 'kc', at: [5, 5], text: 'Hằng số cân bằng', latex: 'K_c = \\\\frac{[NO_2]^2}{[N_2O_4]}' })\n  .build();\nreturn { latex: getSceneLatexLabels(scene).map((label) => label.latex) };"
   },
   "buildBohrAtomScene": {
     "title": "buildBohrAtomScene(element, options?)",
@@ -411,49 +414,49 @@ export const FASTGENERALCHEMISTRY_MWES = {
     "title": "SvgDriver & renderSvg(scene, options?)",
     "summary": "Driver xuất SceneIR thành chuỗi SVG sạch chuẩn XML (có <g data-layer=\"...\">, không chứa script inline).",
     "signature": "function renderSvg(scene: SceneIR, options?: SvgRenderOptions): string",
-    "exampleCode": "import { buildGalvaniCellScene } from 'fastgeneralchemistry/ir';\nimport { SvgDriver, renderSvg } from 'fastgeneralchemistry/svg';\n\nconst scene = buildGalvaniCellScene({ anodeCouple: 'Zn2+/Zn', cathodeCouple: 'Cu2+/Cu' }, { theme: 'cinema-dark' });\nconst driver = new SvgDriver({ responsive: true, title: 'Pin Galvani Zn-Cu' });\nconst svg = driver.render(scene);\nconst rawLen = renderSvg(scene).length;\n\nreturn {\n  scene,\n  svg,\n  metrics: [\n    { label: 'Độ dài chuỗi SVG', value: String(rawLen), unit: 'chars' },\n    { label: 'Chứa data-layer', value: String(svg.includes('data-layer=')) },\n    { label: 'An toàn (không script)', value: String(!svg.includes('<script')) },\n  ],\n  result: { svgLength: svg.length, theme: scene.theme },\n};"
+    "exampleCode": "import { buildGalvaniCellScene } from 'fastgeneralchemistry/ir';\nimport { SvgDriver } from 'fastgeneralchemistry/svg';\nconst scene = buildGalvaniCellScene({ anodeCouple: 'Zn2+/Zn', cathodeCouple: 'Cu2+/Cu' }, { theme: 'cinema-dark' });\nconst driver = new SvgDriver({ scale: 1.25, description: 'Sơ đồ pin điện hóa' });\nreturn driver.renderToString(scene);"
   },
   "renderSvg": {
     "title": "SvgDriver & renderSvg(scene, options?)",
     "summary": "Driver xuất SceneIR thành chuỗi SVG sạch chuẩn XML (có <g data-layer=\"...\">, không chứa script inline).",
     "signature": "function renderSvg(scene: SceneIR, options?: SvgRenderOptions): string",
-    "exampleCode": "import { buildGalvaniCellScene } from 'fastgeneralchemistry/ir';\nimport { SvgDriver, renderSvg } from 'fastgeneralchemistry/svg';\n\nconst scene = buildGalvaniCellScene({ anodeCouple: 'Zn2+/Zn', cathodeCouple: 'Cu2+/Cu' }, { theme: 'cinema-dark' });\nconst driver = new SvgDriver({ responsive: true, title: 'Pin Galvani Zn-Cu' });\nconst svg = driver.render(scene);\nconst rawLen = renderSvg(scene).length;\n\nreturn {\n  scene,\n  svg,\n  metrics: [\n    { label: 'Độ dài chuỗi SVG', value: String(rawLen), unit: 'chars' },\n    { label: 'Chứa data-layer', value: String(svg.includes('data-layer=')) },\n    { label: 'An toàn (không script)', value: String(!svg.includes('<script')) },\n  ],\n  result: { svgLength: svg.length, theme: scene.theme },\n};"
+    "exampleCode": "import { buildGalvaniCellScene } from 'fastgeneralchemistry/ir';\nimport { renderSvg } from 'fastgeneralchemistry/svg';\nconst scene = buildGalvaniCellScene({ anodeCouple: 'Zn2+/Zn', cathodeCouple: 'Cu2+/Cu' }, { theme: 'cinema-dark' });\nreturn renderSvg(scene, { title: 'Pin Galvani Zn–Cu' });"
   },
   "CanvasDriver": {
     "title": "CanvasDriver & renderCanvas(scene, ctx, options?)",
     "summary": "Driver vẽ trực tiếp SceneIR lên Canvas 2D theo hợp đồng cấu trúc Canvas2DLike (không phụ thuộc DOM toàn cục).",
     "signature": "function renderCanvas(scene: SceneIR, ctx: Canvas2DLike, options?: CanvasRenderOptions): void",
-    "exampleCode": "import { buildBohrAtomScene } from 'fastgeneralchemistry/ir';\nimport { CanvasDriver, renderCanvas } from 'fastgeneralchemistry/canvas';\n\nconst scene = buildBohrAtomScene('Fe', { theme: 'blueprint-cad' });\nconst driver = new CanvasDriver({ pixelRatio: 1 });\n\nlet ops = 0;\nconst counterCtx = {\n  fillStyle: '', strokeStyle: '', lineWidth: 1, globalAlpha: 1, font: '', textAlign: 'left', textBaseline: 'alphabetic',\n  save() {}, restore() {}, scale() {}, clearRect() { ops++; }, fillRect() { ops++; }, strokeRect() { ops++; },\n  beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, arc() {}, rect() {}, fill() { ops++; }, stroke() { ops++; },\n  setLineDash() {}, fillText() { ops++; },\n};\ndriver.render(scene, counterCtx);\nrenderCanvas(scene, counterCtx);\n\nreturn {\n  scene,\n  metrics: [\n    { label: 'Số lệnh vẽ Canvas', value: String(ops / 2) },\n    { label: 'Theme', value: scene.theme },\n    { label: 'Gợi ý', value: 'Mở tab Canvas để xem kết xuất trực tiếp' },\n  ],\n  result: { drawCallsPerRender: ops / 2, driverKind: driver.kind },\n};"
+    "exampleCode": "import { buildBohrAtomScene } from 'fastgeneralchemistry/ir';\nimport { CanvasDriver } from 'fastgeneralchemistry/canvas';\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nconst scene = buildBohrAtomScene('Na');\nconst driver = new CanvasDriver({ scale: 2, background: '#ffffff' });\nreturn { summary: driver.render(scene, ctx), scene };"
   },
   "renderCanvas": {
     "title": "CanvasDriver & renderCanvas(scene, ctx, options?)",
     "summary": "Driver vẽ trực tiếp SceneIR lên Canvas 2D theo hợp đồng cấu trúc Canvas2DLike (không phụ thuộc DOM toàn cục).",
     "signature": "function renderCanvas(scene: SceneIR, ctx: Canvas2DLike, options?: CanvasRenderOptions): void",
-    "exampleCode": "import { buildBohrAtomScene } from 'fastgeneralchemistry/ir';\nimport { CanvasDriver, renderCanvas } from 'fastgeneralchemistry/canvas';\n\nconst scene = buildBohrAtomScene('Fe', { theme: 'blueprint-cad' });\nconst driver = new CanvasDriver({ pixelRatio: 1 });\n\nlet ops = 0;\nconst counterCtx = {\n  fillStyle: '', strokeStyle: '', lineWidth: 1, globalAlpha: 1, font: '', textAlign: 'left', textBaseline: 'alphabetic',\n  save() {}, restore() {}, scale() {}, clearRect() { ops++; }, fillRect() { ops++; }, strokeRect() { ops++; },\n  beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, arc() {}, rect() {}, fill() { ops++; }, stroke() { ops++; },\n  setLineDash() {}, fillText() { ops++; },\n};\ndriver.render(scene, counterCtx);\nrenderCanvas(scene, counterCtx);\n\nreturn {\n  scene,\n  metrics: [\n    { label: 'Số lệnh vẽ Canvas', value: String(ops / 2) },\n    { label: 'Theme', value: scene.theme },\n    { label: 'Gợi ý', value: 'Mở tab Canvas để xem kết xuất trực tiếp' },\n  ],\n  result: { drawCallsPerRender: ops / 2, driverKind: driver.kind },\n};"
+    "exampleCode": "import { buildBohrAtomScene } from 'fastgeneralchemistry/ir';\nimport { renderCanvas } from 'fastgeneralchemistry/canvas';\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nconst scene = buildBohrAtomScene('Fe', { theme: 'blueprint-cad' });\nreturn { summary: renderCanvas(scene, ctx), scene };"
   },
   "encodeJson": {
     "title": "encodeJson(target, pretty?) & decodeJson(json)",
     "summary": "Tuần tự hóa dữ liệu kèm phong bì chuẩn schemaVersion 2.0, tự bảo toàn kiểu BigInt (BigRat) và số đặc biệt NaN/Infinity.",
     "signature": "function encodeJson<T>(target: T, pretty?: boolean): string; function decodeJson<T>(json: string): Readonly<T>;",
-    "exampleCode": "import { computeOxidationStates } from 'fastgeneralchemistry';\nimport { encodeJson, decodeJson } from 'fastgeneralchemistry/serialization';\n\nconst fe3o4 = computeOxidationStates('Fe3O4');\nconst encoded = encodeJson({ feOxidation: fe3o4.exactStates.Fe, limit: Number.POSITIVE_INFINITY }, true);\nconst decoded = decodeJson(encoded);\n\nreturn {\n  metrics: [\n    { label: 'Fe exact num (bigint)', value: `${decoded.feOxidation.num.toString()}/${decoded.feOxidation.den.toString()}` },\n    { label: 'Infinity bảo toàn', value: String(decoded.limit === Number.POSITIVE_INFINITY) },\n  ],\n  result: { decoded, encodedPreviewLength: encoded.length },\n};"
+    "exampleCode": "import { getElementData } from 'fastgeneralchemistry';\nimport { encodeJson } from 'fastgeneralchemistry/serialization';\nreturn { json: encodeJson(getElementData('Na')) };"
   },
   "decodeJson": {
     "title": "encodeJson(target, pretty?) & decodeJson(json)",
     "summary": "Tuần tự hóa dữ liệu kèm phong bì chuẩn schemaVersion 2.0, tự bảo toàn kiểu BigInt (BigRat) và số đặc biệt NaN/Infinity.",
     "signature": "function encodeJson<T>(target: T, pretty?: boolean): string; function decodeJson<T>(json: string): Readonly<T>;",
-    "exampleCode": "import { computeOxidationStates } from 'fastgeneralchemistry';\nimport { encodeJson, decodeJson } from 'fastgeneralchemistry/serialization';\n\nconst fe3o4 = computeOxidationStates('Fe3O4');\nconst encoded = encodeJson({ feOxidation: fe3o4.exactStates.Fe, limit: Number.POSITIVE_INFINITY }, true);\nconst decoded = decodeJson(encoded);\n\nreturn {\n  metrics: [\n    { label: 'Fe exact num (bigint)', value: `${decoded.feOxidation.num.toString()}/${decoded.feOxidation.den.toString()}` },\n    { label: 'Infinity bảo toàn', value: String(decoded.limit === Number.POSITIVE_INFINITY) },\n  ],\n  result: { decoded, encodedPreviewLength: encoded.length },\n};"
+    "exampleCode": "import { encodeJson, decodeJson } from 'fastgeneralchemistry/serialization';\nconst restored = decodeJson(encodeJson({ equation: '2H2 + O2 -> 2H2O', enthalpyKj: -571.6 }));\nreturn restored;"
   },
   "toTable": {
     "title": "toTable(rows, options?) & toCsv(table)",
     "summary": "Đóng gói mảng kết quả hóa học thành TableData bất biến và xuất chuỗi CSV chuẩn RFC 4180.",
     "signature": "function toTable(rows, options?): TableData; function toCsv(table: TableData): string;",
-    "exampleCode": "import { listElements } from 'fastgeneralchemistry';\nimport { toTable, toCsv } from 'fastgeneralchemistry/serialization';\n\nconst halogens = listElements({ group: 17 }).map((e) => ({\n  Z: e.atomicNumber,\n  symbol: e.symbol,\n  name: e.nameVi,\n  mass: e.atomicMass,\n  chi: e.electronegativity,\n}));\nconst table = toTable(halogens, { title: 'Nhóm VIIA — Halogen' });\nconst csv = toCsv(table);\n\nreturn {\n  table,\n  metrics: [\n    { label: 'Số dòng', value: String(table.rows.length) },\n    { label: 'Độ dài CSV', value: String(csv.length), unit: 'bytes' },\n  ],\n  result: { csv },\n};"
+    "exampleCode": "import { toTable } from 'fastgeneralchemistry/serialization';\nreturn toTable([{ acid: 'CH3COOH', pKa: 4.76 }, { acid: 'HF', pKa: 3.17 }], { title: 'Hằng số axit' });"
   },
   "toCsv": {
     "title": "toTable(rows, options?) & toCsv(table)",
     "summary": "Đóng gói mảng kết quả hóa học thành TableData bất biến và xuất chuỗi CSV chuẩn RFC 4180.",
     "signature": "function toTable(rows, options?): TableData; function toCsv(table: TableData): string;",
-    "exampleCode": "import { listElements } from 'fastgeneralchemistry';\nimport { toTable, toCsv } from 'fastgeneralchemistry/serialization';\n\nconst halogens = listElements({ group: 17 }).map((e) => ({\n  Z: e.atomicNumber,\n  symbol: e.symbol,\n  name: e.nameVi,\n  mass: e.atomicMass,\n  chi: e.electronegativity,\n}));\nconst table = toTable(halogens, { title: 'Nhóm VIIA — Halogen' });\nconst csv = toCsv(table);\n\nreturn {\n  table,\n  metrics: [\n    { label: 'Số dòng', value: String(table.rows.length) },\n    { label: 'Độ dài CSV', value: String(csv.length), unit: 'bytes' },\n  ],\n  result: { csv },\n};"
+    "exampleCode": "import { toTable, toCsv } from 'fastgeneralchemistry/serialization';\nconst table = toTable([{ couple: 'Zn2+/Zn', volts: -0.76 }, { couple: 'Cu2+/Cu', volts: 0.34 }], { title: 'Thế điện cực' });\nreturn { csv: toCsv(table) };"
   },
   "FASTGENERALCHEMISTRY_ERROR_CODES": {
     "title": "12 ErrorCode Chuẩn",
@@ -465,19 +468,19 @@ export const FASTGENERALCHEMISTRY_MWES = {
     "title": "FastGeneralChemistryError & Type Guards",
     "summary": "Lớp lỗi bất biến có định dạng thông báo \"[CODE] operation: message\" kèm trường details đã đóng băng.",
     "signature": "class FastGeneralChemistryError extends Error { readonly code: ErrorCode; readonly operation: string; readonly details?: ErrorDetails }",
-    "exampleCode": "import { getElementData } from 'fastgeneralchemistry';\nimport { FastGeneralChemistryError, createError, isFastGeneralChemistryError } from 'fastgeneralchemistry/errors';\n\nlet caught = null;\ntry {\n  getElementData(999);\n} catch (err) {\n  if (isFastGeneralChemistryError(err)) {\n    caught = { code: err.code, operation: err.operation, message: err.message, details: err.details };\n  }\n}\nconst manual = createError('PARSE_ERROR', 'demo', 'Công thức rỗng');\n\nreturn {\n  metrics: [\n    { label: 'Bắt lỗi getElementData(999)', value: caught.code },\n    { label: 'Operation', value: caught.operation },\n    { label: 'Manual instanceof', value: String(manual instanceof FastGeneralChemistryError) },\n  ],\n  result: { caught, manualMessage: manual.message },\n};"
+    "exampleCode": "import { FastGeneralChemistryError } from 'fastgeneralchemistry/errors';\nconst error = new FastGeneralChemistryError('INVALID_INPUT', 'demo', 'Số mol phải dương', { field: 'n' });\nreturn { name: error.name, code: error.code, details: error.details };"
   },
   "createError": {
     "title": "FastGeneralChemistryError & Type Guards",
     "summary": "Lớp lỗi bất biến có định dạng thông báo \"[CODE] operation: message\" kèm trường details đã đóng băng.",
     "signature": "class FastGeneralChemistryError extends Error { readonly code: ErrorCode; readonly operation: string; readonly details?: ErrorDetails }",
-    "exampleCode": "import { getElementData } from 'fastgeneralchemistry';\nimport { FastGeneralChemistryError, createError, isFastGeneralChemistryError } from 'fastgeneralchemistry/errors';\n\nlet caught = null;\ntry {\n  getElementData(999);\n} catch (err) {\n  if (isFastGeneralChemistryError(err)) {\n    caught = { code: err.code, operation: err.operation, message: err.message, details: err.details };\n  }\n}\nconst manual = createError('PARSE_ERROR', 'demo', 'Công thức rỗng');\n\nreturn {\n  metrics: [\n    { label: 'Bắt lỗi getElementData(999)', value: caught.code },\n    { label: 'Operation', value: caught.operation },\n    { label: 'Manual instanceof', value: String(manual instanceof FastGeneralChemistryError) },\n  ],\n  result: { caught, manualMessage: manual.message },\n};"
+    "exampleCode": "import { createError } from 'fastgeneralchemistry/errors';\nconst error = createError('PARSE_ERROR', 'demo', 'Công thức rỗng');\nreturn { code: error.code, operation: error.operation, message: error.message };"
   },
   "isFastGeneralChemistryError": {
     "title": "FastGeneralChemistryError & Type Guards",
     "summary": "Lớp lỗi bất biến có định dạng thông báo \"[CODE] operation: message\" kèm trường details đã đóng băng.",
     "signature": "class FastGeneralChemistryError extends Error { readonly code: ErrorCode; readonly operation: string; readonly details?: ErrorDetails }",
-    "exampleCode": "import { getElementData } from 'fastgeneralchemistry';\nimport { FastGeneralChemistryError, createError, isFastGeneralChemistryError } from 'fastgeneralchemistry/errors';\n\nlet caught = null;\ntry {\n  getElementData(999);\n} catch (err) {\n  if (isFastGeneralChemistryError(err)) {\n    caught = { code: err.code, operation: err.operation, message: err.message, details: err.details };\n  }\n}\nconst manual = createError('PARSE_ERROR', 'demo', 'Công thức rỗng');\n\nreturn {\n  metrics: [\n    { label: 'Bắt lỗi getElementData(999)', value: caught.code },\n    { label: 'Operation', value: caught.operation },\n    { label: 'Manual instanceof', value: String(manual instanceof FastGeneralChemistryError) },\n  ],\n  result: { caught, manualMessage: manual.message },\n};"
+    "exampleCode": "import { isFastGeneralChemistryError } from 'fastgeneralchemistry/errors';\nreturn { plain: isFastGeneralChemistryError(new Error('x')), nothing: isFastGeneralChemistryError(null) };"
   },
   "BaseEntity": {
     "title": "Hợp đồng kiểu lõi (./types)",
@@ -546,12 +549,6 @@ export const FASTGENERALCHEMISTRY_MWES = {
     "exampleCode": "import { buildMoleculeGeometryScene } from 'fastgeneralchemistry/ir';\nimport { getTheme } from 'fastgeneralchemistry/themes';\n\nconst scene = buildMoleculeGeometryScene('CO2', { theme: 'ams-classic' });\nconst theme = getTheme(scene.theme);\n\nreturn {\n  scene,\n  swatches: [theme],\n  metrics: [\n    { label: 'SceneIR.version', value: scene.version },\n    { label: 'ThemeSpec.id', value: theme.id },\n    { label: 'Viewport size', value: `${scene.width} × ${scene.height}` },\n  ],\n  result: { kind: scene.kind, version: scene.version, theme: theme.id },\n};"
   },
   "ThemeSpec": {
-    "title": "Hợp đồng đồ họa & giao diện (./types)",
-    "summary": "Hợp đồng trung gian giữa lớp Compute – IR – Driver và tầng giao diện @webdocs/scene-renderer.",
-    "signature": "interface SceneIR { readonly kind: \"scene-ir\"; readonly version: \"2.0\"; readonly layers: readonly SceneLayer[]; readonly latexLabels: readonly LatexLabel[] }",
-    "exampleCode": "import { buildMoleculeGeometryScene } from 'fastgeneralchemistry/ir';\nimport { getTheme } from 'fastgeneralchemistry/themes';\n\nconst scene = buildMoleculeGeometryScene('CO2', { theme: 'ams-classic' });\nconst theme = getTheme(scene.theme);\n\nreturn {\n  scene,\n  swatches: [theme],\n  metrics: [\n    { label: 'SceneIR.version', value: scene.version },\n    { label: 'ThemeSpec.id', value: theme.id },\n    { label: 'Viewport size', value: `${scene.width} × ${scene.height}` },\n  ],\n  result: { kind: scene.kind, version: scene.version, theme: theme.id },\n};"
-  },
-  "Canvas2DLike": {
     "title": "Hợp đồng đồ họa & giao diện (./types)",
     "summary": "Hợp đồng trung gian giữa lớp Compute – IR – Driver và tầng giao diện @webdocs/scene-renderer.",
     "signature": "interface SceneIR { readonly kind: \"scene-ir\"; readonly version: \"2.0\"; readonly layers: readonly SceneLayer[]; readonly latexLabels: readonly LatexLabel[] }",

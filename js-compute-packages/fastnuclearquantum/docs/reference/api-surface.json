@@ -266,7 +266,7 @@
         "computePhotoelectricEffect": [
           {
             "signature": "(photocell: PhotocellEntity, photon: PhotonEntity): PhotoelectricResult",
-            "returnType": "Readonly<{ readonly kind: \"photoelectric-result\"; } & { readonly occurs: boolean; readonly photonEnergyEv: number; readonly workFunctionEv: number; readonly thresholdWavelengthNm: number; readonly incidentWavelengthNm: number; readonly maxKineticEnergyEv: number; readonly maxKineticEnergyJ: number; readonly maxElectronSpeedMs: number; readonly stoppingVoltageV: number; readonly summary: import(\"D:/webdocs/.cloud-handoff/js-compute-packages/fastnuclearquantum/dist/types/index\").MathValue; }>"
+            "returnType": "Readonly<{ readonly kind: \"photoelectric-result\"; } & { readonly occurs: boolean; readonly photonEnergyEv: number; readonly workFunctionEv: number; readonly thresholdWavelengthNm: number; readonly incidentWavelengthNm: number; readonly maxKineticEnergyEv: number; readonly maxKineticEnergyJ: number; readonly maxElectronSpeedMs: number; readonly stoppingVoltageV: number; readonly summary: import(\"/home/user/webdocs/js-compute-packages/fastnuclearquantum/dist/types/index\").MathValue; }>"
           }
         ],
         "computeElectronMotionInFields": [
@@ -290,7 +290,7 @@
         "computeSpectralTransition": [
           {
             "signature": "(atomicNumberZ: number, fromN: number, toN: number): SpectralTransitionResult",
-            "returnType": "Readonly<{ readonly kind: \"spectral-transition\"; } & { readonly atomicNumberZ: number; readonly fromN: number; readonly toN: number; readonly process: \"emission\" | \"absorption\"; readonly lowerN: number; readonly upperN: number; readonly energyEv: number; readonly energyJ: number; readonly frequencyHz: number; readonly wavelengthM: number; readonly wavelengthNm: number; readonly waveNumberPerM: number; readonly seriesName: SpectralSeriesName | \"Higher\"; readonly lineName: string; readonly region: import(\"D:/webdocs/.cloud-handoff/js-compute-packages/fastnuclearquantum/dist/types/index\").SpectralRegion; readonly displayColor: string; }>"
+            "returnType": "Readonly<{ readonly kind: \"spectral-transition\"; } & { readonly atomicNumberZ: number; readonly fromN: number; readonly toN: number; readonly process: \"emission\" | \"absorption\"; readonly lowerN: number; readonly upperN: number; readonly energyEv: number; readonly energyJ: number; readonly frequencyHz: number; readonly wavelengthM: number; readonly wavelengthNm: number; readonly waveNumberPerM: number; readonly seriesName: SpectralSeriesName | \"Higher\"; readonly lineName: string; readonly region: import(\"/home/user/webdocs/js-compute-packages/fastnuclearquantum/dist/types/index\").SpectralRegion; readonly displayColor: string; }>"
           }
         ],
         "computeSpectralSeries": [
@@ -338,13 +338,13 @@
         "compareNuclearStability": [
           {
             "signature": "(nuclei: readonly NucleusEntity[]): StabilityComparisonResult",
-            "returnType": "Readonly<{ readonly kind: \"stability-comparison\"; } & { readonly ranked: readonly import(\"D:/webdocs/.cloud-handoff/js-compute-packages/fastnuclearquantum/dist/types/index\").StabilityEntry[]; readonly mostStable: import(\"D:/webdocs/.cloud-handoff/js-compute-packages/fastnuclearquantum/dist/types/index\").StabilityEntry; readonly leastStable: import(\"D:/webdocs/.cloud-handoff/js-compute-packages/fastnuclearquantum/dist/types/index\").StabilityEntry; }>"
+            "returnType": "Readonly<{ readonly kind: \"stability-comparison\"; } & { readonly ranked: readonly import(\"/home/user/webdocs/js-compute-packages/fastnuclearquantum/dist/types/index\").StabilityEntry[]; readonly mostStable: import(\"/home/user/webdocs/js-compute-packages/fastnuclearquantum/dist/types/index\").StabilityEntry; readonly leastStable: import(\"/home/user/webdocs/js-compute-packages/fastnuclearquantum/dist/types/index\").StabilityEntry; }>"
           }
         ],
         "balanceNuclearReaction": [
           {
             "signature": "(reactants: readonly NucleusEntity[], knownProducts: readonly NucleusEntity[]): ReactionBalanceResult",
-            "returnType": "Readonly<{ readonly kind: \"reaction-balance\"; } & { readonly isBalanced: boolean; readonly totalReactantA: number; readonly totalReactantZ: number; readonly totalProductA: number; readonly totalProductZ: number; readonly deltaA: number; readonly deltaZ: number; readonly missingProduct: import(\"D:/webdocs/.cloud-handoff/js-compute-packages/fastnuclearquantum/dist/types/index\").MissingNucleusSpec | null; }>"
+            "returnType": "Readonly<{ readonly kind: \"reaction-balance\"; } & { readonly isBalanced: boolean; readonly totalReactantA: number; readonly totalReactantZ: number; readonly totalProductA: number; readonly totalProductZ: number; readonly deltaA: number; readonly deltaZ: number; readonly missingProduct: import(\"/home/user/webdocs/js-compute-packages/fastnuclearquantum/dist/types/index\").MissingNucleusSpec | null; }>"
           }
         ],
         "computeReactionEnergy": [

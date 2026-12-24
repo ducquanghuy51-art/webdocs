@@ -1,4 +1,13 @@
 export const FASTELECTROMAGNETICS_MWES = {
+  "configureGlobal": {
+    "exampleCode": "import { configureGlobal, getGlobalSetup } from 'fastelectromagnetics';\nconst { theme, tolerance } = getGlobalSetup();\nconst applied = configureGlobal({ theme: 'exam-universal', tolerance: 1e-6 });\nconst result = { theme: applied.theme, tolerance: applied.tolerance };\nconfigureGlobal({ theme, tolerance });\nreturn result;",
+  },
+  "getGlobalSetup": {
+    "exampleCode": "import { getGlobalSetup } from 'fastelectromagnetics';\nconst { locale, theme, tolerance } = getGlobalSetup();\nreturn { locale, theme, tolerance };",
+  },
+  "FastElectromagneticsError": {
+    "exampleCode": "import { FastElectromagneticsError } from 'fastelectromagnetics/errors';\nconst error = new FastElectromagneticsError('INVALID_INPUT', 'demo', 'Khối lượng phải dương', { field: 'mass' });\nreturn { name: error.name, code: error.code, operation: error.operation, message: error.message };",
+  },
   createPointCharge: {
     title: 'Khởi tạo điện tích điểm (PointCharge)',
     summary: 'Tạo thực thể điện tích điểm bất biến với điện tích q (C) và tọa độ 2D.',
@@ -48,7 +57,7 @@ const scene = createSceneBuilder({ width: 520, height: 240, theme: 'sgk-vietnam'
   .addCircle({ id: 'q2', center: [0.3, 0], radiusPx: 8, fill: '#f97316' })
   .addLine({ id: 'force', from: [0.3, 0], to: [0.3 + res.force[0] * 0.4, 0], stroke: '#0284c7', width: 3 })
   .build();
-const svg = renderSvg(scene, { includeBackground: true });
+const svg = renderSvg(scene);
 return { svg, scene };`,
         expectedOutput: 'SVG hai điện tích điểm q1, q2 kèm vector lực đẩy F',
       },
@@ -71,14 +80,6 @@ return { netForce: Number(res.magnitude.toFixed(6)) };`,
     title: 'Dựng SceneIR và render SVG điện từ học',
     summary: 'Tạo SceneIR chuẩn hóa và xuất chuỗi SVG an toàn qua renderSvg.',
     signature: 'buildScene(input?: BuildSceneInput, options?: SceneOptions): SceneIR',
-    exampleCode: `import { createSceneBuilder } from 'fastelectromagnetics/ir';
-import { renderSvg } from 'fastelectromagnetics/svg';
-
-const scene = createSceneBuilder({ width: 480, height: 280, theme: 'sgk-vietnam' })
-  .setViewport({ x: [-3, 3], y: [-2, 2] })
-  .addCircle({ id: 'q1', center: [-1, 0], radiusPx: 10, fill: '#dc2626' })
-  .addCircle({ id: 'q2', center: [1, 0], radiusPx: 10, fill: '#2563eb' })
-  .build();
-return { svg: renderSvg(scene) };`,
+    exampleCode: "import { buildScene, fitViewport, axesLayer } from 'fastelectromagnetics/ir';\nimport { renderSvg } from 'fastelectromagnetics/svg';\nconst viewport = fitViewport({ x: [0, 10], y: [0, 6] }, { width: 480, height: 300 });\nconst axes = axesLayer(viewport, 'sgk-vietnam');\nreturn renderSvg(buildScene([axes], { width: 480, height: 300 }));",
   },
 };

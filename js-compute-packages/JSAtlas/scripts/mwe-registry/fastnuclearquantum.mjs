@@ -1,4 +1,13 @@
 export const FASTNUCLEARQUANTUM_MWES = {
+  "configureGlobal": {
+    "exampleCode": "import { configureGlobal, getGlobalSetup } from 'fastnuclearquantum';\nconst { theme, tolerance } = getGlobalSetup();\nconst applied = configureGlobal({ theme: 'exam-universal', tolerance: 1e-6 });\nconst result = { theme: applied.theme, tolerance: applied.tolerance };\nconfigureGlobal({ theme, tolerance });\nreturn result;",
+  },
+  "getGlobalSetup": {
+    "exampleCode": "import { getGlobalSetup } from 'fastnuclearquantum';\nconst { locale, theme, tolerance } = getGlobalSetup();\nreturn { locale, theme, tolerance };",
+  },
+  "FastNuclearQuantumError": {
+    "exampleCode": "import { FastNuclearQuantumError } from 'fastnuclearquantum/errors';\nconst error = new FastNuclearQuantumError('INVALID_INPUT', 'demo', 'Khối lượng phải dương', { field: 'mass' });\nreturn { name: error.name, code: error.code, operation: error.operation, message: error.message };",
+  },
   createPhotocell: {
     title: 'Khởi tạo tế bào quang điện & tính hiệu ứng quang điện',
     summary: 'Tạo tế bào quang điện với công thoát kim loại, tạo photon và tính động năng cực đại electron quang điện.',
@@ -53,7 +62,7 @@ const builder = createSceneBuilder({ width: 320, height: 320, theme: 'sgk-vietna
   .addCircle({ id: 'nucleus', center: [0, 0], radiusPx: 6, fill: '#dc2626' });
 radii.forEach((r, idx) => builder.addCircle({ id: 'orbit_' + idx, center: [0, 0], radiusPx: Math.round(r * 20), stroke: '#2563eb', width: 1.5 }));
 const scene = builder.build();
-const svg = renderSvg(scene, { includeBackground: true });
+const svg = renderSvg(scene);
 return { svg, scene, radiiAngstrom: radii.map((r) => Number(r.toFixed(2))) };`,
         expectedOutput: 'SVG 3 vòng quỹ đạo Bohr tỉ lệ n² (0.53 Å, 2.12 Å, 4.76 Å)',
       },

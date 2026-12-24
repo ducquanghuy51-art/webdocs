@@ -381,7 +381,7 @@ export const FASTINORGANICCHEMISTRY_MWES = {
     "title": "buildCrystalLatticeScene(lattice, options?)",
     "summary": "Dựng SceneIR 5 lớp chiếu 3D ô mạng cơ sở kim loại (BCC / LPTK, FCC / LPTD, HCP / lục phương) kèm nhãn KaTeX.",
     "signature": "buildCrystalLatticeScene(lattice: \"BCC\" | \"FCC\" | \"HCP\", options?: { theme?: ThemeId; width?: number; height?: number }): SceneIR",
-    "exampleCode": "import { buildCrystalLatticeScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst scene = buildCrystalLatticeScene('FCC', { theme: 'sgk-vietnam', width: 600, height: 360 });\nreturn { scene, svg: renderSvg(scene), layers: scene.layers.map((l) => l.id) };"
+    "exampleCode": "import { buildCrystalLatticeScene } from 'fastinorganicchemistry/ir';\nreturn buildCrystalLatticeScene('FCC', { theme: 'sgk-vietnam', width: 600, height: 360 });"
   },
   "buildComplexGeometryScene": {
     "title": "buildComplexGeometryScene(complex, options?)",
@@ -393,7 +393,7 @@ export const FASTINORGANICCHEMISTRY_MWES = {
     "title": "buildElectrochemicalCorrosionScene(options?)",
     "summary": "Dựng sơ đồ ăn mòn điện hóa pin vi mô Fe–C trong không khí ẩm / dung dịch acid tách 4 lớp trình diễn.",
     "signature": "buildElectrochemicalCorrosionScene(options?: { theme?: ThemeId; environment?: \"moist-air\" | \"acid-solution\" }): SceneIR",
-    "exampleCode": "import { buildElectrochemicalCorrosionScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst scene = buildElectrochemicalCorrosionScene({ theme: 'sgk-vietnam', environment: 'moist-air' });\nreturn { scene, svg: renderSvg(scene), latexCount: scene.latexLabels.length };"
+    "exampleCode": "import { buildElectrochemicalCorrosionScene } from 'fastinorganicchemistry/ir';\nreturn buildElectrochemicalCorrosionScene({ theme: 'sgk-vietnam', environment: 'moist-air' });"
   },
   "buildMetalExtractionScene": {
     "title": "buildMetalExtractionScene(method, metal, options?)",
@@ -429,7 +429,7 @@ export const FASTINORGANICCHEMISTRY_MWES = {
     "title": "buildScene(layers, options?)",
     "summary": "Đóng gói mảng SceneLayer thành đối tượng SceneIR bất biến hoàn chỉnh kèm chỉ mục latexLabels.",
     "signature": "buildScene(layers: readonly SceneLayer[], options?): SceneIR",
-    "exampleCode": "import { fitViewport, axesLayer, legendLayer, buildScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst vp = fitViewport({ x: [0, 5], y: [0, 4] }, { width: 520, height: 300 });\nconst scene = buildScene(\n  [\n    axesLayer(vp, 'sgk-vietnam', { grid: true, xLabel: 'n(CO₂)', yLabel: 'n(CaCO₃)' }),\n    { id: 'curve', label: 'Đường kết tủa', primitives: [{ kind: 'polyline', id: 'tri', points: [[0, 0], [2, 2], [4, 0]], stroke: '#1D4ED8', strokeWidth: 2.4 }] },\n    legendLayer([{ label: 'CaCO₃↓', color: '#1D4ED8', latex: '\\text{CaCO}_3\\downarrow' }], vp, 'sgk-vietnam'),\n  ],\n  { width: 520, height: 300, theme: 'sgk-vietnam', bounds: vp.bounds },\n);\nreturn { scene, svg: renderSvg(scene) };"
+    "exampleCode": "import { buildScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst curve = { id: 'curve', kind: 'primitives', visible: true, label: 'Đường kết tủa', primitives: [{ kind: 'polyline', id: 'triangle', points: [[0, 0], [2, 2], [4, 0]], stroke: '#1d4ed8', strokeWidth: 2.4 }] };\nconst scene = buildScene([curve], { width: 520, height: 300, theme: 'sgk-vietnam', bounds: { x: [0, 5], y: [0, 4] } });\nreturn { scene, svg: renderSvg(scene) };"
   },
   "fitViewport": {
     "title": "fitViewport(bounds, options?)",
@@ -465,7 +465,7 @@ export const FASTINORGANICCHEMISTRY_MWES = {
     "title": "hitTestScene(scene, pixelPoint, tolerancePx?)",
     "summary": "Kiểm tra va chạm tọa độ chuột (px, py) với các hình học trong SceneIR để hỗ trợ tương tác chọn nguyên tử/điểm.",
     "signature": "hitTestScene(scene: SceneIR, pixelPoint: Point2D, tolerancePx?: number): HitTestResult | null",
-    "exampleCode": "import { buildCrystalLatticeScene, hitTestScene, toViewportPoint } from 'fastinorganicchemistry/ir';\nconst scene = buildCrystalLatticeScene('BCC');\nconst centerPrim = scene.layers.find((l) => l.id === 'interior-atoms').primitives[0];\nconst px = toViewportPoint(centerPrim.center, scene.viewport);\nconst hit = hitTestScene(scene, px, 20);\nreturn { testedPixel: px, hit };"
+    "exampleCode": "import { createSceneBuilder, fitViewport, toViewportPoint, hitTestScene } from 'fastinorganicchemistry/ir';\nconst bounds = { x: [0, 4], y: [0, 4] };\nconst scene = createSceneBuilder({ width: 400, height: 300 })\n  .setViewport(bounds)\n  .addCircle({ id: 'ion', center: [2, 2], radiusPx: 8 })\n  .build();\nconst viewport = fitViewport(bounds, { width: 400, height: 300, padding: scene.viewport.padding });\nreturn hitTestScene(scene, toViewportPoint([2, 2], viewport), 12);"
   },
   "getSceneLatexLabels": {
     "title": "getSceneLatexLabels(scene)",
@@ -483,19 +483,19 @@ export const FASTINORGANICCHEMISTRY_MWES = {
     "title": "SvgDriver",
     "summary": "Đối tượng Driver chuẩn đóng gói hàm renderSvg cho hệ thống kết xuất thống nhất.",
     "signature": "const SvgDriver: { readonly kind: \"SvgDriver\"; readonly name: string; render: typeof renderSvg }",
-    "exampleCode": "import { buildCrystalLatticeScene } from 'fastinorganicchemistry/ir';\nimport { SvgDriver } from 'fastinorganicchemistry/svg';\nconst scene = buildCrystalLatticeScene('HCP', { theme: 'manuscript-parchment' });\nconst svg = SvgDriver.render(scene);\nreturn { driver: SvgDriver.name, scene, svg };"
+    "exampleCode": "import { buildCrystalLatticeScene } from 'fastinorganicchemistry/ir';\nimport { SvgDriver } from 'fastinorganicchemistry/svg';\nconst scene = buildCrystalLatticeScene('HCP', { theme: 'manuscript-parchment' });\nreturn new SvgDriver({ title: 'Mạng lục phương' }).renderToString(scene);"
   },
   "renderCanvas": {
     "title": "renderCanvas(scene, ctx, options?)",
     "summary": "Vẽ toàn bộ các lớp SceneIR lên CanvasRenderingContext2D hoặc bất kỳ Canvas2DContextLike nào.",
     "signature": "renderCanvas(scene: SceneIR, ctx: Canvas2DContextLike, options?: RenderCanvasOptions): void",
-    "exampleCode": "import { buildElectrochemicalCorrosionScene } from 'fastinorganicchemistry/ir';\nimport { renderCanvas } from 'fastinorganicchemistry/canvas';\nconst scene = buildElectrochemicalCorrosionScene({ theme: 'cinema-dark' });\nlet drawCalls = 0;\nconst noop = () => { drawCalls += 1; };\nconst mockCtx = {\n  save: noop, restore: noop, scale: noop, clearRect: noop, fillRect: noop,\n  strokeRect: noop, beginPath: noop, closePath: noop, moveTo: noop, lineTo: noop,\n  arc: noop, ellipse: noop, fill: noop, stroke: noop, setLineDash: noop, fillText: noop,\n  fillStyle: '', strokeStyle: '', lineWidth: 1, globalAlpha: 1, font: '', textAlign: 'left', textBaseline: 'alphabetic',\n};\nrenderCanvas(scene, mockCtx);\nreturn { scene, canvasDrawCallsVerified: drawCalls, hint: 'Mở tab Canvas để xem kết xuất trực tiếp trên <canvas> HTML5!' };"
+    "exampleCode": "import { buildElectrochemicalCorrosionScene } from 'fastinorganicchemistry/ir';\nimport { renderCanvas } from 'fastinorganicchemistry/canvas';\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nconst scene = buildElectrochemicalCorrosionScene({ theme: 'cinema-dark' });\nreturn { summary: renderCanvas(scene, ctx), scene };"
   },
   "CanvasDriver": {
     "title": "CanvasDriver",
     "summary": "Đối tượng Driver chuẩn đóng gói hàm renderCanvas cho kết xuất raster tốc độ cao.",
     "signature": "const CanvasDriver: { readonly kind: \"CanvasDriver\"; readonly name: string; render: typeof renderCanvas }",
-    "exampleCode": "import { buildTitrationCurveScene } from 'fastinorganicchemistry/ir';\nimport { CanvasDriver } from 'fastinorganicchemistry/canvas';\nconst scene = buildTitrationCurveScene({ fe2VolumeMl: 25, kmno4Molarity: 0.02, kmno4VolumeMl: 20 });\nreturn { driverName: CanvasDriver.name, kind: CanvasDriver.kind, scene };"
+    "exampleCode": "import { buildTitrationCurveScene } from 'fastinorganicchemistry/ir';\nimport { CanvasDriver } from 'fastinorganicchemistry/canvas';\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nconst scene = buildTitrationCurveScene({ fe2VolumeMl: 25, kmno4Molarity: 0.02, kmno4VolumeMl: 20 });\nreturn { summary: new CanvasDriver({ scale: 2 }).render(scene, ctx), scene };"
   },
   "encodeJson": {
     "title": "encodeJson(target)",

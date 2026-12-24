@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, AlertTriangle, Sparkles, LayoutGrid } from 'lucide-react';
-import { loadLibraryById } from '../../data/libraries';
+import { countRuntimeApis, loadLibraryById } from '../../data/libraries';
 import type { JsLibrary } from '../../types/atlas';
 
 interface EcosystemDashboardProps {
@@ -31,10 +31,10 @@ export function EcosystemDashboard({ libraries, onSelectLibrary }: EcosystemDash
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all(libraries.map((lib) => loadLibraryById(lib.id))).then((loaded) => {
+    Promise.allSettled(libraries.map((lib) => loadLibraryById(lib.id))).then((results) => {
       if (cancelled) return;
       const next: Record<string, JsLibrary> = {};
-      for (const lib of loaded) next[lib.id] = lib;
+      for (const result of results) if (result.status === 'fulfilled') next[result.value.id] = result.value;
       setLoadedMap(next);
     });
     return () => {
@@ -43,6 +43,7 @@ export function EcosystemDashboard({ libraries, onSelectLibrary }: EcosystemDash
   }, [libraries]);
 
   const resolvedLibs = libraries.map((lib) => loadedMap[lib.id] ?? lib);
+  const totalRuntime = resolvedLibs.reduce((s, l) => s + countRuntimeApis(l), 0);
   const totalCompute = resolvedLibs.reduce((s, l) => s + (l.stats?.computeCount ?? 0), 0);
   const totalScenes = resolvedLibs.reduce((s, l) => s + (l.stats?.sceneBuilderCount ?? 0), 0);
   const totalVisuals = resolvedLibs.reduce((s, l) => s + (l.stats?.visualExampleCount ?? 0), 0);
@@ -65,10 +66,14 @@ export function EcosystemDashboard({ libraries, onSelectLibrary }: EcosystemDash
           <code className="font-mono text-xs">SceneIR / SVG / Table</code> và khoảng trống cần phát triển tiếp.
         </p>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2">
           <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#111827] p-4">
             <div className="text-xs text-neutral-500 dark:text-neutral-400">Tổng gói thư viện</div>
             <div className="mt-1 text-2xl font-bold text-neutral-900 dark:text-white">{resolvedLibs.length}</div>
+          </div>
+          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#111827] p-4">
+            <div className="text-xs text-neutral-500 dark:text-neutral-400">API runtime</div>
+            <div className="mt-1 text-2xl font-bold text-neutral-900 dark:text-white">{totalRuntime}</div>
           </div>
           <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#111827] p-4">
             <div className="text-xs text-neutral-500 dark:text-neutral-400">Hàm tính toán (3a–3c)</div>
@@ -79,7 +84,7 @@ export function EcosystemDashboard({ libraries, onSelectLibrary }: EcosystemDash
             <div className="mt-1 text-2xl font-bold text-emerald-600 dark:text-emerald-400">{totalScenes}</div>
           </div>
           <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#111827] p-4">
-            <div className="text-xs text-neutral-500 dark:text-neutral-400">Ví dụ có vẽ hình SVG</div>
+            <div className="text-xs text-neutral-500 dark:text-neutral-400">Ví dụ có hình vẽ</div>
             <div className="mt-1 text-2xl font-bold text-amber-600 dark:text-amber-400">{totalVisuals}</div>
           </div>
         </div>

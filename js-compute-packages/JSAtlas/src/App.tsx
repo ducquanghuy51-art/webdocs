@@ -14,6 +14,8 @@ export default function App() {
   const { isDark, toggleTheme } = useTheme();
   const {
     activeLibrary,
+    loadError,
+    isLibraryLoading,
     isEcosystemView,
     isExamplesView,
     openEcosystemDashboard,
@@ -92,6 +94,16 @@ export default function App() {
               libraries={JS_LIBRARIES}
               onSelectLibrary={selectLibrary}
             />
+          ) : loadError ? (
+            <div role="alert" className="m-8 space-y-3 rounded-lg border border-red-300 dark:border-red-800 p-4 text-sm">
+              <p className="font-semibold text-red-700 dark:text-red-300">Không tải được danh mục {activeLibrary.name}.</p>
+              <p className="font-mono text-xs break-all">{loadError}</p>
+              <button type="button" onClick={() => window.location.reload()} className="atlas-control atlas-focus-ring rounded-md border px-3 py-2 text-xs">
+                Tải lại trang
+              </button>
+            </div>
+          ) : isLibraryLoading ? (
+            <p role="status" className="m-8 text-sm text-neutral-600 dark:text-neutral-300">Đang tải danh mục {activeLibrary.name}…</p>
           ) : isExamplesView ? (
             <LibraryExamplesView
               library={activeLibrary}

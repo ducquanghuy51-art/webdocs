@@ -8,11 +8,11 @@ export const faststatsLibrary: JsLibrary = {
   "description": "Engine tính toán thống kê xác định với SceneIR, driver SVG/Canvas, bộ theme WCAG và xuất dữ liệu biểu đồ.",
   "stats": {
     "computeCount": 65,
-    "sceneBuilderCount": 16,
+    "sceneBuilderCount": 3,
     "typeCount": 119,
     "internalCount": 6,
-    "visualExampleCount": 3,
-    "handwrittenMweCount": 2,
+    "visualExampleCount": 5,
+    "handwrittenMweCount": 7,
     "exampleCount": 1
   },
   "capabilities": {
@@ -79,11 +79,11 @@ export const faststatsLibrary: JsLibrary = {
         "faststats-createSceneBuilder"
       ],
       "sections": {
-        "importsLib": "import {\n  createDistribution,\n  statContinuousDist,\n  statExpected,\n  statStdDev,\n  statVariance,\n} from 'faststats';\nimport { axesLayer, createSceneBuilder } from 'faststats/ir';\nimport { renderSvg } from 'faststats/svg';",
+        "importsLib": "import {\n  createDistribution,\n  statContinuousDist,\n  statExpected,\n  statStdDev,\n  statVariance,\n} from 'faststats';\nimport { axesLayer, createSceneBuilder, fitViewport } from 'faststats/ir';\nimport { renderSvg } from 'faststats/svg';",
         "computeWithLib": "// 1. Phân phối chuẩn tắc N(mu = 0, sigma = 1)\nconst normalSummary = statContinuousDist(\n  'normal',\n  { mu: 0, sigma: 1 },\n  { pdf: 0, cdf: 1, between: [-1, 1] }\n);\n\n// Lấy mẫu mật độ chuẩn trên [-3.2, 3.2]\nconst normalSamples = [];\nfor (let i = 0; i <= 64; i += 1) {\n  const x = -3.2 + (6.4 * i) / 64;\n  const res = statContinuousDist('normal', { mu: 0, sigma: 1 }, { pdf: x });\n  normalSamples.push([x, res.pdf ?? 0]);\n}\n\n// 2. Phân phối Bernoulli(p = 0.7)\nconst bernoulliDist = createDistribution('bern', 'bernoulli', { p: 0.7 });\nconst bernoulliMean = statExpected(bernoulliDist);\nconst bernoulliVariance = statVariance(bernoulliDist);\nconst bernoulliStdDev = statStdDev(bernoulliDist);\n\nreturn {\n  normal: {\n    mean: normalSummary.mean,\n    stdDev: normalSummary.stdDev,\n    pdfAt0: Number((normalSummary.pdf ?? 0).toFixed(6)),\n    cdfAt1: Number((normalSummary.cdf ?? 0).toFixed(6)),\n    probBetweenMinus1And1: Number((normalSummary.betweenProb ?? 0).toFixed(6)),\n  },\n  bernoulli: {\n    outcomes: bernoulliDist.outcomes,\n    mean: Number(bernoulliMean.toFixed(6)),\n    variance: Number(bernoulliVariance.toFixed(6)),\n    stdDev: Number(bernoulliStdDev.toFixed(6)),\n  },\n};",
         "computeWithoutLib": "// Tính Phân phối Chuẩn N(0, 1) và Bernoulli(p = 0.7) bằng JavaScript thuần (0 import)\nfunction normalPdf(x, mu = 0, sigma = 1) {\n  const z = (x - mu) / sigma;\n  return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));\n}\n\n// Tính P(a <= X <= b) bằng quy tắc Simpson ghép\nfunction integrateNormal(a, b, mu = 0, sigma = 1, steps = 200) {\n  const h = (b - a) / steps;\n  let sum = normalPdf(a, mu, sigma) + normalPdf(b, mu, sigma);\n  for (let i = 1; i < steps; i += 1) {\n    const x = a + i * h;\n    sum += (i % 2 === 0 ? 2 : 4) * normalPdf(x, mu, sigma);\n  }\n  return (h / 3) * sum;\n}\n\nconst p = 0.7;\nconst bernoulliOutcomes = [\n  { x: 0, p: Number((1 - p).toFixed(6)) },\n  { x: 1, p: p },\n];\nconst bernoulliMean = p;\nconst bernoulliVariance = p * (1 - p);\n\nconst pdfAt0 = normalPdf(0, 0, 1);\nconst probBetweenMinus1And1 = integrateNormal(-1, 1, 0, 1);\nconst cdfAt1 = 0.5 + integrateNormal(0, 1, 0, 1);\n\nreturn {\n  normal: {\n    mean: 0,\n    stdDev: 1,\n    pdfAt0: Number(pdfAt0.toFixed(6)),\n    cdfAt1: Number(cdfAt1.toFixed(6)),\n    probBetweenMinus1And1: Number(probBetweenMinus1And1.toFixed(6)),\n  },\n  bernoulli: {\n    outcomes: bernoulliOutcomes,\n    mean: Number(bernoulliMean.toFixed(6)),\n    variance: Number(bernoulliVariance.toFixed(6)),\n    stdDev: Number(Math.sqrt(bernoulliVariance).toFixed(6)),\n  },\n};",
-        "renderBrowser": "// Dựng SceneIR kết hợp đường cong mật độ chuẩn N(0,1), vùng P(-1 <= X <= 1) và 2 cột PMF Bernoulli(0.7)\nconst shadedAreaPts = [\n  [-1, 0],\n  ...normalSamples.filter(([x]) => x >= -1 && x <= 1),\n  [1, 0],\n];\n\nconst barWidth = 0.34;\nconst bernoulliBars = bernoulliDist.outcomes.map((o) => {\n  const half = barWidth / 2;\n  return {\n    id: `bern-bar-${o.x}`,\n    points: [\n      [o.x - half, 0],\n      [o.x - half, o.p],\n      [o.x + half, o.p],\n      [o.x + half, 0],\n    ],\n  };\n});\n\nconst bounds = { x: [-3.5, 3.5], y: [-0.05, 0.85] };\nconst builder = createSceneBuilder({\n  width: 680,\n  height: 440,\n  theme: 'sgk-vietnam',\n});\nbuilder.setViewport(bounds, { padding: 44 });\nconst vp = builder.build().viewport;\n\nbuilder\n  .addLayer(axesLayer(vp, 'sgk-vietnam'))\n  .addPolyline({\n    id: 'normal-shaded',\n    points: shadedAreaPts,\n    closed: true,\n    fill: 'rgba(37, 99, 235, 0.18)',\n    stroke: 'none',\n  });\n\nfor (const bar of bernoulliBars) {\n  builder.addPolyline({\n    id: bar.id,\n    points: bar.points,\n    closed: true,\n    fill: 'rgba(220, 38, 38, 0.22)',\n    stroke: '#DC2626',\n    width: 2,\n  });\n}\n\nbuilder\n  .addPolyline({\n    id: 'normal-pdf-curve',\n    points: normalSamples,\n    stroke: '#2563EB',\n    width: 2.4,\n  })\n  .addText({\n    id: 'bern-0-label',\n    at: [0, 0.3],\n    text: 'P(X=0)=0.30',\n    fill: '#DC2626',\n    fontSize: 11,\n    align: 'middle',\n    dy: -8,\n  })\n  .addText({\n    id: 'bern-1-label',\n    at: [1, 0.7],\n    text: 'P(X=1)=0.70',\n    fill: '#DC2626',\n    fontSize: 11,\n    align: 'middle',\n    dy: -8,\n  })\n  .addLegend([\n    { label: 'Chuẩn N(0, 1) — P(|Z|≤1) ≈ 68.27%', color: '#2563EB' },\n    { label: 'Bernoulli(p = 0.7) — PMF', color: '#DC2626' },\n  ]);\n\nconst scene = builder.build();\nconst svg = renderSvg(scene, { theme: 'sgk-vietnam', includeBackground: true });\n\nreturn {\n  normalMean: normalSummary.mean,\n  normalProbBetweenMinus1And1: Number((normalSummary.betweenProb ?? 0).toFixed(6)),\n  bernoulliMean: Number(bernoulliMean.toFixed(6)),\n  bernoulliVariance: Number(bernoulliVariance.toFixed(6)),\n  scene,\n  svg,\n};",
-        "fullCode": "import {\n  createDistribution,\n  statContinuousDist,\n  statExpected,\n  statStdDev,\n  statVariance,\n} from 'faststats';\nimport { axesLayer, createSceneBuilder } from 'faststats/ir';\nimport { renderSvg } from 'faststats/svg';\n\n// 1. Phân phối chuẩn tắc N(mu = 0, sigma = 1)\nconst normalSummary = statContinuousDist(\n  'normal',\n  { mu: 0, sigma: 1 },\n  { pdf: 0, cdf: 1, between: [-1, 1] }\n);\n\n// Lấy mẫu mật độ chuẩn trên [-3.2, 3.2]\nconst normalSamples = [];\nfor (let i = 0; i <= 64; i += 1) {\n  const x = -3.2 + (6.4 * i) / 64;\n  const res = statContinuousDist('normal', { mu: 0, sigma: 1 }, { pdf: x });\n  normalSamples.push([x, res.pdf ?? 0]);\n}\n\n// 2. Phân phối Bernoulli(p = 0.7)\nconst bernoulliDist = createDistribution('bern', 'bernoulli', { p: 0.7 });\nconst bernoulliMean = statExpected(bernoulliDist);\nconst bernoulliVariance = statVariance(bernoulliDist);\nconst bernoulliStdDev = statStdDev(bernoulliDist);\n\n// Dựng SceneIR kết hợp đường cong mật độ chuẩn N(0,1), vùng P(-1 <= X <= 1) và 2 cột PMF Bernoulli(0.7)\nconst shadedAreaPts = [\n  [-1, 0],\n  ...normalSamples.filter(([x]) => x >= -1 && x <= 1),\n  [1, 0],\n];\n\nconst barWidth = 0.34;\nconst bernoulliBars = bernoulliDist.outcomes.map((o) => {\n  const half = barWidth / 2;\n  return {\n    id: `bern-bar-${o.x}`,\n    points: [\n      [o.x - half, 0],\n      [o.x - half, o.p],\n      [o.x + half, o.p],\n      [o.x + half, 0],\n    ],\n  };\n});\n\nconst bounds = { x: [-3.5, 3.5], y: [-0.05, 0.85] };\nconst builder = createSceneBuilder({\n  width: 680,\n  height: 440,\n  theme: 'sgk-vietnam',\n});\nbuilder.setViewport(bounds, { padding: 44 });\nconst vp = builder.build().viewport;\n\nbuilder\n  .addLayer(axesLayer(vp, 'sgk-vietnam'))\n  .addPolyline({\n    id: 'normal-shaded',\n    points: shadedAreaPts,\n    closed: true,\n    fill: 'rgba(37, 99, 235, 0.18)',\n    stroke: 'none',\n  });\n\nfor (const bar of bernoulliBars) {\n  builder.addPolyline({\n    id: bar.id,\n    points: bar.points,\n    closed: true,\n    fill: 'rgba(220, 38, 38, 0.22)',\n    stroke: '#DC2626',\n    width: 2,\n  });\n}\n\nbuilder\n  .addPolyline({\n    id: 'normal-pdf-curve',\n    points: normalSamples,\n    stroke: '#2563EB',\n    width: 2.4,\n  })\n  .addText({\n    id: 'bern-0-label',\n    at: [0, 0.3],\n    text: 'P(X=0)=0.30',\n    fill: '#DC2626',\n    fontSize: 11,\n    align: 'middle',\n    dy: -8,\n  })\n  .addText({\n    id: 'bern-1-label',\n    at: [1, 0.7],\n    text: 'P(X=1)=0.70',\n    fill: '#DC2626',\n    fontSize: 11,\n    align: 'middle',\n    dy: -8,\n  })\n  .addLegend([\n    { label: 'Chuẩn N(0, 1) — P(|Z|≤1) ≈ 68.27%', color: '#2563EB' },\n    { label: 'Bernoulli(p = 0.7) — PMF', color: '#DC2626' },\n  ]);\n\nconst scene = builder.build();\nconst svg = renderSvg(scene, { theme: 'sgk-vietnam', includeBackground: true });\n\nreturn {\n  normalMean: normalSummary.mean,\n  normalProbBetweenMinus1And1: Number((normalSummary.betweenProb ?? 0).toFixed(6)),\n  bernoulliMean: Number(bernoulliMean.toFixed(6)),\n  bernoulliVariance: Number(bernoulliVariance.toFixed(6)),\n  scene,\n  svg,\n};"
+        "renderBrowser": "// Dựng SceneIR kết hợp đường cong mật độ chuẩn N(0,1), vùng P(-1 <= X <= 1) và 2 cột PMF Bernoulli(0.7)\nconst shadedAreaPts = [\n  [-1, 0],\n  ...normalSamples.filter(([x]) => x >= -1 && x <= 1),\n  [1, 0],\n];\n\nconst barWidth = 0.34;\nconst bernoulliBars = bernoulliDist.outcomes.map((o) => {\n  const half = barWidth / 2;\n  return {\n    id: `bern-bar-${o.x}`,\n    points: [\n      [o.x - half, 0],\n      [o.x - half, o.p],\n      [o.x + half, o.p],\n      [o.x + half, 0],\n    ],\n  };\n});\n\nconst bounds = { x: [-3.5, 3.5], y: [-0.05, 0.85] };\nconst builder = createSceneBuilder({\n  width: 680,\n  height: 440,\n  theme: 'sgk-vietnam',\n});\nbuilder.setViewport(bounds, { padding: 44 });\nconst vp = fitViewport(bounds, { width: 680, height: 440, padding: 44 });\n\nbuilder\n  .addLayer(axesLayer(vp, 'sgk-vietnam'))\n  .addPolyline({\n    id: 'normal-shaded',\n    points: shadedAreaPts,\n    closed: true,\n    fill: 'rgba(37, 99, 235, 0.18)',\n    stroke: 'none',\n  });\n\nfor (const bar of bernoulliBars) {\n  builder.addPolyline({\n    id: bar.id,\n    points: bar.points,\n    closed: true,\n    fill: 'rgba(220, 38, 38, 0.22)',\n    stroke: '#DC2626',\n    width: 2,\n  });\n}\n\nbuilder\n  .addPolyline({\n    id: 'normal-pdf-curve',\n    points: normalSamples,\n    stroke: '#2563EB',\n    width: 2.4,\n  })\n  .addText({\n    id: 'bern-0-label',\n    at: [0, 0.3],\n    text: 'P(X=0)=0.30',\n    fill: '#DC2626',\n    fontSize: 11,\n    align: 'middle',\n    dy: -8,\n  })\n  .addText({\n    id: 'bern-1-label',\n    at: [1, 0.7],\n    text: 'P(X=1)=0.70',\n    fill: '#DC2626',\n    fontSize: 11,\n    align: 'middle',\n    dy: -8,\n  })\n  .addLegend([\n    { label: 'Chuẩn N(0, 1) — P(|Z|≤1) ≈ 68.27%', color: '#2563EB' },\n    { label: 'Bernoulli(p = 0.7) — PMF', color: '#DC2626' },\n  ]);\n\nconst scene = builder.build();\nconst svg = renderSvg(scene, { themeId: 'sgk-vietnam' });\n\nreturn {\n  normalMean: normalSummary.mean,\n  normalProbBetweenMinus1And1: Number((normalSummary.betweenProb ?? 0).toFixed(6)),\n  bernoulliMean: Number(bernoulliMean.toFixed(6)),\n  bernoulliVariance: Number(bernoulliVariance.toFixed(6)),\n  scene,\n  svg,\n};",
+        "fullCode": "import {\n  createDistribution,\n  statContinuousDist,\n  statExpected,\n  statStdDev,\n  statVariance,\n} from 'faststats';\nimport { axesLayer, createSceneBuilder, fitViewport } from 'faststats/ir';\nimport { renderSvg } from 'faststats/svg';\n\n// 1. Phân phối chuẩn tắc N(mu = 0, sigma = 1)\nconst normalSummary = statContinuousDist(\n  'normal',\n  { mu: 0, sigma: 1 },\n  { pdf: 0, cdf: 1, between: [-1, 1] }\n);\n\n// Lấy mẫu mật độ chuẩn trên [-3.2, 3.2]\nconst normalSamples = [];\nfor (let i = 0; i <= 64; i += 1) {\n  const x = -3.2 + (6.4 * i) / 64;\n  const res = statContinuousDist('normal', { mu: 0, sigma: 1 }, { pdf: x });\n  normalSamples.push([x, res.pdf ?? 0]);\n}\n\n// 2. Phân phối Bernoulli(p = 0.7)\nconst bernoulliDist = createDistribution('bern', 'bernoulli', { p: 0.7 });\nconst bernoulliMean = statExpected(bernoulliDist);\nconst bernoulliVariance = statVariance(bernoulliDist);\nconst bernoulliStdDev = statStdDev(bernoulliDist);\n\n// Dựng SceneIR kết hợp đường cong mật độ chuẩn N(0,1), vùng P(-1 <= X <= 1) và 2 cột PMF Bernoulli(0.7)\nconst shadedAreaPts = [\n  [-1, 0],\n  ...normalSamples.filter(([x]) => x >= -1 && x <= 1),\n  [1, 0],\n];\n\nconst barWidth = 0.34;\nconst bernoulliBars = bernoulliDist.outcomes.map((o) => {\n  const half = barWidth / 2;\n  return {\n    id: `bern-bar-${o.x}`,\n    points: [\n      [o.x - half, 0],\n      [o.x - half, o.p],\n      [o.x + half, o.p],\n      [o.x + half, 0],\n    ],\n  };\n});\n\nconst bounds = { x: [-3.5, 3.5], y: [-0.05, 0.85] };\nconst builder = createSceneBuilder({\n  width: 680,\n  height: 440,\n  theme: 'sgk-vietnam',\n});\nbuilder.setViewport(bounds, { padding: 44 });\nconst vp = fitViewport(bounds, { width: 680, height: 440, padding: 44 });\n\nbuilder\n  .addLayer(axesLayer(vp, 'sgk-vietnam'))\n  .addPolyline({\n    id: 'normal-shaded',\n    points: shadedAreaPts,\n    closed: true,\n    fill: 'rgba(37, 99, 235, 0.18)',\n    stroke: 'none',\n  });\n\nfor (const bar of bernoulliBars) {\n  builder.addPolyline({\n    id: bar.id,\n    points: bar.points,\n    closed: true,\n    fill: 'rgba(220, 38, 38, 0.22)',\n    stroke: '#DC2626',\n    width: 2,\n  });\n}\n\nbuilder\n  .addPolyline({\n    id: 'normal-pdf-curve',\n    points: normalSamples,\n    stroke: '#2563EB',\n    width: 2.4,\n  })\n  .addText({\n    id: 'bern-0-label',\n    at: [0, 0.3],\n    text: 'P(X=0)=0.30',\n    fill: '#DC2626',\n    fontSize: 11,\n    align: 'middle',\n    dy: -8,\n  })\n  .addText({\n    id: 'bern-1-label',\n    at: [1, 0.7],\n    text: 'P(X=1)=0.70',\n    fill: '#DC2626',\n    fontSize: 11,\n    align: 'middle',\n    dy: -8,\n  })\n  .addLegend([\n    { label: 'Chuẩn N(0, 1) — P(|Z|≤1) ≈ 68.27%', color: '#2563EB' },\n    { label: 'Bernoulli(p = 0.7) — PMF', color: '#DC2626' },\n  ]);\n\nconst scene = builder.build();\nconst svg = renderSvg(scene, { themeId: 'sgk-vietnam' });\n\nreturn {\n  normalMean: normalSummary.mean,\n  normalProbBetweenMinus1And1: Number((normalSummary.betweenProb ?? 0).toFixed(6)),\n  bernoulliMean: Number(bernoulliMean.toFixed(6)),\n  bernoulliVariance: Number(bernoulliVariance.toFixed(6)),\n  scene,\n  svg,\n};"
       }
     }
   ],
@@ -110,7 +110,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "create",
@@ -126,8 +126,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "createRaw(values: readonly number[], options?: DatasetOptions): RawDataset",
-                "parameters": [],
+                "signature": "createRaw(id: Identifier, values: readonly number[], options?: DatasetOptions): RawDataset",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "values",
+                    "type": "readonly number[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "RawDataset"
               },
               "outputContract": {
@@ -137,12 +156,36 @@ export const faststatsLibrary: JsLibrary = {
                   {
                     "name": "values",
                     "type": "readonly number[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"raw\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "values",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, statMean, statMedian, statStdDev } from 'faststats';\n\nconst ds = createRaw([12, 15, 18, 22, 25, 28, 30], { id: 'Scores' });\nreturn {\n  mean: statMean(ds),\n  median: statMedian(ds),\n  stdDev: Number(statStdDev(ds).toFixed(4)),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RawDataset (entity) bất biến.",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả RawDataset.",
               "scenarios": [
                 {
                   "id": "compute",
@@ -177,7 +220,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "create",
@@ -193,8 +236,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createGrouped } from 'faststats';",
-                "parameters": [],
+                "signature": "createGrouped(id: Identifier, bins: readonly GroupedBin[], options?: DatasetOptions): GroupedDataset",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "bins",
+                    "type": "readonly GroupedBin[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GroupedDataset"
               },
               "outputContract": {
@@ -204,12 +266,36 @@ export const faststatsLibrary: JsLibrary = {
                   {
                     "name": "bins",
                     "type": "readonly GroupedBin[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"grouped\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "bins",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGrouped, statMean, statN } from 'faststats';\nconst commuteMins = createGrouped('commute_bins', [\n  { min: 0, max: 15, freq: 14 },\n  { min: 15, max: 30, freq: 38 },\n  { min: 30, max: 45, freq: 22 },\n  { min: 45, max: 60, freq: 6 },\n]);\nreturn { n: statN(commuteMins), approxMean: statMean(commuteMins) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GroupedDataset (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GroupedDataset."
             },
             {
               "id": "faststats-createfreq",
@@ -221,7 +307,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "create",
@@ -237,8 +323,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createFreq } from 'faststats';",
-                "parameters": [],
+                "signature": "createFreq(id: Identifier, entries: readonly FreqEntry[], options?: DatasetOptions): FreqDataset",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "entries",
+                    "type": "readonly FreqEntry[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "FreqDataset"
               },
               "outputContract": {
@@ -248,12 +353,36 @@ export const faststatsLibrary: JsLibrary = {
                   {
                     "name": "entries",
                     "type": "readonly FreqEntry[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"freq\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "entries",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createFreq, statMean, statN } from 'faststats';\nconst householdSize = createFreq('household_size', [\n  { value: 1, freq: 18 },\n  { value: 2, freq: 34 },\n  { value: 3, freq: 27 },\n  { value: 4, freq: 15 },\n]);\nreturn { n: statN(householdSize), mean: statMean(householdSize) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FreqDataset (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FreqDataset."
             },
             {
               "id": "faststats-createdataset",
@@ -265,7 +394,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "create",
@@ -281,18 +410,53 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createDataset } from 'faststats';",
-                "parameters": [],
+                "signature": "createDataset(kind: CoreEntityKind, id: Identifier, data: unknown, options?: DatasetOptions): Dataset",
+                "parameters": [
+                  {
+                    "name": "kind",
+                    "type": "CoreEntityKind",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "data",
+                    "type": "unknown",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Dataset"
               },
               "outputContract": {
                 "kind": "entity",
                 "typeName": "Dataset",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createDataset, statMean } from 'faststats';\nconst latency = createDataset('raw', 'api_latency_ms', [18, 24, 19, 31, 22]);\nreturn { kind: latency.kind, meanMs: statMean(latency) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Dataset (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Dataset."
             },
             {
               "id": "faststats-createemptydataset",
@@ -304,7 +468,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "create",
@@ -320,18 +484,47 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createEmptyDataset } from 'faststats';",
-                "parameters": [],
+                "signature": "createEmptyDataset(id: Identifier, kind?: CoreEntityKind, options?: DatasetOptions): Dataset",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "kind",
+                    "type": "CoreEntityKind",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Dataset"
               },
               "outputContract": {
                 "kind": "entity",
                 "typeName": "Dataset",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createEmptyDataset, isValidDataset } from 'faststats';\nconst emptySeries = createEmptyDataset('sensor_buffer', 'series');\nreturn { kind: emptySeries.kind, valid: isValidDataset(emptySeries) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Dataset (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Dataset."
             },
             {
               "id": "faststats-createbivariate",
@@ -343,7 +536,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "create",
@@ -359,8 +552,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createBivariate } from 'faststats';",
-                "parameters": [],
+                "signature": "createBivariate(id: Identifier, points: readonly BivariatePoint[], options?: DatasetOptions): BivariateDataset",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "points",
+                    "type": "readonly BivariatePoint[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "BivariateDataset"
               },
               "outputContract": {
@@ -370,12 +582,36 @@ export const faststatsLibrary: JsLibrary = {
                   {
                     "name": "points",
                     "type": "readonly BivariatePoint[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"bivariate\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "points",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createBivariate, statCorrelation } from 'faststats';\nconst studyHoursVsScore = createBivariate('study_scores', [\n  { x: 2, y: 58 }, { x: 4, y: 69 }, { x: 6, y: 78 }, { x: 8, y: 91 },\n]);\nreturn { count: studyHoursVsScore.points.length, r: statCorrelation(studyHoursVsScore) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BivariateDataset (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả BivariateDataset."
             },
             {
               "id": "faststats-createcategorical",
@@ -387,7 +623,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "create",
@@ -403,8 +639,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createCategorical } from 'faststats';",
-                "parameters": [],
+                "signature": "createCategorical(id: Identifier, categories: readonly CategoryEntry[], options?: DatasetOptions): CategoricalDataset",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "categories",
+                    "type": "readonly CategoryEntry[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "CategoricalDataset"
               },
               "outputContract": {
@@ -414,12 +669,36 @@ export const faststatsLibrary: JsLibrary = {
                   {
                     "name": "categories",
                     "type": "readonly CategoryEntry[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"categorical\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "categories",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createCategorical, statN } from 'faststats';\nconst transportMode = createCategorical('commute_modes', [\n  { label: 'Bus', count: 42 },\n  { label: 'Train', count: 65 },\n  { label: 'Bike', count: 23 },\n]);\nreturn { total: statN(transportMode), categories: transportMode.categories.length };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CategoricalDataset (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả CategoricalDataset."
             },
             {
               "id": "faststats-createcontingency",
@@ -431,7 +710,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "create",
@@ -447,8 +726,39 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createContingency } from 'faststats';",
-                "parameters": [],
+                "signature": "createContingency(id: Identifier, rowLabels: readonly string[], colLabels: readonly string[], matrix: readonly (readonly number[])[], options?: DatasetOptions): ContingencyDataset",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "rowLabels",
+                    "type": "readonly string[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "colLabels",
+                    "type": "readonly string[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "matrix",
+                    "type": "readonly (readonly number[])[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ContingencyDataset"
               },
               "outputContract": {
@@ -466,12 +776,38 @@ export const faststatsLibrary: JsLibrary = {
                   {
                     "name": "matrix",
                     "type": "readonly (readonly number[])[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"contingency\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "rowLabels",
+                    "colLabels",
+                    "matrix",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createContingency, statChiSquare } from 'faststats';\nconst survey = createContingency(\n  'shift_quality',\n  ['Day', 'Night'],\n  ['Pass', 'Rework'],\n  [[110, 10], [88, 22]],\n);\nconst res = statChiSquare(survey);\nreturn { n: res.n, chiSquare: res.chiSquare };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContingencyDataset (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ContingencyDataset."
             },
             {
               "id": "faststats-createseries",
@@ -483,7 +819,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "create",
@@ -499,8 +835,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createSeries } from 'faststats';",
-                "parameters": [],
+                "signature": "createSeries(id: Identifier, points: readonly SeriesPoint[], options?: DatasetOptions): SeriesDataset",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "points",
+                    "type": "readonly SeriesPoint[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "SeriesDataset"
               },
               "outputContract": {
@@ -510,12 +865,36 @@ export const faststatsLibrary: JsLibrary = {
                   {
                     "name": "points",
                     "type": "readonly SeriesPoint[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"series\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "points",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createSeries, statGrowth } from 'faststats';\nconst activeUsers = createSeries('dau_q1', [\n  { t: 1, y: 1200 },\n  { t: 2, y: 1380 },\n  { t: 3, y: 1587 },\n  { t: 4, y: 1825 },\n]);\nconst growth = statGrowth(activeUsers);\nreturn { points: activeUsers.points.length, cagr: growth.cagr };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SeriesDataset (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả SeriesDataset."
             },
             {
               "id": "faststats-createmultiseries",
@@ -527,7 +906,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "create",
@@ -543,8 +922,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createMultiSeries } from 'faststats';",
-                "parameters": [],
+                "signature": "createMultiSeries(id: Identifier, series: readonly NamedSeries[], options?: DatasetOptions): MultiSeriesDataset",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "series",
+                    "type": "readonly NamedSeries[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "MultiSeriesDataset"
               },
               "outputContract": {
@@ -554,12 +952,36 @@ export const faststatsLibrary: JsLibrary = {
                   {
                     "name": "series",
                     "type": "readonly NamedSeries[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"multi-series\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "series",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createMultiSeries, extractSlice, statMean } from 'faststats';\nconst temps = createMultiSeries('city_temps', [\n  { name: 'Hanoi', points: [{ t: 1, y: 19 }, { t: 2, y: 21 }, { t: 3, y: 24 }] },\n  { name: 'Saigon', points: [{ t: 1, y: 27 }, { t: 2, y: 28 }, { t: 3, y: 30 }] },\n]);\nconst hanoi = extractSlice(temps, 'Hanoi');\nreturn { seriesCount: temps.series.length, hanoiMean: statMean(hanoi) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MultiSeriesDataset (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả MultiSeriesDataset."
             },
             {
               "id": "faststats-iscompatible",
@@ -571,7 +993,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "check",
@@ -587,18 +1009,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { isCompatible } from 'faststats';",
-                "parameters": [],
+                "signature": "isCompatible(a: Dataset, b: Dataset): boolean",
+                "parameters": [
+                  {
+                    "name": "a",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "b",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "boolean"
               },
               "outputContract": {
-                "kind": "error",
+                "kind": "boolean",
                 "typeName": "boolean",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
               },
               "exampleCode": "import { createRaw, createSeries, isCompatible } from 'faststats';\nconst batchA = createRaw('batch_a', [10.1, 10.3, 9.9]);\nconst batchB = createRaw('batch_b', [10.0, 10.2, 10.4]);\nconst trend = createSeries('batch_trend', [{ t: 1, y: 10.1 }, { t: 2, y: 10.3 }]);\nreturn { sameKind: isCompatible(batchA, batchB), diffKind: isCompatible(batchA, trend) };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
             },
             {
               "id": "faststats-isdatasettype",
@@ -610,7 +1052,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "check",
@@ -626,17 +1068,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { isDatasetType } from 'faststats';",
-                "parameters": []
+                "signature": "isDatasetType(value: unknown, kind: K): boolean",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "unknown",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "kind",
+                    "type": "K",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "boolean"
               },
               "outputContract": {
-                "kind": "error",
-                "typeName": "unknown",
+                "kind": "boolean",
+                "typeName": "boolean",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
               },
               "exampleCode": "import { createGrouped, isDatasetType } from 'faststats';\nconst ageBins = createGrouped('age_brackets', [\n  { min: 18, max: 30, freq: 25 },\n  { min: 30, max: 45, freq: 40 },\n]);\nreturn { isGrouped: isDatasetType(ageBins, 'grouped'), isRaw: isDatasetType(ageBins, 'raw') };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
             },
             {
               "id": "faststats-isvaliddataset",
@@ -648,7 +1111,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "check",
@@ -664,18 +1127,32 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { isValidDataset } from 'faststats';",
-                "parameters": [],
-                "returnType": "value is Dataset"
+                "signature": "isValidDataset(value: unknown): boolean",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "unknown",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "boolean"
               },
               "outputContract": {
-                "kind": "error",
-                "typeName": "value is Dataset",
+                "kind": "boolean",
+                "typeName": "boolean",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
               },
               "exampleCode": "import { createRaw, isValidDataset } from 'faststats';\nconst heartRates = createRaw('resting_hr', [62, 68, 65, 71, 64]);\nreturn { validDataset: isValidDataset(heartRates), invalidPlainObj: isValidDataset({ foo: 1 }) };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
             }
           ]
         },
@@ -694,7 +1171,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -710,17 +1187,47 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { filterDataset } from 'faststats';",
-                "parameters": []
+                "signature": "filterDataset(ds: T, predicate: (item: never, index: number) => boolean, options?: DatasetOptions & { readonly renormalize?: boolean; }): T",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "T",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "predicate",
+                    "type": "(item: never, index: number) => boolean",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions & { readonly renormalize?: boolean; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "T"
               },
               "outputContract": {
                 "kind": "entity",
-                "typeName": "unknown",
+                "typeName": "T",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, filterDataset, statMean } from 'faststats';\nconst voltages = createRaw('sensor_mv', [3290, 3310, 120, 3305, 3295]);\nconst valid = filterDataset(voltages, (v) => v > 1000);\nreturn { kept: valid.values.length, cleanMean: statMean(valid) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: unknown (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả T."
             },
             {
               "id": "faststats-sortdataset",
@@ -732,7 +1239,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -748,18 +1255,47 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { sortDataset } from 'faststats';",
-                "parameters": [],
+                "signature": "sortDataset(ds: T, order?: 'asc' | 'desc', options?: DatasetOptions): T",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "T",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "order",
+                    "type": "'asc' | 'desc'",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "T"
               },
               "outputContract": {
                 "kind": "entity",
                 "typeName": "T",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, sortDataset } from 'faststats';\nconst sprintTimes = createRaw('sprint_100m', [11.4, 10.9, 11.8, 10.7, 11.2]);\nconst fastestFirst = sortDataset(sprintTimes, 'asc');\nreturn { fastest: fastestFirst.values[0], slowest: fastestFirst.values[4] };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: T (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả T."
             },
             {
               "id": "faststats-slicedataset",
@@ -771,7 +1307,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -787,18 +1323,53 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { sliceDataset } from 'faststats';",
-                "parameters": [],
+                "signature": "sliceDataset(ds: T, start: number, end?: number, options?: DatasetOptions): T",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "T",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "start",
+                    "type": "number",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "end",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "T"
               },
               "outputContract": {
                 "kind": "entity",
                 "typeName": "T",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, sliceDataset, statMean } from 'faststats';\nconst dailySteps = createRaw('weekly_steps', [6200, 7400, 8100, 5900, 9300, 10200, 8800]);\nconst midweek = sliceDataset(dailySteps, 1, 4);\nreturn { slicedCount: midweek.values.length, midweekMean: statMean(midweek) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: T (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả T."
             },
             {
               "id": "faststats-trimdataset",
@@ -810,7 +1381,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -826,8 +1397,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { trimDataset } from 'faststats';",
-                "parameters": [],
+                "signature": "trimDataset(ds: RawDataset | FreqDataset, proportion?: number, options?: DatasetOptions): RawDataset",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "RawDataset | FreqDataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "proportion",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "RawDataset"
               },
               "outputContract": {
@@ -837,12 +1427,36 @@ export const faststatsLibrary: JsLibrary = {
                   {
                     "name": "values",
                     "type": "readonly number[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"raw\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "values",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, trimDataset, statMean } from 'faststats';\nconst lapTimes = createRaw('track_laps_s', [58.2, 59.1, 58.7, 58.9, 59.0, 74.5, 41.0, 58.8, 59.2, 58.6]);\nconst trimmed = trimDataset(lapTimes, 0.1);\nreturn { trimmedCount: trimmed.values.length, trimmedMean: statMean(trimmed) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RawDataset (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả RawDataset."
             },
             {
               "id": "faststats-mergedatasets",
@@ -854,7 +1468,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -870,18 +1484,53 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { mergeDatasets } from 'faststats';",
-                "parameters": [],
+                "signature": "mergeDatasets(id: Identifier, a: T, b: T, options?: DatasetOptions): T",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "a",
+                    "type": "T",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "b",
+                    "type": "T",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "T"
               },
               "outputContract": {
                 "kind": "entity",
                 "typeName": "T",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, mergeDatasets, statN } from 'faststats';\nconst morning = createRaw('morning_orders', [14, 18, 21]);\nconst afternoon = createRaw('afternoon_orders', [25, 19, 22]);\nconst fullDay = mergeDatasets('full_day_orders', morning, afternoon);\nreturn { mergedId: fullDay.id, totalObs: statN(fullDay) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: T (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả T."
             },
             {
               "id": "faststats-rebindataset",
@@ -893,7 +1542,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -909,8 +1558,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { rebinDataset } from 'faststats';",
-                "parameters": [],
+                "signature": "rebinDataset(ds: RawDataset | FreqDataset | GroupedDataset, binCountOrEdges: number | readonly number[], options?: DatasetOptions): GroupedDataset",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "RawDataset | FreqDataset | GroupedDataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "binCountOrEdges",
+                    "type": "number | readonly number[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GroupedDataset"
               },
               "outputContract": {
@@ -920,12 +1588,36 @@ export const faststatsLibrary: JsLibrary = {
                   {
                     "name": "bins",
                     "type": "readonly GroupedBin[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"grouped\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "bins",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, rebinDataset } from 'faststats';\nconst examScores = createRaw('physics_midterm', [48, 55, 62, 67, 71, 74, 79, 83, 88, 94]);\nconst binned = rebinDataset(examScores, 5);\nreturn { kind: binned.kind, binCount: binned.bins.length };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GroupedDataset (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GroupedDataset."
             },
             {
               "id": "faststats-expandtoraw",
@@ -937,7 +1629,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -953,8 +1645,21 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { expandToRaw } from 'faststats';",
-                "parameters": [],
+                "signature": "expandToRaw(ds: RawDataset | FreqDataset | GroupedDataset, options?: DatasetOptions): RawDataset",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "RawDataset | FreqDataset | GroupedDataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "RawDataset"
               },
               "outputContract": {
@@ -964,12 +1669,36 @@ export const faststatsLibrary: JsLibrary = {
                   {
                     "name": "values",
                     "type": "readonly number[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"raw\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "values",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createFreq, expandToRaw, statMedian } from 'faststats';\nconst ratings = createFreq('app_stars', [\n  { value: 3, freq: 2 },\n  { value: 4, freq: 5 },\n  { value: 5, freq: 8 },\n]);\nconst expanded = expandToRaw(ratings);\nreturn { rawLength: expanded.values.length, median: statMedian(expanded) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RawDataset (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả RawDataset."
             },
             {
               "id": "faststats-extractslice",
@@ -981,7 +1710,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -997,8 +1726,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { extractSlice } from 'faststats';",
-                "parameters": [],
+                "signature": "extractSlice(ds: Dataset, selector: string | number, options?: DatasetOptions): RawDataset",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "selector",
+                    "type": "string | number",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "RawDataset"
               },
               "outputContract": {
@@ -1008,12 +1756,36 @@ export const faststatsLibrary: JsLibrary = {
                   {
                     "name": "values",
                     "type": "readonly number[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"raw\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "values",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createBivariate, extractSlice, statMean } from 'faststats';\nconst heightsWeights = createBivariate('athlete_hw', [\n  { x: 170, y: 65 },\n  { x: 176, y: 72 },\n  { x: 182, y: 79 },\n]);\nconst weightsOnly = extractSlice(heightsWeights, 'y');\nreturn { count: weightsOnly.values.length, meanWeight: statMean(weightsOnly) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RawDataset (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả RawDataset."
             },
             {
               "id": "faststats-transformdataset",
@@ -1025,7 +1797,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1041,18 +1813,47 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { transformDataset } from 'faststats';",
-                "parameters": [],
+                "signature": "transformDataset(ds: T, fn: (value: number, index: number) => number, options?: DatasetOptions): T",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "T",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "fn",
+                    "type": "(value: number, index: number) => number",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "T"
               },
               "outputContract": {
                 "kind": "entity",
                 "typeName": "T",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, transformDataset, statMean } from 'faststats';\nconst celsius = createRaw('oven_c', [180, 190, 200, 210]);\nconst fahrenheit = transformDataset(celsius, (c) => (c * 9) / 5 + 32, { id: 'oven_f' });\nreturn { meanF: statMean(fahrenheit) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: T (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả T."
             },
             {
               "id": "faststats-getmeta",
@@ -1064,7 +1865,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1080,17 +1881,64 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { getMeta } from 'faststats';",
-                "parameters": []
+                "signature": "getMeta(ds: Dataset): Readonly<DatasetMeta> | string | number | bigint | boolean | object | null | undefined",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<DatasetMeta> | string | number | bigint | boolean | object | null | undefined"
               },
               "outputContract": {
                 "kind": "entity",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<DatasetMeta> | string | number | bigint | boolean | object | null | undefined",
+                "fields": [
+                  {
+                    "name": "title",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "unit",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "source",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "locale",
+                    "type": "\"vi\" | \"en\" | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "precision",
+                    "type": "number | undefined",
+                    "optional": true
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "bigint",
+                    "boolean",
+                    "null",
+                    "number",
+                    "object",
+                    "string",
+                    "undefined"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, getMeta } from 'faststats';\nconst rainfall = createRaw('monsoon_mm', [12.4, 45.2, 31.0], {\n  meta: { title: 'Monsoon Rainfall', unit: 'mm', source: 'Station A' },\n});\nreturn { title: getMeta(rainfall, 'title'), unit: getMeta(rainfall, 'unit') };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: unknown (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<DatasetMeta> | string | number | bigint | boolean | object | null | undefined."
             },
             {
               "id": "faststats-setmeta",
@@ -1102,7 +1950,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1118,18 +1966,41 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { setMeta } from 'faststats';",
-                "parameters": [],
+                "signature": "setMeta(ds: T, patch: DatasetMeta): T",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "T",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "patch",
+                    "type": "DatasetMeta",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "T"
               },
               "outputContract": {
                 "kind": "entity",
                 "typeName": "T",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, setMeta, getMeta } from 'faststats';\nconst base = createRaw('wind_knots', [12, 15, 18, 14]);\nconst tagged = setMeta(base, { title: 'Coastal Wind Speed', unit: 'knots' });\nreturn { title: getMeta(tagged, 'title'), unit: getMeta(tagged, 'unit') };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: T (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả T."
             },
             {
               "id": "faststats-evalmathexpr",
@@ -1141,7 +2012,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1157,18 +2028,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { evalMathExpr } from 'faststats';",
-                "parameters": [],
+                "signature": "evalMathExpr(expr: string, scope?: Readonly<Record<string, number>>): number",
+                "parameters": [
+                  {
+                    "name": "expr",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "scope",
+                    "type": "Readonly<Record<string, number>>",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { evalMathExpr } from 'faststats';\nconst zScore = evalMathExpr('(x - mu) / sigma', { x: 84, mu: 72, sigma: 6 });\nreturn { zScore };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             }
           ]
         },
@@ -1187,7 +2078,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1203,18 +2094,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statMean } from 'faststats';",
-                "parameters": [],
+                "signature": "statMean(ds: Dataset, options?: ComputeOptions): number",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, statMean } from 'faststats';\nconst quizScores = createRaw('calculus_quiz', [78, 84, 91, 67, 88, 76]);\nreturn { meanScore: statMean(quizScores) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statmedian",
@@ -1226,7 +2137,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1242,18 +2153,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statMedian } from 'faststats';",
-                "parameters": [],
+                "signature": "statMedian(ds: Dataset, options?: ComputeOptions): number",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, statMedian } from 'faststats';\nconst responseTimes = createRaw('checkout_ms', [142, 158, 139, 890, 151, 147]);\nreturn { medianMs: statMedian(responseTimes) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statmode",
@@ -1265,7 +2196,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1281,18 +2212,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statMode } from 'faststats';",
-                "parameters": [],
+                "signature": "statMode(ds: Dataset, options?: ComputeOptions): readonly number[]",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "readonly number[]"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "json",
                 "typeName": "readonly number[]",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, statMode } from 'faststats';\nconst shoeSizes = createRaw('shoe_sizes_eu', [40, 41, 42, 42, 43, 42, 41, 44]);\nreturn { modes: statMode(shoeSizes) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly number[] (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly number[]."
             },
             {
               "id": "faststats-statvariance",
@@ -1304,7 +2255,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1320,18 +2271,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statVariance } from 'faststats';",
-                "parameters": [],
+                "signature": "statVariance(ds: Dataset, options?: VarianceOptions): number",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "VarianceOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, statVariance } from 'faststats';\nconst machineNoiseDb = createRaw('fan_noise_db', [41.2, 42.0, 41.6, 42.4, 41.8]);\nreturn { variance: statVariance(machineNoiseDb) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statstddev",
@@ -1343,7 +2314,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1359,18 +2330,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statStdDev } from 'faststats';",
-                "parameters": [],
+                "signature": "statStdDev(ds: Dataset, options?: VarianceOptions): number",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "VarianceOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, statStdDev } from 'faststats';\nconst fillWeights = createRaw('coffee_bag_g', [249, 251, 250, 248, 252, 250]);\nreturn { sampleStdDev: statStdDev(fillWeights, { population: false }) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statcv",
@@ -1382,7 +2373,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1398,18 +2389,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statCV } from 'faststats';",
-                "parameters": [],
+                "signature": "statCV(ds: Dataset, options?: VarianceOptions): number",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "VarianceOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, statCV } from 'faststats';\nconst boltDiameters = createRaw('m6_bolts_mm', [5.98, 6.01, 6.00, 5.99, 6.02]);\nreturn { cv: statCV(boltDiameters) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statiqr",
@@ -1421,7 +2432,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1437,18 +2448,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statIQR } from 'faststats';",
-                "parameters": [],
+                "signature": "statIQR(ds: Dataset, options?: ComputeOptions): number",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, statIQR } from 'faststats';\nconst housePricesK = createRaw('suburb_prices', [310, 345, 360, 380, 410, 425, 490, 520]);\nreturn { iqr: statIQR(housePricesK) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statmad",
@@ -1460,7 +2491,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1476,18 +2507,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statMAD } from 'faststats';",
-                "parameters": [],
+                "signature": "statMAD(ds: Dataset, options?: MADOptions): number",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "MADOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, statMAD } from 'faststats';\nconst assay = createRaw('assay_ppm', [14.2, 14.5, 14.1, 14.4, 29.8, 14.3]);\nreturn { mad: statMAD(assay) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statrange",
@@ -1499,7 +2550,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1515,18 +2566,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statRange } from 'faststats';",
-                "parameters": [],
+                "signature": "statRange(ds: Dataset, options?: ComputeOptions): number",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, statRange } from 'faststats';\nconst altitudesM = createRaw('trail_altitudes', [420, 680, 1150, 940, 1310]);\nreturn { elevationSpan: statRange(altitudesM) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statsem",
@@ -1538,7 +2609,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1554,18 +2625,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statSEM } from 'faststats';",
-                "parameters": [],
+                "signature": "statSEM(ds: Dataset, options?: VarianceOptions): number",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "VarianceOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, statSEM } from 'faststats';\nconst sampleHeights = createRaw('seedling_cm', [14.1, 14.8, 13.9, 15.2, 14.5, 14.7]);\nreturn { sem: statSEM(sampleHeights) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statskewness",
@@ -1577,7 +2668,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1593,18 +2684,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statSkewness } from 'faststats';",
-                "parameters": [],
+                "signature": "statSkewness(ds: Dataset, options?: VarianceOptions): number",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "VarianceOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, statSkewness } from 'faststats';\nconst waitTimes = createRaw('clinic_wait_min', [4, 6, 7, 8, 9, 12, 18, 34]);\nreturn { skewness: statSkewness(waitTimes) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statkurtosis",
@@ -1616,7 +2727,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1632,18 +2743,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statKurtosis } from 'faststats';",
-                "parameters": [],
+                "signature": "statKurtosis(ds: Dataset, options?: VarianceOptions): number",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "VarianceOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, statKurtosis } from 'faststats';\nconst logReturns = createRaw('fx_returns_bps', [-18, -4, 1, 2, -1, 3, 21, 0, -2, 4]);\nreturn { excessKurtosis: statKurtosis(logReturns) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statquantile",
@@ -1655,7 +2786,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1671,18 +2802,44 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statQuantile } from 'faststats';",
-                "parameters": [],
+                "signature": "statQuantile(ds: Dataset, p: number, options?: ComputeOptions): number",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "p",
+                    "type": "number",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, statQuantile } from 'faststats';\nconst cpuLoad = createRaw('cpu_pct', [18, 22, 29, 35, 44, 52, 61, 74, 83, 95]);\nreturn { p90: statQuantile(cpuLoad, 0.9) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statn",
@@ -1694,7 +2851,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1710,18 +2867,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statN } from 'faststats';",
-                "parameters": [],
+                "signature": "statN(ds: Dataset, options?: ComputeOptions): number",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createFreq, statN } from 'faststats';\nconst defectsPerShift = createFreq('shift_defects', [\n  { value: 0, freq: 44 },\n  { value: 1, freq: 11 },\n  { value: 2, freq: 5 },\n]);\nreturn { totalShifts: statN(defectsPerShift) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statsummary",
@@ -1733,7 +2910,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1749,8 +2926,21 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statSummary } from 'faststats';",
-                "parameters": [],
+                "signature": "statSummary(ds: Dataset, options?: VarianceOptions): StatSummaryResult",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "VarianceOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "StatSummaryResult"
               },
               "outputContract": {
@@ -1759,7 +2949,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'summary'"
+                    "type": "\"summary\""
                   },
                   {
                     "name": "n",
@@ -1814,10 +3004,33 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number | null"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "n",
+                    "min",
+                    "q1",
+                    "median",
+                    "q3",
+                    "max",
+                    "mean",
+                    "variance",
+                    "stdDev",
+                    "sem",
+                    "iqr",
+                    "range",
+                    "skewness",
+                    "kurtosis"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, statSummary } from 'faststats';\nconst examGrades = createRaw('chem_final', [61, 68, 72, 75, 79, 82, 86, 91]);\nconst summary = statSummary(examGrades);\nreturn { q1: summary.q1, median: summary.median, q3: summary.q3, mean: summary.mean };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: StatSummaryResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả StatSummaryResult."
             }
           ]
         },
@@ -1836,7 +3049,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1852,18 +3065,44 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statCorrelation } from 'faststats';",
-                "parameters": [],
+                "signature": "statCorrelation(dsOrX: BivariateDataset | SeriesDataset | RawDataset | readonly number[], yOrOpts?: RawDataset | readonly number[] | CorrelationOptions, options?: CorrelationOptions): number",
+                "parameters": [
+                  {
+                    "name": "dsOrX",
+                    "type": "BivariateDataset | SeriesDataset | RawDataset | readonly number[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "yOrOpts",
+                    "type": "RawDataset | readonly number[] | CorrelationOptions",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "CorrelationOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createBivariate, statCorrelation } from 'faststats';\nconst tempVsIceCream = createBivariate('ice_cream_sales', [\n  { x: 22, y: 140 },\n  { x: 26, y: 210 },\n  { x: 30, y: 295 },\n  { x: 34, y: 360 },\n]);\nreturn { pearsonR: statCorrelation(tempVsIceCream, { method: 'pearson' }) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statcovariance",
@@ -1875,7 +3114,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1891,18 +3130,44 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statCovariance } from 'faststats';",
-                "parameters": [],
+                "signature": "statCovariance(dsOrX: BivariateDataset | SeriesDataset | RawDataset | readonly number[], yOrOpts?: RawDataset | readonly number[] | VarianceOptions, options?: VarianceOptions): number",
+                "parameters": [
+                  {
+                    "name": "dsOrX",
+                    "type": "BivariateDataset | SeriesDataset | RawDataset | readonly number[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "yOrOpts",
+                    "type": "RawDataset | readonly number[] | VarianceOptions",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "VarianceOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createBivariate, statCovariance } from 'faststats';\nconst portfolio = createBivariate('asset_ab_returns', [\n  { x: 0.04, y: 0.03 },\n  { x: -0.02, y: -0.01 },\n  { x: 0.06, y: 0.05 },\n  { x: 0.01, y: 0.02 },\n]);\nreturn { cov: statCovariance(portfolio) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statregression",
@@ -1914,7 +3179,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -1930,17 +3195,30 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statRegression } from 'faststats';",
-                "parameters": [],
-                "returnType": "RegressionResult"
+                "signature": "statRegression(ds: BivariateDataset | SeriesDataset, options?: ComputeOptions): RegressionResult | RegressionResult | ExtendedRegressionResult",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "BivariateDataset | SeriesDataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "RegressionResult | RegressionResult | ExtendedRegressionResult"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "RegressionResult",
+                "typeName": "RegressionResult | RegressionResult | ExtendedRegressionResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'regression'"
+                    "type": "\"regression\""
                   },
                   {
                     "name": "slope",
@@ -1969,12 +3247,28 @@ export const faststatsLibrary: JsLibrary = {
                   {
                     "name": "residuals",
                     "type": "readonly number[]"
+                  },
+                  {
+                    "name": "predict",
+                    "type": "(x: number) => number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "intercept",
+                    "rSquared",
+                    "residuals"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createBivariate, statRegression } from 'faststats';\nconst calibration = createBivariate('thermistor_calib', [\n  { x: 10, y: 20.5 },\n  { x: 20, y: 40.2 },\n  { x: 30, y: 60.8 },\n  { x: 40, y: 80.1 },\n]);\nconst fit = statRegression(calibration);\nreturn { slope: fit.slope, rSquared: fit.rSquared, at25: fit.predict(25) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RegressionResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả RegressionResult | RegressionResult | ExtendedRegressionResult."
             },
             {
               "id": "faststats-statchisquare",
@@ -1986,7 +3280,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -2002,8 +3296,21 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statChiSquare } from 'faststats';",
-                "parameters": [],
+                "signature": "statChiSquare(ds: ContingencyDataset, options?: ComputeOptions): ChiSquareResult",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "ContingencyDataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ChiSquareResult"
               },
               "outputContract": {
@@ -2012,7 +3319,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'chi-square'"
+                    "type": "\"chi-square\""
                   },
                   {
                     "name": "chiSquare",
@@ -2039,10 +3346,25 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "chiSquare",
+                    "df",
+                    "cramersV",
+                    "pValue",
+                    "expected",
+                    "n"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createContingency, statChiSquare } from 'faststats';\nconst abTest = createContingency('checkout_ab', {\n  rowLabels: ['Control', 'VariantB'],\n  colLabels: ['Converted', 'Bounced'],\n  matrix: [[120, 380], [165, 335]],\n});\nconst test = statChiSquare(abTest);\nreturn { chiSquare: test.chiSquare, pValue: test.pValue, cramersV: test.cramersV };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ChiSquareResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ChiSquareResult."
             },
             {
               "id": "faststats-stathypothesistest",
@@ -2054,7 +3376,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -2070,8 +3392,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statHypothesisTest } from 'faststats';",
-                "parameters": [],
+                "signature": "statHypothesisTest(testKind: HypothesisTestKind, input: Readonly<Record<string, unknown>>, options?: HypothesisTestOptions): HypothesisTestOutput",
+                "parameters": [
+                  {
+                    "name": "testKind",
+                    "type": "HypothesisTestKind",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "input",
+                    "type": "Readonly<Record<string, unknown>>",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "HypothesisTestOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "HypothesisTestOutput"
               },
               "outputContract": {
@@ -2080,7 +3421,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'hypothesis-test'"
+                    "type": "\"hypothesis-test\""
                   },
                   {
                     "name": "test",
@@ -2111,10 +3452,26 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly [number, number] | null"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "test",
+                    "statistic",
+                    "df",
+                    "pValue",
+                    "alpha",
+                    "reject",
+                    "confidenceInterval"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { statHypothesisTest } from 'faststats';\nconst res = statHypothesisTest('t-test-1', { sample: [51.2, 49.8, 52.1, 50.5, 51.4], mu0: 50 }, { alpha: 0.05 });\nreturn { tStat: Number(res.statistic.toFixed(4)), pValue: Number(res.pValue.toFixed(4)), reject: res.reject };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HypothesisTestOutput (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả HypothesisTestOutput."
             },
             {
               "id": "faststats-statinference",
@@ -2126,7 +3483,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -2142,8 +3499,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statInference } from 'faststats';",
-                "parameters": [],
+                "signature": "statInference(mode: InferenceMode, input: Readonly<Record<string, unknown>>, options?: ComputeOptions): InferenceResult",
+                "parameters": [
+                  {
+                    "name": "mode",
+                    "type": "InferenceMode",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "input",
+                    "type": "Readonly<Record<string, unknown>>",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "InferenceResult"
               },
               "outputContract": {
@@ -2152,7 +3528,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'inference'"
+                    "type": "\"inference\""
                   },
                   {
                     "name": "mode",
@@ -2167,10 +3543,22 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, number>>"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "mode",
+                    "value",
+                    "params"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { statInference } from 'faststats';\nconst post = statInference('bayes-conjugate', { family: 'beta-binomial', alpha: 2, beta: 2, successes: 7, trials: 10 });\nconst kl = statInference('kl', { p: [0.6, 0.4], q: [0.5, 0.5], base: 2 });\nreturn { posteriorMean: Number((post.value ?? 0).toFixed(4)), klBits: Number((kl.value ?? 0).toFixed(4)) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: InferenceResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả InferenceResult."
             },
             {
               "id": "faststats-statgrowth",
@@ -2182,7 +3570,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -2198,8 +3586,21 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statGrowth } from 'faststats';",
-                "parameters": [],
+                "signature": "statGrowth(ds: SeriesDataset | RawDataset, options?: ComputeOptions): GrowthResult",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "SeriesDataset | RawDataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GrowthResult"
               },
               "outputContract": {
@@ -2208,7 +3609,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'growth'"
+                    "type": "\"growth\""
                   },
                   {
                     "name": "absoluteChanges",
@@ -2227,10 +3628,23 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number | null"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "absoluteChanges",
+                    "relativeRates",
+                    "meanRate",
+                    "cagr"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createSeries, statGrowth } from 'faststats';\nconst revenue = createSeries('annual_arr_k', [\n  { t: 2022, y: 100 },\n  { t: 2023, y: 125 },\n  { t: 2024, y: 150 },\n  { t: 2025, y: 195 },\n]);\nconst g = statGrowth(revenue);\nreturn { meanRate: g.meanRate, cagr: g.cagr };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GrowthResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GrowthResult."
             },
             {
               "id": "faststats-statoutliers",
@@ -2242,7 +3656,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -2258,8 +3672,21 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statOutliers } from 'faststats';",
-                "parameters": [],
+                "signature": "statOutliers(ds: Dataset, options?: OutlierOptions): OutliersResult",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "OutlierOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "OutliersResult"
               },
               "outputContract": {
@@ -2268,11 +3695,11 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'outliers'"
+                    "type": "\"outliers\""
                   },
                   {
                     "name": "method",
-                    "type": "'iqr' | 'zscore'"
+                    "type": "\"iqr\" | \"zscore\""
                   },
                   {
                     "name": "lowerFence",
@@ -2295,10 +3722,25 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly number[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "method",
+                    "lowerFence",
+                    "upperFence",
+                    "outliers",
+                    "indices",
+                    "inliers"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw, statOutliers } from 'faststats';\nconst powerDrawW = createRaw('rack_watts', [410, 418, 415, 422, 419, 980, 414]);\nconst res = statOutliers(powerDrawW, { method: 'iqr', k: 1.5 });\nreturn { outliers: res.outliers, upperFence: res.upperFence };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: OutliersResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả OutliersResult."
             }
           ]
         },
@@ -2317,7 +3759,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -2333,18 +3775,44 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statProb } from 'faststats';",
-                "parameters": [],
+                "signature": "statProb(rv: RVDataset, condition: ProbCondition, options?: ComputeOptions): number",
+                "parameters": [
+                  {
+                    "name": "rv",
+                    "type": "RVDataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "condition",
+                    "type": "ProbCondition",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createDistribution, statProb } from 'faststats';\nconst arrivals = createDistribution('hourly_calls', 'poisson', { lambda: 3 });\nreturn { pBetween2And4: statProb(arrivals, { between: [2, 4] }) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statclassicalprob",
@@ -2356,7 +3824,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -2372,8 +3840,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statClassicalProb } from 'faststats';",
-                "parameters": [],
+                "signature": "statClassicalProb(sampleSpace: readonly (string | number)[] | RVDataset | number, event: ClassicalEventInput, options?: ComputeOptions): ClassicalProbResult",
+                "parameters": [
+                  {
+                    "name": "sampleSpace",
+                    "type": "readonly (string | number)[] | RVDataset | number",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "event",
+                    "type": "ClassicalEventInput",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ClassicalProbResult"
               },
               "outputContract": {
@@ -2382,7 +3869,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'classical-prob'"
+                    "type": "\"classical-prob\""
                   },
                   {
                     "name": "omegaSize",
@@ -2405,10 +3892,24 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly (string | number)[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "omegaSize",
+                    "eventSize",
+                    "probability",
+                    "exact",
+                    "outcomes"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { statClassicalProb } from 'faststats';\nconst dice = [1, 2, 3, 4, 5, 6];\nconst res = statClassicalProb(dice, { union: [[1, 2], (x) => Number(x) >= 5] });\nreturn { exact: res.exact, probability: res.probability, outcomes: res.outcomes };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ClassicalProbResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ClassicalProbResult."
             },
             {
               "id": "faststats-statempiricalprob",
@@ -2420,7 +3921,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -2436,8 +3937,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statEmpiricalProb } from 'faststats';",
-                "parameters": [],
+                "signature": "statEmpiricalProb(source: FreqDataset | CategoricalDataset | RawDataset | readonly (string | number | boolean)[] | EmpiricalSimulationInput, target: string | number | boolean | ((outcome: string | number | boolean) => boolean), options?: ComputeOptions): EmpiricalProbResult",
+                "parameters": [
+                  {
+                    "name": "source",
+                    "type": "FreqDataset | CategoricalDataset | RawDataset | readonly (string | number | boolean)[] | EmpiricalSimulationInput",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "target",
+                    "type": "string | number | boolean | ((outcome: string | number | boolean) => boolean)",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "EmpiricalProbResult"
               },
               "outputContract": {
@@ -2446,7 +3966,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'empirical-prob'"
+                    "type": "\"empirical-prob\""
                   },
                   {
                     "name": "trials",
@@ -2469,10 +3989,24 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, number>>"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "trials",
+                    "successes",
+                    "probability",
+                    "frequencies",
+                    "relativeFrequencies"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { statEmpiricalProb } from 'faststats';\nconst tosses = statEmpiricalProb({ simulate: { outcomes: ['Heads', 'Tails'], trials: 500, seed: 11 } }, 'Heads');\nreturn { trials: tosses.trials, successes: tosses.successes, empiricalP: tosses.probability };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: EmpiricalProbResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả EmpiricalProbResult."
             },
             {
               "id": "faststats-statconditionalprob",
@@ -2484,7 +4018,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -2500,8 +4034,21 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statConditionalProb } from 'faststats';",
-                "parameters": [],
+                "signature": "statConditionalProb(input: ConditionalProbInput, options?: ComputeOptions): ConditionalProbResult",
+                "parameters": [
+                  {
+                    "name": "input",
+                    "type": "ConditionalProbInput",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ConditionalProbResult"
               },
               "outputContract": {
@@ -2510,11 +4057,11 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'conditional-prob'"
+                    "type": "\"conditional-prob\""
                   },
                   {
                     "name": "mode",
-                    "type": "'events' | 'contingency' | 'bayes'"
+                    "type": "\"contingency\" | \"events\" | \"bayes\""
                   },
                   {
                     "name": "pA",
@@ -2554,21 +4101,33 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "posteriors",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "label",
-                    "type": "string"
-                  },
-                  {
-                    "name": "prior",
-                    "type": "number"
+                    "type": "readonly { readonly label: string; readonly prior: number; readonly likelihood: number; readonly posterior: number; }[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "mode",
+                    "pA",
+                    "pB",
+                    "pAAndB",
+                    "pAUnionB",
+                    "pAGivenB",
+                    "pBGivenA",
+                    "isMutuallyExclusive",
+                    "isIndependent",
+                    "totalProbability",
+                    "posteriors"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { statConditionalProb } from 'faststats';\nconst bayes = statConditionalProb({\n  priors: [0.3, 0.7],\n  likelihoods: [0.85, 0.12],\n  labels: ['Factory_A', 'Factory_B'],\n});\nreturn { totalProb: Number((bayes.totalProbability ?? 0).toFixed(4)), posteriorA: Number((bayes.posteriors[0]?.posterior ?? 0).toFixed(4)) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ConditionalProbResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ConditionalProbResult."
             },
             {
               "id": "faststats-statcombinatorics",
@@ -2580,7 +4139,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -2596,8 +4155,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statCombinatorics } from 'faststats';",
-                "parameters": [],
+                "signature": "statCombinatorics(op: CombinatoricsOp, nOrCounts: number | readonly number[], k?: number): CombinatoricsResult",
+                "parameters": [
+                  {
+                    "name": "op",
+                    "type": "CombinatoricsOp",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "nOrCounts",
+                    "type": "number | readonly number[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "k",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "CombinatoricsResult"
               },
               "outputContract": {
@@ -2606,7 +4184,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'combinatorics'"
+                    "type": "\"combinatorics\""
                   },
                   {
                     "name": "op",
@@ -2621,10 +4199,22 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "op",
+                    "value",
+                    "exact"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { statCombinatorics } from 'faststats';\nconst committees = statCombinatorics('comb', 12, 4);\nconst passwords = statCombinatorics('perm', 10, 3);\nreturn { committees: committees.value, passwords: passwords.value };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CombinatoricsResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả CombinatoricsResult."
             },
             {
               "id": "faststats-statprobabilitytree",
@@ -2636,7 +4226,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -2652,8 +4242,21 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statProbabilityTree } from 'faststats';",
-                "parameters": [],
+                "signature": "statProbabilityTree(branches: readonly ProbTreeNode[], options?: ComputeOptions): ProbabilityTreeResult",
+                "parameters": [
+                  {
+                    "name": "branches",
+                    "type": "readonly ProbTreeNode[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ProbabilityTreeResult"
               },
               "outputContract": {
@@ -2662,7 +4265,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'probability-tree'"
+                    "type": "\"probability-tree\""
                   },
                   {
                     "name": "leaves",
@@ -2677,10 +4280,22 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, number>>"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "leaves",
+                    "totalProbability",
+                    "marginalProbabilities"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { statProbabilityTree } from 'faststats';\nconst tree = statProbabilityTree([\n  { label: 'Rain', p: 0.3, children: [{ label: 'Late', p: 0.6 }, { label: 'OnTime', p: 0.4 }] },\n  { label: 'Dry', p: 0.7, children: [{ label: 'Late', p: 0.1 }, { label: 'OnTime', p: 0.9 }] },\n]);\nreturn { totalProb: tree.totalProbability, probLate: Number((tree.marginalProbabilities.Late ?? 0).toFixed(4)) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ProbabilityTreeResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ProbabilityTreeResult."
             },
             {
               "id": "faststats-statprobbound",
@@ -2692,7 +4307,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -2708,8 +4323,21 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statProbBound } from 'faststats';",
-                "parameters": [],
+                "signature": "statProbBound(input: ProbBoundInput, options?: ComputeOptions): ProbBoundResult",
+                "parameters": [
+                  {
+                    "name": "input",
+                    "type": "ProbBoundInput",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ProbBoundResult"
               },
               "outputContract": {
@@ -2718,11 +4346,11 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'prob-bound'"
+                    "type": "\"prob-bound\""
                   },
                   {
                     "name": "inequality",
-                    "type": "'markov' | 'chebyshev'"
+                    "type": "\"markov\" | \"chebyshev\""
                   },
                   {
                     "name": "upperTailBound",
@@ -2733,10 +4361,22 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number | null"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "inequality",
+                    "upperTailBound",
+                    "lowerInsideBound"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { statProbBound } from 'faststats';\nconst cheb = statProbBound({ inequality: 'chebyshev', stdDev: 4, epsilon: 10 });\nreturn { upperTailBound: cheb.upperTailBound, lowerInsideBound: cheb.lowerInsideBound };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ProbBoundResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ProbBoundResult."
             },
             {
               "id": "faststats-statbinat",
@@ -2748,7 +4388,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -2764,35 +4404,50 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statBinAt } from 'faststats';",
-                "parameters": [],
+                "signature": "statBinAt(ds: GroupedDataset, value: number, options?: ComputeOptions): BinMatch | null",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "GroupedDataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "value",
+                    "type": "number",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "BinMatch | null"
               },
               "outputContract": {
                 "kind": "metrics",
                 "typeName": "BinMatch | null",
-                "fields": [
-                  {
-                    "name": "kind",
-                    "type": "'bin-match'"
-                  },
-                  {
-                    "name": "index",
-                    "type": "number"
-                  },
-                  {
-                    "name": "bin",
-                    "type": "GroupedBin"
-                  },
-                  {
-                    "name": "relativeFreq",
-                    "type": "number"
-                  }
-                ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "null",
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "index",
+                    "bin",
+                    "relativeFreq"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGrouped, statBinAt } from 'faststats';\nconst deliveryTimes = createGrouped('delivery_min', [\n  { min: 10, max: 20, freq: 12 },\n  { min: 20, max: 30, freq: 28 },\n  { min: 30, max: 40, freq: 10 },\n]);\nconst match = statBinAt(deliveryTimes, 24);\nreturn { index: match?.index, relativeFreq: match?.relativeFreq };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BinMatch | null (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả BinMatch | null."
             }
           ]
         },
@@ -2811,7 +4466,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "create",
@@ -2827,8 +4482,33 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createDistribution } from 'faststats';",
-                "parameters": [],
+                "signature": "createDistribution(id: Identifier, dist: DistributionKind, params: Readonly<Record<string, number>>, options?: DatasetOptions): RVDataset",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "dist",
+                    "type": "DistributionKind",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "params",
+                    "type": "Readonly<Record<string, number>>",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "RVDataset"
               },
               "outputContract": {
@@ -2848,12 +4528,36 @@ export const faststatsLibrary: JsLibrary = {
                     "name": "params",
                     "type": "Readonly<Record<string, number>> | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"rv\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "outcomes",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createDistribution, statExpected, statProb } from 'faststats';\nconst clicks = createDistribution('ad_clicks', 'binomial', { n: 8, p: 0.25 });\nreturn { expected: statExpected(clicks), pAtLeast2: statProb(clicks, { gte: 2 }) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RVDataset (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả RVDataset."
             },
             {
               "id": "faststats-createrv",
@@ -2865,7 +4569,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "create",
@@ -2881,8 +4585,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createRV } from 'faststats';",
-                "parameters": [],
+                "signature": "createRV(id: Identifier, outcomes: readonly RVOutcome[], options?: DatasetOptions): RVDataset",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "outcomes",
+                    "type": "readonly RVOutcome[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "RVDataset"
               },
               "outputContract": {
@@ -2902,12 +4625,36 @@ export const faststatsLibrary: JsLibrary = {
                     "name": "params",
                     "type": "Readonly<Record<string, number>> | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"rv\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "outcomes",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRV, statExpected, statVariance } from 'faststats';\nconst payout = createRV('game_payout', [\n  { x: 0, p: 0.5 },\n  { x: 10, p: 0.35 },\n  { x: 50, p: 0.15 },\n]);\nreturn { expected: statExpected(payout), variance: statVariance(payout) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RVDataset (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả RVDataset."
             },
             {
               "id": "faststats-convolverv",
@@ -2919,7 +4666,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -2935,8 +4682,33 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { convolveRV } from 'faststats';",
-                "parameters": [],
+                "signature": "convolveRV(id: Identifier, a: RVDataset, b: RVDataset, options?: DatasetOptions): RVDataset",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "a",
+                    "type": "RVDataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "b",
+                    "type": "RVDataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DatasetOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "RVDataset"
               },
               "outputContract": {
@@ -2956,12 +4728,36 @@ export const faststatsLibrary: JsLibrary = {
                     "name": "params",
                     "type": "Readonly<Record<string, number>> | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"rv\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "outcomes",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { convolveRV, createRV, statExpected } from 'faststats';\nconst dieA = createRV('die_a', [\n  { x: 1, p: 1 / 6 }, { x: 2, p: 1 / 6 }, { x: 3, p: 1 / 6 },\n  { x: 4, p: 1 / 6 }, { x: 5, p: 1 / 6 }, { x: 6, p: 1 / 6 },\n]);\nconst dieB = createRV('die_b', [\n  { x: 1, p: 1 / 6 }, { x: 2, p: 1 / 6 }, { x: 3, p: 1 / 6 },\n  { x: 4, p: 1 / 6 }, { x: 5, p: 1 / 6 }, { x: 6, p: 1 / 6 },\n]);\nconst sumDice = convolveRV('two_dice_sum', dieA, dieB);\nreturn { outcomes: sumDice.outcomes.length, expectedSum: statExpected(sumDice) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RVDataset (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả RVDataset."
             },
             {
               "id": "faststats-statcontinuousdist",
@@ -2973,7 +4769,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -2989,8 +4785,33 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statContinuousDist } from 'faststats';",
-                "parameters": [],
+                "signature": "statContinuousDist(dist: ContinuousDistKind, params?: Readonly<Record<string, number>>, query?: ContinuousDistQuery, options?: ComputeOptions): ContinuousDistResult",
+                "parameters": [
+                  {
+                    "name": "dist",
+                    "type": "ContinuousDistKind",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "params",
+                    "type": "Readonly<Record<string, number>>",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "query",
+                    "type": "ContinuousDistQuery",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ContinuousDistResult"
               },
               "outputContract": {
@@ -2999,7 +4820,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'continuous-dist'"
+                    "type": "\"continuous-dist\""
                   },
                   {
                     "name": "dist",
@@ -3038,10 +4859,28 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number | null"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "dist",
+                    "params",
+                    "mean",
+                    "variance",
+                    "stdDev",
+                    "pdf",
+                    "cdf",
+                    "quantile",
+                    "betweenProb"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { statContinuousDist } from 'faststats';\nconst iq = statContinuousDist('normal', { mu: 100, sigma: 15 }, { cdf: 130, quantile: 0.95, between: [85, 115] });\nreturn { cdf130: Number((iq.cdf ?? 0).toFixed(4)), p95: Number((iq.quantile ?? 0).toFixed(2)), within1SD: Number((iq.betweenProb ?? 0).toFixed(4)) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContinuousDistResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ContinuousDistResult."
             },
             {
               "id": "faststats-statexpected",
@@ -3053,7 +4892,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -3069,18 +4908,44 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statExpected } from 'faststats';",
-                "parameters": [],
+                "signature": "statExpected(rv: RVDataset, fn?: (x: number) => number, options?: ComputeOptions): number",
+                "parameters": [
+                  {
+                    "name": "rv",
+                    "type": "RVDataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "fn",
+                    "type": "(x: number) => number",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRV, statExpected } from 'faststats';\nconst insuranceClaim = createRV('claim_severity', [\n  { x: 0, p: 0.85 },\n  { x: 500, p: 0.10 },\n  { x: 2000, p: 0.05 },\n]);\nreturn { expectedClaim: statExpected(insuranceClaim) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: number (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-statjointrv",
@@ -3092,7 +4957,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -3108,8 +4973,21 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statJointRV } from 'faststats';",
-                "parameters": [],
+                "signature": "statJointRV(input: JointRVInput, options?: ComputeOptions): JointRVResult",
+                "parameters": [
+                  {
+                    "name": "input",
+                    "type": "JointRVInput",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "JointRVResult"
               },
               "outputContract": {
@@ -3118,7 +4996,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'joint-rv'"
+                    "type": "\"joint-rv\""
                   },
                   {
                     "name": "marginalX",
@@ -3161,10 +5039,29 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly (number | null)[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "marginalX",
+                    "marginalY",
+                    "meanX",
+                    "meanY",
+                    "varX",
+                    "varY",
+                    "covariance",
+                    "correlation",
+                    "conditionalMeanYGivenX",
+                    "conditionalMeanXGivenY"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { statJointRV } from 'faststats';\nconst joint = statJointRV({\n  xs: [0, 1],\n  ys: [1, 2],\n  probs: [[0.3, 0.2], [0.1, 0.4]],\n});\nreturn { covariance: Number(joint.covariance.toFixed(4)), correlation: Number(joint.correlation.toFixed(4)) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: JointRVResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả JointRVResult."
             },
             {
               "id": "faststats-statmarkovchain",
@@ -3176,7 +5073,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -3192,8 +5089,21 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statMarkovChain } from 'faststats';",
-                "parameters": [],
+                "signature": "statMarkovChain(transitionMatrix: readonly (readonly number[])[], options?: MarkovChainOptions): MarkovChainResult",
+                "parameters": [
+                  {
+                    "name": "transitionMatrix",
+                    "type": "readonly (readonly number[])[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "MarkovChainOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "MarkovChainResult"
               },
               "outputContract": {
@@ -3202,7 +5112,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'markov-chain'"
+                    "type": "\"markov-chain\""
                   },
                   {
                     "name": "stateCount",
@@ -3229,10 +5139,25 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "stateCount",
+                    "steps",
+                    "transitionMatrixPower",
+                    "distributionAfterSteps",
+                    "stationaryDistribution",
+                    "isIrreducible"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { statMarkovChain } from 'faststats';\nconst weather = statMarkovChain([[0.8, 0.2], [0.3, 0.7]], { initial: [1, 0], steps: 3 });\nreturn { after3Steps: weather.distributionAfterSteps, stationary: weather.stationaryDistribution };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MarkovChainResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả MarkovChainResult."
             },
             {
               "id": "faststats-statmontecarlo",
@@ -3244,7 +5169,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -3260,8 +5185,21 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statMonteCarlo } from 'faststats';",
-                "parameters": [],
+                "signature": "statMonteCarlo(input: MonteCarloInput, options?: ComputeOptions): MonteCarloResult",
+                "parameters": [
+                  {
+                    "name": "input",
+                    "type": "MonteCarloInput",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "MonteCarloResult"
               },
               "outputContract": {
@@ -3270,7 +5208,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'monte-carlo'"
+                    "type": "\"monte-carlo\""
                   },
                   {
                     "name": "trials",
@@ -3298,21 +5236,29 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "checkpoints",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "n",
-                    "type": "number"
-                  },
-                  {
-                    "name": "mean",
-                    "type": "number"
+                    "type": "readonly { readonly n: number; readonly mean: number; }[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "trials",
+                    "estimateMean",
+                    "sampleVariance",
+                    "sampleStdDev",
+                    "standardError",
+                    "absError",
+                    "checkpoints"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { statMonteCarlo } from 'faststats';\nconst piEst = statMonteCarlo({\n  fn: (rng) => (rng() ** 2 + rng() ** 2 <= 1 ? 4 : 0),\n  trials: 4000,\n  seed: 99,\n  trueMean: Math.PI,\n});\nreturn { estimatePi: Number(piEst.estimateMean.toFixed(4)), absError: Number((piEst.absError ?? 0).toFixed(4)) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MonteCarloResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả MonteCarloResult."
             },
             {
               "id": "faststats-statstochastic",
@@ -3324,7 +5270,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -3340,8 +5286,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { statStochastic } from 'faststats';",
-                "parameters": [],
+                "signature": "statStochastic(mode: StochasticMode, input: Readonly<Record<string, unknown>>, options?: ComputeOptions): StochasticResult",
+                "parameters": [
+                  {
+                    "name": "mode",
+                    "type": "StochasticMode",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "input",
+                    "type": "Readonly<Record<string, unknown>>",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ComputeOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "StochasticResult"
               },
               "outputContract": {
@@ -3350,7 +5315,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'stochastic'"
+                    "type": "\"stochastic\""
                   },
                   {
                     "name": "mode",
@@ -3358,60 +5323,34 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "poisson",
-                    "type": "{",
+                    "type": "{ readonly lambda: number; readonly t: number; readonly meanEvents: number; readonly probExactK: number | null; readonly interArrivalMean: number; } | undefined",
                     "optional": true
-                  },
-                  {
-                    "name": "lambda",
-                    "type": "number"
-                  },
-                  {
-                    "name": "t",
-                    "type": "number"
-                  },
-                  {
-                    "name": "meanEvents",
-                    "type": "number"
-                  },
-                  {
-                    "name": "probExactK",
-                    "type": "number | null"
-                  },
-                  {
-                    "name": "interArrivalMean",
-                    "type": "number"
                   },
                   {
                     "name": "randomWalk",
-                    "type": "{",
+                    "type": "{ readonly trajectory: readonly number[]; readonly finalPosition: number; readonly stoppingTime: number | null; } | undefined",
                     "optional": true
-                  },
-                  {
-                    "name": "trajectory",
-                    "type": "readonly number[]"
-                  },
-                  {
-                    "name": "finalPosition",
-                    "type": "number"
-                  },
-                  {
-                    "name": "stoppingTime",
-                    "type": "number | null"
                   },
                   {
                     "name": "timeSeries",
-                    "type": "{",
+                    "type": "{ readonly acf: readonly number[]; readonly pacf: readonly number[]; readonly movingAverage: readonly (number | null)[]; } | undefined",
                     "optional": true
-                  },
-                  {
-                    "name": "acf",
-                    "type": "readonly number[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "mode"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { statStochastic } from 'faststats';\nconst ts = statStochastic('time-series', { data: [10, 12, 15, 14, 18, 20], maxLag: 2, maWindow: 3 });\nreturn { acf: ts.timeSeries?.acf.map((v) => Number(v.toFixed(4))), pacf: ts.timeSeries?.pacf.map((v) => Number(v.toFixed(4))) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: StochasticResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả StochasticResult."
             }
           ]
         }
@@ -3440,7 +5379,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "scene",
@@ -3460,17 +5399,30 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { axesLayer } from 'faststats';",
-                "parameters": [],
+                "signature": "axesLayer(viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+                "parameters": [
+                  {
+                    "name": "viewport",
+                    "type": "Viewport",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "themeOrId",
+                    "type": "string | ThemeSpec",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Layer"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "Layer",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'layer'"
+                    "type": "\"layer\""
                   },
                   {
                     "name": "id",
@@ -3481,10 +5433,21 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly ScenePrimitive[]"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id",
+                    "primitives"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { axesLayer, fitViewport } from 'faststats/ir';\nconst vp = fitViewport({ x: [0, 100], y: [0, 50] }, { width: 640, height: 360 });\nconst layer = axesLayer(vp, 'nordic-textbook');\nreturn { layerId: layer.id, primitiveCount: layer.primitives.length };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Layer."
             },
             {
               "id": "faststats-legendlayer",
@@ -3497,7 +5460,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "scene",
@@ -3517,17 +5480,36 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { legendLayer } from 'faststats';",
-                "parameters": [],
+                "signature": "legendLayer(items: readonly LegendItem[], viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+                "parameters": [
+                  {
+                    "name": "items",
+                    "type": "readonly LegendItem[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "viewport",
+                    "type": "Viewport",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "themeOrId",
+                    "type": "string | ThemeSpec",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Layer"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "Layer",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'layer'"
+                    "type": "\"layer\""
                   },
                   {
                     "name": "id",
@@ -3538,10 +5520,21 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly ScenePrimitive[]"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id",
+                    "primitives"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { fitViewport, legendLayer } from 'faststats/ir';\nconst vp = fitViewport({ x: [0, 12], y: [0, 100] }, { width: 600, height: 360 });\nconst layer = legendLayer(\n  [\n    { label: 'Control Group', color: '#2563eb' },\n    { label: 'Treatment Group', color: '#ea580c', dash: [5, 3] },\n  ],\n  vp,\n  'ams-classic',\n);\nreturn { layerId: layer.id, primitives: layer.primitives.length };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Layer."
             },
             {
               "id": "faststats-buildscene",
@@ -3554,7 +5547,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "scene",
@@ -3575,7 +5568,20 @@ export const faststatsLibrary: JsLibrary = {
               "relatedApis": [],
               "syntax": {
                 "signature": "buildScene(input?: BuildSceneInput, options?: SceneOptions): SceneIR",
-                "parameters": [],
+                "parameters": [
+                  {
+                    "name": "input",
+                    "type": "BuildSceneInput",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "SceneOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "SceneIR"
               },
               "outputContract": {
@@ -3584,7 +5590,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'scene-ir'"
+                    "type": "\"scene-ir\""
                   },
                   {
                     "name": "schemaVersion",
@@ -3592,7 +5598,7 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "packageId",
-                    "type": "PackageId"
+                    "type": "\"faststats\""
                   },
                   {
                     "name": "width",
@@ -3623,10 +5629,28 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, SceneMetadataValue>>"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
               },
               "exampleCode": "import { createRaw } from 'faststats';\nimport { buildScene, chartLayer, fitViewport } from 'faststats/ir';\nimport { SvgDriver } from 'faststats/svg';\n\nconst ds = createRaw([4, 7, 9, 11, 12, 15, 18, 21], { id: 'HistData' });\nconst vp = fitViewport({ x: [0, 25], y: [0, 5] });\nconst layer = chartLayer(ds, 'histogram', vp);\nconst scene = buildScene([layer], { bounds: vp.bounds });\nreturn { svg: new SvgDriver().renderToString(scene) };",
-              "exampleCaption": "Đầu vào: tham số mẫu của buildScene → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR).",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG).",
               "scenarios": [
                 {
                   "id": "visual",
@@ -3639,7 +5663,7 @@ export const faststatsLibrary: JsLibrary = {
                   "id": "compute",
                   "label": "Kiểm tra cấu trúc SceneIR",
                   "kind": "compute",
-                  "code": "import { createRaw } from 'faststats';\nimport { buildScene, chartLayer, fitViewport } from 'faststats/ir';\n\nconst ds = createRaw([4, 7, 9, 11, 12], { id: 'IrCheck' });\nconst vp = fitViewport({ x: [0, 15], y: [0, 5] });\nconst scene = buildScene([chartLayer(ds, 'histogram', vp)], { bounds: vp.bounds });\nreturn { layerCount: scene.layers?.length ?? 0, hasBounds: Boolean(scene.bounds) };",
+                  "code": "import { createRaw } from 'faststats';\nimport { buildScene, chartLayer, fitViewport } from 'faststats/ir';\nconst scores = createRaw([4, 7, 9, 11, 12], { id: 'IrCheck' });\nconst viewport = fitViewport({ x: [0, 15], y: [0, 5] });\nreturn buildScene([chartLayer(scores, 'histogram', viewport)], { bounds: viewport.bounds });",
                   "expectedOutput": "SceneIR có 1 layer histogram và bounds hợp lệ"
                 }
               ]
@@ -3655,7 +5679,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "scene",
@@ -3675,43 +5699,69 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createSceneBuilder } from 'faststats';",
-                "parameters": [],
+                "signature": "createSceneBuilder(options?: SceneOptions): SceneBuilder",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SceneOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "SceneBuilder"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "SceneBuilder",
                 "fields": [
                   {
-                    "name": "version",
-                    "type": "string"
+                    "name": "setViewport",
+                    "type": "(boundsOrPoints: Bounds | readonly Point2D[], options?: ViewportOptions | undefined) => SceneBuilder"
                   },
                   {
-                    "name": "width",
-                    "type": "number"
+                    "name": "addLayer",
+                    "type": "(layer: Layer) => SceneBuilder"
                   },
                   {
-                    "name": "height",
-                    "type": "number"
+                    "name": "addLine",
+                    "type": "(line: Omit<LinePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "theme",
-                    "type": "ThemeId"
+                    "name": "addPolyline",
+                    "type": "(polyline: Omit<PolylinePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "viewport",
-                    "type": "Viewport"
+                    "name": "addCircle",
+                    "type": "(circle: Omit<CirclePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
+                    "name": "addRect",
+                    "type": "(rect: Omit<RectPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addText",
+                    "type": "(text: Omit<TextPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addLegend",
+                    "type": "(items: readonly LegendItem[]) => SceneBuilder"
+                  },
+                  {
+                    "name": "build",
+                    "type": "() => SceneIR"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createSceneBuilder } from 'faststats/ir';\nconst scene = createSceneBuilder({ title: 'Regression Residual Plot', width: 560, height: 340 })\n  .setViewport({ x: [0, 10], y: [-2, 2] })\n  .addLine({ id: 'zero_line', from: [0, 0], to: [10, 0], stroke: '#64748b', dash: [4, 4] })\n  .addCircle({ id: 'res_1', center: [3, 0.4], radiusPx: 5, fill: '#2563eb' })\n  .build();\nreturn { layers: scene.layers.length, width: scene.width };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả SceneBuilder."
             },
             {
               "id": "faststats-chartlayer",
@@ -3724,7 +5774,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "scene",
@@ -3744,17 +5794,42 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { chartLayer } from 'faststats';",
-                "parameters": [],
+                "signature": "chartLayer(ds: Dataset, kind: ChartKind, viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "kind",
+                    "type": "ChartKind",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "viewport",
+                    "type": "Viewport",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "themeOrId",
+                    "type": "string | ThemeSpec",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Layer"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "Layer",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'layer'"
+                    "type": "\"layer\""
                   },
                   {
                     "name": "id",
@@ -3765,10 +5840,21 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly ScenePrimitive[]"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id",
+                    "primitives"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createCategorical } from 'faststats';\nimport { chartLayer, fitViewport } from 'faststats/ir';\nconst browserShare = createCategorical('browser_share', [\n  { label: 'Chrome', count: 64 },\n  { label: 'Safari', count: 19 },\n  { label: 'Firefox', count: 11 },\n]);\nconst vp = fitViewport({ x: [0, 3], y: [0, 70] }, { width: 520, height: 320 });\nconst layer = chartLayer(browserShare, 'bar', vp, 'swiss-editorial');\nreturn { layerId: layer.id, primitives: layer.primitives.length };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Layer."
             }
           ]
         },
@@ -3787,13 +5873,13 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats/canvas"
               ],
-              "entryPointRole": "core",
+              "importSource": "/canvas",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "render",
                 "targetObject": "Canvas"
               },
-              "summary": "Biểu tượng function thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"faststats/canvas\".",
+              "summary": "Vẽ SceneIR lên Canvas 2D.",
               "definition": "Thuộc hợp đồng công khai (faststats/canvas) của faststats v2.0.0.",
               "modules": [
                 {
@@ -3803,8 +5889,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { renderCanvas } from 'faststats/canvas';",
-                "parameters": [],
+                "signature": "renderCanvas(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+                "parameters": [
+                  {
+                    "name": "scene",
+                    "type": "SceneIR",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "target",
+                    "type": "CanvasLike | Canvas2DContextLike",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "CanvasRenderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "CanvasRenderSummary"
               },
               "outputContract": {
@@ -3828,10 +5933,22 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Vẽ trực tiếp lên CanvasRenderingContext2D (trình duyệt hoặc node-canvas) từ đối tượng SceneIR."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "width",
+                    "height",
+                    "drawCalls",
+                    "layersRendered"
+                  ]
+                },
+                "consumerHint": "Canvas 2D được vẽ lên target truyền vào; giá trị trả về là CanvasRenderSummary."
               },
-              "exampleCode": "import { createBivariate } from 'faststats';\nimport { renderCanvas } from 'faststats/canvas';\nconst mockCtx = {\n  fillStyle: '', strokeStyle: '', lineWidth: 1, font: '12px sans-serif',\n  textAlign: 'left', textBaseline: 'alphabetic',\n  save() {}, restore() {}, setTransform() {}, clearRect() {},\n  beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, arc() {}, rect() {}, clip() {},\n  fill() {}, stroke() {}, fillRect() {}, strokeRect() {}, fillText() {}, setLineDash() {},\n};\nconst scatter = createBivariate('dose_response', [\n  { x: 1, y: 12 }, { x: 2, y: 24 }, { x: 3, y: 31 }, { x: 4, y: 45 },\n]);\nconst summary = renderCanvas(scatter, mockCtx, { theme: 'cinema-dark', clear: true });\nreturn { height: summary.height, drawCalls: summary.drawCalls };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CanvasRenderSummary (canvas) bất biến."
+              "exampleCode": "import { createSeries } from 'faststats';\nimport { buildScene, chartLayer, fitViewport } from 'faststats/ir';\nimport { renderCanvas } from 'faststats/canvas';\nconst pressure = createSeries('barometer_hpa', [{ t: 1, y: 1012 }, { t: 2, y: 1015 }, { t: 3, y: 1009 }]);\nconst viewport = fitViewport({ x: [0, 4], y: [1005, 1018] }, { width: 480, height: 300 });\nconst scene = buildScene([chartLayer(pressure, 'line', viewport)], { width: 480, height: 300, bounds: viewport.bounds });\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nreturn { summary: renderCanvas(scene, ctx, { themeId: 'nordic-textbook' }), scene };",
+              "exampleOutput": "canvas",
+              "exampleCaption": "Kết quả ví dụ: CanvasRenderSummary sau khi vẽ lên target mẫu."
             },
             {
               "id": "faststats-canvasdriver",
@@ -3843,13 +5960,13 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats/canvas"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/canvas",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "render",
                 "targetObject": "CanvasDriver"
               },
-              "summary": "Biểu tượng class thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"faststats/canvas\".",
+              "summary": "Dùng CanvasDriver vẽ SceneIR.",
               "definition": "Thuộc hợp đồng công khai (faststats/canvas) của faststats v2.0.0.",
               "modules": [
                 {
@@ -3859,17 +5976,37 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CanvasDriver } from 'faststats/canvas';",
-                "parameters": []
+                "signature": "new CanvasDriver(defaultOptions?: CanvasRenderOptions)",
+                "parameters": [
+                  {
+                    "name": "defaultOptions",
+                    "type": "CanvasRenderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "CanvasDriver"
               },
               "outputContract": {
                 "kind": "canvas",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Vẽ trực tiếp lên CanvasRenderingContext2D (trình duyệt hoặc node-canvas) từ đối tượng SceneIR."
+                "typeName": "CanvasDriver",
+                "fields": [
+                  {
+                    "name": "render",
+                    "type": "(scene: SceneIR, target: Canvas2DContextLike | CanvasLike, options?: CanvasRenderOptions | undefined) => CanvasRenderSummary"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Canvas 2D được vẽ lên target truyền vào; giá trị trả về là CanvasRenderSummary."
               },
-              "exampleCode": "import { createRaw } from 'faststats';\nimport { CanvasDriver } from 'faststats/canvas';\nconst mockCtx = {\n  fillStyle: '', strokeStyle: '', lineWidth: 1, font: '12px sans-serif',\n  textAlign: 'left', textBaseline: 'alphabetic',\n  save() {}, restore() {}, setTransform() {}, clearRect() {},\n  beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, arc() {}, rect() {}, clip() {},\n  fill() {}, stroke() {}, fillRect() {}, strokeRect() {}, fillText() {}, setLineDash() {},\n};\nconst scores = createRaw('bio_lab_scores', [74, 81, 79, 85, 90, 77]);\nconst driver = new CanvasDriver({ theme: 'ams-classic', dpr: 1 });\nconst summary = driver.render(scores, mockCtx);\nreturn { width: summary.width, drawCalls: summary.drawCalls };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: unknown (canvas) bất biến."
+              "exampleCode": "import { createSeries } from 'faststats';\nimport { buildScene, chartLayer, fitViewport } from 'faststats/ir';\nimport { CanvasDriver } from 'faststats/canvas';\nconst pressure = createSeries('barometer_hpa', [{ t: 1, y: 1012 }, { t: 2, y: 1015 }, { t: 3, y: 1009 }]);\nconst viewport = fitViewport({ x: [0, 4], y: [1005, 1018] }, { width: 480, height: 300 });\nconst scene = buildScene([chartLayer(pressure, 'line', viewport)], { width: 480, height: 300, bounds: viewport.bounds });\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nconst driver = new CanvasDriver({ scale: 2 });\nreturn { summary: driver.render(scene, ctx), scene };",
+              "exampleOutput": "canvas",
+              "exampleCaption": "Kết quả ví dụ: CanvasRenderSummary sau khi vẽ lên target mẫu."
             },
             {
               "id": "faststats-niceticks",
@@ -3882,7 +6019,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -3902,12 +6039,25 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { niceTicks } from 'faststats';",
-                "parameters": [],
+                "signature": "niceTicks(span: readonly [number, number], count?: number): TickSet",
+                "parameters": [
+                  {
+                    "name": "span",
+                    "type": "readonly [number, number]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "count",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "TickSet"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "TickSet",
                 "fields": [
                   {
@@ -3919,10 +6069,20 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly number[]"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "step",
+                    "values"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { niceTicks } from 'faststats/ir';\nconst ticks = niceTicks([13, 87], 5);\nreturn { step: ticks.step, values: ticks.values };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả TickSet."
             },
             {
               "id": "faststats-fitviewport",
@@ -3935,7 +6095,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -3955,12 +6115,25 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { fitViewport } from 'faststats';",
-                "parameters": [],
+                "signature": "fitViewport(boundsOrPoints: Bounds | readonly Point2D[], options?: ViewportOptions): Viewport",
+                "parameters": [
+                  {
+                    "name": "boundsOrPoints",
+                    "type": "Bounds | readonly Point2D[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ViewportOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Viewport"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "Viewport",
                 "fields": [
                   {
@@ -3992,10 +6165,25 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "TickSet"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "width",
+                    "height",
+                    "padding",
+                    "bounds",
+                    "grid",
+                    "xTicks",
+                    "yTicks"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { fitViewport } from 'faststats/ir';\nconst vp = fitViewport([[0, 12], [5, 28], [10, 44]], { width: 700, height: 420, padding: 48 });\nreturn { xTicks: vp.xTicks.values.length, yTicks: vp.yTicks.values.length };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Viewport."
             },
             {
               "id": "faststats-toviewportpoint",
@@ -4008,7 +6196,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -4028,43 +6216,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { toViewportPoint } from 'faststats';",
-                "parameters": [],
+                "signature": "toViewportPoint(viewport: Viewport, pt: Point2D): Point2D",
+                "parameters": [
+                  {
+                    "name": "viewport",
+                    "type": "Viewport",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "pt",
+                    "type": "Point2D",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Point2D"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "Point2D",
-                "fields": [
-                  {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { fitViewport, toViewportPoint } from 'faststats/ir';\nconst vp = fitViewport({ x: [0, 10], y: [0, 100] }, { width: 600, height: 400, padding: 40 });\nconst [px, py] = toViewportPoint(vp, [5, 50]);\nreturn { px, py };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Point2D."
             },
             {
               "id": "faststats-hittestscene",
@@ -4077,13 +6260,13 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
                 "targetObject": "hitTestScene"
               },
-              "summary": "Biểu tượng function thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"faststats\".",
+              "summary": "Tìm primitive dưới con trỏ trên SceneIR.",
               "definition": "Thuộc hợp đồng công khai (faststats) của faststats v2.0.0.",
               "modules": [
                 {
@@ -4097,12 +6280,31 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { hitTestScene } from 'faststats';",
-                "parameters": [],
+                "signature": "hitTestScene(scene: SceneIR, pixelPoint: Point2D, tolerance?: number): HitTestResult",
+                "parameters": [
+                  {
+                    "name": "scene",
+                    "type": "SceneIR",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "pixelPoint",
+                    "type": "Point2D",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "tolerance",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "HitTestResult"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "HitTestResult",
                 "fields": [
                   {
@@ -4116,12 +6318,12 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "targetId",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
                     "name": "primitiveKind",
-                    "type": "ScenePrimitive['kind'] | undefined",
+                    "type": "\"text\" | \"line\" | \"polyline\" | \"circle\" | \"rect\" | undefined",
                     "optional": true
                   },
                   {
@@ -4129,10 +6331,20 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "hit",
+                    "distance"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { createSceneBuilder, hitTestScene, toViewportPoint } from 'faststats/ir';\nconst scene = createSceneBuilder({ width: 500, height: 300 })\n  .setViewport({ x: [0, 10], y: [0, 10] })\n  .addCircle({ id: 'target_pt', center: [5, 5], radiusPx: 6, fill: '#dc2626' })\n  .build();\nconst px = toViewportPoint(scene.viewport, [5, 5]);\nconst hit = hitTestScene(scene, px, 10);\nreturn { hit: hit.hit, targetId: hit.targetId };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { createSceneBuilder, fitViewport, toViewportPoint, hitTestScene } from 'faststats/ir';\nconst scene = createSceneBuilder({ width: 400, height: 300 })\n  .setViewport({ x: [0, 4], y: [0, 4] })\n  .addCircle({ id: 'peak', center: [2, 2], radiusPx: 6 })\n  .build();\nconst { x, y, padding } = scene.viewport;\nconst viewport = fitViewport({ x, y }, { width: scene.width, height: scene.height, padding: padding[0] });\nreturn hitTestScene(scene, toViewportPoint(viewport, [2, 2]), 10);",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả HitTestResult."
             },
             {
               "id": "faststats-getscenelatexlabels",
@@ -4145,7 +6357,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "compute",
@@ -4165,40 +6377,32 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { getSceneLatexLabels } from 'faststats';",
-                "parameters": [],
+                "signature": "getSceneLatexLabels(scene: SceneIR): readonly LatexLabel[]",
+                "parameters": [
+                  {
+                    "name": "scene",
+                    "type": "SceneIR",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "readonly LatexLabel[]"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "readonly LatexLabel[]",
-                "fields": [
-                  {
-                    "name": "id",
-                    "type": "Identifier | undefined",
-                    "optional": true
-                  },
-                  {
-                    "name": "layerId",
-                    "type": "string"
-                  },
-                  {
-                    "name": "latex",
-                    "type": "string"
-                  },
-                  {
-                    "name": "text",
-                    "type": "string"
-                  },
-                  {
-                    "name": "pixel",
-                    "type": "Point2D"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createSceneBuilder, getSceneLatexLabels } from 'faststats/ir';\nconst scene = createSceneBuilder({ width: 500, height: 300 })\n  .setViewport({ x: [0, 10], y: [0, 10] })\n  .addText({ id: 'mu_lbl', at: [5, 8], text: 'mu = 5.0', latex: '\\\\mu = 5.0' })\n  .build();\nconst labels = getSceneLatexLabels(scene);\nreturn { labelCount: labels.length, latex: labels[0]?.latex };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly LatexLabel[]."
             },
             {
               "id": "faststats-rendersvg",
@@ -4210,13 +6414,13 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats/svg"
               ],
-              "entryPointRole": "core",
+              "importSource": "/svg",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "render",
                 "targetObject": "Svg"
               },
-              "summary": "Biểu tượng function thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"faststats/svg\".",
+              "summary": "Dựng SceneIR rồi xuất SVG bằng renderSvg.",
               "definition": "Thuộc hợp đồng công khai (faststats/svg) của faststats v2.0.0.",
               "modules": [
                 {
@@ -4226,18 +6430,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { renderSvg } from 'faststats/svg';",
-                "parameters": [],
+                "signature": "renderSvg(scene: SceneIR, options?: SvgRenderOptions): string",
+                "parameters": [
+                  {
+                    "name": "scene",
+                    "type": "SceneIR",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "SvgRenderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
                 "kind": "svg",
                 "typeName": "string",
                 "fields": [],
-                "consumerHint": "Trả về chuỗi <svg> an toàn (không script inline); khuyên dùng SceneIR từ buildScene() khi cần đồng bộ đa nền tảng."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Chuỗi <svg> hoàn chỉnh; nhúng trực tiếp hoặc ghi ra tệp."
               },
-              "exampleCode": "import { createSeries } from 'faststats';\nimport { renderSvg } from 'faststats/svg';\nconst pressure = createSeries('barometer_hpa', [\n  { t: 1, y: 1012 },\n  { t: 2, y: 1015 },\n  { t: 3, y: 1011 },\n  { t: 4, y: 1009 },\n]);\nconst svg = renderSvg(pressure, { theme: 'swiss-editorial', className: 'pressure-chart' });\nreturn { hasSvgTag: svg.includes('<svg'), length: svg.length };",
-              "exampleCaption": "Đầu vào: tham số mẫu của renderSvg → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
+              "exampleCode": "import { createSeries } from 'faststats';\nimport { buildScene, chartLayer, fitViewport } from 'faststats/ir';\nimport { renderSvg } from 'faststats/svg';\nconst pressure = createSeries('barometer_hpa', [{ t: 1, y: 1012 }, { t: 2, y: 1015 }, { t: 3, y: 1009 }]);\nconst viewport = fitViewport({ x: [0, 4], y: [1005, 1018] }, { width: 480, height: 300 });\nconst scene = buildScene([chartLayer(pressure, 'line', viewport)], { width: 480, height: 300, bounds: viewport.bounds });\nreturn renderSvg(scene, { themeId: 'swiss-editorial' });",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
             },
             {
               "id": "faststats-svgdriver",
@@ -4249,13 +6473,13 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats/svg"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/svg",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "render",
                 "targetObject": "SvgDriver"
               },
-              "summary": "Biểu tượng class thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"faststats/svg\".",
+              "summary": "Dùng SvgDriver với tùy chọn mặc định cho SceneIR.",
               "definition": "Thuộc hợp đồng công khai (faststats/svg) của faststats v2.0.0.",
               "modules": [
                 {
@@ -4265,17 +6489,37 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SvgDriver } from 'faststats/svg';",
-                "parameters": []
+                "signature": "new SvgDriver(defaultOptions?: SvgRenderOptions)",
+                "parameters": [
+                  {
+                    "name": "defaultOptions",
+                    "type": "SvgRenderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "SvgDriver"
               },
               "outputContract": {
                 "kind": "svg",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Trả về chuỗi <svg> an toàn (không script inline); khuyên dùng SceneIR từ buildScene() khi cần đồng bộ đa nền tảng."
+                "typeName": "SvgDriver",
+                "fields": [
+                  {
+                    "name": "renderToString",
+                    "type": "(scene: SceneIR, options?: SvgRenderOptions | undefined) => string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Chuỗi <svg> hoàn chỉnh; nhúng trực tiếp hoặc ghi ra tệp."
               },
-              "exampleCode": "import { createRaw } from 'faststats';\nimport { SvgDriver } from 'faststats/svg';\nconst driver = new SvgDriver({ theme: 'nordic-textbook', includeBackground: true });\nconst depths = createRaw('ocean_depths_m', [120, 145, 160, 138, 172, 155]);\nconst svg = driver.renderToString(depths, { ariaLabel: 'Ocean depth histogram' });\nreturn { isSvg: svg.startsWith('<svg'), length: svg.length };",
-              "exampleCaption": "Đầu vào: tham số mẫu của SvgDriver → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
+              "exampleCode": "import { createSeries } from 'faststats';\nimport { buildScene, chartLayer, fitViewport } from 'faststats/ir';\nimport { SvgDriver } from 'faststats/svg';\nconst pressure = createSeries('barometer_hpa', [{ t: 1, y: 1012 }, { t: 2, y: 1015 }, { t: 3, y: 1009 }]);\nconst viewport = fitViewport({ x: [0, 4], y: [1005, 1018] }, { width: 480, height: 300 });\nconst scene = buildScene([chartLayer(pressure, 'line', viewport)], { width: 480, height: 300, bounds: viewport.bounds });\nconst driver = new SvgDriver({ background: '#ffffff' });\nreturn driver.renderToString(scene, { description: 'Kết xuất từ SvgDriver' });",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
             }
           ]
         },
@@ -4295,7 +6539,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "format",
@@ -4315,18 +6559,32 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { encodeJson } from 'faststats';",
-                "parameters": [],
+                "signature": "encodeJson(target: unknown): string",
+                "parameters": [
+                  {
+                    "name": "target",
+                    "type": "unknown",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "string",
                 "typeName": "string",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createFreq } from 'faststats';\nimport { encodeJson } from 'faststats/serialization';\nconst freq = createFreq('dice_rolls', [{ value: 1, freq: 4 }, { value: 6, freq: 7 }]);\nconst json = encodeJson(freq);\nreturn { length: json.length, hasId: json.includes('dice_rolls') };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: string (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
             },
             {
               "id": "faststats-decodejson",
@@ -4339,7 +6597,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "format",
@@ -4359,18 +6617,32 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { decodeJson } from 'faststats';",
-                "parameters": [],
+                "signature": "decodeJson(json: string): Readonly<T>",
+                "parameters": [
+                  {
+                    "name": "json",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Readonly<T>"
               },
               "outputContract": {
                 "kind": "json",
                 "typeName": "Readonly<T>",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw } from 'faststats';\nimport { encodeJson, decodeJson } from 'faststats/serialization';\nconst original = createRaw('wind_gusts', [24, 31, 28, 35]);\nconst decoded = decodeJson(encodeJson(original));\nreturn { id: decoded.id, count: decoded.values.length };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Readonly<T> (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<T>."
             },
             {
               "id": "faststats-exporttable",
@@ -4383,7 +6655,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "format",
@@ -4403,8 +6675,21 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { exportTable } from 'faststats';",
-                "parameters": [],
+                "signature": "exportTable(records: readonly Record<string, string | number | boolean | null>[], options?: TableOptions): Table",
+                "parameters": [
+                  {
+                    "name": "records",
+                    "type": "readonly Record<string, string | number | boolean | null>[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "TableOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Table"
               },
               "outputContract": {
@@ -4413,7 +6698,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'table'"
+                    "type": "\"table\""
                   },
                   {
                     "name": "headers",
@@ -4424,10 +6709,21 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly (readonly (string | number | boolean | null)[])[]"
                   }
                 ],
-                "consumerHint": "Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "headers",
+                    "rows"
+                  ]
+                },
+                "consumerHint": "Dữ liệu bảng để hiển thị hoặc xuất CSV/Markdown."
               },
               "exampleCode": "import { exportTable } from 'faststats/serialization';\nconst table = exportTable(\n  [\n    { metric: 'Mean', value: 74.5 },\n    { metric: 'Median', value: 76.0 },\n  ],\n  { columns: ['metric', 'value'], headers: ['Statistic', 'Score'] },\n);\nreturn { kind: table.kind, rows: table.rows.length, headers: table.headers };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Table."
             },
             {
               "id": "faststats-exportdelimited",
@@ -4440,7 +6736,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "format",
@@ -4460,31 +6756,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { exportDelimited } from 'faststats';",
-                "parameters": [],
+                "signature": "exportDelimited(tableOrRecords: Table | readonly Record<string, string | number | boolean | null>[], options?: DelimitedOptions): string",
+                "parameters": [
+                  {
+                    "name": "tableOrRecords",
+                    "type": "Table | readonly Record<string, string | number | boolean | null>[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DelimitedOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
-                "kind": "table",
+                "kind": "string",
                 "typeName": "string",
-                "fields": [
-                  {
-                    "name": "kind",
-                    "type": "'table'"
-                  },
-                  {
-                    "name": "columns",
-                    "type": "readonly TableColumn[]"
-                  },
-                  {
-                    "name": "rows",
-                    "type": "readonly Record<string, unknown>[]"
-                  }
-                ],
-                "consumerHint": "Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book."
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { exportDelimited } from 'faststats/serialization';\nconst csv = exportDelimited(\n  [\n    { city: 'Hanoi', meanTemp: 23.6, humidity: 78 },\n    { city: 'Danang', meanTemp: 25.8, humidity: 81 },\n  ],\n  { delimiter: ',', includeHeader: true },\n);\nreturn { lines: csv.trim().split('\\n').length };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
             },
             {
               "id": "faststats-exportforplotengine",
@@ -4497,7 +6800,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "format",
@@ -4517,8 +6820,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { exportForPlotEngine } from 'faststats';",
-                "parameters": [],
+                "signature": "exportForPlotEngine(ds: Dataset, kind: ChartKind, opts?: PlotEngineExportOptions): PlotEnginePayload",
+                "parameters": [
+                  {
+                    "name": "ds",
+                    "type": "Dataset",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "kind",
+                    "type": "ChartKind",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "opts",
+                    "type": "PlotEngineExportOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "PlotEnginePayload"
               },
               "outputContract": {
@@ -4527,7 +6849,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'plot-engine-export'"
+                    "type": "\"plot-engine-export\""
                   },
                   {
                     "name": "chartKind",
@@ -4539,17 +6861,30 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "datasetKind",
-                    "type": "Dataset['kind']"
+                    "type": "\"raw\" | \"freq\" | \"grouped\" | \"categorical\" | \"bivariate\" | \"contingency\" | \"series\" | \"multi-series\" | \"rv\""
                   },
                   {
                     "name": "scene",
                     "type": "SceneIR"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "chartKind",
+                    "datasetId",
+                    "datasetKind",
+                    "scene"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createRaw } from 'faststats';\nimport { exportForPlotEngine } from 'faststats/serialization';\nconst heights = createRaw('pine_heights_m', [12.1, 14.4, 15.8, 13.5, 16.2, 14.9]);\nconst payload = exportForPlotEngine(heights, 'histogram', { title: 'Pine Stand Heights' });\nreturn { kind: payload.kind, chartKind: payload.chartKind, layers: payload.scene.layers.length };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PlotEnginePayload (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả PlotEnginePayload."
             },
             {
               "id": "faststats-formatnumber",
@@ -4561,7 +6896,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "format",
@@ -4577,18 +6912,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { formatNumber } from 'faststats';",
-                "parameters": [],
+                "signature": "formatNumber(value: number, options?: FormatNumberOptions): string",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "number",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "FormatNumberOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
-                "kind": "error",
+                "kind": "string",
                 "typeName": "string",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { formatNumber } from 'faststats';\nconst formatted = formatNumber(3.1415926, { precision: 3, locale: 'en', trimTrailingZeros: true });\nreturn { formatted };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
             },
             {
               "id": "faststats-formatsymbolicsteps",
@@ -4600,7 +6955,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "format",
@@ -4616,8 +6971,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { formatSymbolicSteps } from 'faststats';",
-                "parameters": [],
+                "signature": "formatSymbolicSteps(operation: string, inputs: Readonly<Record<string, unknown>>, result: number | string): SymbolicStepsResult",
+                "parameters": [
+                  {
+                    "name": "operation",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "inputs",
+                    "type": "Readonly<Record<string, unknown>>",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "result",
+                    "type": "number | string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "SymbolicStepsResult"
               },
               "outputContract": {
@@ -4626,7 +7000,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'symbolic-steps'"
+                    "type": "\"symbolic-steps\""
                   },
                   {
                     "name": "operation",
@@ -4638,13 +7012,25 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "result",
-                    "type": "number | string"
+                    "type": "string | number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "operation",
+                    "steps",
+                    "result"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { formatSymbolicSteps } from 'faststats';\nconst steps = formatSymbolicSteps('sample_mean', { sum: 245, n: 5 }, 49);\nreturn { kind: steps.kind, stepCount: steps.steps.length, result: steps.result };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SymbolicStepsResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả SymbolicStepsResult."
             }
           ]
         }
@@ -4672,7 +7058,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "sdk",
@@ -4688,18 +7074,25 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { VERSION } from 'faststats';",
+                "signature": "const VERSION: \"2.0.0\"",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "\"2.0.0\""
               },
               "outputContract": {
-                "kind": "json",
-                "typeName": "readonly constant",
+                "kind": "string",
+                "typeName": "\"2.0.0\"",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { VERSION, requireVersion } from 'faststats';\nconst major = Number(VERSION.split('.')[0]);\nrequireVersion(VERSION);\nreturn { version: VERSION, major };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả \"2.0.0\"."
             },
             {
               "id": "faststats-version-date",
@@ -4711,7 +7104,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "sdk",
@@ -4727,18 +7120,25 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { VERSION_DATE } from 'faststats';",
+                "signature": "const VERSION_DATE: \"2026-12-05\"",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "\"2026-12-05\""
               },
               "outputContract": {
-                "kind": "json",
-                "typeName": "readonly constant",
+                "kind": "string",
+                "typeName": "\"2026-12-05\"",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { VERSION_DATE } from 'faststats';\nconst [year, month, day] = VERSION_DATE.split('-').map(Number);\nreturn { versionDate: VERSION_DATE, year, month, day };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả \"2026-12-05\"."
             },
             {
               "id": "faststats-requireversion",
@@ -4750,7 +7150,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "sdk",
@@ -4766,18 +7166,32 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { requireVersion } from 'faststats';",
-                "parameters": [],
+                "signature": "requireVersion(minVersion: string): void",
+                "parameters": [
+                  {
+                    "name": "minVersion",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "void"
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "void",
                 "typeName": "void",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "undefined"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { requireVersion, VERSION } from 'faststats';\nrequireVersion('2.0.0');\nreturn { verifiedMin: '2.0.0', current: VERSION };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: void (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả void."
             },
             {
               "id": "faststats-configureglobal",
@@ -4789,7 +7203,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "sdk",
@@ -4805,8 +7219,15 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { configureGlobal } from 'faststats';",
-                "parameters": [],
+                "signature": "configureGlobal(options: GlobalSetupOptions): ContextSettings",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "GlobalSetupOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ContextSettings"
               },
               "outputContract": {
@@ -4815,7 +7236,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "locale",
-                    "type": "'vi' | 'en'"
+                    "type": "\"vi\" | \"en\""
                   },
                   {
                     "name": "theme",
@@ -4826,10 +7247,21 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "locale",
+                    "theme",
+                    "tolerance"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { configureGlobal, getGlobalSetup } from 'faststats';\nconst updated = configureGlobal({ locale: 'en', tolerance: 1e-9 });\nconst current = getGlobalSetup();\nreturn { locale: updated.locale, tolerance: current.tolerance };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContextSettings (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ContextSettings."
             },
             {
               "id": "faststats-getglobalsetup",
@@ -4841,7 +7273,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "sdk",
@@ -4857,7 +7289,7 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { getGlobalSetup } from 'faststats';",
+                "signature": "getGlobalSetup(): ContextSettings",
                 "parameters": [],
                 "returnType": "ContextSettings"
               },
@@ -4867,7 +7299,7 @@ export const faststatsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "locale",
-                    "type": "'vi' | 'en'"
+                    "type": "\"vi\" | \"en\""
                   },
                   {
                     "name": "theme",
@@ -4878,10 +7310,21 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "locale",
+                    "theme",
+                    "tolerance"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { getGlobalSetup } from 'faststats';\nconst setup = getGlobalSetup();\nreturn { locale: setup.locale, theme: setup.theme, tolerance: setup.tolerance };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContextSettings (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ContextSettings."
             },
             {
               "id": "faststats-faststatscontext",
@@ -4893,7 +7336,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "sdk",
@@ -4909,17 +7352,73 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FastStatsContext } from 'faststats';",
-                "parameters": []
+                "signature": "new FastStatsContext(options?: ContextOptions)",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "ContextOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "FastStatsContext"
               },
               "outputContract": {
                 "kind": "json",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "typeName": "FastStatsContext",
+                "fields": [
+                  {
+                    "name": "register",
+                    "type": "(entity: T) => T"
+                  },
+                  {
+                    "name": "set",
+                    "type": "(id: string, entity: T) => T"
+                  },
+                  {
+                    "name": "get",
+                    "type": "(id: string) => T | undefined"
+                  },
+                  {
+                    "name": "has",
+                    "type": "(id: string) => boolean"
+                  },
+                  {
+                    "name": "delete",
+                    "type": "(id: string) => boolean"
+                  },
+                  {
+                    "name": "list",
+                    "type": "() => readonly string[]"
+                  },
+                  {
+                    "name": "clear",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "clone",
+                    "type": "() => FastStatsContext<T>"
+                  },
+                  {
+                    "name": "configure",
+                    "type": "(options: ContextOptions) => ContextSettings"
+                  },
+                  {
+                    "name": "getSettings",
+                    "type": "() => ContextSettings"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { FastStatsContext, createRaw } from 'faststats';\nconst ctx = new FastStatsContext({ locale: 'en', theme: 'nordic-textbook' });\nconst ds = createRaw('soil_ph', [6.4, 6.8, 6.5, 7.1]);\nctx.register(ds);\nreturn { hasDs: ctx.has('soil_ph'), ids: ctx.list() };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: unknown (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FastStatsContext."
             },
             {
               "id": "faststats-createcontext",
@@ -4931,7 +7430,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "sdk",
@@ -4947,17 +7446,73 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createContext } from 'faststats';",
-                "parameters": []
+                "signature": "createContext(options?: ContextOptions): FastStatsContext<T>",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "ContextOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "FastStatsContext<T>"
               },
               "outputContract": {
                 "kind": "json",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "typeName": "FastStatsContext<T>",
+                "fields": [
+                  {
+                    "name": "register",
+                    "type": "(entity: T) => T"
+                  },
+                  {
+                    "name": "set",
+                    "type": "(id: string, entity: T) => T"
+                  },
+                  {
+                    "name": "get",
+                    "type": "(id: string) => T | undefined"
+                  },
+                  {
+                    "name": "has",
+                    "type": "(id: string) => boolean"
+                  },
+                  {
+                    "name": "delete",
+                    "type": "(id: string) => boolean"
+                  },
+                  {
+                    "name": "list",
+                    "type": "() => readonly string[]"
+                  },
+                  {
+                    "name": "clear",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "clone",
+                    "type": "() => FastStatsContext<T>"
+                  },
+                  {
+                    "name": "configure",
+                    "type": "(options: ContextOptions) => ContextSettings"
+                  },
+                  {
+                    "name": "getSettings",
+                    "type": "() => ContextSettings"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createContext, createFreq } from 'faststats';\nconst labCtx = createContext({ theme: 'swiss-editorial', locale: 'en' });\nconst defects = createFreq('pcb_defects', [{ value: 0, freq: 85 }, { value: 1, freq: 12 }, { value: 2, freq: 3 }]);\nlabCtx.register(defects);\nreturn { stored: labCtx.get('pcb_defects')?.id, theme: labCtx.getSettings().theme };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: unknown (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FastStatsContext<T>."
             },
             {
               "id": "faststats-defaultcontext",
@@ -4969,7 +7524,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "sdk",
@@ -4985,18 +7540,66 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { defaultContext } from 'faststats';",
+                "signature": "const defaultContext: FastStatsContext<BaseEntity<CoreEntityKind>>",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "FastStatsContext<BaseEntity<CoreEntityKind>>"
               },
               "outputContract": {
                 "kind": "json",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "typeName": "FastStatsContext<BaseEntity<CoreEntityKind>>",
+                "fields": [
+                  {
+                    "name": "register",
+                    "type": "(entity: BaseEntity<CoreEntityKind>) => BaseEntity<CoreEntityKind>"
+                  },
+                  {
+                    "name": "set",
+                    "type": "(id: string, entity: BaseEntity<CoreEntityKind>) => BaseEntity<CoreEntityKind>"
+                  },
+                  {
+                    "name": "get",
+                    "type": "(id: string) => BaseEntity<CoreEntityKind> | undefined"
+                  },
+                  {
+                    "name": "has",
+                    "type": "(id: string) => boolean"
+                  },
+                  {
+                    "name": "delete",
+                    "type": "(id: string) => boolean"
+                  },
+                  {
+                    "name": "list",
+                    "type": "() => readonly string[]"
+                  },
+                  {
+                    "name": "clear",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "clone",
+                    "type": "() => FastStatsContext<BaseEntity<CoreEntityKind>>"
+                  },
+                  {
+                    "name": "configure",
+                    "type": "(options: ContextOptions) => ContextSettings"
+                  },
+                  {
+                    "name": "getSettings",
+                    "type": "() => ContextSettings"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { defaultContext, createRaw } from 'faststats';\nconst weights = createRaw('package_weights_g', [498, 502, 500, 499, 501]);\ndefaultContext.set('package_weights_g', weights);\nconst exists = defaultContext.has('package_weights_g');\ndefaultContext.delete('package_weights_g');\nreturn { registeredAndCleaned: exists && !defaultContext.has('package_weights_g') };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FastStatsContext<BaseEntity<CoreEntityKind>>."
             },
             {
               "id": "faststats-default-meta",
@@ -5008,7 +7611,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "sdk",
@@ -5024,18 +7627,52 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DEFAULT_META } from 'faststats';",
+                "signature": "const DEFAULT_META: Readonly<{ title: string; unit: string; source: string; locale: \"vi\" | \"en\"; precision: number; }>",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "Readonly<{ title: string; unit: string; source: string; locale: \"vi\" | \"en\"; precision: number; }>"
               },
               "outputContract": {
                 "kind": "json",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "typeName": "Readonly<{ title: string; unit: string; source: string; locale: \"vi\" | \"en\"; precision: number; }>",
+                "fields": [
+                  {
+                    "name": "title",
+                    "type": "string"
+                  },
+                  {
+                    "name": "unit",
+                    "type": "string"
+                  },
+                  {
+                    "name": "source",
+                    "type": "string"
+                  },
+                  {
+                    "name": "locale",
+                    "type": "\"vi\" | \"en\""
+                  },
+                  {
+                    "name": "precision",
+                    "type": "number"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "title",
+                    "unit",
+                    "source",
+                    "locale",
+                    "precision"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { DEFAULT_META, createRaw } from 'faststats';\nconst temps = createRaw('ambient_temps', [21.4, 22.1, 20.8, 23.0], {\n  meta: { ...DEFAULT_META, title: 'Lab Temperatures', unit: 'C' },\n});\nreturn { precision: DEFAULT_META.precision, title: temps.meta.title };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ title: string; unit: string; source: string; locale: \"vi\" | \"en\"; precision: number; }>."
             },
             {
               "id": "faststats-epsilon",
@@ -5047,7 +7684,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "sdk",
@@ -5063,18 +7700,25 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { EPSILON } from 'faststats';",
+                "signature": "const EPSILON: 1e-12",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "1e-12"
               },
               "outputContract": {
-                "kind": "json",
-                "typeName": "readonly constant",
+                "kind": "number",
+                "typeName": "1e-12",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { EPSILON, createRaw, statMean } from 'faststats';\nconst readings = createRaw('scale_zero', [0.0000000000001, -0.0000000000001, 0]);\nconst mean = statMean(readings);\nreturn { isZeroWithinEps: Math.abs(mean) < EPSILON, epsilon: EPSILON };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả 1e-12."
             }
           ]
         },
@@ -5093,7 +7737,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "theme",
@@ -5109,18 +7753,32 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { relativeLuminance } from 'faststats/themes';",
-                "parameters": [],
+                "signature": "relativeLuminance(hex: string): number",
+                "parameters": [
+                  {
+                    "name": "hex",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { relativeLuminance } from 'faststats/themes';\nconst lumWhite = relativeLuminance('#ffffff');\nconst lumNavy = relativeLuminance('#1e3a8a');\nreturn { lumWhite, lumNavy };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-contrastratio",
@@ -5132,7 +7790,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "theme",
@@ -5148,18 +7806,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { contrastRatio } from 'faststats/themes';",
-                "parameters": [],
+                "signature": "contrastRatio(fg: string, bg: string): number",
+                "parameters": [
+                  {
+                    "name": "fg",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "bg",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { contrastRatio } from 'faststats/themes';\nconst ratio = contrastRatio('#0f172a', '#ffffff');\nreturn { ratio, meetsWCAG_AA: ratio >= 4.5 };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "faststats-resolvecontrastsafecolor",
@@ -5171,7 +7849,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "theme",
@@ -5187,18 +7865,50 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { resolveContrastSafeColor } from 'faststats/themes';",
-                "parameters": [],
+                "signature": "resolveContrastSafeColor(preferred: string, fallback: string, background: string, minRatio?: number): string",
+                "parameters": [
+                  {
+                    "name": "preferred",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "fallback",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "background",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "minRatio",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "string",
                 "typeName": "string",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { resolveContrastSafeColor } from 'faststats/themes';\nconst safeInk = resolveContrastSafeColor('#cbd5e1', '#0f172a', '#ffffff', 4.5);\nreturn { safeInk };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
             },
             {
               "id": "faststats-gettheme",
@@ -5210,7 +7920,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "theme",
@@ -5226,8 +7936,15 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { getTheme } from 'faststats/themes';",
-                "parameters": [],
+                "signature": "getTheme(id: string): ThemeSpec",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ThemeSpec"
               },
               "outputContract": {
@@ -5251,10 +7968,22 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "ThemeSlots"
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "id",
+                    "meta",
+                    "showBackground",
+                    "slots"
+                  ]
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
               },
               "exampleCode": "import { getTheme } from 'faststats/themes';\nconst theme = getTheme('blueprint-cad');\nreturn { id: theme.id, mode: theme.meta.mode, primary: theme.slots.primary };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ThemeSpec."
             },
             {
               "id": "faststats-definetheme",
@@ -5266,7 +7995,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "theme",
@@ -5282,8 +8011,21 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { defineTheme } from 'faststats/themes';",
-                "parameters": [],
+                "signature": "defineTheme(id: string, spec: ThemeSpec): ThemeSpec",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "spec",
+                    "type": "ThemeSpec",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ThemeSpec"
               },
               "outputContract": {
@@ -5307,10 +8049,22 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "ThemeSlots"
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "id",
+                    "meta",
+                    "showBackground",
+                    "slots"
+                  ]
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
               },
               "exampleCode": "import { defineTheme, getTheme } from 'faststats/themes';\nconst base = getTheme('nordic-textbook');\nconst custom = defineTheme('ocean-observatory', {\n  ...base,\n  id: 'ocean-observatory',\n  meta: { ...base.meta, name: 'Ocean Observatory' },\n});\nreturn { id: custom.id, name: custom.meta.name };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ThemeSpec."
             },
             {
               "id": "faststats-resolvetheme",
@@ -5322,7 +8076,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "theme",
@@ -5338,17 +8092,60 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { resolveTheme } from 'faststats/themes';",
-                "parameters": []
+                "signature": "resolveTheme(themeOrId?: string | ThemeSpec, overrides?: Partial<Omit<ThemeSpec, 'slots'>> & { readonly slots?: Partial<ThemeSpec['slots']>; }): ThemeSpec",
+                "parameters": [
+                  {
+                    "name": "themeOrId",
+                    "type": "string | ThemeSpec",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "overrides",
+                    "type": "Partial<Omit<ThemeSpec, 'slots'>> & { readonly slots?: Partial<ThemeSpec['slots']>; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "ThemeSpec"
               },
               "outputContract": {
                 "kind": "theme",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "typeName": "ThemeSpec",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "ThemeMeta"
+                  },
+                  {
+                    "name": "showBackground",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "slots",
+                    "type": "ThemeSlots"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "id",
+                    "meta",
+                    "showBackground",
+                    "slots"
+                  ]
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
               },
               "exampleCode": "import { resolveTheme } from 'faststats/themes';\nconst customized = resolveTheme('swiss-editorial', {\n  showBackground: false,\n  slots: { primary: '#0369a1' },\n});\nreturn { id: customized.id, primary: customized.slots.primary, showBg: customized.showBackground };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ThemeSpec."
             },
             {
               "id": "faststats-withtheme",
@@ -5360,7 +8157,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "theme",
@@ -5376,18 +8173,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { withTheme } from 'faststats/themes';",
-                "parameters": [],
+                "signature": "withTheme(themeOrId: string | ThemeSpec, fn: (active: ThemeSpec) => T): T",
+                "parameters": [
+                  {
+                    "name": "themeOrId",
+                    "type": "string | ThemeSpec",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "fn",
+                    "type": "(active: ThemeSpec) => T",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "T"
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "json",
                 "typeName": "T",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "any"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { withTheme } from 'faststats/themes';\nconst paletteSize = withTheme('risograph-studio', (active) => active.slots.series.length);\nreturn { paletteSize };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả T."
             },
             {
               "id": "faststats-tothemecssvars",
@@ -5399,7 +8216,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "theme",
@@ -5415,18 +8232,32 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { toThemeCssVars } from 'faststats/themes';",
-                "parameters": [],
+                "signature": "toThemeCssVars(themeOrId?: string | ThemeSpec): Readonly<Record<string, string>>",
+                "parameters": [
+                  {
+                    "name": "themeOrId",
+                    "type": "string | ThemeSpec",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Readonly<Record<string, string>>"
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "json",
                 "typeName": "Readonly<Record<string, string>>",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { toThemeCssVars } from 'faststats/themes';\nconst vars = toThemeCssVars('exam-universal');\nreturn { varCount: Object.keys(vars).length, inkVar: vars['--fs-ink'] ?? Object.values(vars)[0] };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<Record<string, string>>."
             },
             {
               "id": "faststats-theme-ids",
@@ -5438,7 +8269,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "theme",
@@ -5454,18 +8285,25 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { THEME_IDS } from 'faststats/themes';",
+                "signature": "const THEME_IDS: readonly ThemeId[]",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "readonly ThemeId[]"
               },
               "outputContract": {
-                "kind": "theme",
-                "typeName": "readonly constant",
+                "kind": "json",
+                "typeName": "readonly ThemeId[]",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { THEME_IDS } from 'faststats/themes';\nreturn { count: THEME_IDS.length, firstThree: THEME_IDS.slice(0, 3) };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly ThemeId[]."
             },
             {
               "id": "faststats-themes",
@@ -5477,11 +8315,11 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "theme",
-                "targetObject": "readonly constant"
+                "targetObject": "Readonly<Record<ThemeId, ThemeSpec>>"
               },
               "summary": "Biểu tượng const thuộc nhóm Theme & Màu sắc WCAG, export từ \"faststats/themes\".",
               "definition": "Thuộc hợp đồng công khai (faststats/themes) của faststats v2.0.0.",
@@ -5493,18 +8331,87 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { THEMES } from 'faststats/themes';",
+                "signature": "const THEMES: Readonly<Record<ThemeId, ThemeSpec>>",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "Readonly<Record<ThemeId, ThemeSpec>>"
               },
               "outputContract": {
                 "kind": "theme",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "typeName": "Readonly<Record<ThemeId, ThemeSpec>>",
+                "fields": [
+                  {
+                    "name": "sgk-vietnam",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "nordic-textbook",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "ams-classic",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "swiss-editorial",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "architect-sketch",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "blueprint-cad",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "chalkboard-atelier",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "cinema-dark",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "obsidian-glass",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "risograph-studio",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "manuscript-parchment",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "exam-universal",
+                    "type": "ThemeSpec"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "sgk-vietnam",
+                    "nordic-textbook",
+                    "ams-classic",
+                    "swiss-editorial",
+                    "architect-sketch",
+                    "blueprint-cad",
+                    "chalkboard-atelier",
+                    "cinema-dark",
+                    "obsidian-glass",
+                    "risograph-studio",
+                    "manuscript-parchment",
+                    "exam-universal"
+                  ]
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
               },
               "exampleCode": "import { THEMES } from 'faststats/themes';\nconst darkThemes = Object.values(THEMES).filter((t) => t.meta.mode === 'dark').map((t) => t.id);\nreturn { totalThemes: Object.keys(THEMES).length, darkThemes };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<Record<ThemeId, ThemeSpec>>."
             }
           ]
         },
@@ -5524,11 +8431,11 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/errors"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/errors",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "error",
-                "targetObject": "value is FastStatsError"
+                "targetObject": "boolean"
               },
               "summary": "Biểu tượng function thuộc nhóm Lỗi, Kiểm định & Chẩn đoán, export từ \"faststats\".",
               "definition": "Thuộc hợp đồng công khai (faststats) của faststats v2.0.0.",
@@ -5544,18 +8451,32 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { isFastStatsError } from 'faststats';",
-                "parameters": [],
-                "returnType": "value is FastStatsError"
+                "signature": "isFastStatsError(value: unknown): boolean",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "unknown",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "boolean"
               },
               "outputContract": {
-                "kind": "error",
-                "typeName": "value is FastStatsError",
+                "kind": "boolean",
+                "typeName": "boolean",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
               },
               "exampleCode": "import { FastStatsError, FASTSTATS_ERROR_CODES, isFastStatsError } from 'faststats/errors';\nconst err = new FastStatsError(FASTSTATS_ERROR_CODES.NOT_FOUND, 'get', 'Dataset not found.');\nreturn { isFsErr: isFastStatsError(err), isPlainErr: isFastStatsError(new Error('plain')) };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
             },
             {
               "id": "faststats-isfaststatserrorcode",
@@ -5568,11 +8489,11 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/errors"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/errors",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "error",
-                "targetObject": "value is ErrorCode"
+                "targetObject": "boolean"
               },
               "summary": "Biểu tượng function thuộc nhóm Lỗi, Kiểm định & Chẩn đoán, export từ \"faststats\".",
               "definition": "Thuộc hợp đồng công khai (faststats) của faststats v2.0.0.",
@@ -5588,18 +8509,32 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { isFastStatsErrorCode } from 'faststats';",
-                "parameters": [],
-                "returnType": "value is ErrorCode"
+                "signature": "isFastStatsErrorCode(value: unknown): boolean",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "unknown",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "boolean"
               },
               "outputContract": {
-                "kind": "error",
-                "typeName": "value is ErrorCode",
+                "kind": "boolean",
+                "typeName": "boolean",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
               },
               "exampleCode": "import { isFastStatsErrorCode } from 'faststats/errors';\nreturn { valid: isFastStatsErrorCode('WRONG_KIND'), invalid: isFastStatsErrorCode('UNKNOWN_99') };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
             },
             {
               "id": "faststats-faststats-error-codes",
@@ -5612,7 +8547,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/errors"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/errors",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "error",
@@ -5632,18 +8567,101 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FASTSTATS_ERROR_CODES } from 'faststats';",
+                "signature": "const FASTSTATS_ERROR_CODES: Readonly<Record<ErrorCode, ErrorCode>>",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "Readonly<Record<ErrorCode, ErrorCode>>"
               },
               "outputContract": {
-                "kind": "error",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "kind": "json",
+                "typeName": "Readonly<Record<ErrorCode, ErrorCode>>",
+                "fields": [
+                  {
+                    "name": "INVALID_OPTION",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "INVALID_ID",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "MISSING_FIELD",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "NOT_FOUND",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "DUPLICATE_ID",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "WRONG_KIND",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "INVALID_INPUT",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "PARSE_ERROR",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "COMPUTATION_FAILED",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "LIMIT_EXCEEDED",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "ABORTED",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "IO_ERROR",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "INVALID_SCENE",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "SCHEMA_VERSION_UNSUPPORTED",
+                    "type": "ErrorCode"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "INVALID_OPTION",
+                    "INVALID_ID",
+                    "MISSING_FIELD",
+                    "NOT_FOUND",
+                    "DUPLICATE_ID",
+                    "WRONG_KIND",
+                    "INVALID_INPUT",
+                    "PARSE_ERROR",
+                    "COMPUTATION_FAILED",
+                    "LIMIT_EXCEEDED",
+                    "ABORTED",
+                    "IO_ERROR",
+                    "INVALID_SCENE",
+                    "SCHEMA_VERSION_UNSUPPORTED",
+                    "PACKAGE_ID_MISMATCH",
+                    "INVALID_CANVAS_TARGET",
+                    "UNSUPPORTED_LAYER",
+                    "RENDER_FAILED"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { FASTSTATS_ERROR_CODES } from 'faststats/errors';\nconst codes = Object.keys(FASTSTATS_ERROR_CODES);\nreturn { count: codes.length, sampleCode: FASTSTATS_ERROR_CODES.INVALID_INPUT };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<Record<ErrorCode, ErrorCode>>."
             },
             {
               "id": "faststats-faststatserror",
@@ -5656,7 +8674,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/errors"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/errors",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "error",
@@ -5676,17 +8694,67 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FastStatsError } from 'faststats';",
-                "parameters": []
+                "signature": "new FastStatsError(code: ErrorCode, operation: string, message: string, details?: ErrorDetails)",
+                "parameters": [
+                  {
+                    "name": "code",
+                    "type": "ErrorCode",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "operation",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "details",
+                    "type": "ErrorDetails",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "FastStatsError"
               },
               "outputContract": {
                 "kind": "error",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "typeName": "FastStatsError",
+                "fields": [
+                  {
+                    "name": "code",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "operation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "details",
+                    "type": "Readonly<Record<string, unknown>> | undefined"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "code",
+                    "operation",
+                    "details"
+                  ]
+                },
+                "consumerHint": "Bắt lỗi theo trường code của package."
               },
               "exampleCode": "import { FastStatsError, FASTSTATS_ERROR_CODES } from 'faststats/errors';\nconst err = new FastStatsError(\n  FASTSTATS_ERROR_CODES.INVALID_OPTION,\n  'statQuantile',\n  'Quantile probability p must be in [0, 1].',\n  { received: 1.4 },\n);\nreturn { code: err.code, operation: err.operation };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FastStatsError."
             }
           ]
         },
@@ -5707,7 +8775,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats/canvas",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -5731,24 +8799,38 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CanvasRenderOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "CanvasRenderOptions"
+                "signature": "import type { CanvasRenderOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CanvasRenderOptions",
                 "fields": [
                   {
                     "name": "clear",
                     "type": "boolean | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "background",
+                    "type": "string | null | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "scale",
+                    "type": "number | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CanvasRenderOptions } from 'faststats/canvas';\n\nreturn { exported: typeof CanvasRenderOptions, from: 'faststats/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CanvasRenderOptions (json) bất biến."
+              "exampleCode": "import type { CanvasRenderOptions } from 'faststats/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-canvasrendersummary",
@@ -5762,7 +8844,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats/canvas",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -5786,12 +8868,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CanvasRenderSummary } from 'faststats';",
-                "parameters": [],
-                "returnType": "CanvasRenderSummary"
+                "signature": "import type { CanvasRenderSummary } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CanvasRenderSummary",
                 "fields": [
                   {
@@ -5811,10 +8892,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CanvasRenderSummary } from 'faststats/canvas';\n\nreturn { exported: typeof CanvasRenderSummary, from: 'faststats/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CanvasRenderSummary (json) bất biến."
+              "exampleCode": "import type { CanvasRenderSummary } from 'faststats/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-canvaslike",
@@ -5828,7 +8909,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats/canvas",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -5852,18 +8933,27 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CanvasLike } from 'faststats';",
-                "parameters": [],
-                "returnType": "CanvasLike"
+                "signature": "import type { CanvasLike } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CanvasLike",
-                "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "getContext",
+                    "type": "(contextId: \"2d\") => Canvas2DContextLike | null"
+                  },
+                  {
+                    "name": "setAttribute",
+                    "type": "((name: string, value: string) => void) | undefined",
+                    "optional": true
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CanvasLike } from 'faststats/canvas';\n\nreturn { exported: typeof CanvasLike, from: 'faststats/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CanvasLike (json) bất biến."
+              "exampleCode": "import type { CanvasLike } from 'faststats/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-canvas2dcontextlike",
@@ -5877,7 +8967,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats/canvas",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -5901,12 +8991,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Canvas2DContextLike } from 'faststats';",
-                "parameters": [],
-                "returnType": "Canvas2DContextLike"
+                "signature": "import type { Canvas2DContextLike } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Canvas2DContextLike",
                 "fields": [
                   {
@@ -5947,12 +9036,32 @@ export const faststatsLibrary: JsLibrary = {
                   {
                     "name": "textBaseline",
                     "type": "string"
+                  },
+                  {
+                    "name": "save",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "restore",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "setTransform",
+                    "type": "(a: number, b: number, c: number, d: number, e: number, f: number) => void"
+                  },
+                  {
+                    "name": "clearRect",
+                    "type": "(x: number, y: number, w: number, h: number) => void"
+                  },
+                  {
+                    "name": "beginPath",
+                    "type": "() => void"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Canvas2DContextLike } from 'faststats/canvas';\n\nreturn { exported: typeof Canvas2DContextLike, from: 'faststats/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Canvas2DContextLike (json) bất biến."
+              "exampleCode": "import type { Canvas2DContextLike } from 'faststats/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-renderoptions",
@@ -5967,7 +9076,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats/svg",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -5995,12 +9104,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RenderOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "RenderOptions"
+                "signature": "import type { RenderOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RenderOptions",
                 "fields": [
                   {
@@ -6019,10 +9127,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RenderOptions } from 'faststats/canvas';\n\nreturn { exported: typeof RenderOptions, from: 'faststats/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RenderOptions (json) bất biến."
+              "exampleCode": "import type { RenderOptions } from 'faststats/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-packageid",
@@ -6036,7 +9144,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats/ir",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6060,18 +9168,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PackageId } from 'faststats';",
-                "parameters": [],
-                "returnType": "PackageId"
+                "signature": "import type { PackageId } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PackageId",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PackageId } from 'faststats/ir';\n\nreturn { exported: typeof PackageId, from: 'faststats/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PackageId (json) bất biến."
+              "exampleCode": "import type { PackageId } from 'faststats/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-sceneir",
@@ -6085,7 +9192,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats/ir",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6109,17 +9216,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneIR } from 'faststats';",
-                "parameters": [],
-                "returnType": "SceneIR"
+                "signature": "import type { SceneIR } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneIR",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'scene-ir'"
+                    "type": "\"scene-ir\""
                   },
                   {
                     "name": "schemaVersion",
@@ -6127,7 +9233,7 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "packageId",
-                    "type": "PackageId"
+                    "type": "\"faststats\""
                   },
                   {
                     "name": "width",
@@ -6158,10 +9264,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, SceneMetadataValue>>"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneIR } from 'faststats/ir';\n\nreturn { exported: typeof SceneIR, from: 'faststats/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneIR } from 'faststats/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-sceneviewport",
@@ -6175,7 +9281,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats/ir",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6199,12 +9305,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneViewport } from 'faststats';",
-                "parameters": [],
-                "returnType": "SceneViewport"
+                "signature": "import type { SceneViewport } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SceneViewport",
                 "fields": [
                   {
@@ -6220,10 +9325,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly [top: number, right: number, bottom: number, left: number]"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneViewport } from 'faststats/ir';\n\nreturn { exported: typeof SceneViewport, from: 'faststats/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SceneViewport (json) bất biến."
+              "exampleCode": "import type { SceneViewport } from 'faststats/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-scenelayer",
@@ -6237,7 +9342,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats/ir",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6261,43 +9366,34 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneLayer } from 'faststats';",
-                "parameters": [],
-                "returnType": "SceneLayer"
+                "signature": "import type { SceneLayer } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneLayer",
                 "fields": [
                   {
-                    "name": "version",
+                    "name": "id",
                     "type": "string"
                   },
                   {
-                    "name": "width",
-                    "type": "number"
+                    "name": "kind",
+                    "type": "\"layer\""
                   },
                   {
-                    "name": "height",
-                    "type": "number"
+                    "name": "visible",
+                    "type": "boolean"
                   },
                   {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
+                    "name": "primitives",
+                    "type": "readonly ScenePrimitive[]"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneLayer } from 'faststats/ir';\n\nreturn { exported: typeof SceneLayer, from: 'faststats/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneLayer } from 'faststats/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-scenelayerbase",
@@ -6311,7 +9407,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats/ir",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6335,12 +9431,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneLayerBase } from 'faststats';",
-                "parameters": [],
-                "returnType": "SceneLayerBase"
+                "signature": "import type { SceneLayerBase } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneLayerBase",
                 "fields": [
                   {
@@ -6356,10 +9451,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneLayerBase } from 'faststats/ir';\n\nreturn { exported: typeof SceneLayerBase, from: 'faststats/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneLayerBase } from 'faststats/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-scenemetadatavalue",
@@ -6373,7 +9468,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats/ir",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6397,18 +9492,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneMetadataValue } from 'faststats';",
-                "parameters": [],
-                "returnType": "SceneMetadataValue"
+                "signature": "import type { SceneMetadataValue } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SceneMetadataValue",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneMetadataValue } from 'faststats/ir';\n\nreturn { exported: typeof SceneMetadataValue, from: 'faststats/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SceneMetadataValue (json) bất biến."
+              "exampleCode": "import type { SceneMetadataValue } from 'faststats/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-buildsceneinput",
@@ -6421,7 +9515,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6441,18 +9535,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BuildSceneInput } from 'faststats';",
-                "parameters": [],
-                "returnType": "BuildSceneInput"
+                "signature": "import type { BuildSceneInput } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "BuildSceneInput",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BuildSceneInput } from 'faststats/ir';\n\nreturn { exported: typeof BuildSceneInput, from: 'faststats/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BuildSceneInput (json) bất biến."
+              "exampleCode": "import type { BuildSceneInput } from 'faststats/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-scenebuilder",
@@ -6465,7 +9558,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6485,43 +9578,54 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneBuilder } from 'faststats';",
-                "parameters": [],
-                "returnType": "SceneBuilder"
+                "signature": "import type { SceneBuilder } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneBuilder",
                 "fields": [
                   {
-                    "name": "version",
-                    "type": "string"
+                    "name": "setViewport",
+                    "type": "(boundsOrPoints: Bounds | readonly Point2D[], options?: ViewportOptions | undefined) => SceneBuilder"
                   },
                   {
-                    "name": "width",
-                    "type": "number"
+                    "name": "addLayer",
+                    "type": "(layer: Layer) => SceneBuilder"
                   },
                   {
-                    "name": "height",
-                    "type": "number"
+                    "name": "addLine",
+                    "type": "(line: Omit<LinePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "theme",
-                    "type": "ThemeId"
+                    "name": "addPolyline",
+                    "type": "(polyline: Omit<PolylinePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "viewport",
-                    "type": "Viewport"
+                    "name": "addCircle",
+                    "type": "(circle: Omit<CirclePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
+                    "name": "addRect",
+                    "type": "(rect: Omit<RectPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addText",
+                    "type": "(text: Omit<TextPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addLegend",
+                    "type": "(items: readonly LegendItem[]) => SceneBuilder"
+                  },
+                  {
+                    "name": "build",
+                    "type": "() => SceneIR"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneBuilder } from 'faststats/ir';\n\nreturn { exported: typeof SceneBuilder, from: 'faststats/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneBuilder } from 'faststats/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-chartkind",
@@ -6534,7 +9638,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6554,18 +9658,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ChartKind } from 'faststats';",
-                "parameters": [],
-                "returnType": "ChartKind"
+                "signature": "import type { ChartKind } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ChartKind",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ChartKind } from 'faststats/ir';\n\nreturn { exported: typeof ChartKind, from: 'faststats/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ChartKind (json) bất biến."
+              "exampleCode": "import type { ChartKind } from 'faststats/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-plotengineexportoptions",
@@ -6578,7 +9681,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6598,12 +9701,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PlotEngineExportOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "PlotEngineExportOptions"
+                "signature": "import type { PlotEngineExportOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PlotEngineExportOptions",
                 "fields": [
                   {
@@ -6637,10 +9739,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PlotEngineExportOptions } from 'faststats/serialization';\n\nreturn { exported: typeof PlotEngineExportOptions, from: 'faststats/serialization' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PlotEngineExportOptions (json) bất biến."
+              "exampleCode": "import type { PlotEngineExportOptions } from 'faststats/serialization';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-plotenginepayload",
@@ -6653,7 +9755,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6673,17 +9775,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PlotEnginePayload } from 'faststats';",
-                "parameters": [],
-                "returnType": "PlotEnginePayload"
+                "signature": "import type { PlotEnginePayload } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PlotEnginePayload",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'plot-engine-export'"
+                    "type": "\"plot-engine-export\""
                   },
                   {
                     "name": "chartKind",
@@ -6695,17 +9796,17 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "datasetKind",
-                    "type": "Dataset['kind']"
+                    "type": "\"raw\" | \"freq\" | \"grouped\" | \"categorical\" | \"bivariate\" | \"contingency\" | \"series\" | \"multi-series\" | \"rv\""
                   },
                   {
                     "name": "scene",
                     "type": "SceneIR"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PlotEnginePayload } from 'faststats/serialization';\n\nreturn { exported: typeof PlotEnginePayload, from: 'faststats/serialization' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PlotEnginePayload (json) bất biến."
+              "exampleCode": "import type { PlotEnginePayload } from 'faststats/serialization';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-svgrenderoptions",
@@ -6719,7 +9820,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats/svg",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6743,12 +9844,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SvgRenderOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "SvgRenderOptions"
+                "signature": "import type { SvgRenderOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SvgRenderOptions",
                 "fields": [
                   {
@@ -6760,12 +9860,27 @@ export const faststatsLibrary: JsLibrary = {
                     "name": "description",
                     "type": "string | null | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "background",
+                    "type": "string | null | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "scale",
+                    "type": "number | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SvgRenderOptions } from 'faststats/svg';\n\nreturn { exported: typeof SvgRenderOptions, from: 'faststats/svg' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SvgRenderOptions (json) bất biến."
+              "exampleCode": "import type { SvgRenderOptions } from 'faststats/svg';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-identifier",
@@ -6778,7 +9893,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6798,18 +9913,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Identifier } from 'faststats';",
-                "parameters": [],
-                "returnType": "Identifier"
+                "signature": "import type { Identifier } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Identifier",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Identifier } from 'faststats/types';\n\nreturn { exported: typeof Identifier, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Identifier (json) bất biến."
+              "exampleCode": "import type { Identifier } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-coreentitykind",
@@ -6822,7 +9936,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6842,18 +9956,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CoreEntityKind } from 'faststats';",
-                "parameters": [],
-                "returnType": "CoreEntityKind"
+                "signature": "import type { CoreEntityKind } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CoreEntityKind",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CoreEntityKind } from 'faststats/types';\n\nreturn { exported: typeof CoreEntityKind, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CoreEntityKind (json) bất biến."
+              "exampleCode": "import type { CoreEntityKind } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-baseentity",
@@ -6866,7 +9979,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6886,12 +9999,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BaseEntity } from 'faststats';",
-                "parameters": [],
-                "returnType": "BaseEntity"
+                "signature": "import type { BaseEntity } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "BaseEntity",
                 "fields": [
                   {
@@ -6900,7 +10012,7 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "id",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "meta",
@@ -6908,10 +10020,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BaseEntity } from 'faststats/types';\n\nreturn { exported: typeof BaseEntity, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BaseEntity (json) bất biến."
+              "exampleCode": "import type { BaseEntity } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-payload",
@@ -6924,7 +10036,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6944,18 +10056,22 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Payload } from 'faststats';",
-                "parameters": [],
-                "returnType": "Payload"
+                "signature": "import type { Payload } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Payload",
-                "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "({ readonly kind: K; } & T)[\"kind\"]"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Payload } from 'faststats/types';\n\nreturn { exported: typeof Payload, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Payload (json) bất biến."
+              "exampleCode": "import type { Payload } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-mathvalue",
@@ -6968,7 +10084,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -6988,12 +10104,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MathValue } from 'faststats';",
-                "parameters": [],
-                "returnType": "MathValue"
+                "signature": "import type { MathValue } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "math-value",
+                "kind": "type-only",
                 "typeName": "MathValue",
                 "fields": [
                   {
@@ -7010,10 +10125,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MathValue } from 'faststats/types';\n\nreturn { exported: typeof MathValue, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MathValue (math-value) bất biến."
+              "exampleCode": "import type { MathValue } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-bigrat",
@@ -7026,7 +10141,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7046,12 +10161,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BigRat } from 'faststats';",
-                "parameters": [],
-                "returnType": "BigRat"
+                "signature": "import type { BigRat } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "math-value",
+                "kind": "type-only",
                 "typeName": "BigRat",
                 "fields": [
                   {
@@ -7063,10 +10177,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "bigint"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BigRat } from 'faststats/types';\n\nreturn { exported: typeof BigRat, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BigRat (math-value) bất biến."
+              "exampleCode": "import type { BigRat } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-abortsignallike",
@@ -7079,7 +10193,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7099,12 +10213,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { AbortSignalLike } from 'faststats';",
-                "parameters": [],
-                "returnType": "AbortSignalLike"
+                "signature": "import type { AbortSignalLike } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "AbortSignalLike",
                 "fields": [
                   {
@@ -7112,10 +10225,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { AbortSignalLike } from 'faststats/types';\n\nreturn { exported: typeof AbortSignalLike, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: AbortSignalLike (json) bất biến."
+              "exampleCode": "import type { AbortSignalLike } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-errorcode",
@@ -7128,7 +10241,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7148,18 +10261,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ErrorCode } from 'faststats';",
-                "parameters": [],
-                "returnType": "ErrorCode"
+                "signature": "import type { ErrorCode } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "error",
+                "kind": "type-only",
                 "typeName": "ErrorCode",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ErrorCode } from 'faststats/types';\n\nreturn { exported: typeof ErrorCode, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleCode": "import type { ErrorCode } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-errordetails",
@@ -7172,7 +10284,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7192,18 +10304,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ErrorDetails } from 'faststats';",
-                "parameters": [],
-                "returnType": "ErrorDetails"
+                "signature": "import type { ErrorDetails } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "error",
+                "kind": "type-only",
                 "typeName": "ErrorDetails",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ErrorDetails } from 'faststats/types';\n\nreturn { exported: typeof ErrorDetails, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleCode": "import type { ErrorDetails } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-globalsetupoptions",
@@ -7216,7 +10327,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7236,17 +10347,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GlobalSetupOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "GlobalSetupOptions"
+                "signature": "import type { GlobalSetupOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GlobalSetupOptions",
                 "fields": [
                   {
                     "name": "locale",
-                    "type": "'vi' | 'en' | undefined",
+                    "type": "\"vi\" | \"en\" | undefined",
                     "optional": true
                   },
                   {
@@ -7260,10 +10370,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GlobalSetupOptions } from 'faststats/types';\n\nreturn { exported: typeof GlobalSetupOptions, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GlobalSetupOptions (json) bất biến."
+              "exampleCode": "import type { GlobalSetupOptions } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-contextoptions",
@@ -7276,7 +10386,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7296,17 +10406,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ContextOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "ContextOptions"
+                "signature": "import type { ContextOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ContextOptions",
                 "fields": [
                   {
                     "name": "locale",
-                    "type": "'vi' | 'en' | undefined",
+                    "type": "\"vi\" | \"en\" | undefined",
                     "optional": true
                   },
                   {
@@ -7320,10 +10429,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ContextOptions } from 'faststats/types';\n\nreturn { exported: typeof ContextOptions, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContextOptions (json) bất biến."
+              "exampleCode": "import type { ContextOptions } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-contextsettings",
@@ -7336,7 +10445,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7356,17 +10465,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ContextSettings } from 'faststats';",
-                "parameters": [],
-                "returnType": "ContextSettings"
+                "signature": "import type { ContextSettings } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ContextSettings",
                 "fields": [
                   {
                     "name": "locale",
-                    "type": "'vi' | 'en'"
+                    "type": "\"vi\" | \"en\""
                   },
                   {
                     "name": "theme",
@@ -7377,10 +10485,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ContextSettings } from 'faststats/types';\n\nreturn { exported: typeof ContextSettings, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContextSettings (json) bất biến."
+              "exampleCode": "import type { ContextSettings } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-contextstore",
@@ -7393,7 +10501,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7413,18 +10521,58 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ContextStore } from 'faststats';",
-                "parameters": [],
-                "returnType": "ContextStore"
+                "signature": "import type { ContextStore } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ContextStore",
-                "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "register",
+                    "type": "(entity: T) => T"
+                  },
+                  {
+                    "name": "set",
+                    "type": "(id: string, entity: T) => T"
+                  },
+                  {
+                    "name": "get",
+                    "type": "(id: string) => T | undefined"
+                  },
+                  {
+                    "name": "has",
+                    "type": "(id: string) => boolean"
+                  },
+                  {
+                    "name": "delete",
+                    "type": "(id: string) => boolean"
+                  },
+                  {
+                    "name": "list",
+                    "type": "() => readonly string[]"
+                  },
+                  {
+                    "name": "clear",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "clone",
+                    "type": "() => ContextStore<T>"
+                  },
+                  {
+                    "name": "configure",
+                    "type": "(options: ContextOptions) => ContextSettings"
+                  },
+                  {
+                    "name": "getSettings",
+                    "type": "() => ContextSettings"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ContextStore } from 'faststats/types';\n\nreturn { exported: typeof ContextStore, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContextStore (json) bất biến."
+              "exampleCode": "import type { ContextStore } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-stroke",
@@ -7437,7 +10585,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7457,12 +10605,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Stroke } from 'faststats';",
-                "parameters": [],
-                "returnType": "Stroke"
+                "signature": "import type { Stroke } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Stroke",
                 "fields": [
                   {
@@ -7491,10 +10638,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Stroke } from 'faststats/types';\n\nreturn { exported: typeof Stroke, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Stroke (json) bất biến."
+              "exampleCode": "import type { Stroke } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-themeslot",
@@ -7507,7 +10654,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7527,18 +10674,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeSlot } from 'faststats';",
-                "parameters": [],
-                "returnType": "ThemeSlot"
+                "signature": "import type { ThemeSlot } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeSlot",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeSlot } from 'faststats/types';\n\nreturn { exported: typeof ThemeSlot, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeSlot } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-thememeta",
@@ -7551,7 +10697,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7571,12 +10717,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeMeta } from 'faststats';",
-                "parameters": [],
-                "returnType": "ThemeMeta"
+                "signature": "import type { ThemeMeta } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeMeta",
                 "fields": [
                   {
@@ -7585,7 +10730,7 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "mode",
-                    "type": "'light' | 'dark'"
+                    "type": "\"light\" | \"dark\""
                   },
                   {
                     "name": "printSafe",
@@ -7597,13 +10742,13 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "category",
-                    "type": "'editorial' | 'textbook' | 'technical' | 'presentation'"
+                    "type": "\"editorial\" | \"textbook\" | \"technical\" | \"presentation\""
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeMeta } from 'faststats/types';\n\nreturn { exported: typeof ThemeMeta, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeMeta } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-themeslots",
@@ -7616,7 +10761,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7636,12 +10781,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeSlots } from 'faststats';",
-                "parameters": [],
-                "returnType": "ThemeSlots"
+                "signature": "import type { ThemeSlots } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeSlots",
                 "fields": [
                   {
@@ -7685,10 +10829,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly string[]"
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeSlots } from 'faststats/types';\n\nreturn { exported: typeof ThemeSlots, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeSlots } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-themespec",
@@ -7701,7 +10845,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7721,12 +10865,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeSpec } from 'faststats';",
-                "parameters": [],
-                "returnType": "ThemeSpec"
+                "signature": "import type { ThemeSpec } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeSpec",
                 "fields": [
                   {
@@ -7746,10 +10889,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "ThemeSlots"
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeSpec } from 'faststats/types';\n\nreturn { exported: typeof ThemeSpec, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeSpec } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-themeid",
@@ -7762,7 +10905,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7782,18 +10925,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeId } from 'faststats';",
-                "parameters": [],
-                "returnType": "ThemeId"
+                "signature": "import type { ThemeId } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeId",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeId } from 'faststats/types';\n\nreturn { exported: typeof ThemeId, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeId } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-point2d",
@@ -7806,7 +10948,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7826,18 +10968,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Point2D } from 'faststats';",
-                "parameters": [],
-                "returnType": "Point2D"
+                "signature": "import type { Point2D } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Point2D",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Point2D } from 'faststats/types';\n\nreturn { exported: typeof Point2D, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Point2D (json) bất biến."
+              "exampleCode": "import type { Point2D } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-bounds",
@@ -7850,7 +10991,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7870,12 +11011,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Bounds } from 'faststats';",
-                "parameters": [],
-                "returnType": "Bounds"
+                "signature": "import type { Bounds } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Bounds",
                 "fields": [
                   {
@@ -7887,10 +11027,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly [number, number]"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Bounds } from 'faststats/types';\n\nreturn { exported: typeof Bounds, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Bounds (json) bất biến."
+              "exampleCode": "import type { Bounds } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-tickset",
@@ -7903,7 +11043,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7923,12 +11063,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TickSet } from 'faststats';",
-                "parameters": [],
-                "returnType": "TickSet"
+                "signature": "import type { TickSet } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TickSet",
                 "fields": [
                   {
@@ -7940,10 +11079,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly number[]"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TickSet } from 'faststats/types';\n\nreturn { exported: typeof TickSet, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TickSet (json) bất biến."
+              "exampleCode": "import type { TickSet } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-viewportoptions",
@@ -7956,7 +11095,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -7976,12 +11115,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ViewportOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "ViewportOptions"
+                "signature": "import type { ViewportOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ViewportOptions",
                 "fields": [
                   {
@@ -8025,10 +11163,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ViewportOptions } from 'faststats/types';\n\nreturn { exported: typeof ViewportOptions, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ViewportOptions (json) bất biến."
+              "exampleCode": "import type { ViewportOptions } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-viewport",
@@ -8041,7 +11179,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -8061,12 +11199,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Viewport } from 'faststats';",
-                "parameters": [],
-                "returnType": "Viewport"
+                "signature": "import type { Viewport } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Viewport",
                 "fields": [
                   {
@@ -8098,10 +11235,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "TickSet"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Viewport } from 'faststats/types';\n\nreturn { exported: typeof Viewport, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Viewport (json) bất biến."
+              "exampleCode": "import type { Viewport } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-lineprimitive",
@@ -8114,7 +11251,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -8134,21 +11271,20 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LinePrimitive } from 'faststats';",
-                "parameters": [],
-                "returnType": "LinePrimitive"
+                "signature": "import type { LinePrimitive } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LinePrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'line'"
+                    "type": "\"line\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
@@ -8180,10 +11316,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LinePrimitive } from 'faststats/types';\n\nreturn { exported: typeof LinePrimitive, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LinePrimitive (json) bất biến."
+              "exampleCode": "import type { LinePrimitive } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-polylineprimitive",
@@ -8196,7 +11332,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -8216,21 +11352,20 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PolylinePrimitive } from 'faststats';",
-                "parameters": [],
-                "returnType": "PolylinePrimitive"
+                "signature": "import type { PolylinePrimitive } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PolylinePrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'polyline'"
+                    "type": "\"polyline\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
@@ -8268,10 +11403,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PolylinePrimitive } from 'faststats/types';\n\nreturn { exported: typeof PolylinePrimitive, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PolylinePrimitive (json) bất biến."
+              "exampleCode": "import type { PolylinePrimitive } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-circleprimitive",
@@ -8284,7 +11419,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -8304,21 +11439,20 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CirclePrimitive } from 'faststats';",
-                "parameters": [],
-                "returnType": "CirclePrimitive"
+                "signature": "import type { CirclePrimitive } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CirclePrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'circle'"
+                    "type": "\"circle\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
@@ -8350,10 +11484,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CirclePrimitive } from 'faststats/types';\n\nreturn { exported: typeof CirclePrimitive, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CirclePrimitive (json) bất biến."
+              "exampleCode": "import type { CirclePrimitive } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-rectprimitive",
@@ -8366,7 +11500,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -8386,21 +11520,20 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RectPrimitive } from 'faststats';",
-                "parameters": [],
-                "returnType": "RectPrimitive"
+                "signature": "import type { RectPrimitive } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RectPrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'rect'"
+                    "type": "\"rect\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
@@ -8445,10 +11578,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RectPrimitive } from 'faststats/types';\n\nreturn { exported: typeof RectPrimitive, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RectPrimitive (json) bất biến."
+              "exampleCode": "import type { RectPrimitive } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-textprimitive",
@@ -8461,7 +11594,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -8481,21 +11614,20 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TextPrimitive } from 'faststats';",
-                "parameters": [],
-                "returnType": "TextPrimitive"
+                "signature": "import type { TextPrimitive } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TextPrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'text'"
+                    "type": "\"text\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
@@ -8523,7 +11655,7 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "align",
-                    "type": "'start' | 'middle' | 'end' | undefined",
+                    "type": "\"start\" | \"middle\" | \"end\" | undefined",
                     "optional": true
                   },
                   {
@@ -8537,10 +11669,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TextPrimitive } from 'faststats/types';\n\nreturn { exported: typeof TextPrimitive, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TextPrimitive (json) bất biến."
+              "exampleCode": "import type { TextPrimitive } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-sceneprimitive",
@@ -8553,7 +11685,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -8573,18 +11705,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ScenePrimitive } from 'faststats';",
-                "parameters": [],
-                "returnType": "ScenePrimitive"
+                "signature": "import type { ScenePrimitive } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ScenePrimitive",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ScenePrimitive } from 'faststats/types';\n\nreturn { exported: typeof ScenePrimitive, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ScenePrimitive (json) bất biến."
+              "exampleCode": "import type { ScenePrimitive } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-layer",
@@ -8597,7 +11728,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -8617,17 +11748,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Layer } from 'faststats';",
-                "parameters": [],
-                "returnType": "Layer"
+                "signature": "import type { Layer } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Layer",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'layer'"
+                    "type": "\"layer\""
                   },
                   {
                     "name": "id",
@@ -8638,10 +11768,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly ScenePrimitive[]"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Layer } from 'faststats/types';\n\nreturn { exported: typeof Layer, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Layer (json) bất biến."
+              "exampleCode": "import type { Layer } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-legenditem",
@@ -8654,7 +11784,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -8674,12 +11804,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LegendItem } from 'faststats';",
-                "parameters": [],
-                "returnType": "LegendItem"
+                "signature": "import type { LegendItem } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LegendItem",
                 "fields": [
                   {
@@ -8696,10 +11825,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LegendItem } from 'faststats/types';\n\nreturn { exported: typeof LegendItem, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LegendItem (json) bất biến."
+              "exampleCode": "import type { LegendItem } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-sceneoptions",
@@ -8712,7 +11841,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -8732,12 +11861,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "SceneOptions"
+                "signature": "import type { SceneOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SceneOptions",
                 "fields": [
                   {
@@ -8776,10 +11904,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneOptions } from 'faststats/types';\n\nreturn { exported: typeof SceneOptions, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SceneOptions (json) bất biến."
+              "exampleCode": "import type { SceneOptions } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-hittestresult",
@@ -8792,7 +11920,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -8812,12 +11940,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HitTestResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "HitTestResult"
+                "signature": "import type { HitTestResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HitTestResult",
                 "fields": [
                   {
@@ -8831,12 +11958,12 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "targetId",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
                     "name": "primitiveKind",
-                    "type": "ScenePrimitive['kind'] | undefined",
+                    "type": "\"text\" | \"line\" | \"polyline\" | \"circle\" | \"rect\" | undefined",
                     "optional": true
                   },
                   {
@@ -8844,10 +11971,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HitTestResult } from 'faststats/types';\n\nreturn { exported: typeof HitTestResult, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HitTestResult (json) bất biến."
+              "exampleCode": "import type { HitTestResult } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-latexlabel",
@@ -8860,7 +11987,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -8880,17 +12007,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LatexLabel } from 'faststats';",
-                "parameters": [],
-                "returnType": "LatexLabel"
+                "signature": "import type { LatexLabel } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LatexLabel",
                 "fields": [
                   {
                     "name": "id",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
@@ -8910,10 +12036,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "Point2D"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LatexLabel } from 'faststats/types';\n\nreturn { exported: typeof LatexLabel, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LatexLabel (json) bất biến."
+              "exampleCode": "import type { LatexLabel } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-table",
@@ -8926,7 +12052,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -8946,17 +12072,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Table } from 'faststats';",
-                "parameters": [],
-                "returnType": "Table"
+                "signature": "import type { Table } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "table",
+                "kind": "type-only",
                 "typeName": "Table",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'table'"
+                    "type": "\"table\""
                   },
                   {
                     "name": "headers",
@@ -8967,10 +12092,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly (readonly (string | number | boolean | null)[])[]"
                   }
                 ],
-                "consumerHint": "Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Table } from 'faststats/types';\n\nreturn { exported: typeof Table, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
+              "exampleCode": "import type { Table } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-tableoptions",
@@ -8983,7 +12108,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9003,12 +12128,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TableOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "TableOptions"
+                "signature": "import type { TableOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "table",
+                "kind": "type-only",
                 "typeName": "TableOptions",
                 "fields": [
                   {
@@ -9022,10 +12146,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TableOptions } from 'faststats/types';\n\nreturn { exported: typeof TableOptions, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
+              "exampleCode": "import type { TableOptions } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-delimitedoptions",
@@ -9038,7 +12162,7 @@ export const faststatsLibrary: JsLibrary = {
                 "faststats",
                 "faststats/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9058,12 +12182,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DelimitedOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "DelimitedOptions"
+                "signature": "import type { DelimitedOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "DelimitedOptions",
                 "fields": [
                   {
@@ -9077,10 +12200,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { DelimitedOptions } from 'faststats/types';\n\nreturn { exported: typeof DelimitedOptions, from: 'faststats/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DelimitedOptions (json) bất biến."
+              "exampleCode": "import type { DelimitedOptions } from 'faststats/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-datasetmeta",
@@ -9092,7 +12215,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9108,12 +12231,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DatasetMeta } from 'faststats';",
-                "parameters": [],
-                "returnType": "DatasetMeta"
+                "signature": "import type { DatasetMeta } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "DatasetMeta",
                 "fields": [
                   {
@@ -9133,7 +12255,7 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "locale",
-                    "type": "'vi' | 'en' | undefined",
+                    "type": "\"vi\" | \"en\" | undefined",
                     "optional": true
                   },
                   {
@@ -9142,10 +12264,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { DatasetMeta } from 'faststats';\n\nreturn { exported: typeof DatasetMeta, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DatasetMeta (json) bất biến."
+              "exampleCode": "import type { DatasetMeta } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-datasetoptions",
@@ -9157,7 +12279,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9173,17 +12295,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DatasetOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "DatasetOptions"
+                "signature": "import type { DatasetOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "DatasetOptions",
                 "fields": [
                   {
                     "name": "id",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
@@ -9192,10 +12313,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { DatasetOptions } from 'faststats';\n\nreturn { exported: typeof DatasetOptions, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DatasetOptions (json) bất biến."
+              "exampleCode": "import type { DatasetOptions } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-rawdataset",
@@ -9207,7 +12328,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9223,23 +12344,35 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RawDataset } from 'faststats';",
-                "parameters": [],
-                "returnType": "RawDataset"
+                "signature": "import type { RawDataset } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RawDataset",
                 "fields": [
                   {
                     "name": "values",
                     "type": "readonly number[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"raw\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RawDataset } from 'faststats';\n\nreturn { exported: typeof RawDataset, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RawDataset (json) bất biến."
+              "exampleCode": "import type { RawDataset } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-freqentry",
@@ -9251,7 +12384,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9267,12 +12400,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FreqEntry } from 'faststats';",
-                "parameters": [],
-                "returnType": "FreqEntry"
+                "signature": "import type { FreqEntry } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "FreqEntry",
                 "fields": [
                   {
@@ -9284,10 +12416,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { FreqEntry } from 'faststats';\n\nreturn { exported: typeof FreqEntry, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FreqEntry (json) bất biến."
+              "exampleCode": "import type { FreqEntry } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-freqdataset",
@@ -9299,7 +12431,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9315,23 +12447,35 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FreqDataset } from 'faststats';",
-                "parameters": [],
-                "returnType": "FreqDataset"
+                "signature": "import type { FreqDataset } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "FreqDataset",
                 "fields": [
                   {
                     "name": "entries",
                     "type": "readonly FreqEntry[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"freq\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { FreqDataset } from 'faststats';\n\nreturn { exported: typeof FreqDataset, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FreqDataset (json) bất biến."
+              "exampleCode": "import type { FreqDataset } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-groupedbin",
@@ -9343,7 +12487,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9359,12 +12503,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GroupedBin } from 'faststats';",
-                "parameters": [],
-                "returnType": "GroupedBin"
+                "signature": "import type { GroupedBin } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GroupedBin",
                 "fields": [
                   {
@@ -9385,10 +12528,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GroupedBin } from 'faststats';\n\nreturn { exported: typeof GroupedBin, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GroupedBin (json) bất biến."
+              "exampleCode": "import type { GroupedBin } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-groupeddataset",
@@ -9400,7 +12543,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9416,23 +12559,35 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GroupedDataset } from 'faststats';",
-                "parameters": [],
-                "returnType": "GroupedDataset"
+                "signature": "import type { GroupedDataset } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GroupedDataset",
                 "fields": [
                   {
                     "name": "bins",
                     "type": "readonly GroupedBin[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"grouped\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GroupedDataset } from 'faststats';\n\nreturn { exported: typeof GroupedDataset, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GroupedDataset (json) bất biến."
+              "exampleCode": "import type { GroupedDataset } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-categoryentry",
@@ -9444,7 +12599,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9460,12 +12615,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CategoryEntry } from 'faststats';",
-                "parameters": [],
-                "returnType": "CategoryEntry"
+                "signature": "import type { CategoryEntry } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CategoryEntry",
                 "fields": [
                   {
@@ -9477,10 +12631,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CategoryEntry } from 'faststats';\n\nreturn { exported: typeof CategoryEntry, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CategoryEntry (json) bất biến."
+              "exampleCode": "import type { CategoryEntry } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-categoricaldataset",
@@ -9492,7 +12646,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9508,23 +12662,35 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CategoricalDataset } from 'faststats';",
-                "parameters": [],
-                "returnType": "CategoricalDataset"
+                "signature": "import type { CategoricalDataset } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CategoricalDataset",
                 "fields": [
                   {
                     "name": "categories",
                     "type": "readonly CategoryEntry[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"categorical\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CategoricalDataset } from 'faststats';\n\nreturn { exported: typeof CategoricalDataset, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CategoricalDataset (json) bất biến."
+              "exampleCode": "import type { CategoricalDataset } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-bivariatepoint",
@@ -9536,7 +12702,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9552,12 +12718,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BivariatePoint } from 'faststats';",
-                "parameters": [],
-                "returnType": "BivariatePoint"
+                "signature": "import type { BivariatePoint } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "BivariatePoint",
                 "fields": [
                   {
@@ -9569,10 +12734,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BivariatePoint } from 'faststats';\n\nreturn { exported: typeof BivariatePoint, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BivariatePoint (json) bất biến."
+              "exampleCode": "import type { BivariatePoint } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-bivariatedataset",
@@ -9584,7 +12749,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9600,23 +12765,35 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BivariateDataset } from 'faststats';",
-                "parameters": [],
-                "returnType": "BivariateDataset"
+                "signature": "import type { BivariateDataset } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "BivariateDataset",
                 "fields": [
                   {
                     "name": "points",
                     "type": "readonly BivariatePoint[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"bivariate\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BivariateDataset } from 'faststats';\n\nreturn { exported: typeof BivariateDataset, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BivariateDataset (json) bất biến."
+              "exampleCode": "import type { BivariateDataset } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-contingencyinput",
@@ -9628,7 +12805,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9644,12 +12821,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ContingencyInput } from 'faststats';",
-                "parameters": [],
-                "returnType": "ContingencyInput"
+                "signature": "import type { ContingencyInput } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ContingencyInput",
                 "fields": [
                   {
@@ -9665,10 +12841,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly (readonly number[])[]"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ContingencyInput } from 'faststats';\n\nreturn { exported: typeof ContingencyInput, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContingencyInput (json) bất biến."
+              "exampleCode": "import type { ContingencyInput } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-contingencydataset",
@@ -9680,7 +12856,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9696,12 +12872,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ContingencyDataset } from 'faststats';",
-                "parameters": [],
-                "returnType": "ContingencyDataset"
+                "signature": "import type { ContingencyDataset } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ContingencyDataset",
                 "fields": [
                   {
@@ -9715,12 +12890,25 @@ export const faststatsLibrary: JsLibrary = {
                   {
                     "name": "matrix",
                     "type": "readonly (readonly number[])[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"contingency\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ContingencyDataset } from 'faststats';\n\nreturn { exported: typeof ContingencyDataset, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContingencyDataset (json) bất biến."
+              "exampleCode": "import type { ContingencyDataset } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-seriespoint",
@@ -9732,7 +12920,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9748,12 +12936,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SeriesPoint } from 'faststats';",
-                "parameters": [],
-                "returnType": "SeriesPoint"
+                "signature": "import type { SeriesPoint } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SeriesPoint",
                 "fields": [
                   {
@@ -9770,10 +12957,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SeriesPoint } from 'faststats';\n\nreturn { exported: typeof SeriesPoint, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SeriesPoint (json) bất biến."
+              "exampleCode": "import type { SeriesPoint } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-seriesdataset",
@@ -9785,7 +12972,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9801,23 +12988,35 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SeriesDataset } from 'faststats';",
-                "parameters": [],
-                "returnType": "SeriesDataset"
+                "signature": "import type { SeriesDataset } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SeriesDataset",
                 "fields": [
                   {
                     "name": "points",
                     "type": "readonly SeriesPoint[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"series\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SeriesDataset } from 'faststats';\n\nreturn { exported: typeof SeriesDataset, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SeriesDataset (json) bất biến."
+              "exampleCode": "import type { SeriesDataset } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-namedseries",
@@ -9829,7 +13028,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9845,12 +13044,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { NamedSeries } from 'faststats';",
-                "parameters": [],
-                "returnType": "NamedSeries"
+                "signature": "import type { NamedSeries } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "NamedSeries",
                 "fields": [
                   {
@@ -9862,10 +13060,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly SeriesPoint[]"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { NamedSeries } from 'faststats';\n\nreturn { exported: typeof NamedSeries, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: NamedSeries (json) bất biến."
+              "exampleCode": "import type { NamedSeries } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-multiseriesdataset",
@@ -9877,7 +13075,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9893,23 +13091,35 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MultiSeriesDataset } from 'faststats';",
-                "parameters": [],
-                "returnType": "MultiSeriesDataset"
+                "signature": "import type { MultiSeriesDataset } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MultiSeriesDataset",
                 "fields": [
                   {
                     "name": "series",
                     "type": "readonly NamedSeries[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"multi-series\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MultiSeriesDataset } from 'faststats';\n\nreturn { exported: typeof MultiSeriesDataset, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MultiSeriesDataset (json) bất biến."
+              "exampleCode": "import type { MultiSeriesDataset } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-rvoutcome",
@@ -9921,7 +13131,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9937,12 +13147,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RVOutcome } from 'faststats';",
-                "parameters": [],
-                "returnType": "RVOutcome"
+                "signature": "import type { RVOutcome } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RVOutcome",
                 "fields": [
                   {
@@ -9954,10 +13163,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RVOutcome } from 'faststats';\n\nreturn { exported: typeof RVOutcome, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RVOutcome (json) bất biến."
+              "exampleCode": "import type { RVOutcome } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-rvdataset",
@@ -9969,7 +13178,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -9985,12 +13194,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RVDataset } from 'faststats';",
-                "parameters": [],
-                "returnType": "RVDataset"
+                "signature": "import type { RVDataset } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RVDataset",
                 "fields": [
                   {
@@ -10006,12 +13214,25 @@ export const faststatsLibrary: JsLibrary = {
                     "name": "params",
                     "type": "Readonly<Record<string, number>> | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"rv\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RVDataset } from 'faststats';\n\nreturn { exported: typeof RVDataset, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RVDataset (json) bất biến."
+              "exampleCode": "import type { RVDataset } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-dataset",
@@ -10023,7 +13244,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10039,18 +13260,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Dataset } from 'faststats';",
-                "parameters": [],
-                "returnType": "Dataset"
+                "signature": "import type { Dataset } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Dataset",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Dataset } from 'faststats';\n\nreturn { exported: typeof Dataset, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Dataset (json) bất biến."
+              "exampleCode": "import type { Dataset } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-distributionkind",
@@ -10062,7 +13282,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10078,18 +13298,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DistributionKind } from 'faststats';",
-                "parameters": [],
-                "returnType": "DistributionKind"
+                "signature": "import type { DistributionKind } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "DistributionKind",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { DistributionKind } from 'faststats';\n\nreturn { exported: typeof DistributionKind, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DistributionKind (json) bất biến."
+              "exampleCode": "import type { DistributionKind } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-formatnumberoptions",
@@ -10101,7 +13320,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10117,12 +13336,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FormatNumberOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "FormatNumberOptions"
+                "signature": "import type { FormatNumberOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "error",
+                "kind": "type-only",
                 "typeName": "FormatNumberOptions",
                 "fields": [
                   {
@@ -10137,14 +13355,14 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "locale",
-                    "type": "'vi' | 'en' | undefined",
+                    "type": "\"vi\" | \"en\" | undefined",
                     "optional": true
                   }
                 ],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { FormatNumberOptions } from 'faststats';\n\nreturn { exported: typeof FormatNumberOptions, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleCode": "import type { FormatNumberOptions } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-computeoptions",
@@ -10156,7 +13374,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10172,12 +13390,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ComputeOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "ComputeOptions"
+                "signature": "import type { ComputeOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ComputeOptions",
                 "fields": [
                   {
@@ -10186,10 +13403,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ComputeOptions } from 'faststats';\n\nreturn { exported: typeof ComputeOptions, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ComputeOptions (json) bất biến."
+              "exampleCode": "import type { ComputeOptions } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-varianceoptions",
@@ -10201,7 +13418,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10217,24 +13434,28 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { VarianceOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "VarianceOptions"
+                "signature": "import type { VarianceOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "VarianceOptions",
                 "fields": [
                   {
                     "name": "population",
                     "type": "boolean | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "signal",
+                    "type": "AbortSignalLike | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { VarianceOptions } from 'faststats';\n\nreturn { exported: typeof VarianceOptions, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: VarianceOptions (json) bất biến."
+              "exampleCode": "import type { VarianceOptions } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-madoptions",
@@ -10246,7 +13467,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10262,24 +13483,28 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MADOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "MADOptions"
+                "signature": "import type { MADOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MADOptions",
                 "fields": [
                   {
                     "name": "scale",
                     "type": "number | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "signal",
+                    "type": "AbortSignalLike | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MADOptions } from 'faststats';\n\nreturn { exported: typeof MADOptions, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MADOptions (json) bất biến."
+              "exampleCode": "import type { MADOptions } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-outlieroptions",
@@ -10291,7 +13516,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10307,29 +13532,33 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { OutlierOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "OutlierOptions"
+                "signature": "import type { OutlierOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "OutlierOptions",
                 "fields": [
                   {
                     "name": "method",
-                    "type": "'iqr' | 'zscore' | undefined",
+                    "type": "\"iqr\" | \"zscore\" | undefined",
                     "optional": true
                   },
                   {
                     "name": "k",
                     "type": "number | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "signal",
+                    "type": "AbortSignalLike | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { OutlierOptions } from 'faststats';\n\nreturn { exported: typeof OutlierOptions, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: OutlierOptions (json) bất biến."
+              "exampleCode": "import type { OutlierOptions } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-correlationoptions",
@@ -10341,7 +13570,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10357,24 +13586,28 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CorrelationOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "CorrelationOptions"
+                "signature": "import type { CorrelationOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CorrelationOptions",
                 "fields": [
                   {
                     "name": "method",
-                    "type": "'pearson' | 'spearman' | undefined",
+                    "type": "\"pearson\" | \"spearman\" | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "signal",
+                    "type": "AbortSignalLike | undefined",
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CorrelationOptions } from 'faststats';\n\nreturn { exported: typeof CorrelationOptions, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CorrelationOptions (json) bất biến."
+              "exampleCode": "import type { CorrelationOptions } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-statsummaryresult",
@@ -10386,7 +13619,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10402,17 +13635,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { StatSummaryResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "StatSummaryResult"
+                "signature": "import type { StatSummaryResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "StatSummaryResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'summary'"
+                    "type": "\"summary\""
                   },
                   {
                     "name": "n",
@@ -10467,10 +13699,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number | null"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { StatSummaryResult } from 'faststats';\n\nreturn { exported: typeof StatSummaryResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: StatSummaryResult (json) bất biến."
+              "exampleCode": "import type { StatSummaryResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-binmatch",
@@ -10482,7 +13714,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10498,17 +13730,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BinMatch } from 'faststats';",
-                "parameters": [],
-                "returnType": "BinMatch"
+                "signature": "import type { BinMatch } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "BinMatch",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'bin-match'"
+                    "type": "\"bin-match\""
                   },
                   {
                     "name": "index",
@@ -10523,10 +13754,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BinMatch } from 'faststats';\n\nreturn { exported: typeof BinMatch, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BinMatch (json) bất biến."
+              "exampleCode": "import type { BinMatch } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-symbolicstepsresult",
@@ -10538,7 +13769,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10554,17 +13785,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SymbolicStepsResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "SymbolicStepsResult"
+                "signature": "import type { SymbolicStepsResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SymbolicStepsResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'symbolic-steps'"
+                    "type": "\"symbolic-steps\""
                   },
                   {
                     "name": "operation",
@@ -10576,13 +13806,13 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "result",
-                    "type": "number | string"
+                    "type": "string | number"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SymbolicStepsResult } from 'faststats';\n\nreturn { exported: typeof SymbolicStepsResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SymbolicStepsResult (json) bất biến."
+              "exampleCode": "import type { SymbolicStepsResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-outliersresult",
@@ -10594,7 +13824,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10610,21 +13840,20 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { OutliersResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "OutliersResult"
+                "signature": "import type { OutliersResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "OutliersResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'outliers'"
+                    "type": "\"outliers\""
                   },
                   {
                     "name": "method",
-                    "type": "'iqr' | 'zscore'"
+                    "type": "\"iqr\" | \"zscore\""
                   },
                   {
                     "name": "lowerFence",
@@ -10647,10 +13876,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly number[]"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { OutliersResult } from 'faststats';\n\nreturn { exported: typeof OutliersResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: OutliersResult (json) bất biến."
+              "exampleCode": "import type { OutliersResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-regressionresult",
@@ -10662,7 +13891,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10678,17 +13907,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RegressionResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "RegressionResult"
+                "signature": "import type { RegressionResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RegressionResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'regression'"
+                    "type": "\"regression\""
                   },
                   {
                     "name": "slope",
@@ -10717,12 +13945,16 @@ export const faststatsLibrary: JsLibrary = {
                   {
                     "name": "residuals",
                     "type": "readonly number[]"
+                  },
+                  {
+                    "name": "predict",
+                    "type": "(x: number) => number"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RegressionResult } from 'faststats';\n\nreturn { exported: typeof RegressionResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RegressionResult (json) bất biến."
+              "exampleCode": "import type { RegressionResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-chisquareresult",
@@ -10734,7 +13966,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10750,17 +13982,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ChiSquareResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "ChiSquareResult"
+                "signature": "import type { ChiSquareResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ChiSquareResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'chi-square'"
+                    "type": "\"chi-square\""
                   },
                   {
                     "name": "chiSquare",
@@ -10787,10 +14018,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ChiSquareResult } from 'faststats';\n\nreturn { exported: typeof ChiSquareResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ChiSquareResult (json) bất biến."
+              "exampleCode": "import type { ChiSquareResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-probcondition",
@@ -10802,7 +14033,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10818,18 +14049,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ProbCondition } from 'faststats';",
-                "parameters": [],
-                "returnType": "ProbCondition"
+                "signature": "import type { ProbCondition } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ProbCondition",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ProbCondition } from 'faststats';\n\nreturn { exported: typeof ProbCondition, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ProbCondition (json) bất biến."
+              "exampleCode": "import type { ProbCondition } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-classicaleventinput",
@@ -10841,7 +14071,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10857,18 +14087,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ClassicalEventInput } from 'faststats';",
-                "parameters": [],
-                "returnType": "ClassicalEventInput"
+                "signature": "import type { ClassicalEventInput } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ClassicalEventInput",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ClassicalEventInput } from 'faststats';\n\nreturn { exported: typeof ClassicalEventInput, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ClassicalEventInput (json) bất biến."
+              "exampleCode": "import type { ClassicalEventInput } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-classicalprobresult",
@@ -10880,7 +14109,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10896,17 +14125,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ClassicalProbResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "ClassicalProbResult"
+                "signature": "import type { ClassicalProbResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ClassicalProbResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'classical-prob'"
+                    "type": "\"classical-prob\""
                   },
                   {
                     "name": "omegaSize",
@@ -10929,10 +14157,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly (string | number)[]"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ClassicalProbResult } from 'faststats';\n\nreturn { exported: typeof ClassicalProbResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ClassicalProbResult (json) bất biến."
+              "exampleCode": "import type { ClassicalProbResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-combinatoricsop",
@@ -10944,7 +14172,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10960,18 +14188,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CombinatoricsOp } from 'faststats';",
-                "parameters": [],
-                "returnType": "CombinatoricsOp"
+                "signature": "import type { CombinatoricsOp } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CombinatoricsOp",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CombinatoricsOp } from 'faststats';\n\nreturn { exported: typeof CombinatoricsOp, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CombinatoricsOp (json) bất biến."
+              "exampleCode": "import type { CombinatoricsOp } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-combinatoricsresult",
@@ -10983,7 +14210,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -10999,17 +14226,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CombinatoricsResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "CombinatoricsResult"
+                "signature": "import type { CombinatoricsResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CombinatoricsResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'combinatorics'"
+                    "type": "\"combinatorics\""
                   },
                   {
                     "name": "op",
@@ -11024,10 +14250,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CombinatoricsResult } from 'faststats';\n\nreturn { exported: typeof CombinatoricsResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CombinatoricsResult (json) bất biến."
+              "exampleCode": "import type { CombinatoricsResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-conditionalprobinput",
@@ -11039,7 +14265,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11055,18 +14281,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ConditionalProbInput } from 'faststats';",
-                "parameters": [],
-                "returnType": "ConditionalProbInput"
+                "signature": "import type { ConditionalProbInput } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ConditionalProbInput",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ConditionalProbInput } from 'faststats';\n\nreturn { exported: typeof ConditionalProbInput, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ConditionalProbInput (json) bất biến."
+              "exampleCode": "import type { ConditionalProbInput } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-conditionalprobresult",
@@ -11078,7 +14303,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11094,21 +14319,20 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ConditionalProbResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "ConditionalProbResult"
+                "signature": "import type { ConditionalProbResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ConditionalProbResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'conditional-prob'"
+                    "type": "\"conditional-prob\""
                   },
                   {
                     "name": "mode",
-                    "type": "'events' | 'contingency' | 'bayes'"
+                    "type": "\"contingency\" | \"events\" | \"bayes\""
                   },
                   {
                     "name": "pA",
@@ -11148,21 +14372,13 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "posteriors",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "label",
-                    "type": "string"
-                  },
-                  {
-                    "name": "prior",
-                    "type": "number"
+                    "type": "readonly { readonly label: string; readonly prior: number; readonly likelihood: number; readonly posterior: number; }[]"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ConditionalProbResult } from 'faststats';\n\nreturn { exported: typeof ConditionalProbResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ConditionalProbResult (json) bất biến."
+              "exampleCode": "import type { ConditionalProbResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-continuousdistkind",
@@ -11174,7 +14390,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11190,18 +14406,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ContinuousDistKind } from 'faststats';",
-                "parameters": [],
-                "returnType": "ContinuousDistKind"
+                "signature": "import type { ContinuousDistKind } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ContinuousDistKind",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ContinuousDistKind } from 'faststats';\n\nreturn { exported: typeof ContinuousDistKind, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContinuousDistKind (json) bất biến."
+              "exampleCode": "import type { ContinuousDistKind } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-continuousdistquery",
@@ -11213,7 +14428,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11229,12 +14444,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ContinuousDistQuery } from 'faststats';",
-                "parameters": [],
-                "returnType": "ContinuousDistQuery"
+                "signature": "import type { ContinuousDistQuery } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ContinuousDistQuery",
                 "fields": [
                   {
@@ -11258,10 +14472,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ContinuousDistQuery } from 'faststats';\n\nreturn { exported: typeof ContinuousDistQuery, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContinuousDistQuery (json) bất biến."
+              "exampleCode": "import type { ContinuousDistQuery } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-continuousdistresult",
@@ -11273,7 +14487,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11289,17 +14503,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ContinuousDistResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "ContinuousDistResult"
+                "signature": "import type { ContinuousDistResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ContinuousDistResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'continuous-dist'"
+                    "type": "\"continuous-dist\""
                   },
                   {
                     "name": "dist",
@@ -11338,10 +14551,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number | null"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ContinuousDistResult } from 'faststats';\n\nreturn { exported: typeof ContinuousDistResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContinuousDistResult (json) bất biến."
+              "exampleCode": "import type { ContinuousDistResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-empiricalsimulationinput",
@@ -11353,7 +14566,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11369,41 +14582,22 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { EmpiricalSimulationInput } from 'faststats';",
-                "parameters": [],
-                "returnType": "EmpiricalSimulationInput"
+                "signature": "import type { EmpiricalSimulationInput } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "EmpiricalSimulationInput",
                 "fields": [
                   {
                     "name": "simulate",
-                    "type": "{"
-                  },
-                  {
-                    "name": "outcomes",
-                    "type": "readonly (string | number)[]"
-                  },
-                  {
-                    "name": "weights",
-                    "type": "readonly number[] | undefined",
-                    "optional": true
-                  },
-                  {
-                    "name": "trials",
-                    "type": "number"
-                  },
-                  {
-                    "name": "seed",
-                    "type": "number | undefined",
-                    "optional": true
+                    "type": "{ readonly outcomes: readonly (string | number)[]; readonly weights?: readonly number[] | undefined; readonly trials: number; readonly seed?: number | undefined; }"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { EmpiricalSimulationInput } from 'faststats';\n\nreturn { exported: typeof EmpiricalSimulationInput, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: EmpiricalSimulationInput (json) bất biến."
+              "exampleCode": "import type { EmpiricalSimulationInput } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-empiricalprobresult",
@@ -11415,7 +14609,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11431,17 +14625,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { EmpiricalProbResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "EmpiricalProbResult"
+                "signature": "import type { EmpiricalProbResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "EmpiricalProbResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'empirical-prob'"
+                    "type": "\"empirical-prob\""
                   },
                   {
                     "name": "trials",
@@ -11464,10 +14657,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, number>>"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { EmpiricalProbResult } from 'faststats';\n\nreturn { exported: typeof EmpiricalProbResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: EmpiricalProbResult (json) bất biến."
+              "exampleCode": "import type { EmpiricalProbResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-growthresult",
@@ -11479,7 +14672,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11495,17 +14688,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GrowthResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "GrowthResult"
+                "signature": "import type { GrowthResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GrowthResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'growth'"
+                    "type": "\"growth\""
                   },
                   {
                     "name": "absoluteChanges",
@@ -11524,10 +14716,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number | null"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GrowthResult } from 'faststats';\n\nreturn { exported: typeof GrowthResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GrowthResult (json) bất biến."
+              "exampleCode": "import type { GrowthResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-hypothesistestkind",
@@ -11539,7 +14731,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11555,18 +14747,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HypothesisTestKind } from 'faststats';",
-                "parameters": [],
-                "returnType": "HypothesisTestKind"
+                "signature": "import type { HypothesisTestKind } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HypothesisTestKind",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HypothesisTestKind } from 'faststats';\n\nreturn { exported: typeof HypothesisTestKind, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HypothesisTestKind (json) bất biến."
+              "exampleCode": "import type { HypothesisTestKind } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-hypothesistestoptions",
@@ -11578,7 +14769,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11594,24 +14785,28 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HypothesisTestOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "HypothesisTestOptions"
+                "signature": "import type { HypothesisTestOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HypothesisTestOptions",
                 "fields": [
                   {
                     "name": "alpha",
                     "type": "number | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "signal",
+                    "type": "AbortSignalLike | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HypothesisTestOptions } from 'faststats';\n\nreturn { exported: typeof HypothesisTestOptions, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HypothesisTestOptions (json) bất biến."
+              "exampleCode": "import type { HypothesisTestOptions } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-inferencemode",
@@ -11623,7 +14818,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11639,18 +14834,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { InferenceMode } from 'faststats';",
-                "parameters": [],
-                "returnType": "InferenceMode"
+                "signature": "import type { InferenceMode } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "InferenceMode",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { InferenceMode } from 'faststats';\n\nreturn { exported: typeof InferenceMode, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: InferenceMode (json) bất biến."
+              "exampleCode": "import type { InferenceMode } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-inferenceresult",
@@ -11662,7 +14856,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11678,17 +14872,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { InferenceResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "InferenceResult"
+                "signature": "import type { InferenceResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "InferenceResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'inference'"
+                    "type": "\"inference\""
                   },
                   {
                     "name": "mode",
@@ -11703,10 +14896,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, number>>"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { InferenceResult } from 'faststats';\n\nreturn { exported: typeof InferenceResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: InferenceResult (json) bất biến."
+              "exampleCode": "import type { InferenceResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-jointrvinput",
@@ -11718,7 +14911,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11734,12 +14927,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { JointRVInput } from 'faststats';",
-                "parameters": [],
-                "returnType": "JointRVInput"
+                "signature": "import type { JointRVInput } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "JointRVInput",
                 "fields": [
                   {
@@ -11755,10 +14947,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly (readonly number[])[]"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { JointRVInput } from 'faststats';\n\nreturn { exported: typeof JointRVInput, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: JointRVInput (json) bất biến."
+              "exampleCode": "import type { JointRVInput } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-jointrvresult",
@@ -11770,7 +14962,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11786,17 +14978,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { JointRVResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "JointRVResult"
+                "signature": "import type { JointRVResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "JointRVResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'joint-rv'"
+                    "type": "\"joint-rv\""
                   },
                   {
                     "name": "marginalX",
@@ -11839,10 +15030,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "readonly (number | null)[]"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { JointRVResult } from 'faststats';\n\nreturn { exported: typeof JointRVResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: JointRVResult (json) bất biến."
+              "exampleCode": "import type { JointRVResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-markovchainoptions",
@@ -11854,7 +15045,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11870,12 +15061,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MarkovChainOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "MarkovChainOptions"
+                "signature": "import type { MarkovChainOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MarkovChainOptions",
                 "fields": [
                   {
@@ -11887,12 +15077,17 @@ export const faststatsLibrary: JsLibrary = {
                     "name": "steps",
                     "type": "number | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "signal",
+                    "type": "AbortSignalLike | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MarkovChainOptions } from 'faststats';\n\nreturn { exported: typeof MarkovChainOptions, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MarkovChainOptions (json) bất biến."
+              "exampleCode": "import type { MarkovChainOptions } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-markovchainresult",
@@ -11904,7 +15099,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11920,17 +15115,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MarkovChainResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "MarkovChainResult"
+                "signature": "import type { MarkovChainResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MarkovChainResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'markov-chain'"
+                    "type": "\"markov-chain\""
                   },
                   {
                     "name": "stateCount",
@@ -11957,10 +15151,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MarkovChainResult } from 'faststats';\n\nreturn { exported: typeof MarkovChainResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MarkovChainResult (json) bất biến."
+              "exampleCode": "import type { MarkovChainResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-montecarloinput",
@@ -11972,7 +15166,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -11988,12 +15182,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MonteCarloInput } from 'faststats';",
-                "parameters": [],
-                "returnType": "MonteCarloInput"
+                "signature": "import type { MonteCarloInput } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MonteCarloInput",
                 "fields": [
                   {
@@ -12015,10 +15208,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MonteCarloInput } from 'faststats';\n\nreturn { exported: typeof MonteCarloInput, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MonteCarloInput (json) bất biến."
+              "exampleCode": "import type { MonteCarloInput } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-montecarloresult",
@@ -12030,7 +15223,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -12046,17 +15239,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MonteCarloResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "MonteCarloResult"
+                "signature": "import type { MonteCarloResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MonteCarloResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'monte-carlo'"
+                    "type": "\"monte-carlo\""
                   },
                   {
                     "name": "trials",
@@ -12084,21 +15276,13 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "checkpoints",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "n",
-                    "type": "number"
-                  },
-                  {
-                    "name": "mean",
-                    "type": "number"
+                    "type": "readonly { readonly n: number; readonly mean: number; }[]"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MonteCarloResult } from 'faststats';\n\nreturn { exported: typeof MonteCarloResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MonteCarloResult (json) bất biến."
+              "exampleCode": "import type { MonteCarloResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-probboundinput",
@@ -12110,7 +15294,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -12126,18 +15310,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ProbBoundInput } from 'faststats';",
-                "parameters": [],
-                "returnType": "ProbBoundInput"
+                "signature": "import type { ProbBoundInput } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ProbBoundInput",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ProbBoundInput } from 'faststats';\n\nreturn { exported: typeof ProbBoundInput, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ProbBoundInput (json) bất biến."
+              "exampleCode": "import type { ProbBoundInput } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-probboundresult",
@@ -12149,7 +15332,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -12165,21 +15348,20 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ProbBoundResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "ProbBoundResult"
+                "signature": "import type { ProbBoundResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ProbBoundResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'prob-bound'"
+                    "type": "\"prob-bound\""
                   },
                   {
                     "name": "inequality",
-                    "type": "'markov' | 'chebyshev'"
+                    "type": "\"markov\" | \"chebyshev\""
                   },
                   {
                     "name": "upperTailBound",
@@ -12190,10 +15372,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number | null"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ProbBoundResult } from 'faststats';\n\nreturn { exported: typeof ProbBoundResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ProbBoundResult (json) bất biến."
+              "exampleCode": "import type { ProbBoundResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-probtreenode",
@@ -12205,7 +15387,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -12221,12 +15403,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ProbTreeNode } from 'faststats';",
-                "parameters": [],
-                "returnType": "ProbTreeNode"
+                "signature": "import type { ProbTreeNode } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ProbTreeNode",
                 "fields": [
                   {
@@ -12243,10 +15424,10 @@ export const faststatsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ProbTreeNode } from 'faststats';\n\nreturn { exported: typeof ProbTreeNode, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ProbTreeNode (json) bất biến."
+              "exampleCode": "import type { ProbTreeNode } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-probtreepath",
@@ -12258,7 +15439,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -12274,12 +15455,11 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ProbTreePath } from 'faststats';",
-                "parameters": [],
-                "returnType": "ProbTreePath"
+                "signature": "import type { ProbTreePath } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ProbTreePath",
                 "fields": [
                   {
@@ -12295,10 +15475,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ProbTreePath } from 'faststats';\n\nreturn { exported: typeof ProbTreePath, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ProbTreePath (json) bất biến."
+              "exampleCode": "import type { ProbTreePath } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-probabilitytreeresult",
@@ -12310,7 +15490,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -12326,17 +15506,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ProbabilityTreeResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "ProbabilityTreeResult"
+                "signature": "import type { ProbabilityTreeResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ProbabilityTreeResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'probability-tree'"
+                    "type": "\"probability-tree\""
                   },
                   {
                     "name": "leaves",
@@ -12351,10 +15530,10 @@ export const faststatsLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, number>>"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ProbabilityTreeResult } from 'faststats';\n\nreturn { exported: typeof ProbabilityTreeResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ProbabilityTreeResult (json) bất biến."
+              "exampleCode": "import type { ProbabilityTreeResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-regressionoptions",
@@ -12366,7 +15545,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -12382,29 +15561,33 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RegressionOptions } from 'faststats';",
-                "parameters": [],
-                "returnType": "RegressionOptions"
+                "signature": "import type { RegressionOptions } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RegressionOptions",
                 "fields": [
                   {
                     "name": "type",
-                    "type": "'linear' | 'polynomial' | 'multiple' | 'logistic' | undefined",
+                    "type": "\"linear\" | \"polynomial\" | \"multiple\" | \"logistic\" | undefined",
                     "optional": true
                   },
                   {
                     "name": "degree",
                     "type": "number | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "signal",
+                    "type": "AbortSignalLike | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RegressionOptions } from 'faststats';\n\nreturn { exported: typeof RegressionOptions, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RegressionOptions (json) bất biến."
+              "exampleCode": "import type { RegressionOptions } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-stochasticmode",
@@ -12416,7 +15599,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -12432,18 +15615,17 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { StochasticMode } from 'faststats';",
-                "parameters": [],
-                "returnType": "StochasticMode"
+                "signature": "import type { StochasticMode } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "StochasticMode",
                 "fields": [],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { StochasticMode } from 'faststats';\n\nreturn { exported: typeof StochasticMode, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: StochasticMode (json) bất biến."
+              "exampleCode": "import type { StochasticMode } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "faststats-stochasticresult",
@@ -12455,7 +15637,7 @@ export const faststatsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "faststats"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "stat",
                 "intent": "type",
@@ -12471,17 +15653,16 @@ export const faststatsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { StochasticResult } from 'faststats';",
-                "parameters": [],
-                "returnType": "StochasticResult"
+                "signature": "import type { StochasticResult } from 'faststats';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "StochasticResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'stochastic'"
+                    "type": "\"stochastic\""
                   },
                   {
                     "name": "mode",
@@ -12489,60 +15670,24 @@ export const faststatsLibrary: JsLibrary = {
                   },
                   {
                     "name": "poisson",
-                    "type": "{",
+                    "type": "{ readonly lambda: number; readonly t: number; readonly meanEvents: number; readonly probExactK: number | null; readonly interArrivalMean: number; } | undefined",
                     "optional": true
-                  },
-                  {
-                    "name": "lambda",
-                    "type": "number"
-                  },
-                  {
-                    "name": "t",
-                    "type": "number"
-                  },
-                  {
-                    "name": "meanEvents",
-                    "type": "number"
-                  },
-                  {
-                    "name": "probExactK",
-                    "type": "number | null"
-                  },
-                  {
-                    "name": "interArrivalMean",
-                    "type": "number"
                   },
                   {
                     "name": "randomWalk",
-                    "type": "{",
+                    "type": "{ readonly trajectory: readonly number[]; readonly finalPosition: number; readonly stoppingTime: number | null; } | undefined",
                     "optional": true
-                  },
-                  {
-                    "name": "trajectory",
-                    "type": "readonly number[]"
-                  },
-                  {
-                    "name": "finalPosition",
-                    "type": "number"
-                  },
-                  {
-                    "name": "stoppingTime",
-                    "type": "number | null"
                   },
                   {
                     "name": "timeSeries",
-                    "type": "{",
+                    "type": "{ readonly acf: readonly number[]; readonly pacf: readonly number[]; readonly movingAverage: readonly (number | null)[]; } | undefined",
                     "optional": true
-                  },
-                  {
-                    "name": "acf",
-                    "type": "readonly number[]"
                   }
                 ],
-                "consumerHint": "Import từ 'faststats' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { StochasticResult } from 'faststats';\n\nreturn { exported: typeof StochasticResult, from: 'faststats' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: StochasticResult (json) bất biến."
+              "exampleCode": "import type { StochasticResult } from 'faststats';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             }
           ]
         }

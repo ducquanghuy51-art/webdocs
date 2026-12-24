@@ -40,6 +40,15 @@ const ATLAS_THEME_OPTIONS: Array<{ id: string; label: string }> = [
   { id: 'risograph-studio', label: 'risograph-studio' },
 ];
 
+const PREVIEW_LABELS: Record<NonNullable<SandboxRunResult['previewKind']>, string> = {
+  svg: 'SVG',
+  'scene-ir': 'SceneIR v1',
+  canvas: 'Canvas',
+  table: 'Bảng',
+  data: 'Data / JSON',
+  'export-smoke': 'Chỉ kiểm tra export',
+};
+
 const CANVAS_LOADERS: Record<string, () => Promise<Record<string, unknown>>> = {
   fastgeo: () => import('fastgeo/canvas') as Promise<Record<string, unknown>>,
   fastcalc: () => import('fastcalc/canvas') as Promise<Record<string, unknown>>,
@@ -70,7 +79,7 @@ export function JsLiveRunner({
   const [selectedTheme, setSelectedTheme] = useState<string>('auto');
   const [isFullscreenSvg, setIsFullscreenSvg] = useState(false);
   const [copiedJson, setCopiedJson] = useState(false);
-  const [canvasMode, setCanvasMode] = useState<'native' | 'raster'>('raster');
+  const [canvasError, setCanvasError] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const fullscreenDialogRef = useRef<HTMLDivElement | null>(null);
   const fullscreenTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -127,13 +136,15 @@ export function JsLiveRunner({
 
     const timer = window.setTimeout(() => {
       runInSandbox(code, {
+        packageId,
         theme: selectedTheme !== 'auto' ? selectedTheme : undefined,
       }).then((res) => {
         if (cancelled) return;
         setResult(res);
         setLoading(false);
         if (res.ok) {
-          if (res.svg) setActiveTab('svg');
+          if (res.previewKind === 'canvas' && res.sceneIr) setActiveTab('canvas');
+          else if (res.svg) setActiveTab('svg');
           else if (res.sceneIrJson) setActiveTab('scene-ir');
           else if (res.table) setActiveTab('table');
           else if (res.swatches?.length) setActiveTab('swatches');
@@ -147,60 +158,30 @@ export function JsLiveRunner({
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [code, isInternal, isType, runNonce, selectedTheme]);
+  }, [code, packageId, isInternal, isType, runNonce, selectedTheme]);
 
   useEffect(() => {
-    if (activeTab !== 'canvas' || !canvasRef.current) return;
+    const scene = result?.sceneIr as { width: number; height: number } | undefined;
+    if (activeTab !== 'canvas' || !scene || !canvasRef.current) return;
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
     let cancelled = false;
+    setCanvasError(null);
 
-    const drawSvgFallback = () => {
-      if (!result?.svg) return;
-      setCanvasMode('raster');
-      const blob = new Blob([result.svg], { type: 'image/svg+xml;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const img = new Image();
-      img.onload = () => {
-        if (cancelled) {
-          URL.revokeObjectURL(url);
-          return;
-        }
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        const scale = Math.min(canvas.width / img.width, canvas.height / img.height, 1);
-        const w = img.width * scale;
-        const h = img.height * scale;
-        ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
-        URL.revokeObjectURL(url);
-      };
-      img.onerror = () => URL.revokeObjectURL(url);
-      img.src = url;
-    };
-
-    if (result?.sceneIr && CANVAS_LOADERS[packageId]) {
-      CANVAS_LOADERS[packageId]()
-        .then((mod) => {
-          if (cancelled) return;
-          if (typeof mod.renderCanvas === 'function') {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            (mod.renderCanvas as (scene: unknown, context: CanvasRenderingContext2D, opts?: Record<string, unknown>) => void)(
-              result.sceneIr,
-              ctx,
-              selectedTheme !== 'auto' ? { theme: selectedTheme } : undefined
-            );
-            setCanvasMode('native');
-            return;
-          }
-          drawSvgFallback();
-        })
-        .catch(() => {
-          if (!cancelled) drawSvgFallback();
-        });
-    } else {
-      drawSvgFallback();
-    }
+    CANVAS_LOADERS[packageId]?.()
+      .then((mod) => {
+        if (cancelled) return;
+        canvas.width = scene.width;
+        canvas.height = scene.height;
+        const renderCanvas = mod.renderCanvas as (
+          input: unknown,
+          target: HTMLCanvasElement,
+          options?: { themeId: string }
+        ) => unknown;
+        renderCanvas(scene, canvas, selectedTheme !== 'auto' ? { themeId: selectedTheme } : undefined);
+      })
+      .catch((error: Error & { code?: string }) => {
+        if (!cancelled) setCanvasError(`${error.code ? `[${error.code}] ` : ''}${error.message}`);
+      });
 
     return () => {
       cancelled = true;
@@ -225,7 +206,7 @@ export function JsLiveRunner({
 
   const availableTabs: Array<{ id: PreviewTab; label: string }> = [
     ...(result?.svg ? [{ id: 'svg' as const, label: 'SVG' }] : []),
-    ...(result?.svg || result?.sceneIr ? [{ id: 'canvas' as const, label: 'Canvas' }] : []),
+    ...(result?.sceneIr ? [{ id: 'canvas' as const, label: 'Canvas' }] : []),
     ...(result?.sceneIrJson ? [{ id: 'scene-ir' as const, label: 'SceneIR' }] : []),
     ...(result?.metrics?.length ? [{ id: 'metrics' as const, label: 'Kết quả tính toán' }] : []),
     ...(result?.table ? [{ id: 'table' as const, label: 'Bảng biểu' }] : []),
@@ -299,7 +280,13 @@ export function JsLiveRunner({
               aria-live="polite"
               className={`font-medium ${loading ? 'text-blue-700 dark:text-blue-300' : result?.ok ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}`}
             >
-              {loading ? 'Đang chạy' : result ? (result.ok ? 'Hoàn tất' : 'Có lỗi') : 'Chưa chạy'}
+              {loading
+                ? 'Đang chạy'
+                : result
+                  ? result.ok
+                    ? `Hoàn tất — ${PREVIEW_LABELS[result.previewKind ?? 'data']}`
+                    : 'Có lỗi'
+                  : 'Chưa chạy'}
             </span>
             {result && (
               <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-neutral-200/70 dark:bg-neutral-800 font-mono text-[11px] text-neutral-600 dark:text-neutral-300">
@@ -322,7 +309,7 @@ export function JsLiveRunner({
               </button>
             )}
 
-            {(Boolean(result?.svg || result?.sceneIr) || selectedTheme !== 'auto') && (
+            {(Boolean(result?.sceneIr) || selectedTheme !== 'auto') && (
               <select
                 aria-label="Chọn Theme render"
                 value={selectedTheme}
@@ -409,6 +396,7 @@ export function JsLiveRunner({
                 {result.errorName ?? 'Error'}
                 {result.errorCode ? ` [${result.errorCode}]` : ''}
               </div>
+              {result.errorField && <div>Vị trí: {result.errorField}</div>}
               <div>{result.errorMessage}</div>
             </div>
           ) : result?.ok ? (
@@ -469,15 +457,21 @@ export function JsLiveRunner({
                 />
               )}
 
-              {activeTab === 'canvas' && Boolean(result.svg || result.sceneIr) && (
+              {activeTab === 'canvas' && Boolean(result.sceneIr) && (
                 <div className="space-y-1.5">
                   <div className="flex justify-center bg-white rounded border border-neutral-100 dark:border-neutral-800 p-2">
-                    <canvas ref={canvasRef} width={520} height={340} />
+                    <canvas
+                      ref={canvasRef}
+                      className="h-auto max-w-full"
+                      role="img"
+                      aria-label={`Hình vẽ Canvas từ SceneIR của ${packageId}`}
+                    />
                   </div>
-                        <div className="text-[11px] text-neutral-600 dark:text-neutral-300 text-right font-mono">
-                    {canvasMode === 'native'
-                      ? `CanvasDriver trực tiếp (${packageId}/canvas)`
-                      : 'SVG raster fallback'}
+                  <div
+                    role={canvasError ? 'alert' : undefined}
+                    className="text-[11px] text-neutral-600 dark:text-neutral-300 text-right font-mono"
+                  >
+                    {canvasError ?? `renderCanvas từ ${packageId}/canvas`}
                   </div>
                 </div>
               )}

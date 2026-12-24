@@ -1,4 +1,13 @@
 export const FASTMECHANICDYNAMICS_MWES = {
+  "configureGlobal": {
+    "exampleCode": "import { configureGlobal, getGlobalSetup } from 'fastmechanicdynamics';\nconst { theme, tolerance } = getGlobalSetup();\nconst applied = configureGlobal({ theme: 'exam-universal', tolerance: 1e-6 });\nconst result = { theme: applied.theme, tolerance: applied.tolerance };\nconfigureGlobal({ theme, tolerance });\nreturn result;",
+  },
+  "getGlobalSetup": {
+    "exampleCode": "import { getGlobalSetup } from 'fastmechanicdynamics';\nconst { locale, theme, tolerance } = getGlobalSetup();\nreturn { locale, theme, tolerance };",
+  },
+  "FastMechanicDynamicsError": {
+    "exampleCode": "import { FastMechanicDynamicsError } from 'fastmechanicdynamics/errors';\nconst error = new FastMechanicDynamicsError('INVALID_INPUT', 'demo', 'Khối lượng phải dương', { field: 'mass' });\nreturn { name: error.name, code: error.code, operation: error.operation, message: error.message };",
+  },
   createBody: {
     title: 'Khởi tạo chất điểm (Body)',
     summary: 'Tạo thực thể chất điểm bất biến với khối lượng, vị trí và vận tốc ban đầu.',
@@ -42,10 +51,10 @@ const pts = Array.from({ length: 21 }, (_, k) => {
 });
 const scene = createSceneBuilder({ width: 520, height: 280, theme: 'sgk-vietnam' })
   .setViewport({ x: [-2, 45], y: [-2, 15] })
-  .addLine({ id: 'ground', from: [0, 0], to: [42, 0], stroke: '#64748b' })
-  .addPolyline({ id: 'traj', points: pts, stroke: '#0284c7', width: 2.5 })
+  .addLine({ id: 'ground', from: [0, 0], to: [42, 0], style: { stroke: '#64748b' } })
+  .addPolyline({ id: 'traj', points: pts, style: { stroke: '#0284c7', strokeWidth: 2.5 } })
   .build();
-const svg = renderSvg(scene, { includeBackground: true });
+const svg = renderSvg(scene);
 return { svg, scene, points: pts.length };`,
         expectedOutput: 'SVG quỹ đạo ném xiên 21 điểm (tầm xa 40m, cao max 10m)',
       },
@@ -65,13 +74,6 @@ return { range: Number(res.range.toFixed(4)), maxHeight: Number(res.maxHeight.to
     title: 'Dựng SceneIR và render SVG cơ học',
     summary: 'Tạo SceneIR chuẩn hóa và xuất chuỗi SVG an toàn qua renderSvg.',
     signature: 'buildScene(input?: BuildSceneInput, options?: SceneOptions): SceneIR',
-    exampleCode: `import { createSceneBuilder } from 'fastmechanicdynamics/ir';
-import { renderSvg } from 'fastmechanicdynamics/svg';
-
-const scene = createSceneBuilder({ width: 480, height: 280, theme: 'sgk-vietnam' })
-  .setViewport({ x: [-1, 6], y: [-1, 4] })
-  .addLine({ id: 'incline', from: [0, 0], to: [5, 2.5], width: 2 })
-  .build();
-return { svg: renderSvg(scene) };`,
+    exampleCode: "import { buildScene, fitViewport, axesLayer } from 'fastmechanicdynamics/ir';\nimport { renderSvg } from 'fastmechanicdynamics/svg';\nconst viewport = fitViewport({ x: [0, 10], y: [0, 6] }, { width: 480, height: 300 });\nconst axes = axesLayer(viewport, 'sgk-vietnam');\nreturn renderSvg(buildScene([axes], { width: 480, height: 300 }));",
   },
 };

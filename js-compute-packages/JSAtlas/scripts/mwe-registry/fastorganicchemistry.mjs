@@ -333,7 +333,7 @@ export const FASTORGANICCHEMISTRY_MWES = {
     "title": "buildMoleculeScene(molecule, options?)",
     "summary": "Dựng SceneIR 3 lớp tách bước cho công thức cấu tạo 2D & khung carbon (góc 120°/180°, vòng thơm, tô màu nhóm chức).",
     "signature": "buildMoleculeScene(molecule: OrganicMoleculeEntity, options?: SceneBuilderOptions & { skeletal?: boolean }): SceneIR",
-    "exampleCode": "import { createPresetMolecule } from 'fastorganicchemistry';\nimport { buildMoleculeScene } from 'fastorganicchemistry/ir';\nimport { renderSvg } from 'fastorganicchemistry/svg';\nconst ester = createPresetMolecule('etAc', 'ethyl-acetate');\nconst scene = buildMoleculeScene(ester, { width: 580, height: 340, theme: 'sgk-vietnam' });\nreturn { layers: scene.layers.length, latexCount: scene.latexLabels.length, scene, svg: renderSvg(scene) };"
+    "exampleCode": "import { createPresetMolecule } from 'fastorganicchemistry';\nimport { buildMoleculeScene } from 'fastorganicchemistry/ir';\nconst ester = createPresetMolecule('etAc', 'ethyl-acetate');\nreturn buildMoleculeScene(ester, { width: 580, height: 340, theme: 'sgk-vietnam' });"
   },
   "moleculeLayer": {
     "title": "moleculeLayer(molecule, theme?, options?)",
@@ -423,19 +423,19 @@ export const FASTORGANICCHEMISTRY_MWES = {
     "title": "SvgDriver",
     "summary": "Driver bất biến triển khai giao diện chuẩn { name: \"svg\", render(scene, options?) }.",
     "signature": "const SvgDriver: Readonly<{ name: \"svg\"; render: typeof renderSvg }>",
-    "exampleCode": "import { buildMechanismScene } from 'fastorganicchemistry/ir';\nimport { SvgDriver } from 'fastorganicchemistry/svg';\nconst scene = buildMechanismScene('markovnikov', { theme: 'ams-classic' });\nreturn { driver: SvgDriver.name, scene, svg: SvgDriver.render(scene) };"
+    "exampleCode": "import { buildMechanismScene } from 'fastorganicchemistry/ir';\nimport { SvgDriver } from 'fastorganicchemistry/svg';\nconst scene = buildMechanismScene('markovnikov', { theme: 'ams-classic' });\nreturn new SvgDriver({ title: 'Cơ chế cộng Markovnikov' }).renderToString(scene);"
   },
   "renderCanvas": {
     "title": "renderCanvas(scene, ctx, options?)",
     "summary": "Vẽ toàn bộ các lớp SceneIR trực tiếp lên ngữ cảnh Canvas 2D (hỗ trợ DPR cho màn hình Retina).",
     "signature": "renderCanvas(scene: SceneIR, ctx: CanvasLike2DContext, options?: CanvasRenderOptions): void",
-    "exampleCode": "import { createPresetMolecule } from 'fastorganicchemistry';\nimport { buildMoleculeScene } from 'fastorganicchemistry/ir';\nimport { renderCanvas } from 'fastorganicchemistry/canvas';\nconst scene = buildMoleculeScene(createPresetMolecule('an1', 'aniline'), { theme: 'cinema-dark' });\nreturn { driverReady: typeof renderCanvas === 'function', width: scene.width, height: scene.height, scene };"
+    "exampleCode": "import { createPresetMolecule } from 'fastorganicchemistry';\nimport { buildMoleculeScene } from 'fastorganicchemistry/ir';\nimport { renderCanvas } from 'fastorganicchemistry/canvas';\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nconst scene = buildMoleculeScene(createPresetMolecule('an1', 'aniline'), { theme: 'cinema-dark' });\nreturn { summary: renderCanvas(scene, ctx), scene };"
   },
   "CanvasDriver": {
     "title": "CanvasDriver",
     "summary": "Driver bất biến { name: \"canvas\", render(scene, ctx, options?) } tương thích 100% với Tab Canvas của JSAtlas.",
     "signature": "const CanvasDriver: Readonly<{ name: \"canvas\"; render: typeof renderCanvas }>",
-    "exampleCode": "import { buildMechanismScene } from 'fastorganicchemistry/ir';\nimport { CanvasDriver } from 'fastorganicchemistry/canvas';\nconst scene = buildMechanismScene('saponification', { theme: 'nordic-textbook' });\nreturn { driver: CanvasDriver.name, layers: scene.layers.length, scene };"
+    "exampleCode": "import { buildMechanismScene } from 'fastorganicchemistry/ir';\nimport { CanvasDriver } from 'fastorganicchemistry/canvas';\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nconst scene = buildMechanismScene('saponification', { theme: 'nordic-textbook' });\nreturn { summary: new CanvasDriver({ scale: 1.5 }).render(scene, ctx), scene };"
   },
   "createDataTable": {
     "title": "createDataTable(title, columns, rows)",

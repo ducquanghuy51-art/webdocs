@@ -8,11 +8,11 @@ export const fastgraphLibrary: JsLibrary = {
   "description": "Lý thuyết đồ thị số học chính xác, hình học rời rạc, sinh đề thi THPT 2025+ và driver SVG/Canvas.",
   "stats": {
     "computeCount": 45,
-    "sceneBuilderCount": 15,
+    "sceneBuilderCount": 3,
     "typeCount": 131,
     "internalCount": 11,
-    "visualExampleCount": 5,
-    "handwrittenMweCount": 2,
+    "visualExampleCount": 6,
+    "handwrittenMweCount": 10,
     "exampleCount": 0
   },
   "capabilities": {
@@ -86,13 +86,13 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "create",
                 "targetObject": "Graph"
               },
-              "summary": "Biểu tượng function thuộc nhóm Khởi tạo, Biểu diễn & Cây, export từ \"fastgraph\".",
+              "summary": "Tạo đồ thị có trọng số và xem hình.",
               "definition": "Thuộc hợp đồng công khai (fastgraph) của fastgraph v2.0.0.",
               "modules": [
                 {
@@ -102,8 +102,27 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createGraph } from 'fastgraph';",
-                "parameters": [],
+                "signature": "createGraph(id: Identifier, spec: GraphSpec, ctx?: ContextStore<GraphEntity> | ContextStore<BaseEntity<CoreEntityKind>>): GraphEntity",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "spec",
+                    "type": "GraphSpec",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "ctx",
+                    "type": "ContextStore<GraphEntity> | ContextStore<BaseEntity<CoreEntityKind>>",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GraphEntity"
               },
               "outputContract": {
@@ -134,12 +153,40 @@ export const fastgraphLibrary: JsLibrary = {
                     "name": "positions",
                     "type": "Readonly<Record<string, Point2D>> | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"graph\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "directed",
+                    "weighted",
+                    "vertices",
+                    "edges",
+                    "adjacency",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { renderSvg } from 'fastgraph/svg';\n\nconst g = createGraph('BridgeNet', {\n  directed: false,\n  vertices: ['S', 'A', 'B', 'T'],\n  edges: ['S--A/3', 'A--B/2', 'B--T/4', 'S--B/6'],\n});\nreturn { id: g.id, vertexCount: g.vertexCount, edgeCount: g.edgeCount, svgLen: renderSvg(g).length };",
-              "exampleCaption": "Đầu vào: tham số mẫu của createGraph → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
+              "exampleCode": "import { createGraph } from 'fastgraph';\nconst bridge = createGraph('BridgeNet', { vertices: ['S', 'A', 'B', 'T'], edges: ['S--A/3', 'A--B/2', 'B--T/4', 'S--B/6'] });\nreturn bridge;",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GraphEntity."
             },
             {
               "id": "fastgraph-creategraphfrompoints",
@@ -151,7 +198,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "create",
@@ -167,8 +214,33 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createGraphFromPoints } from 'fastgraph';",
-                "parameters": [],
+                "signature": "createGraphFromPoints(id: Identifier, points: readonly (Point2D | PointInput)[], options?: PointsGraphOptions, ctx?: ContextStore<GraphEntity> | ContextStore<BaseEntity<CoreEntityKind>>): GraphEntity",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "points",
+                    "type": "readonly (Point2D | PointInput)[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "PointsGraphOptions",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "ctx",
+                    "type": "ContextStore<GraphEntity> | ContextStore<BaseEntity<CoreEntityKind>>",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GraphEntity"
               },
               "outputContract": {
@@ -199,12 +271,40 @@ export const fastgraphLibrary: JsLibrary = {
                     "name": "positions",
                     "type": "Readonly<Record<string, Point2D>> | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"graph\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "directed",
+                    "weighted",
+                    "vertices",
+                    "edges",
+                    "adjacency",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraphFromPoints } from 'fastgraph';\n\nconst pts = [\n  { id: 'P1', x: 0, y: 0 },\n  { id: 'P2', x: 3, y: 0 },\n  { id: 'P3', x: 3, y: 4 },\n  { id: 'P4', x: 0, y: 4 },\n];\nconst g = createGraphFromPoints('RectKnn', pts, { connect: 'knn', k: 2, metric: 'euclidean' });\nreturn { id: g.id, vertexCount: g.vertexCount, edgeCount: g.edgeCount };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphEntity (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GraphEntity."
             },
             {
               "id": "fastgraph-creategraphfromprufer",
@@ -216,7 +316,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "create",
@@ -232,8 +332,33 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createGraphFromPrufer } from 'fastgraph';",
-                "parameters": [],
+                "signature": "createGraphFromPrufer(id: Identifier, code: readonly number[], options?: PruferOptions, ctx?: ContextStore<GraphEntity> | ContextStore<BaseEntity<CoreEntityKind>>): GraphEntity",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "code",
+                    "type": "readonly number[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "PruferOptions",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "ctx",
+                    "type": "ContextStore<GraphEntity> | ContextStore<BaseEntity<CoreEntityKind>>",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GraphEntity"
               },
               "outputContract": {
@@ -264,12 +389,40 @@ export const fastgraphLibrary: JsLibrary = {
                     "name": "positions",
                     "type": "Readonly<Record<string, Point2D>> | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"graph\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "directed",
+                    "weighted",
+                    "vertices",
+                    "edges",
+                    "adjacency",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraphFromPrufer } from 'fastgraph';\n\nconst tree = createGraphFromPrufer('PruferTree6', [1, 1, 2, 4]);\nreturn { id: tree.id, vertexCount: tree.vertexCount, edgeCount: tree.edgeCount, vertices: tree.vertices.map((v) => v.id) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphEntity (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GraphEntity."
             },
             {
               "id": "fastgraph-toprufercode",
@@ -281,7 +434,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -297,8 +450,15 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { toPruferCode } from 'fastgraph';",
-                "parameters": [],
+                "signature": "toPruferCode(graph: GraphEntity): PruferCodeResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "PruferCodeResult"
               },
               "outputContract": {
@@ -307,11 +467,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'prufer-code'"
+                    "type": "\"prufer-code\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "code",
@@ -322,10 +482,22 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly string[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "code",
+                    "labels"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, toPruferCode } from 'fastgraph';\n\nconst tree = createGraph('TreeToPrufer', {\n  vertices: ['1', '2', '3', '4', '5', '6'],\n  edges: ['1--2', '1--3', '2--4', '2--5', '4--6'],\n});\nconst res = toPruferCode(tree);\nreturn { code: res.code, length: res.code.length };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PruferCodeResult (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả PruferCodeResult."
             },
             {
               "id": "fastgraph-transformgraph",
@@ -337,7 +509,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -353,8 +525,39 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { transformGraph } from 'fastgraph';",
-                "parameters": [],
+                "signature": "transformGraph(id: Identifier, graph: GraphEntity, op: GraphTransformOp, options?: GraphTransformOptions, ctx?: ContextStore<GraphEntity> | ContextStore<BaseEntity<CoreEntityKind>>): GraphEntity",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "op",
+                    "type": "GraphTransformOp",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "GraphTransformOptions",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "ctx",
+                    "type": "ContextStore<GraphEntity> | ContextStore<BaseEntity<CoreEntityKind>>",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GraphEntity"
               },
               "outputContract": {
@@ -385,12 +588,40 @@ export const fastgraphLibrary: JsLibrary = {
                     "name": "positions",
                     "type": "Readonly<Record<string, Point2D>> | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"graph\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "directed",
+                    "weighted",
+                    "vertices",
+                    "edges",
+                    "adjacency",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, transformGraph } from 'fastgraph';\n\nconst c4 = createGraph('Cycle4', {\n  vertices: ['U1', 'U2', 'U3', 'U4'],\n  edges: ['U1--U2', 'U2--U3', 'U3--U4', 'U4--U1'],\n});\nconst comp = transformGraph('Cycle4Comp', c4, 'complement');\nreturn { originalEdges: c4.edgeCount, complementEdges: comp.edgeCount, id: comp.id };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphEntity (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GraphEntity."
             },
             {
               "id": "fastgraph-linkcuttree",
@@ -402,7 +633,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -418,17 +649,71 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LinkCutTree } from 'fastgraph';",
-                "parameters": []
+                "signature": "new LinkCutTree(vertices?: readonly string[], values?: Readonly<Record<string, number>>)",
+                "parameters": [
+                  {
+                    "name": "vertices",
+                    "type": "readonly string[]",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "values",
+                    "type": "Readonly<Record<string, number>>",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "LinkCutTree"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "LinkCutTree",
+                "fields": [
+                  {
+                    "name": "addVertex",
+                    "type": "(id: string, value?: number | undefined) => void"
+                  },
+                  {
+                    "name": "makeRoot",
+                    "type": "(id: string) => void"
+                  },
+                  {
+                    "name": "findRoot",
+                    "type": "(id: string) => string"
+                  },
+                  {
+                    "name": "connected",
+                    "type": "(u: string, v: string) => boolean"
+                  },
+                  {
+                    "name": "link",
+                    "type": "(u: string, v: string) => boolean"
+                  },
+                  {
+                    "name": "cut",
+                    "type": "(u: string, v: string) => boolean"
+                  },
+                  {
+                    "name": "setValue",
+                    "type": "(id: string, value: number) => void"
+                  },
+                  {
+                    "name": "pathSum",
+                    "type": "(u: string, v: string) => number | null"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { LinkCutTree } from 'fastgraph';\n\nconst lct = new LinkCutTree(['v1', 'v2', 'v3', 'v4'], { v1: 10, v2: 20, v3: 30, v4: 40 });\nlct.link('v1', 'v2');\nlct.link('v2', 'v3');\nlct.link('v3', 'v4');\nconst sumBefore = lct.pathSum('v1', 'v4');\nlct.cut('v2', 'v3');\nreturn { sumBefore, connectedAfterCut: lct.connected('v1', 'v4') };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: unknown (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả LinkCutTree."
             },
             {
               "id": "fastgraph-readprop",
@@ -440,7 +725,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -456,18 +741,44 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { readProp } from 'fastgraph';",
-                "parameters": [],
+                "signature": "readProp(obj: unknown, key: string, defaultValue?: T): T",
+                "parameters": [
+                  {
+                    "name": "obj",
+                    "type": "unknown",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "key",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "defaultValue",
+                    "type": "T",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "T"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "json",
                 "typeName": "T",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "any"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, readProp } from 'fastgraph';\n\nconst k3 = createGraph('TriangleK3', {\n  vertices: ['X', 'Y', 'Z'],\n  edges: ['X--Y', 'Y--Z', 'Z--X'],\n});\nconst id = readProp(k3, 'id');\nconst weighted = readProp(k3, 'weighted');\nreturn { id, weighted, vertices: readProp(k3, 'vertices').length };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: T (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả T."
             },
             {
               "id": "fastgraph-getvalue",
@@ -479,7 +790,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -495,18 +806,45 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { getValue } from 'fastgraph';",
-                "parameters": [],
+                "signature": "getValue(target: unknown, path: string, defaultValue?: T): T | undefined",
+                "parameters": [
+                  {
+                    "name": "target",
+                    "type": "unknown",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "path",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "defaultValue",
+                    "type": "T",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "T | undefined"
               },
               "outputContract": {
-                "kind": "metrics",
+                "kind": "json",
                 "typeName": "T | undefined",
                 "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "any",
+                    "undefined"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { getValue } from 'fastgraph';\n\nconst payload = { graph: { metrics: { diameter: 3, girth: 4 } } };\nconst diameter = getValue(payload, 'graph.metrics.diameter', 0);\nconst missing = getValue(payload, 'graph.metrics.radius', -1);\nreturn { diameter, missing };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: T | undefined (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả T | undefined."
             },
             {
               "id": "fastgraph-verifyresultgraph",
@@ -518,7 +856,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "check",
@@ -534,21 +872,34 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { verifyResultGraph } from 'fastgraph';",
-                "parameters": [],
+                "signature": "verifyResultGraph(graph: GraphEntity, expected?: GraphVerificationExpected): GraphVerificationResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "expected",
+                    "type": "GraphVerificationExpected",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GraphVerificationResult"
               },
               "outputContract": {
-                "kind": "boolean",
+                "kind": "json",
                 "typeName": "GraphVerificationResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graph-verification'"
+                    "type": "\"graph-verification\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "valid",
@@ -560,25 +911,26 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "summary",
-                    "type": "{"
-                  },
-                  {
-                    "name": "vertices",
-                    "type": "number"
-                  },
-                  {
-                    "name": "edges",
-                    "type": "number"
-                  },
-                  {
-                    "name": "directed",
-                    "type": "boolean"
+                    "type": "{ readonly vertices: number; readonly edges: number; readonly directed: boolean; }"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "valid",
+                    "errors",
+                    "summary"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, verifyResultGraph } from 'fastgraph';\n\nconst tree = createGraph('VerifyTree', {\n  vertices: ['N1', 'N2', 'N3', 'N4'],\n  edges: ['N1--N2', 'N2--N3', 'N3--N4'],\n});\nconst check = verifyResultGraph(tree, { directed: false, connected: true, tree: true, vertexCount: 4, edgeCount: 3 });\nreturn { passed: check.passed, mismatches: check.mismatches };",
-              "exampleCaption": "Đầu vào: đối tượng/giá trị kiểm tra → Đầu ra: boolean (true/false) xác định."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GraphVerificationResult."
             }
           ]
         },
@@ -597,7 +949,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -613,8 +965,27 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { traverseGraph } from 'fastgraph';",
-                "parameters": [],
+                "signature": "traverseGraph(graph: GraphEntity, start: string, options?: TraversalOptions): TraversalResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "start",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "TraversalOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "TraversalResult"
               },
               "outputContract": {
@@ -623,15 +994,15 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'traversal'"
+                    "type": "\"traversal\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "order",
-                    "type": "'bfs' | 'dfs'"
+                    "type": "\"bfs\" | \"dfs\""
                   },
                   {
                     "name": "start",
@@ -650,10 +1021,25 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, number>>"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "order",
+                    "start",
+                    "visited",
+                    "parent",
+                    "depth"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, traverseGraph } from 'fastgraph';\n\nconst g = createGraph('BfsTree', {\n  vertices: ['R', 'A', 'B', 'C', 'D'],\n  edges: ['R--A', 'R--B', 'A--C', 'B--D'],\n});\nconst res = traverseGraph(g, 'R', { order: 'bfs' });\nreturn { order: res.order, visited: res.visited, depthD: res.depth.D };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TraversalResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả TraversalResult."
             },
             {
               "id": "fastgraph-dijkstra",
@@ -665,13 +1051,13 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
                 "targetObject": "dijkstra"
               },
-              "summary": "Tính đường đi ngắn nhất trên đồ thị có trọng số hữu tỷ chính xác.",
+              "summary": "Đường đi ngắn nhất trên mạng đường.",
               "definition": "Thuộc hợp đồng công khai (fastgraph) của fastgraph v2.0.0.",
               "modules": [
                 {
@@ -681,8 +1067,27 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "dijkstra(graph: Graph, options: DijkstraOptions): DijkstraResult",
-                "parameters": [],
+                "signature": "dijkstra(graph: GraphEntity, source: string, targetOrOptions?: string | DijkstraOptions): DijkstraResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "source",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "targetOrOptions",
+                    "type": "string | DijkstraOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "DijkstraResult"
               },
               "outputContract": {
@@ -691,15 +1096,15 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'shortest-path'"
+                    "type": "\"shortest-path\""
                   },
                   {
                     "name": "algorithm",
-                    "type": "'dijkstra'"
+                    "type": "\"dijkstra\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "source",
@@ -726,33 +1131,27 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number | null"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "algorithm",
+                    "graphId",
+                    "source",
+                    "target",
+                    "distances",
+                    "predecessors",
+                    "path",
+                    "distance"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { createGraph, dijkstra } from 'fastgraph';\nimport { renderSvg } from 'fastgraph/svg';\n\nconst road = createGraph('CityRoutes', {\n  vertices: ['Start', 'Mid1', 'Mid2', 'Goal'],\n  edges: ['Start--Mid1/2', 'Mid1--Goal/5', 'Start--Mid2/4', 'Mid2--Goal/1', 'Mid1--Mid2/1'],\n});\nconst res = dijkstra(road, 'Start', 'Goal');\nreturn {\n  distance: res.distance,\n  path: res.path,\n  svg: renderSvg(road),\n};",
-              "exampleCaption": "Đầu vào: tham số mẫu của dijkstra → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR).",
-              "scenarios": [
-                {
-                  "id": "compute",
-                  "label": "Đường đi ngắn nhất 4 đỉnh",
-                  "kind": "compute",
-                  "code": "import { createGraph, dijkstra } from 'fastgraph';\n\nconst road = createGraph('CityRoutes', {\n  vertices: ['Start', 'Mid1', 'Mid2', 'Goal'],\n  edges: ['Start--Mid1/2', 'Mid1--Goal/5', 'Start--Mid2/4', 'Mid2--Goal/1', 'Mid1--Mid2/1'],\n});\nconst res = dijkstra(road, 'Start', 'Goal');\nreturn { distance: res.distance, path: res.path };",
-                  "expectedOutput": "distance: 4, path: [\"Start\", \"Mid1\", \"Mid2\", \"Goal\"]"
-                },
-                {
-                  "id": "visual",
-                  "label": "Xuất sơ đồ đồ thị SVG",
-                  "kind": "visual",
-                  "code": "import { createGraph } from 'fastgraph';\nimport { renderSvg } from 'fastgraph/svg';\n\nconst road = createGraph('CityRoutes', {\n  vertices: ['Start', 'Mid1', 'Mid2', 'Goal'],\n  edges: ['Start--Mid1/2', 'Mid1--Goal/5', 'Start--Mid2/4', 'Mid2--Goal/1', 'Mid1--Mid2/1'],\n});\nconst svg = renderSvg(road);\nreturn { svg };",
-                  "expectedOutput": "Chuỗi SVG đồ thị 4 đỉnh 5 cạnh có trọng số"
-                },
-                {
-                  "id": "edge",
-                  "label": "Đỉnh nguồn trùng đỉnh đích",
-                  "kind": "edge",
-                  "code": "import { createGraph, dijkstra } from 'fastgraph';\n\nconst g = createGraph('SelfLoopCheck', { vertices: ['A', 'B'], edges: ['A--B/3'] });\nconst res = dijkstra(g, 'A', 'A');\nreturn { distance: res.distance, path: res.path };",
-                  "expectedOutput": "distance: 0, path: [\"A\"]"
-                }
-              ]
+              "exampleCode": "import { createGraph, dijkstra } from 'fastgraph';\nconst road = createGraph('CityRoutes', { vertices: ['Start', 'Mid1', 'Mid2', 'Goal'], edges: ['Start--Mid1/2', 'Mid1--Goal/5', 'Start--Mid2/4', 'Mid2--Goal/1', 'Mid1--Mid2/1'] });\nreturn dijkstra(road, 'Start', 'Goal');",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả DijkstraResult."
             },
             {
               "id": "fastgraph-bellmanford",
@@ -764,7 +1163,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -780,8 +1179,27 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { bellmanFord } from 'fastgraph';",
-                "parameters": [],
+                "signature": "bellmanFord(graph: GraphEntity, source: string, options?: BellmanFordOptions): BellmanFordResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "source",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "BellmanFordOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "BellmanFordResult"
               },
               "outputContract": {
@@ -790,15 +1208,15 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'shortest-path'"
+                    "type": "\"shortest-path\""
                   },
                   {
                     "name": "algorithm",
-                    "type": "'bellman-ford'"
+                    "type": "\"bellman-ford\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "source",
@@ -833,10 +1251,29 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly string[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "algorithm",
+                    "graphId",
+                    "source",
+                    "target",
+                    "distances",
+                    "predecessors",
+                    "path",
+                    "distance",
+                    "hasNegativeCycle",
+                    "negativeCycle"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, bellmanFord } from 'fastgraph';\n\nconst g = createGraph('NegWeightNet', {\n  directed: true,\n  vertices: ['S', 'A', 'B', 'T'],\n  edges: ['S->A/5', 'S->B/2', 'A->T/1', 'B->A/-4', 'B->T/6'],\n});\nconst res = bellmanFord(g, 'S', { target: 'T' });\nreturn {\n  distance: res.distance,\n  path: res.path,\n  hasNegativeCycle: res.hasNegativeCycle,\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BellmanFordResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả BellmanFordResult."
             },
             {
               "id": "fastgraph-floydwarshall",
@@ -848,7 +1285,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -864,8 +1301,15 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { floydWarshall } from 'fastgraph';",
-                "parameters": [],
+                "signature": "floydWarshall(graph: GraphEntity): FloydWarshallResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "FloydWarshallResult"
               },
               "outputContract": {
@@ -874,11 +1318,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'all-pairs-shortest-path'"
+                    "type": "\"all-pairs-shortest-path\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "vertices",
@@ -897,10 +1341,24 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "vertices",
+                    "matrix",
+                    "next",
+                    "hasNegativeCycle"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, floydWarshall } from 'fastgraph';\n\nconst net = createGraph('AllPairsNet', {\n  directed: true,\n  vertices: ['P', 'Q', 'R'],\n  edges: ['P->Q/3', 'Q->R/2', 'P->R/7', 'R->P/1'],\n});\nconst fw = floydWarshall(net);\nreturn { vertices: fw.vertices, hasNegativeCycle: fw.hasNegativeCycle, distPR: fw.matrix[0][2] };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FloydWarshallResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FloydWarshallResult."
             },
             {
               "id": "fastgraph-solvemst",
@@ -912,7 +1370,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "solve",
@@ -928,8 +1386,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveMST } from 'fastgraph';",
-                "parameters": [],
+                "signature": "solveMST(graph: GraphEntity, options?: MstOptions): MstResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "MstOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "MstResult"
               },
               "outputContract": {
@@ -938,15 +1409,15 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'mst-solution'"
+                    "type": "\"mst-solution\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "algorithm",
-                    "type": "'kruskal' | 'prim'"
+                    "type": "\"kruskal\" | \"prim\""
                   },
                   {
                     "name": "totalWeight",
@@ -965,10 +1436,25 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "algorithm",
+                    "totalWeight",
+                    "edges",
+                    "isSpanningTree",
+                    "componentCount"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, solveMST } from 'fastgraph';\n\nconst net = createGraph('FiberGrid', {\n  vertices: ['S1', 'S2', 'S3', 'S4'],\n  edges: ['S1--S2/4', 'S1--S3/1', 'S2--S3/2', 'S2--S4/5', 'S3--S4/3'],\n});\nconst mst = solveMST(net, { algorithm: 'kruskal' });\nreturn { totalWeight: mst.totalWeight, edgeCount: mst.edges.length, connected: mst.connected };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MstResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả MstResult."
             },
             {
               "id": "fastgraph-solvearborescence",
@@ -980,7 +1466,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "solve",
@@ -996,8 +1482,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveArborescence } from 'fastgraph';",
-                "parameters": [],
+                "signature": "solveArborescence(graph: GraphEntity, root: string): ArborescenceResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "root",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ArborescenceResult"
               },
               "outputContract": {
@@ -1006,11 +1505,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'arborescence-solution'"
+                    "type": "\"arborescence-solution\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "root",
@@ -1029,10 +1528,24 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly GraphEdge[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "root",
+                    "exists",
+                    "totalWeight",
+                    "edges"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, solveArborescence } from 'fastgraph';\n\nconst g = createGraph('ArbNet', {\n  directed: true,\n  vertices: ['R', 'A', 'B', 'C'],\n  edges: ['R->A/4', 'R->B/7', 'A->B/2', 'B->C/3', 'A->C/8'],\n});\nconst res = solveArborescence(g, 'R');\nreturn {\n  exists: res.exists,\n  totalWeight: res.totalWeight,\n  edgeCount: res.edges.length,\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ArborescenceResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ArborescenceResult."
             },
             {
               "id": "fastgraph-computemaxflow",
@@ -1044,7 +1557,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -1060,8 +1573,33 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { computeMaxFlow } from 'fastgraph';",
-                "parameters": [],
+                "signature": "computeMaxFlow(graph: GraphEntity, source: string, sink: string, options?: MaxFlowOptions): MaxFlowResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "source",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "sink",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "MaxFlowOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "MaxFlowResult"
               },
               "outputContract": {
@@ -1070,11 +1608,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'max-flow'"
+                    "type": "\"max-flow\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "source",
@@ -1106,29 +1644,31 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "minCut",
-                    "type": "{"
-                  },
-                  {
-                    "name": "sourceSide",
-                    "type": "readonly string[]"
-                  },
-                  {
-                    "name": "sinkSide",
-                    "type": "readonly string[]"
-                  },
-                  {
-                    "name": "cutEdges",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "from",
-                    "type": "string"
+                    "type": "{ readonly sourceSide: readonly string[]; readonly sinkSide: readonly string[]; readonly cutEdges: readonly { readonly from: string; readonly to: string; readonly capacity: number; }[]; }"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "source",
+                    "sink",
+                    "maxFlow",
+                    "feasible",
+                    "totalCost",
+                    "flows",
+                    "residualGraph",
+                    "minCut"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, computeMaxFlow } from 'fastgraph';\n\nconst net = createGraph('FlowNet', {\n  directed: true,\n  vertices: ['Src', 'U', 'V', 'Snk'],\n  edges: ['Src->U/10', 'Src->V/5', 'U->V/4', 'U->Snk/8', 'V->Snk/10'],\n});\nconst flow = computeMaxFlow(net, 'Src', 'Snk');\nreturn { maxFlow: flow.maxFlow, minCutEdges: flow.minCut.cutEdges.length };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MaxFlowResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả MaxFlowResult."
             },
             {
               "id": "fastgraph-solveeuler",
@@ -1140,7 +1680,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "solve",
@@ -1156,8 +1696,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveEuler } from 'fastgraph';",
-                "parameters": [],
+                "signature": "solveEuler(graph: GraphEntity, options?: EulerOptions): EulerResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "EulerOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "EulerResult"
               },
               "outputContract": {
@@ -1166,11 +1719,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'euler-solution'"
+                    "type": "\"euler-solution\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "exists",
@@ -1178,7 +1731,7 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "type",
-                    "type": "'circuit' | 'trail' | 'none'"
+                    "type": "\"circuit\" | \"trail\" | \"none\""
                   },
                   {
                     "name": "trail",
@@ -1193,10 +1746,25 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "exists",
+                    "type",
+                    "trail",
+                    "edgeIds",
+                    "reason"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, solveEuler } from 'fastgraph';\n\nconst house = createGraph('EulerTriangleChain', {\n  vertices: ['E1', 'E2', 'E3', 'E4'],\n  edges: ['E1--E2', 'E2--E3', 'E3--E1', 'E3--E4'],\n});\nconst res = solveEuler(house, { start: 'E3' });\nreturn { hasCircuit: res.hasCircuit, hasTrail: res.hasTrail, trailLength: res.trail.length };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: EulerResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả EulerResult."
             },
             {
               "id": "fastgraph-explaineuler",
@@ -1209,7 +1777,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -1229,18 +1797,32 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { explainEuler } from 'fastgraph';",
-                "parameters": [],
+                "signature": "explainEuler(graph: GraphEntity): string",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "string",
                 "typeName": "string",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph } from 'fastgraph';\nimport { explainEuler } from 'fastgraph/serialization';\n\nconst g = createGraph('EulerCheck', {\n  vertices: ['V1', 'V2', 'V3', 'V4'],\n  edges: ['V1--V2', 'V2--V3', 'V3--V4', 'V4--V1'],\n});\nconst explanation = explainEuler(g);\nreturn { length: explanation.length, explanation };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: string (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
             },
             {
               "id": "fastgraph-solvehamilton",
@@ -1252,7 +1834,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "solve",
@@ -1268,8 +1850,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveHamilton } from 'fastgraph';",
-                "parameters": [],
+                "signature": "solveHamilton(graph: GraphEntity, options?: HamiltonOptions): HamiltonResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "HamiltonOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "HamiltonResult"
               },
               "outputContract": {
@@ -1278,11 +1873,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'hamilton-solution'"
+                    "type": "\"hamilton-solution\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "exists",
@@ -1290,7 +1885,7 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "type",
-                    "type": "'cycle' | 'path' | 'none'"
+                    "type": "\"none\" | \"cycle\" | \"path\""
                   },
                   {
                     "name": "path",
@@ -1301,10 +1896,24 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "exists",
+                    "type",
+                    "path",
+                    "closed"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, solveHamilton } from 'fastgraph';\n\nconst k4 = createGraph('HamK4', {\n  vertices: ['H1', 'H2', 'H3', 'H4'],\n  edges: ['H1--H2', 'H2--H3', 'H3--H4', 'H4--H1', 'H1--H3', 'H2--H4'],\n});\nconst res = solveHamilton(k4, { cycle: true, start: 'H1' });\nreturn { found: res.found, isCycle: res.isCycle, path: res.path };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HamiltonResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả HamiltonResult."
             }
           ]
         },
@@ -1323,7 +1932,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -1339,8 +1948,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "colorGraph(graph: Graph, options?: ColoringOptions): ColoringResult",
-                "parameters": [],
+                "signature": "colorGraph(graph: GraphEntity, options?: GraphColoringOptions): GraphColoringResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "GraphColoringOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GraphColoringResult"
               },
               "outputContract": {
@@ -1349,19 +1971,19 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graph-coloring'"
+                    "type": "\"graph-coloring\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "algorithm",
-                    "type": "'dsatur' | 'welsh-powell' | 'greedy' | 'exact'"
+                    "type": "\"dsatur\" | \"welsh-powell\" | \"greedy\" | \"exact\""
                   },
                   {
                     "name": "target",
-                    "type": "'vertices' | 'edges'"
+                    "type": "\"vertices\" | \"edges\""
                   },
                   {
                     "name": "chromaticNumber",
@@ -1384,10 +2006,27 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "algorithm",
+                    "target",
+                    "chromaticNumber",
+                    "chromaticIndex",
+                    "colors",
+                    "colorClasses",
+                    "valid"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, colorGraph } from 'fastgraph';\n\nconst g = createGraph('Wheel4', {\n  vertices: ['H', 'R1', 'R2', 'R3', 'R4'],\n  edges: ['H--R1', 'H--R2', 'H--R3', 'H--R4', 'R1--R2', 'R2--R3', 'R3--R4', 'R4--R1'],\n});\nconst res = colorGraph(g, { algorithm: 'dsatur' });\nreturn { chromaticNumber: res.chromaticNumber, colors: res.colors };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphColoringResult (metrics) bất biến.",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GraphColoringResult.",
               "scenarios": [
                 {
                   "id": "compute",
@@ -1400,7 +2039,7 @@ export const fastgraphLibrary: JsLibrary = {
                   "id": "visual",
                   "label": "Vẽ đồ thị Wheel4 ra SVG",
                   "kind": "visual",
-                  "code": "import { createGraph } from 'fastgraph';\nimport { renderSvg } from 'fastgraph/svg';\n\nconst g = createGraph('Wheel4', {\n  vertices: ['H', 'R1', 'R2', 'R3', 'R4'],\n  edges: ['H--R1', 'H--R2', 'H--R3', 'H--R4', 'R1--R2', 'R2--R3', 'R3--R4', 'R4--R1'],\n});\nconst svg = renderSvg(g);\nreturn { svg };",
+                  "code": "import { createGraph, colorGraph } from 'fastgraph';\nimport { createSceneBuilder } from 'fastgraph/ir';\nimport { renderSvg } from 'fastgraph/svg';\nconst wheel = createGraph('Wheel4', { vertices: ['H', 'R1', 'R2', 'R3', 'R4'], edges: ['H--R1', 'H--R2', 'H--R3', 'H--R4', 'R1--R2', 'R2--R3', 'R3--R4', 'R4--R1'] });\nconst coloring = colorGraph(wheel);\nconst place = { H: [0, 0], R1: [1, 0], R2: [0, 1], R3: [-1, 0], R4: [0, -1] };\nconst palette = ['#fca5a5', '#93c5fd', '#86efac', '#fde047'];\nconst builder = createSceneBuilder({ width: 400, height: 400, showAxes: false }).setViewport({ x: [-1.4, 1.4], y: [-1.4, 1.4] });\nfor (const edge of wheel.edges) builder.addLine({ id: edge.id, from: place[edge.from], to: place[edge.to] });\nfor (const v of wheel.vertices) builder.addCircle({ id: v, center: place[v], radiusPx: 14, fill: palette[coloring.colors[v]] });\nreturn { svg: renderSvg(builder.build()), coloring };",
                   "expectedOutput": "Chuỗi SVG đồ thị bánh xe Wheel4"
                 }
               ]
@@ -1415,7 +2054,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "solve",
@@ -1431,8 +2070,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveBipartiteMatching } from 'fastgraph';",
-                "parameters": [],
+                "signature": "solveBipartiteMatching(graph: GraphEntity, options?: BipartiteMatchingOptions): BipartiteMatchingResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "BipartiteMatchingOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "BipartiteMatchingResult"
               },
               "outputContract": {
@@ -1441,11 +2093,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'bipartite-matching'"
+                    "type": "\"bipartite-matching\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "size",
@@ -1472,10 +2124,26 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "size",
+                    "pairs",
+                    "left",
+                    "right",
+                    "isPerfect",
+                    "totalWeight"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, solveBipartiteMatching } from 'fastgraph';\n\nconst bg = createGraph('JobMatch', {\n  vertices: ['L1', 'L2', 'L3', 'R1', 'R2', 'R3'],\n  edges: ['L1--R1', 'L1--R2', 'L2--R2', 'L3--R1', 'L3--R3'],\n});\nconst res = solveBipartiteMatching(bg, { left: ['L1', 'L2', 'L3'], right: ['R1', 'R2', 'R3'] });\nreturn { size: res.size, perfect: res.perfect, matching: res.matching };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BipartiteMatchingResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả BipartiteMatchingResult."
             },
             {
               "id": "fastgraph-solvegeneralmatching",
@@ -1487,7 +2155,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "solve",
@@ -1503,8 +2171,15 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveGeneralMatching } from 'fastgraph';",
-                "parameters": [],
+                "signature": "solveGeneralMatching(graph: GraphEntity): GeneralMatchingResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GeneralMatchingResult"
               },
               "outputContract": {
@@ -1513,11 +2188,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'general-matching'"
+                    "type": "\"general-matching\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "size",
@@ -1532,10 +2207,23 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "size",
+                    "pairs",
+                    "isPerfect"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, solveGeneralMatching } from 'fastgraph';\n\nconst g = createGraph('BlossomNet', {\n  vertices: ['A', 'B', 'C', 'D', 'E', 'F'],\n  edges: ['A--B', 'B--C', 'C--D', 'D--E', 'E--A', 'C--F'],\n});\nconst res = solveGeneralMatching(g);\nreturn {\n  size: res.size,\n  isPerfect: res.isPerfect,\n  pairs: res.pairs,\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GeneralMatchingResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GeneralMatchingResult."
             },
             {
               "id": "fastgraph-solvegraphcover",
@@ -1547,7 +2235,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "solve",
@@ -1563,8 +2251,15 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveGraphCover } from 'fastgraph';",
-                "parameters": [],
+                "signature": "solveGraphCover(graph: GraphEntity): GraphCoverResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GraphCoverResult"
               },
               "outputContract": {
@@ -1573,11 +2268,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graph-cover'"
+                    "type": "\"graph-cover\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "isBipartite",
@@ -1616,10 +2311,29 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly (readonly string[])[] | null"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "isBipartite",
+                    "isDag",
+                    "minimumVertexCover",
+                    "maximumIndependentSet",
+                    "maximumClique",
+                    "cliqueNumber",
+                    "hasEdgeCover",
+                    "minimumEdgeCover",
+                    "dagPathCover"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, solveGraphCover } from 'fastgraph';\n\nconst g = createGraph('CoverNet', {\n  vertices: ['A', 'B', 'C', 'D'],\n  edges: ['A--B', 'B--C', 'C--D', 'A--C'],\n});\nconst res = solveGraphCover(g);\nreturn {\n  vertexCoverSize: res.minimumVertexCover.length,\n  maxIndepSetSize: res.maximumIndependentSet.length,\n  cliqueNumber: res.cliqueNumber,\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphCoverResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GraphCoverResult."
             },
             {
               "id": "fastgraph-checkgraphisomorphism",
@@ -1631,7 +2345,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "check",
@@ -1647,25 +2361,44 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { checkGraphIsomorphism } from 'fastgraph';",
-                "parameters": [],
+                "signature": "checkGraphIsomorphism(graphA: GraphEntity, graphB: GraphEntity, options?: GraphIsomorphismOptions): GraphIsomorphismResult",
+                "parameters": [
+                  {
+                    "name": "graphA",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "graphB",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "GraphIsomorphismOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GraphIsomorphismResult"
               },
               "outputContract": {
-                "kind": "boolean",
+                "kind": "json",
                 "typeName": "GraphIsomorphismResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graph-isomorphism'"
+                    "type": "\"graph-isomorphism\""
                   },
                   {
                     "name": "graphAId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "graphBId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "isomorphic",
@@ -1684,10 +2417,25 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "boolean | null"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphAId",
+                    "graphBId",
+                    "isomorphic",
+                    "mapping",
+                    "automorphismCount",
+                    "isVertexTransitive"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, checkGraphIsomorphism } from 'fastgraph';\n\nconst g1 = createGraph('Iso1', { vertices: ['1', '2', '3', '4'], edges: ['1--2', '2--3', '3--4', '4--1'] });\nconst g2 = createGraph('Iso2', { vertices: ['A', 'B', 'C', 'D'], edges: ['A--C', 'C--B', 'B--D', 'D--A'] });\nconst res = checkGraphIsomorphism(g1, g2, { countAutomorphisms: true });\nreturn {\n  isomorphic: res.isomorphic,\n  automorphismCount: res.automorphismCount,\n  isVertexTransitive: res.isVertexTransitive,\n};",
-              "exampleCaption": "Đầu vào: đối tượng/giá trị kiểm tra → Đầu ra: boolean (true/false) xác định."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GraphIsomorphismResult."
             },
             {
               "id": "fastgraph-checkdegreesequence",
@@ -1699,7 +2447,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "check",
@@ -1715,17 +2463,24 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { checkDegreeSequence } from 'fastgraph';",
-                "parameters": [],
+                "signature": "checkDegreeSequence(sequence: readonly number[]): DegreeSequenceCheckResult",
+                "parameters": [
+                  {
+                    "name": "sequence",
+                    "type": "readonly number[]",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "DegreeSequenceCheckResult"
               },
               "outputContract": {
-                "kind": "boolean",
+                "kind": "json",
                 "typeName": "DegreeSequenceCheckResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'degree-sequence-check'"
+                    "type": "\"degree-sequence-check\""
                   },
                   {
                     "name": "graphical",
@@ -1744,10 +2499,23 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphical",
+                    "sequence",
+                    "steps",
+                    "reason"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { checkDegreeSequence } from 'fastgraph';\n\nconst res = checkDegreeSequence([3, 2, 2, 1]);\nreturn { graphical: res.graphical, sum: res.sum, steps: res.steps.length };",
-              "exampleCaption": "Đầu vào: đối tượng/giá trị kiểm tra → Đầu ra: boolean (true/false) xác định."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả DegreeSequenceCheckResult."
             },
             {
               "id": "fastgraph-checklandausequence",
@@ -1759,7 +2527,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "check",
@@ -1775,17 +2543,24 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { checkLandauSequence } from 'fastgraph';",
-                "parameters": [],
+                "signature": "checkLandauSequence(scores: readonly number[]): LandauSequenceCheckResult",
+                "parameters": [
+                  {
+                    "name": "scores",
+                    "type": "readonly number[]",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "LandauSequenceCheckResult"
               },
               "outputContract": {
-                "kind": "boolean",
+                "kind": "json",
                 "typeName": "LandauSequenceCheckResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'landau-sequence-check'"
+                    "type": "\"landau-sequence-check\""
                   },
                   {
                     "name": "valid",
@@ -1812,10 +2587,25 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "valid",
+                    "sortedScores",
+                    "prefixSums",
+                    "requiredBounds",
+                    "failingIndex",
+                    "reason"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { checkLandauSequence } from 'fastgraph';\n\nconst res = checkLandauSequence([2, 2, 1, 1]);\nreturn { valid: res.valid, sum: res.sum, expectedSum: res.expectedSum };",
-              "exampleCaption": "Đầu vào: đối tượng/giá trị kiểm tra → Đầu ra: boolean (true/false) xác định."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả LandauSequenceCheckResult."
             },
             {
               "id": "fastgraph-computegraphalgebra",
@@ -1827,7 +2617,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -1843,8 +2633,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { computeGraphAlgebra } from 'fastgraph';",
-                "parameters": [],
+                "signature": "computeGraphAlgebra(graph: GraphEntity, options?: GraphAlgebraOptions): GraphAlgebraResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "GraphAlgebraOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GraphAlgebraResult"
               },
               "outputContract": {
@@ -1853,11 +2656,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graph-algebra'"
+                    "type": "\"graph-algebra\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "vertices",
@@ -1908,10 +2711,37 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly number[] | null"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "vertices",
+                    "edgeIds",
+                    "adjacencyMatrix",
+                    "degreeMatrix",
+                    "laplacianMatrix",
+                    "incidenceMatrix",
+                    "walkLength",
+                    "walkMatrix",
+                    "chromaticPolynomialCoefficients",
+                    "chromaticPolynomialExpression",
+                    "adjacencySpectrum",
+                    "laplacianSpectrum",
+                    "algebraicConnectivity",
+                    "spectralGap",
+                    "cheegerConstant",
+                    "triangleCount",
+                    "spanningTreeCount"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, computeGraphAlgebra } from 'fastgraph';\n\nconst g = createGraph('AlgebraTree', {\n  vertices: ['A1', 'A2', 'A3', 'A4'],\n  edges: ['A1--A2', 'A2--A3', 'A3--A4', 'A1--A3'],\n});\nconst alg = computeGraphAlgebra(g);\nreturn { spanningTreeCount: Number(alg.spanningTreeCount), triangleCount: alg.triangleCount, laplacianRows: alg.laplacianMatrix.length };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphAlgebraResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GraphAlgebraResult."
             }
           ]
         },
@@ -1930,7 +2760,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "analyze",
@@ -1946,8 +2776,15 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { analyzeGraph } from 'fastgraph';",
-                "parameters": [],
+                "signature": "analyzeGraph(graph: GraphEntity): GraphAnalysisResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GraphAnalysisResult"
               },
               "outputContract": {
@@ -1956,11 +2793,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graph-analysis'"
+                    "type": "\"graph-analysis\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "vertexCount",
@@ -2011,10 +2848,57 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "vertexCount",
+                    "edgeCount",
+                    "directed",
+                    "weighted",
+                    "degrees",
+                    "inDegrees",
+                    "outDegrees",
+                    "degreeSequence",
+                    "minDegree",
+                    "maxDegree",
+                    "averageDegree",
+                    "density",
+                    "components",
+                    "componentCount",
+                    "isConnected",
+                    "isTree",
+                    "isForest",
+                    "isBipartite",
+                    "bipartition",
+                    "hasCycle",
+                    "girth",
+                    "diameter",
+                    "radius",
+                    "isSimple",
+                    "selfLoopCount",
+                    "selfLoopVertices",
+                    "parallelEdgeCount",
+                    "evenDegreeVertices",
+                    "oddDegreeVertices",
+                    "isolatedVertices",
+                    "leafVertices",
+                    "bridges",
+                    "isPlanar",
+                    "faceCount",
+                    "isDag",
+                    "isRegular",
+                    "regularityDegree"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, analyzeGraph } from 'fastgraph';\n\nconst g = createGraph('PetersenSample', {\n  vertices: ['V1', 'V2', 'V3', 'V4', 'V5', 'V6'],\n  edges: ['V1--V2', 'V2--V3', 'V3--V1', 'V4--V5', 'V5--V6', 'V6--V4', 'V1--V4'],\n});\nconst res = analyzeGraph(g);\nreturn { connected: res.connected, components: res.components.length, isBipartite: res.bipartite, isTree: res.tree, isEulerian: res.eulerian };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphAnalysisResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GraphAnalysisResult."
             },
             {
               "id": "fastgraph-analyzeconnectivity",
@@ -2026,7 +2910,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "analyze",
@@ -2042,8 +2926,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { analyzeConnectivity } from 'fastgraph';",
-                "parameters": [],
+                "signature": "analyzeConnectivity(graph: GraphEntity, options?: ConnectivityAnalysisOptions): ConnectivityAnalysisResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ConnectivityAnalysisOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ConnectivityAnalysisResult"
               },
               "outputContract": {
@@ -2052,11 +2949,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'connectivity-analysis'"
+                    "type": "\"connectivity-analysis\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "articulationPoints",
@@ -2068,15 +2965,7 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "biconnectedComponents",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "vertices",
-                    "type": "readonly string[]"
-                  },
-                  {
-                    "name": "edges",
-                    "type": "readonly GraphEdge[]"
+                    "type": "readonly { readonly vertices: readonly string[]; readonly edges: readonly GraphEdge[]; }[]"
                   },
                   {
                     "name": "twoEdgeConnectedComponents",
@@ -2084,33 +2973,65 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "bridgeTree",
-                    "type": "{"
+                    "type": "{ readonly vertices: readonly string[]; readonly edges: readonly { readonly from: string; readonly to: string; readonly bridgeEdgeId: string; }[]; }"
                   },
                   {
-                    "name": "vertices",
+                    "name": "stronglyConnectedComponents",
+                    "type": "readonly (readonly string[])[]"
+                  },
+                  {
+                    "name": "isStronglyConnected",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "condensationDag",
+                    "type": "{ readonly vertices: readonly string[]; readonly edges: readonly { readonly from: string; readonly to: string; }[]; }"
+                  },
+                  {
+                    "name": "dfsRoot",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "dfsOrder",
                     "type": "readonly string[]"
                   },
                   {
-                    "name": "edges",
-                    "type": "readonly {"
+                    "name": "dfsParent",
+                    "type": "Readonly<Record<string, string | null>>"
                   },
                   {
-                    "name": "from",
-                    "type": "string"
-                  },
-                  {
-                    "name": "to",
-                    "type": "string"
-                  },
-                  {
-                    "name": "bridgeEdgeId",
-                    "type": "string"
+                    "name": "tin",
+                    "type": "Readonly<Record<string, number>>"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "articulationPoints",
+                    "bridges",
+                    "biconnectedComponents",
+                    "twoEdgeConnectedComponents",
+                    "bridgeTree",
+                    "stronglyConnectedComponents",
+                    "isStronglyConnected",
+                    "condensationDag",
+                    "dfsRoot",
+                    "dfsOrder",
+                    "dfsParent",
+                    "tin",
+                    "tout",
+                    "edgeClassification"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, analyzeConnectivity } from 'fastgraph';\n\nconst g = createGraph('ConnNet', {\n  vertices: ['A', 'B', 'C', 'D', 'E'],\n  edges: ['A--B', 'B--C', 'C--A', 'C--D', 'D--E'],\n});\nconst res = analyzeConnectivity(g);\nreturn {\n  articulationPoints: res.articulationPoints,\n  bridgeCount: res.bridges.length,\n  biconnectedCount: res.biconnectedComponents.length,\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ConnectivityAnalysisResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ConnectivityAnalysisResult."
             },
             {
               "id": "fastgraph-analyzedag",
@@ -2122,7 +3043,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "analyze",
@@ -2138,8 +3059,15 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { analyzeDag } from 'fastgraph';",
-                "parameters": [],
+                "signature": "analyzeDag(graph: GraphEntity): DagAnalysisResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "DagAnalysisResult"
               },
               "outputContract": {
@@ -2148,11 +3076,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'dag-analysis'"
+                    "type": "\"dag-analysis\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "isDag",
@@ -2179,10 +3107,26 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly string[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "isDag",
+                    "topologicalOrder",
+                    "longestPathLength",
+                    "longestPath",
+                    "sources",
+                    "sinks"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, analyzeDag } from 'fastgraph';\n\nconst g = createGraph('CourseDag', {\n  directed: true,\n  vertices: ['T1', 'T2', 'T3', 'T4'],\n  edges: ['T1->T2/3', 'T1->T3/2', 'T2->T4/4', 'T3->T4/1'],\n});\nconst res = analyzeDag(g);\nreturn {\n  isDag: res.isDag,\n  topologicalOrder: res.topologicalOrder,\n  longestPathLength: res.longestPathLength,\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DagAnalysisResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả DagAnalysisResult."
             },
             {
               "id": "fastgraph-analyzetree",
@@ -2194,7 +3138,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "analyze",
@@ -2210,8 +3154,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { analyzeTree } from 'fastgraph';",
-                "parameters": [],
+                "signature": "analyzeTree(graph: GraphEntity, options?: TreeAnalysisOptions): TreeAnalysisResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "TreeAnalysisOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "TreeAnalysisResult"
               },
               "outputContract": {
@@ -2220,11 +3177,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'tree-analysis'"
+                    "type": "\"tree-analysis\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "isTree",
@@ -2275,10 +3232,44 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "isTree",
+                    "root",
+                    "height",
+                    "diameter",
+                    "diameterPath",
+                    "centers",
+                    "centroids",
+                    "maxBranchingFactor",
+                    "isBinaryTree",
+                    "isFullBinaryTree",
+                    "arityChecked",
+                    "fitsArity",
+                    "parent",
+                    "children",
+                    "depth",
+                    "subtreeSize",
+                    "tin",
+                    "tout",
+                    "eulerTour",
+                    "leaves",
+                    "preorder",
+                    "postorder",
+                    "levelOrder",
+                    "lcaResults"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, analyzeTree } from 'fastgraph';\n\nconst g = createGraph('TreeStats', {\n  vertices: ['R', 'L1', 'L2', 'C1', 'C2'],\n  edges: ['R--L1', 'R--L2', 'L1--C1', 'L1--C2'],\n});\nconst res = analyzeTree(g, { root: 'R', arity: 2, lcaQueries: [['C1', 'C2'], ['C1', 'L2']] });\nreturn {\n  isTree: res.isTree,\n  height: res.height,\n  diameter: res.diameter,\n  centers: res.centers,\n  lcaResults: res.lcaResults,\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TreeAnalysisResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả TreeAnalysisResult."
             },
             {
               "id": "fastgraph-analyzetreedecomposition",
@@ -2290,7 +3281,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "analyze",
@@ -2306,8 +3297,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { analyzeTreeDecomposition } from 'fastgraph';",
-                "parameters": [],
+                "signature": "analyzeTreeDecomposition(graph: GraphEntity, options?: TreeDecompositionOptions): TreeDecompositionResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "TreeDecompositionOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "TreeDecompositionResult"
               },
               "outputContract": {
@@ -2316,11 +3320,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'tree-decomposition-analysis'"
+                    "type": "\"tree-decomposition-analysis\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "isTree",
@@ -2332,49 +3336,36 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "hld",
-                    "type": "{"
-                  },
-                  {
-                    "name": "heavyChild",
-                    "type": "Readonly<Record<string, string | null>>"
-                  },
-                  {
-                    "name": "head",
-                    "type": "Readonly<Record<string, string>>"
-                  },
-                  {
-                    "name": "pos",
-                    "type": "Readonly<Record<string, number>>"
-                  },
-                  {
-                    "name": "order",
-                    "type": "readonly string[]"
-                  },
-                  {
-                    "name": "pathIntervals",
-                    "type": "(u: string, v: string) => readonly (readonly [number, number])[]"
+                    "type": "{ readonly heavyChild: Readonly<Record<string, string | null>>; readonly head: Readonly<Record<string, string>>; readonly pos: Readonly<Record<string, number>>; readonly order: readonly string[]; readonly pathIntervals: (u: string, v: string) => readonly (readonly [number, number])[]; } | null"
                   },
                   {
                     "name": "centroidTree",
-                    "type": "{"
+                    "type": "{ readonly root: string | null; readonly parent: Readonly<Record<string, string | null>>; readonly children: Readonly<Record<string, readonly string[]>>; readonly depth: Readonly<Record<string, number>>; } | null"
                   },
                   {
-                    "name": "root",
-                    "type": "string | null"
-                  },
-                  {
-                    "name": "parent",
-                    "type": "Readonly<Record<string, string | null>>"
-                  },
-                  {
-                    "name": "children",
-                    "type": "Readonly<Record<string, readonly string[]>>"
+                    "name": "virtualTree",
+                    "type": "{ readonly root: string | null; readonly vertices: readonly string[]; readonly edges: readonly { readonly from: string; readonly to: string; }[]; } | null"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "isTree",
+                    "root",
+                    "hld",
+                    "centroidTree",
+                    "virtualTree"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, analyzeTreeDecomposition } from 'fastgraph';\n\nconst g = createGraph('TreeDecomp', {\n  vertices: ['R', 'A', 'B', 'C', 'D'],\n  edges: ['R--A', 'R--B', 'A--C', 'A--D'],\n});\nconst res = analyzeTreeDecomposition(g, { root: 'R', virtualVertices: ['C', 'D', 'B'] });\nreturn {\n  isTree: res.isTree,\n  root: res.root,\n  hldIntervals: res.hld.pathIntervals.length,\n  hasCentroidTree: Boolean(res.centroidTree),\n  hasVirtualTree: Boolean(res.virtualTree),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TreeDecompositionResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả TreeDecompositionResult."
             },
             {
               "id": "fastgraph-analyzegraphdecomposition",
@@ -2386,7 +3377,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "analyze",
@@ -2402,8 +3393,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { analyzeGraphDecomposition } from 'fastgraph';",
-                "parameters": [],
+                "signature": "analyzeGraphDecomposition(graph: GraphEntity, options?: GraphDecompositionOptions): GraphDecompositionResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "GraphDecompositionOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GraphDecompositionResult"
               },
               "outputContract": {
@@ -2412,65 +3416,47 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graph-decomposition-analysis'"
+                    "type": "\"graph-decomposition-analysis\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "blockCutTree",
-                    "type": "{"
-                  },
-                  {
-                    "name": "vertices",
-                    "type": "readonly string[]"
-                  },
-                  {
-                    "name": "edges",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "from",
-                    "type": "string"
-                  },
-                  {
-                    "name": "to",
-                    "type": "string"
+                    "type": "{ readonly vertices: readonly string[]; readonly edges: readonly { readonly from: string; readonly to: string; }[]; }"
                   },
                   {
                     "name": "dominatorTree",
-                    "type": "{"
-                  },
-                  {
-                    "name": "root",
-                    "type": "string | null"
-                  },
-                  {
-                    "name": "idom",
-                    "type": "Readonly<Record<string, string | null>>"
-                  },
-                  {
-                    "name": "treeEdges",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "from",
-                    "type": "string"
-                  },
-                  {
-                    "name": "to",
-                    "type": "string"
+                    "type": "{ readonly root: string | null; readonly idom: Readonly<Record<string, string | null>>; readonly treeEdges: readonly { readonly from: string; readonly to: string; }[]; }"
                   },
                   {
                     "name": "gomoryHuTree",
-                    "type": "{"
+                    "type": "{ readonly vertices: readonly string[]; readonly edges: readonly { readonly from: string; readonly to: string; readonly minCut: number; }[]; } | null"
+                  },
+                  {
+                    "name": "treewidthDecomposition",
+                    "type": "{ readonly treewidth: number; readonly bags: readonly { readonly id: string; readonly vertices: readonly string[]; }[]; readonly treeEdges: readonly (readonly [string, string])[]; } | null"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "blockCutTree",
+                    "dominatorTree",
+                    "gomoryHuTree",
+                    "treewidthDecomposition"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, analyzeGraphDecomposition } from 'fastgraph';\n\nconst g = createGraph('DecompNet', {\n  vertices: ['S', 'U', 'V', 'T'],\n  edges: ['S--U/4', 'S--V/2', 'U--V/1', 'U--T/3', 'V--T/5'],\n});\nconst res = analyzeGraphDecomposition(g, { root: 'S', includeGomoryHu: true, includeTreewidth: true });\nreturn {\n  hasBlockCutTree: Boolean(res.blockCutTree),\n  hasDominatorTree: Boolean(res.dominatorTree),\n  hasGomoryHu: Boolean(res.gomoryHuTree),\n  hasTreewidth: Boolean(res.treewidthDecomposition),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphDecompositionResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GraphDecompositionResult."
             },
             {
               "id": "fastgraph-analyzegraphclass",
@@ -2482,7 +3468,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "analyze",
@@ -2498,8 +3484,15 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { analyzeGraphClass } from 'fastgraph';",
-                "parameters": [],
+                "signature": "analyzeGraphClass(graph: GraphEntity): GraphClassAnalysisResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GraphClassAnalysisResult"
               },
               "outputContract": {
@@ -2508,11 +3501,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graph-class-analysis'"
+                    "type": "\"graph-class-analysis\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "isChordal",
@@ -2535,10 +3528,25 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "boolean | null"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "isChordal",
+                    "perfectEliminationOrder",
+                    "isIntervalGraph",
+                    "intervals",
+                    "isPerfect"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, analyzeGraphClass } from 'fastgraph';\n\nconst g = createGraph('ChordalNet', {\n  vertices: ['A', 'B', 'C', 'D'],\n  edges: ['A--B', 'B--C', 'C--D', 'D--A', 'A--C'],\n});\nconst res = analyzeGraphClass(g);\nreturn {\n  isChordal: res.isChordal,\n  isIntervalGraph: res.isIntervalGraph,\n  isPerfect: res.isPerfect,\n  peo: res.perfectEliminationOrder,\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphClassAnalysisResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GraphClassAnalysisResult."
             },
             {
               "id": "fastgraph-analyzetournament",
@@ -2550,7 +3558,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "analyze",
@@ -2566,8 +3574,15 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { analyzeTournament } from 'fastgraph';",
-                "parameters": [],
+                "signature": "analyzeTournament(graph: GraphEntity): TournamentAnalysisResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "TournamentAnalysisResult"
               },
               "outputContract": {
@@ -2576,11 +3591,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'tournament-analysis'"
+                    "type": "\"tournament-analysis\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "vertexCount",
@@ -2623,10 +3638,30 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly string[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "vertexCount",
+                    "isTournament",
+                    "scores",
+                    "sortedScores",
+                    "landauValid",
+                    "kings",
+                    "condorcetWinner",
+                    "isTransitive",
+                    "threeCycleCount",
+                    "hamiltonianPath"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, analyzeTournament } from 'fastgraph';\n\nconst t4 = createGraph('Tourney4', {\n  directed: true,\n  vertices: ['T1', 'T2', 'T3', 'T4'],\n  edges: ['T1->T2', 'T1->T3', 'T2->T3', 'T2->T4', 'T3->T4', 'T4->T1'],\n});\nconst res = analyzeTournament(t4);\nreturn { isTournament: res.isTournament, scores: res.scores, transitive: res.transitive, hamiltonianPath: res.hamiltonianPath };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TournamentAnalysisResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả TournamentAnalysisResult."
             },
             {
               "id": "fastgraph-analyzeextremal",
@@ -2638,7 +3673,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "analyze",
@@ -2654,8 +3689,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { analyzeExtremal } from 'fastgraph';",
-                "parameters": [],
+                "signature": "analyzeExtremal(graphOrN: GraphEntity | number, options?: ExtremalOptions): ExtremalAnalysisResult",
+                "parameters": [
+                  {
+                    "name": "graphOrN",
+                    "type": "GraphEntity | number",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ExtremalOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ExtremalAnalysisResult"
               },
               "outputContract": {
@@ -2664,7 +3712,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'extremal-analysis'"
+                    "type": "\"extremal-analysis\""
                   },
                   {
                     "name": "vertices",
@@ -2696,33 +3744,30 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "ramseyResult",
-                    "type": "{"
-                  },
-                  {
-                    "name": "s",
-                    "type": "number"
-                  },
-                  {
-                    "name": "t",
-                    "type": "number"
-                  },
-                  {
-                    "name": "exact",
-                    "type": "number | null"
-                  },
-                  {
-                    "name": "lowerBound",
-                    "type": "number"
-                  },
-                  {
-                    "name": "upperBound",
-                    "type": "number"
+                    "type": "{ readonly s: number; readonly t: number; readonly exact: number | null; readonly lowerBound: number; readonly upperBound: number; readonly isRamseyWitness: boolean | null; } | null"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "vertices",
+                    "forbiddenClique",
+                    "turanEdges",
+                    "partitionSizes",
+                    "actualEdges",
+                    "exceedsTuran",
+                    "densityBound",
+                    "ramseyResult"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { analyzeExtremal } from 'fastgraph';\n\nconst res = analyzeExtremal(7, { forbiddenClique: 3 });\nreturn { n: res.n, forbiddenClique: res.forbiddenClique, turanEdges: res.turanEdges };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ExtremalAnalysisResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ExtremalAnalysisResult."
             },
             {
               "id": "fastgraph-analyzegraphicmatroid",
@@ -2734,7 +3779,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "analyze",
@@ -2750,8 +3795,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { analyzeGraphicMatroid } from 'fastgraph';",
-                "parameters": [],
+                "signature": "analyzeGraphicMatroid(graph: GraphEntity, options?: GraphicMatroidOptions): GraphicMatroidResult",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "GraphicMatroidOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GraphicMatroidResult"
               },
               "outputContract": {
@@ -2760,11 +3818,11 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graphic-matroid'"
+                    "type": "\"graphic-matroid\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "rank",
@@ -2784,21 +3842,28 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "fundamentalCycles",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "chordEdgeId",
-                    "type": "string"
-                  },
-                  {
-                    "name": "cycleEdgeIds",
-                    "type": "readonly string[]"
+                    "type": "readonly { readonly chordEdgeId: string; readonly cycleEdgeIds: readonly string[]; }[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "graphId",
+                    "rank",
+                    "nullity",
+                    "isIndependent",
+                    "basisEdgeIds",
+                    "fundamentalCycles"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph, analyzeGraphicMatroid } from 'fastgraph';\n\nconst g = createGraph('MatroidNet', {\n  vertices: ['A', 'B', 'C', 'D'],\n  edges: ['A--B', 'B--C', 'C--A', 'C--D'],\n});\nconst res = analyzeGraphicMatroid(g);\nreturn {\n  rank: res.rank,\n  nullity: res.nullity,\n  basisSize: res.basisEdgeIds.length,\n  cycleCount: res.fundamentalCycles.length,\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphicMatroidResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GraphicMatroidResult."
             }
           ]
         },
@@ -2817,7 +3882,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -2833,8 +3898,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { computeConvexHull } from 'fastgraph';",
-                "parameters": [],
+                "signature": "computeConvexHull(points: readonly (Point2D | PointInput)[], options?: ConvexHullOptions): ConvexHullResult",
+                "parameters": [
+                  {
+                    "name": "points",
+                    "type": "readonly (Point2D | PointInput)[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ConvexHullOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ConvexHullResult"
               },
               "outputContract": {
@@ -2843,7 +3921,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'convex-hull'"
+                    "type": "\"convex-hull\""
                   },
                   {
                     "name": "hull",
@@ -2866,10 +3944,24 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "hull",
+                    "vertexCount",
+                    "area",
+                    "perimeter",
+                    "interiorCount"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { computeConvexHull } from 'fastgraph';\n\nconst pts = [\n  { x: 0, y: 0 },\n  { x: 4, y: 0 },\n  { x: 2, y: 1 },\n  { x: 4, y: 4 },\n  { x: 0, y: 4 },\n  { x: 1, y: 2 },\n];\nconst hull = computeConvexHull(pts);\nreturn { hullCount: hull.hull.length, area: hull.area, perimeter: Number(hull.perimeter.toFixed(4)) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ConvexHullResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ConvexHullResult."
             },
             {
               "id": "fastgraph-analyzelatticepolygon",
@@ -2881,7 +3973,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "analyze",
@@ -2897,8 +3989,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { analyzeLatticePolygon } from 'fastgraph';",
-                "parameters": [],
+                "signature": "analyzeLatticePolygon(vertices: readonly (Point2D | PointInput)[], options?: LatticePolygonOptions): LatticePolygonAnalysisResult",
+                "parameters": [
+                  {
+                    "name": "vertices",
+                    "type": "readonly (Point2D | PointInput)[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "LatticePolygonOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "LatticePolygonAnalysisResult"
               },
               "outputContract": {
@@ -2907,7 +4012,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'lattice-polygon-analysis'"
+                    "type": "\"lattice-polygon-analysis\""
                   },
                   {
                     "name": "vertices",
@@ -2939,13 +4044,30 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "orientation",
-                    "type": "'ccw' | 'cw'"
+                    "type": "\"ccw\" | \"cw\""
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "vertices",
+                    "vertexCount",
+                    "doubleArea",
+                    "area",
+                    "boundaryPoints",
+                    "interiorPoints",
+                    "perimeter",
+                    "orientation"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { analyzeLatticePolygon } from 'fastgraph';\n\nconst poly = analyzeLatticePolygon([\n  { x: 0, y: 0 },\n  { x: 4, y: 0 },\n  { x: 4, y: 3 },\n  { x: 0, y: 3 },\n]);\nreturn { area: poly.area, boundaryPoints: poly.boundaryPoints, interiorPoints: poly.interiorPoints };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LatticePolygonAnalysisResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả LatticePolygonAnalysisResult."
             },
             {
               "id": "fastgraph-computefarey",
@@ -2957,7 +4079,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -2973,8 +4095,15 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { computeFarey } from 'fastgraph';",
-                "parameters": [],
+                "signature": "computeFarey(n: number): FareySequenceResult",
+                "parameters": [
+                  {
+                    "name": "n",
+                    "type": "number",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "FareySequenceResult"
               },
               "outputContract": {
@@ -2983,7 +4112,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'farey-sequence'"
+                    "type": "\"farey-sequence\""
                   },
                   {
                     "name": "n",
@@ -3002,10 +4131,23 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly string[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "n",
+                    "length",
+                    "terms",
+                    "strings"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { computeFarey } from 'fastgraph';\n\nconst f5 = computeFarey(5);\nreturn { order: f5.order, count: f5.terms.length, labels: f5.terms.map((t) => t.label) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FareySequenceResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FareySequenceResult."
             },
             {
               "id": "fastgraph-computecyclotomic",
@@ -3017,7 +4159,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -3033,8 +4175,15 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { computeCyclotomic } from 'fastgraph';",
-                "parameters": [],
+                "signature": "computeCyclotomic(n: number): CyclotomicResult",
+                "parameters": [
+                  {
+                    "name": "n",
+                    "type": "number",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "CyclotomicResult"
               },
               "outputContract": {
@@ -3043,7 +4192,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'cyclotomic'"
+                    "type": "\"cyclotomic\""
                   },
                   {
                     "name": "n",
@@ -3066,10 +4215,24 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "n",
+                    "degree",
+                    "coefficients",
+                    "bigCoefficients",
+                    "expression"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { computeCyclotomic } from 'fastgraph';\n\nconst phi6 = computeCyclotomic(6);\nreturn { n: phi6.n, degree: phi6.degree, polynomial: phi6.polynomial, coefficients: phi6.coefficients.map(Number) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CyclotomicResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả CyclotomicResult."
             },
             {
               "id": "fastgraph-computedeterminant",
@@ -3081,7 +4244,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -3097,8 +4260,15 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { computeDeterminant } from 'fastgraph';",
-                "parameters": [],
+                "signature": "computeDeterminant(matrix: readonly (readonly (number | string | bigint | BigRat)[])[]): DeterminantResult",
+                "parameters": [
+                  {
+                    "name": "matrix",
+                    "type": "readonly (readonly (number | string | bigint | BigRat)[])[]",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "DeterminantResult"
               },
               "outputContract": {
@@ -3107,7 +4277,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'determinant'"
+                    "type": "\"determinant\""
                   },
                   {
                     "name": "size",
@@ -3126,10 +4296,23 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "size",
+                    "exact",
+                    "value",
+                    "display"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { computeDeterminant, BigRatMath } from 'fastgraph';\n\nconst res = computeDeterminant([\n  [2, 1, 0],\n  [1, 3, 1],\n  [0, 1, 2],\n]);\nreturn { determinant: BigRatMath.toString(res.exact), value: res.value, size: res.size };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DeterminantResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả DeterminantResult."
             },
             {
               "id": "fastgraph-solvegridtiling",
@@ -3141,7 +4324,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "solve",
@@ -3157,8 +4340,27 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveGridTiling } from 'fastgraph';",
-                "parameters": [],
+                "signature": "solveGridTiling(rows: number, cols: number, options?: GridTilingOptions): GridTilingResult",
+                "parameters": [
+                  {
+                    "name": "rows",
+                    "type": "number",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "cols",
+                    "type": "number",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "GridTilingOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GridTilingResult"
               },
               "outputContract": {
@@ -3167,7 +4369,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'grid-tiling'"
+                    "type": "\"grid-tiling\""
                   },
                   {
                     "name": "rows",
@@ -3190,10 +4392,24 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "rows",
+                    "cols",
+                    "solvable",
+                    "tilings",
+                    "count"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { solveGridTiling } from 'fastgraph';\n\nconst res = solveGridTiling(2, 4, { maxSolutions: 5 });\nreturn { rows: res.rows, cols: res.cols, solvable: res.solvable, solutionCount: res.count, tilings: res.tilings.length };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GridTilingResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GridTilingResult."
             },
             {
               "id": "fastgraph-solvetwosat",
@@ -3205,7 +4421,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "solve",
@@ -3221,8 +4437,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveTwoSat } from 'fastgraph';",
-                "parameters": [],
+                "signature": "solveTwoSat(clauses: readonly TwoSatClause[], options?: TwoSatOptions): TwoSatResult",
+                "parameters": [
+                  {
+                    "name": "clauses",
+                    "type": "readonly TwoSatClause[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "TwoSatOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "TwoSatResult"
               },
               "outputContract": {
@@ -3231,7 +4460,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'two-sat-solution'"
+                    "type": "\"two-sat-solution\""
                   },
                   {
                     "name": "satisfiable",
@@ -3254,10 +4483,24 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly (readonly string[])[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "satisfiable",
+                    "variables",
+                    "assignment",
+                    "implicationGraph",
+                    "stronglyConnectedComponents"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { solveTwoSat } from 'fastgraph';\n\nconst res = solveTwoSat([['x', 'y'], ['!x', 'z'], ['!y', '!z'], ['x', '!z']]);\nreturn {\n  satisfiable: res.satisfiable,\n  assignment: res.assignment,\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TwoSatResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả TwoSatResult."
             },
             {
               "id": "fastgraph-bigratmath",
@@ -3269,7 +4512,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -3285,18 +4528,100 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BigRatMath } from 'fastgraph';",
+                "signature": "const BigRatMath: Readonly<{ zero: BigRat; one: BigRat; parse: (input: string | number | bigint | BigRat) => BigRat; normalize: (num: bigint, den: bigint) => BigRat; add: (a: BigRat, b: BigRat) => BigRat; sub: (a: BigRat, b: BigRat) => BigRat; mul: (a: BigRat, b: BigRat) => BigRat; div: (a: BigRat, b: BigRat) => BigRat; neg: (r: BigRat) => BigRat; abs: (r: BigRat) => BigRat; compare: (a: BigRat, b: BigRat) => 0 | 1 | -1; equals: (a: BigRat, b: BigRat) => boolean; toNumber: (r: BigRat) => number; toString: (r: BigRat) => string; pow: (r: BigRat, exp: number) => BigRat; gcd: (a: bigint, b: bigint) => bigint; lcm: (a: bigint, b: bigint) => bigint; }>",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "Readonly<{ zero: BigRat; one: BigRat; parse: (input: string | number | bigint | BigRat) => BigRat; normalize: (num: bigint, den: bigint) => BigRat; add: (a: BigRat, b: BigRat) => BigRat; sub: (a: BigRat, b: BigRat) => BigRat; mul: (a: BigRat, b: BigRat) => BigRat; div: (a: BigRat, b: BigRat) => BigRat; neg: (r: BigRat) => BigRat; abs: (r: BigRat) => BigRat; compare: (a: BigRat, b: BigRat) => 0 | 1 | -1; equals: (a: BigRat, b: BigRat) => boolean; toNumber: (r: BigRat) => number; toString: (r: BigRat) => string; pow: (r: BigRat, exp: number) => BigRat; gcd: (a: bigint, b: bigint) => bigint; lcm: (a: bigint, b: bigint) => bigint; }>"
               },
               "outputContract": {
-                "kind": "metrics",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "kind": "math-value",
+                "typeName": "Readonly<{ zero: BigRat; one: BigRat; parse: (input: string | number | bigint | BigRat) => BigRat; normalize: (num: bigint, den: bigint) => BigRat; add: (a: BigRat, b: BigRat) => BigRat; sub: (a: BigRat, b: BigRat) => BigRat; mul: (a: BigRat, b: BigRat) => BigRat; div: (a: BigRat, b: BigRat) => BigRat; neg: (r: BigRat) => BigRat; abs: (r: BigRat) => BigRat; compare: (a: BigRat, b: BigRat) => 0 | 1 | -1; equals: (a: BigRat, b: BigRat) => boolean; toNumber: (r: BigRat) => number; toString: (r: BigRat) => string; pow: (r: BigRat, exp: number) => BigRat; gcd: (a: bigint, b: bigint) => bigint; lcm: (a: bigint, b: bigint) => bigint; }>",
+                "fields": [
+                  {
+                    "name": "zero",
+                    "type": "BigRat"
+                  },
+                  {
+                    "name": "one",
+                    "type": "BigRat"
+                  },
+                  {
+                    "name": "parse",
+                    "type": "(input: string | number | bigint | BigRat) => BigRat"
+                  },
+                  {
+                    "name": "normalize",
+                    "type": "(num: bigint, den: bigint) => BigRat"
+                  },
+                  {
+                    "name": "add",
+                    "type": "(a: BigRat, b: BigRat) => BigRat"
+                  },
+                  {
+                    "name": "sub",
+                    "type": "(a: BigRat, b: BigRat) => BigRat"
+                  },
+                  {
+                    "name": "mul",
+                    "type": "(a: BigRat, b: BigRat) => BigRat"
+                  },
+                  {
+                    "name": "div",
+                    "type": "(a: BigRat, b: BigRat) => BigRat"
+                  },
+                  {
+                    "name": "neg",
+                    "type": "(r: BigRat) => BigRat"
+                  },
+                  {
+                    "name": "abs",
+                    "type": "(r: BigRat) => BigRat"
+                  },
+                  {
+                    "name": "compare",
+                    "type": "(a: BigRat, b: BigRat) => 0 | 1 | -1"
+                  },
+                  {
+                    "name": "equals",
+                    "type": "(a: BigRat, b: BigRat) => boolean"
+                  },
+                  {
+                    "name": "toNumber",
+                    "type": "(r: BigRat) => number"
+                  },
+                  {
+                    "name": "toString",
+                    "type": "(r: BigRat) => string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "zero",
+                    "one",
+                    "parse",
+                    "normalize",
+                    "add",
+                    "sub",
+                    "mul",
+                    "div",
+                    "neg",
+                    "abs",
+                    "compare",
+                    "equals",
+                    "toNumber",
+                    "toString",
+                    "pow",
+                    "gcd",
+                    "lcm"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { BigRatMath } from 'fastgraph';\n\nconst a = BigRatMath.parse('3/4');\nconst b = BigRatMath.parse('2/5');\nconst sum = BigRatMath.add(a, b);\nconst prod = BigRatMath.mul(a, b);\nreturn { sum: BigRatMath.toString(sum), product: BigRatMath.toString(prod), decimal: BigRatMath.toNumber(sum) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ zero: BigRat; one: BigRat; parse: (input: string | number | bigint | BigRat) => BigRat; normalize: (num: bigint, den: bigint) => BigRat; add: (a: BigRat, b: BigRat) => BigRat; sub: (a: BigRat, b: BigRat) => BigRat; mul: (a: BigRat, b: BigRat) => BigRat; div: (a: BigRat, b: BigRat) => BigRat; neg: (r: BigRat) => BigRat; abs: (r: BigRat) => BigRat; compare: (a: BigRat, b: BigRat) => 0 | 1 | -1; equals: (a: BigRat, b: BigRat) => boolean; toNumber: (r: BigRat) => number; toString: (r: BigRat) => string; pow: (r: BigRat, exp: number) => BigRat; gcd: (a: bigint, b: bigint) => bigint; lcm: (a: bigint, b: bigint) => bigint; }>."
             }
           ]
         }
@@ -3324,7 +4649,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "scene",
@@ -3340,17 +4665,30 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { axesLayer } from 'fastgraph/ir';",
-                "parameters": [],
+                "signature": "axesLayer(viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+                "parameters": [
+                  {
+                    "name": "viewport",
+                    "type": "Viewport",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "themeOrId",
+                    "type": "string | ThemeSpec",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Layer"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "Layer",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'layer'"
+                    "type": "\"layer\""
                   },
                   {
                     "name": "id",
@@ -3361,10 +4699,21 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly ScenePrimitive[]"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id",
+                    "primitives"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { fitViewport, axesLayer, buildScene } from 'fastgraph/ir';\n\nconst vp = fitViewport({ x: [-4, 4], y: [-3, 3] }, { width: 520, height: 360 });\nconst layer = axesLayer(vp, 'nordic-textbook');\nconst scene = buildScene([layer], { width: 520, height: 360 });\nreturn { layerId: layer.id, primitiveCount: layer.primitives.length, totalLayers: scene.layers.length };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Layer."
             },
             {
               "id": "fastgraph-legendlayer",
@@ -3376,7 +4725,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "scene",
@@ -3392,17 +4741,36 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { legendLayer } from 'fastgraph/ir';",
-                "parameters": [],
+                "signature": "legendLayer(items: readonly LegendItem[], viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+                "parameters": [
+                  {
+                    "name": "items",
+                    "type": "readonly LegendItem[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "viewport",
+                    "type": "Viewport",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "themeOrId",
+                    "type": "string | ThemeSpec",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Layer"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "Layer",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'layer'"
+                    "type": "\"layer\""
                   },
                   {
                     "name": "id",
@@ -3413,10 +4781,21 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly ScenePrimitive[]"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id",
+                    "primitives"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { fitViewport, legendLayer } from 'fastgraph/ir';\n\nconst vp = fitViewport({ x: [0, 10], y: [0, 10] }, { width: 500, height: 350 });\nconst layer = legendLayer(\n  [\n    { label: 'Tree Edge', color: '#2563eb' },\n    { label: 'Cut Edge', color: '#dc2626', dash: [4, 3] },\n  ],\n  vp,\n  'sgk-vietnam',\n);\nreturn { layerId: layer.id, primitiveCount: layer.primitives.length };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Layer."
             },
             {
               "id": "fastgraph-buildscene",
@@ -3429,7 +4808,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "scene",
@@ -3449,8 +4828,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { buildScene } from 'fastgraph';",
-                "parameters": [],
+                "signature": "buildScene(input?: BuildSceneInput, options?: SceneOptions): SceneIR",
+                "parameters": [
+                  {
+                    "name": "input",
+                    "type": "BuildSceneInput",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "SceneOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "SceneIR"
               },
               "outputContract": {
@@ -3459,7 +4851,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'scene-ir'"
+                    "type": "\"scene-ir\""
                   },
                   {
                     "name": "schemaVersion",
@@ -3467,7 +4859,7 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "packageId",
-                    "type": "PackageId"
+                    "type": "\"fastgraph\""
                   },
                   {
                     "name": "width",
@@ -3498,10 +4890,28 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, SceneMetadataValue>>"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
               },
-              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { buildScene } from 'fastgraph/ir';\n\nconst g = createGraph('SceneC5', {\n  vertices: ['A', 'B', 'C', 'D', 'E'],\n  edges: ['A--B', 'B--C', 'C--D', 'D--E', 'E--A'],\n});\nconst scene = buildScene(g, { theme: 'ams-classic', title: 'Pentagon C5', width: 600, height: 400 });\nreturn { kind: scene.kind, title: scene.title, layerCount: scene.layers.length };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { buildScene } from 'fastgraph/ir';\nconst ring = { kind: 'layer', id: 'ring', primitives: Array.from({ length: 5 }, (_, i) => {\n  const at = (k) => [3 * Math.cos((2 * Math.PI * k) / 5), 3 * Math.sin((2 * Math.PI * k) / 5)];\n  return { kind: 'line', id: 'e' + i, from: at(i), to: at(i + 1) };\n}) };\nreturn buildScene(ring, { theme: 'ams-classic', title: 'Chu trình C5', showAxes: false });",
+              "exampleOutput": "scene-ir",
+              "exampleCaption": "Kết quả ví dụ: SceneIR v1, xem trước bằng renderer SVG của package."
             },
             {
               "id": "fastgraph-createscenebuilder",
@@ -3514,7 +4924,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "scene",
@@ -3534,43 +4944,69 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createSceneBuilder } from 'fastgraph';",
-                "parameters": [],
+                "signature": "createSceneBuilder(options?: SceneOptions): SceneBuilder",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SceneOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "SceneBuilder"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "SceneBuilder",
                 "fields": [
                   {
-                    "name": "version",
-                    "type": "string"
+                    "name": "setViewport",
+                    "type": "(boundsOrPoints: readonly Point2D[] | Bounds, options?: ViewportOptions | undefined) => SceneBuilder"
                   },
                   {
-                    "name": "width",
-                    "type": "number"
+                    "name": "addLayer",
+                    "type": "(layer: Layer) => SceneBuilder"
                   },
                   {
-                    "name": "height",
-                    "type": "number"
+                    "name": "addLine",
+                    "type": "(line: Omit<LinePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "theme",
-                    "type": "ThemeId"
+                    "name": "addPolyline",
+                    "type": "(polyline: Omit<PolylinePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "viewport",
-                    "type": "Viewport"
+                    "name": "addCircle",
+                    "type": "(circle: Omit<CirclePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
+                    "name": "addRect",
+                    "type": "(rect: Omit<RectPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addText",
+                    "type": "(text: Omit<TextPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addLegend",
+                    "type": "(items: readonly LegendItem[]) => SceneBuilder"
+                  },
+                  {
+                    "name": "build",
+                    "type": "() => SceneIR"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { createSceneBuilder } from 'fastgraph/ir';\n\nconst scene = createSceneBuilder({ title: 'Custom Triangle', width: 480, height: 320 })\n  .setViewport({ x: [-2, 6], y: [-1, 5] })\n  .addPolyline([\n    [0, 0],\n    [4, 0],\n    [2, 3.5],\n    [0, 0],\n  ], { stroke: '#1d4ed8', fill: '#dbeafe' })\n  .addText([2, 3.9], 'Apex')\n  .build();\nreturn { kind: scene.kind, title: scene.title, layers: scene.layers.length };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { createSceneBuilder } from 'fastgraph/ir';\nreturn createSceneBuilder({ title: 'Tam giác', width: 480, height: 320 })\n  .setViewport({ x: [-1, 5], y: [-1, 5] })\n  .addPolyline({ id: 'triangle', points: [[0, 0], [4, 0], [2, 3.5], [0, 0]], stroke: '#1d4ed8' })\n  .addText({ id: 'apex', at: [2, 3.9], text: 'Đỉnh' })\n  .build();",
+              "exampleOutput": "scene-ir",
+              "exampleCaption": "Kết quả ví dụ: SceneIR v1, xem trước bằng renderer SVG của package."
             }
           ]
         },
@@ -3589,13 +5025,13 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/canvas"
               ],
-              "entryPointRole": "core",
+              "importSource": "/canvas",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "render",
                 "targetObject": "Canvas"
               },
-              "summary": "Biểu tượng function thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"fastgraph/canvas\".",
+              "summary": "Vẽ SceneIR lên Canvas 2D.",
               "definition": "Thuộc hợp đồng công khai (fastgraph/canvas) của fastgraph v2.0.0.",
               "modules": [
                 {
@@ -3605,8 +5041,27 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { renderCanvas } from 'fastgraph/canvas';",
-                "parameters": [],
+                "signature": "renderCanvas(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+                "parameters": [
+                  {
+                    "name": "scene",
+                    "type": "SceneIR",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "target",
+                    "type": "CanvasLike | Canvas2DContextLike",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "CanvasRenderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "CanvasRenderSummary"
               },
               "outputContract": {
@@ -3630,10 +5085,22 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Vẽ trực tiếp lên CanvasRenderingContext2D (trình duyệt hoặc node-canvas) từ đối tượng SceneIR."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "width",
+                    "height",
+                    "drawCalls",
+                    "layersRendered"
+                  ]
+                },
+                "consumerHint": "Canvas 2D được vẽ lên target truyền vào; giá trị trả về là CanvasRenderSummary."
               },
-              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { renderCanvas } from 'fastgraph/canvas';\n\nlet textCount = 0;\nconst mockCtx = {\n  fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: '', textBaseline: '',\n  save() {}, restore() {}, setTransform() {}, clearRect() {},\n  beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, arc() {}, rect() {}, clip() {},\n  fill() {}, stroke() {}, fillRect() {}, fillText() { textCount++; }, setLineDash() {},\n};\nconst g = createGraph('CanvasGraph', { vertices: ['U', 'V', 'W'], edges: ['U--V', 'V--W'] });\nconst summary = renderCanvas(g, mockCtx, { theme: 'nordic-textbook', dpr: 1 });\nreturn { width: summary.width, height: summary.height, textCount };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CanvasRenderSummary (canvas) bất biến."
+              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { createSceneBuilder } from 'fastgraph/ir';\nimport { renderCanvas } from 'fastgraph/canvas';\nconst graph = createGraph('Delta', { vertices: ['A', 'B', 'C', 'D'], edges: ['A--B', 'B--C', 'C--A', 'C--D'] });\nconst place = Object.fromEntries(graph.vertices.map((v, i) => [v, [Math.cos((2 * Math.PI * i) / graph.vertices.length), Math.sin((2 * Math.PI * i) / graph.vertices.length)]]));\nconst builder = createSceneBuilder({ title: 'Đồ thị Delta', width: 420, height: 420, showAxes: false })\n  .setViewport({ x: [-1.4, 1.4], y: [-1.4, 1.4] });\nfor (const edge of graph.edges) builder.addLine({ id: edge.id, from: place[edge.from], to: place[edge.to], stroke: '#475569' });\nfor (const v of graph.vertices) builder.addCircle({ id: v, center: place[v], radiusPx: 12, fill: '#dbeafe', stroke: '#1d4ed8' });\nconst scene = builder.build();\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nreturn { summary: renderCanvas(scene, ctx, { themeId: 'nordic-textbook' }), scene };",
+              "exampleOutput": "canvas",
+              "exampleCaption": "Kết quả ví dụ: CanvasRenderSummary sau khi vẽ lên target mẫu."
             },
             {
               "id": "fastgraph-canvasdriver",
@@ -3645,13 +5112,13 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/canvas"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/canvas",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "render",
                 "targetObject": "CanvasDriver"
               },
-              "summary": "Biểu tượng class thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"fastgraph/canvas\".",
+              "summary": "Dùng CanvasDriver vẽ SceneIR.",
               "definition": "Thuộc hợp đồng công khai (fastgraph/canvas) của fastgraph v2.0.0.",
               "modules": [
                 {
@@ -3661,17 +5128,37 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CanvasDriver } from 'fastgraph/canvas';",
-                "parameters": []
+                "signature": "new CanvasDriver(defaultOptions?: CanvasRenderOptions)",
+                "parameters": [
+                  {
+                    "name": "defaultOptions",
+                    "type": "CanvasRenderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "CanvasDriver"
               },
               "outputContract": {
                 "kind": "canvas",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Vẽ trực tiếp lên CanvasRenderingContext2D (trình duyệt hoặc node-canvas) từ đối tượng SceneIR."
+                "typeName": "CanvasDriver",
+                "fields": [
+                  {
+                    "name": "render",
+                    "type": "(scene: SceneIR, target: Canvas2DContextLike | CanvasLike, options?: CanvasRenderOptions | undefined) => CanvasRenderSummary"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Canvas 2D được vẽ lên target truyền vào; giá trị trả về là CanvasRenderSummary."
               },
-              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { CanvasDriver } from 'fastgraph/canvas';\n\nconst ops = [];\nconst mockCtx = {\n  fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: '', textBaseline: '',\n  save() {}, restore() {}, setTransform() {}, clearRect() { ops.push('clear'); },\n  beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, arc() {}, rect() {}, clip() {},\n  fill() { ops.push('fill'); }, stroke() { ops.push('stroke'); }, fillRect() { ops.push('fillRect'); },\n  fillText() { ops.push('fillText'); }, setLineDash() {},\n};\nconst g = createGraph('CanvasDriverTri', { vertices: ['A', 'B', 'C'], edges: ['A--B', 'B--C', 'C--A'] });\nconst driver = new CanvasDriver({ theme: 'sgk-vietnam' });\nconst summary = driver.render(g, mockCtx);\nreturn { width: summary.width, height: summary.height, drawOps: ops.length };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: unknown (canvas) bất biến."
+              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { createSceneBuilder } from 'fastgraph/ir';\nimport { CanvasDriver } from 'fastgraph/canvas';\nconst graph = createGraph('Delta', { vertices: ['A', 'B', 'C', 'D'], edges: ['A--B', 'B--C', 'C--A', 'C--D'] });\nconst place = Object.fromEntries(graph.vertices.map((v, i) => [v, [Math.cos((2 * Math.PI * i) / graph.vertices.length), Math.sin((2 * Math.PI * i) / graph.vertices.length)]]));\nconst builder = createSceneBuilder({ title: 'Đồ thị Delta', width: 420, height: 420, showAxes: false })\n  .setViewport({ x: [-1.4, 1.4], y: [-1.4, 1.4] });\nfor (const edge of graph.edges) builder.addLine({ id: edge.id, from: place[edge.from], to: place[edge.to], stroke: '#475569' });\nfor (const v of graph.vertices) builder.addCircle({ id: v, center: place[v], radiusPx: 12, fill: '#dbeafe', stroke: '#1d4ed8' });\nconst scene = builder.build();\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nconst driver = new CanvasDriver({ scale: 2 });\nreturn { summary: driver.render(scene, ctx), scene };",
+              "exampleOutput": "canvas",
+              "exampleCaption": "Kết quả ví dụ: CanvasRenderSummary sau khi vẽ lên target mẫu."
             },
             {
               "id": "fastgraph-niceticks",
@@ -3683,7 +5170,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -3699,12 +5186,25 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { niceTicks } from 'fastgraph/ir';",
-                "parameters": [],
+                "signature": "niceTicks(span: readonly [number, number], count?: number): TickSet",
+                "parameters": [
+                  {
+                    "name": "span",
+                    "type": "readonly [number, number]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "count",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "TickSet"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "TickSet",
                 "fields": [
                   {
@@ -3716,10 +5216,20 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly number[]"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "step",
+                    "values"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { niceTicks } from 'fastgraph/ir';\n\nconst ticks = niceTicks([-3.2, 7.8], 5);\nreturn { min: ticks.min, max: ticks.max, step: ticks.step, values: ticks.values };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả TickSet."
             },
             {
               "id": "fastgraph-fitviewport",
@@ -3731,7 +5241,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -3747,12 +5257,25 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { fitViewport } from 'fastgraph/ir';",
-                "parameters": [],
+                "signature": "fitViewport(boundsOrPoints: Bounds | readonly Point2D[], options?: ViewportOptions): Viewport",
+                "parameters": [
+                  {
+                    "name": "boundsOrPoints",
+                    "type": "Bounds | readonly Point2D[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "ViewportOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Viewport"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "Viewport",
                 "fields": [
                   {
@@ -3784,10 +5307,25 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "TickSet"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "width",
+                    "height",
+                    "padding",
+                    "bounds",
+                    "grid",
+                    "xTicks",
+                    "yTicks"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { fitViewport } from 'fastgraph/ir';\n\nconst vp = fitViewport(\n  [\n    [-2, -1],\n    [6, 5],\n  ],\n  { width: 640, height: 400, padding: 24 },\n);\nreturn { width: vp.width, height: vp.height, bounds: vp.bounds };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Viewport."
             },
             {
               "id": "fastgraph-toviewportpoint",
@@ -3799,7 +5337,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -3815,43 +5353,38 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { toViewportPoint } from 'fastgraph/ir';",
-                "parameters": [],
+                "signature": "toViewportPoint(viewport: Viewport, pt: Point2D): Point2D",
+                "parameters": [
+                  {
+                    "name": "viewport",
+                    "type": "Viewport",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "pt",
+                    "type": "Point2D",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Point2D"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "Point2D",
-                "fields": [
-                  {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { fitViewport, toViewportPoint } from 'fastgraph/ir';\n\nconst vp = fitViewport({ x: [0, 10], y: [0, 10] }, { width: 500, height: 500, padding: 50 });\nconst [px, py] = toViewportPoint(vp, [5, 5]);\nreturn { pixelX: Number(px.toFixed(1)), pixelY: Number(py.toFixed(1)) };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Point2D."
             },
             {
               "id": "fastgraph-hittestscene",
@@ -3863,7 +5396,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -3879,12 +5412,31 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { hitTestScene } from 'fastgraph/ir';",
-                "parameters": [],
+                "signature": "hitTestScene(scene: SceneIR, pixelPoint: Point2D, tolerance?: number): HitTestResult",
+                "parameters": [
+                  {
+                    "name": "scene",
+                    "type": "SceneIR",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "pixelPoint",
+                    "type": "Point2D",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "tolerance",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "HitTestResult"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "HitTestResult",
                 "fields": [
                   {
@@ -3898,12 +5450,12 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "targetId",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
                     "name": "primitiveKind",
-                    "type": "ScenePrimitive['kind'] | undefined",
+                    "type": "\"line\" | \"text\" | \"polyline\" | \"circle\" | \"rect\" | undefined",
                     "optional": true
                   },
                   {
@@ -3911,10 +5463,20 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "hit",
+                    "distance"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph } from 'fastgraph';\nimport { buildScene, hitTestScene } from 'fastgraph/ir';\n\nconst g = createGraph('HitTestK3', {\n  vertices: ['P', 'Q', 'R'],\n  edges: ['P--Q', 'Q--R', 'R--P'],\n});\nconst scene = buildScene(g, { width: 400, height: 300 });\nconst hit = hitTestScene(scene, { x: 200, y: 150 }, 200);\nreturn { hit: hit.hit, layerId: hit.layerId ?? null, distance: hit.distance ?? null };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả HitTestResult."
             },
             {
               "id": "fastgraph-getscenelatexlabels",
@@ -3926,7 +5488,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -3942,40 +5504,32 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { getSceneLatexLabels } from 'fastgraph/ir';",
-                "parameters": [],
+                "signature": "getSceneLatexLabels(scene: SceneIR): readonly LatexLabel[]",
+                "parameters": [
+                  {
+                    "name": "scene",
+                    "type": "SceneIR",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "readonly LatexLabel[]"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "readonly LatexLabel[]",
-                "fields": [
-                  {
-                    "name": "id",
-                    "type": "Identifier | undefined",
-                    "optional": true
-                  },
-                  {
-                    "name": "layerId",
-                    "type": "string"
-                  },
-                  {
-                    "name": "latex",
-                    "type": "string"
-                  },
-                  {
-                    "name": "text",
-                    "type": "string"
-                  },
-                  {
-                    "name": "pixel",
-                    "type": "Point2D"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createSceneBuilder, getSceneLatexLabels } from 'fastgraph/ir';\n\nconst scene = createSceneBuilder({ width: 400, height: 300 })\n  .addText([0, 0], '$v_0$', { latex: true })\n  .addText([2, 2], '$e_1$', { latex: true })\n  .build();\nconst labels = getSceneLatexLabels(scene);\nreturn { count: labels.length, texts: labels.map((l) => l.text) };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly LatexLabel[]."
             },
             {
               "id": "fastgraph-rendersvg",
@@ -3987,13 +5541,13 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/svg"
               ],
-              "entryPointRole": "core",
+              "importSource": "/svg",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "render",
                 "targetObject": "Svg"
               },
-              "summary": "Biểu tượng function thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"fastgraph/svg\".",
+              "summary": "Dựng SceneIR rồi xuất SVG bằng renderSvg.",
               "definition": "Thuộc hợp đồng công khai (fastgraph/svg) của fastgraph v2.0.0.",
               "modules": [
                 {
@@ -4003,18 +5557,38 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { renderSvg } from 'fastgraph/svg';",
-                "parameters": [],
+                "signature": "renderSvg(scene: SceneIR, options?: SvgRenderOptions): string",
+                "parameters": [
+                  {
+                    "name": "scene",
+                    "type": "SceneIR",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "SvgRenderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
                 "kind": "svg",
                 "typeName": "string",
                 "fields": [],
-                "consumerHint": "Trả về chuỗi <svg> an toàn (không script inline); khuyên dùng SceneIR từ buildScene() khi cần đồng bộ đa nền tảng."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Chuỗi <svg> hoàn chỉnh; nhúng trực tiếp hoặc ghi ra tệp."
               },
-              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { renderSvg } from 'fastgraph/svg';\n\nconst g = createGraph('RenderSvgPath', {\n  directed: true,\n  vertices: ['X1', 'X2', 'X3'],\n  edges: ['X1->X2/5', 'X2->X3/8'],\n});\nconst svg = renderSvg(g, { theme: 'blueprint-cad', className: 'fg-diagram' });\nreturn { hasSvg: svg.includes('</svg>'), length: svg.length };",
-              "exampleCaption": "Đầu vào: tham số mẫu của renderSvg → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
+              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { createSceneBuilder } from 'fastgraph/ir';\nimport { renderSvg } from 'fastgraph/svg';\nconst graph = createGraph('Delta', { vertices: ['A', 'B', 'C', 'D'], edges: ['A--B', 'B--C', 'C--A', 'C--D'] });\nconst place = Object.fromEntries(graph.vertices.map((v, i) => [v, [Math.cos((2 * Math.PI * i) / graph.vertices.length), Math.sin((2 * Math.PI * i) / graph.vertices.length)]]));\nconst builder = createSceneBuilder({ title: 'Đồ thị Delta', width: 420, height: 420, showAxes: false })\n  .setViewport({ x: [-1.4, 1.4], y: [-1.4, 1.4] });\nfor (const edge of graph.edges) builder.addLine({ id: edge.id, from: place[edge.from], to: place[edge.to], stroke: '#475569' });\nfor (const v of graph.vertices) builder.addCircle({ id: v, center: place[v], radiusPx: 12, fill: '#dbeafe', stroke: '#1d4ed8' });\nconst scene = builder.build();\nreturn renderSvg(scene, { themeId: 'swiss-editorial' });",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
             },
             {
               "id": "fastgraph-svgdriver",
@@ -4026,13 +5600,13 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/svg"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/svg",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "render",
                 "targetObject": "SvgDriver"
               },
-              "summary": "Biểu tượng class thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"fastgraph/svg\".",
+              "summary": "Dùng SvgDriver với tùy chọn mặc định cho SceneIR.",
               "definition": "Thuộc hợp đồng công khai (fastgraph/svg) của fastgraph v2.0.0.",
               "modules": [
                 {
@@ -4042,17 +5616,37 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SvgDriver } from 'fastgraph/svg';",
-                "parameters": []
+                "signature": "new SvgDriver(defaultOptions?: SvgRenderOptions)",
+                "parameters": [
+                  {
+                    "name": "defaultOptions",
+                    "type": "SvgRenderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "SvgDriver"
               },
               "outputContract": {
                 "kind": "svg",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Trả về chuỗi <svg> an toàn (không script inline); khuyên dùng SceneIR từ buildScene() khi cần đồng bộ đa nền tảng."
+                "typeName": "SvgDriver",
+                "fields": [
+                  {
+                    "name": "renderToString",
+                    "type": "(scene: SceneIR, options?: SvgRenderOptions | undefined) => string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Chuỗi <svg> hoàn chỉnh; nhúng trực tiếp hoặc ghi ra tệp."
               },
-              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { SvgDriver } from 'fastgraph/svg';\n\nconst g = createGraph('SvgDriverK4', {\n  vertices: ['A', 'B', 'C', 'D'],\n  edges: ['A--B', 'B--C', 'C--D', 'D--A', 'A--C'],\n});\nconst driver = new SvgDriver({ theme: 'swiss-editorial', includeBackground: true });\nconst svg = driver.renderToString(g, { ariaLabel: 'K4 minus edge' });\nreturn { hasSvgTag: svg.startsWith('<svg'), length: svg.length };",
-              "exampleCaption": "Đầu vào: tham số mẫu của SvgDriver → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
+              "exampleCode": "import { createGraph } from 'fastgraph';\nimport { createSceneBuilder } from 'fastgraph/ir';\nimport { SvgDriver } from 'fastgraph/svg';\nconst graph = createGraph('Delta', { vertices: ['A', 'B', 'C', 'D'], edges: ['A--B', 'B--C', 'C--A', 'C--D'] });\nconst place = Object.fromEntries(graph.vertices.map((v, i) => [v, [Math.cos((2 * Math.PI * i) / graph.vertices.length), Math.sin((2 * Math.PI * i) / graph.vertices.length)]]));\nconst builder = createSceneBuilder({ title: 'Đồ thị Delta', width: 420, height: 420, showAxes: false })\n  .setViewport({ x: [-1.4, 1.4], y: [-1.4, 1.4] });\nfor (const edge of graph.edges) builder.addLine({ id: edge.id, from: place[edge.from], to: place[edge.to], stroke: '#475569' });\nfor (const v of graph.vertices) builder.addCircle({ id: v, center: place[v], radiusPx: 12, fill: '#dbeafe', stroke: '#1d4ed8' });\nconst scene = builder.build();\nconst driver = new SvgDriver({ background: '#ffffff' });\nreturn driver.renderToString(scene, { description: 'Kết xuất từ SvgDriver' });",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
             }
           ]
         },
@@ -4072,7 +5666,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "format",
@@ -4092,18 +5686,32 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { encodeJson } from 'fastgraph';",
-                "parameters": [],
+                "signature": "encodeJson(target: unknown): string",
+                "parameters": [
+                  {
+                    "name": "target",
+                    "type": "unknown",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "string",
                 "typeName": "string",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph } from 'fastgraph';\nimport { encodeJson } from 'fastgraph/serialization';\n\nconst g = createGraph('JsonGraph', { vertices: ['A', 'B', 'C'], edges: ['A--B/2', 'B--C/3'] });\nconst json = encodeJson({ id: g.id, vertices: g.vertexCount, edges: g.edgeCount });\nreturn { jsonLength: json.length, containsId: json.includes('JsonGraph') };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: string (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
             },
             {
               "id": "fastgraph-decodejson",
@@ -4116,7 +5724,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "format",
@@ -4136,18 +5744,32 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { decodeJson } from 'fastgraph';",
-                "parameters": [],
+                "signature": "decodeJson(json: string): Readonly<T>",
+                "parameters": [
+                  {
+                    "name": "json",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Readonly<T>"
               },
               "outputContract": {
                 "kind": "json",
                 "typeName": "Readonly<T>",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { decodeJson } from 'fastgraph/serialization';\n\nconst parsed = decodeJson('{\"schemaVersion\":\"2.0\",\"package\":\"fastgraph\",\"data\":{\"graph\":\"K3\",\"vertices\":3,\"eulerian\":true}}');\nreturn { graph: parsed.graph, vertices: parsed.vertices, eulerian: parsed.eulerian };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Readonly<T> (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<T>."
             },
             {
               "id": "fastgraph-exporttable",
@@ -4160,7 +5782,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "format",
@@ -4180,8 +5802,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { exportTable } from 'fastgraph';",
-                "parameters": [],
+                "signature": "exportTable(records: readonly Record<string, string | number | boolean | null>[], options?: TableOptions): Table",
+                "parameters": [
+                  {
+                    "name": "records",
+                    "type": "readonly Record<string, string | number | boolean | null>[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "TableOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Table"
               },
               "outputContract": {
@@ -4190,7 +5825,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'table'"
+                    "type": "\"table\""
                   },
                   {
                     "name": "headers",
@@ -4201,10 +5836,21 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly (readonly (string | number | boolean | null)[])[]"
                   }
                 ],
-                "consumerHint": "Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "headers",
+                    "rows"
+                  ]
+                },
+                "consumerHint": "Dữ liệu bảng để hiển thị hoặc xuất CSV/Markdown."
               },
               "exampleCode": "import { exportTable } from 'fastgraph/serialization';\n\nconst table = exportTable(\n  [\n    { vertex: 'A', degree: 2 },\n    { vertex: 'B', degree: 3 },\n    { vertex: 'C', degree: 1 },\n  ],\n  { columns: ['vertex', 'degree'], headers: ['Vertex', 'Degree'] },\n);\nreturn { columns: table.columns, rowCount: table.rows.length };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Table."
             },
             {
               "id": "fastgraph-exportdelimited",
@@ -4217,7 +5863,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "format",
@@ -4237,31 +5883,38 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { exportDelimited } from 'fastgraph';",
-                "parameters": [],
+                "signature": "exportDelimited(tableOrRecords: Table | readonly Record<string, string | number | boolean | null>[], options?: DelimitedOptions): string",
+                "parameters": [
+                  {
+                    "name": "tableOrRecords",
+                    "type": "Table | readonly Record<string, string | number | boolean | null>[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DelimitedOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
-                "kind": "table",
+                "kind": "string",
                 "typeName": "string",
-                "fields": [
-                  {
-                    "name": "kind",
-                    "type": "'table'"
-                  },
-                  {
-                    "name": "columns",
-                    "type": "readonly TableColumn[]"
-                  },
-                  {
-                    "name": "rows",
-                    "type": "readonly Record<string, unknown>[]"
-                  }
-                ],
-                "consumerHint": "Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book."
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { exportDelimited } from 'fastgraph/serialization';\n\nconst csv = exportDelimited(\n  [\n    { edge: 'A-B', weight: 4 },\n    { edge: 'B-C', weight: 7 },\n  ],\n  { delimiter: ',', includeHeader: true },\n);\nreturn { lines: csv.split('\\n').length, csv };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
             },
             {
               "id": "fastgraph-renderdegreetable",
@@ -4274,7 +5927,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "render",
@@ -4294,18 +5947,38 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { renderDegreeTable } from 'fastgraph';",
-                "parameters": [],
+                "signature": "renderDegreeTable(graph: GraphEntity, options?: RenderTableOptions): string",
+                "parameters": [
+                  {
+                    "name": "graph",
+                    "type": "GraphEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "RenderTableOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "string",
                 "typeName": "string",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createGraph } from 'fastgraph';\nimport { renderDegreeTable } from 'fastgraph/serialization';\n\nconst g = createGraph('DegNet', {\n  vertices: ['A', 'B', 'C', 'D'],\n  edges: ['A--B', 'A--C', 'B--C', 'C--D'],\n});\nconst md = renderDegreeTable(g, { format: 'markdown' });\nreturn { lineCount: md.split('\\n').length, markdown: md };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: string (json) bất biến."
+              "exampleOutput": "table",
+              "exampleCaption": "Kết quả ví dụ: bảng dữ liệu (tab Bảng biểu)."
             },
             {
               "id": "fastgraph-rendermatrix",
@@ -4318,7 +5991,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "render",
@@ -4338,18 +6011,38 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { renderMatrix } from 'fastgraph';",
-                "parameters": [],
+                "signature": "renderMatrix(matrix: readonly (readonly (number | string | bigint | BigRat)[])[], options?: RenderMatrixOptions): string",
+                "parameters": [
+                  {
+                    "name": "matrix",
+                    "type": "readonly (readonly (number | string | bigint | BigRat)[])[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "RenderMatrixOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "string",
                 "typeName": "string",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { renderMatrix } from 'fastgraph/serialization';\n\nconst txt = renderMatrix(\n  [\n    [0, 1, 1],\n    [1, 0, 0],\n    [1, 0, 0],\n  ],\n  { rowLabels: ['u', 'v', 'w'], colLabels: ['u', 'v', 'w'], brackets: true },\n);\nreturn { lineCount: txt.split('\\n').length, matrixText: txt };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: string (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
             },
             {
               "id": "fastgraph-rendertracetable",
@@ -4362,7 +6055,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "render",
@@ -4382,18 +6075,38 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { renderTraceTable } from 'fastgraph';",
-                "parameters": [],
+                "signature": "renderTraceTable(steps: readonly Record<string, unknown>[], options?: RenderTraceOptions): string",
+                "parameters": [
+                  {
+                    "name": "steps",
+                    "type": "readonly Record<string, unknown>[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "RenderTraceOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "string",
                 "typeName": "string",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { renderTraceTable } from 'fastgraph/serialization';\n\nconst trace = renderTraceTable(\n  [\n    { step: 1, node: 'A', dist: 0 },\n    { step: 2, node: 'B', dist: 3 },\n    { step: 3, node: 'C', dist: 5 },\n  ],\n  { columns: ['step', 'node', 'dist'], format: 'markdown' },\n);\nreturn { lineCount: trace.split('\\n').length, trace };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: string (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
             },
             {
               "id": "fastgraph-renderproofbox",
@@ -4406,7 +6119,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "render",
@@ -4426,18 +6139,44 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { renderProofBox } from 'fastgraph';",
-                "parameters": [],
+                "signature": "renderProofBox(title: string, lines: readonly string[], options?: RenderProofBoxOptions): string",
+                "parameters": [
+                  {
+                    "name": "title",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "lines",
+                    "type": "readonly string[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "RenderProofBoxOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "string",
                 "typeName": "string",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { renderProofBox } from 'fastgraph/serialization';\n\nconst box = renderProofBox(\n  'Handshaking Lemma',\n  ['Sum of vertex degrees equals 2|E|.', 'In K4, 4 * 3 = 12 = 2 * 6.'],\n  { width: 48, style: 'ascii' },\n);\nreturn { lineCount: box.split('\\n').length, box };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: string (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
             },
             {
               "id": "fastgraph-buildtruefalseitems",
@@ -4450,7 +6189,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "compute",
@@ -4470,36 +6209,32 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { buildTrueFalseItems } from 'fastgraph';",
-                "parameters": [],
+                "signature": "buildTrueFalseItems(items: readonly TrueFalseItemInput[]): readonly TrueFalseItem[]",
+                "parameters": [
+                  {
+                    "name": "items",
+                    "type": "readonly TrueFalseItemInput[]",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "readonly TrueFalseItem[]"
               },
               "outputContract": {
                 "kind": "json",
                 "typeName": "readonly TrueFalseItem[]",
-                "fields": [
-                  {
-                    "name": "id",
-                    "type": "string"
-                  },
-                  {
-                    "name": "statement",
-                    "type": "string"
-                  },
-                  {
-                    "name": "answer",
-                    "type": "boolean"
-                  },
-                  {
-                    "name": "explanation",
-                    "type": "string | undefined",
-                    "optional": true
-                  }
-                ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { buildTrueFalseItems } from 'fastgraph/serialization';\n\nconst items = buildTrueFalseItems([\n  { id: 'tf1', statement: 'Every tree with n vertices has n - 1 edges.', answer: true, explanation: 'By induction on n >= 1.' },\n  { id: 'tf2', statement: 'Every connected graph has an Euler circuit.', answer: false, explanation: 'Requires all vertices to have even degree.' },\n]);\nreturn { count: items.length, firstId: items[0].id, firstAnswer: items[0].answer };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly TrueFalseItem[] (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly TrueFalseItem[]."
             },
             {
               "id": "fastgraph-formatprop",
@@ -4511,7 +6246,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "format",
@@ -4527,18 +6262,38 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { formatProp } from 'fastgraph';",
-                "parameters": [],
+                "signature": "formatProp(value: unknown, options?: FormatPropOptions): string",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "unknown",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "FormatPropOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
-                "kind": "error",
+                "kind": "string",
                 "typeName": "string",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { formatProp } from 'fastgraph';\n\nconst numFormatted = formatProp(Math.PI, { precision: 4 });\nconst fallbackFormatted = formatProp(undefined, { fallback: 'N/A' });\nreturn { numFormatted, fallbackFormatted };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
             }
           ]
         }
@@ -4566,7 +6321,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "sdk",
@@ -4582,18 +6337,25 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { VERSION } from 'fastgraph';",
+                "signature": "const VERSION: \"2.0.0\"",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "\"2.0.0\""
               },
               "outputContract": {
-                "kind": "json",
-                "typeName": "readonly constant",
+                "kind": "string",
+                "typeName": "\"2.0.0\"",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { VERSION } from 'fastgraph';\n\nreturn { package: 'fastgraph', version: VERSION, major: Number(VERSION.split('.')[0]) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả \"2.0.0\"."
             },
             {
               "id": "fastgraph-version-date",
@@ -4605,7 +6367,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "sdk",
@@ -4621,18 +6383,25 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { VERSION_DATE } from 'fastgraph';",
+                "signature": "const VERSION_DATE: \"2026-12-05\"",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "\"2026-12-05\""
               },
               "outputContract": {
-                "kind": "json",
-                "typeName": "readonly constant",
+                "kind": "string",
+                "typeName": "\"2026-12-05\"",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { VERSION_DATE } from 'fastgraph';\n\nreturn { releaseDate: VERSION_DATE, year: Number(VERSION_DATE.slice(0, 4)) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả \"2026-12-05\"."
             },
             {
               "id": "fastgraph-requireversion",
@@ -4644,7 +6413,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "sdk",
@@ -4660,18 +6429,32 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { requireVersion } from 'fastgraph';",
-                "parameters": [],
+                "signature": "requireVersion(minVersion: string): void",
+                "parameters": [
+                  {
+                    "name": "minVersion",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "void"
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "void",
                 "typeName": "void",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "undefined"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { requireVersion, VERSION } from 'fastgraph';\n\nrequireVersion('2.0.0');\nreturn { requiredMin: '2.0.0', activeVersion: VERSION, compatible: true };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: void (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả void."
             },
             {
               "id": "fastgraph-configureglobal",
@@ -4683,7 +6466,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "sdk",
@@ -4699,8 +6482,15 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { configureGlobal } from 'fastgraph';",
-                "parameters": [],
+                "signature": "configureGlobal(options: GlobalSetupOptions): ContextSettings",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "GlobalSetupOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ContextSettings"
               },
               "outputContract": {
@@ -4709,7 +6499,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "locale",
-                    "type": "'vi' | 'en'"
+                    "type": "\"vi\" | \"en\""
                   },
                   {
                     "name": "theme",
@@ -4720,10 +6510,21 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "locale",
+                    "theme",
+                    "tolerance"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { configureGlobal, getGlobalSetup } from 'fastgraph';\n\nconst updated = configureGlobal({ locale: 'vi', tolerance: 1e-6, theme: 'nordic-textbook' });\nreturn { locale: updated.locale, tolerance: getGlobalSetup().tolerance, theme: updated.theme };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContextSettings (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ContextSettings."
             },
             {
               "id": "fastgraph-getglobalsetup",
@@ -4735,7 +6536,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "sdk",
@@ -4751,7 +6552,7 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { getGlobalSetup } from 'fastgraph';",
+                "signature": "getGlobalSetup(): ContextSettings",
                 "parameters": [],
                 "returnType": "ContextSettings"
               },
@@ -4761,7 +6562,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "locale",
-                    "type": "'vi' | 'en'"
+                    "type": "\"vi\" | \"en\""
                   },
                   {
                     "name": "theme",
@@ -4772,10 +6573,21 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "locale",
+                    "theme",
+                    "tolerance"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { getGlobalSetup } from 'fastgraph';\n\nconst setup = getGlobalSetup();\nreturn { locale: setup.locale, theme: setup.theme, tolerance: setup.tolerance };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContextSettings (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ContextSettings."
             },
             {
               "id": "fastgraph-fastgraphcontext",
@@ -4787,7 +6599,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "sdk",
@@ -4803,17 +6615,73 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FastGraphContext } from 'fastgraph';",
-                "parameters": []
+                "signature": "new FastGraphContext(options?: ContextOptions)",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "ContextOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "FastGraphContext"
               },
               "outputContract": {
                 "kind": "json",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "typeName": "FastGraphContext",
+                "fields": [
+                  {
+                    "name": "register",
+                    "type": "(entity: T) => T"
+                  },
+                  {
+                    "name": "set",
+                    "type": "(id: string, entity: T) => T"
+                  },
+                  {
+                    "name": "get",
+                    "type": "(id: string) => T | undefined"
+                  },
+                  {
+                    "name": "has",
+                    "type": "(id: string) => boolean"
+                  },
+                  {
+                    "name": "delete",
+                    "type": "(id: string) => boolean"
+                  },
+                  {
+                    "name": "list",
+                    "type": "() => readonly string[]"
+                  },
+                  {
+                    "name": "clear",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "clone",
+                    "type": "() => FastGraphContext<T>"
+                  },
+                  {
+                    "name": "configure",
+                    "type": "(options: ContextOptions) => ContextSettings"
+                  },
+                  {
+                    "name": "getSettings",
+                    "type": "() => ContextSettings"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { FastGraphContext, createGraph } from 'fastgraph';\n\nconst ctx = new FastGraphContext({ locale: 'en' });\nconst g = createGraph('CycleFive', { vertices: ['C1', 'C2', 'C3', 'C4', 'C5'], edges: ['C1--C2', 'C2--C3', 'C3--C4', 'C4--C5', 'C5--C1'] }, ctx);\nreturn { storedIds: ctx.list(), hasCycleFive: ctx.has('CycleFive'), vertices: g.vertexCount };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: unknown (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FastGraphContext."
             },
             {
               "id": "fastgraph-createcontext",
@@ -4825,13 +6693,13 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "sdk",
                 "targetObject": "Context"
               },
-              "summary": "Biểu tượng function thuộc nhóm Ngữ cảnh, Hằng số & Cấu hình, export từ \"fastgraph\".",
+              "summary": "Đăng ký đồ thị vào context riêng và vẽ lại.",
               "definition": "Thuộc hợp đồng công khai (fastgraph) của fastgraph v2.0.0.",
               "modules": [
                 {
@@ -4841,17 +6709,73 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createContext } from 'fastgraph';",
-                "parameters": []
+                "signature": "createContext(options?: ContextOptions): FastGraphContext<T>",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "ContextOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "FastGraphContext<T>"
               },
               "outputContract": {
                 "kind": "json",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "typeName": "FastGraphContext<T>",
+                "fields": [
+                  {
+                    "name": "register",
+                    "type": "(entity: T) => T"
+                  },
+                  {
+                    "name": "set",
+                    "type": "(id: string, entity: T) => T"
+                  },
+                  {
+                    "name": "get",
+                    "type": "(id: string) => T | undefined"
+                  },
+                  {
+                    "name": "has",
+                    "type": "(id: string) => boolean"
+                  },
+                  {
+                    "name": "delete",
+                    "type": "(id: string) => boolean"
+                  },
+                  {
+                    "name": "list",
+                    "type": "() => readonly string[]"
+                  },
+                  {
+                    "name": "clear",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "clone",
+                    "type": "() => FastGraphContext<T>"
+                  },
+                  {
+                    "name": "configure",
+                    "type": "(options: ContextOptions) => ContextSettings"
+                  },
+                  {
+                    "name": "getSettings",
+                    "type": "() => ContextSettings"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { createContext, createGraph } from 'fastgraph';\nimport { renderSvg } from 'fastgraph/svg';\n\nconst ws = createContext({ locale: 'vi' });\nconst g = createGraph('WeightedDiamond', {\n  vertices: ['N1', 'N2', 'N3', 'N4'],\n  edges: ['N1--N2/2', 'N2--N3/3', 'N3--N4/1', 'N1--N4/4', 'N1--N3/5'],\n}, ws);\nreturn { registered: ws.list(), edges: g.edgeCount, svgLength: renderSvg(g).length };",
-              "exampleCaption": "Đầu vào: tham số mẫu của createContext → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
+              "exampleCode": "import { createContext, createGraph } from 'fastgraph';\nconst workspace = createContext({ locale: 'vi' });\ncreateGraph('Diamond', { vertices: ['N1', 'N2', 'N3', 'N4'], edges: ['N1--N2/2', 'N2--N3/3', 'N3--N4/1', 'N1--N4/4'] }, workspace);\nreturn { registered: workspace.list() };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FastGraphContext<T>."
             },
             {
               "id": "fastgraph-defaultcontext",
@@ -4863,7 +6787,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "sdk",
@@ -4879,18 +6803,66 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { defaultContext } from 'fastgraph';",
+                "signature": "const defaultContext: FastGraphContext<BaseEntity<CoreEntityKind>>",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "FastGraphContext<BaseEntity<CoreEntityKind>>"
               },
               "outputContract": {
                 "kind": "json",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "typeName": "FastGraphContext<BaseEntity<CoreEntityKind>>",
+                "fields": [
+                  {
+                    "name": "register",
+                    "type": "(entity: BaseEntity<CoreEntityKind>) => BaseEntity<CoreEntityKind>"
+                  },
+                  {
+                    "name": "set",
+                    "type": "(id: string, entity: BaseEntity<CoreEntityKind>) => BaseEntity<CoreEntityKind>"
+                  },
+                  {
+                    "name": "get",
+                    "type": "(id: string) => BaseEntity<CoreEntityKind> | undefined"
+                  },
+                  {
+                    "name": "has",
+                    "type": "(id: string) => boolean"
+                  },
+                  {
+                    "name": "delete",
+                    "type": "(id: string) => boolean"
+                  },
+                  {
+                    "name": "list",
+                    "type": "() => readonly string[]"
+                  },
+                  {
+                    "name": "clear",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "clone",
+                    "type": "() => FastGraphContext<BaseEntity<CoreEntityKind>>"
+                  },
+                  {
+                    "name": "configure",
+                    "type": "(options: ContextOptions) => ContextSettings"
+                  },
+                  {
+                    "name": "getSettings",
+                    "type": "() => ContextSettings"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { defaultContext, createGraph } from 'fastgraph';\n\nconst g = createGraph('DefaultCtxStar', {\n  vertices: ['Hub', 'Leaf1', 'Leaf2', 'Leaf3'],\n  edges: ['Hub--Leaf1', 'Hub--Leaf2', 'Hub--Leaf3'],\n}, defaultContext);\nreturn { inDefault: defaultContext.has(g.id), vertexCount: g.vertexCount, edgeCount: g.edgeCount };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FastGraphContext<BaseEntity<CoreEntityKind>>."
             },
             {
               "id": "fastgraph-reserved-keywords",
@@ -4902,7 +6874,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "sdk",
@@ -4918,18 +6890,25 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RESERVED_KEYWORDS } from 'fastgraph';",
+                "signature": "const RESERVED_KEYWORDS: readonly string[]",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "readonly string[]"
               },
               "outputContract": {
                 "kind": "json",
-                "typeName": "readonly constant",
+                "typeName": "readonly string[]",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { RESERVED_KEYWORDS } from 'fastgraph';\n\nreturn { count: RESERVED_KEYWORDS.length, hasComplete: RESERVED_KEYWORDS.includes('complete'), sample: RESERVED_KEYWORDS.slice(0, 5) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly string[]."
             },
             {
               "id": "fastgraph-disjointset",
@@ -4941,7 +6920,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "sdk",
@@ -4957,17 +6936,63 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DisjointSet } from 'fastgraph';",
-                "parameters": []
+                "signature": "new DisjointSet(items?: Iterable<T>)",
+                "parameters": [
+                  {
+                    "name": "items",
+                    "type": "Iterable<T>",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "DisjointSet"
               },
               "outputContract": {
                 "kind": "json",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "typeName": "DisjointSet",
+                "fields": [
+                  {
+                    "name": "makeSet",
+                    "type": "(x: T) => boolean"
+                  },
+                  {
+                    "name": "find",
+                    "type": "(x: T) => T"
+                  },
+                  {
+                    "name": "union",
+                    "type": "(a: T, b: T) => boolean"
+                  },
+                  {
+                    "name": "connected",
+                    "type": "(a: T, b: T) => boolean"
+                  },
+                  {
+                    "name": "size",
+                    "type": "(x: T) => number"
+                  },
+                  {
+                    "name": "count",
+                    "type": "number"
+                  },
+                  {
+                    "name": "groups",
+                    "type": "() => readonly (readonly T[])[]"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "count"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { DisjointSet } from 'fastgraph';\n\nconst dsu = new DisjointSet(['A', 'B', 'C', 'D', 'E']);\ndsu.union('A', 'B');\ndsu.union('B', 'C');\ndsu.union('D', 'E');\nreturn { acConnected: dsu.connected('A', 'C'), adConnected: dsu.connected('A', 'D'), groupCount: dsu.groups().length, sizeOfA: dsu.size('A') };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: unknown (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả DisjointSet."
             },
             {
               "id": "fastgraph-minheap",
@@ -4979,7 +7004,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "sdk",
@@ -4995,17 +7020,55 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MinHeap } from 'fastgraph';",
-                "parameters": []
+                "signature": "new MinHeap(compare?: (a: T, b: T) => number)",
+                "parameters": [
+                  {
+                    "name": "compare",
+                    "type": "(a: T, b: T) => number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "MinHeap"
               },
               "outputContract": {
                 "kind": "json",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "typeName": "MinHeap",
+                "fields": [
+                  {
+                    "name": "size",
+                    "type": "number"
+                  },
+                  {
+                    "name": "isEmpty",
+                    "type": "() => boolean"
+                  },
+                  {
+                    "name": "peek",
+                    "type": "() => T | undefined"
+                  },
+                  {
+                    "name": "push",
+                    "type": "(item: T) => void"
+                  },
+                  {
+                    "name": "pop",
+                    "type": "() => T | undefined"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "size"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { MinHeap } from 'fastgraph';\n\nconst heap = new MinHeap((a, b) => a.weight - b.weight);\nheap.push({ edge: 'X-Y', weight: 7 });\nheap.push({ edge: 'P-Q', weight: 2 });\nheap.push({ edge: 'M-N', weight: 5 });\nconst first = heap.pop();\nreturn { minEdge: first.edge, minWeight: first.weight, nextWeight: heap.peek().weight };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: unknown (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả MinHeap."
             },
             {
               "id": "fastgraph-minstdprng",
@@ -5017,7 +7080,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "sdk",
@@ -5033,17 +7096,59 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MinstdPrng } from 'fastgraph';",
-                "parameters": []
+                "signature": "new MinstdPrng(seed?: number)",
+                "parameters": [
+                  {
+                    "name": "seed",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "MinstdPrng"
               },
               "outputContract": {
                 "kind": "json",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "typeName": "MinstdPrng",
+                "fields": [
+                  {
+                    "name": "seed",
+                    "type": "number"
+                  },
+                  {
+                    "name": "nextInt",
+                    "type": "() => number"
+                  },
+                  {
+                    "name": "next",
+                    "type": "() => number"
+                  },
+                  {
+                    "name": "nextRange",
+                    "type": "(min: number, max: number) => number"
+                  },
+                  {
+                    "name": "nextIntRange",
+                    "type": "(min: number, max: number) => number"
+                  },
+                  {
+                    "name": "shuffle",
+                    "type": "<T>(items: readonly T[]) => readonly T[]"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "seed"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { MinstdPrng } from 'fastgraph';\n\nconst rng = new MinstdPrng(42);\nconst ints = [rng.nextIntRange(1, 10), rng.nextIntRange(1, 10), rng.nextIntRange(1, 10)];\nconst unit = Number(rng.next().toFixed(4));\nreturn { seed: 42, ints, unit };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: unknown (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả MinstdPrng."
             }
           ]
         },
@@ -5062,7 +7167,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "theme",
@@ -5078,18 +7183,32 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { relativeLuminance } from 'fastgraph/themes';",
-                "parameters": [],
+                "signature": "relativeLuminance(hex: string): number",
+                "parameters": [
+                  {
+                    "name": "hex",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { relativeLuminance } from 'fastgraph/themes';\n\nreturn {\n  white: Number(relativeLuminance('#ffffff').toFixed(4)),\n  black: Number(relativeLuminance('#000000').toFixed(4)),\n  navy: Number(relativeLuminance('#1e3a8a').toFixed(4)),\n};",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "fastgraph-contrastratio",
@@ -5101,7 +7220,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "theme",
@@ -5117,18 +7236,38 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { contrastRatio } from 'fastgraph/themes';",
-                "parameters": [],
+                "signature": "contrastRatio(fg: string, bg: string): number",
+                "parameters": [
+                  {
+                    "name": "fg",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "bg",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { contrastRatio } from 'fastgraph/themes';\n\nconst ratio = contrastRatio('#0f172a', '#ffffff');\nreturn { ratio: Number(ratio.toFixed(2)), meetsAA: ratio >= 4.5, meetsAAA: ratio >= 7 };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "fastgraph-resolvecontrastsafecolor",
@@ -5140,7 +7279,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "theme",
@@ -5156,18 +7295,50 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { resolveContrastSafeColor } from 'fastgraph/themes';",
-                "parameters": [],
+                "signature": "resolveContrastSafeColor(preferred: string, fallback: string, background: string, minRatio?: number): string",
+                "parameters": [
+                  {
+                    "name": "preferred",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "fallback",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "background",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "minRatio",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "string",
                 "typeName": "string",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { resolveContrastSafeColor } from 'fastgraph/themes';\n\nconst safe = resolveContrastSafeColor('#94a3b8', '#0f172a', '#ffffff', 4.5);\nreturn { chosenColor: safe, fellBackToDark: safe === '#0f172a' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
             },
             {
               "id": "fastgraph-gettheme",
@@ -5179,7 +7350,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "theme",
@@ -5195,8 +7366,15 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { getTheme } from 'fastgraph/themes';",
-                "parameters": [],
+                "signature": "getTheme(id: string): ThemeSpec",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ThemeSpec"
               },
               "outputContract": {
@@ -5220,10 +7398,22 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "ThemeSlots"
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "id",
+                    "meta",
+                    "showBackground",
+                    "slots"
+                  ]
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
               },
               "exampleCode": "import { getTheme } from 'fastgraph/themes';\n\nconst theme = getTheme('nordic-textbook');\nreturn { id: theme.id, canvas: theme.slots.canvas, ink: theme.slots.ink, accent: theme.slots.accent };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ThemeSpec."
             },
             {
               "id": "fastgraph-definetheme",
@@ -5235,7 +7425,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "theme",
@@ -5251,8 +7441,21 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { defineTheme } from 'fastgraph/themes';",
-                "parameters": [],
+                "signature": "defineTheme(id: string, spec: ThemeSpec): ThemeSpec",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "spec",
+                    "type": "ThemeSpec",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ThemeSpec"
               },
               "outputContract": {
@@ -5276,10 +7479,22 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "ThemeSlots"
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "id",
+                    "meta",
+                    "showBackground",
+                    "slots"
+                  ]
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
               },
               "exampleCode": "import { defineTheme, getTheme } from 'fastgraph/themes';\n\nconst base = getTheme('sgk-vietnam');\nconst custom = defineTheme('custom-emerald', {\n  ...base,\n  id: 'custom-emerald',\n  slots: { ...base.slots, accent: '#047857' },\n});\nreturn { id: custom.id, accent: custom.slots.accent, stored: getTheme('custom-emerald').id === 'custom-emerald' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ThemeSpec."
             },
             {
               "id": "fastgraph-resolvetheme",
@@ -5291,7 +7506,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "theme",
@@ -5307,17 +7522,60 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { resolveTheme } from 'fastgraph/themes';",
-                "parameters": []
+                "signature": "resolveTheme(themeOrId?: string | ThemeSpec, overrides?: Partial<Omit<ThemeSpec, 'slots'>> & { readonly slots?: Partial<ThemeSpec['slots']>; }): ThemeSpec",
+                "parameters": [
+                  {
+                    "name": "themeOrId",
+                    "type": "string | ThemeSpec",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "overrides",
+                    "type": "Partial<Omit<ThemeSpec, 'slots'>> & { readonly slots?: Partial<ThemeSpec['slots']>; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "ThemeSpec"
               },
               "outputContract": {
                 "kind": "theme",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "typeName": "ThemeSpec",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "ThemeMeta"
+                  },
+                  {
+                    "name": "showBackground",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "slots",
+                    "type": "ThemeSlots"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "id",
+                    "meta",
+                    "showBackground",
+                    "slots"
+                  ]
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
               },
               "exampleCode": "import { resolveTheme } from 'fastgraph/themes';\n\nconst resolved = resolveTheme('ams-classic', { slots: { accent: '#b91c1c' } });\nreturn { id: resolved.id, accent: resolved.slots.accent, canvas: resolved.slots.canvas };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ThemeSpec."
             },
             {
               "id": "fastgraph-withtheme",
@@ -5329,7 +7587,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "theme",
@@ -5345,18 +7603,38 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { withTheme } from 'fastgraph/themes';",
-                "parameters": [],
+                "signature": "withTheme(themeOrId: string | ThemeSpec, fn: (active: ThemeSpec) => T): T",
+                "parameters": [
+                  {
+                    "name": "themeOrId",
+                    "type": "string | ThemeSpec",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "fn",
+                    "type": "(active: ThemeSpec) => T",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "T"
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "json",
                 "typeName": "T",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "any"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { withTheme } from 'fastgraph/themes';\n\nconst result = withTheme('cinema-dark', (active) => ({\n  id: active.id,\n  canvas: active.slots.canvas,\n  ink: active.slots.ink,\n}));\nreturn result;",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả T."
             },
             {
               "id": "fastgraph-tothemecssvars",
@@ -5368,7 +7646,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "theme",
@@ -5384,18 +7662,32 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { toThemeCssVars } from 'fastgraph/themes';",
-                "parameters": [],
+                "signature": "toThemeCssVars(themeOrId?: string | ThemeSpec): Readonly<Record<string, string>>",
+                "parameters": [
+                  {
+                    "name": "themeOrId",
+                    "type": "string | ThemeSpec",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Readonly<Record<string, string>>"
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "json",
                 "typeName": "Readonly<Record<string, string>>",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { toThemeCssVars } from 'fastgraph/themes';\n\nconst vars = toThemeCssVars('blueprint-cad');\nreturn { keys: Object.keys(vars).slice(0, 5), canvasVar: vars['--fg-canvas'] };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<Record<string, string>>."
             },
             {
               "id": "fastgraph-theme-ids",
@@ -5407,7 +7699,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "theme",
@@ -5423,18 +7715,25 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { THEME_IDS } from 'fastgraph/themes';",
+                "signature": "const THEME_IDS: readonly ThemeId[]",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "readonly ThemeId[]"
               },
               "outputContract": {
-                "kind": "theme",
-                "typeName": "readonly constant",
+                "kind": "json",
+                "typeName": "readonly ThemeId[]",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { THEME_IDS } from 'fastgraph/themes';\n\nreturn { count: THEME_IDS.length, ids: [...THEME_IDS] };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly ThemeId[]."
             },
             {
               "id": "fastgraph-themes",
@@ -5446,11 +7745,11 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "theme",
-                "targetObject": "readonly constant"
+                "targetObject": "Readonly<Record<ThemeId, ThemeSpec>>"
               },
               "summary": "Biểu tượng const thuộc nhóm Theme & Màu sắc WCAG, export từ \"fastgraph/themes\".",
               "definition": "Thuộc hợp đồng công khai (fastgraph/themes) của fastgraph v2.0.0.",
@@ -5462,18 +7761,87 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { THEMES } from 'fastgraph/themes';",
+                "signature": "const THEMES: Readonly<Record<ThemeId, ThemeSpec>>",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "Readonly<Record<ThemeId, ThemeSpec>>"
               },
               "outputContract": {
                 "kind": "theme",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "typeName": "Readonly<Record<ThemeId, ThemeSpec>>",
+                "fields": [
+                  {
+                    "name": "sgk-vietnam",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "nordic-textbook",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "ams-classic",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "swiss-editorial",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "architect-sketch",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "blueprint-cad",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "chalkboard-atelier",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "cinema-dark",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "obsidian-glass",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "risograph-studio",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "manuscript-parchment",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "exam-universal",
+                    "type": "ThemeSpec"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "sgk-vietnam",
+                    "nordic-textbook",
+                    "ams-classic",
+                    "swiss-editorial",
+                    "architect-sketch",
+                    "blueprint-cad",
+                    "chalkboard-atelier",
+                    "cinema-dark",
+                    "obsidian-glass",
+                    "risograph-studio",
+                    "manuscript-parchment",
+                    "exam-universal"
+                  ]
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
               },
               "exampleCode": "import { THEMES } from 'fastgraph/themes';\n\nconst ids = Object.keys(THEMES);\nreturn { count: ids.length, firstTheme: ids[0], sgkCanvas: THEMES['sgk-vietnam'].slots.canvas };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<Record<ThemeId, ThemeSpec>>."
             }
           ]
         },
@@ -5492,11 +7860,11 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/errors"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/errors",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "error",
-                "targetObject": "value is FastGraphError"
+                "targetObject": "boolean"
               },
               "summary": "Biểu tượng function thuộc nhóm Lỗi, Kiểm định & Chẩn đoán, export từ \"fastgraph/errors\".",
               "definition": "Thuộc hợp đồng công khai (fastgraph/errors) của fastgraph v2.0.0.",
@@ -5508,18 +7876,32 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { isFastGraphError } from 'fastgraph/errors';",
-                "parameters": [],
-                "returnType": "value is FastGraphError"
+                "signature": "isFastGraphError(value: unknown): boolean",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "unknown",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "boolean"
               },
               "outputContract": {
-                "kind": "error",
-                "typeName": "value is FastGraphError",
+                "kind": "boolean",
+                "typeName": "boolean",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
               },
               "exampleCode": "import { FastGraphError, FASTGRAPH_ERROR_CODES, isFastGraphError } from 'fastgraph/errors';\n\nconst fgErr = new FastGraphError(FASTGRAPH_ERROR_CODES.NOT_FOUND, 'lookup', 'Missing node');\nconst stdErr = new Error('plain');\nreturn { isFg: isFastGraphError(fgErr), isStd: isFastGraphError(stdErr) };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
             },
             {
               "id": "fastgraph-isfastgrapherrorcode",
@@ -5531,11 +7913,11 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/errors"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/errors",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "error",
-                "targetObject": "value is ErrorCode"
+                "targetObject": "boolean"
               },
               "summary": "Biểu tượng function thuộc nhóm Lỗi, Kiểm định & Chẩn đoán, export từ \"fastgraph/errors\".",
               "definition": "Thuộc hợp đồng công khai (fastgraph/errors) của fastgraph v2.0.0.",
@@ -5547,18 +7929,32 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { isFastGraphErrorCode } from 'fastgraph/errors';",
-                "parameters": [],
-                "returnType": "value is ErrorCode"
+                "signature": "isFastGraphErrorCode(value: unknown): boolean",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "unknown",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "boolean"
               },
               "outputContract": {
-                "kind": "error",
-                "typeName": "value is ErrorCode",
+                "kind": "boolean",
+                "typeName": "boolean",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
               },
               "exampleCode": "import { isFastGraphErrorCode } from 'fastgraph/errors';\n\nreturn {\n  validCode: isFastGraphErrorCode('PARSE_ERROR'),\n  invalidCode: isFastGraphErrorCode('UNKNOWN_XYZ'),\n};",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
             },
             {
               "id": "fastgraph-fastgraph-error-codes",
@@ -5570,7 +7966,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/errors"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/errors",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "error",
@@ -5586,18 +7982,101 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FASTGRAPH_ERROR_CODES } from 'fastgraph/errors';",
+                "signature": "const FASTGRAPH_ERROR_CODES: Readonly<Record<ErrorCode, ErrorCode>>",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "Readonly<Record<ErrorCode, ErrorCode>>"
               },
               "outputContract": {
-                "kind": "error",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "kind": "json",
+                "typeName": "Readonly<Record<ErrorCode, ErrorCode>>",
+                "fields": [
+                  {
+                    "name": "INVALID_OPTION",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "INVALID_ID",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "MISSING_FIELD",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "NOT_FOUND",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "DUPLICATE_ID",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "WRONG_KIND",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "INVALID_INPUT",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "PARSE_ERROR",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "COMPUTATION_FAILED",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "LIMIT_EXCEEDED",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "ABORTED",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "IO_ERROR",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "INVALID_SCENE",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "SCHEMA_VERSION_UNSUPPORTED",
+                    "type": "ErrorCode"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "INVALID_OPTION",
+                    "INVALID_ID",
+                    "MISSING_FIELD",
+                    "NOT_FOUND",
+                    "DUPLICATE_ID",
+                    "WRONG_KIND",
+                    "INVALID_INPUT",
+                    "PARSE_ERROR",
+                    "COMPUTATION_FAILED",
+                    "LIMIT_EXCEEDED",
+                    "ABORTED",
+                    "IO_ERROR",
+                    "INVALID_SCENE",
+                    "SCHEMA_VERSION_UNSUPPORTED",
+                    "PACKAGE_ID_MISMATCH",
+                    "INVALID_CANVAS_TARGET",
+                    "UNSUPPORTED_LAYER",
+                    "RENDER_FAILED"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { FASTGRAPH_ERROR_CODES } from 'fastgraph/errors';\n\nconst codes = Object.keys(FASTGRAPH_ERROR_CODES);\nreturn { count: codes.length, hasInvalidInput: codes.includes('INVALID_INPUT'), sample: codes.slice(0, 6) };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<Record<ErrorCode, ErrorCode>>."
             },
             {
               "id": "fastgraph-fastgrapherror",
@@ -5609,7 +8088,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/errors"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/errors",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "error",
@@ -5625,17 +8104,67 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FastGraphError } from 'fastgraph/errors';",
-                "parameters": []
+                "signature": "new FastGraphError(code: ErrorCode, operation: string, message: string, details?: ErrorDetails)",
+                "parameters": [
+                  {
+                    "name": "code",
+                    "type": "ErrorCode",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "operation",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "details",
+                    "type": "ErrorDetails",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "FastGraphError"
               },
               "outputContract": {
                 "kind": "error",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "typeName": "FastGraphError",
+                "fields": [
+                  {
+                    "name": "code",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "operation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "details",
+                    "type": "Readonly<Record<string, unknown>> | undefined"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "code",
+                    "operation",
+                    "details"
+                  ]
+                },
+                "consumerHint": "Bắt lỗi theo trường code của package."
               },
               "exampleCode": "import { FastGraphError, FASTGRAPH_ERROR_CODES } from 'fastgraph/errors';\n\nconst err = new FastGraphError(FASTGRAPH_ERROR_CODES.INVALID_INPUT, 'demoOp', 'Sample validation failure', { field: 'order' });\nreturn { name: err.name, code: err.code, operation: err.operation, message: err.message };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FastGraphError."
             }
           ]
         },
@@ -5656,7 +8185,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph/canvas",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -5680,24 +8209,38 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CanvasRenderOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "CanvasRenderOptions"
+                "signature": "import type { CanvasRenderOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CanvasRenderOptions",
                 "fields": [
                   {
                     "name": "clear",
                     "type": "boolean | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "background",
+                    "type": "string | null | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "scale",
+                    "type": "number | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CanvasRenderOptions } from 'fastgraph/canvas';\n\nreturn { exported: typeof CanvasRenderOptions, from: 'fastgraph/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CanvasRenderOptions (json) bất biến."
+              "exampleCode": "import type { CanvasRenderOptions } from 'fastgraph/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-canvasrendersummary",
@@ -5711,7 +8254,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph/canvas",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -5735,12 +8278,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CanvasRenderSummary } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "CanvasRenderSummary"
+                "signature": "import type { CanvasRenderSummary } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CanvasRenderSummary",
                 "fields": [
                   {
@@ -5760,10 +8302,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CanvasRenderSummary } from 'fastgraph/canvas';\n\nreturn { exported: typeof CanvasRenderSummary, from: 'fastgraph/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CanvasRenderSummary (json) bất biến."
+              "exampleCode": "import type { CanvasRenderSummary } from 'fastgraph/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-canvaslike",
@@ -5777,7 +8319,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph/canvas",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -5801,18 +8343,27 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CanvasLike } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "CanvasLike"
+                "signature": "import type { CanvasLike } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CanvasLike",
-                "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "getContext",
+                    "type": "(contextId: \"2d\") => Canvas2DContextLike | null"
+                  },
+                  {
+                    "name": "setAttribute",
+                    "type": "((name: string, value: string) => void) | undefined",
+                    "optional": true
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CanvasLike } from 'fastgraph/canvas';\n\nreturn { exported: typeof CanvasLike, from: 'fastgraph/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CanvasLike (json) bất biến."
+              "exampleCode": "import type { CanvasLike } from 'fastgraph/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-canvas2dcontextlike",
@@ -5826,7 +8377,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph/canvas",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -5850,12 +8401,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Canvas2DContextLike } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "Canvas2DContextLike"
+                "signature": "import type { Canvas2DContextLike } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Canvas2DContextLike",
                 "fields": [
                   {
@@ -5896,12 +8446,32 @@ export const fastgraphLibrary: JsLibrary = {
                   {
                     "name": "textBaseline",
                     "type": "string"
+                  },
+                  {
+                    "name": "save",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "restore",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "setTransform",
+                    "type": "(a: number, b: number, c: number, d: number, e: number, f: number) => void"
+                  },
+                  {
+                    "name": "clearRect",
+                    "type": "(x: number, y: number, w: number, h: number) => void"
+                  },
+                  {
+                    "name": "beginPath",
+                    "type": "() => void"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Canvas2DContextLike } from 'fastgraph/canvas';\n\nreturn { exported: typeof Canvas2DContextLike, from: 'fastgraph/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Canvas2DContextLike (json) bất biến."
+              "exampleCode": "import type { Canvas2DContextLike } from 'fastgraph/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-renderoptions",
@@ -5916,7 +8486,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph/svg",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -5944,12 +8514,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RenderOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "RenderOptions"
+                "signature": "import type { RenderOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RenderOptions",
                 "fields": [
                   {
@@ -5968,10 +8537,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RenderOptions } from 'fastgraph/canvas';\n\nreturn { exported: typeof RenderOptions, from: 'fastgraph/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RenderOptions (json) bất biến."
+              "exampleCode": "import type { RenderOptions } from 'fastgraph/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-packageid",
@@ -5985,7 +8554,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph/ir",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6009,18 +8578,17 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PackageId } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "PackageId"
+                "signature": "import type { PackageId } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PackageId",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PackageId } from 'fastgraph/ir';\n\nreturn { exported: typeof PackageId, from: 'fastgraph/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PackageId (json) bất biến."
+              "exampleCode": "import type { PackageId } from 'fastgraph/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-sceneir",
@@ -6034,7 +8602,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph/ir",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6058,17 +8626,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneIR } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "SceneIR"
+                "signature": "import type { SceneIR } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneIR",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'scene-ir'"
+                    "type": "\"scene-ir\""
                   },
                   {
                     "name": "schemaVersion",
@@ -6076,7 +8643,7 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "packageId",
-                    "type": "PackageId"
+                    "type": "\"fastgraph\""
                   },
                   {
                     "name": "width",
@@ -6107,10 +8674,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, SceneMetadataValue>>"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneIR } from 'fastgraph/ir';\n\nreturn { exported: typeof SceneIR, from: 'fastgraph/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneIR } from 'fastgraph/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-sceneviewport",
@@ -6124,7 +8691,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph/ir",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6148,12 +8715,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneViewport } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "SceneViewport"
+                "signature": "import type { SceneViewport } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SceneViewport",
                 "fields": [
                   {
@@ -6169,10 +8735,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly [top: number, right: number, bottom: number, left: number]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneViewport } from 'fastgraph/ir';\n\nreturn { exported: typeof SceneViewport, from: 'fastgraph/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SceneViewport (json) bất biến."
+              "exampleCode": "import type { SceneViewport } from 'fastgraph/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-scenelayer",
@@ -6186,7 +8752,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph/ir",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6210,43 +8776,34 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneLayer } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "SceneLayer"
+                "signature": "import type { SceneLayer } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneLayer",
                 "fields": [
                   {
-                    "name": "version",
+                    "name": "id",
                     "type": "string"
                   },
                   {
-                    "name": "width",
-                    "type": "number"
+                    "name": "kind",
+                    "type": "\"layer\""
                   },
                   {
-                    "name": "height",
-                    "type": "number"
+                    "name": "visible",
+                    "type": "boolean"
                   },
                   {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
+                    "name": "primitives",
+                    "type": "readonly ScenePrimitive[]"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneLayer } from 'fastgraph/ir';\n\nreturn { exported: typeof SceneLayer, from: 'fastgraph/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneLayer } from 'fastgraph/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-scenelayerbase",
@@ -6260,7 +8817,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph/ir",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6284,12 +8841,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneLayerBase } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "SceneLayerBase"
+                "signature": "import type { SceneLayerBase } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneLayerBase",
                 "fields": [
                   {
@@ -6305,10 +8861,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneLayerBase } from 'fastgraph/ir';\n\nreturn { exported: typeof SceneLayerBase, from: 'fastgraph/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneLayerBase } from 'fastgraph/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-scenemetadatavalue",
@@ -6322,7 +8878,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph/ir",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6346,18 +8902,17 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneMetadataValue } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "SceneMetadataValue"
+                "signature": "import type { SceneMetadataValue } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SceneMetadataValue",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneMetadataValue } from 'fastgraph/ir';\n\nreturn { exported: typeof SceneMetadataValue, from: 'fastgraph/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SceneMetadataValue (json) bất biến."
+              "exampleCode": "import type { SceneMetadataValue } from 'fastgraph/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-buildsceneinput",
@@ -6369,7 +8924,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6385,18 +8940,17 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BuildSceneInput } from 'fastgraph/ir';",
-                "parameters": [],
-                "returnType": "BuildSceneInput"
+                "signature": "import type { BuildSceneInput } from 'fastgraph/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "BuildSceneInput",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BuildSceneInput } from 'fastgraph/ir';\n\nreturn { exported: typeof BuildSceneInput, from: 'fastgraph/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BuildSceneInput (json) bất biến."
+              "exampleCode": "import type { BuildSceneInput } from 'fastgraph/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-scenebuilder",
@@ -6408,7 +8962,7 @@ export const fastgraphLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastgraph/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6424,43 +8978,54 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneBuilder } from 'fastgraph/ir';",
-                "parameters": [],
-                "returnType": "SceneBuilder"
+                "signature": "import type { SceneBuilder } from 'fastgraph/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneBuilder",
                 "fields": [
                   {
-                    "name": "version",
-                    "type": "string"
+                    "name": "setViewport",
+                    "type": "(boundsOrPoints: readonly Point2D[] | Bounds, options?: ViewportOptions | undefined) => SceneBuilder"
                   },
                   {
-                    "name": "width",
-                    "type": "number"
+                    "name": "addLayer",
+                    "type": "(layer: Layer) => SceneBuilder"
                   },
                   {
-                    "name": "height",
-                    "type": "number"
+                    "name": "addLine",
+                    "type": "(line: Omit<LinePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "theme",
-                    "type": "ThemeId"
+                    "name": "addPolyline",
+                    "type": "(polyline: Omit<PolylinePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "viewport",
-                    "type": "Viewport"
+                    "name": "addCircle",
+                    "type": "(circle: Omit<CirclePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
+                    "name": "addRect",
+                    "type": "(rect: Omit<RectPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addText",
+                    "type": "(text: Omit<TextPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addLegend",
+                    "type": "(items: readonly LegendItem[]) => SceneBuilder"
+                  },
+                  {
+                    "name": "build",
+                    "type": "() => SceneIR"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneBuilder } from 'fastgraph/ir';\n\nreturn { exported: typeof SceneBuilder, from: 'fastgraph/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneBuilder } from 'fastgraph/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-svgrenderoptions",
@@ -6474,7 +9039,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph/svg",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6498,12 +9063,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SvgRenderOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "SvgRenderOptions"
+                "signature": "import type { SvgRenderOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SvgRenderOptions",
                 "fields": [
                   {
@@ -6515,12 +9079,27 @@ export const fastgraphLibrary: JsLibrary = {
                     "name": "description",
                     "type": "string | null | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "background",
+                    "type": "string | null | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "scale",
+                    "type": "number | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SvgRenderOptions } from 'fastgraph/svg';\n\nreturn { exported: typeof SvgRenderOptions, from: 'fastgraph/svg' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SvgRenderOptions (json) bất biến."
+              "exampleCode": "import type { SvgRenderOptions } from 'fastgraph/svg';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-identifier",
@@ -6533,7 +9112,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6553,18 +9132,17 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Identifier } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "Identifier"
+                "signature": "import type { Identifier } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Identifier",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Identifier } from 'fastgraph/types';\n\nreturn { exported: typeof Identifier, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Identifier (json) bất biến."
+              "exampleCode": "import type { Identifier } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-coreentitykind",
@@ -6577,7 +9155,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6597,18 +9175,17 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CoreEntityKind } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "CoreEntityKind"
+                "signature": "import type { CoreEntityKind } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CoreEntityKind",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CoreEntityKind } from 'fastgraph/types';\n\nreturn { exported: typeof CoreEntityKind, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CoreEntityKind (json) bất biến."
+              "exampleCode": "import type { CoreEntityKind } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-baseentity",
@@ -6621,7 +9198,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6641,12 +9218,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BaseEntity } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "BaseEntity"
+                "signature": "import type { BaseEntity } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "BaseEntity",
                 "fields": [
                   {
@@ -6655,7 +9231,7 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "id",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "meta",
@@ -6663,10 +9239,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BaseEntity } from 'fastgraph/types';\n\nreturn { exported: typeof BaseEntity, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BaseEntity (json) bất biến."
+              "exampleCode": "import type { BaseEntity } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-payload",
@@ -6679,7 +9255,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6699,18 +9275,22 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Payload } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "Payload"
+                "signature": "import type { Payload } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Payload",
-                "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "({ readonly kind: K; } & T)[\"kind\"]"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Payload } from 'fastgraph/types';\n\nreturn { exported: typeof Payload, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Payload (json) bất biến."
+              "exampleCode": "import type { Payload } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-mathvalue",
@@ -6723,7 +9303,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6743,12 +9323,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MathValue } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "MathValue"
+                "signature": "import type { MathValue } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "math-value",
+                "kind": "type-only",
                 "typeName": "MathValue",
                 "fields": [
                   {
@@ -6765,10 +9344,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MathValue } from 'fastgraph/types';\n\nreturn { exported: typeof MathValue, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MathValue (math-value) bất biến."
+              "exampleCode": "import type { MathValue } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-bigrat",
@@ -6781,7 +9360,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6801,12 +9380,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BigRat } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "BigRat"
+                "signature": "import type { BigRat } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "math-value",
+                "kind": "type-only",
                 "typeName": "BigRat",
                 "fields": [
                   {
@@ -6818,10 +9396,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "bigint"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BigRat } from 'fastgraph/types';\n\nreturn { exported: typeof BigRat, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BigRat (math-value) bất biến."
+              "exampleCode": "import type { BigRat } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-abortsignallike",
@@ -6834,7 +9412,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6854,12 +9432,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { AbortSignalLike } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "AbortSignalLike"
+                "signature": "import type { AbortSignalLike } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "AbortSignalLike",
                 "fields": [
                   {
@@ -6867,10 +9444,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { AbortSignalLike } from 'fastgraph/types';\n\nreturn { exported: typeof AbortSignalLike, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: AbortSignalLike (json) bất biến."
+              "exampleCode": "import type { AbortSignalLike } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-errorcode",
@@ -6883,7 +9460,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6903,18 +9480,17 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ErrorCode } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ErrorCode"
+                "signature": "import type { ErrorCode } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "error",
+                "kind": "type-only",
                 "typeName": "ErrorCode",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ErrorCode } from 'fastgraph/types';\n\nreturn { exported: typeof ErrorCode, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleCode": "import type { ErrorCode } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-errordetails",
@@ -6927,7 +9503,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6947,18 +9523,17 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ErrorDetails } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ErrorDetails"
+                "signature": "import type { ErrorDetails } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "error",
+                "kind": "type-only",
                 "typeName": "ErrorDetails",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ErrorDetails } from 'fastgraph/types';\n\nreturn { exported: typeof ErrorDetails, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleCode": "import type { ErrorDetails } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-globalsetupoptions",
@@ -6971,7 +9546,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -6991,17 +9566,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GlobalSetupOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GlobalSetupOptions"
+                "signature": "import type { GlobalSetupOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GlobalSetupOptions",
                 "fields": [
                   {
                     "name": "locale",
-                    "type": "'vi' | 'en' | undefined",
+                    "type": "\"vi\" | \"en\" | undefined",
                     "optional": true
                   },
                   {
@@ -7015,10 +9589,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GlobalSetupOptions } from 'fastgraph/types';\n\nreturn { exported: typeof GlobalSetupOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GlobalSetupOptions (json) bất biến."
+              "exampleCode": "import type { GlobalSetupOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-contextoptions",
@@ -7031,7 +9605,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -7051,17 +9625,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ContextOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ContextOptions"
+                "signature": "import type { ContextOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ContextOptions",
                 "fields": [
                   {
                     "name": "locale",
-                    "type": "'vi' | 'en' | undefined",
+                    "type": "\"vi\" | \"en\" | undefined",
                     "optional": true
                   },
                   {
@@ -7075,10 +9648,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ContextOptions } from 'fastgraph/types';\n\nreturn { exported: typeof ContextOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContextOptions (json) bất biến."
+              "exampleCode": "import type { ContextOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-contextsettings",
@@ -7091,7 +9664,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -7111,17 +9684,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ContextSettings } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ContextSettings"
+                "signature": "import type { ContextSettings } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ContextSettings",
                 "fields": [
                   {
                     "name": "locale",
-                    "type": "'vi' | 'en'"
+                    "type": "\"vi\" | \"en\""
                   },
                   {
                     "name": "theme",
@@ -7132,10 +9704,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ContextSettings } from 'fastgraph/types';\n\nreturn { exported: typeof ContextSettings, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContextSettings (json) bất biến."
+              "exampleCode": "import type { ContextSettings } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-contextstore",
@@ -7148,7 +9720,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -7168,18 +9740,58 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ContextStore } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ContextStore"
+                "signature": "import type { ContextStore } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ContextStore",
-                "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "register",
+                    "type": "(entity: T) => T"
+                  },
+                  {
+                    "name": "set",
+                    "type": "(id: string, entity: T) => T"
+                  },
+                  {
+                    "name": "get",
+                    "type": "(id: string) => T | undefined"
+                  },
+                  {
+                    "name": "has",
+                    "type": "(id: string) => boolean"
+                  },
+                  {
+                    "name": "delete",
+                    "type": "(id: string) => boolean"
+                  },
+                  {
+                    "name": "list",
+                    "type": "() => readonly string[]"
+                  },
+                  {
+                    "name": "clear",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "clone",
+                    "type": "() => ContextStore<T>"
+                  },
+                  {
+                    "name": "configure",
+                    "type": "(options: ContextOptions) => ContextSettings"
+                  },
+                  {
+                    "name": "getSettings",
+                    "type": "() => ContextSettings"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ContextStore } from 'fastgraph/types';\n\nreturn { exported: typeof ContextStore, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ContextStore (json) bất biến."
+              "exampleCode": "import type { ContextStore } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-stroke",
@@ -7192,7 +9804,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -7212,12 +9824,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Stroke } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "Stroke"
+                "signature": "import type { Stroke } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Stroke",
                 "fields": [
                   {
@@ -7246,10 +9857,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Stroke } from 'fastgraph/types';\n\nreturn { exported: typeof Stroke, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Stroke (json) bất biến."
+              "exampleCode": "import type { Stroke } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-themeslot",
@@ -7262,7 +9873,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -7282,18 +9893,17 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeSlot } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ThemeSlot"
+                "signature": "import type { ThemeSlot } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeSlot",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeSlot } from 'fastgraph/types';\n\nreturn { exported: typeof ThemeSlot, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeSlot } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-thememeta",
@@ -7306,7 +9916,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -7326,12 +9936,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeMeta } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ThemeMeta"
+                "signature": "import type { ThemeMeta } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeMeta",
                 "fields": [
                   {
@@ -7340,7 +9949,7 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "mode",
-                    "type": "'light' | 'dark'"
+                    "type": "\"light\" | \"dark\""
                   },
                   {
                     "name": "printSafe",
@@ -7352,13 +9961,13 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "category",
-                    "type": "'editorial' | 'textbook' | 'technical' | 'presentation'"
+                    "type": "\"editorial\" | \"textbook\" | \"technical\" | \"presentation\""
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeMeta } from 'fastgraph/types';\n\nreturn { exported: typeof ThemeMeta, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeMeta } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-themeslots",
@@ -7371,7 +9980,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -7391,12 +10000,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeSlots } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ThemeSlots"
+                "signature": "import type { ThemeSlots } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeSlots",
                 "fields": [
                   {
@@ -7440,10 +10048,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly string[]"
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeSlots } from 'fastgraph/types';\n\nreturn { exported: typeof ThemeSlots, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeSlots } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-themespec",
@@ -7456,7 +10064,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -7476,12 +10084,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeSpec } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ThemeSpec"
+                "signature": "import type { ThemeSpec } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeSpec",
                 "fields": [
                   {
@@ -7501,10 +10108,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "ThemeSlots"
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeSpec } from 'fastgraph/types';\n\nreturn { exported: typeof ThemeSpec, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeSpec } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-themeid",
@@ -7517,7 +10124,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -7537,18 +10144,17 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeId } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ThemeId"
+                "signature": "import type { ThemeId } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeId",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeId } from 'fastgraph/types';\n\nreturn { exported: typeof ThemeId, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeId } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-point2d",
@@ -7561,7 +10167,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -7581,18 +10187,17 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Point2D } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "Point2D"
+                "signature": "import type { Point2D } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Point2D",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Point2D } from 'fastgraph/types';\n\nreturn { exported: typeof Point2D, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Point2D (json) bất biến."
+              "exampleCode": "import type { Point2D } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-bounds",
@@ -7605,7 +10210,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -7625,12 +10230,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Bounds } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "Bounds"
+                "signature": "import type { Bounds } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Bounds",
                 "fields": [
                   {
@@ -7642,10 +10246,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly [number, number]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Bounds } from 'fastgraph/types';\n\nreturn { exported: typeof Bounds, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Bounds (json) bất biến."
+              "exampleCode": "import type { Bounds } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-tickset",
@@ -7658,7 +10262,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -7678,12 +10282,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TickSet } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "TickSet"
+                "signature": "import type { TickSet } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TickSet",
                 "fields": [
                   {
@@ -7695,10 +10298,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly number[]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TickSet } from 'fastgraph/types';\n\nreturn { exported: typeof TickSet, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TickSet (json) bất biến."
+              "exampleCode": "import type { TickSet } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-viewportoptions",
@@ -7711,7 +10314,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -7731,12 +10334,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ViewportOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ViewportOptions"
+                "signature": "import type { ViewportOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ViewportOptions",
                 "fields": [
                   {
@@ -7780,10 +10382,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ViewportOptions } from 'fastgraph/types';\n\nreturn { exported: typeof ViewportOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ViewportOptions (json) bất biến."
+              "exampleCode": "import type { ViewportOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-viewport",
@@ -7796,7 +10398,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -7816,12 +10418,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Viewport } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "Viewport"
+                "signature": "import type { Viewport } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Viewport",
                 "fields": [
                   {
@@ -7853,10 +10454,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "TickSet"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Viewport } from 'fastgraph/types';\n\nreturn { exported: typeof Viewport, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Viewport (json) bất biến."
+              "exampleCode": "import type { Viewport } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-lineprimitive",
@@ -7869,7 +10470,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -7889,21 +10490,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LinePrimitive } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "LinePrimitive"
+                "signature": "import type { LinePrimitive } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LinePrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'line'"
+                    "type": "\"line\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
@@ -7935,10 +10535,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LinePrimitive } from 'fastgraph/types';\n\nreturn { exported: typeof LinePrimitive, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LinePrimitive (json) bất biến."
+              "exampleCode": "import type { LinePrimitive } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-polylineprimitive",
@@ -7951,7 +10551,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -7971,21 +10571,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PolylinePrimitive } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "PolylinePrimitive"
+                "signature": "import type { PolylinePrimitive } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PolylinePrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'polyline'"
+                    "type": "\"polyline\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
@@ -8023,10 +10622,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PolylinePrimitive } from 'fastgraph/types';\n\nreturn { exported: typeof PolylinePrimitive, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PolylinePrimitive (json) bất biến."
+              "exampleCode": "import type { PolylinePrimitive } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-circleprimitive",
@@ -8039,7 +10638,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -8059,21 +10658,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CirclePrimitive } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "CirclePrimitive"
+                "signature": "import type { CirclePrimitive } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CirclePrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'circle'"
+                    "type": "\"circle\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
@@ -8105,10 +10703,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CirclePrimitive } from 'fastgraph/types';\n\nreturn { exported: typeof CirclePrimitive, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CirclePrimitive (json) bất biến."
+              "exampleCode": "import type { CirclePrimitive } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-rectprimitive",
@@ -8121,7 +10719,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -8141,21 +10739,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RectPrimitive } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "RectPrimitive"
+                "signature": "import type { RectPrimitive } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RectPrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'rect'"
+                    "type": "\"rect\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
@@ -8200,10 +10797,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RectPrimitive } from 'fastgraph/types';\n\nreturn { exported: typeof RectPrimitive, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RectPrimitive (json) bất biến."
+              "exampleCode": "import type { RectPrimitive } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-textprimitive",
@@ -8216,7 +10813,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -8236,21 +10833,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TextPrimitive } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "TextPrimitive"
+                "signature": "import type { TextPrimitive } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TextPrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'text'"
+                    "type": "\"text\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
@@ -8278,7 +10874,7 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "align",
-                    "type": "'start' | 'middle' | 'end' | undefined",
+                    "type": "\"start\" | \"middle\" | \"end\" | undefined",
                     "optional": true
                   },
                   {
@@ -8292,10 +10888,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TextPrimitive } from 'fastgraph/types';\n\nreturn { exported: typeof TextPrimitive, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TextPrimitive (json) bất biến."
+              "exampleCode": "import type { TextPrimitive } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-sceneprimitive",
@@ -8308,7 +10904,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -8328,18 +10924,17 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ScenePrimitive } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ScenePrimitive"
+                "signature": "import type { ScenePrimitive } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ScenePrimitive",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ScenePrimitive } from 'fastgraph/types';\n\nreturn { exported: typeof ScenePrimitive, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ScenePrimitive (json) bất biến."
+              "exampleCode": "import type { ScenePrimitive } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-layer",
@@ -8352,7 +10947,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -8372,17 +10967,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Layer } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "Layer"
+                "signature": "import type { Layer } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Layer",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'layer'"
+                    "type": "\"layer\""
                   },
                   {
                     "name": "id",
@@ -8393,10 +10987,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly ScenePrimitive[]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Layer } from 'fastgraph/types';\n\nreturn { exported: typeof Layer, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Layer (json) bất biến."
+              "exampleCode": "import type { Layer } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-legenditem",
@@ -8409,7 +11003,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -8429,12 +11023,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LegendItem } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "LegendItem"
+                "signature": "import type { LegendItem } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LegendItem",
                 "fields": [
                   {
@@ -8451,10 +11044,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LegendItem } from 'fastgraph/types';\n\nreturn { exported: typeof LegendItem, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LegendItem (json) bất biến."
+              "exampleCode": "import type { LegendItem } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-sceneoptions",
@@ -8467,7 +11060,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -8487,12 +11080,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "SceneOptions"
+                "signature": "import type { SceneOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SceneOptions",
                 "fields": [
                   {
@@ -8531,10 +11123,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneOptions } from 'fastgraph/types';\n\nreturn { exported: typeof SceneOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SceneOptions (json) bất biến."
+              "exampleCode": "import type { SceneOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-hittestresult",
@@ -8547,7 +11139,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -8567,12 +11159,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HitTestResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "HitTestResult"
+                "signature": "import type { HitTestResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HitTestResult",
                 "fields": [
                   {
@@ -8586,12 +11177,12 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "targetId",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
                     "name": "primitiveKind",
-                    "type": "ScenePrimitive['kind'] | undefined",
+                    "type": "\"line\" | \"text\" | \"polyline\" | \"circle\" | \"rect\" | undefined",
                     "optional": true
                   },
                   {
@@ -8599,10 +11190,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HitTestResult } from 'fastgraph/types';\n\nreturn { exported: typeof HitTestResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HitTestResult (json) bất biến."
+              "exampleCode": "import type { HitTestResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-latexlabel",
@@ -8615,7 +11206,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -8635,17 +11226,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LatexLabel } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "LatexLabel"
+                "signature": "import type { LatexLabel } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LatexLabel",
                 "fields": [
                   {
                     "name": "id",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
@@ -8665,10 +11255,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "Point2D"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LatexLabel } from 'fastgraph/types';\n\nreturn { exported: typeof LatexLabel, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LatexLabel (json) bất biến."
+              "exampleCode": "import type { LatexLabel } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-table",
@@ -8681,7 +11271,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -8701,17 +11291,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Table } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "Table"
+                "signature": "import type { Table } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "table",
+                "kind": "type-only",
                 "typeName": "Table",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'table'"
+                    "type": "\"table\""
                   },
                   {
                     "name": "headers",
@@ -8722,10 +11311,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly (readonly (string | number | boolean | null)[])[]"
                   }
                 ],
-                "consumerHint": "Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Table } from 'fastgraph/types';\n\nreturn { exported: typeof Table, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
+              "exampleCode": "import type { Table } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-tableoptions",
@@ -8738,7 +11327,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -8758,12 +11347,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TableOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "TableOptions"
+                "signature": "import type { TableOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "table",
+                "kind": "type-only",
                 "typeName": "TableOptions",
                 "fields": [
                   {
@@ -8777,10 +11365,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TableOptions } from 'fastgraph/types';\n\nreturn { exported: typeof TableOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
+              "exampleCode": "import type { TableOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-delimitedoptions",
@@ -8793,7 +11381,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -8813,12 +11401,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DelimitedOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "DelimitedOptions"
+                "signature": "import type { DelimitedOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "DelimitedOptions",
                 "fields": [
                   {
@@ -8832,10 +11419,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { DelimitedOptions } from 'fastgraph/types';\n\nreturn { exported: typeof DelimitedOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DelimitedOptions (json) bất biến."
+              "exampleCode": "import type { DelimitedOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphedgeinput",
@@ -8848,7 +11435,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -8868,17 +11455,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphEdgeInput } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphEdgeInput"
+                "signature": "import type { GraphEdgeInput } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphEdgeInput",
                 "fields": [
                   {
                     "name": "id",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
@@ -8905,10 +11491,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphEdgeInput } from 'fastgraph/types';\n\nreturn { exported: typeof GraphEdgeInput, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphEdgeInput (json) bất biến."
+              "exampleCode": "import type { GraphEdgeInput } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphedge",
@@ -8921,7 +11507,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -8941,17 +11527,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphEdge } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphEdge"
+                "signature": "import type { GraphEdge } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphEdge",
                 "fields": [
                   {
                     "name": "id",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "from",
@@ -8975,10 +11560,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphEdge } from 'fastgraph/types';\n\nreturn { exported: typeof GraphEdge, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphEdge (json) bất biến."
+              "exampleCode": "import type { GraphEdge } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphspecobject",
@@ -8991,7 +11576,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -9011,12 +11596,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphSpecObject } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphSpecObject"
+                "signature": "import type { GraphSpecObject } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphSpecObject",
                 "fields": [
                   {
@@ -9050,10 +11634,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphSpecObject } from 'fastgraph/types';\n\nreturn { exported: typeof GraphSpecObject, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphSpecObject (json) bất biến."
+              "exampleCode": "import type { GraphSpecObject } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphspec",
@@ -9066,7 +11650,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -9086,18 +11670,17 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphSpec } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphSpec"
+                "signature": "import type { GraphSpec } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphSpec",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphSpec } from 'fastgraph/types';\n\nreturn { exported: typeof GraphSpec, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphSpec (json) bất biến."
+              "exampleCode": "import type { GraphSpec } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphentity",
@@ -9110,7 +11693,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -9130,12 +11713,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphEntity } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphEntity"
+                "signature": "import type { GraphEntity } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphEntity",
                 "fields": [
                   {
@@ -9162,12 +11744,25 @@ export const fastgraphLibrary: JsLibrary = {
                     "name": "positions",
                     "type": "Readonly<Record<string, Point2D>> | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"graph\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphEntity } from 'fastgraph/types';\n\nreturn { exported: typeof GraphEntity, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphEntity (json) bất biến."
+              "exampleCode": "import type { GraphEntity } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-pointinput",
@@ -9180,7 +11775,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -9200,12 +11795,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PointInput } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "PointInput"
+                "signature": "import type { PointInput } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PointInput",
                 "fields": [
                   {
@@ -9222,10 +11816,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PointInput } from 'fastgraph/types';\n\nreturn { exported: typeof PointInput, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PointInput (json) bất biến."
+              "exampleCode": "import type { PointInput } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-pointsgraphoptions",
@@ -9238,7 +11832,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -9258,17 +11852,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PointsGraphOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "PointsGraphOptions"
+                "signature": "import type { PointsGraphOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PointsGraphOptions",
                 "fields": [
                   {
                     "name": "connect",
-                    "type": "'none' | 'complete' | 'chain' | 'cycle' | 'knn' | 'radius' | undefined",
+                    "type": "\"none\" | \"cycle\" | \"complete\" | \"chain\" | \"knn\" | \"radius\" | undefined",
                     "optional": true
                   },
                   {
@@ -9288,7 +11881,7 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "metric",
-                    "type": "'euclidean' | 'manhattan' | 'chebyshev' | undefined",
+                    "type": "\"euclidean\" | \"manhattan\" | \"chebyshev\" | undefined",
                     "optional": true
                   },
                   {
@@ -9297,10 +11890,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PointsGraphOptions } from 'fastgraph/types';\n\nreturn { exported: typeof PointsGraphOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PointsGraphOptions (json) bất biến."
+              "exampleCode": "import type { PointsGraphOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-pruferoptions",
@@ -9313,7 +11906,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -9333,12 +11926,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PruferOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "PruferOptions"
+                "signature": "import type { PruferOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PruferOptions",
                 "fields": [
                   {
@@ -9357,10 +11949,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PruferOptions } from 'fastgraph/types';\n\nreturn { exported: typeof PruferOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PruferOptions (json) bất biến."
+              "exampleCode": "import type { PruferOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-prufercoderesult",
@@ -9373,7 +11965,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -9393,21 +11985,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PruferCodeResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "PruferCodeResult"
+                "signature": "import type { PruferCodeResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PruferCodeResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'prufer-code'"
+                    "type": "\"prufer-code\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "code",
@@ -9418,10 +12009,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly string[]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PruferCodeResult } from 'fastgraph/types';\n\nreturn { exported: typeof PruferCodeResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PruferCodeResult (json) bất biến."
+              "exampleCode": "import type { PruferCodeResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphtransformop",
@@ -9434,7 +12025,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -9454,18 +12045,17 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphTransformOp } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphTransformOp"
+                "signature": "import type { GraphTransformOp } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphTransformOp",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphTransformOp } from 'fastgraph/types';\n\nreturn { exported: typeof GraphTransformOp, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphTransformOp (json) bất biến."
+              "exampleCode": "import type { GraphTransformOp } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphtransformoptions",
@@ -9478,7 +12068,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -9498,12 +12088,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphTransformOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphTransformOptions"
+                "signature": "import type { GraphTransformOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphTransformOptions",
                 "fields": [
                   {
@@ -9538,7 +12127,7 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "edgeId",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
@@ -9567,10 +12156,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphTransformOptions } from 'fastgraph/types';\n\nreturn { exported: typeof GraphTransformOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphTransformOptions (json) bất biến."
+              "exampleCode": "import type { GraphTransformOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-determinantresult",
@@ -9583,7 +12172,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -9603,17 +12192,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DeterminantResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "DeterminantResult"
+                "signature": "import type { DeterminantResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "DeterminantResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'determinant'"
+                    "type": "\"determinant\""
                   },
                   {
                     "name": "size",
@@ -9632,10 +12220,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { DeterminantResult } from 'fastgraph/types';\n\nreturn { exported: typeof DeterminantResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DeterminantResult (json) bất biến."
+              "exampleCode": "import type { DeterminantResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-cyclotomicresult",
@@ -9648,7 +12236,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -9668,17 +12256,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CyclotomicResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "CyclotomicResult"
+                "signature": "import type { CyclotomicResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CyclotomicResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'cyclotomic'"
+                    "type": "\"cyclotomic\""
                   },
                   {
                     "name": "n",
@@ -9701,10 +12288,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CyclotomicResult } from 'fastgraph/types';\n\nreturn { exported: typeof CyclotomicResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CyclotomicResult (json) bất biến."
+              "exampleCode": "import type { CyclotomicResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-formatpropoptions",
@@ -9717,7 +12304,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -9737,12 +12324,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FormatPropOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "FormatPropOptions"
+                "signature": "import type { FormatPropOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "error",
+                "kind": "type-only",
                 "typeName": "FormatPropOptions",
                 "fields": [
                   {
@@ -9756,10 +12342,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { FormatPropOptions } from 'fastgraph/types';\n\nreturn { exported: typeof FormatPropOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleCode": "import type { FormatPropOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphanalysisresult",
@@ -9772,7 +12358,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -9792,21 +12378,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphAnalysisResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphAnalysisResult"
+                "signature": "import type { GraphAnalysisResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphAnalysisResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graph-analysis'"
+                    "type": "\"graph-analysis\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "vertexCount",
@@ -9857,10 +12442,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphAnalysisResult } from 'fastgraph/types';\n\nreturn { exported: typeof GraphAnalysisResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphAnalysisResult (json) bất biến."
+              "exampleCode": "import type { GraphAnalysisResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-daganalysisresult",
@@ -9873,7 +12458,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -9893,21 +12478,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DagAnalysisResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "DagAnalysisResult"
+                "signature": "import type { DagAnalysisResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "DagAnalysisResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'dag-analysis'"
+                    "type": "\"dag-analysis\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "isDag",
@@ -9934,10 +12518,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly string[]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { DagAnalysisResult } from 'fastgraph/types';\n\nreturn { exported: typeof DagAnalysisResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DagAnalysisResult (json) bất biến."
+              "exampleCode": "import type { DagAnalysisResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-connectivityanalysisoptions",
@@ -9950,7 +12534,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -9970,12 +12554,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ConnectivityAnalysisOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ConnectivityAnalysisOptions"
+                "signature": "import type { ConnectivityAnalysisOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ConnectivityAnalysisOptions",
                 "fields": [
                   {
@@ -9984,10 +12567,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ConnectivityAnalysisOptions } from 'fastgraph/types';\n\nreturn { exported: typeof ConnectivityAnalysisOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ConnectivityAnalysisOptions (json) bất biến."
+              "exampleCode": "import type { ConnectivityAnalysisOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-connectivityanalysisresult",
@@ -10000,7 +12583,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -10020,21 +12603,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ConnectivityAnalysisResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ConnectivityAnalysisResult"
+                "signature": "import type { ConnectivityAnalysisResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ConnectivityAnalysisResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'connectivity-analysis'"
+                    "type": "\"connectivity-analysis\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "articulationPoints",
@@ -10046,15 +12628,7 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "biconnectedComponents",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "vertices",
-                    "type": "readonly string[]"
-                  },
-                  {
-                    "name": "edges",
-                    "type": "readonly GraphEdge[]"
+                    "type": "readonly { readonly vertices: readonly string[]; readonly edges: readonly GraphEdge[]; }[]"
                   },
                   {
                     "name": "twoEdgeConnectedComponents",
@@ -10062,33 +12636,41 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "bridgeTree",
-                    "type": "{"
+                    "type": "{ readonly vertices: readonly string[]; readonly edges: readonly { readonly from: string; readonly to: string; readonly bridgeEdgeId: string; }[]; }"
                   },
                   {
-                    "name": "vertices",
+                    "name": "stronglyConnectedComponents",
+                    "type": "readonly (readonly string[])[]"
+                  },
+                  {
+                    "name": "isStronglyConnected",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "condensationDag",
+                    "type": "{ readonly vertices: readonly string[]; readonly edges: readonly { readonly from: string; readonly to: string; }[]; }"
+                  },
+                  {
+                    "name": "dfsRoot",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "dfsOrder",
                     "type": "readonly string[]"
                   },
                   {
-                    "name": "edges",
-                    "type": "readonly {"
+                    "name": "dfsParent",
+                    "type": "Readonly<Record<string, string | null>>"
                   },
                   {
-                    "name": "from",
-                    "type": "string"
-                  },
-                  {
-                    "name": "to",
-                    "type": "string"
-                  },
-                  {
-                    "name": "bridgeEdgeId",
-                    "type": "string"
+                    "name": "tin",
+                    "type": "Readonly<Record<string, number>>"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ConnectivityAnalysisResult } from 'fastgraph/types';\n\nreturn { exported: typeof ConnectivityAnalysisResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ConnectivityAnalysisResult (json) bất biến."
+              "exampleCode": "import type { ConnectivityAnalysisResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-twosatliteral",
@@ -10101,7 +12683,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -10121,18 +12703,17 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TwoSatLiteral } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "TwoSatLiteral"
+                "signature": "import type { TwoSatLiteral } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TwoSatLiteral",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TwoSatLiteral } from 'fastgraph/types';\n\nreturn { exported: typeof TwoSatLiteral, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TwoSatLiteral (json) bất biến."
+              "exampleCode": "import type { TwoSatLiteral } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-twosatclause",
@@ -10145,7 +12726,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -10165,18 +12746,17 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TwoSatClause } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "TwoSatClause"
+                "signature": "import type { TwoSatClause } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TwoSatClause",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TwoSatClause } from 'fastgraph/types';\n\nreturn { exported: typeof TwoSatClause, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TwoSatClause (json) bất biến."
+              "exampleCode": "import type { TwoSatClause } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-twosatoptions",
@@ -10189,7 +12769,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -10209,17 +12789,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TwoSatOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "TwoSatOptions"
+                "signature": "import type { TwoSatOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TwoSatOptions",
                 "fields": [
                   {
                     "name": "id",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   },
                   {
@@ -10228,10 +12807,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TwoSatOptions } from 'fastgraph/types';\n\nreturn { exported: typeof TwoSatOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TwoSatOptions (json) bất biến."
+              "exampleCode": "import type { TwoSatOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-twosatresult",
@@ -10244,7 +12823,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -10264,17 +12843,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TwoSatResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "TwoSatResult"
+                "signature": "import type { TwoSatResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TwoSatResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'two-sat-solution'"
+                    "type": "\"two-sat-solution\""
                   },
                   {
                     "name": "satisfiable",
@@ -10297,10 +12875,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly (readonly string[])[]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TwoSatResult } from 'fastgraph/types';\n\nreturn { exported: typeof TwoSatResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TwoSatResult (json) bất biến."
+              "exampleCode": "import type { TwoSatResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-treeanalysisoptions",
@@ -10313,7 +12891,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -10333,12 +12911,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TreeAnalysisOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "TreeAnalysisOptions"
+                "signature": "import type { TreeAnalysisOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TreeAnalysisOptions",
                 "fields": [
                   {
@@ -10357,10 +12934,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TreeAnalysisOptions } from 'fastgraph/types';\n\nreturn { exported: typeof TreeAnalysisOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TreeAnalysisOptions (json) bất biến."
+              "exampleCode": "import type { TreeAnalysisOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-treeanalysisresult",
@@ -10373,7 +12950,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -10393,21 +12970,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TreeAnalysisResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "TreeAnalysisResult"
+                "signature": "import type { TreeAnalysisResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TreeAnalysisResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'tree-analysis'"
+                    "type": "\"tree-analysis\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "isTree",
@@ -10458,10 +13034,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TreeAnalysisResult } from 'fastgraph/types';\n\nreturn { exported: typeof TreeAnalysisResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TreeAnalysisResult (json) bất biến."
+              "exampleCode": "import type { TreeAnalysisResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-extremaloptions",
@@ -10474,7 +13050,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -10494,12 +13070,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ExtremalOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ExtremalOptions"
+                "signature": "import type { ExtremalOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ExtremalOptions",
                 "fields": [
                   {
@@ -10513,10 +13088,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ExtremalOptions } from 'fastgraph/types';\n\nreturn { exported: typeof ExtremalOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ExtremalOptions (json) bất biến."
+              "exampleCode": "import type { ExtremalOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-extremalanalysisresult",
@@ -10529,7 +13104,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -10549,17 +13124,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ExtremalAnalysisResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ExtremalAnalysisResult"
+                "signature": "import type { ExtremalAnalysisResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ExtremalAnalysisResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'extremal-analysis'"
+                    "type": "\"extremal-analysis\""
                   },
                   {
                     "name": "vertices",
@@ -10591,33 +13165,13 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "ramseyResult",
-                    "type": "{"
-                  },
-                  {
-                    "name": "s",
-                    "type": "number"
-                  },
-                  {
-                    "name": "t",
-                    "type": "number"
-                  },
-                  {
-                    "name": "exact",
-                    "type": "number | null"
-                  },
-                  {
-                    "name": "lowerBound",
-                    "type": "number"
-                  },
-                  {
-                    "name": "upperBound",
-                    "type": "number"
+                    "type": "{ readonly s: number; readonly t: number; readonly exact: number | null; readonly lowerBound: number; readonly upperBound: number; readonly isRamseyWitness: boolean | null; } | null"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ExtremalAnalysisResult } from 'fastgraph/types';\n\nreturn { exported: typeof ExtremalAnalysisResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ExtremalAnalysisResult (json) bất biến."
+              "exampleCode": "import type { ExtremalAnalysisResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphclassanalysisresult",
@@ -10630,7 +13184,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -10650,21 +13204,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphClassAnalysisResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphClassAnalysisResult"
+                "signature": "import type { GraphClassAnalysisResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphClassAnalysisResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graph-class-analysis'"
+                    "type": "\"graph-class-analysis\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "isChordal",
@@ -10687,10 +13240,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "boolean | null"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphClassAnalysisResult } from 'fastgraph/types';\n\nreturn { exported: typeof GraphClassAnalysisResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphClassAnalysisResult (json) bất biến."
+              "exampleCode": "import type { GraphClassAnalysisResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-tournamentanalysisresult",
@@ -10703,7 +13256,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -10723,21 +13276,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TournamentAnalysisResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "TournamentAnalysisResult"
+                "signature": "import type { TournamentAnalysisResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TournamentAnalysisResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'tournament-analysis'"
+                    "type": "\"tournament-analysis\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "vertexCount",
@@ -10780,10 +13332,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly string[]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TournamentAnalysisResult } from 'fastgraph/types';\n\nreturn { exported: typeof TournamentAnalysisResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TournamentAnalysisResult (json) bất biến."
+              "exampleCode": "import type { TournamentAnalysisResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-latticepolygonoptions",
@@ -10796,7 +13348,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -10816,24 +13368,23 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LatticePolygonOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "LatticePolygonOptions"
+                "signature": "import type { LatticePolygonOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LatticePolygonOptions",
                 "fields": [
                   {
                     "name": "id",
-                    "type": "Identifier | undefined",
+                    "type": "string | undefined",
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LatticePolygonOptions } from 'fastgraph/types';\n\nreturn { exported: typeof LatticePolygonOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LatticePolygonOptions (json) bất biến."
+              "exampleCode": "import type { LatticePolygonOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-latticepolygonanalysisresult",
@@ -10846,7 +13397,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -10866,17 +13417,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LatticePolygonAnalysisResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "LatticePolygonAnalysisResult"
+                "signature": "import type { LatticePolygonAnalysisResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LatticePolygonAnalysisResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'lattice-polygon-analysis'"
+                    "type": "\"lattice-polygon-analysis\""
                   },
                   {
                     "name": "vertices",
@@ -10908,13 +13458,13 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "orientation",
-                    "type": "'ccw' | 'cw'"
+                    "type": "\"ccw\" | \"cw\""
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LatticePolygonAnalysisResult } from 'fastgraph/types';\n\nreturn { exported: typeof LatticePolygonAnalysisResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LatticePolygonAnalysisResult (json) bất biến."
+              "exampleCode": "import type { LatticePolygonAnalysisResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphalgebraoptions",
@@ -10927,7 +13477,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -10947,12 +13497,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphAlgebraOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphAlgebraOptions"
+                "signature": "import type { GraphAlgebraOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphAlgebraOptions",
                 "fields": [
                   {
@@ -10971,10 +13520,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphAlgebraOptions } from 'fastgraph/types';\n\nreturn { exported: typeof GraphAlgebraOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphAlgebraOptions (json) bất biến."
+              "exampleCode": "import type { GraphAlgebraOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphalgebraresult",
@@ -10987,7 +13536,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -11007,21 +13556,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphAlgebraResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphAlgebraResult"
+                "signature": "import type { GraphAlgebraResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphAlgebraResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graph-algebra'"
+                    "type": "\"graph-algebra\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "vertices",
@@ -11072,10 +13620,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly number[] | null"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphAlgebraResult } from 'fastgraph/types';\n\nreturn { exported: typeof GraphAlgebraResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphAlgebraResult (json) bất biến."
+              "exampleCode": "import type { GraphAlgebraResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphisomorphismoptions",
@@ -11088,7 +13636,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -11108,12 +13656,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphIsomorphismOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphIsomorphismOptions"
+                "signature": "import type { GraphIsomorphismOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphIsomorphismOptions",
                 "fields": [
                   {
@@ -11122,10 +13669,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphIsomorphismOptions } from 'fastgraph/types';\n\nreturn { exported: typeof GraphIsomorphismOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphIsomorphismOptions (json) bất biến."
+              "exampleCode": "import type { GraphIsomorphismOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphisomorphismresult",
@@ -11138,7 +13685,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -11158,25 +13705,24 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphIsomorphismResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphIsomorphismResult"
+                "signature": "import type { GraphIsomorphismResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphIsomorphismResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graph-isomorphism'"
+                    "type": "\"graph-isomorphism\""
                   },
                   {
                     "name": "graphAId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "graphBId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "isomorphic",
@@ -11195,10 +13741,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "boolean | null"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphIsomorphismResult } from 'fastgraph/types';\n\nreturn { exported: typeof GraphIsomorphismResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphIsomorphismResult (json) bất biến."
+              "exampleCode": "import type { GraphIsomorphismResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-arborescenceresult",
@@ -11211,7 +13757,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -11231,21 +13777,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ArborescenceResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ArborescenceResult"
+                "signature": "import type { ArborescenceResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ArborescenceResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'arborescence-solution'"
+                    "type": "\"arborescence-solution\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "root",
@@ -11264,10 +13809,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly GraphEdge[]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ArborescenceResult } from 'fastgraph/types';\n\nreturn { exported: typeof ArborescenceResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ArborescenceResult (json) bất biến."
+              "exampleCode": "import type { ArborescenceResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-treedecompositionoptions",
@@ -11280,7 +13825,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -11300,12 +13845,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TreeDecompositionOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "TreeDecompositionOptions"
+                "signature": "import type { TreeDecompositionOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TreeDecompositionOptions",
                 "fields": [
                   {
@@ -11319,10 +13863,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TreeDecompositionOptions } from 'fastgraph/types';\n\nreturn { exported: typeof TreeDecompositionOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TreeDecompositionOptions (json) bất biến."
+              "exampleCode": "import type { TreeDecompositionOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-treedecompositionresult",
@@ -11335,7 +13879,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -11355,21 +13899,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TreeDecompositionResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "TreeDecompositionResult"
+                "signature": "import type { TreeDecompositionResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TreeDecompositionResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'tree-decomposition-analysis'"
+                    "type": "\"tree-decomposition-analysis\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "isTree",
@@ -11381,49 +13924,21 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "hld",
-                    "type": "{"
-                  },
-                  {
-                    "name": "heavyChild",
-                    "type": "Readonly<Record<string, string | null>>"
-                  },
-                  {
-                    "name": "head",
-                    "type": "Readonly<Record<string, string>>"
-                  },
-                  {
-                    "name": "pos",
-                    "type": "Readonly<Record<string, number>>"
-                  },
-                  {
-                    "name": "order",
-                    "type": "readonly string[]"
-                  },
-                  {
-                    "name": "pathIntervals",
-                    "type": "(u: string, v: string) => readonly (readonly [number, number])[]"
+                    "type": "{ readonly heavyChild: Readonly<Record<string, string | null>>; readonly head: Readonly<Record<string, string>>; readonly pos: Readonly<Record<string, number>>; readonly order: readonly string[]; readonly pathIntervals: (u: string, v: string) => readonly (readonly [number, number])[]; } | null"
                   },
                   {
                     "name": "centroidTree",
-                    "type": "{"
+                    "type": "{ readonly root: string | null; readonly parent: Readonly<Record<string, string | null>>; readonly children: Readonly<Record<string, readonly string[]>>; readonly depth: Readonly<Record<string, number>>; } | null"
                   },
                   {
-                    "name": "root",
-                    "type": "string | null"
-                  },
-                  {
-                    "name": "parent",
-                    "type": "Readonly<Record<string, string | null>>"
-                  },
-                  {
-                    "name": "children",
-                    "type": "Readonly<Record<string, readonly string[]>>"
+                    "name": "virtualTree",
+                    "type": "{ readonly root: string | null; readonly vertices: readonly string[]; readonly edges: readonly { readonly from: string; readonly to: string; }[]; } | null"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TreeDecompositionResult } from 'fastgraph/types';\n\nreturn { exported: typeof TreeDecompositionResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TreeDecompositionResult (json) bất biến."
+              "exampleCode": "import type { TreeDecompositionResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphdecompositionoptions",
@@ -11436,7 +13951,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -11456,12 +13971,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphDecompositionOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphDecompositionOptions"
+                "signature": "import type { GraphDecompositionOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphDecompositionOptions",
                 "fields": [
                   {
@@ -11480,10 +13994,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphDecompositionOptions } from 'fastgraph/types';\n\nreturn { exported: typeof GraphDecompositionOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphDecompositionOptions (json) bất biến."
+              "exampleCode": "import type { GraphDecompositionOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphdecompositionresult",
@@ -11496,7 +14010,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -11516,75 +14030,42 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphDecompositionResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphDecompositionResult"
+                "signature": "import type { GraphDecompositionResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphDecompositionResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graph-decomposition-analysis'"
+                    "type": "\"graph-decomposition-analysis\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "blockCutTree",
-                    "type": "{"
-                  },
-                  {
-                    "name": "vertices",
-                    "type": "readonly string[]"
-                  },
-                  {
-                    "name": "edges",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "from",
-                    "type": "string"
-                  },
-                  {
-                    "name": "to",
-                    "type": "string"
+                    "type": "{ readonly vertices: readonly string[]; readonly edges: readonly { readonly from: string; readonly to: string; }[]; }"
                   },
                   {
                     "name": "dominatorTree",
-                    "type": "{"
-                  },
-                  {
-                    "name": "root",
-                    "type": "string | null"
-                  },
-                  {
-                    "name": "idom",
-                    "type": "Readonly<Record<string, string | null>>"
-                  },
-                  {
-                    "name": "treeEdges",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "from",
-                    "type": "string"
-                  },
-                  {
-                    "name": "to",
-                    "type": "string"
+                    "type": "{ readonly root: string | null; readonly idom: Readonly<Record<string, string | null>>; readonly treeEdges: readonly { readonly from: string; readonly to: string; }[]; }"
                   },
                   {
                     "name": "gomoryHuTree",
-                    "type": "{"
+                    "type": "{ readonly vertices: readonly string[]; readonly edges: readonly { readonly from: string; readonly to: string; readonly minCut: number; }[]; } | null"
+                  },
+                  {
+                    "name": "treewidthDecomposition",
+                    "type": "{ readonly treewidth: number; readonly bags: readonly { readonly id: string; readonly vertices: readonly string[]; }[]; readonly treeEdges: readonly (readonly [string, string])[]; } | null"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphDecompositionResult } from 'fastgraph/types';\n\nreturn { exported: typeof GraphDecompositionResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphDecompositionResult (json) bất biến."
+              "exampleCode": "import type { GraphDecompositionResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-convexhulloptions",
@@ -11597,7 +14078,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -11617,12 +14098,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ConvexHullOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ConvexHullOptions"
+                "signature": "import type { ConvexHullOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ConvexHullOptions",
                 "fields": [
                   {
@@ -11631,10 +14111,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ConvexHullOptions } from 'fastgraph/types';\n\nreturn { exported: typeof ConvexHullOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ConvexHullOptions (json) bất biến."
+              "exampleCode": "import type { ConvexHullOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-convexhullresult",
@@ -11647,7 +14127,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -11667,17 +14147,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ConvexHullResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "ConvexHullResult"
+                "signature": "import type { ConvexHullResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ConvexHullResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'convex-hull'"
+                    "type": "\"convex-hull\""
                   },
                   {
                     "name": "hull",
@@ -11700,10 +14179,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ConvexHullResult } from 'fastgraph/types';\n\nreturn { exported: typeof ConvexHullResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ConvexHullResult (json) bất biến."
+              "exampleCode": "import type { ConvexHullResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-fareysequenceresult",
@@ -11716,7 +14195,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -11736,17 +14215,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FareySequenceResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "FareySequenceResult"
+                "signature": "import type { FareySequenceResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "FareySequenceResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'farey-sequence'"
+                    "type": "\"farey-sequence\""
                   },
                   {
                     "name": "n",
@@ -11765,10 +14243,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly string[]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { FareySequenceResult } from 'fastgraph/types';\n\nreturn { exported: typeof FareySequenceResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FareySequenceResult (json) bất biến."
+              "exampleCode": "import type { FareySequenceResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-maxflowedgeresult",
@@ -11781,7 +14259,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -11801,12 +14279,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MaxFlowEdgeResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "MaxFlowEdgeResult"
+                "signature": "import type { MaxFlowEdgeResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MaxFlowEdgeResult",
                 "fields": [
                   {
@@ -11826,10 +14303,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MaxFlowEdgeResult } from 'fastgraph/types';\n\nreturn { exported: typeof MaxFlowEdgeResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MaxFlowEdgeResult (json) bất biến."
+              "exampleCode": "import type { MaxFlowEdgeResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-maxflowoptions",
@@ -11842,7 +14319,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -11862,17 +14339,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MaxFlowOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "MaxFlowOptions"
+                "signature": "import type { MaxFlowOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MaxFlowOptions",
                 "fields": [
                   {
                     "name": "mode",
-                    "type": "'max-flow' | 'min-cost-max-flow' | 'lower-bound' | 'circulation' | undefined",
+                    "type": "\"max-flow\" | \"min-cost-max-flow\" | \"lower-bound\" | \"circulation\" | undefined",
                     "optional": true
                   },
                   {
@@ -11891,10 +14367,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MaxFlowOptions } from 'fastgraph/types';\n\nreturn { exported: typeof MaxFlowOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MaxFlowOptions (json) bất biến."
+              "exampleCode": "import type { MaxFlowOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-maxflowresult",
@@ -11907,7 +14383,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -11927,21 +14403,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MaxFlowResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "MaxFlowResult"
+                "signature": "import type { MaxFlowResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MaxFlowResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'max-flow'"
+                    "type": "\"max-flow\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "source",
@@ -11973,29 +14448,13 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "minCut",
-                    "type": "{"
-                  },
-                  {
-                    "name": "sourceSide",
-                    "type": "readonly string[]"
-                  },
-                  {
-                    "name": "sinkSide",
-                    "type": "readonly string[]"
-                  },
-                  {
-                    "name": "cutEdges",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "from",
-                    "type": "string"
+                    "type": "{ readonly sourceSide: readonly string[]; readonly sinkSide: readonly string[]; readonly cutEdges: readonly { readonly from: string; readonly to: string; readonly capacity: number; }[]; }"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MaxFlowResult } from 'fastgraph/types';\n\nreturn { exported: typeof MaxFlowResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MaxFlowResult (json) bất biến."
+              "exampleCode": "import type { MaxFlowResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-generalmatchingresult",
@@ -12008,7 +14467,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -12028,21 +14487,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GeneralMatchingResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GeneralMatchingResult"
+                "signature": "import type { GeneralMatchingResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GeneralMatchingResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'general-matching'"
+                    "type": "\"general-matching\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "size",
@@ -12057,10 +14515,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GeneralMatchingResult } from 'fastgraph/types';\n\nreturn { exported: typeof GeneralMatchingResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GeneralMatchingResult (json) bất biến."
+              "exampleCode": "import type { GeneralMatchingResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphicmatroidoptions",
@@ -12073,7 +14531,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -12093,12 +14551,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphicMatroidOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphicMatroidOptions"
+                "signature": "import type { GraphicMatroidOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphicMatroidOptions",
                 "fields": [
                   {
@@ -12107,10 +14564,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphicMatroidOptions } from 'fastgraph/types';\n\nreturn { exported: typeof GraphicMatroidOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphicMatroidOptions (json) bất biến."
+              "exampleCode": "import type { GraphicMatroidOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphicmatroidresult",
@@ -12123,7 +14580,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -12143,21 +14600,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphicMatroidResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphicMatroidResult"
+                "signature": "import type { GraphicMatroidResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphicMatroidResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graphic-matroid'"
+                    "type": "\"graphic-matroid\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "rank",
@@ -12177,21 +14633,13 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "fundamentalCycles",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "chordEdgeId",
-                    "type": "string"
-                  },
-                  {
-                    "name": "cycleEdgeIds",
-                    "type": "readonly string[]"
+                    "type": "readonly { readonly chordEdgeId: string; readonly cycleEdgeIds: readonly string[]; }[]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphicMatroidResult } from 'fastgraph/types';\n\nreturn { exported: typeof GraphicMatroidResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphicMatroidResult (json) bất biến."
+              "exampleCode": "import type { GraphicMatroidResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphcoloringoptions",
@@ -12204,7 +14652,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -12224,17 +14672,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphColoringOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphColoringOptions"
+                "signature": "import type { GraphColoringOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphColoringOptions",
                 "fields": [
                   {
                     "name": "algorithm",
-                    "type": "'dsatur' | 'welsh-powell' | 'greedy' | 'exact' | undefined",
+                    "type": "\"dsatur\" | \"welsh-powell\" | \"greedy\" | \"exact\" | undefined",
                     "optional": true
                   },
                   {
@@ -12244,14 +14691,14 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "target",
-                    "type": "'vertices' | 'edges' | undefined",
+                    "type": "\"vertices\" | \"edges\" | undefined",
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphColoringOptions } from 'fastgraph/types';\n\nreturn { exported: typeof GraphColoringOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphColoringOptions (json) bất biến."
+              "exampleCode": "import type { GraphColoringOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphcoloringresult",
@@ -12264,7 +14711,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -12284,29 +14731,28 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphColoringResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphColoringResult"
+                "signature": "import type { GraphColoringResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphColoringResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graph-coloring'"
+                    "type": "\"graph-coloring\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "algorithm",
-                    "type": "'dsatur' | 'welsh-powell' | 'greedy' | 'exact'"
+                    "type": "\"dsatur\" | \"welsh-powell\" | \"greedy\" | \"exact\""
                   },
                   {
                     "name": "target",
-                    "type": "'vertices' | 'edges'"
+                    "type": "\"vertices\" | \"edges\""
                   },
                   {
                     "name": "chromaticNumber",
@@ -12329,10 +14775,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphColoringResult } from 'fastgraph/types';\n\nreturn { exported: typeof GraphColoringResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphColoringResult (json) bất biến."
+              "exampleCode": "import type { GraphColoringResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-dijkstraoptions",
@@ -12345,7 +14791,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -12365,12 +14811,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DijkstraOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "DijkstraOptions"
+                "signature": "import type { DijkstraOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "DijkstraOptions",
                 "fields": [
                   {
@@ -12379,10 +14824,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { DijkstraOptions } from 'fastgraph/types';\n\nreturn { exported: typeof DijkstraOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DijkstraOptions (json) bất biến."
+              "exampleCode": "import type { DijkstraOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-dijkstraresult",
@@ -12395,7 +14840,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -12415,25 +14860,24 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DijkstraResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "DijkstraResult"
+                "signature": "import type { DijkstraResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "DijkstraResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'shortest-path'"
+                    "type": "\"shortest-path\""
                   },
                   {
                     "name": "algorithm",
-                    "type": "'dijkstra'"
+                    "type": "\"dijkstra\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "source",
@@ -12460,10 +14904,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number | null"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { DijkstraResult } from 'fastgraph/types';\n\nreturn { exported: typeof DijkstraResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DijkstraResult (json) bất biến."
+              "exampleCode": "import type { DijkstraResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-floydwarshallresult",
@@ -12476,7 +14920,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -12496,21 +14940,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FloydWarshallResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "FloydWarshallResult"
+                "signature": "import type { FloydWarshallResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "FloydWarshallResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'all-pairs-shortest-path'"
+                    "type": "\"all-pairs-shortest-path\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "vertices",
@@ -12529,10 +14972,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { FloydWarshallResult } from 'fastgraph/types';\n\nreturn { exported: typeof FloydWarshallResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FloydWarshallResult (json) bất biến."
+              "exampleCode": "import type { FloydWarshallResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-bellmanfordoptions",
@@ -12545,7 +14988,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -12565,12 +15008,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BellmanFordOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "BellmanFordOptions"
+                "signature": "import type { BellmanFordOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "BellmanFordOptions",
                 "fields": [
                   {
@@ -12579,10 +15021,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BellmanFordOptions } from 'fastgraph/types';\n\nreturn { exported: typeof BellmanFordOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BellmanFordOptions (json) bất biến."
+              "exampleCode": "import type { BellmanFordOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-bellmanfordresult",
@@ -12595,7 +15037,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -12615,25 +15057,24 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BellmanFordResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "BellmanFordResult"
+                "signature": "import type { BellmanFordResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "BellmanFordResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'shortest-path'"
+                    "type": "\"shortest-path\""
                   },
                   {
                     "name": "algorithm",
-                    "type": "'bellman-ford'"
+                    "type": "\"bellman-ford\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "source",
@@ -12668,10 +15109,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly string[]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BellmanFordResult } from 'fastgraph/types';\n\nreturn { exported: typeof BellmanFordResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BellmanFordResult (json) bất biến."
+              "exampleCode": "import type { BellmanFordResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-bipartitematchingoptions",
@@ -12684,7 +15125,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -12704,12 +15145,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BipartiteMatchingOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "BipartiteMatchingOptions"
+                "signature": "import type { BipartiteMatchingOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "BipartiteMatchingOptions",
                 "fields": [
                   {
@@ -12729,14 +15169,14 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "objective",
-                    "type": "'max' | 'min' | undefined",
+                    "type": "\"max\" | \"min\" | undefined",
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BipartiteMatchingOptions } from 'fastgraph/types';\n\nreturn { exported: typeof BipartiteMatchingOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BipartiteMatchingOptions (json) bất biến."
+              "exampleCode": "import type { BipartiteMatchingOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-bipartitematchingresult",
@@ -12749,7 +15189,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -12769,21 +15209,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BipartiteMatchingResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "BipartiteMatchingResult"
+                "signature": "import type { BipartiteMatchingResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "BipartiteMatchingResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'bipartite-matching'"
+                    "type": "\"bipartite-matching\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "size",
@@ -12810,10 +15249,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BipartiteMatchingResult } from 'fastgraph/types';\n\nreturn { exported: typeof BipartiteMatchingResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BipartiteMatchingResult (json) bất biến."
+              "exampleCode": "import type { BipartiteMatchingResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphcoverresult",
@@ -12826,7 +15265,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -12846,21 +15285,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphCoverResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphCoverResult"
+                "signature": "import type { GraphCoverResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphCoverResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graph-cover'"
+                    "type": "\"graph-cover\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "isBipartite",
@@ -12899,10 +15337,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "readonly (readonly string[])[] | null"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphCoverResult } from 'fastgraph/types';\n\nreturn { exported: typeof GraphCoverResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphCoverResult (json) bất biến."
+              "exampleCode": "import type { GraphCoverResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-euleroptions",
@@ -12915,7 +15353,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -12935,12 +15373,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { EulerOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "EulerOptions"
+                "signature": "import type { EulerOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "EulerOptions",
                 "fields": [
                   {
@@ -12949,10 +15386,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { EulerOptions } from 'fastgraph/types';\n\nreturn { exported: typeof EulerOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: EulerOptions (json) bất biến."
+              "exampleCode": "import type { EulerOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-eulerresult",
@@ -12965,7 +15402,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -12985,21 +15422,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { EulerResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "EulerResult"
+                "signature": "import type { EulerResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "EulerResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'euler-solution'"
+                    "type": "\"euler-solution\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "exists",
@@ -13007,7 +15443,7 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "type",
-                    "type": "'circuit' | 'trail' | 'none'"
+                    "type": "\"circuit\" | \"trail\" | \"none\""
                   },
                   {
                     "name": "trail",
@@ -13022,10 +15458,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { EulerResult } from 'fastgraph/types';\n\nreturn { exported: typeof EulerResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: EulerResult (json) bất biến."
+              "exampleCode": "import type { EulerResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-gridtilingoptions",
@@ -13038,7 +15474,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -13058,12 +15494,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GridTilingOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GridTilingOptions"
+                "signature": "import type { GridTilingOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GridTilingOptions",
                 "fields": [
                   {
@@ -13082,10 +15517,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GridTilingOptions } from 'fastgraph/types';\n\nreturn { exported: typeof GridTilingOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GridTilingOptions (json) bất biến."
+              "exampleCode": "import type { GridTilingOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-dominoplacement",
@@ -13098,7 +15533,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -13118,18 +15553,17 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DominoPlacement } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "DominoPlacement"
+                "signature": "import type { DominoPlacement } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "DominoPlacement",
                 "fields": [],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { DominoPlacement } from 'fastgraph/types';\n\nreturn { exported: typeof DominoPlacement, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DominoPlacement (json) bất biến."
+              "exampleCode": "import type { DominoPlacement } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-gridtilingresult",
@@ -13142,7 +15576,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -13162,17 +15596,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GridTilingResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GridTilingResult"
+                "signature": "import type { GridTilingResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GridTilingResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'grid-tiling'"
+                    "type": "\"grid-tiling\""
                   },
                   {
                     "name": "rows",
@@ -13195,10 +15628,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GridTilingResult } from 'fastgraph/types';\n\nreturn { exported: typeof GridTilingResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GridTilingResult (json) bất biến."
+              "exampleCode": "import type { GridTilingResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-hamiltonoptions",
@@ -13211,7 +15644,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -13231,12 +15664,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HamiltonOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "HamiltonOptions"
+                "signature": "import type { HamiltonOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HamiltonOptions",
                 "fields": [
                   {
@@ -13260,10 +15692,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HamiltonOptions } from 'fastgraph/types';\n\nreturn { exported: typeof HamiltonOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HamiltonOptions (json) bất biến."
+              "exampleCode": "import type { HamiltonOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-hamiltonresult",
@@ -13276,7 +15708,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -13296,21 +15728,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HamiltonResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "HamiltonResult"
+                "signature": "import type { HamiltonResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HamiltonResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'hamilton-solution'"
+                    "type": "\"hamilton-solution\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "exists",
@@ -13318,7 +15749,7 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "type",
-                    "type": "'cycle' | 'path' | 'none'"
+                    "type": "\"none\" | \"cycle\" | \"path\""
                   },
                   {
                     "name": "path",
@@ -13329,10 +15760,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HamiltonResult } from 'fastgraph/types';\n\nreturn { exported: typeof HamiltonResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HamiltonResult (json) bất biến."
+              "exampleCode": "import type { HamiltonResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-mstoptions",
@@ -13345,7 +15776,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -13365,24 +15796,23 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MstOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "MstOptions"
+                "signature": "import type { MstOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MstOptions",
                 "fields": [
                   {
                     "name": "algorithm",
-                    "type": "'kruskal' | 'prim' | undefined",
+                    "type": "\"kruskal\" | \"prim\" | undefined",
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MstOptions } from 'fastgraph/types';\n\nreturn { exported: typeof MstOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MstOptions (json) bất biến."
+              "exampleCode": "import type { MstOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-mstresult",
@@ -13395,7 +15825,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -13415,25 +15845,24 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MstResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "MstResult"
+                "signature": "import type { MstResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MstResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'mst-solution'"
+                    "type": "\"mst-solution\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "algorithm",
-                    "type": "'kruskal' | 'prim'"
+                    "type": "\"kruskal\" | \"prim\""
                   },
                   {
                     "name": "totalWeight",
@@ -13452,10 +15881,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MstResult } from 'fastgraph/types';\n\nreturn { exported: typeof MstResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MstResult (json) bất biến."
+              "exampleCode": "import type { MstResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-traversaloptions",
@@ -13468,7 +15897,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -13488,24 +15917,23 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TraversalOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "TraversalOptions"
+                "signature": "import type { TraversalOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TraversalOptions",
                 "fields": [
                   {
                     "name": "order",
-                    "type": "'bfs' | 'dfs' | undefined",
+                    "type": "\"bfs\" | \"dfs\" | undefined",
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TraversalOptions } from 'fastgraph/types';\n\nreturn { exported: typeof TraversalOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TraversalOptions (json) bất biến."
+              "exampleCode": "import type { TraversalOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-traversalresult",
@@ -13518,7 +15946,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -13538,25 +15966,24 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TraversalResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "TraversalResult"
+                "signature": "import type { TraversalResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TraversalResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'traversal'"
+                    "type": "\"traversal\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "order",
-                    "type": "'bfs' | 'dfs'"
+                    "type": "\"bfs\" | \"dfs\""
                   },
                   {
                     "name": "start",
@@ -13575,10 +16002,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, number>>"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TraversalResult } from 'fastgraph/types';\n\nreturn { exported: typeof TraversalResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TraversalResult (json) bất biến."
+              "exampleCode": "import type { TraversalResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-degreesequencecheckresult",
@@ -13591,7 +16018,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -13611,17 +16038,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DegreeSequenceCheckResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "DegreeSequenceCheckResult"
+                "signature": "import type { DegreeSequenceCheckResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "DegreeSequenceCheckResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'degree-sequence-check'"
+                    "type": "\"degree-sequence-check\""
                   },
                   {
                     "name": "graphical",
@@ -13640,10 +16066,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { DegreeSequenceCheckResult } from 'fastgraph/types';\n\nreturn { exported: typeof DegreeSequenceCheckResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DegreeSequenceCheckResult (json) bất biến."
+              "exampleCode": "import type { DegreeSequenceCheckResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-landausequencecheckresult",
@@ -13656,7 +16082,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -13676,17 +16102,16 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LandauSequenceCheckResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "LandauSequenceCheckResult"
+                "signature": "import type { LandauSequenceCheckResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LandauSequenceCheckResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'landau-sequence-check'"
+                    "type": "\"landau-sequence-check\""
                   },
                   {
                     "name": "valid",
@@ -13713,10 +16138,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LandauSequenceCheckResult } from 'fastgraph/types';\n\nreturn { exported: typeof LandauSequenceCheckResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LandauSequenceCheckResult (json) bất biến."
+              "exampleCode": "import type { LandauSequenceCheckResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphverificationexpected",
@@ -13729,7 +16154,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -13749,12 +16174,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphVerificationExpected } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphVerificationExpected"
+                "signature": "import type { GraphVerificationExpected } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphVerificationExpected",
                 "fields": [
                   {
@@ -13793,10 +16217,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphVerificationExpected } from 'fastgraph/types';\n\nreturn { exported: typeof GraphVerificationExpected, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphVerificationExpected (json) bất biến."
+              "exampleCode": "import type { GraphVerificationExpected } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-graphverificationresult",
@@ -13809,7 +16233,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -13829,21 +16253,20 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GraphVerificationResult } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "GraphVerificationResult"
+                "signature": "import type { GraphVerificationResult } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GraphVerificationResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'graph-verification'"
+                    "type": "\"graph-verification\""
                   },
                   {
                     "name": "graphId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "valid",
@@ -13855,25 +16278,13 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "summary",
-                    "type": "{"
-                  },
-                  {
-                    "name": "vertices",
-                    "type": "number"
-                  },
-                  {
-                    "name": "edges",
-                    "type": "number"
-                  },
-                  {
-                    "name": "directed",
-                    "type": "boolean"
+                    "type": "{ readonly vertices: number; readonly edges: number; readonly directed: boolean; }"
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GraphVerificationResult } from 'fastgraph/types';\n\nreturn { exported: typeof GraphVerificationResult, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GraphVerificationResult (json) bất biến."
+              "exampleCode": "import type { GraphVerificationResult } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-rendertableoptions",
@@ -13886,7 +16297,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -13906,24 +16317,23 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RenderTableOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "RenderTableOptions"
+                "signature": "import type { RenderTableOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "table",
+                "kind": "type-only",
                 "typeName": "RenderTableOptions",
                 "fields": [
                   {
                     "name": "format",
-                    "type": "'markdown' | 'ascii' | undefined",
+                    "type": "\"markdown\" | \"ascii\" | undefined",
                     "optional": true
                   }
                 ],
-                "consumerHint": "Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RenderTableOptions } from 'fastgraph/types';\n\nreturn { exported: typeof RenderTableOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
+              "exampleCode": "import type { RenderTableOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-rendermatrixoptions",
@@ -13936,7 +16346,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -13956,12 +16366,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RenderMatrixOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "RenderMatrixOptions"
+                "signature": "import type { RenderMatrixOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RenderMatrixOptions",
                 "fields": [
                   {
@@ -13985,10 +16394,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RenderMatrixOptions } from 'fastgraph/types';\n\nreturn { exported: typeof RenderMatrixOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RenderMatrixOptions (json) bất biến."
+              "exampleCode": "import type { RenderMatrixOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-rendertraceoptions",
@@ -14001,7 +16410,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -14021,12 +16430,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RenderTraceOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "RenderTraceOptions"
+                "signature": "import type { RenderTraceOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RenderTraceOptions",
                 "fields": [
                   {
@@ -14036,14 +16444,14 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "format",
-                    "type": "'markdown' | 'ascii' | undefined",
+                    "type": "\"markdown\" | \"ascii\" | undefined",
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RenderTraceOptions } from 'fastgraph/types';\n\nreturn { exported: typeof RenderTraceOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RenderTraceOptions (json) bất biến."
+              "exampleCode": "import type { RenderTraceOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-renderproofboxoptions",
@@ -14056,7 +16464,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -14076,12 +16484,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RenderProofBoxOptions } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "RenderProofBoxOptions"
+                "signature": "import type { RenderProofBoxOptions } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RenderProofBoxOptions",
                 "fields": [
                   {
@@ -14091,14 +16498,14 @@ export const fastgraphLibrary: JsLibrary = {
                   },
                   {
                     "name": "style",
-                    "type": "'unicode' | 'ascii' | undefined",
+                    "type": "\"ascii\" | \"unicode\" | undefined",
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RenderProofBoxOptions } from 'fastgraph/types';\n\nreturn { exported: typeof RenderProofBoxOptions, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RenderProofBoxOptions (json) bất biến."
+              "exampleCode": "import type { RenderProofBoxOptions } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-truefalseiteminput",
@@ -14111,7 +16518,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -14131,12 +16538,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TrueFalseItemInput } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "TrueFalseItemInput"
+                "signature": "import type { TrueFalseItemInput } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TrueFalseItemInput",
                 "fields": [
                   {
@@ -14158,10 +16564,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TrueFalseItemInput } from 'fastgraph/types';\n\nreturn { exported: typeof TrueFalseItemInput, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TrueFalseItemInput (json) bất biến."
+              "exampleCode": "import type { TrueFalseItemInput } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastgraph-truefalseitem",
@@ -14174,7 +16580,7 @@ export const fastgraphLibrary: JsLibrary = {
                 "fastgraph",
                 "fastgraph/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "graph",
                 "intent": "type",
@@ -14194,12 +16600,11 @@ export const fastgraphLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TrueFalseItem } from 'fastgraph';",
-                "parameters": [],
-                "returnType": "TrueFalseItem"
+                "signature": "import type { TrueFalseItem } from 'fastgraph';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TrueFalseItem",
                 "fields": [
                   {
@@ -14220,10 +16625,10 @@ export const fastgraphLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastgraph' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TrueFalseItem } from 'fastgraph/types';\n\nreturn { exported: typeof TrueFalseItem, from: 'fastgraph/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TrueFalseItem (json) bất biến."
+              "exampleCode": "import type { TrueFalseItem } from 'fastgraph/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             }
           ]
         }

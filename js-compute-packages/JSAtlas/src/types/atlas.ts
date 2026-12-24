@@ -12,7 +12,11 @@ export type OutputDataKind =
   | 'error'
   | 'boolean'
   | 'json'
-  | 'void';
+  | 'void'
+  | 'string'
+  | 'number'
+  | 'function'
+  | 'type-only';
 
 export interface JsOutputField {
   name: string;
@@ -25,6 +29,8 @@ export interface JsOutputContract {
   kind: OutputDataKind;
   typeName: string;
   fields: JsOutputField[];
+  /** Hình dạng kiểm tra được ở runtime, suy từ declaration. */
+  runtime?: { types: string[]; requiredKeys: string[] };
   consumerHint: string;
   sampleJson?: string;
 }
@@ -120,7 +126,8 @@ export interface JsApiItem {
   kind: 'function' | 'class' | 'const' | 'type' | 'driver';
   subpath: string;
   exportSubpaths?: string[];
-  entryPointRole?: 'core' | 'helper';
+  /** Đường import mà ví dụ thật sự dùng: 'package' hoặc '/ir', '/svg'… (mục internal không có). */
+  importSource?: string;
   semanticIdentity?: ApiSemanticIdentity;
   summary: string;
   definition: string;
@@ -133,6 +140,7 @@ export interface JsApiItem {
   };
   outputContract?: JsOutputContract;
   exampleCode: string;
+  exampleOutput?: 'svg' | 'scene-ir' | 'canvas' | 'table' | 'data';
   exampleCaption?: string;
   scenarios?: JsExampleScenario[];
   outputCapabilities?: ('svg' | 'canvas' | 'table' | 'metrics' | 'scene-ir')[];
@@ -161,8 +169,6 @@ export interface JsLibrary {
   version: string;
   description: string;
   majorGroups: JsMajorGroup[];
-  itemCount?: number;
-  groupCount?: number;
   stats?: JsLibraryStats;
   capabilities?: JsLibraryCapabilities;
   examples?: JsLibraryExample[];

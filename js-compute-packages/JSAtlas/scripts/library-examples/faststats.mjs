@@ -7,7 +7,7 @@ const DIST_IMPORTS = `import {
   statStdDev,
   statVariance,
 } from 'faststats';
-import { axesLayer, createSceneBuilder } from 'faststats/ir';
+import { axesLayer, createSceneBuilder, fitViewport } from 'faststats/ir';
 import { renderSvg } from 'faststats/svg';`;
 
 const DIST_COMPUTE_CORE = `// 1. Phân phối chuẩn tắc N(mu = 0, sigma = 1)
@@ -75,7 +75,7 @@ const builder = createSceneBuilder({
   theme: 'sgk-vietnam',
 });
 builder.setViewport(bounds, { padding: 44 });
-const vp = builder.build().viewport;
+const vp = fitViewport(bounds, { width: 680, height: 440, padding: 44 });
 
 builder
   .addLayer(axesLayer(vp, 'sgk-vietnam'))
@@ -129,7 +129,7 @@ builder
   ]);
 
 const scene = builder.build();
-const svg = renderSvg(scene, { theme: 'sgk-vietnam', includeBackground: true });
+const svg = renderSvg(scene, { themeId: 'sgk-vietnam' });
 
 return {
   normalMean: normalSummary.mean,

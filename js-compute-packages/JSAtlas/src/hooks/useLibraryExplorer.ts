@@ -125,14 +125,20 @@ export function useLibraryExplorer() {
     }
   }, [isEcosystemView, isExamplesView, activeLibraryId, selectedItemId, selectedExampleId]);
 
+  const [loadError, setLoadError] = useState<string | null>(null);
+
   useEffect(() => {
     let cancelled = false;
+    setLoadError(null);
     if (getLoadedLibraryById(activeLibraryId)) return;
-    loadLibraryById(activeLibraryId).then((lib) => {
-      if (!cancelled) {
-        setLoadedLibraries((prev) => ({ ...prev, [lib.id]: lib }));
+    loadLibraryById(activeLibraryId).then(
+      (lib) => {
+        if (!cancelled) setLoadedLibraries((prev) => ({ ...prev, [lib.id]: lib }));
+      },
+      (error: unknown) => {
+        if (!cancelled) setLoadError(error instanceof Error ? error.message : String(error));
       }
-    });
+    );
     return () => {
       cancelled = true;
     };
@@ -242,6 +248,8 @@ export function useLibraryExplorer() {
 
   return {
     activeLibrary,
+    loadError,
+    isLibraryLoading: !loadError && activeLibrary.majorGroups.length === 0,
     isEcosystemView,
     isExamplesView,
     openEcosystemDashboard,

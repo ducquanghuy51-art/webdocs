@@ -279,7 +279,7 @@ export const FASTAPPLIEDCHEMISTRY_MWES = {
     "title": "Dựng SceneIR Tháp Chưng cất Phân đoạn Dầu mỏ",
     "summary": "Trực quan hóa lò gia nhiệt, tháp 7 đĩa phân đoạn, dải nhiệt độ sôi và biểu đồ thanh hiệu suất sản phẩm từng tầng.",
     "signature": "buildDistillationColumnScene(result: FractionalDistillationResult, options?: SceneOptions): SceneIR",
-    "exampleCode": "import { createCrudeOilFeed, simulateFractionalDistillation } from 'fastappliedchemistry';\nimport { buildDistillationColumnScene } from 'fastappliedchemistry/ir';\nimport { renderSvg } from 'fastappliedchemistry/svg';\nconst feed = createCrudeOilFeed('brent', { name: 'Dầu thô Brent Biển Bắc', apiGravity: 38.0, sulfurPct: 0.37, massTonnes: 500 });\nconst dist = simulateFractionalDistillation(feed);\nconst scene = buildDistillationColumnScene(dist, { theme: 'nordic-textbook' });\nreturn { title: scene.title, layers: scene.layers.map((l) => l.id), scene, svg: renderSvg(scene) };"
+    "exampleCode": "import { createCrudeOilFeed, simulateFractionalDistillation } from 'fastappliedchemistry';\nimport { buildDistillationColumnScene } from 'fastappliedchemistry/ir';\nconst feed = createCrudeOilFeed('brent', { name: 'Dầu thô Brent', apiGravity: 38, sulfurPct: 0.37, massTonnes: 500 });\nreturn buildDistillationColumnScene(simulateFractionalDistillation(feed), { theme: 'nordic-textbook' });"
   },
   "buildMechanismScene": {
     "title": "Dựng SceneIR Sơ đồ Cơ chế Phản ứng & Mũi tên cong",
@@ -309,7 +309,7 @@ export const FASTAPPLIEDCHEMISTRY_MWES = {
     "title": "Trình dựng SceneIR dạng chuỗi (Fluent SceneBuilder)",
     "summary": "Tạo SceneIR tùy biến theo hệ tọa độ thế giới (setViewport) hoặc tọa độ pixel với polyline, arrow, curvedArrow, text/KaTeX.",
     "signature": "createSceneBuilder(options?: SceneBuilderOptions): SceneBuilder",
-    "exampleCode": "import { createSceneBuilder } from 'fastappliedchemistry/ir';\nimport { renderSvg } from 'fastappliedchemistry/svg';\nconst scene = createSceneBuilder({ width: 580, height: 320, theme: 'sgk-vietnam', grid: true, showAxes: true, title: 'Đường cong áp suất nổ theo % CH4' })\n  .setViewport({ x: [0, 18], y: [0, 9] })\n  .addPolyline({ id: 'p_curve', points: [[5, 1], [6.5, 4.2], [8.5, 7.6], [9.5, 8.4], [11.5, 6.9], [13.5, 3.8], [15, 1]], width: 2.5 })\n  .addCircle({ id: 'peak', center: [9.5, 8.4], radius: 5 })\n  .addText({ id: 'peak_lbl', at: [9.8, 8.2], text: 'P_max ≈ 8.4 bar (9.5% CH₄)', latex: 'P_{\\max} \\approx 8.4\\,\\mathrm{bar}' })\n  .build();\nreturn { layerCount: scene.layers.length, latexCount: scene.latexLabels.length, scene, svg: renderSvg(scene) };"
+    "exampleCode": "import { createSceneBuilder } from 'fastappliedchemistry/ir';\nimport { renderSvg } from 'fastappliedchemistry/svg';\nconst scene = createSceneBuilder({ width: 580, height: 320, theme: 'sgk-vietnam', title: 'Áp suất nổ theo % CH4' })\n  .setViewport({ x: [0, 18], y: [0, 9] })\n  .addPolyline({ id: 'pressure', points: [[5, 1], [6.5, 4.2], [8.5, 7.6], [9.5, 8.4], [11.5, 6.9], [13.5, 3.8], [15, 1]] })\n  .addCircle({ id: 'peak', center: [9.5, 8.4], radius: 5 })\n  .addText({ id: 'peakLabel', at: [9.8, 8.2], text: 'P_max ≈ 8,4 bar' })\n  .build();\nreturn { scene, svg: renderSvg(scene) };"
   },
   "buildScene": {
     "title": "Lắp ráp SceneIR đa hình từ Layer hoặc Kết quả Compute",
@@ -363,25 +363,25 @@ export const FASTAPPLIEDCHEMISTRY_MWES = {
     "title": "Kết xuất SceneIR thành chuỗi SVG chuẩn",
     "summary": "Sinh thẻ <svg xmlns=\"http://www.w3.org/2000/svg\"> có cấu trúc <g data-layer=\"...\"> và tuyệt đối không chứa script.",
     "signature": "renderSvg(scene: SceneIR, options?: SvgRenderOptions): string",
-    "exampleCode": "import { buildEsterApparatusScene } from 'fastappliedchemistry/ir';\nimport { renderSvg } from 'fastappliedchemistry/svg';\nconst scene = buildEsterApparatusScene({ theme: 'cinema-dark' });\nconst svg = renderSvg(scene, { responsive: true });\nreturn { bytes: svg.length, scene, svg };"
+    "exampleCode": "import { buildEsterApparatusScene } from 'fastappliedchemistry/ir';\nimport { renderSvg } from 'fastappliedchemistry/svg';\nreturn renderSvg(buildEsterApparatusScene({ theme: 'cinema-dark' }), { title: 'Bộ dụng cụ điều chế este' });"
   },
   "SvgDriver": {
     "title": "Lớp trình kết xuất SVG (SvgDriver)",
     "summary": "Driver hướng đối tượng lưu cấu hình kết xuất SVG mặc định cho nhiều SceneIR liên tiếp.",
     "signature": "new SvgDriver(options?: SvgRenderOptions).render(scene: SceneIR, options?: SvgRenderOptions): string",
-    "exampleCode": "import { buildEsterApparatusScene } from 'fastappliedchemistry/ir';\nimport { SvgDriver } from 'fastappliedchemistry/svg';\nconst driver = new SvgDriver({ responsive: true });\nconst scene = buildEsterApparatusScene({ theme: 'manuscript-parchment' });\nconst svg = driver.render(scene);\nreturn { driverKind: driver.kind, scene, svg };"
+    "exampleCode": "import { buildEsterApparatusScene } from 'fastappliedchemistry/ir';\nimport { SvgDriver } from 'fastappliedchemistry/svg';\nconst driver = new SvgDriver({ scale: 1.2 });\nreturn driver.renderToString(buildEsterApparatusScene({ theme: 'manuscript-parchment' }));"
   },
   "renderCanvas": {
     "title": "Kết xuất SceneIR lên bề mặt Canvas 2D",
     "summary": "Vẽ toàn bộ các nguyên thủy hình học và mũi tên cong của SceneIR lên CanvasContext2DLike (không phụ thuộc DOM).",
     "signature": "renderCanvas(scene: SceneIR, ctx: CanvasContext2DLike, options?: CanvasRenderOptions): void",
-    "exampleCode": "import { createCrudeOilFeed, simulateFractionalDistillation } from 'fastappliedchemistry';\nimport { buildDistillationColumnScene } from 'fastappliedchemistry/ir';\nimport { renderCanvas } from 'fastappliedchemistry/canvas';\nconst dist = simulateFractionalDistillation(createCrudeOilFeed('c1', { name: 'Dầu thô Rạng Đông', apiGravity: 37.5, sulfurPct: 0.05, massTonnes: 800 }));\nconst scene = buildDistillationColumnScene(dist, { theme: 'blueprint-cad' });\nreturn { driverAvailable: typeof renderCanvas === 'function', scene };"
+    "exampleCode": "import { createCrudeOilFeed, simulateFractionalDistillation } from 'fastappliedchemistry';\nimport { buildDistillationColumnScene } from 'fastappliedchemistry/ir';\nimport { renderCanvas } from 'fastappliedchemistry/canvas';\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nconst feed = createCrudeOilFeed('c1', { name: 'Dầu thô Rạng Đông', apiGravity: 37.5, sulfurPct: 0.05, massTonnes: 800 });\nconst scene = buildDistillationColumnScene(simulateFractionalDistillation(feed), { theme: 'blueprint-cad' });\nreturn { summary: renderCanvas(scene, ctx), scene };"
   },
   "CanvasDriver": {
     "title": "Lớp trình kết xuất Canvas 2D (CanvasDriver)",
     "summary": "Đóng gói renderCanvas với cấu hình DPR và bộ lọc lớp mặc định cho trình duyệt và OffscreenCanvas.",
     "signature": "new CanvasDriver(options?: CanvasRenderOptions).render(scene: SceneIR, ctx: CanvasContext2DLike): void",
-    "exampleCode": "import { createCoordinationComplex, analyzeComplexCFT } from 'fastappliedchemistry';\nimport { buildCrystalFieldScene } from 'fastappliedchemistry/ir';\nimport { CanvasDriver } from 'fastappliedchemistry/canvas';\nconst driver = new CanvasDriver({ includeBackground: true });\nconst cft = analyzeComplexCFT(createCoordinationComplex('co_f6', { formula: '[CoF6]3-', centralMetal: 'Co', oxidationState: 3, dElectrons: 6, ligand: 'F-', ligandFieldStrength: 'weak', coordinationNumber: 6, deltaSplittingCm1: 13000 }));\nconst scene = buildCrystalFieldScene(cft, { theme: 'obsidian-glass' });\nreturn { driverKind: driver.kind, scene };"
+    "exampleCode": "import { createCoordinationComplex, analyzeComplexCFT } from 'fastappliedchemistry';\nimport { buildCrystalFieldScene } from 'fastappliedchemistry/ir';\nimport { CanvasDriver } from 'fastappliedchemistry/canvas';\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nconst complex = createCoordinationComplex('co_f6', { formula: '[CoF6]3-', centralMetal: 'Co', oxidationState: 3, dElectrons: 6, ligand: 'F-', ligandFieldStrength: 'weak', coordinationNumber: 6, deltaSplittingCm1: 13000 });\nconst scene = buildCrystalFieldScene(analyzeComplexCFT(complex), { theme: 'obsidian-glass' });\nconst driver = new CanvasDriver({ scale: 1.5 });\nreturn { summary: driver.render(scene, ctx), scene };"
   },
   "createDataTable": {
     "title": "Khởi tạo bảng dữ liệu bất biến (DataTable)",

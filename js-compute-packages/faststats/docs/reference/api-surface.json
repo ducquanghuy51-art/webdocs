@@ -699,8 +699,12 @@
         ],
         "getMeta": [
           {
-            "signature": "(ds: Dataset, key?: string): unknown",
-            "returnType": "unknown"
+            "signature": "(ds: Dataset): Readonly<DatasetMeta>",
+            "returnType": "Readonly<DatasetMeta>"
+          },
+          {
+            "signature": "(ds: Dataset, key: string): string | number | boolean | bigint | object | null | undefined",
+            "returnType": "string | number | bigint | boolean | object | null | undefined"
           }
         ],
         "isValidDataset": [

@@ -1,6 +1,6 @@
 # Kế hoạch `plan-081`: Chương trình chuẩn hóa triệt để JSAtlas và 12 package
 
-- **Trạng thái:** 🟡 GĐ0–GĐ3 hoàn tất; GĐ4–GĐ8 chưa bắt đầu.
+- **Trạng thái:** 🟡 GĐ0–GĐ4 hoàn tất; GĐ5–GĐ8 chưa bắt đầu.
 - **Ngày tạo:** 2026-12-21
 - **Phạm vi:** JSAtlas và 12 package trong `js-compute-packages`; downstream integrations được kiểm kê/điều phối trước breaking release, thay đổi code dự án khác cần kế hoạch và sự đồng thuận riêng
 - **Tiền nhiệm (Trước đó):** [rev-110 — Kiểm toán chuẩn hóa toàn bộ 12 package JSAtlas](../reviews/rev-110_2026-12-21_kiem-toan-chuan-hoa-toan-bo-12-goi-jsatlas.md) · [plan-080 — GĐ1 hợp đồng SceneIR/SVG/Canvas](plan-080_2026-12-21_chuan-hoa-hop-dong-sceneir-va-renderer-12-goi.md)
@@ -105,11 +105,11 @@ These are **consumer identities**, not edits to those projects. The user confirm
 - [x] Đóng R110-01 và R110-02 ở runtime 12 gói, bàn giao hợp đồng và API manifest cho JSAtlas.
 - **Nghiệm thu:** [rev-111](../reviews/rev-111_2026-12-21_nghiem-thu-runtime-plan-082.md) ghi 344/344 test đạt, lint/build 12/12, kiểm tra SceneIR và API 12/12. Catalog JSAtlas còn chờ plan-083.
 
-### Giai đoạn 4 — JSAtlas catalog and examples workstream — ⬜ Chưa bắt đầu
+### Giai đoạn 4 — JSAtlas catalog and examples workstream — ✅ Hoàn thành
 
-- [ ] Thực hiện [plan-083](plan-083_2026-12-21_chuan-hoa-catalog-mwe-outputcontract-jsatlas.md) trên generator, registry, worker, UI counts, type metadata và preview states.
-- [ ] Đóng R110-03 đến R110-07; generated library data khớp runtime API mới.
-- **Nghiệm thu:** Plan-083 validator và browser acceptance đạt; không còn preview/caption/catalog mismatch.
+- [x] Thực hiện [plan-083](plan-083_2026-12-21_chuan-hoa-catalog-mwe-outputcontract-jsatlas.md) trên generator, registry, worker, UI counts, type metadata và preview states.
+- [x] Đóng R110-03 đến R110-07; generated library data khớp runtime API mới.
+- **Nghiệm thu:** Plan-083 validator và browser acceptance đạt; không còn preview/caption/catalog mismatch. Bằng chứng và giới hạn còn mở ở mục 5 của plan-083.
 
 ### Giai đoạn 5 — Governance, integrated verification và performance — ⬜ Chưa bắt đầu
   qaỨ2

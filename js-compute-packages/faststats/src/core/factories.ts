@@ -1654,11 +1654,16 @@ export function setMeta<T extends Dataset>(ds: T, patch: DatasetMeta): T {
   return deepFreeze({ ...ds, meta: merged }) as unknown as T;
 }
 
-export function getMeta(ds: Dataset, key?: string): unknown {
+export function getMeta(ds: Dataset): Readonly<DatasetMeta>;
+export function getMeta(
+  ds: Dataset,
+  key: string
+): string | number | boolean | bigint | object | null | undefined;
+export function getMeta(ds: Dataset, key?: string) {
   assertValidDataset(ds, 'getMeta');
   const meta = ds.meta ?? DEFAULT_META;
   if (key !== undefined) {
-    return (meta as Record<string, unknown>)[key];
+    return (meta as Record<string, string | number | boolean | bigint | object | null>)[key];
   }
   return deepFreeze({ ...DEFAULT_META, ...meta });
 }

@@ -6,9 +6,13 @@ import { FASTGEO_MWES } from './mwe-registry/fastgeo.mjs';
 import { FASTGRAPH_MWES } from './mwe-registry/fastgraph.mjs';
 import { FASTSTAT_MWES } from './mwe-registry/faststat.mjs';
 import { FASTMECHANICDYNAMICS_MWES } from './mwe-registry/fastmechanicdynamics.mjs';
+import { FASTMECHANICDYNAMICS_API_MWES } from './mwe-registry/fastmechanicdynamics-api.mjs';
 import { FASTTHERMODYNAMICS_MWES } from './mwe-registry/fastthermodynamics.mjs';
+import { FASTTHERMODYNAMICS_API_MWES } from './mwe-registry/fastthermodynamics-api.mjs';
 import { FASTELECTROMAGNETICS_MWES } from './mwe-registry/fastelectromagnetics.mjs';
+import { FASTELECTROMAGNETICS_API_MWES } from './mwe-registry/fastelectromagnetics-api.mjs';
 import { FASTNUCLEARQUANTUM_MWES } from './mwe-registry/fastnuclearquantum.mjs';
+import { FASTNUCLEARQUANTUM_API_MWES } from './mwe-registry/fastnuclearquantum-api.mjs';
 import { FASTGENERALCHEMISTRY_MWES } from './mwe-registry/fastgeneralchemistry.mjs';
 import { FASTINORGANICCHEMISTRY_MWES } from './mwe-registry/fastinorganicchemistry.mjs';
 import { FASTORGANICCHEMISTRY_MWES } from './mwe-registry/fastorganicchemistry.mjs';
@@ -23,6 +27,8 @@ import {
   orderComputeGroups,
   readGuide006Order,
 } from './guide-006-order.mjs';
+import { readPackageDeclarations } from './lib/declarations.mjs';
+import { previewOfResult, runExample, transformImports } from './lib/run-example.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const atlasRoot = path.resolve(__dirname, '..');
@@ -34,10 +40,10 @@ const MWE_MAP = {
   fastcalc: FASTCALC_MWES,
   fastgraph: FASTGRAPH_MWES,
   faststats: FASTSTAT_MWES,
-  fastmechanicdynamics: FASTMECHANICDYNAMICS_MWES,
-  fastthermodynamics: FASTTHERMODYNAMICS_MWES,
-  fastelectromagnetics: FASTELECTROMAGNETICS_MWES,
-  fastnuclearquantum: FASTNUCLEARQUANTUM_MWES,
+  fastmechanicdynamics: { ...FASTMECHANICDYNAMICS_API_MWES, ...FASTMECHANICDYNAMICS_MWES },
+  fastthermodynamics: { ...FASTTHERMODYNAMICS_API_MWES, ...FASTTHERMODYNAMICS_MWES },
+  fastelectromagnetics: { ...FASTELECTROMAGNETICS_API_MWES, ...FASTELECTROMAGNETICS_MWES },
+  fastnuclearquantum: { ...FASTNUCLEARQUANTUM_API_MWES, ...FASTNUCLEARQUANTUM_MWES },
   fastgeneralchemistry: FASTGENERALCHEMISTRY_MWES,
   fastinorganicchemistry: FASTINORGANICCHEMISTRY_MWES,
   fastorganicchemistry: FASTORGANICCHEMISTRY_MWES,
@@ -1053,6 +1059,7 @@ function classifyApiOptionC({
   entityClusterIndex,
   capLookup,
   itemId,
+  taxonomyKey,
 }) {
   const sub = subpath.toLowerCase();
 
@@ -1137,6 +1144,7 @@ function classifyApiOptionC({
     outputContract?.kind === 'svg' ||
     outputContract?.kind === 'canvas' ||
     outputContract?.kind === 'scene-ir' ||
+    taxonomyKey === 'graphics-scene' ||
     sub.endsWith('/svg') ||
     sub.endsWith('/canvas') ||
     sub.endsWith('/ir') ||
@@ -1256,123 +1264,95 @@ function classifyApiOptionC({
   };
 }
 
-function inferOutputContract(sym, groupKey, pkgName, schemaIndex, exampleCode, override) {
-  const rawReturn = override?.returnType ?? schemaIndex.returnTypes.get(sym.name);
-  const typeName =
-    rawReturn ??
-    (sym.kind === 'type'
-      ? sym.name
-      : sym.kind === 'const'
-        ? 'readonly constant'
-        : 'unknown');
+const CONSUMER_HINTS = {
+  'scene-ir': 'Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package.',
+  svg: 'Chuỗi <svg> hoàn chỉnh; nhúng trực tiếp hoặc ghi ra tệp.',
+  canvas: 'Canvas 2D được vẽ lên target truyền vào; giá trị trả về là CanvasRenderSummary.',
+  table: 'Dữ liệu bảng để hiển thị hoặc xuất CSV/Markdown.',
+  theme: 'Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars().',
+  error: 'Bắt lỗi theo trường code của package.',
+  boolean: 'Giá trị đúng/sai dùng trực tiếp trong điều kiện.',
+  'type-only': 'Hợp đồng kiểu TypeScript, không tồn tại ở runtime.',
+};
 
-  const cleanBase = typeName
-    .replace(/^readonly\s+/, '')
-    .replace(/^Readonly<(.+)>$/, '$1')
-    .replace(/\[\]$/, '')
-    .replace(/<.*>$/, '')
-    .split('|')[0]
-    .trim();
+function outputKindOf(name, declared, groupKey) {
+  if (declared.kind === 'type') return 'type-only';
+  if (name === 'renderSvg' || name === 'SvgDriver') return 'svg';
+  if (name === 'renderCanvas' || name === 'CanvasDriver') return 'canvas';
+  const { types, requiredKeys } = declared.shape;
+  const only = (t) => types.length === 1 && types[0] === t;
+  if (requiredKeys.includes('schemaVersion') && requiredKeys.includes('layers')) return 'scene-ir';
+  if (/Error$/.test(name) && declared.kind === 'class') return 'error';
+  if (only('boolean')) return 'boolean';
+  if (only('undefined') || only('never')) return 'void';
+  if (only('string')) return 'string';
+  if (only('number') || only('bigint')) return 'number';
+  if (only('function')) return 'function';
+  if (/\bThemeSpec\b/.test(declared.typeName)) return 'theme';
+  if (/Table(Data|Result|Model)?\b/.test(declared.typeName) && types.includes('object')) return 'table';
+  if (/MathValue|BigRat\b/.test(declared.typeName)) return 'math-value';
+  if (types.includes('object') && (groupKey === 'data-create' || groupKey === 'data-transform')) return 'entity';
+  if (types.includes('object') && (groupKey === 'compute-metrics' || groupKey === 'compute-algorithms')) return 'metrics';
+  return 'json';
+}
 
-  let fields = schemaIndex.typeFields.get(cleanBase) ?? schemaIndex.typeFields.get(sym.name) ?? [];
-
-  let kind = 'json';
-  if (/SceneIR|SceneBuilder|SceneLayer/.test(typeName) || groupKey === 'graphics-scene') {
-    kind = 'scene-ir';
-  } else if (sym.name === 'renderSvg' || sym.name === 'SvgDriver') {
-    kind = 'svg';
-  } else if (sym.name === 'renderCanvas' || sym.name === 'CanvasDriver') {
-    kind = 'canvas';
-  } else if (/Table/.test(typeName) || /^(toTable|toCsv|toMarkdownTable|createDataTable|exportDelimited|exportContingencyMatrix)$/.test(sym.name)) {
-    kind = 'table';
-  } else if (groupKey.startsWith('themes') || /Theme/.test(typeName)) {
-    kind = 'theme';
-  } else if (groupKey.startsWith('errors') || /Error/.test(typeName)) {
-    kind = 'error';
-  } else if (typeName === 'boolean' || groupKey === 'compute-predicates') {
-    kind = 'boolean';
-  } else if (/MathValue|BigRat/.test(typeName)) {
-    kind = 'math-value';
-  } else if (groupKey === 'data-create' || groupKey === 'data-transform') {
-    kind = 'entity';
-  } else if (groupKey === 'compute-metrics' || groupKey === 'compute-algorithms') {
-    kind = 'metrics';
-  } else if (/string/.test(typeName) && /renderSvg/.test(exampleCode)) {
-    kind = 'svg';
+function buildOutputContract(name, declared, groupKey) {
+  if (/(?<!['"\w])unknown(?!['"\w])/.test(declared.typeName)) {
+    throw new Error(`${name}: declaration trả 'unknown'; khai báo kiểu cụ thể trong package.`);
   }
-
-  if (fields.length === 0) {
-    if (kind === 'scene-ir') {
-      fields = [
-        { name: 'version', type: 'string' },
-        { name: 'width', type: 'number' },
-        { name: 'height', type: 'number' },
-        { name: 'theme', type: 'ThemeId' },
-        { name: 'viewport', type: 'Viewport' },
-        { name: 'layers', type: 'readonly SceneLayer[]' },
-      ];
-    } else if (kind === 'math-value') {
-      fields = [
-        { name: 'value', type: 'number | null' },
-        { name: 'exact', type: 'string', optional: true },
-        { name: 'display', type: 'string' },
-      ];
-    } else if (kind === 'table') {
-      fields = [
-        { name: 'kind', type: "'table'" },
-        { name: 'columns', type: 'readonly TableColumn[]' },
-        { name: 'rows', type: 'readonly Record<string, unknown>[]' },
-      ];
-    }
-  }
-
-  let consumerHint = `Import từ '${pkgName}' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện.`;
-  if (kind === 'scene-ir') {
-    consumerHint = 'Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio.';
-  } else if (kind === 'table') {
-    consumerHint = 'Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book.';
-  } else if (kind === 'svg') {
-    consumerHint = 'Trả về chuỗi <svg> an toàn (không script inline); khuyên dùng SceneIR từ buildScene() khi cần đồng bộ đa nền tảng.';
-  } else if (kind === 'canvas') {
-    consumerHint = 'Vẽ trực tiếp lên CanvasRenderingContext2D (trình duyệt hoặc node-canvas) từ đối tượng SceneIR.';
-  } else if (kind === 'theme') {
-    consumerHint = 'Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables.';
-  } else if (kind === 'metrics' || kind === 'math-value' || kind === 'entity') {
-    consumerHint = 'Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder().';
-  } else if (kind === 'error') {
-    consumerHint = 'Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer).';
-  }
-
+  const kind = outputKindOf(name, declared, groupKey);
   return {
     kind,
-    typeName,
-    fields,
-    consumerHint,
+    typeName: declared.typeName,
+    fields: declared.fields,
+    ...(declared.shape ? { runtime: declared.shape } : {}),
+    consumerHint: CONSUMER_HINTS[kind] ?? 'Giá trị trả về đúng kiểu khai báo của package.',
   };
 }
 
-function buildExpectedOutputCaption(name, outputContract, exampleCode, override) {
-  if (override?.exampleCaption) return override.exampleCaption;
-  if (override?.expectedOutput) return override.expectedOutput;
-  if (outputContract.kind === 'svg' || /renderSvg|SvgDriver/.test(exampleCode)) {
-    return `Đầu vào: tham số mẫu của ${name} → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR).`;
+function buildSignature(name, declared, importSpecifier) {
+  if (declared.kind !== 'function' && declared.kind !== 'class') {
+    return declared.kind === 'const' ? `const ${name}: ${declared.typeName}` : `import type { ${name} } from '${importSpecifier}';`;
   }
-  if (outputContract.kind === 'scene-ir') {
-    return `Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg.`;
+  const params = declared.parameters
+    .map((p) => `${p.name}${p.required ? '' : '?'}: ${p.type}`)
+    .join(', ');
+  return declared.kind === 'class' ? `new ${name}(${params})` : `${name}(${params}): ${declared.typeName}`;
+}
+
+const PREVIEW_CAPTIONS = {
+  svg: 'Kết quả ví dụ: chuỗi SVG (tab SVG).',
+  'scene-ir': 'Kết quả ví dụ: SceneIR v1, xem trước bằng renderer SVG của package.',
+  canvas: 'Kết quả ví dụ: CanvasRenderSummary sau khi vẽ lên target mẫu.',
+  table: 'Kết quả ví dụ: bảng dữ liệu (tab Bảng biểu).',
+};
+const VISUAL_PROMISE_RX = /svg|canvas|sceneir|hình vẽ|minh họa|trực quan|xem tab/i;
+
+function buildExampleCaption(contract, preview, override) {
+  const written = override?.exampleCaption ?? override?.expectedOutput;
+  const visual = preview === 'svg' || preview === 'scene-ir' || preview === 'canvas';
+  if (written && (visual || !VISUAL_PROMISE_RX.test(written))) return written;
+  return PREVIEW_CAPTIONS[preview] ?? `Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ${contract.typeName}.`;
+}
+
+const exampleFailures = [];
+async function detectPreview(libId, name, code) {
+  try {
+    const { result } = await runExample(code);
+    return previewOfResult(result).kind;
+  } catch (error) {
+    exampleFailures.push(`${libId}/${name}: ${error.message}`);
+    return 'data';
   }
-  if (outputContract.kind === 'table' || /table:/.test(exampleCode)) {
-    return `Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu).`;
-  }
-  if (outputContract.kind === 'theme') {
-    return `Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu).`;
-  }
-  if (outputContract.kind === 'error') {
-    return `Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details.`;
-  }
-  if (outputContract.kind === 'boolean') {
-    return `Đầu vào: đối tượng/giá trị kiểm tra → Đầu ra: boolean (true/false) xác định.`;
-  }
-  return `Đầu vào: dữ liệu mẫu → Đầu ra: ${outputContract.typeName} (${outputContract.kind}) bất biến.`;
+}
+
+/** Đường dẫn mà MWE thật sự import API mục tiêu. */
+function importedFrom(code, packageName, name) {
+  return transformImports(code).imports.find((i) => i.imported === name && i.spec.split('/')[0] === packageName)?.spec;
+}
+
+function importSourceOf(packageName, subpath) {
+  return subpath === packageName ? 'package' : `/${subpath.slice(packageName.length + 1)}`;
 }
 
 function extractSymbolsFromDts(dtsPath, kindMap, visited = new Set(), depth = 0) {
@@ -1449,6 +1429,15 @@ function slugify(str) {
     .replace(/^-|-$/g, '');
 }
 
+const manifestEntries = [];
+function emit(fileName, content) {
+  const outputPath = path.join(outDir, fileName);
+  if (!checkMode) fs.writeFileSync(outputPath, content, 'utf8');
+  else if (!fs.existsSync(outputPath) || fs.readFileSync(outputPath, 'utf8') !== content) {
+    generatedFileMismatches.push(`${fileName} is stale; run npm run atlas:sync`);
+  }
+}
+
 for (const meta of LIB_META) {
   const pkgDir = path.join(workspaceRoot, meta.dir);
   const pkgJson = JSON.parse(fs.readFileSync(path.join(pkgDir, 'package.json'), 'utf8'));
@@ -1519,6 +1508,7 @@ for (const meta of LIB_META) {
     : path.join(pkgDir, 'src', 'types');
   const kindMap = buildDtsKindMap(dtsSearchDir);
   const schemaIndex = buildDtsSchemaIndex(dtsSearchDir);
+  const declarations = readPackageDeclarations(pkgDir);
   const sourceModuleIndex = buildSourceModuleIndex(pkgDir);
   const entityClusterIndex = buildEntityClusterIndex(schemaIndex, sourceModuleIndex);
 
@@ -1560,7 +1550,10 @@ for (const meta of LIB_META) {
       const legacyGroupKey = classifyApiSymbol(sym.name, sym.kind, fullSubpath);
       const itemId = `${meta.id}-${slugify(sym.name)}`;
 
-      const generatedExample =
+      const declared = declarations.get(subpath)?.get(sym.name);
+      if (!declared) throw new Error(`${meta.id}: ${sym.name} không có declaration ở subpath ${subpath}`);
+
+      const example =
         override?.exampleCode ??
         generateRealMwe({
           libId: meta.id,
@@ -1569,17 +1562,13 @@ for (const meta of LIB_META) {
           kind: sym.kind,
           subpath: fullSubpath,
           groupKey: legacyGroupKey,
-        }) ??
-        `import { ${sym.name} } from '${fullSubpath}';\n\nreturn { exported: typeof ${sym.name}, from: '${fullSubpath}' };`;
+        });
+      if (!example && declared.kind !== 'type') {
+        exampleFailures.push(`${meta.id}/${sym.name}: thiếu MWE (${declared.kind}) [${fullSubpath}]`);
+      }
+      const exampleCode = example ?? `import type { ${sym.name} } from '${fullSubpath}';`;
 
-      const outputContract = inferOutputContract(
-        sym,
-        legacyGroupKey,
-        pkgJson.name,
-        schemaIndex,
-        generatedExample,
-        override
-      );
+      const outputContract = buildOutputContract(sym.name, declared, legacyGroupKey);
 
       const exportSubpaths = [...(symbolSubpathsMap.get(sym.name) ?? [fullSubpath])].sort((a, b) =>
         a === pkgJson.name ? -1 : b === pkgJson.name ? 1 : a.localeCompare(b)
@@ -1596,15 +1585,16 @@ for (const meta of LIB_META) {
         entityClusterIndex,
         capLookup,
         itemId,
+        taxonomyKey: legacyGroupKey,
       });
       const groupId = `${meta.id}-${classification.groupKey}`;
 
-      const exampleCaption = buildExpectedOutputCaption(
-        sym.name,
-        outputContract,
-        generatedExample,
-        override
-      );
+      const exampleOutput =
+        declared.kind === 'type' || !example ? undefined : await detectPreview(meta.id, sym.name, exampleCode);
+      const exampleCaption =
+        declared.kind === 'type'
+          ? 'Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime.'
+          : buildExampleCaption(outputContract, exampleOutput, override);
 
       const scenarios = Array.isArray(override?.scenarios) && override.scenarios.length > 0
         ? override.scenarios
@@ -1617,14 +1607,6 @@ for (const meta of LIB_META) {
         classification.groupKey,
         outputContract
       );
-      const entryPointRole =
-        sym.kind !== 'type' &&
-        classification.pillar !== 'sdk' &&
-        (Boolean(override) ||
-          /^(solve|compute|create|analyze|simulate|build.*Scene|renderSvg|renderCanvas)/.test(sym.name))
-          ? 'core'
-          : 'helper';
-
       addToDynamicBucket(classification, {
         id: itemId,
         groupId,
@@ -1633,7 +1615,7 @@ for (const meta of LIB_META) {
         kind: sym.kind,
         subpath: canonicalSubpath,
         exportSubpaths,
-        entryPointRole,
+        importSource: importSourceOf(pkgJson.name, importedFrom(exampleCode, pkgJson.name, sym.name) ?? canonicalSubpath),
         semanticIdentity,
         summary:
           override?.summary ??
@@ -1644,13 +1626,16 @@ for (const meta of LIB_META) {
         modules: exportSubpaths.map((sp) => ({ name: sp, purpose: `Subpath export ${sp}` })),
         relatedApis: [],
         syntax: {
-          signature:
-            override?.signature ?? `import { ${sym.name} } from '${canonicalSubpath}';`,
-          parameters: override?.parameters ?? [],
-          ...(outputContract.typeName !== 'unknown' ? { returnType: outputContract.typeName } : {}),
+          signature: buildSignature(sym.name, declared, canonicalSubpath),
+          parameters: declared.parameters.map((p) => ({
+            ...p,
+            description: override?.parameters?.find((o) => o.name === p.name)?.description ?? '',
+          })),
+          ...(declared.kind === 'type' ? {} : { returnType: outputContract.typeName }),
         },
         outputContract,
-        exampleCode: generatedExample,
+        exampleCode,
+        ...(exampleOutput ? { exampleOutput } : {}),
         exampleCaption,
         ...(scenarios ? { scenarios } : {}),
       });
@@ -1672,80 +1657,10 @@ for (const meta of LIB_META) {
 
   // Context instance methods (`ctx.*`) are documented via `Fast*Context` / `createContext` rather than cluttering Group 1 sidebar entries.
 
-  // Ensure any curated MWE symbol not found in d.ts is placed in its classified group
-  for (const [name, override] of Object.entries(mwes)) {
-    if (seenSymbols.has(name)) continue;
-    seenSymbols.add(name);
-    const itemId = `${meta.id}-${slugify(name)}`;
-    const legacyGroupKey = classifyApiSymbol(name, 'function', pkgJson.name);
-    const syntheticSym = {
-      name,
-      kind: 'function',
-      returnType: '',
-      signatureText: override.signature ?? '',
-    };
-    const outputContract = inferOutputContract(
-      syntheticSym,
-      legacyGroupKey,
-      pkgJson.name,
-      schemaIndex,
-      override.exampleCode,
-      override
-    );
-    const classification = classifyApiOptionC({
-      libId: meta.id,
-      name,
-      kind: 'function',
-      subpath: pkgJson.name,
-      outputContract,
-      sourceModuleIndex,
-      entityClusterIndex,
-      capLookup,
-      itemId,
-    });
-    const groupId = `${meta.id}-${classification.groupKey}`;
-    const exampleCaption = buildExpectedOutputCaption(
-      name,
-      outputContract,
-      override.exampleCode,
-      override
-    );
-    const scenarios =
-      Array.isArray(override.scenarios) && override.scenarios.length > 0
-        ? override.scenarios
-        : undefined;
-    const semanticIdentity = buildSemanticIdentity(
-      meta.id,
-      name,
-      'function',
-      classification.groupKey,
-      outputContract
-    );
-
-    addToDynamicBucket(classification, {
-      id: itemId,
-      groupId,
-      name,
-      title: override.title,
-      kind: 'function',
-      subpath: pkgJson.name,
-      exportSubpaths: [pkgJson.name],
-      entryPointRole: 'core',
-      semanticIdentity,
-      summary: override.summary,
-      definition: override.definition ?? override.summary,
-      modules: [{ name: pkgJson.name, purpose: 'Core & Drivers API' }],
-      relatedApis: [],
-      syntax: {
-        signature: override.signature ?? name,
-        parameters: override.parameters ?? [],
-        ...(outputContract.typeName !== 'unknown' ? { returnType: outputContract.typeName } : {}),
-      },
-      outputContract,
-      exampleCode: override.exampleCode,
-      exampleCaption,
-      ...(scenarios ? { scenarios } : {}),
-    });
+  // Registry chỉ được chứa export public thật.
+  const unknownMwes = Object.keys(mwes).filter((name) => !seenSymbols.has(name));
+  if (unknownMwes.length) {
+    throw new Error(`${meta.id}: MWE registry trỏ tới symbol không export: ${unknownMwes.join(', ')}`);
   }
 
   const computeGroups = orderComputeGroups(
@@ -1826,7 +1741,7 @@ for (const meta of LIB_META) {
     ).length,
     typeCount: allPublicItems.filter((it) => it.kind === 'type').length,
     internalCount: internalItems.length,
-    visualExampleCount: allPublicItems.filter((it) => /renderSvg|SvgDriver/.test(it.exampleCode)).length,
+    visualExampleCount: allPublicItems.filter((it) => ['svg', 'scene-ir', 'canvas'].includes(it.exampleOutput)).length,
     handwrittenMweCount: allPublicItems.filter((it) => Boolean(mwes[it.name])).length,
     exampleCount: examples.length,
   };
@@ -1868,18 +1783,22 @@ for (const meta of LIB_META) {
     ],
   };
 
+  manifestEntries.push({
+    id: meta.id,
+    name: meta.displayName,
+    packageName: pkgJson.name,
+    version: pkgJson.version,
+    description: meta.description,
+    runtimeApiCount: allPublicItems.filter((it) => it.kind !== 'type').length,
+    typeCount: stats.typeCount,
+    internalCount: stats.internalCount,
+  });
+
   const tsContent = `import type { JsLibrary } from '../../types/atlas';
 
 export const ${meta.exportName}: JsLibrary = ${JSON.stringify(libraryObj, null, 2)};
 `;
-  const outputPath = path.join(outDir, `${meta.id}.ts`);
-  if (checkMode) {
-    if (!fs.existsSync(outputPath) || fs.readFileSync(outputPath, 'utf8') !== tsContent) {
-      generatedFileMismatches.push(`${meta.id}.ts is stale; run npm run atlas:sync`);
-    }
-  } else {
-    fs.writeFileSync(outputPath, tsContent, 'utf8');
-  }
+  emit(`${meta.id}.ts`, tsContent);
   const distSummary = computeGroups.map((g) => `${g.name.split(' ')[0]}:${g.items.length}`).join(' | ');
   const warnSuffix =
     (millerWarnings.length ? ` [MILLER>15: ${millerWarnings.map((g) => `${g.name}(${g.items.length})`).join(', ')}]` : '') +
@@ -1887,6 +1806,30 @@ export const ${meta.exportName}: JsLibrary = ${JSON.stringify(libraryObj, null, 
   console.log(
     `Synced ${meta.id}.ts -> Compute[${computeGroups.length} nhóm: ${distSummary}] | Graphics[${graphicsGroups.reduce((a, g) => a + g.items.length, 0)}] | SDK[${sdkGroups.reduce((a, g) => a + g.items.length, 0)}] + internal:${internalItems.length}${warnSuffix}`
   );
+}
+
+emit(
+  'manifest.ts',
+  `// Sinh tự động bởi scripts/sync-js-libraries.mjs — không sửa tay.
+export interface LibraryManifestEntry {
+  id: string;
+  name: string;
+  packageName: string;
+  version: string;
+  description: string;
+  runtimeApiCount: number;
+  typeCount: number;
+  internalCount: number;
+}
+
+export const LIBRARY_MANIFEST: readonly LibraryManifestEntry[] = ${JSON.stringify(manifestEntries, null, 2)};
+`
+);
+
+if (exampleFailures.length > 0) {
+  console.error(`\n${exampleFailures.length} MWE không chạy được:`);
+  for (const failure of exampleFailures) console.error(`  - ${failure}`);
+  process.exitCode = 1;
 }
 
 if (generatedFileMismatches.length > 0) {

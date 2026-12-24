@@ -6,7 +6,7 @@ const AREA_IMPORTS = `import {
   createFunction,
   solveEquation,
 } from 'fastcalc';
-import { axesLayer, createSceneBuilder } from 'fastcalc/ir';
+import { axesLayer, createSceneBuilder, fitViewport } from 'fastcalc/ir';
 import { renderSvg } from 'fastcalc/svg';`;
 
 const AREA_COMPUTE_CORE = `// Bài toán: Tính và biểu diễn diện tích hình phẳng giới hạn bởi
@@ -57,7 +57,7 @@ const gBetween = computeValueTable(g, { range: [a, b], steps: 60 }).rows
   .reverse();
 
 const regionPoints = [...fBetween, ...gBetween];
-const bounds = { minX: -0.8, maxX: 4.0, minY: -0.8, maxY: 4.6 };
+const bounds = { x: [-0.8, 4.0], y: [-0.8, 4.6] };
 
 const builder = createSceneBuilder({
   width: 680,
@@ -65,7 +65,7 @@ const builder = createSceneBuilder({
   theme: 'sgk-vietnam',
 });
 builder.setViewport(bounds, { padding: 44 });
-const vp = builder.build().viewport;
+const vp = fitViewport(bounds, { width: 680, height: 440, padding: 44 });
 
 builder
   .addLayer(axesLayer(vp, 'sgk-vietnam'))
@@ -98,7 +98,7 @@ builder
   ]);
 
 const scene = builder.build();
-const svg = renderSvg(scene, { theme: 'sgk-vietnam', includeBackground: true });
+const svg = renderSvg(scene, { themeId: 'sgk-vietnam' });
 
 return {
   range: [a, b],

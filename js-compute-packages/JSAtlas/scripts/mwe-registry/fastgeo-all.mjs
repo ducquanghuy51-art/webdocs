@@ -13,12 +13,6 @@ return { releaseDate: VERSION_DATE };`,
 requireVersion('2.0.0');
 return { satisfied: true, current: VERSION };`,
 
-  configureGlobal: `import { configureGlobal, getGlobalSetup } from 'fastgeo';
-
-const updated = configureGlobal({ locale: 'vi', theme: 'sgk-vietnam', tolerance: 1e-7 });
-const active = getGlobalSetup();
-return { locale: updated.locale, theme: active.theme, tolerance: active.tolerance };`,
-
   getGlobalSetup: `import { getGlobalSetup } from 'fastgeo';
 
 const setup = getGlobalSetup();
@@ -49,57 +43,65 @@ defaultContext.delete('DefPt');
 return { hadDefPt: exists, afterDelete: defaultContext.has('DefPt') };`,
 
   // 2. Core Entities & Constructions (20)
-  createPoint: `import { createPoint } from 'fastgeo';
+  createPoint: `import { buildScene } from 'fastgeo/ir';
+import { createPoint } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const P = createPoint('P', 2.5, 4.0);
 const Q = createPoint({ id: 'Q', x: -1.5, y: 2.0, z: 3.0 });
-return { p2d: [P.x, P.y], q3d: [Q.x, Q.y, Q.z], svg: renderSvg([P, Q]) };`,
+return { p2d: [P.x, P.y], q3d: [Q.x, Q.y, Q.z], svg: renderSvg(buildScene([P, Q])) };`,
 
-  createLine: `import { createLine, createPoint } from 'fastgeo';
+  createLine: `import { buildScene } from 'fastgeo/ir';
+import { createLine, createPoint } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const A = createPoint('A', -2, 1);
 const B = createPoint('B', 4, 3);
 const seg = createLine('AB', A, B, { segment: true });
-return { length: seg.length, slope: seg.slope, svg: renderSvg([A, B, seg]) };`,
+return { length: seg.length, slope: seg.slope, svg: renderSvg(buildScene([A, B, seg])) };`,
 
-  createCircle: `import { createCircle, createPoint } from 'fastgeo';
+  createCircle: `import { buildScene } from 'fastgeo/ir';
+import { createCircle, createPoint } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const O = createPoint('O', 1, 2);
 const c = createCircle('cO', O, 3.5);
-return { center: [c.center.x, c.center.y], radius: c.radius, circumference: c.circumference, svg: renderSvg([O, c]) };`,
+return { center: [c.center.x, c.center.y], radius: c.radius, circumference: c.circumference, svg: renderSvg(buildScene([O, c])) };`,
 
-  createArc: `import { createArc } from 'fastgeo';
+  createArc: `import { buildScene } from 'fastgeo/ir';
+import { createArc } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const arc = createArc('Arc1', [0, 0], 4, 0, Math.PI * 0.75);
-return { radius: arc.radius, length: arc.length, svg: renderSvg([arc]) };`,
+return { radius: arc.radius, length: arc.length, svg: renderSvg(buildScene([arc])) };`,
 
-  createSector: `import { createSector } from 'fastgeo';
+  createSector: `import { buildScene } from 'fastgeo/ir';
+import { createSector } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const sec = createSector('Sec1', [1, 1], 5, 0, Math.PI / 3);
-return { radius: sec.radius, area: sec.area, svg: renderSvg([sec]) };`,
+return { radius: sec.radius, area: sec.area, svg: renderSvg(buildScene([sec])) };`,
 
-  createTriangle: `import { createTriangle } from 'fastgeo';
+  createTriangle: `import { buildScene } from 'fastgeo/ir';
+import { createTriangle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('Tri1', [0, 0], [5, 0], [1.5, 3.5]);
-return { area: tri.area, perimeter: tri.perimeter, sides: tri.sides, svg: renderSvg([tri]) };`,
+return { area: tri.area, perimeter: tri.perimeter, sides: tri.sides, svg: renderSvg(buildScene([tri])) };`,
 
-  createVector: `import { createVector } from 'fastgeo';
+  createVector: `import { buildScene } from 'fastgeo/ir';
+import { createVector } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const v = createVector('v1', 3, 4, { origin: [1, 1] });
-return { dx: v.dx, dy: v.dy, magnitude: v.magnitude, svg: renderSvg([v]) };`,
+return { dx: v.dx, dy: v.dy, magnitude: v.magnitude, svg: renderSvg(buildScene([v])) };`,
 
-  createConic: `import { createConic } from 'fastgeo';
+  createConic: `import { buildScene } from 'fastgeo/ir';
+import { createConic } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const el = createConic({ id: 'E1', conicType: 'ellipse', center: [0, 0], semiMajor: 5, semiMinor: 3, rotation: 0.2 });
-return { conicType: el.conicType, eccentricity: el.eccentricity, svg: renderSvg([el]) };`,
+return { conicType: el.conicType, eccentricity: el.eccentricity, svg: renderSvg(buildScene([el])) };`,
 
   createPlane: `import { createPlane } from 'fastgeo';
 
@@ -111,115 +113,130 @@ return { normal: pl.normal, d: pl.d, equation: pl.equation };`,
 const sp = createSphere('S1', [0, 1, -2], 3);
 return { radius: sp.radius, volume: sp.volume, surfaceArea: sp.surfaceArea };`,
 
-  createMidpoint: `import { createMidpoint, createPoint } from 'fastgeo';
+  createMidpoint: `import { buildScene } from 'fastgeo/ir';
+import { createMidpoint, createPoint } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const A = createPoint('A', -2, 0);
 const B = createPoint('B', 6, 4);
 const M = createMidpoint('M', A, B);
-return { midpoint: [M.x, M.y], svg: renderSvg([A, B, M]) };`,
+return { midpoint: [M.x, M.y], svg: renderSvg(buildScene([A, B, M])) };`,
 
-  createDivideSegment: `import { createDivideSegment, createPoint } from 'fastgeo';
+  createDivideSegment: `import { buildScene } from 'fastgeo/ir';
+import { createDivideSegment, createPoint } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const P = createPoint('P', 0, 0);
 const Q = createPoint('Q', 9, 3);
 const D = createDivideSegment('D', P, Q, 1 / 3);
-return { point: [D.x, D.y], svg: renderSvg([P, Q, D]) };`,
+return { point: [D.x, D.y], svg: renderSvg(buildScene([P, Q, D])) };`,
 
-  createAngleBisector: `import { createAngleBisector } from 'fastgeo';
+  createAngleBisector: `import { buildScene } from 'fastgeo/ir';
+import { createAngleBisector } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const bis = createAngleBisector('bisB', [4, 0], [0, 0], [0, 3]);
-return { slope: bis.slope, angleRad: bis.angleRad, svg: renderSvg([bis]) };`,
+return { slope: bis.slope, angleRad: bis.angleRad, svg: renderSvg(buildScene([bis])) };`,
 
-  createPerpendicularLine: `import { createLine, createPerpendicularLine, createPoint } from 'fastgeo';
+  createPerpendicularLine: `import { buildScene } from 'fastgeo/ir';
+import { createLine, createPerpendicularLine, createPoint } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const base = createLine('L0', [0, 0], [4, 2]);
 const P = createPoint('P', 1, 4);
 const perp = createPerpendicularLine('Lperp', base, P);
-return { baseSlope: base.slope, perpSlope: perp.slope, svg: renderSvg([base, P, perp]) };`,
+return { baseSlope: base.slope, perpSlope: perp.slope, svg: renderSvg(buildScene([base, P, perp])) };`,
 
-  createRealizedTriangle: `import { createRealizedTriangle } from 'fastgeo';
+  createRealizedTriangle: `import { buildScene } from 'fastgeo/ir';
+import { createRealizedTriangle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createRealizedTriangle('T345', 3, 4, 5);
-return { sides: tri.sides, area: tri.area, svg: renderSvg([tri]) };`,
+return { sides: tri.sides, area: tri.area, svg: renderSvg(buildScene([tri])) };`,
 
-  createPointCoordinates: `import { createPointCoordinates, createTriangle } from 'fastgeo';
+  createPointCoordinates: `import { buildScene } from 'fastgeo/ir';
+import { createPointCoordinates, createTriangle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [6, 0], [2, 4]);
 const P = createPointCoordinates('P', tri, [1, 2, 1], 'barycentric');
-return { coords: [P.x, P.y], svg: renderSvg([tri, P]) };`,
+return { coords: [P.x, P.y], svg: renderSvg(buildScene([tri, P])) };`,
 
-  createTriangleCenter: `import { createTriangle, createTriangleCenter } from 'fastgeo';
+  createTriangleCenter: `import { buildScene } from 'fastgeo/ir';
+import { createTriangle, createTriangleCenter } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [6, 0], [1.5, 4.5]);
 const G = createTriangleCenter('G', tri, 'centroid');
 const O = createTriangleCenter('O', tri, 'circumcenter');
-return { centroid: [G.x, G.y], circumcenter: [O.x, O.y], svg: renderSvg([tri, G, O]) };`,
+return { centroid: [G.x, G.y], circumcenter: [O.x, O.y], svg: renderSvg(buildScene([tri, G, O])) };`,
 
-  createSpecialCircle: `import { createSpecialCircle, createTriangle } from 'fastgeo';
+  createSpecialCircle: `import { buildScene } from 'fastgeo/ir';
+import { createSpecialCircle, createTriangle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [5, 0], [2, 4]);
 const inc = createSpecialCircle('inc', tri, 'incircle');
-return { center: [inc.center.x, inc.center.y], radius: inc.radius, svg: renderSvg([tri, inc]) };`,
+return { center: [inc.center.x, inc.center.y], radius: inc.radius, svg: renderSvg(buildScene([tri, inc])) };`,
 
-  createTheoremLine: `import { createTheoremLine, createTriangle } from 'fastgeo';
+  createTheoremLine: `import { buildScene } from 'fastgeo/ir';
+import { createTheoremLine, createTriangle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [6, 0], [1.2, 4.2]);
 const euler = createTheoremLine('Euler', tri, 'euler');
-return { equation: euler.equation, svg: renderSvg([tri, euler]) };`,
+return { equation: euler.equation, svg: renderSvg(buildScene([tri, euler])) };`,
 
-  createConjugatePoint: `import { createConjugatePoint, createTriangle } from 'fastgeo';
+  createConjugatePoint: `import { buildScene } from 'fastgeo/ir';
+import { createConjugatePoint, createTriangle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [6, 0], [2, 5]);
 const iso = createConjugatePoint('P_iso', { triangle: tri, point: [2.2, 1.5] }, 'isogonal');
-return { conjugate: [iso.x, iso.y], svg: renderSvg([tri, iso]) };`,
+return { conjugate: [iso.x, iso.y], svg: renderSvg(buildScene([tri, iso])) };`,
 
   // 3. Transformations & Formatting (7)
-  translate: `import { createTriangle, translate } from 'fastgeo';
+  translate: `import { buildScene } from 'fastgeo/ir';
+import { createTriangle, translate } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('T1', [0, 0], [3, 0], [1, 2]);
 const shifted = translate(tri, 4, 1.5);
-return { originalArea: tri.area, shiftedArea: shifted.area, svg: renderSvg([tri, shifted]) };`,
+return { originalArea: tri.area, shiftedArea: shifted.area, svg: renderSvg(buildScene([tri, shifted])) };`,
 
-  rotate: `import { createLine, rotate } from 'fastgeo';
+  rotate: `import { buildScene } from 'fastgeo/ir';
+import { createLine, rotate } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const seg = createLine('S1', [1, 0], [4, 0], { segment: true });
 const rotated = rotate(seg, Math.PI / 3, [1, 0]);
-return { p2: [rotated.p2.x, rotated.p2.y], svg: renderSvg([seg, rotated]) };`,
+return { p2: [rotated.p2.x, rotated.p2.y], svg: renderSvg(buildScene([seg, rotated])) };`,
 
-  reflect: `import { createLine, createPoint, reflect } from 'fastgeo';
+  reflect: `import { buildScene } from 'fastgeo/ir';
+import { createLine, createPoint, reflect } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const axis = createLine('Axis', [0, 0], [1, 1]);
 const P = createPoint('P', 3, 1);
 const Pprime = reflect(P, axis);
-return { reflected: [Pprime.x, Pprime.y], svg: renderSvg([axis, P, Pprime]) };`,
+return { reflected: [Pprime.x, Pprime.y], svg: renderSvg(buildScene([axis, P, Pprime])) };`,
 
-  homothety: `import { createCircle, homothety } from 'fastgeo';
+  homothety: `import { buildScene } from 'fastgeo/ir';
+import { createCircle, homothety } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const c1 = createCircle('C1', [2, 1], 1.5);
 const c2 = homothety(c1, [0, 0], 2);
-return { r1: c1.radius, r2: c2.radius, c2Center: [c2.center.x, c2.center.y], svg: renderSvg([c1, c2]) };`,
+return { r1: c1.radius, r2: c2.radius, c2Center: [c2.center.x, c2.center.y], svg: renderSvg(buildScene([c1, c2])) };`,
 
-  invert: `import { createCircle, createPoint, invert } from 'fastgeo';
+  invert: `import { buildScene } from 'fastgeo/ir';
+import { createCircle, createPoint, invert } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const invC = createCircle('Inv', [0, 0], 3);
 const P = createPoint('P', 6, 0);
 const Pinv = invert(P, invC);
-return { inverted: [Pinv.x, Pinv.y], svg: renderSvg([invC, P, Pinv]) };`,
+return { inverted: [Pinv.x, Pinv.y], svg: renderSvg(buildScene([invC, P, Pinv])) };`,
 
   transformGeo: `import { createPoint, transformGeo } from 'fastgeo';
 
@@ -294,36 +311,40 @@ const tri = createTriangle('ABC', [0, 0], [6, 0], [0, 6]);
 const bary = toBarycentric(tri, [2, 2]);
 return { barycentric: bary };`,
 
-  computeBitangents: `import { computeBitangents, createCircle } from 'fastgeo';
+  computeBitangents: `import { buildScene } from 'fastgeo/ir';
+import { computeBitangents, createCircle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const c1 = createCircle('C1', [-3, 0], 1.5);
 const c2 = createCircle('C2', [3, 0], 2.5);
 const lines = computeBitangents(c1, c2);
-return { bitangentCount: lines.length, svg: renderSvg([c1, c2, ...lines]) };`,
+return { bitangentCount: lines.length, svg: renderSvg(buildScene([c1, c2, ...lines])) };`,
 
-  computeLocusSamples: `import { computeLocusSamples } from 'fastgeo';
+  computeLocusSamples: `import { buildScene } from 'fastgeo/ir';
+import { computeLocusSamples } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const pts = computeLocusSamples((t) => [3 * Math.cos(t), 2 * Math.sin(t)], [0, Math.PI], 12);
-return { sampleCount: pts.length, first: [pts[0].x, pts[0].y], svg: renderSvg(pts) };`,
+return { sampleCount: pts.length, first: [pts[0].x, pts[0].y], svg: renderSvg(buildScene(pts)) };`,
 
-  computeRadicalAxis: `import { computeRadicalAxis, createCircle } from 'fastgeo';
+  computeRadicalAxis: `import { buildScene } from 'fastgeo/ir';
+import { computeRadicalAxis, createCircle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const c1 = createCircle('C1', [-2, 0], 2.5);
 const c2 = createCircle('C2', [2, 0], 1.5);
 const axis = computeRadicalAxis(c1, c2);
-return { equation: axis.equation, svg: renderSvg([c1, c2, axis]) };`,
+return { equation: axis.equation, svg: renderSvg(buildScene([c1, c2, axis])) };`,
 
-  computeRadicalCenter: `import { computeRadicalCenter, createCircle } from 'fastgeo';
+  computeRadicalCenter: `import { buildScene } from 'fastgeo/ir';
+import { computeRadicalCenter, createCircle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const c1 = createCircle('C1', [0, 0], 2);
 const c2 = createCircle('C2', [4, 0], 2);
 const c3 = createCircle('C3', [2, 3], 1.5);
 const rc = computeRadicalCenter(c1, c2, c3);
-return { radicalCenter: [rc.x, rc.y], svg: renderSvg([c1, c2, c3, rc]) };`,
+return { radicalCenter: [rc.x, rc.y], svg: renderSvg(buildScene([c1, c2, c3, rc])) };`,
 
   computeSweep: `import { computeSweep } from 'fastgeo';
 
@@ -438,14 +459,6 @@ const layer = legendLayer([
 ], vp);
 return { layerId: layer.id, primitiveCount: layer.primitives.length };`,
 
-  buildScene: `import { createCircle, createTriangle } from 'fastgeo';
-import { buildScene } from 'fastgeo/ir';
-
-const tri = createTriangle('ABC', [0, 0], [4, 0], [1, 3]);
-const c = createCircle('C', [2, 1], 2.2);
-const scene = buildScene([tri, c], { title: 'Triangle & Circle', theme: 'sgk-vietnam' });
-return { title: scene.title, layerCount: scene.layers.length };`,
-
   createSceneBuilder: `import { createSceneBuilder } from 'fastgeo/ir';
 import { renderSvg } from 'fastgeo/svg';
 
@@ -463,15 +476,6 @@ const scene = createFigure({ title: 'Triangle ABC', bounds: { x: [-1, 5], y: [-1
   .addCircle({ id: 'A', center: [0, 0], radiusPx: 4, fill: '#b91c1c' })
   .build();
 return { svg: new SvgDriver().renderToString(scene) };`,
-
-  hitTestScene: `import { createFigure, hitTestScene, toViewportPoint } from 'fastgeo/ir';
-
-const scene = createFigure({ bounds: { x: [-2, 6], y: [-2, 6] } })
-  .addCircle({ id: 'VertexA', center: [1, 2], radiusPx: 6, fill: '#1d4ed8' })
-  .build();
-const ptPx = toViewportPoint(scene.viewport, [1, 2]);
-const hit = hitTestScene(scene, ptPx, 10);
-return { hitId: hit.hit?.id ?? null, distance: hit.distance };`,
 
   getSceneLatexLabels: `import { createFigure, getSceneLatexLabels } from 'fastgeo/ir';
 
@@ -519,53 +523,6 @@ const layer = labelLayer([
 return { layerId: layer.id, count: layer.primitives.length };`,
 
   // 6. Drivers (SVG & Canvas) (4)
-  SvgDriver: `import { createCircle, createTriangle } from 'fastgeo';
-import { buildScene } from 'fastgeo/ir';
-import { SvgDriver } from 'fastgeo/svg';
-
-const driver = new SvgDriver({ theme: 'sgk-vietnam', includeBackground: true });
-const scene = buildScene([createTriangle('T', [0, 0], [5, 0], [2, 3]), createCircle('C', [2.5, 1], 1.5)]);
-const svg = driver.renderToString(scene);
-return { length: svg.length, startsWithSvg: svg.startsWith('<svg') };`,
-
-  renderSvg: `import { createTriangle } from 'fastgeo';
-import { renderSvg } from 'fastgeo/svg';
-
-const tri = createTriangle('ABC', [0, 0], [4, 0], [1, 3]);
-const svg = renderSvg([tri], { theme: 'sgk-vietnam' });
-return { length: svg.length, hasPathOrPoly: svg.includes('<path') || svg.includes('<polygon') };`,
-
-  CanvasDriver: `import { createCircle } from 'fastgeo';
-import { CanvasDriver } from 'fastgeo/canvas';
-
-const ops = [];
-const mockCtx = {
-  fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: 'left', textBaseline: 'alphabetic',
-  save() {}, restore() {}, setTransform() {}, clearRect() {},
-  beginPath() {}, closePath() {}, moveTo() {}, lineTo() {},
-  arc() { ops.push('arc'); }, rect() {}, clip() {},
-  fill() {}, stroke() { ops.push('stroke'); },
-  fillRect() {}, strokeRect() {}, fillText() {}, setLineDash() {},
-};
-const driver = new CanvasDriver({ theme: 'sgk-vietnam' });
-const summary = driver.render([createCircle('C', [0, 0], 2)], mockCtx);
-return { drawnOps: ops.length, primitivesDrawn: summary.primitivesDrawn };`,
-
-  renderCanvas: `import { createTriangle } from 'fastgeo';
-import { renderCanvas } from 'fastgeo/canvas';
-
-const calls = [];
-const mockCtx = {
-  fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: 'left', textBaseline: 'alphabetic',
-  save() {}, restore() {}, setTransform() {}, clearRect() {},
-  beginPath() {}, closePath() {}, moveTo() { calls.push('moveTo'); }, lineTo() { calls.push('lineTo'); },
-  arc() {}, rect() {}, clip() {},
-  fill() {}, stroke() {}, fillRect() {}, strokeRect() {}, fillText() {}, setLineDash() {},
-};
-const summary = renderCanvas([createTriangle('T', [0, 0], [4, 0], [2, 3])], mockCtx, { dpr: 1 });
-return { moveAndLineCalls: calls.length, primitivesDrawn: summary.primitivesDrawn };`,
-
-  // 7. Themes (10)
   THEME_IDS: `import { THEME_IDS } from 'fastgeo/themes';
 
 return { count: THEME_IDS.length, ids: THEME_IDS };`,

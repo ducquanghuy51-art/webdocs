@@ -1,5 +1,13 @@
 /// <reference lib="webworker" />
 
+import {
+  ContractError,
+  assertCanvasSummary,
+  assertSceneIr,
+  assertSvgDocument,
+  previewOfResult,
+} from './outputContract.mjs';
+
 type ModuleLoader = () => Promise<Record<string, unknown>>;
 
 const MODULE_LOADERS: Record<string, ModuleLoader> = {
@@ -203,9 +211,6 @@ function extractMetrics(value: unknown): Array<{ label: string; value: string }>
   if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
   const rec = value as Record<string, unknown>;
   const keys = Object.keys(rec);
-  if (keys.length === 1 && keys[0] === 'exported') return undefined;
-  if (keys.length === 2 && 'method' in rec && 'type' in rec) return undefined;
-
   const metrics: Array<{ label: string; value: string }> = [];
   for (const [k, v] of Object.entries(rec)) {
     if (k === 'svg' || k === 'html' || k === 'table' || k === 'markdown') continue;
@@ -218,27 +223,45 @@ function extractMetrics(value: unknown): Array<{ label: string; value: string }>
   return metrics.length > 0 ? metrics : undefined;
 }
 
-function isSceneIrObject(val: unknown): boolean {
-  if (!val || typeof val !== 'object' || Array.isArray(val)) return false;
-  const rec = val as Record<string, unknown>;
-  return (
-    rec.kind === 'scene' ||
-    (Array.isArray(rec.layers) && (rec.bounds !== undefined || rec.viewport !== undefined || rec.width !== undefined)) ||
-    (Array.isArray(rec.primitives) && rec.bounds !== undefined)
-  );
+/** Kết quả chỉ chứng minh export tồn tại (chuỗi `typeof`), không phải một phép tính. */
+function isExportSmoke(value: unknown): boolean {
+  if (value === 'function') return true;
+  if (!value || typeof value !== 'object') return false;
+  const values = Object.values(value as Record<string, unknown>);
+  return values.length > 0 && values.every((v) => v === 'function');
 }
 
-self.onmessage = async (event: MessageEvent<{ id: number; code: string; theme?: string }>) => {
-  const { id, code, theme } = event.data;
+async function renderScene(scene: unknown, packageId: string, themeId: string | undefined): Promise<string> {
+  const svgMod = await MODULE_LOADERS[`${packageId}/svg`]();
+  const renderSvg = svgMod.renderSvg as (s: unknown, options?: { themeId: string }) => string;
+  let svg: string;
+  try {
+    svg = renderSvg(scene, themeId ? { themeId } : undefined);
+  } catch (error) {
+    // Envelope đã hợp lệ nên renderer từ chối do nội dung layer: chỉ rõ các kind để chẩn đoán.
+    const kinds = [...new Set((scene as { layers: { kind: string }[] }).layers.map((layer) => layer.kind))];
+    throw new ContractError(
+      'UNSUPPORTED_LAYER',
+      'scene.layers',
+      `${packageId}/svg không vẽ được scene có layer [${kinds.join(', ')}]: ${error instanceof Error ? error.message : String(error)}`
+    );
+  }
+  assertSvgDocument(svg, 'renderSvg(scene)');
+  return svg;
+}
+
+self.onmessage = async (
+  event: MessageEvent<{ id: number; code: string; packageId: string; theme?: string }>
+) => {
+  const { id, code, packageId, theme } = event.data;
   const start = performance.now();
 
   try {
-    const effectiveCode =
-      theme && theme !== 'auto'
-        ? code.replace(/(\btheme\s*:\s*)(['"])([^'"]+)\2/g, `$1${JSON.stringify(theme)}`)
-        : code;
+    if (!MODULE_LOADERS[packageId]) {
+      throw new ContractError('UNKNOWN_PACKAGE', 'packageId', `không có package '${packageId}'`);
+    }
 
-    const { specifiers, body } = transformImports(effectiveCode);
+    const { specifiers, body } = transformImports(code);
     const modules: Record<string, Record<string, unknown>> = {};
 
     for (const spec of specifiers) {
@@ -274,41 +297,31 @@ self.onmessage = async (event: MessageEvent<{ id: number; code: string; theme?: 
         : rawResult;
     const durationMs = Math.round((performance.now() - start) * 100) / 100;
 
+    // Chỉ nhận SceneIR v1 chuẩn tắc của đúng package; shape khác là lỗi, không đoán.
+    const preview = previewOfResult(result);
     let svg: string | undefined;
     let sceneIr: unknown;
     let table: { headers: string[]; rows: string[][] } | undefined;
 
-    if (typeof result === 'string') {
-      const trimmed = result.trim();
-      if (trimmed.startsWith('<svg')) svg = result;
-      else table = parseMarkdownTable(trimmed);
-    } else if (result && typeof result === 'object') {
-      const rec = result as Record<string, unknown>;
-      if (typeof rec.svg === 'string') svg = rec.svg;
-      if (isSceneIrObject(rec)) sceneIr = rec;
-      else if (isSceneIrObject(rec.scene)) sceneIr = rec.scene;
-      if (typeof rec.table === 'string') table = parseMarkdownTable(rec.table);
-      else if (typeof rec.markdown === 'string') table = parseMarkdownTable(rec.markdown);
+    if (preview.scene !== undefined) {
+      assertSceneIr(preview.scene, packageId);
+      sceneIr = preview.scene;
+    }
+    if (preview.summary !== undefined) assertCanvasSummary(preview.summary);
+    if (preview.svg !== undefined) {
+      assertSvgDocument(preview.svg, 'return.svg');
+      svg = preview.svg;
+    }
+    if (sceneIr !== undefined && (svg === undefined || theme)) {
+      svg = await renderScene(sceneIr, packageId, theme);
     }
 
-    // If a SceneIR is returned and a theme override is requested (or svg wasn't explicitly returned), render via <pkg>/svg
-    if (sceneIr && (!svg || (theme && theme !== 'auto'))) {
-      const rootPkg = specifiers[0]?.split('/')[0];
-      const svgLoader = rootPkg ? MODULE_LOADERS[`${rootPkg}/svg`] : undefined;
-      if (svgLoader) {
-        try {
-          const svgMod = await svgLoader();
-          if (typeof svgMod.renderSvg === 'function') {
-            svg = (svgMod.renderSvg as (s: unknown, opts?: Record<string, unknown>) => string)(
-              sceneIr,
-              theme && theme !== 'auto' ? { theme, includeBackground: true } : { includeBackground: true }
-            );
-          }
-        } catch {
-          // Keep original svg if theme re-render is unsupported
-        }
-      }
-    }
+    const text =
+      typeof result === 'string'
+        ? result
+        : ((result as { table?: unknown; markdown?: unknown } | null | undefined)?.table ??
+          (result as { markdown?: unknown } | null | undefined)?.markdown);
+    if (typeof text === 'string') table = parseMarkdownTable(text.trim());
 
     const swatchesList = extractSwatches(result);
     const swatches = swatchesList.length > 0 ? swatchesList : undefined;
@@ -319,6 +332,7 @@ self.onmessage = async (event: MessageEvent<{ id: number; code: string; theme?: 
       id,
       ok: true,
       durationMs,
+      previewKind: isExportSmoke(result) ? 'export-smoke' : preview.kind,
       svg,
       sceneIr,
       sceneIrJson,
@@ -329,12 +343,13 @@ self.onmessage = async (event: MessageEvent<{ id: number; code: string; theme?: 
     });
   } catch (err) {
     const durationMs = Math.round((performance.now() - start) * 100) / 100;
-    const errorObj = err as { code?: string; message?: string; name?: string };
+    const errorObj = err as { code?: string; field?: string; operation?: string; message?: string; name?: string };
     self.postMessage({
       id,
       ok: false,
       durationMs,
       errorCode: errorObj?.code,
+      errorField: errorObj?.field ?? errorObj?.operation,
       errorName: errorObj?.name ?? 'Error',
       errorMessage: errorObj?.message ?? String(err),
     });

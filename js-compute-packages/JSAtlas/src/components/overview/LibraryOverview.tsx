@@ -1,7 +1,7 @@
 import { AlertTriangle, BookOpen, CheckCircle2, ChevronRight, Compass, LayoutGrid } from 'lucide-react';
 import {
   countLibraryGroups,
-  countLibraryItems,
+  countRuntimeApis,
   countMajorGroupItems,
 } from '../../data/libraries';
 import type { JsApiItem, JsLibrary } from '../../types/atlas';
@@ -14,20 +14,8 @@ function pickFeaturedItem(library: JsLibrary): JsApiItem | undefined {
     .flatMap((mg) => mg.groups)
     .flatMap((grp) => grp.items);
 
-  const svgItem = publicItems.find((it) =>
-    /(renderSvg|SvgDriver|fig\.render|svg:)/.test(it.exampleCode)
-  );
-  if (svgItem) return svgItem;
-
-  const realItem = publicItems.find(
-    (it) =>
-      it.kind !== 'type' &&
-      it.exampleCode.trim().length > 0 &&
-      !/exported:\s*typeof|method:\s*'[^']+',\s*type:\s*typeof/.test(it.exampleCode)
-  );
-  if (realItem) return realItem;
-
-  return publicItems.find((it) => it.exampleCode.trim().length > 0);
+  const runtimeItems = publicItems.filter((it) => it.kind !== 'type');
+  return runtimeItems.find((it) => it.exampleOutput === 'svg') ?? runtimeItems[0];
 }
 
 interface LibraryOverviewProps {
@@ -46,7 +34,7 @@ export function LibraryOverview({
   onOpenExamples,
 }: LibraryOverviewProps) {
   const activeGroupCount = countLibraryGroups(activeLibrary);
-  const activeItemCount = countLibraryItems(activeLibrary);
+  const activeItemCount = countRuntimeApis(activeLibrary);
   const featuredItem = pickFeaturedItem(activeLibrary);
   const stats = activeLibrary.stats;
   const cap = activeLibrary.capabilities;
@@ -103,7 +91,7 @@ export function LibraryOverview({
             </p>
           </div>
           <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
-            {activeGroupCount} nhóm · {activeItemCount} mục
+            {activeGroupCount} nhóm · {activeItemCount} API runtime
           </span>
         </div>
 

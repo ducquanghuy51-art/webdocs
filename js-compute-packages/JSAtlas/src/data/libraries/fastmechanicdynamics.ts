@@ -8,11 +8,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
   "description": "Động học, Động lực học chất điểm & vật rắn, Năng lượng–Bảo toàn và Dao động & Sóng cơ kèm SceneIR đa lớp.",
   "stats": {
     "computeCount": 44,
-    "sceneBuilderCount": 24,
+    "sceneBuilderCount": 11,
     "typeCount": 137,
     "internalCount": 3,
-    "visualExampleCount": 3,
-    "handwrittenMweCount": 3,
+    "visualExampleCount": 16,
+    "handwrittenMweCount": 75,
     "exampleCount": 0
   },
   "capabilities": {
@@ -90,13 +90,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "create",
                 "targetObject": "ForceVector"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động học & Vector, export từ \"fastmechanicdynamics\".",
+              "summary": "Tạo lực kéo 50 N hợp phương ngang 30°.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -106,8 +106,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createForceVector } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "createForceVector(id: Identifier, options: CreateForceVectorOptions): ForceVectorEntity",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "CreateForceVectorOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ForceVectorEntity"
               },
               "outputContract": {
@@ -145,12 +158,43 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "applicationPoint",
                     "type": "Vec3"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"force-vector\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "forceType",
+                    "components",
+                    "dimension",
+                    "magnitude",
+                    "angleRad",
+                    "label",
+                    "latex",
+                    "applicationPoint",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { createForceVector } from 'fastmechanicdynamics';\n\nreturn { exported: typeof createForceVector, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ForceVectorEntity (entity) bất biến."
+              "exampleCode": "import { createForceVector } from 'fastmechanicdynamics';\nreturn createForceVector('F', { magnitude: 50, angleDeg: 30, forceType: 'applied' });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ForceVectorEntity."
             },
             {
               "id": "fastmechanicdynamics-sumforces",
@@ -162,13 +206,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "compute",
                 "targetObject": "sumForces"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động học & Vector, export từ \"fastmechanicdynamics\".",
+              "summary": "Hợp ba lực đồng quy.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -178,8 +222,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { sumForces } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "sumForces(forces: readonly ForceVectorEntity[], options?: SumForcesOptions): ForceSumResult",
+                "parameters": [
+                  {
+                    "name": "forces",
+                    "type": "readonly ForceVectorEntity[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "SumForcesOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ForceSumResult"
               },
               "outputContract": {
@@ -188,7 +245,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'force-sum'"
+                    "type": "\"force-sum\""
                   },
                   {
                     "name": "resultant",
@@ -215,10 +272,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "resultant",
+                    "forceCount",
+                    "magnitude",
+                    "angleRad",
+                    "angleDeg",
+                    "isEquilibrium"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { sumForces } from 'fastmechanicdynamics';\n\nreturn { exported: typeof sumForces, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ForceSumResult (metrics) bất biến."
+              "exampleCode": "import { createForceVector, sumForces } from 'fastmechanicdynamics';\nconst sum = sumForces([\n  createForceVector('F1', { fx: 30, fy: 0 }),\n  createForceVector('F2', { fx: 0, fy: 40 }),\n  createForceVector('F3', { fx: -10, fy: -10 }),\n]);\nreturn sum;",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ForceSumResult."
             },
             {
               "id": "fastmechanicdynamics-decomposeforce",
@@ -230,13 +302,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "compute",
                 "targetObject": "decomposeForce"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động học & Vector, export từ \"fastmechanicdynamics\".",
+              "summary": "Phân tích trọng lực theo phương mặt nghiêng.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -246,8 +318,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { decomposeForce } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "decomposeForce(force: ForceVectorEntity, options?: DecomposeForceOptions): ForceDecompositionResult",
+                "parameters": [
+                  {
+                    "name": "force",
+                    "type": "ForceVectorEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DecomposeForceOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ForceDecompositionResult"
               },
               "outputContract": {
@@ -256,7 +341,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'force-decomposition'"
+                    "type": "\"force-decomposition\""
                   },
                   {
                     "name": "axisAngleRad",
@@ -287,10 +372,26 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "axisAngleRad",
+                    "axisAngleDeg",
+                    "parallelComponent",
+                    "perpendicularComponent",
+                    "parallelVector",
+                    "perpendicularVector",
+                    "originalMagnitude"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { decomposeForce } from 'fastmechanicdynamics';\n\nreturn { exported: typeof decomposeForce, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ForceDecompositionResult (metrics) bất biến."
+              "exampleCode": "import { createForceVector, decomposeForce } from 'fastmechanicdynamics';\nconst weight = createForceVector('P', { magnitude: 100, angleDeg: 270, forceType: 'gravity' });\nreturn decomposeForce(weight, { axisAngleDeg: 30 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ForceDecompositionResult."
             },
             {
               "id": "fastmechanicdynamics-isinstaticequilibrium",
@@ -302,13 +403,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "check",
                 "targetObject": "InStaticEquilibrium"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động học & Vector, export từ \"fastmechanicdynamics\".",
+              "summary": "Vật treo cân bằng dưới hai dây.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -318,18 +419,38 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { isInStaticEquilibrium } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "isInStaticEquilibrium(forces: readonly ForceVectorEntity[], tolerance?: number): boolean",
+                "parameters": [
+                  {
+                    "name": "forces",
+                    "type": "readonly ForceVectorEntity[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "tolerance",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "boolean"
               },
               "outputContract": {
                 "kind": "boolean",
                 "typeName": "boolean",
                 "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
               },
-              "exampleCode": "import { isInStaticEquilibrium } from 'fastmechanicdynamics';\n\nreturn { exported: typeof isInStaticEquilibrium, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: đối tượng/giá trị kiểm tra → Đầu ra: boolean (true/false) xác định."
+              "exampleCode": "import { createForceVector, isInStaticEquilibrium } from 'fastmechanicdynamics';\nconst T1 = createForceVector('T1', { magnitude: 50, angleDeg: 90 });\nconst P = createForceVector('P', { magnitude: 50, angleDeg: 270 });\nreturn isInStaticEquilibrium([T1, P]);",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
             },
             {
               "id": "fastmechanicdynamics-computemomentofinertia",
@@ -341,13 +462,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "compute",
                 "targetObject": "MomentOfInertia"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động học & Vector, export từ \"fastmechanicdynamics\".",
+              "summary": "Thanh mảnh quay quanh một đầu.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -357,8 +478,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { computeMomentOfInertia } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "computeMomentOfInertia(options: ComputeMomentOfInertiaOptions): MomentOfInertiaResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "ComputeMomentOfInertiaOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "MomentOfInertiaResult"
               },
               "outputContract": {
@@ -367,7 +495,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'moment-of-inertia'"
+                    "type": "\"moment-of-inertia\""
                   },
                   {
                     "name": "shape",
@@ -398,10 +526,26 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "shape",
+                    "mass",
+                    "centerOfMassInertia",
+                    "parallelAxisShift",
+                    "totalInertia",
+                    "gyrationRadius",
+                    "formulaLatex"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { computeMomentOfInertia } from 'fastmechanicdynamics';\n\nreturn { exported: typeof computeMomentOfInertia, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MomentOfInertiaResult (metrics) bất biến."
+              "exampleCode": "import { computeMomentOfInertia } from 'fastmechanicdynamics';\nreturn computeMomentOfInertia({ shape: 'thin-rod-end', mass: 1.2, length: 0.8 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả MomentOfInertiaResult."
             },
             {
               "id": "fastmechanicdynamics-solvelinearmotion",
@@ -413,13 +557,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "LinearMotion"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động học & Vector, export từ \"fastmechanicdynamics\".",
+              "summary": "Xe hãm phanh từ 20 m/s với a = -4 m/s².",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -429,8 +573,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveLinearMotion } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveLinearMotion(options: SolveLinearMotionOptions): LinearMotionResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveLinearMotionOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "LinearMotionResult"
               },
               "outputContract": {
@@ -439,7 +590,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'linear-motion'"
+                    "type": "\"linear-motion\""
                   },
                   {
                     "name": "x0",
@@ -486,10 +637,30 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "readonly LinearMotionSample[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "x0",
+                    "v0",
+                    "a",
+                    "time",
+                    "position",
+                    "displacement",
+                    "distanceTraveled",
+                    "velocity",
+                    "averageVelocity",
+                    "turningTime",
+                    "samples"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveLinearMotion } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveLinearMotion, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LinearMotionResult (metrics) bất biến."
+              "exampleCode": "import { solveLinearMotion } from 'fastmechanicdynamics';\nconst brake = solveLinearMotion({ v0: 20, a: -4, time: 6, steps: 3 });\nreturn brake;",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả LinearMotionResult."
             },
             {
               "id": "fastmechanicdynamics-solvefreefall",
@@ -501,13 +672,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "FreeFall"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động học & Vector, export từ \"fastmechanicdynamics\".",
+              "summary": "Thả vật từ độ cao 80 m.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -517,8 +688,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveFreeFall } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveFreeFall(options: SolveFreeFallOptions): FreeFallResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveFreeFallOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "FreeFallResult"
               },
               "outputContract": {
@@ -527,7 +705,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'free-fall'"
+                    "type": "\"free-fall\""
                   },
                   {
                     "name": "height",
@@ -558,10 +736,26 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "readonly LinearMotionSample[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "height",
+                    "v0",
+                    "gravity",
+                    "fallTime",
+                    "impactVelocity",
+                    "lastSecondDistance",
+                    "samples"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveFreeFall } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveFreeFall, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FreeFallResult (metrics) bất biến."
+              "exampleCode": "import { solveFreeFall } from 'fastmechanicdynamics';\nreturn solveFreeFall({ height: 80, gravity: 10, steps: 4 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FreeFallResult."
             },
             {
               "id": "fastmechanicdynamics-solveprojectilemotion",
@@ -573,7 +767,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
@@ -590,7 +784,14 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "relatedApis": [],
               "syntax": {
                 "signature": "solveProjectileMotion(options: SolveProjectileMotionOptions): ProjectileMotionResult",
-                "parameters": [],
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveProjectileMotionOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ProjectileMotionResult"
               },
               "outputContract": {
@@ -599,7 +800,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'projectile-motion'"
+                    "type": "\"projectile-motion\""
                   },
                   {
                     "name": "v0",
@@ -654,10 +855,34 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "v0",
+                    "launchAngleDeg",
+                    "launchAngleRad",
+                    "initialHeight",
+                    "gravity",
+                    "vx0",
+                    "vy0",
+                    "timeToApex",
+                    "maxHeight",
+                    "flightTime",
+                    "range",
+                    "impactSpeed",
+                    "impactAngleDeg",
+                    "stateAtQueryTime",
+                    "trajectory"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { solveProjectileMotion } from 'fastmechanicdynamics';\n\nconst res = solveProjectileMotion({ v0: 20, angleDeg: 45, gravity: 10 });\nreturn { range: res.range, maxHeight: res.maxHeight, flightTime: res.flightTime };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ProjectileMotionResult (metrics) bất biến.",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ProjectileMotionResult.",
               "scenarios": [
                 {
                   "id": "compute",
@@ -670,7 +895,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   "id": "visual",
                   "label": "Vẽ quỹ đạo parabol SVG",
                   "kind": "visual",
-                  "code": "import { solveProjectileMotion } from 'fastmechanicdynamics';\nimport { createSceneBuilder } from 'fastmechanicdynamics/ir';\nimport { renderSvg } from 'fastmechanicdynamics/svg';\n\nconst res = solveProjectileMotion({ v0: 20, angleDeg: 45, gravity: 10 });\nconst pts = Array.from({ length: 21 }, (_, k) => {\n  const t = (res.flightTime * k) / 20;\n  return [20 * Math.SQRT1_2 * t, 20 * Math.SQRT1_2 * t - 5 * t * t];\n});\nconst scene = createSceneBuilder({ width: 520, height: 280, theme: 'sgk-vietnam' })\n  .setViewport({ x: [-2, 45], y: [-2, 15] })\n  .addLine({ id: 'ground', from: [0, 0], to: [42, 0], stroke: '#64748b' })\n  .addPolyline({ id: 'traj', points: pts, stroke: '#0284c7', width: 2.5 })\n  .build();\nconst svg = renderSvg(scene, { includeBackground: true });\nreturn { svg, scene, points: pts.length };",
+                  "code": "import { solveProjectileMotion } from 'fastmechanicdynamics';\nimport { createSceneBuilder } from 'fastmechanicdynamics/ir';\nimport { renderSvg } from 'fastmechanicdynamics/svg';\n\nconst res = solveProjectileMotion({ v0: 20, angleDeg: 45, gravity: 10 });\nconst pts = Array.from({ length: 21 }, (_, k) => {\n  const t = (res.flightTime * k) / 20;\n  return [20 * Math.SQRT1_2 * t, 20 * Math.SQRT1_2 * t - 5 * t * t];\n});\nconst scene = createSceneBuilder({ width: 520, height: 280, theme: 'sgk-vietnam' })\n  .setViewport({ x: [-2, 45], y: [-2, 15] })\n  .addLine({ id: 'ground', from: [0, 0], to: [42, 0], style: { stroke: '#64748b' } })\n  .addPolyline({ id: 'traj', points: pts, style: { stroke: '#0284c7', strokeWidth: 2.5 } })\n  .build();\nconst svg = renderSvg(scene);\nreturn { svg, scene, points: pts.length };",
                   "expectedOutput": "SVG quỹ đạo ném xiên 21 điểm (tầm xa 40m, cao max 10m)"
                 },
                 {
@@ -692,13 +917,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "compute",
                 "targetObject": "addRelativeVelocity"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động học & Vector, export từ \"fastmechanicdynamics\".",
+              "summary": "Thuyền sang sông: vận tốc so với bờ.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -708,8 +933,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { addRelativeVelocity } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "addRelativeVelocity(v12: Vec2, v23: Vec2): RelativeVelocityResult",
+                "parameters": [
+                  {
+                    "name": "v12",
+                    "type": "Vec2",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "v23",
+                    "type": "Vec2",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "RelativeVelocityResult"
               },
               "outputContract": {
@@ -718,7 +956,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'relative-velocity'"
+                    "type": "\"relative-velocity\""
                   },
                   {
                     "name": "v12",
@@ -741,10 +979,24 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "v12",
+                    "v23",
+                    "v13",
+                    "speed13",
+                    "angleDeg"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { addRelativeVelocity } from 'fastmechanicdynamics';\n\nreturn { exported: typeof addRelativeVelocity, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RelativeVelocityResult (metrics) bất biến."
+              "exampleCode": "import { addRelativeVelocity } from 'fastmechanicdynamics';\nreturn addRelativeVelocity({ x: 0, y: 4 }, { x: 3, y: 0 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả RelativeVelocityResult."
             },
             {
               "id": "fastmechanicdynamics-solvecircularmotion",
@@ -756,13 +1008,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "CircularMotion"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động học & Vector, export từ \"fastmechanicdynamics\".",
+              "summary": "Đĩa quay nhanh dần đều.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -772,8 +1024,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveCircularMotion } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveCircularMotion(options: SolveCircularMotionOptions): CircularMotionResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveCircularMotionOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "CircularMotionResult"
               },
               "outputContract": {
@@ -782,7 +1041,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'circular-motion'"
+                    "type": "\"circular-motion\""
                   },
                   {
                     "name": "radius",
@@ -837,10 +1096,32 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "radius",
+                    "omega0",
+                    "alpha",
+                    "time",
+                    "omega",
+                    "theta",
+                    "arcLength",
+                    "linearSpeed",
+                    "period",
+                    "frequency",
+                    "centripetalAcceleration",
+                    "tangentialAcceleration",
+                    "totalAcceleration"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveCircularMotion } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveCircularMotion, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CircularMotionResult (metrics) bất biến."
+              "exampleCode": "import { solveCircularMotion } from 'fastmechanicdynamics';\nreturn solveCircularMotion({ radius: 0.5, omega0: 2, alpha: 1.5, time: 4 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả CircularMotionResult."
             }
           ]
         },
@@ -859,7 +1140,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "create",
@@ -875,8 +1156,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "createBody(id: Identifier, options: CreateBodyOptions): Body",
-                "parameters": [],
+                "signature": "createBody(id: Identifier, options: CreateBodyOptions): BodyEntity",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "CreateBodyOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "BodyEntity"
               },
               "outputContract": {
@@ -902,12 +1196,40 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "label",
                     "type": "string"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"body\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "mass",
+                    "position",
+                    "velocity",
+                    "acceleration",
+                    "label",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createBody } from 'fastmechanicdynamics';\n\nconst body = createBody('m1', { mass: 4, position: { x: 0, y: 0 }, velocity: { x: 3, y: 4 } });\nreturn body;",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BodyEntity (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả BodyEntity."
             },
             {
               "id": "fastmechanicdynamics-createinclinedplane",
@@ -919,13 +1241,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "create",
                 "targetObject": "InclinedPlane"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động lực học & Hệ cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Mặt nghiêng 25° dài 2 m có ma sát.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -935,8 +1257,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createInclinedPlane } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "createInclinedPlane(id: Identifier, options: CreateInclinedPlaneOptions): InclinedPlaneEntity",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "CreateInclinedPlaneOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "InclinedPlaneEntity"
               },
               "outputContract": {
@@ -966,12 +1301,41 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "label",
                     "type": "string"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"inclined-plane\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "angleRad",
+                    "angleDeg",
+                    "length",
+                    "muStatic",
+                    "muKinetic",
+                    "label",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { createInclinedPlane } from 'fastmechanicdynamics';\n\nreturn { exported: typeof createInclinedPlane, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: InclinedPlaneEntity (entity) bất biến."
+              "exampleCode": "import { createInclinedPlane } from 'fastmechanicdynamics';\nreturn createInclinedPlane('ramp', { angleDeg: 25, length: 2, muStatic: 0.4, muKinetic: 0.3 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả InclinedPlaneEntity."
             },
             {
               "id": "fastmechanicdynamics-createmechanicalsystem",
@@ -983,13 +1347,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "create",
                 "targetObject": "MechanicalSystem"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động lực học & Hệ cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Hệ hai vật nối qua ròng rọc Atwood.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -999,8 +1363,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createMechanicalSystem } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "createMechanicalSystem(id: Identifier, options: CreateMechanicalSystemOptions): MechanicalSystemEntity",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "CreateMechanicalSystemOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "MechanicalSystemEntity"
               },
               "outputContract": {
@@ -1031,12 +1408,40 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "gravity",
                     "type": "number"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"mechanical-system\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "topology",
+                    "bodies",
+                    "forces",
+                    "springs",
+                    "gravity",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { createMechanicalSystem } from 'fastmechanicdynamics';\n\nreturn { exported: typeof createMechanicalSystem, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MechanicalSystemEntity (entity) bất biến."
+              "exampleCode": "import { createBody, createMechanicalSystem } from 'fastmechanicdynamics';\nconst system = createMechanicalSystem('atwood', { topology: 'atwood-pulley', bodies: [createBody('m1', { mass: 3 }), createBody('m2', { mass: 1 })], gravity: 10 });\nreturn { topology: system.topology, bodies: system.bodies.map((b) => b.mass), kind: system.kind, id: system.id, forces: system.forces, springs: system.springs, gravity: system.gravity };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả MechanicalSystemEntity."
             },
             {
               "id": "fastmechanicdynamics-solvenewtonsecondlaw",
@@ -1048,13 +1453,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "NewtonSecondLaw"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động lực học & Hệ cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Gia tốc của xe 800 kg dưới lực kéo và cản.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -1064,8 +1469,27 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveNewtonSecondLaw } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveNewtonSecondLaw(body: BodyEntity, forces: readonly ForceVectorEntity[], tolerance?: number): NewtonSecondLawResult",
+                "parameters": [
+                  {
+                    "name": "body",
+                    "type": "BodyEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "forces",
+                    "type": "readonly ForceVectorEntity[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "tolerance",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "NewtonSecondLawResult"
               },
               "outputContract": {
@@ -1074,7 +1498,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'newton-second-law'"
+                    "type": "\"newton-second-law\""
                   },
                   {
                     "name": "mass",
@@ -1101,10 +1525,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "mass",
+                    "netForce",
+                    "netForceMagnitude",
+                    "acceleration",
+                    "accelerationMagnitude",
+                    "isEquilibrium"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveNewtonSecondLaw } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveNewtonSecondLaw, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: NewtonSecondLawResult (metrics) bất biến."
+              "exampleCode": "import { createBody, createForceVector, solveNewtonSecondLaw } from 'fastmechanicdynamics';\nconst car = createBody('car', { mass: 800 });\nreturn solveNewtonSecondLaw(car, [createForceVector('Fk', { fx: 2400 }), createForceVector('Fc', { fx: -800 })]);",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả NewtonSecondLawResult."
             },
             {
               "id": "fastmechanicdynamics-solvefrictionforce",
@@ -1116,13 +1555,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "FrictionForce"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động lực học & Hệ cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Xét ma sát nghỉ hay trượt khi đẩy tủ.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -1132,8 +1571,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveFrictionForce } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveFrictionForce(options: SolveFrictionOptions): FrictionResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveFrictionOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "FrictionResult"
               },
               "outputContract": {
@@ -1142,7 +1588,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'friction-force'"
+                    "type": "\"friction-force\""
                   },
                   {
                     "name": "normalForce",
@@ -1170,17 +1616,34 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "regime",
-                    "type": "'static' | 'impending-slip' | 'kinetic'"
+                    "type": "\"static\" | \"impending-slip\" | \"kinetic\""
                   },
                   {
                     "name": "netTangentialForce",
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "normalForce",
+                    "maxStaticFriction",
+                    "kineticFriction",
+                    "rollingFriction",
+                    "appliedTangentialForce",
+                    "actualFriction",
+                    "regime",
+                    "netTangentialForce"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveFrictionForce } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveFrictionForce, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FrictionResult (metrics) bất biến."
+              "exampleCode": "import { solveFrictionForce } from 'fastmechanicdynamics';\nreturn solveFrictionForce({ normalForce: 300, muStatic: 0.5, muKinetic: 0.4, appliedTangentialForce: 180 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FrictionResult."
             },
             {
               "id": "fastmechanicdynamics-solvehookespring",
@@ -1192,13 +1655,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "HookeSpring"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động lực học & Hệ cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Hai lò xo ghép nối tiếp.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -1208,8 +1671,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveHookeSpring } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveHookeSpring(options: SolveHookeSpringOptions): HookeSpringResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveHookeSpringOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "HookeSpringResult"
               },
               "outputContract": {
@@ -1218,7 +1688,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'hooke-spring'"
+                    "type": "\"hooke-spring\""
                   },
                   {
                     "name": "equivalentStiffness",
@@ -1238,13 +1708,27 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "combinationMode",
-                    "type": "'single' | 'series' | 'parallel'"
+                    "type": "\"single\" | \"series\" | \"parallel\""
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "equivalentStiffness",
+                    "extension",
+                    "restoringForce",
+                    "elasticPotentialEnergy",
+                    "combinationMode"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveHookeSpring } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveHookeSpring, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HookeSpringResult (metrics) bất biến."
+              "exampleCode": "import { solveHookeSpring } from 'fastmechanicdynamics';\nreturn solveHookeSpring({ stiffnesses: [100, 150], mode: 'series', extension: 0.1 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả HookeSpringResult."
             },
             {
               "id": "fastmechanicdynamics-solveuniversalgravitation",
@@ -1256,13 +1740,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "UniversalGravitation"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động lực học & Hệ cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Vệ tinh ở độ cao 400 km.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -1272,8 +1756,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveUniversalGravitation } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveUniversalGravitation(options: SolveUniversalGravitationOptions): GravitationResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveUniversalGravitationOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "GravitationResult"
               },
               "outputContract": {
@@ -1282,7 +1773,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'universal-gravitation'"
+                    "type": "\"universal-gravitation\""
                   },
                   {
                     "name": "gravitationalForce",
@@ -1313,10 +1804,26 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "gravitationalForce",
+                    "surfaceGravity",
+                    "gravityAtAltitude",
+                    "orbitalSpeed",
+                    "orbitalPeriod",
+                    "firstCosmicVelocity",
+                    "secondCosmicVelocity"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveUniversalGravitation } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveUniversalGravitation, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GravitationResult (metrics) bất biến."
+              "exampleCode": "import { solveUniversalGravitation, PHYSICS_CONSTANTS } from 'fastmechanicdynamics';\nreturn solveUniversalGravitation({ planetMass: PHYSICS_CONSTANTS.earthMass, planetRadius: PHYSICS_CONSTANTS.earthRadius, altitude: 400000 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả GravitationResult."
             },
             {
               "id": "fastmechanicdynamics-solveinclinedplane",
@@ -1328,13 +1835,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "InclinedPlane"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động lực học & Hệ cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Kéo vật lên dốc 20° bằng lực hợp góc 10°.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -1344,8 +1851,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveInclinedPlane } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveInclinedPlane(options: SolveInclinedPlaneOptions): InclinedPlaneResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveInclinedPlaneOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "InclinedPlaneResult"
               },
               "outputContract": {
@@ -1354,7 +1868,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'inclined-plane-dynamics'"
+                    "type": "\"inclined-plane-dynamics\""
                   },
                   {
                     "name": "mass",
@@ -1409,10 +1923,36 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "mass",
+                    "angleDeg",
+                    "angleRad",
+                    "weight",
+                    "weightParallel",
+                    "weightPerpendicular",
+                    "normalForce",
+                    "maxStaticFriction",
+                    "actualFriction",
+                    "appliedForce",
+                    "pullAngleDeg",
+                    "netForceParallel",
+                    "acceleration",
+                    "motionState",
+                    "optimalPullAngleDeg",
+                    "minForceToMoveUp",
+                    "minForceHorizontal"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveInclinedPlane } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveInclinedPlane, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: InclinedPlaneResult (metrics) bất biến."
+              "exampleCode": "import { solveInclinedPlane } from 'fastmechanicdynamics';\nreturn solveInclinedPlane({ mass: 12, angleDeg: 20, muStatic: 0.35, muKinetic: 0.3, appliedForce: 90, pullAngleDeg: 10 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả InclinedPlaneResult."
             },
             {
               "id": "fastmechanicdynamics-solvepulleysystem",
@@ -1424,13 +1964,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "PulleySystem"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động lực học & Hệ cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Ròng rọc động nâng vật.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -1440,8 +1980,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solvePulleySystem } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solvePulleySystem(options: SolvePulleySystemOptions): PulleySystemResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolvePulleySystemOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "PulleySystemResult"
               },
               "outputContract": {
@@ -1450,11 +1997,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'pulley-system'"
+                    "type": "\"pulley-system\""
                   },
                   {
                     "name": "mode",
-                    "type": "'atwood' | 'table' | 'inclined' | 'movable'"
+                    "type": "\"atwood\" | \"table\" | \"inclined\" | \"movable\""
                   },
                   {
                     "name": "m1",
@@ -1478,7 +2025,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "direction",
-                    "type": "'m1-down' | 'm2-down' | 'stationary'"
+                    "type": "\"m1-down\" | \"m2-down\" | \"stationary\""
                   },
                   {
                     "name": "normalForce",
@@ -1489,10 +2036,28 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "mode",
+                    "m1",
+                    "m2",
+                    "acceleration",
+                    "tension",
+                    "pulleyReactionForce",
+                    "direction",
+                    "normalForce",
+                    "frictionForce"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solvePulleySystem } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solvePulleySystem, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PulleySystemResult (metrics) bất biến."
+              "exampleCode": "import { solvePulleySystem } from 'fastmechanicdynamics';\nreturn solvePulleySystem({ mode: 'movable', m1: 6, m2: 4 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả PulleySystemResult."
             },
             {
               "id": "fastmechanicdynamics-solvecentripetaldynamics",
@@ -1504,13 +2069,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "CentripetalDynamics"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động lực học & Hệ cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Ô tô qua đỉnh cầu vồng bán kính 40 m.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -1520,8 +2085,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveCentripetalDynamics } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveCentripetalDynamics(options: SolveCentripetalDynamicsOptions): CentripetalDynamicsResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveCentripetalDynamicsOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "CentripetalDynamicsResult"
               },
               "outputContract": {
@@ -1530,11 +2102,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'centripetal-dynamics'"
+                    "type": "\"centripetal-dynamics\""
                   },
                   {
                     "name": "scenario",
-                    "type": "'convex-bridge' | 'concave-bridge' | 'conical-pendulum' | 'banked-curve'"
+                    "type": "\"convex-bridge\" | \"concave-bridge\" | \"conical-pendulum\" | \"banked-curve\""
                   },
                   {
                     "name": "centripetalForce",
@@ -1561,10 +2133,26 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "scenario",
+                    "centripetalForce",
+                    "normalOrTensionForce",
+                    "criticalSpeed",
+                    "optimalBankAngleDeg",
+                    "period",
+                    "losesContact"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveCentripetalDynamics } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveCentripetalDynamics, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CentripetalDynamicsResult (metrics) bất biến."
+              "exampleCode": "import { solveCentripetalDynamics } from 'fastmechanicdynamics';\nreturn solveCentripetalDynamics({ scenario: 'convex-bridge', mass: 1200, radius: 40, speed: 15 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả CentripetalDynamicsResult."
             },
             {
               "id": "fastmechanicdynamics-solvenoninertialframe",
@@ -1576,13 +2164,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "NonInertialFrame"
               },
-              "summary": "Biểu tượng function thuộc nhóm Động lực học & Hệ cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Trọng lượng biểu kiến trong thang máy đi lên nhanh dần.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -1592,8 +2180,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveNonInertialFrame } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveNonInertialFrame(options: SolveNonInertialFrameOptions): NonInertialFrameResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveNonInertialFrameOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "NonInertialFrameResult"
               },
               "outputContract": {
@@ -1602,11 +2197,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'non-inertial-frame'"
+                    "type": "\"non-inertial-frame\""
                   },
                   {
                     "name": "scenario",
-                    "type": "'elevator' | 'accelerating-vehicle'"
+                    "type": "\"elevator\" | \"accelerating-vehicle\""
                   },
                   {
                     "name": "mass",
@@ -1637,10 +2232,27 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "scenario",
+                    "mass",
+                    "frameAcceleration",
+                    "inertialForce",
+                    "apparentWeight",
+                    "apparentGravity",
+                    "pendulumTiltAngleDeg",
+                    "isWeightless"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveNonInertialFrame } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveNonInertialFrame, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: NonInertialFrameResult (metrics) bất biến."
+              "exampleCode": "import { solveNonInertialFrame } from 'fastmechanicdynamics';\nreturn solveNonInertialFrame({ scenario: 'elevator', mass: 60, frameAcceleration: 2 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả NonInertialFrameResult."
             }
           ]
         },
@@ -1659,13 +2271,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "create",
                 "targetObject": "RigidBody"
               },
-              "summary": "Biểu tượng function thuộc nhóm Vật rắn & Momen lực, export từ \"fastmechanicdynamics\".",
+              "summary": "Đĩa đặc đồng chất làm ròng rọc.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -1675,8 +2287,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createRigidBody } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "createRigidBody(id: Identifier, options: CreateRigidBodyOptions): RigidBodyEntity",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "CreateRigidBodyOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "RigidBodyEntity"
               },
               "outputContract": {
@@ -1722,12 +2347,45 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "label",
                     "type": "string"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"rigid-body\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "mass",
+                    "shape",
+                    "radius",
+                    "length",
+                    "axisOffset",
+                    "momentOfInertia",
+                    "angle",
+                    "angularVelocity",
+                    "angularAcceleration",
+                    "label",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { createRigidBody } from 'fastmechanicdynamics';\n\nreturn { exported: typeof createRigidBody, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RigidBodyEntity (entity) bất biến."
+              "exampleCode": "import { createRigidBody } from 'fastmechanicdynamics';\nconst disk = createRigidBody('pulley', { mass: 2, shape: 'solid-disk', radius: 0.15 });\nreturn disk;",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả RigidBodyEntity."
             },
             {
               "id": "fastmechanicdynamics-computetorque",
@@ -1739,13 +2397,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "compute",
                 "targetObject": "Torque"
               },
-              "summary": "Biểu tượng function thuộc nhóm Vật rắn & Momen lực, export từ \"fastmechanicdynamics\".",
+              "summary": "Mô-men khi siết bu-lông bằng cờ lê.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -1755,8 +2413,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { computeTorque } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "computeTorque(options: ComputeTorqueOptions): TorqueResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "ComputeTorqueOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "TorqueResult"
               },
               "outputContract": {
@@ -1765,7 +2430,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'torque'"
+                    "type": "\"torque\""
                   },
                   {
                     "name": "leverArm",
@@ -1781,13 +2446,26 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "rotationSense",
-                    "type": "'ccw' | 'cw' | 'none'"
+                    "type": "\"ccw\" | \"cw\" | \"none\""
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "leverArm",
+                    "torque",
+                    "torqueVector",
+                    "rotationSense"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { computeTorque } from 'fastmechanicdynamics';\n\nreturn { exported: typeof computeTorque, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TorqueResult (metrics) bất biến."
+              "exampleCode": "import { computeTorque } from 'fastmechanicdynamics';\nreturn computeTorque({ radius: 0.25, forceMagnitude: 80, angleDeg: 90 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả TorqueResult."
             },
             {
               "id": "fastmechanicdynamics-solverigidequilibrium",
@@ -1799,13 +2477,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "RigidEquilibrium"
               },
-              "summary": "Biểu tượng function thuộc nhóm Vật rắn & Momen lực, export từ \"fastmechanicdynamics\".",
+              "summary": "Thang dựa tường nhẵn.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -1815,8 +2493,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveRigidEquilibrium } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveRigidEquilibrium(options: SolveRigidEquilibriumOptions): RigidEquilibriumResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveRigidEquilibriumOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "RigidEquilibriumResult"
               },
               "outputContract": {
@@ -1825,11 +2510,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'rigid-equilibrium'"
+                    "type": "\"rigid-equilibrium\""
                   },
                   {
                     "name": "scenario",
-                    "type": "'lever' | 'wall-ladder'"
+                    "type": "\"lever\" | \"wall-ladder\""
                   },
                   {
                     "name": "netTorque",
@@ -1860,10 +2545,27 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "scenario",
+                    "netTorque",
+                    "isEquilibrium",
+                    "pivotReactionForce",
+                    "wallNormalForce",
+                    "floorNormalForce",
+                    "requiredFrictionForce",
+                    "minFrictionCoefficient"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveRigidEquilibrium } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveRigidEquilibrium, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RigidEquilibriumResult (metrics) bất biến."
+              "exampleCode": "import { solveRigidEquilibrium } from 'fastmechanicdynamics';\nreturn solveRigidEquilibrium({ scenario: 'wall-ladder', mass: 15, length: 4, angleDeg: 60, loadMass: 60, loadFraction: 0.75 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả RigidEquilibriumResult."
             },
             {
               "id": "fastmechanicdynamics-isrigidequilibrium",
@@ -1875,13 +2577,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "check",
                 "targetObject": "RigidEquilibrium"
               },
-              "summary": "Biểu tượng function thuộc nhóm Vật rắn & Momen lực, export từ \"fastmechanicdynamics\".",
+              "summary": "Kiểm tra bập bênh cân bằng mô-men.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -1891,18 +2593,38 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { isRigidEquilibrium } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "isRigidEquilibrium(forces: readonly LeverForceEntry[], tolerance?: number): boolean",
+                "parameters": [
+                  {
+                    "name": "forces",
+                    "type": "readonly LeverForceEntry[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "tolerance",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "boolean"
               },
               "outputContract": {
                 "kind": "boolean",
                 "typeName": "boolean",
                 "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
               },
-              "exampleCode": "import { isRigidEquilibrium } from 'fastmechanicdynamics';\n\nreturn { exported: typeof isRigidEquilibrium, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: đối tượng/giá trị kiểm tra → Đầu ra: boolean (true/false) xác định."
+              "exampleCode": "import { isRigidEquilibrium } from 'fastmechanicdynamics';\nreturn isRigidEquilibrium([{ arm: -1.5, force: 200, angleDeg: 90 }, { arm: 1, force: 300, angleDeg: 90 }]);",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
             },
             {
               "id": "fastmechanicdynamics-solverotationaldynamics",
@@ -1914,13 +2636,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "RotationalDynamics"
               },
-              "summary": "Biểu tượng function thuộc nhóm Vật rắn & Momen lực, export từ \"fastmechanicdynamics\".",
+              "summary": "Trụ đặc lăn không trượt xuống dốc.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -1930,8 +2652,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveRotationalDynamics } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveRotationalDynamics(options: SolveRotationalDynamicsOptions): RotationalDynamicsResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveRotationalDynamicsOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "RotationalDynamicsResult"
               },
               "outputContract": {
@@ -1940,11 +2669,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'rotational-dynamics'"
+                    "type": "\"rotational-dynamics\""
                   },
                   {
                     "name": "scenario",
-                    "type": "'fixed-axis' | 'rolling-incline' | 'massive-pulley'"
+                    "type": "\"fixed-axis\" | \"rolling-incline\" | \"massive-pulley\""
                   },
                   {
                     "name": "momentOfInertia",
@@ -1983,10 +2712,29 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "scenario",
+                    "momentOfInertia",
+                    "netTorque",
+                    "angularAcceleration",
+                    "linearAcceleration",
+                    "tension1",
+                    "tension2",
+                    "frictionForce",
+                    "rotationalKineticEnergy",
+                    "translationalKineticEnergy"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveRotationalDynamics } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveRotationalDynamics, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RotationalDynamicsResult (metrics) bất biến."
+              "exampleCode": "import { createRigidBody, solveRotationalDynamics } from 'fastmechanicdynamics';\nconst roller = createRigidBody('cyl', { mass: 4, shape: 'solid-cylinder', radius: 0.1 });\nreturn solveRotationalDynamics({ scenario: 'rolling-incline', rigidBody: roller, angleDeg: 30 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả RotationalDynamicsResult."
             }
           ]
         },
@@ -2005,13 +2753,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "compute",
                 "targetObject": "MechanicalWork"
               },
-              "summary": "Biểu tượng function thuộc nhóm Công, Năng lượng & Động lượng, export từ \"fastmechanicdynamics\".",
+              "summary": "Công của lực kéo nghiêng 60° trên quãng 8 m.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -2021,8 +2769,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { computeMechanicalWork } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "computeMechanicalWork(options: ComputeMechanicalWorkOptions): MechanicalWorkResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "ComputeMechanicalWorkOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "MechanicalWorkResult"
               },
               "outputContract": {
@@ -2031,7 +2786,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'mechanical-work'"
+                    "type": "\"mechanical-work\""
                   },
                   {
                     "name": "work",
@@ -2055,13 +2810,28 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "mode",
-                    "type": "'constant' | 'variable-linear' | 'variable-samples'"
+                    "type": "\"constant\" | \"variable-linear\" | \"variable-samples\""
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "work",
+                    "averagePower",
+                    "instantaneousPower",
+                    "displacement",
+                    "angleDeg",
+                    "mode"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { computeMechanicalWork } from 'fastmechanicdynamics';\n\nreturn { exported: typeof computeMechanicalWork, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MechanicalWorkResult (metrics) bất biến."
+              "exampleCode": "import { computeMechanicalWork } from 'fastmechanicdynamics';\nreturn computeMechanicalWork({ mode: 'constant', force: 50, displacement: 8, angleDeg: 60, duration: 4 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả MechanicalWorkResult."
             },
             {
               "id": "fastmechanicdynamics-solveenergyconservation",
@@ -2073,13 +2843,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "EnergyConservation"
               },
-              "summary": "Biểu tượng function thuộc nhóm Công, Năng lượng & Động lượng, export từ \"fastmechanicdynamics\".",
+              "summary": "Xe trượt xuống dốc có ma sát.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -2089,8 +2859,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveEnergyConservation } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveEnergyConservation(options: SolveEnergyConservationOptions): EnergyConservationResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveEnergyConservationOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "EnergyConservationResult"
               },
               "outputContract": {
@@ -2099,7 +2876,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'energy-conservation'"
+                    "type": "\"energy-conservation\""
                   },
                   {
                     "name": "initialKinetic",
@@ -2139,25 +2916,32 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "samples",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "step",
-                    "type": "number"
-                  },
-                  {
-                    "name": "kinetic",
-                    "type": "number"
-                  },
-                  {
-                    "name": "potential",
-                    "type": "number"
+                    "type": "readonly { readonly step: number; readonly kinetic: number; readonly potential: number; readonly mechanical: number; }[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "initialKinetic",
+                    "initialPotential",
+                    "initialMechanical",
+                    "finalKinetic",
+                    "finalPotential",
+                    "finalMechanical",
+                    "frictionWorkLoss",
+                    "finalSpeed",
+                    "isConserved",
+                    "samples"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveEnergyConservation } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveEnergyConservation, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: EnergyConservationResult (metrics) bất biến."
+              "exampleCode": "import { solveEnergyConservation } from 'fastmechanicdynamics';\nreturn solveEnergyConservation({ mass: 2, initialSpeed: 0, initialHeight: 5, finalHeight: 0, frictionForce: 3, pathLength: 10, steps: 3 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả EnergyConservationResult."
             },
             {
               "id": "fastmechanicdynamics-solveimpulsemomentum",
@@ -2169,13 +2953,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "ImpulseMomentum"
               },
-              "summary": "Biểu tượng function thuộc nhóm Công, Năng lượng & Động lượng, export từ \"fastmechanicdynamics\".",
+              "summary": "Bóng tennis bật lại khỏi vợt.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -2185,8 +2969,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveImpulseMomentum } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveImpulseMomentum(options: SolveImpulseMomentumOptions): ImpulseMomentumResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveImpulseMomentumOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ImpulseMomentumResult"
               },
               "outputContract": {
@@ -2195,7 +2986,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'impulse-momentum'"
+                    "type": "\"impulse-momentum\""
                   },
                   {
                     "name": "initialMomentum",
@@ -2226,10 +3017,26 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "initialMomentum",
+                    "finalMomentum",
+                    "deltaMomentum",
+                    "impulseMagnitude",
+                    "averageForce",
+                    "averageForceMagnitude",
+                    "duration"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveImpulseMomentum } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveImpulseMomentum, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ImpulseMomentumResult (metrics) bất biến."
+              "exampleCode": "import { solveImpulseMomentum } from 'fastmechanicdynamics';\nreturn solveImpulseMomentum({ mass: 0.058, initialVelocity: { x: -30, y: 0 }, finalVelocity: { x: 40, y: 5 }, duration: 0.005 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ImpulseMomentumResult."
             },
             {
               "id": "fastmechanicdynamics-solvecollision1d",
@@ -2241,13 +3048,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "Collision1D"
               },
-              "summary": "Biểu tượng function thuộc nhóm Công, Năng lượng & Động lượng, export từ \"fastmechanicdynamics\".",
+              "summary": "Va chạm với hệ số hồi phục 0,6.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -2257,8 +3064,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveCollision1D } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveCollision1D(options: SolveCollision1DOptions): Collision1DResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveCollision1DOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Collision1DResult"
               },
               "outputContract": {
@@ -2267,11 +3081,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'collision-1d'"
+                    "type": "\"collision-1d\""
                   },
                   {
                     "name": "mode",
-                    "type": "'elastic' | 'inelastic' | 'perfectly-inelastic'"
+                    "type": "\"elastic\" | \"inelastic\" | \"perfectly-inelastic\""
                   },
                   {
                     "name": "restitution",
@@ -2318,10 +3132,31 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "mode",
+                    "restitution",
+                    "v1Initial",
+                    "v2Initial",
+                    "v1Final",
+                    "v2Final",
+                    "momentumInitial",
+                    "momentumFinal",
+                    "kineticInitial",
+                    "kineticFinal",
+                    "energyLoss",
+                    "energyLossPercent"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveCollision1D } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveCollision1D, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Collision1DResult (metrics) bất biến."
+              "exampleCode": "import { solveCollision1D } from 'fastmechanicdynamics';\nreturn solveCollision1D({ m1: 0.5, m2: 1.5, v1: 8, v2: 0, mode: 'inelastic', restitution: 0.6 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Collision1DResult."
             },
             {
               "id": "fastmechanicdynamics-solvecollision2d",
@@ -2333,13 +3168,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "Collision2D"
               },
-              "summary": "Biểu tượng function thuộc nhóm Công, Năng lượng & Động lượng, export từ \"fastmechanicdynamics\".",
+              "summary": "Hai bi-a va chạm xiên.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -2349,8 +3184,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveCollision2D } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveCollision2D(options: SolveCollision2DOptions): Collision2DResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveCollision2DOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Collision2DResult"
               },
               "outputContract": {
@@ -2359,7 +3201,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'collision-2d'"
+                    "type": "\"collision-2d\""
                   },
                   {
                     "name": "restitution",
@@ -2402,10 +3244,29 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "restitution",
+                    "v1Final",
+                    "v2Final",
+                    "momentumInitial",
+                    "momentumFinal",
+                    "kineticInitial",
+                    "kineticFinal",
+                    "energyLoss",
+                    "scatteringAngle1Deg",
+                    "scatteringAngle2Deg"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveCollision2D } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveCollision2D, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Collision2DResult (metrics) bất biến."
+              "exampleCode": "import { solveCollision2D } from 'fastmechanicdynamics';\nreturn solveCollision2D({ m1: 0.17, m2: 0.17, v1: { x: 3, y: 0 }, v2: { x: 0, y: 0 }, normalAngleDeg: 30, restitution: 0.95 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Collision2DResult."
             },
             {
               "id": "fastmechanicdynamics-solverecoilexplosion",
@@ -2417,13 +3278,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "RecoilExplosion"
               },
-              "summary": "Biểu tượng function thuộc nhóm Công, Năng lượng & Động lượng, export từ \"fastmechanicdynamics\".",
+              "summary": "Súng giật khi bắn đạn.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -2433,8 +3294,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveRecoilExplosion } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveRecoilExplosion(options: SolveRecoilExplosionOptions): RecoilExplosionResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveRecoilExplosionOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "RecoilExplosionResult"
               },
               "outputContract": {
@@ -2443,7 +3311,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'recoil-explosion'"
+                    "type": "\"recoil-explosion\""
                   },
                   {
                     "name": "totalMass",
@@ -2482,10 +3350,28 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "totalMass",
+                    "m1",
+                    "m2",
+                    "v1",
+                    "v2",
+                    "speed1",
+                    "speed2",
+                    "releasedEnergy",
+                    "angleBetweenFragmentsDeg"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveRecoilExplosion } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveRecoilExplosion, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RecoilExplosionResult (metrics) bất biến."
+              "exampleCode": "import { solveRecoilExplosion } from 'fastmechanicdynamics';\nreturn solveRecoilExplosion({ m1: 0.01, m2: 4, fragment1Velocity: { x: 600, y: 0 } });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả RecoilExplosionResult."
             }
           ]
         },
@@ -2504,13 +3390,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "create",
                 "targetObject": "HarmonicOscillator"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dao động & Sóng cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Dao động x = 5cos(4πt + π/2) cm.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -2520,8 +3406,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createHarmonicOscillator } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "createHarmonicOscillator(id: Identifier, options: CreateHarmonicOscillatorOptions): HarmonicOscillatorEntity",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "CreateHarmonicOscillatorOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "HarmonicOscillatorEntity"
               },
               "outputContract": {
@@ -2563,12 +3462,44 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "frequency",
                     "type": "number"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"harmonic-oscillator\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "amplitude",
+                    "omega",
+                    "initialPhase",
+                    "mass",
+                    "damping",
+                    "drivingAmplitude",
+                    "drivingOmega",
+                    "period",
+                    "frequency",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { createHarmonicOscillator } from 'fastmechanicdynamics';\n\nreturn { exported: typeof createHarmonicOscillator, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HarmonicOscillatorEntity (json) bất biến."
+              "exampleCode": "import { createHarmonicOscillator } from 'fastmechanicdynamics';\nreturn createHarmonicOscillator('x1', { amplitude: 5, omega: 4 * Math.PI, initialPhase: Math.PI / 2, mass: 0.2 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả HarmonicOscillatorEntity."
             },
             {
               "id": "fastmechanicdynamics-createmechanicalwave",
@@ -2580,13 +3511,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "create",
                 "targetObject": "MechanicalWave"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dao động & Sóng cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Sóng 50 Hz truyền trên dây với v = 20 m/s.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -2596,8 +3527,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createMechanicalWave } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "createMechanicalWave(id: Identifier, options: CreateMechanicalWaveOptions): MechanicalWaveEntity",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "CreateMechanicalWaveOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "MechanicalWaveEntity"
               },
               "outputContract": {
@@ -2635,12 +3579,43 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "direction",
                     "type": "1 | -1"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"mechanical-wave\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "amplitude",
+                    "frequency",
+                    "waveSpeed",
+                    "wavelength",
+                    "omega",
+                    "waveNumber",
+                    "initialPhase",
+                    "direction",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { createMechanicalWave } from 'fastmechanicdynamics';\n\nreturn { exported: typeof createMechanicalWave, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MechanicalWaveEntity (entity) bất biến."
+              "exampleCode": "import { createMechanicalWave } from 'fastmechanicdynamics';\nreturn createMechanicalWave('w', { amplitude: 0.02, frequency: 50, waveSpeed: 20 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả MechanicalWaveEntity."
             },
             {
               "id": "fastmechanicdynamics-createspring",
@@ -2652,13 +3627,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "create",
                 "targetObject": "Spring"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dao động & Sóng cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Lò xo k = 120 N/m đang giãn 4 cm.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -2668,8 +3643,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createSpring } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "createSpring(id: Identifier, options: CreateSpringOptions): SpringEntity",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "CreateSpringOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "SpringEntity"
               },
               "outputContract": {
@@ -2695,12 +3683,40 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "label",
                     "type": "string"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"spring\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "stiffness",
+                    "naturalLength",
+                    "extension",
+                    "damping",
+                    "label",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { createSpring } from 'fastmechanicdynamics';\n\nreturn { exported: typeof createSpring, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SpringEntity (entity) bất biến."
+              "exampleCode": "import { createSpring } from 'fastmechanicdynamics';\nreturn createSpring('k1', { stiffness: 120, naturalLength: 0.3, extension: 0.04 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả SpringEntity."
             },
             {
               "id": "fastmechanicdynamics-solveharmonicmotion",
@@ -2712,13 +3728,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "HarmonicMotion"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dao động & Sóng cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Li độ, vận tốc con lắc lò xo tại t = 0,25 s.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -2728,8 +3744,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveHarmonicMotion } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveHarmonicMotion(oscillator: HarmonicOscillatorEntity, options?: SolveHarmonicMotionOptions): HarmonicMotionResult",
+                "parameters": [
+                  {
+                    "name": "oscillator",
+                    "type": "HarmonicOscillatorEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "SolveHarmonicMotionOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "HarmonicMotionResult"
               },
               "outputContract": {
@@ -2738,7 +3767,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'harmonic-motion'"
+                    "type": "\"harmonic-motion\""
                   },
                   {
                     "name": "amplitude",
@@ -2793,10 +3822,36 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "amplitude",
+                    "omega",
+                    "initialPhase",
+                    "period",
+                    "frequency",
+                    "time",
+                    "phase",
+                    "x",
+                    "v",
+                    "a",
+                    "restoringForce",
+                    "maxSpeed",
+                    "maxAcceleration",
+                    "kineticEnergy",
+                    "potentialEnergy",
+                    "totalEnergy",
+                    "samples"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveHarmonicMotion } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveHarmonicMotion, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HarmonicMotionResult (metrics) bất biến."
+              "exampleCode": "import { createHarmonicOscillator, solveHarmonicMotion } from 'fastmechanicdynamics';\nconst osc = createHarmonicOscillator('spring', { amplitude: 0.06, omega: 10, mass: 0.4 });\nreturn solveHarmonicMotion(osc, { time: 0.25, steps: 8 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả HarmonicMotionResult."
             },
             {
               "id": "fastmechanicdynamics-superposeharmonicmotions",
@@ -2808,13 +3863,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "compute",
                 "targetObject": "superposeHarmonicMotions"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dao động & Sóng cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Tổng hợp hai dao động lệch pha 90°.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -2824,8 +3879,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { superposeHarmonicMotions } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "superposeHarmonicMotions(options: SuperposeHarmonicOptions): HarmonicSuperpositionResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SuperposeHarmonicOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "HarmonicSuperpositionResult"
               },
               "outputContract": {
@@ -2834,7 +3896,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'harmonic-superposition'"
+                    "type": "\"harmonic-superposition\""
                   },
                   {
                     "name": "amplitude",
@@ -2854,13 +3916,27 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "interferenceType",
-                    "type": "'constructive' | 'destructive' | 'quadrature' | 'general'"
+                    "type": "\"constructive\" | \"destructive\" | \"quadrature\" | \"general\""
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "amplitude",
+                    "phaseRad",
+                    "phaseDeg",
+                    "phaseDifferenceRad",
+                    "interferenceType"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { superposeHarmonicMotions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof superposeHarmonicMotions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HarmonicSuperpositionResult (metrics) bất biến."
+              "exampleCode": "import { superposeHarmonicMotions } from 'fastmechanicdynamics';\nreturn superposeHarmonicMotions({ a1: 3, phi1Rad: 0, a2: 4, phi2Rad: Math.PI / 2 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả HarmonicSuperpositionResult."
             },
             {
               "id": "fastmechanicdynamics-solvependulumsystem",
@@ -2872,13 +3948,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "PendulumSystem"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dao động & Sóng cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Chu kỳ con lắc đơn dài 1 m.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -2888,8 +3964,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solvePendulumSystem } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solvePendulumSystem(options: SolvePendulumSystemOptions): PendulumSystemResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolvePendulumSystemOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "PendulumSystemResult"
               },
               "outputContract": {
@@ -2898,11 +3981,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'pendulum-system'"
+                    "type": "\"pendulum-system\""
                   },
                   {
                     "name": "mode",
-                    "type": "'spring-horizontal' | 'spring-vertical' | 'spring-inclined' | 'simple-pendulum'"
+                    "type": "\"spring-horizontal\" | \"spring-vertical\" | \"spring-inclined\" | \"simple-pendulum\""
                   },
                   {
                     "name": "omega",
@@ -2937,10 +4020,28 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "mode",
+                    "omega",
+                    "period",
+                    "frequency",
+                    "equilibriumExtension",
+                    "maxForce",
+                    "minForce",
+                    "maxSpeed",
+                    "totalEnergy"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solvePendulumSystem } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solvePendulumSystem, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PendulumSystemResult (metrics) bất biến."
+              "exampleCode": "import { solvePendulumSystem } from 'fastmechanicdynamics';\nreturn solvePendulumSystem({ mode: 'simple-pendulum', length: 1, mass: 0.1, amplitude: 0.1, gravity: 9.8 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả PendulumSystemResult."
             },
             {
               "id": "fastmechanicdynamics-solvedampedforcedoscillation",
@@ -2952,13 +4053,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "DampedForcedOscillation"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dao động & Sóng cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Giảm chấn chịu lực cưỡng bức gần cộng hưởng.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -2968,8 +4069,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveDampedForcedOscillation } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveDampedForcedOscillation(options: SolveDampedForcedOptions): DampedForcedResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveDampedForcedOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "DampedForcedResult"
               },
               "outputContract": {
@@ -2978,7 +4086,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'damped-forced-oscillation'"
+                    "type": "\"damped-forced-oscillation\""
                   },
                   {
                     "name": "naturalOmega",
@@ -2990,7 +4098,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "regime",
-                    "type": "'underdamped' | 'critically-damped' | 'overdamped'"
+                    "type": "\"underdamped\" | \"critically-damped\" | \"overdamped\""
                   },
                   {
                     "name": "dampedOmega",
@@ -3018,21 +4126,32 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "resonanceCurve",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "omega",
-                    "type": "number"
-                  },
-                  {
-                    "name": "amplitude",
-                    "type": "number"
+                    "type": "readonly { readonly omega: number; readonly amplitude: number; }[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "naturalOmega",
+                    "dampingRatio",
+                    "regime",
+                    "dampedOmega",
+                    "envelopeAtTime",
+                    "steadyStateAmplitude",
+                    "steadyStatePhaseRad",
+                    "resonanceOmega",
+                    "resonanceAmplitude",
+                    "resonanceCurve"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveDampedForcedOscillation } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveDampedForcedOscillation, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DampedForcedResult (metrics) bất biến."
+              "exampleCode": "import { solveDampedForcedOscillation } from 'fastmechanicdynamics';\nreturn solveDampedForcedOscillation({ mass: 1, stiffness: 100, damping: 1.5, drivingForceAmplitude: 2, drivingOmega: 9.5, time: 3 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả DampedForcedResult."
             },
             {
               "id": "fastmechanicdynamics-solvemechanicalwave",
@@ -3044,13 +4163,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "MechanicalWave"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dao động & Sóng cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Li độ tại hai điểm trên phương truyền sóng.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -3060,8 +4179,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveMechanicalWave } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveMechanicalWave(wave: MechanicalWaveEntity, options?: SolveMechanicalWaveOptions): MechanicalWaveResult",
+                "parameters": [
+                  {
+                    "name": "wave",
+                    "type": "MechanicalWaveEntity",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "SolveMechanicalWaveOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "MechanicalWaveResult"
               },
               "outputContract": {
@@ -3070,7 +4202,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'mechanical-wave'"
+                    "type": "\"mechanical-wave\""
                   },
                   {
                     "name": "amplitude",
@@ -3114,21 +4246,33 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "profile",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "x",
-                    "type": "number"
-                  },
-                  {
-                    "name": "u",
-                    "type": "number"
+                    "type": "readonly { readonly x: number; readonly u: number; }[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "amplitude",
+                    "frequency",
+                    "period",
+                    "waveSpeed",
+                    "wavelength",
+                    "omega",
+                    "waveNumber",
+                    "displacementAtPoint",
+                    "particleVelocityAtPoint",
+                    "phaseDifferenceRad",
+                    "profile"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveMechanicalWave } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveMechanicalWave, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MechanicalWaveResult (metrics) bất biến."
+              "exampleCode": "import { createMechanicalWave, solveMechanicalWave } from 'fastmechanicdynamics';\nconst wave = createMechanicalWave('rope', { amplitude: 0.05, frequency: 5, waveSpeed: 10 });\nreturn solveMechanicalWave(wave, { x: 0.5, x2: 1.5, time: 0.2, steps: 16 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả MechanicalWaveResult."
             },
             {
               "id": "fastmechanicdynamics-solvewaveinterference",
@@ -3140,13 +4284,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "WaveInterference"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dao động & Sóng cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Cực đại, cực tiểu giữa hai nguồn kết hợp.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -3156,8 +4300,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveWaveInterference } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveWaveInterference(options: SolveWaveInterferenceOptions): WaveInterferenceResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveWaveInterferenceOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "WaveInterferenceResult"
               },
               "outputContract": {
@@ -3166,7 +4317,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'wave-interference'"
+                    "type": "\"wave-interference\""
                   },
                   {
                     "name": "wavelength",
@@ -3194,7 +4345,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "interferenceType",
-                    "type": "'maximum' | 'minimum' | 'intermediate'"
+                    "type": "\"maximum\" | \"minimum\" | \"intermediate\""
                   },
                   {
                     "name": "maximaCountOnSegment",
@@ -3205,10 +4356,28 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "wavelength",
+                    "d1",
+                    "d2",
+                    "pathDifference",
+                    "phaseDifferenceRad",
+                    "resultantAmplitude",
+                    "interferenceType",
+                    "maximaCountOnSegment",
+                    "minimaCountOnSegment"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveWaveInterference } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveWaveInterference, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: WaveInterferenceResult (metrics) bất biến."
+              "exampleCode": "import { solveWaveInterference } from 'fastmechanicdynamics';\nreturn solveWaveInterference({ amplitude: 2, wavelength: 4, sourceDistance: 18, d1: 20, d2: 14 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả WaveInterferenceResult."
             },
             {
               "id": "fastmechanicdynamics-solvestandingwave",
@@ -3220,13 +4389,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "StandingWave"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dao động & Sóng cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Cộng hưởng trong ống một đầu kín.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -3236,8 +4405,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveStandingWave } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveStandingWave(options: SolveStandingWaveOptions): StandingWaveResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveStandingWaveOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "StandingWaveResult"
               },
               "outputContract": {
@@ -3246,11 +4422,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'standing-wave'"
+                    "type": "\"standing-wave\""
                   },
                   {
                     "name": "boundary",
-                    "type": "'fixed-fixed' | 'fixed-free' | 'open-pipe' | 'closed-pipe'"
+                    "type": "\"fixed-fixed\" | \"fixed-free\" | \"open-pipe\" | \"closed-pipe\""
                   },
                   {
                     "name": "length",
@@ -3286,25 +4462,32 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "envelope",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "x",
-                    "type": "number"
-                  },
-                  {
-                    "name": "upper",
-                    "type": "number"
-                  },
-                  {
-                    "name": "lower",
-                    "type": "number"
+                    "type": "readonly { readonly x: number; readonly upper: number; readonly lower: number; }[]"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "boundary",
+                    "length",
+                    "harmonic",
+                    "wavelength",
+                    "frequency",
+                    "nodeCount",
+                    "antinodeCount",
+                    "nodePositions",
+                    "antinodePositions",
+                    "envelope"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveStandingWave } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveStandingWave, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: StandingWaveResult (metrics) bất biến."
+              "exampleCode": "import { solveStandingWave } from 'fastmechanicdynamics';\nreturn solveStandingWave({ boundary: 'closed-pipe', length: 0.85, waveSpeed: 340, harmonic: 3, steps: 20 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả StandingWaveResult."
             },
             {
               "id": "fastmechanicdynamics-solveacousticsdoppler",
@@ -3316,13 +4499,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "solve",
                 "targetObject": "AcousticsDoppler"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dao động & Sóng cơ, export từ \"fastmechanicdynamics\".",
+              "summary": "Còi xe cứu thương tiến lại gần.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -3332,8 +4515,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { solveAcousticsDoppler } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "solveAcousticsDoppler(options: SolveAcousticsDopplerOptions): AcousticsDopplerResult",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SolveAcousticsDopplerOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "AcousticsDopplerResult"
               },
               "outputContract": {
@@ -3342,7 +4532,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'acoustics-doppler'"
+                    "type": "\"acoustics-doppler\""
                   },
                   {
                     "name": "intensity",
@@ -3377,10 +4567,27 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "intensity",
+                    "intensityLevelDb",
+                    "referenceIntensity",
+                    "sourceFrequency",
+                    "observedFrequency",
+                    "frequencyShift",
+                    "wavelengthAhead",
+                    "wavelengthBehind"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { solveAcousticsDoppler } from 'fastmechanicdynamics';\n\nreturn { exported: typeof solveAcousticsDoppler, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: AcousticsDopplerResult (metrics) bất biến."
+              "exampleCode": "import { solveAcousticsDoppler } from 'fastmechanicdynamics';\nreturn solveAcousticsDoppler({ sourcePower: 0.5, distance: 20, sourceFrequency: 800, sourceSpeed: 25, soundSpeed: 340 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả AcousticsDopplerResult."
             }
           ]
         },
@@ -3399,13 +4606,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "convert",
                 "targetObject": "Unit"
               },
-              "summary": "Biểu tượng function thuộc nhóm Quy đổi Đơn vị & Thang đo, export từ \"fastmechanicdynamics\".",
+              "summary": "Đổi tốc độ ô tô từ km/h sang m/s.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -3415,8 +4622,27 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { convertUnit } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "convertUnit(value: number, fromUnit: string, toUnit: string): UnitConversionResult",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "number",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "fromUnit",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "toUnit",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "UnitConversionResult"
               },
               "outputContract": {
@@ -3425,7 +4651,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'unit-conversion'"
+                    "type": "\"unit-conversion\""
                   },
                   {
                     "name": "value",
@@ -3448,10 +4674,24 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "value",
+                    "fromUnit",
+                    "toUnit",
+                    "quantity",
+                    "display"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { convertUnit } from 'fastmechanicdynamics';\n\nreturn { exported: typeof convertUnit, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: UnitConversionResult (metrics) bất biến."
+              "exampleCode": "import { convertUnit } from 'fastmechanicdynamics';\nreturn convertUnit(72, 'km/h', 'm/s');",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả UnitConversionResult."
             }
           ]
         }
@@ -3479,13 +4719,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "scene",
                 "targetObject": "axesLayer"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dựng hình theo Đối tượng (Scenes & Layers), export từ \"fastmechanicdynamics/ir\".",
+              "summary": "Lớp trục x–t cho đồ thị li độ.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -3495,84 +4735,40 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { axesLayer } from 'fastmechanicdynamics/ir';",
-                "parameters": []
-              },
-              "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "unknown",
-                "fields": [
-                  {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
+                "signature": "axesLayer(viewport: Viewport, themeId?: ThemeId, options?: { readonly grid?: boolean | undefined; readonly xLabel?: string | undefined; readonly yLabel?: string | undefined; readonly tickCount?: number | undefined; }): SceneLayer",
+                "parameters": [
                   {
                     "name": "viewport",
-                    "type": "Viewport"
+                    "type": "Viewport",
+                    "required": true,
+                    "description": ""
                   },
                   {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
+                    "name": "themeId",
+                    "type": "ThemeId",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "{ readonly grid?: boolean | undefined; readonly xLabel?: string | undefined; readonly yLabel?: string | undefined; readonly tickCount?: number | undefined; }",
+                    "required": false,
+                    "description": ""
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
-              },
-              "exampleCode": "import { axesLayer } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof axesLayer, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
-            },
-            {
-              "id": "fastmechanicdynamics-legendlayer",
-              "groupId": "fastmechanicdynamics-graphics-scenes",
-              "name": "legendLayer",
-              "title": "legendLayer (fastmechanicdynamics/ir)",
-              "kind": "function",
-              "subpath": "fastmechanicdynamics/ir",
-              "exportSubpaths": [
-                "fastmechanicdynamics/ir"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "mech",
-                "intent": "scene",
-                "targetObject": "legendLayer"
-              },
-              "summary": "Biểu tượng function thuộc nhóm Dựng hình theo Đối tượng (Scenes & Layers), export từ \"fastmechanicdynamics/ir\".",
-              "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastmechanicdynamics/ir",
-                  "purpose": "Subpath export fastmechanicdynamics/ir"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "import { legendLayer } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
                 "returnType": "SceneLayer"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "SceneLayer",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'primitives' | 'latex-labels'"
+                    "type": "\"primitives\" | \"latex-labels\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "label",
@@ -3587,12 +4783,125 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "primitives",
                     "type": "readonly ScenePrimitive[]"
+                  },
+                  {
+                    "name": "visible",
+                    "type": "boolean"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id",
+                    "primitives",
+                    "visible"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { legendLayer } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof legendLayer, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { axesLayer, fitViewport, buildScene } from 'fastmechanicdynamics/ir';\nimport { renderSvg } from 'fastmechanicdynamics/svg';\nconst viewport = fitViewport({ x: [0, 4], y: [-6, 6] }, { width: 480, height: 260 });\nconst axes = axesLayer(viewport, 'ams-classic', { grid: true, xLabel: 't (s)', yLabel: 'x (cm)' });\nreturn renderSvg(buildScene([axes], { width: 480, height: 260, bounds: viewport.bounds }));",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
+            },
+            {
+              "id": "fastmechanicdynamics-legendlayer",
+              "groupId": "fastmechanicdynamics-graphics-scenes",
+              "name": "legendLayer",
+              "title": "legendLayer (fastmechanicdynamics/ir)",
+              "kind": "function",
+              "subpath": "fastmechanicdynamics/ir",
+              "exportSubpaths": [
+                "fastmechanicdynamics/ir"
+              ],
+              "importSource": "/ir",
+              "semanticIdentity": {
+                "packagePrefix": "mech",
+                "intent": "scene",
+                "targetObject": "legendLayer"
+              },
+              "summary": "Chú giải cho ba vector lực.",
+              "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastmechanicdynamics/ir",
+                  "purpose": "Subpath export fastmechanicdynamics/ir"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "legendLayer(items: readonly LegendItem[], viewport: Viewport, themeId?: ThemeId): SceneLayer",
+                "parameters": [
+                  {
+                    "name": "items",
+                    "type": "readonly LegendItem[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "viewport",
+                    "type": "Viewport",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "ThemeId",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "SceneLayer"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "SceneLayer",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"primitives\" | \"latex-labels\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "label",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "labels",
+                    "type": "readonly SceneMetadataValue[] | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "primitives",
+                    "type": "readonly ScenePrimitive[]"
+                  },
+                  {
+                    "name": "visible",
+                    "type": "boolean"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id",
+                    "primitives",
+                    "visible"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { legendLayer, fitViewport, buildScene } from 'fastmechanicdynamics/ir';\nimport { renderSvg } from 'fastmechanicdynamics/svg';\nconst viewport = fitViewport({ x: [0, 6], y: [0, 4] });\nconst legend = legendLayer([{ label: 'Trọng lực', color: '#b91c1c' }, { label: 'Phản lực', color: '#1d4ed8' }, { label: 'Ma sát', color: '#a16207', dash: [4, 3] }], viewport);\nreturn renderSvg(buildScene([legend], { bounds: viewport.bounds }));",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
             },
             {
               "id": "fastmechanicdynamics-createscenebuilder",
@@ -3604,13 +4913,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "scene",
                 "targetObject": "SceneBuilder"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dựng hình theo Đối tượng (Scenes & Layers), export từ \"fastmechanicdynamics/ir\".",
+              "summary": "Tự dựng sơ đồ đòn bẩy bằng builder.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -3620,43 +4929,73 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createSceneBuilder } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
+                "signature": "createSceneBuilder(options?: SceneBuilderOptions): SceneBuilder",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SceneBuilderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "SceneBuilder"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "SceneBuilder",
                 "fields": [
                   {
-                    "name": "version",
-                    "type": "string"
+                    "name": "setViewport",
+                    "type": "(bounds: Bounds2D) => SceneBuilder"
                   },
                   {
-                    "name": "width",
-                    "type": "number"
+                    "name": "addLayer",
+                    "type": "(layer: SceneLayer) => SceneBuilder"
                   },
                   {
-                    "name": "height",
-                    "type": "number"
+                    "name": "addLine",
+                    "type": "(input: Omit<LinePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "theme",
-                    "type": "ThemeId"
+                    "name": "addArrow",
+                    "type": "(input: Omit<ArrowPrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "viewport",
-                    "type": "Viewport"
+                    "name": "addPolyline",
+                    "type": "(input: Omit<PolylinePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
+                    "name": "addCircle",
+                    "type": "(input: Omit<CirclePrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addRect",
+                    "type": "(input: Omit<RectPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addArc",
+                    "type": "(input: Omit<ArcPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addText",
+                    "type": "(input: Omit<TextPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "build",
+                    "type": "() => SceneIR"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { createSceneBuilder } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof createSceneBuilder, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { createSceneBuilder } from 'fastmechanicdynamics/ir';\nimport { renderSvg } from 'fastmechanicdynamics/svg';\nconst scene = createSceneBuilder({ width: 460, height: 220, title: 'Đòn bẩy' })\n  .setViewport({ x: [-3, 3], y: [-1.5, 1.5] })\n  .addLine({ id: 'beam', from: [-2.5, 0], to: [2.5, 0], style: { strokeWidth: 4 } })\n  .addPolyline({ id: 'fulcrum', points: [[-0.3, -0.7], [0, 0], [0.3, -0.7]], closed: true, style: { fill: '#94a3b8' } })\n  .addArrow({ id: 'F1', from: [-2, 0.9], to: [-2, 0.05], style: { stroke: '#b91c1c' } })\n  .build();\nreturn renderSvg(scene);",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
             },
             {
               "id": "fastmechanicdynamics-buildscene",
@@ -3668,7 +5007,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "scene",
@@ -3684,16 +5023,38 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "buildScene(input?: BuildSceneInput, options?: SceneOptions): SceneIR",
-                "parameters": []
+                "signature": "buildScene(layers: readonly SceneLayer[], options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; readonly bounds?: Bounds2D | undefined; readonly title?: string | undefined; readonly padding?: Partial<Viewport['padding']> | undefined; }): SceneIR",
+                "parameters": [
+                  {
+                    "name": "layers",
+                    "type": "readonly SceneLayer[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "{ readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; readonly bounds?: Bounds2D | undefined; readonly title?: string | undefined; readonly padding?: Partial<Viewport['padding']> | undefined; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "SceneIR"
               },
               "outputContract": {
                 "kind": "scene-ir",
-                "typeName": "unknown",
+                "typeName": "SceneIR",
                 "fields": [
                   {
-                    "name": "version",
-                    "type": "string"
+                    "name": "kind",
+                    "type": "\"scene-ir\""
+                  },
+                  {
+                    "name": "schemaVersion",
+                    "type": "1"
+                  },
+                  {
+                    "name": "packageId",
+                    "type": "PackageId"
                   },
                   {
                     "name": "width",
@@ -3704,22 +5065,48 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   },
                   {
-                    "name": "theme",
-                    "type": "ThemeId"
+                    "name": "themeId",
+                    "type": "string"
                   },
                   {
                     "name": "viewport",
-                    "type": "Viewport"
+                    "type": "SceneViewport"
                   },
                   {
                     "name": "layers",
                     "type": "readonly SceneLayer[]"
+                  },
+                  {
+                    "name": "title",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "metadata",
+                    "type": "Readonly<Record<string, SceneMetadataValue>>"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
               },
-              "exampleCode": "import { createSceneBuilder } from 'fastmechanicdynamics/ir';\nimport { renderSvg } from 'fastmechanicdynamics/svg';\n\nconst scene = createSceneBuilder({ width: 480, height: 280, theme: 'sgk-vietnam' })\n  .setViewport({ x: [-1, 6], y: [-1, 4] })\n  .addLine({ id: 'incline', from: [0, 0], to: [5, 2.5], width: 2 })\n  .build();\nreturn { svg: renderSvg(scene) };",
-              "exampleCaption": "Đầu vào: tham số mẫu của buildScene → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
+              "exampleCode": "import { buildScene, fitViewport, axesLayer } from 'fastmechanicdynamics/ir';\nimport { renderSvg } from 'fastmechanicdynamics/svg';\nconst viewport = fitViewport({ x: [0, 10], y: [0, 6] }, { width: 480, height: 300 });\nconst axes = axesLayer(viewport, 'sgk-vietnam');\nreturn renderSvg(buildScene([axes], { width: 480, height: 300 }));",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
             },
             {
               "id": "fastmechanicdynamics-buildfreebodyscene",
@@ -3731,13 +5118,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "scene",
                 "targetObject": "FreeBodyScene"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dựng hình theo Đối tượng (Scenes & Layers), export từ \"fastmechanicdynamics/ir\".",
+              "summary": "Sơ đồ vật tự do của thùng bị kéo ngang.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -3747,16 +5134,38 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { buildFreeBodyScene } from 'fastmechanicdynamics/ir';",
-                "parameters": []
+                "signature": "buildFreeBodyScene(forces: readonly ForceVectorEntity[], options?: DiagramOptions & { readonly showSurface?: boolean | undefined; readonly bodyLabel?: string | undefined; }): SceneIR",
+                "parameters": [
+                  {
+                    "name": "forces",
+                    "type": "readonly ForceVectorEntity[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DiagramOptions & { readonly showSurface?: boolean | undefined; readonly bodyLabel?: string | undefined; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "SceneIR"
               },
               "outputContract": {
                 "kind": "scene-ir",
-                "typeName": "unknown",
+                "typeName": "SceneIR",
                 "fields": [
                   {
-                    "name": "version",
-                    "type": "string"
+                    "name": "kind",
+                    "type": "\"scene-ir\""
+                  },
+                  {
+                    "name": "schemaVersion",
+                    "type": "1"
+                  },
+                  {
+                    "name": "packageId",
+                    "type": "PackageId"
                   },
                   {
                     "name": "width",
@@ -3767,22 +5176,48 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   },
                   {
-                    "name": "theme",
-                    "type": "ThemeId"
+                    "name": "themeId",
+                    "type": "string"
                   },
                   {
                     "name": "viewport",
-                    "type": "Viewport"
+                    "type": "SceneViewport"
                   },
                   {
                     "name": "layers",
                     "type": "readonly SceneLayer[]"
+                  },
+                  {
+                    "name": "title",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "metadata",
+                    "type": "Readonly<Record<string, SceneMetadataValue>>"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
               },
-              "exampleCode": "import { buildFreeBodyScene } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof buildFreeBodyScene, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { createForceVector } from 'fastmechanicdynamics';\nimport { buildFreeBodyScene } from 'fastmechanicdynamics/ir';\nconst forces = [\n  createForceVector('P', { magnitude: 98, angleDeg: 270, forceType: 'gravity' }),\n  createForceVector('N', { magnitude: 98, angleDeg: 90, forceType: 'normal' }),\n  createForceVector('F', { magnitude: 40, angleDeg: 0, forceType: 'applied' }),\n  createForceVector('f', { magnitude: 25, angleDeg: 180, forceType: 'friction' }),\n];\nreturn buildFreeBodyScene(forces, { bodyLabel: 'Thùng 10 kg', showSurface: true });",
+              "exampleOutput": "scene-ir",
+              "exampleCaption": "Kết quả ví dụ: SceneIR v1, xem trước bằng renderer SVG của package."
             },
             {
               "id": "fastmechanicdynamics-buildinclinedplanescene",
@@ -3794,13 +5229,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "scene",
                 "targetObject": "InclinedPlaneScene"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dựng hình theo Đối tượng (Scenes & Layers), export từ \"fastmechanicdynamics/ir\".",
+              "summary": "Sơ đồ lực trên mặt phẳng nghiêng.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -3810,8 +5245,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { buildInclinedPlaneScene } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
+                "signature": "buildInclinedPlaneScene(result: InclinedPlaneResult, options?: DiagramOptions): SceneIR",
+                "parameters": [
+                  {
+                    "name": "result",
+                    "type": "InclinedPlaneResult",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DiagramOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "SceneIR"
               },
               "outputContract": {
@@ -3820,7 +5268,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'scene-ir'"
+                    "type": "\"scene-ir\""
                   },
                   {
                     "name": "schemaVersion",
@@ -3859,10 +5307,28 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, SceneMetadataValue>>"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
               },
-              "exampleCode": "import { buildInclinedPlaneScene } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof buildInclinedPlaneScene, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { solveInclinedPlane } from 'fastmechanicdynamics';\nimport { buildInclinedPlaneScene } from 'fastmechanicdynamics/ir';\nconst incline = solveInclinedPlane({ mass: 5, angleDeg: 30, muStatic: 0.3, muKinetic: 0.25 });\nreturn buildInclinedPlaneScene(incline, { width: 520, height: 300 });",
+              "exampleOutput": "scene-ir",
+              "exampleCaption": "Kết quả ví dụ: SceneIR v1, xem trước bằng renderer SVG của package."
             },
             {
               "id": "fastmechanicdynamics-buildpulleyscene",
@@ -3874,13 +5340,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "scene",
                 "targetObject": "PulleyScene"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dựng hình theo Đối tượng (Scenes & Layers), export từ \"fastmechanicdynamics/ir\".",
+              "summary": "Sơ đồ hệ bàn – ròng rọc.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -3890,8 +5356,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { buildPulleyScene } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
+                "signature": "buildPulleyScene(result: PulleySystemResult, options?: DiagramOptions): SceneIR",
+                "parameters": [
+                  {
+                    "name": "result",
+                    "type": "PulleySystemResult",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DiagramOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "SceneIR"
               },
               "outputContract": {
@@ -3900,7 +5379,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'scene-ir'"
+                    "type": "\"scene-ir\""
                   },
                   {
                     "name": "schemaVersion",
@@ -3939,10 +5418,28 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, SceneMetadataValue>>"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
               },
-              "exampleCode": "import { buildPulleyScene } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof buildPulleyScene, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { solvePulleySystem } from 'fastmechanicdynamics';\nimport { buildPulleyScene } from 'fastmechanicdynamics/ir';\nreturn buildPulleyScene(solvePulleySystem({ mode: 'table', m1: 4, m2: 2, muKinetic: 0.1 }), { title: 'Vật trên bàn kéo bởi vật treo' });",
+              "exampleOutput": "scene-ir",
+              "exampleCaption": "Kết quả ví dụ: SceneIR v1, xem trước bằng renderer SVG của package."
             },
             {
               "id": "fastmechanicdynamics-buildprojectilescene",
@@ -3954,13 +5451,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "scene",
                 "targetObject": "ProjectileScene"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dựng hình theo Đối tượng (Scenes & Layers), export từ \"fastmechanicdynamics/ir\".",
+              "summary": "Quỹ đạo ném từ độ cao 5 m.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -3970,8 +5467,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { buildProjectileScene } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
+                "signature": "buildProjectileScene(result: ProjectileMotionResult, options?: DiagramOptions): SceneIR",
+                "parameters": [
+                  {
+                    "name": "result",
+                    "type": "ProjectileMotionResult",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DiagramOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "SceneIR"
               },
               "outputContract": {
@@ -3980,7 +5490,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'scene-ir'"
+                    "type": "\"scene-ir\""
                   },
                   {
                     "name": "schemaVersion",
@@ -4019,10 +5529,28 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, SceneMetadataValue>>"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
               },
-              "exampleCode": "import { buildProjectileScene } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof buildProjectileScene, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { solveProjectileMotion } from 'fastmechanicdynamics';\nimport { buildProjectileScene } from 'fastmechanicdynamics/ir';\nreturn buildProjectileScene(solveProjectileMotion({ v0: 15, angleDeg: 30, initialHeight: 5 }), { theme: 'exam-universal' });",
+              "exampleOutput": "scene-ir",
+              "exampleCaption": "Kết quả ví dụ: SceneIR v1, xem trước bằng renderer SVG của package."
             },
             {
               "id": "fastmechanicdynamics-buildcollisionscene",
@@ -4034,13 +5562,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "scene",
                 "targetObject": "CollisionScene"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dựng hình theo Đối tượng (Scenes & Layers), export từ \"fastmechanicdynamics/ir\".",
+              "summary": "Trước và sau va chạm mềm.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4050,8 +5578,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { buildCollisionScene } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
+                "signature": "buildCollisionScene(result: Collision1DResult, options?: DiagramOptions): SceneIR",
+                "parameters": [
+                  {
+                    "name": "result",
+                    "type": "Collision1DResult",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DiagramOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "SceneIR"
               },
               "outputContract": {
@@ -4060,7 +5601,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'scene-ir'"
+                    "type": "\"scene-ir\""
                   },
                   {
                     "name": "schemaVersion",
@@ -4099,10 +5640,28 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, SceneMetadataValue>>"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
               },
-              "exampleCode": "import { buildCollisionScene } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof buildCollisionScene, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { solveCollision1D } from 'fastmechanicdynamics';\nimport { buildCollisionScene } from 'fastmechanicdynamics/ir';\nreturn buildCollisionScene(solveCollision1D({ m1: 1.5, m2: 3, v1: 6, v2: 0, mode: 'perfectly-inelastic' }));",
+              "exampleOutput": "scene-ir",
+              "exampleCaption": "Kết quả ví dụ: SceneIR v1, xem trước bằng renderer SVG của package."
             },
             {
               "id": "fastmechanicdynamics-buildkinematicsgraphscene",
@@ -4114,13 +5673,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "scene",
                 "targetObject": "KinematicsGraphScene"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dựng hình theo Đối tượng (Scenes & Layers), export từ \"fastmechanicdynamics/ir\".",
+              "summary": "Đồ thị v–t của hai xe.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4130,16 +5689,38 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { buildKinematicsGraphScene } from 'fastmechanicdynamics/ir';",
-                "parameters": []
+                "signature": "buildKinematicsGraphScene(series: readonly KinematicsSeries[], options?: DiagramOptions & { readonly xLabel?: string | undefined; readonly yLabel?: string | undefined; }): SceneIR",
+                "parameters": [
+                  {
+                    "name": "series",
+                    "type": "readonly KinematicsSeries[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DiagramOptions & { readonly xLabel?: string | undefined; readonly yLabel?: string | undefined; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "SceneIR"
               },
               "outputContract": {
                 "kind": "scene-ir",
-                "typeName": "unknown",
+                "typeName": "SceneIR",
                 "fields": [
                   {
-                    "name": "version",
-                    "type": "string"
+                    "name": "kind",
+                    "type": "\"scene-ir\""
+                  },
+                  {
+                    "name": "schemaVersion",
+                    "type": "1"
+                  },
+                  {
+                    "name": "packageId",
+                    "type": "PackageId"
                   },
                   {
                     "name": "width",
@@ -4150,22 +5731,48 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   },
                   {
-                    "name": "theme",
-                    "type": "ThemeId"
+                    "name": "themeId",
+                    "type": "string"
                   },
                   {
                     "name": "viewport",
-                    "type": "Viewport"
+                    "type": "SceneViewport"
                   },
                   {
                     "name": "layers",
                     "type": "readonly SceneLayer[]"
+                  },
+                  {
+                    "name": "title",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "metadata",
+                    "type": "Readonly<Record<string, SceneMetadataValue>>"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
               },
-              "exampleCode": "import { buildKinematicsGraphScene } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof buildKinematicsGraphScene, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { buildKinematicsGraphScene } from 'fastmechanicdynamics/ir';\nconst carA = { id: 'A', label: 'Xe A', points: [[0, 0], [2, 6], [4, 12], [6, 12]] };\nconst carB = { id: 'B', label: 'Xe B', points: [[0, 10], [2, 8], [4, 6], [6, 4]], dash: [5, 3] };\nreturn buildKinematicsGraphScene([carA, carB], { xLabel: 't (s)', yLabel: 'v (m/s)' });",
+              "exampleOutput": "scene-ir",
+              "exampleCaption": "Kết quả ví dụ: SceneIR v1, xem trước bằng renderer SVG của package."
             },
             {
               "id": "fastmechanicdynamics-buildphasecirclescene",
@@ -4177,13 +5784,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "scene",
                 "targetObject": "PhaseCircleScene"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dựng hình theo Đối tượng (Scenes & Layers), export từ \"fastmechanicdynamics/ir\".",
+              "summary": "Đường tròn pha của dao động điều hòa.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4193,8 +5800,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { buildPhaseCircleScene } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
+                "signature": "buildPhaseCircleScene(result: HarmonicMotionResult, options?: DiagramOptions): SceneIR",
+                "parameters": [
+                  {
+                    "name": "result",
+                    "type": "HarmonicMotionResult",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DiagramOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "SceneIR"
               },
               "outputContract": {
@@ -4203,7 +5823,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'scene-ir'"
+                    "type": "\"scene-ir\""
                   },
                   {
                     "name": "schemaVersion",
@@ -4242,10 +5862,28 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, SceneMetadataValue>>"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
               },
-              "exampleCode": "import { buildPhaseCircleScene } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof buildPhaseCircleScene, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { createHarmonicOscillator, solveHarmonicMotion } from 'fastmechanicdynamics';\nimport { buildPhaseCircleScene } from 'fastmechanicdynamics/ir';\nconst oscillator = createHarmonicOscillator('osc', { amplitude: 4, omega: Math.PI, initialPhase: Math.PI / 3 });\nreturn buildPhaseCircleScene(solveHarmonicMotion(oscillator, { time: 0.5 }));",
+              "exampleOutput": "scene-ir",
+              "exampleCaption": "Kết quả ví dụ: SceneIR v1, xem trước bằng renderer SVG của package."
             },
             {
               "id": "fastmechanicdynamics-buildwavescene",
@@ -4257,13 +5895,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "scene",
                 "targetObject": "WaveScene"
               },
-              "summary": "Biểu tượng function thuộc nhóm Dựng hình theo Đối tượng (Scenes & Layers), export từ \"fastmechanicdynamics/ir\".",
+              "summary": "Sóng dừng trên dây hai đầu cố định, hài bậc 3.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4273,8 +5911,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { buildWaveScene } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
+                "signature": "buildWaveScene(waveOrStanding: MechanicalWaveResult | StandingWaveResult, options?: DiagramOptions): SceneIR",
+                "parameters": [
+                  {
+                    "name": "waveOrStanding",
+                    "type": "MechanicalWaveResult | StandingWaveResult",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "DiagramOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "SceneIR"
               },
               "outputContract": {
@@ -4283,7 +5934,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'scene-ir'"
+                    "type": "\"scene-ir\""
                   },
                   {
                     "name": "schemaVersion",
@@ -4322,10 +5973,28 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, SceneMetadataValue>>"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
               },
-              "exampleCode": "import { buildWaveScene } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof buildWaveScene, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { solveStandingWave } from 'fastmechanicdynamics';\nimport { buildWaveScene } from 'fastmechanicdynamics/ir';\nreturn buildWaveScene(solveStandingWave({ boundary: 'fixed-fixed', length: 1.2, waveSpeed: 96, harmonic: 3 }));",
+              "exampleOutput": "scene-ir",
+              "exampleCaption": "Kết quả ví dụ: SceneIR v1, xem trước bằng renderer SVG của package."
             }
           ]
         },
@@ -4344,13 +6013,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/canvas"
               ],
-              "entryPointRole": "core",
+              "importSource": "/canvas",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "render",
                 "targetObject": "Canvas"
               },
-              "summary": "Biểu tượng function thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"fastmechanicdynamics/canvas\".",
+              "summary": "Vẽ sơ đồ ròng rọc Atwood lên Canvas 2D.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/canvas) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4360,8 +6029,27 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { renderCanvas } from 'fastmechanicdynamics/canvas';",
-                "parameters": [],
+                "signature": "renderCanvas(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+                "parameters": [
+                  {
+                    "name": "scene",
+                    "type": "SceneIR",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "target",
+                    "type": "CanvasLike | Canvas2DContextLike",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "CanvasRenderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "CanvasRenderSummary"
               },
               "outputContract": {
@@ -4385,10 +6073,22 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Vẽ trực tiếp lên CanvasRenderingContext2D (trình duyệt hoặc node-canvas) từ đối tượng SceneIR."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "width",
+                    "height",
+                    "drawCalls",
+                    "layersRendered"
+                  ]
+                },
+                "consumerHint": "Canvas 2D được vẽ lên target truyền vào; giá trị trả về là CanvasRenderSummary."
               },
-              "exampleCode": "import { renderCanvas } from 'fastmechanicdynamics/canvas';\n\nreturn { exported: typeof renderCanvas, from: 'fastmechanicdynamics/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CanvasRenderSummary (canvas) bất biến."
+              "exampleCode": "import { solvePulleySystem } from 'fastmechanicdynamics';\nimport { buildPulleyScene } from 'fastmechanicdynamics/ir';\nimport { renderCanvas } from 'fastmechanicdynamics/canvas';\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nconst scene = buildPulleyScene(solvePulleySystem({ mode: 'atwood', m1: 3, m2: 2 }));\nreturn { summary: renderCanvas(scene, ctx), scene };",
+              "exampleOutput": "canvas",
+              "exampleCaption": "Kết quả ví dụ: CanvasRenderSummary sau khi vẽ lên target mẫu."
             },
             {
               "id": "fastmechanicdynamics-canvasdriver",
@@ -4400,13 +6100,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/canvas"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/canvas",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "render",
                 "targetObject": "CanvasDriver"
               },
-              "summary": "Biểu tượng class thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"fastmechanicdynamics/canvas\".",
+              "summary": "Driver Canvas vẽ va chạm 1D với tỉ lệ 2x.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/canvas) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4416,17 +6116,43 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CanvasDriver } from 'fastmechanicdynamics/canvas';",
-                "parameters": []
+                "signature": "new CanvasDriver(defaultOptions?: CanvasRenderOptions)",
+                "parameters": [
+                  {
+                    "name": "defaultOptions",
+                    "type": "CanvasRenderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "CanvasDriver"
               },
               "outputContract": {
                 "kind": "canvas",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Vẽ trực tiếp lên CanvasRenderingContext2D (trình duyệt hoặc node-canvas) từ đối tượng SceneIR."
+                "typeName": "CanvasDriver",
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "\"CanvasDriver\""
+                  },
+                  {
+                    "name": "render",
+                    "type": "(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions | undefined) => CanvasRenderSummary"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "name"
+                  ]
+                },
+                "consumerHint": "Canvas 2D được vẽ lên target truyền vào; giá trị trả về là CanvasRenderSummary."
               },
-              "exampleCode": "import { CanvasDriver } from 'fastmechanicdynamics/canvas';\n\nreturn { exported: typeof CanvasDriver, from: 'fastmechanicdynamics/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: unknown (canvas) bất biến."
+              "exampleCode": "import { solveCollision1D } from 'fastmechanicdynamics';\nimport { buildCollisionScene } from 'fastmechanicdynamics/ir';\nimport { CanvasDriver } from 'fastmechanicdynamics/canvas';\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nconst scene = buildCollisionScene(solveCollision1D({ m1: 2, m2: 1, v1: 4, v2: -1, mode: 'elastic' }));\nconst driver = new CanvasDriver({ scale: 2 });\nreturn { summary: driver.render(scene, ctx), scene };",
+              "exampleOutput": "canvas",
+              "exampleCaption": "Kết quả ví dụ: CanvasRenderSummary sau khi vẽ lên target mẫu."
             },
             {
               "id": "fastmechanicdynamics-niceticks",
@@ -4438,13 +6164,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "compute",
                 "targetObject": "niceTicks"
               },
-              "summary": "Biểu tượng function thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"fastmechanicdynamics/ir\".",
+              "summary": "Chia vạch trục thời gian cho đồ thị chuyển động.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4454,43 +6180,44 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { niceTicks } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
+                "signature": "niceTicks(min: number, max: number, targetCount?: number): readonly number[]",
+                "parameters": [
+                  {
+                    "name": "min",
+                    "type": "number",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "max",
+                    "type": "number",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "targetCount",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "readonly number[]"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "readonly number[]",
-                "fields": [
-                  {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { niceTicks } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof niceTicks, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { niceTicks } from 'fastmechanicdynamics/ir';\nreturn { timeAxis: niceTicks(0, 7.3, 5), velocityAxis: niceTicks(-12, 28, 6) };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly number[]."
             },
             {
               "id": "fastmechanicdynamics-fitviewport",
@@ -4502,13 +6229,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "compute",
                 "targetObject": "fitViewport"
               },
-              "summary": "Biểu tượng function thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"fastmechanicdynamics/ir\".",
+              "summary": "Khớp vùng quỹ đạo 40 m × 12 m vào khung 600×300.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4518,17 +6245,27 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { fitViewport } from 'fastmechanicdynamics/ir';",
-                "parameters": []
+                "signature": "fitViewport(bounds: Bounds2D, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly padding?: Partial<Viewport['padding']> | undefined; }): Viewport",
+                "parameters": [
+                  {
+                    "name": "bounds",
+                    "type": "Bounds2D",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "{ readonly width?: number | undefined; readonly height?: number | undefined; readonly padding?: Partial<Viewport['padding']> | undefined; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Viewport"
               },
               "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "unknown",
+                "kind": "json",
+                "typeName": "Viewport",
                 "fields": [
-                  {
-                    "name": "version",
-                    "type": "string"
-                  },
                   {
                     "name": "width",
                     "type": "number"
@@ -4538,22 +6275,30 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   },
                   {
-                    "name": "theme",
-                    "type": "ThemeId"
+                    "name": "padding",
+                    "type": "{ readonly top: number; readonly right: number; readonly bottom: number; readonly left: number; }"
                   },
                   {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
+                    "name": "bounds",
+                    "type": "Bounds2D"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "width",
+                    "height",
+                    "padding",
+                    "bounds"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { fitViewport } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof fitViewport, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { fitViewport } from 'fastmechanicdynamics/ir';\nreturn fitViewport({ x: [0, 40], y: [0, 12] }, { width: 600, height: 300 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Viewport."
             },
             {
               "id": "fastmechanicdynamics-toviewportpoint",
@@ -4565,13 +6310,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "compute",
                 "targetObject": "toViewportPoint"
               },
-              "summary": "Biểu tượng function thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"fastmechanicdynamics/ir\".",
+              "summary": "Đổi đỉnh quỹ đạo từ mét sang pixel.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4581,43 +6326,38 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { toViewportPoint } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
-                "returnType": "readonly [number, number]"
-              },
-              "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "readonly [number, number]",
-                "fields": [
+                "signature": "toViewportPoint(point: readonly [number, number], viewport: Viewport): readonly [number, number]",
+                "parameters": [
                   {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
+                    "name": "point",
+                    "type": "readonly [number, number]",
+                    "required": true,
+                    "description": ""
                   },
                   {
                     "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
+                    "type": "Viewport",
+                    "required": true,
+                    "description": ""
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "returnType": "readonly [number, number]"
               },
-              "exampleCode": "import { toViewportPoint } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof toViewportPoint, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "outputContract": {
+                "kind": "json",
+                "typeName": "readonly [number, number]",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { fitViewport, toViewportPoint } from 'fastmechanicdynamics/ir';\nconst viewport = fitViewport({ x: [0, 40], y: [0, 12] }, { width: 600, height: 300 });\nreturn { apexPx: toViewportPoint([20, 10], viewport), originPx: toViewportPoint([0, 0], viewport) };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly [number, number]."
             },
             {
               "id": "fastmechanicdynamics-getscenelatexlabels",
@@ -4629,13 +6369,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "compute",
                 "targetObject": "SceneLatexLabels"
               },
-              "summary": "Biểu tượng function thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"fastmechanicdynamics/ir\".",
+              "summary": "Lấy nhãn LaTeX của sơ đồ lực để phủ KaTeX.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4645,39 +6385,32 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { getSceneLatexLabels } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
+                "signature": "getSceneLatexLabels(scene: SceneIR): readonly LatexLabelEntry[]",
+                "parameters": [
+                  {
+                    "name": "scene",
+                    "type": "SceneIR",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "readonly LatexLabelEntry[]"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "readonly LatexLabelEntry[]",
-                "fields": [
-                  {
-                    "name": "id",
-                    "type": "Identifier"
-                  },
-                  {
-                    "name": "layerId",
-                    "type": "Identifier"
-                  },
-                  {
-                    "name": "at",
-                    "type": "readonly [number, number]"
-                  },
-                  {
-                    "name": "text",
-                    "type": "string"
-                  },
-                  {
-                    "name": "latex",
-                    "type": "string"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { getSceneLatexLabels } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof getSceneLatexLabels, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { createForceVector } from 'fastmechanicdynamics';\nimport { buildFreeBodyScene, getSceneLatexLabels } from 'fastmechanicdynamics/ir';\nconst weight = createForceVector('P', { magnitude: 20, angleDeg: 270, forceType: 'gravity', latex: '\\\\vec{P}' });\nconst normal = createForceVector('N', { magnitude: 20, angleDeg: 90, forceType: 'normal', latex: '\\\\vec{N}' });\nconst labels = getSceneLatexLabels(buildFreeBodyScene([weight, normal]));\nreturn { count: labels.length, latex: labels.map((l) => l.latex) };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly LatexLabelEntry[]."
             },
             {
               "id": "fastmechanicdynamics-hittestscene",
@@ -4689,13 +6422,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "compute",
                 "targetObject": "hitTestScene"
               },
-              "summary": "Biểu tượng function thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"fastmechanicdynamics/ir\".",
+              "summary": "Tìm phần tử gần con trỏ trên sơ đồ tự dựng.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/ir) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4705,35 +6438,44 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { hitTestScene } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
+                "signature": "hitTestScene(scene: SceneIR, pixelPoint: readonly [number, number], radiusPx?: number): readonly HitTestMatch[]",
+                "parameters": [
+                  {
+                    "name": "scene",
+                    "type": "SceneIR",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "pixelPoint",
+                    "type": "readonly [number, number]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "radiusPx",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "readonly HitTestMatch[]"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "readonly HitTestMatch[]",
-                "fields": [
-                  {
-                    "name": "layerId",
-                    "type": "Identifier"
-                  },
-                  {
-                    "name": "primitiveId",
-                    "type": "Identifier"
-                  },
-                  {
-                    "name": "kind",
-                    "type": "ScenePrimitive['kind']"
-                  },
-                  {
-                    "name": "distancePx",
-                    "type": "number"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { hitTestScene } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof hitTestScene, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import { createSceneBuilder, hitTestScene, toViewportPoint, fitViewport } from 'fastmechanicdynamics/ir';\nconst scene = createSceneBuilder({ width: 400, height: 260 })\n  .setViewport({ x: [0, 10], y: [0, 6] })\n  .addCircle({ id: 'ball', center: [4, 3], radius: 8, radiusInPixels: true })\n  .build();\nconst viewport = fitViewport({ x: [0, 10], y: [0, 6] }, { width: 400, height: 260, padding: { top: scene.viewport.padding[0], right: scene.viewport.padding[1], bottom: scene.viewport.padding[2], left: scene.viewport.padding[3] } });\nconst matches = hitTestScene(scene, toViewportPoint([4, 3], viewport), 12);\nreturn { hits: matches.length, nearest: matches[0] ?? null };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly HitTestMatch[]."
             },
             {
               "id": "fastmechanicdynamics-rendersvg",
@@ -4745,13 +6487,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/svg"
               ],
-              "entryPointRole": "core",
+              "importSource": "/svg",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "render",
                 "targetObject": "Svg"
               },
-              "summary": "Biểu tượng function thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"fastmechanicdynamics/svg\".",
+              "summary": "Xuất sơ đồ ném xiên thành SVG.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/svg) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4761,18 +6503,38 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { renderSvg } from 'fastmechanicdynamics/svg';",
-                "parameters": [],
+                "signature": "renderSvg(scene: SceneIR, options?: SvgRenderOptions): string",
+                "parameters": [
+                  {
+                    "name": "scene",
+                    "type": "SceneIR",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "SvgRenderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
                 "kind": "svg",
                 "typeName": "string",
                 "fields": [],
-                "consumerHint": "Trả về chuỗi <svg> an toàn (không script inline); khuyên dùng SceneIR từ buildScene() khi cần đồng bộ đa nền tảng."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Chuỗi <svg> hoàn chỉnh; nhúng trực tiếp hoặc ghi ra tệp."
               },
-              "exampleCode": "import { renderSvg } from 'fastmechanicdynamics/svg';\n\nreturn { exported: typeof renderSvg, from: 'fastmechanicdynamics/svg' };",
-              "exampleCaption": "Đầu vào: tham số mẫu của renderSvg → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
+              "exampleCode": "import { solveProjectileMotion } from 'fastmechanicdynamics';\nimport { buildProjectileScene } from 'fastmechanicdynamics/ir';\nimport { renderSvg } from 'fastmechanicdynamics/svg';\nconst throwResult = solveProjectileMotion({ v0: 18, angleDeg: 50, gravity: 10 });\nreturn renderSvg(buildProjectileScene(throwResult), { title: 'Ném xiên 18 m/s, 50°' });",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
             },
             {
               "id": "fastmechanicdynamics-svgdriver",
@@ -4784,13 +6546,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/svg"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/svg",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "render",
                 "targetObject": "SvgDriver"
               },
-              "summary": "Biểu tượng class thuộc nhóm Engine Render (SVG, Canvas & Viewport), export từ \"fastmechanicdynamics/svg\".",
+              "summary": "Driver SVG giữ tùy chọn mặc định cho nhiều sơ đồ mặt phẳng nghiêng.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/svg) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4800,17 +6562,43 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SvgDriver } from 'fastmechanicdynamics/svg';",
-                "parameters": []
+                "signature": "new SvgDriver(defaultOptions?: SvgRenderOptions)",
+                "parameters": [
+                  {
+                    "name": "defaultOptions",
+                    "type": "SvgRenderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "SvgDriver"
               },
               "outputContract": {
                 "kind": "svg",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Trả về chuỗi <svg> an toàn (không script inline); khuyên dùng SceneIR từ buildScene() khi cần đồng bộ đa nền tảng."
+                "typeName": "SvgDriver",
+                "fields": [
+                  {
+                    "name": "name",
+                    "type": "\"SvgDriver\""
+                  },
+                  {
+                    "name": "renderToString",
+                    "type": "(scene: SceneIR, options?: SvgRenderOptions | undefined) => string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "name"
+                  ]
+                },
+                "consumerHint": "Chuỗi <svg> hoàn chỉnh; nhúng trực tiếp hoặc ghi ra tệp."
               },
-              "exampleCode": "import { SvgDriver } from 'fastmechanicdynamics/svg';\n\nreturn { exported: typeof SvgDriver, from: 'fastmechanicdynamics/svg' };",
-              "exampleCaption": "Đầu vào: tham số mẫu của SvgDriver → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
+              "exampleCode": "import { solveInclinedPlane } from 'fastmechanicdynamics';\nimport { buildInclinedPlaneScene } from 'fastmechanicdynamics/ir';\nimport { SvgDriver } from 'fastmechanicdynamics/svg';\nconst incline = solveInclinedPlane({ mass: 3, angleDeg: 35, muKinetic: 0.2 });\nconst driver = new SvgDriver({ background: null, scale: 1.25 });\nreturn driver.renderToString(buildInclinedPlaneScene(incline), { title: 'Mặt phẳng nghiêng 35°' });",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
             }
           ]
         },
@@ -4829,13 +6617,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "format",
                 "targetObject": "Json"
               },
-              "summary": "Biểu tượng function thuộc nhóm Bảng biểu, Đề thi & Tuần tự hóa, export từ \"fastmechanicdynamics/serialization\".",
+              "summary": "Mã hóa kết quả rơi tự do thành JSON có envelope.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/serialization) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4845,18 +6633,32 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { encodeJson } from 'fastmechanicdynamics/serialization';",
-                "parameters": [],
+                "signature": "encodeJson(target: T): string",
+                "parameters": [
+                  {
+                    "name": "target",
+                    "type": "T",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "string",
                 "typeName": "string",
                 "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { encodeJson } from 'fastmechanicdynamics/serialization';\n\nreturn { exported: typeof encodeJson, from: 'fastmechanicdynamics/serialization' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: string (json) bất biến."
+              "exampleCode": "import { solveFreeFall } from 'fastmechanicdynamics';\nimport { encodeJson } from 'fastmechanicdynamics/serialization';\nconst fall = solveFreeFall({ height: 45, gravity: 10, steps: 3 });\nreturn { json: encodeJson(fall).slice(0, 160) };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
             },
             {
               "id": "fastmechanicdynamics-decodejson",
@@ -4868,13 +6670,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "format",
                 "targetObject": "Json"
               },
-              "summary": "Biểu tượng function thuộc nhóm Bảng biểu, Đề thi & Tuần tự hóa, export từ \"fastmechanicdynamics/serialization\".",
+              "summary": "Khôi phục kết quả va chạm từ JSON.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/serialization) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4884,18 +6686,32 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { decodeJson } from 'fastmechanicdynamics/serialization';",
-                "parameters": [],
+                "signature": "decodeJson(json: string): Readonly<T>",
+                "parameters": [
+                  {
+                    "name": "json",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Readonly<T>"
               },
               "outputContract": {
                 "kind": "json",
                 "typeName": "Readonly<T>",
                 "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { decodeJson } from 'fastmechanicdynamics/serialization';\n\nreturn { exported: typeof decodeJson, from: 'fastmechanicdynamics/serialization' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Readonly<T> (json) bất biến."
+              "exampleCode": "import { solveCollision1D } from 'fastmechanicdynamics';\nimport { encodeJson, decodeJson } from 'fastmechanicdynamics/serialization';\nconst json = encodeJson(solveCollision1D({ m1: 2, m2: 2, v1: 3, v2: -3, mode: 'elastic' }));\nconst restored = decodeJson(json);\nreturn { kind: restored.kind, v1Final: restored.v1Final, v2Final: restored.v2Final };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<T>."
             },
             {
               "id": "fastmechanicdynamics-totable",
@@ -4907,13 +6723,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "compute",
                 "targetObject": "toTable"
               },
-              "summary": "Biểu tượng function thuộc nhóm Bảng biểu, Đề thi & Tuần tự hóa, export từ \"fastmechanicdynamics/serialization\".",
+              "summary": "Bảng quãng đường rơi theo thời gian.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/serialization) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4923,8 +6739,27 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { toTable } from 'fastmechanicdynamics/serialization';",
-                "parameters": [],
+                "signature": "toTable(title: string, columns: readonly string[], rows: readonly (readonly (string | number | boolean | null)[])[]): DataTable",
+                "parameters": [
+                  {
+                    "name": "title",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "columns",
+                    "type": "readonly string[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "rows",
+                    "type": "readonly (readonly (string | number | boolean | null)[])[]",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "DataTable"
               },
               "outputContract": {
@@ -4933,7 +6768,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'table'"
+                    "type": "\"table\""
                   },
                   {
                     "name": "title",
@@ -4948,10 +6783,22 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "readonly (readonly (string | number | boolean | null)[])[]"
                   }
                 ],
-                "consumerHint": "Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "title",
+                    "columns",
+                    "rows"
+                  ]
+                },
+                "consumerHint": "Dữ liệu bảng để hiển thị hoặc xuất CSV/Markdown."
               },
-              "exampleCode": "import { toTable } from 'fastmechanicdynamics/serialization';\n\nreturn { exported: typeof toTable, from: 'fastmechanicdynamics/serialization' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
+              "exampleCode": "import { toTable } from 'fastmechanicdynamics/serialization';\nreturn toTable('Rơi tự do (g = 10)', ['t (s)', 's (m)', 'v (m/s)'], [[1, 5, 10], [2, 20, 20], [3, 45, 30]]);",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả DataTable."
             },
             {
               "id": "fastmechanicdynamics-tocsv",
@@ -4963,13 +6810,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/serialization"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/serialization",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "format",
                 "targetObject": "toCsv"
               },
-              "summary": "Biểu tượng function thuộc nhóm Bảng biểu, Đề thi & Tuần tự hóa, export từ \"fastmechanicdynamics/serialization\".",
+              "summary": "Xuất bảng số liệu ma sát ra CSV.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/serialization) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -4979,31 +6826,32 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { toCsv } from 'fastmechanicdynamics/serialization';",
-                "parameters": [],
+                "signature": "toCsv(table: DataTable): string",
+                "parameters": [
+                  {
+                    "name": "table",
+                    "type": "DataTable",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
-                "kind": "table",
+                "kind": "string",
                 "typeName": "string",
-                "fields": [
-                  {
-                    "name": "kind",
-                    "type": "'table'"
-                  },
-                  {
-                    "name": "columns",
-                    "type": "readonly TableColumn[]"
-                  },
-                  {
-                    "name": "rows",
-                    "type": "readonly Record<string, unknown>[]"
-                  }
-                ],
-                "consumerHint": "Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book."
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { toCsv } from 'fastmechanicdynamics/serialization';\n\nreturn { exported: typeof toCsv, from: 'fastmechanicdynamics/serialization' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
+              "exampleCode": "import { toTable, toCsv } from 'fastmechanicdynamics/serialization';\nconst table = toTable('Ma sát trượt', ['N (N)', 'F (N)'], [[10, 2.1], [20, 4.0], [30, 6.2]]);\nreturn { csv: toCsv(table) };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
             }
           ]
         }
@@ -5031,7 +6879,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "sdk",
@@ -5047,18 +6895,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { VERSION } from 'fastmechanicdynamics';",
+                "signature": "const VERSION: \"2.0.0\"",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "\"2.0.0\""
               },
               "outputContract": {
-                "kind": "json",
-                "typeName": "readonly constant",
+                "kind": "string",
+                "typeName": "\"2.0.0\"",
                 "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { VERSION } from 'fastmechanicdynamics';\n\nreturn { version: VERSION };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả \"2.0.0\"."
             },
             {
               "id": "fastmechanicdynamics-version-date",
@@ -5070,7 +6925,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "sdk",
@@ -5086,18 +6941,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { VERSION_DATE } from 'fastmechanicdynamics';",
+                "signature": "const VERSION_DATE: \"2026-12-12\"",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "\"2026-12-12\""
               },
               "outputContract": {
-                "kind": "json",
-                "typeName": "readonly constant",
+                "kind": "string",
+                "typeName": "\"2026-12-12\"",
                 "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { VERSION_DATE } from 'fastmechanicdynamics';\n\nreturn { versionDate: VERSION_DATE };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả \"2026-12-12\"."
             },
             {
               "id": "fastmechanicdynamics-requireversion",
@@ -5109,7 +6971,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "sdk",
@@ -5125,18 +6987,32 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { requireVersion } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "requireVersion(minVersion: string): boolean",
+                "parameters": [
+                  {
+                    "name": "minVersion",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "boolean"
               },
               "outputContract": {
                 "kind": "boolean",
                 "typeName": "boolean",
                 "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
               },
               "exampleCode": "import { VERSION, requireVersion } from 'fastmechanicdynamics';\n\nrequireVersion('1.0.0');\nreturn { required: '>=1.0.0', current: VERSION, ok: true };",
-              "exampleCaption": "Đầu vào: đối tượng/giá trị kiểm tra → Đầu ra: boolean (true/false) xác định."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
             },
             {
               "id": "fastmechanicdynamics-configureglobal",
@@ -5148,7 +7024,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "sdk",
@@ -5164,8 +7040,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { configureGlobal } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "configureGlobal(options: GlobalSetupOptions): ResolvedGlobalSetup",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "GlobalSetupOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ResolvedGlobalSetup"
               },
               "outputContract": {
@@ -5174,7 +7057,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "locale",
-                    "type": "'vi' | 'en'"
+                    "type": "\"vi\" | \"en\""
                   },
                   {
                     "name": "theme",
@@ -5201,10 +7084,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "locale",
+                    "theme",
+                    "tolerance",
+                    "seed",
+                    "angleUnit",
+                    "precision",
+                    "gravity"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { configureGlobal, getGlobalSetup } from 'fastmechanicdynamics';\n\nconfigureGlobal({ precision: 6 });\nreturn getGlobalSetup();",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ResolvedGlobalSetup (json) bất biến."
+              "exampleCode": "import { configureGlobal, getGlobalSetup } from 'fastmechanicdynamics';\nconst { theme, tolerance } = getGlobalSetup();\nconst applied = configureGlobal({ theme: 'exam-universal', tolerance: 1e-6 });\nconst result = { theme: applied.theme, tolerance: applied.tolerance };\nconfigureGlobal({ theme, tolerance });\nreturn result;",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ResolvedGlobalSetup."
             },
             {
               "id": "fastmechanicdynamics-getglobalsetup",
@@ -5216,7 +7114,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "sdk",
@@ -5232,7 +7130,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { getGlobalSetup } from 'fastmechanicdynamics';",
+                "signature": "getGlobalSetup(): ResolvedGlobalSetup",
                 "parameters": [],
                 "returnType": "ResolvedGlobalSetup"
               },
@@ -5242,7 +7140,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "locale",
-                    "type": "'vi' | 'en'"
+                    "type": "\"vi\" | \"en\""
                   },
                   {
                     "name": "theme",
@@ -5269,10 +7167,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "locale",
+                    "theme",
+                    "tolerance",
+                    "seed",
+                    "angleUnit",
+                    "precision",
+                    "gravity"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { configureGlobal, getGlobalSetup } from 'fastmechanicdynamics';\n\nconfigureGlobal({ precision: 6 });\nreturn getGlobalSetup();",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ResolvedGlobalSetup (json) bất biến."
+              "exampleCode": "import { getGlobalSetup } from 'fastmechanicdynamics';\nconst { locale, theme, tolerance } = getGlobalSetup();\nreturn { locale, theme, tolerance };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ResolvedGlobalSetup."
             },
             {
               "id": "fastmechanicdynamics-createcontext",
@@ -5284,7 +7197,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "sdk",
@@ -5300,8 +7213,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { createContext } from 'fastmechanicdynamics';",
-                "parameters": [],
+                "signature": "createContext(options?: GlobalSetupOptions): FastMechanicDynamicsContext",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "GlobalSetupOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "FastMechanicDynamicsContext"
               },
               "outputContract": {
@@ -5310,13 +7230,57 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'fastmechanicdynamics-context'"
+                    "type": "\"fastmechanicdynamics-context\""
+                  },
+                  {
+                    "name": "locale",
+                    "type": "\"vi\" | \"en\""
+                  },
+                  {
+                    "name": "theme",
+                    "type": "ThemeId"
+                  },
+                  {
+                    "name": "tolerance",
+                    "type": "number"
+                  },
+                  {
+                    "name": "seed",
+                    "type": "number | null"
+                  },
+                  {
+                    "name": "angleUnit",
+                    "type": "AngleUnit"
+                  },
+                  {
+                    "name": "precision",
+                    "type": "number"
+                  },
+                  {
+                    "name": "gravity",
+                    "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "locale",
+                    "theme",
+                    "tolerance",
+                    "seed",
+                    "angleUnit",
+                    "precision",
+                    "gravity"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createContext } from 'fastmechanicdynamics';\n\nconst ctx = createContext();\nreturn { created: true, methods: Object.getOwnPropertyNames(Object.getPrototypeOf(ctx)).filter((m) => m !== 'constructor').length };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FastMechanicDynamicsContext (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FastMechanicDynamicsContext."
             },
             {
               "id": "fastmechanicdynamics-defaultcontext",
@@ -5328,7 +7292,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "sdk",
@@ -5344,18 +7308,67 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { defaultContext } from 'fastmechanicdynamics';",
+                "signature": "const defaultContext: FastMechanicDynamicsContext",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "FastMechanicDynamicsContext"
               },
               "outputContract": {
                 "kind": "json",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "typeName": "FastMechanicDynamicsContext",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"fastmechanicdynamics-context\""
+                  },
+                  {
+                    "name": "locale",
+                    "type": "\"vi\" | \"en\""
+                  },
+                  {
+                    "name": "theme",
+                    "type": "ThemeId"
+                  },
+                  {
+                    "name": "tolerance",
+                    "type": "number"
+                  },
+                  {
+                    "name": "seed",
+                    "type": "number | null"
+                  },
+                  {
+                    "name": "angleUnit",
+                    "type": "AngleUnit"
+                  },
+                  {
+                    "name": "precision",
+                    "type": "number"
+                  },
+                  {
+                    "name": "gravity",
+                    "type": "number"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "locale",
+                    "theme",
+                    "tolerance",
+                    "seed",
+                    "angleUnit",
+                    "precision",
+                    "gravity"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { defaultContext } from 'fastmechanicdynamics';\n\nreturn { hasDefaultContext: Boolean(defaultContext), keys: Object.keys(defaultContext ?? {}).slice(0, 6) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (json) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FastMechanicDynamicsContext."
             },
             {
               "id": "fastmechanicdynamics-physics-constants",
@@ -5367,13 +7380,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "sdk",
                 "targetObject": "PHYSICS_CONSTANTS"
               },
-              "summary": "Biểu tượng const thuộc nhóm Ngữ cảnh, Hằng số & Cấu hình, export từ \"fastmechanicdynamics\".",
+              "summary": "Đọc hằng số hấp dẫn và gia tốc chuẩn.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -5383,18 +7396,67 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PHYSICS_CONSTANTS } from 'fastmechanicdynamics';",
+                "signature": "const PHYSICS_CONSTANTS: Readonly<{ G: number; gStandard: number; gTextbook: number; earthMass: number; earthRadius: number; speedOfSoundAir: number; I0: number; atm: number; }>",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "Readonly<{ G: number; gStandard: number; gTextbook: number; earthMass: number; earthRadius: number; speedOfSoundAir: number; I0: number; atm: number; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ G: number; gStandard: number; gTextbook: number; earthMass: number; earthRadius: number; speedOfSoundAir: number; I0: number; atm: number; }>",
+                "fields": [
+                  {
+                    "name": "G",
+                    "type": "number"
+                  },
+                  {
+                    "name": "gStandard",
+                    "type": "number"
+                  },
+                  {
+                    "name": "gTextbook",
+                    "type": "number"
+                  },
+                  {
+                    "name": "earthMass",
+                    "type": "number"
+                  },
+                  {
+                    "name": "earthRadius",
+                    "type": "number"
+                  },
+                  {
+                    "name": "speedOfSoundAir",
+                    "type": "number"
+                  },
+                  {
+                    "name": "I0",
+                    "type": "number"
+                  },
+                  {
+                    "name": "atm",
+                    "type": "number"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "G",
+                    "gStandard",
+                    "gTextbook",
+                    "earthMass",
+                    "earthRadius",
+                    "speedOfSoundAir",
+                    "I0",
+                    "atm"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
-              "exampleCode": "import { PHYSICS_CONSTANTS } from 'fastmechanicdynamics';\n\nreturn { exported: typeof PHYSICS_CONSTANTS, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (metrics) bất biến."
+              "exampleCode": "import { PHYSICS_CONSTANTS } from 'fastmechanicdynamics';\nreturn { G: PHYSICS_CONSTANTS.G, gStandard: PHYSICS_CONSTANTS.gStandard, earthRadiusKm: PHYSICS_CONSTANTS.earthRadius / 1000 };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ G: number; gStandard: number; gTextbook: number; earthMass: number; earthRadius: number; speedOfSoundAir: number; I0: number; atm: number; }>."
             }
           ]
         },
@@ -5413,7 +7475,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "theme",
@@ -5429,18 +7491,32 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { relativeLuminance } from 'fastmechanicdynamics/themes';",
-                "parameters": [],
+                "signature": "relativeLuminance(hex: string): number",
+                "parameters": [
+                  {
+                    "name": "hex",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { relativeLuminance } from 'fastmechanicdynamics/themes';\n\nreturn {\n  white: relativeLuminance('#FFFFFF'),\n  slate900: relativeLuminance('#0F172A'),\n  blue600: relativeLuminance('#2563EB'),\n};",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "fastmechanicdynamics-contrastratio",
@@ -5452,7 +7528,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "theme",
@@ -5468,18 +7544,38 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { contrastRatio } from 'fastmechanicdynamics/themes';",
-                "parameters": [],
+                "signature": "contrastRatio(foregroundHex: string, backgroundHex: string): number",
+                "parameters": [
+                  {
+                    "name": "foregroundHex",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "backgroundHex",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "number"
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "number",
                 "typeName": "number",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { contrastRatio } from 'fastmechanicdynamics/themes';\n\nreturn {\n  blackOnWhite: contrastRatio('#000000', '#FFFFFF'),\n  blueOnWhite: contrastRatio('#2563EB', '#FFFFFF'),\n  amberOnDark: contrastRatio('#F59E0B', '#0F172A'),\n};",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
             },
             {
               "id": "fastmechanicdynamics-iswcagaa",
@@ -5491,13 +7587,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "theme",
                 "targetObject": "WcagAA"
               },
-              "summary": "Biểu tượng function thuộc nhóm Theme & Màu sắc WCAG, export từ \"fastmechanicdynamics/themes\".",
+              "summary": "Kiểm tra cặp màu chữ/nền của sơ đồ cơ học đạt WCAG AA.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/themes) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -5507,18 +7603,44 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { isWcagAA } from 'fastmechanicdynamics/themes';",
-                "parameters": [],
+                "signature": "isWcagAA(foregroundHex: string, backgroundHex: string, largeText?: boolean): boolean",
+                "parameters": [
+                  {
+                    "name": "foregroundHex",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "backgroundHex",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "largeText",
+                    "type": "boolean",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "boolean"
               },
               "outputContract": {
                 "kind": "boolean",
                 "typeName": "boolean",
                 "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
               },
-              "exampleCode": "import { isWcagAA } from 'fastmechanicdynamics/themes';\n\nreturn { exported: typeof isWcagAA, from: 'fastmechanicdynamics/themes' };",
-              "exampleCaption": "Đầu vào: đối tượng/giá trị kiểm tra → Đầu ra: boolean (true/false) xác định."
+              "exampleCode": "import { isWcagAA } from 'fastmechanicdynamics/themes';\nreturn { vectorOnPaper: isWcagAA('#b91c1c', '#ffffff'), paleLabelOnPaper: isWcagAA('#94a3b8', '#ffffff'), paleLargeTitle: isWcagAA('#64748b', '#ffffff', true) };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
             },
             {
               "id": "fastmechanicdynamics-definetheme",
@@ -5530,7 +7652,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "theme",
@@ -5546,8 +7668,21 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { defineTheme } from 'fastmechanicdynamics/themes';",
-                "parameters": [],
+                "signature": "defineTheme(id: string, spec: ThemeSpec): ThemeSpec",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "spec",
+                    "type": "ThemeSpec",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ThemeSpec"
               },
               "outputContract": {
@@ -5571,10 +7706,22 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "ThemeSlots"
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "id",
+                    "meta",
+                    "showBackground",
+                    "slots"
+                  ]
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
               },
               "exampleCode": "import { defineTheme, getTheme, THEME_IDS } from 'fastmechanicdynamics/themes';\n\nconst base = getTheme(THEME_IDS[0]);\nconst custom = typeof defineTheme === 'function' && defineTheme.length >= 2\n  ? defineTheme('atlas-custom', base)\n  : defineTheme({ ...base, id: 'atlas-custom', name: 'Atlas Custom' });\nreturn custom ?? base;",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ThemeSpec."
             },
             {
               "id": "fastmechanicdynamics-gettheme",
@@ -5586,7 +7733,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "theme",
@@ -5602,8 +7749,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { getTheme } from 'fastmechanicdynamics/themes';",
-                "parameters": [],
+                "signature": "getTheme(id: ThemeId): ThemeSpec",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "ThemeId",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ThemeSpec"
               },
               "outputContract": {
@@ -5627,10 +7781,22 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "ThemeSlots"
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "id",
+                    "meta",
+                    "showBackground",
+                    "slots"
+                  ]
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
               },
               "exampleCode": "import { getTheme, THEME_IDS } from 'fastmechanicdynamics/themes';\n\nreturn getTheme(THEME_IDS[0]);",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ThemeSpec."
             },
             {
               "id": "fastmechanicdynamics-resolvetheme",
@@ -5642,7 +7808,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "theme",
@@ -5658,8 +7824,15 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { resolveTheme } from 'fastmechanicdynamics/themes';",
-                "parameters": [],
+                "signature": "resolveTheme(themeOrId?: ThemeId | ThemeSpec | string): ThemeSpec",
+                "parameters": [
+                  {
+                    "name": "themeOrId",
+                    "type": "ThemeId | ThemeSpec | string",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "ThemeSpec"
               },
               "outputContract": {
@@ -5683,10 +7856,22 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "ThemeSlots"
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "id",
+                    "meta",
+                    "showBackground",
+                    "slots"
+                  ]
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
               },
               "exampleCode": "import { resolveTheme, THEME_IDS } from 'fastmechanicdynamics/themes';\n\nreturn resolveTheme(THEME_IDS[0]);",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ThemeSpec."
             },
             {
               "id": "fastmechanicdynamics-withtheme",
@@ -5698,7 +7883,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "theme",
@@ -5714,18 +7899,38 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { withTheme } from 'fastmechanicdynamics/themes';",
-                "parameters": [],
+                "signature": "withTheme(themeOrId: ThemeId | ThemeSpec | string, fn: (active: ThemeSpec) => T): T",
+                "parameters": [
+                  {
+                    "name": "themeOrId",
+                    "type": "ThemeId | ThemeSpec | string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "fn",
+                    "type": "(active: ThemeSpec) => T",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "T"
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "json",
                 "typeName": "T",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "any"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { withTheme, THEME_IDS } from 'fastmechanicdynamics/themes';\n\nreturn withTheme(THEME_IDS[0], (scope) => ({ activeTheme: THEME_IDS[0], scope }));",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả T."
             },
             {
               "id": "fastmechanicdynamics-resolvecontrastsafecolor",
@@ -5737,7 +7942,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "theme",
@@ -5753,18 +7958,50 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { resolveContrastSafeColor } from 'fastmechanicdynamics/themes';",
-                "parameters": [],
+                "signature": "resolveContrastSafeColor(preferred: string, fallback: string, background: string, minRatio?: number): string",
+                "parameters": [
+                  {
+                    "name": "preferred",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "fallback",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "background",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "minRatio",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "string"
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "string",
                 "typeName": "string",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { resolveContrastSafeColor, contrastRatio } from 'fastmechanicdynamics/themes';\n\nconst safe = resolveContrastSafeColor('#94A3B8', '#0F172A', '#FFFFFF', 4.5);\nreturn { safeColor: safe, contrastWithWhite: contrastRatio(safe, '#FFFFFF') };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
             },
             {
               "id": "fastmechanicdynamics-tothemecssvars",
@@ -5776,7 +8013,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "theme",
@@ -5792,18 +8029,32 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { toThemeCssVars } from 'fastmechanicdynamics/themes';",
-                "parameters": [],
+                "signature": "toThemeCssVars(themeOrId?: ThemeId | ThemeSpec | string): Readonly<Record<string, string>>",
+                "parameters": [
+                  {
+                    "name": "themeOrId",
+                    "type": "ThemeId | ThemeSpec | string",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "Readonly<Record<string, string>>"
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "json",
                 "typeName": "Readonly<Record<string, string>>",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { toThemeCssVars, getTheme, THEME_IDS } from 'fastmechanicdynamics/themes';\n\nreturn toThemeCssVars(getTheme(THEME_IDS[0]));",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<Record<string, string>>."
             },
             {
               "id": "fastmechanicdynamics-listthemes",
@@ -5815,13 +8066,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "theme",
                 "targetObject": "listThemes"
               },
-              "summary": "Biểu tượng function thuộc nhóm Theme & Màu sắc WCAG, export từ \"fastmechanicdynamics/themes\".",
+              "summary": "Liệt kê theme tích hợp kèm chế độ sáng/tối.",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/themes) của fastmechanicdynamics v2.0.0.",
               "modules": [
                 {
@@ -5831,35 +8082,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { listThemes } from 'fastmechanicdynamics/themes';",
+                "signature": "listThemes(): readonly ThemeSpec[]",
                 "parameters": [],
                 "returnType": "readonly ThemeSpec[]"
               },
               "outputContract": {
                 "kind": "theme",
                 "typeName": "readonly ThemeSpec[]",
-                "fields": [
-                  {
-                    "name": "id",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "meta",
-                    "type": "ThemeMeta"
-                  },
-                  {
-                    "name": "showBackground",
-                    "type": "boolean"
-                  },
-                  {
-                    "name": "slots",
-                    "type": "ThemeSlots"
-                  }
-                ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
               },
-              "exampleCode": "import { listThemes } from 'fastmechanicdynamics/themes';\n\nreturn { exported: typeof listThemes, from: 'fastmechanicdynamics/themes' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import { listThemes } from 'fastmechanicdynamics/themes';\nconst themes = listThemes();\nreturn { total: themes.length, darkThemes: themes.filter((t) => t.meta.mode === 'dark').map((t) => t.id) };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly ThemeSpec[]."
             },
             {
               "id": "fastmechanicdynamics-theme-ids",
@@ -5871,7 +8112,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "theme",
@@ -5887,18 +8128,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { THEME_IDS } from 'fastmechanicdynamics/themes';",
+                "signature": "const THEME_IDS: readonly ThemeId[]",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "readonly ThemeId[]"
               },
               "outputContract": {
-                "kind": "theme",
-                "typeName": "readonly constant",
+                "kind": "json",
+                "typeName": "readonly ThemeId[]",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { THEME_IDS } from 'fastmechanicdynamics/themes';\n\nreturn { count: THEME_IDS.length, ids: THEME_IDS };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly ThemeId[]."
             },
             {
               "id": "fastmechanicdynamics-themes",
@@ -5910,11 +8158,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/themes"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/themes",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "theme",
-                "targetObject": "readonly constant"
+                "targetObject": "Readonly<Record<ThemeId, ThemeSpec>>"
               },
               "summary": "Biểu tượng const thuộc nhóm Theme & Màu sắc WCAG, export từ \"fastmechanicdynamics/themes\".",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/themes) của fastmechanicdynamics v2.0.0.",
@@ -5926,18 +8174,87 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { THEMES } from 'fastmechanicdynamics/themes';",
+                "signature": "const THEMES: Readonly<Record<ThemeId, ThemeSpec>>",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "Readonly<Record<ThemeId, ThemeSpec>>"
               },
               "outputContract": {
                 "kind": "theme",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "typeName": "Readonly<Record<ThemeId, ThemeSpec>>",
+                "fields": [
+                  {
+                    "name": "sgk-vietnam",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "nordic-textbook",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "ams-classic",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "swiss-editorial",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "architect-sketch",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "manuscript-parchment",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "exam-universal",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "blueprint-cad",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "chalkboard-atelier",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "cinema-dark",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "obsidian-glass",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "risograph-studio",
+                    "type": "ThemeSpec"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "sgk-vietnam",
+                    "nordic-textbook",
+                    "ams-classic",
+                    "swiss-editorial",
+                    "architect-sketch",
+                    "manuscript-parchment",
+                    "exam-universal",
+                    "blueprint-cad",
+                    "chalkboard-atelier",
+                    "cinema-dark",
+                    "obsidian-glass",
+                    "risograph-studio"
+                  ]
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
               },
               "exampleCode": "import { THEMES, THEME_IDS } from 'fastmechanicdynamics/themes';\n\nconst first = THEMES[THEME_IDS[0]];\nreturn { totalThemes: THEME_IDS.length, firstTheme: THEME_IDS[0], ...first };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<Record<ThemeId, ThemeSpec>>."
             }
           ]
         },
@@ -5956,11 +8273,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/errors"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/errors",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "error",
-                "targetObject": "value is FastMechanicDynamicsError"
+                "targetObject": "boolean"
               },
               "summary": "Biểu tượng function thuộc nhóm Lỗi, Kiểm định & Chẩn đoán, export từ \"fastmechanicdynamics/errors\".",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/errors) của fastmechanicdynamics v2.0.0.",
@@ -5972,18 +8289,32 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { isFastMechanicDynamicsError } from 'fastmechanicdynamics/errors';",
-                "parameters": [],
-                "returnType": "value is FastMechanicDynamicsError"
+                "signature": "isFastMechanicDynamicsError(value: unknown): boolean",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "unknown",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "boolean"
               },
               "outputContract": {
-                "kind": "error",
-                "typeName": "value is FastMechanicDynamicsError",
+                "kind": "boolean",
+                "typeName": "boolean",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
               },
               "exampleCode": "import { isFastMechanicDynamicsError } from 'fastmechanicdynamics/errors';\n\nreturn { api: 'isFastMechanicDynamicsError', checkPlainError: isFastMechanicDynamicsError(new Error('demo')) };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
             },
             {
               "id": "fastmechanicdynamics-isfastmechanicdynamicserrorcode",
@@ -5995,11 +8326,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/errors"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/errors",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "error",
-                "targetObject": "value is ErrorCode"
+                "targetObject": "boolean"
               },
               "summary": "Biểu tượng function thuộc nhóm Lỗi, Kiểm định & Chẩn đoán, export từ \"fastmechanicdynamics/errors\".",
               "definition": "Thuộc hợp đồng công khai (fastmechanicdynamics/errors) của fastmechanicdynamics v2.0.0.",
@@ -6011,18 +8342,32 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { isFastMechanicDynamicsErrorCode } from 'fastmechanicdynamics/errors';",
-                "parameters": [],
-                "returnType": "value is ErrorCode"
+                "signature": "isFastMechanicDynamicsErrorCode(value: unknown): boolean",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "unknown",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "boolean"
               },
               "outputContract": {
-                "kind": "error",
-                "typeName": "value is ErrorCode",
+                "kind": "boolean",
+                "typeName": "boolean",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
               },
               "exampleCode": "import { isFastMechanicDynamicsErrorCode } from 'fastmechanicdynamics/errors';\n\nreturn { api: 'isFastMechanicDynamicsErrorCode', checkPlainError: isFastMechanicDynamicsErrorCode(new Error('demo')) };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
             },
             {
               "id": "fastmechanicdynamics-fastmechanicdynamics-error-codes",
@@ -6034,7 +8379,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/errors"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/errors",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "error",
@@ -6050,18 +8395,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FASTMECHANICDYNAMICS_ERROR_CODES } from 'fastmechanicdynamics/errors';",
+                "signature": "const FASTMECHANICDYNAMICS_ERROR_CODES: readonly ErrorCode[]",
                 "parameters": [],
-                "returnType": "readonly constant"
+                "returnType": "readonly ErrorCode[]"
               },
               "outputContract": {
-                "kind": "error",
-                "typeName": "readonly constant",
+                "kind": "json",
+                "typeName": "readonly ErrorCode[]",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { FASTMECHANICDYNAMICS_ERROR_CODES } from 'fastmechanicdynamics/errors';\n\nconst keys = typeof FASTMECHANICDYNAMICS_ERROR_CODES === 'object' && FASTMECHANICDYNAMICS_ERROR_CODES ? Object.keys(FASTMECHANICDYNAMICS_ERROR_CODES) : [];\nreturn { totalCodes: keys.length, sample: keys.slice(0, 8) };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly ErrorCode[]."
             },
             {
               "id": "fastmechanicdynamics-fastmechanicdynamicserror",
@@ -6073,7 +8425,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/errors"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/errors",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "error",
@@ -6089,17 +8441,67 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FastMechanicDynamicsError } from 'fastmechanicdynamics/errors';",
-                "parameters": []
+                "signature": "new FastMechanicDynamicsError(code: ErrorCode, operation: string, message: string, details?: ErrorDetails)",
+                "parameters": [
+                  {
+                    "name": "code",
+                    "type": "ErrorCode",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "operation",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "details",
+                    "type": "ErrorDetails",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "FastMechanicDynamicsError"
               },
               "outputContract": {
                 "kind": "error",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "typeName": "FastMechanicDynamicsError",
+                "fields": [
+                  {
+                    "name": "code",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "operation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "details",
+                    "type": "ErrorDetails | undefined"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "code",
+                    "operation",
+                    "details"
+                  ]
+                },
+                "consumerHint": "Bắt lỗi theo trường code của package."
               },
-              "exampleCode": "import { FastMechanicDynamicsError } from 'fastmechanicdynamics/errors';\n\nreturn { errorClass: 'FastMechanicDynamicsError', isErrorSubclass: FastMechanicDynamicsError.prototype instanceof Error };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleCode": "import { FastMechanicDynamicsError } from 'fastmechanicdynamics/errors';\nconst error = new FastMechanicDynamicsError('INVALID_INPUT', 'demo', 'Khối lượng phải dương', { field: 'mass' });\nreturn { name: error.name, code: error.code, operation: error.operation, message: error.message };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FastMechanicDynamicsError."
             }
           ]
         },
@@ -6119,7 +8521,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fastmechanicdynamics/canvas",
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/canvas",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -6139,24 +8541,38 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CanvasRenderOptions } from 'fastmechanicdynamics/canvas';",
-                "parameters": [],
-                "returnType": "CanvasRenderOptions"
+                "signature": "import type { CanvasRenderOptions } from 'fastmechanicdynamics/canvas';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CanvasRenderOptions",
                 "fields": [
                   {
                     "name": "clear",
                     "type": "boolean | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "background",
+                    "type": "string | null | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "scale",
+                    "type": "number | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CanvasRenderOptions } from 'fastmechanicdynamics/canvas';\n\nreturn { exported: typeof CanvasRenderOptions, from: 'fastmechanicdynamics/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CanvasRenderOptions (json) bất biến."
+              "exampleCode": "import type { CanvasRenderOptions } from 'fastmechanicdynamics/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-canvasrendersummary",
@@ -6169,7 +8585,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fastmechanicdynamics/canvas",
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/canvas",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -6189,12 +8605,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CanvasRenderSummary } from 'fastmechanicdynamics/canvas';",
-                "parameters": [],
-                "returnType": "CanvasRenderSummary"
+                "signature": "import type { CanvasRenderSummary } from 'fastmechanicdynamics/canvas';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CanvasRenderSummary",
                 "fields": [
                   {
@@ -6214,10 +8629,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CanvasRenderSummary } from 'fastmechanicdynamics/canvas';\n\nreturn { exported: typeof CanvasRenderSummary, from: 'fastmechanicdynamics/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CanvasRenderSummary (json) bất biến."
+              "exampleCode": "import type { CanvasRenderSummary } from 'fastmechanicdynamics/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-canvaslike",
@@ -6230,7 +8645,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fastmechanicdynamics/canvas",
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/canvas",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -6250,12 +8665,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CanvasLike } from 'fastmechanicdynamics/canvas';",
-                "parameters": [],
-                "returnType": "CanvasLike"
+                "signature": "import type { CanvasLike } from 'fastmechanicdynamics/canvas';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CanvasLike",
                 "fields": [
                   {
@@ -6265,12 +8679,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "height",
                     "type": "number"
+                  },
+                  {
+                    "name": "getContext",
+                    "type": "(contextId: \"2d\") => Canvas2DContextLike | null"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CanvasLike } from 'fastmechanicdynamics/canvas';\n\nreturn { exported: typeof CanvasLike, from: 'fastmechanicdynamics/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CanvasLike (json) bất biến."
+              "exampleCode": "import type { CanvasLike } from 'fastmechanicdynamics/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-canvas2dcontextlike",
@@ -6283,7 +8701,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fastmechanicdynamics/canvas",
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/canvas",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -6303,12 +8721,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Canvas2DContextLike } from 'fastmechanicdynamics/canvas';",
-                "parameters": [],
-                "returnType": "Canvas2DContextLike"
+                "signature": "import type { Canvas2DContextLike } from 'fastmechanicdynamics/canvas';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Canvas2DContextLike",
                 "fields": [
                   {
@@ -6333,17 +8750,45 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "textAlign",
-                    "type": "'left' | 'right' | 'center' | 'start' | 'end'"
+                    "type": "\"center\" | \"left\" | \"right\" | \"start\" | \"end\""
                   },
                   {
                     "name": "textBaseline",
-                    "type": "'top' | 'hanging' | 'middle' | 'alphabetic' | 'ideographic' | 'bottom'"
+                    "type": "\"top\" | \"hanging\" | \"middle\" | \"alphabetic\" | \"ideographic\" | \"bottom\""
+                  },
+                  {
+                    "name": "save",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "restore",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "scale",
+                    "type": "(x: number, y: number) => void"
+                  },
+                  {
+                    "name": "translate",
+                    "type": "(x: number, y: number) => void"
+                  },
+                  {
+                    "name": "rotate",
+                    "type": "(angle: number) => void"
+                  },
+                  {
+                    "name": "clearRect",
+                    "type": "(x: number, y: number, w: number, h: number) => void"
+                  },
+                  {
+                    "name": "fillRect",
+                    "type": "(x: number, y: number, w: number, h: number) => void"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Canvas2DContextLike } from 'fastmechanicdynamics/canvas';\n\nreturn { exported: typeof Canvas2DContextLike, from: 'fastmechanicdynamics/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Canvas2DContextLike (json) bất biến."
+              "exampleCode": "import type { Canvas2DContextLike } from 'fastmechanicdynamics/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-renderoptions",
@@ -6357,7 +8802,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fastmechanicdynamics/svg",
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/canvas",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -6381,12 +8826,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RenderOptions } from 'fastmechanicdynamics/canvas';",
-                "parameters": [],
-                "returnType": "RenderOptions"
+                "signature": "import type { RenderOptions } from 'fastmechanicdynamics/canvas';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RenderOptions",
                 "fields": [
                   {
@@ -6405,10 +8849,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RenderOptions } from 'fastmechanicdynamics/canvas';\n\nreturn { exported: typeof RenderOptions, from: 'fastmechanicdynamics/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RenderOptions (json) bất biến."
+              "exampleCode": "import type { RenderOptions } from 'fastmechanicdynamics/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-packageid",
@@ -6421,7 +8865,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fastmechanicdynamics/ir",
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -6441,18 +8885,17 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PackageId } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
-                "returnType": "PackageId"
+                "signature": "import type { PackageId } from 'fastmechanicdynamics/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PackageId",
                 "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PackageId } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof PackageId, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PackageId (json) bất biến."
+              "exampleCode": "import type { PackageId } from 'fastmechanicdynamics/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-sceneir",
@@ -6465,7 +8908,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fastmechanicdynamics/ir",
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -6485,17 +8928,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneIR } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
-                "returnType": "SceneIR"
+                "signature": "import type { SceneIR } from 'fastmechanicdynamics/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneIR",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'scene-ir'"
+                    "type": "\"scene-ir\""
                   },
                   {
                     "name": "schemaVersion",
@@ -6534,10 +8976,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, SceneMetadataValue>>"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneIR } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof SceneIR, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneIR } from 'fastmechanicdynamics/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-sceneviewport",
@@ -6550,7 +8992,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fastmechanicdynamics/ir",
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -6570,12 +9012,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneViewport } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
-                "returnType": "SceneViewport"
+                "signature": "import type { SceneViewport } from 'fastmechanicdynamics/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SceneViewport",
                 "fields": [
                   {
@@ -6591,10 +9032,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "readonly [top: number, right: number, bottom: number, left: number]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneViewport } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof SceneViewport, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SceneViewport (json) bất biến."
+              "exampleCode": "import type { SceneViewport } from 'fastmechanicdynamics/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-scenelayer",
@@ -6607,7 +9048,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fastmechanicdynamics/ir",
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -6627,21 +9068,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneLayer } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
-                "returnType": "SceneLayer"
+                "signature": "import type { SceneLayer } from 'fastmechanicdynamics/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneLayer",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'primitives' | 'latex-labels'"
+                    "type": "\"primitives\" | \"latex-labels\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "label",
@@ -6656,12 +9096,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "primitives",
                     "type": "readonly ScenePrimitive[]"
+                  },
+                  {
+                    "name": "visible",
+                    "type": "boolean"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneLayer } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof SceneLayer, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneLayer } from 'fastmechanicdynamics/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-scenelayerbase",
@@ -6674,7 +9118,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fastmechanicdynamics/ir",
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -6694,12 +9138,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneLayerBase } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
-                "returnType": "SceneLayerBase"
+                "signature": "import type { SceneLayerBase } from 'fastmechanicdynamics/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneLayerBase",
                 "fields": [
                   {
@@ -6715,10 +9158,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneLayerBase } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof SceneLayerBase, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneLayerBase } from 'fastmechanicdynamics/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-scenemetadatavalue",
@@ -6731,7 +9174,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fastmechanicdynamics/ir",
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -6751,18 +9194,17 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneMetadataValue } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
-                "returnType": "SceneMetadataValue"
+                "signature": "import type { SceneMetadataValue } from 'fastmechanicdynamics/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SceneMetadataValue",
                 "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneMetadataValue } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof SceneMetadataValue, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SceneMetadataValue (json) bất biến."
+              "exampleCode": "import type { SceneMetadataValue } from 'fastmechanicdynamics/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-legenditem",
@@ -6774,7 +9216,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -6790,12 +9232,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LegendItem } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
-                "returnType": "LegendItem"
+                "signature": "import type { LegendItem } from 'fastmechanicdynamics/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LegendItem",
                 "fields": [
                   {
@@ -6812,10 +9253,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LegendItem } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof LegendItem, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LegendItem (json) bất biến."
+              "exampleCode": "import type { LegendItem } from 'fastmechanicdynamics/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-hittestmatch",
@@ -6827,7 +9268,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -6843,35 +9284,34 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HitTestMatch } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
-                "returnType": "HitTestMatch"
+                "signature": "import type { HitTestMatch } from 'fastmechanicdynamics/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HitTestMatch",
                 "fields": [
                   {
                     "name": "layerId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "primitiveId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "kind",
-                    "type": "ScenePrimitive['kind']"
+                    "type": "\"text\" | \"line\" | \"arrow\" | \"polyline\" | \"circle\" | \"rect\" | \"arc\""
                   },
                   {
                     "name": "distancePx",
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HitTestMatch } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof HitTestMatch, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HitTestMatch (json) bất biến."
+              "exampleCode": "import type { HitTestMatch } from 'fastmechanicdynamics/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-scenebuilder",
@@ -6883,7 +9323,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -6899,43 +9339,58 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneBuilder } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
-                "returnType": "SceneBuilder"
+                "signature": "import type { SceneBuilder } from 'fastmechanicdynamics/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneBuilder",
                 "fields": [
                   {
-                    "name": "version",
-                    "type": "string"
+                    "name": "setViewport",
+                    "type": "(bounds: Bounds2D) => SceneBuilder"
                   },
                   {
-                    "name": "width",
-                    "type": "number"
+                    "name": "addLayer",
+                    "type": "(layer: SceneLayer) => SceneBuilder"
                   },
                   {
-                    "name": "height",
-                    "type": "number"
+                    "name": "addLine",
+                    "type": "(input: Omit<LinePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "theme",
-                    "type": "ThemeId"
+                    "name": "addArrow",
+                    "type": "(input: Omit<ArrowPrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "viewport",
-                    "type": "Viewport"
+                    "name": "addPolyline",
+                    "type": "(input: Omit<PolylinePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
+                    "name": "addCircle",
+                    "type": "(input: Omit<CirclePrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addRect",
+                    "type": "(input: Omit<RectPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addArc",
+                    "type": "(input: Omit<ArcPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addText",
+                    "type": "(input: Omit<TextPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "build",
+                    "type": "() => SceneIR"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneBuilder } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof SceneBuilder, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneBuilder } from 'fastmechanicdynamics/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-diagramoptions",
@@ -6947,7 +9402,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -6963,12 +9418,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DiagramOptions } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
-                "returnType": "DiagramOptions"
+                "signature": "import type { DiagramOptions } from 'fastmechanicdynamics/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "DiagramOptions",
                 "fields": [
                   {
@@ -6992,10 +9446,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { DiagramOptions } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof DiagramOptions, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DiagramOptions (json) bất biến."
+              "exampleCode": "import type { DiagramOptions } from 'fastmechanicdynamics/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-kinematicsseries",
@@ -7007,7 +9461,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7023,12 +9477,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { KinematicsSeries } from 'fastmechanicdynamics/ir';",
-                "parameters": [],
-                "returnType": "KinematicsSeries"
+                "signature": "import type { KinematicsSeries } from 'fastmechanicdynamics/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "KinematicsSeries",
                 "fields": [
                   {
@@ -7049,10 +9502,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { KinematicsSeries } from 'fastmechanicdynamics/ir';\n\nreturn { exported: typeof KinematicsSeries, from: 'fastmechanicdynamics/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: KinematicsSeries (json) bất biến."
+              "exampleCode": "import type { KinematicsSeries } from 'fastmechanicdynamics/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-svgrenderoptions",
@@ -7065,7 +9518,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                 "fastmechanicdynamics/svg",
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/svg",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7085,12 +9538,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SvgRenderOptions } from 'fastmechanicdynamics/svg';",
-                "parameters": [],
-                "returnType": "SvgRenderOptions"
+                "signature": "import type { SvgRenderOptions } from 'fastmechanicdynamics/svg';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SvgRenderOptions",
                 "fields": [
                   {
@@ -7102,12 +9554,27 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "name": "description",
                     "type": "string | null | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "background",
+                    "type": "string | null | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "scale",
+                    "type": "number | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SvgRenderOptions } from 'fastmechanicdynamics/svg';\n\nreturn { exported: typeof SvgRenderOptions, from: 'fastmechanicdynamics/svg' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SvgRenderOptions (json) bất biến."
+              "exampleCode": "import type { SvgRenderOptions } from 'fastmechanicdynamics/svg';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-identifier",
@@ -7119,7 +9586,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7135,18 +9602,17 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Identifier } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "Identifier"
+                "signature": "import type { Identifier } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Identifier",
                 "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Identifier } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof Identifier, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Identifier (json) bất biến."
+              "exampleCode": "import type { Identifier } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-angleunit",
@@ -7158,7 +9624,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7174,18 +9640,17 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { AngleUnit } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "AngleUnit"
+                "signature": "import type { AngleUnit } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "AngleUnit",
                 "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { AngleUnit } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof AngleUnit, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: AngleUnit (json) bất biến."
+              "exampleCode": "import type { AngleUnit } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-baseentity",
@@ -7197,7 +9662,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7213,12 +9678,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BaseEntity } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "BaseEntity"
+                "signature": "import type { BaseEntity } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "BaseEntity",
                 "fields": [
                   {
@@ -7227,7 +9691,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "id",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "meta",
@@ -7235,10 +9699,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BaseEntity } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof BaseEntity, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BaseEntity (json) bất biến."
+              "exampleCode": "import type { BaseEntity } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-payload",
@@ -7250,7 +9714,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7266,18 +9730,22 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Payload } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "Payload"
+                "signature": "import type { Payload } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Payload",
-                "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "({ readonly kind: K; } & T)[\"kind\"]"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Payload } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof Payload, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Payload (json) bất biến."
+              "exampleCode": "import type { Payload } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-mathvalue",
@@ -7289,7 +9757,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7305,12 +9773,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MathValue } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "MathValue"
+                "signature": "import type { MathValue } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "math-value",
+                "kind": "type-only",
                 "typeName": "MathValue",
                 "fields": [
                   {
@@ -7332,10 +9799,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MathValue } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof MathValue, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MathValue (math-value) bất biến."
+              "exampleCode": "import type { MathValue } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-bigrat",
@@ -7347,7 +9814,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7363,12 +9830,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BigRat } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "BigRat"
+                "signature": "import type { BigRat } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "math-value",
+                "kind": "type-only",
                 "typeName": "BigRat",
                 "fields": [
                   {
@@ -7380,10 +9846,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "bigint"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BigRat } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof BigRat, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BigRat (math-value) bất biến."
+              "exampleCode": "import type { BigRat } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-globalsetupoptions",
@@ -7395,7 +9861,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7411,17 +9877,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GlobalSetupOptions } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "GlobalSetupOptions"
+                "signature": "import type { GlobalSetupOptions } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GlobalSetupOptions",
                 "fields": [
                   {
                     "name": "locale",
-                    "type": "'vi' | 'en' | undefined",
+                    "type": "\"vi\" | \"en\" | undefined",
                     "optional": true
                   },
                   {
@@ -7455,10 +9920,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GlobalSetupOptions } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof GlobalSetupOptions, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GlobalSetupOptions (json) bất biến."
+              "exampleCode": "import type { GlobalSetupOptions } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-resolvedglobalsetup",
@@ -7470,7 +9935,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7486,17 +9951,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ResolvedGlobalSetup } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ResolvedGlobalSetup"
+                "signature": "import type { ResolvedGlobalSetup } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ResolvedGlobalSetup",
                 "fields": [
                   {
                     "name": "locale",
-                    "type": "'vi' | 'en'"
+                    "type": "\"vi\" | \"en\""
                   },
                   {
                     "name": "theme",
@@ -7523,10 +9987,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ResolvedGlobalSetup } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ResolvedGlobalSetup, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ResolvedGlobalSetup (json) bất biến."
+              "exampleCode": "import type { ResolvedGlobalSetup } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-errorcode",
@@ -7538,7 +10002,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7554,18 +10018,17 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ErrorCode } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ErrorCode"
+                "signature": "import type { ErrorCode } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "error",
+                "kind": "type-only",
                 "typeName": "ErrorCode",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ErrorCode } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ErrorCode, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleCode": "import type { ErrorCode } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-errordetails",
@@ -7577,7 +10040,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7593,12 +10056,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ErrorDetails } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ErrorDetails"
+                "signature": "import type { ErrorDetails } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "error",
+                "kind": "type-only",
                 "typeName": "ErrorDetails",
                 "fields": [
                   {
@@ -7632,10 +10094,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ErrorDetails } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ErrorDetails, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleCode": "import type { ErrorDetails } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-themeid",
@@ -7647,7 +10109,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7663,18 +10125,17 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeId } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ThemeId"
+                "signature": "import type { ThemeId } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeId",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeId } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ThemeId, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeId } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-thememeta",
@@ -7686,7 +10147,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7702,12 +10163,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeMeta } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ThemeMeta"
+                "signature": "import type { ThemeMeta } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeMeta",
                 "fields": [
                   {
@@ -7716,7 +10176,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "mode",
-                    "type": "'light' | 'dark'"
+                    "type": "\"light\" | \"dark\""
                   },
                   {
                     "name": "printSafe",
@@ -7728,13 +10188,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "category",
-                    "type": "'textbook' | 'editorial' | 'technical' | 'creative'"
+                    "type": "\"textbook\" | \"editorial\" | \"technical\" | \"creative\""
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeMeta } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ThemeMeta, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeMeta } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-themeslots",
@@ -7746,7 +10206,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7762,12 +10222,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeSlots } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ThemeSlots"
+                "signature": "import type { ThemeSlots } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeSlots",
                 "fields": [
                   {
@@ -7811,10 +10270,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "readonly string[]"
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeSlots } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ThemeSlots, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeSlots } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-themespec",
@@ -7826,7 +10285,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7842,12 +10301,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeSpec } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ThemeSpec"
+                "signature": "import type { ThemeSpec } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeSpec",
                 "fields": [
                   {
@@ -7867,10 +10325,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "ThemeSlots"
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeSpec } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ThemeSpec, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeSpec } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-vec2",
@@ -7882,7 +10340,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7898,12 +10356,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Vec2 } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "Vec2"
+                "signature": "import type { Vec2 } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Vec2",
                 "fields": [
                   {
@@ -7915,10 +10372,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Vec2 } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof Vec2, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Vec2 (json) bất biến."
+              "exampleCode": "import type { Vec2 } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-vec3",
@@ -7930,7 +10387,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7946,12 +10403,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Vec3 } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "Vec3"
+                "signature": "import type { Vec3 } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Vec3",
                 "fields": [
                   {
@@ -7967,10 +10423,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Vec3 } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof Vec3, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Vec3 (json) bất biến."
+              "exampleCode": "import type { Vec3 } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-forcecategory",
@@ -7982,7 +10438,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -7998,18 +10454,17 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ForceCategory } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ForceCategory"
+                "signature": "import type { ForceCategory } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ForceCategory",
                 "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ForceCategory } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ForceCategory, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ForceCategory (json) bất biến."
+              "exampleCode": "import type { ForceCategory } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-forcevectorentity",
@@ -8021,7 +10476,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -8037,12 +10492,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ForceVectorEntity } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ForceVectorEntity"
+                "signature": "import type { ForceVectorEntity } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ForceVectorEntity",
                 "fields": [
                   {
@@ -8076,12 +10530,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "applicationPoint",
                     "type": "Vec3"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"force-vector\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ForceVectorEntity } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ForceVectorEntity, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ForceVectorEntity (json) bất biến."
+              "exampleCode": "import type { ForceVectorEntity } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-bodyentity",
@@ -8093,7 +10560,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -8109,12 +10576,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BodyEntity } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "BodyEntity"
+                "signature": "import type { BodyEntity } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "BodyEntity",
                 "fields": [
                   {
@@ -8136,12 +10602,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "label",
                     "type": "string"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"body\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BodyEntity } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof BodyEntity, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BodyEntity (json) bất biến."
+              "exampleCode": "import type { BodyEntity } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-rigidshapekind",
@@ -8153,7 +10632,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -8169,18 +10648,17 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RigidShapeKind } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "RigidShapeKind"
+                "signature": "import type { RigidShapeKind } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RigidShapeKind",
                 "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RigidShapeKind } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof RigidShapeKind, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RigidShapeKind (json) bất biến."
+              "exampleCode": "import type { RigidShapeKind } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-rigidbodyentity",
@@ -8192,7 +10670,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -8208,12 +10686,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RigidBodyEntity } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "RigidBodyEntity"
+                "signature": "import type { RigidBodyEntity } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RigidBodyEntity",
                 "fields": [
                   {
@@ -8255,12 +10732,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "label",
                     "type": "string"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"rigid-body\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RigidBodyEntity } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof RigidBodyEntity, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RigidBodyEntity (json) bất biến."
+              "exampleCode": "import type { RigidBodyEntity } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-springentity",
@@ -8272,7 +10762,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -8288,12 +10778,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SpringEntity } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "SpringEntity"
+                "signature": "import type { SpringEntity } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SpringEntity",
                 "fields": [
                   {
@@ -8315,12 +10804,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "label",
                     "type": "string"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"spring\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SpringEntity } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof SpringEntity, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SpringEntity (json) bất biến."
+              "exampleCode": "import type { SpringEntity } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-inclinedplaneentity",
@@ -8332,7 +10834,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -8348,12 +10850,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { InclinedPlaneEntity } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "InclinedPlaneEntity"
+                "signature": "import type { InclinedPlaneEntity } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "InclinedPlaneEntity",
                 "fields": [
                   {
@@ -8379,12 +10880,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "label",
                     "type": "string"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"inclined-plane\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { InclinedPlaneEntity } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof InclinedPlaneEntity, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: InclinedPlaneEntity (json) bất biến."
+              "exampleCode": "import type { InclinedPlaneEntity } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-mechanicalsystemtopology",
@@ -8396,7 +10910,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -8412,18 +10926,17 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MechanicalSystemTopology } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "MechanicalSystemTopology"
+                "signature": "import type { MechanicalSystemTopology } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MechanicalSystemTopology",
                 "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MechanicalSystemTopology } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof MechanicalSystemTopology, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MechanicalSystemTopology (json) bất biến."
+              "exampleCode": "import type { MechanicalSystemTopology } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-mechanicalsystementity",
@@ -8435,7 +10948,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -8451,12 +10964,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MechanicalSystemEntity } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "MechanicalSystemEntity"
+                "signature": "import type { MechanicalSystemEntity } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MechanicalSystemEntity",
                 "fields": [
                   {
@@ -8483,12 +10995,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "gravity",
                     "type": "number"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"mechanical-system\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MechanicalSystemEntity } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof MechanicalSystemEntity, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MechanicalSystemEntity (json) bất biến."
+              "exampleCode": "import type { MechanicalSystemEntity } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-harmonicoscillatorentity",
@@ -8500,7 +11025,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -8516,12 +11041,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HarmonicOscillatorEntity } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "HarmonicOscillatorEntity"
+                "signature": "import type { HarmonicOscillatorEntity } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HarmonicOscillatorEntity",
                 "fields": [
                   {
@@ -8559,12 +11083,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "frequency",
                     "type": "number"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"harmonic-oscillator\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HarmonicOscillatorEntity } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof HarmonicOscillatorEntity, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HarmonicOscillatorEntity (json) bất biến."
+              "exampleCode": "import type { HarmonicOscillatorEntity } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-mechanicalwaveentity",
@@ -8576,7 +11113,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -8592,12 +11129,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MechanicalWaveEntity } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "MechanicalWaveEntity"
+                "signature": "import type { MechanicalWaveEntity } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MechanicalWaveEntity",
                 "fields": [
                   {
@@ -8631,12 +11167,25 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   {
                     "name": "direction",
                     "type": "1 | -1"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"mechanical-wave\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MechanicalWaveEntity } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof MechanicalWaveEntity, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MechanicalWaveEntity (json) bất biến."
+              "exampleCode": "import type { MechanicalWaveEntity } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-unitconversionresult",
@@ -8648,7 +11197,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -8664,17 +11213,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { UnitConversionResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "UnitConversionResult"
+                "signature": "import type { UnitConversionResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "UnitConversionResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'unit-conversion'"
+                    "type": "\"unit-conversion\""
                   },
                   {
                     "name": "value",
@@ -8697,10 +11245,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { UnitConversionResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof UnitConversionResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: UnitConversionResult (json) bất biến."
+              "exampleCode": "import type { UnitConversionResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-forcesumresult",
@@ -8712,7 +11260,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -8728,17 +11276,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ForceSumResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ForceSumResult"
+                "signature": "import type { ForceSumResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ForceSumResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'force-sum'"
+                    "type": "\"force-sum\""
                   },
                   {
                     "name": "resultant",
@@ -8765,10 +11312,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ForceSumResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ForceSumResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ForceSumResult (json) bất biến."
+              "exampleCode": "import type { ForceSumResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-forcedecompositionresult",
@@ -8780,7 +11327,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -8796,17 +11343,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ForceDecompositionResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ForceDecompositionResult"
+                "signature": "import type { ForceDecompositionResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ForceDecompositionResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'force-decomposition'"
+                    "type": "\"force-decomposition\""
                   },
                   {
                     "name": "axisAngleRad",
@@ -8837,10 +11383,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ForceDecompositionResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ForceDecompositionResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ForceDecompositionResult (json) bất biến."
+              "exampleCode": "import type { ForceDecompositionResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-momentofinertiaresult",
@@ -8852,7 +11398,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -8868,17 +11414,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MomentOfInertiaResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "MomentOfInertiaResult"
+                "signature": "import type { MomentOfInertiaResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MomentOfInertiaResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'moment-of-inertia'"
+                    "type": "\"moment-of-inertia\""
                   },
                   {
                     "name": "shape",
@@ -8909,10 +11454,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MomentOfInertiaResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof MomentOfInertiaResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MomentOfInertiaResult (json) bất biến."
+              "exampleCode": "import type { MomentOfInertiaResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-linearmotionsample",
@@ -8924,7 +11469,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -8940,12 +11485,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LinearMotionSample } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "LinearMotionSample"
+                "signature": "import type { LinearMotionSample } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LinearMotionSample",
                 "fields": [
                   {
@@ -8965,10 +11509,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LinearMotionSample } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof LinearMotionSample, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LinearMotionSample (json) bất biến."
+              "exampleCode": "import type { LinearMotionSample } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-linearmotionresult",
@@ -8980,7 +11524,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -8996,17 +11540,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LinearMotionResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "LinearMotionResult"
+                "signature": "import type { LinearMotionResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LinearMotionResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'linear-motion'"
+                    "type": "\"linear-motion\""
                   },
                   {
                     "name": "x0",
@@ -9053,10 +11596,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "readonly LinearMotionSample[]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LinearMotionResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof LinearMotionResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LinearMotionResult (json) bất biến."
+              "exampleCode": "import type { LinearMotionResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-freefallresult",
@@ -9068,7 +11611,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -9084,17 +11627,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FreeFallResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "FreeFallResult"
+                "signature": "import type { FreeFallResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "FreeFallResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'free-fall'"
+                    "type": "\"free-fall\""
                   },
                   {
                     "name": "height",
@@ -9125,10 +11667,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "readonly LinearMotionSample[]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { FreeFallResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof FreeFallResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FreeFallResult (json) bất biến."
+              "exampleCode": "import type { FreeFallResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-projectilepoint",
@@ -9140,7 +11682,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -9156,12 +11698,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ProjectilePoint } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ProjectilePoint"
+                "signature": "import type { ProjectilePoint } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ProjectilePoint",
                 "fields": [
                   {
@@ -9197,10 +11738,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ProjectilePoint } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ProjectilePoint, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ProjectilePoint (json) bất biến."
+              "exampleCode": "import type { ProjectilePoint } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-projectilemotionresult",
@@ -9212,7 +11753,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -9228,17 +11769,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ProjectileMotionResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ProjectileMotionResult"
+                "signature": "import type { ProjectileMotionResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ProjectileMotionResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'projectile-motion'"
+                    "type": "\"projectile-motion\""
                   },
                   {
                     "name": "v0",
@@ -9293,10 +11833,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ProjectileMotionResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ProjectileMotionResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ProjectileMotionResult (json) bất biến."
+              "exampleCode": "import type { ProjectileMotionResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-relativevelocityresult",
@@ -9308,7 +11848,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -9324,17 +11864,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RelativeVelocityResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "RelativeVelocityResult"
+                "signature": "import type { RelativeVelocityResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RelativeVelocityResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'relative-velocity'"
+                    "type": "\"relative-velocity\""
                   },
                   {
                     "name": "v12",
@@ -9357,10 +11896,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RelativeVelocityResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof RelativeVelocityResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RelativeVelocityResult (json) bất biến."
+              "exampleCode": "import type { RelativeVelocityResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-circularmotionresult",
@@ -9372,7 +11911,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -9388,17 +11927,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CircularMotionResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "CircularMotionResult"
+                "signature": "import type { CircularMotionResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CircularMotionResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'circular-motion'"
+                    "type": "\"circular-motion\""
                   },
                   {
                     "name": "radius",
@@ -9453,10 +11991,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CircularMotionResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof CircularMotionResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CircularMotionResult (json) bất biến."
+              "exampleCode": "import type { CircularMotionResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-newtonsecondlawresult",
@@ -9468,7 +12006,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -9484,17 +12022,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { NewtonSecondLawResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "NewtonSecondLawResult"
+                "signature": "import type { NewtonSecondLawResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "NewtonSecondLawResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'newton-second-law'"
+                    "type": "\"newton-second-law\""
                   },
                   {
                     "name": "mass",
@@ -9521,10 +12058,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { NewtonSecondLawResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof NewtonSecondLawResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: NewtonSecondLawResult (json) bất biến."
+              "exampleCode": "import type { NewtonSecondLawResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-frictionresult",
@@ -9536,7 +12073,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -9552,17 +12089,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FrictionResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "FrictionResult"
+                "signature": "import type { FrictionResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "FrictionResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'friction-force'"
+                    "type": "\"friction-force\""
                   },
                   {
                     "name": "normalForce",
@@ -9590,17 +12126,17 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "regime",
-                    "type": "'static' | 'impending-slip' | 'kinetic'"
+                    "type": "\"static\" | \"impending-slip\" | \"kinetic\""
                   },
                   {
                     "name": "netTangentialForce",
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { FrictionResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof FrictionResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FrictionResult (json) bất biến."
+              "exampleCode": "import type { FrictionResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-hookespringresult",
@@ -9612,7 +12148,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -9628,17 +12164,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HookeSpringResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "HookeSpringResult"
+                "signature": "import type { HookeSpringResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HookeSpringResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'hooke-spring'"
+                    "type": "\"hooke-spring\""
                   },
                   {
                     "name": "equivalentStiffness",
@@ -9658,13 +12193,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "combinationMode",
-                    "type": "'single' | 'series' | 'parallel'"
+                    "type": "\"single\" | \"series\" | \"parallel\""
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HookeSpringResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof HookeSpringResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HookeSpringResult (json) bất biến."
+              "exampleCode": "import type { HookeSpringResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-gravitationresult",
@@ -9676,7 +12211,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -9692,17 +12227,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GravitationResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "GravitationResult"
+                "signature": "import type { GravitationResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GravitationResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'universal-gravitation'"
+                    "type": "\"universal-gravitation\""
                   },
                   {
                     "name": "gravitationalForce",
@@ -9733,10 +12267,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GravitationResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof GravitationResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GravitationResult (json) bất biến."
+              "exampleCode": "import type { GravitationResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-inclinedplaneresult",
@@ -9748,7 +12282,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -9764,17 +12298,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { InclinedPlaneResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "InclinedPlaneResult"
+                "signature": "import type { InclinedPlaneResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "InclinedPlaneResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'inclined-plane-dynamics'"
+                    "type": "\"inclined-plane-dynamics\""
                   },
                   {
                     "name": "mass",
@@ -9829,10 +12362,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { InclinedPlaneResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof InclinedPlaneResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: InclinedPlaneResult (json) bất biến."
+              "exampleCode": "import type { InclinedPlaneResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-pulleysystemresult",
@@ -9844,7 +12377,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -9860,21 +12393,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PulleySystemResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "PulleySystemResult"
+                "signature": "import type { PulleySystemResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PulleySystemResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'pulley-system'"
+                    "type": "\"pulley-system\""
                   },
                   {
                     "name": "mode",
-                    "type": "'atwood' | 'table' | 'inclined' | 'movable'"
+                    "type": "\"atwood\" | \"table\" | \"inclined\" | \"movable\""
                   },
                   {
                     "name": "m1",
@@ -9898,7 +12430,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "direction",
-                    "type": "'m1-down' | 'm2-down' | 'stationary'"
+                    "type": "\"m1-down\" | \"m2-down\" | \"stationary\""
                   },
                   {
                     "name": "normalForce",
@@ -9909,10 +12441,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PulleySystemResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof PulleySystemResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PulleySystemResult (json) bất biến."
+              "exampleCode": "import type { PulleySystemResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-centripetaldynamicsresult",
@@ -9924,7 +12456,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -9940,21 +12472,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CentripetalDynamicsResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "CentripetalDynamicsResult"
+                "signature": "import type { CentripetalDynamicsResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CentripetalDynamicsResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'centripetal-dynamics'"
+                    "type": "\"centripetal-dynamics\""
                   },
                   {
                     "name": "scenario",
-                    "type": "'convex-bridge' | 'concave-bridge' | 'conical-pendulum' | 'banked-curve'"
+                    "type": "\"convex-bridge\" | \"concave-bridge\" | \"conical-pendulum\" | \"banked-curve\""
                   },
                   {
                     "name": "centripetalForce",
@@ -9981,10 +12512,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CentripetalDynamicsResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof CentripetalDynamicsResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CentripetalDynamicsResult (json) bất biến."
+              "exampleCode": "import type { CentripetalDynamicsResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-noninertialframeresult",
@@ -9996,7 +12527,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -10012,21 +12543,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { NonInertialFrameResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "NonInertialFrameResult"
+                "signature": "import type { NonInertialFrameResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "NonInertialFrameResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'non-inertial-frame'"
+                    "type": "\"non-inertial-frame\""
                   },
                   {
                     "name": "scenario",
-                    "type": "'elevator' | 'accelerating-vehicle'"
+                    "type": "\"elevator\" | \"accelerating-vehicle\""
                   },
                   {
                     "name": "mass",
@@ -10057,10 +12587,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { NonInertialFrameResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof NonInertialFrameResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: NonInertialFrameResult (json) bất biến."
+              "exampleCode": "import type { NonInertialFrameResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-mechanicalworkresult",
@@ -10072,7 +12602,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -10088,17 +12618,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MechanicalWorkResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "MechanicalWorkResult"
+                "signature": "import type { MechanicalWorkResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MechanicalWorkResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'mechanical-work'"
+                    "type": "\"mechanical-work\""
                   },
                   {
                     "name": "work",
@@ -10122,13 +12651,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "mode",
-                    "type": "'constant' | 'variable-linear' | 'variable-samples'"
+                    "type": "\"constant\" | \"variable-linear\" | \"variable-samples\""
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MechanicalWorkResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof MechanicalWorkResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MechanicalWorkResult (json) bất biến."
+              "exampleCode": "import type { MechanicalWorkResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-energyconservationresult",
@@ -10140,7 +12669,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -10156,17 +12685,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { EnergyConservationResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "EnergyConservationResult"
+                "signature": "import type { EnergyConservationResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "EnergyConservationResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'energy-conservation'"
+                    "type": "\"energy-conservation\""
                   },
                   {
                     "name": "initialKinetic",
@@ -10206,25 +12734,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "samples",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "step",
-                    "type": "number"
-                  },
-                  {
-                    "name": "kinetic",
-                    "type": "number"
-                  },
-                  {
-                    "name": "potential",
-                    "type": "number"
+                    "type": "readonly { readonly step: number; readonly kinetic: number; readonly potential: number; readonly mechanical: number; }[]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { EnergyConservationResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof EnergyConservationResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: EnergyConservationResult (json) bất biến."
+              "exampleCode": "import type { EnergyConservationResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-impulsemomentumresult",
@@ -10236,7 +12752,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -10252,17 +12768,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ImpulseMomentumResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ImpulseMomentumResult"
+                "signature": "import type { ImpulseMomentumResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ImpulseMomentumResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'impulse-momentum'"
+                    "type": "\"impulse-momentum\""
                   },
                   {
                     "name": "initialMomentum",
@@ -10293,10 +12808,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ImpulseMomentumResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ImpulseMomentumResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ImpulseMomentumResult (json) bất biến."
+              "exampleCode": "import type { ImpulseMomentumResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-collision1dresult",
@@ -10308,7 +12823,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -10324,21 +12839,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Collision1DResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "Collision1DResult"
+                "signature": "import type { Collision1DResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Collision1DResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'collision-1d'"
+                    "type": "\"collision-1d\""
                   },
                   {
                     "name": "mode",
-                    "type": "'elastic' | 'inelastic' | 'perfectly-inelastic'"
+                    "type": "\"elastic\" | \"inelastic\" | \"perfectly-inelastic\""
                   },
                   {
                     "name": "restitution",
@@ -10385,10 +12899,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Collision1DResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof Collision1DResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Collision1DResult (json) bất biến."
+              "exampleCode": "import type { Collision1DResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-collision2dresult",
@@ -10400,7 +12914,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -10416,17 +12930,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Collision2DResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "Collision2DResult"
+                "signature": "import type { Collision2DResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Collision2DResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'collision-2d'"
+                    "type": "\"collision-2d\""
                   },
                   {
                     "name": "restitution",
@@ -10469,10 +12982,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Collision2DResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof Collision2DResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Collision2DResult (json) bất biến."
+              "exampleCode": "import type { Collision2DResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-recoilexplosionresult",
@@ -10484,7 +12997,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -10500,17 +13013,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RecoilExplosionResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "RecoilExplosionResult"
+                "signature": "import type { RecoilExplosionResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RecoilExplosionResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'recoil-explosion'"
+                    "type": "\"recoil-explosion\""
                   },
                   {
                     "name": "totalMass",
@@ -10549,10 +13061,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RecoilExplosionResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof RecoilExplosionResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RecoilExplosionResult (json) bất biến."
+              "exampleCode": "import type { RecoilExplosionResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-torqueresult",
@@ -10564,7 +13076,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -10580,17 +13092,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TorqueResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "TorqueResult"
+                "signature": "import type { TorqueResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TorqueResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'torque'"
+                    "type": "\"torque\""
                   },
                   {
                     "name": "leverArm",
@@ -10606,13 +13117,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "rotationSense",
-                    "type": "'ccw' | 'cw' | 'none'"
+                    "type": "\"ccw\" | \"cw\" | \"none\""
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TorqueResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof TorqueResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TorqueResult (json) bất biến."
+              "exampleCode": "import type { TorqueResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-rigidequilibriumresult",
@@ -10624,7 +13135,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -10640,21 +13151,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RigidEquilibriumResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "RigidEquilibriumResult"
+                "signature": "import type { RigidEquilibriumResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RigidEquilibriumResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'rigid-equilibrium'"
+                    "type": "\"rigid-equilibrium\""
                   },
                   {
                     "name": "scenario",
-                    "type": "'lever' | 'wall-ladder'"
+                    "type": "\"lever\" | \"wall-ladder\""
                   },
                   {
                     "name": "netTorque",
@@ -10685,10 +13195,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RigidEquilibriumResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof RigidEquilibriumResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RigidEquilibriumResult (json) bất biến."
+              "exampleCode": "import type { RigidEquilibriumResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-rotationaldynamicsresult",
@@ -10700,7 +13210,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -10716,21 +13226,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RotationalDynamicsResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "RotationalDynamicsResult"
+                "signature": "import type { RotationalDynamicsResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RotationalDynamicsResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'rotational-dynamics'"
+                    "type": "\"rotational-dynamics\""
                   },
                   {
                     "name": "scenario",
-                    "type": "'fixed-axis' | 'rolling-incline' | 'massive-pulley'"
+                    "type": "\"fixed-axis\" | \"rolling-incline\" | \"massive-pulley\""
                   },
                   {
                     "name": "momentOfInertia",
@@ -10769,10 +13278,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RotationalDynamicsResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof RotationalDynamicsResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RotationalDynamicsResult (json) bất biến."
+              "exampleCode": "import type { RotationalDynamicsResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-harmonicsample",
@@ -10784,7 +13293,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -10800,12 +13309,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HarmonicSample } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "HarmonicSample"
+                "signature": "import type { HarmonicSample } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HarmonicSample",
                 "fields": [
                   {
@@ -10833,10 +13341,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HarmonicSample } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof HarmonicSample, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HarmonicSample (json) bất biến."
+              "exampleCode": "import type { HarmonicSample } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-harmonicmotionresult",
@@ -10848,7 +13356,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -10864,17 +13372,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HarmonicMotionResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "HarmonicMotionResult"
+                "signature": "import type { HarmonicMotionResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HarmonicMotionResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'harmonic-motion'"
+                    "type": "\"harmonic-motion\""
                   },
                   {
                     "name": "amplitude",
@@ -10929,10 +13436,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HarmonicMotionResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof HarmonicMotionResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HarmonicMotionResult (json) bất biến."
+              "exampleCode": "import type { HarmonicMotionResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-harmonicsuperpositionresult",
@@ -10944,7 +13451,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -10960,17 +13467,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HarmonicSuperpositionResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "HarmonicSuperpositionResult"
+                "signature": "import type { HarmonicSuperpositionResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HarmonicSuperpositionResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'harmonic-superposition'"
+                    "type": "\"harmonic-superposition\""
                   },
                   {
                     "name": "amplitude",
@@ -10990,13 +13496,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "interferenceType",
-                    "type": "'constructive' | 'destructive' | 'quadrature' | 'general'"
+                    "type": "\"constructive\" | \"destructive\" | \"quadrature\" | \"general\""
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HarmonicSuperpositionResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof HarmonicSuperpositionResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HarmonicSuperpositionResult (json) bất biến."
+              "exampleCode": "import type { HarmonicSuperpositionResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-pendulumsystemresult",
@@ -11008,7 +13514,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -11024,21 +13530,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PendulumSystemResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "PendulumSystemResult"
+                "signature": "import type { PendulumSystemResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PendulumSystemResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'pendulum-system'"
+                    "type": "\"pendulum-system\""
                   },
                   {
                     "name": "mode",
-                    "type": "'spring-horizontal' | 'spring-vertical' | 'spring-inclined' | 'simple-pendulum'"
+                    "type": "\"spring-horizontal\" | \"spring-vertical\" | \"spring-inclined\" | \"simple-pendulum\""
                   },
                   {
                     "name": "omega",
@@ -11073,10 +13578,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PendulumSystemResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof PendulumSystemResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PendulumSystemResult (json) bất biến."
+              "exampleCode": "import type { PendulumSystemResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-dampedforcedresult",
@@ -11088,7 +13593,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -11104,17 +13609,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DampedForcedResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "DampedForcedResult"
+                "signature": "import type { DampedForcedResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "DampedForcedResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'damped-forced-oscillation'"
+                    "type": "\"damped-forced-oscillation\""
                   },
                   {
                     "name": "naturalOmega",
@@ -11126,7 +13630,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "regime",
-                    "type": "'underdamped' | 'critically-damped' | 'overdamped'"
+                    "type": "\"underdamped\" | \"critically-damped\" | \"overdamped\""
                   },
                   {
                     "name": "dampedOmega",
@@ -11154,21 +13658,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "resonanceCurve",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "omega",
-                    "type": "number"
-                  },
-                  {
-                    "name": "amplitude",
-                    "type": "number"
+                    "type": "readonly { readonly omega: number; readonly amplitude: number; }[]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { DampedForcedResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof DampedForcedResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DampedForcedResult (json) bất biến."
+              "exampleCode": "import type { DampedForcedResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-mechanicalwaveresult",
@@ -11180,7 +13676,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -11196,17 +13692,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MechanicalWaveResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "MechanicalWaveResult"
+                "signature": "import type { MechanicalWaveResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MechanicalWaveResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'mechanical-wave'"
+                    "type": "\"mechanical-wave\""
                   },
                   {
                     "name": "amplitude",
@@ -11250,21 +13745,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "profile",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "x",
-                    "type": "number"
-                  },
-                  {
-                    "name": "u",
-                    "type": "number"
+                    "type": "readonly { readonly x: number; readonly u: number; }[]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MechanicalWaveResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof MechanicalWaveResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MechanicalWaveResult (json) bất biến."
+              "exampleCode": "import type { MechanicalWaveResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-waveinterferenceresult",
@@ -11276,7 +13763,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -11292,17 +13779,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { WaveInterferenceResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "WaveInterferenceResult"
+                "signature": "import type { WaveInterferenceResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "WaveInterferenceResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'wave-interference'"
+                    "type": "\"wave-interference\""
                   },
                   {
                     "name": "wavelength",
@@ -11330,7 +13816,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "interferenceType",
-                    "type": "'maximum' | 'minimum' | 'intermediate'"
+                    "type": "\"maximum\" | \"minimum\" | \"intermediate\""
                   },
                   {
                     "name": "maximaCountOnSegment",
@@ -11341,10 +13827,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { WaveInterferenceResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof WaveInterferenceResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: WaveInterferenceResult (json) bất biến."
+              "exampleCode": "import type { WaveInterferenceResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-standingwaveresult",
@@ -11356,7 +13842,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -11372,21 +13858,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { StandingWaveResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "StandingWaveResult"
+                "signature": "import type { StandingWaveResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "StandingWaveResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'standing-wave'"
+                    "type": "\"standing-wave\""
                   },
                   {
                     "name": "boundary",
-                    "type": "'fixed-fixed' | 'fixed-free' | 'open-pipe' | 'closed-pipe'"
+                    "type": "\"fixed-fixed\" | \"fixed-free\" | \"open-pipe\" | \"closed-pipe\""
                   },
                   {
                     "name": "length",
@@ -11422,25 +13907,13 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "envelope",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "x",
-                    "type": "number"
-                  },
-                  {
-                    "name": "upper",
-                    "type": "number"
-                  },
-                  {
-                    "name": "lower",
-                    "type": "number"
+                    "type": "readonly { readonly x: number; readonly upper: number; readonly lower: number; }[]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { StandingWaveResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof StandingWaveResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: StandingWaveResult (json) bất biến."
+              "exampleCode": "import type { StandingWaveResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-acousticsdopplerresult",
@@ -11452,7 +13925,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -11468,17 +13941,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { AcousticsDopplerResult } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "AcousticsDopplerResult"
+                "signature": "import type { AcousticsDopplerResult } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "AcousticsDopplerResult",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'acoustics-doppler'"
+                    "type": "\"acoustics-doppler\""
                   },
                   {
                     "name": "intensity",
@@ -11513,10 +13985,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { AcousticsDopplerResult } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof AcousticsDopplerResult, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: AcousticsDopplerResult (json) bất biến."
+              "exampleCode": "import type { AcousticsDopplerResult } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-bounds2d",
@@ -11528,7 +14000,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -11544,12 +14016,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Bounds2D } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "Bounds2D"
+                "signature": "import type { Bounds2D } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Bounds2D",
                 "fields": [
                   {
@@ -11561,10 +14032,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "readonly [number, number]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Bounds2D } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof Bounds2D, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Bounds2D (json) bất biến."
+              "exampleCode": "import type { Bounds2D } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-viewport",
@@ -11576,7 +14047,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -11592,12 +14063,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Viewport } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "Viewport"
+                "signature": "import type { Viewport } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Viewport",
                 "fields": [
                   {
@@ -11610,33 +14080,17 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "padding",
-                    "type": "{"
-                  },
-                  {
-                    "name": "top",
-                    "type": "number"
-                  },
-                  {
-                    "name": "right",
-                    "type": "number"
-                  },
-                  {
-                    "name": "bottom",
-                    "type": "number"
-                  },
-                  {
-                    "name": "left",
-                    "type": "number"
+                    "type": "{ readonly top: number; readonly right: number; readonly bottom: number; readonly left: number; }"
                   },
                   {
                     "name": "bounds",
                     "type": "Bounds2D"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Viewport } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof Viewport, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Viewport (json) bất biến."
+              "exampleCode": "import type { Viewport } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-scenestyle",
@@ -11648,7 +14102,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -11664,12 +14118,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneStyle } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "SceneStyle"
+                "signature": "import type { SceneStyle } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SceneStyle",
                 "fields": [
                   {
@@ -11709,14 +14162,14 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "textAnchor",
-                    "type": "'start' | 'middle' | 'end' | undefined",
+                    "type": "\"start\" | \"end\" | \"middle\" | undefined",
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneStyle } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof SceneStyle, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SceneStyle (json) bất biến."
+              "exampleCode": "import type { SceneStyle } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-lineprimitive",
@@ -11728,7 +14181,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -11744,21 +14197,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LinePrimitive } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "LinePrimitive"
+                "signature": "import type { LinePrimitive } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LinePrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'line'"
+                    "type": "\"line\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "from",
@@ -11774,10 +14226,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LinePrimitive } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof LinePrimitive, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LinePrimitive (json) bất biến."
+              "exampleCode": "import type { LinePrimitive } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-arrowprimitive",
@@ -11789,7 +14241,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -11805,21 +14257,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ArrowPrimitive } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ArrowPrimitive"
+                "signature": "import type { ArrowPrimitive } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ArrowPrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'arrow'"
+                    "type": "\"arrow\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "from",
@@ -11840,10 +14291,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ArrowPrimitive } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ArrowPrimitive, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ArrowPrimitive (json) bất biến."
+              "exampleCode": "import type { ArrowPrimitive } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-polylineprimitive",
@@ -11855,7 +14306,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -11871,21 +14322,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PolylinePrimitive } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "PolylinePrimitive"
+                "signature": "import type { PolylinePrimitive } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PolylinePrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'polyline'"
+                    "type": "\"polyline\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "points",
@@ -11902,10 +14352,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PolylinePrimitive } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof PolylinePrimitive, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PolylinePrimitive (json) bất biến."
+              "exampleCode": "import type { PolylinePrimitive } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-circleprimitive",
@@ -11917,7 +14367,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -11933,21 +14383,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CirclePrimitive } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "CirclePrimitive"
+                "signature": "import type { CirclePrimitive } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CirclePrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'circle'"
+                    "type": "\"circle\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "center",
@@ -11968,10 +14417,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CirclePrimitive } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof CirclePrimitive, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CirclePrimitive (json) bất biến."
+              "exampleCode": "import type { CirclePrimitive } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-rectprimitive",
@@ -11983,7 +14432,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -11999,21 +14448,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RectPrimitive } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "RectPrimitive"
+                "signature": "import type { RectPrimitive } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RectPrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'rect'"
+                    "type": "\"rect\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "x",
@@ -12042,10 +14490,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RectPrimitive } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof RectPrimitive, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RectPrimitive (json) bất biến."
+              "exampleCode": "import type { RectPrimitive } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-arcprimitive",
@@ -12057,7 +14505,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -12073,21 +14521,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ArcPrimitive } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ArcPrimitive"
+                "signature": "import type { ArcPrimitive } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ArcPrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'arc'"
+                    "type": "\"arc\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "center",
@@ -12111,10 +14558,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ArcPrimitive } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ArcPrimitive, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ArcPrimitive (json) bất biến."
+              "exampleCode": "import type { ArcPrimitive } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-textprimitive",
@@ -12126,7 +14573,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -12142,21 +14589,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TextPrimitive } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "TextPrimitive"
+                "signature": "import type { TextPrimitive } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TextPrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'text'"
+                    "type": "\"text\""
                   },
                   {
                     "name": "id",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "at",
@@ -12187,10 +14633,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TextPrimitive } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof TextPrimitive, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TextPrimitive (json) bất biến."
+              "exampleCode": "import type { TextPrimitive } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-sceneprimitive",
@@ -12202,7 +14648,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -12218,18 +14664,17 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ScenePrimitive } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "ScenePrimitive"
+                "signature": "import type { ScenePrimitive } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ScenePrimitive",
                 "fields": [],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ScenePrimitive } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof ScenePrimitive, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ScenePrimitive (json) bất biến."
+              "exampleCode": "import type { ScenePrimitive } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-latexlabelentry",
@@ -12241,7 +14686,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -12257,21 +14702,20 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LatexLabelEntry } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "LatexLabelEntry"
+                "signature": "import type { LatexLabelEntry } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LatexLabelEntry",
                 "fields": [
                   {
                     "name": "id",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "layerId",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "at",
@@ -12286,10 +14730,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LatexLabelEntry } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof LatexLabelEntry, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LatexLabelEntry (json) bất biến."
+              "exampleCode": "import type { LatexLabelEntry } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-scenebuilderoptions",
@@ -12301,7 +14745,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -12317,12 +14761,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneBuilderOptions } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "SceneBuilderOptions"
+                "signature": "import type { SceneBuilderOptions } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneBuilderOptions",
                 "fields": [
                   {
@@ -12367,14 +14810,14 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "padding",
-                    "type": "Partial<Viewport['padding']> | undefined",
+                    "type": "Partial<{ readonly top: number; readonly right: number; readonly bottom: number; readonly left: number; }> | undefined",
                     "optional": true
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneBuilderOptions } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof SceneBuilderOptions, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneBuilderOptions } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-datatable",
@@ -12386,7 +14829,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -12402,17 +14845,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DataTable } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "DataTable"
+                "signature": "import type { DataTable } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "table",
+                "kind": "type-only",
                 "typeName": "DataTable",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'table'"
+                    "type": "\"table\""
                   },
                   {
                     "name": "title",
@@ -12427,10 +14869,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "readonly (readonly (string | number | boolean | null)[])[]"
                   }
                 ],
-                "consumerHint": "Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { DataTable } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof DataTable, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
+              "exampleCode": "import type { DataTable } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-serializedenvelope",
@@ -12442,7 +14884,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -12458,31 +14900,30 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SerializedEnvelope } from 'fastmechanicdynamics/types';",
-                "parameters": [],
-                "returnType": "SerializedEnvelope"
+                "signature": "import type { SerializedEnvelope } from 'fastmechanicdynamics/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SerializedEnvelope",
                 "fields": [
                   {
                     "name": "schemaVersion",
-                    "type": "'2.0'"
+                    "type": "\"2.0\""
                   },
                   {
                     "name": "package",
-                    "type": "'fastmechanicdynamics'"
+                    "type": "\"fastmechanicdynamics\""
                   },
                   {
                     "name": "data",
                     "type": "T"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SerializedEnvelope } from 'fastmechanicdynamics/types';\n\nreturn { exported: typeof SerializedEnvelope, from: 'fastmechanicdynamics/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SerializedEnvelope (json) bất biến."
+              "exampleCode": "import type { SerializedEnvelope } from 'fastmechanicdynamics/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-fastmechanicdynamicscontext",
@@ -12494,7 +14935,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -12510,23 +14951,50 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FastMechanicDynamicsContext } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "FastMechanicDynamicsContext"
+                "signature": "import type { FastMechanicDynamicsContext } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "FastMechanicDynamicsContext",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'fastmechanicdynamics-context'"
+                    "type": "\"fastmechanicdynamics-context\""
+                  },
+                  {
+                    "name": "locale",
+                    "type": "\"vi\" | \"en\""
+                  },
+                  {
+                    "name": "theme",
+                    "type": "ThemeId"
+                  },
+                  {
+                    "name": "tolerance",
+                    "type": "number"
+                  },
+                  {
+                    "name": "seed",
+                    "type": "number | null"
+                  },
+                  {
+                    "name": "angleUnit",
+                    "type": "AngleUnit"
+                  },
+                  {
+                    "name": "precision",
+                    "type": "number"
+                  },
+                  {
+                    "name": "gravity",
+                    "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { FastMechanicDynamicsContext } from 'fastmechanicdynamics';\n\nreturn { exported: typeof FastMechanicDynamicsContext, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FastMechanicDynamicsContext (json) bất biến."
+              "exampleCode": "import type { FastMechanicDynamicsContext } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-createforcevectoroptions",
@@ -12538,7 +15006,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -12554,12 +15022,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CreateForceVectorOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "CreateForceVectorOptions"
+                "signature": "import type { CreateForceVectorOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CreateForceVectorOptions",
                 "fields": [
                   {
@@ -12609,7 +15076,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "applicationPoint",
-                    "type": "Vec2 | Vec3 | undefined",
+                    "type": "Vec3 | Vec2 | undefined",
                     "optional": true
                   },
                   {
@@ -12618,10 +15085,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CreateForceVectorOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof CreateForceVectorOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CreateForceVectorOptions (json) bất biến."
+              "exampleCode": "import type { CreateForceVectorOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-createbodyoptions",
@@ -12633,7 +15100,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -12649,12 +15116,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CreateBodyOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "CreateBodyOptions"
+                "signature": "import type { CreateBodyOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CreateBodyOptions",
                 "fields": [
                   {
@@ -12663,17 +15129,17 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "position",
-                    "type": "Vec2 | Vec3 | undefined",
+                    "type": "Vec3 | Vec2 | undefined",
                     "optional": true
                   },
                   {
                     "name": "velocity",
-                    "type": "Vec2 | Vec3 | undefined",
+                    "type": "Vec3 | Vec2 | undefined",
                     "optional": true
                   },
                   {
                     "name": "acceleration",
-                    "type": "Vec2 | Vec3 | undefined",
+                    "type": "Vec3 | Vec2 | undefined",
                     "optional": true
                   },
                   {
@@ -12687,10 +15153,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CreateBodyOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof CreateBodyOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CreateBodyOptions (json) bất biến."
+              "exampleCode": "import type { CreateBodyOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-createrigidbodyoptions",
@@ -12702,7 +15168,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -12718,12 +15184,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CreateRigidBodyOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "CreateRigidBodyOptions"
+                "signature": "import type { CreateRigidBodyOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CreateRigidBodyOptions",
                 "fields": [
                   {
@@ -12781,10 +15246,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CreateRigidBodyOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof CreateRigidBodyOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CreateRigidBodyOptions (json) bất biến."
+              "exampleCode": "import type { CreateRigidBodyOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-createspringoptions",
@@ -12796,7 +15261,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -12812,12 +15277,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CreateSpringOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "CreateSpringOptions"
+                "signature": "import type { CreateSpringOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CreateSpringOptions",
                 "fields": [
                   {
@@ -12850,10 +15314,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CreateSpringOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof CreateSpringOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CreateSpringOptions (json) bất biến."
+              "exampleCode": "import type { CreateSpringOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-createinclinedplaneoptions",
@@ -12865,7 +15329,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -12881,12 +15345,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CreateInclinedPlaneOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "CreateInclinedPlaneOptions"
+                "signature": "import type { CreateInclinedPlaneOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CreateInclinedPlaneOptions",
                 "fields": [
                   {
@@ -12919,10 +15382,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CreateInclinedPlaneOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof CreateInclinedPlaneOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CreateInclinedPlaneOptions (json) bất biến."
+              "exampleCode": "import type { CreateInclinedPlaneOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-createmechanicalsystemoptions",
@@ -12934,7 +15397,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -12950,12 +15413,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CreateMechanicalSystemOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "CreateMechanicalSystemOptions"
+                "signature": "import type { CreateMechanicalSystemOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CreateMechanicalSystemOptions",
                 "fields": [
                   {
@@ -12993,10 +15455,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CreateMechanicalSystemOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof CreateMechanicalSystemOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CreateMechanicalSystemOptions (json) bất biến."
+              "exampleCode": "import type { CreateMechanicalSystemOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-createharmonicoscillatoroptions",
@@ -13008,7 +15470,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -13024,12 +15486,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CreateHarmonicOscillatorOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "CreateHarmonicOscillatorOptions"
+                "signature": "import type { CreateHarmonicOscillatorOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CreateHarmonicOscillatorOptions",
                 "fields": [
                   {
@@ -13071,10 +15532,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CreateHarmonicOscillatorOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof CreateHarmonicOscillatorOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CreateHarmonicOscillatorOptions (json) bất biến."
+              "exampleCode": "import type { CreateHarmonicOscillatorOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-createmechanicalwaveoptions",
@@ -13086,7 +15547,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -13102,12 +15563,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CreateMechanicalWaveOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "CreateMechanicalWaveOptions"
+                "signature": "import type { CreateMechanicalWaveOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CreateMechanicalWaveOptions",
                 "fields": [
                   {
@@ -13145,10 +15605,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CreateMechanicalWaveOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof CreateMechanicalWaveOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CreateMechanicalWaveOptions (json) bất biến."
+              "exampleCode": "import type { CreateMechanicalWaveOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-sumforcesoptions",
@@ -13160,7 +15620,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -13176,12 +15636,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SumForcesOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SumForcesOptions"
+                "signature": "import type { SumForcesOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SumForcesOptions",
                 "fields": [
                   {
@@ -13195,10 +15654,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SumForcesOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SumForcesOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SumForcesOptions (json) bất biến."
+              "exampleCode": "import type { SumForcesOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-decomposeforceoptions",
@@ -13210,7 +15669,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -13226,12 +15685,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DecomposeForceOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "DecomposeForceOptions"
+                "signature": "import type { DecomposeForceOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "DecomposeForceOptions",
                 "fields": [
                   {
@@ -13245,10 +15703,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { DecomposeForceOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof DecomposeForceOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: DecomposeForceOptions (json) bất biến."
+              "exampleCode": "import type { DecomposeForceOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-computemomentofinertiaoptions",
@@ -13260,7 +15718,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -13276,12 +15734,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ComputeMomentOfInertiaOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "ComputeMomentOfInertiaOptions"
+                "signature": "import type { ComputeMomentOfInertiaOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ComputeMomentOfInertiaOptions",
                 "fields": [
                   {
@@ -13308,10 +15765,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ComputeMomentOfInertiaOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof ComputeMomentOfInertiaOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ComputeMomentOfInertiaOptions (json) bất biến."
+              "exampleCode": "import type { ComputeMomentOfInertiaOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solvelinearmotionoptions",
@@ -13323,7 +15780,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -13339,12 +15796,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveLinearMotionOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveLinearMotionOptions"
+                "signature": "import type { SolveLinearMotionOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveLinearMotionOptions",
                 "fields": [
                   {
@@ -13371,10 +15827,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveLinearMotionOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveLinearMotionOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveLinearMotionOptions (json) bất biến."
+              "exampleCode": "import type { SolveLinearMotionOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solvefreefalloptions",
@@ -13386,7 +15842,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -13402,12 +15858,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveFreeFallOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveFreeFallOptions"
+                "signature": "import type { SolveFreeFallOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveFreeFallOptions",
                 "fields": [
                   {
@@ -13430,10 +15885,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveFreeFallOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveFreeFallOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveFreeFallOptions (json) bất biến."
+              "exampleCode": "import type { SolveFreeFallOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solveprojectilemotionoptions",
@@ -13445,7 +15900,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -13461,12 +15916,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveProjectileMotionOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveProjectileMotionOptions"
+                "signature": "import type { SolveProjectileMotionOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveProjectileMotionOptions",
                 "fields": [
                   {
@@ -13499,10 +15953,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveProjectileMotionOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveProjectileMotionOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveProjectileMotionOptions (json) bất biến."
+              "exampleCode": "import type { SolveProjectileMotionOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solvecircularmotionoptions",
@@ -13514,7 +15968,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -13530,12 +15984,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveCircularMotionOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveCircularMotionOptions"
+                "signature": "import type { SolveCircularMotionOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveCircularMotionOptions",
                 "fields": [
                   {
@@ -13557,10 +16010,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveCircularMotionOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveCircularMotionOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveCircularMotionOptions (json) bất biến."
+              "exampleCode": "import type { SolveCircularMotionOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solvefrictionoptions",
@@ -13572,7 +16025,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -13588,12 +16041,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveFrictionOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveFrictionOptions"
+                "signature": "import type { SolveFrictionOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveFrictionOptions",
                 "fields": [
                   {
@@ -13619,10 +16071,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveFrictionOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveFrictionOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveFrictionOptions (json) bất biến."
+              "exampleCode": "import type { SolveFrictionOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solvehookespringoptions",
@@ -13634,7 +16086,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -13650,12 +16102,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveHookeSpringOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveHookeSpringOptions"
+                "signature": "import type { SolveHookeSpringOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveHookeSpringOptions",
                 "fields": [
                   {
@@ -13664,7 +16115,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "mode",
-                    "type": "'single' | 'series' | 'parallel' | undefined",
+                    "type": "\"single\" | \"series\" | \"parallel\" | undefined",
                     "optional": true
                   },
                   {
@@ -13672,10 +16123,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveHookeSpringOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveHookeSpringOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveHookeSpringOptions (json) bất biến."
+              "exampleCode": "import type { SolveHookeSpringOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solveuniversalgravitationoptions",
@@ -13687,7 +16138,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -13703,12 +16154,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveUniversalGravitationOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveUniversalGravitationOptions"
+                "signature": "import type { SolveUniversalGravitationOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveUniversalGravitationOptions",
                 "fields": [
                   {
@@ -13742,10 +16192,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveUniversalGravitationOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveUniversalGravitationOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveUniversalGravitationOptions (json) bất biến."
+              "exampleCode": "import type { SolveUniversalGravitationOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solveinclinedplaneoptions",
@@ -13757,7 +16207,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -13773,12 +16223,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveInclinedPlaneOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveInclinedPlaneOptions"
+                "signature": "import type { SolveInclinedPlaneOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveInclinedPlaneOptions",
                 "fields": [
                   {
@@ -13815,10 +16264,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveInclinedPlaneOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveInclinedPlaneOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveInclinedPlaneOptions (json) bất biến."
+              "exampleCode": "import type { SolveInclinedPlaneOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solvepulleysystemoptions",
@@ -13830,7 +16279,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -13846,17 +16295,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolvePulleySystemOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolvePulleySystemOptions"
+                "signature": "import type { SolvePulleySystemOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolvePulleySystemOptions",
                 "fields": [
                   {
                     "name": "mode",
-                    "type": "'atwood' | 'table' | 'inclined' | 'movable'"
+                    "type": "\"atwood\" | \"table\" | \"inclined\" | \"movable\""
                   },
                   {
                     "name": "m1",
@@ -13882,10 +16330,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolvePulleySystemOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolvePulleySystemOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolvePulleySystemOptions (json) bất biến."
+              "exampleCode": "import type { SolvePulleySystemOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solvecentripetaldynamicsoptions",
@@ -13897,7 +16345,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -13913,17 +16361,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveCentripetalDynamicsOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveCentripetalDynamicsOptions"
+                "signature": "import type { SolveCentripetalDynamicsOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveCentripetalDynamicsOptions",
                 "fields": [
                   {
                     "name": "scenario",
-                    "type": "'convex-bridge' | 'concave-bridge' | 'conical-pendulum' | 'banked-curve'"
+                    "type": "\"convex-bridge\" | \"concave-bridge\" | \"conical-pendulum\" | \"banked-curve\""
                   },
                   {
                     "name": "mass",
@@ -13954,10 +16401,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveCentripetalDynamicsOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveCentripetalDynamicsOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveCentripetalDynamicsOptions (json) bất biến."
+              "exampleCode": "import type { SolveCentripetalDynamicsOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solvenoninertialframeoptions",
@@ -13969,7 +16416,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -13985,17 +16432,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveNonInertialFrameOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveNonInertialFrameOptions"
+                "signature": "import type { SolveNonInertialFrameOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveNonInertialFrameOptions",
                 "fields": [
                   {
                     "name": "scenario",
-                    "type": "'elevator' | 'accelerating-vehicle'"
+                    "type": "\"elevator\" | \"accelerating-vehicle\""
                   },
                   {
                     "name": "mass",
@@ -14011,10 +16457,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveNonInertialFrameOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveNonInertialFrameOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveNonInertialFrameOptions (json) bất biến."
+              "exampleCode": "import type { SolveNonInertialFrameOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-computemechanicalworkoptions",
@@ -14026,7 +16472,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -14042,17 +16488,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ComputeMechanicalWorkOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "ComputeMechanicalWorkOptions"
+                "signature": "import type { ComputeMechanicalWorkOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ComputeMechanicalWorkOptions",
                 "fields": [
                   {
                     "name": "mode",
-                    "type": "'constant' | 'variable-linear' | 'variable-samples' | undefined",
+                    "type": "\"constant\" | \"variable-linear\" | \"variable-samples\" | undefined",
                     "optional": true
                   },
                   {
@@ -14072,16 +16517,8 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "forceSamples",
-                    "type": "readonly {",
+                    "type": "readonly { readonly x: number; readonly f: number; }[] | undefined",
                     "optional": true
-                  },
-                  {
-                    "name": "x",
-                    "type": "number"
-                  },
-                  {
-                    "name": "f",
-                    "type": "number"
                   },
                   {
                     "name": "displacement",
@@ -14104,10 +16541,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ComputeMechanicalWorkOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof ComputeMechanicalWorkOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ComputeMechanicalWorkOptions (json) bất biến."
+              "exampleCode": "import type { ComputeMechanicalWorkOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solveenergyconservationoptions",
@@ -14119,7 +16556,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -14135,12 +16572,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveEnergyConservationOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveEnergyConservationOptions"
+                "signature": "import type { SolveEnergyConservationOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveEnergyConservationOptions",
                 "fields": [
                   {
@@ -14195,10 +16631,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveEnergyConservationOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveEnergyConservationOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveEnergyConservationOptions (json) bất biến."
+              "exampleCode": "import type { SolveEnergyConservationOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solveimpulsemomentumoptions",
@@ -14210,7 +16646,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -14226,12 +16662,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveImpulseMomentumOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveImpulseMomentumOptions"
+                "signature": "import type { SolveImpulseMomentumOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveImpulseMomentumOptions",
                 "fields": [
                   {
@@ -14251,10 +16686,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveImpulseMomentumOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveImpulseMomentumOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveImpulseMomentumOptions (json) bất biến."
+              "exampleCode": "import type { SolveImpulseMomentumOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solvecollision1doptions",
@@ -14266,7 +16701,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -14282,12 +16717,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveCollision1DOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveCollision1DOptions"
+                "signature": "import type { SolveCollision1DOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveCollision1DOptions",
                 "fields": [
                   {
@@ -14308,7 +16742,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                   },
                   {
                     "name": "mode",
-                    "type": "'elastic' | 'inelastic' | 'perfectly-inelastic' | undefined",
+                    "type": "\"elastic\" | \"inelastic\" | \"perfectly-inelastic\" | undefined",
                     "optional": true
                   },
                   {
@@ -14317,10 +16751,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveCollision1DOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveCollision1DOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveCollision1DOptions (json) bất biến."
+              "exampleCode": "import type { SolveCollision1DOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solvecollision2doptions",
@@ -14332,7 +16766,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -14348,12 +16782,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveCollision2DOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveCollision2DOptions"
+                "signature": "import type { SolveCollision2DOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveCollision2DOptions",
                 "fields": [
                   {
@@ -14383,10 +16816,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveCollision2DOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveCollision2DOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveCollision2DOptions (json) bất biến."
+              "exampleCode": "import type { SolveCollision2DOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solverecoilexplosionoptions",
@@ -14398,7 +16831,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -14414,12 +16847,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveRecoilExplosionOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveRecoilExplosionOptions"
+                "signature": "import type { SolveRecoilExplosionOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveRecoilExplosionOptions",
                 "fields": [
                   {
@@ -14440,10 +16872,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "Vec2"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveRecoilExplosionOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveRecoilExplosionOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveRecoilExplosionOptions (json) bất biến."
+              "exampleCode": "import type { SolveRecoilExplosionOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-computetorqueoptions",
@@ -14455,7 +16887,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -14471,12 +16903,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ComputeTorqueOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "ComputeTorqueOptions"
+                "signature": "import type { ComputeTorqueOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ComputeTorqueOptions",
                 "fields": [
                   {
@@ -14505,10 +16936,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ComputeTorqueOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof ComputeTorqueOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ComputeTorqueOptions (json) bất biến."
+              "exampleCode": "import type { ComputeTorqueOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-leverforceentry",
@@ -14520,7 +16951,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -14536,12 +16967,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LeverForceEntry } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "LeverForceEntry"
+                "signature": "import type { LeverForceEntry } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LeverForceEntry",
                 "fields": [
                   {
@@ -14558,10 +16988,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LeverForceEntry } from 'fastmechanicdynamics';\n\nreturn { exported: typeof LeverForceEntry, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LeverForceEntry (json) bất biến."
+              "exampleCode": "import type { LeverForceEntry } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solverigidequilibriumoptions",
@@ -14573,7 +17003,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -14589,17 +17019,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveRigidEquilibriumOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveRigidEquilibriumOptions"
+                "signature": "import type { SolveRigidEquilibriumOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveRigidEquilibriumOptions",
                 "fields": [
                   {
                     "name": "scenario",
-                    "type": "'lever' | 'wall-ladder'"
+                    "type": "\"lever\" | \"wall-ladder\""
                   },
                   {
                     "name": "forces",
@@ -14642,10 +17071,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveRigidEquilibriumOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveRigidEquilibriumOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveRigidEquilibriumOptions (json) bất biến."
+              "exampleCode": "import type { SolveRigidEquilibriumOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solverotationaldynamicsoptions",
@@ -14657,7 +17086,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -14673,17 +17102,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveRotationalDynamicsOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveRotationalDynamicsOptions"
+                "signature": "import type { SolveRotationalDynamicsOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveRotationalDynamicsOptions",
                 "fields": [
                   {
                     "name": "scenario",
-                    "type": "'fixed-axis' | 'rolling-incline' | 'massive-pulley'"
+                    "type": "\"fixed-axis\" | \"rolling-incline\" | \"massive-pulley\""
                   },
                   {
                     "name": "rigidBody",
@@ -14720,10 +17148,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveRotationalDynamicsOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveRotationalDynamicsOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveRotationalDynamicsOptions (json) bất biến."
+              "exampleCode": "import type { SolveRotationalDynamicsOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solveharmonicmotionoptions",
@@ -14735,7 +17163,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -14751,12 +17179,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveHarmonicMotionOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveHarmonicMotionOptions"
+                "signature": "import type { SolveHarmonicMotionOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveHarmonicMotionOptions",
                 "fields": [
                   {
@@ -14775,10 +17202,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveHarmonicMotionOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveHarmonicMotionOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveHarmonicMotionOptions (json) bất biến."
+              "exampleCode": "import type { SolveHarmonicMotionOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-superposeharmonicoptions",
@@ -14790,7 +17217,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -14806,12 +17233,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SuperposeHarmonicOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SuperposeHarmonicOptions"
+                "signature": "import type { SuperposeHarmonicOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SuperposeHarmonicOptions",
                 "fields": [
                   {
@@ -14831,10 +17257,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SuperposeHarmonicOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SuperposeHarmonicOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SuperposeHarmonicOptions (json) bất biến."
+              "exampleCode": "import type { SuperposeHarmonicOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solvependulumsystemoptions",
@@ -14846,7 +17272,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -14862,17 +17288,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolvePendulumSystemOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolvePendulumSystemOptions"
+                "signature": "import type { SolvePendulumSystemOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolvePendulumSystemOptions",
                 "fields": [
                   {
                     "name": "mode",
-                    "type": "'spring-horizontal' | 'spring-vertical' | 'spring-inclined' | 'simple-pendulum'"
+                    "type": "\"spring-horizontal\" | \"spring-vertical\" | \"spring-inclined\" | \"simple-pendulum\""
                   },
                   {
                     "name": "mass",
@@ -14904,10 +17329,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolvePendulumSystemOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolvePendulumSystemOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolvePendulumSystemOptions (json) bất biến."
+              "exampleCode": "import type { SolvePendulumSystemOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solvedampedforcedoptions",
@@ -14919,7 +17344,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -14935,12 +17360,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveDampedForcedOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveDampedForcedOptions"
+                "signature": "import type { SolveDampedForcedOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveDampedForcedOptions",
                 "fields": [
                   {
@@ -14976,10 +17400,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveDampedForcedOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveDampedForcedOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveDampedForcedOptions (json) bất biến."
+              "exampleCode": "import type { SolveDampedForcedOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solvemechanicalwaveoptions",
@@ -14991,7 +17415,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -15007,12 +17431,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveMechanicalWaveOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveMechanicalWaveOptions"
+                "signature": "import type { SolveMechanicalWaveOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveMechanicalWaveOptions",
                 "fields": [
                   {
@@ -15041,10 +17464,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveMechanicalWaveOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveMechanicalWaveOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveMechanicalWaveOptions (json) bất biến."
+              "exampleCode": "import type { SolveMechanicalWaveOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solvewaveinterferenceoptions",
@@ -15056,7 +17479,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -15072,12 +17495,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveWaveInterferenceOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveWaveInterferenceOptions"
+                "signature": "import type { SolveWaveInterferenceOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveWaveInterferenceOptions",
                 "fields": [
                   {
@@ -15106,10 +17528,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveWaveInterferenceOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveWaveInterferenceOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveWaveInterferenceOptions (json) bất biến."
+              "exampleCode": "import type { SolveWaveInterferenceOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solvestandingwaveoptions",
@@ -15121,7 +17543,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -15137,17 +17559,16 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveStandingWaveOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveStandingWaveOptions"
+                "signature": "import type { SolveStandingWaveOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveStandingWaveOptions",
                 "fields": [
                   {
                     "name": "boundary",
-                    "type": "'fixed-fixed' | 'fixed-free' | 'open-pipe' | 'closed-pipe'"
+                    "type": "\"fixed-fixed\" | \"fixed-free\" | \"open-pipe\" | \"closed-pipe\""
                   },
                   {
                     "name": "length",
@@ -15173,10 +17594,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveStandingWaveOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveStandingWaveOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveStandingWaveOptions (json) bất biến."
+              "exampleCode": "import type { SolveStandingWaveOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastmechanicdynamics-solveacousticsdoppleroptions",
@@ -15188,7 +17609,7 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastmechanicdynamics"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "mech",
                 "intent": "type",
@@ -15204,12 +17625,11 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolveAcousticsDopplerOptions } from 'fastmechanicdynamics';",
-                "parameters": [],
-                "returnType": "SolveAcousticsDopplerOptions"
+                "signature": "import type { SolveAcousticsDopplerOptions } from 'fastmechanicdynamics';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolveAcousticsDopplerOptions",
                 "fields": [
                   {
@@ -15245,10 +17665,10 @@ export const fastmechanicdynamicsLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastmechanicdynamics' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolveAcousticsDopplerOptions } from 'fastmechanicdynamics';\n\nreturn { exported: typeof SolveAcousticsDopplerOptions, from: 'fastmechanicdynamics' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolveAcousticsDopplerOptions (json) bất biến."
+              "exampleCode": "import type { SolveAcousticsDopplerOptions } from 'fastmechanicdynamics';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             }
           ]
         }

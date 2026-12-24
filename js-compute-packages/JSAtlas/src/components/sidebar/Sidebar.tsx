@@ -29,18 +29,21 @@ interface SidebarProps {
   onCloseMobile: () => void;
 }
 
+const isDrawable = (item: JsApiItem) =>
+  item.exampleOutput === 'svg' || item.exampleOutput === 'scene-ir' || item.exampleOutput === 'canvas';
+
 function getItemBadge(item: JsApiItem): { label: string; cls: string } | null {
-  if (/renderSvg|SvgDriver/.test(item.exampleCode) || item.outputContract?.kind === 'svg') {
+  if (item.kind === 'type') {
+    return { label: 'TYPE', cls: 'bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400' };
+  }
+  if (item.outputContract?.kind === 'svg') {
     return { label: 'SVG', cls: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300' };
   }
   if (item.outputContract?.kind === 'scene-ir') {
     return { label: 'IR', cls: 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300' };
   }
-  if (item.outputContract?.kind === 'table' || /table:/.test(item.exampleCode)) {
+  if (item.outputContract?.kind === 'table') {
     return { label: 'TBL', cls: 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300' };
-  }
-  if (item.kind === 'type') {
-    return { label: 'TYPE', cls: 'bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400' };
   }
   return null;
 }
@@ -51,15 +54,11 @@ function matchesOutputFilter(
   pillarKind?: string
 ): boolean {
   if (filter === 'all') return true;
-  if (filter === 'svg') {
-    return /renderSvg|SvgDriver/.test(item.exampleCode) || item.outputContract?.kind === 'svg' || item.outputContract?.kind === 'scene-ir';
-  }
-  if (filter === 'table') {
-    return item.outputContract?.kind === 'table' || /table:/.test(item.exampleCode);
-  }
+  if (filter === 'svg') return item.kind !== 'type' && isDrawable(item);
+  if (filter === 'table') return item.outputContract?.kind === 'table';
   return (
     pillarKind === 'compute' ||
-    ['math-value', 'metrics', 'entity', 'boolean'].includes(item.outputContract?.kind ?? '')
+    ['math-value', 'metrics', 'entity', 'boolean', 'number'].includes(item.outputContract?.kind ?? '')
   );
 }
 
@@ -387,9 +386,9 @@ export function Sidebar({
                                           })()}
                                         </div>
                                         <div className="flex items-center gap-1 shrink-0">
-                                          {item.entryPointRole === 'core' && !badge && (
-                                            <span className="px-1 py-0.2 rounded text-[9px] font-sans font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300">
-                                              CORE
+                                          {item.importSource && item.importSource !== 'package' && (
+                                            <span className="px-1 rounded text-[9px] font-mono bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300">
+                                              {item.importSource}
                                             </span>
                                           )}
                                           {badge && (

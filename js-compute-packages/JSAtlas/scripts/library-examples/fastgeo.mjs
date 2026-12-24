@@ -12,6 +12,7 @@ const IMO_2025_IMPORTS = `import {
   intersectLineCircle,
   isTangent,
 } from 'fastgeo';
+import { buildScene } from 'fastgeo/ir';
 import { renderSvg } from 'fastgeo/svg';`;
 
 const IMO_2025_COMPUTE_CORE = `// Cấu hình hình học IMO 2025 Bài 2 (Trần Quang Hùng):
@@ -58,8 +59,7 @@ const IMO_2025_COMPUTE_RETURN = `return {
 };`;
 
 const IMO_2025_RENDER = `// Kết xuất toàn bộ cấu hình IMO 2025 Bài 2 ra SVG trên trình duyệt
-const svg = renderSvg(
-  [
+const scene = buildScene([
     Omega,
     Gamma,
     circleBEF,
@@ -76,12 +76,8 @@ const svg = renderSvg(
     E,
     F,
     H,
-  ],
-  {
-    theme: 'sgk-vietnam',
-    includeBackground: true,
-  }
-);
+]);
+const svg = renderSvg(scene, { themeId: 'sgk-vietnam' });
 
 return {
   isTangent: tangentVerified,

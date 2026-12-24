@@ -8,10 +8,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
   "description": "Halogen, Nitơ–Lưu huỳnh, Đại cương kim loại, Nhóm IA/IIA, Nước cứng, Kim loại chuyển tiếp & Phức chất kèm SceneIR.",
   "stats": {
     "computeCount": 41,
-    "sceneBuilderCount": 23,
+    "sceneBuilderCount": 10,
     "typeCount": 119,
     "internalCount": 3,
-    "visualExampleCount": 13,
+    "visualExampleCount": 15,
     "handwrittenMweCount": 103,
     "exampleCount": 0
   },
@@ -76,7 +76,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "analyze",
@@ -92,18 +92,57 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "analyzeHalogenTrends(): HalogenTrendsResult",
+                "signature": "analyzeHalogenTrends(): Readonly<{ readonly kind: \"HalogenTrendsResult\"; } & { readonly elements: readonly HalogenElementRecord[]; readonly oxidizingOrder: readonly HalogenSymbol[]; readonly boilingPointTrendVi: string; readonly oxidizingTrendVi: string; readonly colorTrendVi: string; }>",
                 "parameters": [],
-                "returnType": "HalogenTrendsResult"
+                "returnType": "Readonly<{ readonly kind: \"HalogenTrendsResult\"; } & { readonly elements: readonly HalogenElementRecord[]; readonly oxidizingOrder: readonly HalogenSymbol[]; readonly boilingPointTrendVi: string; readonly oxidizingTrendVi: string; readonly colorTrendVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "HalogenTrendsResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"HalogenTrendsResult\"; } & { readonly elements: readonly HalogenElementRecord[]; readonly oxidizingOrder: readonly HalogenSymbol[]; readonly boilingPointTrendVi: string; readonly oxidizingTrendVi: string; readonly colorTrendVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"HalogenTrendsResult\""
+                  },
+                  {
+                    "name": "elements",
+                    "type": "readonly HalogenElementRecord[]"
+                  },
+                  {
+                    "name": "oxidizingOrder",
+                    "type": "readonly HalogenSymbol[]"
+                  },
+                  {
+                    "name": "boilingPointTrendVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "oxidizingTrendVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "colorTrendVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "elements",
+                    "oxidizingOrder",
+                    "boilingPointTrendVi",
+                    "oxidizingTrendVi",
+                    "colorTrendVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { analyzeHalogenTrends } from 'fastinorganicchemistry';\nreturn analyzeHalogenTrends();",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HalogenTrendsResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"HalogenTrendsResult\"; } & { readonly elements: readonly HalogenElementRecord[]; readonly oxidizingOrder: readonly HalogenSymbol[]; readonly boilingPointTrendVi: string; readonly oxidizingTrendVi: string; readonly colorTrendVi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-analyzehydrogenhalides",
@@ -115,7 +154,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "analyze",
@@ -131,18 +170,52 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "analyzeHydrogenHalides(): HydrogenHalidesAnalysis",
+                "signature": "analyzeHydrogenHalides(): Readonly<{ readonly kind: \"HydrogenHalidesAnalysis\"; } & { readonly acids: readonly { readonly formula: \"HF\" | \"HCl\" | \"HBr\" | \"HI\"; readonly boilingPointC: number; readonly pKa: number; readonly bondEnergyKJmol: number; readonly acidStrengthVi: string; readonly specialPropertyVi: string; }[]; readonly boilingPointAnomalyVi: string; readonly acidStrengthTrendVi: string; readonly glassEtchingEquation: string; }>",
                 "parameters": [],
-                "returnType": "HydrogenHalidesAnalysis"
+                "returnType": "Readonly<{ readonly kind: \"HydrogenHalidesAnalysis\"; } & { readonly acids: readonly { readonly formula: \"HF\" | \"HCl\" | \"HBr\" | \"HI\"; readonly boilingPointC: number; readonly pKa: number; readonly bondEnergyKJmol: number; readonly acidStrengthVi: string; readonly specialPropertyVi: string; }[]; readonly boilingPointAnomalyVi: string; readonly acidStrengthTrendVi: string; readonly glassEtchingEquation: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "HydrogenHalidesAnalysis",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"HydrogenHalidesAnalysis\"; } & { readonly acids: readonly { readonly formula: \"HF\" | \"HCl\" | \"HBr\" | \"HI\"; readonly boilingPointC: number; readonly pKa: number; readonly bondEnergyKJmol: number; readonly acidStrengthVi: string; readonly specialPropertyVi: string; }[]; readonly boilingPointAnomalyVi: string; readonly acidStrengthTrendVi: string; readonly glassEtchingEquation: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"HydrogenHalidesAnalysis\""
+                  },
+                  {
+                    "name": "acids",
+                    "type": "readonly { readonly formula: \"HF\" | \"HCl\" | \"HBr\" | \"HI\"; readonly boilingPointC: number; readonly pKa: number; readonly bondEnergyKJmol: number; readonly acidStrengthVi: string; readonly specialPropertyVi: string; }[]"
+                  },
+                  {
+                    "name": "boilingPointAnomalyVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "acidStrengthTrendVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "glassEtchingEquation",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "acids",
+                    "boilingPointAnomalyVi",
+                    "acidStrengthTrendVi",
+                    "glassEtchingEquation"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { analyzeHydrogenHalides } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nconst res = analyzeHydrogenHalides();\nreturn {\n  ...res,\n  table: toTable(res.acids, [\n    { key: 'formula', label: 'Acid' },\n    { key: 'boilingPointC', label: 't° sôi (°C)', align: 'right' },\n    { key: 'pKa', label: 'pKa', align: 'right' },\n    { key: 'bondEnergyKJmol', label: 'Eb (kJ/mol)', align: 'right' },\n    { key: 'acidStrengthVi', label: 'Độ mạnh acid' },\n  ], 'Quy luật biến đổi dãy Hydrogen Halide (HX)'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"HydrogenHalidesAnalysis\"; } & { readonly acids: readonly { readonly formula: \"HF\" | \"HCl\" | \"HBr\" | \"HI\"; readonly boilingPointC: number; readonly pKa: number; readonly bondEnergyKJmol: number; readonly acidStrengthVi: string; readonly specialPropertyVi: string; }[]; readonly boilingPointAnomalyVi: string; readonly acidStrengthTrendVi: string; readonly glassEtchingEquation: string; }>."
             },
             {
               "id": "fastinorganicchemistry-evaluatehalogenreaction",
@@ -154,7 +227,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "compute",
@@ -170,18 +243,75 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "evaluateHalogenReaction(halogen: HalogenSymbol, target: HalogenReactionTarget): HalogenReactionResult",
-                "parameters": [],
-                "returnType": "HalogenReactionResult"
+                "signature": "evaluateHalogenReaction(halogen: HalogenSymbol, target: HalogenReactionTarget): Readonly<{ readonly kind: \"HalogenReactionResult\"; } & { readonly halogen: HalogenSymbol; readonly target: HalogenReactionTarget; readonly equation: string; readonly condition: string; readonly productNoteVi: string; readonly isDisproportionation: boolean; }>",
+                "parameters": [
+                  {
+                    "name": "halogen",
+                    "type": "HalogenSymbol",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "target",
+                    "type": "HalogenReactionTarget",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"HalogenReactionResult\"; } & { readonly halogen: HalogenSymbol; readonly target: HalogenReactionTarget; readonly equation: string; readonly condition: string; readonly productNoteVi: string; readonly isDisproportionation: boolean; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "HalogenReactionResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"HalogenReactionResult\"; } & { readonly halogen: HalogenSymbol; readonly target: HalogenReactionTarget; readonly equation: string; readonly condition: string; readonly productNoteVi: string; readonly isDisproportionation: boolean; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"HalogenReactionResult\""
+                  },
+                  {
+                    "name": "halogen",
+                    "type": "HalogenSymbol"
+                  },
+                  {
+                    "name": "target",
+                    "type": "HalogenReactionTarget"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "condition",
+                    "type": "string"
+                  },
+                  {
+                    "name": "productNoteVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "isDisproportionation",
+                    "type": "boolean"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "halogen",
+                    "target",
+                    "equation",
+                    "condition",
+                    "productNoteVi",
+                    "isDisproportionation"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { evaluateHalogenReaction } from 'fastinorganicchemistry';\nreturn {\n  javel: evaluateHalogenReaction('Cl2', 'NaOH_cold'),\n  bleachingPowder: evaluateHalogenReaction('Cl2', 'Ca(OH)2'),\n  fluorineWater: evaluateHalogenReaction('F2', 'H2O'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HalogenReactionResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"HalogenReactionResult\"; } & { readonly halogen: HalogenSymbol; readonly target: HalogenReactionTarget; readonly equation: string; readonly condition: string; readonly productNoteVi: string; readonly isDisproportionation: boolean; }>."
             },
             {
               "id": "fastinorganicchemistry-evaluatehalidewithconch2so4",
@@ -193,7 +323,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "compute",
@@ -209,18 +339,64 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "evaluateHalideWithConcH2SO4(halideIon: HalideIon): HalideConcH2SO4Result",
-                "parameters": [],
-                "returnType": "HalideConcH2SO4Result"
+                "signature": "evaluateHalideWithConcH2SO4(halideIon: HalideIon): Readonly<{ readonly kind: \"HalideConcH2SO4Result\"; } & { readonly halideIon: HalideIon; readonly isRedox: boolean; readonly sulfurProduct: string; readonly equation: string; readonly observationVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "halideIon",
+                    "type": "HalideIon",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"HalideConcH2SO4Result\"; } & { readonly halideIon: HalideIon; readonly isRedox: boolean; readonly sulfurProduct: string; readonly equation: string; readonly observationVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "HalideConcH2SO4Result",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"HalideConcH2SO4Result\"; } & { readonly halideIon: HalideIon; readonly isRedox: boolean; readonly sulfurProduct: string; readonly equation: string; readonly observationVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"HalideConcH2SO4Result\""
+                  },
+                  {
+                    "name": "halideIon",
+                    "type": "HalideIon"
+                  },
+                  {
+                    "name": "isRedox",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "sulfurProduct",
+                    "type": "string"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "observationVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "halideIon",
+                    "isRedox",
+                    "sulfurProduct",
+                    "equation",
+                    "observationVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { evaluateHalideWithConcH2SO4 } from 'fastinorganicchemistry';\nreturn {\n  cl: evaluateHalideWithConcH2SO4('Cl-'),\n  br: evaluateHalideWithConcH2SO4('Br-'),\n  iodide: evaluateHalideWithConcH2SO4('I-'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HalideConcH2SO4Result (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"HalideConcH2SO4Result\"; } & { readonly halideIon: HalideIon; readonly isRedox: boolean; readonly sulfurProduct: string; readonly equation: string; readonly observationVi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-identifyhalidewithagno3",
@@ -232,7 +408,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "compute",
@@ -248,18 +424,69 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "identifyHalideWithAgNO3(halideIon: HalideIon): HalideAgNO3Result",
-                "parameters": [],
-                "returnType": "HalideAgNO3Result"
+                "signature": "identifyHalideWithAgNO3(halideIon: HalideIon): Readonly<{ readonly kind: \"HalideAgNO3Result\"; } & { readonly halideIon: HalideIon; readonly precipitateFormula: string | null; readonly colorVi: string; readonly colorHex: string; readonly ionicEquation: string; readonly solubilityInNH3Vi: string; }>",
+                "parameters": [
+                  {
+                    "name": "halideIon",
+                    "type": "HalideIon",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"HalideAgNO3Result\"; } & { readonly halideIon: HalideIon; readonly precipitateFormula: string | null; readonly colorVi: string; readonly colorHex: string; readonly ionicEquation: string; readonly solubilityInNH3Vi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "HalideAgNO3Result",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"HalideAgNO3Result\"; } & { readonly halideIon: HalideIon; readonly precipitateFormula: string | null; readonly colorVi: string; readonly colorHex: string; readonly ionicEquation: string; readonly solubilityInNH3Vi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"HalideAgNO3Result\""
+                  },
+                  {
+                    "name": "halideIon",
+                    "type": "HalideIon"
+                  },
+                  {
+                    "name": "precipitateFormula",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "colorVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "colorHex",
+                    "type": "string"
+                  },
+                  {
+                    "name": "ionicEquation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "solubilityInNH3Vi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "halideIon",
+                    "precipitateFormula",
+                    "colorVi",
+                    "colorHex",
+                    "ionicEquation",
+                    "solubilityInNH3Vi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { identifyHalideWithAgNO3 } from 'fastinorganicchemistry';\nreturn {\n  F: identifyHalideWithAgNO3('F-'),\n  Cl: identifyHalideWithAgNO3('Cl-'),\n  Br: identifyHalideWithAgNO3('Br-'),\n  I: identifyHalideWithAgNO3('I-'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HalideAgNO3Result (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"HalideAgNO3Result\"; } & { readonly halideIon: HalideIon; readonly precipitateFormula: string | null; readonly colorVi: string; readonly colorHex: string; readonly ionicEquation: string; readonly solubilityInNH3Vi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-predicthalogendisplacement",
@@ -271,7 +498,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "compute",
@@ -287,18 +514,75 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "predictHalogenDisplacement(halogen: HalogenSymbol, halideIon: HalideIon): HalogenDisplacementResult",
-                "parameters": [],
-                "returnType": "HalogenDisplacementResult"
+                "signature": "predictHalogenDisplacement(halogen: HalogenSymbol, halideIon: HalideIon): Readonly<{ readonly kind: \"HalogenDisplacementResult\"; } & { readonly halogen: HalogenSymbol; readonly halideIon: HalideIon; readonly reactsInAqueous: boolean; readonly equation: string; readonly deltaEV: number; readonly observationVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "halogen",
+                    "type": "HalogenSymbol",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "halideIon",
+                    "type": "HalideIon",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"HalogenDisplacementResult\"; } & { readonly halogen: HalogenSymbol; readonly halideIon: HalideIon; readonly reactsInAqueous: boolean; readonly equation: string; readonly deltaEV: number; readonly observationVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "HalogenDisplacementResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"HalogenDisplacementResult\"; } & { readonly halogen: HalogenSymbol; readonly halideIon: HalideIon; readonly reactsInAqueous: boolean; readonly equation: string; readonly deltaEV: number; readonly observationVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"HalogenDisplacementResult\""
+                  },
+                  {
+                    "name": "halogen",
+                    "type": "HalogenSymbol"
+                  },
+                  {
+                    "name": "halideIon",
+                    "type": "HalideIon"
+                  },
+                  {
+                    "name": "reactsInAqueous",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "deltaEV",
+                    "type": "number"
+                  },
+                  {
+                    "name": "observationVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "halogen",
+                    "halideIon",
+                    "reactsInAqueous",
+                    "equation",
+                    "deltaEV",
+                    "observationVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { predictHalogenDisplacement } from 'fastinorganicchemistry';\nreturn {\n  cl2PlusBr: predictHalogenDisplacement('Cl2', 'Br-'),\n  f2PlusCl: predictHalogenDisplacement('F2', 'Cl-'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HalogenDisplacementResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"HalogenDisplacementResult\"; } & { readonly halogen: HalogenSymbol; readonly halideIon: HalideIon; readonly reactsInAqueous: boolean; readonly equation: string; readonly deltaEV: number; readonly observationVi: string; }>."
             }
           ]
         },
@@ -317,7 +601,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "analyze",
@@ -333,18 +617,62 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "analyzeNitrogenMolecule(): NitrogenMoleculeAnalysis",
+                "signature": "analyzeNitrogenMolecule(): Readonly<{ readonly kind: \"NitrogenMoleculeAnalysis\"; } & { readonly formula: \"N2\"; readonly bondOrder: 3; readonly bondEnergyKJmol: 945; readonly bondLengthPm: 109.8; readonly inertnessExplanationVi: string; readonly highTempReactions: readonly { readonly equation: string; readonly roleOfN2: string; readonly condition: string; }[]; }>",
                 "parameters": [],
-                "returnType": "NitrogenMoleculeAnalysis"
+                "returnType": "Readonly<{ readonly kind: \"NitrogenMoleculeAnalysis\"; } & { readonly formula: \"N2\"; readonly bondOrder: 3; readonly bondEnergyKJmol: 945; readonly bondLengthPm: 109.8; readonly inertnessExplanationVi: string; readonly highTempReactions: readonly { readonly equation: string; readonly roleOfN2: string; readonly condition: string; }[]; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "NitrogenMoleculeAnalysis",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"NitrogenMoleculeAnalysis\"; } & { readonly formula: \"N2\"; readonly bondOrder: 3; readonly bondEnergyKJmol: 945; readonly bondLengthPm: 109.8; readonly inertnessExplanationVi: string; readonly highTempReactions: readonly { readonly equation: string; readonly roleOfN2: string; readonly condition: string; }[]; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"NitrogenMoleculeAnalysis\""
+                  },
+                  {
+                    "name": "formula",
+                    "type": "\"N2\""
+                  },
+                  {
+                    "name": "bondOrder",
+                    "type": "3"
+                  },
+                  {
+                    "name": "bondEnergyKJmol",
+                    "type": "945"
+                  },
+                  {
+                    "name": "bondLengthPm",
+                    "type": "109.8"
+                  },
+                  {
+                    "name": "inertnessExplanationVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "highTempReactions",
+                    "type": "readonly { readonly equation: string; readonly roleOfN2: string; readonly condition: string; }[]"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "formula",
+                    "bondOrder",
+                    "bondEnergyKJmol",
+                    "bondLengthPm",
+                    "inertnessExplanationVi",
+                    "highTempReactions"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { analyzeNitrogenMolecule } from 'fastinorganicchemistry';\nreturn analyzeNitrogenMolecule();",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: NitrogenMoleculeAnalysis (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"NitrogenMoleculeAnalysis\"; } & { readonly formula: \"N2\"; readonly bondOrder: 3; readonly bondEnergyKJmol: 945; readonly bondLengthPm: 109.8; readonly inertnessExplanationVi: string; readonly highTempReactions: readonly { readonly equation: string; readonly roleOfN2: string; readonly condition: string; }[]; }>."
             },
             {
               "id": "fastinorganicchemistry-analyzeammoniaandammonium",
@@ -356,7 +684,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "analyze",
@@ -372,18 +700,57 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "analyzeAmmoniaAndAmmonium(): AmmoniaAmmoniumAnalysis",
+                "signature": "analyzeAmmoniaAndAmmonium(): Readonly<{ readonly kind: \"AmmoniaAmmoniumAnalysis\"; } & { readonly geometry: \"Chóp tam giác (lai hóa sp3, góc H-N-H ≈ 107°)\"; readonly basicityEquation: \"NH3 + H2O ⇌ NH4+ + OH-\"; readonly reducingReactions: readonly string[]; readonly ammoniumTestEquation: \"NH4+ + OH- → NH3↑ + H2O (đun nhẹ, làm xanh giấy quỳ ẩm)\"; readonly thermalDecompositionExamples: readonly string[]; }>",
                 "parameters": [],
-                "returnType": "AmmoniaAmmoniumAnalysis"
+                "returnType": "Readonly<{ readonly kind: \"AmmoniaAmmoniumAnalysis\"; } & { readonly geometry: \"Chóp tam giác (lai hóa sp3, góc H-N-H ≈ 107°)\"; readonly basicityEquation: \"NH3 + H2O ⇌ NH4+ + OH-\"; readonly reducingReactions: readonly string[]; readonly ammoniumTestEquation: \"NH4+ + OH- → NH3↑ + H2O (đun nhẹ, làm xanh giấy quỳ ẩm)\"; readonly thermalDecompositionExamples: readonly string[]; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "AmmoniaAmmoniumAnalysis",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"AmmoniaAmmoniumAnalysis\"; } & { readonly geometry: \"Chóp tam giác (lai hóa sp3, góc H-N-H ≈ 107°)\"; readonly basicityEquation: \"NH3 + H2O ⇌ NH4+ + OH-\"; readonly reducingReactions: readonly string[]; readonly ammoniumTestEquation: \"NH4+ + OH- → NH3↑ + H2O (đun nhẹ, làm xanh giấy quỳ ẩm)\"; readonly thermalDecompositionExamples: readonly string[]; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"AmmoniaAmmoniumAnalysis\""
+                  },
+                  {
+                    "name": "geometry",
+                    "type": "\"Chóp tam giác (lai hóa sp3, góc H-N-H ≈ 107°)\""
+                  },
+                  {
+                    "name": "basicityEquation",
+                    "type": "\"NH3 + H2O ⇌ NH4+ + OH-\""
+                  },
+                  {
+                    "name": "reducingReactions",
+                    "type": "readonly string[]"
+                  },
+                  {
+                    "name": "ammoniumTestEquation",
+                    "type": "\"NH4+ + OH- → NH3↑ + H2O (đun nhẹ, làm xanh giấy quỳ ẩm)\""
+                  },
+                  {
+                    "name": "thermalDecompositionExamples",
+                    "type": "readonly string[]"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "geometry",
+                    "basicityEquation",
+                    "reducingReactions",
+                    "ammoniumTestEquation",
+                    "thermalDecompositionExamples"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { analyzeAmmoniaAndAmmonium } from 'fastinorganicchemistry';\nreturn analyzeAmmoniaAndAmmonium();",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: AmmoniaAmmoniumAnalysis (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"AmmoniaAmmoniumAnalysis\"; } & { readonly geometry: \"Chóp tam giác (lai hóa sp3, góc H-N-H ≈ 107°)\"; readonly basicityEquation: \"NH3 + H2O ⇌ NH4+ + OH-\"; readonly reducingReactions: readonly string[]; readonly ammoniumTestEquation: \"NH4+ + OH- → NH3↑ + H2O (đun nhẹ, làm xanh giấy quỳ ẩm)\"; readonly thermalDecompositionExamples: readonly string[]; }>."
             },
             {
               "id": "fastinorganicchemistry-computehaberboschequilibrium",
@@ -395,7 +762,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "compute",
@@ -411,18 +778,79 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "computeHaberBoschEquilibrium(input: HaberBoschInput): HaberBoschResult",
-                "parameters": [],
-                "returnType": "HaberBoschResult"
+                "signature": "computeHaberBoschEquilibrium(input: HaberBoschInput): Readonly<{ readonly kind: \"HaberBoschResult\"; } & { readonly limitingReactant: \"H2\" | \"N2\" | \"stoichiometric\"; readonly maxNh3Moles: number; readonly actualNh3Moles: number; readonly remainingN2Moles: number; readonly remainingH2Moles: number; readonly totalMolesAfter: number; readonly enthalpyReleasedKJ: number; readonly leChatelierAdviceVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "input",
+                    "type": "HaberBoschInput",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"HaberBoschResult\"; } & { readonly limitingReactant: \"H2\" | \"N2\" | \"stoichiometric\"; readonly maxNh3Moles: number; readonly actualNh3Moles: number; readonly remainingN2Moles: number; readonly remainingH2Moles: number; readonly totalMolesAfter: number; readonly enthalpyReleasedKJ: number; readonly leChatelierAdviceVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "HaberBoschResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"HaberBoschResult\"; } & { readonly limitingReactant: \"H2\" | \"N2\" | \"stoichiometric\"; readonly maxNh3Moles: number; readonly actualNh3Moles: number; readonly remainingN2Moles: number; readonly remainingH2Moles: number; readonly totalMolesAfter: number; readonly enthalpyReleasedKJ: number; readonly leChatelierAdviceVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"HaberBoschResult\""
+                  },
+                  {
+                    "name": "limitingReactant",
+                    "type": "\"H2\" | \"N2\" | \"stoichiometric\""
+                  },
+                  {
+                    "name": "maxNh3Moles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "actualNh3Moles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "remainingN2Moles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "remainingH2Moles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "totalMolesAfter",
+                    "type": "number"
+                  },
+                  {
+                    "name": "enthalpyReleasedKJ",
+                    "type": "number"
+                  },
+                  {
+                    "name": "leChatelierAdviceVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "limitingReactant",
+                    "maxNh3Moles",
+                    "actualNh3Moles",
+                    "remainingN2Moles",
+                    "remainingH2Moles",
+                    "totalMolesAfter",
+                    "enthalpyReleasedKJ",
+                    "leChatelierAdviceVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { computeHaberBoschEquilibrium } from 'fastinorganicchemistry';\nreturn computeHaberBoschEquilibrium({\n  n2Moles: 2,\n  h2Moles: 8,\n  conversionEfficiencyPercent: 30,\n  temperatureC: 450,\n  pressureBar: 200,\n});",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HaberBoschResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"HaberBoschResult\"; } & { readonly limitingReactant: \"H2\" | \"N2\" | \"stoichiometric\"; readonly maxNh3Moles: number; readonly actualNh3Moles: number; readonly remainingN2Moles: number; readonly remainingH2Moles: number; readonly totalMolesAfter: number; readonly enthalpyReleasedKJ: number; readonly leChatelierAdviceVi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-analyzenitricacidreaction",
@@ -434,7 +862,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "analyze",
@@ -450,18 +878,80 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "analyzeNitricAcidReaction(reactant: string, condition: Hno3Condition): NitricAcidReactionResult",
-                "parameters": [],
-                "returnType": "NitricAcidReactionResult"
+                "signature": "analyzeNitricAcidReaction(reactant: string, condition: Hno3Condition): Readonly<{ readonly kind: \"NitricAcidReactionResult\"; } & { readonly reactant: string; readonly condition: Hno3Condition; readonly reacts: boolean; readonly passivated: boolean; readonly majorGasProduct: string | null; readonly equation: string; readonly noteVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "reactant",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "condition",
+                    "type": "Hno3Condition",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"NitricAcidReactionResult\"; } & { readonly reactant: string; readonly condition: Hno3Condition; readonly reacts: boolean; readonly passivated: boolean; readonly majorGasProduct: string | null; readonly equation: string; readonly noteVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "NitricAcidReactionResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"NitricAcidReactionResult\"; } & { readonly reactant: string; readonly condition: Hno3Condition; readonly reacts: boolean; readonly passivated: boolean; readonly majorGasProduct: string | null; readonly equation: string; readonly noteVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"NitricAcidReactionResult\""
+                  },
+                  {
+                    "name": "reactant",
+                    "type": "string"
+                  },
+                  {
+                    "name": "condition",
+                    "type": "Hno3Condition"
+                  },
+                  {
+                    "name": "reacts",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "passivated",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "majorGasProduct",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "noteVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "reactant",
+                    "condition",
+                    "reacts",
+                    "passivated",
+                    "majorGasProduct",
+                    "equation",
+                    "noteVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { analyzeNitricAcidReaction } from 'fastinorganicchemistry';\nreturn {\n  feColdConc: analyzeNitricAcidReaction('Fe', 'concentrated-cold'),\n  cuHotConc: analyzeNitricAcidReaction('Cu', 'concentrated-hot'),\n  carbonConc: analyzeNitricAcidReaction('C', 'concentrated-hot'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: NitricAcidReactionResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"NitricAcidReactionResult\"; } & { readonly reactant: string; readonly condition: Hno3Condition; readonly reacts: boolean; readonly passivated: boolean; readonly majorGasProduct: string | null; readonly equation: string; readonly noteVi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-analyzesulfurredox",
@@ -473,7 +963,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "analyze",
@@ -489,18 +979,64 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "analyzeSulfurRedox(species: \"S\" | \"SO2\"): SulfurRedoxResult",
-                "parameters": [],
-                "returnType": "SulfurRedoxResult"
+                "signature": "analyzeSulfurRedox(species: 'S' | 'SO2'): Readonly<{ readonly kind: \"SulfurRedoxResult\"; } & { readonly species: \"S\" | \"SO2\"; readonly oxidationState: 0 | 4; readonly asOxidizer: readonly { readonly reagent: string; readonly equation: string; readonly productOxidation: number; }[]; readonly asReducer: readonly { readonly reagent: string; readonly equation: string; readonly productOxidation: number; }[]; readonly summaryVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "species",
+                    "type": "'S' | 'SO2'",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"SulfurRedoxResult\"; } & { readonly species: \"S\" | \"SO2\"; readonly oxidationState: 0 | 4; readonly asOxidizer: readonly { readonly reagent: string; readonly equation: string; readonly productOxidation: number; }[]; readonly asReducer: readonly { readonly reagent: string; readonly equation: string; readonly productOxidation: number; }[]; readonly summaryVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "SulfurRedoxResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"SulfurRedoxResult\"; } & { readonly species: \"S\" | \"SO2\"; readonly oxidationState: 0 | 4; readonly asOxidizer: readonly { readonly reagent: string; readonly equation: string; readonly productOxidation: number; }[]; readonly asReducer: readonly { readonly reagent: string; readonly equation: string; readonly productOxidation: number; }[]; readonly summaryVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"SulfurRedoxResult\""
+                  },
+                  {
+                    "name": "species",
+                    "type": "\"S\" | \"SO2\""
+                  },
+                  {
+                    "name": "oxidationState",
+                    "type": "0 | 4"
+                  },
+                  {
+                    "name": "asOxidizer",
+                    "type": "readonly { readonly reagent: string; readonly equation: string; readonly productOxidation: number; }[]"
+                  },
+                  {
+                    "name": "asReducer",
+                    "type": "readonly { readonly reagent: string; readonly equation: string; readonly productOxidation: number; }[]"
+                  },
+                  {
+                    "name": "summaryVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "species",
+                    "oxidationState",
+                    "asOxidizer",
+                    "asReducer",
+                    "summaryVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { analyzeSulfurRedox } from 'fastinorganicchemistry';\nreturn analyzeSulfurRedox('SO2');",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SulfurRedoxResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"SulfurRedoxResult\"; } & { readonly species: \"S\" | \"SO2\"; readonly oxidationState: 0 | 4; readonly asOxidizer: readonly { readonly reagent: string; readonly equation: string; readonly productOxidation: number; }[]; readonly asReducer: readonly { readonly reagent: string; readonly equation: string; readonly productOxidation: number; }[]; readonly summaryVi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-analyzesulfuricacidreaction",
@@ -512,7 +1048,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "analyze",
@@ -528,18 +1064,70 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "analyzeSulfuricAcidReaction(reactant: string, mode: SulfuricAcidMode): SulfuricAcidReactionResult",
-                "parameters": [],
-                "returnType": "SulfuricAcidReactionResult"
+                "signature": "analyzeSulfuricAcidReaction(reactant: string, mode: SulfuricAcidMode): Readonly<{ readonly kind: \"SulfuricAcidReactionResult\"; } & { readonly reactant: string; readonly mode: SulfuricAcidMode; readonly reacts: boolean; readonly equation: string; readonly noteVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "reactant",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "mode",
+                    "type": "SulfuricAcidMode",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"SulfuricAcidReactionResult\"; } & { readonly reactant: string; readonly mode: SulfuricAcidMode; readonly reacts: boolean; readonly equation: string; readonly noteVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "SulfuricAcidReactionResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"SulfuricAcidReactionResult\"; } & { readonly reactant: string; readonly mode: SulfuricAcidMode; readonly reacts: boolean; readonly equation: string; readonly noteVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"SulfuricAcidReactionResult\""
+                  },
+                  {
+                    "name": "reactant",
+                    "type": "string"
+                  },
+                  {
+                    "name": "mode",
+                    "type": "SulfuricAcidMode"
+                  },
+                  {
+                    "name": "reacts",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "noteVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "reactant",
+                    "mode",
+                    "reacts",
+                    "equation",
+                    "noteVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { analyzeSulfuricAcidReaction } from 'fastinorganicchemistry';\nreturn {\n  cuDilute: analyzeSulfuricAcidReaction('Cu', 'dilute'),\n  cuConcHot: analyzeSulfuricAcidReaction('Cu', 'concentrated-hot'),\n  safety: analyzeSulfuricAcidReaction('H2SO4', 'dilution-safety'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SulfuricAcidReactionResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"SulfuricAcidReactionResult\"; } & { readonly reactant: string; readonly mode: SulfuricAcidMode; readonly reacts: boolean; readonly equation: string; readonly noteVi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-identifysulfatewithba2",
@@ -551,7 +1139,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "compute",
@@ -567,18 +1155,64 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "identifySulfateWithBa2(sulfateMoles: number): SulfateIdentificationResult",
-                "parameters": [],
-                "returnType": "SulfateIdentificationResult"
+                "signature": "identifySulfateWithBa2(sulfateMoles: number): Readonly<{ readonly kind: \"SulfateIdentificationResult\"; } & { readonly reagent: \"BaCl2 hoặc Ba(NO3)2 trong môi trường acid loãng\"; readonly ionicEquation: \"Ba2+ + SO4^2- → BaSO4↓ (trắng)\"; readonly precipitateMassGrams: number; readonly sulfateMoles: number; readonly distinguishesFromCarbonateVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "sulfateMoles",
+                    "type": "number",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"SulfateIdentificationResult\"; } & { readonly reagent: \"BaCl2 hoặc Ba(NO3)2 trong môi trường acid loãng\"; readonly ionicEquation: \"Ba2+ + SO4^2- → BaSO4↓ (trắng)\"; readonly precipitateMassGrams: number; readonly sulfateMoles: number; readonly distinguishesFromCarbonateVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "SulfateIdentificationResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"SulfateIdentificationResult\"; } & { readonly reagent: \"BaCl2 hoặc Ba(NO3)2 trong môi trường acid loãng\"; readonly ionicEquation: \"Ba2+ + SO4^2- → BaSO4↓ (trắng)\"; readonly precipitateMassGrams: number; readonly sulfateMoles: number; readonly distinguishesFromCarbonateVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"SulfateIdentificationResult\""
+                  },
+                  {
+                    "name": "reagent",
+                    "type": "\"BaCl2 hoặc Ba(NO3)2 trong môi trường acid loãng\""
+                  },
+                  {
+                    "name": "ionicEquation",
+                    "type": "\"Ba2+ + SO4^2- → BaSO4↓ (trắng)\""
+                  },
+                  {
+                    "name": "precipitateMassGrams",
+                    "type": "number"
+                  },
+                  {
+                    "name": "sulfateMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "distinguishesFromCarbonateVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "reagent",
+                    "ionicEquation",
+                    "precipitateMassGrams",
+                    "sulfateMoles",
+                    "distinguishesFromCarbonateVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { identifySulfateWithBa2 } from 'fastinorganicchemistry';\nreturn identifySulfateWithBa2(0.05);",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SulfateIdentificationResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"SulfateIdentificationResult\"; } & { readonly reagent: \"BaCl2 hoặc Ba(NO3)2 trong môi trường acid loãng\"; readonly ionicEquation: \"Ba2+ + SO4^2- → BaSO4↓ (trắng)\"; readonly precipitateMassGrams: number; readonly sulfateMoles: number; readonly distinguishesFromCarbonateVi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-analyzeenvironmentalimpact",
@@ -590,7 +1224,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "analyze",
@@ -606,18 +1240,69 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "analyzeEnvironmentalImpact(phenomenon: \"acid-rain\" | \"eutrophication\"): EnvironmentalImpactAnalysis",
-                "parameters": [],
-                "returnType": "EnvironmentalImpactAnalysis"
+                "signature": "analyzeEnvironmentalImpact(phenomenon: EnvironmentalPhenomenon): Readonly<{ readonly kind: \"EnvironmentalImpactAnalysis\"; } & { readonly phenomenon: EnvironmentalPhenomenon; readonly titleVi: string; readonly primaryPollutants: readonly string[]; readonly chemicalEquations: readonly string[]; readonly thresholdIndicator: string; readonly mitigationVi: readonly string[]; }>",
+                "parameters": [
+                  {
+                    "name": "phenomenon",
+                    "type": "EnvironmentalPhenomenon",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"EnvironmentalImpactAnalysis\"; } & { readonly phenomenon: EnvironmentalPhenomenon; readonly titleVi: string; readonly primaryPollutants: readonly string[]; readonly chemicalEquations: readonly string[]; readonly thresholdIndicator: string; readonly mitigationVi: readonly string[]; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "EnvironmentalImpactAnalysis",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"EnvironmentalImpactAnalysis\"; } & { readonly phenomenon: EnvironmentalPhenomenon; readonly titleVi: string; readonly primaryPollutants: readonly string[]; readonly chemicalEquations: readonly string[]; readonly thresholdIndicator: string; readonly mitigationVi: readonly string[]; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"EnvironmentalImpactAnalysis\""
+                  },
+                  {
+                    "name": "phenomenon",
+                    "type": "EnvironmentalPhenomenon"
+                  },
+                  {
+                    "name": "titleVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "primaryPollutants",
+                    "type": "readonly string[]"
+                  },
+                  {
+                    "name": "chemicalEquations",
+                    "type": "readonly string[]"
+                  },
+                  {
+                    "name": "thresholdIndicator",
+                    "type": "string"
+                  },
+                  {
+                    "name": "mitigationVi",
+                    "type": "readonly string[]"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "phenomenon",
+                    "titleVi",
+                    "primaryPollutants",
+                    "chemicalEquations",
+                    "thresholdIndicator",
+                    "mitigationVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { analyzeEnvironmentalImpact } from 'fastinorganicchemistry';\nreturn {\n  acidRain: analyzeEnvironmentalImpact('acid-rain'),\n  eutrophication: analyzeEnvironmentalImpact('eutrophication'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: EnvironmentalImpactAnalysis (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"EnvironmentalImpactAnalysis\"; } & { readonly phenomenon: EnvironmentalPhenomenon; readonly titleVi: string; readonly primaryPollutants: readonly string[]; readonly chemicalEquations: readonly string[]; readonly thresholdIndicator: string; readonly mitigationVi: readonly string[]; }>."
             }
           ]
         },
@@ -636,7 +1321,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "create",
@@ -653,7 +1338,20 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "relatedApis": [],
               "syntax": {
                 "signature": "createMetalSample(id: Identifier, input: CreateMetalSampleInput): MetalSample",
-                "parameters": [],
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "input",
+                    "type": "CreateMetalSampleInput",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "MetalSample"
               },
               "outputContract": {
@@ -699,12 +1397,45 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   {
                     "name": "reducingRank",
                     "type": "number"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"MetalSample\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "symbol",
+                    "name",
+                    "atomicMass",
+                    "valence",
+                    "standardPotentialV",
+                    "lattice",
+                    "massGrams",
+                    "moles",
+                    "densityGcm3",
+                    "reducingRank",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createMetalSample } from 'fastinorganicchemistry';\nconst fe = createMetalSample('IronBar', { symbol: 'Fe', massGrams: 11.169 });\nreturn fe;",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MetalSample (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả MetalSample."
             },
             {
               "id": "fastinorganicchemistry-createalloyspec",
@@ -716,7 +1447,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "create",
@@ -733,7 +1464,20 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "relatedApis": [],
               "syntax": {
                 "signature": "createAlloySpec(id: Identifier, input: CreateAlloySpecInput): AlloySpec",
-                "parameters": [],
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "input",
+                    "type": "CreateAlloySpecInput",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "AlloySpec"
               },
               "outputContract": {
@@ -746,7 +1490,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   },
                   {
                     "name": "alloyType",
-                    "type": "'ferrous' | 'light' | 'copper-based' | 'specialty'"
+                    "type": "\"ferrous\" | \"light\" | \"copper-based\" | \"specialty\""
                   },
                   {
                     "name": "components",
@@ -764,12 +1508,40 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   {
                     "name": "applications",
                     "type": "readonly string[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"AlloySpec\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "name",
+                    "alloyType",
+                    "components",
+                    "properties",
+                    "applications",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createAlloySpec } from 'fastinorganicchemistry';\nconst duralumin = createAlloySpec('Duralumin2024', {\n  name: 'Hợp kim nhẹ Duralumin',\n  alloyType: 'light',\n  components: [\n    { symbol: 'Al', massPercent: 93.5 },\n    { symbol: 'Cu', massPercent: 4.4 },\n    { symbol: 'Mg', massPercent: 1.5 },\n    { symbol: 'Mn', massPercent: 0.6 },\n  ],\n  properties: ['Nhẹ, bền cơ học cao', 'Chống ăn mòn tốt khi mạ nhôm'],\n  applications: ['Vỏ máy bay, tên lửa, khung tàu vũ trụ'],\n});\nreturn duralumin;",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: AlloySpec (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả AlloySpec."
             },
             {
               "id": "fastinorganicchemistry-analyzealloy",
@@ -781,7 +1553,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "analyze",
@@ -797,18 +1569,64 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "analyzeAlloy(alloy: AlloySpec): AlloyAnalysisResult",
-                "parameters": [],
-                "returnType": "AlloyAnalysisResult"
+                "signature": "analyzeAlloy(alloy: AlloySpec): Readonly<{ readonly kind: \"AlloyAnalysisResult\"; } & { readonly alloyName: string; readonly classificationVi: string; readonly baseMetal: string; readonly carbonPercent: number | null; readonly keyAdvantagesVi: readonly string[]; }>",
+                "parameters": [
+                  {
+                    "name": "alloy",
+                    "type": "AlloySpec",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"AlloyAnalysisResult\"; } & { readonly alloyName: string; readonly classificationVi: string; readonly baseMetal: string; readonly carbonPercent: number | null; readonly keyAdvantagesVi: readonly string[]; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "AlloyAnalysisResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"AlloyAnalysisResult\"; } & { readonly alloyName: string; readonly classificationVi: string; readonly baseMetal: string; readonly carbonPercent: number | null; readonly keyAdvantagesVi: readonly string[]; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"AlloyAnalysisResult\""
+                  },
+                  {
+                    "name": "alloyName",
+                    "type": "string"
+                  },
+                  {
+                    "name": "classificationVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "baseMetal",
+                    "type": "string"
+                  },
+                  {
+                    "name": "carbonPercent",
+                    "type": "number | null"
+                  },
+                  {
+                    "name": "keyAdvantagesVi",
+                    "type": "readonly string[]"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "alloyName",
+                    "classificationVi",
+                    "baseMetal",
+                    "carbonPercent",
+                    "keyAdvantagesVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createAlloySpec, analyzeAlloy } from 'fastinorganicchemistry';\nconst castIron = createAlloySpec('CastIron', {\n  name: 'Gang xám',\n  alloyType: 'ferrous',\n  components: [\n    { symbol: 'Fe', massPercent: 95.5 },\n    { symbol: 'C', massPercent: 3.5 },\n    { symbol: 'Si', massPercent: 1.0 },\n  ],\n});\nreturn analyzeAlloy(castIron);",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: AlloyAnalysisResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"AlloyAnalysisResult\"; } & { readonly alloyName: string; readonly classificationVi: string; readonly baseMetal: string; readonly carbonPercent: number | null; readonly keyAdvantagesVi: readonly string[]; }>."
             },
             {
               "id": "fastinorganicchemistry-analyzecrystallattice",
@@ -820,7 +1638,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "analyze",
@@ -836,18 +1654,84 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "analyzeCrystalLattice(lattice: \"BCC\" | \"FCC\" | \"HCP\"): CrystalLatticeAnalysis",
-                "parameters": [],
-                "returnType": "CrystalLatticeAnalysis"
+                "signature": "analyzeCrystalLattice(lattice: CrystalLatticeType): Readonly<{ readonly kind: \"CrystalLatticeAnalysis\"; } & { readonly lattice: CrystalLatticeType; readonly nameVi: string; readonly atomsPerUnitCell: number; readonly coordinationNumber: number; readonly packingEfficiencyPercent: number; readonly voidPercent: number; readonly edgeToRadiusRelation: string; readonly exampleMetals: readonly string[]; readonly metallicBondNoteVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "lattice",
+                    "type": "CrystalLatticeType",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"CrystalLatticeAnalysis\"; } & { readonly lattice: CrystalLatticeType; readonly nameVi: string; readonly atomsPerUnitCell: number; readonly coordinationNumber: number; readonly packingEfficiencyPercent: number; readonly voidPercent: number; readonly edgeToRadiusRelation: string; readonly exampleMetals: readonly string[]; readonly metallicBondNoteVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "CrystalLatticeAnalysis",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"CrystalLatticeAnalysis\"; } & { readonly lattice: CrystalLatticeType; readonly nameVi: string; readonly atomsPerUnitCell: number; readonly coordinationNumber: number; readonly packingEfficiencyPercent: number; readonly voidPercent: number; readonly edgeToRadiusRelation: string; readonly exampleMetals: readonly string[]; readonly metallicBondNoteVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"CrystalLatticeAnalysis\""
+                  },
+                  {
+                    "name": "lattice",
+                    "type": "CrystalLatticeType"
+                  },
+                  {
+                    "name": "nameVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "atomsPerUnitCell",
+                    "type": "number"
+                  },
+                  {
+                    "name": "coordinationNumber",
+                    "type": "number"
+                  },
+                  {
+                    "name": "packingEfficiencyPercent",
+                    "type": "number"
+                  },
+                  {
+                    "name": "voidPercent",
+                    "type": "number"
+                  },
+                  {
+                    "name": "edgeToRadiusRelation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "exampleMetals",
+                    "type": "readonly string[]"
+                  },
+                  {
+                    "name": "metallicBondNoteVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "lattice",
+                    "nameVi",
+                    "atomsPerUnitCell",
+                    "coordinationNumber",
+                    "packingEfficiencyPercent",
+                    "voidPercent",
+                    "edgeToRadiusRelation",
+                    "exampleMetals",
+                    "metallicBondNoteVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { analyzeCrystalLattice } from 'fastinorganicchemistry';\nreturn {\n  BCC: analyzeCrystalLattice('BCC'),\n  FCC: analyzeCrystalLattice('FCC'),\n  HCP: analyzeCrystalLattice('HCP'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CrystalLatticeAnalysis (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"CrystalLatticeAnalysis\"; } & { readonly lattice: CrystalLatticeType; readonly nameVi: string; readonly atomsPerUnitCell: number; readonly coordinationNumber: number; readonly packingEfficiencyPercent: number; readonly voidPercent: number; readonly edgeToRadiusRelation: string; readonly exampleMetals: readonly string[]; readonly metallicBondNoteVi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-analyzecorrosionandprotection",
@@ -859,7 +1743,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "analyze",
@@ -875,18 +1759,74 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "analyzeCorrosionAndProtection(input: CorrosionAnalysisInput): CorrosionAnalysisResult",
-                "parameters": [],
-                "returnType": "CorrosionAnalysisResult"
+                "signature": "analyzeCorrosionAndProtection(input: CorrosionAnalysisInput): Readonly<{ readonly kind: \"CorrosionAnalysisResult\"; } & { readonly corrosionType: \"chemical\" | \"electrochemical\"; readonly anodeMetal: string; readonly cathodeMaterial: string; readonly anodeHalfReaction: string; readonly cathodeHalfReaction: string; readonly sacrificialProtectionWorks: boolean | null; readonly protectionAdviceVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "input",
+                    "type": "CorrosionAnalysisInput",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"CorrosionAnalysisResult\"; } & { readonly corrosionType: \"chemical\" | \"electrochemical\"; readonly anodeMetal: string; readonly cathodeMaterial: string; readonly anodeHalfReaction: string; readonly cathodeHalfReaction: string; readonly sacrificialProtectionWorks: boolean | null; readonly protectionAdviceVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "CorrosionAnalysisResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"CorrosionAnalysisResult\"; } & { readonly corrosionType: \"chemical\" | \"electrochemical\"; readonly anodeMetal: string; readonly cathodeMaterial: string; readonly anodeHalfReaction: string; readonly cathodeHalfReaction: string; readonly sacrificialProtectionWorks: boolean | null; readonly protectionAdviceVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"CorrosionAnalysisResult\""
+                  },
+                  {
+                    "name": "corrosionType",
+                    "type": "\"chemical\" | \"electrochemical\""
+                  },
+                  {
+                    "name": "anodeMetal",
+                    "type": "string"
+                  },
+                  {
+                    "name": "cathodeMaterial",
+                    "type": "string"
+                  },
+                  {
+                    "name": "anodeHalfReaction",
+                    "type": "string"
+                  },
+                  {
+                    "name": "cathodeHalfReaction",
+                    "type": "string"
+                  },
+                  {
+                    "name": "sacrificialProtectionWorks",
+                    "type": "boolean | null"
+                  },
+                  {
+                    "name": "protectionAdviceVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "corrosionType",
+                    "anodeMetal",
+                    "cathodeMaterial",
+                    "anodeHalfReaction",
+                    "cathodeHalfReaction",
+                    "sacrificialProtectionWorks",
+                    "protectionAdviceVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { analyzeCorrosionAndProtection } from 'fastinorganicchemistry';\nreturn {\n  shipHullZn: analyzeCorrosionAndProtection({\n    primaryMetal: 'Fe',\n    secondaryConductiveMaterial: 'C',\n    environment: 'seawater',\n    protectorMetal: 'Zn',\n  }),\n  wrongProtectorCu: analyzeCorrosionAndProtection({\n    primaryMetal: 'Fe',\n    secondaryConductiveMaterial: 'C',\n    environment: 'seawater',\n    protectorMetal: 'Cu',\n  }),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CorrosionAnalysisResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"CorrosionAnalysisResult\"; } & { readonly corrosionType: \"chemical\" | \"electrochemical\"; readonly anodeMetal: string; readonly cathodeMaterial: string; readonly anodeHalfReaction: string; readonly cathodeHalfReaction: string; readonly sacrificialProtectionWorks: boolean | null; readonly protectionAdviceVi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-recommendmetalextraction",
@@ -898,7 +1838,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "compute",
@@ -914,18 +1854,69 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "recommendMetalExtraction(metalSymbol: string): MetalExtractionRecommendation",
-                "parameters": [],
-                "returnType": "MetalExtractionRecommendation"
+                "signature": "recommendMetalExtraction(metalSymbol: string): Readonly<{ readonly kind: \"MetalExtractionRecommendation\"; } & { readonly metal: string; readonly method: \"molten-electrolysis\" | \"pyrometallurgy\" | \"hydrometallurgy\" | \"aqueous-electrolysis\"; readonly methodNameVi: string; readonly oreOrFeedstock: string; readonly representativeEquation: string; readonly rationaleVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "metalSymbol",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"MetalExtractionRecommendation\"; } & { readonly metal: string; readonly method: \"molten-electrolysis\" | \"pyrometallurgy\" | \"hydrometallurgy\" | \"aqueous-electrolysis\"; readonly methodNameVi: string; readonly oreOrFeedstock: string; readonly representativeEquation: string; readonly rationaleVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "MetalExtractionRecommendation",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"MetalExtractionRecommendation\"; } & { readonly metal: string; readonly method: \"molten-electrolysis\" | \"pyrometallurgy\" | \"hydrometallurgy\" | \"aqueous-electrolysis\"; readonly methodNameVi: string; readonly oreOrFeedstock: string; readonly representativeEquation: string; readonly rationaleVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"MetalExtractionRecommendation\""
+                  },
+                  {
+                    "name": "metal",
+                    "type": "string"
+                  },
+                  {
+                    "name": "method",
+                    "type": "\"molten-electrolysis\" | \"pyrometallurgy\" | \"hydrometallurgy\" | \"aqueous-electrolysis\""
+                  },
+                  {
+                    "name": "methodNameVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "oreOrFeedstock",
+                    "type": "string"
+                  },
+                  {
+                    "name": "representativeEquation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "rationaleVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "metal",
+                    "method",
+                    "methodNameVi",
+                    "oreOrFeedstock",
+                    "representativeEquation",
+                    "rationaleVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { recommendMetalExtraction } from 'fastinorganicchemistry';\nreturn {\n  Al: recommendMetalExtraction('Al'),\n  Fe: recommendMetalExtraction('Fe'),\n  Ag: recommendMetalExtraction('Ag'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MetalExtractionRecommendation (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"MetalExtractionRecommendation\"; } & { readonly metal: string; readonly method: \"molten-electrolysis\" | \"pyrometallurgy\" | \"hydrometallurgy\" | \"aqueous-electrolysis\"; readonly methodNameVi: string; readonly oreOrFeedstock: string; readonly representativeEquation: string; readonly rationaleVi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-solvemetalacidreaction",
@@ -937,7 +1928,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "solve",
@@ -953,18 +1944,90 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "solveMetalAcidReaction(sample: MetalSample, acid: AcidKind): MetalAcidReactionResult",
-                "parameters": [],
-                "returnType": "MetalAcidReactionResult"
+                "signature": "solveMetalAcidReaction(sample: MetalSample, acid: AcidKind): Readonly<{ readonly kind: \"MetalAcidReactionResult\"; } & { readonly metal: string; readonly acid: AcidKind; readonly reacts: boolean; readonly electronsTransferredMol: number; readonly gasFormula: string | null; readonly gasMoles: number; readonly gasVolumeLitersAt25C: number; readonly saltMassGrams: number; readonly equation: string; }>",
+                "parameters": [
+                  {
+                    "name": "sample",
+                    "type": "MetalSample",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "acid",
+                    "type": "AcidKind",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"MetalAcidReactionResult\"; } & { readonly metal: string; readonly acid: AcidKind; readonly reacts: boolean; readonly electronsTransferredMol: number; readonly gasFormula: string | null; readonly gasMoles: number; readonly gasVolumeLitersAt25C: number; readonly saltMassGrams: number; readonly equation: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "MetalAcidReactionResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"MetalAcidReactionResult\"; } & { readonly metal: string; readonly acid: AcidKind; readonly reacts: boolean; readonly electronsTransferredMol: number; readonly gasFormula: string | null; readonly gasMoles: number; readonly gasVolumeLitersAt25C: number; readonly saltMassGrams: number; readonly equation: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"MetalAcidReactionResult\""
+                  },
+                  {
+                    "name": "metal",
+                    "type": "string"
+                  },
+                  {
+                    "name": "acid",
+                    "type": "AcidKind"
+                  },
+                  {
+                    "name": "reacts",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "electronsTransferredMol",
+                    "type": "number"
+                  },
+                  {
+                    "name": "gasFormula",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "gasMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "gasVolumeLitersAt25C",
+                    "type": "number"
+                  },
+                  {
+                    "name": "saltMassGrams",
+                    "type": "number"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "metal",
+                    "acid",
+                    "reacts",
+                    "electronsTransferredMol",
+                    "gasFormula",
+                    "gasMoles",
+                    "gasVolumeLitersAt25C",
+                    "saltMassGrams",
+                    "equation"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createMetalSample, solveMetalAcidReaction } from 'fastinorganicchemistry';\nconst fe = createMetalSample('Fe56', { symbol: 'Fe', massGrams: 5.5845 });\nreturn {\n  withHCl: solveMetalAcidReaction(fe, 'HCl'),\n  withHNO3Dilute: solveMetalAcidReaction(fe, 'HNO3_dilute_NO'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MetalAcidReactionResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"MetalAcidReactionResult\"; } & { readonly metal: string; readonly acid: AcidKind; readonly reacts: boolean; readonly electronsTransferredMol: number; readonly gasFormula: string | null; readonly gasMoles: number; readonly gasVolumeLitersAt25C: number; readonly saltMassGrams: number; readonly equation: string; }>."
             },
             {
               "id": "fastinorganicchemistry-solvemetalsaltdisplacement",
@@ -976,7 +2039,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "solve",
@@ -992,18 +2055,74 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "solveMetalSaltDisplacement(input: MetalSaltDisplacementInput): MetalSaltDisplacementResult",
-                "parameters": [],
-                "returnType": "MetalSaltDisplacementResult"
+                "signature": "solveMetalSaltDisplacement(input: MetalSaltDisplacementInput): Readonly<{ readonly kind: \"MetalSaltDisplacementResult\"; } & { readonly reacts: boolean; readonly reactedStripMoles: number; readonly depositedMetalMoles: number; readonly massChangeGrams: number; readonly finalStripMassGrams: number; readonly directionVi: string; readonly equation: string; }>",
+                "parameters": [
+                  {
+                    "name": "input",
+                    "type": "MetalSaltDisplacementInput",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"MetalSaltDisplacementResult\"; } & { readonly reacts: boolean; readonly reactedStripMoles: number; readonly depositedMetalMoles: number; readonly massChangeGrams: number; readonly finalStripMassGrams: number; readonly directionVi: string; readonly equation: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "MetalSaltDisplacementResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"MetalSaltDisplacementResult\"; } & { readonly reacts: boolean; readonly reactedStripMoles: number; readonly depositedMetalMoles: number; readonly massChangeGrams: number; readonly finalStripMassGrams: number; readonly directionVi: string; readonly equation: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"MetalSaltDisplacementResult\""
+                  },
+                  {
+                    "name": "reacts",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "reactedStripMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "depositedMetalMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "massChangeGrams",
+                    "type": "number"
+                  },
+                  {
+                    "name": "finalStripMassGrams",
+                    "type": "number"
+                  },
+                  {
+                    "name": "directionVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "reacts",
+                    "reactedStripMoles",
+                    "depositedMetalMoles",
+                    "massChangeGrams",
+                    "finalStripMassGrams",
+                    "directionVi",
+                    "equation"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { solveMetalSaltDisplacement } from 'fastinorganicchemistry';\nreturn solveMetalSaltDisplacement({\n  stripMetal: 'Fe',\n  stripInitialMassGrams: 20,\n  saltCationMetal: 'Cu',\n  saltMoles: 0.15,\n});",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MetalSaltDisplacementResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"MetalSaltDisplacementResult\"; } & { readonly reacts: boolean; readonly reactedStripMoles: number; readonly depositedMetalMoles: number; readonly massChangeGrams: number; readonly finalStripMassGrams: number; readonly directionVi: string; readonly equation: string; }>."
             },
             {
               "id": "fastinorganicchemistry-solveelectronconservation",
@@ -1015,7 +2134,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "solve",
@@ -1031,18 +2150,74 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "solveElectronConservation(input: ElectronConservationInput): ElectronConservationResult",
-                "parameters": [],
-                "returnType": "ElectronConservationResult"
+                "signature": "solveElectronConservation(input: ElectronConservationInput): Readonly<{ readonly kind: \"ElectronConservationResult\"; } & { readonly totalElectronsLostMol: number; readonly electronsAcceptedByOxygenMol: number; readonly netElectronsForAcidMol: number; readonly gasProduct: string; readonly gasMoles: number; readonly gasVolumeLitersAt25C: number; readonly equationSummaryVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "input",
+                    "type": "ElectronConservationInput",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"ElectronConservationResult\"; } & { readonly totalElectronsLostMol: number; readonly electronsAcceptedByOxygenMol: number; readonly netElectronsForAcidMol: number; readonly gasProduct: string; readonly gasMoles: number; readonly gasVolumeLitersAt25C: number; readonly equationSummaryVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "ElectronConservationResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"ElectronConservationResult\"; } & { readonly totalElectronsLostMol: number; readonly electronsAcceptedByOxygenMol: number; readonly netElectronsForAcidMol: number; readonly gasProduct: string; readonly gasMoles: number; readonly gasVolumeLitersAt25C: number; readonly equationSummaryVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"ElectronConservationResult\""
+                  },
+                  {
+                    "name": "totalElectronsLostMol",
+                    "type": "number"
+                  },
+                  {
+                    "name": "electronsAcceptedByOxygenMol",
+                    "type": "number"
+                  },
+                  {
+                    "name": "netElectronsForAcidMol",
+                    "type": "number"
+                  },
+                  {
+                    "name": "gasProduct",
+                    "type": "string"
+                  },
+                  {
+                    "name": "gasMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "gasVolumeLitersAt25C",
+                    "type": "number"
+                  },
+                  {
+                    "name": "equationSummaryVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "totalElectronsLostMol",
+                    "electronsAcceptedByOxygenMol",
+                    "netElectronsForAcidMol",
+                    "gasProduct",
+                    "gasMoles",
+                    "gasVolumeLitersAt25C",
+                    "equationSummaryVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { solveElectronConservation } from 'fastinorganicchemistry';\nreturn solveElectronConservation({\n  metals: [\n    { symbol: 'Fe', moles: 0.15 },\n    { symbol: 'Cu', moles: 0.1 },\n  ],\n  oxygenMolesInOxide: 0.12,\n  reductionProduct: 'NO',\n});",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ElectronConservationResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"ElectronConservationResult\"; } & { readonly totalElectronsLostMol: number; readonly electronsAcceptedByOxygenMol: number; readonly netElectronsForAcidMol: number; readonly gasProduct: string; readonly gasMoles: number; readonly gasVolumeLitersAt25C: number; readonly equationSummaryVi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-comparereducingpower",
@@ -1054,7 +2229,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "compute",
@@ -1070,18 +2245,59 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "compareReducingPower(metals: readonly string[]): ReducingPowerComparison",
-                "parameters": [],
-                "returnType": "ReducingPowerComparison"
+                "signature": "compareReducingPower(metals: readonly string[]): Readonly<{ readonly kind: \"ReducingPowerComparison\"; } & { readonly orderedStrongestToWeakest: readonly ElectrodePotentialRecord[]; readonly strongestReducer: string; readonly strongestOxidizerIon: string; readonly summaryVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "metals",
+                    "type": "readonly string[]",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"ReducingPowerComparison\"; } & { readonly orderedStrongestToWeakest: readonly ElectrodePotentialRecord[]; readonly strongestReducer: string; readonly strongestOxidizerIon: string; readonly summaryVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "ReducingPowerComparison",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"ReducingPowerComparison\"; } & { readonly orderedStrongestToWeakest: readonly ElectrodePotentialRecord[]; readonly strongestReducer: string; readonly strongestOxidizerIon: string; readonly summaryVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"ReducingPowerComparison\""
+                  },
+                  {
+                    "name": "orderedStrongestToWeakest",
+                    "type": "readonly ElectrodePotentialRecord[]"
+                  },
+                  {
+                    "name": "strongestReducer",
+                    "type": "string"
+                  },
+                  {
+                    "name": "strongestOxidizerIon",
+                    "type": "string"
+                  },
+                  {
+                    "name": "summaryVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "orderedStrongestToWeakest",
+                    "strongestReducer",
+                    "strongestOxidizerIon",
+                    "summaryVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { compareReducingPower } from 'fastinorganicchemistry';\nreturn compareReducingPower(['Cu', 'Zn', 'Ag', 'Mg', 'Fe']);",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ReducingPowerComparison (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"ReducingPowerComparison\"; } & { readonly orderedStrongestToWeakest: readonly ElectrodePotentialRecord[]; readonly strongestReducer: string; readonly strongestOxidizerIon: string; readonly summaryVi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-predictredoxspontaneity",
@@ -1093,7 +2309,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "compute",
@@ -1109,18 +2325,75 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "predictRedoxSpontaneity(oxidizerMetalOrCouple: string, reducerMetalOrCouple: string): RedoxSpontaneityResult",
-                "parameters": [],
-                "returnType": "RedoxSpontaneityResult"
+                "signature": "predictRedoxSpontaneity(oxidizerMetalOrCouple: string, reducerMetalOrCouple: string): Readonly<{ readonly kind: \"RedoxSpontaneityResult\"; } & { readonly oxidizerCouple: ElectrodePotentialRecord; readonly reducerCouple: ElectrodePotentialRecord; readonly eCellStandardV: number; readonly spontaneous: boolean; readonly equation: string; readonly explanationVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "oxidizerMetalOrCouple",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "reducerMetalOrCouple",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"RedoxSpontaneityResult\"; } & { readonly oxidizerCouple: ElectrodePotentialRecord; readonly reducerCouple: ElectrodePotentialRecord; readonly eCellStandardV: number; readonly spontaneous: boolean; readonly equation: string; readonly explanationVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "RedoxSpontaneityResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"RedoxSpontaneityResult\"; } & { readonly oxidizerCouple: ElectrodePotentialRecord; readonly reducerCouple: ElectrodePotentialRecord; readonly eCellStandardV: number; readonly spontaneous: boolean; readonly equation: string; readonly explanationVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"RedoxSpontaneityResult\""
+                  },
+                  {
+                    "name": "oxidizerCouple",
+                    "type": "ElectrodePotentialRecord"
+                  },
+                  {
+                    "name": "reducerCouple",
+                    "type": "ElectrodePotentialRecord"
+                  },
+                  {
+                    "name": "eCellStandardV",
+                    "type": "number"
+                  },
+                  {
+                    "name": "spontaneous",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "explanationVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "oxidizerCouple",
+                    "reducerCouple",
+                    "eCellStandardV",
+                    "spontaneous",
+                    "equation",
+                    "explanationVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { predictRedoxSpontaneity } from 'fastinorganicchemistry';\nreturn {\n  cuWithAgPlus: predictRedoxSpontaneity('Ag+', 'Cu'),\n  agWithFe2Plus: predictRedoxSpontaneity('Fe2+/Fe', 'Ag'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RedoxSpontaneityResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"RedoxSpontaneityResult\"; } & { readonly oxidizerCouple: ElectrodePotentialRecord; readonly reducerCouple: ElectrodePotentialRecord; readonly eCellStandardV: number; readonly spontaneous: boolean; readonly equation: string; readonly explanationVi: string; }>."
             }
           ]
         },
@@ -1139,7 +2412,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "analyze",
@@ -1155,18 +2428,54 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "analyzeGroupIA_IIATrends(group: \"IA\" | \"IIA\"): GroupIAIIATrendsResult",
-                "parameters": [],
-                "returnType": "GroupIAIIATrendsResult"
+                "signature": "analyzeGroupIA_IIATrends(group: 'IA' | 'IIA'): Readonly<{ readonly kind: \"GroupIAIIATrendsResult\"; } & { readonly group: \"IA\" | \"IIA\"; readonly elements: readonly { readonly symbol: string; readonly name: string; readonly meltingPointC: number; readonly densityGcm3: number; readonly standardPotentialV: number; readonly waterReactionVi: string; readonly flameColorVi: string; }[]; readonly keyTrendsVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "group",
+                    "type": "'IA' | 'IIA'",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"GroupIAIIATrendsResult\"; } & { readonly group: \"IA\" | \"IIA\"; readonly elements: readonly { readonly symbol: string; readonly name: string; readonly meltingPointC: number; readonly densityGcm3: number; readonly standardPotentialV: number; readonly waterReactionVi: string; readonly flameColorVi: string; }[]; readonly keyTrendsVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "GroupIAIIATrendsResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"GroupIAIIATrendsResult\"; } & { readonly group: \"IA\" | \"IIA\"; readonly elements: readonly { readonly symbol: string; readonly name: string; readonly meltingPointC: number; readonly densityGcm3: number; readonly standardPotentialV: number; readonly waterReactionVi: string; readonly flameColorVi: string; }[]; readonly keyTrendsVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"GroupIAIIATrendsResult\""
+                  },
+                  {
+                    "name": "group",
+                    "type": "\"IA\" | \"IIA\""
+                  },
+                  {
+                    "name": "elements",
+                    "type": "readonly { readonly symbol: string; readonly name: string; readonly meltingPointC: number; readonly densityGcm3: number; readonly standardPotentialV: number; readonly waterReactionVi: string; readonly flameColorVi: string; }[]"
+                  },
+                  {
+                    "name": "keyTrendsVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "group",
+                    "elements",
+                    "keyTrendsVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { analyzeGroupIA_IIATrends } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nconst res = analyzeGroupIA_IIATrends('IIA');\nreturn {\n  keyTrendsVi: res.keyTrendsVi,\n  table: toTable(res.elements, [\n    { key: 'symbol', label: 'Kim loại' },\n    { key: 'meltingPointC', label: 't° nc (°C)', align: 'right' },\n    { key: 'densityGcm3', label: 'D (g/cm³)', align: 'right' },\n    { key: 'flameColorVi', label: 'Màu ngọn lửa' },\n  ], 'Quy luật biến đổi Kim loại Kiềm thổ (Nhóm IIA)'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"GroupIAIIATrendsResult\"; } & { readonly group: \"IA\" | \"IIA\"; readonly elements: readonly { readonly symbol: string; readonly name: string; readonly meltingPointC: number; readonly densityGcm3: number; readonly standardPotentialV: number; readonly waterReactionVi: string; readonly flameColorVi: string; }[]; readonly keyTrendsVi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-getflamecolor",
@@ -1178,7 +2487,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "compute",
@@ -1194,18 +2503,44 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "getFlameColor(elementOrIon: string): FlameColorResult",
-                "parameters": [],
-                "returnType": "FlameColorResult"
+                "signature": "getFlameColor(elementOrIon: string): Readonly<{ readonly kind: \"FlameColorResult\"; } & { readonly record: FlameColorRecord; }>",
+                "parameters": [
+                  {
+                    "name": "elementOrIon",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"FlameColorResult\"; } & { readonly record: FlameColorRecord; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "FlameColorResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"FlameColorResult\"; } & { readonly record: FlameColorRecord; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"FlameColorResult\""
+                  },
+                  {
+                    "name": "record",
+                    "type": "FlameColorRecord"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "record"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { getFlameColor } from 'fastinorganicchemistry';\nreturn {\n  Na: getFlameColor('Na').record,\n  K: getFlameColor('K+').record,\n  Ba: getFlameColor('Ba2+').record,\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FlameColorResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"FlameColorResult\"; } & { readonly record: FlameColorRecord; }>."
             },
             {
               "id": "fastinorganicchemistry-analyzesolvayprocess",
@@ -1217,7 +2552,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "analyze",
@@ -1233,18 +2568,75 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "analyzeSolvayProcess(targetNa2CO3MassKg: number, efficiencyPercent?: number): SolvayProcessResult",
-                "parameters": [],
-                "returnType": "SolvayProcessResult"
+                "signature": "analyzeSolvayProcess(targetNa2CO3MassKg: number, efficiencyPercent?: number): Readonly<{ readonly kind: \"SolvayProcessResult\"; } & { readonly rawMaterials: readonly string[]; readonly steps: readonly { readonly step: number; readonly nameVi: string; readonly equation: string; }[]; readonly targetNa2CO3MassKg: number; readonly requiredNaClMassKg: number; readonly requiredCaCO3MassKg: number; readonly recycledReagents: readonly string[]; }>",
+                "parameters": [
+                  {
+                    "name": "targetNa2CO3MassKg",
+                    "type": "number",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "efficiencyPercent",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"SolvayProcessResult\"; } & { readonly rawMaterials: readonly string[]; readonly steps: readonly { readonly step: number; readonly nameVi: string; readonly equation: string; }[]; readonly targetNa2CO3MassKg: number; readonly requiredNaClMassKg: number; readonly requiredCaCO3MassKg: number; readonly recycledReagents: readonly string[]; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "SolvayProcessResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"SolvayProcessResult\"; } & { readonly rawMaterials: readonly string[]; readonly steps: readonly { readonly step: number; readonly nameVi: string; readonly equation: string; }[]; readonly targetNa2CO3MassKg: number; readonly requiredNaClMassKg: number; readonly requiredCaCO3MassKg: number; readonly recycledReagents: readonly string[]; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"SolvayProcessResult\""
+                  },
+                  {
+                    "name": "rawMaterials",
+                    "type": "readonly string[]"
+                  },
+                  {
+                    "name": "steps",
+                    "type": "readonly { readonly step: number; readonly nameVi: string; readonly equation: string; }[]"
+                  },
+                  {
+                    "name": "targetNa2CO3MassKg",
+                    "type": "number"
+                  },
+                  {
+                    "name": "requiredNaClMassKg",
+                    "type": "number"
+                  },
+                  {
+                    "name": "requiredCaCO3MassKg",
+                    "type": "number"
+                  },
+                  {
+                    "name": "recycledReagents",
+                    "type": "readonly string[]"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "rawMaterials",
+                    "steps",
+                    "targetNa2CO3MassKg",
+                    "requiredNaClMassKg",
+                    "requiredCaCO3MassKg",
+                    "recycledReagents"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { analyzeSolvayProcess } from 'fastinorganicchemistry';\nreturn analyzeSolvayProcess(1000, 85);",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolvayProcessResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"SolvayProcessResult\"; } & { readonly rawMaterials: readonly string[]; readonly steps: readonly { readonly step: number; readonly nameVi: string; readonly equation: string; }[]; readonly targetNa2CO3MassKg: number; readonly requiredNaClMassKg: number; readonly requiredCaCO3MassKg: number; readonly recycledReagents: readonly string[]; }>."
             },
             {
               "id": "fastinorganicchemistry-solveco2intoalkali",
@@ -1256,7 +2648,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "solve",
@@ -1272,18 +2664,94 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "solveCo2IntoAlkali(input: Co2IntoAlkaliInput): Co2IntoAlkaliResult",
-                "parameters": [],
-                "returnType": "Co2IntoAlkaliResult"
+                "signature": "solveCo2IntoAlkali(input: Co2IntoAlkaliInput): Readonly<{ readonly kind: \"Co2IntoAlkaliResult\"; } & { readonly co2Moles: number; readonly totalOHMoles: number; readonly alkalineEarthMoles: number; readonly ratioOHtoCO2: number; readonly carbonateMoles: number; readonly bicarbonateMoles: number; readonly precipitateFormula: \"CaCO3\" | \"BaCO3\" | null; readonly precipitateMoles: number; readonly precipitateMassGrams: number; readonly regimeVi: string; readonly vertices: readonly { readonly nCO2: number; readonly nPrecipitate: number; readonly label: string; }[]; }>",
+                "parameters": [
+                  {
+                    "name": "input",
+                    "type": "Co2IntoAlkaliInput",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"Co2IntoAlkaliResult\"; } & { readonly co2Moles: number; readonly totalOHMoles: number; readonly alkalineEarthMoles: number; readonly ratioOHtoCO2: number; readonly carbonateMoles: number; readonly bicarbonateMoles: number; readonly precipitateFormula: \"CaCO3\" | \"BaCO3\" | null; readonly precipitateMoles: number; readonly precipitateMassGrams: number; readonly regimeVi: string; readonly vertices: readonly { readonly nCO2: number; readonly nPrecipitate: number; readonly label: string; }[]; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "Co2IntoAlkaliResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"Co2IntoAlkaliResult\"; } & { readonly co2Moles: number; readonly totalOHMoles: number; readonly alkalineEarthMoles: number; readonly ratioOHtoCO2: number; readonly carbonateMoles: number; readonly bicarbonateMoles: number; readonly precipitateFormula: \"CaCO3\" | \"BaCO3\" | null; readonly precipitateMoles: number; readonly precipitateMassGrams: number; readonly regimeVi: string; readonly vertices: readonly { readonly nCO2: number; readonly nPrecipitate: number; readonly label: string; }[]; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"Co2IntoAlkaliResult\""
+                  },
+                  {
+                    "name": "co2Moles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "totalOHMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "alkalineEarthMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "ratioOHtoCO2",
+                    "type": "number"
+                  },
+                  {
+                    "name": "carbonateMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "bicarbonateMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "precipitateFormula",
+                    "type": "\"CaCO3\" | \"BaCO3\" | null"
+                  },
+                  {
+                    "name": "precipitateMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "precipitateMassGrams",
+                    "type": "number"
+                  },
+                  {
+                    "name": "regimeVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "vertices",
+                    "type": "readonly { readonly nCO2: number; readonly nPrecipitate: number; readonly label: string; }[]"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "co2Moles",
+                    "totalOHMoles",
+                    "alkalineEarthMoles",
+                    "ratioOHtoCO2",
+                    "carbonateMoles",
+                    "bicarbonateMoles",
+                    "precipitateFormula",
+                    "precipitateMoles",
+                    "precipitateMassGrams",
+                    "regimeVi",
+                    "vertices"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { solveCo2IntoAlkali } from 'fastinorganicchemistry';\nreturn solveCo2IntoAlkali({\n  co2Moles: 0.35,\n  caOrBaOH2Moles: 0.2,\n  naOrKOHMoles: 0.1,\n  alkalineEarthCation: 'Ca2+',\n});",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Co2IntoAlkaliResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"Co2IntoAlkaliResult\"; } & { readonly co2Moles: number; readonly totalOHMoles: number; readonly alkalineEarthMoles: number; readonly ratioOHtoCO2: number; readonly carbonateMoles: number; readonly bicarbonateMoles: number; readonly precipitateFormula: \"CaCO3\" | \"BaCO3\" | null; readonly precipitateMoles: number; readonly precipitateMassGrams: number; readonly regimeVi: string; readonly vertices: readonly { readonly nCO2: number; readonly nPrecipitate: number; readonly label: string; }[]; }>."
             },
             {
               "id": "fastinorganicchemistry-solvecarbonatethermolysis",
@@ -1295,7 +2763,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "solve",
@@ -1311,18 +2779,85 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "solveCarbonateThermolysis(salt: CarbonateSaltFormula, massGrams: number): CarbonateThermolysisResult",
-                "parameters": [],
-                "returnType": "CarbonateThermolysisResult"
+                "signature": "solveCarbonateThermolysis(salt: CarbonateSaltFormula, massGrams: number): Readonly<{ readonly kind: \"CarbonateThermolysisResult\"; } & { readonly salt: CarbonateSaltFormula; readonly decomposesOnHeating: boolean; readonly equation: string; readonly solidResidueFormula: string; readonly solidResidueMassGrams: number; readonly co2ReleasedMoles: number; readonly co2VolumeLitersAt25C: number; readonly massLossGrams: number; }>",
+                "parameters": [
+                  {
+                    "name": "salt",
+                    "type": "CarbonateSaltFormula",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "massGrams",
+                    "type": "number",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"CarbonateThermolysisResult\"; } & { readonly salt: CarbonateSaltFormula; readonly decomposesOnHeating: boolean; readonly equation: string; readonly solidResidueFormula: string; readonly solidResidueMassGrams: number; readonly co2ReleasedMoles: number; readonly co2VolumeLitersAt25C: number; readonly massLossGrams: number; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "CarbonateThermolysisResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"CarbonateThermolysisResult\"; } & { readonly salt: CarbonateSaltFormula; readonly decomposesOnHeating: boolean; readonly equation: string; readonly solidResidueFormula: string; readonly solidResidueMassGrams: number; readonly co2ReleasedMoles: number; readonly co2VolumeLitersAt25C: number; readonly massLossGrams: number; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"CarbonateThermolysisResult\""
+                  },
+                  {
+                    "name": "salt",
+                    "type": "CarbonateSaltFormula"
+                  },
+                  {
+                    "name": "decomposesOnHeating",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "solidResidueFormula",
+                    "type": "string"
+                  },
+                  {
+                    "name": "solidResidueMassGrams",
+                    "type": "number"
+                  },
+                  {
+                    "name": "co2ReleasedMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "co2VolumeLitersAt25C",
+                    "type": "number"
+                  },
+                  {
+                    "name": "massLossGrams",
+                    "type": "number"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "salt",
+                    "decomposesOnHeating",
+                    "equation",
+                    "solidResidueFormula",
+                    "solidResidueMassGrams",
+                    "co2ReleasedMoles",
+                    "co2VolumeLitersAt25C",
+                    "massLossGrams"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { solveCarbonateThermolysis } from 'fastinorganicchemistry';\nreturn {\n  limestone: solveCarbonateThermolysis('CaCO3', 50),\n  bakingSoda: solveCarbonateThermolysis('NaHCO3', 16.8),\n  soda: solveCarbonateThermolysis('Na2CO3', 21.2),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CarbonateThermolysisResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"CarbonateThermolysisResult\"; } & { readonly salt: CarbonateSaltFormula; readonly decomposesOnHeating: boolean; readonly equation: string; readonly solidResidueFormula: string; readonly solidResidueMassGrams: number; readonly co2ReleasedMoles: number; readonly co2VolumeLitersAt25C: number; readonly massLossGrams: number; }>."
             },
             {
               "id": "fastinorganicchemistry-createhardwatersample",
@@ -1334,7 +2869,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "create",
@@ -1351,7 +2886,20 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "relatedApis": [],
               "syntax": {
                 "signature": "createHardWaterSample(id: Identifier, input: CreateHardWaterSampleInput): HardWaterSample",
-                "parameters": [],
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "input",
+                    "type": "CreateHardWaterSampleInput",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "HardWaterSample"
               },
               "outputContract": {
@@ -1393,12 +2941,44 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   {
                     "name": "chargeBalanceDelta",
                     "type": "number"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"HardWaterSample\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "volumeLiters",
+                    "caMolar",
+                    "mgMolar",
+                    "hco3Molar",
+                    "clMolar",
+                    "so4Molar",
+                    "naMolar",
+                    "totalHardnessMmolL",
+                    "chargeBalanceDelta",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createHardWaterSample } from 'fastinorganicchemistry';\nconst sample = createHardWaterSample('WellWater01', {\n  volumeLiters: 5,\n  caMolar: 0.0025,\n  mgMolar: 0.0015,\n  hco3Molar: 0.005,\n  clMolar: 0.001,\n  so4Molar: 0.001,\n});\nreturn sample;",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HardWaterSample (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả HardWaterSample."
             },
             {
               "id": "fastinorganicchemistry-classifyhardwater",
@@ -1410,7 +2990,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "compute",
@@ -1426,18 +3006,79 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "classifyHardWater(sample: HardWaterSample): HardWaterClassification",
-                "parameters": [],
-                "returnType": "HardWaterClassification"
+                "signature": "classifyHardWater(sample: HardWaterSample): Readonly<{ readonly kind: \"HardWaterClassification\"; } & { readonly sampleId: string; readonly hardnessType: HardWaterType; readonly hardnessTypeVi: string; readonly totalHardnessMmolL: number; readonly temporaryHardnessMmolL: number; readonly permanentHardnessMmolL: number; readonly effectsVi: readonly string[]; readonly chargeBalanced: boolean; }>",
+                "parameters": [
+                  {
+                    "name": "sample",
+                    "type": "HardWaterSample",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"HardWaterClassification\"; } & { readonly sampleId: string; readonly hardnessType: HardWaterType; readonly hardnessTypeVi: string; readonly totalHardnessMmolL: number; readonly temporaryHardnessMmolL: number; readonly permanentHardnessMmolL: number; readonly effectsVi: readonly string[]; readonly chargeBalanced: boolean; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "HardWaterClassification",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"HardWaterClassification\"; } & { readonly sampleId: string; readonly hardnessType: HardWaterType; readonly hardnessTypeVi: string; readonly totalHardnessMmolL: number; readonly temporaryHardnessMmolL: number; readonly permanentHardnessMmolL: number; readonly effectsVi: readonly string[]; readonly chargeBalanced: boolean; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"HardWaterClassification\""
+                  },
+                  {
+                    "name": "sampleId",
+                    "type": "string"
+                  },
+                  {
+                    "name": "hardnessType",
+                    "type": "HardWaterType"
+                  },
+                  {
+                    "name": "hardnessTypeVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "totalHardnessMmolL",
+                    "type": "number"
+                  },
+                  {
+                    "name": "temporaryHardnessMmolL",
+                    "type": "number"
+                  },
+                  {
+                    "name": "permanentHardnessMmolL",
+                    "type": "number"
+                  },
+                  {
+                    "name": "effectsVi",
+                    "type": "readonly string[]"
+                  },
+                  {
+                    "name": "chargeBalanced",
+                    "type": "boolean"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "sampleId",
+                    "hardnessType",
+                    "hardnessTypeVi",
+                    "totalHardnessMmolL",
+                    "temporaryHardnessMmolL",
+                    "permanentHardnessMmolL",
+                    "effectsVi",
+                    "chargeBalanced"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createHardWaterSample, classifyHardWater } from 'fastinorganicchemistry';\nconst water = createHardWaterSample('RiverWater', {\n  volumeLiters: 20,\n  caMolar: 0.003,\n  mgMolar: 0.001,\n  hco3Molar: 0.005,\n  clMolar: 0.003,\n});\nreturn classifyHardWater(water);",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HardWaterClassification (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"HardWaterClassification\"; } & { readonly sampleId: string; readonly hardnessType: HardWaterType; readonly hardnessTypeVi: string; readonly totalHardnessMmolL: number; readonly temporaryHardnessMmolL: number; readonly permanentHardnessMmolL: number; readonly effectsVi: readonly string[]; readonly chargeBalanced: boolean; }>."
             },
             {
               "id": "fastinorganicchemistry-computewatersoftening",
@@ -1449,7 +3090,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "compute",
@@ -1465,18 +3106,80 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "computeWaterSoftening(sample: HardWaterSample, method: WaterSofteningMethod): WaterSofteningResult",
-                "parameters": [],
-                "returnType": "WaterSofteningResult"
+                "signature": "computeWaterSoftening(sample: HardWaterSample, method: WaterSofteningMethod): Readonly<{ readonly kind: \"WaterSofteningResult\"; } & { readonly method: WaterSofteningMethod; readonly effectiveForSample: boolean; readonly reagentMolesRequired: number; readonly reagentMassGrams: number; readonly precipitateFormedMoles: number; readonly ionicEquation: string; readonly noteVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "sample",
+                    "type": "HardWaterSample",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "method",
+                    "type": "WaterSofteningMethod",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"WaterSofteningResult\"; } & { readonly method: WaterSofteningMethod; readonly effectiveForSample: boolean; readonly reagentMolesRequired: number; readonly reagentMassGrams: number; readonly precipitateFormedMoles: number; readonly ionicEquation: string; readonly noteVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "WaterSofteningResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"WaterSofteningResult\"; } & { readonly method: WaterSofteningMethod; readonly effectiveForSample: boolean; readonly reagentMolesRequired: number; readonly reagentMassGrams: number; readonly precipitateFormedMoles: number; readonly ionicEquation: string; readonly noteVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"WaterSofteningResult\""
+                  },
+                  {
+                    "name": "method",
+                    "type": "WaterSofteningMethod"
+                  },
+                  {
+                    "name": "effectiveForSample",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "reagentMolesRequired",
+                    "type": "number"
+                  },
+                  {
+                    "name": "reagentMassGrams",
+                    "type": "number"
+                  },
+                  {
+                    "name": "precipitateFormedMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "ionicEquation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "noteVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "method",
+                    "effectiveForSample",
+                    "reagentMolesRequired",
+                    "reagentMassGrams",
+                    "precipitateFormedMoles",
+                    "ionicEquation",
+                    "noteVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createHardWaterSample, computeWaterSoftening } from 'fastinorganicchemistry';\nconst water = createHardWaterSample('BoilerFeed', {\n  volumeLiters: 100,\n  caMolar: 0.002,\n  mgMolar: 0.001,\n  hco3Molar: 0.004,\n  so4Molar: 0.001,\n});\nreturn {\n  boiling: computeWaterSoftening(water, 'boiling'),\n  soda: computeWaterSoftening(water, 'Na2CO3'),\n  phosphate: computeWaterSoftening(water, 'Na3PO4'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: WaterSofteningResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"WaterSofteningResult\"; } & { readonly method: WaterSofteningMethod; readonly effectiveForSample: boolean; readonly reagentMolesRequired: number; readonly reagentMassGrams: number; readonly precipitateFormedMoles: number; readonly ionicEquation: string; readonly noteVi: string; }>."
             }
           ]
         },
@@ -1495,7 +3198,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "create",
@@ -1512,7 +3215,20 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "relatedApis": [],
               "syntax": {
                 "signature": "createCoordinationComplex(id: Identifier, input: CreateCoordinationComplexInput): CoordinationComplex",
-                "parameters": [],
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "input",
+                    "type": "CreateCoordinationComplexInput",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "CoordinationComplex"
               },
               "outputContract": {
@@ -1554,12 +3270,44 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   {
                     "name": "colorHex",
                     "type": "string"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"CoordinationComplex\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "formula",
+                    "centralMetal",
+                    "oxidationState",
+                    "ligands",
+                    "coordinationNumber",
+                    "geometry",
+                    "netCharge",
+                    "color",
+                    "colorHex",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createCoordinationComplex } from 'fastinorganicchemistry';\nconst cx = createCoordinationComplex('CuTetraAmmine', {\n  formula: '[Cu(NH3)4(H2O)2]2+',\n  centralMetal: 'Cu',\n  oxidationState: 2,\n  ligands: [\n    { formula: 'NH3', count: 4 },\n    { formula: 'H2O', count: 2 },\n  ],\n  geometry: 'octahedral',\n});\nreturn cx;",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CoordinationComplex (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả CoordinationComplex."
             },
             {
               "id": "fastinorganicchemistry-analyzetransitionmetal",
@@ -1571,7 +3319,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "analyze",
@@ -1587,18 +3335,59 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "analyzeTransitionMetal(symbolOrZ: string | number): TransitionMetalAnalysis",
-                "parameters": [],
-                "returnType": "TransitionMetalAnalysis"
+                "signature": "analyzeTransitionMetal(symbolOrZ: string | number): Readonly<{ readonly kind: \"TransitionMetalAnalysis\"; } & { readonly record: TransitionMetalRecord; readonly unpairedElectronsNeutral: number; readonly isTrueTransitionElement: boolean; readonly characteristicNoteVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "symbolOrZ",
+                    "type": "string | number",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"TransitionMetalAnalysis\"; } & { readonly record: TransitionMetalRecord; readonly unpairedElectronsNeutral: number; readonly isTrueTransitionElement: boolean; readonly characteristicNoteVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "TransitionMetalAnalysis",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"TransitionMetalAnalysis\"; } & { readonly record: TransitionMetalRecord; readonly unpairedElectronsNeutral: number; readonly isTrueTransitionElement: boolean; readonly characteristicNoteVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"TransitionMetalAnalysis\""
+                  },
+                  {
+                    "name": "record",
+                    "type": "TransitionMetalRecord"
+                  },
+                  {
+                    "name": "unpairedElectronsNeutral",
+                    "type": "number"
+                  },
+                  {
+                    "name": "isTrueTransitionElement",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "characteristicNoteVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "record",
+                    "unpairedElectronsNeutral",
+                    "isTrueTransitionElement",
+                    "characteristicNoteVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { analyzeTransitionMetal } from 'fastinorganicchemistry';\nreturn {\n  Cr: analyzeTransitionMetal('Cr'),\n  Mn: analyzeTransitionMetal(25),\n  Cu: analyzeTransitionMetal('Cu'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TransitionMetalAnalysis (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"TransitionMetalAnalysis\"; } & { readonly record: TransitionMetalRecord; readonly unpairedElectronsNeutral: number; readonly isTrueTransitionElement: boolean; readonly characteristicNoteVi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-analyzecoordinationcomplex",
@@ -1610,7 +3399,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "analyze",
@@ -1626,18 +3415,94 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "analyzeCoordinationComplex(complex: CoordinationComplex): CoordinationComplexAnalysis",
-                "parameters": [],
-                "returnType": "CoordinationComplexAnalysis"
+                "signature": "analyzeCoordinationComplex(complex: CoordinationComplex): Readonly<{ readonly kind: \"CoordinationComplexAnalysis\"; } & { readonly formula: string; readonly centralAtom: string; readonly centralOxidationState: number; readonly coordinationNumber: 2 | 4 | 6; readonly geometry: ComplexGeometry; readonly geometryVi: string; readonly bondAnglesDeg: readonly number[]; readonly totalLigandCount: number; readonly ligandSummary: readonly string[]; readonly netCharge: number; readonly colorVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "complex",
+                    "type": "CoordinationComplex",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"CoordinationComplexAnalysis\"; } & { readonly formula: string; readonly centralAtom: string; readonly centralOxidationState: number; readonly coordinationNumber: 2 | 4 | 6; readonly geometry: ComplexGeometry; readonly geometryVi: string; readonly bondAnglesDeg: readonly number[]; readonly totalLigandCount: number; readonly ligandSummary: readonly string[]; readonly netCharge: number; readonly colorVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "CoordinationComplexAnalysis",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"CoordinationComplexAnalysis\"; } & { readonly formula: string; readonly centralAtom: string; readonly centralOxidationState: number; readonly coordinationNumber: 2 | 4 | 6; readonly geometry: ComplexGeometry; readonly geometryVi: string; readonly bondAnglesDeg: readonly number[]; readonly totalLigandCount: number; readonly ligandSummary: readonly string[]; readonly netCharge: number; readonly colorVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"CoordinationComplexAnalysis\""
+                  },
+                  {
+                    "name": "formula",
+                    "type": "string"
+                  },
+                  {
+                    "name": "centralAtom",
+                    "type": "string"
+                  },
+                  {
+                    "name": "centralOxidationState",
+                    "type": "number"
+                  },
+                  {
+                    "name": "coordinationNumber",
+                    "type": "2 | 4 | 6"
+                  },
+                  {
+                    "name": "geometry",
+                    "type": "ComplexGeometry"
+                  },
+                  {
+                    "name": "geometryVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "bondAnglesDeg",
+                    "type": "readonly number[]"
+                  },
+                  {
+                    "name": "totalLigandCount",
+                    "type": "number"
+                  },
+                  {
+                    "name": "ligandSummary",
+                    "type": "readonly string[]"
+                  },
+                  {
+                    "name": "netCharge",
+                    "type": "number"
+                  },
+                  {
+                    "name": "colorVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "formula",
+                    "centralAtom",
+                    "centralOxidationState",
+                    "coordinationNumber",
+                    "geometry",
+                    "geometryVi",
+                    "bondAnglesDeg",
+                    "totalLigandCount",
+                    "ligandSummary",
+                    "netCharge",
+                    "colorVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createCoordinationComplex, analyzeCoordinationComplex } from 'fastinorganicchemistry';\nconst pt = createCoordinationComplex('CisplatinLike', {\n  formula: '[Pt(NH3)2Cl2]',\n  centralMetal: 'Pt',\n  oxidationState: 2,\n  ligands: [\n    { formula: 'NH3', count: 2 },\n    { formula: 'Cl-', count: 2 },\n  ],\n  geometry: 'square-planar',\n});\nreturn analyzeCoordinationComplex(pt);",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CoordinationComplexAnalysis (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"CoordinationComplexAnalysis\"; } & { readonly formula: string; readonly centralAtom: string; readonly centralOxidationState: number; readonly coordinationNumber: 2 | 4 | 6; readonly geometry: ComplexGeometry; readonly geometryVi: string; readonly bondAnglesDeg: readonly number[]; readonly totalLigandCount: number; readonly ligandSummary: readonly string[]; readonly netCharge: number; readonly colorVi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-predictligandsubstitution",
@@ -1649,7 +3514,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "compute",
@@ -1665,18 +3530,79 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "predictLigandSubstitution(preset: LigandSubstitutionPreset): LigandSubstitutionResult",
-                "parameters": [],
-                "returnType": "LigandSubstitutionResult"
+                "signature": "predictLigandSubstitution(preset: LigandSubstitutionPreset): Readonly<{ readonly kind: \"LigandSubstitutionResult\"; } & { readonly preset: LigandSubstitutionPreset; readonly reactantComplex: CoordinationComplex; readonly productComplex: CoordinationComplex; readonly incomingLigand: string; readonly equation: string; readonly colorShiftVi: string; readonly beforeHex: string; readonly afterHex: string; }>",
+                "parameters": [
+                  {
+                    "name": "preset",
+                    "type": "LigandSubstitutionPreset",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"LigandSubstitutionResult\"; } & { readonly preset: LigandSubstitutionPreset; readonly reactantComplex: CoordinationComplex; readonly productComplex: CoordinationComplex; readonly incomingLigand: string; readonly equation: string; readonly colorShiftVi: string; readonly beforeHex: string; readonly afterHex: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "LigandSubstitutionResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"LigandSubstitutionResult\"; } & { readonly preset: LigandSubstitutionPreset; readonly reactantComplex: CoordinationComplex; readonly productComplex: CoordinationComplex; readonly incomingLigand: string; readonly equation: string; readonly colorShiftVi: string; readonly beforeHex: string; readonly afterHex: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"LigandSubstitutionResult\""
+                  },
+                  {
+                    "name": "preset",
+                    "type": "LigandSubstitutionPreset"
+                  },
+                  {
+                    "name": "reactantComplex",
+                    "type": "CoordinationComplex"
+                  },
+                  {
+                    "name": "productComplex",
+                    "type": "CoordinationComplex"
+                  },
+                  {
+                    "name": "incomingLigand",
+                    "type": "string"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "colorShiftVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "beforeHex",
+                    "type": "string"
+                  },
+                  {
+                    "name": "afterHex",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "preset",
+                    "reactantComplex",
+                    "productComplex",
+                    "incomingLigand",
+                    "equation",
+                    "colorShiftVi",
+                    "beforeHex",
+                    "afterHex"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { predictLigandSubstitution } from 'fastinorganicchemistry';\nreturn predictLigandSubstitution('Cu_H2O_to_NH3');",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LigandSubstitutionResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"LigandSubstitutionResult\"; } & { readonly preset: LigandSubstitutionPreset; readonly reactantComplex: CoordinationComplex; readonly productComplex: CoordinationComplex; readonly incomingLigand: string; readonly equation: string; readonly colorShiftVi: string; readonly beforeHex: string; readonly afterHex: string; }>."
             },
             {
               "id": "fastinorganicchemistry-solvepermanganatetitration",
@@ -1688,7 +3614,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "solve",
@@ -1704,18 +3630,74 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "solvePermanganateTitration(input: PermanganateTitrationInput): PermanganateTitrationResult",
-                "parameters": [],
-                "returnType": "PermanganateTitrationResult"
+                "signature": "solvePermanganateTitration(input: PermanganateTitrationInput): Readonly<{ readonly kind: \"PermanganateTitrationResult\"; } & { readonly ionicEquation: \"5Fe2+ + MnO4- + 8H+ → 5Fe3+ + Mn2+ + 4H2O\"; readonly kmno4Moles: number; readonly fe2Moles: number; readonly fe2Molarity: number; readonly feSO4MassGramsInSample: number; readonly hPlusMinimumMoles: number; readonly endpointIndicatorVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "input",
+                    "type": "PermanganateTitrationInput",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"PermanganateTitrationResult\"; } & { readonly ionicEquation: \"5Fe2+ + MnO4- + 8H+ → 5Fe3+ + Mn2+ + 4H2O\"; readonly kmno4Moles: number; readonly fe2Moles: number; readonly fe2Molarity: number; readonly feSO4MassGramsInSample: number; readonly hPlusMinimumMoles: number; readonly endpointIndicatorVi: string; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "PermanganateTitrationResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"PermanganateTitrationResult\"; } & { readonly ionicEquation: \"5Fe2+ + MnO4- + 8H+ → 5Fe3+ + Mn2+ + 4H2O\"; readonly kmno4Moles: number; readonly fe2Moles: number; readonly fe2Molarity: number; readonly feSO4MassGramsInSample: number; readonly hPlusMinimumMoles: number; readonly endpointIndicatorVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"PermanganateTitrationResult\""
+                  },
+                  {
+                    "name": "ionicEquation",
+                    "type": "\"5Fe2+ + MnO4- + 8H+ → 5Fe3+ + Mn2+ + 4H2O\""
+                  },
+                  {
+                    "name": "kmno4Moles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "fe2Moles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "fe2Molarity",
+                    "type": "number"
+                  },
+                  {
+                    "name": "feSO4MassGramsInSample",
+                    "type": "number"
+                  },
+                  {
+                    "name": "hPlusMinimumMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "endpointIndicatorVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "ionicEquation",
+                    "kmno4Moles",
+                    "fe2Moles",
+                    "fe2Molarity",
+                    "feSO4MassGramsInSample",
+                    "hPlusMinimumMoles",
+                    "endpointIndicatorVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { solvePermanganateTitration } from 'fastinorganicchemistry';\nreturn solvePermanganateTitration({\n  fe2VolumeMl: 25,\n  kmno4Molarity: 0.02,\n  kmno4VolumeMl: 18.5,\n});",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PermanganateTitrationResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"PermanganateTitrationResult\"; } & { readonly ionicEquation: \"5Fe2+ + MnO4- + 8H+ → 5Fe3+ + Mn2+ + 4H2O\"; readonly kmno4Moles: number; readonly fe2Moles: number; readonly fe2Molarity: number; readonly feSO4MassGramsInSample: number; readonly hPlusMinimumMoles: number; readonly endpointIndicatorVi: string; }>."
             },
             {
               "id": "fastinorganicchemistry-createinorganicsubstance",
@@ -1727,7 +3709,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "create",
@@ -1744,7 +3726,20 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "relatedApis": [],
               "syntax": {
                 "signature": "createInorganicSubstance(id: Identifier, input: CreateInorganicSubstanceInput): InorganicSubstance",
-                "parameters": [],
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "Identifier",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "input",
+                    "type": "CreateInorganicSubstanceInput",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
                 "returnType": "InorganicSubstance"
               },
               "outputContract": {
@@ -1793,12 +3788,42 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "name": "note",
                     "type": "string | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"InorganicSubstance\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "formula",
+                    "name",
+                    "category",
+                    "state",
+                    "color",
+                    "colorHex",
+                    "molarMass",
+                    "kind",
+                    "id"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createInorganicSubstance } from 'fastinorganicchemistry';\nconst ppt = createInorganicSubstance('PptCuOH2', { formula: 'Cu(OH)2' });\nreturn ppt;",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: InorganicSubstance (entity) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả InorganicSubstance."
             },
             {
               "id": "fastinorganicchemistry-lookupsubstance",
@@ -1810,7 +3835,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "compute",
@@ -1826,18 +3851,49 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "lookupSubstance(formulaOrName: string): SubstanceLookupResult",
-                "parameters": [],
-                "returnType": "SubstanceLookupResult"
+                "signature": "lookupSubstance(formulaOrName: string): Readonly<{ readonly kind: \"SubstanceLookupResult\"; } & { readonly found: boolean; readonly substance: SubstanceReferenceRecord; }>",
+                "parameters": [
+                  {
+                    "name": "formulaOrName",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"SubstanceLookupResult\"; } & { readonly found: boolean; readonly substance: SubstanceReferenceRecord; }>"
               },
               "outputContract": {
                 "kind": "metrics",
-                "typeName": "SubstanceLookupResult",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "typeName": "Readonly<{ readonly kind: \"SubstanceLookupResult\"; } & { readonly found: boolean; readonly substance: SubstanceReferenceRecord; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"SubstanceLookupResult\""
+                  },
+                  {
+                    "name": "found",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "substance",
+                    "type": "SubstanceReferenceRecord"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "found",
+                    "substance"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { lookupSubstance } from 'fastinorganicchemistry';\nreturn lookupSubstance('Fe(OH)3');",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SubstanceLookupResult (metrics) bất biến."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"SubstanceLookupResult\"; } & { readonly found: boolean; readonly substance: SubstanceReferenceRecord; }>."
             },
             {
               "id": "fastinorganicchemistry-checksolubility",
@@ -1849,7 +3905,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "core",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "check",
@@ -1865,18 +3921,80 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "checkSolubility(cation: string, anion: string): SolubilityResult",
-                "parameters": [],
-                "returnType": "SolubilityResult"
+                "signature": "checkSolubility(cation: string, anion: string): Readonly<{ readonly kind: \"SolubilityResult\"; } & { readonly cation: string; readonly anion: string; readonly compoundFormula: string; readonly solubility: SolubilityClass; readonly formsPrecipitate: boolean; readonly labelVi: string; readonly colorVi: string; }>",
+                "parameters": [
+                  {
+                    "name": "cation",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "anion",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<{ readonly kind: \"SolubilityResult\"; } & { readonly cation: string; readonly anion: string; readonly compoundFormula: string; readonly solubility: SolubilityClass; readonly formsPrecipitate: boolean; readonly labelVi: string; readonly colorVi: string; }>"
               },
               "outputContract": {
-                "kind": "boolean",
-                "typeName": "SolubilityResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "kind": "json",
+                "typeName": "Readonly<{ readonly kind: \"SolubilityResult\"; } & { readonly cation: string; readonly anion: string; readonly compoundFormula: string; readonly solubility: SolubilityClass; readonly formsPrecipitate: boolean; readonly labelVi: string; readonly colorVi: string; }>",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"SolubilityResult\""
+                  },
+                  {
+                    "name": "cation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "anion",
+                    "type": "string"
+                  },
+                  {
+                    "name": "compoundFormula",
+                    "type": "string"
+                  },
+                  {
+                    "name": "solubility",
+                    "type": "SolubilityClass"
+                  },
+                  {
+                    "name": "formsPrecipitate",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "labelVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "colorVi",
+                    "type": "string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "cation",
+                    "anion",
+                    "compoundFormula",
+                    "solubility",
+                    "formsPrecipitate",
+                    "labelVi",
+                    "colorVi"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { checkSolubility } from 'fastinorganicchemistry';\nreturn {\n  baSo4: checkSolubility('Ba2+', 'SO4^2-'),\n  agCl: checkSolubility('Ag+', 'Cl-'),\n  naCl: checkSolubility('Na+', 'Cl-'),\n};",
-              "exampleCaption": "Đầu vào: đối tượng/giá trị kiểm tra → Đầu ra: boolean (true/false) xác định."
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<{ readonly kind: \"SolubilityResult\"; } & { readonly cation: string; readonly anion: string; readonly compoundFormula: string; readonly solubility: SolubilityClass; readonly formsPrecipitate: boolean; readonly labelVi: string; readonly colorVi: string; }>."
             }
           ]
         }
@@ -1904,7 +4022,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "scene",
@@ -1920,42 +4038,76 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "axesLayer(viewport: Viewport, themeId?: ThemeId, options?): SceneLayer",
-                "parameters": []
+                "signature": "axesLayer(viewport: Viewport, themeId?: ThemeId, options?: { readonly grid?: boolean | undefined; readonly xLabel?: string | undefined; readonly yLabel?: string | undefined; readonly xLatex?: string | undefined; readonly yLatex?: string | undefined; }): SceneLayer",
+                "parameters": [
+                  {
+                    "name": "viewport",
+                    "type": "Viewport",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "ThemeId",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "{ readonly grid?: boolean | undefined; readonly xLabel?: string | undefined; readonly yLabel?: string | undefined; readonly xLatex?: string | undefined; readonly yLatex?: string | undefined; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "SceneLayer"
               },
               "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "unknown",
+                "kind": "json",
+                "typeName": "SceneLayer",
                 "fields": [
                   {
-                    "name": "version",
+                    "name": "kind",
+                    "type": "\"primitives\" | \"latex-labels\""
+                  },
+                  {
+                    "name": "id",
                     "type": "string"
                   },
                   {
-                    "name": "width",
-                    "type": "number"
+                    "name": "label",
+                    "type": "string | undefined",
+                    "optional": true
                   },
                   {
-                    "name": "height",
-                    "type": "number"
+                    "name": "labels",
+                    "type": "readonly SceneMetadataValue[] | undefined",
+                    "optional": true
                   },
                   {
-                    "name": "theme",
-                    "type": "ThemeId"
+                    "name": "primitives",
+                    "type": "readonly ScenePrimitive[]"
                   },
                   {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
+                    "name": "visible",
+                    "type": "boolean"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id",
+                    "primitives",
+                    "visible"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { fitViewport, axesLayer, buildScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst vp = fitViewport({ x: [0, 40], y: [0.4, 1.7] }, { width: 520, height: 280 });\nconst layer = axesLayer(vp, 'sgk-vietnam', { grid: true, xLabel: 'V(KMnO₄) mL', yLabel: 'E (V)' });\nconst scene = buildScene([layer], { width: 520, height: 280, bounds: vp.bounds });\nreturn { primitiveCount: layer.primitives.length, scene, svg: renderSvg(scene) };",
-              "exampleCaption": "Đầu vào: tham số mẫu của axesLayer → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
             },
             {
               "id": "fastinorganicchemistry-legendlayer",
@@ -1967,7 +4119,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "scene",
@@ -1983,42 +4135,76 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "legendLayer(entries: readonly LegendEntry[], viewport: Viewport, themeId?: ThemeId): SceneLayer",
-                "parameters": []
-              },
-              "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "unknown",
-                "fields": [
+                "signature": "legendLayer(entries: readonly { readonly label: string; readonly color: string; readonly latex?: string | undefined; }[], viewport: Viewport, themeId?: ThemeId): SceneLayer",
+                "parameters": [
                   {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
+                    "name": "entries",
+                    "type": "readonly { readonly label: string; readonly color: string; readonly latex?: string | undefined; }[]",
+                    "required": true,
+                    "description": ""
                   },
                   {
                     "name": "viewport",
-                    "type": "Viewport"
+                    "type": "Viewport",
+                    "required": true,
+                    "description": ""
                   },
                   {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
+                    "name": "themeId",
+                    "type": "ThemeId",
+                    "required": false,
+                    "description": ""
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "returnType": "SceneLayer"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "SceneLayer",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"primitives\" | \"latex-labels\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "label",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "labels",
+                    "type": "readonly SceneMetadataValue[] | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "primitives",
+                    "type": "readonly ScenePrimitive[]"
+                  },
+                  {
+                    "name": "visible",
+                    "type": "boolean"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "id",
+                    "primitives",
+                    "visible"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { fitViewport, axesLayer, legendLayer, buildScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst vp = fitViewport({ x: [0, 10], y: [0, 10] }, { width: 520, height: 280 });\nconst leg = legendLayer([\n  { label: 'Fe²⁺ (lục nhạt)', color: '#16A34A', latex: '\\text{Fe}^{2+}' },\n  { label: 'MnO₄⁻ (tím đậm)', color: '#7E22CE', latex: '\\text{MnO}_4^-' },\n], vp, 'sgk-vietnam');\nconst scene = buildScene([axesLayer(vp), leg], { width: 520, height: 280, bounds: vp.bounds });\nreturn { scene, svg: renderSvg(scene) };",
-              "exampleCaption": "Đầu vào: tham số mẫu của legendLayer → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
             },
             {
               "id": "fastinorganicchemistry-createscenebuilder",
@@ -2030,7 +4216,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "scene",
@@ -2047,42 +4233,72 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "relatedApis": [],
               "syntax": {
                 "signature": "createSceneBuilder(options?: SceneBuilderOptions): SceneBuilder",
-                "parameters": [],
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "SceneBuilderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
                 "returnType": "SceneBuilder"
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "json",
                 "typeName": "SceneBuilder",
                 "fields": [
                   {
-                    "name": "version",
-                    "type": "string"
+                    "name": "setViewport",
+                    "type": "(bounds: Bounds2D) => SceneBuilder"
                   },
                   {
-                    "name": "width",
-                    "type": "number"
+                    "name": "addLayer",
+                    "type": "(layer: SceneLayer) => SceneBuilder"
                   },
                   {
-                    "name": "height",
-                    "type": "number"
+                    "name": "addLine",
+                    "type": "(p: Omit<LinePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "theme",
-                    "type": "ThemeId"
+                    "name": "addPolyline",
+                    "type": "(p: Omit<PolylinePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "viewport",
-                    "type": "Viewport"
+                    "name": "addPolygon",
+                    "type": "(p: Omit<PolygonPrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
+                    "name": "addCircle",
+                    "type": "(p: Omit<CirclePrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addRect",
+                    "type": "(p: Omit<RectPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addArrow",
+                    "type": "(p: Omit<ArrowPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addText",
+                    "type": "(p: Omit<TextPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "build",
+                    "type": "() => SceneIR"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
               },
               "exampleCode": "import { createSceneBuilder } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst scene = createSceneBuilder({\n  width: 560,\n  height: 320,\n  theme: 'nordic-textbook',\n  grid: true,\n  showAxes: true,\n  xLabel: 'Số hiệu Z (Halogen)',\n  yLabel: 't° sôi (°C)',\n})\n  .setViewport({ x: [0, 60], y: [-220, 220] })\n  .addPolyline({ id: 'bp-curve', points: [[9, -188.1], [17, -34], [35, 58.8], [53, 184.3]], stroke: '#0369A1', strokeWidth: 2.5 })\n  .addCircle({ id: 'f2', center: [9, -188.1], radiusPx: 5, fill: '#0369A1' })\n  .addCircle({ id: 'cl2', center: [17, -34], radiusPx: 5, fill: '#0369A1' })\n  .addCircle({ id: 'br2', center: [35, 58.8], radiusPx: 5, fill: '#0369A1' })\n  .addCircle({ id: 'i2', center: [53, 184.3], radiusPx: 5, fill: '#0369A1' })\n  .addText({ id: 't-i2', at: [53, 184.3], text: 'I₂ (184.3°C)', latex: '\\text{I}_2', dxPx: -12, dyPx: -14, align: 'end', fontWeight: 'bold' })\n  .build();\nreturn { scene, svg: renderSvg(scene) };",
-              "exampleCaption": "Đầu vào: tham số mẫu của createSceneBuilder → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
             },
             {
               "id": "fastinorganicchemistry-buildscene",
@@ -2094,7 +4310,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/ir"
               ],
-              "entryPointRole": "core",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "scene",
@@ -2110,2827 +4326,21 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "buildScene(layers: readonly SceneLayer[], options?): SceneIR",
-                "parameters": []
-              },
-              "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "unknown",
-                "fields": [
-                  {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
+                "signature": "buildScene(layers: readonly SceneLayer[], options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; readonly bounds?: Bounds2D | undefined; readonly padding?: Partial<Viewport['padding']> | undefined; readonly title?: string | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): SceneIR",
+                "parameters": [
                   {
                     "name": "layers",
-                    "type": "readonly SceneLayer[]"
+                    "type": "readonly SceneLayer[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "{ readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; readonly bounds?: Bounds2D | undefined; readonly padding?: Partial<Viewport['padding']> | undefined; readonly title?: string | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }",
+                    "required": false,
+                    "description": ""
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
-              },
-              "exampleCode": "import { fitViewport, axesLayer, legendLayer, buildScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst vp = fitViewport({ x: [0, 5], y: [0, 4] }, { width: 520, height: 300 });\nconst scene = buildScene(\n  [\n    axesLayer(vp, 'sgk-vietnam', { grid: true, xLabel: 'n(CO₂)', yLabel: 'n(CaCO₃)' }),\n    { id: 'curve', label: 'Đường kết tủa', primitives: [{ kind: 'polyline', id: 'tri', points: [[0, 0], [2, 2], [4, 0]], stroke: '#1D4ED8', strokeWidth: 2.4 }] },\n    legendLayer([{ label: 'CaCO₃↓', color: '#1D4ED8', latex: '\\text{CaCO}_3\\downarrow' }], vp, 'sgk-vietnam'),\n  ],\n  { width: 520, height: 300, theme: 'sgk-vietnam', bounds: vp.bounds },\n);\nreturn { scene, svg: renderSvg(scene) };",
-              "exampleCaption": "Đầu vào: tham số mẫu của buildScene → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
-            },
-            {
-              "id": "fastinorganicchemistry-buildcrystallatticescene",
-              "groupId": "fastinorganicchemistry-graphics-scenes",
-              "name": "buildCrystalLatticeScene",
-              "title": "buildCrystalLatticeScene(lattice, options?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/ir",
-              "exportSubpaths": [
-                "fastinorganicchemistry/ir"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "scene",
-                "targetObject": "CrystalLatticeScene"
-              },
-              "summary": "Dựng SceneIR 5 lớp chiếu 3D ô mạng cơ sở kim loại (BCC / LPTK, FCC / LPTD, HCP / lục phương) kèm nhãn KaTeX.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/ir",
-                  "purpose": "Subpath export fastinorganicchemistry/ir"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "buildCrystalLatticeScene(lattice: \"BCC\" | \"FCC\" | \"HCP\", options?: { theme?: ThemeId; width?: number; height?: number }): SceneIR",
-                "parameters": []
-              },
-              "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "unknown",
-                "fields": [
-                  {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
-              },
-              "exampleCode": "import { buildCrystalLatticeScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst scene = buildCrystalLatticeScene('FCC', { theme: 'sgk-vietnam', width: 600, height: 360 });\nreturn { scene, svg: renderSvg(scene), layers: scene.layers.map((l) => l.id) };",
-              "exampleCaption": "Đầu vào: tham số mẫu của buildCrystalLatticeScene → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
-            },
-            {
-              "id": "fastinorganicchemistry-buildcomplexgeometryscene",
-              "groupId": "fastinorganicchemistry-graphics-scenes",
-              "name": "buildComplexGeometryScene",
-              "title": "buildComplexGeometryScene(complex, options?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/ir",
-              "exportSubpaths": [
-                "fastinorganicchemistry/ir"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "scene",
-                "targetObject": "ComplexGeometryScene"
-              },
-              "summary": "Dựng SceneIR 4 lớp chiếu 3D hình học phức chất (tuyến tính, tứ diện, vuông phẳng, bát diện) kèm mũi tên cho–nhận.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/ir",
-                  "purpose": "Subpath export fastinorganicchemistry/ir"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "buildComplexGeometryScene(complex: CoordinationComplex, options?: { theme?: ThemeId; width?: number; height?: number }): SceneIR",
-                "parameters": []
-              },
-              "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "unknown",
-                "fields": [
-                  {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
-              },
-              "exampleCode": "import { createCoordinationComplex } from 'fastinorganicchemistry';\nimport { buildComplexGeometryScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst cx = createCoordinationComplex('CuAmm', {\n  formula: '[Cu(NH3)4(H2O)2]2+',\n  centralMetal: 'Cu',\n  oxidationState: 2,\n  ligands: [\n    { formula: 'NH3', count: 4 },\n    { formula: 'H2O', count: 2 },\n  ],\n  geometry: 'octahedral',\n});\nconst scene = buildComplexGeometryScene(cx, { theme: 'sgk-vietnam' });\nreturn { scene, svg: renderSvg(scene) };",
-              "exampleCaption": "Đầu vào: tham số mẫu của buildComplexGeometryScene → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
-            },
-            {
-              "id": "fastinorganicchemistry-buildelectrochemicalcorrosionscene",
-              "groupId": "fastinorganicchemistry-graphics-scenes",
-              "name": "buildElectrochemicalCorrosionScene",
-              "title": "buildElectrochemicalCorrosionScene(options?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/ir",
-              "exportSubpaths": [
-                "fastinorganicchemistry/ir"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "scene",
-                "targetObject": "ElectrochemicalCorrosionScene"
-              },
-              "summary": "Dựng sơ đồ ăn mòn điện hóa pin vi mô Fe–C trong không khí ẩm / dung dịch acid tách 4 lớp trình diễn.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/ir",
-                  "purpose": "Subpath export fastinorganicchemistry/ir"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "buildElectrochemicalCorrosionScene(options?: { theme?: ThemeId; environment?: \"moist-air\" | \"acid-solution\" }): SceneIR",
-                "parameters": []
-              },
-              "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "unknown",
-                "fields": [
-                  {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
-              },
-              "exampleCode": "import { buildElectrochemicalCorrosionScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst scene = buildElectrochemicalCorrosionScene({ theme: 'sgk-vietnam', environment: 'moist-air' });\nreturn { scene, svg: renderSvg(scene), latexCount: scene.latexLabels.length };",
-              "exampleCaption": "Đầu vào: tham số mẫu của buildElectrochemicalCorrosionScene → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
-            },
-            {
-              "id": "fastinorganicchemistry-buildmetalextractionscene",
-              "groupId": "fastinorganicchemistry-graphics-scenes",
-              "name": "buildMetalExtractionScene",
-              "title": "buildMetalExtractionScene(method, metal, options?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/ir",
-              "exportSubpaths": [
-                "fastinorganicchemistry/ir"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "scene",
-                "targetObject": "MetalExtractionScene"
-              },
-              "summary": "Dựng sơ đồ quy trình điều chế/tách kim loại (điện phân nóng chảy, nhiệt luyện lò cao, thủy luyện).",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/ir",
-                  "purpose": "Subpath export fastinorganicchemistry/ir"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "buildMetalExtractionScene(method: \"pyrometallurgy\" | \"molten-electrolysis\" | \"hydrometallurgy\", metal: string, options?): SceneIR",
-                "parameters": []
-              },
-              "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "unknown",
-                "fields": [
-                  {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
-              },
-              "exampleCode": "import { buildMetalExtractionScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst scene = buildMetalExtractionScene('molten-electrolysis', 'Al', { theme: 'sgk-vietnam' });\nreturn { scene, svg: renderSvg(scene) };",
-              "exampleCaption": "Đầu vào: tham số mẫu của buildMetalExtractionScene → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
-            },
-            {
-              "id": "fastinorganicchemistry-buildco2precipitatescene",
-              "groupId": "fastinorganicchemistry-graphics-scenes",
-              "name": "buildCo2PrecipitateScene",
-              "title": "buildCo2PrecipitateScene(input, options?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/ir",
-              "exportSubpaths": [
-                "fastinorganicchemistry/ir"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "scene",
-                "targetObject": "Co2PrecipitateScene"
-              },
-              "summary": "Dựng đồ thị số mol kết tủa CaCO₃/BaCO₃ theo n(CO₂) (dạng tam giác cân hoặc hình thang cân) có đánh dấu điểm làm việc.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/ir",
-                  "purpose": "Subpath export fastinorganicchemistry/ir"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "buildCo2PrecipitateScene(input: Co2IntoAlkaliInput, options?: { theme?: ThemeId }): SceneIR",
-                "parameters": []
-              },
-              "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "unknown",
-                "fields": [
-                  {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
-              },
-              "exampleCode": "import { buildCo2PrecipitateScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst scene = buildCo2PrecipitateScene(\n  { co2Moles: 0.35, caOrBaOH2Moles: 0.2, naOrKOHMoles: 0.15, alkalineEarthCation: 'Ca2+' },\n  { theme: 'sgk-vietnam' },\n);\nreturn { scene, svg: renderSvg(scene) };",
-              "exampleCaption": "Đầu vào: tham số mẫu của buildCo2PrecipitateScene → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
-            },
-            {
-              "id": "fastinorganicchemistry-buildtitrationcurvescene",
-              "groupId": "fastinorganicchemistry-graphics-scenes",
-              "name": "buildTitrationCurveScene",
-              "title": "buildTitrationCurveScene(input, options?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/ir",
-              "exportSubpaths": [
-                "fastinorganicchemistry/ir"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "scene",
-                "targetObject": "TitrationCurveScene"
-              },
-              "summary": "Dựng đường cong chuẩn độ thế oxi hóa–khử E(V) theo thể tích KMnO₄ cho bài toán chuẩn độ Fe²⁺/H₂SO₄.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/ir",
-                  "purpose": "Subpath export fastinorganicchemistry/ir"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "buildTitrationCurveScene(input: PermanganateTitrationInput, options?: { theme?: ThemeId }): SceneIR",
-                "parameters": []
-              },
-              "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "unknown",
-                "fields": [
-                  {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
-              },
-              "exampleCode": "import { buildTitrationCurveScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst scene = buildTitrationCurveScene(\n  { fe2VolumeMl: 25, kmno4Molarity: 0.02, kmno4VolumeMl: 20 },\n  { theme: 'sgk-vietnam' },\n);\nreturn { scene, svg: renderSvg(scene) };",
-              "exampleCaption": "Đầu vào: tham số mẫu của buildTitrationCurveScene → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
-            },
-            {
-              "id": "fastinorganicchemistry-buildconversionchainscene",
-              "groupId": "fastinorganicchemistry-graphics-scenes",
-              "name": "buildConversionChainScene",
-              "title": "buildConversionChainScene(family, options?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/ir",
-              "exportSubpaths": [
-                "fastinorganicchemistry/ir"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "scene",
-                "targetObject": "ConversionChainScene"
-              },
-              "summary": "Dựng sơ đồ chuỗi chuyển hóa Nitrogen, Sulfur hoặc Halogen theo bậc số oxi hóa kèm tác nhân và nhãn KaTeX.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/ir",
-                  "purpose": "Subpath export fastinorganicchemistry/ir"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "buildConversionChainScene(family: \"nitrogen\" | \"sulfur\" | \"halogen\", options?: { theme?: ThemeId }): SceneIR",
-                "parameters": []
-              },
-              "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "unknown",
-                "fields": [
-                  {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
-              },
-              "exampleCode": "import { buildConversionChainScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst scene = buildConversionChainScene('nitrogen', { theme: 'sgk-vietnam' });\nreturn { scene, svg: renderSvg(scene) };",
-              "exampleCaption": "Đầu vào: tham số mẫu của buildConversionChainScene → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
-            }
-          ]
-        },
-        {
-          "id": "fastinorganicchemistry-graphics-drivers",
-          "name": "Engine Render (SVG, Canvas & Viewport)",
-          "description": "Driver xuất SVG/Canvas, quản lý Viewport, trục tọa độ và tương tác hit-test.",
-          "items": [
-            {
-              "id": "fastinorganicchemistry-rendercanvas",
-              "groupId": "fastinorganicchemistry-graphics-drivers",
-              "name": "renderCanvas",
-              "title": "renderCanvas(scene, ctx, options?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/canvas",
-              "exportSubpaths": [
-                "fastinorganicchemistry/canvas"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "render",
-                "targetObject": "Canvas"
-              },
-              "summary": "Vẽ toàn bộ các lớp SceneIR lên CanvasRenderingContext2D hoặc bất kỳ Canvas2DContextLike nào.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/canvas) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/canvas",
-                  "purpose": "Subpath export fastinorganicchemistry/canvas"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "renderCanvas(scene: SceneIR, ctx: Canvas2DContextLike, options?: RenderCanvasOptions): void",
-                "parameters": [],
-                "returnType": "CanvasRenderSummary"
-              },
-              "outputContract": {
-                "kind": "canvas",
-                "typeName": "CanvasRenderSummary",
-                "fields": [
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "drawCalls",
-                    "type": "number"
-                  },
-                  {
-                    "name": "layersRendered",
-                    "type": "number"
-                  }
-                ],
-                "consumerHint": "Vẽ trực tiếp lên CanvasRenderingContext2D (trình duyệt hoặc node-canvas) từ đối tượng SceneIR."
-              },
-              "exampleCode": "import { buildElectrochemicalCorrosionScene } from 'fastinorganicchemistry/ir';\nimport { renderCanvas } from 'fastinorganicchemistry/canvas';\nconst scene = buildElectrochemicalCorrosionScene({ theme: 'cinema-dark' });\nlet drawCalls = 0;\nconst noop = () => { drawCalls += 1; };\nconst mockCtx = {\n  save: noop, restore: noop, scale: noop, clearRect: noop, fillRect: noop,\n  strokeRect: noop, beginPath: noop, closePath: noop, moveTo: noop, lineTo: noop,\n  arc: noop, ellipse: noop, fill: noop, stroke: noop, setLineDash: noop, fillText: noop,\n  fillStyle: '', strokeStyle: '', lineWidth: 1, globalAlpha: 1, font: '', textAlign: 'left', textBaseline: 'alphabetic',\n};\nrenderCanvas(scene, mockCtx);\nreturn { scene, canvasDrawCallsVerified: drawCalls, hint: 'Mở tab Canvas để xem kết xuất trực tiếp trên <canvas> HTML5!' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CanvasRenderSummary (canvas) bất biến."
-            },
-            {
-              "id": "fastinorganicchemistry-canvasdriver",
-              "groupId": "fastinorganicchemistry-graphics-drivers",
-              "name": "CanvasDriver",
-              "title": "CanvasDriver",
-              "kind": "class",
-              "subpath": "fastinorganicchemistry/canvas",
-              "exportSubpaths": [
-                "fastinorganicchemistry/canvas"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "render",
-                "targetObject": "CanvasDriver"
-              },
-              "summary": "Đối tượng Driver chuẩn đóng gói hàm renderCanvas cho kết xuất raster tốc độ cao.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/canvas) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/canvas",
-                  "purpose": "Subpath export fastinorganicchemistry/canvas"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "const CanvasDriver: { readonly kind: \"CanvasDriver\"; readonly name: string; render: typeof renderCanvas }",
-                "parameters": []
-              },
-              "outputContract": {
-                "kind": "canvas",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Vẽ trực tiếp lên CanvasRenderingContext2D (trình duyệt hoặc node-canvas) từ đối tượng SceneIR."
-              },
-              "exampleCode": "import { buildTitrationCurveScene } from 'fastinorganicchemistry/ir';\nimport { CanvasDriver } from 'fastinorganicchemistry/canvas';\nconst scene = buildTitrationCurveScene({ fe2VolumeMl: 25, kmno4Molarity: 0.02, kmno4VolumeMl: 20 });\nreturn { driverName: CanvasDriver.name, kind: CanvasDriver.kind, scene };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: unknown (canvas) bất biến."
-            },
-            {
-              "id": "fastinorganicchemistry-fitviewport",
-              "groupId": "fastinorganicchemistry-graphics-drivers",
-              "name": "fitViewport",
-              "title": "fitViewport(bounds, options?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/ir",
-              "exportSubpaths": [
-                "fastinorganicchemistry/ir"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "compute",
-                "targetObject": "fitViewport"
-              },
-              "summary": "Khởi tạo Viewport bất biến ánh xạ miền dữ liệu 2D (bounds) vào khung pixel (width, height, padding).",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/ir",
-                  "purpose": "Subpath export fastinorganicchemistry/ir"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "fitViewport(bounds: Bounds2D, options?): Viewport",
-                "parameters": []
-              },
-              "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "unknown",
-                "fields": [
-                  {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
-              },
-              "exampleCode": "import { fitViewport } from 'fastinorganicchemistry/ir';\nreturn fitViewport({ x: [0, 10], y: [-3.2, 1.8] }, { width: 600, height: 360 });",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
-            },
-            {
-              "id": "fastinorganicchemistry-toviewportpoint",
-              "groupId": "fastinorganicchemistry-graphics-drivers",
-              "name": "toViewportPoint",
-              "title": "toViewportPoint(point, viewport)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/ir",
-              "exportSubpaths": [
-                "fastinorganicchemistry/ir"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "compute",
-                "targetObject": "toViewportPoint"
-              },
-              "summary": "Chuyển đổi tọa độ dữ liệu (x, y) sang tọa độ pixel (px, py) trên màn hình SVG/Canvas.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/ir",
-                  "purpose": "Subpath export fastinorganicchemistry/ir"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "toViewportPoint(point: Point2D, viewport: Viewport): Point2D",
-                "parameters": [],
-                "returnType": "Point2D"
-              },
-              "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "Point2D",
-                "fields": [
-                  {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
-              },
-              "exampleCode": "import { fitViewport, toViewportPoint } from 'fastinorganicchemistry/ir';\nconst vp = fitViewport({ x: [0, 10], y: [0, 10] }, { width: 600, height: 400 });\nreturn { originPx: toViewportPoint([0, 0], vp), centerPx: toViewportPoint([5, 5], vp) };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
-            },
-            {
-              "id": "fastinorganicchemistry-niceticks",
-              "groupId": "fastinorganicchemistry-graphics-drivers",
-              "name": "niceTicks",
-              "title": "niceTicks(min, max, targetCount?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/ir",
-              "exportSubpaths": [
-                "fastinorganicchemistry/ir"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "compute",
-                "targetObject": "niceTicks"
-              },
-              "summary": "Sinh dãy vạch chia trục đẹp (bội số của 1, 2, 5 × 10ⁿ) trong đoạn [min, max].",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/ir",
-                  "purpose": "Subpath export fastinorganicchemistry/ir"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "niceTicks(min: number, max: number, targetCount?: number): readonly number[]",
-                "parameters": [],
-                "returnType": "readonly number[]"
-              },
-              "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "readonly number[]",
-                "fields": [
-                  {
-                    "name": "version",
-                    "type": "string"
-                  },
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "viewport",
-                    "type": "Viewport"
-                  },
-                  {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
-              },
-              "exampleCode": "import { niceTicks } from 'fastinorganicchemistry/ir';\nreturn { ticksPotential: niceTicks(-3.1, 1.6, 6), ticksMoles: niceTicks(0, 0.85, 5) };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
-            },
-            {
-              "id": "fastinorganicchemistry-getscenelatexlabels",
-              "groupId": "fastinorganicchemistry-graphics-drivers",
-              "name": "getSceneLatexLabels",
-              "title": "getSceneLatexLabels(scene)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/ir",
-              "exportSubpaths": [
-                "fastinorganicchemistry/ir"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "compute",
-                "targetObject": "SceneLatexLabels"
-              },
-              "summary": "Trích xuất toàn bộ danh sách nhãn KaTeX (latexLabels) gắn trong SceneIR để render lớp toán/hóa sắc nét.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/ir",
-                  "purpose": "Subpath export fastinorganicchemistry/ir"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "getSceneLatexLabels(scene: SceneIR): readonly LatexLabel[]",
-                "parameters": [],
-                "returnType": "readonly LatexLabel[]"
-              },
-              "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "readonly LatexLabel[]",
-                "fields": [
-                  {
-                    "name": "id",
-                    "type": "string"
-                  },
-                  {
-                    "name": "layerId",
-                    "type": "string"
-                  },
-                  {
-                    "name": "at",
-                    "type": "Point2D"
-                  },
-                  {
-                    "name": "text",
-                    "type": "string"
-                  },
-                  {
-                    "name": "latex",
-                    "type": "string"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
-              },
-              "exampleCode": "import { buildConversionChainScene, getSceneLatexLabels } from 'fastinorganicchemistry/ir';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nconst scene = buildConversionChainScene('sulfur');\nconst labels = getSceneLatexLabels(scene);\nreturn {\n  count: labels.length,\n  table: toTable(\n    labels.map((l) => ({ id: l.id, layerId: l.layerId, text: l.text, latex: l.latex })),\n    [\n      { key: 'id', label: 'ID' },\n      { key: 'layerId', label: 'Lớp' },\n      { key: 'text', label: 'Nhãn văn bản' },\n      { key: 'latex', label: 'Biểu thức KaTeX' },\n    ],\n    'Danh sách nhãn KaTeX trích xuất từ chuỗi Sulfur',\n  ),\n};",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
-            },
-            {
-              "id": "fastinorganicchemistry-hittestscene",
-              "groupId": "fastinorganicchemistry-graphics-drivers",
-              "name": "hitTestScene",
-              "title": "hitTestScene(scene, pixelPoint, tolerancePx?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/ir",
-              "exportSubpaths": [
-                "fastinorganicchemistry/ir"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "compute",
-                "targetObject": "hitTestScene"
-              },
-              "summary": "Kiểm tra va chạm tọa độ chuột (px, py) với các hình học trong SceneIR để hỗ trợ tương tác chọn nguyên tử/điểm.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/ir",
-                  "purpose": "Subpath export fastinorganicchemistry/ir"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "hitTestScene(scene: SceneIR, pixelPoint: Point2D, tolerancePx?: number): HitTestResult | null",
-                "parameters": [],
-                "returnType": "HitTestResult | null"
-              },
-              "outputContract": {
-                "kind": "scene-ir",
-                "typeName": "HitTestResult | null",
-                "fields": [
-                  {
-                    "name": "layerId",
-                    "type": "string"
-                  },
-                  {
-                    "name": "primitiveId",
-                    "type": "string"
-                  },
-                  {
-                    "name": "kind",
-                    "type": "ScenePrimitive['kind']"
-                  },
-                  {
-                    "name": "distancePx",
-                    "type": "number"
-                  }
-                ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
-              },
-              "exampleCode": "import { buildCrystalLatticeScene, hitTestScene, toViewportPoint } from 'fastinorganicchemistry/ir';\nconst scene = buildCrystalLatticeScene('BCC');\nconst centerPrim = scene.layers.find((l) => l.id === 'interior-atoms').primitives[0];\nconst px = toViewportPoint(centerPrim.center, scene.viewport);\nconst hit = hitTestScene(scene, px, 20);\nreturn { testedPixel: px, hit };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
-            },
-            {
-              "id": "fastinorganicchemistry-rendersvg",
-              "groupId": "fastinorganicchemistry-graphics-drivers",
-              "name": "renderSvg",
-              "title": "renderSvg(scene, options?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/svg",
-              "exportSubpaths": [
-                "fastinorganicchemistry/svg"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "render",
-                "targetObject": "Svg"
-              },
-              "summary": "Kết xuất SceneIR thành chuỗi XML <svg> thuần không chứa script/inline event, kèm <g data-layer=\"...\">.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/svg) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/svg",
-                  "purpose": "Subpath export fastinorganicchemistry/svg"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "renderSvg(scene: SceneIR, options?: RenderSvgOptions): string",
-                "parameters": [],
-                "returnType": "string"
-              },
-              "outputContract": {
-                "kind": "svg",
-                "typeName": "string",
-                "fields": [],
-                "consumerHint": "Trả về chuỗi <svg> an toàn (không script inline); khuyên dùng SceneIR từ buildScene() khi cần đồng bộ đa nền tảng."
-              },
-              "exampleCode": "import { buildConversionChainScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst scene = buildConversionChainScene('halogen', { theme: 'blueprint-cad' });\nconst svg = renderSvg(scene);\nreturn { scene, svg, byteLength: svg.length };",
-              "exampleCaption": "Đầu vào: tham số mẫu của renderSvg → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
-            },
-            {
-              "id": "fastinorganicchemistry-svgdriver",
-              "groupId": "fastinorganicchemistry-graphics-drivers",
-              "name": "SvgDriver",
-              "title": "SvgDriver",
-              "kind": "class",
-              "subpath": "fastinorganicchemistry/svg",
-              "exportSubpaths": [
-                "fastinorganicchemistry/svg"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "render",
-                "targetObject": "SvgDriver"
-              },
-              "summary": "Đối tượng Driver chuẩn đóng gói hàm renderSvg cho hệ thống kết xuất thống nhất.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/svg) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/svg",
-                  "purpose": "Subpath export fastinorganicchemistry/svg"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "const SvgDriver: { readonly kind: \"SvgDriver\"; readonly name: string; render: typeof renderSvg }",
-                "parameters": []
-              },
-              "outputContract": {
-                "kind": "svg",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Trả về chuỗi <svg> an toàn (không script inline); khuyên dùng SceneIR từ buildScene() khi cần đồng bộ đa nền tảng."
-              },
-              "exampleCode": "import { buildCrystalLatticeScene } from 'fastinorganicchemistry/ir';\nimport { SvgDriver } from 'fastinorganicchemistry/svg';\nconst scene = buildCrystalLatticeScene('HCP', { theme: 'manuscript-parchment' });\nconst svg = SvgDriver.render(scene);\nreturn { driver: SvgDriver.name, scene, svg };",
-              "exampleCaption": "Đầu vào: tham số mẫu của SvgDriver → Đầu ra: SceneIR + chuỗi <svg> minh họa trực quan (xem tab SVG / SceneIR)."
-            }
-          ]
-        },
-        {
-          "id": "fastinorganicchemistry-graphics-tables-io",
-          "name": "Bảng biểu, Đề thi & Tuần tự hóa",
-          "description": "Bảng biến thiên, bảng dữ liệu DataTable, xuất CSV/Markdown và JSON serialization.",
-          "items": [
-            {
-              "id": "fastinorganicchemistry-encodejson",
-              "groupId": "fastinorganicchemistry-graphics-tables-io",
-              "name": "encodeJson",
-              "title": "encodeJson(target)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/serialization",
-              "exportSubpaths": [
-                "fastinorganicchemistry/serialization"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "format",
-                "targetObject": "Json"
-              },
-              "summary": "Đóng gói dữ liệu trong envelope chuẩn { schemaVersion: \"2.0\", package: \"fastinorganicchemistry\", data }, bảo toàn BigInt và số đặc biệt.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/serialization) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/serialization",
-                  "purpose": "Subpath export fastinorganicchemistry/serialization"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "encodeJson<T>(target: T): string",
-                "parameters": [],
-                "returnType": "string"
-              },
-              "outputContract": {
-                "kind": "json",
-                "typeName": "string",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
-              },
-              "exampleCode": "import { encodeJson } from 'fastinorganicchemistry/serialization';\nconst encoded = encodeJson({\n  stoichRatio: { num: 5n, den: 1n },\n  infiniteRatio: Number.POSITIVE_INFINITY,\n  species: 'KMnO4 / FeSO4',\n});\nreturn { encoded, length: encoded.length };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: string (json) bất biến."
-            },
-            {
-              "id": "fastinorganicchemistry-decodejson",
-              "groupId": "fastinorganicchemistry-graphics-tables-io",
-              "name": "decodeJson",
-              "title": "decodeJson(json)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/serialization",
-              "exportSubpaths": [
-                "fastinorganicchemistry/serialization"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "format",
-                "targetObject": "Json"
-              },
-              "summary": "Giải mã chuỗi JSON envelope v2.0, khôi phục chính xác kiểu BigInt, NaN/Infinity và đóng băng kết quả.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/serialization) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/serialization",
-                  "purpose": "Subpath export fastinorganicchemistry/serialization"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "decodeJson<T = unknown>(json: string): T",
-                "parameters": [],
-                "returnType": "T"
-              },
-              "outputContract": {
-                "kind": "json",
-                "typeName": "T",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
-              },
-              "exampleCode": "import { encodeJson, decodeJson } from 'fastinorganicchemistry/serialization';\nconst raw = encodeJson({ ratio: { num: 3n, den: 2n }, limit: Number.POSITIVE_INFINITY });\nconst restored = decodeJson(raw);\nreturn {\n  restored,\n  isBigIntRestored: typeof restored.ratio.num === 'bigint',\n  isFrozen: Object.isFrozen(restored),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: T (json) bất biến."
-            },
-            {
-              "id": "fastinorganicchemistry-totable",
-              "groupId": "fastinorganicchemistry-graphics-tables-io",
-              "name": "toTable",
-              "title": "toTable(rows, columns?, title?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/serialization",
-              "exportSubpaths": [
-                "fastinorganicchemistry/serialization"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "compute",
-                "targetObject": "toTable"
-              },
-              "summary": "Tạo đối tượng DataTable chuẩn bất biến để hiển thị trên tab Table hoặc xuất sang CSV.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/serialization) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/serialization",
-                  "purpose": "Subpath export fastinorganicchemistry/serialization"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "toTable(rows: readonly Record<string, unknown>[], columns?: readonly DataTableColumn[], title?: string): DataTable",
-                "parameters": [],
-                "returnType": "DataTable"
-              },
-              "outputContract": {
-                "kind": "table",
-                "typeName": "DataTable",
-                "fields": [
-                  {
-                    "name": "kind",
-                    "type": "'DataTable'"
-                  },
-                  {
-                    "name": "title",
-                    "type": "string | undefined",
-                    "optional": true
-                  },
-                  {
-                    "name": "columns",
-                    "type": "readonly DataTableColumn[]"
-                  },
-                  {
-                    "name": "rows",
-                    "type": "readonly Readonly<Record<string, string | number | boolean | null>>[]"
-                  }
-                ],
-                "consumerHint": "Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book."
-              },
-              "exampleCode": "import { HALOGEN_DATA } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nreturn toTable(\n  HALOGEN_DATA.map((h) => ({ formula: h.formula, Z: h.atomicNumber, EN: h.electronegativity, E0: h.standardPotentialV })),\n  [\n    { key: 'formula', label: 'Đơn chất' },\n    { key: 'Z', label: 'Z', align: 'right' },\n    { key: 'EN', label: 'Độ âm điện', align: 'right' },\n    { key: 'E0', label: 'E° (V)', align: 'right' },\n  ],\n  'Bảng tóm tắt nhóm VIIA',\n);",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
-            },
-            {
-              "id": "fastinorganicchemistry-tocsv",
-              "groupId": "fastinorganicchemistry-graphics-tables-io",
-              "name": "toCsv",
-              "title": "toCsv(source)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/serialization",
-              "exportSubpaths": [
-                "fastinorganicchemistry/serialization"
-              ],
-              "entryPointRole": "core",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "format",
-                "targetObject": "toCsv"
-              },
-              "summary": "Xuất DataTable hoặc mảng đối tượng sang chuỗi CSV chuẩn RFC 4180.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/serialization) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/serialization",
-                  "purpose": "Subpath export fastinorganicchemistry/serialization"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "toCsv(source: DataTable | readonly Record<string, unknown>[]): string",
-                "parameters": [],
-                "returnType": "string"
-              },
-              "outputContract": {
-                "kind": "table",
-                "typeName": "string",
-                "fields": [
-                  {
-                    "name": "kind",
-                    "type": "'table'"
-                  },
-                  {
-                    "name": "columns",
-                    "type": "readonly TableColumn[]"
-                  },
-                  {
-                    "name": "rows",
-                    "type": "readonly Record<string, unknown>[]"
-                  }
-                ],
-                "consumerHint": "Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book."
-              },
-              "exampleCode": "import { FLAME_TEST_COLORS } from 'fastinorganicchemistry';\nimport { toCsv } from 'fastinorganicchemistry/serialization';\nconst csv = toCsv(FLAME_TEST_COLORS);\nreturn { csv, lineCount: csv.split('\\n').length };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "fastinorganicchemistry-sdk",
-      "scope": "public",
-      "pillarKind": "sdk",
-      "name": "3. Hạ tầng SDK & Hợp đồng Kiểu",
-      "description": "Cấu hình, bộ 12 Theme WCAG, lớp lỗi chuẩn hóa và hợp đồng TypeScript.",
-      "groups": [
-        {
-          "id": "fastinorganicchemistry-sdk-config",
-          "name": "Ngữ cảnh, Hằng số & Cấu hình",
-          "description": "Khởi tạo Context/Workspace, phiên bản, hằng số vật lý/hóa học và cấu hình toàn cục.",
-          "items": [
-            {
-              "id": "fastinorganicchemistry-version",
-              "groupId": "fastinorganicchemistry-sdk-config",
-              "name": "VERSION",
-              "title": "VERSION",
-              "kind": "const",
-              "subpath": "fastinorganicchemistry",
-              "exportSubpaths": [
-                "fastinorganicchemistry"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "sdk",
-                "targetObject": "VERSION"
-              },
-              "summary": "Chuỗi phiên bản ngữ nghĩa hiện tại của gói fastinorganicchemistry (\"2.0.0\").",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry",
-                  "purpose": "Subpath export fastinorganicchemistry"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "const VERSION: \"2.0.0\"",
-                "parameters": [],
-                "returnType": "readonly constant"
-              },
-              "outputContract": {
-                "kind": "json",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
-              },
-              "exampleCode": "import { VERSION, VERSION_DATE } from 'fastinorganicchemistry';\nreturn { version: VERSION, releaseDate: VERSION_DATE };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (json) bất biến."
-            },
-            {
-              "id": "fastinorganicchemistry-version-date",
-              "groupId": "fastinorganicchemistry-sdk-config",
-              "name": "VERSION_DATE",
-              "title": "VERSION_DATE",
-              "kind": "const",
-              "subpath": "fastinorganicchemistry",
-              "exportSubpaths": [
-                "fastinorganicchemistry"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "sdk",
-                "targetObject": "VERSION_DATE"
-              },
-              "summary": "Ngày phát hành chuẩn ISO (YYYY-MM-DD) của bản build hiện tại.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry",
-                  "purpose": "Subpath export fastinorganicchemistry"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "const VERSION_DATE: \"2026-12-12\"",
-                "parameters": [],
-                "returnType": "readonly constant"
-              },
-              "outputContract": {
-                "kind": "json",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
-              },
-              "exampleCode": "import { VERSION_DATE } from 'fastinorganicchemistry';\nreturn { versionDate: VERSION_DATE };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (json) bất biến."
-            },
-            {
-              "id": "fastinorganicchemistry-requireversion",
-              "groupId": "fastinorganicchemistry-sdk-config",
-              "name": "requireVersion",
-              "title": "requireVersion(minVersion)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry",
-              "exportSubpaths": [
-                "fastinorganicchemistry"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "sdk",
-                "targetObject": "requireVersion"
-              },
-              "summary": "Kiểm định phiên bản hiện tại đạt ít nhất minVersion; ném lỗi chuẩn nếu không đạt.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry",
-                  "purpose": "Subpath export fastinorganicchemistry"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "requireVersion(minVersion: string): boolean",
-                "parameters": [],
-                "returnType": "boolean"
-              },
-              "outputContract": {
-                "kind": "boolean",
-                "typeName": "boolean",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
-              },
-              "exampleCode": "import { requireVersion, VERSION } from 'fastinorganicchemistry';\nconst compatible = requireVersion('2.0.0');\nreturn { currentVersion: VERSION, minRequired: '2.0.0', compatible };",
-              "exampleCaption": "Đầu vào: đối tượng/giá trị kiểm tra → Đầu ra: boolean (true/false) xác định."
-            },
-            {
-              "id": "fastinorganicchemistry-configureglobal",
-              "groupId": "fastinorganicchemistry-sdk-config",
-              "name": "configureGlobal",
-              "title": "configureGlobal(options)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry",
-              "exportSubpaths": [
-                "fastinorganicchemistry"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "sdk",
-                "targetObject": "configureGlobal"
-              },
-              "summary": "Thiết lập cấu hình mặc định toàn cục (locale, theme, tolerance, precision).",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry",
-                  "purpose": "Subpath export fastinorganicchemistry"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "configureGlobal(options: GlobalSetupOptions): Readonly<GlobalSetup>",
-                "parameters": [],
-                "returnType": "InternalGlobalSetup"
-              },
-              "outputContract": {
-                "kind": "json",
-                "typeName": "InternalGlobalSetup",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
-              },
-              "exampleCode": "import { configureGlobal } from 'fastinorganicchemistry';\nconst setup = configureGlobal({ locale: 'vi', theme: 'sgk-vietnam', precision: 4 });\nreturn setup;",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: InternalGlobalSetup (json) bất biến."
-            },
-            {
-              "id": "fastinorganicchemistry-getglobalsetup",
-              "groupId": "fastinorganicchemistry-sdk-config",
-              "name": "getGlobalSetup",
-              "title": "getGlobalSetup()",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry",
-              "exportSubpaths": [
-                "fastinorganicchemistry"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "sdk",
-                "targetObject": "GlobalSetup"
-              },
-              "summary": "Trả về bản chụp bất biến của cấu hình toàn cục hiện hành.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry",
-                  "purpose": "Subpath export fastinorganicchemistry"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "getGlobalSetup(): Readonly<GlobalSetup>",
-                "parameters": [],
-                "returnType": "InternalGlobalSetup"
-              },
-              "outputContract": {
-                "kind": "json",
-                "typeName": "InternalGlobalSetup",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
-              },
-              "exampleCode": "import { getGlobalSetup } from 'fastinorganicchemistry';\nreturn getGlobalSetup();",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: InternalGlobalSetup (json) bất biến."
-            },
-            {
-              "id": "fastinorganicchemistry-createcontext",
-              "groupId": "fastinorganicchemistry-sdk-config",
-              "name": "createContext",
-              "title": "createContext(options?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry",
-              "exportSubpaths": [
-                "fastinorganicchemistry"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "sdk",
-                "targetObject": "Context"
-              },
-              "summary": "Khởi tạo đối tượng ngữ cảnh cục bộ bất biến FastInorganicChemistryContext.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry",
-                  "purpose": "Subpath export fastinorganicchemistry"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "createContext(options?: GlobalSetupOptions): FastInorganicChemistryContext",
-                "parameters": [],
-                "returnType": "FastInorganicChemistryContext"
-              },
-              "outputContract": {
-                "kind": "json",
-                "typeName": "FastInorganicChemistryContext",
-                "fields": [
-                  {
-                    "name": "kind",
-                    "type": "'FastInorganicChemistryContext'"
-                  },
-                  {
-                    "name": "locale",
-                    "type": "Locale"
-                  },
-                  {
-                    "name": "theme",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "tolerance",
-                    "type": "number"
-                  },
-                  {
-                    "name": "seed",
-                    "type": "number | null"
-                  },
-                  {
-                    "name": "angleUnit",
-                    "type": "AngleUnit"
-                  },
-                  {
-                    "name": "precision",
-                    "type": "number"
-                  }
-                ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
-              },
-              "exampleCode": "import { createContext } from 'fastinorganicchemistry';\nconst ctx = createContext({ locale: 'vi', theme: 'nordic-textbook', precision: 5 });\nreturn { ctx, isFrozen: Object.isFrozen(ctx) };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FastInorganicChemistryContext (json) bất biến."
-            },
-            {
-              "id": "fastinorganicchemistry-defaultcontext",
-              "groupId": "fastinorganicchemistry-sdk-config",
-              "name": "defaultContext",
-              "title": "defaultContext",
-              "kind": "const",
-              "subpath": "fastinorganicchemistry",
-              "exportSubpaths": [
-                "fastinorganicchemistry"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "sdk",
-                "targetObject": "defaultContext"
-              },
-              "summary": "Ngữ cảnh mặc định đóng băng sẵn dùng cho các phép tính chuẩn.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry",
-                  "purpose": "Subpath export fastinorganicchemistry"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "const defaultContext: FastInorganicChemistryContext",
-                "parameters": [],
-                "returnType": "readonly constant"
-              },
-              "outputContract": {
-                "kind": "json",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
-              },
-              "exampleCode": "import { defaultContext } from 'fastinorganicchemistry';\nreturn defaultContext;",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: readonly constant (json) bất biến."
-            },
-            {
-              "id": "fastinorganicchemistry-inorganic-substances",
-              "groupId": "fastinorganicchemistry-sdk-config",
-              "name": "INORGANIC_SUBSTANCES",
-              "title": "INORGANIC_SUBSTANCES",
-              "kind": "const",
-              "subpath": "fastinorganicchemistry",
-              "exportSubpaths": [
-                "fastinorganicchemistry"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "sdk",
-                "targetObject": "INORGANIC_SUBSTANCES"
-              },
-              "summary": "Danh mục chuẩn các đơn chất, khí, kết tủa, ion dung dịch và hợp chất vô cơ kèm màu sắc và khối lượng mol.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry",
-                  "purpose": "Subpath export fastinorganicchemistry"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "const INORGANIC_SUBSTANCES: readonly SubstanceReferenceRecord[]",
-                "parameters": [],
-                "returnType": "readonly constant"
-              },
-              "outputContract": {
-                "kind": "metrics",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
-              },
-              "exampleCode": "import { INORGANIC_SUBSTANCES } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nconst precipitates = INORGANIC_SUBSTANCES.filter((s) => s.category === 'precipitate');\nreturn {\n  totalSubstances: INORGANIC_SUBSTANCES.length,\n  table: toTable(\n    precipitates.map((p) => ({ formula: p.formula, name: p.name, color: p.color, M: p.molarMass })),\n    [\n      { key: 'formula', label: 'Công thức' },\n      { key: 'name', label: 'Tên gọi' },\n      { key: 'color', label: 'Màu sắc' },\n      { key: 'M', label: 'M (g/mol)', align: 'right' },\n    ],\n    'Danh mục kết tủa vô cơ chuẩn',\n  ),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
-            },
-            {
-              "id": "fastinorganicchemistry-flame-test-colors",
-              "groupId": "fastinorganicchemistry-sdk-config",
-              "name": "FLAME_TEST_COLORS",
-              "title": "FLAME_TEST_COLORS",
-              "kind": "const",
-              "subpath": "fastinorganicchemistry",
-              "exportSubpaths": [
-                "fastinorganicchemistry"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "sdk",
-                "targetObject": "FLAME_TEST_COLORS"
-              },
-              "summary": "Bảng màu ngọn lửa đặc trưng khi đốt muối kim loại kiềm, kiềm thổ và đồng.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry",
-                  "purpose": "Subpath export fastinorganicchemistry"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "const FLAME_TEST_COLORS: readonly FlameColorRecord[]",
-                "parameters": [],
-                "returnType": "readonly constant"
-              },
-              "outputContract": {
-                "kind": "metrics",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
-              },
-              "exampleCode": "import { FLAME_TEST_COLORS } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nreturn {\n  count: FLAME_TEST_COLORS.length,\n  table: toTable(FLAME_TEST_COLORS, [\n    { key: 'symbol', label: 'Kim loại' },\n    { key: 'ion', label: 'Ion' },\n    { key: 'colorVi', label: 'Màu ngọn lửa' },\n    { key: 'wavelengthNm', label: 'λ (nm)', align: 'right' },\n    { key: 'colorHex', label: 'Mã Hex' },\n  ], 'Màu ngọn lửa kim loại kiềm & kiềm thổ'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
-            },
-            {
-              "id": "fastinorganicchemistry-standard-electrode-potentials",
-              "groupId": "fastinorganicchemistry-sdk-config",
-              "name": "STANDARD_ELECTRODE_POTENTIALS",
-              "title": "STANDARD_ELECTRODE_POTENTIALS",
-              "kind": "const",
-              "subpath": "fastinorganicchemistry",
-              "exportSubpaths": [
-                "fastinorganicchemistry"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "sdk",
-                "targetObject": "STANDARD_ELECTRODE_POTENTIALS"
-              },
-              "summary": "Dãy thế điện cực chuẩn E° (V) sắp xếp tăng dần từ Li⁺/Li (-3.04 V) đến Au³⁺/Au (+1.50 V).",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry",
-                  "purpose": "Subpath export fastinorganicchemistry"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "const STANDARD_ELECTRODE_POTENTIALS: readonly ElectrodePotentialRecord[]",
-                "parameters": [],
-                "returnType": "readonly constant"
-              },
-              "outputContract": {
-                "kind": "metrics",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
-              },
-              "exampleCode": "import { STANDARD_ELECTRODE_POTENTIALS } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nreturn {\n  couples: STANDARD_ELECTRODE_POTENTIALS.length,\n  table: toTable(STANDARD_ELECTRODE_POTENTIALS, [\n    { key: 'couple', label: 'Cặp oxi hóa–khử' },\n    { key: 'potentialV', label: 'E° (V)', align: 'right' },\n    { key: 'electrons', label: 'Số e', align: 'right' },\n    { key: 'group', label: 'Nhóm hoạt động' },\n  ], 'Dãy thế điện cực chuẩn kim loại'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
-            },
-            {
-              "id": "fastinorganicchemistry-metals-database",
-              "groupId": "fastinorganicchemistry-sdk-config",
-              "name": "METALS_DATABASE",
-              "title": "METALS_DATABASE",
-              "kind": "const",
-              "subpath": "fastinorganicchemistry",
-              "exportSubpaths": [
-                "fastinorganicchemistry"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "sdk",
-                "targetObject": "METALS_DATABASE"
-              },
-              "summary": "Cơ sở dữ liệu 18 kim loại phổ biến (nguyên tử khối, hóa trị, kiểu mạng tinh thể, mật độ, thụ động hóa, phương pháp tách).",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry",
-                  "purpose": "Subpath export fastinorganicchemistry"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "const METALS_DATABASE: Readonly<Record<string, MetalDatabaseEntry>>",
-                "parameters": [],
-                "returnType": "readonly constant"
-              },
-              "outputContract": {
-                "kind": "metrics",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
-              },
-              "exampleCode": "import { METALS_DATABASE } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nconst rows = Object.values(METALS_DATABASE);\nreturn {\n  metalCount: rows.length,\n  table: toTable(rows, [\n    { key: 'symbol', label: 'Ký hiệu' },\n    { key: 'atomicMass', label: 'M (g/mol)', align: 'right' },\n    { key: 'lattice', label: 'Mạng tinh thể' },\n    { key: 'densityGcm3', label: 'D (g/cm³)', align: 'right' },\n    { key: 'extractionMethod', label: 'Phương pháp tách' },\n  ], 'Cơ sở dữ liệu kim loại'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
-            },
-            {
-              "id": "fastinorganicchemistry-halogen-data",
-              "groupId": "fastinorganicchemistry-sdk-config",
-              "name": "HALOGEN_DATA",
-              "title": "HALOGEN_DATA",
-              "kind": "const",
-              "subpath": "fastinorganicchemistry",
-              "exportSubpaths": [
-                "fastinorganicchemistry"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "sdk",
-                "targetObject": "HALOGEN_DATA"
-              },
-              "summary": "Dữ liệu chuẩn 4 đơn chất nhóm VIIA (F₂, Cl₂, Br₂, I₂): trạng thái, màu sắc, nhiệt độ sôi, độ âm điện, thế điện cực.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry",
-                  "purpose": "Subpath export fastinorganicchemistry"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "const HALOGEN_DATA: readonly HalogenElementRecord[]",
-                "parameters": [],
-                "returnType": "readonly constant"
-              },
-              "outputContract": {
-                "kind": "metrics",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
-              },
-              "exampleCode": "import { HALOGEN_DATA } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nreturn {\n  table: toTable(HALOGEN_DATA, [\n    { key: 'formula', label: 'Đơn chất' },\n    { key: 'stateAt25C', label: 'Trạng thái (25°C)' },\n    { key: 'colorVi', label: 'Màu sắc' },\n    { key: 'boilingPointC', label: 't° sôi (°C)', align: 'right' },\n    { key: 'standardPotentialV', label: 'E° (V)', align: 'right' },\n  ], 'Thông số đơn chất nhóm VIIA'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
-            },
-            {
-              "id": "fastinorganicchemistry-transition-metals-3d",
-              "groupId": "fastinorganicchemistry-sdk-config",
-              "name": "TRANSITION_METALS_3D",
-              "title": "TRANSITION_METALS_3D",
-              "kind": "const",
-              "subpath": "fastinorganicchemistry",
-              "exportSubpaths": [
-                "fastinorganicchemistry"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "sdk",
-                "targetObject": "TRANSITION_METALS_3D"
-              },
-              "summary": "Dữ liệu 10 nguyên tố dãy chuyển tiếp thứ nhất từ Sc (Z=21) đến Zn (Z=30) kèm cấu hình electron và màu ion.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry",
-                  "purpose": "Subpath export fastinorganicchemistry"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "const TRANSITION_METALS_3D: readonly TransitionMetalRecord[]",
-                "parameters": [],
-                "returnType": "readonly constant"
-              },
-              "outputContract": {
-                "kind": "metrics",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
-              },
-              "exampleCode": "import { TRANSITION_METALS_3D } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nreturn {\n  table: toTable(\n    TRANSITION_METALS_3D.map((m) => ({\n      Z: m.atomicNumber,\n      symbol: m.symbol,\n      shortConfig: m.shortConfig,\n      isException: m.isException ? 'Có' : 'Không',\n      oxidationStates: m.oxidationStates.map((s) => '+' + s).join(', '),\n    })),\n    [\n      { key: 'Z', label: 'Z', align: 'right' },\n      { key: 'symbol', label: 'Nguyên tố' },\n      { key: 'shortConfig', label: 'Cấu hình thu gọn' },\n      { key: 'isException', label: 'Ngoại lệ' },\n      { key: 'oxidationStates', label: 'Số oxi hóa phổ biến' },\n    ],\n    'Kim loại chuyển tiếp dãy thứ nhất (Sc – Zn)',\n  ),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
-            },
-            {
-              "id": "fastinorganicchemistry-solubility-matrix",
-              "groupId": "fastinorganicchemistry-sdk-config",
-              "name": "SOLUBILITY_MATRIX",
-              "title": "SOLUBILITY_MATRIX",
-              "kind": "const",
-              "subpath": "fastinorganicchemistry",
-              "exportSubpaths": [
-                "fastinorganicchemistry"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "sdk",
-                "targetObject": "SOLUBILITY_MATRIX"
-              },
-              "summary": "Bảng tính tan hai chiều giữa 13 cation và 9 anion vô cơ phổ biến.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry",
-                  "purpose": "Subpath export fastinorganicchemistry"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "const SOLUBILITY_MATRIX: Readonly<Record<string, Readonly<Record<string, SolubilityClass>>>>",
-                "parameters": [],
-                "returnType": "readonly constant"
-              },
-              "outputContract": {
-                "kind": "metrics",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
-              },
-              "exampleCode": "import { SOLUBILITY_MATRIX } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nconst rows = Object.entries(SOLUBILITY_MATRIX).map(([cation, map]) => ({\n  cation,\n  'Cl-': map['Cl-'],\n  'SO4^2-': map['SO4^2-'],\n  'CO3^2-': map['CO3^2-'],\n  'OH-': map['OH-'],\n}));\nreturn {\n  cationsCount: rows.length,\n  table: toTable(rows, [\n    { key: 'cation', label: 'Cation' },\n    { key: 'Cl-', label: 'Cl⁻' },\n    { key: 'SO4^2-', label: 'SO₄²⁻' },\n    { key: 'CO3^2-', label: 'CO₃²⁻' },\n    { key: 'OH-', label: 'OH⁻' },\n  ], 'Trích lục Bảng tính tan Vô cơ'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
-            }
-          ]
-        },
-        {
-          "id": "fastinorganicchemistry-sdk-themes",
-          "name": "Theme & Màu sắc WCAG",
-          "description": "12 bộ theme chuẩn, tùy biến theo scope, kiểm tra tương phản WCAG và xuất biến CSS.",
-          "items": [
-            {
-              "id": "fastinorganicchemistry-relativeluminance",
-              "groupId": "fastinorganicchemistry-sdk-themes",
-              "name": "relativeLuminance",
-              "title": "relativeLuminance(hexColor)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/themes",
-              "exportSubpaths": [
-                "fastinorganicchemistry/themes"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "theme",
-                "targetObject": "relativeLuminance"
-              },
-              "summary": "Tính độ chói tương đối theo chuẩn W3C WCAG 2.1 (0 cho đen tuyệt đối, 1 cho trắng tuyệt đối).",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/themes",
-                  "purpose": "Subpath export fastinorganicchemistry/themes"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "relativeLuminance(hexColor: string): number",
-                "parameters": [],
-                "returnType": "number"
-              },
-              "outputContract": {
-                "kind": "theme",
-                "typeName": "number",
-                "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
-              },
-              "exampleCode": "import { relativeLuminance } from 'fastinorganicchemistry/themes';\nreturn {\n  white: relativeLuminance('#FFFFFF'),\n  cobalt: relativeLuminance('#1D4ED8'),\n  slateInk: relativeLuminance('#0F172A'),\n};",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
-            },
-            {
-              "id": "fastinorganicchemistry-contrastratio",
-              "groupId": "fastinorganicchemistry-sdk-themes",
-              "name": "contrastRatio",
-              "title": "contrastRatio(foregroundHex, backgroundHex)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/themes",
-              "exportSubpaths": [
-                "fastinorganicchemistry/themes"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "theme",
-                "targetObject": "contrastRatio"
-              },
-              "summary": "Tính tỷ số tương phản WCAG 2.1 trong khoảng [1, 21] giữa hai mã màu hex.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/themes",
-                  "purpose": "Subpath export fastinorganicchemistry/themes"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "contrastRatio(foregroundHex: string, backgroundHex: string): number",
-                "parameters": [],
-                "returnType": "number"
-              },
-              "outputContract": {
-                "kind": "theme",
-                "typeName": "number",
-                "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
-              },
-              "exampleCode": "import { contrastRatio, getTheme } from 'fastinorganicchemistry/themes';\nconst t = getTheme('sgk-vietnam');\nreturn {\n  theme: t,\n  inkOnCanvas: contrastRatio(t.slots.ink, t.slots.canvas),\n  primaryOnCanvas: contrastRatio(t.slots.primary, t.slots.canvas),\n  accentOnCanvas: contrastRatio(t.slots.accent, t.slots.canvas),\n};",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
-            },
-            {
-              "id": "fastinorganicchemistry-iswcagaa",
-              "groupId": "fastinorganicchemistry-sdk-themes",
-              "name": "isWcagAA",
-              "title": "isWcagAA(foregroundHex, backgroundHex, largeText?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/themes",
-              "exportSubpaths": [
-                "fastinorganicchemistry/themes"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "theme",
-                "targetObject": "WcagAA"
-              },
-              "summary": "Kiểm tra cặp màu có đạt chuẩn WCAG AA (>= 4.5 cho chữ thường, >= 3.0 cho chữ lớn) hay không.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/themes",
-                  "purpose": "Subpath export fastinorganicchemistry/themes"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "isWcagAA(foregroundHex: string, backgroundHex: string, largeText?: boolean): boolean",
-                "parameters": [],
-                "returnType": "boolean"
-              },
-              "outputContract": {
-                "kind": "boolean",
-                "typeName": "boolean",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
-              },
-              "exampleCode": "import { isWcagAA, THEME_IDS, getTheme } from 'fastinorganicchemistry/themes';\nconst allPass = THEME_IDS.every((id) => {\n  const t = getTheme(id);\n  return isWcagAA(t.slots.ink, t.slots.canvas);\n});\nreturn { checkedThemes: THEME_IDS.length, allPassWcagAA: allPass };",
-              "exampleCaption": "Đầu vào: đối tượng/giá trị kiểm tra → Đầu ra: boolean (true/false) xác định."
-            },
-            {
-              "id": "fastinorganicchemistry-gettheme",
-              "groupId": "fastinorganicchemistry-sdk-themes",
-              "name": "getTheme",
-              "title": "getTheme(id)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/themes",
-              "exportSubpaths": [
-                "fastinorganicchemistry/themes"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "theme",
-                "targetObject": "Theme"
-              },
-              "summary": "Lấy đặc tả ThemeSpec theo ThemeId; ném lỗi NOT_FOUND nếu ID không hợp lệ.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/themes",
-                  "purpose": "Subpath export fastinorganicchemistry/themes"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "getTheme(id: ThemeId): ThemeSpec",
-                "parameters": [],
-                "returnType": "ThemeSpec"
-              },
-              "outputContract": {
-                "kind": "theme",
-                "typeName": "ThemeSpec",
-                "fields": [
-                  {
-                    "name": "id",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "meta",
-                    "type": "ThemeMeta"
-                  },
-                  {
-                    "name": "showBackground",
-                    "type": "boolean"
-                  },
-                  {
-                    "name": "slots",
-                    "type": "ThemeSlots"
-                  }
-                ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
-              },
-              "exampleCode": "import { getTheme } from 'fastinorganicchemistry/themes';\nreturn getTheme('blueprint-cad');",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
-            },
-            {
-              "id": "fastinorganicchemistry-definetheme",
-              "groupId": "fastinorganicchemistry-sdk-themes",
-              "name": "defineTheme",
-              "title": "defineTheme (fastinorganicchemistry/themes)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/themes",
-              "exportSubpaths": [
-                "fastinorganicchemistry/themes"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "theme",
-                "targetObject": "defineTheme"
-              },
-              "summary": "Đăng ký hoặc mở rộng một ThemeSpec tùy biến bất biến theo id.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/themes",
-                  "purpose": "Subpath export fastinorganicchemistry/themes"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "defineTheme(id: string, spec: ThemeSpec): ThemeSpec",
-                "parameters": [],
-                "returnType": "ThemeSpec"
-              },
-              "outputContract": {
-                "kind": "theme",
-                "typeName": "ThemeSpec",
-                "fields": [
-                  {
-                    "name": "id",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "meta",
-                    "type": "ThemeMeta"
-                  },
-                  {
-                    "name": "showBackground",
-                    "type": "boolean"
-                  },
-                  {
-                    "name": "slots",
-                    "type": "ThemeSlots"
-                  }
-                ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
-              },
-              "exampleCode": "import { defineTheme, getTheme } from 'fastinorganicchemistry/themes';\n\nconst base = getTheme('sgk-vietnam');\nconst custom = defineTheme('chem-lab-indigo', {\n  ...base,\n  slots: { ...base.slots, primary: '#3730A3', accent: '#047857' },\n});\nreturn { id: custom.id, primary: custom.slots.primary, accent: custom.slots.accent };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
-            },
-            {
-              "id": "fastinorganicchemistry-resolvetheme",
-              "groupId": "fastinorganicchemistry-sdk-themes",
-              "name": "resolveTheme",
-              "title": "resolveTheme(idOrSpec?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/themes",
-              "exportSubpaths": [
-                "fastinorganicchemistry/themes"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "theme",
-                "targetObject": "resolveTheme"
-              },
-              "summary": "Chuẩn hóa đầu vào undefined / ThemeId / ThemeSpec thành đối tượng ThemeSpec hoàn chỉnh.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/themes",
-                  "purpose": "Subpath export fastinorganicchemistry/themes"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "resolveTheme(idOrSpec?: ThemeId | ThemeSpec): ThemeSpec",
-                "parameters": []
-              },
-              "outputContract": {
-                "kind": "theme",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
-              },
-              "exampleCode": "import { resolveTheme } from 'fastinorganicchemistry/themes';\nreturn resolveTheme('chalkboard-atelier');",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
-            },
-            {
-              "id": "fastinorganicchemistry-withtheme",
-              "groupId": "fastinorganicchemistry-sdk-themes",
-              "name": "withTheme",
-              "title": "withTheme (fastinorganicchemistry/themes)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/themes",
-              "exportSubpaths": [
-                "fastinorganicchemistry/themes"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "theme",
-                "targetObject": "withTheme"
-              },
-              "summary": "Thực thi callback trong phạm vi một theme chỉ định và tự khôi phục stack sau khi xong.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/themes",
-                  "purpose": "Subpath export fastinorganicchemistry/themes"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "withTheme<T>(themeOrId: ThemeId | ThemeSpec | string, fn: (active: ThemeSpec) => T): T",
-                "parameters": [],
-                "returnType": "T"
-              },
-              "outputContract": {
-                "kind": "theme",
-                "typeName": "T",
-                "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
-              },
-              "exampleCode": "import { withTheme } from 'fastinorganicchemistry/themes';\n\nconst scoped = withTheme('blueprint-cad', (active) => ({\n  themeId: active.id,\n  mode: active.meta.mode,\n  canvas: active.slots.canvas,\n}));\nreturn scoped;",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
-            },
-            {
-              "id": "fastinorganicchemistry-resolvecontrastsafecolor",
-              "groupId": "fastinorganicchemistry-sdk-themes",
-              "name": "resolveContrastSafeColor",
-              "title": "resolveContrastSafeColor (fastinorganicchemistry/themes)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/themes",
-              "exportSubpaths": [
-                "fastinorganicchemistry/themes"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "theme",
-                "targetObject": "resolveContrastSafeColor"
-              },
-              "summary": "Chọn màu chữ/nét đạt ngưỡng tương phản WCAG (>= 4.5) trên nền cho trước.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/themes",
-                  "purpose": "Subpath export fastinorganicchemistry/themes"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "resolveContrastSafeColor(preferred: string, fallback: string, background: string, minRatio?: number): string",
-                "parameters": [],
-                "returnType": "string"
-              },
-              "outputContract": {
-                "kind": "theme",
-                "typeName": "string",
-                "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
-              },
-              "exampleCode": "import { resolveContrastSafeColor, contrastRatio } from 'fastinorganicchemistry/themes';\n\nconst chosen = resolveContrastSafeColor('#CBD5E1', '#0F172A', '#FFFFFF', 4.5);\nreturn { chosen, ratio: contrastRatio(chosen, '#FFFFFF') };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
-            },
-            {
-              "id": "fastinorganicchemistry-tothemecssvars",
-              "groupId": "fastinorganicchemistry-sdk-themes",
-              "name": "toThemeCssVars",
-              "title": "toThemeCssVars (fastinorganicchemistry/themes)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/themes",
-              "exportSubpaths": [
-                "fastinorganicchemistry/themes"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "theme",
-                "targetObject": "toThemeCssVars"
-              },
-              "summary": "Chuyển đổi ThemeSpec thành bản đồ CSS custom properties (--fc-*) bất biến.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/themes",
-                  "purpose": "Subpath export fastinorganicchemistry/themes"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "toThemeCssVars(themeOrId?: ThemeId | ThemeSpec | string): Readonly<Record<string, string>>",
-                "parameters": [],
-                "returnType": "Readonly<Record<string, string>>"
-              },
-              "outputContract": {
-                "kind": "theme",
-                "typeName": "Readonly<Record<string, string>>",
-                "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
-              },
-              "exampleCode": "import { toThemeCssVars } from 'fastinorganicchemistry/themes';\n\nconst vars = toThemeCssVars('nordic-textbook');\nreturn { canvas: vars['--fc-canvas'], ink: vars['--fc-ink'], primary: vars['--fc-primary'] };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
-            },
-            {
-              "id": "fastinorganicchemistry-listthemes",
-              "groupId": "fastinorganicchemistry-sdk-themes",
-              "name": "listThemes",
-              "title": "listThemes(mode?)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/themes",
-              "exportSubpaths": [
-                "fastinorganicchemistry/themes"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "theme",
-                "targetObject": "listThemes"
-              },
-              "summary": "Liệt kê toàn bộ 12 theme hoặc lọc riêng theo chế độ \"light\" (7) / \"dark\" (5).",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/themes",
-                  "purpose": "Subpath export fastinorganicchemistry/themes"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "listThemes(mode?: \"light\" | \"dark\"): readonly ThemeSpec[]",
-                "parameters": [],
-                "returnType": "readonly ThemeSpec[]"
-              },
-              "outputContract": {
-                "kind": "theme",
-                "typeName": "readonly ThemeSpec[]",
-                "fields": [
-                  {
-                    "name": "id",
-                    "type": "ThemeId"
-                  },
-                  {
-                    "name": "meta",
-                    "type": "ThemeMeta"
-                  },
-                  {
-                    "name": "showBackground",
-                    "type": "boolean"
-                  },
-                  {
-                    "name": "slots",
-                    "type": "ThemeSlots"
-                  }
-                ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
-              },
-              "exampleCode": "import { listThemes } from 'fastinorganicchemistry/themes';\nconst darkThemes = listThemes('dark');\nreturn {\n  lightCount: listThemes('light').length,\n  darkCount: darkThemes.length,\n  theme: darkThemes[0],\n  darkIds: darkThemes.map((t) => t.id),\n};",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
-            },
-            {
-              "id": "fastinorganicchemistry-theme-ids",
-              "groupId": "fastinorganicchemistry-sdk-themes",
-              "name": "THEME_IDS",
-              "title": "THEME_IDS",
-              "kind": "const",
-              "subpath": "fastinorganicchemistry/themes",
-              "exportSubpaths": [
-                "fastinorganicchemistry/themes"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "theme",
-                "targetObject": "_IDS"
-              },
-              "summary": "Danh sách bất biến gồm đúng 12 định danh ThemeId chuẩn hệ sinh thái.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/themes",
-                  "purpose": "Subpath export fastinorganicchemistry/themes"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "const THEME_IDS: readonly ThemeId[]",
-                "parameters": [],
-                "returnType": "readonly constant"
-              },
-              "outputContract": {
-                "kind": "theme",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
-              },
-              "exampleCode": "import { THEME_IDS, getTheme, contrastRatio } from 'fastinorganicchemistry/themes';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nconst rows = THEME_IDS.map((id) => {\n  const t = getTheme(id);\n  return {\n    id,\n    name: t.meta.name,\n    mode: t.meta.mode,\n    inkCanvasContrast: contrastRatio(t.slots.ink, t.slots.canvas),\n    wcagAA: contrastRatio(t.slots.ink, t.slots.canvas) >= 4.5 ? 'PASS' : 'FAIL',\n  };\n});\nreturn {\n  count: THEME_IDS.length,\n  table: toTable(rows, [\n    { key: 'id', label: 'ThemeId' },\n    { key: 'name', label: 'Tên hiển thị' },\n    { key: 'mode', label: 'Chế độ' },\n    { key: 'inkCanvasContrast', label: 'Tương phản', align: 'right' },\n    { key: 'wcagAA', label: 'WCAG AA' },\n  ], 'Kiểm định WCAG AA của 12 ThemeId chuẩn'),\n};",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
-            },
-            {
-              "id": "fastinorganicchemistry-themes",
-              "groupId": "fastinorganicchemistry-sdk-themes",
-              "name": "THEMES",
-              "title": "THEMES",
-              "kind": "const",
-              "subpath": "fastinorganicchemistry/themes",
-              "exportSubpaths": [
-                "fastinorganicchemistry/themes"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "theme",
-                "targetObject": "readonly constant"
-              },
-              "summary": "Bản đồ bất biến chứa toàn bộ 12 ThemeSpec (slots màu & metadata).",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/themes",
-                  "purpose": "Subpath export fastinorganicchemistry/themes"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "const THEMES: Readonly<Record<ThemeId, ThemeSpec>>",
-                "parameters": [],
-                "returnType": "readonly constant"
-              },
-              "outputContract": {
-                "kind": "theme",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
-              },
-              "exampleCode": "import { THEMES } from 'fastinorganicchemistry/themes';\nreturn { theme: THEMES['sgk-vietnam'], totalThemes: Object.keys(THEMES).length };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
-            }
-          ]
-        },
-        {
-          "id": "fastinorganicchemistry-sdk-errors",
-          "name": "Lỗi, Kiểm định & Chẩn đoán",
-          "description": "Lớp lỗi chuẩn hóa, mã lỗi, kiểm định payload và chẩn đoán.",
-          "items": [
-            {
-              "id": "fastinorganicchemistry-isfastinorganicchemistryerror",
-              "groupId": "fastinorganicchemistry-sdk-errors",
-              "name": "isFastInorganicChemistryError",
-              "title": "isFastInorganicChemistryError(value)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/errors",
-              "exportSubpaths": [
-                "fastinorganicchemistry/errors"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "error",
-                "targetObject": "value is FastInorganicChemistryError"
-              },
-              "summary": "Type guard kiểm tra một ngoại lệ bắt được có phải là FastInorganicChemistryError hay không.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/errors) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/errors",
-                  "purpose": "Subpath export fastinorganicchemistry/errors"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "isFastInorganicChemistryError(value: unknown): value is FastInorganicChemistryError",
-                "parameters": [],
-                "returnType": "value is FastInorganicChemistryError"
-              },
-              "outputContract": {
-                "kind": "error",
-                "typeName": "value is FastInorganicChemistryError",
-                "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
-              },
-              "exampleCode": "import { lookupSubstance } from 'fastinorganicchemistry';\nimport { isFastInorganicChemistryError } from 'fastinorganicchemistry/errors';\ntry {\n  lookupSubstance('Unobtainium999');\n  return { caught: false };\n} catch (err) {\n  return {\n    caught: isFastInorganicChemistryError(err),\n    code: isFastInorganicChemistryError(err) ? err.code : null,\n    message: err.message,\n  };\n}",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
-            },
-            {
-              "id": "fastinorganicchemistry-isfastinorganicchemistryerrorcode",
-              "groupId": "fastinorganicchemistry-sdk-errors",
-              "name": "isFastInorganicChemistryErrorCode",
-              "title": "isFastInorganicChemistryErrorCode(value)",
-              "kind": "function",
-              "subpath": "fastinorganicchemistry/errors",
-              "exportSubpaths": [
-                "fastinorganicchemistry/errors"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "error",
-                "targetObject": "value is ErrorCode"
-              },
-              "summary": "Type guard kiểm tra một chuỗi có nằm trong 12 ErrorCode chuẩn hay không.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/errors) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/errors",
-                  "purpose": "Subpath export fastinorganicchemistry/errors"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "isFastInorganicChemistryErrorCode(value: unknown): value is ErrorCode",
-                "parameters": [],
-                "returnType": "value is ErrorCode"
-              },
-              "outputContract": {
-                "kind": "error",
-                "typeName": "value is ErrorCode",
-                "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
-              },
-              "exampleCode": "import { isFastInorganicChemistryErrorCode } from 'fastinorganicchemistry/errors';\nreturn {\n  validCode: isFastInorganicChemistryErrorCode('COMPUTATION_FAILED'),\n  invalidCode: isFastInorganicChemistryErrorCode('RANDOM_ERROR'),\n};",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
-            },
-            {
-              "id": "fastinorganicchemistry-fastinorganicchemistry-error-codes",
-              "groupId": "fastinorganicchemistry-sdk-errors",
-              "name": "FASTINORGANICCHEMISTRY_ERROR_CODES",
-              "title": "FASTINORGANICCHEMISTRY_ERROR_CODES",
-              "kind": "const",
-              "subpath": "fastinorganicchemistry/errors",
-              "exportSubpaths": [
-                "fastinorganicchemistry/errors"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "error",
-                "targetObject": "FASTINORGANICCHEMISTRY_ERROR_CODES"
-              },
-              "summary": "Danh sách bất biến gồm đúng 12 mã lỗi chuẩn hệ sinh thái js-compute-packages.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/errors) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/errors",
-                  "purpose": "Subpath export fastinorganicchemistry/errors"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "const FASTINORGANICCHEMISTRY_ERROR_CODES: readonly ErrorCode[]",
-                "parameters": [],
-                "returnType": "readonly constant"
-              },
-              "outputContract": {
-                "kind": "error",
-                "typeName": "readonly constant",
-                "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
-              },
-              "exampleCode": "import { FASTINORGANICCHEMISTRY_ERROR_CODES } from 'fastinorganicchemistry/errors';\nreturn { totalCodes: FASTINORGANICCHEMISTRY_ERROR_CODES.length, codes: FASTINORGANICCHEMISTRY_ERROR_CODES };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
-            },
-            {
-              "id": "fastinorganicchemistry-fastinorganicchemistryerror",
-              "groupId": "fastinorganicchemistry-sdk-errors",
-              "name": "FastInorganicChemistryError",
-              "title": "new FastInorganicChemistryError(code, operation, message, details?)",
-              "kind": "class",
-              "subpath": "fastinorganicchemistry/errors",
-              "exportSubpaths": [
-                "fastinorganicchemistry/errors"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "error",
-                "targetObject": "FastInorganicChemistryError"
-              },
-              "summary": "Lớp lỗi chuyên biệt bất biến với thuộc tính code, operation và details.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/errors) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/errors",
-                  "purpose": "Subpath export fastinorganicchemistry/errors"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "class FastInorganicChemistryError extends Error",
-                "parameters": []
-              },
-              "outputContract": {
-                "kind": "error",
-                "typeName": "unknown",
-                "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
-              },
-              "exampleCode": "import { FastInorganicChemistryError } from 'fastinorganicchemistry/errors';\nconst err = new FastInorganicChemistryError('INVALID_INPUT', 'solveCo2IntoAlkali', 'Số mol CO2 không được âm.', { field: 'co2Moles', received: -0.2 });\nreturn { name: err.name, code: err.code, operation: err.operation, message: err.message, details: err.details };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
-            }
-          ]
-        },
-        {
-          "id": "fastinorganicchemistry-sdk-types",
-          "name": "Hợp đồng Kiểu TypeScript",
-          "description": "Các kiểu Options đầu vào, Result đầu ra, Entity và SceneIR/Theme.",
-          "items": [
-            {
-              "id": "fastinorganicchemistry-canvasrenderoptions",
-              "groupId": "fastinorganicchemistry-sdk-types",
-              "name": "CanvasRenderOptions",
-              "title": "CanvasRenderOptions (fastinorganicchemistry/canvas)",
-              "kind": "type",
-              "subpath": "fastinorganicchemistry/canvas",
-              "exportSubpaths": [
-                "fastinorganicchemistry/canvas",
-                "fastinorganicchemistry/types"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "type",
-                "targetObject": "CanvasRenderOptions"
-              },
-              "summary": "Biểu tượng type thuộc nhóm Hợp đồng Kiểu TypeScript, export từ \"fastinorganicchemistry/canvas\".",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/canvas) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/canvas",
-                  "purpose": "Subpath export fastinorganicchemistry/canvas"
-                },
-                {
-                  "name": "fastinorganicchemistry/types",
-                  "purpose": "Subpath export fastinorganicchemistry/types"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "import { CanvasRenderOptions } from 'fastinorganicchemistry/canvas';",
-                "parameters": [],
-                "returnType": "CanvasRenderOptions"
-              },
-              "outputContract": {
-                "kind": "json",
-                "typeName": "CanvasRenderOptions",
-                "fields": [
-                  {
-                    "name": "clear",
-                    "type": "boolean | undefined",
-                    "optional": true
-                  }
-                ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
-              },
-              "exampleCode": "import { CanvasRenderOptions } from 'fastinorganicchemistry/canvas';\n\nreturn { exported: typeof CanvasRenderOptions, from: 'fastinorganicchemistry/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CanvasRenderOptions (json) bất biến."
-            },
-            {
-              "id": "fastinorganicchemistry-canvasrendersummary",
-              "groupId": "fastinorganicchemistry-sdk-types",
-              "name": "CanvasRenderSummary",
-              "title": "CanvasRenderSummary (fastinorganicchemistry/canvas)",
-              "kind": "type",
-              "subpath": "fastinorganicchemistry/canvas",
-              "exportSubpaths": [
-                "fastinorganicchemistry/canvas",
-                "fastinorganicchemistry/types"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "type",
-                "targetObject": "CanvasRenderSummary"
-              },
-              "summary": "Biểu tượng type thuộc nhóm Hợp đồng Kiểu TypeScript, export từ \"fastinorganicchemistry/canvas\".",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/canvas) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/canvas",
-                  "purpose": "Subpath export fastinorganicchemistry/canvas"
-                },
-                {
-                  "name": "fastinorganicchemistry/types",
-                  "purpose": "Subpath export fastinorganicchemistry/types"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "import { CanvasRenderSummary } from 'fastinorganicchemistry/canvas';",
-                "parameters": [],
-                "returnType": "CanvasRenderSummary"
-              },
-              "outputContract": {
-                "kind": "json",
-                "typeName": "CanvasRenderSummary",
-                "fields": [
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  },
-                  {
-                    "name": "drawCalls",
-                    "type": "number"
-                  },
-                  {
-                    "name": "layersRendered",
-                    "type": "number"
-                  }
-                ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
-              },
-              "exampleCode": "import { CanvasRenderSummary } from 'fastinorganicchemistry/canvas';\n\nreturn { exported: typeof CanvasRenderSummary, from: 'fastinorganicchemistry/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CanvasRenderSummary (json) bất biến."
-            },
-            {
-              "id": "fastinorganicchemistry-canvaslike",
-              "groupId": "fastinorganicchemistry-sdk-types",
-              "name": "CanvasLike",
-              "title": "CanvasLike (fastinorganicchemistry/canvas)",
-              "kind": "type",
-              "subpath": "fastinorganicchemistry/canvas",
-              "exportSubpaths": [
-                "fastinorganicchemistry/canvas",
-                "fastinorganicchemistry/types"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "type",
-                "targetObject": "CanvasLike"
-              },
-              "summary": "Biểu tượng type thuộc nhóm Hợp đồng Kiểu TypeScript, export từ \"fastinorganicchemistry/canvas\".",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/canvas) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/canvas",
-                  "purpose": "Subpath export fastinorganicchemistry/canvas"
-                },
-                {
-                  "name": "fastinorganicchemistry/types",
-                  "purpose": "Subpath export fastinorganicchemistry/types"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "import { CanvasLike } from 'fastinorganicchemistry/canvas';",
-                "parameters": [],
-                "returnType": "CanvasLike"
-              },
-              "outputContract": {
-                "kind": "json",
-                "typeName": "CanvasLike",
-                "fields": [
-                  {
-                    "name": "width",
-                    "type": "number"
-                  },
-                  {
-                    "name": "height",
-                    "type": "number"
-                  }
-                ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
-              },
-              "exampleCode": "import { CanvasLike } from 'fastinorganicchemistry/canvas';\n\nreturn { exported: typeof CanvasLike, from: 'fastinorganicchemistry/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CanvasLike (json) bất biến."
-            },
-            {
-              "id": "fastinorganicchemistry-canvas2dcontextlike",
-              "groupId": "fastinorganicchemistry-sdk-types",
-              "name": "Canvas2DContextLike",
-              "title": "Canvas2DContextLike (fastinorganicchemistry/canvas)",
-              "kind": "type",
-              "subpath": "fastinorganicchemistry/canvas",
-              "exportSubpaths": [
-                "fastinorganicchemistry/canvas",
-                "fastinorganicchemistry/types"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "type",
-                "targetObject": "Canvas2DContextLike"
-              },
-              "summary": "Biểu tượng type thuộc nhóm Hợp đồng Kiểu TypeScript, export từ \"fastinorganicchemistry/canvas\".",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/canvas) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/canvas",
-                  "purpose": "Subpath export fastinorganicchemistry/canvas"
-                },
-                {
-                  "name": "fastinorganicchemistry/types",
-                  "purpose": "Subpath export fastinorganicchemistry/types"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "import { Canvas2DContextLike } from 'fastinorganicchemistry/canvas';",
-                "parameters": [],
-                "returnType": "Canvas2DContextLike"
-              },
-              "outputContract": {
-                "kind": "json",
-                "typeName": "Canvas2DContextLike",
-                "fields": [
-                  {
-                    "name": "fillStyle",
-                    "type": "string"
-                  },
-                  {
-                    "name": "strokeStyle",
-                    "type": "string"
-                  },
-                  {
-                    "name": "lineWidth",
-                    "type": "number"
-                  },
-                  {
-                    "name": "globalAlpha",
-                    "type": "number"
-                  },
-                  {
-                    "name": "font",
-                    "type": "string"
-                  },
-                  {
-                    "name": "textAlign",
-                    "type": "'left' | 'right' | 'center' | 'start' | 'end'"
-                  },
-                  {
-                    "name": "textBaseline",
-                    "type": "'top' | 'hanging' | 'middle' | 'alphabetic' | 'ideographic' | 'bottom'"
-                  }
-                ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
-              },
-              "exampleCode": "import { Canvas2DContextLike } from 'fastinorganicchemistry/canvas';\n\nreturn { exported: typeof Canvas2DContextLike, from: 'fastinorganicchemistry/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Canvas2DContextLike (json) bất biến."
-            },
-            {
-              "id": "fastinorganicchemistry-renderoptions",
-              "groupId": "fastinorganicchemistry-sdk-types",
-              "name": "RenderOptions",
-              "title": "RenderOptions (fastinorganicchemistry/canvas)",
-              "kind": "type",
-              "subpath": "fastinorganicchemistry/canvas",
-              "exportSubpaths": [
-                "fastinorganicchemistry/canvas",
-                "fastinorganicchemistry/svg",
-                "fastinorganicchemistry/types"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "type",
-                "targetObject": "RenderOptions"
-              },
-              "summary": "Biểu tượng type thuộc nhóm Hợp đồng Kiểu TypeScript, export từ \"fastinorganicchemistry/canvas\".",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/canvas) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/canvas",
-                  "purpose": "Subpath export fastinorganicchemistry/canvas"
-                },
-                {
-                  "name": "fastinorganicchemistry/svg",
-                  "purpose": "Subpath export fastinorganicchemistry/svg"
-                },
-                {
-                  "name": "fastinorganicchemistry/types",
-                  "purpose": "Subpath export fastinorganicchemistry/types"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "import { RenderOptions } from 'fastinorganicchemistry/canvas';",
-                "parameters": [],
-                "returnType": "RenderOptions"
-              },
-              "outputContract": {
-                "kind": "json",
-                "typeName": "RenderOptions",
-                "fields": [
-                  {
-                    "name": "themeId",
-                    "type": "string | undefined",
-                    "optional": true
-                  },
-                  {
-                    "name": "background",
-                    "type": "string | null | undefined",
-                    "optional": true
-                  },
-                  {
-                    "name": "scale",
-                    "type": "number | undefined",
-                    "optional": true
-                  }
-                ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
-              },
-              "exampleCode": "import { RenderOptions } from 'fastinorganicchemistry/canvas';\n\nreturn { exported: typeof RenderOptions, from: 'fastinorganicchemistry/canvas' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RenderOptions (json) bất biến."
-            },
-            {
-              "id": "fastinorganicchemistry-packageid",
-              "groupId": "fastinorganicchemistry-sdk-types",
-              "name": "PackageId",
-              "title": "PackageId (fastinorganicchemistry/ir)",
-              "kind": "type",
-              "subpath": "fastinorganicchemistry/ir",
-              "exportSubpaths": [
-                "fastinorganicchemistry/ir",
-                "fastinorganicchemistry/types"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "type",
-                "targetObject": "PackageId"
-              },
-              "summary": "Biểu tượng type thuộc nhóm Hợp đồng Kiểu TypeScript, export từ \"fastinorganicchemistry/ir\".",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/ir",
-                  "purpose": "Subpath export fastinorganicchemistry/ir"
-                },
-                {
-                  "name": "fastinorganicchemistry/types",
-                  "purpose": "Subpath export fastinorganicchemistry/types"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "import { PackageId } from 'fastinorganicchemistry/ir';",
-                "parameters": [],
-                "returnType": "PackageId"
-              },
-              "outputContract": {
-                "kind": "json",
-                "typeName": "PackageId",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
-              },
-              "exampleCode": "import { PackageId } from 'fastinorganicchemistry/ir';\n\nreturn { exported: typeof PackageId, from: 'fastinorganicchemistry/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PackageId (json) bất biến."
-            },
-            {
-              "id": "fastinorganicchemistry-sceneir",
-              "groupId": "fastinorganicchemistry-sdk-types",
-              "name": "SceneIR",
-              "title": "interface SceneIR",
-              "kind": "type",
-              "subpath": "fastinorganicchemistry/ir",
-              "exportSubpaths": [
-                "fastinorganicchemistry/ir",
-                "fastinorganicchemistry/types"
-              ],
-              "entryPointRole": "helper",
-              "semanticIdentity": {
-                "packagePrefix": "ichem",
-                "intent": "type",
-                "targetObject": "SceneIR"
-              },
-              "summary": "Hợp đồng đồ họa trung gian phiên bản 2.0 gồm viewport, layers phân bước và latexLabels.",
-              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
-              "modules": [
-                {
-                  "name": "fastinorganicchemistry/ir",
-                  "purpose": "Subpath export fastinorganicchemistry/ir"
-                },
-                {
-                  "name": "fastinorganicchemistry/types",
-                  "purpose": "Subpath export fastinorganicchemistry/types"
-                }
-              ],
-              "relatedApis": [],
-              "syntax": {
-                "signature": "interface SceneIR { readonly kind: \"SceneIR\"; readonly version: \"2.0\"; readonly layers: readonly SceneLayer[]; ... }",
-                "parameters": [],
                 "returnType": "SceneIR"
               },
               "outputContract": {
@@ -4939,7 +4349,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'scene-ir'"
+                    "type": "\"scene-ir\""
                   },
                   {
                     "name": "schemaVersion",
@@ -4978,10 +4388,4011 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "type": "Readonly<Record<string, SceneMetadataValue>>"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
+              },
+              "exampleCode": "import { buildScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst curve = { id: 'curve', kind: 'primitives', visible: true, label: 'Đường kết tủa', primitives: [{ kind: 'polyline', id: 'triangle', points: [[0, 0], [2, 2], [4, 0]], stroke: '#1d4ed8', strokeWidth: 2.4 }] };\nconst scene = buildScene([curve], { width: 520, height: 300, theme: 'sgk-vietnam', bounds: { x: [0, 5], y: [0, 4] } });\nreturn { scene, svg: renderSvg(scene) };",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
+            },
+            {
+              "id": "fastinorganicchemistry-buildcrystallatticescene",
+              "groupId": "fastinorganicchemistry-graphics-scenes",
+              "name": "buildCrystalLatticeScene",
+              "title": "buildCrystalLatticeScene(lattice, options?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/ir",
+              "exportSubpaths": [
+                "fastinorganicchemistry/ir"
+              ],
+              "importSource": "/ir",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "scene",
+                "targetObject": "CrystalLatticeScene"
+              },
+              "summary": "Dựng SceneIR 5 lớp chiếu 3D ô mạng cơ sở kim loại (BCC / LPTK, FCC / LPTD, HCP / lục phương) kèm nhãn KaTeX.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/ir",
+                  "purpose": "Subpath export fastinorganicchemistry/ir"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "buildCrystalLatticeScene(lattice: CrystalLatticeType, options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+                "parameters": [
+                  {
+                    "name": "lattice",
+                    "type": "CrystalLatticeType",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "{ readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "SceneIR"
+              },
+              "outputContract": {
+                "kind": "scene-ir",
+                "typeName": "SceneIR",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"scene-ir\""
+                  },
+                  {
+                    "name": "schemaVersion",
+                    "type": "1"
+                  },
+                  {
+                    "name": "packageId",
+                    "type": "PackageId"
+                  },
+                  {
+                    "name": "width",
+                    "type": "number"
+                  },
+                  {
+                    "name": "height",
+                    "type": "number"
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "string"
+                  },
+                  {
+                    "name": "viewport",
+                    "type": "SceneViewport"
+                  },
+                  {
+                    "name": "layers",
+                    "type": "readonly SceneLayer[]"
+                  },
+                  {
+                    "name": "title",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "metadata",
+                    "type": "Readonly<Record<string, SceneMetadataValue>>"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
+              },
+              "exampleCode": "import { buildCrystalLatticeScene } from 'fastinorganicchemistry/ir';\nreturn buildCrystalLatticeScene('FCC', { theme: 'sgk-vietnam', width: 600, height: 360 });",
+              "exampleOutput": "scene-ir",
+              "exampleCaption": "Kết quả ví dụ: SceneIR v1, xem trước bằng renderer SVG của package."
+            },
+            {
+              "id": "fastinorganicchemistry-buildcomplexgeometryscene",
+              "groupId": "fastinorganicchemistry-graphics-scenes",
+              "name": "buildComplexGeometryScene",
+              "title": "buildComplexGeometryScene(complex, options?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/ir",
+              "exportSubpaths": [
+                "fastinorganicchemistry/ir"
+              ],
+              "importSource": "/ir",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "scene",
+                "targetObject": "ComplexGeometryScene"
+              },
+              "summary": "Dựng SceneIR 4 lớp chiếu 3D hình học phức chất (tuyến tính, tứ diện, vuông phẳng, bát diện) kèm mũi tên cho–nhận.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/ir",
+                  "purpose": "Subpath export fastinorganicchemistry/ir"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "buildComplexGeometryScene(complex: CoordinationComplex, options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+                "parameters": [
+                  {
+                    "name": "complex",
+                    "type": "CoordinationComplex",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "{ readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "SceneIR"
+              },
+              "outputContract": {
+                "kind": "scene-ir",
+                "typeName": "SceneIR",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"scene-ir\""
+                  },
+                  {
+                    "name": "schemaVersion",
+                    "type": "1"
+                  },
+                  {
+                    "name": "packageId",
+                    "type": "PackageId"
+                  },
+                  {
+                    "name": "width",
+                    "type": "number"
+                  },
+                  {
+                    "name": "height",
+                    "type": "number"
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "string"
+                  },
+                  {
+                    "name": "viewport",
+                    "type": "SceneViewport"
+                  },
+                  {
+                    "name": "layers",
+                    "type": "readonly SceneLayer[]"
+                  },
+                  {
+                    "name": "title",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "metadata",
+                    "type": "Readonly<Record<string, SceneMetadataValue>>"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
+              },
+              "exampleCode": "import { createCoordinationComplex } from 'fastinorganicchemistry';\nimport { buildComplexGeometryScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst cx = createCoordinationComplex('CuAmm', {\n  formula: '[Cu(NH3)4(H2O)2]2+',\n  centralMetal: 'Cu',\n  oxidationState: 2,\n  ligands: [\n    { formula: 'NH3', count: 4 },\n    { formula: 'H2O', count: 2 },\n  ],\n  geometry: 'octahedral',\n});\nconst scene = buildComplexGeometryScene(cx, { theme: 'sgk-vietnam' });\nreturn { scene, svg: renderSvg(scene) };",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
+            },
+            {
+              "id": "fastinorganicchemistry-buildelectrochemicalcorrosionscene",
+              "groupId": "fastinorganicchemistry-graphics-scenes",
+              "name": "buildElectrochemicalCorrosionScene",
+              "title": "buildElectrochemicalCorrosionScene(options?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/ir",
+              "exportSubpaths": [
+                "fastinorganicchemistry/ir"
+              ],
+              "importSource": "/ir",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "scene",
+                "targetObject": "ElectrochemicalCorrosionScene"
+              },
+              "summary": "Dựng sơ đồ ăn mòn điện hóa pin vi mô Fe–C trong không khí ẩm / dung dịch acid tách 4 lớp trình diễn.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/ir",
+                  "purpose": "Subpath export fastinorganicchemistry/ir"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "buildElectrochemicalCorrosionScene(options?: { readonly theme?: ThemeId | undefined; readonly environment?: 'moist-air' | 'acid-solution' | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "{ readonly theme?: ThemeId | undefined; readonly environment?: 'moist-air' | 'acid-solution' | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "SceneIR"
+              },
+              "outputContract": {
+                "kind": "scene-ir",
+                "typeName": "SceneIR",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"scene-ir\""
+                  },
+                  {
+                    "name": "schemaVersion",
+                    "type": "1"
+                  },
+                  {
+                    "name": "packageId",
+                    "type": "PackageId"
+                  },
+                  {
+                    "name": "width",
+                    "type": "number"
+                  },
+                  {
+                    "name": "height",
+                    "type": "number"
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "string"
+                  },
+                  {
+                    "name": "viewport",
+                    "type": "SceneViewport"
+                  },
+                  {
+                    "name": "layers",
+                    "type": "readonly SceneLayer[]"
+                  },
+                  {
+                    "name": "title",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "metadata",
+                    "type": "Readonly<Record<string, SceneMetadataValue>>"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
+              },
+              "exampleCode": "import { buildElectrochemicalCorrosionScene } from 'fastinorganicchemistry/ir';\nreturn buildElectrochemicalCorrosionScene({ theme: 'sgk-vietnam', environment: 'moist-air' });",
+              "exampleOutput": "scene-ir",
+              "exampleCaption": "Kết quả ví dụ: SceneIR v1, xem trước bằng renderer SVG của package."
+            },
+            {
+              "id": "fastinorganicchemistry-buildmetalextractionscene",
+              "groupId": "fastinorganicchemistry-graphics-scenes",
+              "name": "buildMetalExtractionScene",
+              "title": "buildMetalExtractionScene(method, metal, options?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/ir",
+              "exportSubpaths": [
+                "fastinorganicchemistry/ir"
+              ],
+              "importSource": "/ir",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "scene",
+                "targetObject": "MetalExtractionScene"
+              },
+              "summary": "Dựng sơ đồ quy trình điều chế/tách kim loại (điện phân nóng chảy, nhiệt luyện lò cao, thủy luyện).",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/ir",
+                  "purpose": "Subpath export fastinorganicchemistry/ir"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "buildMetalExtractionScene(method: 'pyrometallurgy' | 'molten-electrolysis' | 'hydrometallurgy', metal: string, options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+                "parameters": [
+                  {
+                    "name": "method",
+                    "type": "'pyrometallurgy' | 'molten-electrolysis' | 'hydrometallurgy'",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "metal",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "{ readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "SceneIR"
+              },
+              "outputContract": {
+                "kind": "scene-ir",
+                "typeName": "SceneIR",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"scene-ir\""
+                  },
+                  {
+                    "name": "schemaVersion",
+                    "type": "1"
+                  },
+                  {
+                    "name": "packageId",
+                    "type": "PackageId"
+                  },
+                  {
+                    "name": "width",
+                    "type": "number"
+                  },
+                  {
+                    "name": "height",
+                    "type": "number"
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "string"
+                  },
+                  {
+                    "name": "viewport",
+                    "type": "SceneViewport"
+                  },
+                  {
+                    "name": "layers",
+                    "type": "readonly SceneLayer[]"
+                  },
+                  {
+                    "name": "title",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "metadata",
+                    "type": "Readonly<Record<string, SceneMetadataValue>>"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
+              },
+              "exampleCode": "import { buildMetalExtractionScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst scene = buildMetalExtractionScene('molten-electrolysis', 'Al', { theme: 'sgk-vietnam' });\nreturn { scene, svg: renderSvg(scene) };",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
+            },
+            {
+              "id": "fastinorganicchemistry-buildco2precipitatescene",
+              "groupId": "fastinorganicchemistry-graphics-scenes",
+              "name": "buildCo2PrecipitateScene",
+              "title": "buildCo2PrecipitateScene(input, options?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/ir",
+              "exportSubpaths": [
+                "fastinorganicchemistry/ir"
+              ],
+              "importSource": "/ir",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "scene",
+                "targetObject": "Co2PrecipitateScene"
+              },
+              "summary": "Dựng đồ thị số mol kết tủa CaCO₃/BaCO₃ theo n(CO₂) (dạng tam giác cân hoặc hình thang cân) có đánh dấu điểm làm việc.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/ir",
+                  "purpose": "Subpath export fastinorganicchemistry/ir"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "buildCo2PrecipitateScene(input: Co2IntoAlkaliInput, options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+                "parameters": [
+                  {
+                    "name": "input",
+                    "type": "Co2IntoAlkaliInput",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "{ readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "SceneIR"
+              },
+              "outputContract": {
+                "kind": "scene-ir",
+                "typeName": "SceneIR",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"scene-ir\""
+                  },
+                  {
+                    "name": "schemaVersion",
+                    "type": "1"
+                  },
+                  {
+                    "name": "packageId",
+                    "type": "PackageId"
+                  },
+                  {
+                    "name": "width",
+                    "type": "number"
+                  },
+                  {
+                    "name": "height",
+                    "type": "number"
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "string"
+                  },
+                  {
+                    "name": "viewport",
+                    "type": "SceneViewport"
+                  },
+                  {
+                    "name": "layers",
+                    "type": "readonly SceneLayer[]"
+                  },
+                  {
+                    "name": "title",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "metadata",
+                    "type": "Readonly<Record<string, SceneMetadataValue>>"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
+              },
+              "exampleCode": "import { buildCo2PrecipitateScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst scene = buildCo2PrecipitateScene(\n  { co2Moles: 0.35, caOrBaOH2Moles: 0.2, naOrKOHMoles: 0.15, alkalineEarthCation: 'Ca2+' },\n  { theme: 'sgk-vietnam' },\n);\nreturn { scene, svg: renderSvg(scene) };",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
+            },
+            {
+              "id": "fastinorganicchemistry-buildtitrationcurvescene",
+              "groupId": "fastinorganicchemistry-graphics-scenes",
+              "name": "buildTitrationCurveScene",
+              "title": "buildTitrationCurveScene(input, options?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/ir",
+              "exportSubpaths": [
+                "fastinorganicchemistry/ir"
+              ],
+              "importSource": "/ir",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "scene",
+                "targetObject": "TitrationCurveScene"
+              },
+              "summary": "Dựng đường cong chuẩn độ thế oxi hóa–khử E(V) theo thể tích KMnO₄ cho bài toán chuẩn độ Fe²⁺/H₂SO₄.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/ir",
+                  "purpose": "Subpath export fastinorganicchemistry/ir"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "buildTitrationCurveScene(input: PermanganateTitrationInput, options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+                "parameters": [
+                  {
+                    "name": "input",
+                    "type": "PermanganateTitrationInput",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "{ readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "SceneIR"
+              },
+              "outputContract": {
+                "kind": "scene-ir",
+                "typeName": "SceneIR",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"scene-ir\""
+                  },
+                  {
+                    "name": "schemaVersion",
+                    "type": "1"
+                  },
+                  {
+                    "name": "packageId",
+                    "type": "PackageId"
+                  },
+                  {
+                    "name": "width",
+                    "type": "number"
+                  },
+                  {
+                    "name": "height",
+                    "type": "number"
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "string"
+                  },
+                  {
+                    "name": "viewport",
+                    "type": "SceneViewport"
+                  },
+                  {
+                    "name": "layers",
+                    "type": "readonly SceneLayer[]"
+                  },
+                  {
+                    "name": "title",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "metadata",
+                    "type": "Readonly<Record<string, SceneMetadataValue>>"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
+              },
+              "exampleCode": "import { buildTitrationCurveScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst scene = buildTitrationCurveScene(\n  { fe2VolumeMl: 25, kmno4Molarity: 0.02, kmno4VolumeMl: 20 },\n  { theme: 'sgk-vietnam' },\n);\nreturn { scene, svg: renderSvg(scene) };",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
+            },
+            {
+              "id": "fastinorganicchemistry-buildconversionchainscene",
+              "groupId": "fastinorganicchemistry-graphics-scenes",
+              "name": "buildConversionChainScene",
+              "title": "buildConversionChainScene(family, options?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/ir",
+              "exportSubpaths": [
+                "fastinorganicchemistry/ir"
+              ],
+              "importSource": "/ir",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "scene",
+                "targetObject": "ConversionChainScene"
+              },
+              "summary": "Dựng sơ đồ chuỗi chuyển hóa Nitrogen, Sulfur hoặc Halogen theo bậc số oxi hóa kèm tác nhân và nhãn KaTeX.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/ir",
+                  "purpose": "Subpath export fastinorganicchemistry/ir"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "buildConversionChainScene(family: 'nitrogen' | 'sulfur' | 'halogen', options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+                "parameters": [
+                  {
+                    "name": "family",
+                    "type": "'nitrogen' | 'sulfur' | 'halogen'",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "{ readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "SceneIR"
+              },
+              "outputContract": {
+                "kind": "scene-ir",
+                "typeName": "SceneIR",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"scene-ir\""
+                  },
+                  {
+                    "name": "schemaVersion",
+                    "type": "1"
+                  },
+                  {
+                    "name": "packageId",
+                    "type": "PackageId"
+                  },
+                  {
+                    "name": "width",
+                    "type": "number"
+                  },
+                  {
+                    "name": "height",
+                    "type": "number"
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "string"
+                  },
+                  {
+                    "name": "viewport",
+                    "type": "SceneViewport"
+                  },
+                  {
+                    "name": "layers",
+                    "type": "readonly SceneLayer[]"
+                  },
+                  {
+                    "name": "title",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "metadata",
+                    "type": "Readonly<Record<string, SceneMetadataValue>>"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "schemaVersion",
+                    "packageId",
+                    "width",
+                    "height",
+                    "themeId",
+                    "viewport",
+                    "layers",
+                    "title",
+                    "metadata"
+                  ]
+                },
+                "consumerHint": "Truyền SceneIR vào renderSvg()/renderCanvas() của cùng package."
+              },
+              "exampleCode": "import { buildConversionChainScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst scene = buildConversionChainScene('nitrogen', { theme: 'sgk-vietnam' });\nreturn { scene, svg: renderSvg(scene) };",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
+            }
+          ]
+        },
+        {
+          "id": "fastinorganicchemistry-graphics-drivers",
+          "name": "Engine Render (SVG, Canvas & Viewport)",
+          "description": "Driver xuất SVG/Canvas, quản lý Viewport, trục tọa độ và tương tác hit-test.",
+          "items": [
+            {
+              "id": "fastinorganicchemistry-rendercanvas",
+              "groupId": "fastinorganicchemistry-graphics-drivers",
+              "name": "renderCanvas",
+              "title": "renderCanvas(scene, ctx, options?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/canvas",
+              "exportSubpaths": [
+                "fastinorganicchemistry/canvas"
+              ],
+              "importSource": "/canvas",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "render",
+                "targetObject": "Canvas"
+              },
+              "summary": "Vẽ toàn bộ các lớp SceneIR lên CanvasRenderingContext2D hoặc bất kỳ Canvas2DContextLike nào.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/canvas) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/canvas",
+                  "purpose": "Subpath export fastinorganicchemistry/canvas"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "renderCanvas(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+                "parameters": [
+                  {
+                    "name": "scene",
+                    "type": "SceneIR",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "target",
+                    "type": "CanvasLike | Canvas2DContextLike",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "CanvasRenderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "CanvasRenderSummary"
+              },
+              "outputContract": {
+                "kind": "canvas",
+                "typeName": "CanvasRenderSummary",
+                "fields": [
+                  {
+                    "name": "width",
+                    "type": "number"
+                  },
+                  {
+                    "name": "height",
+                    "type": "number"
+                  },
+                  {
+                    "name": "drawCalls",
+                    "type": "number"
+                  },
+                  {
+                    "name": "layersRendered",
+                    "type": "number"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "width",
+                    "height",
+                    "drawCalls",
+                    "layersRendered"
+                  ]
+                },
+                "consumerHint": "Canvas 2D được vẽ lên target truyền vào; giá trị trả về là CanvasRenderSummary."
+              },
+              "exampleCode": "import { buildElectrochemicalCorrosionScene } from 'fastinorganicchemistry/ir';\nimport { renderCanvas } from 'fastinorganicchemistry/canvas';\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nconst scene = buildElectrochemicalCorrosionScene({ theme: 'cinema-dark' });\nreturn { summary: renderCanvas(scene, ctx), scene };",
+              "exampleOutput": "canvas",
+              "exampleCaption": "Kết quả ví dụ: CanvasRenderSummary sau khi vẽ lên target mẫu."
+            },
+            {
+              "id": "fastinorganicchemistry-canvasdriver",
+              "groupId": "fastinorganicchemistry-graphics-drivers",
+              "name": "CanvasDriver",
+              "title": "CanvasDriver",
+              "kind": "class",
+              "subpath": "fastinorganicchemistry/canvas",
+              "exportSubpaths": [
+                "fastinorganicchemistry/canvas"
+              ],
+              "importSource": "/canvas",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "render",
+                "targetObject": "CanvasDriver"
+              },
+              "summary": "Đối tượng Driver chuẩn đóng gói hàm renderCanvas cho kết xuất raster tốc độ cao.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/canvas) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/canvas",
+                  "purpose": "Subpath export fastinorganicchemistry/canvas"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "new CanvasDriver(defaultOptions?: CanvasRenderOptions)",
+                "parameters": [
+                  {
+                    "name": "defaultOptions",
+                    "type": "CanvasRenderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "CanvasDriver"
+              },
+              "outputContract": {
+                "kind": "canvas",
+                "typeName": "CanvasDriver",
+                "fields": [
+                  {
+                    "name": "render",
+                    "type": "(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions | undefined) => CanvasRenderSummary"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Canvas 2D được vẽ lên target truyền vào; giá trị trả về là CanvasRenderSummary."
+              },
+              "exampleCode": "import { buildTitrationCurveScene } from 'fastinorganicchemistry/ir';\nimport { CanvasDriver } from 'fastinorganicchemistry/canvas';\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nconst scene = buildTitrationCurveScene({ fe2VolumeMl: 25, kmno4Molarity: 0.02, kmno4VolumeMl: 20 });\nreturn { summary: new CanvasDriver({ scale: 2 }).render(scene, ctx), scene };",
+              "exampleOutput": "canvas",
+              "exampleCaption": "Kết quả ví dụ: CanvasRenderSummary sau khi vẽ lên target mẫu."
+            },
+            {
+              "id": "fastinorganicchemistry-fitviewport",
+              "groupId": "fastinorganicchemistry-graphics-drivers",
+              "name": "fitViewport",
+              "title": "fitViewport(bounds, options?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/ir",
+              "exportSubpaths": [
+                "fastinorganicchemistry/ir"
+              ],
+              "importSource": "/ir",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "compute",
+                "targetObject": "fitViewport"
+              },
+              "summary": "Khởi tạo Viewport bất biến ánh xạ miền dữ liệu 2D (bounds) vào khung pixel (width, height, padding).",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/ir",
+                  "purpose": "Subpath export fastinorganicchemistry/ir"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "fitViewport(bounds: Bounds2D, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly padding?: Partial<Viewport['padding']> | undefined; }): Viewport",
+                "parameters": [
+                  {
+                    "name": "bounds",
+                    "type": "Bounds2D",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "{ readonly width?: number | undefined; readonly height?: number | undefined; readonly padding?: Partial<Viewport['padding']> | undefined; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Viewport"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "Viewport",
+                "fields": [
+                  {
+                    "name": "width",
+                    "type": "number"
+                  },
+                  {
+                    "name": "height",
+                    "type": "number"
+                  },
+                  {
+                    "name": "padding",
+                    "type": "{ readonly top: number; readonly right: number; readonly bottom: number; readonly left: number; }"
+                  },
+                  {
+                    "name": "bounds",
+                    "type": "Bounds2D"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "width",
+                    "height",
+                    "padding",
+                    "bounds"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { fitViewport } from 'fastinorganicchemistry/ir';\nreturn fitViewport({ x: [0, 10], y: [-3.2, 1.8] }, { width: 600, height: 360 });",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Viewport."
+            },
+            {
+              "id": "fastinorganicchemistry-toviewportpoint",
+              "groupId": "fastinorganicchemistry-graphics-drivers",
+              "name": "toViewportPoint",
+              "title": "toViewportPoint(point, viewport)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/ir",
+              "exportSubpaths": [
+                "fastinorganicchemistry/ir"
+              ],
+              "importSource": "/ir",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "compute",
+                "targetObject": "toViewportPoint"
+              },
+              "summary": "Chuyển đổi tọa độ dữ liệu (x, y) sang tọa độ pixel (px, py) trên màn hình SVG/Canvas.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/ir",
+                  "purpose": "Subpath export fastinorganicchemistry/ir"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "toViewportPoint(point: Point2D, viewport: Viewport): Point2D",
+                "parameters": [
+                  {
+                    "name": "point",
+                    "type": "Point2D",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "viewport",
+                    "type": "Viewport",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Point2D"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "Point2D",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { fitViewport, toViewportPoint } from 'fastinorganicchemistry/ir';\nconst vp = fitViewport({ x: [0, 10], y: [0, 10] }, { width: 600, height: 400 });\nreturn { originPx: toViewportPoint([0, 0], vp), centerPx: toViewportPoint([5, 5], vp) };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Point2D."
+            },
+            {
+              "id": "fastinorganicchemistry-niceticks",
+              "groupId": "fastinorganicchemistry-graphics-drivers",
+              "name": "niceTicks",
+              "title": "niceTicks(min, max, targetCount?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/ir",
+              "exportSubpaths": [
+                "fastinorganicchemistry/ir"
+              ],
+              "importSource": "/ir",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "compute",
+                "targetObject": "niceTicks"
+              },
+              "summary": "Sinh dãy vạch chia trục đẹp (bội số của 1, 2, 5 × 10ⁿ) trong đoạn [min, max].",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/ir",
+                  "purpose": "Subpath export fastinorganicchemistry/ir"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "niceTicks(min: number, max: number, targetCount?: number): readonly number[]",
+                "parameters": [
+                  {
+                    "name": "min",
+                    "type": "number",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "max",
+                    "type": "number",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "targetCount",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "readonly number[]"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "readonly number[]",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { niceTicks } from 'fastinorganicchemistry/ir';\nreturn { ticksPotential: niceTicks(-3.1, 1.6, 6), ticksMoles: niceTicks(0, 0.85, 5) };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly number[]."
+            },
+            {
+              "id": "fastinorganicchemistry-getscenelatexlabels",
+              "groupId": "fastinorganicchemistry-graphics-drivers",
+              "name": "getSceneLatexLabels",
+              "title": "getSceneLatexLabels(scene)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/ir",
+              "exportSubpaths": [
+                "fastinorganicchemistry/ir"
+              ],
+              "importSource": "/ir",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "compute",
+                "targetObject": "SceneLatexLabels"
+              },
+              "summary": "Trích xuất toàn bộ danh sách nhãn KaTeX (latexLabels) gắn trong SceneIR để render lớp toán/hóa sắc nét.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/ir",
+                  "purpose": "Subpath export fastinorganicchemistry/ir"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "getSceneLatexLabels(scene: SceneIR): readonly LatexLabel[]",
+                "parameters": [
+                  {
+                    "name": "scene",
+                    "type": "SceneIR",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "readonly LatexLabel[]"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "readonly LatexLabel[]",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { buildConversionChainScene, getSceneLatexLabels } from 'fastinorganicchemistry/ir';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nconst scene = buildConversionChainScene('sulfur');\nconst labels = getSceneLatexLabels(scene);\nreturn {\n  count: labels.length,\n  table: toTable(\n    labels.map((l) => ({ id: l.id, layerId: l.layerId, text: l.text, latex: l.latex })),\n    [\n      { key: 'id', label: 'ID' },\n      { key: 'layerId', label: 'Lớp' },\n      { key: 'text', label: 'Nhãn văn bản' },\n      { key: 'latex', label: 'Biểu thức KaTeX' },\n    ],\n    'Danh sách nhãn KaTeX trích xuất từ chuỗi Sulfur',\n  ),\n};",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly LatexLabel[]."
+            },
+            {
+              "id": "fastinorganicchemistry-hittestscene",
+              "groupId": "fastinorganicchemistry-graphics-drivers",
+              "name": "hitTestScene",
+              "title": "hitTestScene(scene, pixelPoint, tolerancePx?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/ir",
+              "exportSubpaths": [
+                "fastinorganicchemistry/ir"
+              ],
+              "importSource": "/ir",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "compute",
+                "targetObject": "hitTestScene"
+              },
+              "summary": "Kiểm tra va chạm tọa độ chuột (px, py) với các hình học trong SceneIR để hỗ trợ tương tác chọn nguyên tử/điểm.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/ir",
+                  "purpose": "Subpath export fastinorganicchemistry/ir"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "hitTestScene(scene: SceneIR, pixelPoint: Point2D, tolerancePx?: number): HitTestResult | null",
+                "parameters": [
+                  {
+                    "name": "scene",
+                    "type": "SceneIR",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "pixelPoint",
+                    "type": "Point2D",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "tolerancePx",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "HitTestResult | null"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "HitTestResult | null",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "null",
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "layerId",
+                    "primitiveId",
+                    "kind",
+                    "distancePx"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { createSceneBuilder, fitViewport, toViewportPoint, hitTestScene } from 'fastinorganicchemistry/ir';\nconst bounds = { x: [0, 4], y: [0, 4] };\nconst scene = createSceneBuilder({ width: 400, height: 300 })\n  .setViewport(bounds)\n  .addCircle({ id: 'ion', center: [2, 2], radiusPx: 8 })\n  .build();\nconst viewport = fitViewport(bounds, { width: 400, height: 300, padding: scene.viewport.padding });\nreturn hitTestScene(scene, toViewportPoint([2, 2], viewport), 12);",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả HitTestResult | null."
+            },
+            {
+              "id": "fastinorganicchemistry-rendersvg",
+              "groupId": "fastinorganicchemistry-graphics-drivers",
+              "name": "renderSvg",
+              "title": "renderSvg(scene, options?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/svg",
+              "exportSubpaths": [
+                "fastinorganicchemistry/svg"
+              ],
+              "importSource": "/svg",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "render",
+                "targetObject": "Svg"
+              },
+              "summary": "Kết xuất SceneIR thành chuỗi XML <svg> thuần không chứa script/inline event, kèm <g data-layer=\"...\">.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/svg) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/svg",
+                  "purpose": "Subpath export fastinorganicchemistry/svg"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "renderSvg(scene: SceneIR, options?: SvgRenderOptions): string",
+                "parameters": [
+                  {
+                    "name": "scene",
+                    "type": "SceneIR",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "options",
+                    "type": "SvgRenderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "string"
+              },
+              "outputContract": {
+                "kind": "svg",
+                "typeName": "string",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Chuỗi <svg> hoàn chỉnh; nhúng trực tiếp hoặc ghi ra tệp."
+              },
+              "exampleCode": "import { buildConversionChainScene } from 'fastinorganicchemistry/ir';\nimport { renderSvg } from 'fastinorganicchemistry/svg';\nconst scene = buildConversionChainScene('halogen', { theme: 'blueprint-cad' });\nconst svg = renderSvg(scene);\nreturn { scene, svg, byteLength: svg.length };",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
+            },
+            {
+              "id": "fastinorganicchemistry-svgdriver",
+              "groupId": "fastinorganicchemistry-graphics-drivers",
+              "name": "SvgDriver",
+              "title": "SvgDriver",
+              "kind": "class",
+              "subpath": "fastinorganicchemistry/svg",
+              "exportSubpaths": [
+                "fastinorganicchemistry/svg"
+              ],
+              "importSource": "/svg",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "render",
+                "targetObject": "SvgDriver"
+              },
+              "summary": "Đối tượng Driver chuẩn đóng gói hàm renderSvg cho hệ thống kết xuất thống nhất.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/svg) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/svg",
+                  "purpose": "Subpath export fastinorganicchemistry/svg"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "new SvgDriver(defaultOptions?: SvgRenderOptions)",
+                "parameters": [
+                  {
+                    "name": "defaultOptions",
+                    "type": "SvgRenderOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "SvgDriver"
+              },
+              "outputContract": {
+                "kind": "svg",
+                "typeName": "SvgDriver",
+                "fields": [
+                  {
+                    "name": "renderToString",
+                    "type": "(scene: SceneIR, options?: SvgRenderOptions | undefined) => string"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Chuỗi <svg> hoàn chỉnh; nhúng trực tiếp hoặc ghi ra tệp."
+              },
+              "exampleCode": "import { buildCrystalLatticeScene } from 'fastinorganicchemistry/ir';\nimport { SvgDriver } from 'fastinorganicchemistry/svg';\nconst scene = buildCrystalLatticeScene('HCP', { theme: 'manuscript-parchment' });\nreturn new SvgDriver({ title: 'Mạng lục phương' }).renderToString(scene);",
+              "exampleOutput": "svg",
+              "exampleCaption": "Kết quả ví dụ: chuỗi SVG (tab SVG)."
+            }
+          ]
+        },
+        {
+          "id": "fastinorganicchemistry-graphics-tables-io",
+          "name": "Bảng biểu, Đề thi & Tuần tự hóa",
+          "description": "Bảng biến thiên, bảng dữ liệu DataTable, xuất CSV/Markdown và JSON serialization.",
+          "items": [
+            {
+              "id": "fastinorganicchemistry-encodejson",
+              "groupId": "fastinorganicchemistry-graphics-tables-io",
+              "name": "encodeJson",
+              "title": "encodeJson(target)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/serialization",
+              "exportSubpaths": [
+                "fastinorganicchemistry/serialization"
+              ],
+              "importSource": "/serialization",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "format",
+                "targetObject": "Json"
+              },
+              "summary": "Đóng gói dữ liệu trong envelope chuẩn { schemaVersion: \"2.0\", package: \"fastinorganicchemistry\", data }, bảo toàn BigInt và số đặc biệt.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/serialization) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/serialization",
+                  "purpose": "Subpath export fastinorganicchemistry/serialization"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "encodeJson(target: T): string",
+                "parameters": [
+                  {
+                    "name": "target",
+                    "type": "T",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "string"
+              },
+              "outputContract": {
+                "kind": "string",
+                "typeName": "string",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { encodeJson } from 'fastinorganicchemistry/serialization';\nconst encoded = encodeJson({\n  stoichRatio: { num: 5n, den: 1n },\n  infiniteRatio: Number.POSITIVE_INFINITY,\n  species: 'KMnO4 / FeSO4',\n});\nreturn { encoded, length: encoded.length };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
+            },
+            {
+              "id": "fastinorganicchemistry-decodejson",
+              "groupId": "fastinorganicchemistry-graphics-tables-io",
+              "name": "decodeJson",
+              "title": "decodeJson(json)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/serialization",
+              "exportSubpaths": [
+                "fastinorganicchemistry/serialization"
+              ],
+              "importSource": "/serialization",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "format",
+                "targetObject": "Json"
+              },
+              "summary": "Giải mã chuỗi JSON envelope v2.0, khôi phục chính xác kiểu BigInt, NaN/Infinity và đóng băng kết quả.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/serialization) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/serialization",
+                  "purpose": "Subpath export fastinorganicchemistry/serialization"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "decodeJson(json: string): T",
+                "parameters": [
+                  {
+                    "name": "json",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "T"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "T",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "any"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { encodeJson, decodeJson } from 'fastinorganicchemistry/serialization';\nconst raw = encodeJson({ ratio: { num: 3n, den: 2n }, limit: Number.POSITIVE_INFINITY });\nconst restored = decodeJson(raw);\nreturn {\n  restored,\n  isBigIntRestored: typeof restored.ratio.num === 'bigint',\n  isFrozen: Object.isFrozen(restored),\n};",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả T."
+            },
+            {
+              "id": "fastinorganicchemistry-totable",
+              "groupId": "fastinorganicchemistry-graphics-tables-io",
+              "name": "toTable",
+              "title": "toTable(rows, columns?, title?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/serialization",
+              "exportSubpaths": [
+                "fastinorganicchemistry/serialization"
+              ],
+              "importSource": "/serialization",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "compute",
+                "targetObject": "toTable"
+              },
+              "summary": "Tạo đối tượng DataTable chuẩn bất biến để hiển thị trên tab Table hoặc xuất sang CSV.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/serialization) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/serialization",
+                  "purpose": "Subpath export fastinorganicchemistry/serialization"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "toTable(rows: readonly Readonly<Record<string, unknown>>[], columns?: readonly DataTableColumn[], title?: string): DataTable",
+                "parameters": [
+                  {
+                    "name": "rows",
+                    "type": "readonly Readonly<Record<string, unknown>>[]",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "columns",
+                    "type": "readonly DataTableColumn[]",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "title",
+                    "type": "string",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "DataTable"
+              },
+              "outputContract": {
+                "kind": "table",
+                "typeName": "DataTable",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"DataTable\""
+                  },
+                  {
+                    "name": "title",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "columns",
+                    "type": "readonly DataTableColumn[]"
+                  },
+                  {
+                    "name": "rows",
+                    "type": "readonly Readonly<Record<string, string | number | boolean | null>>[]"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "columns",
+                    "rows"
+                  ]
+                },
+                "consumerHint": "Dữ liệu bảng để hiển thị hoặc xuất CSV/Markdown."
+              },
+              "exampleCode": "import { HALOGEN_DATA } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nreturn toTable(\n  HALOGEN_DATA.map((h) => ({ formula: h.formula, Z: h.atomicNumber, EN: h.electronegativity, E0: h.standardPotentialV })),\n  [\n    { key: 'formula', label: 'Đơn chất' },\n    { key: 'Z', label: 'Z', align: 'right' },\n    { key: 'EN', label: 'Độ âm điện', align: 'right' },\n    { key: 'E0', label: 'E° (V)', align: 'right' },\n  ],\n  'Bảng tóm tắt nhóm VIIA',\n);",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả DataTable."
+            },
+            {
+              "id": "fastinorganicchemistry-tocsv",
+              "groupId": "fastinorganicchemistry-graphics-tables-io",
+              "name": "toCsv",
+              "title": "toCsv(source)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/serialization",
+              "exportSubpaths": [
+                "fastinorganicchemistry/serialization"
+              ],
+              "importSource": "/serialization",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "format",
+                "targetObject": "toCsv"
+              },
+              "summary": "Xuất DataTable hoặc mảng đối tượng sang chuỗi CSV chuẩn RFC 4180.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/serialization) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/serialization",
+                  "purpose": "Subpath export fastinorganicchemistry/serialization"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "toCsv(source: DataTable | readonly Readonly<Record<string, unknown>>[]): string",
+                "parameters": [
+                  {
+                    "name": "source",
+                    "type": "DataTable | readonly Readonly<Record<string, unknown>>[]",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "string"
+              },
+              "outputContract": {
+                "kind": "string",
+                "typeName": "string",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { FLAME_TEST_COLORS } from 'fastinorganicchemistry';\nimport { toCsv } from 'fastinorganicchemistry/serialization';\nconst csv = toCsv(FLAME_TEST_COLORS);\nreturn { csv, lineCount: csv.split('\\n').length };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fastinorganicchemistry-sdk",
+      "scope": "public",
+      "pillarKind": "sdk",
+      "name": "3. Hạ tầng SDK & Hợp đồng Kiểu",
+      "description": "Cấu hình, bộ 12 Theme WCAG, lớp lỗi chuẩn hóa và hợp đồng TypeScript.",
+      "groups": [
+        {
+          "id": "fastinorganicchemistry-sdk-config",
+          "name": "Ngữ cảnh, Hằng số & Cấu hình",
+          "description": "Khởi tạo Context/Workspace, phiên bản, hằng số vật lý/hóa học và cấu hình toàn cục.",
+          "items": [
+            {
+              "id": "fastinorganicchemistry-version",
+              "groupId": "fastinorganicchemistry-sdk-config",
+              "name": "VERSION",
+              "title": "VERSION",
+              "kind": "const",
+              "subpath": "fastinorganicchemistry",
+              "exportSubpaths": [
+                "fastinorganicchemistry"
+              ],
+              "importSource": "package",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "sdk",
+                "targetObject": "VERSION"
+              },
+              "summary": "Chuỗi phiên bản ngữ nghĩa hiện tại của gói fastinorganicchemistry (\"2.0.0\").",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry",
+                  "purpose": "Subpath export fastinorganicchemistry"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "const VERSION: \"2.0.0\"",
+                "parameters": [],
+                "returnType": "\"2.0.0\""
+              },
+              "outputContract": {
+                "kind": "string",
+                "typeName": "\"2.0.0\"",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { VERSION, VERSION_DATE } from 'fastinorganicchemistry';\nreturn { version: VERSION, releaseDate: VERSION_DATE };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả \"2.0.0\"."
+            },
+            {
+              "id": "fastinorganicchemistry-version-date",
+              "groupId": "fastinorganicchemistry-sdk-config",
+              "name": "VERSION_DATE",
+              "title": "VERSION_DATE",
+              "kind": "const",
+              "subpath": "fastinorganicchemistry",
+              "exportSubpaths": [
+                "fastinorganicchemistry"
+              ],
+              "importSource": "package",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "sdk",
+                "targetObject": "VERSION_DATE"
+              },
+              "summary": "Ngày phát hành chuẩn ISO (YYYY-MM-DD) của bản build hiện tại.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry",
+                  "purpose": "Subpath export fastinorganicchemistry"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "const VERSION_DATE: \"2026-12-12\"",
+                "parameters": [],
+                "returnType": "\"2026-12-12\""
+              },
+              "outputContract": {
+                "kind": "string",
+                "typeName": "\"2026-12-12\"",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { VERSION_DATE } from 'fastinorganicchemistry';\nreturn { versionDate: VERSION_DATE };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả \"2026-12-12\"."
+            },
+            {
+              "id": "fastinorganicchemistry-requireversion",
+              "groupId": "fastinorganicchemistry-sdk-config",
+              "name": "requireVersion",
+              "title": "requireVersion(minVersion)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry",
+              "exportSubpaths": [
+                "fastinorganicchemistry"
+              ],
+              "importSource": "package",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "sdk",
+                "targetObject": "requireVersion"
+              },
+              "summary": "Kiểm định phiên bản hiện tại đạt ít nhất minVersion; ném lỗi chuẩn nếu không đạt.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry",
+                  "purpose": "Subpath export fastinorganicchemistry"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "requireVersion(minVersion: string): boolean",
+                "parameters": [
+                  {
+                    "name": "minVersion",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "boolean"
+              },
+              "outputContract": {
+                "kind": "boolean",
+                "typeName": "boolean",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
+              },
+              "exampleCode": "import { requireVersion, VERSION } from 'fastinorganicchemistry';\nconst compatible = requireVersion('2.0.0');\nreturn { currentVersion: VERSION, minRequired: '2.0.0', compatible };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
+            },
+            {
+              "id": "fastinorganicchemistry-configureglobal",
+              "groupId": "fastinorganicchemistry-sdk-config",
+              "name": "configureGlobal",
+              "title": "configureGlobal(options)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry",
+              "exportSubpaths": [
+                "fastinorganicchemistry"
+              ],
+              "importSource": "package",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "sdk",
+                "targetObject": "configureGlobal"
+              },
+              "summary": "Thiết lập cấu hình mặc định toàn cục (locale, theme, tolerance, precision).",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry",
+                  "purpose": "Subpath export fastinorganicchemistry"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "configureGlobal(options: GlobalSetupOptions): InternalGlobalSetup",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "GlobalSetupOptions",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "InternalGlobalSetup"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "InternalGlobalSetup",
+                "fields": [
+                  {
+                    "name": "locale",
+                    "type": "Locale"
+                  },
+                  {
+                    "name": "theme",
+                    "type": "ThemeId"
+                  },
+                  {
+                    "name": "tolerance",
+                    "type": "number"
+                  },
+                  {
+                    "name": "seed",
+                    "type": "number | null"
+                  },
+                  {
+                    "name": "angleUnit",
+                    "type": "AngleUnit"
+                  },
+                  {
+                    "name": "precision",
+                    "type": "number"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "locale",
+                    "theme",
+                    "tolerance",
+                    "seed",
+                    "angleUnit",
+                    "precision"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { configureGlobal } from 'fastinorganicchemistry';\nconst setup = configureGlobal({ locale: 'vi', theme: 'sgk-vietnam', precision: 4 });\nreturn setup;",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả InternalGlobalSetup."
+            },
+            {
+              "id": "fastinorganicchemistry-getglobalsetup",
+              "groupId": "fastinorganicchemistry-sdk-config",
+              "name": "getGlobalSetup",
+              "title": "getGlobalSetup()",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry",
+              "exportSubpaths": [
+                "fastinorganicchemistry"
+              ],
+              "importSource": "package",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "sdk",
+                "targetObject": "GlobalSetup"
+              },
+              "summary": "Trả về bản chụp bất biến của cấu hình toàn cục hiện hành.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry",
+                  "purpose": "Subpath export fastinorganicchemistry"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "getGlobalSetup(): InternalGlobalSetup",
+                "parameters": [],
+                "returnType": "InternalGlobalSetup"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "InternalGlobalSetup",
+                "fields": [
+                  {
+                    "name": "locale",
+                    "type": "Locale"
+                  },
+                  {
+                    "name": "theme",
+                    "type": "ThemeId"
+                  },
+                  {
+                    "name": "tolerance",
+                    "type": "number"
+                  },
+                  {
+                    "name": "seed",
+                    "type": "number | null"
+                  },
+                  {
+                    "name": "angleUnit",
+                    "type": "AngleUnit"
+                  },
+                  {
+                    "name": "precision",
+                    "type": "number"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "locale",
+                    "theme",
+                    "tolerance",
+                    "seed",
+                    "angleUnit",
+                    "precision"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { getGlobalSetup } from 'fastinorganicchemistry';\nreturn getGlobalSetup();",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả InternalGlobalSetup."
+            },
+            {
+              "id": "fastinorganicchemistry-createcontext",
+              "groupId": "fastinorganicchemistry-sdk-config",
+              "name": "createContext",
+              "title": "createContext(options?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry",
+              "exportSubpaths": [
+                "fastinorganicchemistry"
+              ],
+              "importSource": "package",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "sdk",
+                "targetObject": "Context"
+              },
+              "summary": "Khởi tạo đối tượng ngữ cảnh cục bộ bất biến FastInorganicChemistryContext.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry",
+                  "purpose": "Subpath export fastinorganicchemistry"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "createContext(options?: GlobalSetupOptions): FastInorganicChemistryContext",
+                "parameters": [
+                  {
+                    "name": "options",
+                    "type": "GlobalSetupOptions",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "FastInorganicChemistryContext"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "FastInorganicChemistryContext",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"FastInorganicChemistryContext\""
+                  },
+                  {
+                    "name": "locale",
+                    "type": "Locale"
+                  },
+                  {
+                    "name": "theme",
+                    "type": "ThemeId"
+                  },
+                  {
+                    "name": "tolerance",
+                    "type": "number"
+                  },
+                  {
+                    "name": "seed",
+                    "type": "number | null"
+                  },
+                  {
+                    "name": "angleUnit",
+                    "type": "AngleUnit"
+                  },
+                  {
+                    "name": "precision",
+                    "type": "number"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "locale",
+                    "theme",
+                    "tolerance",
+                    "seed",
+                    "angleUnit",
+                    "precision"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { createContext } from 'fastinorganicchemistry';\nconst ctx = createContext({ locale: 'vi', theme: 'nordic-textbook', precision: 5 });\nreturn { ctx, isFrozen: Object.isFrozen(ctx) };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FastInorganicChemistryContext."
+            },
+            {
+              "id": "fastinorganicchemistry-defaultcontext",
+              "groupId": "fastinorganicchemistry-sdk-config",
+              "name": "defaultContext",
+              "title": "defaultContext",
+              "kind": "const",
+              "subpath": "fastinorganicchemistry",
+              "exportSubpaths": [
+                "fastinorganicchemistry"
+              ],
+              "importSource": "package",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "sdk",
+                "targetObject": "defaultContext"
+              },
+              "summary": "Ngữ cảnh mặc định đóng băng sẵn dùng cho các phép tính chuẩn.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry",
+                  "purpose": "Subpath export fastinorganicchemistry"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "const defaultContext: FastInorganicChemistryContext",
+                "parameters": [],
+                "returnType": "FastInorganicChemistryContext"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "FastInorganicChemistryContext",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"FastInorganicChemistryContext\""
+                  },
+                  {
+                    "name": "locale",
+                    "type": "Locale"
+                  },
+                  {
+                    "name": "theme",
+                    "type": "ThemeId"
+                  },
+                  {
+                    "name": "tolerance",
+                    "type": "number"
+                  },
+                  {
+                    "name": "seed",
+                    "type": "number | null"
+                  },
+                  {
+                    "name": "angleUnit",
+                    "type": "AngleUnit"
+                  },
+                  {
+                    "name": "precision",
+                    "type": "number"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "kind",
+                    "locale",
+                    "theme",
+                    "tolerance",
+                    "seed",
+                    "angleUnit",
+                    "precision"
+                  ]
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { defaultContext } from 'fastinorganicchemistry';\nreturn defaultContext;",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FastInorganicChemistryContext."
+            },
+            {
+              "id": "fastinorganicchemistry-inorganic-substances",
+              "groupId": "fastinorganicchemistry-sdk-config",
+              "name": "INORGANIC_SUBSTANCES",
+              "title": "INORGANIC_SUBSTANCES",
+              "kind": "const",
+              "subpath": "fastinorganicchemistry",
+              "exportSubpaths": [
+                "fastinorganicchemistry"
+              ],
+              "importSource": "package",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "sdk",
+                "targetObject": "INORGANIC_SUBSTANCES"
+              },
+              "summary": "Danh mục chuẩn các đơn chất, khí, kết tủa, ion dung dịch và hợp chất vô cơ kèm màu sắc và khối lượng mol.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry",
+                  "purpose": "Subpath export fastinorganicchemistry"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "const INORGANIC_SUBSTANCES: readonly SubstanceReferenceRecord[]",
+                "parameters": [],
+                "returnType": "readonly SubstanceReferenceRecord[]"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "readonly SubstanceReferenceRecord[]",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { INORGANIC_SUBSTANCES } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nconst precipitates = INORGANIC_SUBSTANCES.filter((s) => s.category === 'precipitate');\nreturn {\n  totalSubstances: INORGANIC_SUBSTANCES.length,\n  table: toTable(\n    precipitates.map((p) => ({ formula: p.formula, name: p.name, color: p.color, M: p.molarMass })),\n    [\n      { key: 'formula', label: 'Công thức' },\n      { key: 'name', label: 'Tên gọi' },\n      { key: 'color', label: 'Màu sắc' },\n      { key: 'M', label: 'M (g/mol)', align: 'right' },\n    ],\n    'Danh mục kết tủa vô cơ chuẩn',\n  ),\n};",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly SubstanceReferenceRecord[]."
+            },
+            {
+              "id": "fastinorganicchemistry-flame-test-colors",
+              "groupId": "fastinorganicchemistry-sdk-config",
+              "name": "FLAME_TEST_COLORS",
+              "title": "FLAME_TEST_COLORS",
+              "kind": "const",
+              "subpath": "fastinorganicchemistry",
+              "exportSubpaths": [
+                "fastinorganicchemistry"
+              ],
+              "importSource": "package",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "sdk",
+                "targetObject": "FLAME_TEST_COLORS"
+              },
+              "summary": "Bảng màu ngọn lửa đặc trưng khi đốt muối kim loại kiềm, kiềm thổ và đồng.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry",
+                  "purpose": "Subpath export fastinorganicchemistry"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "const FLAME_TEST_COLORS: readonly FlameColorRecord[]",
+                "parameters": [],
+                "returnType": "readonly FlameColorRecord[]"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "readonly FlameColorRecord[]",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { FLAME_TEST_COLORS } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nreturn {\n  count: FLAME_TEST_COLORS.length,\n  table: toTable(FLAME_TEST_COLORS, [\n    { key: 'symbol', label: 'Kim loại' },\n    { key: 'ion', label: 'Ion' },\n    { key: 'colorVi', label: 'Màu ngọn lửa' },\n    { key: 'wavelengthNm', label: 'λ (nm)', align: 'right' },\n    { key: 'colorHex', label: 'Mã Hex' },\n  ], 'Màu ngọn lửa kim loại kiềm & kiềm thổ'),\n};",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly FlameColorRecord[]."
+            },
+            {
+              "id": "fastinorganicchemistry-standard-electrode-potentials",
+              "groupId": "fastinorganicchemistry-sdk-config",
+              "name": "STANDARD_ELECTRODE_POTENTIALS",
+              "title": "STANDARD_ELECTRODE_POTENTIALS",
+              "kind": "const",
+              "subpath": "fastinorganicchemistry",
+              "exportSubpaths": [
+                "fastinorganicchemistry"
+              ],
+              "importSource": "package",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "sdk",
+                "targetObject": "STANDARD_ELECTRODE_POTENTIALS"
+              },
+              "summary": "Dãy thế điện cực chuẩn E° (V) sắp xếp tăng dần từ Li⁺/Li (-3.04 V) đến Au³⁺/Au (+1.50 V).",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry",
+                  "purpose": "Subpath export fastinorganicchemistry"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "const STANDARD_ELECTRODE_POTENTIALS: readonly ElectrodePotentialRecord[]",
+                "parameters": [],
+                "returnType": "readonly ElectrodePotentialRecord[]"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "readonly ElectrodePotentialRecord[]",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { STANDARD_ELECTRODE_POTENTIALS } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nreturn {\n  couples: STANDARD_ELECTRODE_POTENTIALS.length,\n  table: toTable(STANDARD_ELECTRODE_POTENTIALS, [\n    { key: 'couple', label: 'Cặp oxi hóa–khử' },\n    { key: 'potentialV', label: 'E° (V)', align: 'right' },\n    { key: 'electrons', label: 'Số e', align: 'right' },\n    { key: 'group', label: 'Nhóm hoạt động' },\n  ], 'Dãy thế điện cực chuẩn kim loại'),\n};",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly ElectrodePotentialRecord[]."
+            },
+            {
+              "id": "fastinorganicchemistry-metals-database",
+              "groupId": "fastinorganicchemistry-sdk-config",
+              "name": "METALS_DATABASE",
+              "title": "METALS_DATABASE",
+              "kind": "const",
+              "subpath": "fastinorganicchemistry",
+              "exportSubpaths": [
+                "fastinorganicchemistry"
+              ],
+              "importSource": "package",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "sdk",
+                "targetObject": "METALS_DATABASE"
+              },
+              "summary": "Cơ sở dữ liệu 18 kim loại phổ biến (nguyên tử khối, hóa trị, kiểu mạng tinh thể, mật độ, thụ động hóa, phương pháp tách).",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry",
+                  "purpose": "Subpath export fastinorganicchemistry"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "const METALS_DATABASE: Readonly<Record<string, MetalDatabaseEntry>>",
+                "parameters": [],
+                "returnType": "Readonly<Record<string, MetalDatabaseEntry>>"
+              },
+              "outputContract": {
+                "kind": "metrics",
+                "typeName": "Readonly<Record<string, MetalDatabaseEntry>>",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { METALS_DATABASE } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nconst rows = Object.values(METALS_DATABASE);\nreturn {\n  metalCount: rows.length,\n  table: toTable(rows, [\n    { key: 'symbol', label: 'Ký hiệu' },\n    { key: 'atomicMass', label: 'M (g/mol)', align: 'right' },\n    { key: 'lattice', label: 'Mạng tinh thể' },\n    { key: 'densityGcm3', label: 'D (g/cm³)', align: 'right' },\n    { key: 'extractionMethod', label: 'Phương pháp tách' },\n  ], 'Cơ sở dữ liệu kim loại'),\n};",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<Record<string, MetalDatabaseEntry>>."
+            },
+            {
+              "id": "fastinorganicchemistry-halogen-data",
+              "groupId": "fastinorganicchemistry-sdk-config",
+              "name": "HALOGEN_DATA",
+              "title": "HALOGEN_DATA",
+              "kind": "const",
+              "subpath": "fastinorganicchemistry",
+              "exportSubpaths": [
+                "fastinorganicchemistry"
+              ],
+              "importSource": "package",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "sdk",
+                "targetObject": "HALOGEN_DATA"
+              },
+              "summary": "Dữ liệu chuẩn 4 đơn chất nhóm VIIA (F₂, Cl₂, Br₂, I₂): trạng thái, màu sắc, nhiệt độ sôi, độ âm điện, thế điện cực.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry",
+                  "purpose": "Subpath export fastinorganicchemistry"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "const HALOGEN_DATA: readonly HalogenElementRecord[]",
+                "parameters": [],
+                "returnType": "readonly HalogenElementRecord[]"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "readonly HalogenElementRecord[]",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { HALOGEN_DATA } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nreturn {\n  table: toTable(HALOGEN_DATA, [\n    { key: 'formula', label: 'Đơn chất' },\n    { key: 'stateAt25C', label: 'Trạng thái (25°C)' },\n    { key: 'colorVi', label: 'Màu sắc' },\n    { key: 'boilingPointC', label: 't° sôi (°C)', align: 'right' },\n    { key: 'standardPotentialV', label: 'E° (V)', align: 'right' },\n  ], 'Thông số đơn chất nhóm VIIA'),\n};",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly HalogenElementRecord[]."
+            },
+            {
+              "id": "fastinorganicchemistry-transition-metals-3d",
+              "groupId": "fastinorganicchemistry-sdk-config",
+              "name": "TRANSITION_METALS_3D",
+              "title": "TRANSITION_METALS_3D",
+              "kind": "const",
+              "subpath": "fastinorganicchemistry",
+              "exportSubpaths": [
+                "fastinorganicchemistry"
+              ],
+              "importSource": "package",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "sdk",
+                "targetObject": "TRANSITION_METALS_3D"
+              },
+              "summary": "Dữ liệu 10 nguyên tố dãy chuyển tiếp thứ nhất từ Sc (Z=21) đến Zn (Z=30) kèm cấu hình electron và màu ion.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry",
+                  "purpose": "Subpath export fastinorganicchemistry"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "const TRANSITION_METALS_3D: readonly TransitionMetalRecord[]",
+                "parameters": [],
+                "returnType": "readonly TransitionMetalRecord[]"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "readonly TransitionMetalRecord[]",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { TRANSITION_METALS_3D } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nreturn {\n  table: toTable(\n    TRANSITION_METALS_3D.map((m) => ({\n      Z: m.atomicNumber,\n      symbol: m.symbol,\n      shortConfig: m.shortConfig,\n      isException: m.isException ? 'Có' : 'Không',\n      oxidationStates: m.oxidationStates.map((s) => '+' + s).join(', '),\n    })),\n    [\n      { key: 'Z', label: 'Z', align: 'right' },\n      { key: 'symbol', label: 'Nguyên tố' },\n      { key: 'shortConfig', label: 'Cấu hình thu gọn' },\n      { key: 'isException', label: 'Ngoại lệ' },\n      { key: 'oxidationStates', label: 'Số oxi hóa phổ biến' },\n    ],\n    'Kim loại chuyển tiếp dãy thứ nhất (Sc – Zn)',\n  ),\n};",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly TransitionMetalRecord[]."
+            },
+            {
+              "id": "fastinorganicchemistry-solubility-matrix",
+              "groupId": "fastinorganicchemistry-sdk-config",
+              "name": "SOLUBILITY_MATRIX",
+              "title": "SOLUBILITY_MATRIX",
+              "kind": "const",
+              "subpath": "fastinorganicchemistry",
+              "exportSubpaths": [
+                "fastinorganicchemistry"
+              ],
+              "importSource": "package",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "sdk",
+                "targetObject": "SOLUBILITY_MATRIX"
+              },
+              "summary": "Bảng tính tan hai chiều giữa 13 cation và 9 anion vô cơ phổ biến.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry",
+                  "purpose": "Subpath export fastinorganicchemistry"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "const SOLUBILITY_MATRIX: Readonly<Record<string, Readonly<Record<string, SolubilityClass>>>>",
+                "parameters": [],
+                "returnType": "Readonly<Record<string, Readonly<Record<string, SolubilityClass>>>>"
+              },
+              "outputContract": {
+                "kind": "metrics",
+                "typeName": "Readonly<Record<string, Readonly<Record<string, SolubilityClass>>>>",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { SOLUBILITY_MATRIX } from 'fastinorganicchemistry';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nconst rows = Object.entries(SOLUBILITY_MATRIX).map(([cation, map]) => ({\n  cation,\n  'Cl-': map['Cl-'],\n  'SO4^2-': map['SO4^2-'],\n  'CO3^2-': map['CO3^2-'],\n  'OH-': map['OH-'],\n}));\nreturn {\n  cationsCount: rows.length,\n  table: toTable(rows, [\n    { key: 'cation', label: 'Cation' },\n    { key: 'Cl-', label: 'Cl⁻' },\n    { key: 'SO4^2-', label: 'SO₄²⁻' },\n    { key: 'CO3^2-', label: 'CO₃²⁻' },\n    { key: 'OH-', label: 'OH⁻' },\n  ], 'Trích lục Bảng tính tan Vô cơ'),\n};",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<Record<string, Readonly<Record<string, SolubilityClass>>>>."
+            }
+          ]
+        },
+        {
+          "id": "fastinorganicchemistry-sdk-themes",
+          "name": "Theme & Màu sắc WCAG",
+          "description": "12 bộ theme chuẩn, tùy biến theo scope, kiểm tra tương phản WCAG và xuất biến CSS.",
+          "items": [
+            {
+              "id": "fastinorganicchemistry-relativeluminance",
+              "groupId": "fastinorganicchemistry-sdk-themes",
+              "name": "relativeLuminance",
+              "title": "relativeLuminance(hexColor)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/themes",
+              "exportSubpaths": [
+                "fastinorganicchemistry/themes"
+              ],
+              "importSource": "/themes",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "theme",
+                "targetObject": "relativeLuminance"
+              },
+              "summary": "Tính độ chói tương đối theo chuẩn W3C WCAG 2.1 (0 cho đen tuyệt đối, 1 cho trắng tuyệt đối).",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/themes",
+                  "purpose": "Subpath export fastinorganicchemistry/themes"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "relativeLuminance(hexColor: string): number",
+                "parameters": [
+                  {
+                    "name": "hexColor",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "number"
+              },
+              "outputContract": {
+                "kind": "number",
+                "typeName": "number",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { relativeLuminance } from 'fastinorganicchemistry/themes';\nreturn {\n  white: relativeLuminance('#FFFFFF'),\n  cobalt: relativeLuminance('#1D4ED8'),\n  slateInk: relativeLuminance('#0F172A'),\n};",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
+            },
+            {
+              "id": "fastinorganicchemistry-contrastratio",
+              "groupId": "fastinorganicchemistry-sdk-themes",
+              "name": "contrastRatio",
+              "title": "contrastRatio(foregroundHex, backgroundHex)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/themes",
+              "exportSubpaths": [
+                "fastinorganicchemistry/themes"
+              ],
+              "importSource": "/themes",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "theme",
+                "targetObject": "contrastRatio"
+              },
+              "summary": "Tính tỷ số tương phản WCAG 2.1 trong khoảng [1, 21] giữa hai mã màu hex.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/themes",
+                  "purpose": "Subpath export fastinorganicchemistry/themes"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "contrastRatio(foregroundHex: string, backgroundHex: string): number",
+                "parameters": [
+                  {
+                    "name": "foregroundHex",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "backgroundHex",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "number"
+              },
+              "outputContract": {
+                "kind": "number",
+                "typeName": "number",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "number"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { contrastRatio, getTheme } from 'fastinorganicchemistry/themes';\nconst t = getTheme('sgk-vietnam');\nreturn {\n  theme: t,\n  inkOnCanvas: contrastRatio(t.slots.ink, t.slots.canvas),\n  primaryOnCanvas: contrastRatio(t.slots.primary, t.slots.canvas),\n  accentOnCanvas: contrastRatio(t.slots.accent, t.slots.canvas),\n};",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả number."
+            },
+            {
+              "id": "fastinorganicchemistry-iswcagaa",
+              "groupId": "fastinorganicchemistry-sdk-themes",
+              "name": "isWcagAA",
+              "title": "isWcagAA(foregroundHex, backgroundHex, largeText?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/themes",
+              "exportSubpaths": [
+                "fastinorganicchemistry/themes"
+              ],
+              "importSource": "/themes",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "theme",
+                "targetObject": "WcagAA"
+              },
+              "summary": "Kiểm tra cặp màu có đạt chuẩn WCAG AA (>= 4.5 cho chữ thường, >= 3.0 cho chữ lớn) hay không.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/themes",
+                  "purpose": "Subpath export fastinorganicchemistry/themes"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "isWcagAA(foregroundHex: string, backgroundHex: string, largeText?: boolean): boolean",
+                "parameters": [
+                  {
+                    "name": "foregroundHex",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "backgroundHex",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "largeText",
+                    "type": "boolean",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "boolean"
+              },
+              "outputContract": {
+                "kind": "boolean",
+                "typeName": "boolean",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
+              },
+              "exampleCode": "import { isWcagAA, THEME_IDS, getTheme } from 'fastinorganicchemistry/themes';\nconst allPass = THEME_IDS.every((id) => {\n  const t = getTheme(id);\n  return isWcagAA(t.slots.ink, t.slots.canvas);\n});\nreturn { checkedThemes: THEME_IDS.length, allPassWcagAA: allPass };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
+            },
+            {
+              "id": "fastinorganicchemistry-gettheme",
+              "groupId": "fastinorganicchemistry-sdk-themes",
+              "name": "getTheme",
+              "title": "getTheme(id)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/themes",
+              "exportSubpaths": [
+                "fastinorganicchemistry/themes"
+              ],
+              "importSource": "/themes",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "theme",
+                "targetObject": "Theme"
+              },
+              "summary": "Lấy đặc tả ThemeSpec theo ThemeId; ném lỗi NOT_FOUND nếu ID không hợp lệ.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/themes",
+                  "purpose": "Subpath export fastinorganicchemistry/themes"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "getTheme(id: ThemeId | string): ThemeSpec",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "ThemeId | string",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "ThemeSpec"
+              },
+              "outputContract": {
+                "kind": "theme",
+                "typeName": "ThemeSpec",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "ThemeId"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "ThemeMeta"
+                  },
+                  {
+                    "name": "showBackground",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "slots",
+                    "type": "ThemeSlots"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "id",
+                    "meta",
+                    "showBackground",
+                    "slots"
+                  ]
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
+              },
+              "exampleCode": "import { getTheme } from 'fastinorganicchemistry/themes';\nreturn getTheme('blueprint-cad');",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ThemeSpec."
+            },
+            {
+              "id": "fastinorganicchemistry-definetheme",
+              "groupId": "fastinorganicchemistry-sdk-themes",
+              "name": "defineTheme",
+              "title": "defineTheme (fastinorganicchemistry/themes)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/themes",
+              "exportSubpaths": [
+                "fastinorganicchemistry/themes"
+              ],
+              "importSource": "/themes",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "theme",
+                "targetObject": "defineTheme"
+              },
+              "summary": "Đăng ký hoặc mở rộng một ThemeSpec tùy biến bất biến theo id.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/themes",
+                  "purpose": "Subpath export fastinorganicchemistry/themes"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "defineTheme(id: string, spec: ThemeSpec): ThemeSpec",
+                "parameters": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "spec",
+                    "type": "ThemeSpec",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "ThemeSpec"
+              },
+              "outputContract": {
+                "kind": "theme",
+                "typeName": "ThemeSpec",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "ThemeId"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "ThemeMeta"
+                  },
+                  {
+                    "name": "showBackground",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "slots",
+                    "type": "ThemeSlots"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "id",
+                    "meta",
+                    "showBackground",
+                    "slots"
+                  ]
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
+              },
+              "exampleCode": "import { defineTheme, getTheme } from 'fastinorganicchemistry/themes';\n\nconst base = getTheme('sgk-vietnam');\nconst custom = defineTheme('chem-lab-indigo', {\n  ...base,\n  slots: { ...base.slots, primary: '#3730A3', accent: '#047857' },\n});\nreturn { id: custom.id, primary: custom.slots.primary, accent: custom.slots.accent };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ThemeSpec."
+            },
+            {
+              "id": "fastinorganicchemistry-resolvetheme",
+              "groupId": "fastinorganicchemistry-sdk-themes",
+              "name": "resolveTheme",
+              "title": "resolveTheme(idOrSpec?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/themes",
+              "exportSubpaths": [
+                "fastinorganicchemistry/themes"
+              ],
+              "importSource": "/themes",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "theme",
+                "targetObject": "resolveTheme"
+              },
+              "summary": "Chuẩn hóa đầu vào undefined / ThemeId / ThemeSpec thành đối tượng ThemeSpec hoàn chỉnh.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/themes",
+                  "purpose": "Subpath export fastinorganicchemistry/themes"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "resolveTheme(idOrSpec?: ThemeId | ThemeSpec | string, overrides?: Partial<Omit<ThemeSpec, 'slots'>> & { readonly slots?: Partial<ThemeSpec['slots']>; }): ThemeSpec",
+                "parameters": [
+                  {
+                    "name": "idOrSpec",
+                    "type": "ThemeId | ThemeSpec | string",
+                    "required": false,
+                    "description": ""
+                  },
+                  {
+                    "name": "overrides",
+                    "type": "Partial<Omit<ThemeSpec, 'slots'>> & { readonly slots?: Partial<ThemeSpec['slots']>; }",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "ThemeSpec"
+              },
+              "outputContract": {
+                "kind": "theme",
+                "typeName": "ThemeSpec",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "ThemeId"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "ThemeMeta"
+                  },
+                  {
+                    "name": "showBackground",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "slots",
+                    "type": "ThemeSlots"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "id",
+                    "meta",
+                    "showBackground",
+                    "slots"
+                  ]
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
+              },
+              "exampleCode": "import { resolveTheme } from 'fastinorganicchemistry/themes';\nreturn resolveTheme('chalkboard-atelier');",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả ThemeSpec."
+            },
+            {
+              "id": "fastinorganicchemistry-withtheme",
+              "groupId": "fastinorganicchemistry-sdk-themes",
+              "name": "withTheme",
+              "title": "withTheme (fastinorganicchemistry/themes)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/themes",
+              "exportSubpaths": [
+                "fastinorganicchemistry/themes"
+              ],
+              "importSource": "/themes",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "theme",
+                "targetObject": "withTheme"
+              },
+              "summary": "Thực thi callback trong phạm vi một theme chỉ định và tự khôi phục stack sau khi xong.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/themes",
+                  "purpose": "Subpath export fastinorganicchemistry/themes"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "withTheme(themeOrId: ThemeId | ThemeSpec | string, fn: (active: ThemeSpec) => T): T",
+                "parameters": [
+                  {
+                    "name": "themeOrId",
+                    "type": "ThemeId | ThemeSpec | string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "fn",
+                    "type": "(active: ThemeSpec) => T",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "T"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "T",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "any"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { withTheme } from 'fastinorganicchemistry/themes';\n\nconst scoped = withTheme('blueprint-cad', (active) => ({\n  themeId: active.id,\n  mode: active.meta.mode,\n  canvas: active.slots.canvas,\n}));\nreturn scoped;",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả T."
+            },
+            {
+              "id": "fastinorganicchemistry-resolvecontrastsafecolor",
+              "groupId": "fastinorganicchemistry-sdk-themes",
+              "name": "resolveContrastSafeColor",
+              "title": "resolveContrastSafeColor (fastinorganicchemistry/themes)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/themes",
+              "exportSubpaths": [
+                "fastinorganicchemistry/themes"
+              ],
+              "importSource": "/themes",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "theme",
+                "targetObject": "resolveContrastSafeColor"
+              },
+              "summary": "Chọn màu chữ/nét đạt ngưỡng tương phản WCAG (>= 4.5) trên nền cho trước.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/themes",
+                  "purpose": "Subpath export fastinorganicchemistry/themes"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "resolveContrastSafeColor(preferred: string, fallback: string, background: string, minRatio?: number): string",
+                "parameters": [
+                  {
+                    "name": "preferred",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "fallback",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "background",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "minRatio",
+                    "type": "number",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "string"
+              },
+              "outputContract": {
+                "kind": "string",
+                "typeName": "string",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "string"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { resolveContrastSafeColor, contrastRatio } from 'fastinorganicchemistry/themes';\n\nconst chosen = resolveContrastSafeColor('#CBD5E1', '#0F172A', '#FFFFFF', 4.5);\nreturn { chosen, ratio: contrastRatio(chosen, '#FFFFFF') };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả string."
+            },
+            {
+              "id": "fastinorganicchemistry-tothemecssvars",
+              "groupId": "fastinorganicchemistry-sdk-themes",
+              "name": "toThemeCssVars",
+              "title": "toThemeCssVars (fastinorganicchemistry/themes)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/themes",
+              "exportSubpaths": [
+                "fastinorganicchemistry/themes"
+              ],
+              "importSource": "/themes",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "theme",
+                "targetObject": "toThemeCssVars"
+              },
+              "summary": "Chuyển đổi ThemeSpec thành bản đồ CSS custom properties (--fc-*) bất biến.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/themes",
+                  "purpose": "Subpath export fastinorganicchemistry/themes"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "toThemeCssVars(themeOrId?: ThemeId | ThemeSpec | string): Readonly<Record<string, string>>",
+                "parameters": [
+                  {
+                    "name": "themeOrId",
+                    "type": "ThemeId | ThemeSpec | string",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "Readonly<Record<string, string>>"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "Readonly<Record<string, string>>",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { toThemeCssVars } from 'fastinorganicchemistry/themes';\n\nconst vars = toThemeCssVars('nordic-textbook');\nreturn { canvas: vars['--fc-canvas'], ink: vars['--fc-ink'], primary: vars['--fc-primary'] };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<Record<string, string>>."
+            },
+            {
+              "id": "fastinorganicchemistry-listthemes",
+              "groupId": "fastinorganicchemistry-sdk-themes",
+              "name": "listThemes",
+              "title": "listThemes(mode?)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/themes",
+              "exportSubpaths": [
+                "fastinorganicchemistry/themes"
+              ],
+              "importSource": "/themes",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "theme",
+                "targetObject": "listThemes"
+              },
+              "summary": "Liệt kê toàn bộ 12 theme hoặc lọc riêng theo chế độ \"light\" (7) / \"dark\" (5).",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/themes",
+                  "purpose": "Subpath export fastinorganicchemistry/themes"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "listThemes(mode?: 'light' | 'dark'): readonly ThemeSpec[]",
+                "parameters": [
+                  {
+                    "name": "mode",
+                    "type": "'light' | 'dark'",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "readonly ThemeSpec[]"
+              },
+              "outputContract": {
+                "kind": "theme",
+                "typeName": "readonly ThemeSpec[]",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
+              },
+              "exampleCode": "import { listThemes } from 'fastinorganicchemistry/themes';\nconst darkThemes = listThemes('dark');\nreturn {\n  lightCount: listThemes('light').length,\n  darkCount: darkThemes.length,\n  theme: darkThemes[0],\n  darkIds: darkThemes.map((t) => t.id),\n};",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly ThemeSpec[]."
+            },
+            {
+              "id": "fastinorganicchemistry-theme-ids",
+              "groupId": "fastinorganicchemistry-sdk-themes",
+              "name": "THEME_IDS",
+              "title": "THEME_IDS",
+              "kind": "const",
+              "subpath": "fastinorganicchemistry/themes",
+              "exportSubpaths": [
+                "fastinorganicchemistry/themes"
+              ],
+              "importSource": "/themes",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "theme",
+                "targetObject": "_IDS"
+              },
+              "summary": "Danh sách bất biến gồm đúng 12 định danh ThemeId chuẩn hệ sinh thái.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/themes",
+                  "purpose": "Subpath export fastinorganicchemistry/themes"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "const THEME_IDS: readonly ThemeId[]",
+                "parameters": [],
+                "returnType": "readonly ThemeId[]"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "readonly ThemeId[]",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { THEME_IDS, getTheme, contrastRatio } from 'fastinorganicchemistry/themes';\nimport { toTable } from 'fastinorganicchemistry/serialization';\nconst rows = THEME_IDS.map((id) => {\n  const t = getTheme(id);\n  return {\n    id,\n    name: t.meta.name,\n    mode: t.meta.mode,\n    inkCanvasContrast: contrastRatio(t.slots.ink, t.slots.canvas),\n    wcagAA: contrastRatio(t.slots.ink, t.slots.canvas) >= 4.5 ? 'PASS' : 'FAIL',\n  };\n});\nreturn {\n  count: THEME_IDS.length,\n  table: toTable(rows, [\n    { key: 'id', label: 'ThemeId' },\n    { key: 'name', label: 'Tên hiển thị' },\n    { key: 'mode', label: 'Chế độ' },\n    { key: 'inkCanvasContrast', label: 'Tương phản', align: 'right' },\n    { key: 'wcagAA', label: 'WCAG AA' },\n  ], 'Kiểm định WCAG AA của 12 ThemeId chuẩn'),\n};",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly ThemeId[]."
+            },
+            {
+              "id": "fastinorganicchemistry-themes",
+              "groupId": "fastinorganicchemistry-sdk-themes",
+              "name": "THEMES",
+              "title": "THEMES",
+              "kind": "const",
+              "subpath": "fastinorganicchemistry/themes",
+              "exportSubpaths": [
+                "fastinorganicchemistry/themes"
+              ],
+              "importSource": "/themes",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "theme",
+                "targetObject": "Readonly<Record<ThemeId, ThemeSpec>>"
+              },
+              "summary": "Bản đồ bất biến chứa toàn bộ 12 ThemeSpec (slots màu & metadata).",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/themes) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/themes",
+                  "purpose": "Subpath export fastinorganicchemistry/themes"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "const THEMES: Readonly<Record<ThemeId, ThemeSpec>>",
+                "parameters": [],
+                "returnType": "Readonly<Record<ThemeId, ThemeSpec>>"
+              },
+              "outputContract": {
+                "kind": "theme",
+                "typeName": "Readonly<Record<ThemeId, ThemeSpec>>",
+                "fields": [
+                  {
+                    "name": "sgk-vietnam",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "nordic-textbook",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "ams-classic",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "swiss-editorial",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "architect-sketch",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "manuscript-parchment",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "exam-universal",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "blueprint-cad",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "chalkboard-atelier",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "cinema-dark",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "obsidian-glass",
+                    "type": "ThemeSpec"
+                  },
+                  {
+                    "name": "risograph-studio",
+                    "type": "ThemeSpec"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "sgk-vietnam",
+                    "nordic-textbook",
+                    "ams-classic",
+                    "swiss-editorial",
+                    "architect-sketch",
+                    "manuscript-parchment",
+                    "exam-universal",
+                    "blueprint-cad",
+                    "chalkboard-atelier",
+                    "cinema-dark",
+                    "obsidian-glass",
+                    "risograph-studio"
+                  ]
+                },
+                "consumerHint": "Đặc tả theme; dùng id trong RenderOptions.themeId hoặc toThemeCssVars()."
+              },
+              "exampleCode": "import { THEMES } from 'fastinorganicchemistry/themes';\nreturn { theme: THEMES['sgk-vietnam'], totalThemes: Object.keys(THEMES).length };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả Readonly<Record<ThemeId, ThemeSpec>>."
+            }
+          ]
+        },
+        {
+          "id": "fastinorganicchemistry-sdk-errors",
+          "name": "Lỗi, Kiểm định & Chẩn đoán",
+          "description": "Lớp lỗi chuẩn hóa, mã lỗi, kiểm định payload và chẩn đoán.",
+          "items": [
+            {
+              "id": "fastinorganicchemistry-isfastinorganicchemistryerror",
+              "groupId": "fastinorganicchemistry-sdk-errors",
+              "name": "isFastInorganicChemistryError",
+              "title": "isFastInorganicChemistryError(value)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/errors",
+              "exportSubpaths": [
+                "fastinorganicchemistry/errors"
+              ],
+              "importSource": "/errors",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "error",
+                "targetObject": "boolean"
+              },
+              "summary": "Type guard kiểm tra một ngoại lệ bắt được có phải là FastInorganicChemistryError hay không.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/errors) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/errors",
+                  "purpose": "Subpath export fastinorganicchemistry/errors"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "isFastInorganicChemistryError(value: unknown): boolean",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "unknown",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "boolean"
+              },
+              "outputContract": {
+                "kind": "boolean",
+                "typeName": "boolean",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
+              },
+              "exampleCode": "import { lookupSubstance } from 'fastinorganicchemistry';\nimport { isFastInorganicChemistryError } from 'fastinorganicchemistry/errors';\ntry {\n  lookupSubstance('Unobtainium999');\n  return { caught: false };\n} catch (err) {\n  return {\n    caught: isFastInorganicChemistryError(err),\n    code: isFastInorganicChemistryError(err) ? err.code : null,\n    message: err.message,\n  };\n}",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
+            },
+            {
+              "id": "fastinorganicchemistry-isfastinorganicchemistryerrorcode",
+              "groupId": "fastinorganicchemistry-sdk-errors",
+              "name": "isFastInorganicChemistryErrorCode",
+              "title": "isFastInorganicChemistryErrorCode(value)",
+              "kind": "function",
+              "subpath": "fastinorganicchemistry/errors",
+              "exportSubpaths": [
+                "fastinorganicchemistry/errors"
+              ],
+              "importSource": "/errors",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "error",
+                "targetObject": "boolean"
+              },
+              "summary": "Type guard kiểm tra một chuỗi có nằm trong 12 ErrorCode chuẩn hay không.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/errors) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/errors",
+                  "purpose": "Subpath export fastinorganicchemistry/errors"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "isFastInorganicChemistryErrorCode(value: unknown): boolean",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "unknown",
+                    "required": true,
+                    "description": ""
+                  }
+                ],
+                "returnType": "boolean"
+              },
+              "outputContract": {
+                "kind": "boolean",
+                "typeName": "boolean",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị đúng/sai dùng trực tiếp trong điều kiện."
+              },
+              "exampleCode": "import { isFastInorganicChemistryErrorCode } from 'fastinorganicchemistry/errors';\nreturn {\n  validCode: isFastInorganicChemistryErrorCode('COMPUTATION_FAILED'),\n  invalidCode: isFastInorganicChemistryErrorCode('RANDOM_ERROR'),\n};",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả boolean."
+            },
+            {
+              "id": "fastinorganicchemistry-fastinorganicchemistry-error-codes",
+              "groupId": "fastinorganicchemistry-sdk-errors",
+              "name": "FASTINORGANICCHEMISTRY_ERROR_CODES",
+              "title": "FASTINORGANICCHEMISTRY_ERROR_CODES",
+              "kind": "const",
+              "subpath": "fastinorganicchemistry/errors",
+              "exportSubpaths": [
+                "fastinorganicchemistry/errors"
+              ],
+              "importSource": "/errors",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "error",
+                "targetObject": "FASTINORGANICCHEMISTRY_ERROR_CODES"
+              },
+              "summary": "Danh sách bất biến gồm đúng 12 mã lỗi chuẩn hệ sinh thái js-compute-packages.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/errors) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/errors",
+                  "purpose": "Subpath export fastinorganicchemistry/errors"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "const FASTINORGANICCHEMISTRY_ERROR_CODES: readonly [\"INVALID_OPTION\", \"INVALID_SCENE\", \"SCHEMA_VERSION_UNSUPPORTED\", \"PACKAGE_ID_MISMATCH\", \"INVALID_CANVAS_TARGET\", \"UNSUPPORTED_LAYER\", \"RENDER_FAILED\", \"INVALID_ID\", \"MISSING_FIELD\", \"NOT_FOUND\", \"DUPLICATE_ID\", \"WRONG_KIND\", \"INVALID_INPUT\", \"PARSE_ERROR\", \"COMPUTATION_FAILED\", \"LIMIT_EXCEEDED\", \"ABORTED\", \"IO_ERROR\"]",
+                "parameters": [],
+                "returnType": "readonly [\"INVALID_OPTION\", \"INVALID_SCENE\", \"SCHEMA_VERSION_UNSUPPORTED\", \"PACKAGE_ID_MISMATCH\", \"INVALID_CANVAS_TARGET\", \"UNSUPPORTED_LAYER\", \"RENDER_FAILED\", \"INVALID_ID\", \"MISSING_FIELD\", \"NOT_FOUND\", \"DUPLICATE_ID\", \"WRONG_KIND\", \"INVALID_INPUT\", \"PARSE_ERROR\", \"COMPUTATION_FAILED\", \"LIMIT_EXCEEDED\", \"ABORTED\", \"IO_ERROR\"]"
+              },
+              "outputContract": {
+                "kind": "json",
+                "typeName": "readonly [\"INVALID_OPTION\", \"INVALID_SCENE\", \"SCHEMA_VERSION_UNSUPPORTED\", \"PACKAGE_ID_MISMATCH\", \"INVALID_CANVAS_TARGET\", \"UNSUPPORTED_LAYER\", \"RENDER_FAILED\", \"INVALID_ID\", \"MISSING_FIELD\", \"NOT_FOUND\", \"DUPLICATE_ID\", \"WRONG_KIND\", \"INVALID_INPUT\", \"PARSE_ERROR\", \"COMPUTATION_FAILED\", \"LIMIT_EXCEEDED\", \"ABORTED\", \"IO_ERROR\"]",
+                "fields": [],
+                "runtime": {
+                  "types": [
+                    "array"
+                  ],
+                  "requiredKeys": []
+                },
+                "consumerHint": "Giá trị trả về đúng kiểu khai báo của package."
+              },
+              "exampleCode": "import { FASTINORGANICCHEMISTRY_ERROR_CODES } from 'fastinorganicchemistry/errors';\nreturn { totalCodes: FASTINORGANICCHEMISTRY_ERROR_CODES.length, codes: FASTINORGANICCHEMISTRY_ERROR_CODES };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả readonly [\"INVALID_OPTION\", \"INVALID_SCENE\", \"SCHEMA_VERSION_UNSUPPORTED\", \"PACKAGE_ID_MISMATCH\", \"INVALID_CANVAS_TARGET\", \"UNSUPPORTED_LAYER\", \"RENDER_FAILED\", \"INVALID_ID\", \"MISSING_FIELD\", \"NOT_FOUND\", \"DUPLICATE_ID\", \"WRONG_KIND\", \"INVALID_INPUT\", \"PARSE_ERROR\", \"COMPUTATION_FAILED\", \"LIMIT_EXCEEDED\", \"ABORTED\", \"IO_ERROR\"]."
+            },
+            {
+              "id": "fastinorganicchemistry-fastinorganicchemistryerror",
+              "groupId": "fastinorganicchemistry-sdk-errors",
+              "name": "FastInorganicChemistryError",
+              "title": "new FastInorganicChemistryError(code, operation, message, details?)",
+              "kind": "class",
+              "subpath": "fastinorganicchemistry/errors",
+              "exportSubpaths": [
+                "fastinorganicchemistry/errors"
+              ],
+              "importSource": "/errors",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "error",
+                "targetObject": "FastInorganicChemistryError"
+              },
+              "summary": "Lớp lỗi chuyên biệt bất biến với thuộc tính code, operation và details.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/errors) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/errors",
+                  "purpose": "Subpath export fastinorganicchemistry/errors"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "new FastInorganicChemistryError(code: ErrorCode, operation: string, message: string, details?: ErrorDetails)",
+                "parameters": [
+                  {
+                    "name": "code",
+                    "type": "ErrorCode",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "operation",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": ""
+                  },
+                  {
+                    "name": "details",
+                    "type": "ErrorDetails",
+                    "required": false,
+                    "description": ""
+                  }
+                ],
+                "returnType": "FastInorganicChemistryError"
+              },
+              "outputContract": {
+                "kind": "error",
+                "typeName": "FastInorganicChemistryError",
+                "fields": [
+                  {
+                    "name": "code",
+                    "type": "ErrorCode"
+                  },
+                  {
+                    "name": "operation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "details",
+                    "type": "ErrorDetails | undefined"
+                  }
+                ],
+                "runtime": {
+                  "types": [
+                    "object"
+                  ],
+                  "requiredKeys": [
+                    "code",
+                    "operation",
+                    "details"
+                  ]
+                },
+                "consumerHint": "Bắt lỗi theo trường code của package."
+              },
+              "exampleCode": "import { FastInorganicChemistryError } from 'fastinorganicchemistry/errors';\nconst err = new FastInorganicChemistryError('INVALID_INPUT', 'solveCo2IntoAlkali', 'Số mol CO2 không được âm.', { field: 'co2Moles', received: -0.2 });\nreturn { name: err.name, code: err.code, operation: err.operation, message: err.message, details: err.details };",
+              "exampleOutput": "data",
+              "exampleCaption": "Kết quả ví dụ: dữ liệu (tab Data/JSON). API trả FastInorganicChemistryError."
+            }
+          ]
+        },
+        {
+          "id": "fastinorganicchemistry-sdk-types",
+          "name": "Hợp đồng Kiểu TypeScript",
+          "description": "Các kiểu Options đầu vào, Result đầu ra, Entity và SceneIR/Theme.",
+          "items": [
+            {
+              "id": "fastinorganicchemistry-canvasrenderoptions",
+              "groupId": "fastinorganicchemistry-sdk-types",
+              "name": "CanvasRenderOptions",
+              "title": "CanvasRenderOptions (fastinorganicchemistry/canvas)",
+              "kind": "type",
+              "subpath": "fastinorganicchemistry/canvas",
+              "exportSubpaths": [
+                "fastinorganicchemistry/canvas",
+                "fastinorganicchemistry/types"
+              ],
+              "importSource": "/canvas",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "type",
+                "targetObject": "CanvasRenderOptions"
+              },
+              "summary": "Biểu tượng type thuộc nhóm Hợp đồng Kiểu TypeScript, export từ \"fastinorganicchemistry/canvas\".",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/canvas) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/canvas",
+                  "purpose": "Subpath export fastinorganicchemistry/canvas"
+                },
+                {
+                  "name": "fastinorganicchemistry/types",
+                  "purpose": "Subpath export fastinorganicchemistry/types"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "import type { CanvasRenderOptions } from 'fastinorganicchemistry/canvas';",
+                "parameters": []
+              },
+              "outputContract": {
+                "kind": "type-only",
+                "typeName": "CanvasRenderOptions",
+                "fields": [
+                  {
+                    "name": "clear",
+                    "type": "boolean | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "background",
+                    "type": "string | null | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "scale",
+                    "type": "number | undefined",
+                    "optional": true
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
+              },
+              "exampleCode": "import type { CanvasRenderOptions } from 'fastinorganicchemistry/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
+            },
+            {
+              "id": "fastinorganicchemistry-canvasrendersummary",
+              "groupId": "fastinorganicchemistry-sdk-types",
+              "name": "CanvasRenderSummary",
+              "title": "CanvasRenderSummary (fastinorganicchemistry/canvas)",
+              "kind": "type",
+              "subpath": "fastinorganicchemistry/canvas",
+              "exportSubpaths": [
+                "fastinorganicchemistry/canvas",
+                "fastinorganicchemistry/types"
+              ],
+              "importSource": "/canvas",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "type",
+                "targetObject": "CanvasRenderSummary"
+              },
+              "summary": "Biểu tượng type thuộc nhóm Hợp đồng Kiểu TypeScript, export từ \"fastinorganicchemistry/canvas\".",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/canvas) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/canvas",
+                  "purpose": "Subpath export fastinorganicchemistry/canvas"
+                },
+                {
+                  "name": "fastinorganicchemistry/types",
+                  "purpose": "Subpath export fastinorganicchemistry/types"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "import type { CanvasRenderSummary } from 'fastinorganicchemistry/canvas';",
+                "parameters": []
+              },
+              "outputContract": {
+                "kind": "type-only",
+                "typeName": "CanvasRenderSummary",
+                "fields": [
+                  {
+                    "name": "width",
+                    "type": "number"
+                  },
+                  {
+                    "name": "height",
+                    "type": "number"
+                  },
+                  {
+                    "name": "drawCalls",
+                    "type": "number"
+                  },
+                  {
+                    "name": "layersRendered",
+                    "type": "number"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
+              },
+              "exampleCode": "import type { CanvasRenderSummary } from 'fastinorganicchemistry/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
+            },
+            {
+              "id": "fastinorganicchemistry-canvaslike",
+              "groupId": "fastinorganicchemistry-sdk-types",
+              "name": "CanvasLike",
+              "title": "CanvasLike (fastinorganicchemistry/canvas)",
+              "kind": "type",
+              "subpath": "fastinorganicchemistry/canvas",
+              "exportSubpaths": [
+                "fastinorganicchemistry/canvas",
+                "fastinorganicchemistry/types"
+              ],
+              "importSource": "/canvas",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "type",
+                "targetObject": "CanvasLike"
+              },
+              "summary": "Biểu tượng type thuộc nhóm Hợp đồng Kiểu TypeScript, export từ \"fastinorganicchemistry/canvas\".",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/canvas) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/canvas",
+                  "purpose": "Subpath export fastinorganicchemistry/canvas"
+                },
+                {
+                  "name": "fastinorganicchemistry/types",
+                  "purpose": "Subpath export fastinorganicchemistry/types"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "import type { CanvasLike } from 'fastinorganicchemistry/canvas';",
+                "parameters": []
+              },
+              "outputContract": {
+                "kind": "type-only",
+                "typeName": "CanvasLike",
+                "fields": [
+                  {
+                    "name": "width",
+                    "type": "number"
+                  },
+                  {
+                    "name": "height",
+                    "type": "number"
+                  },
+                  {
+                    "name": "getContext",
+                    "type": "(contextId: \"2d\") => Canvas2DContextLike | null"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
+              },
+              "exampleCode": "import type { CanvasLike } from 'fastinorganicchemistry/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
+            },
+            {
+              "id": "fastinorganicchemistry-canvas2dcontextlike",
+              "groupId": "fastinorganicchemistry-sdk-types",
+              "name": "Canvas2DContextLike",
+              "title": "Canvas2DContextLike (fastinorganicchemistry/canvas)",
+              "kind": "type",
+              "subpath": "fastinorganicchemistry/canvas",
+              "exportSubpaths": [
+                "fastinorganicchemistry/canvas",
+                "fastinorganicchemistry/types"
+              ],
+              "importSource": "/canvas",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "type",
+                "targetObject": "Canvas2DContextLike"
+              },
+              "summary": "Biểu tượng type thuộc nhóm Hợp đồng Kiểu TypeScript, export từ \"fastinorganicchemistry/canvas\".",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/canvas) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/canvas",
+                  "purpose": "Subpath export fastinorganicchemistry/canvas"
+                },
+                {
+                  "name": "fastinorganicchemistry/types",
+                  "purpose": "Subpath export fastinorganicchemistry/types"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "import type { Canvas2DContextLike } from 'fastinorganicchemistry/canvas';",
+                "parameters": []
+              },
+              "outputContract": {
+                "kind": "type-only",
+                "typeName": "Canvas2DContextLike",
+                "fields": [
+                  {
+                    "name": "save",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "restore",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "scale",
+                    "type": "(x: number, y: number) => void"
+                  },
+                  {
+                    "name": "clearRect",
+                    "type": "(x: number, y: number, w: number, h: number) => void"
+                  },
+                  {
+                    "name": "fillRect",
+                    "type": "(x: number, y: number, w: number, h: number) => void"
+                  },
+                  {
+                    "name": "strokeRect",
+                    "type": "(x: number, y: number, w: number, h: number) => void"
+                  },
+                  {
+                    "name": "beginPath",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "closePath",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "moveTo",
+                    "type": "(x: number, y: number) => void"
+                  },
+                  {
+                    "name": "lineTo",
+                    "type": "(x: number, y: number) => void"
+                  },
+                  {
+                    "name": "arc",
+                    "type": "(x: number, y: number, radius: number, startAngle: number, endAngle: number) => void"
+                  },
+                  {
+                    "name": "ellipse",
+                    "type": "(x: number, y: number, radiusX: number, radiusY: number, rotation: number, startAngle: number, endAngle: number) => void"
+                  },
+                  {
+                    "name": "fill",
+                    "type": "() => void"
+                  },
+                  {
+                    "name": "stroke",
+                    "type": "() => void"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
+              },
+              "exampleCode": "import type { Canvas2DContextLike } from 'fastinorganicchemistry/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
+            },
+            {
+              "id": "fastinorganicchemistry-renderoptions",
+              "groupId": "fastinorganicchemistry-sdk-types",
+              "name": "RenderOptions",
+              "title": "RenderOptions (fastinorganicchemistry/canvas)",
+              "kind": "type",
+              "subpath": "fastinorganicchemistry/canvas",
+              "exportSubpaths": [
+                "fastinorganicchemistry/canvas",
+                "fastinorganicchemistry/svg",
+                "fastinorganicchemistry/types"
+              ],
+              "importSource": "/canvas",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "type",
+                "targetObject": "RenderOptions"
+              },
+              "summary": "Biểu tượng type thuộc nhóm Hợp đồng Kiểu TypeScript, export từ \"fastinorganicchemistry/canvas\".",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/canvas) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/canvas",
+                  "purpose": "Subpath export fastinorganicchemistry/canvas"
+                },
+                {
+                  "name": "fastinorganicchemistry/svg",
+                  "purpose": "Subpath export fastinorganicchemistry/svg"
+                },
+                {
+                  "name": "fastinorganicchemistry/types",
+                  "purpose": "Subpath export fastinorganicchemistry/types"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "import type { RenderOptions } from 'fastinorganicchemistry/canvas';",
+                "parameters": []
+              },
+              "outputContract": {
+                "kind": "type-only",
+                "typeName": "RenderOptions",
+                "fields": [
+                  {
+                    "name": "themeId",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "background",
+                    "type": "string | null | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "scale",
+                    "type": "number | undefined",
+                    "optional": true
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
+              },
+              "exampleCode": "import type { RenderOptions } from 'fastinorganicchemistry/canvas';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
+            },
+            {
+              "id": "fastinorganicchemistry-packageid",
+              "groupId": "fastinorganicchemistry-sdk-types",
+              "name": "PackageId",
+              "title": "PackageId (fastinorganicchemistry/ir)",
+              "kind": "type",
+              "subpath": "fastinorganicchemistry/ir",
+              "exportSubpaths": [
+                "fastinorganicchemistry/ir",
+                "fastinorganicchemistry/types"
+              ],
+              "importSource": "/ir",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "type",
+                "targetObject": "PackageId"
+              },
+              "summary": "Biểu tượng type thuộc nhóm Hợp đồng Kiểu TypeScript, export từ \"fastinorganicchemistry/ir\".",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/ir",
+                  "purpose": "Subpath export fastinorganicchemistry/ir"
+                },
+                {
+                  "name": "fastinorganicchemistry/types",
+                  "purpose": "Subpath export fastinorganicchemistry/types"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "import type { PackageId } from 'fastinorganicchemistry/ir';",
+                "parameters": []
+              },
+              "outputContract": {
+                "kind": "type-only",
+                "typeName": "PackageId",
+                "fields": [],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
+              },
+              "exampleCode": "import type { PackageId } from 'fastinorganicchemistry/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
+            },
+            {
+              "id": "fastinorganicchemistry-sceneir",
+              "groupId": "fastinorganicchemistry-sdk-types",
+              "name": "SceneIR",
+              "title": "interface SceneIR",
+              "kind": "type",
+              "subpath": "fastinorganicchemistry/ir",
+              "exportSubpaths": [
+                "fastinorganicchemistry/ir",
+                "fastinorganicchemistry/types"
+              ],
+              "importSource": "/ir",
+              "semanticIdentity": {
+                "packagePrefix": "ichem",
+                "intent": "type",
+                "targetObject": "SceneIR"
+              },
+              "summary": "Hợp đồng đồ họa trung gian phiên bản 2.0 gồm viewport, layers phân bước và latexLabels.",
+              "definition": "Thuộc hợp đồng công khai (fastinorganicchemistry/ir) của fastinorganicchemistry v2.0.0.",
+              "modules": [
+                {
+                  "name": "fastinorganicchemistry/ir",
+                  "purpose": "Subpath export fastinorganicchemistry/ir"
+                },
+                {
+                  "name": "fastinorganicchemistry/types",
+                  "purpose": "Subpath export fastinorganicchemistry/types"
+                }
+              ],
+              "relatedApis": [],
+              "syntax": {
+                "signature": "import type { SceneIR } from 'fastinorganicchemistry/ir';",
+                "parameters": []
+              },
+              "outputContract": {
+                "kind": "type-only",
+                "typeName": "SceneIR",
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"scene-ir\""
+                  },
+                  {
+                    "name": "schemaVersion",
+                    "type": "1"
+                  },
+                  {
+                    "name": "packageId",
+                    "type": "PackageId"
+                  },
+                  {
+                    "name": "width",
+                    "type": "number"
+                  },
+                  {
+                    "name": "height",
+                    "type": "number"
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "string"
+                  },
+                  {
+                    "name": "viewport",
+                    "type": "SceneViewport"
+                  },
+                  {
+                    "name": "layers",
+                    "type": "readonly SceneLayer[]"
+                  },
+                  {
+                    "name": "title",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "metadata",
+                    "type": "Readonly<Record<string, SceneMetadataValue>>"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
               "exampleCode": "import { buildCrystalLatticeScene } from 'fastinorganicchemistry/ir';\nconst scene = buildCrystalLatticeScene('BCC');\nreturn { kind: scene.kind, version: scene.version, width: scene.width, height: scene.height, layerCount: scene.layers.length, scene };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-sceneviewport",
@@ -4994,7 +8405,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                 "fastinorganicchemistry/ir",
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5014,12 +8425,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneViewport } from 'fastinorganicchemistry/ir';",
-                "parameters": [],
-                "returnType": "SceneViewport"
+                "signature": "import type { SceneViewport } from 'fastinorganicchemistry/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SceneViewport",
                 "fields": [
                   {
@@ -5035,10 +8445,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "type": "readonly [top: number, right: number, bottom: number, left: number]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneViewport } from 'fastinorganicchemistry/ir';\n\nreturn { exported: typeof SceneViewport, from: 'fastinorganicchemistry/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SceneViewport (json) bất biến."
+              "exampleCode": "import type { SceneViewport } from 'fastinorganicchemistry/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-scenelayer",
@@ -5051,7 +8461,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                 "fastinorganicchemistry/ir",
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5071,17 +8481,16 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneLayer } from 'fastinorganicchemistry/ir';",
-                "parameters": [],
-                "returnType": "SceneLayer"
+                "signature": "import type { SceneLayer } from 'fastinorganicchemistry/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneLayer",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'primitives' | 'latex-labels'"
+                    "type": "\"primitives\" | \"latex-labels\""
                   },
                   {
                     "name": "id",
@@ -5100,12 +8509,16 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   {
                     "name": "primitives",
                     "type": "readonly ScenePrimitive[]"
+                  },
+                  {
+                    "name": "visible",
+                    "type": "boolean"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneLayer } from 'fastinorganicchemistry/ir';\n\nreturn { exported: typeof SceneLayer, from: 'fastinorganicchemistry/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneLayer } from 'fastinorganicchemistry/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-scenelayerbase",
@@ -5118,7 +8531,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                 "fastinorganicchemistry/ir",
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5138,12 +8551,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneLayerBase } from 'fastinorganicchemistry/ir';",
-                "parameters": [],
-                "returnType": "SceneLayerBase"
+                "signature": "import type { SceneLayerBase } from 'fastinorganicchemistry/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneLayerBase",
                 "fields": [
                   {
@@ -5159,10 +8571,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "type": "boolean"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneLayerBase } from 'fastinorganicchemistry/ir';\n\nreturn { exported: typeof SceneLayerBase, from: 'fastinorganicchemistry/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneLayerBase } from 'fastinorganicchemistry/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-scenemetadatavalue",
@@ -5175,7 +8587,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                 "fastinorganicchemistry/ir",
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5195,18 +8607,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneMetadataValue } from 'fastinorganicchemistry/ir';",
-                "parameters": [],
-                "returnType": "SceneMetadataValue"
+                "signature": "import type { SceneMetadataValue } from 'fastinorganicchemistry/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SceneMetadataValue",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneMetadataValue } from 'fastinorganicchemistry/ir';\n\nreturn { exported: typeof SceneMetadataValue, from: 'fastinorganicchemistry/ir' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SceneMetadataValue (json) bất biến."
+              "exampleCode": "import type { SceneMetadataValue } from 'fastinorganicchemistry/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-scenebuilder",
@@ -5218,7 +8629,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/ir"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/ir",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5234,43 +8645,58 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneBuilder } from 'fastinorganicchemistry/ir';",
-                "parameters": [],
-                "returnType": "SceneBuilder"
+                "signature": "import type { SceneBuilder } from 'fastinorganicchemistry/ir';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneBuilder",
                 "fields": [
                   {
-                    "name": "version",
-                    "type": "string"
+                    "name": "setViewport",
+                    "type": "(bounds: Bounds2D) => SceneBuilder"
                   },
                   {
-                    "name": "width",
-                    "type": "number"
+                    "name": "addLayer",
+                    "type": "(layer: SceneLayer) => SceneBuilder"
                   },
                   {
-                    "name": "height",
-                    "type": "number"
+                    "name": "addLine",
+                    "type": "(p: Omit<LinePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "theme",
-                    "type": "ThemeId"
+                    "name": "addPolyline",
+                    "type": "(p: Omit<PolylinePrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "viewport",
-                    "type": "Viewport"
+                    "name": "addPolygon",
+                    "type": "(p: Omit<PolygonPrimitive, \"kind\">) => SceneBuilder"
                   },
                   {
-                    "name": "layers",
-                    "type": "readonly SceneLayer[]"
+                    "name": "addCircle",
+                    "type": "(p: Omit<CirclePrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addRect",
+                    "type": "(p: Omit<RectPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addArrow",
+                    "type": "(p: Omit<ArrowPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "addText",
+                    "type": "(p: Omit<TextPrimitive, \"kind\">) => SceneBuilder"
+                  },
+                  {
+                    "name": "build",
+                    "type": "() => SceneIR"
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneBuilder } from 'fastinorganicchemistry/ir';\n\nreturn { exported: typeof SceneBuilder, from: 'fastinorganicchemistry/ir' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneBuilder } from 'fastinorganicchemistry/ir';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-svgrenderoptions",
@@ -5283,7 +8709,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                 "fastinorganicchemistry/svg",
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/svg",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5303,12 +8729,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SvgRenderOptions } from 'fastinorganicchemistry/svg';",
-                "parameters": [],
-                "returnType": "SvgRenderOptions"
+                "signature": "import type { SvgRenderOptions } from 'fastinorganicchemistry/svg';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SvgRenderOptions",
                 "fields": [
                   {
@@ -5320,12 +8745,27 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "name": "description",
                     "type": "string | null | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "themeId",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "background",
+                    "type": "string | null | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "scale",
+                    "type": "number | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SvgRenderOptions } from 'fastinorganicchemistry/svg';\n\nreturn { exported: typeof SvgRenderOptions, from: 'fastinorganicchemistry/svg' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SvgRenderOptions (json) bất biến."
+              "exampleCode": "import type { SvgRenderOptions } from 'fastinorganicchemistry/svg';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-identifier",
@@ -5337,7 +8777,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5353,18 +8793,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Identifier } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "Identifier"
+                "signature": "import type { Identifier } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Identifier",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Identifier } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof Identifier, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Identifier (json) bất biến."
+              "exampleCode": "import type { Identifier } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-locale",
@@ -5376,7 +8815,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5392,18 +8831,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Locale } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "Locale"
+                "signature": "import type { Locale } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Locale",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Locale } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof Locale, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Locale (json) bất biến."
+              "exampleCode": "import type { Locale } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-angleunit",
@@ -5415,7 +8853,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5431,18 +8869,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { AngleUnit } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "AngleUnit"
+                "signature": "import type { AngleUnit } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "AngleUnit",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { AngleUnit } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof AngleUnit, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: AngleUnit (json) bất biến."
+              "exampleCode": "import type { AngleUnit } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-baseentity",
@@ -5454,7 +8891,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5470,12 +8907,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BaseEntity } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "BaseEntity"
+                "signature": "import type { BaseEntity } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "BaseEntity",
                 "fields": [
                   {
@@ -5484,7 +8920,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   },
                   {
                     "name": "id",
-                    "type": "Identifier"
+                    "type": "string"
                   },
                   {
                     "name": "meta",
@@ -5492,10 +8928,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BaseEntity } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof BaseEntity, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BaseEntity (json) bất biến."
+              "exampleCode": "import type { BaseEntity } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-payload",
@@ -5507,7 +8943,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5523,18 +8959,22 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Payload } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "Payload"
+                "signature": "import type { Payload } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Payload",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "({ readonly kind: K; } & T)[\"kind\"]"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Payload } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof Payload, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Payload (json) bất biến."
+              "exampleCode": "import type { Payload } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-mathvalue",
@@ -5546,7 +8986,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5562,12 +9002,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MathValue } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "MathValue"
+                "signature": "import type { MathValue } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "math-value",
+                "kind": "type-only",
                 "typeName": "MathValue",
                 "fields": [
                   {
@@ -5589,10 +9028,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MathValue } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof MathValue, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MathValue (math-value) bất biến."
+              "exampleCode": "import type { MathValue } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-bigrat",
@@ -5604,7 +9043,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5620,12 +9059,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BigRat } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "BigRat"
+                "signature": "import type { BigRat } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "math-value",
+                "kind": "type-only",
                 "typeName": "BigRat",
                 "fields": [
                   {
@@ -5637,10 +9075,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "type": "bigint"
                   }
                 ],
-                "consumerHint": "Truyền kết quả vào @webdocs/domain-visuals (adapt*ToProps) để dựng Slide*/Video*/Book* hoặc đưa vào createSceneBuilder()."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BigRat } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof BigRat, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BigRat (math-value) bất biến."
+              "exampleCode": "import type { BigRat } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-globalsetupoptions",
@@ -5652,7 +9090,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5668,12 +9106,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GlobalSetupOptions } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "GlobalSetupOptions"
+                "signature": "import type { GlobalSetupOptions } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GlobalSetupOptions",
                 "fields": [
                   {
@@ -5707,10 +9144,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GlobalSetupOptions } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof GlobalSetupOptions, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GlobalSetupOptions (json) bất biến."
+              "exampleCode": "import type { GlobalSetupOptions } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-fastinorganicchemistrycontext",
@@ -5722,7 +9159,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5738,17 +9175,16 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FastInorganicChemistryContext } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "FastInorganicChemistryContext"
+                "signature": "import type { FastInorganicChemistryContext } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "FastInorganicChemistryContext",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'FastInorganicChemistryContext'"
+                    "type": "\"FastInorganicChemistryContext\""
                   },
                   {
                     "name": "locale",
@@ -5775,10 +9211,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { FastInorganicChemistryContext } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof FastInorganicChemistryContext, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FastInorganicChemistryContext (json) bất biến."
+              "exampleCode": "import type { FastInorganicChemistryContext } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-errorcode",
@@ -5790,7 +9226,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5806,18 +9242,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "type ErrorCode = \"INVALID_OPTION\" | \"INVALID_ID\" | ... | \"IO_ERROR\"",
-                "parameters": [],
-                "returnType": "ErrorCode"
+                "signature": "import type { ErrorCode } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "error",
+                "kind": "type-only",
                 "typeName": "ErrorCode",
                 "fields": [],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
               "exampleCode": "import { FASTINORGANICCHEMISTRY_ERROR_CODES } from 'fastinorganicchemistry/errors';\nreturn { count: FASTINORGANICCHEMISTRY_ERROR_CODES.length, errorCodes: FASTINORGANICCHEMISTRY_ERROR_CODES };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-errordetails",
@@ -5829,7 +9264,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5845,12 +9280,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ErrorDetails } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "ErrorDetails"
+                "signature": "import type { ErrorDetails } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "error",
+                "kind": "type-only",
                 "typeName": "ErrorDetails",
                 "fields": [
                   {
@@ -5879,10 +9313,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Bắt lỗi bằng isAnyFastError() và hiển thị qua <FastComputeErrorBox /> (@webdocs/scene-renderer)."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ErrorDetails } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof ErrorDetails, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: mã lỗi / ngữ cảnh → Đầu ra: Fast*Error chuẩn hóa kèm ErrorCode và details."
+              "exampleCode": "import type { ErrorDetails } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-themeid",
@@ -5894,7 +9328,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5910,18 +9344,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeId } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "ThemeId"
+                "signature": "import type { ThemeId } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeId",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeId } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof ThemeId, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeId } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-thememode",
@@ -5933,7 +9366,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5949,18 +9382,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeMode } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "ThemeMode"
+                "signature": "import type { ThemeMode } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeMode",
                 "fields": [],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeMode } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof ThemeMode, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeMode } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-thememeta",
@@ -5972,7 +9404,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -5988,12 +9420,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeMeta } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "ThemeMeta"
+                "signature": "import type { ThemeMeta } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeMeta",
                 "fields": [
                   {
@@ -6014,13 +9445,13 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   },
                   {
                     "name": "category",
-                    "type": "'textbook' | 'editorial' | 'technical' | 'cinema'"
+                    "type": "\"textbook\" | \"editorial\" | \"technical\" | \"cinema\""
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeMeta } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof ThemeMeta, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeMeta } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-themeslots",
@@ -6032,7 +9463,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -6048,12 +9479,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ThemeSlots } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "ThemeSlots"
+                "signature": "import type { ThemeSlots } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeSlots",
                 "fields": [
                   {
@@ -6097,10 +9527,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "type": "readonly string[]"
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ThemeSlots } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof ThemeSlots, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCode": "import type { ThemeSlots } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-themespec",
@@ -6112,7 +9542,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -6128,12 +9558,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "interface ThemeSpec { readonly id: ThemeId; readonly meta: ThemeMeta; readonly slots: ThemeSlots }",
-                "parameters": [],
-                "returnType": "ThemeSpec"
+                "signature": "import type { ThemeSpec } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "theme",
+                "kind": "type-only",
                 "typeName": "ThemeSpec",
                 "fields": [
                   {
@@ -6153,10 +9582,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "type": "ThemeSlots"
                   }
                 ],
-                "consumerHint": "Ánh xạ 1-1 sang 4 CanonicalThemeId của Studio hoặc dùng toThemeCssVars() gắn CSS variables."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
               "exampleCode": "import { getTheme } from 'fastinorganicchemistry/themes';\nreturn getTheme('nordic-textbook');",
-              "exampleCaption": "Đầu vào: ThemeId / màu hex → Đầu ra: ThemeSpec 12 slot màu chuẩn WCAG AA (xem tab Bảng màu)."
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-physicalstate",
@@ -6168,7 +9597,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -6184,18 +9613,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PhysicalState } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "PhysicalState"
+                "signature": "import type { PhysicalState } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PhysicalState",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PhysicalState } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof PhysicalState, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PhysicalState (json) bất biến."
+              "exampleCode": "import type { PhysicalState } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-substancecategory",
@@ -6207,7 +9635,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -6223,18 +9651,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SubstanceCategory } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "SubstanceCategory"
+                "signature": "import type { SubstanceCategory } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SubstanceCategory",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SubstanceCategory } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof SubstanceCategory, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SubstanceCategory (json) bất biến."
+              "exampleCode": "import type { SubstanceCategory } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-solubilityclass",
@@ -6246,7 +9673,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -6262,18 +9689,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolubilityClass } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "SolubilityClass"
+                "signature": "import type { SolubilityClass } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolubilityClass",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolubilityClass } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof SolubilityClass, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolubilityClass (json) bất biến."
+              "exampleCode": "import type { SolubilityClass } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-inorganicsubstance",
@@ -6285,7 +9711,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -6301,12 +9727,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "interface InorganicSubstance extends BaseEntity<\"InorganicSubstance\">",
-                "parameters": [],
-                "returnType": "InorganicSubstance"
+                "signature": "import type { InorganicSubstance } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "InorganicSubstance",
                 "fields": [
                   {
@@ -6351,12 +9776,25 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "name": "note",
                     "type": "string | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"InorganicSubstance\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
               "exampleCode": "import { createInorganicSubstance } from 'fastinorganicchemistry';\nconst entity = createInorganicSubstance('BaSO4Spec', { formula: 'BaSO4' });\nreturn { kind: entity.kind, id: entity.id, formula: entity.formula, color: entity.color, molarMass: entity.molarMass };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: InorganicSubstance (json) bất biến."
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-crystallatticetype",
@@ -6368,7 +9806,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -6384,18 +9822,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CrystalLatticeType } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "CrystalLatticeType"
+                "signature": "import type { CrystalLatticeType } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CrystalLatticeType",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CrystalLatticeType } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof CrystalLatticeType, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CrystalLatticeType (json) bất biến."
+              "exampleCode": "import type { CrystalLatticeType } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-metalsample",
@@ -6407,7 +9844,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -6423,12 +9860,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "interface MetalSample extends BaseEntity<\"MetalSample\">",
-                "parameters": [],
-                "returnType": "MetalSample"
+                "signature": "import type { MetalSample } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MetalSample",
                 "fields": [
                   {
@@ -6470,12 +9906,25 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   {
                     "name": "reducingRank",
                     "type": "number"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"MetalSample\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
               "exampleCode": "import { createMetalSample } from 'fastinorganicchemistry';\nconst m = createMetalSample('AlSample', { symbol: 'Al', massGrams: 5.4 });\nreturn m;",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MetalSample (json) bất biến."
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-alloycomponent",
@@ -6487,7 +9936,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -6503,12 +9952,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { AlloyComponent } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "AlloyComponent"
+                "signature": "import type { AlloyComponent } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "AlloyComponent",
                 "fields": [
                   {
@@ -6520,10 +9968,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { AlloyComponent } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof AlloyComponent, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: AlloyComponent (json) bất biến."
+              "exampleCode": "import type { AlloyComponent } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-alloyspec",
@@ -6535,7 +9983,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -6551,12 +9999,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { AlloySpec } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "AlloySpec"
+                "signature": "import type { AlloySpec } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "AlloySpec",
                 "fields": [
                   {
@@ -6565,7 +10012,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   },
                   {
                     "name": "alloyType",
-                    "type": "'ferrous' | 'light' | 'copper-based' | 'specialty'"
+                    "type": "\"ferrous\" | \"light\" | \"copper-based\" | \"specialty\""
                   },
                   {
                     "name": "components",
@@ -6583,12 +10030,25 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   {
                     "name": "applications",
                     "type": "readonly string[]"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"AlloySpec\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { AlloySpec } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof AlloySpec, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: AlloySpec (json) bất biến."
+              "exampleCode": "import type { AlloySpec } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-hardwatersample",
@@ -6600,7 +10060,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -6616,12 +10076,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "interface HardWaterSample extends BaseEntity<\"HardWaterSample\">",
-                "parameters": [],
-                "returnType": "HardWaterSample"
+                "signature": "import type { HardWaterSample } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HardWaterSample",
                 "fields": [
                   {
@@ -6659,12 +10118,25 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   {
                     "name": "chargeBalanceDelta",
                     "type": "number"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"HardWaterSample\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
               "exampleCode": "import { createHardWaterSample } from 'fastinorganicchemistry';\nreturn createHardWaterSample('TempHard', { volumeLiters: 2, caMolar: 0.002, mgMolar: 0.001, hco3Molar: 0.006 });",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HardWaterSample (json) bất biến."
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-complexgeometry",
@@ -6676,7 +10148,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -6692,18 +10164,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ComplexGeometry } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "ComplexGeometry"
+                "signature": "import type { ComplexGeometry } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ComplexGeometry",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ComplexGeometry } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof ComplexGeometry, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ComplexGeometry (json) bất biến."
+              "exampleCode": "import type { ComplexGeometry } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-ligandspec",
@@ -6715,7 +10186,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -6731,12 +10202,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LigandSpec } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "LigandSpec"
+                "signature": "import type { LigandSpec } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LigandSpec",
                 "fields": [
                   {
@@ -6760,10 +10230,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LigandSpec } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof LigandSpec, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LigandSpec (json) bất biến."
+              "exampleCode": "import type { LigandSpec } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-coordinationcomplex",
@@ -6775,7 +10245,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -6791,12 +10261,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "interface CoordinationComplex extends BaseEntity<\"CoordinationComplex\">",
-                "parameters": [],
-                "returnType": "CoordinationComplex"
+                "signature": "import type { CoordinationComplex } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CoordinationComplex",
                 "fields": [
                   {
@@ -6834,12 +10303,25 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   {
                     "name": "colorHex",
                     "type": "string"
+                  },
+                  {
+                    "name": "kind",
+                    "type": "\"CoordinationComplex\""
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "meta",
+                    "type": "Readonly<Record<string, unknown>> | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
               "exampleCode": "import { createCoordinationComplex } from 'fastinorganicchemistry';\nreturn createCoordinationComplex('CoCl4', {\n  formula: '[CoCl4]2-',\n  centralMetal: 'Co',\n  oxidationState: 2,\n  ligands: [{ formula: 'Cl-', count: 4 }],\n  geometry: 'tetrahedral',\n});",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CoordinationComplex (json) bất biến."
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-flamecolorrecord",
@@ -6851,7 +10333,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -6867,12 +10349,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FlameColorRecord } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "FlameColorRecord"
+                "signature": "import type { FlameColorRecord } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "FlameColorRecord",
                 "fields": [
                   {
@@ -6904,10 +10385,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { FlameColorRecord } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof FlameColorRecord, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FlameColorRecord (json) bất biến."
+              "exampleCode": "import type { FlameColorRecord } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-electrodepotentialrecord",
@@ -6919,7 +10400,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -6935,12 +10416,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ElectrodePotentialRecord } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "ElectrodePotentialRecord"
+                "signature": "import type { ElectrodePotentialRecord } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ElectrodePotentialRecord",
                 "fields": [
                   {
@@ -6969,13 +10449,13 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   },
                   {
                     "name": "group",
-                    "type": "'active' | 'medium' | 'noble' | 'reference'"
+                    "type": "\"active\" | \"medium\" | \"noble\" | \"reference\""
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ElectrodePotentialRecord } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof ElectrodePotentialRecord, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ElectrodePotentialRecord (json) bất biến."
+              "exampleCode": "import type { ElectrodePotentialRecord } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-halogenelementrecord",
@@ -6987,7 +10467,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7003,21 +10483,20 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HalogenElementRecord } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "HalogenElementRecord"
+                "signature": "import type { HalogenElementRecord } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HalogenElementRecord",
                 "fields": [
                   {
                     "name": "symbol",
-                    "type": "'F' | 'Cl' | 'Br' | 'I'"
+                    "type": "\"F\" | \"Cl\" | \"Br\" | \"I\""
                   },
                   {
                     "name": "formula",
-                    "type": "'F2' | 'Cl2' | 'Br2' | 'I2'"
+                    "type": "\"F2\" | \"Cl2\" | \"Br2\" | \"I2\""
                   },
                   {
                     "name": "atomicNumber",
@@ -7060,10 +10539,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HalogenElementRecord } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof HalogenElementRecord, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HalogenElementRecord (json) bất biến."
+              "exampleCode": "import type { HalogenElementRecord } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-transitionmetalrecord",
@@ -7075,7 +10554,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7091,12 +10570,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TransitionMetalRecord } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "TransitionMetalRecord"
+                "signature": "import type { TransitionMetalRecord } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TransitionMetalRecord",
                 "fields": [
                   {
@@ -7137,29 +10615,21 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   },
                   {
                     "name": "commonIons",
-                    "type": "readonly {"
+                    "type": "readonly { readonly formula: string; readonly oxidationState: number; readonly colorVi: string; readonly colorHex: string; }[]"
                   },
                   {
-                    "name": "formula",
-                    "type": "string"
-                  },
-                  {
-                    "name": "oxidationState",
+                    "name": "densityGcm3",
                     "type": "number"
                   },
                   {
-                    "name": "colorVi",
-                    "type": "string"
-                  },
-                  {
-                    "name": "colorHex",
-                    "type": "string"
+                    "name": "meltingPointC",
+                    "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TransitionMetalRecord } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof TransitionMetalRecord, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TransitionMetalRecord (json) bất biến."
+              "exampleCode": "import type { TransitionMetalRecord } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-point2d",
@@ -7171,7 +10641,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7187,18 +10657,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Point2D } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "Point2D"
+                "signature": "import type { Point2D } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Point2D",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Point2D } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof Point2D, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Point2D (json) bất biến."
+              "exampleCode": "import type { Point2D } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-bounds2d",
@@ -7210,7 +10679,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7226,12 +10695,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Bounds2D } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "Bounds2D"
+                "signature": "import type { Bounds2D } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Bounds2D",
                 "fields": [
                   {
@@ -7243,10 +10711,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "type": "readonly [number, number]"
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Bounds2D } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof Bounds2D, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Bounds2D (json) bất biến."
+              "exampleCode": "import type { Bounds2D } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-viewport",
@@ -7258,7 +10726,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7274,12 +10742,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Viewport } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "Viewport"
+                "signature": "import type { Viewport } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Viewport",
                 "fields": [
                   {
@@ -7292,33 +10759,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   },
                   {
                     "name": "padding",
-                    "type": "{"
-                  },
-                  {
-                    "name": "top",
-                    "type": "number"
-                  },
-                  {
-                    "name": "right",
-                    "type": "number"
-                  },
-                  {
-                    "name": "bottom",
-                    "type": "number"
-                  },
-                  {
-                    "name": "left",
-                    "type": "number"
+                    "type": "{ readonly top: number; readonly right: number; readonly bottom: number; readonly left: number; }"
                   },
                   {
                     "name": "bounds",
                     "type": "Bounds2D"
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Viewport } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof Viewport, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Viewport (json) bất biến."
+              "exampleCode": "import type { Viewport } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-strokedash",
@@ -7330,7 +10781,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7346,18 +10797,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { StrokeDash } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "StrokeDash"
+                "signature": "import type { StrokeDash } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "StrokeDash",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { StrokeDash } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof StrokeDash, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: StrokeDash (json) bất biến."
+              "exampleCode": "import type { StrokeDash } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-baseprimitive",
@@ -7369,7 +10819,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7385,12 +10835,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { BasePrimitive } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "BasePrimitive"
+                "signature": "import type { BasePrimitive } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "BasePrimitive",
                 "fields": [
                   {
@@ -7423,10 +10872,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { BasePrimitive } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof BasePrimitive, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: BasePrimitive (json) bất biến."
+              "exampleCode": "import type { BasePrimitive } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-lineprimitive",
@@ -7438,7 +10887,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7454,17 +10903,16 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LinePrimitive } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "LinePrimitive"
+                "signature": "import type { LinePrimitive } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LinePrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'line'"
+                    "type": "\"line\""
                   },
                   {
                     "name": "from",
@@ -7473,12 +10921,41 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   {
                     "name": "to",
                     "type": "Point2D"
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "stroke",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "fill",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "strokeWidth",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "opacity",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "dash",
+                    "type": "StrokeDash | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LinePrimitive } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof LinePrimitive, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LinePrimitive (json) bất biến."
+              "exampleCode": "import type { LinePrimitive } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-polylineprimitive",
@@ -7490,7 +10967,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7506,17 +10983,16 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PolylinePrimitive } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "PolylinePrimitive"
+                "signature": "import type { PolylinePrimitive } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PolylinePrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'polyline'"
+                    "type": "\"polyline\""
                   },
                   {
                     "name": "points",
@@ -7526,12 +11002,41 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "name": "closed",
                     "type": "boolean | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "stroke",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "fill",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "strokeWidth",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "opacity",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "dash",
+                    "type": "StrokeDash | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PolylinePrimitive } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof PolylinePrimitive, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PolylinePrimitive (json) bất biến."
+              "exampleCode": "import type { PolylinePrimitive } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-polygonprimitive",
@@ -7543,7 +11048,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7559,27 +11064,55 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PolygonPrimitive } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "PolygonPrimitive"
+                "signature": "import type { PolygonPrimitive } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PolygonPrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'polygon'"
+                    "type": "\"polygon\""
                   },
                   {
                     "name": "points",
                     "type": "readonly Point2D[]"
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "stroke",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "fill",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "strokeWidth",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "opacity",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "dash",
+                    "type": "StrokeDash | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PolygonPrimitive } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof PolygonPrimitive, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PolygonPrimitive (json) bất biến."
+              "exampleCode": "import type { PolygonPrimitive } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-circleprimitive",
@@ -7591,7 +11124,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7607,17 +11140,16 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CirclePrimitive } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "CirclePrimitive"
+                "signature": "import type { CirclePrimitive } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CirclePrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'circle'"
+                    "type": "\"circle\""
                   },
                   {
                     "name": "center",
@@ -7626,12 +11158,41 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   {
                     "name": "radiusPx",
                     "type": "number"
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "stroke",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "fill",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "strokeWidth",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "opacity",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "dash",
+                    "type": "StrokeDash | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CirclePrimitive } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof CirclePrimitive, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CirclePrimitive (json) bất biến."
+              "exampleCode": "import type { CirclePrimitive } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-ellipseprimitive",
@@ -7643,7 +11204,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7659,17 +11220,16 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { EllipsePrimitive } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "EllipsePrimitive"
+                "signature": "import type { EllipsePrimitive } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "EllipsePrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'ellipse'"
+                    "type": "\"ellipse\""
                   },
                   {
                     "name": "center",
@@ -7682,12 +11242,41 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   {
                     "name": "ryPx",
                     "type": "number"
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "stroke",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "fill",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "strokeWidth",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "opacity",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "dash",
+                    "type": "StrokeDash | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { EllipsePrimitive } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof EllipsePrimitive, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: EllipsePrimitive (json) bất biến."
+              "exampleCode": "import type { EllipsePrimitive } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-rectprimitive",
@@ -7699,7 +11288,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7715,17 +11304,16 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RectPrimitive } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "RectPrimitive"
+                "signature": "import type { RectPrimitive } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RectPrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'rect'"
+                    "type": "\"rect\""
                   },
                   {
                     "name": "at",
@@ -7743,12 +11331,41 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "name": "rx",
                     "type": "number | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "stroke",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "fill",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "strokeWidth",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "opacity",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "dash",
+                    "type": "StrokeDash | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RectPrimitive } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof RectPrimitive, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RectPrimitive (json) bất biến."
+              "exampleCode": "import type { RectPrimitive } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-arrowprimitive",
@@ -7760,7 +11377,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7776,17 +11393,16 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ArrowPrimitive } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "ArrowPrimitive"
+                "signature": "import type { ArrowPrimitive } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ArrowPrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'arrow'"
+                    "type": "\"arrow\""
                   },
                   {
                     "name": "from",
@@ -7800,12 +11416,41 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "name": "headSizePx",
                     "type": "number | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "stroke",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "fill",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "strokeWidth",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "opacity",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "dash",
+                    "type": "StrokeDash | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ArrowPrimitive } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof ArrowPrimitive, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ArrowPrimitive (json) bất biến."
+              "exampleCode": "import type { ArrowPrimitive } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-textprimitive",
@@ -7817,7 +11462,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7833,17 +11478,16 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TextPrimitive } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "TextPrimitive"
+                "signature": "import type { TextPrimitive } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TextPrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'text'"
+                    "type": "\"text\""
                   },
                   {
                     "name": "at",
@@ -7865,17 +11509,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   },
                   {
                     "name": "fontWeight",
-                    "type": "'normal' | 'medium' | 'semibold' | 'bold' | undefined",
+                    "type": "\"medium\" | \"normal\" | \"semibold\" | \"bold\" | undefined",
                     "optional": true
                   },
                   {
                     "name": "align",
-                    "type": "'start' | 'middle' | 'end' | undefined",
+                    "type": "\"start\" | \"middle\" | \"end\" | undefined",
                     "optional": true
                   },
                   {
                     "name": "baseline",
-                    "type": "'alphabetic' | 'middle' | 'hanging' | undefined",
+                    "type": "\"middle\" | \"alphabetic\" | \"hanging\" | undefined",
                     "optional": true
                   },
                   {
@@ -7887,12 +11531,31 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "name": "dyPx",
                     "type": "number | undefined",
                     "optional": true
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "stroke",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "fill",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "strokeWidth",
+                    "type": "number | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TextPrimitive } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof TextPrimitive, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TextPrimitive (json) bất biến."
+              "exampleCode": "import type { TextPrimitive } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-pathprimitive",
@@ -7904,7 +11567,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7920,27 +11583,55 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PathPrimitive } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "PathPrimitive"
+                "signature": "import type { PathPrimitive } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PathPrimitive",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'path'"
+                    "type": "\"path\""
                   },
                   {
                     "name": "d",
                     "type": "string"
+                  },
+                  {
+                    "name": "id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "stroke",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "fill",
+                    "type": "string | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "strokeWidth",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "opacity",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
+                    "name": "dash",
+                    "type": "StrokeDash | undefined",
+                    "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PathPrimitive } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof PathPrimitive, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PathPrimitive (json) bất biến."
+              "exampleCode": "import type { PathPrimitive } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-sceneprimitive",
@@ -7952,7 +11643,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -7968,18 +11659,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ScenePrimitive } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "ScenePrimitive"
+                "signature": "import type { ScenePrimitive } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ScenePrimitive",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ScenePrimitive } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof ScenePrimitive, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ScenePrimitive (json) bất biến."
+              "exampleCode": "import type { ScenePrimitive } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-latexlabel",
@@ -7991,7 +11681,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8007,12 +11697,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LatexLabel } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "LatexLabel"
+                "signature": "import type { LatexLabel } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LatexLabel",
                 "fields": [
                   {
@@ -8036,10 +11725,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "type": "string"
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LatexLabel } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof LatexLabel, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LatexLabel (json) bất biến."
+              "exampleCode": "import type { LatexLabel } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-scenebuilderoptions",
@@ -8051,7 +11740,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8067,12 +11756,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SceneBuilderOptions } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "SceneBuilderOptions"
+                "signature": "import type { SceneBuilderOptions } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "scene-ir",
+                "kind": "type-only",
                 "typeName": "SceneBuilderOptions",
                 "fields": [
                   {
@@ -8117,14 +11805,14 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   },
                   {
                     "name": "padding",
-                    "type": "Partial<Viewport['padding']> | undefined",
+                    "type": "Partial<{ readonly top: number; readonly right: number; readonly bottom: number; readonly left: number; }> | undefined",
                     "optional": true
                   }
                 ],
-                "consumerHint": "Render trực tiếp qua <UnifiedSceneView scene={...} /> (@webdocs/scene-renderer) hoặc bọc bằng <FastSceneView /> trong 3 Studio."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SceneBuilderOptions } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof SceneBuilderOptions, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: cấu hình đồ họa → Đầu ra: đối tượng SceneIR bất biến sẵn sàng đưa vào UnifiedSceneView / renderSvg."
+              "exampleCode": "import type { SceneBuilderOptions } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-hittestresult",
@@ -8136,7 +11824,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8152,12 +11840,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HitTestResult } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "HitTestResult"
+                "signature": "import type { HitTestResult } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HitTestResult",
                 "fields": [
                   {
@@ -8170,17 +11857,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   },
                   {
                     "name": "kind",
-                    "type": "ScenePrimitive['kind']"
+                    "type": "\"text\" | \"line\" | \"polyline\" | \"polygon\" | \"circle\" | \"ellipse\" | \"rect\" | \"arrow\" | \"path\""
                   },
                   {
                     "name": "distancePx",
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HitTestResult } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof HitTestResult, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HitTestResult (json) bất biến."
+              "exampleCode": "import type { HitTestResult } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-datatablecolumn",
@@ -8192,7 +11879,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8208,12 +11895,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { DataTableColumn } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "DataTableColumn"
+                "signature": "import type { DataTableColumn } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "table",
+                "kind": "type-only",
                 "typeName": "DataTableColumn",
                 "fields": [
                   {
@@ -8226,7 +11912,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   },
                   {
                     "name": "align",
-                    "type": "'left' | 'right' | 'center' | undefined",
+                    "type": "\"center\" | \"left\" | \"right\" | undefined",
                     "optional": true
                   },
                   {
@@ -8235,10 +11921,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { DataTableColumn } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof DataTableColumn, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
+              "exampleCode": "import type { DataTableColumn } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-datatable",
@@ -8250,7 +11936,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8266,17 +11952,16 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "interface DataTable { readonly kind: \"DataTable\"; readonly columns: readonly DataTableColumn[]; readonly rows: ... }",
-                "parameters": [],
-                "returnType": "DataTable"
+                "signature": "import type { DataTable } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "table",
+                "kind": "type-only",
                 "typeName": "DataTable",
                 "fields": [
                   {
                     "name": "kind",
-                    "type": "'DataTable'"
+                    "type": "\"DataTable\""
                   },
                   {
                     "name": "title",
@@ -8292,10 +11977,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "type": "readonly Readonly<Record<string, string | number | boolean | null>>[]"
                   }
                 ],
-                "consumerHint": "Hiển thị trực tiếp qua <FastTableView data={...} /> (src/lib/compute/views/fast-table-view.tsx) trên slidekit / remotion / mdx-book."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
               "exampleCode": "import { toTable } from 'fastinorganicchemistry/serialization';\nreturn toTable(\n  [{ ion: 'Cu2+', color: 'Xanh lam' }, { ion: 'Fe3+', color: 'Vàng nâu' }, { ion: 'MnO4-', color: 'Tím đậm' }],\n  [{ key: 'ion', label: 'Ion dung dịch' }, { key: 'color', label: 'Màu đặc trưng' }],\n  'Mẫu đối tượng DataTable',\n);",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TableData gồm columns & rows chuẩn hóa (xem tab Bảng biểu)."
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-serializedenvelope",
@@ -8307,7 +11992,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry/types"
               ],
-              "entryPointRole": "helper",
+              "importSource": "/types",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8323,31 +12008,30 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SerializedEnvelope } from 'fastinorganicchemistry/types';",
-                "parameters": [],
-                "returnType": "SerializedEnvelope"
+                "signature": "import type { SerializedEnvelope } from 'fastinorganicchemistry/types';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SerializedEnvelope",
                 "fields": [
                   {
                     "name": "schemaVersion",
-                    "type": "'2.0'"
+                    "type": "\"2.0\""
                   },
                   {
                     "name": "package",
-                    "type": "'fastinorganicchemistry'"
+                    "type": "\"fastinorganicchemistry\""
                   },
                   {
                     "name": "data",
                     "type": "T"
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SerializedEnvelope } from 'fastinorganicchemistry/types';\n\nreturn { exported: typeof SerializedEnvelope, from: 'fastinorganicchemistry/types' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SerializedEnvelope (json) bất biến."
+              "exampleCode": "import type { SerializedEnvelope } from 'fastinorganicchemistry/types';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-substancelookupresult",
@@ -8359,7 +12043,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8375,18 +12059,30 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SubstanceLookupResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "SubstanceLookupResult"
+                "signature": "import type { SubstanceLookupResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SubstanceLookupResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"SubstanceLookupResult\""
+                  },
+                  {
+                    "name": "found",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "substance",
+                    "type": "SubstanceReferenceRecord"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SubstanceLookupResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof SubstanceLookupResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SubstanceLookupResult (json) bất biến."
+              "exampleCode": "import type { SubstanceLookupResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-solubilityresult",
@@ -8398,7 +12094,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8414,18 +12110,50 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolubilityResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "SolubilityResult"
+                "signature": "import type { SolubilityResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolubilityResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"SolubilityResult\""
+                  },
+                  {
+                    "name": "cation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "anion",
+                    "type": "string"
+                  },
+                  {
+                    "name": "compoundFormula",
+                    "type": "string"
+                  },
+                  {
+                    "name": "solubility",
+                    "type": "SolubilityClass"
+                  },
+                  {
+                    "name": "formsPrecipitate",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "labelVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "colorVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolubilityResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof SolubilityResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolubilityResult (json) bất biến."
+              "exampleCode": "import type { SolubilityResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-flamecolorresult",
@@ -8437,7 +12165,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8453,18 +12181,26 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { FlameColorResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "FlameColorResult"
+                "signature": "import type { FlameColorResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "FlameColorResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"FlameColorResult\""
+                  },
+                  {
+                    "name": "record",
+                    "type": "FlameColorRecord"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { FlameColorResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof FlameColorResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: FlameColorResult (json) bất biến."
+              "exampleCode": "import type { FlameColorResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-reducingpowercomparison",
@@ -8476,7 +12212,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8492,18 +12228,38 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ReducingPowerComparison } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "ReducingPowerComparison"
+                "signature": "import type { ReducingPowerComparison } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ReducingPowerComparison",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"ReducingPowerComparison\""
+                  },
+                  {
+                    "name": "orderedStrongestToWeakest",
+                    "type": "readonly ElectrodePotentialRecord[]"
+                  },
+                  {
+                    "name": "strongestReducer",
+                    "type": "string"
+                  },
+                  {
+                    "name": "strongestOxidizerIon",
+                    "type": "string"
+                  },
+                  {
+                    "name": "summaryVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ReducingPowerComparison } from 'fastinorganicchemistry';\n\nreturn { exported: typeof ReducingPowerComparison, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ReducingPowerComparison (json) bất biến."
+              "exampleCode": "import type { ReducingPowerComparison } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-redoxspontaneityresult",
@@ -8515,7 +12271,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8531,18 +12287,46 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { RedoxSpontaneityResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "RedoxSpontaneityResult"
+                "signature": "import type { RedoxSpontaneityResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "RedoxSpontaneityResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"RedoxSpontaneityResult\""
+                  },
+                  {
+                    "name": "oxidizerCouple",
+                    "type": "ElectrodePotentialRecord"
+                  },
+                  {
+                    "name": "reducerCouple",
+                    "type": "ElectrodePotentialRecord"
+                  },
+                  {
+                    "name": "eCellStandardV",
+                    "type": "number"
+                  },
+                  {
+                    "name": "spontaneous",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "explanationVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { RedoxSpontaneityResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof RedoxSpontaneityResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: RedoxSpontaneityResult (json) bất biến."
+              "exampleCode": "import type { RedoxSpontaneityResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-halogensymbol",
@@ -8554,7 +12338,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8570,18 +12354,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HalogenSymbol } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "HalogenSymbol"
+                "signature": "import type { HalogenSymbol } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HalogenSymbol",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HalogenSymbol } from 'fastinorganicchemistry';\n\nreturn { exported: typeof HalogenSymbol, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HalogenSymbol (json) bất biến."
+              "exampleCode": "import type { HalogenSymbol } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-halideion",
@@ -8593,7 +12376,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8609,18 +12392,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HalideIon } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "HalideIon"
+                "signature": "import type { HalideIon } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HalideIon",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HalideIon } from 'fastinorganicchemistry';\n\nreturn { exported: typeof HalideIon, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HalideIon (json) bất biến."
+              "exampleCode": "import type { HalideIon } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-halogentrendsresult",
@@ -8632,7 +12414,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8648,18 +12430,42 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HalogenTrendsResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "HalogenTrendsResult"
+                "signature": "import type { HalogenTrendsResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HalogenTrendsResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"HalogenTrendsResult\""
+                  },
+                  {
+                    "name": "elements",
+                    "type": "readonly HalogenElementRecord[]"
+                  },
+                  {
+                    "name": "oxidizingOrder",
+                    "type": "readonly HalogenSymbol[]"
+                  },
+                  {
+                    "name": "boilingPointTrendVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "oxidizingTrendVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "colorTrendVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HalogenTrendsResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof HalogenTrendsResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HalogenTrendsResult (json) bất biến."
+              "exampleCode": "import type { HalogenTrendsResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-halogenreactiontarget",
@@ -8671,7 +12477,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8687,18 +12493,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HalogenReactionTarget } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "HalogenReactionTarget"
+                "signature": "import type { HalogenReactionTarget } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HalogenReactionTarget",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HalogenReactionTarget } from 'fastinorganicchemistry';\n\nreturn { exported: typeof HalogenReactionTarget, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HalogenReactionTarget (json) bất biến."
+              "exampleCode": "import type { HalogenReactionTarget } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-halogenreactionresult",
@@ -8710,7 +12515,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8726,18 +12531,46 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HalogenReactionResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "HalogenReactionResult"
+                "signature": "import type { HalogenReactionResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HalogenReactionResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"HalogenReactionResult\""
+                  },
+                  {
+                    "name": "halogen",
+                    "type": "HalogenSymbol"
+                  },
+                  {
+                    "name": "target",
+                    "type": "HalogenReactionTarget"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "condition",
+                    "type": "string"
+                  },
+                  {
+                    "name": "productNoteVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "isDisproportionation",
+                    "type": "boolean"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HalogenReactionResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof HalogenReactionResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HalogenReactionResult (json) bất biến."
+              "exampleCode": "import type { HalogenReactionResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-halogendisplacementresult",
@@ -8749,7 +12582,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8765,18 +12598,46 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HalogenDisplacementResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "HalogenDisplacementResult"
+                "signature": "import type { HalogenDisplacementResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HalogenDisplacementResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"HalogenDisplacementResult\""
+                  },
+                  {
+                    "name": "halogen",
+                    "type": "HalogenSymbol"
+                  },
+                  {
+                    "name": "halideIon",
+                    "type": "HalideIon"
+                  },
+                  {
+                    "name": "reactsInAqueous",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "deltaEV",
+                    "type": "number"
+                  },
+                  {
+                    "name": "observationVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HalogenDisplacementResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof HalogenDisplacementResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HalogenDisplacementResult (json) bất biến."
+              "exampleCode": "import type { HalogenDisplacementResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-hydrogenhalidesanalysis",
@@ -8788,7 +12649,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8804,18 +12665,38 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HydrogenHalidesAnalysis } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "HydrogenHalidesAnalysis"
+                "signature": "import type { HydrogenHalidesAnalysis } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HydrogenHalidesAnalysis",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"HydrogenHalidesAnalysis\""
+                  },
+                  {
+                    "name": "acids",
+                    "type": "readonly { readonly formula: \"HF\" | \"HCl\" | \"HBr\" | \"HI\"; readonly boilingPointC: number; readonly pKa: number; readonly bondEnergyKJmol: number; readonly acidStrengthVi: string; readonly specialPropertyVi: string; }[]"
+                  },
+                  {
+                    "name": "boilingPointAnomalyVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "acidStrengthTrendVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "glassEtchingEquation",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HydrogenHalidesAnalysis } from 'fastinorganicchemistry';\n\nreturn { exported: typeof HydrogenHalidesAnalysis, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HydrogenHalidesAnalysis (json) bất biến."
+              "exampleCode": "import type { HydrogenHalidesAnalysis } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-halideconch2so4result",
@@ -8827,7 +12708,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8843,18 +12724,42 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HalideConcH2SO4Result } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "HalideConcH2SO4Result"
+                "signature": "import type { HalideConcH2SO4Result } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HalideConcH2SO4Result",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"HalideConcH2SO4Result\""
+                  },
+                  {
+                    "name": "halideIon",
+                    "type": "HalideIon"
+                  },
+                  {
+                    "name": "isRedox",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "sulfurProduct",
+                    "type": "string"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "observationVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HalideConcH2SO4Result } from 'fastinorganicchemistry';\n\nreturn { exported: typeof HalideConcH2SO4Result, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HalideConcH2SO4Result (json) bất biến."
+              "exampleCode": "import type { HalideConcH2SO4Result } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-halideagno3result",
@@ -8866,7 +12771,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8882,18 +12787,46 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HalideAgNO3Result } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "HalideAgNO3Result"
+                "signature": "import type { HalideAgNO3Result } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HalideAgNO3Result",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"HalideAgNO3Result\""
+                  },
+                  {
+                    "name": "halideIon",
+                    "type": "HalideIon"
+                  },
+                  {
+                    "name": "precipitateFormula",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "colorVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "colorHex",
+                    "type": "string"
+                  },
+                  {
+                    "name": "ionicEquation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "solubilityInNH3Vi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HalideAgNO3Result } from 'fastinorganicchemistry';\n\nreturn { exported: typeof HalideAgNO3Result, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HalideAgNO3Result (json) bất biến."
+              "exampleCode": "import type { HalideAgNO3Result } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-nitrogenmoleculeanalysis",
@@ -8905,7 +12838,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8921,18 +12854,46 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { NitrogenMoleculeAnalysis } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "NitrogenMoleculeAnalysis"
+                "signature": "import type { NitrogenMoleculeAnalysis } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "NitrogenMoleculeAnalysis",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"NitrogenMoleculeAnalysis\""
+                  },
+                  {
+                    "name": "formula",
+                    "type": "\"N2\""
+                  },
+                  {
+                    "name": "bondOrder",
+                    "type": "3"
+                  },
+                  {
+                    "name": "bondEnergyKJmol",
+                    "type": "945"
+                  },
+                  {
+                    "name": "bondLengthPm",
+                    "type": "109.8"
+                  },
+                  {
+                    "name": "inertnessExplanationVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "highTempReactions",
+                    "type": "readonly { readonly equation: string; readonly roleOfN2: string; readonly condition: string; }[]"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { NitrogenMoleculeAnalysis } from 'fastinorganicchemistry';\n\nreturn { exported: typeof NitrogenMoleculeAnalysis, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: NitrogenMoleculeAnalysis (json) bất biến."
+              "exampleCode": "import type { NitrogenMoleculeAnalysis } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-haberboschinput",
@@ -8944,7 +12905,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -8960,12 +12921,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HaberBoschInput } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "HaberBoschInput"
+                "signature": "import type { HaberBoschInput } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HaberBoschInput",
                 "fields": [
                   {
@@ -8991,10 +12951,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HaberBoschInput } from 'fastinorganicchemistry';\n\nreturn { exported: typeof HaberBoschInput, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HaberBoschInput (json) bất biến."
+              "exampleCode": "import type { HaberBoschInput } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-haberboschresult",
@@ -9006,7 +12966,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9022,18 +12982,54 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HaberBoschResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "HaberBoschResult"
+                "signature": "import type { HaberBoschResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HaberBoschResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"HaberBoschResult\""
+                  },
+                  {
+                    "name": "limitingReactant",
+                    "type": "\"H2\" | \"N2\" | \"stoichiometric\""
+                  },
+                  {
+                    "name": "maxNh3Moles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "actualNh3Moles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "remainingN2Moles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "remainingH2Moles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "totalMolesAfter",
+                    "type": "number"
+                  },
+                  {
+                    "name": "enthalpyReleasedKJ",
+                    "type": "number"
+                  },
+                  {
+                    "name": "leChatelierAdviceVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HaberBoschResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof HaberBoschResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HaberBoschResult (json) bất biến."
+              "exampleCode": "import type { HaberBoschResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-ammoniaammoniumanalysis",
@@ -9045,7 +13041,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9061,18 +13057,42 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { AmmoniaAmmoniumAnalysis } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "AmmoniaAmmoniumAnalysis"
+                "signature": "import type { AmmoniaAmmoniumAnalysis } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "AmmoniaAmmoniumAnalysis",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"AmmoniaAmmoniumAnalysis\""
+                  },
+                  {
+                    "name": "geometry",
+                    "type": "\"Chóp tam giác (lai hóa sp3, góc H-N-H ≈ 107°)\""
+                  },
+                  {
+                    "name": "basicityEquation",
+                    "type": "\"NH3 + H2O ⇌ NH4+ + OH-\""
+                  },
+                  {
+                    "name": "reducingReactions",
+                    "type": "readonly string[]"
+                  },
+                  {
+                    "name": "ammoniumTestEquation",
+                    "type": "\"NH4+ + OH- → NH3↑ + H2O (đun nhẹ, làm xanh giấy quỳ ẩm)\""
+                  },
+                  {
+                    "name": "thermalDecompositionExamples",
+                    "type": "readonly string[]"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { AmmoniaAmmoniumAnalysis } from 'fastinorganicchemistry';\n\nreturn { exported: typeof AmmoniaAmmoniumAnalysis, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: AmmoniaAmmoniumAnalysis (json) bất biến."
+              "exampleCode": "import type { AmmoniaAmmoniumAnalysis } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-hno3condition",
@@ -9084,7 +13104,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9100,18 +13120,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Hno3Condition } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "Hno3Condition"
+                "signature": "import type { Hno3Condition } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Hno3Condition",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Hno3Condition } from 'fastinorganicchemistry';\n\nreturn { exported: typeof Hno3Condition, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Hno3Condition (json) bất biến."
+              "exampleCode": "import type { Hno3Condition } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-nitricacidreactionresult",
@@ -9123,7 +13142,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9139,18 +13158,50 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { NitricAcidReactionResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "NitricAcidReactionResult"
+                "signature": "import type { NitricAcidReactionResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "NitricAcidReactionResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"NitricAcidReactionResult\""
+                  },
+                  {
+                    "name": "reactant",
+                    "type": "string"
+                  },
+                  {
+                    "name": "condition",
+                    "type": "Hno3Condition"
+                  },
+                  {
+                    "name": "reacts",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "passivated",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "majorGasProduct",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "noteVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { NitricAcidReactionResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof NitricAcidReactionResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: NitricAcidReactionResult (json) bất biến."
+              "exampleCode": "import type { NitricAcidReactionResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-environmentalphenomenon",
@@ -9162,7 +13213,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9178,18 +13229,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { EnvironmentalPhenomenon } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "EnvironmentalPhenomenon"
+                "signature": "import type { EnvironmentalPhenomenon } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "EnvironmentalPhenomenon",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { EnvironmentalPhenomenon } from 'fastinorganicchemistry';\n\nreturn { exported: typeof EnvironmentalPhenomenon, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: EnvironmentalPhenomenon (json) bất biến."
+              "exampleCode": "import type { EnvironmentalPhenomenon } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-environmentalimpactanalysis",
@@ -9201,7 +13251,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9217,18 +13267,46 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { EnvironmentalImpactAnalysis } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "EnvironmentalImpactAnalysis"
+                "signature": "import type { EnvironmentalImpactAnalysis } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "EnvironmentalImpactAnalysis",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"EnvironmentalImpactAnalysis\""
+                  },
+                  {
+                    "name": "phenomenon",
+                    "type": "EnvironmentalPhenomenon"
+                  },
+                  {
+                    "name": "titleVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "primaryPollutants",
+                    "type": "readonly string[]"
+                  },
+                  {
+                    "name": "chemicalEquations",
+                    "type": "readonly string[]"
+                  },
+                  {
+                    "name": "thresholdIndicator",
+                    "type": "string"
+                  },
+                  {
+                    "name": "mitigationVi",
+                    "type": "readonly string[]"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { EnvironmentalImpactAnalysis } from 'fastinorganicchemistry';\n\nreturn { exported: typeof EnvironmentalImpactAnalysis, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: EnvironmentalImpactAnalysis (json) bất biến."
+              "exampleCode": "import type { EnvironmentalImpactAnalysis } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-sulfurredoxresult",
@@ -9240,7 +13318,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9256,18 +13334,42 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SulfurRedoxResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "SulfurRedoxResult"
+                "signature": "import type { SulfurRedoxResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SulfurRedoxResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"SulfurRedoxResult\""
+                  },
+                  {
+                    "name": "species",
+                    "type": "\"S\" | \"SO2\""
+                  },
+                  {
+                    "name": "oxidationState",
+                    "type": "0 | 4"
+                  },
+                  {
+                    "name": "asOxidizer",
+                    "type": "readonly { readonly reagent: string; readonly equation: string; readonly productOxidation: number; }[]"
+                  },
+                  {
+                    "name": "asReducer",
+                    "type": "readonly { readonly reagent: string; readonly equation: string; readonly productOxidation: number; }[]"
+                  },
+                  {
+                    "name": "summaryVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SulfurRedoxResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof SulfurRedoxResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SulfurRedoxResult (json) bất biến."
+              "exampleCode": "import type { SulfurRedoxResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-sulfuricacidmode",
@@ -9279,7 +13381,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9295,18 +13397,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SulfuricAcidMode } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "SulfuricAcidMode"
+                "signature": "import type { SulfuricAcidMode } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SulfuricAcidMode",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SulfuricAcidMode } from 'fastinorganicchemistry';\n\nreturn { exported: typeof SulfuricAcidMode, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SulfuricAcidMode (json) bất biến."
+              "exampleCode": "import type { SulfuricAcidMode } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-sulfuricacidreactionresult",
@@ -9318,7 +13419,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9334,18 +13435,42 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SulfuricAcidReactionResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "SulfuricAcidReactionResult"
+                "signature": "import type { SulfuricAcidReactionResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SulfuricAcidReactionResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"SulfuricAcidReactionResult\""
+                  },
+                  {
+                    "name": "reactant",
+                    "type": "string"
+                  },
+                  {
+                    "name": "mode",
+                    "type": "SulfuricAcidMode"
+                  },
+                  {
+                    "name": "reacts",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "noteVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SulfuricAcidReactionResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof SulfuricAcidReactionResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SulfuricAcidReactionResult (json) bất biến."
+              "exampleCode": "import type { SulfuricAcidReactionResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-sulfateidentificationresult",
@@ -9357,7 +13482,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9373,18 +13498,42 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SulfateIdentificationResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "SulfateIdentificationResult"
+                "signature": "import type { SulfateIdentificationResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SulfateIdentificationResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"SulfateIdentificationResult\""
+                  },
+                  {
+                    "name": "reagent",
+                    "type": "\"BaCl2 hoặc Ba(NO3)2 trong môi trường acid loãng\""
+                  },
+                  {
+                    "name": "ionicEquation",
+                    "type": "\"Ba2+ + SO4^2- → BaSO4↓ (trắng)\""
+                  },
+                  {
+                    "name": "precipitateMassGrams",
+                    "type": "number"
+                  },
+                  {
+                    "name": "sulfateMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "distinguishesFromCarbonateVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SulfateIdentificationResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof SulfateIdentificationResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SulfateIdentificationResult (json) bất biến."
+              "exampleCode": "import type { SulfateIdentificationResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-crystallatticeanalysis",
@@ -9396,7 +13545,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9412,18 +13561,58 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CrystalLatticeAnalysis } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "CrystalLatticeAnalysis"
+                "signature": "import type { CrystalLatticeAnalysis } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CrystalLatticeAnalysis",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"CrystalLatticeAnalysis\""
+                  },
+                  {
+                    "name": "lattice",
+                    "type": "CrystalLatticeType"
+                  },
+                  {
+                    "name": "nameVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "atomsPerUnitCell",
+                    "type": "number"
+                  },
+                  {
+                    "name": "coordinationNumber",
+                    "type": "number"
+                  },
+                  {
+                    "name": "packingEfficiencyPercent",
+                    "type": "number"
+                  },
+                  {
+                    "name": "voidPercent",
+                    "type": "number"
+                  },
+                  {
+                    "name": "edgeToRadiusRelation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "exampleMetals",
+                    "type": "readonly string[]"
+                  },
+                  {
+                    "name": "metallicBondNoteVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CrystalLatticeAnalysis } from 'fastinorganicchemistry';\n\nreturn { exported: typeof CrystalLatticeAnalysis, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CrystalLatticeAnalysis (json) bất biến."
+              "exampleCode": "import type { CrystalLatticeAnalysis } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-acidkind",
@@ -9435,7 +13624,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9451,18 +13640,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { AcidKind } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "AcidKind"
+                "signature": "import type { AcidKind } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "AcidKind",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { AcidKind } from 'fastinorganicchemistry';\n\nreturn { exported: typeof AcidKind, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: AcidKind (json) bất biến."
+              "exampleCode": "import type { AcidKind } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-metalacidreactionresult",
@@ -9474,7 +13662,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9490,18 +13678,58 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MetalAcidReactionResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "MetalAcidReactionResult"
+                "signature": "import type { MetalAcidReactionResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MetalAcidReactionResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"MetalAcidReactionResult\""
+                  },
+                  {
+                    "name": "metal",
+                    "type": "string"
+                  },
+                  {
+                    "name": "acid",
+                    "type": "AcidKind"
+                  },
+                  {
+                    "name": "reacts",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "electronsTransferredMol",
+                    "type": "number"
+                  },
+                  {
+                    "name": "gasFormula",
+                    "type": "string | null"
+                  },
+                  {
+                    "name": "gasMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "gasVolumeLitersAt25C",
+                    "type": "number"
+                  },
+                  {
+                    "name": "saltMassGrams",
+                    "type": "number"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MetalAcidReactionResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof MetalAcidReactionResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MetalAcidReactionResult (json) bất biến."
+              "exampleCode": "import type { MetalAcidReactionResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-metalsaltdisplacementinput",
@@ -9513,7 +13741,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9529,12 +13757,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MetalSaltDisplacementInput } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "MetalSaltDisplacementInput"
+                "signature": "import type { MetalSaltDisplacementInput } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MetalSaltDisplacementInput",
                 "fields": [
                   {
@@ -9554,10 +13781,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MetalSaltDisplacementInput } from 'fastinorganicchemistry';\n\nreturn { exported: typeof MetalSaltDisplacementInput, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MetalSaltDisplacementInput (json) bất biến."
+              "exampleCode": "import type { MetalSaltDisplacementInput } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-metalsaltdisplacementresult",
@@ -9569,7 +13796,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9585,18 +13812,50 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MetalSaltDisplacementResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "MetalSaltDisplacementResult"
+                "signature": "import type { MetalSaltDisplacementResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MetalSaltDisplacementResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"MetalSaltDisplacementResult\""
+                  },
+                  {
+                    "name": "reacts",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "reactedStripMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "depositedMetalMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "massChangeGrams",
+                    "type": "number"
+                  },
+                  {
+                    "name": "finalStripMassGrams",
+                    "type": "number"
+                  },
+                  {
+                    "name": "directionVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MetalSaltDisplacementResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof MetalSaltDisplacementResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MetalSaltDisplacementResult (json) bất biến."
+              "exampleCode": "import type { MetalSaltDisplacementResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-electronconservationinput",
@@ -9608,7 +13867,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9624,30 +13883,16 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ElectronConservationInput } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "ElectronConservationInput"
+                "signature": "import type { ElectronConservationInput } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ElectronConservationInput",
                 "fields": [
                   {
                     "name": "metals",
-                    "type": "readonly {"
-                  },
-                  {
-                    "name": "symbol",
-                    "type": "string"
-                  },
-                  {
-                    "name": "moles",
-                    "type": "number"
-                  },
-                  {
-                    "name": "finalValence",
-                    "type": "number | undefined",
-                    "optional": true
+                    "type": "readonly { readonly symbol: string; readonly moles: number; readonly finalValence?: number | undefined; }[]"
                   },
                   {
                     "name": "oxygenMolesInOxide",
@@ -9656,13 +13901,13 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   },
                   {
                     "name": "reductionProduct",
-                    "type": "'NO' | 'NO2' | 'N2O' | 'N2' | 'SO2' | 'H2'"
+                    "type": "\"H2\" | \"N2\" | \"SO2\" | \"NO\" | \"NO2\" | \"N2O\""
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ElectronConservationInput } from 'fastinorganicchemistry';\n\nreturn { exported: typeof ElectronConservationInput, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ElectronConservationInput (json) bất biến."
+              "exampleCode": "import type { ElectronConservationInput } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-electronconservationresult",
@@ -9674,7 +13919,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9690,18 +13935,50 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { ElectronConservationResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "ElectronConservationResult"
+                "signature": "import type { ElectronConservationResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "ElectronConservationResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"ElectronConservationResult\""
+                  },
+                  {
+                    "name": "totalElectronsLostMol",
+                    "type": "number"
+                  },
+                  {
+                    "name": "electronsAcceptedByOxygenMol",
+                    "type": "number"
+                  },
+                  {
+                    "name": "netElectronsForAcidMol",
+                    "type": "number"
+                  },
+                  {
+                    "name": "gasProduct",
+                    "type": "string"
+                  },
+                  {
+                    "name": "gasMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "gasVolumeLitersAt25C",
+                    "type": "number"
+                  },
+                  {
+                    "name": "equationSummaryVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { ElectronConservationResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof ElectronConservationResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: ElectronConservationResult (json) bất biến."
+              "exampleCode": "import type { ElectronConservationResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-metalextractionrecommendation",
@@ -9713,7 +13990,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9729,18 +14006,46 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { MetalExtractionRecommendation } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "MetalExtractionRecommendation"
+                "signature": "import type { MetalExtractionRecommendation } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "MetalExtractionRecommendation",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"MetalExtractionRecommendation\""
+                  },
+                  {
+                    "name": "metal",
+                    "type": "string"
+                  },
+                  {
+                    "name": "method",
+                    "type": "\"molten-electrolysis\" | \"pyrometallurgy\" | \"hydrometallurgy\" | \"aqueous-electrolysis\""
+                  },
+                  {
+                    "name": "methodNameVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "oreOrFeedstock",
+                    "type": "string"
+                  },
+                  {
+                    "name": "representativeEquation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "rationaleVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { MetalExtractionRecommendation } from 'fastinorganicchemistry';\n\nreturn { exported: typeof MetalExtractionRecommendation, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: MetalExtractionRecommendation (json) bất biến."
+              "exampleCode": "import type { MetalExtractionRecommendation } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-alloyanalysisresult",
@@ -9752,7 +14057,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9768,18 +14073,42 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { AlloyAnalysisResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "AlloyAnalysisResult"
+                "signature": "import type { AlloyAnalysisResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "AlloyAnalysisResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"AlloyAnalysisResult\""
+                  },
+                  {
+                    "name": "alloyName",
+                    "type": "string"
+                  },
+                  {
+                    "name": "classificationVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "baseMetal",
+                    "type": "string"
+                  },
+                  {
+                    "name": "carbonPercent",
+                    "type": "number | null"
+                  },
+                  {
+                    "name": "keyAdvantagesVi",
+                    "type": "readonly string[]"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { AlloyAnalysisResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof AlloyAnalysisResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: AlloyAnalysisResult (json) bất biến."
+              "exampleCode": "import type { AlloyAnalysisResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-corrosionanalysisinput",
@@ -9791,7 +14120,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9807,12 +14136,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CorrosionAnalysisInput } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "CorrosionAnalysisInput"
+                "signature": "import type { CorrosionAnalysisInput } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CorrosionAnalysisInput",
                 "fields": [
                   {
@@ -9826,7 +14154,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   },
                   {
                     "name": "environment",
-                    "type": "'dry-gas' | 'moist-air' | 'acid-solution' | 'seawater'"
+                    "type": "\"dry-gas\" | \"moist-air\" | \"acid-solution\" | \"seawater\""
                   },
                   {
                     "name": "protectorMetal",
@@ -9834,10 +14162,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CorrosionAnalysisInput } from 'fastinorganicchemistry';\n\nreturn { exported: typeof CorrosionAnalysisInput, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CorrosionAnalysisInput (json) bất biến."
+              "exampleCode": "import type { CorrosionAnalysisInput } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-corrosionanalysisresult",
@@ -9849,7 +14177,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9865,18 +14193,50 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CorrosionAnalysisResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "CorrosionAnalysisResult"
+                "signature": "import type { CorrosionAnalysisResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CorrosionAnalysisResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"CorrosionAnalysisResult\""
+                  },
+                  {
+                    "name": "corrosionType",
+                    "type": "\"chemical\" | \"electrochemical\""
+                  },
+                  {
+                    "name": "anodeMetal",
+                    "type": "string"
+                  },
+                  {
+                    "name": "cathodeMaterial",
+                    "type": "string"
+                  },
+                  {
+                    "name": "anodeHalfReaction",
+                    "type": "string"
+                  },
+                  {
+                    "name": "cathodeHalfReaction",
+                    "type": "string"
+                  },
+                  {
+                    "name": "sacrificialProtectionWorks",
+                    "type": "boolean | null"
+                  },
+                  {
+                    "name": "protectionAdviceVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CorrosionAnalysisResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof CorrosionAnalysisResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CorrosionAnalysisResult (json) bất biến."
+              "exampleCode": "import type { CorrosionAnalysisResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-groupiaiiatrendsresult",
@@ -9888,7 +14248,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9904,18 +14264,34 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { GroupIAIIATrendsResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "GroupIAIIATrendsResult"
+                "signature": "import type { GroupIAIIATrendsResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "GroupIAIIATrendsResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"GroupIAIIATrendsResult\""
+                  },
+                  {
+                    "name": "group",
+                    "type": "\"IA\" | \"IIA\""
+                  },
+                  {
+                    "name": "elements",
+                    "type": "readonly { readonly symbol: string; readonly name: string; readonly meltingPointC: number; readonly densityGcm3: number; readonly standardPotentialV: number; readonly waterReactionVi: string; readonly flameColorVi: string; }[]"
+                  },
+                  {
+                    "name": "keyTrendsVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { GroupIAIIATrendsResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof GroupIAIIATrendsResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: GroupIAIIATrendsResult (json) bất biến."
+              "exampleCode": "import type { GroupIAIIATrendsResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-solvayprocessresult",
@@ -9927,7 +14303,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9943,18 +14319,46 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { SolvayProcessResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "SolvayProcessResult"
+                "signature": "import type { SolvayProcessResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "SolvayProcessResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"SolvayProcessResult\""
+                  },
+                  {
+                    "name": "rawMaterials",
+                    "type": "readonly string[]"
+                  },
+                  {
+                    "name": "steps",
+                    "type": "readonly { readonly step: number; readonly nameVi: string; readonly equation: string; }[]"
+                  },
+                  {
+                    "name": "targetNa2CO3MassKg",
+                    "type": "number"
+                  },
+                  {
+                    "name": "requiredNaClMassKg",
+                    "type": "number"
+                  },
+                  {
+                    "name": "requiredCaCO3MassKg",
+                    "type": "number"
+                  },
+                  {
+                    "name": "recycledReagents",
+                    "type": "readonly string[]"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { SolvayProcessResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof SolvayProcessResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: SolvayProcessResult (json) bất biến."
+              "exampleCode": "import type { SolvayProcessResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-co2intoalkaliinput",
@@ -9966,7 +14370,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -9982,12 +14386,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Co2IntoAlkaliInput } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "Co2IntoAlkaliInput"
+                "signature": "import type { Co2IntoAlkaliInput } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Co2IntoAlkaliInput",
                 "fields": [
                   {
@@ -10011,14 +14414,14 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                   },
                   {
                     "name": "alkalineEarthCation",
-                    "type": "'Ca2+' | 'Ba2+' | undefined",
+                    "type": "\"Ca2+\" | \"Ba2+\" | undefined",
                     "optional": true
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Co2IntoAlkaliInput } from 'fastinorganicchemistry';\n\nreturn { exported: typeof Co2IntoAlkaliInput, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Co2IntoAlkaliInput (json) bất biến."
+              "exampleCode": "import type { Co2IntoAlkaliInput } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-co2intoalkaliresult",
@@ -10030,7 +14433,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -10046,18 +14449,66 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { Co2IntoAlkaliResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "Co2IntoAlkaliResult"
+                "signature": "import type { Co2IntoAlkaliResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "Co2IntoAlkaliResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"Co2IntoAlkaliResult\""
+                  },
+                  {
+                    "name": "co2Moles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "totalOHMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "alkalineEarthMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "ratioOHtoCO2",
+                    "type": "number"
+                  },
+                  {
+                    "name": "carbonateMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "bicarbonateMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "precipitateFormula",
+                    "type": "\"CaCO3\" | \"BaCO3\" | null"
+                  },
+                  {
+                    "name": "precipitateMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "precipitateMassGrams",
+                    "type": "number"
+                  },
+                  {
+                    "name": "regimeVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "vertices",
+                    "type": "readonly { readonly nCO2: number; readonly nPrecipitate: number; readonly label: string; }[]"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { Co2IntoAlkaliResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof Co2IntoAlkaliResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: Co2IntoAlkaliResult (json) bất biến."
+              "exampleCode": "import type { Co2IntoAlkaliResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-carbonatesaltformula",
@@ -10069,7 +14520,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -10085,18 +14536,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CarbonateSaltFormula } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "CarbonateSaltFormula"
+                "signature": "import type { CarbonateSaltFormula } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CarbonateSaltFormula",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CarbonateSaltFormula } from 'fastinorganicchemistry';\n\nreturn { exported: typeof CarbonateSaltFormula, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CarbonateSaltFormula (json) bất biến."
+              "exampleCode": "import type { CarbonateSaltFormula } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-carbonatethermolysisresult",
@@ -10108,7 +14558,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -10124,18 +14574,54 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CarbonateThermolysisResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "CarbonateThermolysisResult"
+                "signature": "import type { CarbonateThermolysisResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CarbonateThermolysisResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"CarbonateThermolysisResult\""
+                  },
+                  {
+                    "name": "salt",
+                    "type": "CarbonateSaltFormula"
+                  },
+                  {
+                    "name": "decomposesOnHeating",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "solidResidueFormula",
+                    "type": "string"
+                  },
+                  {
+                    "name": "solidResidueMassGrams",
+                    "type": "number"
+                  },
+                  {
+                    "name": "co2ReleasedMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "co2VolumeLitersAt25C",
+                    "type": "number"
+                  },
+                  {
+                    "name": "massLossGrams",
+                    "type": "number"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CarbonateThermolysisResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof CarbonateThermolysisResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CarbonateThermolysisResult (json) bất biến."
+              "exampleCode": "import type { CarbonateThermolysisResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-hardwatertype",
@@ -10147,7 +14633,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -10163,18 +14649,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HardWaterType } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "HardWaterType"
+                "signature": "import type { HardWaterType } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HardWaterType",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HardWaterType } from 'fastinorganicchemistry';\n\nreturn { exported: typeof HardWaterType, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HardWaterType (json) bất biến."
+              "exampleCode": "import type { HardWaterType } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-hardwaterclassification",
@@ -10186,7 +14671,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -10202,18 +14687,54 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { HardWaterClassification } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "HardWaterClassification"
+                "signature": "import type { HardWaterClassification } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "HardWaterClassification",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"HardWaterClassification\""
+                  },
+                  {
+                    "name": "sampleId",
+                    "type": "string"
+                  },
+                  {
+                    "name": "hardnessType",
+                    "type": "HardWaterType"
+                  },
+                  {
+                    "name": "hardnessTypeVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "totalHardnessMmolL",
+                    "type": "number"
+                  },
+                  {
+                    "name": "temporaryHardnessMmolL",
+                    "type": "number"
+                  },
+                  {
+                    "name": "permanentHardnessMmolL",
+                    "type": "number"
+                  },
+                  {
+                    "name": "effectsVi",
+                    "type": "readonly string[]"
+                  },
+                  {
+                    "name": "chargeBalanced",
+                    "type": "boolean"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { HardWaterClassification } from 'fastinorganicchemistry';\n\nreturn { exported: typeof HardWaterClassification, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: HardWaterClassification (json) bất biến."
+              "exampleCode": "import type { HardWaterClassification } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-watersofteningmethod",
@@ -10225,7 +14746,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -10241,18 +14762,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { WaterSofteningMethod } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "WaterSofteningMethod"
+                "signature": "import type { WaterSofteningMethod } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "WaterSofteningMethod",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { WaterSofteningMethod } from 'fastinorganicchemistry';\n\nreturn { exported: typeof WaterSofteningMethod, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: WaterSofteningMethod (json) bất biến."
+              "exampleCode": "import type { WaterSofteningMethod } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-watersofteningresult",
@@ -10264,7 +14784,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -10280,18 +14800,50 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { WaterSofteningResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "WaterSofteningResult"
+                "signature": "import type { WaterSofteningResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "WaterSofteningResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"WaterSofteningResult\""
+                  },
+                  {
+                    "name": "method",
+                    "type": "WaterSofteningMethod"
+                  },
+                  {
+                    "name": "effectiveForSample",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "reagentMolesRequired",
+                    "type": "number"
+                  },
+                  {
+                    "name": "reagentMassGrams",
+                    "type": "number"
+                  },
+                  {
+                    "name": "precipitateFormedMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "ionicEquation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "noteVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { WaterSofteningResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof WaterSofteningResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: WaterSofteningResult (json) bất biến."
+              "exampleCode": "import type { WaterSofteningResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-transitionmetalanalysis",
@@ -10303,7 +14855,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -10319,18 +14871,38 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { TransitionMetalAnalysis } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "TransitionMetalAnalysis"
+                "signature": "import type { TransitionMetalAnalysis } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "TransitionMetalAnalysis",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"TransitionMetalAnalysis\""
+                  },
+                  {
+                    "name": "record",
+                    "type": "TransitionMetalRecord"
+                  },
+                  {
+                    "name": "unpairedElectronsNeutral",
+                    "type": "number"
+                  },
+                  {
+                    "name": "isTrueTransitionElement",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "characteristicNoteVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { TransitionMetalAnalysis } from 'fastinorganicchemistry';\n\nreturn { exported: typeof TransitionMetalAnalysis, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: TransitionMetalAnalysis (json) bất biến."
+              "exampleCode": "import type { TransitionMetalAnalysis } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-permanganatetitrationinput",
@@ -10342,7 +14914,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -10358,12 +14930,11 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PermanganateTitrationInput } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "PermanganateTitrationInput"
+                "signature": "import type { PermanganateTitrationInput } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PermanganateTitrationInput",
                 "fields": [
                   {
@@ -10379,10 +14950,10 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
                     "type": "number"
                   }
                 ],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PermanganateTitrationInput } from 'fastinorganicchemistry';\n\nreturn { exported: typeof PermanganateTitrationInput, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PermanganateTitrationInput (json) bất biến."
+              "exampleCode": "import type { PermanganateTitrationInput } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-permanganatetitrationresult",
@@ -10394,7 +14965,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -10410,18 +14981,50 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { PermanganateTitrationResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "PermanganateTitrationResult"
+                "signature": "import type { PermanganateTitrationResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "PermanganateTitrationResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"PermanganateTitrationResult\""
+                  },
+                  {
+                    "name": "ionicEquation",
+                    "type": "\"5Fe2+ + MnO4- + 8H+ → 5Fe3+ + Mn2+ + 4H2O\""
+                  },
+                  {
+                    "name": "kmno4Moles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "fe2Moles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "fe2Molarity",
+                    "type": "number"
+                  },
+                  {
+                    "name": "feSO4MassGramsInSample",
+                    "type": "number"
+                  },
+                  {
+                    "name": "hPlusMinimumMoles",
+                    "type": "number"
+                  },
+                  {
+                    "name": "endpointIndicatorVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { PermanganateTitrationResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof PermanganateTitrationResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: PermanganateTitrationResult (json) bất biến."
+              "exampleCode": "import type { PermanganateTitrationResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-coordinationcomplexanalysis",
@@ -10433,7 +15036,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -10449,18 +15052,66 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { CoordinationComplexAnalysis } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "CoordinationComplexAnalysis"
+                "signature": "import type { CoordinationComplexAnalysis } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "CoordinationComplexAnalysis",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"CoordinationComplexAnalysis\""
+                  },
+                  {
+                    "name": "formula",
+                    "type": "string"
+                  },
+                  {
+                    "name": "centralAtom",
+                    "type": "string"
+                  },
+                  {
+                    "name": "centralOxidationState",
+                    "type": "number"
+                  },
+                  {
+                    "name": "coordinationNumber",
+                    "type": "2 | 4 | 6"
+                  },
+                  {
+                    "name": "geometry",
+                    "type": "ComplexGeometry"
+                  },
+                  {
+                    "name": "geometryVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "bondAnglesDeg",
+                    "type": "readonly number[]"
+                  },
+                  {
+                    "name": "totalLigandCount",
+                    "type": "number"
+                  },
+                  {
+                    "name": "ligandSummary",
+                    "type": "readonly string[]"
+                  },
+                  {
+                    "name": "netCharge",
+                    "type": "number"
+                  },
+                  {
+                    "name": "colorVi",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { CoordinationComplexAnalysis } from 'fastinorganicchemistry';\n\nreturn { exported: typeof CoordinationComplexAnalysis, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: CoordinationComplexAnalysis (json) bất biến."
+              "exampleCode": "import type { CoordinationComplexAnalysis } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-ligandsubstitutionpreset",
@@ -10472,7 +15123,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -10488,18 +15139,17 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LigandSubstitutionPreset } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "LigandSubstitutionPreset"
+                "signature": "import type { LigandSubstitutionPreset } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LigandSubstitutionPreset",
                 "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LigandSubstitutionPreset } from 'fastinorganicchemistry';\n\nreturn { exported: typeof LigandSubstitutionPreset, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LigandSubstitutionPreset (json) bất biến."
+              "exampleCode": "import type { LigandSubstitutionPreset } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             },
             {
               "id": "fastinorganicchemistry-ligandsubstitutionresult",
@@ -10511,7 +15161,7 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               "exportSubpaths": [
                 "fastinorganicchemistry"
               ],
-              "entryPointRole": "helper",
+              "importSource": "package",
               "semanticIdentity": {
                 "packagePrefix": "ichem",
                 "intent": "type",
@@ -10527,18 +15177,54 @@ export const fastinorganicchemistryLibrary: JsLibrary = {
               ],
               "relatedApis": [],
               "syntax": {
-                "signature": "import { LigandSubstitutionResult } from 'fastinorganicchemistry';",
-                "parameters": [],
-                "returnType": "LigandSubstitutionResult"
+                "signature": "import type { LigandSubstitutionResult } from 'fastinorganicchemistry';",
+                "parameters": []
               },
               "outputContract": {
-                "kind": "json",
+                "kind": "type-only",
                 "typeName": "LigandSubstitutionResult",
-                "fields": [],
-                "consumerHint": "Import từ 'fastinorganicchemistry' và truyền kết quả bất biến (deepFreeze) làm đầu vào cho tầng adapter hoặc giao diện."
+                "fields": [
+                  {
+                    "name": "kind",
+                    "type": "\"LigandSubstitutionResult\""
+                  },
+                  {
+                    "name": "preset",
+                    "type": "LigandSubstitutionPreset"
+                  },
+                  {
+                    "name": "reactantComplex",
+                    "type": "CoordinationComplex"
+                  },
+                  {
+                    "name": "productComplex",
+                    "type": "CoordinationComplex"
+                  },
+                  {
+                    "name": "incomingLigand",
+                    "type": "string"
+                  },
+                  {
+                    "name": "equation",
+                    "type": "string"
+                  },
+                  {
+                    "name": "colorShiftVi",
+                    "type": "string"
+                  },
+                  {
+                    "name": "beforeHex",
+                    "type": "string"
+                  },
+                  {
+                    "name": "afterHex",
+                    "type": "string"
+                  }
+                ],
+                "consumerHint": "Hợp đồng kiểu TypeScript, không tồn tại ở runtime."
               },
-              "exampleCode": "import { LigandSubstitutionResult } from 'fastinorganicchemistry';\n\nreturn { exported: typeof LigandSubstitutionResult, from: 'fastinorganicchemistry' };",
-              "exampleCaption": "Đầu vào: dữ liệu mẫu → Đầu ra: LigandSubstitutionResult (json) bất biến."
+              "exampleCode": "import type { LigandSubstitutionResult } from 'fastinorganicchemistry';",
+              "exampleCaption": "Kiểu chỉ dùng lúc biên dịch, không có kết quả runtime."
             }
           ]
         }

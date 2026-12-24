@@ -1,4 +1,13 @@
 export const FASTTHERMODYNAMICS_MWES = {
+  "configureGlobal": {
+    "exampleCode": "import { configureGlobal, getGlobalSetup } from 'fastthermodynamics';\nconst { theme, tolerance } = getGlobalSetup();\nconst applied = configureGlobal({ theme: 'exam-universal', tolerance: 1e-6 });\nconst result = { theme: applied.theme, tolerance: applied.tolerance };\nconfigureGlobal({ theme, tolerance });\nreturn result;",
+  },
+  "getGlobalSetup": {
+    "exampleCode": "import { getGlobalSetup } from 'fastthermodynamics';\nconst { locale, theme, tolerance } = getGlobalSetup();\nreturn { locale, theme, tolerance };",
+  },
+  "FastThermodynamicsError": {
+    "exampleCode": "import { FastThermodynamicsError } from 'fastthermodynamics/errors';\nconst error = new FastThermodynamicsError('INVALID_INPUT', 'demo', 'Khối lượng phải dương', { field: 'mass' });\nreturn { name: error.name, code: error.code, operation: error.operation, message: error.message };",
+  },
   createGasState: {
     title: 'Khởi tạo trạng thái khí lý tưởng (GasState)',
     summary: 'Tạo thực thể trạng thái khí (p, V, T, n, i) bất biến theo phương trình Clapeyron–Mendeleev.',
@@ -41,7 +50,7 @@ const scene = createSceneBuilder({ width: 520, height: 280, theme: 'sgk-vietnam'
   .setViewport({ x: [0, 55], y: [0, 280] })
   .addPolyline({ id: 'isotherm', points: pts, stroke: '#dc2626', width: 2.5 })
   .build();
-const svg = renderSvg(scene, { includeBackground: true });
+const svg = renderSvg(scene);
 return { svg, scene, samples: pts.length };`,
         expectedOutput: 'SVG đường đẳng nhiệt T=300K trên đồ thị (V [L], p [kPa])',
       },
@@ -61,13 +70,6 @@ return { solvedVariable: res.solvedVariable, T: Number(res.state.T.toFixed(2)) }
     title: 'Dựng SceneIR và render SVG nhiệt động lực học',
     summary: 'Tạo SceneIR chuẩn hóa và xuất chuỗi SVG an toàn qua renderSvg.',
     signature: 'buildScene(input?: BuildSceneInput, options?: SceneOptions): SceneIR',
-    exampleCode: `import { createSceneBuilder } from 'fastthermodynamics/ir';
-import { renderSvg } from 'fastthermodynamics/svg';
-
-const scene = createSceneBuilder({ width: 480, height: 280, theme: 'sgk-vietnam' })
-  .setViewport({ x: [0, 5], y: [0, 4] })
-  .addPolyline({ id: 'isotherm', points: [[1, 3], [1.5, 2], [2, 1.5], [3, 1], [4, 0.75]], width: 2.2 })
-  .build();
-return { svg: renderSvg(scene) };`,
+    exampleCode: "import { buildScene, fitViewport, axesLayer } from 'fastthermodynamics/ir';\nimport { renderSvg } from 'fastthermodynamics/svg';\nconst viewport = fitViewport({ x: [0, 10], y: [0, 6] }, { width: 480, height: 300 });\nconst axes = axesLayer(viewport, 'sgk-vietnam');\nreturn renderSvg(buildScene([axes], { width: 480, height: 300 }));",
   },
 };
