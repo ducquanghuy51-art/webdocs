@@ -1,6 +1,6 @@
 # Kế hoạch chuẩn bị Web Docs trên Claude Cloud
 
-- **Trạng thái:** 🟡 GĐ0–2 hoàn tất; setup/smoke đạt, full cloud:check còn 7 gate. Candidate 3.783 đường dẫn đã stage và rà soát; commit/push chờ tên/email tác giả, Claude Cloud chưa nghiệm thu.
+- **Trạng thái:** 🟡 GĐ0–3 hoàn tất; setup sạch và smoke đạt, full cloud:check còn 7 gate đã phân loại. Branch đã push; Claude Cloud/mobile và xử lý các gate sản phẩm còn mở.
 - **Ngày tạo:** 2026-12-24
 - **Phạm vi:** Kho Web Docs gồm FastDocs, JS Compute, JSAtlas, ba studio và thư viện dùng chung.
 - **Tiền nhiệm (Trước đó):** [plan-081](plan-081_2026-12-21_chuong-trinh-chuan-hoa-triet-de-jsatlas-12-goi.md) · [rev-111](../reviews/rev-111_2026-12-21_nghiem-thu-runtime-plan-082.md).
@@ -15,8 +15,8 @@ Nghiệm thu hoàn tất chỉ sau khi chạy trên Claude Cloud thật. Môi tr
 ## 2. Hiện trạng đã xác nhận
 
 - Kho GitHub là ducquanghuy51-art/webdocs. Nhánh master ở commit 172beeb đã được fetch.
-- Nhánh cục bộ codex/claude-cloud được tạo từ origin/master. Worktree bàn giao chứa 2.732 tệp của workspace hiện tại. Chưa tạo commit và chưa push.
-- Tên/email tác giả commit đang chờ chủ dự án cung cấp.
+- Nhánh codex/claude-cloud được tạo từ origin/master, commit eac5798 đã push lên origin và được xác nhận bằng git ls-remote. Candidate có 3.783 đường dẫn thay đổi; worktree sạch và theo dõi origin/codex/claude-cloud.
+- Commit ghi tác giả Nguyễn Minh Dương <nguyenminhduong.work@gmail.com> theo thông tin chủ dự án cung cấp.
 - Có chín thư mục npm cần lockfile. Lockfile của domain-visuals được tạo sau khi chủ dự án đồng ý. Doctor và npm ci --dry-run đạt ở cả chín thư mục.
 - Phiên bản Node cục bộ là 26.14.0. Gốc có .nvmrc và giới hạn engines Node 22.18 trở lên.
 - Các gói nội bộ dùng file dependency. Setup build JS Compute và ba thư viện dùng chung trước khi cài ba studio và FastDocs.
@@ -72,17 +72,17 @@ Trong lượt full check sau sync, test của cả 12 package JS Compute, SceneI
 
 Khi chạy trong sandbox bị giới hạn, registry npm và loopback local bị từ chối; lượt xác nhận cần quyền mạng cục bộ được duyệt đã chạy trọn và cho kết quả nêu trên. Đây là giới hạn thực thi của sandbox, không được tính là gate xanh hay lỗi sản phẩm.
 
-### Giai đoạn 3 — Commit và push — 🟡 Được phép; chờ danh tính tác giả
+### Giai đoạn 3 — Commit và push — ✅ Hoàn thành
 
 - [x] Chủ dự án đã cho phép commit bàn giao lên nhánh mới.
 - [x] Tạo nhánh từ origin/master để giữ lịch sử GitHub.
 - [x] Overlay bản workspace hiện tại, bỏ các tệp cũ không còn, loại cache, dữ liệu cục bộ và cấu hình AI của máy.
 - [x] Stage và rà inventory 3.783 đường dẫn. Không có `.env`, khóa riêng hoặc tệp credentials trong candidate; `mdx-book/.claude/launch.json` chỉ là deletion, không có nội dung AI local được thêm.
-- [ ] Nhận tên và email tác giả từ chủ dự án.
-- [ ] Tạo commit đầu tiên trên codex/claude-cloud sau khi có author identity.
-- [ ] Push nhánh mới và xác nhận commit xuất hiện trên origin. Không sửa hoặc force-push nhánh master.
+- [x] Nhận tên/email tác giả từ chủ dự án và ghi đúng vào commit.
+- [x] Tạo commit eac5798 trên codex/claude-cloud.
+- [x] Push nhánh mới và xác nhận SHA eac579846d2ee470a50a59587ad9704047b1e948 qua git ls-remote. Không sửa hoặc force-push nhánh master.
 
-### Giai đoạn 4 — Nghiệm thu Claude Cloud — ⬜ Chờ nhánh và quyền tài khoản
+### Giai đoạn 4 — Nghiệm thu Claude Cloud — 🟡 Chờ chủ dự án mở phiên bằng tài khoản Claude
 
 - [ ] Mở Claude Code trên web hoặc điện thoại, chọn repository và nhánh codex/claude-cloud.
 - [ ] Trên checkout cloud mới, chạy cloud:doctor, cloud:setup, cloud:smoke và cloud:check.
@@ -109,13 +109,13 @@ Khi chạy trong sandbox bị giới hạn, registry npm và loopback local bị
 | FastDocs production build lỗi page data | Route đọc được cấu hình component đầy đủ trên build sạch | fastdocs npm run build hoàn tất trên checkout sạch |
 | Advisory dependency còn mở | Mọi advisory được nâng/giảm rủi ro có lý do và mức còn lại được chấp nhận có bằng chứng | Báo cáo audit mới sau cài sạch; không còn critical/high chưa xử lý hoặc có quyết định chấp nhận có chủ đích |
 | Phiên AI thiếu quy tắc và lịch sử | Claude có hướng dẫn gốc và điểm tiếp tục công việc | CLAUDE.md, AGENTS.md, plan-081 và plan-085 có trong branch |
-| Mã chỉ có ở checkout cục bộ | Branch bàn giao có trên GitHub từ lịch sử đúng | Push branch codex/claude-cloud thành công, commit được xác nhận qua ls-remote |
+| Mã chỉ có ở checkout cục bộ | Branch bàn giao có trên GitHub từ lịch sử đúng | Push branch codex/claude-cloud thành công, commit eac579846d2ee470a50a59587ad9704047b1e948 được xác nhận qua ls-remote |
 | Chưa xác nhận mobile | Claude Code mở repository, chạy được kiểm tra và xem được diff | Ghi nhận phiên Claude mobile sau smoke task |
 
-Kế hoạch còn mở cho đến khi 7 gate nêu trên được sửa hoặc có kế hoạch successor được chủ dự án chấp thuận; dependency advisory được xử lý; branch được commit/push; và Claude Cloud thật xác nhận checkout, lệnh setup, smoke, check cùng phiên mobile. Kết quả hiện tại đủ để mô tả chính xác điểm tiếp tục, chưa đủ để tuyên bố toàn workspace sạch lỗi.
+Kế hoạch còn mở cho đến khi 7 gate nêu trên được sửa hoặc có kế hoạch successor được chủ dự án chấp thuận; dependency advisory được xử lý; và Claude Cloud thật xác nhận checkout, lệnh setup, smoke, check cùng phiên mobile. Branch đã sẵn sàng cho Claude Code; cần chủ dự án đăng nhập và mở repository để hoàn tất nghiệm thu tài khoản.
 
 ## 5. Hướng dẫn trên Claude mobile
 
-Sau khi branch được push, mở tab Code trong Claude mobile. Chọn repository ducquanghuy51-art/webdocs và branch codex/claude-cloud. Yêu cầu Claude đọc CLAUDE.md và plan-085. Trên checkout cloud mới, chạy npm run cloud:doctor, npm run cloud:setup, npm run cloud:smoke và npm run cloud:check. Sau đó tiếp tục plan-081 Giai đoạn 4 qua plan-083.
+Mở tab Code trong Claude mobile. Chọn repository ducquanghuy51-art/webdocs và branch codex/claude-cloud. Yêu cầu Claude đọc CLAUDE.md và plan-085. Trên checkout cloud mới, chạy npm run cloud:doctor, npm run cloud:setup, npm run cloud:smoke và npm run cloud:check. Sau đó tiếp tục plan-081 Giai đoạn 4 qua plan-083.
 
 Tham khảo [Claude Code trên cloud](https://code.claude.com/docs/en/claude-code-on-the-web) và [mở Claude mobile](https://support.claude.com/en/articles/14898120-open-the-claude-mobile-app-with-a-link).
