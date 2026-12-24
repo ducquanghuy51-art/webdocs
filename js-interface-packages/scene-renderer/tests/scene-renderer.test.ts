@@ -536,3 +536,27 @@ test('primitive kiểu object của các gói: stroke/fill, coordSpace và cx/cy
   assert.match(markup, /<circle cx="100" cy="80" r="5" fill="none" stroke="#123456" stroke-width="3"/);
   assert.equal(hitTestUnifiedScene(scene, [105, 80], 4).targetId, 'c');
 });
+
+test('text có rotationDeg được xoay quanh điểm neo', async () => {
+  const React = await import('react');
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const { UnifiedSceneView } = await import('../src/UnifiedSceneView');
+
+  const base = buildSampleScene() as unknown as SceneIR;
+  const scene: SceneIR = {
+    ...base,
+    layers: [
+      {
+        kind: 'primitives',
+        id: 'axis-label',
+        visible: true,
+        primitives: [
+          { kind: 'text', id: 't', at: [30, 198], text: 'E', rotationDeg: -90, coordinateSpace: 'screen' },
+        ] as SceneIR['layers'][number]['primitives'],
+      },
+    ],
+  };
+
+  const markup = renderToStaticMarkup(React.createElement(UnifiedSceneView, { scene }));
+  assert.match(markup, /transform="rotate\(-90 30 198\)"/);
+});

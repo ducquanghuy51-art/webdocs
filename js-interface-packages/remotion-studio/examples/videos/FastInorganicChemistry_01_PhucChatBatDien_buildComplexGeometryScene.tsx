@@ -39,7 +39,7 @@ const InorganicComplexScene: React.FC = () => {
     <SplitFrame
       ratio={[1.35, 1]}
       left={
-        <Fade inFrames={12}>
+        <Fade inFrames={12} style={{width: '100%'}}>
           <FastSceneView
             scene={data.scene}
             delayFrames={12}

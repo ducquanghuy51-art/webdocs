@@ -43,7 +43,7 @@ const AppliedCftScene: React.FC = () => {
     <SplitFrame
       ratio={[1.35, 1]}
       left={
-        <Fade inFrames={12}>
+        <Fade inFrames={12} style={{width: '100%'}}>
           <FastSceneView
             scene={data.scene}
             delayFrames={12}
@@ -64,7 +64,7 @@ const AppliedCftScene: React.FC = () => {
               color={theme.colors.textPrimary}
             />
             <Latex
-              latex={`\\Delta_o = 33000\\text{ cm}^{-1},\\quad \\text{CFSE} = ${Number(data.cft.cfseInDelta).toFixed(1)}\\Delta_o`}
+              latex={`\\Delta_o = 33000\\text{ cm}^{-1},\\quad \\text{CFSE} = ${Number(data.cft.cfseInDelta.value).toFixed(1)}\\Delta_o`}
               fontSize={24}
               color={theme.colors.accent}
             />

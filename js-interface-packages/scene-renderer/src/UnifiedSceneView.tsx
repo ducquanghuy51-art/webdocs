@@ -156,7 +156,7 @@ export function UnifiedSceneView({
                 const effectiveOpacity = baseOpacity * reveal.opacity;
 
                 const space = (prim as unknown as { coordinateSpace?: 'world' | 'screen' }).coordinateSpace;
-                const textStyle = prim as unknown as { fontWeight?: string | number; baseline?: string };
+                const textStyle = prim as unknown as { fontWeight?: string | number; baseline?: string; rotationDeg?: number };
                 switch (prim.kind) {
                   case 'line': {
                     const p1 = resolveScenePoint(scopedScene, prim.from, space);
@@ -288,6 +288,7 @@ export function UnifiedSceneView({
                         dominantBaseline={
                           textStyle.baseline === 'middle' ? 'central' : textStyle.baseline === 'top' ? 'hanging' : undefined
                         }
+                        transform={textStyle.rotationDeg ? `rotate(${textStyle.rotationDeg} ${pos[0]} ${pos[1]})` : undefined}
                         dx={prim.dx}
                         dy={prim.dy}
                         opacity={effectiveOpacity}

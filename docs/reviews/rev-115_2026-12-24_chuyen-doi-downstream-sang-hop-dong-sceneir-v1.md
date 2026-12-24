@@ -34,10 +34,5 @@ Trước khi sửa, `scene-renderer` vẽ sai các gói khai primitive khác d�
 2. `remotion-studio`: `npm run build:libs` lỗi 321 dòng TS (TS2307, TS6059), số lỗi giống hệt khi chạy không có thay đổi này.
 3. `npm ci` ở `remotion-studio` và `slidekit-studio` lỗi ERESOLVE (xung đột peer esbuild/vite); kiểm tra ở đây cài bằng `--legacy-peer-deps`.
 4. Nhãn công thức còn chồng nhau ở sơ đồ Bohr (`fastnuclearquantum` sinh cả nhãn chữ lẫn nhãn công thức) và chồng nhẹ ở hai sơ đồ khác.
-5. Đã xem hình của hai studio (24/12/2026): 8 bộ slide `slidekit-studio` và 9 video `remotion-studio` dùng SceneIR. Lỗi thấy được, chưa sửa:
-   - `remotion-studio`: hình co về bề rộng 300 px trên khung 1920 px vì khung bọc không đặt bề rộng.
-   - `remotion-studio`: video trường tinh thể hiện `CFSE = NaN` vì đưa `MathValue` vào `Number()`.
-   - `scene-renderer`: chưa hỗ trợ `rotationDeg`, nên nhãn "Năng lượng E" nằm ngang và bị cắt.
-   - `slidekit-studio`: tiêu đề sơ đồ Bohr (quang điện) bị cắt ở mép trên.
-   - Nhãn chồng nhau ở sơ đồ Bohr và phức chất bát diện; đồ thị trong `JsComputeShowcase` không có nhãn đỉnh.
+5. Đã xem hình của hai studio (24/12/2026): 8 bộ slide `slidekit-studio` và 8 video `remotion-studio` dùng SceneIR, cùng `JsComputeShowcase`. Đã sửa và chụp lại: hình video co còn 300 px, `CFSE = NaN`, nhãn trục không xoay, tiêu đề sơ đồ Bohr bị cắt. Còn mở: nhãn chồng nhau ở sơ đồ Bohr và phức chất bát diện; đồ thị trong `JsComputeShowcase` không có nhãn đỉnh.
 6. `releaseAcknowledgement` trong sổ downstream vẫn là `pending`, chờ chủ dự án xác nhận trước khi phát hành.

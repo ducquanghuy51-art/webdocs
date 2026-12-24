@@ -31,6 +31,9 @@ export function computeQuangDienBohrDeckData() {
     atomicNumberZ: 1,
     maxLevelN: BOHR_MAX_LEVEL,
     theme: 'sgk-vietnam',
+    // 16:9 như khung hình của slide, nếu cao hơn thì tiêu đề trong hình bị cắt.
+    width: 640,
+    height: 360,
   });
   const svg = renderSvg(scene, { background: null });
 
