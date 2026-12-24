@@ -14,8 +14,8 @@ Cùng máy, cùng cách build. Ngân sách theo decision record GĐ1 của plan-
 | Tải ban đầu, thô | khoảng 856 KiB (JS 803 + CSS 52) | 386.7 KiB | 500 KiB |
 | Tải ban đầu, gzip | khoảng 162 KiB | 103.8 KiB | 159.93 KiB |
 | Chunk `fastcalc`, thô / gzip | 803 / 80 KiB | chia 4 chunk, đều trong ngân sách | 500 / 66.93 KiB |
-| Mã tính toán `fastcalc` trong worker, gzip | 118 KiB một chunk | chia theo module | 66.93 KiB |
-| Mã tính toán `fastgeo` trong worker, gzip | 88 KiB một chunk | chia theo module | 66.93 KiB |
+| Mã tính toán `fastcalc` trong worker, gzip | 120.6 KiB một chunk | chia theo module | 66.93 KiB |
+| Mã tính toán `fastgeo` trong worker, gzip | 90.0 KiB một chunk | chia theo module | 66.93 KiB |
 
 Cách đạt: `fastgeo` được nạp lười như 11 gói kia; sync chia catalog lớn hơn 440 KiB thành nhiều phần; worker tách module `compute`/`core` của `fastcalc`, `fastgeo`. Không có ngoại lệ ngân sách.
 
@@ -77,6 +77,10 @@ Chạy bằng `npm run verify:gates` trong `js-compute-packages` (Node v22.24.0,
 
 Fixture âm mới: chunk/tải ban đầu vượt ngân sách; importer chưa đăng ký, sổ cũ, thiếu owner, phát hành khi chưa xác nhận. Thử thêm thư mục `fast*` lạ thì `verify:structure` chặn.
 
+Gate `catalog-order`, `api-surface` và `structure` kiểm tra bản đã sinh (chế độ `--check`), không tự sinh lại.
+
+Kiểm trên bản clone sạch (`npm ci` hai nơi, `build:all`, `verify:gates`): 14/14 đạt. Lần chạy sạch đầu fail ở `api-surface`: manifest của `fastappliedchemistry` và `fastnuclearquantum` chứa đường dẫn tuyệt đối của máy đã sinh (`D:/webdocs/...`), nên gate chỉ đạt trên máy đó. Generator nay ghi đường dẫn tương đối.
+
 ## 4. Sổ đăng ký downstream
 
 Nguồn: [`release/downstream-register.json`](../../js-compute-packages/release/downstream-register.json). `npm run downstream:verify` quét lại nguồn; `npm run release:check` là gate phát hành.
@@ -100,6 +104,9 @@ Nguồn: [`release/downstream-register.json`](../../js-compute-packages/release/
 | R110-11 bundle | Gate `atlas-build-and-budget` |
 
 ## 6. Giới hạn
+
+- Gate bundle không có cơ chế ngoại lệ riêng: muốn vượt ngưỡng phải sửa ngân sách trong `check-bundle-budget.mjs` qua review.
+- Sổ downstream dò import tĩnh/động viết bằng chuỗi cố định; lời gọi render qua biến trung gian không bị phát hiện, cần typecheck ở từng dự án.
 
 - Workflow `.github/workflows/js-compute-gates.yml` chưa chạy lần nào trên GitHub Actions.
 - Thời gian tải đo trên localhost, không phản ánh mạng thật.
