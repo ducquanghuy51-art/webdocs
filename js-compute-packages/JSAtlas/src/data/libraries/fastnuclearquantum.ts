@@ -14119,6 +14119,11 @@ export const fastnuclearquantumLibrary: JsLibrary = {
                     "optional": true
                   },
                   {
+                    "name": "rotationDeg",
+                    "type": "number | undefined",
+                    "optional": true
+                  },
+                  {
                     "name": "id",
                     "type": "string"
                   },
@@ -14134,11 +14139,6 @@ export const fastnuclearquantumLibrary: JsLibrary = {
                   },
                   {
                     "name": "strokeWidth",
-                    "type": "number | undefined",
-                    "optional": true
-                  },
-                  {
-                    "name": "opacity",
                     "type": "number | undefined",
                     "optional": true
                   }

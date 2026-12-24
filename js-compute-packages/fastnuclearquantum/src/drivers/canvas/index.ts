@@ -148,7 +148,11 @@ function drawPrimitive(ctx: Canvas2DContextLike, prim: ScenePrimitive, viewport:
       ctx.fillStyle = prim.fill ?? theme.slots.ink;
       ctx.textAlign = prim.align === 'middle' ? 'center' : prim.align === 'end' ? 'right' : 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(prim.text, tx, ty);
+      if (prim.rotationDeg) {
+        ctx.translate(tx, ty);
+        ctx.rotate((prim.rotationDeg * Math.PI) / 180);
+        ctx.fillText(prim.text, 0, 0);
+      } else ctx.fillText(prim.text, tx, ty);
       break;
     }
   }

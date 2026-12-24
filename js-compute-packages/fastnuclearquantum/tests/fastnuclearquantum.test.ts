@@ -378,6 +378,8 @@ test('SceneIR, SvgDriver, CanvasDriver, hitTestScene, and latexLabels', () => {
     save() { drawOps++; },
     restore() { drawOps++; },
     scale() { drawOps++; },
+    translate() { drawOps++; },
+    rotate() { drawOps++; },
     clearRect() { drawOps++; },
     fillRect() { drawOps++; },
     strokeRect() { drawOps++; },

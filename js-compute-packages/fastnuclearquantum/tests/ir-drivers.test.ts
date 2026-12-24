@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 
 import {
   createSceneBuilder,
+  buildBohrEnergyScene,
   fitViewport,
   toViewportPoint,
   niceTicks,
@@ -74,4 +75,11 @@ test('fastnuclearquantum IR helpers, SceneIR builder, SvgDriver & CanvasDriver',
   const { ctx, calls } = createMockCanvasCtx();
   renderCanvas(scene, ctx);
   assert.ok(calls.length > 0);
+});
+
+test('Bohr wavelength labels are one vertical label per arrow', () => {
+  const svg = renderSvg(buildBohrEnergyScene({ maxLevelN: 5 }));
+  assert.equal((svg.match(/id="tr_wl_\d+"/g) ?? []).length, 7);
+  assert.equal((svg.match(/id="tr_wl_\d+"[^>]*transform="rotate\(-90 /g) ?? []).length, 7);
+  assert.doesNotMatch(svg, /id="tr_lbl_/);
 });

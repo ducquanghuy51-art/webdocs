@@ -669,30 +669,20 @@ export function buildBohrEnergyScene(options?: BohrSceneOptions): SceneIR {
       tr.wavelengthNm >= 1000
         ? `${(tr.wavelengthNm / 1000).toFixed(2)}µm`
         : `${Math.round(tr.wavelengthNm)}nm`;
-    // Place each label cleanly inside the band immediately above its destination level
+    // Arrows sit only ~45px apart, so each label runs vertically along its own
+    // arrow, centred in the band just above the destination level.
     const lowN = Math.min(fromN, toN);
-    const bandBottom = levelY(lowN);
-    const bandTop = levelY(Math.min(maxN, lowN + 1));
-    const lblY = bandBottom + (bandTop - bandBottom) * 0.64;
-    labelPrimitives.push({
-      kind: 'text',
-      id: `tr_lbl_${idx}`,
-      at: [xPos + 0.08, lblY],
-      text: `${tr.lineName}`,
-      latex: `\\lambda_{${fromN}\\to ${toN}} = ${tr.wavelengthNm.toFixed(1)}\\,\\text{nm}`,
-      fill: color,
-      fontSize: 9,
-      fontWeight: 'bold',
-      align: 'start',
-    });
+    const bandCentre = (levelY(lowN) + levelY(Math.min(maxN, lowN + 1))) / 2;
     labelPrimitives.push({
       kind: 'text',
       id: `tr_wl_${idx}`,
-      at: [xPos + 0.08, lblY - 0.34],
+      at: [xPos - 0.14, bandCentre],
       text: labelText,
-      fill: theme.slots.muted,
-      fontSize: 8,
-      align: 'start',
+      fill: color,
+      fontSize: 9,
+      fontWeight: 'bold',
+      align: 'middle',
+      rotationDeg: -90,
     });
   });
 

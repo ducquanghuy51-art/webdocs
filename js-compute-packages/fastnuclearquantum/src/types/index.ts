@@ -768,6 +768,8 @@ export interface TextPrimitive extends PrimitiveBase {
   readonly align?: 'start' | 'middle' | 'end' | undefined;
   readonly baseline?: 'top' | 'middle' | 'bottom' | undefined;
   readonly coordinateSpace?: 'world' | 'screen' | undefined;
+  /** Degrees clockwise around `at`. */
+  readonly rotationDeg?: number | undefined;
 }
 
 export type ScenePrimitive =
@@ -868,6 +870,8 @@ export interface Canvas2DContextLike {
   stroke(): void;
   setLineDash(segments: number[]): void;
   fillText(text: string, x: number, y: number): void;
+  translate(x: number, y: number): void;
+  rotate(angle: number): void;
   strokeStyle: string;
   fillStyle: string;
   lineWidth: number;

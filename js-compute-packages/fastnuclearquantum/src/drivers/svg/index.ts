@@ -116,7 +116,7 @@ function renderPrimitive(prim: ScenePrimitive, viewport: Viewport, theme: ThemeS
               ? '500'
               : '400';
       const color = prim.fill ?? theme.slots.ink;
-      return `<text${idAttr} x="${fmt(tx)}" y="${fmt(ty)}" fill="${escapeXml(color)}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${fmt(size)}" font-weight="${weight}" text-anchor="${anchor}" dominant-baseline="central"${opacityAttr}>${escapeXml(prim.text)}</text>`;
+      return `<text${idAttr} x="${fmt(tx)}" y="${fmt(ty)}" fill="${escapeXml(color)}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${fmt(size)}" font-weight="${weight}" text-anchor="${anchor}" dominant-baseline="central"${opacityAttr}${prim.rotationDeg ? ` transform="rotate(${fmt(prim.rotationDeg)} ${fmt(tx)} ${fmt(ty)})"` : ''}>${escapeXml(prim.text)}</text>`;
     }
   }
 }
