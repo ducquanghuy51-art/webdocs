@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useBookTheme } from "../../themes/book-theme.tsx";
 import type { BookSectionTemplateBaseProps } from "./book-template-helpers.ts";
 
@@ -37,9 +37,10 @@ export function BookSectionScaffold({
   const isHero = archetype === "hero";
   const isTheorem = archetype === "theorem";
 
-  const surfaceBackground = isChalkboard
-    ? "#14221b"
-    : `var(--surface, ${theme.surface})`;
+  // Bảng phấn luôn là bảng xanh, kể cả khi chế độ đọc đặt --surface thành trắng hay đen:
+  // khung tự đặt --surface của mình rồi vẽ nền bằng biến đó như các theme khác.
+  const boardTokens = isChalkboard ? ({ "--surface": "#14221b" } as CSSProperties) : undefined;
+  const surfaceBackground = `var(--surface, ${theme.surface})`;
   const backgroundImage = isBlueprint
     ? "linear-gradient(to right, rgba(37, 99, 235, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(37, 99, 235, 0.08) 1px, transparent 1px)"
     : isChalkboard
@@ -60,6 +61,7 @@ export function BookSectionScaffold({
         gap: isHero ? 18 : 14,
         padding: isHero ? "30px 28px" : isTheorem ? "24px 26px" : 24,
         borderRadius: isBlueprint ? 6 : 12,
+        ...boardTokens,
         backgroundColor: surfaceBackground,
         backgroundImage,
         backgroundSize,

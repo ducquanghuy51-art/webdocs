@@ -25,12 +25,12 @@ Trước khi sửa, `scene-renderer` vẽ sai các gói khai primitive khác d�
 | scene-renderer, domain-visuals, studio-shell | lint, build, test đạt |
 | remotion-studio | lint, test 201/201, build đạt |
 | slidekit-studio | lint, test 127/127, build, verify:lib, verify:geometry đạt |
-| mdx-book-studio | typecheck, build, verify:geometry đạt; test 1195/1196 |
+| mdx-book-studio | typecheck, build, verify:geometry đạt; test 1196/1196 |
 | Gốc | `verify:interface-symmetry` đạt; `downstream:verify` đạt |
 
 ## Còn mở
 
-1. `mdx-book-studio/tests/book-catalog.test.tsx`: theme chalkboard dùng màu cố định `#14221b`, test đòi `var(--surface,`. Không liên quan đến hợp đồng SceneIR; cần chủ dự án quyết sửa giao diện hay sửa test.
+1. Test chalkboard đã đạt: khung bảng phấn tự đặt `--surface` rồi vẽ nền bằng biến đó; ảnh trước và sau trùng từng điểm ảnh ở ba chế độ đọc. Còn một lỗi có sẵn: ở chế độ giấy trắng và ngà, chữ phụ và khung "Mục tiêu" trên nền bảng gần như không đọc được.
 2. `remotion-studio`: `npm run build:libs` lỗi 321 dòng TS (TS2307, TS6059), số lỗi giống hệt khi chạy không có thay đổi này.
 3. `npm ci` ở `remotion-studio` và `slidekit-studio` lỗi ERESOLVE (xung đột peer esbuild/vite); kiểm tra ở đây cài bằng `--legacy-peer-deps`.
 4. Nhãn công thức còn chồng nhau ở sơ đồ Bohr (`fastnuclearquantum` sinh cả nhãn chữ lẫn nhãn công thức) và chồng nhẹ ở hai sơ đồ khác.
