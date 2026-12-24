@@ -29,6 +29,8 @@
 | 16 | downstream | `npm run downstream:verify` | 0 |
 | 17 | acceptance | `node scripts/verify-acceptance.mjs` | 0 |
 
+Chạy lại trên bản clone sạch của nhánh (`npm ci` hai nơi, `build:all`, `verify:gates`): 17/17 đạt, không có cache module từ lần trước.
+
 ## 2. Bằng chứng theo phát hiện rev-110
 
 | Mã | Kết quả | Bằng chứng |
