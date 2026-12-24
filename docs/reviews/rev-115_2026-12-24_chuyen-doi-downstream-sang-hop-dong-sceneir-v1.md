@@ -30,7 +30,7 @@ Trước khi sửa, `scene-renderer` vẽ sai các gói khai primitive khác d�
 
 ## Còn mở
 
-1. Test chalkboard đã đạt: khung bảng phấn tự đặt `--surface` rồi vẽ nền bằng biến đó; ảnh trước và sau trùng từng điểm ảnh ở ba chế độ đọc. Còn một lỗi có sẵn: ở chế độ giấy trắng và ngà, chữ phụ và khung "Mục tiêu" trên nền bảng gần như không đọc được.
+1. Test chalkboard đã đạt: khung bảng phấn tự đặt `--surface` rồi vẽ nền bằng biến đó; ảnh trước và sau trùng từng điểm ảnh ở ba chế độ đọc. Lỗi có sẵn khó đọc ở chế độ giấy trắng và ngà cũng đã sửa: khung đặt trọn bộ biến màu của bảng; số đoạn chữ dưới 4,5:1 trong 28 mục giảm từ 168/657 còn 3/657 (số màu cam 4,4:1 của bảng theo dõi thuật toán trong `domain-visuals`, chưa sửa).
 2. `remotion-studio`: `npm run build:libs` lỗi 321 dòng TS (TS2307, TS6059), số lỗi giống hệt khi chạy không có thay đổi này.
 3. `npm ci` ở `remotion-studio` và `slidekit-studio` lỗi ERESOLVE (xung đột peer esbuild/vite); kiểm tra ở đây cài bằng `--legacy-peer-deps`.
 4. Nhãn công thức còn chồng nhau ở sơ đồ Bohr (`fastnuclearquantum` sinh cả nhãn chữ lẫn nhãn công thức) và chồng nhẹ ở hai sơ đồ khác.

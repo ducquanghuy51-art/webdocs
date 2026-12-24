@@ -12,6 +12,18 @@ export interface BookSectionScaffoldProps extends BookSectionTemplateBaseProps {
   archetype?: BookSectionArchetype;
 }
 
+/** Theo bảng màu bảng xanh trong `themes/chalkboard/theme.css`; riêng --surface là màu nền của khung. */
+const CHALKBOARD_TOKENS = {
+  "--surface": "#14221b",
+  "--code-bg": "#0f1d15",
+  "--text": "#f7f4e9",
+  "--muted": "#a6bfb0",
+  "--line": "rgba(134, 239, 172, 0.28)",
+  "--accent": "#facc15",
+  "--accent-2": "#4ade80",
+  "--on-accent": "#14261c",
+} as CSSProperties;
+
 /**
  * Khung dựng chuẩn cho toàn bộ 26 mẫu mục sách Book*Section:
  * hỗ trợ HTML5 ngữ nghĩa, biến CSS 4 theme × 3 chế độ màu và tương thích ngắt trang paged.css.
@@ -37,9 +49,9 @@ export function BookSectionScaffold({
   const isHero = archetype === "hero";
   const isTheorem = archetype === "theorem";
 
-  // Bảng phấn luôn là bảng xanh, kể cả khi chế độ đọc đặt --surface thành trắng hay đen:
-  // khung tự đặt --surface của mình rồi vẽ nền bằng biến đó như các theme khác.
-  const boardTokens = isChalkboard ? ({ "--surface": "#14221b" } as CSSProperties) : undefined;
+  // Bảng phấn luôn là bảng xanh, kể cả khi chế độ đọc đặt giấy trắng hay ngà: khung tự đặt trọn bộ
+  // biến màu của bảng để chữ và khung con không lấy màu của chế độ đọc.
+  const boardTokens = isChalkboard ? CHALKBOARD_TOKENS : undefined;
   const surfaceBackground = `var(--surface, ${theme.surface})`;
   const backgroundImage = isBlueprint
     ? "linear-gradient(to right, rgba(37, 99, 235, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(37, 99, 235, 0.08) 1px, transparent 1px)"
