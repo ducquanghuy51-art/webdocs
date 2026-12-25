@@ -68,7 +68,7 @@ export const bentoShowcaseGridEntry: PrimitiveRegistryEntry<any> = {
         id: 'b1',
         eyebrow: 'Kiến trúc lõi',
         title: 'Động cơ Slide 1280×720 Thuần Vector',
-        metric: '36',
+        metric: '44',
         subtitle: 'Primitives đồng bộ 3 bề mặt',
         accent: true,
       },
