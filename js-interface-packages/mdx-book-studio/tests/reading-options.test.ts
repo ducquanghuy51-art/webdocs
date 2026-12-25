@@ -61,6 +61,10 @@ describe("đoạn mã chạy trước khi vẽ", () => {
     });
   });
 
+  it.each(["screen", "paper", "sepia", "night"])("nhận kiểu đọc %s", (mode) => {
+    expect(run({ "mdx-books.theme": mode })).toEqual({ "data-reader-theme": mode });
+  });
+
   it("bỏ qua giá trị lạ, kho trống hoặc bị chặn, không ném lỗi", () => {
     expect(run({ "mdx-books.theme": '"><script>', "mdx-books.text-size": "huge" })).toEqual({});
     expect(run({})).toEqual({});

@@ -67,7 +67,7 @@ description: |
   Đoạn giới thiệu thứ nhất.
 
   Đoạn giới thiệu thứ hai.
-theme: classic
+theme: editorial
 cover: ./images/cover.jpg
 chapters:
   - chapter-01
@@ -82,7 +82,7 @@ preview:
 | `title` | Có | Tên sách |
 | `subtitle` | Không | Phụ đề |
 | `authors` | Không | Danh sách tác giả |
-| `theme` | Có | Giao diện của sách: `classic`, `modern` hoặc `notebook` |
+| `theme` | Có | Giao diện của sách: `editorial`, `modern`, `blueprint` hoặc `chalkboard`. Tên khác bị báo lỗi khi biên dịch |
 | `description` | Không | Lời giới thiệu ở trang sách: **chữ trơn**, dòng trống ngăn đoạn; không định dạng, không công thức |
 | `cover` | Không | Ảnh bìa, đường dẫn tính từ thư mục sách và nằm trong thư mục đó. Cùng quy tắc định dạng, dung lượng như ảnh trong bài. Không khai thì trang sách dựng bìa chữ. **Ảnh bìa công khai**: người chưa mua cũng xem được |
 | `chapters` | Có | **Tên thư mục** chương, theo thứ tự đọc |

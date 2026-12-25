@@ -1,6 +1,5 @@
 // Canonical Slot 4: Domain-Specific Components (40 Book* + DomainFigureView dispatcher)
 export {
-  BOOK_TO_DOMAIN_THEME,
   BookCoreRendererShell,
   DomainFigureView,
   type BookCoreRendererShellProps,
