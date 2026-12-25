@@ -4,6 +4,7 @@ File này ghi **đã làm đến đâu**. Kế hoạch và tiêu chí nghiệm t
 
 ## Hiện tại
 
+- **Hình sách mẫu hết đè nhãn (25/12/2026):** sơ đồ Bohr, phức chất bát diện, chu trình Carnot, trường tinh thể trong `fast-compute-showcase`. **Đạt** (chủ dự án xác nhận 25/12/2026). Chưa phát hành.
 - **Chuyển sang SceneIR v1 (24/12/2026):** đã sửa compiler hình, kiểu dữ liệu, hình demo; typecheck, build, verify:geometry đạt, test 1196/1196 (đã sửa test theme chalkboard, giao diện không đổi). Đã sửa lỗi bảng phấn khó đọc ở chế độ giấy trắng và ngà. **Đạt** (chủ dự án xác nhận 24/12/2026). Chưa phát hành.
 - **Tài liệu kế hoạch thư viện:** 78 file nay nằm ở `docs/library-plans/` và đã vào git (`4147cbe`). Khi commit vẫn **thêm từng file**, không dùng `git add -A`.
 - **Vị trí dự án:** `D:\Docs Business\Web Docs\mdx-book` (chuyển ngày 02/12/2026, giữ nguyên lịch sử git). Bản cũ ở `C:\Projects\mdx-book` và `D:\0. CSDL_Giao_Duc\mdx-book` chưa xóa; **chỉ làm việc ở vị trí mới**.
@@ -90,15 +91,17 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 | M10.3 Lật trang: xem tổng thể | **Đạt** | 07/12/2026 | `257cb53` |
 | M10 Lật trang | **Đạt** (đã đóng) | 07/12/2026 | `257cb53` |
 | Chuyển sang SceneIR v1 của js-compute-packages | **Đạt** | 24/12/2026 | `0669be7` |
+| Hình sách mẫu `fast-compute-showcase` hết đè nhãn | **Đạt** | 25/12/2026 | `20dd518` |
 
 ## Nhật ký
 
-### 24/12/2026: sơ đồ Bohr trong sách mẫu hết đè nhãn
+### 25/12/2026: hình sách mẫu hết đè nhãn (Đạt)
 
-- `fastnuclearquantum` vẽ một nhãn bước sóng dọc theo mỗi mũi tên. Hình `bohr-energy` của `fast-compute-showcase` đổi theo, nên ghi lại bản ghi biên dịch của cuốn này (chỉ bài `fast-figures-demo` đổi). Typecheck, build, test 1196/1196 đạt. Chờ chủ dự án xem.
+- `fastnuclearquantum` vẽ một nhãn bước sóng dọc theo mỗi mũi tên. Hình `bohr-energy` của `fast-compute-showcase` đổi theo, nên ghi lại bản ghi biên dịch của cuốn này (chỉ bài `fast-figures-demo` đổi). Typecheck, build, test 1196/1196 đạt.
 - Ngày 25/12/2026: dời khung chú giải xuống giữa mức n=1 và n=2 nên không còn che mũi tên; ghi lại bản ghi lần nữa (vẫn chỉ bài đó đổi). Test 1196/1196 đạt.
 - Ngày 25/12/2026: gói `fastinorganicchemistry` khai báo căn trái cho cột thông tin phức chất; bản ghi đổi theo (chỉ thêm `align` vào dữ liệu hình). Test 1196/1196 đạt.
 - Ngày 25/12/2026: sơ đồ Carnot và trường tinh thể trong sách mẫu hết đè nhãn (sửa ở `fastthermodynamics`, `fastappliedchemistry`); ghi lại bản ghi, vẫn chỉ bài `fast-figures-demo` đổi. Test 1196/1196 đạt.
+- Chủ dự án xem hình và xác nhận **Đạt** ngày 25/12/2026.
 - Còn mở: `npm run perf` hỏng vì thiếu thư mục `books/`.
 
 ### 24/12/2026: chuyển sang SceneIR v1 (Đạt)
