@@ -126,13 +126,22 @@ export function formatNumberVi(value: number, maxDigits = 6): string {
 }
 
 const CONSTANTS: Readonly<Record<string, number>> = { '∞': Infinity, π: Math.PI, e: Math.E };
-const TOKEN = /\s*(\d+(?:\.\d+)?|\\sqrt|\\d?frac|\\ln|ln|[∞πe√+\-*/^(){}[\]])/y;
+const FUNCTIONS: Readonly<Record<string, (value: number) => number>> = {
+  sin: Math.sin, cos: Math.cos, tan: Math.tan, ln: Math.log, log: Math.log10,
+};
+const TOKEN = /\s*(\d+(?:\.\d+)?|\\?(?:sqrt|d?frac|sin|cos|tan|ln|log)|[∞√+\-*/^(){}[\]]|\p{L})/uy;
 
-/**
- * Tính số của một nhãn. Trả về `undefined` khi nhãn có tham số (`m`, `x₁`) hoặc hàm chưa hỗ trợ;
- * khi đó các phép kiểm so sánh bỏ qua giá trị này.
- */
-export function parseMathValue(text: string): number | undefined {
+type Scope = Readonly<Record<string, number>>;
+type Compute = (scope: Scope) => number;
+
+export interface MathExpression {
+  /** Các chữ chưa có giá trị, ví dụ `x` trong `x^2 - 4`. */
+  readonly variables: readonly string[];
+  readonly evaluate: Compute;
+}
+
+/** Đọc một biểu thức; `undefined` khi có ký hiệu chưa hỗ trợ. */
+export function compileMath(text: string): MathExpression | undefined {
   const source = text
     .normalize('NFC')
     .replace(/\{,\}/g, '.')
@@ -150,73 +159,99 @@ export function parseMathValue(text: string): number | undefined {
   while (TOKEN.lastIndex < source.length) {
     const match = TOKEN.exec(source);
     if (!match) return undefined;
-    tokens.push(match[1]);
+    tokens.push(match[1].replace(/^\\/, ''));
   }
 
+  const variables = new Set<string>();
   let at = 0;
   const fail = (): never => {
     throw new SyntaxError(text);
   };
   const expect = (token: string) => (tokens[at] === token ? (at += 1) : fail());
-  const group = (open: string, close: string): number => {
+  const group = (open: string, close: string): Compute => {
     expect(open);
     const value = sum();
     expect(close);
     return value;
   };
-  const atom = (): number => {
+  const atom = (): Compute => {
     const token = tokens[at];
     if (token === undefined) return fail();
     if (token === '(') return group('(', ')');
     if (token === '{') return group('{', '}');
     at += 1;
-    if (/^\d/.test(token)) return Number(token);
-    if (Object.hasOwn(CONSTANTS, token)) return CONSTANTS[token];
-    if (token.endsWith('frac')) return atom() / atom();
-    if (token.endsWith('ln')) return Math.log(atom());
-    if (token === '√') return Math.sqrt(atom());
-    if (token === '\\sqrt') {
-      const degree = tokens[at] === '[' ? group('[', ']') : 2;
-      const inner = atom();
-      return inner < 0 && degree % 2 === 1 ? -((-inner) ** (1 / degree)) : inner ** (1 / degree);
+    if (/^\d/.test(token)) return () => Number(token);
+    if (token.endsWith('frac')) {
+      const [top, bottom] = [atom(), atom()];
+      return (scope) => top(scope) / bottom(scope);
     }
-    return fail();
+    if (token === '√' || token === 'sqrt') {
+      const degree = tokens[at] === '[' ? group('[', ']')({}) : 2;
+      const inner = atom();
+      return (scope) => {
+        const value = inner(scope);
+        return value < 0 && degree % 2 === 1 ? -((-value) ** (1 / degree)) : value ** (1 / degree);
+      };
+    }
+    if (Object.hasOwn(FUNCTIONS, token)) {
+      const inner = power();
+      return (scope) => FUNCTIONS[token](inner(scope));
+    }
+    if (Object.hasOwn(CONSTANTS, token)) return () => CONSTANTS[token];
+    if (!/^\p{L}$/u.test(token)) return fail();
+    variables.add(token);
+    return (scope) => scope[token];
   };
-  const power = (): number => {
+  const power = (): Compute => {
     const base = atom();
     if (tokens[at] !== '^') return base;
     at += 1;
-    return base ** signed();
+    const exponent = signed();
+    return (scope) => base(scope) ** exponent(scope);
   };
-  const signed = (): number => {
-    if (tokens[at] === '-' || tokens[at] === '+') {
-      at += 1;
-      return tokens[at - 1] === '-' ? -signed() : signed();
-    }
-    return power();
+  const signed = (): Compute => {
+    if (tokens[at] !== '-' && tokens[at] !== '+') return power();
+    at += 1;
+    const negative = tokens[at - 1] === '-';
+    const inner = signed();
+    return negative ? (scope) => -inner(scope) : inner;
   };
-  const product = (): number => {
+  const product = (): Compute => {
     let value = signed();
     while (at < tokens.length && !['+', '-', ')', '}', ']', '^'].includes(tokens[at])) {
-      const operator = tokens[at];
-      if (operator === '*' || operator === '/') at += 1;
-      value = operator === '/' ? value / signed() : value * signed();
+      const divide = tokens[at] === '/';
+      if (divide || tokens[at] === '*') at += 1;
+      const [left, right] = [value, signed()];
+      value = divide ? (scope) => left(scope) / right(scope) : (scope) => left(scope) * right(scope);
     }
     return value;
   };
-  const sum = (): number => {
+  const sum = (): Compute => {
     let value = product();
     while (tokens[at] === '+' || tokens[at] === '-') {
       at += 1;
-      value = tokens[at - 1] === '-' ? value - product() : value + product();
+      const sign = tokens[at - 1] === '-' ? -1 : 1;
+      const [left, right] = [value, product()];
+      value = (scope) => left(scope) + sign * right(scope);
     }
     return value;
   };
 
   try {
-    const value = sum();
-    return at === tokens.length && !Number.isNaN(value) ? value : undefined;
+    const evaluate = sum();
+    return at === tokens.length ? { variables: [...variables], evaluate } : undefined;
   } catch {
     return undefined;
   }
+}
+
+/**
+ * Tính số của một nhãn. Trả về `undefined` khi nhãn có tham số (`m`, `x₁`) hoặc ký hiệu chưa hỗ trợ;
+ * khi đó các phép kiểm so sánh bỏ qua giá trị này.
+ */
+export function parseMathValue(text: string): number | undefined {
+  const expression = compileMath(text);
+  if (!expression || expression.variables.length > 0) return undefined;
+  const value = expression.evaluate({});
+  return Number.isNaN(value) ? undefined : value;
 }

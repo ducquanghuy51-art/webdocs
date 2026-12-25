@@ -13,7 +13,8 @@ export const DOMAIN_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
     xValues: ['-∞', '1', '3', '+∞'],
     rows: [
       { label: 'x - 1', signs: ['-', '0', '+', '+', '+'] },
-      { label: 'f(x)', signs: ['+', '0', '-', '0', '+'] },
+      { label: 'x - 3', signs: ['-', '-', '-', '0', '+'] },
+      { label: 'f(x)', signs: ['+', '0', '-', '0', '+'], role: 'result' },
     ],
   },
   NumberLineView: {
