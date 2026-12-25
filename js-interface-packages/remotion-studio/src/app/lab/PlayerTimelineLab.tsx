@@ -6,17 +6,7 @@ import {
   parseCanonicalCompilerMdx,
   type CanonicalCompilerTheme,
 } from '@webdocs/domain-visuals/templates';
-import {
-  StaticFrameProvider,
-  VideoThemeProvider,
-  type VideoTheme,
-} from '@lib/core';
-import {
-  VIDEO_BLUEPRINT_THEME,
-  VIDEO_CHALKBOARD_THEME,
-  VIDEO_EDITORIAL_THEME,
-  VIDEO_MODERN_THEME,
-} from '../../lib/video/themes';
+import { StaticFrameProvider, VideoThemeProvider } from '@lib/core';
 import { VideoStageLayout } from '../../lib/video/stage/shell/VideoStageLayout';
 import { VideoLessonIntroScene } from '../../lib/video/templates/opening/VideoLessonIntroScene';
 import { Player } from '@remotion/player';
@@ -28,13 +18,6 @@ const ASPECT_SPECS: Record<ShowcaseAspectId, { w: number; h: number; label: stri
   '9:16': { w: 1080, h: 1920, label: 'Vertical', safeNote: 'Tránh đáy 20% và biên phải 15%.' },
   '4:5': { w: 1080, h: 1350, label: 'Feed Portrait', safeNote: 'Lề an toàn 8% trên/dưới.' },
   '1:1': { w: 1080, h: 1080, label: 'Square', safeNote: 'Căn giữa 50% × 50%, lề an toàn 7%.' },
-};
-
-const THEME_MAP: Record<CanonicalCompilerTheme, VideoTheme> = {
-  editorial: VIDEO_EDITORIAL_THEME,
-  modern: VIDEO_MODERN_THEME,
-  blueprint: VIDEO_BLUEPRINT_THEME,
-  chalkboard: VIDEO_CHALKBOARD_THEME,
 };
 
 export interface PlayerTimelineLabProps {
@@ -69,7 +52,7 @@ export function PlayerTimelineLab({
     const fm = parsed.frontmatter;
     const objectives = [...parsed.objectives];
     const Comp = () => (
-      <VideoThemeProvider theme={THEME_MAP[fm.theme]}>
+      <VideoThemeProvider theme={fm.theme}>
         <VideoStageLayout>
           <VideoLessonIntroScene
             lessonNumber={fm.lessonNumber}

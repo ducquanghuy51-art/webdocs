@@ -16,7 +16,6 @@ export const barChartBlockEntry: PrimitiveRegistryEntry<any> = {
   title: 'Precision Bar Chart',
   category: 'data',
   origin: 'both',
-  recommendedSurfaces: ['editorial', 'kinetic', 'blueprint'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -28,7 +27,6 @@ export const barChartBlockEntry: PrimitiveRegistryEntry<any> = {
     unit: '',
     orientation: 'vertical',
     variant: 'grouped',
-    surface: 'editorial',
     categories: ['B=1', 'B=4', 'B=16', 'B=32'],
     series: [
       { id: 'fp16', label: 'FP16 Baseline', values: [42, 138, 390, 610] },
@@ -39,9 +37,7 @@ export const barChartBlockEntry: PrimitiveRegistryEntry<any> = {
   buildJsxSnippet: (props: BarChartBlockProps) =>
     `<BarChartBlock\n  title="${escapeJsxString(props.title ?? 'Biểu đồ cột')}"\n  orientation="${
       props.orientation ?? 'vertical'
-    }"\n  variant="${props.variant ?? 'grouped'}"\n  surface="${
-      props.surface ?? 'editorial'
-    }"\n  categories={${JSON.stringify(props.categories)}}\n  series={${JSON.stringify(props.series, null, 2)}}\n/>`,
+    }"\n  variant="${props.variant ?? 'grouped'}"\n  categories={${JSON.stringify(props.categories)}}\n  series={${JSON.stringify(props.series, null, 2)}}\n/>`,
   buildMdxSnippet: (props: BarChartBlockProps) =>
     `<BarChartBlock title="${escapeJsxString(props.title ?? 'Biểu đồ cột')}" categories={${JSON.stringify(
       props.categories,
@@ -54,7 +50,6 @@ export const lineAreaChartEntry: PrimitiveRegistryEntry<any> = {
   title: 'Trend Line & Area Chart',
   category: 'data',
   origin: 'keynote',
-  recommendedSurfaces: ['editorial', 'kinetic', 'blueprint'],
   supportsStepSync: true,
   supportsMotionLineDraw: true,
   supportsMagicMove: true,
@@ -66,7 +61,6 @@ export const lineAreaChartEntry: PrimitiveRegistryEntry<any> = {
     unit: '%',
     curve: 'smooth',
     showArea: true,
-    surface: 'editorial',
     labels: ['E1', 'E2', 'E4', 'E8', 'E12', 'E16'],
     series: [
       { id: 'ours', label: 'SlideNet v2', values: [58, 72, 83, 89.4, 92.8, 94.6] },
@@ -77,7 +71,7 @@ export const lineAreaChartEntry: PrimitiveRegistryEntry<any> = {
   buildJsxSnippet: (props: LineAreaChartProps) =>
     `<LineAreaChart\n  title="${escapeJsxString(props.title ?? 'Xu hướng theo thời gian')}"\n  curve="${
       props.curve ?? 'smooth'
-    }"\n  unit="${props.unit ?? ''}"\n  surface="${props.surface ?? 'editorial'}"\n  labels={${JSON.stringify(
+    }"\n  unit="${props.unit ?? ''}"\n  labels={${JSON.stringify(
       props.labels,
     )}}\n  series={${JSON.stringify(props.series, null, 2)}}\n/>`,
   buildMdxSnippet: (props: LineAreaChartProps) =>
@@ -92,7 +86,6 @@ export const donutGaugeRingEntry: PrimitiveRegistryEntry<any> = {
   title: 'Keynote Ring & Arc Gauge',
   category: 'data',
   origin: 'keynote',
-  recommendedSurfaces: ['kinetic', 'editorial', 'blueprint'],
   supportsStepSync: true,
   supportsMotionLineDraw: true,
   supportsMagicMove: true,
@@ -105,7 +98,6 @@ export const donutGaugeRingEntry: PrimitiveRegistryEntry<any> = {
     unit: 'ms',
     centerValue: '42 ms',
     centerLabel: 'Tổng P95',
-    surface: 'editorial',
     segments: [
       { id: 'compute', label: 'Model Inference', value: 21, detail: 'GPU Kernel' },
       { id: 'retrieval', label: 'Vector Search', value: 11, detail: 'HNSW Index' },
@@ -118,7 +110,7 @@ export const donutGaugeRingEntry: PrimitiveRegistryEntry<any> = {
       props.mode ?? 'donut'
     }"\n  unit="${props.unit ?? ''}"\n  centerLabel="${escapeJsxString(
       props.centerLabel ?? '',
-    )}"\n  surface="${props.surface ?? 'editorial'}"\n  segments={${JSON.stringify(
+    )}"\n  segments={${JSON.stringify(
       props.segments,
       null,
       2,
@@ -135,7 +127,6 @@ export const scatterPlotMatrixEntry: PrimitiveRegistryEntry<any> = {
   title: 'Scatter & Bubble Plot',
   category: 'data',
   origin: 'powerpoint',
-  recommendedSurfaces: ['editorial', 'blueprint', 'kinetic'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -150,7 +141,6 @@ export const scatterPlotMatrixEntry: PrimitiveRegistryEntry<any> = {
     yUnit: '%',
     showRegression: true,
     quadrantLines: { x: 45, y: 84 },
-    surface: 'editorial',
     points: [
       { id: 'p1', label: 'Tiny-1B', x: 14, y: 74, size: 12, group: 'Compact' },
       { id: 'p2', label: 'Mini-3B', x: 24, y: 81, size: 22, group: 'Compact' },
@@ -165,7 +155,7 @@ export const scatterPlotMatrixEntry: PrimitiveRegistryEntry<any> = {
       props.xLabel ?? 'X',
     )}"\n  yLabel="${escapeJsxString(props.yLabel ?? 'Y')}"\n  showRegression={${
       props.showRegression ?? true
-    }}\n  surface="${props.surface ?? 'editorial'}"\n  points={${JSON.stringify(props.points, null, 2)}}\n/>`,
+    }}\n  points={${JSON.stringify(props.points, null, 2)}}\n/>`,
   buildMdxSnippet: (props: ScatterPlotMatrixProps) =>
     `<ScatterPlotMatrix title="${escapeJsxString(props.title ?? 'Phân tán')}" points={${JSON.stringify(
       props.points,
@@ -178,7 +168,6 @@ export const dataTableBlockEntry: PrimitiveRegistryEntry<any> = {
   title: 'Keynote Magic Table',
   category: 'data',
   origin: 'keynote',
-  recommendedSurfaces: ['editorial', 'blueprint', 'kinetic'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -187,7 +176,6 @@ export const dataTableBlockEntry: PrimitiveRegistryEntry<any> = {
   defaultProps: {
     title: 'Bảng So sánh Kiến trúc Hệ thống',
     subtitle: 'Đo kiểm trên 10,000 truy vấn thực tế',
-    surface: 'editorial',
     stepSync: true,
     columns: [
       { key: 'model', label: 'Phương pháp' },
@@ -207,9 +195,7 @@ export const dataTableBlockEntry: PrimitiveRegistryEntry<any> = {
     ],
   } satisfies DataTableBlockProps,
   buildJsxSnippet: (props: DataTableBlockProps) =>
-    `<DataTableBlock\n  title="${escapeJsxString(props.title ?? 'Bảng so sánh')}"\n  surface="${
-      props.surface ?? 'editorial'
-    }"\n  stepSync={${props.stepSync ?? false}}\n  columns={${JSON.stringify(
+    `<DataTableBlock\n  title="${escapeJsxString(props.title ?? 'Bảng so sánh')}"\n  stepSync={${props.stepSync ?? false}}\n  columns={${JSON.stringify(
       props.columns,
       null,
       2,
@@ -226,14 +212,12 @@ export const kpiMetricTileEntry: PrimitiveRegistryEntry<any> = {
   title: 'Executive KPI Metric',
   category: 'data',
   origin: 'keynote',
-  recommendedSurfaces: ['kinetic', 'editorial', 'blueprint'],
   supportsStepSync: false,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
   summary: 'Dải chỉ số KPI cấp lãnh đạo chuẩn Apple Keynote với odometer roll, mũi tên xu hướng tường minh và mini sparkline SVG.',
   tags: ['kpi', 'metrics', 'sparkline', 'odometer', 'keynote'],
   defaultProps: {
-    surface: 'editorial',
     items: [
       {
         id: 'k1',
@@ -266,13 +250,13 @@ export const kpiMetricTileEntry: PrimitiveRegistryEntry<any> = {
     ],
   } satisfies KpiMetricTileProps,
   buildJsxSnippet: (props: KpiMetricTileProps) =>
-    `<KpiMetricTile\n  surface="${props.surface ?? 'editorial'}"\n  items={${JSON.stringify(
+    `<KpiMetricTile\n  items={${JSON.stringify(
       props.items,
       null,
       2,
     )}}\n/>`,
   buildMdxSnippet: (props: KpiMetricTileProps) =>
-    `<KpiMetricTile surface="${props.surface ?? 'editorial'}" items={${JSON.stringify(props.items)}} />`,
+    `<KpiMetricTile items={${JSON.stringify(props.items)}} />`,
 };
 
 export const progressBenchmarkBarEntry: PrimitiveRegistryEntry<any> = {
@@ -281,7 +265,6 @@ export const progressBenchmarkBarEntry: PrimitiveRegistryEntry<any> = {
   title: 'Benchmark Comparison Bars',
   category: 'data',
   origin: 'both',
-  recommendedSurfaces: ['blueprint', 'kinetic', 'editorial'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -293,7 +276,6 @@ export const progressBenchmarkBarEntry: PrimitiveRegistryEntry<any> = {
     unit: '%',
     maxValue: 100,
     baseline: { value: 78, label: 'Chuẩn Human Baseline' },
-    surface: 'blueprint',
     items: [
       { id: 'b1', label: 'SlideNet-7B Reasoning', meta: '7B · FP8', value: 89.4, highlight: true },
       { id: 'b2', label: 'OpenModel-32B', meta: '32B · FP16', value: 84.2 },
@@ -304,7 +286,7 @@ export const progressBenchmarkBarEntry: PrimitiveRegistryEntry<any> = {
   buildJsxSnippet: (props: ProgressBenchmarkBarProps) =>
     `<ProgressBenchmarkBar\n  title="${escapeJsxString(props.title ?? 'So sánh Benchmark')}"\n  unit="${
       props.unit ?? '%'
-    }"\n  surface="${props.surface ?? 'blueprint'}"\n  items={${JSON.stringify(props.items, null, 2)}}\n/>`,
+    }"\n  items={${JSON.stringify(props.items, null, 2)}}\n/>`,
   buildMdxSnippet: (props: ProgressBenchmarkBarProps) =>
     `<ProgressBenchmarkBar title="${escapeJsxString(props.title ?? 'Benchmark')}" unit="${
       props.unit ?? '%'

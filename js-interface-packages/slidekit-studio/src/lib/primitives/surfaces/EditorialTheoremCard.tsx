@@ -4,8 +4,7 @@ import { useEffect, useMemo, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface } from '../shared/types';
+import { useSlideTheme } from '../../core/tokens';
 import { renderKatexToHtml } from '../shared/utils';
 
 export interface EditorialTheoremCardProps {
@@ -27,8 +26,6 @@ export interface EditorialTheoremCardProps {
   stepSync?: boolean;
   /** Explicit 1-based step override. */
   activeStep?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Forces full static render for PDF/print export. */
@@ -52,7 +49,6 @@ export function EditorialTheoremCard({
   showQed = true,
   stepSync = false,
   activeStep: activeStepProp,
-  surface = 'editorial',
   morphId,
   printMode: printModeProp,
   className = '',
@@ -61,7 +57,7 @@ export function EditorialTheoremCard({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   useEffect(() => {
     if (!stepSync || !isWithinDeck) return;
@@ -90,38 +86,37 @@ export function EditorialTheoremCard({
     <article
       data-testid="editorial-theorem-card"
       data-primitive="editorial-theorem-card"
-      data-surface={tokens.surface}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border px-4 py-3 flex flex-col justify-between gap-2 overflow-hidden ${className}`}
     >
       {/* Double hairline top rule — classical mathematical monograph signature */}
       <div className="space-y-2">
         <div className="space-y-[3px]">
-          <div style={{ backgroundColor: tokens.accent }} className="h-[1.5px] w-full" />
-          <div style={{ backgroundColor: tokens.border }} className="h-[1px] w-full" />
+          <div style={{ backgroundColor: theme.colors.accent }} className="h-[1.5px] w-full" />
+          <div style={{ backgroundColor: theme.colors.border }} className="h-[1px] w-full" />
         </div>
 
         <header className="flex items-baseline justify-between gap-3">
           <div className="flex items-baseline gap-2 min-w-0">
             <span
-              style={{ color: tokens.accent, fontFamily: tokens.fontMono }}
+              style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
               className="text-[11px] font-semibold tracking-[0.12em] uppercase tabular-nums shrink-0"
             >
               {kind} {number}
             </span>
             {title && (
               <>
-                <span aria-hidden="true" style={{ color: tokens.borderStrong }}>
+                <span aria-hidden="true" style={{ color: theme.colors.borderStrong }}>
                   ·
                 </span>
                 <h3
-                  style={{ color: tokens.inkPrimary, fontFamily: tokens.fontDisplay }}
+                  style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.display }}
                   className="text-[14.5px] font-semibold tracking-[-0.01em] truncate"
                 >
                   {title}
@@ -131,7 +126,7 @@ export function EditorialTheoremCard({
           </div>
           {proofSteps.length > 0 && (
             <span
-              style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+              style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
               className="text-[10.5px] tabular-nums shrink-0"
             >
               {hasStepControl
@@ -144,8 +139,8 @@ export function EditorialTheoremCard({
         {/* Formal Theorem Statement */}
         <div
           style={{
-            color: tokens.inkPrimary,
-            fontFamily: tokens.fontDisplay,
+            color: theme.colors.textPrimary,
+            fontFamily: theme.fonts.display,
           }}
           className="text-[13.5px] italic leading-[1.48] tracking-[-0.005em]"
         >
@@ -155,9 +150,9 @@ export function EditorialTheoremCard({
         {renderedFormula && (
           <div
             style={{
-              backgroundColor: tokens.panelElevatedBg,
-              borderColor: tokens.border,
-              borderRadius: `${Math.max(4, tokens.radiusPx - 2)}px`,
+              backgroundColor: theme.colors.surfaceElevated,
+              borderColor: theme.colors.border,
+              borderRadius: `${Math.max(4, theme.radius.md - 2)}px`,
             }}
             className="border px-3 py-1.5 text-center overflow-x-auto"
           >
@@ -172,12 +167,12 @@ export function EditorialTheoremCard({
       {/* Stepped Proof Block + Halmos Q.E.D. □ */}
       {proofSteps.length > 0 && (
         <div
-          style={{ borderColor: tokens.border }}
+          style={{ borderColor: theme.colors.border }}
           className="border-t pt-2 flex flex-col gap-1"
         >
           <div className="flex items-center justify-between">
             <span
-              style={{ color: tokens.inkMuted, fontFamily: tokens.fontDisplay }}
+              style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.display }}
               className="text-[11.5px] italic font-medium"
             >
               Chứng minh.
@@ -201,21 +196,21 @@ export function EditorialTheoremCard({
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   style={{
-                    backgroundColor: isCurrent ? tokens.accentSoft : 'transparent',
+                    backgroundColor: isCurrent ? theme.colors.accentSoft : 'transparent',
                     borderRadius: '4px',
                   }}
                   className="flex items-baseline gap-2 px-1.5 py-0.5 text-[11.5px] leading-[1.38]"
                 >
                   <span
                     style={{
-                      color: isCurrent ? tokens.accent : tokens.inkMuted,
-                      fontFamily: tokens.fontMono,
+                      color: isCurrent ? theme.colors.accent : theme.colors.textSecondary,
+                      fontFamily: theme.fonts.mono,
                     }}
                     className="text-[10.5px] font-semibold tabular-nums shrink-0"
                   >
                     ({stepNum})
                   </span>
-                  <span style={{ color: isCurrent ? tokens.inkPrimary : tokens.inkSecondary }}>
+                  <span style={{ color: isCurrent ? theme.colors.textPrimary : theme.colors.textSecondary }}>
                     {stepText}
                   </span>
                 </motion.li>
@@ -227,8 +222,8 @@ export function EditorialTheoremCard({
             <div className="flex items-center justify-end gap-1.5 pt-0.5">
               <span
                 style={{
-                  color: allProofRevealed ? tokens.accent : tokens.inkMuted,
-                  fontFamily: tokens.fontMono,
+                  color: allProofRevealed ? theme.colors.accent : theme.colors.textSecondary,
+                  fontFamily: theme.fonts.mono,
                 }}
                 className="text-[10px] tracking-[0.14em] uppercase"
               >
@@ -237,8 +232,8 @@ export function EditorialTheoremCard({
               <span
                 aria-label="Q.E.D."
                 style={{
-                  borderColor: allProofRevealed ? tokens.accent : tokens.borderStrong,
-                  backgroundColor: allProofRevealed ? tokens.accentSoft : 'transparent',
+                  borderColor: allProofRevealed ? theme.colors.accent : theme.colors.borderStrong,
+                  backgroundColor: allProofRevealed ? theme.colors.accentSoft : 'transparent',
                 }}
                 className="inline-block w-2.5 h-2.5 border-[1.4px]"
               />

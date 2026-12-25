@@ -1,7 +1,7 @@
 import type { CanonicalShellThemeId } from '@webdocs/studio-shell';
 import { FastSceneView } from '../../../lib/compute/views/fast-scene-view';
 import { FastTableView } from '../../../lib/compute/views/fast-table-view';
-import { SlideThemeProvider } from '../../../lib/slide/themes';
+import { SlideThemeProvider } from '../../../lib/core/tokens';
 
 export interface ComputeStageProps {
   readonly itemId: string;
@@ -9,18 +9,11 @@ export interface ComputeStageProps {
 }
 
 export function ComputeStage({ itemId, activeThemeId }: ComputeStageProps) {
-  const sampleStyle =
-    activeThemeId === 'blueprint'
-      ? 'blueprint-studio'
-      : activeThemeId === 'modern' || activeThemeId === 'chalkboard'
-        ? 'obsidian-kinetic'
-        : 'academic-editorial';
   return (
     <SlideThemeProvider theme={activeThemeId}>
       <div className="p-4 max-w-3xl mx-auto">
         {itemId === 'FastSceneView' ? (
           <FastSceneView
-            style={sampleStyle}
             ariaLabel="Minh họa FastSceneView"
             svg={`<svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sample SceneIR">
               <rect x="0" y="0" width="640" height="280" rx="12" fill="none" />
@@ -41,7 +34,6 @@ export function ComputeStage({ itemId, activeThemeId }: ComputeStageProps) {
           />
         ) : (
           <FastTableView
-            style={sampleStyle}
             data={{
               headers: ['Chỉ số', 'Trung bình', 'Độ lệch chuẩn', 'Ghi chú'],
               alignments: ['left', 'right', 'right', 'left'],

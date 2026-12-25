@@ -2,8 +2,7 @@
 
 import type { CSSProperties, ReactNode } from 'react';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { resolvePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface } from '../shared/types';
+import { useSlideTheme } from '../../core/tokens';
 import { resolveAspectRatioValue, type DiagramAspectRatio } from '../shared/utils';
 
 export interface DiagramFrameProps {
@@ -23,8 +22,6 @@ export interface DiagramFrameProps {
   showGrid?: boolean;
   /** Coordinate grid cell size in px when `showGrid` is enabled. Defaults to `24`. */
   gridStepPx?: number;
-  /** Optional surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'inherit'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move shared-element identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Accessible label describing the visual diagram. */
@@ -50,7 +47,6 @@ export function DiagramFrame({
   source,
   showGrid = false,
   gridStepPx = 24,
-  surface = 'inherit',
   morphId,
   ariaLabel,
   className = '',
@@ -58,19 +54,15 @@ export function DiagramFrame({
   captionClassName = '',
 }: DiagramFrameProps) {
   const aspectRatioCss = resolveAspectRatioValue(aspectRatio);
-  const tokens = resolvePrimitiveTokens(surface);
+  const theme = useSlideTheme();
   const clampedStep = Math.max(12, Math.min(64, Math.round(gridStepPx)));
 
-  const gridLineColor = tokens ? tokens.gridLine : 'rgba(15, 23, 42, 0.065)';
+  const gridLineColor = theme.colors.grid;
   const viewportStyle: CSSProperties = {
     ...(aspectRatioCss ? { aspectRatio: aspectRatioCss } : {}),
-    ...(tokens
-      ? {
-          backgroundColor: tokens.panelElevatedBg,
-          borderColor: tokens.border,
-          borderRadius: `${tokens.radiusPx}px`,
-        }
-      : {}),
+    backgroundColor: theme.colors.surfaceElevated,
+    borderColor: theme.colors.border,
+    borderRadius: `${theme.radius.md}px`,
     ...(showGrid
       ? {
           backgroundImage: `linear-gradient(to right, ${gridLineColor} 1px, transparent 1px), linear-gradient(to bottom, ${gridLineColor} 1px, transparent 1px)`,
@@ -84,40 +76,37 @@ export function DiagramFrame({
       aria-label={ariaLabel ?? caption}
       data-testid="diagram-frame"
       data-primitive="diagram-frame"
-      data-surface={surface}
       data-aspect-ratio={String(aspectRatio)}
       data-show-grid={showGrid ? 'true' : 'false'}
       className={`w-full flex flex-col ${className}`}
     >
       <div
         style={viewportStyle}
-        className={`relative w-full overflow-hidden flex items-center justify-center ${
-          tokens ? 'border' : ''
-        } ${viewportClassName}`}
+        className={`relative w-full overflow-hidden flex items-center justify-center border ${viewportClassName}`}
       >
         {children}
       </div>
 
       {(figureNumber || caption || meta || source) && (
         <figcaption
-          style={tokens ? { color: tokens.inkSecondary } : undefined}
+          style={{ color: theme.colors.textSecondary }}
           className={`mt-2.5 flex items-baseline justify-between gap-4 text-[13px] leading-[1.45] ${captionClassName}`}
         >
           <div className="flex items-baseline gap-2 min-w-0">
             {figureNumber && (
               <span
-                style={tokens ? { color: tokens.inkPrimary } : undefined}
-                className="font-mono text-[12px] font-semibold tabular-nums shrink-0 opacity-85"
+                style={{ color: theme.colors.textPrimary }}
+                className="font-mono text-[12px] font-semibold tabular-nums shrink-0"
               >
                 {figureNumber}
               </span>
             )}
-            {caption && <span className="opacity-80 truncate">{caption}</span>}
+            {caption && <span className="truncate">{caption}</span>}
           </div>
           {(meta || source) && (
             <div
-              style={tokens ? { color: tokens.inkMuted } : undefined}
-              className="shrink-0 flex items-baseline gap-2 text-[12px] opacity-75"
+              style={{ color: theme.colors.textSecondary }}
+              className="shrink-0 flex items-baseline gap-2 text-[12px]"
             >
               {meta}
               {source && <span className="font-mono text-[11.5px]">{source}</span>}

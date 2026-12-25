@@ -1,16 +1,13 @@
 'use client';
 
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
+import { useSlideTheme } from '../../core/tokens';
 import type { FootnoteReferenceItem } from './types';
-import type { PrimitiveSurface } from '../shared/types';
 
 export interface FootnoteReferenceBarProps {
   /** Numbered academic or technical citations anchored to the slide bottom edge. */
   references: FootnoteReferenceItem[];
   /** Optional right-aligned lecture/section reference tag (e.g., `"CS204 · Lecture 04"`). */
   sectionTag?: string;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   className?: string;
 }
 
@@ -21,21 +18,19 @@ export interface FootnoteReferenceBarProps {
 export function FootnoteReferenceBar({
   references,
   sectionTag,
-  surface = 'editorial',
   className = '',
 }: FootnoteReferenceBarProps) {
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   return (
     <footer
       data-testid="footnote-reference-bar"
       data-primitive="footnote-reference-bar"
-      data-surface={tokens.surface}
       aria-label="Chú thích và tài liệu tham khảo"
       style={{
-        borderColor: tokens.border,
-        color: tokens.inkMuted,
-        fontFamily: tokens.fontBody,
+        borderColor: theme.colors.border,
+        color: theme.colors.textSecondary,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full pt-2.5 border-t flex items-baseline justify-between gap-4 shrink-0 ${className}`}
     >
@@ -43,19 +38,19 @@ export function FootnoteReferenceBar({
         {references.map((ref, idx) => (
           <li key={ref.id} className="flex items-baseline gap-1.5 text-[11px] leading-snug">
             <span
-              style={{ color: tokens.accent, fontFamily: tokens.fontMono }}
+              style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
               className="font-semibold tabular-nums shrink-0"
             >
               {ref.marker ?? `[${idx + 1}]`}
             </span>
-            <span style={{ color: tokens.inkSecondary }}>{ref.text}</span>
+            <span style={{ color: theme.colors.textSecondary }}>{ref.text}</span>
           </li>
         ))}
       </ol>
 
       {sectionTag && (
         <span
-          style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+          style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
           className="text-[10.5px] tabular-nums shrink-0 whitespace-nowrap"
         >
           {sectionTag}

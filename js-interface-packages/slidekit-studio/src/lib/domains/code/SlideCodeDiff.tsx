@@ -6,7 +6,7 @@ import {
   type CodeDiffViewProps as BaseCodeDiffViewProps,
 } from '@webdocs/domain-visuals/code';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideCodeDiffProps = Omit<BaseCodeDiffViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideCodeDiff: React.FC<SlideCodeDiffProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseCodeDiffView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

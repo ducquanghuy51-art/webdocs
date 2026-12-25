@@ -9,7 +9,6 @@ export const mathBlockEntry: PrimitiveRegistryEntry<any> = {
   title: 'KaTeX Formula Block',
   category: 'core',
   origin: 'academic',
-  recommendedSurfaces: ['editorial', 'kinetic', 'blueprint'],
   supportsStepSync: false,
   supportsMotionLineDraw: true,
   supportsMagicMove: true,
@@ -20,7 +19,6 @@ export const mathBlockEntry: PrimitiveRegistryEntry<any> = {
     displayMode: true,
     equationNumber: '(1.1)',
     label: 'Hệ thức truy hồi tìm kiếm nhị phân',
-    surface: 'editorial',
   } satisfies MathBlockProps,
   datasetPresets: [
     {
@@ -45,13 +43,11 @@ export const mathBlockEntry: PrimitiveRegistryEntry<any> = {
   buildJsxSnippet: (props: MathBlockProps) =>
     `<MathBlock\n  formula={String.raw\`${props.formula}\`}\n  displayMode={${props.displayMode ?? true}}${
       props.equationNumber ? `\n  equationNumber="${escapeJsxString(props.equationNumber)}"` : ''
-    }${props.label ? `\n  label="${escapeJsxString(props.label)}"` : ''}${
-      props.surface && props.surface !== 'inherit' ? `\n  surface="${props.surface}"` : ''
-    }\n/>`,
+    }${props.label ? `\n  label="${escapeJsxString(props.label)}"` : ''}\n/>`,
   buildMdxSnippet: (props: MathBlockProps) =>
     `<MathBlock formula={String.raw\`${props.formula}\`}${
       props.equationNumber ? ` equationNumber="${escapeJsxString(props.equationNumber)}"` : ''
-    }${props.surface && props.surface !== 'inherit' ? ` surface="${props.surface}"` : ''} />`,
+    } />`,
 };
 
 export const equationDerivationEntry: PrimitiveRegistryEntry<any> = {
@@ -60,7 +56,6 @@ export const equationDerivationEntry: PrimitiveRegistryEntry<any> = {
   title: 'Stepped Proof Derivation',
   category: 'core',
   origin: 'academic',
-  recommendedSurfaces: ['editorial', 'blueprint', 'kinetic'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -69,7 +64,6 @@ export const equationDerivationEntry: PrimitiveRegistryEntry<any> = {
   defaultProps: {
     title: 'Giải hệ thức truy hồi Tìm kiếm Nhị phân',
     subtitle: 'Proof 1.2',
-    surface: 'editorial',
     stepSync: true,
     steps: [
       {
@@ -100,11 +94,7 @@ export const equationDerivationEntry: PrimitiveRegistryEntry<any> = {
     ],
   } satisfies EquationDerivationProps,
   buildJsxSnippet: (props: EquationDerivationProps) =>
-    `<EquationDerivation\n  title="${escapeJsxString(props.title ?? 'Chứng minh từng bước')}"\n  surface="${
-      props.surface ?? 'editorial'
-    }"\n  stepSync={${props.stepSync ?? true}}\n  steps={${JSON.stringify(props.steps, null, 2)}}\n/>`,
+    `<EquationDerivation\n  title="${escapeJsxString(props.title ?? 'Chứng minh từng bước')}"\n  stepSync={${props.stepSync ?? true}}\n  steps={${JSON.stringify(props.steps, null, 2)}}\n/>`,
   buildMdxSnippet: (props: EquationDerivationProps) =>
-    `<EquationDerivation\n  title="${escapeJsxString(props.title ?? 'Chứng minh từng bước')}"\n  surface="${
-      props.surface ?? 'editorial'
-    }"\n  steps={${JSON.stringify(props.steps, null, 2)}}\n/>`,
+    `<EquationDerivation\n  title="${escapeJsxString(props.title ?? 'Chứng minh từng bước')}"\n  steps={${JSON.stringify(props.steps, null, 2)}}\n/>`,
 };

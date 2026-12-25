@@ -83,7 +83,7 @@ export const VideoStepBadge: React.FC<VideoStepBadgeProps> = ({
     fontWeight: 500,
     color: theme.colors.textMuted,
     marginTop: 6,
-    lineHeight: theme.typography.lineHeightRatio,
+    lineHeight: theme.typography.lineHeights.body,
   };
 
   return (

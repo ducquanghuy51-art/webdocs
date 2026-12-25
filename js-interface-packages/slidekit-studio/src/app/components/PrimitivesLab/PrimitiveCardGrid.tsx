@@ -117,7 +117,6 @@ export function PrimitiveCardGrid({ entries, activeId, onSelect }: PrimitiveCard
                 {entry.supportsStepSync && <span>Step</span>}
                 {entry.supportsMotionLineDraw && <span>SVG Draw</span>}
                 {entry.supportsMagicMove && <span>Morph</span>}
-                <span className="ml-auto capitalize">{entry.recommendedSurfaces[0]}</span>
               </div>
             </div>
           </button>

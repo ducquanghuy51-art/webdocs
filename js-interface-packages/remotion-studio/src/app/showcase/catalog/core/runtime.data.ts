@@ -98,20 +98,20 @@ export const Example = () => (
     packageName: '@lib/core',
     name: 'VideoThemeProvider',
     filePath: 'src/lib/core/runtime/ThemeContext.tsx',
-    summary: 'Context provider supplying DARK_THEME, LIGHT_THEME, ACADEMIC_PAPER_THEME, HIGH_CONTRAST_THEME, or partial brand overrides across all 7 libraries.',
+    summary: 'Context provider supplying one of the four shared themes (editorial, modern, blueprint, chalkboard) across all 7 libraries.',
     durationInFrames: 90,
     fps: 30,
     width: 1920,
     height: 1080,
     loadDemo: () => demos().then((m) => m.VideoThemeProviderDemo),
-    usageCode: `import {ACADEMIC_PAPER_THEME, VideoThemeProvider} from '@lib/core';
+    usageCode: `import {VideoThemeProvider} from '@lib/core';
 import {VideoStageLayout} from '@lib/video';
 import {
   CalloutBox,
 } from '@lib/primitives';
 
 export const Example = () => (
-  <VideoThemeProvider theme={ACADEMIC_PAPER_THEME}>
+  <VideoThemeProvider theme="editorial">
     <VideoStageLayout padding={80}>
       <CalloutBox label="Editorial Paper">Uses ivory background and crisp layout tokens.</CalloutBox>
     </VideoStageLayout>
@@ -119,9 +119,9 @@ export const Example = () => (
 );`,
   props: [
       {name: 'theme',
-  type: 'PartialVideoTheme | VideoTheme',
-  defaultValue: 'DARK_THEME',
-  description: 'Preset (DARK_THEME, LIGHT_THEME, ACADEMIC_PAPER_THEME, HIGH_CONTRAST_THEME) or deep-merged partial override (colors, typography scale, layout radii/strokes, motion, effects).'},
+  type: 'CanonicalThemeId | VideoTheme',
+  defaultValue: 'inherited',
+  description: 'Theme id (editorial, modern, blueprint, chalkboard) or a theme returned by useVideoTheme(). Values come from @webdocs/scene-renderer/theme.'},
   {name: 'children',
   type: 'ReactNode',
   defaultValue: 'required',
@@ -143,7 +143,6 @@ export const Example = () => (
   height: 1080,
   loadDemo: () => demos().then((m) => m.StaticFrameProviderDemo),
   usageCode: `import {
-  LIGHT_THEME,
   StaticFrameProvider,
   VideoThemeProvider,
 } from '@lib/core';
@@ -151,7 +150,7 @@ import {
   BarChart} from '@lib/charts';
 
 export const SubTimelineExample = () => (
-  <VideoThemeProvider theme={LIGHT_THEME}>
+  <VideoThemeProvider theme="editorial">
     {/* Pinned static snapshot */}
     <StaticFrameProvider frame={120} fps={30}>
       <BarChart data={[{label: 'A',

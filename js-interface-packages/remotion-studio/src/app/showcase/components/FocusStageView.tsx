@@ -1,8 +1,4 @@
 import {
-  ACADEMIC_PAPER_THEME,
-  CHALKBOARD_THEME,
-  DARK_THEME,
-  LIGHT_THEME,
   StaticFrameProvider,
   VideoThemeProvider,
 } from '@lib/core';
@@ -65,26 +61,22 @@ const ASPECT_PRESETS: Record<
 
 const THEME_PRESETS: Record<
   ShowcaseThemeId,
-  {label: string; theme: typeof DARK_THEME; containerClass: string}
+  {label: string; containerClass: string}
 > = {
   editorial: {
     label: 'Editorial',
-    theme: ACADEMIC_PAPER_THEME,
     containerClass: 'bg-[#f7f2e6]',
   },
   modern: {
     label: 'Modern',
-    theme: DARK_THEME,
     containerClass: 'bg-[#09090b]',
   },
   blueprint: {
     label: 'Blueprint',
-    theme: DARK_THEME,
     containerClass: 'bg-[#0a1628]',
   },
   chalkboard: {
     label: 'Chalkboard',
-    theme: CHALKBOARD_THEME,
     containerClass: 'bg-[#14261c]',
   },
 };
@@ -451,7 +443,7 @@ export function FocusStageView({
               resetKey={`${item.id}-${effectiveRenderMode}`}
               text="Không dựng được bản xem trước của mục này."
             >
-              <VideoThemeProvider theme={THEME_PRESETS[previewTheme].theme}>
+              <VideoThemeProvider theme={previewTheme}>
                 {demo.status === 'loading' ? (
                   <LoadingNotice text="Đang tải bản xem trước…" />
                 ) : demo.status === 'error' ? (

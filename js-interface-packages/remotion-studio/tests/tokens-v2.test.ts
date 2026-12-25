@@ -1,20 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
-  ACADEMIC_PAPER_THEME,
-  DARK_THEME,
-  HIGH_CONTRAST_THEME,
-  LIGHT_THEME,
+  VIDEO_THEMES,
   getContrastRatio,
   resolveModularFontSize,
   resolveSpacing,
   resolveSvgFontSize,
 } from '../src/lib/core';
-import {
-  VIDEO_BLUEPRINT_THEME,
-  VIDEO_CHALKBOARD_THEME,
-  VIDEO_EDITORIAL_THEME,
-  VIDEO_MODERN_THEME,
-} from '../src/lib/video/themes';
 import {
   DEFAULT_STAGGER_FRAMES,
   MAX_BUILD_DURATION_FRAMES,
@@ -23,16 +14,7 @@ import {
 } from '../src/lib/video/templates/shared';
 
 describe('design-001 v2.0 tokens, elevation, typography & choreography', () => {
-  const allThemes = [
-    ['DARK_THEME', DARK_THEME],
-    ['LIGHT_THEME', LIGHT_THEME],
-    ['ACADEMIC_PAPER_THEME', ACADEMIC_PAPER_THEME],
-    ['HIGH_CONTRAST_THEME', HIGH_CONTRAST_THEME],
-    ['VIDEO_EDITORIAL_THEME', VIDEO_EDITORIAL_THEME],
-    ['VIDEO_MODERN_THEME', VIDEO_MODERN_THEME],
-    ['VIDEO_BLUEPRINT_THEME', VIDEO_BLUEPRINT_THEME],
-    ['VIDEO_CHALKBOARD_THEME', VIDEO_CHALKBOARD_THEME],
-  ] as const;
+  const allThemes = Object.entries(VIDEO_THEMES);
 
   it.each(allThemes)('%s has distinct L0/L1/L2 elevation and >= 4.5:1 text contrast', (_name, theme) => {
     expect(theme.colors.background).not.toBe(theme.colors.surface);
@@ -42,21 +24,21 @@ describe('design-001 v2.0 tokens, elevation, typography & choreography', () => {
     expect(getContrastRatio(theme.colors.textPrimary, theme.colors.surfaceElevated)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('provides base-8px spacing scale and density multipliers', () => {
-    expect(DARK_THEME.layout.spacing).toEqual({
+  it('applies the video spacing density from the shared tuning, then the frame density', () => {
+    expect(VIDEO_THEMES.modern.layout.spacing).toEqual({
       s1: 4,
-      s2: 8,
-      s3: 12,
-      s4: 16,
-      s5: 24,
-      s6: 32,
-      s7: 48,
+      s2: 12,
+      s3: 16,
+      s4: 24,
+      s5: 32,
+      s6: 48,
+      s7: 64,
       s8: 64,
     });
-    expect(resolveSpacing(DARK_THEME, 's5', 'standard', 1)).toBe(24);
-    expect(resolveSpacing(DARK_THEME, 's5', 'spacious', 1)).toBe(30);
-    expect(resolveSpacing(DARK_THEME, 's5', 'dense', 1)).toBe(19);
-    expect(resolveSpacing(DARK_THEME, 's8', 'standard', 0.75)).toBe(48);
+    expect(resolveSpacing(VIDEO_THEMES.modern, 's5', 'standard', 1)).toBe(32);
+    expect(resolveSpacing(VIDEO_THEMES.modern, 's5', 'spacious', 1)).toBe(40);
+    expect(resolveSpacing(VIDEO_THEMES.modern, 's5', 'dense', 1)).toBe(26);
+    expect(resolveSpacing(VIDEO_THEMES.modern, 's8', 'standard', 0.75)).toBe(48);
   });
 
   it('enforces video scaleFloors, measureMaxCh and Vietnamese lineHeights', () => {

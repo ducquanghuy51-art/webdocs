@@ -6,7 +6,7 @@ import {
   type BoxPlotViewProps as BaseBoxPlotViewProps,
 } from '@webdocs/domain-visuals/charts';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideBoxPlotProps = Omit<BaseBoxPlotViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideBoxPlot: React.FC<SlideBoxPlotProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseBoxPlotView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

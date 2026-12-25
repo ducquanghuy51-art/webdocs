@@ -3,24 +3,21 @@ import path from 'node:path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { StaticFrameProvider } from '@lib/core';
+import { StaticFrameProvider, VIDEO_THEMES, VideoThemeProvider } from '@lib/core';
 import { CANONICAL_TEMPLATE_PURPOSES } from '@webdocs/domain-visuals/schemas';
 import {
   CANONICAL_THEME_IDS,
-  VIDEO_CANONICAL_THEMES,
   VIDEO_TEMPLATE_REGISTRY,
   VideoChapterIndex,
   VideoCompilerError,
   VideoProgressTrack,
   VideoSequenceFlow,
-  CanonicalVideoThemeProvider,
   VideoTimelineControls,
   compileVideoScript,
   getVideoTemplateByPurpose,
   getVideoTemplatesByGroup,
   parseVideoSceneTimeline,
   resolveVideoScriptAssets,
-  resolveVideoTheme,
 } from '@lib/video';
 
 const VIDEO_LIB_ROOT = path.resolve(process.cwd(), 'src', 'lib', 'video');
@@ -40,7 +37,7 @@ function walkFiles(dir: string, ext: string): string[] {
 }
 
 describe('Slot 6 Video Catalog & Symmetry Contracts', () => {
-  it('exposes all 4 canonical themes and resolves theme inputs cleanly', () => {
+  it('exposes all 4 canonical themes', () => {
     expect(CANONICAL_THEME_IDS).toEqual([
       'editorial',
       'modern',
@@ -48,14 +45,8 @@ describe('Slot 6 Video Catalog & Symmetry Contracts', () => {
       'chalkboard',
     ]);
     for (const id of CANONICAL_THEME_IDS) {
-      expect(VIDEO_CANONICAL_THEMES[id]).toBeDefined();
-      expect(resolveVideoTheme(id).colors.background).toBe(
-        VIDEO_CANONICAL_THEMES[id].colors.background,
-      );
+      expect(VIDEO_THEMES[id].id).toBe(id);
     }
-    expect(resolveVideoTheme().colors.background).toBe(
-      VIDEO_CANONICAL_THEMES.modern.colors.background,
-    );
   });
 
   it('registers and SSR-renders all 28 canonical Video*Scene templates across 5 groups', () => {
@@ -72,9 +63,9 @@ describe('Slot 6 Video Catalog & Symmetry Contracts', () => {
       const SceneComponent = entry!.component;
       const html = renderToStaticMarkup(
         <StaticFrameProvider frame={20} fps={30}>
-          <CanonicalVideoThemeProvider theme="chalkboard">
+          <VideoThemeProvider theme="chalkboard">
             <SceneComponent title={spec.labelVi} />
-          </CanonicalVideoThemeProvider>
+          </VideoThemeProvider>
         </StaticFrameProvider>,
       );
       expect(html).toContain(`data-video-scene-purpose="${spec.id}"`);
@@ -85,7 +76,7 @@ describe('Slot 6 Video Catalog & Symmetry Contracts', () => {
   it('renders VideoSequenceFlow, VideoTimelineControls, VideoProgressTrack, and VideoChapterIndex', () => {
     const html = renderToStaticMarkup(
       <StaticFrameProvider frame={45} fps={30} durationInFrames={180}>
-        <CanonicalVideoThemeProvider theme="blueprint">
+        <VideoThemeProvider theme="blueprint">
           <VideoSequenceFlow>
             <div>Beat 1</div>
             <div>Beat 2</div>
@@ -104,7 +95,7 @@ describe('Slot 6 Video Catalog & Symmetry Contracts', () => {
               { id: 'c2', title: 'Proof', startFrame: 45 },
             ]}
           />
-        </CanonicalVideoThemeProvider>
+        </VideoThemeProvider>
       </StaticFrameProvider>,
     );
     expect(html).toContain('data-video-sequence-flow="column"');
@@ -196,16 +187,16 @@ describe('Slot 6 Video Catalog & Symmetry Contracts', () => {
     const Agenda = getVideoTemplateByPurpose('agenda-roadmap')!.component;
     const html0 = renderToStaticMarkup(
       <StaticFrameProvider frame={0} fps={30} durationInFrames={100}>
-        <CanonicalVideoThemeProvider theme="modern">
+        <VideoThemeProvider theme="modern">
           <Agenda title="Lộ trình" />
-        </CanonicalVideoThemeProvider>
+        </VideoThemeProvider>
       </StaticFrameProvider>,
     );
     const html50 = renderToStaticMarkup(
       <StaticFrameProvider frame={50} fps={30} durationInFrames={100}>
-        <CanonicalVideoThemeProvider theme="modern">
+        <VideoThemeProvider theme="modern">
           <Agenda title="Lộ trình" />
-        </CanonicalVideoThemeProvider>
+        </VideoThemeProvider>
       </StaticFrameProvider>,
     );
     expect(html0).toContain('data-video-scene-progress="true"');

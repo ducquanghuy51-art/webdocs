@@ -5,9 +5,8 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { MotionBlock } from '../../../primitives/animation/MotionBlock';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
+import { useSlideTheme } from '../../../core/tokens';
 import type { DonutSegment } from '../../../primitives/shared/charts/types';
-import type { PrimitiveSurface } from '../../../primitives/shared/types';
 import { describeSvgArc } from '../../../primitives/shared/utils';
 import { formatMetricValue } from '../../../primitives/shared/charts/utils';
 
@@ -28,8 +27,6 @@ export interface DonutGaugeRingProps {
   centerLabel?: string;
   /** Optional unit suffix for segment breakdown values. */
   unit?: string;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Focuses individual segments in sequence via `StepContext`. Defaults to `false`. */
   stepSync?: boolean;
   /** Optional explicit 1-based step override. */
@@ -54,7 +51,6 @@ export function DonutGaugeRing({
   centerValue,
   centerLabel,
   unit = '',
-  surface = 'editorial',
   stepSync = false,
   activeStep: activeStepProp,
   morphId,
@@ -65,7 +61,7 @@ export function DonutGaugeRing({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   useEffect(() => {
     if (!stepSync || !isWithinDeck || segments.length <= 0) return;
@@ -103,12 +99,12 @@ export function DonutGaugeRing({
       cursor += sweep;
       return {
         segment: seg,
-        color: seg.color ?? tokens.seriesPalette[idx % tokens.seriesPalette.length],
+        color: seg.color ?? theme.colors.series[idx % theme.colors.series.length],
         sharePct: share * 100,
         d: describeSvgArc(cx, cy, radius, startDeg, endDeg),
       };
     });
-  }, [segments, total, tokens.seriesPalette]);
+  }, [segments, total, theme.colors.series]);
 
   const gaugeSpec = useMemo(() => {
     const startAngle = -115;
@@ -120,10 +116,10 @@ export function DonutGaugeRing({
     return {
       trackD: describeSvgArc(cx, cy, radius, startAngle, endAngle),
       valueD: ratio > 0.005 ? describeSvgArc(cx, cy, radius, startAngle, activeEnd) : '',
-      color: primary?.color ?? tokens.accent,
+      color: primary?.color ?? theme.colors.accent,
       ratioPct: ratio * 100,
     };
-  }, [segments, maxValue, tokens.accent]);
+  }, [segments, maxValue, theme.colors.accent]);
 
   const resolvedCenterDisplay =
     centerValue !== undefined
@@ -138,14 +134,13 @@ export function DonutGaugeRing({
     <div
       data-testid="donut-gauge-ring"
       data-primitive="donut-gauge-ring"
-      data-surface={tokens.surface}
       data-mode={mode}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border px-4 py-3.5 flex flex-col gap-2.5 ${className}`}
     >
@@ -153,14 +148,14 @@ export function DonutGaugeRing({
         <div className="min-w-0">
           {title && (
             <div
-              style={{ color: tokens.inkPrimary }}
+              style={{ color: theme.colors.textPrimary }}
               className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
             >
               {title}
             </div>
           )}
           {subtitle && (
-            <div style={{ color: tokens.inkMuted }} className="text-[11.5px] truncate">
+            <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
               {subtitle}
             </div>
           )}
@@ -181,7 +176,7 @@ export function DonutGaugeRing({
                 <path
                   d={gaugeSpec.trackD}
                   fill="none"
-                  stroke={tokens.panelElevatedBg}
+                  stroke={theme.colors.surfaceElevated}
                   strokeWidth={strokeWidth}
                   strokeLinecap="round"
                 />
@@ -231,7 +226,7 @@ export function DonutGaugeRing({
           {/* Center Hero Numeral */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-5 pointer-events-none">
             <div
-              style={{ color: tokens.inkPrimary, fontFamily: tokens.fontMono }}
+              style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.mono }}
               className="text-[22px] font-bold tracking-[-0.03em] leading-none tabular-nums"
             >
               <MotionBlock
@@ -245,7 +240,7 @@ export function DonutGaugeRing({
             </div>
             {centerLabel && (
               <span
-                style={{ color: tokens.inkMuted }}
+                style={{ color: theme.colors.textSecondary }}
                 className="text-[10.5px] leading-tight mt-1.5 max-w-[96px] truncate"
               >
                 {centerLabel}
@@ -255,14 +250,14 @@ export function DonutGaugeRing({
         </div>
 
         {/* Breakdown List */}
-        <div className="flex-1 min-w-0 divide-y" style={{ borderColor: tokens.border }}>
+        <div className="flex-1 min-w-0 divide-y" style={{ borderColor: theme.colors.border }}>
           {donutArcs.map((arc, idx) => {
             const focused = !hasFocus || effectiveStep - 1 === idx;
             return (
               <div
                 key={arc.segment.id}
                 style={{
-                  borderColor: tokens.border,
+                  borderColor: theme.colors.border,
                   opacity: focused ? 1 : 0.36,
                 }}
                 className="py-2 first:pt-0 last:pb-0 flex items-center justify-between gap-2 transition-opacity duration-200"
@@ -275,13 +270,13 @@ export function DonutGaugeRing({
                   />
                   <div className="min-w-0">
                     <div
-                      style={{ color: tokens.inkPrimary }}
+                      style={{ color: theme.colors.textPrimary }}
                       className="text-[12.5px] font-medium truncate"
                     >
                       {arc.segment.label}
                     </div>
                     {arc.segment.detail && (
-                      <div style={{ color: tokens.inkMuted }} className="text-[11px] truncate">
+                      <div style={{ color: theme.colors.textSecondary }} className="text-[11px] truncate">
                         {arc.segment.detail}
                       </div>
                     )}
@@ -289,13 +284,13 @@ export function DonutGaugeRing({
                 </div>
 
                 <div
-                  style={{ fontFamily: tokens.fontMono }}
+                  style={{ fontFamily: theme.fonts.mono }}
                   className="text-right tabular-nums shrink-0"
                 >
-                  <div style={{ color: tokens.inkPrimary }} className="text-[12px] font-semibold">
+                  <div style={{ color: theme.colors.textPrimary }} className="text-[12px] font-semibold">
                     {formatMetricValue(arc.segment.value, unit)}
                   </div>
-                  <div style={{ color: tokens.inkMuted }} className="text-[10.5px]">
+                  <div style={{ color: theme.colors.textSecondary }} className="text-[10.5px]">
                     {arc.sharePct.toFixed(1)}%
                   </div>
                 </div>

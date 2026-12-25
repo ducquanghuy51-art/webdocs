@@ -1,26 +1,10 @@
-export {
-  DEFAULT_THEME,
-  DARK_THEME,
-  LIGHT_THEME,
-  ACADEMIC_PAPER_THEME,
-  HIGH_CONTRAST_THEME,
-  CHALKBOARD_THEME,
-  DEFAULT_SPACING_SCALE,
-  DEFAULT_DENSITY_MULTIPLIERS,
-  DEFAULT_STROKE_SCALE,
-  DEFAULT_SCALE_FLOORS,
-  DEFAULT_VI_LINE_HEIGHTS,
-  DEFAULT_VI_LETTER_SPACINGS,
-  resolveSpacing,
-  resolveSvgFontSize,
-  resolveModularFontSize,
-} from './tokens';
+export {DEFAULT_THEME, VIDEO_THEMES} from './videoThemes';
+export {resolveSpacing, resolveSvgFontSize, resolveModularFontSize} from './tokens';
+export type {VideoThemeMotion} from '../timeline/themeMotion';
 export type {
   VideoTheme,
-  PartialVideoTheme,
   VideoThemeDensityMode,
   VideoThemeSpacing,
-  VideoThemeDensityMultipliers,
   VideoThemeStrokeScale,
   VideoThemeScaleFloors,
   VideoThemeLineHeights,
@@ -28,6 +12,5 @@ export type {
   VideoThemeEffects,
   VideoThemeElevationShadows,
   VideoThemeLayout,
-  VideoThemeMotion,
   MotionTimingProps,
 } from './tokens';

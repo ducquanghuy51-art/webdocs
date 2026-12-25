@@ -1,109 +1,23 @@
-import React, {createContext, useContext, useMemo} from 'react';
-import {DEFAULT_THEME, PartialVideoTheme, VideoTheme} from '../tokens/tokens';
+import React, {createContext, useContext} from 'react';
+import type {CanonicalThemeId} from '@webdocs/scene-renderer/theme';
+import {DEFAULT_THEME, VIDEO_THEMES, type VideoTheme} from '../tokens';
 
 const ThemeContext = createContext<VideoTheme>(DEFAULT_THEME);
 
 export interface VideoThemeProviderProps {
-  theme?: PartialVideoTheme | VideoTheme;
+  /** Mã theme, hoặc theme lấy từ `useVideoTheme()`. Bỏ trống thì giữ theme bên ngoài. */
+  theme?: CanonicalThemeId | VideoTheme;
   children: React.ReactNode;
 }
 
-export const VideoThemeProvider: React.FC<VideoThemeProviderProps> = ({
-  theme,
-  children,
-}) => {
+export const VideoThemeProvider: React.FC<VideoThemeProviderProps> = ({theme, children}) => {
   const parentTheme = useContext(ThemeContext);
+  const activeTheme = typeof theme === 'string' ? VIDEO_THEMES[theme] : (theme ?? parentTheme);
+  if (!activeTheme) {
+    throw new Error(`Không có theme "${String(theme)}".`);
+  }
 
-  const mergedTheme = useMemo<VideoTheme>(() => {
-    if (!theme) {
-      return parentTheme;
-    }
-    return {
-      mode: theme.mode ?? parentTheme.mode,
-      colors: {
-        ...parentTheme.colors,
-        ...theme.colors,
-      },
-      typography: {
-        ...parentTheme.typography,
-        ...theme.typography,
-        mathScale:
-          theme.typography?.mathScale ?? parentTheme.typography.mathScale ?? 1,
-        scaleFloors: {
-          ...parentTheme.typography.scaleFloors,
-          ...theme.typography?.scaleFloors,
-        },
-        lineHeights: {
-          ...parentTheme.typography.lineHeights,
-          ...theme.typography?.lineHeights,
-        },
-        letterSpacings: {
-          ...parentTheme.typography.letterSpacings,
-          ...theme.typography?.letterSpacings,
-        },
-      },
-      layout: {
-        ...parentTheme.layout,
-        ...theme.layout,
-        spacing: {
-          ...parentTheme.layout.spacing,
-          ...theme.layout?.spacing,
-        },
-        densityMultipliers: {
-          ...parentTheme.layout.densityMultipliers,
-          ...theme.layout?.densityMultipliers,
-        },
-        strokeScale: {
-          ...parentTheme.layout.strokeScale,
-          ...theme.layout?.strokeScale,
-        },
-      },
-      motion: {
-        ...parentTheme.motion,
-        ...theme.motion,
-        springs: {
-          spatial: {
-            ...parentTheme.motion.springs.spatial,
-            ...theme.motion?.springs?.spatial,
-          },
-          effects: {
-            ...parentTheme.motion.springs.effects,
-            ...theme.motion?.springs?.effects,
-          },
-          snappy: {
-            ...parentTheme.motion.springs.snappy,
-            ...theme.motion?.springs?.snappy,
-          },
-          gentle: {
-            ...parentTheme.motion.springs.gentle,
-            ...theme.motion?.springs?.gentle,
-          },
-          bouncy: {
-            ...parentTheme.motion.springs.bouncy,
-            ...theme.motion?.springs?.bouncy,
-          },
-          editorial: {
-            ...parentTheme.motion.springs.editorial,
-            ...theme.motion?.springs?.editorial,
-          },
-        },
-      },
-      effects: {
-        ...parentTheme.effects,
-        ...theme.effects,
-        elevationShadows: {
-          ...parentTheme.effects.elevationShadows,
-          ...theme.effects?.elevationShadows,
-        },
-      },
-    };
-  }, [parentTheme, theme]);
-
-  return (
-    <ThemeContext.Provider value={mergedTheme}>{children}</ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={activeTheme}>{children}</ThemeContext.Provider>;
 };
 
-export const useVideoTheme = (): VideoTheme => {
-  return useContext(ThemeContext);
-};
+export const useVideoTheme = (): VideoTheme => useContext(ThemeContext);

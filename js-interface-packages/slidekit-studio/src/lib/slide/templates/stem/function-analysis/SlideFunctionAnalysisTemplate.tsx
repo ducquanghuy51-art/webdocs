@@ -4,8 +4,8 @@ import { useMemo, type CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
 import { CANONICAL_TEMPLATE_SAMPLES } from '@webdocs/domain-visuals/templates';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
 import type { FunctionPlotSpec } from '../../../../core/types';
 import {
@@ -26,7 +26,7 @@ export interface SlideFunctionAnalysisTemplateProps {
   readonly subtitle?: string;
   readonly plot?: FunctionPlotSpec;
   readonly fastCalcExpression?: string;
-  readonly variationTable?: Omit<SlideVariationTableProps, 'slideStyle'>;
+  readonly variationTable?: Omit<SlideVariationTableProps, 'theme'>;
   readonly formulaTitle?: string;
   readonly equationTag?: string;
   readonly formulaParts?: FormulaExpressionPart[];
@@ -120,240 +120,238 @@ const PLOT_BOX = {
 };
 
 export function SlideFunctionAnalysisTemplate(props: SlideFunctionAnalysisTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReduced = Boolean(useReducedMotion());
   const { printMode } = useSlideStep();
   const instant = prefersReduced || printMode;
 
   const merged = { ...slideFunctionAnalysisSampleProps, ...props };
   const geom = useMemo(() => sampleFunctionCurve(merged.plot, PLOT_BOX), [merged.plot]);
-  const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
-  const surfaceKind = activeId === 'editorial' ? 'editorial' : activeId === 'blueprint' ? 'blueprint' : 'kinetic';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   return (
-    <section
-      data-slide-theme={activeId}
-      data-template-purpose="function-analysis"
-      data-template-group={FUNCTION_ANALYSIS_SAMPLE.groupTag}
-      aria-label={merged.title}
-      style={{ ...cssVars, backgroundColor: 'var(--slide-bg)', color: 'var(--slide-text)' }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[42px] pb-[34px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <header className="flex flex-col gap-1.5 border-b pb-3.5" style={{ borderColor: 'var(--slide-border)' }}>
-        <div className="flex items-baseline justify-between">
-          <span
-            className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em]"
-            style={{ color: 'var(--slide-accent)' }}
-          >
-            {merged.eyebrow}
-          </span>
-          <span
-            className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
-            style={{ color: 'var(--slide-muted)' }}
-          >
-            {merged.sectionCode}
-          </span>
-        </div>
-        <h1
-          className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[34px] leading-[1.16] tracking-[-0.02em] font-semibold`}
-          style={{ color: 'var(--slide-text)', textWrap: 'balance' }}
-        >
-          {merged.title}
-        </h1>
-      </header>
-
-      <div className="grid grid-cols-12 gap-7 items-center flex-1 py-4">
-        <motion.div
-          initial={instant ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: instant ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="col-span-6 border p-5 flex flex-col gap-3"
-          style={{ backgroundColor: 'var(--slide-surface)', borderColor: 'var(--slide-border)' }}
-        >
-          <div
-            className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em]"
-            style={{ color: 'var(--slide-muted)' }}
-          >
-            <span>ĐỒ THỊ TỌA ĐỘ ĐỀ-CÁC</span>
-            <span className="font-semibold" style={{ color: 'var(--slide-accent)' }}>
-              x ∈ [{merged.plot.xMin}, {merged.plot.xMax}]
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        data-template-purpose="function-analysis"
+        data-template-group={FUNCTION_ANALYSIS_SAMPLE.groupTag}
+        aria-label={merged.title}
+        style={{ ...cssVars, backgroundColor: 'var(--theme-background)', color: 'var(--theme-text-primary)', fontFamily: 'var(--theme-font-body)' }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[42px] pb-[34px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
+      >
+        <header className="flex flex-col gap-1.5 border-b pb-3.5" style={{ borderColor: 'var(--theme-border)' }}>
+          <div className="flex items-baseline justify-between">
+            <span
+              className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em]"
+              style={{ color: 'var(--theme-accent)' }}
+            >
+              {merged.eyebrow}
+            </span>
+            <span
+              className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
+              {merged.sectionCode}
             </span>
           </div>
-
-          {props.variationTable ? (
-            <div className="w-full">
-              <SlideVariationTable slideStyle={ctxTheme.legacyStyle} {...props.variationTable} />
-            </div>
-          ) : props.fastCalcExpression ? (
-            <div className="w-full h-[320px]">
-              <FastSceneView
-                ariaLabel={merged.title}
-                render={() =>
-                  computeFastCalcPlot({
-                    expression: props.fastCalcExpression!,
-                    width: PLOT_BOX.width,
-                    height: PLOT_BOX.height,
-                    bounds: {
-                      xMin: merged.plot.xMin,
-                      xMax: merged.plot.xMax,
-                      yMin: merged.plot.yMin,
-                      yMax: merged.plot.yMax,
-                    },
-                    integralRange: merged.plot.integralRange,
-                    style: ctxTheme.legacyStyle,
-                  }).svg
-                }
-              />
-            </div>
-          ) : (
-            <svg viewBox={`0 0 ${PLOT_BOX.width} ${PLOT_BOX.height}`} className="w-full h-auto overflow-visible" role="img" aria-label={merged.title}>
-              {geom.xTicks.map((t) => (
-                <line
-                  key={`gx-${t.value}`}
-                  x1={t.pos}
-                  y1={PLOT_BOX.padTop}
-                  x2={t.pos}
-                  y2={PLOT_BOX.height - PLOT_BOX.padBottom}
-                  stroke="var(--slide-border)"
-                  strokeWidth="1"
-                  opacity={0.45}
-                />
-              ))}
-              {geom.yTicks.map((t) => (
-                <line
-                  key={`gy-${t.value}`}
-                  x1={PLOT_BOX.padLeft}
-                  y1={t.pos}
-                  x2={PLOT_BOX.width - PLOT_BOX.padRight}
-                  y2={t.pos}
-                  stroke="var(--slide-border)"
-                  strokeWidth="1"
-                  opacity={0.45}
-                />
-              ))}
-              {geom.integralAreaPath && <path d={geom.integralAreaPath} fill="var(--slide-accent)" opacity={0.14} stroke="none" />}
-              {geom.asymptoteX !== null && (
-                <line
-                  x1={geom.asymptoteX}
-                  y1={PLOT_BOX.padTop}
-                  x2={geom.asymptoteX}
-                  y2={PLOT_BOX.height - PLOT_BOX.padBottom}
-                  stroke="#9F1239"
-                  strokeWidth="1.5"
-                  strokeDasharray="6 4"
-                />
-              )}
-              <path d={geom.axisXPath} stroke="var(--slide-muted)" strokeWidth="1.4" />
-              <path d={geom.axisYPath} stroke="var(--slide-muted)" strokeWidth="1.4" />
-              {geom.xTicks.map((t) => (
-                <text
-                  key={`tx-${t.value}`}
-                  x={t.pos}
-                  y={PLOT_BOX.height - 12}
-                  textAnchor="middle"
-                  fill="var(--slide-muted)"
-                  fontSize="11"
-                  fontFamily="JetBrains Mono, monospace"
-                >
-                  {t.value}
-                </text>
-              ))}
-              {geom.yTicks.map((t) => (
-                <text
-                  key={`ty-${t.value}`}
-                  x={PLOT_BOX.padLeft - 10}
-                  y={t.pos + 4}
-                  textAnchor="end"
-                  fill="var(--slide-muted)"
-                  fontSize="11"
-                  fontFamily="JetBrains Mono, monospace"
-                >
-                  {t.value}
-                </text>
-              ))}
-              <text
-                x={PLOT_BOX.width - 10}
-                y={geom.origin.y - 8}
-                textAnchor="end"
-                fill="var(--slide-text)"
-                fontSize="12"
-                fontWeight="600"
-                fontFamily="JetBrains Mono, monospace"
-              >
-                {merged.plot.xLabel ?? 'x'}
-              </text>
-              <text
-                x={geom.origin.x + 10}
-                y={PLOT_BOX.padTop + 10}
-                textAnchor="start"
-                fill="var(--slide-text)"
-                fontSize="12"
-                fontWeight="600"
-                fontFamily="JetBrains Mono, monospace"
-              >
-                {merged.plot.yLabel ?? 'f(x)'}
-              </text>
-              <motion.path
-                d={geom.curvePath}
-                fill="none"
-                stroke="var(--slide-accent)"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-                initial={instant ? false : { pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: instant ? 0 : 0.9, ease: [0.22, 1, 0.36, 1] }}
-              />
-              {geom.keyPoints.map((kp) => {
-                const color = kp.kind === 'extremum' ? '#9F1239' : '#0F766E';
-                const labelOffsetY = kp.y < 140 ? -12 : 18;
-                return (
-                  <g key={kp.id}>
-                    <circle cx={kp.x} cy={kp.y} r="5" fill="var(--slide-bg)" stroke={color} strokeWidth="2.5" />
-                    <text x={kp.x} y={kp.y + labelOffsetY} textAnchor="middle" fill={color} fontSize="11" fontWeight="600">
-                      {kp.label}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
-          )}
-
-          <p
-            className="font-sans text-[12.5px] leading-[1.5] border-t pt-2.5"
-            style={{ borderColor: 'var(--slide-border)', color: 'var(--slide-muted)' }}
+          <h1
+            className="font-display text-[34px] leading-[1.16] tracking-[-0.02em] font-semibold"
+            style={{ color: 'var(--theme-text-primary)', textWrap: 'balance' }}
           >
-            {merged.subtitle}
-          </p>
-        </motion.div>
+            {merged.title}
+          </h1>
+        </header>
 
-        <motion.div
-          initial={instant ? false : { opacity: 0, x: 14 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: instant ? 0 : 0.52, delay: instant ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="col-span-6"
-        >
-          <LiveFormulaInspector
-            title={merged.formulaTitle}
-            equationTag={merged.equationTag}
-            parts={merged.formulaParts}
-            terms={merged.formulaTerms}
-            stepSync
-            surface={surfaceKind}
-            printMode={printMode}
-          />
-        </motion.div>
-      </div>
+        <div className="grid grid-cols-12 gap-7 items-center flex-1 py-4">
+          <motion.div
+            initial={instant ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: instant ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="col-span-6 border p-5 flex flex-col gap-3"
+            style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
+          >
+            <div
+              className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em]"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
+              <span>ĐỒ THỊ TỌA ĐỘ ĐỀ-CÁC</span>
+              <span className="font-semibold" style={{ color: 'var(--theme-accent)' }}>
+                x ∈ [{merged.plot.xMin}, {merged.plot.xMax}]
+              </span>
+            </div>
 
-      <FootnoteReferenceBar
-        surface={surfaceKind}
-        sectionTag={merged.sectionTag}
-        references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
-      />
-    </section>
+            {props.variationTable ? (
+              <div className="w-full">
+                <SlideVariationTable theme={activeId} {...props.variationTable} />
+              </div>
+            ) : props.fastCalcExpression ? (
+              <div className="w-full h-[320px]">
+                <FastSceneView
+                  ariaLabel={merged.title}
+                  render={() =>
+                    computeFastCalcPlot({
+                      expression: props.fastCalcExpression!,
+                      width: PLOT_BOX.width,
+                      height: PLOT_BOX.height,
+                      bounds: {
+                        xMin: merged.plot.xMin,
+                        xMax: merged.plot.xMax,
+                        yMin: merged.plot.yMin,
+                        yMax: merged.plot.yMax,
+                      },
+                      integralRange: merged.plot.integralRange,
+                      theme: activeId,
+                    }).svg
+                  }
+                />
+              </div>
+            ) : (
+              <svg viewBox={`0 0 ${PLOT_BOX.width} ${PLOT_BOX.height}`} className="w-full h-auto overflow-visible" role="img" aria-label={merged.title}>
+                {geom.xTicks.map((t) => (
+                  <line
+                    key={`gx-${t.value}`}
+                    x1={t.pos}
+                    y1={PLOT_BOX.padTop}
+                    x2={t.pos}
+                    y2={PLOT_BOX.height - PLOT_BOX.padBottom}
+                    stroke="var(--theme-border)"
+                    strokeWidth="1"
+                    opacity={0.45}
+                  />
+                ))}
+                {geom.yTicks.map((t) => (
+                  <line
+                    key={`gy-${t.value}`}
+                    x1={PLOT_BOX.padLeft}
+                    y1={t.pos}
+                    x2={PLOT_BOX.width - PLOT_BOX.padRight}
+                    y2={t.pos}
+                    stroke="var(--theme-border)"
+                    strokeWidth="1"
+                    opacity={0.45}
+                  />
+                ))}
+                {geom.integralAreaPath && <path d={geom.integralAreaPath} fill="var(--theme-accent)" opacity={0.14} stroke="none" />}
+                {geom.asymptoteX !== null && (
+                  <line
+                    x1={geom.asymptoteX}
+                    y1={PLOT_BOX.padTop}
+                    x2={geom.asymptoteX}
+                    y2={PLOT_BOX.height - PLOT_BOX.padBottom}
+                    stroke="#9F1239"
+                    strokeWidth="1.5"
+                    strokeDasharray="6 4"
+                  />
+                )}
+                <path d={geom.axisXPath} stroke="var(--theme-text-secondary)" strokeWidth="1.4" />
+                <path d={geom.axisYPath} stroke="var(--theme-text-secondary)" strokeWidth="1.4" />
+                {geom.xTicks.map((t) => (
+                  <text
+                    key={`tx-${t.value}`}
+                    x={t.pos}
+                    y={PLOT_BOX.height - 12}
+                    textAnchor="middle"
+                    fill="var(--theme-text-secondary)"
+                    fontSize="11"
+                    fontFamily="var(--theme-font-mono)"
+                  >
+                    {t.value}
+                  </text>
+                ))}
+                {geom.yTicks.map((t) => (
+                  <text
+                    key={`ty-${t.value}`}
+                    x={PLOT_BOX.padLeft - 10}
+                    y={t.pos + 4}
+                    textAnchor="end"
+                    fill="var(--theme-text-secondary)"
+                    fontSize="11"
+                    fontFamily="var(--theme-font-mono)"
+                  >
+                    {t.value}
+                  </text>
+                ))}
+                <text
+                  x={PLOT_BOX.width - 10}
+                  y={geom.origin.y - 8}
+                  textAnchor="end"
+                  fill="var(--theme-text-primary)"
+                  fontSize="12"
+                  fontWeight="600"
+                  fontFamily="var(--theme-font-mono)"
+                >
+                  {merged.plot.xLabel ?? 'x'}
+                </text>
+                <text
+                  x={geom.origin.x + 10}
+                  y={PLOT_BOX.padTop + 10}
+                  textAnchor="start"
+                  fill="var(--theme-text-primary)"
+                  fontSize="12"
+                  fontWeight="600"
+                  fontFamily="var(--theme-font-mono)"
+                >
+                  {merged.plot.yLabel ?? 'f(x)'}
+                </text>
+                <motion.path
+                  d={geom.curvePath}
+                  fill="none"
+                  stroke="var(--theme-accent)"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                  initial={instant ? false : { pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: instant ? 0 : 0.9, ease: [0.22, 1, 0.36, 1] }}
+                />
+                {geom.keyPoints.map((kp) => {
+                  const color = kp.kind === 'extremum' ? '#9F1239' : '#0F766E';
+                  const labelOffsetY = kp.y < 140 ? -12 : 18;
+                  return (
+                    <g key={kp.id}>
+                      <circle cx={kp.x} cy={kp.y} r="5" fill="var(--theme-background)" stroke={color} strokeWidth="2.5" />
+                      <text x={kp.x} y={kp.y + labelOffsetY} textAnchor="middle" fill={color} fontSize="11" fontWeight="600">
+                        {kp.label}
+                      </text>
+                    </g>
+                  );
+                })}
+              </svg>
+            )}
+
+            <p
+              className="font-sans text-[12.5px] leading-[1.5] border-t pt-2.5"
+              style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-secondary)' }}
+            >
+              {merged.subtitle}
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={instant ? false : { opacity: 0, x: 14 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: instant ? 0 : 0.52, delay: instant ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="col-span-6"
+          >
+            <LiveFormulaInspector
+              title={merged.formulaTitle}
+              equationTag={merged.equationTag}
+              parts={merged.formulaParts}
+              terms={merged.formulaTerms}
+              stepSync
+              printMode={printMode}
+            />
+          </motion.div>
+        </div>
+
+        <FootnoteReferenceBar
+          sectionTag={merged.sectionTag}
+          references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
+        />
+      </section>
+    </SlideThemeProvider>
   );
 }

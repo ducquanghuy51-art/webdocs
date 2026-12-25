@@ -6,7 +6,7 @@ import {
   type TraceTableViewProps as BaseTraceTableViewProps,
 } from '@webdocs/domain-visuals/code';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideTraceTableProps = Omit<BaseTraceTableViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideTraceTable: React.FC<SlideTraceTableProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseTraceTableView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

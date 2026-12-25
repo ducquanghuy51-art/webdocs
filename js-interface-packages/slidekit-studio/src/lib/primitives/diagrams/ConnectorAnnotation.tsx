@@ -4,9 +4,8 @@ import { useEffect, type ReactNode } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SvgPathDraw } from '../../primitives/animation/SvgPathDraw';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
+import { useSlideTheme } from '../../core/tokens';
 import type { ConnectorAnnotationItem } from './types';
-import type { PrimitiveSurface } from '../shared/types';
 import { buildConnectorCurve } from './utils';
 
 export interface ConnectorAnnotationProps {
@@ -22,8 +21,6 @@ export interface ConnectorAnnotationProps {
   stepSync?: boolean;
   /** Explicit 1-based step override. */
   activeStep?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'blueprint'`. */
-  surface?: PrimitiveSurface;
   /** Forces full static render for PDF/print export. */
   printMode?: boolean;
   className?: string;
@@ -40,7 +37,6 @@ export function ConnectorAnnotation({
   children,
   stepSync = false,
   activeStep: activeStepProp,
-  surface = 'blueprint',
   printMode: printModeProp,
   className = '',
 }: ConnectorAnnotationProps) {
@@ -48,7 +44,7 @@ export function ConnectorAnnotation({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'blueprint');
+  const theme = useSlideTheme();
 
   useEffect(() => {
     if (!stepSync || !isWithinDeck) return;
@@ -67,9 +63,8 @@ export function ConnectorAnnotation({
     <div
       data-testid="connector-annotation"
       data-primitive="connector-annotation"
-      data-surface={tokens.surface}
       style={{
-        fontFamily: tokens.fontBody,
+        fontFamily: theme.fonts.body,
       }}
       className={`relative w-full ${className}`}
     >
@@ -87,7 +82,7 @@ export function ConnectorAnnotation({
           const itemStep = ann.step ?? idx + 1;
           const isVisible = !hasFocus || itemStep <= effectiveStep;
           const kind = ann.kind ?? 'curved';
-          const color = ann.color ?? tokens.accent;
+          const color = ann.color ?? theme.colors.accent;
           const geom = buildConnectorCurve(ann.from, ann.to, kind);
           const showArrow = ann.arrowEnd ?? kind !== 'brace';
           const showDot = ann.dotStart ?? kind !== 'brace';
@@ -134,7 +129,7 @@ export function ConnectorAnnotation({
                   cy={ann.from.y}
                   r={3.5}
                   fill={color}
-                  stroke={tokens.panelBg}
+                  stroke={theme.colors.surface}
                   strokeWidth="1.2"
                 />
               )}
@@ -153,12 +148,12 @@ export function ConnectorAnnotation({
                   y={labelY}
                   textAnchor="middle"
                   fill={color}
-                  stroke={tokens.panelBg}
+                  stroke={theme.colors.surface}
                   strokeWidth="3.5"
                   paintOrder="stroke"
                   fontSize="10.5"
                   fontWeight="600"
-                  fontFamily="JetBrains Mono, monospace"
+                  fontFamily={theme.fonts.mono}
                 >
                   {ann.label}
                 </text>

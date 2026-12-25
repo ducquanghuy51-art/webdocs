@@ -82,7 +82,7 @@ export const SplitFrameDemo: React.FC = () => {
             </div>
             <div style={{fontSize: 26,
   color: theme.colors.textSecondary,
-  lineHeight: theme.typography.lineHeightRatio}}>
+  lineHeight: theme.typography.lineHeights.body}}>
               Hỗ trợ header/footer,
   đường chia gradient,
   bề mặt glass/card,
@@ -166,7 +166,7 @@ export const SlideFrameDemo: React.FC = () => {
   gap: 12,
   fontSize: isPortrait ? 22 : 26,
   color: theme.colors.textSecondary,
-  lineHeight: theme.typography.lineHeightRatio,
+  lineHeight: theme.typography.lineHeights.body,
   }}
           >
             <strong style={{color: theme.colors.textPrimary}}>Tự động lo trọn bộ khung slide:</strong>
@@ -294,7 +294,7 @@ export const ComparisonFrameDemo: React.FC = () => {
   \Delta x" fontSize={isPortrait ? 26 : 34} />
                   <span style={{fontSize: isPortrait ? 20 : 24,
   color: theme.colors.textSecondary,
-  lineHeight: theme.typography.lineHeightRatio}}>
+  lineHeight: theme.typography.lineHeights.body}}>
                     Cần dựng đường phụ và chỉ xấp xỉ được với đường cong phi tuyến.
                   </span>
                 </div>
@@ -314,7 +314,7 @@ export const ComparisonFrameDemo: React.FC = () => {
   dx" fontSize={isPortrait ? 26 : 34} />
                   <span style={{fontSize: isPortrait ? 20 : 24,
   color: theme.colors.textSecondary,
-  lineHeight: theme.typography.lineHeightRatio}}>
+  lineHeight: theme.typography.lineHeights.body}}>
                     Tính chính xác tuyệt đối chỉ qua hai giá trị nguyên hàm tại cận.
                   </span>
                 </div>

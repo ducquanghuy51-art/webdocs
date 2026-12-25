@@ -2,7 +2,7 @@ import React from 'react';
 import {
   useVideoTheme,
   useSafeFrame,
-  ACADEMIC_PAPER_THEME,
+  VIDEO_THEMES,
   VideoThemeProvider,
 } from '@lib/core';
 import {
@@ -200,7 +200,7 @@ export const BlueprintGridBackdropDemo: React.FC = () => {
   const variant: 'polar' | 'horizon-3d' | 'graph-paper' =
     frame < 60 ? 'polar' : frame < 120 ? 'horizon-3d' : 'graph-paper';
   const activeTheme =
-    variant === 'graph-paper' ? ACADEMIC_PAPER_THEME : baseTheme;
+    variant === 'graph-paper' ? VIDEO_THEMES.editorial : baseTheme;
 
   return (
     <VideoThemeProvider theme={activeTheme}>
@@ -251,7 +251,7 @@ export const BlueprintGridBackdropDemo: React.FC = () => {
           />
           <div style={{fontSize: 19,
   color: activeTheme.colors.textMuted}}>
-            Cycles polar (0–59) · horizon-3d (60–119) · graph-paper on ACADEMIC_PAPER_THEME (120–179)
+            Cycles polar (0–59) · horizon-3d (60–119) · graph-paper on Editorial (120–179)
           </div>
         </GlassSurface>
       </VideoStageLayout>
@@ -387,7 +387,7 @@ export const BackdropStageDemo: React.FC = () => {
   frame) / 30) % BACKDROP_STAGE_PRESET_CYCLE.length;
   const preset = BACKDROP_STAGE_PRESET_CYCLE[presetIndex];
   const activeTheme =
-    preset === 'academic-notebook' ? ACADEMIC_PAPER_THEME : baseTheme;
+    preset === 'academic-notebook' ? VIDEO_THEMES.editorial : baseTheme;
 
   return (
     <VideoThemeProvider theme={activeTheme}>

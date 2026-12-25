@@ -2,9 +2,8 @@
 
 import type { CSSProperties, ReactNode } from 'react';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
+import { useSlideTheme } from '../../core/tokens';
 import type { MediaMaskShape } from './types';
-import type { PrimitiveSurface } from '../shared/types';
 import { resolveAspectRatioValue, type DiagramAspectRatio } from '../shared/utils';
 
 export interface MediaMaskFrameProps {
@@ -24,8 +23,6 @@ export interface MediaMaskFrameProps {
   caption?: string;
   /** Optional photo/artwork credit aligned right. */
   credit?: string;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   className?: string;
@@ -64,33 +61,31 @@ export function MediaMaskFrame({
   zoom = 1,
   caption,
   credit,
-  surface = 'editorial',
   morphId,
   className = '',
 }: MediaMaskFrameProps) {
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
   const resolvedRatio =
     shape === 'circle'
       ? '1 / 1'
       : aspectRatio === 'golden'
         ? '1.618 / 1'
         : resolveAspectRatioValue(aspectRatio);
-  const shapeStyle = getShapeStyle(shape, tokens.radiusPx);
+  const shapeStyle = getShapeStyle(shape, theme.radius.md);
 
   const figure = (
     <figure
       data-testid="media-mask-frame"
       data-primitive="media-mask-frame"
-      data-surface={tokens.surface}
       data-shape={shape}
-      style={{ fontFamily: tokens.fontBody }}
+      style={{ fontFamily: theme.fonts.body }}
       className={`w-full flex flex-col gap-2 ${className}`}
     >
       <div
         style={{
           aspectRatio: resolvedRatio,
-          backgroundColor: tokens.panelElevatedBg,
-          borderColor: tokens.border,
+          backgroundColor: theme.colors.surfaceElevated,
+          borderColor: theme.colors.border,
           ...shapeStyle,
         }}
         className={`relative w-full overflow-hidden border ${
@@ -114,13 +109,13 @@ export function MediaMaskFrame({
       {(caption || credit) && (
         <figcaption className="flex items-baseline justify-between gap-3 px-0.5">
           {caption && (
-            <span style={{ color: tokens.inkSecondary }} className="text-[11.5px] leading-snug">
+            <span style={{ color: theme.colors.textSecondary }} className="text-[11.5px] leading-snug">
               {caption}
             </span>
           )}
           {credit && (
             <span
-              style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+              style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
               className="text-[10.5px] shrink-0"
             >
               {credit}

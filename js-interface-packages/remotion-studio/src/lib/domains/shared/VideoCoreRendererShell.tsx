@@ -41,8 +41,6 @@ export const VideoCoreRendererShell: React.FC<VideoCoreRendererShellProps> = ({
     startFrame: startFrame + beatDelayFrames,
     durationFrames,
   });
-  const resolvedTheme: VisualThemeInput =
-    theme ?? (videoTheme.mode === 'light' ? 'remotion-light' : 'remotion-dark');
   const resolvedLatexMode = (data.latexMode as DomainLatexMode | undefined) ?? latexMode;
   const Renderer = getCoreRenderer(component);
 
@@ -59,7 +57,7 @@ export const VideoCoreRendererShell: React.FC<VideoCoreRendererShellProps> = ({
     >
       <Renderer
         {...data}
-        theme={resolvedTheme}
+        theme={theme ?? videoTheme.id}
         medium="video"
         progress={resolvedProgress}
         latexMode={resolvedLatexMode}

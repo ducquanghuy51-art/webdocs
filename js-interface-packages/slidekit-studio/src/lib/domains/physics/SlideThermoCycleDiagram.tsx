@@ -6,7 +6,7 @@ import {
   type ThermoCycleDiagramViewProps as BaseThermoCycleDiagramViewProps,
 } from '@webdocs/domain-visuals/physics';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideThermoCycleDiagramProps = Omit<BaseThermoCycleDiagramViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideThermoCycleDiagram: React.FC<SlideThermoCycleDiagramProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseThermoCycleDiagramView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

@@ -52,7 +52,6 @@ export const CalcUnitCircle: React.FC<CalcUnitCircleProps> = ({
 
   const currentAngle = fromAngle + (toAngle - fromAngle) * progress;
   const angleDeg = (currentAngle * 180) / Math.PI;
-  const resolvedTheme = theme.mode === 'light' ? 'remotion-light' : 'remotion-dark';
 
   return (
     <div
@@ -71,7 +70,7 @@ export const CalcUnitCircle: React.FC<CalcUnitCircleProps> = ({
         pointLabel={pointLabel}
         width={width}
         height={height}
-        theme={resolvedTheme}
+        theme={theme.id}
         medium="video"
       />
     </div>

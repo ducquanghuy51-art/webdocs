@@ -7,12 +7,6 @@ import {
   getPrimitivesByCategory,
 } from '../../../src/lib/primitives/shared/registry';
 import {
-  PRIMITIVE_SURFACE_LIST,
-  PRIMITIVE_SURFACE_TOKENS,
-  getEffectivePrimitiveTokens,
-  resolvePrimitiveTokens,
-} from '../../../src/lib/primitives/shared/tokens';
-import {
   buildAreaPath,
   buildLinearPath,
   buildMonotoneSplinePath,
@@ -92,28 +86,6 @@ test('resolveAspectRatioValue converts ratio tokens cleanly', () => {
   assert.equal(resolveAspectRatioValue('4/3'), '4 / 3');
   assert.equal(resolveAspectRatioValue(1.5), '1.5');
   assert.equal(resolveAspectRatioValue('auto'), undefined);
-});
-
-test('surface tokens define complete WCAG palettes for editorial, kinetic, and blueprint', () => {
-  assert.deepEqual(PRIMITIVE_SURFACE_LIST, ['editorial', 'kinetic', 'blueprint']);
-  assert.equal(resolvePrimitiveTokens('inherit'), null);
-  assert.equal(resolvePrimitiveTokens(undefined), null);
-
-  for (const surface of PRIMITIVE_SURFACE_LIST) {
-    const tokens = resolvePrimitiveTokens(surface);
-    assert.ok(tokens, `Expected tokens for ${surface}`);
-    assert.equal(tokens.surface, surface);
-    assert.equal(tokens.seriesPalette.length, 5);
-    assert.ok(tokens.inkPrimary.length > 0);
-    assert.ok(tokens.accent.length > 0);
-    assert.ok(tokens.syntax.keyword.length > 0);
-    assert.ok(tokens.radiusPx >= 2);
-  }
-
-  assert.equal(PRIMITIVE_SURFACE_TOKENS.kinetic.isDark, true);
-  assert.equal(PRIMITIVE_SURFACE_TOKENS.editorial.isDark, false);
-  assert.equal(PRIMITIVE_SURFACE_TOKENS.blueprint.isDark, false);
-  assert.equal(getEffectivePrimitiveTokens('inherit', 'blueprint').surface, 'blueprint');
 });
 
 test('tokenizeCodeLine classifies TypeScript, Python, SQL, and Vietnamese UTF-8 text accurately', () => {
