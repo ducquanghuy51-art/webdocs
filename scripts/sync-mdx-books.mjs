@@ -4,6 +4,7 @@
 // Không đổi số phiên bản của mdx-book; không commit, không push.
 import { FASTDOCS, MDX_BOOK, STATE_FILE, fs, mdxBookFingerprint, mdxBooksIsStale, mdxBooksVersionInFastdocs, path, readJson, run } from "./common.mjs";
 import { spawnSync } from "node:child_process";
+import { updateLock } from "./fastdocs-lock.mjs";
 
 export function syncMdxBooks({ force = false } = {}) {
   if (!force && !mdxBooksIsStale()) {
@@ -38,6 +39,7 @@ export function syncMdxBooks({ force = false } = {}) {
     return 1;
   }
   if (next !== raw) fs.writeFileSync(pkgFile, next);
+  updateLock(FASTDOCS, tgz);
 
   const targetPkgDir = path.join(FASTDOCS, "node_modules", "mdx-books");
   if (fs.existsSync(targetPkgDir)) {

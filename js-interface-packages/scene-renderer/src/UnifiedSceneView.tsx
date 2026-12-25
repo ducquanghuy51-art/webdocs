@@ -1,17 +1,17 @@
 import { useMemo, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import katex from 'katex';
 import type { HitTestResult, ScenePrimitive } from 'fastcalc/types';
-import { hitTestUnifiedScene } from './hit-test';
-import { extractLatexOverlays } from './latex-overlay';
-import { computePrimitiveReveal, resolveScenePlayback } from './playback';
-import { normalizePrimitive } from './primitive';
-import { resolveUnifiedTheme } from './theme-bridge';
-import type { UnifiedSceneRendererProps } from './types';
+import { hitTestUnifiedScene } from './hit-test.js';
+import { extractLatexOverlays } from './latex-overlay.js';
+import { computePrimitiveReveal, resolveScenePlayback } from './playback.js';
+import { normalizePrimitive } from './primitive.js';
+import { resolveUnifiedTheme } from './theme-bridge.js';
+import type { UnifiedSceneRendererProps } from './types.js';
 import {
   normalizeViewportPadding,
   projectScenePoint,
   resolveSceneViewportMetrics,
-} from './viewport';
+} from './viewport.js';
 
 export function resolveScenePoint(
   scene: Parameters<typeof projectScenePoint>[0],

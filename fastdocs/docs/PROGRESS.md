@@ -1,6 +1,6 @@
 # Theo dõi Tiến độ Dự án `FastDocs`
 
-Cập nhật ngày 01/12/2026.  
+Cập nhật ngày 25/12/2026.  
 Quy tắc chuyển trạng thái: **Chỉ chuyển sang `Đã duyệt` sau khi hoàn tất đủ 4 điều kiện nghiệm thu trong [AGENTS.md](../AGENTS.md) và được người dùng xác nhận trực tiếp.**
 
 ---
@@ -11,6 +11,7 @@ Quy tắc chuyển trạng thái: **Chỉ chuyển sang `Đã duyệt` sau khi h
 - **Giai đoạn 1 — Triển khai Kỹ thuật (M0 → M5)**: `6 / 6 mốc đã duyệt` (Hoàn thành M0–M5; sẵn sàng triển khai SOP 4 lên hạ tầng thật).
 - **Nhánh ngoài lộ trình — Gắn thư viện mdx-books (M6.1 của dự án mdx-book, 02/12/2026)**: `Đã duyệt` (người dùng xác nhận 02/12/2026). Trình đọc sách đã đăng chạy bằng `mdx-books` qua cổng đọc, nơi lưu là thư mục máy, chưa Supabase. Xem [kế hoạch](./plans/plan-mdx-books_2026-12-02_gan-thu-vien-mdx-books.md).
 - **Chế độ "Lật trang" ở phòng đọc sách mdx-books (07/12/2026)**: `Đã duyệt` (người dùng xác nhận Đạt 07/12/2026). Gắn mdx-books 0.34.1; thêm nút "Lật trang" vào thanh công cụ `MdxReaderShell.tsx` (chỉ sách đăng bằng mdx-books, sách cũ không có). Lựa chọn lưu theo máy ở khóa `mdx-books.view`. AI đã kiểm trên trình duyệt: bật/tắt, số trang "1 / 4", nhớ khi tải lại; `tsc` và 62 test đạt; chưa chạy `next build`, chưa thử điện thoại.
+- **Phông `EB Garamond` lưu trong kho (25/12/2026)**: `Chờ người dùng xác nhận`. `next build` hỏng vì Google đổi đường dẫn phông. Hai tệp trong `src/app/fonts/` (đứng, nghiêng, độ đậm 500–700, đủ chữ Việt) thay cho việc tải lúc build. `Be Vietnam Pro` và `JetBrains Mono` vẫn tải từ Google khi build.
 
 ---
 
