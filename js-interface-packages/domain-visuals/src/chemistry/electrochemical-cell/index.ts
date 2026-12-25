@@ -1,2 +1,3 @@
 export { ElectrochemicalCellView } from './view.js';
-export type { ElectrochemicalCellViewProps } from './types.js';
+export { electrochemicalCellProfile } from './catalog.js';
+export type { ElectrochemicalCellData, ElectrochemicalCellViewProps } from './types.js';

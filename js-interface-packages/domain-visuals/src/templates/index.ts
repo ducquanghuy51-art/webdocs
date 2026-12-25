@@ -239,7 +239,7 @@ export const CANONICAL_TEMPLATE_SAMPLES: Readonly<Record<string, CanonicalTempla
       reactantsEnergy: 60,
       activationEnergy: 45,
       productsEnergy: 22,
-      showCatalyzed: true,
+      catalyzedActivationEnergy: 28,
     },
   },
   'chemistry-molecular': {
@@ -252,9 +252,9 @@ export const CANONICAL_TEMPLATE_SAMPLES: Readonly<Record<string, CanonicalTempla
     domainComponentId: 'MoleculeDiagramView',
     domainPayload: {
       atoms: [
-        { id: 'o1', symbol: 'O', x: -58, y: 0 },
-        { id: 'c1', symbol: 'C', x: 0, y: 0 },
-        { id: 'o2', symbol: 'O', x: 58, y: 0 },
+        { id: 'o1', element: 'O', x: -58, y: 0 },
+        { id: 'c1', element: 'C', x: 0, y: 0 },
+        { id: 'o2', element: 'O', x: 58, y: 0 },
       ],
       bonds: [
         { from: 'o1', to: 'c1', order: 2 },

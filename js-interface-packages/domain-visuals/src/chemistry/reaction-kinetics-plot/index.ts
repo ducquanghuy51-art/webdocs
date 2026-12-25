@@ -1,2 +1,9 @@
 export { ReactionKineticsPlotView } from './view.js';
-export type { KineticsSeries, ReactionKineticsPlotViewProps } from './types.js';
+export { reactionKineticsPlotProfile } from './catalog.js';
+export type {
+  KineticsPoint,
+  KineticsSeries,
+  ReactionKineticsPlotData,
+  ReactionKineticsPlotViewProps,
+  ReactionOrder,
+} from './types.js';
