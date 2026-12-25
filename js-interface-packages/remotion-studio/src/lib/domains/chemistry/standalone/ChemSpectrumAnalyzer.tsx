@@ -221,7 +221,7 @@ export const ChemSpectrumAnalyzer: React.FC<ChemSpectrumAnalyzerProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -345,7 +345,7 @@ export const ChemSpectrumAnalyzer: React.FC<ChemSpectrumAnalyzerProps> = ({
               const px = toX(pk.position);
               const troughY = toY(Math.max(6, 97 - pk.intensity * 0.9));
               const lblY = Math.min(plotBottom - 16, troughY + 22);
-              const col = pk.highlight ? theme.colors.warning : (pk.color ?? theme.colors.textPrimary);
+              const col = pk.highlight ? theme.colors.tones.warning.ink : (pk.color ?? theme.colors.textPrimary);
               return (
                 <g key={`irlbl-${idx}`} opacity={sweepProgress}>
                   <circle cx={px} cy={troughY} r={4.5} fill={col} />
@@ -376,11 +376,11 @@ export const ChemSpectrumAnalyzer: React.FC<ChemSpectrumAnalyzerProps> = ({
             const col =
               pk.color ??
               (isMol
-                ? theme.colors.danger
+                ? theme.colors.tones.danger.ink
                 : isBase
-                  ? theme.colors.success
+                  ? theme.colors.tones.success.ink
                   : pk.highlight
-                    ? theme.colors.warning
+                    ? theme.colors.tones.warning.ink
                     : theme.colors.accent);
             return (
               <g key={`ms-${idx}`}>
@@ -461,7 +461,7 @@ export const ChemSpectrumAnalyzer: React.FC<ChemSpectrumAnalyzerProps> = ({
             width={plotW}
             height={stripH}
             rx={8}
-            fill={lineKind === 'emission' ? theme.colors.surfaceCode : `url(#${rainbowGradId})`}
+            fill={lineKind === 'emission' ? theme.colors.codeBackground : `url(#${rainbowGradId})`}
             stroke={theme.colors.border}
             strokeWidth={2}
           />
@@ -469,7 +469,7 @@ export const ChemSpectrumAnalyzer: React.FC<ChemSpectrumAnalyzerProps> = ({
             const px = toX(pk.position);
             const [r, g, b] = wavelengthToRgb(pk.position);
             const glowCol = `rgba(${r}, ${g}, ${b}, 0.38)`;
-            const lineCol = lineKind === 'emission' ? `rgb(${r}, ${g}, ${b})` : theme.colors.surfaceCode;
+            const lineCol = lineKind === 'emission' ? `rgb(${r}, ${g}, ${b})` : theme.colors.codeBackground;
             const strokeW = Math.max(2.5, (pk.width ?? 4) * 0.85);
             return (
               <g key={`aline-${idx}`} opacity={revealFactor}>
@@ -530,7 +530,7 @@ export const ChemSpectrumAnalyzer: React.FC<ChemSpectrumAnalyzerProps> = ({
             x={toX(xv)}
             y={plotBottom + 24}
             fontSize={16}
-            color={theme.colors.textMuted}
+            color={theme.colors.textSecondary}
           />
         </g>
       ))}
@@ -551,7 +551,7 @@ export const ChemSpectrumAnalyzer: React.FC<ChemSpectrumAnalyzerProps> = ({
               x={padLeft - 14}
               y={toY(yv)}
               fontSize={15}
-              color={theme.colors.textMuted}
+              color={theme.colors.textSecondary}
               anchor="end"
             />
           </g>

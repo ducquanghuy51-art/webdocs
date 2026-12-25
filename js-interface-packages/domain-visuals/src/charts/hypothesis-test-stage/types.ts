@@ -1,13 +1,21 @@
 import type { DomainVisualBaseProps } from '../../theme.js';
 
-export interface HypothesisTestStageViewProps extends DomainVisualBaseProps {
+export type HypothesisTails = 'two-tailed' | 'right-tailed' | 'left-tailed';
+
+export interface HypothesisTestStageData {
   readonly h0?: string;
   readonly h1?: string;
+  /** Bỏ trống thì viết z, hoặc t khi có `degreesOfFreedom`. */
   readonly statisticLabel?: string;
   readonly statisticValue: number;
-  /** Giá trị tới hạn dương (kiểm định hai phía dùng ±critical). */
-  readonly criticalValue: number;
-  readonly pValue?: number;
+  /** Bậc tự do của phân phối Student; bỏ trống thì dùng phân phối chuẩn tắc. */
+  readonly degreesOfFreedom?: number;
   readonly alpha?: number;
-  readonly tails?: 'two' | 'right' | 'left' | 'two-tailed' | 'right-tailed' | 'left-tailed';
+  readonly tails?: HypothesisTails;
+  /** Mốc của miền bác bỏ trên trục: âm khi kiểm định phía trái. Bỏ trống thì hình tự tính. */
+  readonly criticalValue?: number;
+  /** Bỏ trống thì hình tự tính. */
+  readonly pValue?: number;
 }
+
+export interface HypothesisTestStageViewProps extends DomainVisualBaseProps, HypothesisTestStageData {}

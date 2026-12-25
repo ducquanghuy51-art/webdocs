@@ -134,8 +134,8 @@ export interface BookDocument {
   formatVersion: number;
   id: string;
   title: string;
-  /** Chỉ ghi khi sách dùng giao diện khác `classic`; vắng nghĩa là `classic`. */
-  theme?: Exclude<BookThemeId, "classic">;
+  /** Chỉ ghi khi sách dùng giao diện khác `editorial`; vắng nghĩa là `editorial`. */
+  theme?: BookThemeId;
   subtitle?: string;
   authors?: string[];
   /** Lời giới thiệu, mỗi phần tử một đoạn chữ trơn. */

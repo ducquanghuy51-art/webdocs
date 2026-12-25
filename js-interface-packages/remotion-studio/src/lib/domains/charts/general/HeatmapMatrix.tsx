@@ -135,7 +135,7 @@ export const HeatmapMatrix: React.FC<HeatmapMatrixProps> = ({
     }
     if (colorScale === 'diverging') {
       return {
-        low: theme.colors.danger,
+        low: theme.colors.tones.danger.ink,
         mid: baseSurface,
         high: theme.colors.accent,
       };
@@ -144,8 +144,8 @@ export const HeatmapMatrix: React.FC<HeatmapMatrixProps> = ({
       return {
         low: baseSurface,
         mid: baseSurface,
-        high: theme.colors.success,
-        offDiagHigh: theme.colors.danger,
+        high: theme.colors.tones.success.ink,
+        offDiagHigh: theme.colors.tones.danger.ink,
       };
     }
     return {
@@ -164,7 +164,7 @@ export const HeatmapMatrix: React.FC<HeatmapMatrixProps> = ({
       const t = Math.max(0.08, Math.min(1, norm));
       return r === c
         ? lerpRgbColor(palette.low, palette.high, t)
-        : lerpRgbColor(palette.low, palette.offDiagHigh ?? theme.colors.danger, norm * 0.85);
+        : lerpRgbColor(palette.low, palette.offDiagHigh ?? theme.colors.tones.danger.ink, norm * 0.85);
     }
     if (colorScale === 'diverging' || (typeof colorScale === 'object' && colorScale.midColor)) {
       const mid = (resolvedMin + resolvedMax) / 2;
@@ -204,7 +204,7 @@ export const HeatmapMatrix: React.FC<HeatmapMatrixProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -220,11 +220,12 @@ export const HeatmapMatrix: React.FC<HeatmapMatrixProps> = ({
 
       {title && (
         <text
+          fontFamily={theme.fonts.display}
           x={width / 2}
           y={36}
           fill={theme.colors.textPrimary}
           fontSize={26}
-          fontWeight={700}
+          fontWeight={theme.fonts.displayWeight}
           textAnchor="middle"
         >
           {title}
@@ -237,7 +238,7 @@ export const HeatmapMatrix: React.FC<HeatmapMatrixProps> = ({
           y={hasTitle ? 72 : 34}
           fill={theme.colors.textSecondary}
           fontSize={19}
-          fontWeight={700}
+          fontWeight={600}
           textAnchor="middle"
         >
           {xAxisTitle}
@@ -250,7 +251,7 @@ export const HeatmapMatrix: React.FC<HeatmapMatrixProps> = ({
           y={padTop + gridH / 2}
           fill={theme.colors.textSecondary}
           fontSize={19}
-          fontWeight={700}
+          fontWeight={600}
           textAnchor="middle"
           transform={`rotate(-90 32 ${padTop + gridH / 2})`}
         >
@@ -337,7 +338,7 @@ export const HeatmapMatrix: React.FC<HeatmapMatrixProps> = ({
             theme.mode === 'dark' ? theme.colors.textPrimary : theme.colors.textOnAccent;
           const textColor =
             val === null
-              ? theme.colors.textMuted
+              ? theme.colors.textSecondary
               : isBrightColor(fill)
                 ? darkContrastText
                 : lightContrastText;
@@ -353,7 +354,7 @@ export const HeatmapMatrix: React.FC<HeatmapMatrixProps> = ({
                 height={Math.max(4, cellH - 4)}
                 rx={8}
                 fill={fill}
-                stroke={hl ? (hl.color ?? theme.colors.warning) : theme.colors.borderSubtle}
+                stroke={hl ? (hl.color ?? theme.colors.tones.warning.ink) : theme.colors.borderSubtle}
                 strokeWidth={hl ? 3.5 : 1.5}
               />
               {showValues && (
@@ -362,7 +363,7 @@ export const HeatmapMatrix: React.FC<HeatmapMatrixProps> = ({
                   y={y + cellH / 2 + cellFontSize * 0.34}
                   fill={textColor}
                   fontSize={cellFontSize}
-                  fontWeight={700}
+                  fontWeight={600}
                   textAnchor="middle"
                   style={{fontVariantNumeric: 'tabular-nums'}}
                 >
@@ -402,7 +403,7 @@ export const HeatmapMatrix: React.FC<HeatmapMatrixProps> = ({
             <text
               x={28}
               y={gridH / 2 + 5}
-              fill={theme.colors.textMuted}
+              fill={theme.colors.textSecondary}
               fontSize={16}
               style={{fontVariantNumeric: 'tabular-nums'}}
             >

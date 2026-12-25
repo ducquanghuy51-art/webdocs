@@ -6,7 +6,6 @@ export {
 export {
   SplitSlideLayout,
   type SplitSlideLayoutProps,
-  type SplitSlideRatio,
 } from './split';
 export {
   GridSlideLayout,
@@ -14,7 +13,6 @@ export {
 } from './grid';
 export {
   ComparisonSlideLayout,
-  type ComparisonSlideColumn,
   type ComparisonSlideLayoutProps,
 } from './comparison';
 export {

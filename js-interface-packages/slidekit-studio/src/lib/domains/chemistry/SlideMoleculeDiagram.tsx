@@ -6,7 +6,7 @@ import {
   type MoleculeDiagramViewProps as BaseMoleculeDiagramViewProps,
 } from '@webdocs/domain-visuals/chemistry';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideMoleculeDiagramProps = Omit<BaseMoleculeDiagramViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideMoleculeDiagram: React.FC<SlideMoleculeDiagramProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseMoleculeDiagramView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

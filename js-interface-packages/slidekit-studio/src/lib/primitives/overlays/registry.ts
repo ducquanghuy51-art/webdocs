@@ -1,5 +1,5 @@
 import type {
-  CalloutBoxProps,
+  SlideCalloutProps,
   FootnoteReferenceBarProps,
   QuotePullBlockProps,
   StepItemProps,
@@ -14,7 +14,6 @@ export const stepItemEntry: PrimitiveRegistryEntry<any> = {
   title: 'Step Choreography Wrapper',
   category: 'core',
   origin: 'both',
-  recommendedSurfaces: ['editorial', 'kinetic', 'blueprint'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: false,
@@ -35,34 +34,31 @@ export const stepItemEntry: PrimitiveRegistryEntry<any> = {
     }>\n  Nội dung bước ${props.order}\n</StepItem>`,
 };
 
+function calloutAttrs({ tone = 'neutral', title }: SlideCalloutProps): string {
+  return typeof title === 'string' ? `tone="${tone}" title={${JSON.stringify(title)}}` : `tone="${tone}"`;
+}
+
 export const calloutBoxEntry: PrimitiveRegistryEntry<any> = {
   id: 'callout-box',
-  componentName: 'CalloutBox',
-  title: 'Editorial Callout Block',
+  componentName: 'SlideCallout',
+  title: 'Hộp ghi chú',
   category: 'media',
   origin: 'academic',
-  recommendedSurfaces: ['editorial', 'blueprint', 'kinetic'],
-  supportsStepSync: false,
+  supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
-  summary: 'Hộp nhấn ngữ nghĩa (Definition, Intuition, Warning, Insight, Note) chuẩn sách Thụy Sĩ với thanh tiêu đề hairline, không dùng border-l-4.',
-  tags: ['callout', 'definition', 'intuition', 'warning', 'editorial'],
+  summary: 'Năm sắc thái (ghi chú, cần nhớ, mẹo, lưu ý, sai lầm thường gặp), mỗi sắc thái có biểu tượng và nhãn riêng.',
+  tags: ['callout', 'note', 'warning', 'tone'],
   defaultProps: {
-    kind: 'definition',
-    title: 'Bất biến Vòng lặp (Loop Invariant)',
+    tone: 'info',
+    title: 'Bất biến vòng lặp',
     reference: 'Định nghĩa 2.1',
-    surface: 'editorial',
-    children:
-      'Một vị từ logic P(i) được gọi là bất biến nếu P(0) đúng trước vòng lặp và P(k) ⇒ P(k+1) bảo toàn sau mỗi bước lặp.',
-  } satisfies CalloutBoxProps,
-  buildJsxSnippet: (props: CalloutBoxProps) =>
-    `<CalloutBox\n  kind="${props.kind ?? 'insight'}"\n  title="${escapeJsxString(
-      props.title ?? 'Điểm mấu chốt',
-    )}"\n  surface="${props.surface ?? 'editorial'}"\n>\n  ${escapeJsxString(String(props.children ?? ''))}\n</CalloutBox>`,
-  buildMdxSnippet: (props: CalloutBoxProps) =>
-    `<CalloutBox kind="${props.kind ?? 'insight'}" title="${escapeJsxString(
-      props.title ?? 'Điểm mấu chốt',
-    )}">\n  Nội dung nhấn mạnh\n</CalloutBox>`,
+    children: 'Vị từ đúng trước vòng lặp và vẫn đúng sau mỗi lần lặp.',
+  } satisfies SlideCalloutProps,
+  buildJsxSnippet: (props: SlideCalloutProps) =>
+    `<SlideCallout ${calloutAttrs(props)}>\n  ${escapeJsxString(String(props.children ?? ''))}\n</SlideCallout>`,
+  buildMdxSnippet: (props: SlideCalloutProps) =>
+    `<SlideCallout ${calloutAttrs(props)}>\n  ${escapeJsxString(String(props.children ?? ''))}\n</SlideCallout>`,
 };
 
 export const quotePullBlockEntry: PrimitiveRegistryEntry<any> = {
@@ -71,7 +67,6 @@ export const quotePullBlockEntry: PrimitiveRegistryEntry<any> = {
   title: 'Typographic Pull Quote',
   category: 'media',
   origin: 'keynote',
-  recommendedSurfaces: ['editorial', 'kinetic', 'blueprint'],
   supportsStepSync: false,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -83,12 +78,11 @@ export const quotePullBlockEntry: PrimitiveRegistryEntry<any> = {
     author: 'Edward R. Tufte',
     source: 'The Visual Display of Quantitative Information',
     align: 'left',
-    surface: 'editorial',
   } satisfies QuotePullBlockProps,
   buildJsxSnippet: (props: QuotePullBlockProps) =>
     `<QuotePullBlock\n  quote="${escapeJsxString(props.quote)}"\n  author="${escapeJsxString(
       props.author,
-    )}"\n  source="${escapeJsxString(props.source ?? '')}"\n  surface="${props.surface ?? 'editorial'}"\n/>`,
+    )}"\n  source="${escapeJsxString(props.source ?? '')}"\n/>`,
   buildMdxSnippet: (props: QuotePullBlockProps) =>
     `<QuotePullBlock quote="${escapeJsxString(props.quote)}" author="${escapeJsxString(
       props.author,
@@ -101,14 +95,12 @@ export const footnoteReferenceBarEntry: PrimitiveRegistryEntry<any> = {
   title: 'Academic Citation Footer',
   category: 'media',
   origin: 'academic',
-  recommendedSurfaces: ['editorial', 'blueprint', 'kinetic'],
   supportsStepSync: false,
   supportsMotionLineDraw: false,
   supportsMagicMove: false,
   summary: 'Dải chú thích học thuật neo đáy slide 1280×720 với đường kẻ hairline, chỉ số [1], [2] tabular-nums và nhãn học phần bên phải.',
   tags: ['footnote', 'citation', 'footer', 'academic', 'references'],
   defaultProps: {
-    surface: 'editorial',
     sectionTag: 'CS204 · Slide 12',
     references: [
       { id: 'f1', text: 'Cormen et al., Introduction to Algorithms, 4th Ed. (MIT Press, 2022).' },
@@ -116,9 +108,7 @@ export const footnoteReferenceBarEntry: PrimitiveRegistryEntry<any> = {
     ],
   } satisfies FootnoteReferenceBarProps,
   buildJsxSnippet: (props: FootnoteReferenceBarProps) =>
-    `<FootnoteReferenceBar\n  sectionTag="${escapeJsxString(props.sectionTag ?? '')}"\n  surface="${
-      props.surface ?? 'editorial'
-    }"\n  references={${JSON.stringify(props.references, null, 2)}}\n/>`,
+    `<FootnoteReferenceBar\n  sectionTag="${escapeJsxString(props.sectionTag ?? '')}"\n  references={${JSON.stringify(props.references, null, 2)}}\n/>`,
   buildMdxSnippet: (props: FootnoteReferenceBarProps) =>
     `<FootnoteReferenceBar references={${JSON.stringify(props.references)}} />`,
 };
@@ -129,7 +119,6 @@ export const sumiInkAnnotationEntry: PrimitiveRegistryEntry<any> = {
   title: 'Sumi-e Ink Emphasis',
   category: 'signature',
   origin: 'signature',
-  recommendedSurfaces: ['editorial', 'blueprint', 'kinetic'],
   supportsStepSync: true,
   supportsMotionLineDraw: true,
   supportsMagicMove: false,
@@ -137,13 +126,10 @@ export const sumiInkAnnotationEntry: PrimitiveRegistryEntry<any> = {
   tags: ['sumi-e', 'ink', 'calligraphy', 'emphasis', 'svg', 'signature'],
   defaultProps: {
     variant: 'underline',
-    surface: 'editorial',
     children: 'đại lượng bất biến',
   } satisfies SumiInkAnnotationProps,
   buildJsxSnippet: (props: SumiInkAnnotationProps) =>
-    `<SumiInkAnnotation variant="${props.variant ?? 'underline'}" surface="${
-      props.surface ?? 'editorial'
-    }">\n  ${escapeJsxString(String(props.children ?? 'từ khóa trọng tâm'))}\n</SumiInkAnnotation>`,
+    `<SumiInkAnnotation variant="${props.variant ?? 'underline'}">\n  ${escapeJsxString(String(props.children ?? 'từ khóa trọng tâm'))}\n</SumiInkAnnotation>`,
   buildMdxSnippet: (props: SumiInkAnnotationProps) =>
     `<SumiInkAnnotation variant="${props.variant ?? 'underline'}">${escapeJsxString(
       String(props.children ?? 'từ khóa trọng tâm'),

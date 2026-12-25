@@ -75,7 +75,7 @@ export const AlgTermGrouping: React.FC<AlgTermGroupingProps> = ({
         justifyContent: 'center',
         flexWrap: 'wrap',
         gap: 14,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >

@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookCollisionTrackProps = Omit<BaseCollisionTrackViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookCollisionTrack: FC<BookCollisionTrackProps> = ({ bookTheme, ...rest }) => {
-  return <BaseCollisionTrackView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseCollisionTrackView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

@@ -11,7 +11,7 @@ export interface BookCalloutProps {
 }
 
 const TONE_BORDER: Record<BookCalloutTone, string> = {
-  note: "var(--book-accent, #2563eb)",
+  note: "var(--theme-accent)",
   tip: "#059669",
   important: "#7c3aed",
   warning: "#d97706",
@@ -33,7 +33,7 @@ export function BookCallout({
       data-callout-tone={tone}
       style={{
         borderLeft: `4px solid ${TONE_BORDER[tone]}`,
-        background: "var(--book-surface-muted, #f8fafc)",
+        background: "var(--theme-code-background)",
         padding: "0.875rem 1.125rem",
         borderRadius: "0 0.375rem 0.375rem 0",
         ...style,

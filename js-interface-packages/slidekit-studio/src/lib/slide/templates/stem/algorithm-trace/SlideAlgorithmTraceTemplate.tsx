@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
 import type { AlgorithmTraceFrame } from '../../../../core/types';
 import { CodeBlock, FootnoteReferenceBar } from '../../../../primitives';
@@ -27,7 +27,7 @@ export interface SlideAlgorithmTraceTemplateProps {
   readonly fastGraphDemo?: boolean;
   readonly fastGraphSource?: string;
   readonly fastGraphTarget?: string;
-  readonly traceTable?: Omit<SlideTraceTableProps, 'slideStyle'>;
+  readonly traceTable?: Omit<SlideTraceTableProps, 'theme'>;
   readonly sourceCitation?: string;
   readonly sectionTag?: string;
   readonly theme?: CanonicalThemeId;
@@ -113,17 +113,15 @@ export function buildSlideAlgorithmTraceJsx(props: SlideAlgorithmTraceTemplatePr
 }
 
 export function SlideAlgorithmTraceTemplate(props: SlideAlgorithmTraceTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReduced = Boolean(useReducedMotion());
   const { currentStep, isWithinDeck, registerStep, printMode } = useSlideStep();
   const [manualFrame, setManualFrame] = useState(1);
 
   const merged = { ...slideAlgorithmTraceSampleProps, ...props };
-  const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
-  const surfaceKind = activeId === 'editorial' ? 'editorial' : activeId === 'blueprint' ? 'blueprint' : 'kinetic';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   const enableFastGraph = Boolean(
     props.fastGraphDemo || (props.fastGraphSource?.trim() && props.fastGraphTarget?.trim()),
@@ -134,12 +132,12 @@ export function SlideAlgorithmTraceTemplate(props: SlideAlgorithmTraceTemplatePr
       return computeFastGraphTrace({
         source: props.fastGraphSource?.trim() || undefined,
         target: props.fastGraphTarget?.trim() || undefined,
-        style: ctxTheme.legacyStyle,
+        theme: activeId,
       });
     } catch {
       return null;
     }
-  }, [enableFastGraph, props.fastGraphSource, props.fastGraphTarget, ctxTheme.legacyStyle]);
+  }, [enableFastGraph, props.fastGraphSource, props.fastGraphTarget, activeId]);
   const effectiveFrames = graphTrace ? graphTrace.frames : merged.frames;
 
   useEffect(() => {
@@ -158,193 +156,193 @@ export function SlideAlgorithmTraceTemplate(props: SlideAlgorithmTraceTemplatePr
   const instant = prefersReduced || printMode;
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={merged.title}
-      style={{ ...cssVars, backgroundColor: 'var(--slide-bg)', color: 'var(--slide-text)' }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[38px] pb-[32px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <header className="flex flex-col gap-1.5 border-b pb-3" style={{ borderColor: 'var(--slide-border)' }}>
-        <div className="flex items-baseline justify-between">
-          <span
-            className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em]"
-            style={{ color: 'var(--slide-accent)' }}
-          >
-            {merged.eyebrow}
-          </span>
-          <span
-            className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
-            style={{ color: 'var(--slide-muted)' }}
-          >
-            {merged.sectionCode} · TIME {merged.timeComplexity} · SPACE {merged.spaceComplexity}
-          </span>
-        </div>
-        <h1
-          className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[30px] leading-[1.16] tracking-[-0.02em] font-semibold`}
-          style={{ color: 'var(--slide-text)', textWrap: 'balance' }}
-        >
-          {merged.title}
-        </h1>
-      </header>
-
-      <div className="grid grid-cols-12 gap-7 items-stretch flex-1 py-4">
-        <div className="col-span-6 flex flex-col justify-between gap-3">
-          <CodeBlock
-            code={merged.code}
-            filename={merged.filename}
-            language={merged.language}
-            highlightLines={resolved.frame.codeLines}
-            surface={surfaceKind}
-            printMode={printMode}
-          />
-
-          <div
-            className="border px-4 py-3 flex items-center justify-between"
-            style={{ backgroundColor: 'var(--slide-surface)', borderColor: 'var(--slide-border)' }}
-          >
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={merged.title}
+        style={{ ...cssVars, backgroundColor: 'var(--theme-background)', color: 'var(--theme-text-primary)', fontFamily: 'var(--theme-font-body)' }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[38px] pb-[32px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
+      >
+        <header className="flex flex-col gap-1.5 border-b pb-3" style={{ borderColor: 'var(--theme-border)' }}>
+          <div className="flex items-baseline justify-between">
             <span
-              className="font-mono text-[11px] uppercase tracking-[0.12em]"
-              style={{ color: 'var(--slide-muted)' }}
+              className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em]"
+              style={{ color: 'var(--theme-accent)' }}
             >
-              ĐỘ PHỨC TẠP CHUẨN
+              {merged.eyebrow}
             </span>
-            <div className="flex items-center gap-5 font-mono text-[13px] font-bold tabular-nums">
-              <span style={{ color: 'var(--slide-accent)' }}>Time: {merged.timeComplexity}</span>
-              <span style={{ color: 'var(--slide-text)' }}>Space: {merged.spaceComplexity}</span>
+            <span
+              className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
+              {merged.sectionCode} · TIME {merged.timeComplexity} · SPACE {merged.spaceComplexity}
+            </span>
+          </div>
+          <h1
+            className="font-display text-[30px] leading-[1.16] tracking-[-0.02em] font-semibold"
+            style={{ color: 'var(--theme-text-primary)', textWrap: 'balance' }}
+          >
+            {merged.title}
+          </h1>
+        </header>
+
+        <div className="grid grid-cols-12 gap-7 items-stretch flex-1 py-4">
+          <div className="col-span-6 flex flex-col justify-between gap-3">
+            <CodeBlock
+              code={merged.code}
+              filename={merged.filename}
+              language={merged.language}
+              highlightLines={resolved.frame.codeLines}
+              printMode={printMode}
+            />
+
+            <div
+              className="border px-4 py-3 flex items-center justify-between"
+              style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
+            >
+              <span
+                className="font-mono text-[11px] uppercase tracking-[0.12em]"
+                style={{ color: 'var(--theme-text-secondary)' }}
+              >
+                ĐỘ PHỨC TẠP CHUẨN
+              </span>
+              <div className="flex items-center gap-5 font-mono text-[13px] font-bold tabular-nums">
+                <span style={{ color: 'var(--theme-accent)' }}>Time: {merged.timeComplexity}</span>
+                <span style={{ color: 'var(--theme-text-primary)' }}>Space: {merged.spaceComplexity}</span>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div
-          className="col-span-6 border p-5 flex flex-col justify-between gap-4"
-          style={{ backgroundColor: 'var(--slide-surface)', borderColor: 'var(--slide-border)' }}
-        >
-          {props.traceTable && <SlideTraceTable slideStyle={ctxTheme.legacyStyle} {...props.traceTable} />}
-          {graphTrace && (
-            <div
-              className="w-full h-[145px] border rounded p-1.5"
-              style={{ backgroundColor: 'var(--slide-bg)', borderColor: 'var(--slide-border)' }}
-            >
-              <FastSceneView svg={graphTrace.svg} ariaLabel={merged.title} />
-            </div>
-          )}
 
           <div
-            className="flex items-center justify-between border-b pb-2.5"
-            style={{ borderColor: 'var(--slide-border)' }}
+            className="col-span-6 border p-5 flex flex-col justify-between gap-4"
+            style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
           >
-            <div className="flex items-center gap-2">
-              <span
-                className="font-mono text-[11.5px] font-bold uppercase tracking-[0.12em]"
-                style={{ color: 'var(--slide-accent)' }}
+            {props.traceTable && <SlideTraceTable theme={activeId} {...props.traceTable} />}
+            {graphTrace && (
+              <div
+                className="w-full h-[145px] border rounded p-1.5"
+                style={{ backgroundColor: 'var(--theme-background)', borderColor: 'var(--theme-border)' }}
               >
-                {resolved.frame.stepLabel}
-              </span>
-              <span className="font-mono text-[11px] font-semibold" style={{ color: 'var(--slide-muted)' }}>
-                · {merged.targetLabel}
-              </span>
-            </div>
-            <div className="flex items-center gap-1" role="tablist" aria-label="Chọn bước truy vết">
-              {effectiveFrames.map((fr, idx) => {
-                const isSelected = idx === resolved.frameIndex;
-                return (
-                  <button
-                    key={fr.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setManualFrame(idx + 1)}
-                    className="px-2 py-0.5 font-mono text-[11px] tabular-nums border transition-colors cursor-pointer"
-                    style={{
-                      backgroundColor: isSelected ? 'var(--slide-accent)' : 'var(--slide-bg)',
-                      color: isSelected ? '#ffffff' : 'var(--slide-muted)',
-                      borderColor: isSelected ? 'var(--slide-accent)' : 'var(--slide-border)',
-                    }}
-                  >
-                    #{idx + 1}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+                <FastSceneView svg={graphTrace.svg} ariaLabel={merged.title} />
+              </div>
+            )}
 
-          <div className="py-4 flex flex-col gap-3">
-            <div className="grid grid-cols-8 gap-2">
-              {resolved.frame.values.map((val, idx) => {
-                const state = resolved.frame.cellStates[idx] ?? 'default';
-                const ptrs = resolved.activePointersByCell.get(idx) ?? [];
-                const cellBorder =
-                  state === 'sorted'
-                    ? '#0F766E'
-                    : state === 'active'
-                      ? 'var(--slide-accent)'
-                      : 'var(--slide-border)';
-
-                return (
-                  <div key={idx} className="flex flex-col items-center gap-1.5">
-                    <span className="font-mono text-[10px] tabular-nums" style={{ color: 'var(--slide-muted)' }}>
-                      [{idx}]
-                    </span>
-                    <motion.div
-                      animate={instant ? undefined : { scale: state === 'active' || state === 'sorted' ? 1.05 : 1 }}
-                      transition={{ duration: 0.25 }}
-                      className={`w-full h-[54px] border-2 flex items-center justify-center font-mono text-[17px] font-bold tabular-nums ${
-                        state === 'eliminated' ? 'opacity-40 line-through' : ''
-                      }`}
+            <div
+              className="flex items-center justify-between border-b pb-2.5"
+              style={{ borderColor: 'var(--theme-border)' }}
+            >
+              <div className="flex items-center gap-2">
+                <span
+                  className="font-mono text-[11.5px] font-bold uppercase tracking-[0.12em]"
+                  style={{ color: 'var(--theme-accent)' }}
+                >
+                  {resolved.frame.stepLabel}
+                </span>
+                <span className="font-mono text-[11px] font-semibold" style={{ color: 'var(--theme-text-secondary)' }}>
+                  · {merged.targetLabel}
+                </span>
+              </div>
+              <div className="flex items-center gap-1" role="tablist" aria-label="Chọn bước truy vết">
+                {effectiveFrames.map((fr, idx) => {
+                  const isSelected = idx === resolved.frameIndex;
+                  return (
+                    <button
+                      key={fr.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => setManualFrame(idx + 1)}
+                      className="px-2 py-0.5 font-mono text-[11px] tabular-nums border transition-colors cursor-pointer"
                       style={{
-                        backgroundColor: 'var(--slide-bg)',
-                        borderColor: cellBorder,
-                        color: state === 'sorted' ? '#0F766E' : 'var(--slide-text)',
+                        backgroundColor: isSelected ? 'var(--theme-accent)' : 'var(--theme-background)',
+                        color: isSelected ? '#ffffff' : 'var(--theme-text-secondary)',
+                        borderColor: isSelected ? 'var(--theme-accent)' : 'var(--theme-border)',
                       }}
                     >
-                      {val}
-                    </motion.div>
-                    <div className="min-h-[20px] flex flex-col items-center gap-0.5">
-                      {ptrs.map((p) => (
-                        <span
-                          key={p.label}
-                          className="font-mono text-[10px] font-bold leading-tight"
-                          style={{ color: p.tone === 'positive' ? '#0F766E' : p.tone === 'warning' ? '#B45309' : 'var(--slide-accent)' }}
-                        >
-                          ▲ {p.label}
-                        </span>
-                      ))}
+                      #{idx + 1}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="py-4 flex flex-col gap-3">
+              <div className="grid grid-cols-8 gap-2">
+                {resolved.frame.values.map((val, idx) => {
+                  const state = resolved.frame.cellStates[idx] ?? 'default';
+                  const ptrs = resolved.activePointersByCell.get(idx) ?? [];
+                  const cellBorder =
+                    state === 'sorted'
+                      ? '#0F766E'
+                      : state === 'active'
+                        ? 'var(--theme-accent)'
+                        : 'var(--theme-border)';
+
+                  return (
+                    <div key={idx} className="flex flex-col items-center gap-1.5">
+                      <span className="font-mono text-[10px] tabular-nums" style={{ color: 'var(--theme-text-secondary)' }}>
+                        [{idx}]
+                      </span>
+                      <motion.div
+                        animate={instant ? undefined : { scale: state === 'active' || state === 'sorted' ? 1.05 : 1 }}
+                        transition={{ duration: 0.25 }}
+                        className={`w-full h-[54px] border-2 flex items-center justify-center font-mono text-[17px] font-bold tabular-nums ${
+                          state === 'eliminated' ? 'opacity-40 line-through' : ''
+                        }`}
+                        style={{
+                          backgroundColor: 'var(--theme-background)',
+                          borderColor: cellBorder,
+                          color: state === 'sorted' ? '#0F766E' : 'var(--theme-text-primary)',
+                        }}
+                      >
+                        {val}
+                      </motion.div>
+                      <div className="min-h-[20px] flex flex-col items-center gap-0.5">
+                        {ptrs.map((p) => (
+                          <span
+                            key={p.label}
+                            className="font-mono text-[10px] font-bold leading-tight"
+                            style={{ color: p.tone === 'positive' ? '#0F766E' : p.tone === 'warning' ? '#B45309' : 'var(--theme-accent)' }}
+                          >
+                            ▲ {p.label}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
+
+              <div
+                className="flex items-center justify-between text-[11px] font-mono border-t pt-2"
+                style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-secondary)' }}
+              >
+                <span>Vùng khả dụng: {resolved.activeWindowSize} phần tử</span>
+                <span>Đã loại: {resolved.eliminatedCount}</span>
+              </div>
             </div>
 
-            <div
-              className="flex items-center justify-between text-[11px] font-mono border-t pt-2"
-              style={{ borderColor: 'var(--slide-border)', color: 'var(--slide-muted)' }}
-            >
-              <span>Vùng khả dụng: {resolved.activeWindowSize} phần tử</span>
-              <span>Đã loại: {resolved.eliminatedCount}</span>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2.5 border-t pt-3.5" style={{ borderColor: 'var(--slide-border)' }}>
-            <p className="font-sans text-[14px] leading-[1.55]" style={{ color: 'var(--slide-text)' }}>
-              {resolved.frame.explanation}
-            </p>
-            <div
-              className="border px-3.5 py-2 font-mono text-[12px]"
-              style={{ backgroundColor: 'var(--slide-bg)', borderColor: 'var(--slide-border)', color: 'var(--slide-accent)' }}
-            >
-              {resolved.frame.invariantNote}
+            <div className="flex flex-col gap-2.5 border-t pt-3.5" style={{ borderColor: 'var(--theme-border)' }}>
+              <p className="font-sans text-[14px] leading-[1.55]" style={{ color: 'var(--theme-text-primary)' }}>
+                {resolved.frame.explanation}
+              </p>
+              <div
+                className="border px-3.5 py-2 font-mono text-[12px]"
+                style={{ backgroundColor: 'var(--theme-background)', borderColor: 'var(--theme-border)', color: 'var(--theme-accent)' }}
+              >
+                {resolved.frame.invariantNote}
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <FootnoteReferenceBar
-        surface={surfaceKind}
-        sectionTag={merged.sectionTag}
-        references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
-      />
-    </section>
+        <FootnoteReferenceBar
+          sectionTag={merged.sectionTag}
+          references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
+        />
+      </section>
+    </SlideThemeProvider>
   );
 }

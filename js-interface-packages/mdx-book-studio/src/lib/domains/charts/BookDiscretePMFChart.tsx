@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookDiscretePMFChartProps = Omit<BaseDiscretePMFChartViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookDiscretePMFChart: FC<BookDiscretePMFChartProps> = ({ bookTheme, ...rest }) => {
-  return <BaseDiscretePMFChartView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseDiscretePMFChartView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookForceVectorProps = Omit<BaseForceVectorViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookForceVector: FC<BookForceVectorProps> = ({ bookTheme, ...rest }) => {
-  return <BaseForceVectorView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseForceVectorView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

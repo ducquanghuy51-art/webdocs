@@ -6,17 +6,7 @@ import {
   parseCanonicalCompilerMdx,
   type CanonicalCompilerTheme,
 } from '@webdocs/domain-visuals/templates';
-import {
-  StaticFrameProvider,
-  VideoThemeProvider,
-  type VideoTheme,
-} from '@lib/core';
-import {
-  VIDEO_BLUEPRINT_THEME,
-  VIDEO_CHALKBOARD_THEME,
-  VIDEO_EDITORIAL_THEME,
-  VIDEO_MODERN_THEME,
-} from '../../lib/video/themes';
+import { StaticFrameProvider, VideoThemeProvider } from '@lib/core';
 import { VideoStageLayout } from '../../lib/video/stage/shell/VideoStageLayout';
 import { VideoLessonIntroScene } from '../../lib/video/templates/opening/VideoLessonIntroScene';
 import { Player } from '@remotion/player';
@@ -28,13 +18,6 @@ const ASPECT_SPECS: Record<ShowcaseAspectId, { w: number; h: number; label: stri
   '9:16': { w: 1080, h: 1920, label: 'Vertical', safeNote: 'Tránh đáy 20% và biên phải 15%.' },
   '4:5': { w: 1080, h: 1350, label: 'Feed Portrait', safeNote: 'Lề an toàn 8% trên/dưới.' },
   '1:1': { w: 1080, h: 1080, label: 'Square', safeNote: 'Căn giữa 50% × 50%, lề an toàn 7%.' },
-};
-
-const THEME_MAP: Record<CanonicalCompilerTheme, VideoTheme> = {
-  editorial: VIDEO_EDITORIAL_THEME,
-  modern: VIDEO_MODERN_THEME,
-  blueprint: VIDEO_BLUEPRINT_THEME,
-  chalkboard: VIDEO_CHALKBOARD_THEME,
 };
 
 export interface PlayerTimelineLabProps {
@@ -69,7 +52,7 @@ export function PlayerTimelineLab({
     const fm = parsed.frontmatter;
     const objectives = [...parsed.objectives];
     const Comp = () => (
-      <VideoThemeProvider theme={THEME_MAP[fm.theme]}>
+      <VideoThemeProvider theme={fm.theme}>
         <VideoStageLayout>
           <VideoLessonIntroScene
             lessonNumber={fm.lessonNumber}
@@ -267,7 +250,7 @@ export function PlayerTimelineLab({
       alternateSlot={
         <div className="max-w-3xl mx-auto rounded-xl border border-slate-200 bg-white p-5 space-y-4 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="font-bold text-sm text-slate-900">Thông số & Tích hợp MP4 (Remotion CLI)</div>
+            <div className="font-semibold text-sm text-slate-900">Thông số & Tích hợp MP4 (Remotion CLI)</div>
             <div className="flex items-center gap-3">
               <label className="inline-flex items-center gap-1.5 text-slate-600">
                 <span>FPS:</span>
@@ -297,19 +280,19 @@ export function PlayerTimelineLab({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
             <div className="rounded-lg bg-slate-50 border border-slate-200 p-3">
               <div className="text-[10px] text-slate-400">Độ phân giải</div>
-              <div className="font-bold text-slate-900 mt-1">{spec.w}×{spec.h}</div>
+              <div className="font-semibold text-slate-900 mt-1">{spec.w}×{spec.h}</div>
             </div>
             <div className="rounded-lg bg-slate-50 border border-slate-200 p-3">
               <div className="text-[10px] text-slate-400">Tỷ lệ</div>
-              <div className="font-bold text-slate-900 mt-1">{previewAspect} ({spec.label})</div>
+              <div className="font-semibold text-slate-900 mt-1">{previewAspect} ({spec.label})</div>
             </div>
             <div className="rounded-lg bg-slate-50 border border-slate-200 p-3">
               <div className="text-[10px] text-slate-400">FPS</div>
-              <div className="font-bold text-slate-900 mt-1">{fps} fps</div>
+              <div className="font-semibold text-slate-900 mt-1">{fps} fps</div>
             </div>
             <div className="rounded-lg bg-slate-50 border border-slate-200 p-3">
               <div className="text-[10px] text-slate-400">Thời lượng</div>
-              <div className="font-bold text-slate-900 mt-1">{(durationInFrames / fps).toFixed(1)}s ({durationInFrames}f)</div>
+              <div className="font-semibold text-slate-900 mt-1">{(durationInFrames / fps).toFixed(1)}s ({durationInFrames}f)</div>
             </div>
           </div>
           <pre

@@ -171,7 +171,7 @@ export const ChemTitrationBench: React.FC<ChemTitrationBenchProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -184,7 +184,7 @@ export const ChemTitrationBench: React.FC<ChemTitrationBenchProps> = ({
       {/* Stand rod & clamp */}
       <rect x={82} y={56} width={12} height={496} rx={4} fill={theme.colors.surfaceElevated} stroke={theme.colors.border} strokeWidth={1.6} />
       <rect x={58} y={548} width={250} height={16} rx={5} fill={theme.colors.surfaceElevated} stroke={theme.colors.border} strokeWidth={1.6} />
-      <line x1={94} y1={142} x2={benchCx - 16} y2={142} stroke={theme.colors.textMuted} strokeWidth={6} />
+      <line x1={94} y1={142} x2={benchCx - 16} y2={142} stroke={theme.colors.textSecondary} strokeWidth={6} />
 
       {/* Burette glass tube + titrant */}
       <rect
@@ -212,7 +212,7 @@ export const ChemTitrationBench: React.FC<ChemTitrationBenchProps> = ({
           y1={bTop + (bBottom - bTop) * r}
           x2={benchCx - 2}
           y2={bTop + (bBottom - bTop) * r}
-          stroke={theme.colors.textMuted}
+          stroke={theme.colors.textSecondary}
           strokeWidth={1.6}
         />
       ))}
@@ -223,7 +223,7 @@ export const ChemTitrationBench: React.FC<ChemTitrationBenchProps> = ({
         stroke={theme.colors.textSecondary}
         strokeWidth={2.5}
       />
-      <rect x={benchCx - 22} y={bBottom + 14} width={44} height={9} rx={3} fill={theme.colors.warning} />
+      <rect x={benchCx - 22} y={bBottom + 14} width={44} height={9} rx={3} fill={theme.colors.tones.warning.ink} />
       <SvgLatex
         latex={titrantFormula}
         x={benchCx + 42}
@@ -289,7 +289,7 @@ export const ChemTitrationBench: React.FC<ChemTitrationBenchProps> = ({
         y={toY(indInfo.range[1])}
         width={plotRight - plotLeft}
         height={toY(indInfo.range[0]) - toY(indInfo.range[1])}
-        fill={theme.colors.warning}
+        fill={theme.colors.tones.warning.ink}
         fillOpacity={0.12}
       />
       <text
@@ -298,8 +298,8 @@ export const ChemTitrationBench: React.FC<ChemTitrationBenchProps> = ({
         textAnchor="end"
         fontSize={14}
         fontWeight={600}
-        fill={theme.colors.warning}
-        fontFamily={theme.typography.fontFamily}
+        fill={theme.colors.tones.warning.ink}
+        fontFamily={theme.fonts.body}
       >
         {indInfo.label}
       </text>
@@ -316,14 +316,14 @@ export const ChemTitrationBench: React.FC<ChemTitrationBenchProps> = ({
             strokeWidth={pv === 7 ? 1.8 : 1.2}
             strokeDasharray="5 5"
           />
-          <SvgLatex latex={`${pv}`} x={plotLeft - 22} y={toY(pv)} fontSize={16} color={theme.colors.textMuted} />
+          <SvgLatex latex={`${pv}`} x={plotLeft - 22} y={toY(pv)} fontSize={16} color={theme.colors.textSecondary} />
         </g>
       ))}
 
       {xTicks.map((tv) => (
         <g key={`vt-${tv}`}>
           <line x1={toX(tv)} y1={plotBottom} x2={toX(tv)} y2={plotBottom + 7} stroke={theme.colors.axis} strokeWidth={2} />
-          <SvgLatex latex={`${tv}`} x={toX(tv)} y={plotBottom + 24} fontSize={16} color={theme.colors.textMuted} />
+          <SvgLatex latex={`${tv}`} x={toX(tv)} y={plotBottom + 24} fontSize={16} color={theme.colors.textSecondary} />
         </g>
       ))}
 
@@ -344,14 +344,14 @@ export const ChemTitrationBench: React.FC<ChemTitrationBenchProps> = ({
       />
 
       {/* Equivalence point crosshair */}
-      <line x1={eqX} y1={plotBottom} x2={eqX} y2={eqY} stroke={theme.colors.success} strokeWidth={1.6} strokeDasharray="5 5" />
-      <circle cx={eqX} cy={eqY} r={6} fill={theme.colors.success} />
+      <line x1={eqX} y1={plotBottom} x2={eqX} y2={eqY} stroke={theme.colors.tones.success.ink} strokeWidth={1.6} strokeDasharray="5 5" />
+      <circle cx={eqX} cy={eqY} r={6} fill={theme.colors.tones.success.ink} />
       <SvgLatex
         latex={`E(${vEq.toFixed(1)};\\,${phEq.toFixed(1)})`}
         x={eqX + 54}
         y={eqY - 16}
         fontSize={17}
-        color={theme.colors.success}
+        color={theme.colors.tones.success.ink}
         halo
       />
 

@@ -11,5 +11,5 @@ export type BookPhasorDiagramProps = Omit<BasePhasorDiagramViewProps, "theme"> &
   BookDomainBaseProps;
 
 export const BookPhasorDiagram: FC<BookPhasorDiagramProps> = ({ bookTheme, ...rest }) => {
-  return <BasePhasorDiagramView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BasePhasorDiagramView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

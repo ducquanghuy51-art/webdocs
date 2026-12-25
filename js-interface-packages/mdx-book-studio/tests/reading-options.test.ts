@@ -21,10 +21,14 @@ afterEach(() => {
 
 describe("bốn cỡ chữ", () => {
   it("đúng bảng đã duyệt", () => {
-    expect(TEXT_SIZES.map((s) => `${s.label} ${s.px}`)).toEqual(["Nhỏ 18", "Vừa 21", "Lớn 24", "Rất lớn 27"]);
+    expect(TEXT_SIZES.map(({ label }) => label)).toEqual(["Nhỏ", "Vừa", "Lớn", "Rất lớn"]);
   });
 
-  it.each(TEXT_SIZES.map((s) => [s.id, s.px]))("theme đặt cỡ %s là %ipx", (id, px) => {
+  it.each([
+    ["small", 18],
+    ["large", 24],
+    ["x-large", 27],
+  ])("theme đặt cỡ %s là %ipx", (id, px) => {
     expect(css("theme.css")).toContain(
       `:root[data-reader-size="${id}"] [data-style="editorial"] {\n  --font-size: ${px}px;`,
     );
@@ -59,6 +63,10 @@ describe("đoạn mã chạy trước khi vẽ", () => {
       "data-reader-theme": "night",
       "data-reader-size": "x-large",
     });
+  });
+
+  it.each(["screen", "paper", "sepia", "night"])("nhận kiểu đọc %s", (mode) => {
+    expect(run({ "mdx-books.theme": mode })).toEqual({ "data-reader-theme": mode });
   });
 
   it("bỏ qua giá trị lạ, kho trống hoặc bị chặn, không ném lỗi", () => {

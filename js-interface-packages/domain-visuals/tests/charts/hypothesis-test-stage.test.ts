@@ -1,51 +1,65 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
-import { HypothesisTestStageView } from '../../src/index.js';
-import { HypothesisTestStageRenderer } from '../../src/renderers/index.js';
+import { HypothesisTestStageView, hypothesisTestStageProfile } from '../../src/charts/hypothesis-test-stage/index.js';
+import { checkDrawnFigure } from '../../src/contracts/index.js';
+import { assertFigureContract, measure, rejectedPaths, render } from './drawn-figure.js';
 
-const h = React.createElement;
+const textOf = (props: object, part: string) =>
+  measure(render(HypothesisTestStageView, props)).boxes.filter((box) => box.part === part).map((box) => box.text).join(' ');
 
-test('HypothesisTestStageView render SSR an toàn ở progress 0, 0.5, 1 (Wave 3)', () => {
-  for (const progress of [0, 0.5, 1]) {
-    const html = renderToStaticMarkup(
-      h(HypothesisTestStageView, { progress, h0: 'μ = 0', h1: 'μ ≠ 0', statisticValue: 2.3, criticalValue: 1.96, pValue: 0.021 }),
-    );
-    assert.match(html, /<svg/, `HypothesisTestStageView @${progress} phải render <svg>`);
-    assert.doesNotMatch(html, /NaN|Infinity|undefined/, `HypothesisTestStageView @${progress} không được chứa NaN/Infinity/undefined`);
-  }
+test('HypothesisTestStage: hồ sơ, mẫu, tiến trình và dữ liệu sai theo hợp đồng', () => {
+  assertFigureContract(HypothesisTestStageView, hypothesisTestStageProfile, [
+    { statisticValue: 0 },
+    { statisticValue: 40, tails: 'right-tailed' },
+    { statisticValue: -0.6, degreesOfFreedom: 1 },
+  ]);
 });
 
-test('Phase 6: HypothesisTestStageView renders cleanly in SvgFrame', () => {
-  const html = renderToStaticMarkup(
-    React.createElement(HypothesisTestStageView, {
-      theme: 'editorial',
-      latexMode: 'svg-foreign-object',
-      h0: '\\mu = 0',
-      h1: '\\mu \\neq 0',
-      statisticValue: 2.4,
-      criticalValue: 1.96,
-      pValue: 0.016,
-    }),
-  );
-  assert.ok(html.includes('data-design-spec="design-001-v2"'), 'HypothesisTestStageView must use SvgFrame');
-  assert.ok(!html.includes('NaN'), 'HypothesisTestStageView must not contain NaN');
-  assert.ok(!html.includes('undefined'), 'HypothesisTestStageView must not contain undefined');
-  assert.ok(html.includes('dv-katex'), 'HypothesisTestStageView must render KaTeX');
+test('HypothesisTestStage: kết luận theo p tính lại, đúng phía của kiểm định', () => {
+  const conclusion = (props: object) => textOf(props, 'conclusion');
+  assert.match(conclusion({ statisticValue: 2.3 }), /p = 0,0214 < α = 0,05 .*Bác bỏ H₀/);
+  assert.match(conclusion({ statisticValue: 1.8 }), /p = 0,0719 ≥ α = 0,05 .*Không bác bỏ H₀/);
+  assert.match(conclusion({ statisticValue: 1.8, tails: 'right-tailed' }), /p = 0,0359 < .*→ Bác bỏ H₀/);
+  assert.match(conclusion({ statisticValue: 1.8, tails: 'left-tailed' }), /p = 0,9641 ≥ .*Không bác bỏ H₀/);
+  // Cùng thống kê, mẫu nhỏ thì phân phối Student cho kết luận khác.
+  assert.match(conclusion({ statisticValue: 2.1, degreesOfFreedom: 5 }), /p = 0,0898 ≥ .*Không bác bỏ H₀/);
+  assert.match(conclusion({ statisticValue: 9 }), /p < 0,0001/);
+  // 1,95997 cho p = 0,049999…: làm tròn bốn chữ số sẽ ra "0,0500 < 0,05".
+  assert.doesNotMatch(conclusion({ statisticValue: 1.95997 }), /p = 0,0500 </);
 });
 
-test('HypothesisTestStageRenderer supports extended stateless options', () => {
-  const html = renderToStaticMarkup(
-    h(HypothesisTestStageRenderer, {
-      statisticValue: 2.35,
-      criticalValue: 1.96,
-      tails: 'two-tailed',
-      pValue: 0.018,
-      alpha: 0.05,
-      progress: 1,
-    }),
-  );
-  assert.match(html, /Bác bỏ H₀/);
-  assert.doesNotMatch(html, /H₁:/);
+test('HypothesisTestStage: số miền bác bỏ và mốc trên trục theo số phía', () => {
+  assert.equal(textOf({ statisticValue: 1 }, 'critical-value'), '−1,96 1,96');
+  assert.equal(textOf({ statisticValue: 1, tails: 'left-tailed' }, 'critical-value'), '−1,64');
+  assert.equal(textOf({ statisticValue: 1, tails: 'right-tailed', criticalValue: 1.645 }, 'critical-value'), '1,645');
+});
+
+test('HypothesisTestStage: giả thuyết không in lệnh LaTeX ra mặt chữ', () => {
+  const plain = render(HypothesisTestStageView, { statisticValue: 1, h0: 'μ = 0' });
+  assert.match(plain, /H₀: μ = 0/);
+  assert.doesNotMatch(plain, /H_0|\\;/);
+  assert.match(render(HypothesisTestStageView, { statisticValue: 1, h0: '\\mu_1 = \\mu_2' }), /dv-katex/);
+  assert.doesNotMatch(render(HypothesisTestStageView, { statisticValue: 1, h0: 'điểm trung bình là 7', latexMode: 'svg-foreign-object' }), /katex[^]*điểm/);
+});
+
+test('HypothesisTestStage: dữ liệu sai được nêu đúng trường', () => {
+  const rejected = (input: object) => rejectedPaths(HypothesisTestStageView, hypothesisTestStageProfile, { statisticValue: 2.3, ...input });
+  assert.deepEqual(rejected({ pValue: 0.014 }), ['pValue']);
+  assert.deepEqual(rejected({ criticalValue: 1.645 }), ['criticalValue']);
+  assert.deepEqual(rejected({ criticalValue: 1.645, tails: 'left-tailed' }), ['criticalValue']);
+  assert.deepEqual(rejected({ criticalValue: -1.645, tails: 'left-tailed' }), []);
+  assert.deepEqual(rejected({ criticalValue: 1.96, degreesOfFreedom: 9 }), ['criticalValue']);
+  assert.deepEqual(rejected({ statisticLabel: 't' }), ['degreesOfFreedom']);
+  assert.deepEqual(rejected({ statisticLabel: 'χ²' }), ['statisticLabel']);
+  assert.deepEqual(rejected({ statisticLabel: 'z', degreesOfFreedom: 9 }), ['statisticLabel']);
+  assert.deepEqual(rejected({ tails: 'two' }), ['tails']);
+  assert.deepEqual(rejected({ alpha: 5 }), ['alpha']);
+});
+
+test('HypothesisTestStage: phép kiểm hình bắt được miền tô không bắt đầu ở giá trị tới hạn', () => {
+  const data = { statisticValue: 2.3 };
+  const drawing = measure(render(HypothesisTestStageView, data));
+  let seen = 0;
+  const boxes = drawing.boxes.map((box) => (box.part === 'rejection-region' && ++seen === 2 ? { ...box, x: box.x + 4, width: box.width - 4 } : box));
+  assert.ok(checkDrawnFigure(hypothesisTestStageProfile, data, { ...drawing, boxes }).some((item) => item.path === 'rejection-region'));
 });

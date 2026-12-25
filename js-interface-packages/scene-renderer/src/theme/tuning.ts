@@ -75,8 +75,8 @@ export const BOOK_TUNING: MediumTuning<'book'> = {
   medium: 'book',
   all: {
     textSizes: {
-      value: { display: 40, title: 28, subtitle: 20, body: 17, label: 14, caption: 14, figureLabel: 12, code: 15 },
-      reasonVi: 'Đọc gần trên màn hình và trên giấy A4',
+      value: { display: 40, title: 28, subtitle: 20, body: 18, label: 14, caption: 14, figureLabel: 12, code: 15 },
+      reasonVi: 'Đọc gần trên màn hình và trên giấy A4; thân bài 18px là cỡ chủ dự án đã duyệt cho sách',
     },
     lineHeights: {
       value: { display: 1.2, heading: 1.3, body: 1.65, code: 1.55 },
@@ -92,8 +92,8 @@ export const BOOK_TUNING: MediumTuning<'book'> = {
   byTheme: {
     editorial: {
       textSizes: {
-        value: { display: 44, title: 31, subtitle: 22, body: 19, label: 16, caption: 16, figureLabel: 14, code: 15 },
-        reasonVi: SERIF_SIZE_REASON,
+        value: { display: 44, title: 31, subtitle: 22, body: 21, label: 16, caption: 16, figureLabel: 14, code: 15 },
+        reasonVi: `${SERIF_SIZE_REASON}; thân bài 21px là cỡ chủ dự án đã duyệt cho sách`,
       },
     },
   },

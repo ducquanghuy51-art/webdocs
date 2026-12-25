@@ -1,8 +1,4 @@
 import {
-  ACADEMIC_PAPER_THEME,
-  CHALKBOARD_THEME,
-  DARK_THEME,
-  LIGHT_THEME,
   StaticFrameProvider,
   VideoThemeProvider,
 } from '@lib/core';
@@ -65,26 +61,22 @@ const ASPECT_PRESETS: Record<
 
 const THEME_PRESETS: Record<
   ShowcaseThemeId,
-  {label: string; theme: typeof DARK_THEME; containerClass: string}
+  {label: string; containerClass: string}
 > = {
   editorial: {
     label: 'Editorial',
-    theme: ACADEMIC_PAPER_THEME,
     containerClass: 'bg-[#f7f2e6]',
   },
   modern: {
     label: 'Modern',
-    theme: DARK_THEME,
     containerClass: 'bg-[#09090b]',
   },
   blueprint: {
     label: 'Blueprint',
-    theme: DARK_THEME,
     containerClass: 'bg-[#0a1628]',
   },
   chalkboard: {
     label: 'Chalkboard',
-    theme: CHALKBOARD_THEME,
     containerClass: 'bg-[#14261c]',
   },
 };
@@ -280,7 +272,7 @@ export function FocusStageView({
               </span>
             )}
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
             {item.name}
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
@@ -339,7 +331,7 @@ export function FocusStageView({
                         key={ratioId}
                         type="button"
                         onClick={() => onPreviewAspectChange(ratioId)}
-                        className={`px-2.5 py-1.5 text-xs font-mono font-medium transition-colors whitespace-nowrap ${
+                        className={`px-2.5 py-1.5 text-xs font-mono font-normal transition-colors whitespace-nowrap ${
                           active
                             ? 'bg-indigo-600 text-white'
                             : 'text-slate-700 hover:bg-slate-100'
@@ -357,7 +349,7 @@ export function FocusStageView({
                   type="button"
                   aria-pressed={showHudOverlay}
                   onClick={onToggleHudOverlay}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-normal border rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                     showHudOverlay
                       ? 'bg-rose-600 border-rose-600 text-white'
                       : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
@@ -372,7 +364,7 @@ export function FocusStageView({
                 <button
                   type="button"
                   onClick={onToggleRenderMode}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-normal text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   {effectiveRenderMode === 'player' ? (
                     <Layers size={13} />
@@ -391,7 +383,7 @@ export function FocusStageView({
                 type="button"
                 onClick={onOpenCodeDialog}
                 aria-haspopup="dialog"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-normal text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap shrink-0"
               >
                 <Code2 size={14} />
                 <span>Code &amp; Props</span>
@@ -401,7 +393,7 @@ export function FocusStageView({
                 <button
                   type="button"
                   onClick={handleReplay}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-normal text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   <RotateCcw size={13} />
                   <span>Replay</span>
@@ -415,7 +407,7 @@ export function FocusStageView({
             <div className="flex flex-wrap items-center gap-4 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-600">
               <label
                 htmlFor="static-frame-slider"
-                className="font-medium whitespace-nowrap"
+                className="font-normal whitespace-nowrap"
               >
                 Pinned Frame:
               </label>
@@ -434,7 +426,7 @@ export function FocusStageView({
               <button
                 type="button"
                 onClick={() => onStaticFrameChange(120)}
-                className="px-2.5 py-1 rounded border border-slate-200 hover:bg-slate-100 text-slate-700 font-medium whitespace-nowrap"
+                className="px-2.5 py-1 rounded border border-slate-200 hover:bg-slate-100 text-slate-700 font-normal whitespace-nowrap"
               >
                 Settled (120)
               </button>
@@ -451,7 +443,7 @@ export function FocusStageView({
               resetKey={`${item.id}-${effectiveRenderMode}`}
               text="Không dựng được bản xem trước của mục này."
             >
-              <VideoThemeProvider theme={THEME_PRESETS[previewTheme].theme}>
+              <VideoThemeProvider theme={previewTheme}>
                 {demo.status === 'loading' ? (
                   <LoadingNotice text="Đang tải bản xem trước…" />
                 ) : demo.status === 'error' ? (
@@ -498,7 +490,7 @@ export function FocusStageView({
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between text-white select-none"
               >
-                <div className="h-[12%] bg-rose-950/55 border-b border-dashed border-rose-300/70 px-3 pt-2 flex items-center justify-between text-[10px] font-medium">
+                <div className="h-[12%] bg-rose-950/55 border-b border-dashed border-rose-300/70 px-3 pt-2 flex items-center justify-between text-[10px] font-normal">
                   <span className="opacity-80">Following · For You</span>
                   <span className="px-1.5 py-0.5 rounded bg-rose-600/80 font-mono text-[9px]">
                     Top 12%
@@ -561,7 +553,7 @@ export function FocusStageView({
                   <button
                     type="button"
                     onClick={onToggleRenderMode}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-md whitespace-nowrap"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-normal text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-md whitespace-nowrap"
                   >
                     {effectiveRenderMode === 'player' ? <Layers size={12} /> : <Film size={12} />}
                     <span>{effectiveRenderMode === 'player' ? 'Static React' : 'Player'}</span>
@@ -571,7 +563,7 @@ export function FocusStageView({
                   <button
                     type="button"
                     onClick={handleReplay}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-md whitespace-nowrap"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-normal text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-md whitespace-nowrap"
                   >
                     <RotateCcw size={12} />
                     <span>Replay</span>
@@ -585,7 +577,7 @@ export function FocusStageView({
             item.scenes &&
             item.scenes.length > 0 && (
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span className="text-xs font-medium text-slate-500 mr-1">
+                <span className="text-xs font-normal text-slate-500 mr-1">
                   Slides:
                 </span>
                 {item.scenes.map((scene) => (
@@ -593,7 +585,7 @@ export function FocusStageView({
                     key={`${item.id}-scene-${scene.frame}`}
                     type="button"
                     onClick={() => handleSeekToScene(scene.frame)}
-                    className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 rounded-lg transition-colors whitespace-nowrap"
+                    className="px-3 py-1.5 text-xs font-normal text-slate-700 bg-white border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 rounded-lg transition-colors whitespace-nowrap"
                   >
                     {scene.label}
                   </button>
@@ -690,13 +682,13 @@ export function FocusStageView({
             {inspectorTab === 'usage' && (
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-slate-500">
+                  <span className="text-xs font-normal text-slate-500">
                     Đoạn mã minh họa (có thể copy trực tiếp)
                   </span>
                   <button
                     type="button"
                     onClick={onCopyUsage}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-normal text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors"
                   >
                     {isCopied ? <Check size={13} /> : <Copy size={13} />}
                     <span>{isCopied ? 'Copied' : 'Copy Code'}</span>

@@ -1,7 +1,11 @@
 export {
-  SLIDE_CORE_TOKENS,
-  SLIDE_SPACING_SCALE,
-  SLIDE_TYPOGRAPHY_STANDARDS,
-  buildSlideThemeCssVars,
-  type SlideCoreThemeTokens,
-} from './slideTokens';
+  CANONICAL_THEME_IDS,
+  type CanonicalThemeId,
+  type ResolvedTheme,
+} from '@webdocs/scene-renderer/theme';
+export {
+  resolveSlideTheme,
+  SlideThemeProvider,
+  useSlideTheme,
+  type SlideThemeProviderProps,
+} from './slideTheme';

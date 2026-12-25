@@ -118,9 +118,7 @@ test('SLIDE_TEMPLATE_REGISTRY covers all 26 canonical Slide*Template components 
   const { existsSync, readFileSync } = await import('node:fs');
   const { join } = await import('node:path');
   const { fileURLToPath } = await import('node:url');
-  const { CANONICAL_THEME_IDS, SLIDE_CANONICAL_THEMES, resolveSlideTheme } = await import(
-    '../../../../src/lib/slide/themes'
-  );
+  const { CANONICAL_THEME_IDS, resolveSlideTheme } = await import('../../../../src/lib/core/tokens');
 
   const templatesDir = fileURLToPath(new URL('../../../../src/lib/slide/templates', import.meta.url));
   const registrySource = readFileSync(join(templatesDir, 'registry.ts'), 'utf8');
@@ -147,7 +145,6 @@ test('SLIDE_TEMPLATE_REGISTRY covers all 26 canonical Slide*Template components 
 
   assert.equal(CANONICAL_THEME_IDS.length, 4);
   for (const id of CANONICAL_THEME_IDS) {
-    assert.ok(SLIDE_CANONICAL_THEMES[id], `Missing Slide canonical theme ${id}`);
     assert.equal(resolveSlideTheme(id).id, id);
   }
 

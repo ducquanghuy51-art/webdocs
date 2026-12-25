@@ -35,7 +35,7 @@ export const THCS_ANGLE_BISECTOR_DURATION_FRAMES = 230;
 
 const ThcsAngleBisectorScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const A = createPoint('A', -0.7, 2.2);
@@ -115,7 +115,7 @@ const ThcsAngleBisectorScene: React.FC = () => {
             ariaLabel="Minh họa tính chất đường phân giác trong và phân giác ngoài bằng fastgeo"
           >
             <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={2.8} delayFrames={4} durationFrames={24} />
-            <GeoSegment from={model.C} to={model.E} color={theme.colors.textMuted} dashed strokeWidth={1.6} delayFrames={42} durationFrames={20} />
+            <GeoSegment from={model.C} to={model.E} color={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={42} durationFrames={20} />
             <GeoSegment from={model.A} to={model.D} color={palette[0]} strokeWidth={2.6} delayFrames={16} durationFrames={22} />
             <GeoSegment from={model.A} to={model.E} color={palette[1]} strokeWidth={2.6} delayFrames={48} durationFrames={22} />
             <GeoAngle vertex={model.A} rayA={model.D} rayB={model.E} color={palette[1]} isRightAngle delayFrames={84} />
@@ -132,9 +132,9 @@ const ThcsAngleBisectorScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={25} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={98} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học THCS · 1.1 Đường phân giác trong &amp; ngoài (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>
+              <strong style={{color: theme.colors.tones.success.ink}}>
                 DB/DC = {model.ratioInner.toFixed(3)} = EB/EC = {model.ratioOuter.toFixed(3)} = AB/AC ({model.ratioSides.toFixed(3)})
               </strong>
             </div>

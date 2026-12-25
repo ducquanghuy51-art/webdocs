@@ -1,101 +1,83 @@
-import type { CSSProperties, ReactNode } from 'react';
+'use client';
+
+import type { FocusLayoutProps } from '@webdocs/domain-visuals/contracts';
+import { useSlideTheme } from '../../core/tokens';
 
 export type FocusSlideMode = 'marginalia' | 'inset';
 export type FocusSlideSide = 'left' | 'right';
 
-export interface FocusSlideLayoutProps {
-  primary: ReactNode;
-  secondary?: ReactNode;
-  mode?: FocusSlideMode;
-  side?: FocusSlideSide;
-  ratio?: '70-30' | '75-25' | '65-35';
-  gap?: number | string;
-  className?: string;
-  style?: CSSProperties;
+export interface FocusSlideLayoutProps extends FocusLayoutProps {
+  /** `marginalia`: phần bên đứng ở lề. `inset`: phần bên nổi trong góc tâm điểm. */
+  readonly mode?: FocusSlideMode;
+  readonly side?: FocusSlideSide;
+  /** Phần chia của tâm điểm và phần bên. */
+  readonly ratio?: readonly [number, number];
 }
 
-const FOCUS_RATIO_TEMPLATE: Record<NonNullable<FocusSlideLayoutProps['ratio']>, [string, string]> = {
-  '70-30': ['2.33fr', '1fr'],
-  '75-25': ['3fr', '1fr'],
-  '65-35': ['1.85fr', '1fr'],
-};
-
-/**
- * Pure focal container pairing a dominant primary canvas with a marginalia or inset pane.
- */
+/** Một tâm điểm chiếm phần lớn, phần bên lùi về lề hoặc góc. */
 export function FocusSlideLayout({
-  primary,
-  secondary,
+  focus,
+  aside,
   mode = 'marginalia',
   side = 'right',
-  ratio = '70-30',
-  gap = 24,
+  ratio = [7, 3],
+  gap = 32,
   className,
   style,
 }: FocusSlideLayoutProps) {
-  if (!secondary) {
+  const { spacing } = useSlideTheme();
+  const base = { width: '100%', height: '100%', minWidth: 0, minHeight: 0 } as const;
+
+  if (!aside) {
     return (
-      <div className={className} style={{ width: '100%', height: '100%', minWidth: 0, minHeight: 0, ...style }}>
-        {primary}
+      <div className={className} data-layout="focus" style={{ ...base, ...style }}>
+        {focus}
       </div>
     );
   }
 
   if (mode === 'inset') {
     return (
-      <div
-        className={className}
-        style={{
-          position: 'relative',
-          width: '100%',
-          height: '100%',
-          minWidth: 0,
-          minHeight: 0,
-          ...style,
-        }}
-      >
-        <div style={{ width: '100%', height: '100%' }}>{primary}</div>
+      <div className={className} data-layout="focus" style={{ ...base, position: 'relative', ...style }}>
+        {focus}
         <div
           style={{
             position: 'absolute',
-            bottom: 20,
-            ...(side === 'left' ? { left: 20 } : { right: 20 }),
-            maxWidth: '32%',
+            bottom: spacing[gap],
+            [side]: spacing[gap],
+            width: `${(100 * ratio[1]) / (ratio[0] + ratio[1])}%`,
           }}
         >
-          {secondary}
+          {aside}
         </div>
       </div>
     );
   }
 
-  const [mainTrack, sideTrack] = FOCUS_RATIO_TEMPLATE[ratio];
-  const gridTemplateColumns = side === 'left' ? `${sideTrack} ${mainTrack}` : `${mainTrack} ${sideTrack}`;
-
+  const main = `minmax(0, ${ratio[0]}fr)`;
+  const margin = `minmax(0, ${ratio[1]}fr)`;
+  const panes = [
+    <div key="focus" style={{ minWidth: 0, minHeight: 0 }}>
+      {focus}
+    </div>,
+    <div key="aside" style={{ minWidth: 0, minHeight: 0 }}>
+      {aside}
+    </div>,
+  ];
   return (
     <div
       className={className}
+      data-layout="focus"
       style={{
+        ...base,
         display: 'grid',
-        gridTemplateColumns,
-        gap,
-        alignItems: 'stretch',
-        width: '100%',
-        height: '100%',
+        gridTemplateColumns: side === 'left' ? `${margin} ${main}` : `${main} ${margin}`,
+        alignContent: 'safe center',
+        gap: spacing[gap],
         ...style,
       }}
     >
-      {side === 'left' ? (
-        <>
-          <div style={{ minWidth: 0 }}>{secondary}</div>
-          <div style={{ minWidth: 0 }}>{primary}</div>
-        </>
-      ) : (
-        <>
-          <div style={{ minWidth: 0 }}>{primary}</div>
-          <div style={{ minWidth: 0 }}>{secondary}</div>
-        </>
-      )}
+      {side === 'left' ? panes.reverse() : panes}
     </div>
   );
 }

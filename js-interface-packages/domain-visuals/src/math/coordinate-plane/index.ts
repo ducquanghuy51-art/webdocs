@@ -1,2 +1,10 @@
 export { CoordinatePlaneView } from './view.js';
-export type { CoordinateCurveItem, CoordinatePlaneViewProps } from './types.js';
+export { coordinatePlaneProfile } from './catalog.js';
+export type {
+  CoordinateCurveItem,
+  CoordinatePlaneData,
+  CoordinatePlaneViewProps,
+  CoordinatePoint,
+  FormulaCurve,
+  SampledCurve,
+} from './types.js';

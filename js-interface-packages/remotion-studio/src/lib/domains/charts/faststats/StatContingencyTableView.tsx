@@ -45,7 +45,6 @@ export const StatContingencyTableView: React.FC<StatContingencyTableViewProps> =
         ? 1
         : 0;
 
-  const resolvedTheme = theme.mode === 'light' ? 'remotion-light' : 'remotion-dark';
 
   return (
     <div style={{display: 'inline-block', maxWidth: '100%', ...style}}>
@@ -56,7 +55,7 @@ export const StatContingencyTableView: React.FC<StatContingencyTableViewProps> =
         counts={observed}
         expected={expected}
         highlightCell={highlightCell}
-        theme={resolvedTheme}
+        theme={theme.id}
         medium="video"
         progress={progress}
       />

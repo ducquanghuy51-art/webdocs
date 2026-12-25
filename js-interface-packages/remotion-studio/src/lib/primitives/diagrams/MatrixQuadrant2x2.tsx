@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  MIN_TEXT_PX,
   useMotionProgress,
   useVideoTheme,
   type MotionTimingProps,
@@ -43,9 +44,9 @@ export const MatrixQuadrant2x2: React.FC<MatrixQuadrant2x2Props> = ({
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: theme.layout.spacing.s3,
+        gap: theme.spacing[12],
         width: '100%',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         opacity: progress,
         ...style,
       }}
@@ -53,9 +54,9 @@ export const MatrixQuadrant2x2: React.FC<MatrixQuadrant2x2Props> = ({
       {yAxisLabel ? (
         <div
           style={{
-            fontSize: Math.max(theme.typography.scaleFloors.minCaptionPx, 18),
-            fontWeight: 700,
-            color: theme.colors.textMuted,
+            fontSize: Math.max(MIN_TEXT_PX.caption, 18),
+            fontWeight: 600,
+            color: theme.colors.textSecondary,
           }}
         >
           ↑ {yAxisLabel.normalize('NFC')}
@@ -65,32 +66,33 @@ export const MatrixQuadrant2x2: React.FC<MatrixQuadrant2x2Props> = ({
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-          gap: theme.layout.spacing.s4,
+          gap: theme.spacing[16],
         }}
       >
         {quadrants.map((cell, idx) => {
           const col =
-            theme.colors.seriesPalette[idx % theme.colors.seriesPalette.length] ??
+            theme.colors.series[idx % theme.colors.series.length] ??
             theme.colors.accent;
           return (
             <div
               key={idx}
               style={{
-                padding: theme.layout.spacing.s5,
-                borderRadius: theme.layout.radiusMd,
+                padding: theme.spacing[24],
+                borderRadius: theme.radius.md,
                 backgroundColor: cell.highlighted
                   ? theme.colors.surfaceElevated
                   : theme.colors.surface,
                 border: `1.5px solid ${cell.highlighted ? col : theme.colors.border}`,
                 display: 'flex',
                 flexDirection: 'column',
-                gap: theme.layout.spacing.s2,
+                gap: theme.spacing[8],
               }}
             >
               <div
                 style={{
-                  fontSize: Math.max(theme.typography.scaleFloors.minBodyPx, 24),
-                  fontWeight: 700,
+                  fontFamily: theme.fonts.display,
+                  fontSize: Math.max(MIN_TEXT_PX.body, 24),
+                  fontWeight: theme.fonts.displayWeight,
                   color: theme.colors.textPrimary,
                 }}
               >
@@ -99,9 +101,9 @@ export const MatrixQuadrant2x2: React.FC<MatrixQuadrant2x2Props> = ({
               {cell.detail ? (
                 <div
                   style={{
-                    fontSize: Math.max(theme.typography.scaleFloors.minCaptionPx, 18),
+                    fontSize: Math.max(MIN_TEXT_PX.caption, 18),
                     color: theme.colors.textSecondary,
-                    lineHeight: theme.typography.lineHeights.body,
+                    lineHeight: theme.lineHeights.body,
                     textWrap: 'pretty',
                   }}
                 >
@@ -116,9 +118,9 @@ export const MatrixQuadrant2x2: React.FC<MatrixQuadrant2x2Props> = ({
         <div
           style={{
             textAlign: 'right',
-            fontSize: Math.max(theme.typography.scaleFloors.minCaptionPx, 18),
-            fontWeight: 700,
-            color: theme.colors.textMuted,
+            fontSize: Math.max(MIN_TEXT_PX.caption, 18),
+            fontWeight: 600,
+            color: theme.colors.textSecondary,
           }}
         >
           {xAxisLabel.normalize('NFC')} →

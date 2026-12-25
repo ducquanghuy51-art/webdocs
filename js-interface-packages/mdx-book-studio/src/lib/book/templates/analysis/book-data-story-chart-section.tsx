@@ -30,7 +30,7 @@ export function BookDataStoryChartSection(props: BookDataStoryChartSectionProps)
       style={style}
     >
       <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: 16, alignItems: "center" }}>
-        <svg viewBox="0 0 320 145" style={{ width: "100%", height: "auto", backgroundColor: `var(--code-bg, ${theme.surfaceElevated})`, borderRadius: 8, padding: 8 }}>
+        <svg viewBox="0 0 320 145" style={{ width: "100%", height: "auto", backgroundColor: theme.codeBackground, borderRadius: 8, padding: 8 }}>
           <line x1="20" y1="122" x2="300" y2="122" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
           {bars.map((b, i) => (
             <g key={i}>
@@ -40,7 +40,7 @@ export function BookDataStoryChartSection(props: BookDataStoryChartSectionProps)
             </g>
           ))}
         </svg>
-        <div style={{ fontSize: 15, color: `var(--muted, ${theme.textSecondary})` }}>
+        <div style={{ fontSize: 15, color: theme.textSecondary }}>
           {props.metricSummary ?? "Bước nhìn trước (look-ahead gradient) của Nesterov đạt ngưỡng sai số ε = 10⁻⁴ nhanh hơn 3.4× so với Gradient Descent truyền thống."}
         </div>
       </div>

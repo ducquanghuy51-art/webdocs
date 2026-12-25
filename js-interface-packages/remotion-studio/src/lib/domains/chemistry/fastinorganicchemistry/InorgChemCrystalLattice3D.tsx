@@ -430,7 +430,7 @@ export const InorgChemCrystalLattice3D: React.FC<InorgChemCrystalLattice3DProps>
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -441,9 +441,9 @@ export const InorgChemCrystalLattice3D: React.FC<InorgChemCrystalLattice3DProps>
           <stop offset="100%" stopColor={theme.colors.accent} />
         </radialGradient>
         <radialGradient id={gradSecondary} cx="32%" cy="28%" r="70%">
-          <stop offset="0%" stopColor={toRgba(theme.colors.warning, 0.35)} />
-          <stop offset="50%" stopColor={theme.colors.warning} />
-          <stop offset="100%" stopColor={theme.colors.warning} />
+          <stop offset="0%" stopColor={toRgba(theme.colors.tones.warning.ink, 0.35)} />
+          <stop offset="50%" stopColor={theme.colors.tones.warning.ink} />
+          <stop offset="100%" stopColor={theme.colors.tones.warning.ink} />
         </radialGradient>
       </defs>
 
@@ -467,9 +467,9 @@ export const InorgChemCrystalLattice3D: React.FC<InorgChemCrystalLattice3DProps>
             <path
               key={`slice-${idx}`}
               d={d}
-              fill={theme.colors.success}
+              fill={theme.colors.tones.success.ink}
               fillOpacity={0.22}
-              stroke={theme.colors.success}
+              stroke={theme.colors.tones.success.ink}
               strokeWidth={2.2}
               strokeDasharray="6 4"
             />
@@ -567,7 +567,7 @@ export const InorgChemCrystalLattice3D: React.FC<InorgChemCrystalLattice3DProps>
             x={width * 0.16}
             y={272}
             fontSize={20}
-            color={theme.colors.success}
+            color={theme.colors.tones.success.ink}
             boxWidth={width * 0.29}
           />
           <SvgLatex
@@ -575,7 +575,7 @@ export const InorgChemCrystalLattice3D: React.FC<InorgChemCrystalLattice3DProps>
             x={width * 0.16}
             y={334}
             fontSize={22}
-            color={theme.colors.warning}
+            color={theme.colors.tones.warning.ink}
             boxWidth={width * 0.29}
           />
 
@@ -597,7 +597,7 @@ export const InorgChemCrystalLattice3D: React.FC<InorgChemCrystalLattice3DProps>
                 x={170}
                 y={14}
                 fontSize={17}
-                color={theme.colors.warning}
+                color={theme.colors.tones.warning.ink}
                 anchor="start"
                 boxWidth={120}
               />

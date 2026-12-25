@@ -53,7 +53,7 @@ export const VideoKeyTakeawayQuoteScene: React.FC<VideoKeyTakeawayQuoteSceneProp
           margin: 0,
           paddingLeft: 24,
           borderLeft: `5px solid ${theme.colors.accent}`,
-          fontWeight: 700,
+          fontWeight: 600,
           lineHeight: 1.38,
         }}
       >
@@ -64,8 +64,8 @@ export const VideoKeyTakeawayQuoteScene: React.FC<VideoKeyTakeawayQuoteSceneProp
           display: 'flex',
           alignItems: 'center',
           gap: 10,
-          fontSize: theme.typography.bodySize,
-          color: theme.colors.textMuted,
+          fontSize: theme.textSizes.body,
+          color: theme.colors.textSecondary,
           opacity: metaReveal.opacity,
           transform: `translateY(${metaReveal.translateY}px)`,
         }}
@@ -80,12 +80,12 @@ export const VideoKeyTakeawayQuoteScene: React.FC<VideoKeyTakeawayQuoteSceneProp
               key={idx}
               style={{
                 padding: '8px 14px',
-                borderRadius: theme.layout.radiusSm,
+                borderRadius: theme.radius.sm,
                 backgroundColor: theme.colors.surfaceElevated,
                 border: `1px solid ${theme.colors.border}`,
               }}
             >
-              <TheoryRichText content={t} fontSize={theme.typography.bodySize} color={theme.colors.textSecondary} />
+              <TheoryRichText content={t} fontSize={theme.textSizes.body} color={theme.colors.textSecondary} />
             </div>
           ))}
         </div>

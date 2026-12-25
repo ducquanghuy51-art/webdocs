@@ -122,7 +122,7 @@ export const StatCombinatorialGrid: React.FC<StatCombinatorialGridProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -234,7 +234,7 @@ export const StatCombinatorialGrid: React.FC<StatCombinatorialGridProps> = ({
                 x={p.x}
                 y={labelY}
                 fontSize={20}
-                color={theme.colors.textMuted}
+                color={theme.colors.textSecondary}
               />
             );
           })}
@@ -247,7 +247,7 @@ export const StatCombinatorialGrid: React.FC<StatCombinatorialGridProps> = ({
                 x={startX - 24}
                 y={p.y}
                 fontSize={20}
-                color={theme.colors.textMuted}
+                color={theme.colors.textSecondary}
               />
             );
           })}
@@ -280,7 +280,7 @@ export const StatCombinatorialGrid: React.FC<StatCombinatorialGridProps> = ({
         const pathD = svgPts
           .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(2)} ${pt.y.toFixed(2)}`)
           .join(' ');
-        const strokeCol = lp.color ?? (pIdx % 2 === 0 ? theme.colors.accent : theme.colors.warning);
+        const strokeCol = lp.color ?? (pIdx % 2 === 0 ? theme.colors.accent : theme.colors.tones.warning.ink);
         const last = svgPts[svgPts.length - 1];
         const prev = svgPts[svgPts.length - 2];
         const mid = svgPts[Math.floor(svgPts.length / 2)];

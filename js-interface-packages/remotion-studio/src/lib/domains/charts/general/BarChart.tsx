@@ -76,7 +76,7 @@ export const BarChart: React.FC<BarChartProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -98,7 +98,7 @@ export const BarChart: React.FC<BarChartProps> = ({
                 <text
                   x={padLeft - 14}
                   y={y + 7}
-                  fill={theme.colors.textMuted}
+                  fill={theme.colors.textSecondary}
                   fontSize={20}
                   textAnchor="end"
                   style={{fontVariantNumeric: 'tabular-nums'}}
@@ -134,7 +134,7 @@ export const BarChart: React.FC<BarChartProps> = ({
                 <text
                   x={x}
                   y={padTop + plotH + 30}
-                  fill={theme.colors.textMuted}
+                  fill={theme.colors.textSecondary}
                   fontSize={20}
                   textAnchor="middle"
                   style={{fontVariantNumeric: 'tabular-nums'}}
@@ -205,7 +205,7 @@ export const BarChart: React.FC<BarChartProps> = ({
               <text
                 x={cx}
                 y={padTop + plotH + 36}
-                fill={theme.colors.textMuted}
+                fill={theme.colors.textSecondary}
                 fontSize={22}
                 textAnchor="middle"
               >
@@ -234,7 +234,7 @@ export const BarChart: React.FC<BarChartProps> = ({
             <text
               x={padLeft - 16}
               y={cy + 7}
-              fill={theme.colors.textMuted}
+              fill={theme.colors.textSecondary}
               fontSize={22}
               textAnchor="end"
             >

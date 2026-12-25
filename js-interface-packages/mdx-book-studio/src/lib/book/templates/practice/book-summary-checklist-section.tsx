@@ -36,12 +36,12 @@ export function BookSummaryChecklistSection(props: BookSummaryChecklistSectionPr
             style={{
               padding: "8px 12px",
               borderRadius: 6,
-              backgroundColor: `var(--code-bg, ${theme.surfaceElevated})`,
+              backgroundColor: theme.codeBackground,
               display: "flex",
               gap: 10,
             }}
           >
-            <strong style={{ color: `var(--accent, ${theme.accent})` }}>✓</strong>
+            <strong style={{ color: theme.accent }}>✓</strong>
             <span>{item}</span>
           </li>
         ))}

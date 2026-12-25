@@ -73,25 +73,25 @@ export const LatexDemo: React.FC = () => {
   flexWrap: 'wrap',
   justifyContent: 'center',
   padding: '14px 24px',
-  borderRadius: theme.layout.radiusMd,
+  borderRadius: theme.radius.md,
   backgroundColor: theme.colors.surface,
   border: `1px solid ${theme.colors.border}`,
   fontSize: 22,
-  fontFamily: theme.typography.monoFamily,
-  color: theme.colors.textMuted,
+  fontFamily: theme.fonts.mono,
+  color: theme.colors.textSecondary,
   }}
           >
-            <span>colorMap synced to theme.colors.seriesPalette</span>
-            <span style={{color: theme.colors.seriesPalette[0],
-  fontWeight: 700}}>series:0</span>
-            <span style={{color: theme.colors.seriesPalette[1],
-  fontWeight: 700}}>series:1</span>
-            <span style={{color: theme.colors.success,
-  fontWeight: 700}}>success</span>
-            <span style={{color: theme.colors.warning,
-  fontWeight: 700}}>warning</span>
+            <span>colorMap synced to theme.colors.series</span>
+            <span style={{color: theme.colors.series[0],
+  fontWeight: 600}}>series:0</span>
+            <span style={{color: theme.colors.series[1],
+  fontWeight: 600}}>series:1</span>
+            <span style={{color: theme.colors.tones.success.ink,
+  fontWeight: 600}}>success</span>
+            <span style={{color: theme.colors.tones.warning.ink,
+  fontWeight: 600}}>warning</span>
             <span style={{color: theme.colors.accent,
-  fontWeight: 700}}>role=&quot;math&quot; + spokenLabel</span>
+  fontWeight: 600}}>role=&quot;math&quot; + spokenLabel</span>
           </div>
         </Fade>
       </div>
@@ -115,7 +115,7 @@ export const KineticTextDemo: React.FC = () => {
           totalRevealFrames={28}
           overflowPadding="0.18em"
           style={{fontSize: 54,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary,
   lineHeight: 1.25}}
         />
@@ -148,7 +148,7 @@ export const KineticTextDemo: React.FC = () => {
               key={item.label}
               style={{
                 padding: '24px 28px',
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   backgroundColor: theme.colors.surface,
   border: `1px solid ${theme.colors.border}`,
   display: 'flex',
@@ -157,7 +157,7 @@ export const KineticTextDemo: React.FC = () => {
   }}
             >
               <div style={{fontSize: 19,
-  fontFamily: theme.typography.monoFamily,
+  fontFamily: theme.fonts.mono,
   color: theme.colors.accent}}>
                 {item.label}
               </div>
@@ -302,7 +302,7 @@ export const AnimatedNumberDemo: React.FC = () => {
   width: '100%',
   maxWidth: 1440}}>
         <div style={{fontSize: 40,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
           AnimatedNumber — Tabular Precision,
   Scientific LaTeX &amp; Mechanical Odometer
@@ -311,14 +311,14 @@ export const AnimatedNumberDemo: React.FC = () => {
   gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
   gap: 28}}>
           <div style={{padding: 36,
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   backgroundColor: theme.colors.surface,
   border: `2px solid ${theme.colors.accent}`,
   display: 'flex',
   flexDirection: 'column',
   gap: 14}}>
             <div style={{fontSize: 21,
-  fontFamily: theme.typography.monoFamily,
+  fontFamily: theme.fonts.mono,
   color: theme.colors.accent}}>
               mode=&quot;odometer&quot;
             </div>
@@ -329,23 +329,23 @@ export const AnimatedNumberDemo: React.FC = () => {
               delayFrames={6}
               durationFrames={48}
               style={{fontSize: 74,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}
             />
             <div style={{fontSize: 20,
-  color: theme.colors.textMuted}}>Rolling digit drums with tabular-nums</div>
+  color: theme.colors.textSecondary}}>Rolling digit drums with tabular-nums</div>
           </div>
 
           <div style={{padding: 36,
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   backgroundColor: theme.colors.surface,
-  border: `2px solid ${theme.colors.success}`,
+  border: `2px solid ${theme.colors.tones.success.ink}`,
   display: 'flex',
   flexDirection: 'column',
   gap: 14}}>
             <div style={{fontSize: 21,
-  fontFamily: theme.typography.monoFamily,
-  color: theme.colors.success}}>
+  fontFamily: theme.fonts.mono,
+  color: theme.colors.tones.success.ink}}>
               mode=&quot;interpolate&quot; · locale=&quot;vi-VN&quot;
             </div>
             <AnimatedNumber
@@ -357,23 +357,23 @@ export const AnimatedNumberDemo: React.FC = () => {
               delayFrames={12}
               durationFrames={44}
               style={{fontSize: 70,
-  fontWeight: 700,
-  color: theme.colors.success}}
+  fontWeight: 600,
+  color: theme.colors.tones.success.ink}}
             />
             <div style={{fontSize: 20,
-  color: theme.colors.textMuted}}>Zero horizontal jitter across digits</div>
+  color: theme.colors.textSecondary}}>Zero horizontal jitter across digits</div>
           </div>
 
           <div style={{padding: 36,
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   backgroundColor: theme.colors.surface,
-  border: `2px solid ${theme.colors.warning}`,
+  border: `2px solid ${theme.colors.tones.warning.ink}`,
   display: 'flex',
   flexDirection: 'column',
   gap: 14}}>
             <div style={{fontSize: 21,
-  fontFamily: theme.typography.monoFamily,
-  color: theme.colors.warning}}>
+  fontFamily: theme.fonts.mono,
+  color: theme.colors.tones.warning.ink}}>
               formatLatex (Riemann → 8/3)
             </div>
             <AnimatedNumber
@@ -386,7 +386,7 @@ export const AnimatedNumberDemo: React.FC = () => {
               style={{color: theme.colors.textPrimary}}
             />
             <div style={{fontSize: 20,
-  color: theme.colors.textMuted}}>Seamless KaTeX math rendering</div>
+  color: theme.colors.textSecondary}}>Seamless KaTeX math rendering</div>
           </div>
         </div>
       </div>
@@ -408,7 +408,7 @@ export const EquationSweepDemo: React.FC = () => {
       >
         <div style={{textAlign: 'center'}}>
           <div style={{fontSize: 22,
-  color: theme.colors.textMuted,
+  color: theme.colors.textSecondary,
   marginBottom: 14}}>
             mode=&quot;reveal&quot; (Tia sáng bộc lộ công thức KaTeX)
           </div>
@@ -426,7 +426,7 @@ export const EquationSweepDemo: React.FC = () => {
 
         <div style={{textAlign: 'center'}}>
           <div style={{fontSize: 22,
-  color: theme.colors.textMuted,
+  color: theme.colors.textSecondary,
   marginBottom: 14}}>
             mode=&quot;sweep-highlight&quot; (Dẫn mắt đọc theo từng hạng tử)
           </div>
@@ -438,7 +438,7 @@ export const EquationSweepDemo: React.FC = () => {
             dimBaseOpacity={0.28}
             delayFrames={36}
             durationFrames={50}
-            beamColor={theme.colors.warning}
+            beamColor={theme.colors.tones.warning.ink}
           />
         </div>
       </div>

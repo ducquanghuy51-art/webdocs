@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookRiemannSumProps = Omit<BaseRiemannSumViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookRiemannSum: FC<BookRiemannSumProps> = ({ bookTheme, ...rest }) => {
-  return <BaseRiemannSumView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseRiemannSumView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

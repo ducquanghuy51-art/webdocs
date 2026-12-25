@@ -124,7 +124,7 @@ export const GeometryCanvas: React.FC<GeometryCanvasProps> = ({
           display: 'block',
           maxWidth: '100%',
           height: 'auto',
-          fontFamily: theme.typography.fontFamily,
+          fontFamily: theme.fonts.body,
           ...style,
         }}
       >
@@ -182,8 +182,8 @@ export const GeometryCanvas: React.FC<GeometryCanvasProps> = ({
               stroke={theme.colors.axis}
               strokeWidth={2}
             />
-            <SvgLatex latex="x" x={plotBounds.right + 12} y={originSvgY} fontSize={20} color={theme.colors.textMuted} anchor="start" />
-            <SvgLatex latex="y" x={originSvgX} y={plotBounds.top - 18} fontSize={20} color={theme.colors.textMuted} anchor="center" />
+            <SvgLatex latex="x" x={plotBounds.right + 12} y={originSvgY} fontSize={20} color={theme.colors.textSecondary} anchor="start" />
+            <SvgLatex latex="y" x={originSvgX} y={plotBounds.top - 18} fontSize={20} color={theme.colors.textSecondary} anchor="center" />
           </g>
         )}
 

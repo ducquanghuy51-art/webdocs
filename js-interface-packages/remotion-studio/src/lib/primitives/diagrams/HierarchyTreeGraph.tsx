@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  MIN_TEXT_PX,
   useMotionProgress,
   useVideoTheme,
   type MotionTimingProps,
@@ -40,22 +41,22 @@ export const HierarchyTreeGraph: React.FC<HierarchyTreeGraphProps> = ({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        gap: theme.layout.spacing.s5,
+        gap: theme.spacing[24],
         width: '100%',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         opacity: progress,
         ...style,
       }}
     >
       <div
         style={{
-          padding: `${theme.layout.spacing.s3}px ${theme.layout.spacing.s6}px`,
-          borderRadius: theme.layout.radiusMd,
+          padding: `${theme.spacing[12]}px ${theme.spacing[32]}px`,
+          borderRadius: theme.radius.md,
           backgroundColor: theme.colors.surfaceElevated,
           border: `2px solid ${accent}`,
           color: theme.colors.textPrimary,
-          fontSize: Math.max(theme.typography.scaleFloors.minBodyPx, 24),
-          fontWeight: 700,
+          fontSize: Math.max(MIN_TEXT_PX.body, 24),
+          fontWeight: 600,
         }}
       >
         {root.label.normalize('NFC')}
@@ -65,31 +66,31 @@ export const HierarchyTreeGraph: React.FC<HierarchyTreeGraphProps> = ({
           style={{
             display: 'grid',
             gridTemplateColumns: `repeat(${Math.min(4, children.length)}, minmax(0, 1fr))`,
-            gap: theme.layout.spacing.s4,
+            gap: theme.spacing[16],
             width: '100%',
           }}
         >
           {children.map((child, idx) => {
             const col =
-              theme.colors.seriesPalette[idx % theme.colors.seriesPalette.length] ??
+              theme.colors.series[idx % theme.colors.series.length] ??
               accent;
             return (
               <div
                 key={child.id}
                 style={{
-                  padding: theme.layout.spacing.s4,
-                  borderRadius: theme.layout.radiusMd,
+                  padding: theme.spacing[16],
+                  borderRadius: theme.radius.md,
                   backgroundColor: theme.colors.surface,
                   border: `1px solid ${col}`,
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: theme.layout.spacing.s2,
+                  gap: theme.spacing[8],
                 }}
               >
                 <div
                   style={{
-                    fontSize: Math.max(theme.typography.scaleFloors.minBodyPx, 24),
-                    fontWeight: 700,
+                    fontSize: Math.max(MIN_TEXT_PX.body, 24),
+                    fontWeight: 600,
                     color: theme.colors.textPrimary,
                   }}
                 >
@@ -99,10 +100,10 @@ export const HierarchyTreeGraph: React.FC<HierarchyTreeGraphProps> = ({
                   <ul
                     style={{
                       margin: 0,
-                      paddingLeft: theme.layout.spacing.s5,
+                      paddingLeft: theme.spacing[24],
                       color: theme.colors.textSecondary,
-                      fontSize: Math.max(theme.typography.scaleFloors.minCaptionPx, 18),
-                      lineHeight: theme.typography.lineHeights.body,
+                      fontSize: Math.max(MIN_TEXT_PX.caption, 18),
+                      lineHeight: theme.lineHeights.body,
                     }}
                   >
                     {child.children.map((leaf) => (

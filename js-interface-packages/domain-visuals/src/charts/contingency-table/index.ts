@@ -1,2 +1,3 @@
 export { ContingencyTableView } from './view.js';
-export type { ContingencyTableViewProps } from './types.js';
+export { contingencyTableProfile } from './catalog.js';
+export type { ContingencyTableData, ContingencyTableViewProps } from './types.js';

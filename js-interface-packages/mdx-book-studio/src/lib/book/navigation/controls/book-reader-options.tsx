@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { useReaderPreferences } from "../../../core/preferences/preferences-store.ts";
 import { DEFAULT_READER_VIEW, DEFAULT_TEXT_SIZE, READER_VIEWS, TEXT_SIZES } from "../../../core/preferences/preferences.ts";
-import { CLASSIC_THEMES } from "../../themes/editorial/theme-root.tsx";
+import { BOOK_READING_MODES } from "../../../core/tokens/index.ts";
 
 /** Đặt ở đầu trang bài, cạnh mục lục: gập lại, mở ra tại chỗ. */
 export function BookReaderOptions() {
@@ -30,8 +30,8 @@ export function BookReaderOptions() {
         <details>
           <summary data-part="summary">Tùy chọn đọc</summary>
           <div data-part="panel">
-            <div data-part="choices" role="group" aria-label="Chủ đề màu">
-              {CLASSIC_THEMES.map((item) => (
+            <div data-part="choices" role="group" aria-label="Kiểu đọc">
+              {BOOK_READING_MODES.map((item) => (
                 <button
                   key={item.id}
                   type="button"

@@ -6,7 +6,7 @@ import {
   type PhasorDiagramViewProps as BasePhasorDiagramViewProps,
 } from '@webdocs/domain-visuals/physics';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -15,15 +15,16 @@ export type SlidePhasorDiagramProps = Omit<BasePhasorDiagramViewProps, 'theme' |
   SlideDomainBaseProps;
 
 export const SlidePhasorDiagram: React.FC<SlidePhasorDiagramProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BasePhasorDiagramView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

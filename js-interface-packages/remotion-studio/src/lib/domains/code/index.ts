@@ -8,12 +8,10 @@ export {
   tokenizeSql,
   tokenizeHtml,
   tokenizePlain,
-  getSyntaxPalette,
   getTokenizerForLanguage,
   inferCodeLanguage,
   sliceTokensToLength,
 } from './tokenizers';
-export type {SyntaxPalette} from './tokenizers';
 export {CodeContextProvider, useCodeContext} from './contexts/CodeContext';
 export type {CodeContextValue, CodeContextProviderProps} from './contexts/CodeContext';
 export {CodeReveal} from './standalone/CodeReveal';

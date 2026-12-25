@@ -185,7 +185,7 @@ describe("Giai đoạn 2: Compiler hỗ trợ <FastFigure> với js-compute-pack
     expect(() => compileBook(missingSourceRoot)).toThrowError(CompileError);
   });
 
-  it("kiểm tra tương phản bảng màu 3 theme sách đạt chuẩn WCAG AA", () => {
+  it("kiểm tra tương phản 4 theme sách ở 4 kiểu đọc đạt chuẩn WCAG AA", () => {
     expect(validateBookThemeContrast()).toBe(true);
   });
 

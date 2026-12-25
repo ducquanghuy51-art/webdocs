@@ -249,10 +249,10 @@ export const CodeDiff: React.FC<CodeDiffProps> = ({
   const resolvedTokenizer = tokenizeLine ?? codeCtx?.tokenizeLine ?? tokenizeCodeLine;
 
   const isLight = theme.mode === 'light';
-  const removedBg = toRgba(theme.colors.danger, isLight ? 0.12 : 0.16);
-  const addedBg = toRgba(theme.colors.success, isLight ? 0.14 : 0.16);
-  const removedWordBg = toRgba(theme.colors.danger, isLight ? 0.28 : 0.34);
-  const addedWordBg = toRgba(theme.colors.success, isLight ? 0.28 : 0.34);
+  const removedBg = toRgba(theme.colors.tones.danger.ink, isLight ? 0.12 : 0.16);
+  const addedBg = toRgba(theme.colors.tones.success.ink, isLight ? 0.14 : 0.16);
+  const removedWordBg = toRgba(theme.colors.tones.danger.ink, isLight ? 0.28 : 0.34);
+  const addedWordBg = toRgba(theme.colors.tones.success.ink, isLight ? 0.28 : 0.34);
 
   const annotated = annotateDiffRows(rows, highlightWordDiff);
 
@@ -272,7 +272,7 @@ export const CodeDiff: React.FC<CodeDiffProps> = ({
       }
 
       const {row, oldNum, newNum, wordSpan} = entry;
-      const tokens = resolvedTokenizer(row.text, theme.mode);
+      const tokens = resolvedTokenizer(row.text, theme.colors);
       const isRemoved = row.type === 'removed';
       const isAdded = row.type === 'added';
       const bgColor = isRemoved ? removedBg : isAdded ? addedBg : 'transparent';
@@ -280,10 +280,10 @@ export const CodeDiff: React.FC<CodeDiffProps> = ({
       const lineNumber = side === 'left' ? oldNum : newNum;
       const prefix = isRemoved ? '-' : isAdded ? '+' : ' ';
       const prefixColor = isRemoved
-        ? theme.colors.danger
+        ? theme.colors.tones.danger.ink
         : isAdded
-          ? theme.colors.success
-          : theme.colors.textMuted;
+          ? theme.colors.tones.success.ink
+          : theme.colors.textSecondary;
 
       const cellContent = (
         <div
@@ -307,7 +307,7 @@ export const CodeDiff: React.FC<CodeDiffProps> = ({
                 minWidth: 32,
                 marginRight: 12,
                 textAlign: 'right',
-                color: theme.colors.textMuted,
+                color: theme.colors.textSecondary,
                 fontVariantNumeric: 'tabular-nums',
                 userSelect: 'none',
                 flexShrink: 0,
@@ -319,7 +319,7 @@ export const CodeDiff: React.FC<CodeDiffProps> = ({
           <span
             style={{
               width: 20,
-              fontWeight: 700,
+              fontWeight: 600,
               color: prefixColor,
               userSelect: 'none',
               flexShrink: 0,
@@ -361,7 +361,7 @@ export const CodeDiff: React.FC<CodeDiffProps> = ({
           paddingBottom: resolvedPaddingBottom,
           fontSize: resolvedFontSize,
           lineHeight: `${resolvedLineHeight}px`,
-          fontFamily: theme.typography.monoFamily,
+          fontFamily: theme.fonts.mono,
           ...style,
         }}
       >
@@ -388,22 +388,22 @@ export const CodeDiff: React.FC<CodeDiffProps> = ({
         paddingBottom: resolvedPaddingBottom,
         fontSize: resolvedFontSize,
         lineHeight: `${resolvedLineHeight}px`,
-        fontFamily: theme.typography.monoFamily,
+        fontFamily: theme.fonts.mono,
         ...style,
       }}
     >
       {annotated.map(({row, idx, oldNum, newNum, wordSpan}) => {
-        const tokens = resolvedTokenizer(row.text, theme.mode);
+        const tokens = resolvedTokenizer(row.text, theme.colors);
         const bgColor =
           row.type === 'removed' ? removedBg : row.type === 'added' ? addedBg : 'transparent';
         const wordBg = row.type === 'removed' ? removedWordBg : addedWordBg;
         const prefix = row.type === 'removed' ? '-' : row.type === 'added' ? '+' : ' ';
         const prefixColor =
           row.type === 'removed'
-            ? theme.colors.danger
+            ? theme.colors.tones.danger.ink
             : row.type === 'added'
-              ? theme.colors.success
-              : theme.colors.textMuted;
+              ? theme.colors.tones.success.ink
+              : theme.colors.textSecondary;
 
         const lineNode = (
           <div
@@ -426,7 +426,7 @@ export const CodeDiff: React.FC<CodeDiffProps> = ({
                   flexDirection: 'row',
                   gap: 8,
                   marginRight: 16,
-                  color: theme.colors.textMuted,
+                  color: theme.colors.textSecondary,
                   fontVariantNumeric: 'tabular-nums',
                   userSelect: 'none',
                   flexShrink: 0,
@@ -439,7 +439,7 @@ export const CodeDiff: React.FC<CodeDiffProps> = ({
             <span
               style={{
                 width: 24,
-                fontWeight: 700,
+                fontWeight: 600,
                 color: prefixColor,
                 userSelect: 'none',
               }}

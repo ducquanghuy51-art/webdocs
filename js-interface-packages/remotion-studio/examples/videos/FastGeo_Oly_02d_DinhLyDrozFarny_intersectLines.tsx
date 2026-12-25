@@ -35,7 +35,7 @@ export const OLY_DROZ_FARNY_DURATION_FRAMES = 230;
 
 const OlyDrozFarnyScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const A = createPoint('A', -0.9, 2.3);
@@ -102,7 +102,7 @@ const OlyDrozFarnyScene: React.FC = () => {
             <GeoAngle vertex={model.H} rayA={model.d1.p2} rayB={model.d2.p2} color={palette[0]} isRightAngle delayFrames={24} />
             <GeoLine line={model.dfLine} color={palette[1]} strokeWidth={2.6} delayFrames={50} durationFrames={22} label="Droz–Farny" />
 
-            <GeoPoint at={model.H} label="H" color={theme.colors.warning} radius={6} delayFrames={14} />
+            <GeoPoint at={model.H} label="H" color={theme.colors.tones.warning.ink} radius={6} delayFrames={14} />
             <GeoPoint at={model.Ma} label="Mₐ" color={palette[1]} radius={6} delayFrames={40} />
             <GeoPoint at={model.Mb} label="M_b" color={palette[1]} radius={6} delayFrames={42} />
             <GeoPoint at={model.Mc} label="M_c" color={palette[1]} radius={6} delayFrames={44} />
@@ -113,9 +113,9 @@ const OlyDrozFarnyScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={22} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học Olympiad · 4.2 Định lý Droz–Farny (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>Mₐ, M_b, M_c thẳng hàng: {String(model.collinear)}</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>Mₐ, M_b, M_c thẳng hàng: {String(model.collinear)}</strong>
             </div>
           </Fade>
         </div>

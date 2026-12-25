@@ -789,3 +789,21 @@ Dòng 93, hiện nay:
 ````md
   - Kèm hồ sơ `slide<PurposePascal>Profile` đủ 9 phần, đạt `validateTemplateProfile`; dữ liệu mẫu ở `samples`, đoạn MDX và JSX ở `docs`.
 ````
+
+### 8.4. Theme trong hai AGENTS.md
+
+Bốn theme nay chỉ khai báo ở `@webdocs/scene-renderer/theme`, nên các câu nhắc tên preset và thư mục đã xóa cần thay. Dòng `-` là hiện nay, dòng `+` là đề xuất.
+
+Remotion Studio, quy tắc "Theming động qua `useVideoTheme()`": thay cụm "với preset `DARK_THEME` / `LIGHT_THEME`" bằng "`<VideoThemeProvider theme="editorial | modern | blueprint | chalkboard">`, giá trị lấy từ `@webdocs/scene-renderer/theme`".
+
+SlideKit Studio:
+
+````diff
+-- Mỗi `purpose` là **1 component thuần duy nhất** (`Slide<Name>Template.tsx`) đọc theme hiện hoạt từ `useSlideTheme()` và CSS custom properties `--slide-*` (`buildSlideThemeCssVars(activeId)`), tương thích đồng bộ cả **4 `CanonicalThemeId`**: `editorial`, `modern`, `blueprint`, `chalkboard`.
++- Mỗi `purpose` là **1 component thuần duy nhất** (`Slide<Name>Template.tsx`) đọc theme hiện hoạt từ `useSlideTheme()` và CSS custom properties `--theme-*` (`themeCssVars(theme)` từ `@webdocs/scene-renderer/theme`, nguồn màu và phông duy nhất), tương thích đồng bộ cả **4 `CanonicalThemeId`**: `editorial`, `modern`, `blueprint`, `chalkboard`.
+-      slide/                    # Ngăn đặc thù Slide (5 tiểu-ngăn phân nhóm sâu: stage, navigation, compiler, themes, templates)
++      slide/                    # Ngăn đặc thù Slide (4 tiểu-ngăn phân nhóm sâu: stage, navigation, compiler, templates)
+-        themes/                 # 4 CanonicalThemeId: editorial/, modern/, blueprint/, chalkboard/
+-  - Đọc `useSlideTheme()` và áp dụng `buildSlideThemeCssVars(activeId)` cùng CSS custom properties `var(--slide-*)` để hỗ trợ cả 4 theme chuẩn (`editorial`, `modern`, `blueprint`, `chalkboard`).
++  - Đọc `useSlideTheme(props.theme)`, bọc slide trong `SlideThemeProvider` và áp dụng `themeCssVars(theme)` cùng CSS custom properties `var(--theme-*)` để hỗ trợ cả 4 theme chuẩn (`editorial`, `modern`, `blueprint`, `chalkboard`).
+````

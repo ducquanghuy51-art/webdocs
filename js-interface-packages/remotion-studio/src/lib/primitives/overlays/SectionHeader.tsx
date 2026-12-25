@@ -57,7 +57,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
         flexDirection: 'column',
         alignItems: isCenter ? 'center' : 'flex-start',
         textAlign: align,
-        gap: theme.layout.spacing.s2,
+        gap: theme.spacing[8],
         opacity: progress,
         transform: `translateY(${((1 - progress) * 12).toFixed(2)}px)`,
         ...style,
@@ -78,10 +78,10 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
                 borderRadius: 999,
                 backgroundColor: toRgba(accent, 0.16),
                 color: theme.colors.textPrimary,
-                fontFamily: theme.typography.monoFamily,
+                fontFamily: theme.fonts.mono,
                 fontVariantNumeric: 'tabular-nums',
                 fontSize: 15,
-                fontWeight: 700,
+                fontWeight: 600,
               }}
             >
               {stepBadge}
@@ -90,9 +90,9 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           {kicker ? (
             <span
               style={{
-                fontFamily: theme.typography.fontFamily,
+                fontFamily: theme.fonts.body,
                 fontSize: 17,
-                fontWeight: 700,
+                fontWeight: 600,
                 letterSpacing: '0.08em',
                 textTransform: 'uppercase',
                 color: accent,
@@ -107,13 +107,13 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       <h2
         style={{
           margin: 0,
-          fontFamily: theme.typography.fontFamily,
+          fontFamily: theme.fonts.display,
           fontSize,
-          fontWeight: 700,
-          lineHeight: theme.typography.lineHeights.heading,
-          letterSpacing: theme.typography.letterSpacings.heading,
+          fontWeight: theme.fonts.displayWeight,
+          lineHeight: theme.lineHeights.heading,
+          letterSpacing: theme.letterSpacing.heading,
           textWrap: 'balance',
-          maxWidth: `${theme.typography.measureMaxCh}ch`,
+          maxWidth: `${theme.measureCh}ch`,
           color: theme.colors.textPrimary,
         }}
       >
@@ -136,12 +136,12 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
         <p
           style={{
             margin: 0,
-            fontFamily: theme.typography.fontFamily,
+            fontFamily: theme.fonts.body,
             fontSize: Math.round(fontSize * 0.56),
-            lineHeight: theme.typography.lineHeights.body,
+            lineHeight: theme.lineHeights.body,
             textWrap: 'pretty',
             color: theme.colors.textSecondary,
-            maxWidth: `${theme.typography.measureMaxCh}ch`,
+            maxWidth: `${theme.measureCh}ch`,
           }}
         >
           {subtitle}

@@ -41,12 +41,12 @@ export function BookCycleRadialDiagram({
         cy={cy}
         r={r}
         fill="none"
-        stroke="var(--book-accent, #1d4ed8)"
+        stroke="var(--theme-accent)"
         strokeWidth={2}
         strokeDasharray="5 5"
       />
       {centerLabel ? (
-        <text x={cx} y={cy + 5} textAnchor="middle" fill="var(--book-text, #1c1917)" fontSize={16} fontWeight={700}>
+        <text x={cx} y={cy + 5} textAnchor="middle" fill="var(--theme-text-primary)" fontSize={16} fontWeight={700}>
           {centerLabel.normalize("NFC")}
         </text>
       ) : null}
@@ -62,11 +62,11 @@ export function BookCycleRadialDiagram({
               width={116}
               height={40}
               rx={8}
-              fill="var(--book-surface-elevated, #f3efe6)"
-              stroke="var(--book-accent, #1d4ed8)"
+              fill="var(--theme-surface-elevated)"
+              stroke="var(--theme-accent)"
               strokeWidth={1.5}
             />
-            <text x={x} y={y + 5} textAnchor="middle" fill="var(--book-text, #1c1917)" fontSize={14} fontWeight={600}>
+            <text x={x} y={y + 5} textAnchor="middle" fill="var(--theme-text-primary)" fontSize={14} fontWeight={600}>
               {node.label.normalize("NFC")}
             </text>
           </g>

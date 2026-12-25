@@ -47,7 +47,7 @@ export const VideoNarrativeHookScene: React.FC<VideoNarrativeHookSceneProps> = (
         <div
           style={{
             fontSize: typeScale.cardHeading,
-            fontWeight: 700,
+            fontWeight: 600,
             color: theme.colors.textPrimary,
             lineHeight: 1.35,
             paddingLeft: 18,
@@ -59,7 +59,7 @@ export const VideoNarrativeHookScene: React.FC<VideoNarrativeHookSceneProps> = (
         <div
           style={{
             padding: 22,
-            borderRadius: theme.layout.radiusMd,
+            borderRadius: theme.radius.md,
             backgroundColor: theme.colors.surfaceElevated,
             border: `1px solid ${theme.colors.border}`,
             display: 'flex',
@@ -69,10 +69,10 @@ export const VideoNarrativeHookScene: React.FC<VideoNarrativeHookSceneProps> = (
             transform: `translateY(${statReveal.translateY}px)`,
           }}
         >
-          <span style={{ fontSize: typeScale.heroStat, fontWeight: 900, color: theme.colors.accent, fontFamily: theme.typography.monoFamily, fontVariantNumeric: 'tabular-nums' }}>
+          <span style={{ fontSize: typeScale.heroStat, fontWeight: 600, color: theme.colors.accent, fontFamily: theme.fonts.mono, fontVariantNumeric: 'tabular-nums' }}>
             {statValue}
           </span>
-          <span style={{ fontSize: theme.typography.captionSize, color: theme.colors.textSecondary, lineHeight: 1.4 }}>
+          <span style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary, lineHeight: 1.4 }}>
             {statLabel}
           </span>
         </div>

@@ -50,9 +50,9 @@ export const VideoChemistryReactionScene: React.FC<VideoChemistryReactionScenePr
       <div
         style={{
           padding: '10px 16px',
-          borderRadius: theme.layout.radiusSm,
+          borderRadius: theme.radius.sm,
           backgroundColor: theme.colors.accentSoft,
-          fontWeight: 800,
+          fontWeight: 600,
           textAlign: 'center',
         }}
       >
@@ -62,7 +62,7 @@ export const VideoChemistryReactionScene: React.FC<VideoChemistryReactionScenePr
         <div
           style={{
             padding: 12,
-            borderRadius: theme.layout.radiusMd,
+            borderRadius: theme.radius.md,
             backgroundColor: theme.colors.surfaceElevated,
             border: `1px solid ${theme.colors.border}`,
             display: 'flex',
@@ -82,11 +82,11 @@ export const VideoChemistryReactionScene: React.FC<VideoChemistryReactionScenePr
           />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: theme.typography.bodySize, color: theme.colors.textPrimary }}>
+          <div style={{ fontFamily: 'monospace', fontWeight: 600, fontSize: theme.textSizes.body, color: theme.colors.textPrimary }}>
             {enthalpy}
           </div>
-          <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textSecondary, lineHeight: 1.5 }}>
-            <TheoryRichText content={mechanismNote} fontSize={theme.typography.captionSize} color={theme.colors.textSecondary} />
+          <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary, lineHeight: 1.5 }}>
+            <TheoryRichText content={mechanismNote} fontSize={theme.textSizes.caption} color={theme.colors.textSecondary} />
           </div>
         </div>
       </div>

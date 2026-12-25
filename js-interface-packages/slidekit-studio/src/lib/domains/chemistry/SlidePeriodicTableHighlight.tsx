@@ -6,7 +6,7 @@ import {
   type PeriodicTableHighlightViewProps as BasePeriodicTableHighlightViewProps,
 } from '@webdocs/domain-visuals/chemistry';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlidePeriodicTableHighlightProps = Omit<BasePeriodicTableHighlightViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlidePeriodicTableHighlight: React.FC<SlidePeriodicTableHighlightProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BasePeriodicTableHighlightView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

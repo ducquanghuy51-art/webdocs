@@ -115,7 +115,7 @@ export const QuantumEnergyLevelDiagram: React.FC<QuantumEnergyLevelDiagramProps>
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -125,7 +125,7 @@ export const QuantumEnergyLevelDiagram: React.FC<QuantumEnergyLevelDiagramProps>
         y1={ionizationY}
         x2={lineRight}
         y2={ionizationY}
-        stroke={theme.colors.textMuted}
+        stroke={theme.colors.textSecondary}
         strokeWidth={1.8}
         strokeDasharray="7 6"
       />
@@ -134,7 +134,7 @@ export const QuantumEnergyLevelDiagram: React.FC<QuantumEnergyLevelDiagramProps>
         x={lineLeft - 68}
         y={ionizationY}
         fontSize={18}
-        color={theme.colors.textMuted}
+        color={theme.colors.textSecondary}
         halo={halo}
       />
       <SvgLatex
@@ -142,7 +142,7 @@ export const QuantumEnergyLevelDiagram: React.FC<QuantumEnergyLevelDiagramProps>
         x={lineRight + 82}
         y={ionizationY}
         fontSize={18}
-        color={theme.colors.textMuted}
+        color={theme.colors.textSecondary}
         halo={halo}
       />
 
@@ -196,7 +196,7 @@ export const QuantumEnergyLevelDiagram: React.FC<QuantumEnergyLevelDiagramProps>
           lineLeft + ((idx + 1) / (transitions.length + 1)) * (lineW - 90) + 25;
         const curY2 = y1 + (y2 - y1) * progress;
         const color =
-          tr.color ?? defaultTransitionColor(tr.fromN, tr.toN, theme.colors.accent, theme.colors.warning);
+          tr.color ?? defaultTransitionColor(tr.fromN, tr.toN, theme.colors.accent, theme.colors.tones.warning.ink);
         const isEmission = tr.toN < tr.fromN;
         const arrowDir = curY2 >= y1 ? 1 : -1;
         const head = 10;

@@ -34,7 +34,7 @@ export const THCS_CIRCLE_DURATION_FRAMES = 230;
 
 const ThcsInscribedCentralAngleScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
   const frame = useSafeFrame();
 
   const cAngleDeg = interpolate(frame, [65, 145], [85, 155], {
@@ -98,7 +98,7 @@ const ThcsInscribedCentralAngleScene: React.FC = () => {
             ariaLabel="Minh họa góc ở tâm, góc nội tiếp và góc chắn nửa đường tròn bằng fastgeo"
           >
             <GeoCircle circle={model.circle} stroke={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={4} durationFrames={26} label="(O)" />
-            <GeoSegment from={model.O} to={model.A} color={theme.colors.textMuted} dashed strokeWidth={1.6} delayFrames={14} durationFrames={20} />
+            <GeoSegment from={model.O} to={model.A} color={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={14} durationFrames={20} />
             <GeoSegment from={model.B} to={model.D} color={palette[1]} dashed strokeWidth={1.8} delayFrames={56} durationFrames={20} />
             <GeoSegment from={model.C} to={model.A} color={palette[0]} strokeWidth={2.3} delayFrames={20} durationFrames={22} />
             <GeoSegment from={model.C} to={model.B} color={palette[0]} strokeWidth={2.3} delayFrames={22} durationFrames={22} />
@@ -108,7 +108,7 @@ const ThcsInscribedCentralAngleScene: React.FC = () => {
             <GeoAngle vertex={model.C} rayA={model.A} rayB={model.B} color={palette[0]} label="α" delayFrames={26} />
             <GeoAngle vertex={model.C} rayA={model.B} rayB={model.D} color={palette[1]} isRightAngle delayFrames={66} />
 
-            <GeoPoint at={model.O} label="O" color={theme.colors.textMuted} radius={5} delayFrames={8} />
+            <GeoPoint at={model.O} label="O" color={theme.colors.textSecondary} radius={5} delayFrames={8} />
             <GeoPoint at={model.A} label="A" color={theme.colors.textPrimary} radius={6} delayFrames={12} />
             <GeoPoint at={model.B} label="B" color={theme.colors.textPrimary} radius={6} delayFrames={14} />
             <GeoPoint at={model.C} label="C" color={palette[0]} radius={6} delayFrames={22} />
@@ -120,9 +120,9 @@ const ThcsInscribedCentralAngleScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={25} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học THCS · 1.2 Góc ở tâm &amp; Góc nội tiếp (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>
+              <strong style={{color: theme.colors.tones.success.ink}}>
                 ∠AOB = {model.angleAOB.toFixed(1)}° = 2·∠ACB ({model.angleACB.toFixed(1)}°) · ∠BCD = {model.angleBCD.toFixed(1)}°
               </strong>
             </div>

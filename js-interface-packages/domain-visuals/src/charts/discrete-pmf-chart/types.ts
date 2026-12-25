@@ -5,11 +5,15 @@ export interface PmfPoint {
   readonly probability: number;
 }
 
-export interface DiscretePMFChartViewProps extends DomainVisualBaseProps {
+export interface DiscretePMFChartData {
   readonly points: readonly PmfPoint[];
   /** Các k được tô nhấn (vd. biến cố cần tính xác suất). */
   readonly highlightKs?: readonly (number | string)[];
   readonly showCumulative?: boolean;
   readonly expectedValue?: number;
-  readonly accentColor?: string;
+  readonly variance?: number;
+  /** Xác suất của phần đuôi không vẽ, ví dụ phân phối Poisson cắt ở k lớn. */
+  readonly tailProbability?: number;
 }
+
+export interface DiscretePMFChartViewProps extends DomainVisualBaseProps, DiscretePMFChartData {}

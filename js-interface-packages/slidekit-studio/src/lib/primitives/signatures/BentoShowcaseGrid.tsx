@@ -4,9 +4,8 @@ import { useEffect, useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
+import { useSlideTheme } from '../../core/tokens';
 import type { BentoLayoutPreset, BentoShowcaseItem } from './types';
-import type { PrimitiveSurface } from '../shared/types';
 import { resolveBentoCellSpans } from './utils';
 
 export interface BentoShowcaseGridProps {
@@ -18,8 +17,6 @@ export interface BentoShowcaseGridProps {
   stepSync?: boolean;
   /** Explicit 1-based step override. */
   activeStep?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'kinetic'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Forces full static render for PDF/print export. */
@@ -36,7 +33,6 @@ export function BentoShowcaseGrid({
   preset = 'hero-left',
   stepSync = false,
   activeStep: activeStepProp,
-  surface = 'kinetic',
   morphId,
   printMode: printModeProp,
   className = '',
@@ -45,7 +41,7 @@ export function BentoShowcaseGrid({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'kinetic');
+  const theme = useSlideTheme();
 
   useEffect(() => {
     if (!stepSync || !isWithinDeck) return;
@@ -70,14 +66,12 @@ export function BentoShowcaseGrid({
       data-testid="bento-showcase-grid"
       data-primitive="bento-showcase-grid"
       data-preset={preset}
-      data-surface={tokens.surface}
-      style={{ fontFamily: tokens.fontBody }}
+      style={{ fontFamily: theme.fonts.body }}
       className={`w-full grid grid-cols-12 auto-rows-fr gap-3 ${className}`}
     >
       {items.map((item, idx) => {
         const span = spans[idx] ?? { colSpan: 6, rowSpan: 1 };
         const isHero = idx === 0 && (preset === 'hero-left' || preset === 'top-banner');
-        const isFocused = !hasFocus || effectiveStep - 1 === idx;
         const isAccented = Boolean(item.accent) || (hasFocus && effectiveStep - 1 === idx);
 
         return (
@@ -85,7 +79,7 @@ export function BentoShowcaseGrid({
             key={item.id}
             data-bento-tile={item.id}
             initial={disableMotion ? false : { opacity: 0, y: 8, scale: 0.985 }}
-            animate={{ opacity: isFocused ? 1 : 0.44, y: 0, scale: 1 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{
               duration: disableMotion ? 0 : 0.34,
               delay: disableMotion ? 0 : idx * 0.05,
@@ -95,23 +89,23 @@ export function BentoShowcaseGrid({
               gridColumn: `span ${span.colSpan} / span ${span.colSpan}`,
               gridRow: `span ${span.rowSpan} / span ${span.rowSpan}`,
               background: isAccented
-                ? tokens.isDark
-                  ? `linear-gradient(150deg, ${tokens.accentSoft} 0%, ${tokens.panelBg} 78%)`
-                  : tokens.accentSoft
-                : tokens.panelBg,
-              borderColor: isAccented ? tokens.accent : tokens.border,
-              borderRadius: `${tokens.radiusPx}px`,
+                ? theme.mode === 'dark'
+                  ? `linear-gradient(150deg, ${theme.colors.accentSoft} 0%, ${theme.colors.surface} 78%)`
+                  : theme.colors.accentSoft
+                : theme.colors.surface,
+              borderColor: isAccented ? theme.colors.accent : theme.colors.border,
+              borderRadius: `${theme.radius.md}px`,
             }}
             className="relative border px-4 py-3.5 flex flex-col justify-between gap-2 overflow-hidden min-w-0"
           >
             {/* Subtle top hairline reflection for dark Obsidian Kinetic */}
-            {tokens.isDark && (
+            {theme.mode === 'dark' && (
               <span
                 aria-hidden="true"
                 style={{
                   background: isAccented
-                    ? `linear-gradient(90deg, transparent, ${tokens.accent}80, transparent)`
-                    : 'linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent)',
+                    ? `linear-gradient(90deg, transparent, ${theme.colors.accent}80, transparent)`
+                    : `linear-gradient(90deg, transparent, ${theme.colors.border}, transparent)`,
                 }}
                 className="pointer-events-none absolute top-0 left-0 right-0 h-[1px]"
               />
@@ -121,8 +115,8 @@ export function BentoShowcaseGrid({
               {item.eyebrow && (
                 <div
                   style={{
-                    color: isAccented ? tokens.accent : tokens.inkMuted,
-                    fontFamily: tokens.fontMono,
+                    color: isAccented ? theme.colors.accent : theme.colors.textSecondary,
+                    fontFamily: theme.fonts.mono,
                   }}
                   className="text-[10px] font-semibold tracking-[0.06em] uppercase truncate"
                 >
@@ -130,7 +124,7 @@ export function BentoShowcaseGrid({
                 </div>
               )}
               <div
-                style={{ color: tokens.inkPrimary }}
+                style={{ color: theme.colors.textPrimary }}
                 className={`${isHero ? 'text-[16px]' : 'text-[13.5px]'} font-semibold tracking-[-0.015em] leading-snug`}
               >
                 {item.title}
@@ -146,8 +140,8 @@ export function BentoShowcaseGrid({
                 {item.metric && (
                   <span
                     style={{
-                      color: isAccented ? tokens.accent : tokens.inkPrimary,
-                      fontFamily: tokens.fontMono,
+                      color: isAccented ? theme.colors.accent : theme.colors.textPrimary,
+                      fontFamily: theme.fonts.mono,
                     }}
                     className={`${isHero ? 'text-[28px]' : 'text-[20px]'} font-bold tracking-[-0.025em] leading-none tabular-nums shrink-0`}
                   >
@@ -156,7 +150,7 @@ export function BentoShowcaseGrid({
                 )}
                 {item.subtitle && (
                   <span
-                    style={{ color: tokens.inkSecondary }}
+                    style={{ color: theme.colors.textSecondary }}
                     className="text-[11px] leading-snug truncate"
                   >
                     {item.subtitle}

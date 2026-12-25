@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookBarChartProps = Omit<BaseBarChartViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookBarChart: FC<BookBarChartProps> = ({ bookTheme, ...rest }) => {
-  return <BaseBarChartView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseBarChartView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

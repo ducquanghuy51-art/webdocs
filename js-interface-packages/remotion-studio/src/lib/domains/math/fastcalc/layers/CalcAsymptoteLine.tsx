@@ -38,7 +38,7 @@ export const CalcAsymptoteLine: React.FC<CalcAsymptoteLineProps> = ({
   durationFrames = 26,
 }) => {
   const theme = useVideoTheme();
-  const resolvedColor = color ?? theme.colors.danger;
+  const resolvedColor = color ?? theme.colors.tones.danger.ink;
   const frame = useSafeFrame();
   const {xDomain, plotBounds, toSvgX, toSvgY} = useCoordinateSystem();
 

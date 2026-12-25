@@ -6,7 +6,7 @@ import {
   type SpringOscillatorViewProps as BaseSpringOscillatorViewProps,
 } from '@webdocs/domain-visuals/physics';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideSpringOscillatorProps = Omit<BaseSpringOscillatorViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideSpringOscillator: React.FC<SlideSpringOscillatorProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseSpringOscillatorView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

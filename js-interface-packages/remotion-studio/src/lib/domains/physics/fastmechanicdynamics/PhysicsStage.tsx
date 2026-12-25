@@ -114,7 +114,7 @@ export const PhysicsStage: React.FC<PhysicsStageProps> = ({
           display: 'block',
           maxWidth: '100%',
           height: 'auto',
-          fontFamily: theme.typography.fontFamily,
+          fontFamily: theme.fonts.body,
           ...style,
         }}
       >
@@ -131,7 +131,7 @@ export const PhysicsStage: React.FC<PhysicsStageProps> = ({
             patternUnits="userSpaceOnUse"
             patternTransform="rotate(45)"
           >
-            <line x1={0} y1={0} x2={0} y2={12} stroke={theme.colors.textMuted} strokeWidth={1.6} strokeOpacity={0.45} />
+            <line x1={0} y1={0} x2={0} y2={12} stroke={theme.colors.textSecondary} strokeWidth={1.6} strokeOpacity={0.45} />
           </pattern>
         </defs>
 
@@ -242,7 +242,7 @@ export const PhysicsStage: React.FC<PhysicsStageProps> = ({
                   return (
                     <g key={`ptx-${gx}`}>
                       <line x1={sx} y1={oy - 5} x2={sx} y2={oy + 5} stroke={theme.colors.axis} strokeWidth={2} />
-                      <SvgLatex latex={String(gx)} x={sx} y={oy + 22} fontSize={18} color={theme.colors.textMuted} halo />
+                      <SvgLatex latex={String(gx)} x={sx} y={oy + 22} fontSize={18} color={theme.colors.textSecondary} halo />
                     </g>
                   );
                 })}
@@ -256,7 +256,7 @@ export const PhysicsStage: React.FC<PhysicsStageProps> = ({
                   return (
                     <g key={`pty-${gy}`}>
                       <line x1={ox - 5} y1={sy} x2={ox + 5} y2={sy} stroke={theme.colors.axis} strokeWidth={2} />
-                      <SvgLatex latex={String(gy)} x={ox - 16} y={sy} fontSize={18} color={theme.colors.textMuted} anchor="end" halo />
+                      <SvgLatex latex={String(gy)} x={ox - 16} y={sy} fontSize={18} color={theme.colors.textSecondary} anchor="end" halo />
                     </g>
                   );
                 })}
@@ -267,7 +267,7 @@ export const PhysicsStage: React.FC<PhysicsStageProps> = ({
                 x={ox - 14}
                 y={oy + 20}
                 fontSize={20}
-                color={theme.colors.textMuted}
+                color={theme.colors.textSecondary}
                 anchor="end"
                 halo
               />
@@ -278,7 +278,7 @@ export const PhysicsStage: React.FC<PhysicsStageProps> = ({
               x={width - 36}
               y={oy + 28}
               fontSize={22}
-              color={theme.colors.textMuted}
+              color={theme.colors.textSecondary}
               anchor="end"
               boxWidth={140}
               halo
@@ -288,7 +288,7 @@ export const PhysicsStage: React.FC<PhysicsStageProps> = ({
               x={ox + 16}
               y={38}
               fontSize={22}
-              color={theme.colors.textMuted}
+              color={theme.colors.textSecondary}
               anchor="start"
               boxWidth={140}
               halo

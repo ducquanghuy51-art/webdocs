@@ -138,7 +138,7 @@ export const EmInduction: React.FC<EmInductionProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -157,14 +157,14 @@ export const EmInduction: React.FC<EmInductionProps> = ({
 
       {bSymbols.map((pt, idx) => (
         <g key={`bf-${idx}`} opacity={0.4}>
-          <circle cx={pt.x} cy={pt.y} r={10} fill="none" stroke={theme.colors.textMuted} strokeWidth={1.6} />
+          <circle cx={pt.x} cy={pt.y} r={10} fill="none" stroke={theme.colors.textSecondary} strokeWidth={1.6} />
           {isCross ? (
             <>
-              <line x1={pt.x - 5.5} y1={pt.y - 5.5} x2={pt.x + 5.5} y2={pt.y + 5.5} stroke={theme.colors.textMuted} strokeWidth={1.6} />
-              <line x1={pt.x + 5.5} y1={pt.y - 5.5} x2={pt.x - 5.5} y2={pt.y + 5.5} stroke={theme.colors.textMuted} strokeWidth={1.6} />
+              <line x1={pt.x - 5.5} y1={pt.y - 5.5} x2={pt.x + 5.5} y2={pt.y + 5.5} stroke={theme.colors.textSecondary} strokeWidth={1.6} />
+              <line x1={pt.x + 5.5} y1={pt.y - 5.5} x2={pt.x - 5.5} y2={pt.y + 5.5} stroke={theme.colors.textSecondary} strokeWidth={1.6} />
             </>
           ) : (
-            <circle cx={pt.x} cy={pt.y} r={3.2} fill={theme.colors.textMuted} />
+            <circle cx={pt.x} cy={pt.y} r={3.2} fill={theme.colors.textSecondary} />
           )}
         </g>
       ))}
@@ -210,14 +210,14 @@ export const EmInduction: React.FC<EmInductionProps> = ({
         y1={topY - 12}
         x2={rodX}
         y2={botY + 12}
-        stroke={theme.colors.warning}
+        stroke={theme.colors.tones.warning.ink}
         strokeWidth={7}
         strokeLinecap="round"
       />
-      <SvgLatex latex="M" x={rodX} y={topY - 28} fontSize={21} color={theme.colors.warning} halo={halo} />
-      <SvgLatex latex="N" x={rodX} y={botY + 30} fontSize={21} color={theme.colors.warning} halo={halo} />
+      <SvgLatex latex="M" x={rodX} y={topY - 28} fontSize={21} color={theme.colors.tones.warning.ink} halo={halo} />
+      <SvgLatex latex="N" x={rodX} y={botY + 30} fontSize={21} color={theme.colors.tones.warning.ink} halo={halo} />
       {rodLabel && rodLabel !== 'MN' && (
-        <SvgLatex latex={rodLabel} x={rodX + 26} y={midY} fontSize={20} color={theme.colors.warning} halo={halo} />
+        <SvgLatex latex={rodLabel} x={rodX + 26} y={midY} fontSize={20} color={theme.colors.tones.warning.ink} halo={halo} />
       )}
 
       {/* Induced current arrows obeying Lenz's law */}
@@ -267,13 +267,13 @@ export const EmInduction: React.FC<EmInductionProps> = ({
       {/* Rod velocity v */}
       {Math.abs(vArrowPx) > 8 && (
         <g>
-          {drawIndArrow(rodX + 6, midY - 24, rodX + 6 + vArrowPx, midY - 24, theme.colors.success, 4, 12)}
+          {drawIndArrow(rodX + 6, midY - 24, rodX + 6 + vArrowPx, midY - 24, theme.colors.tones.success.ink, 4, 12)}
           <SvgLatex
             latex="\vec{v}"
             x={rodX + 6 + vArrowPx + Math.sign(vArrowPx) * 16}
             y={midY - 24}
             fontSize={22}
-            color={theme.colors.success}
+            color={theme.colors.tones.success.ink}
             halo={halo}
           />
         </g>
@@ -282,13 +282,13 @@ export const EmInduction: React.FC<EmInductionProps> = ({
       {/* Opposing magnetic braking force F_t */}
       {hasCurrent && (
         <g>
-          {drawIndArrow(rodX - 6, midY + 26, rodX - 6 + brakingPx, midY + 26, theme.colors.danger, 4, 12)}
+          {drawIndArrow(rodX - 6, midY + 26, rodX - 6 + brakingPx, midY + 26, theme.colors.tones.danger.ink, 4, 12)}
           <SvgLatex
             latex="\vec{F}_t"
             x={rodX - 6 + brakingPx + Math.sign(brakingPx) * 20}
             y={midY + 26}
             fontSize={22}
-            color={theme.colors.danger}
+            color={theme.colors.tones.danger.ink}
             halo={halo}
           />
         </g>

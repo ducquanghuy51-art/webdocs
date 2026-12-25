@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { resolveUnifiedVisualTheme, type CanonicalThemeId } from "@webdocs/domain-visuals/theme";
+import { READING_MODES, resolveTheme, validateThemeColors, type CanonicalThemeId } from "@webdocs/scene-renderer/theme";
 import {
   BOOK_AUDIT_CONFIGS,
   BOOK_AUDIT_SCOPES,
@@ -20,9 +20,10 @@ it("verify-book-geometry exports 3 reading/print configs, 4 themes, scopes, and 
 
 it("all 4 Book themes pass WCAG AA contrast and book scaleFloor", () => {
   for (const theme of BOOK_AUDIT_THEMES) {
-    const resolved = resolveUnifiedVisualTheme(theme as CanonicalThemeId, { medium: "book" });
-    expect(resolved.passesWcagAa).toBe(true);
-    expect(resolved.contrastRatio).toBeGreaterThanOrEqual(4.5);
-    expect(resolved.scaleFloors.minSvgLabelPx).toBe(BOOK_MIN_FONT_PX);
+    for (const mode of READING_MODES) {
+      const resolved = resolveTheme(theme as CanonicalThemeId, mode, "book");
+      expect(validateThemeColors(resolved.colors)).toEqual([]);
+      expect(resolved.textSizes.figureLabel).toBeGreaterThanOrEqual(BOOK_MIN_FONT_PX);
+    }
   }
 });

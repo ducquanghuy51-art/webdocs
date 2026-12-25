@@ -52,7 +52,7 @@ export const CalcSolidOfRevolution: React.FC<CalcSolidOfRevolutionProps> = ({
   const theme = useVideoTheme();
   const resolvedFill = fill ?? theme.colors.accentSoft;
   const resolvedStroke = stroke ?? theme.colors.accent;
-  const resolvedSlice = sliceColor ?? theme.colors.warning;
+  const resolvedSlice = sliceColor ?? theme.colors.tones.warning.ink;
   const frame = useSafeFrame();
   const {viewBoxHeight, toSvgX, toSvgY} = useCoordinateSystem();
   const clipId = useSvgId('solid-rev-clip');
@@ -344,7 +344,7 @@ export const CalcSolidOfRevolution: React.FC<CalcSolidOfRevolutionProps> = ({
                 ring.rxIn,
                 ring.ryIn,
                 `in-${idx}`,
-                theme.colors.textMuted,
+                theme.colors.textSecondary,
                 1.6
               )}
           </g>

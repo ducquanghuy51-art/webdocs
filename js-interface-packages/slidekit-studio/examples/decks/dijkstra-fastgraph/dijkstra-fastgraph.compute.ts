@@ -18,7 +18,7 @@ export function computeDijkstraDeckData(): DijkstraRuntimeOutput {
   const result = computeFastGraphTrace({
     source: 'A',
     target: 'E',
-    style: 'academic-editorial',
+    theme: 'editorial',
   });
 
   return {

@@ -14,54 +14,6 @@ export type PrimitiveOrigin =
   | 'signature'
   | 'academic';
 
-export type PrimitiveSurface = 'editorial' | 'kinetic' | 'blueprint' | 'inherit';
-
-export type ResolvedPrimitiveSurface = Exclude<PrimitiveSurface, 'inherit'>;
-
-export interface PrimitiveSyntaxPalette {
-  plain: string;
-  keyword: string;
-  string: string;
-  number: string;
-  comment: string;
-  type: string;
-  function: string;
-  operator: string;
-  punctuation: string;
-}
-
-export interface PrimitiveSurfaceTokens {
-  surface: ResolvedPrimitiveSurface;
-  label: string;
-  isDark: boolean;
-  canvasBg: string;
-  panelBg: string;
-  panelElevatedBg: string;
-  codeBg: string;
-  codeHeaderBg: string;
-  border: string;
-  borderStrong: string;
-  inkPrimary: string;
-  inkSecondary: string;
-  inkMuted: string;
-  accent: string;
-  accentSoft: string;
-  accentInk: string;
-  positive: string;
-  positiveSoft: string;
-  negative: string;
-  negativeSoft: string;
-  warning: string;
-  warningSoft: string;
-  gridLine: string;
-  seriesPalette: readonly [string, string, string, string, string];
-  syntax: PrimitiveSyntaxPalette;
-  fontDisplay: string;
-  fontBody: string;
-  fontMono: string;
-  radiusPx: number;
-}
-
 export interface PrimitiveDatasetPreset<TProps = Record<string, unknown>> {
   id: string;
   label: string;
@@ -81,7 +33,6 @@ export interface PrimitiveRegistryEntry<TProps = Record<string, unknown>> {
   title: string;
   category: PrimitiveCategory;
   origin: PrimitiveOrigin;
-  recommendedSurfaces: ResolvedPrimitiveSurface[];
   supportsStepSync: boolean;
   supportsMotionLineDraw: boolean;
   supportsMagicMove: boolean;

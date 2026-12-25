@@ -172,7 +172,7 @@ export const AlgModularCircle: React.FC<AlgModularCircleProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -193,7 +193,7 @@ export const AlgModularCircle: React.FC<AlgModularCircleProps> = ({
           x={cx}
           y={cy}
           fontSize={24}
-          color={theme.colors.textMuted}
+          color={theme.colors.textSecondary}
           opacity={circleProgress * 0.9}
           halo
         />
@@ -307,7 +307,7 @@ export const AlgModularCircle: React.FC<AlgModularCircleProps> = ({
       {nodePositions.map((np) => {
         const isHi = highlightSet.has(np.index) || activeChainNodes.has(np.index);
         const nodeColor = highlightSet.has(np.index)
-          ? theme.colors.warning
+          ? theme.colors.tones.warning.ink
           : isHi
             ? theme.colors.accent
             : theme.colors.textPrimary;

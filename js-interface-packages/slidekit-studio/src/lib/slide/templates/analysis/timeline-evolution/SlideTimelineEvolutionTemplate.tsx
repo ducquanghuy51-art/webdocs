@@ -3,8 +3,8 @@
 import type { CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import type { TimelineMilestone } from '../../../../core/types';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
@@ -72,8 +72,8 @@ export function buildSlideTimelineEvolutionJsx(props: SlideTimelineEvolutionTemp
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function SlideTimelineEvolutionTemplate(props: SlideTimelineEvolutionTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReducedMotion = useReducedMotion();
 
   const merged = { ...slideTimelineEvolutionSampleProps, ...props };
@@ -83,113 +83,116 @@ export function SlideTimelineEvolutionTemplate(props: SlideTimelineEvolutionTemp
   const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
   const isChalkboard = activeId === 'chalkboard';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={`Slide dòng thời gian: ${merged.title}`}
-      style={{
-        ...cssVars,
-        backgroundColor: 'var(--slide-bg)',
-        color: 'var(--slide-text)',
-      }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[46px] pb-[38px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <div
-        className="absolute top-0 left-0 right-0 h-[3px]"
-        style={{ backgroundColor: 'var(--slide-accent)' }}
-        aria-hidden="true"
-      />
-
-      <motion.header
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.32, ease: EASE }}
-        className="pb-5 border-b"
-        style={{ borderColor: 'var(--slide-border)' }}
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={`Slide dòng thời gian: ${merged.title}`}
+        style={{
+          ...cssVars,
+          backgroundColor: 'var(--theme-background)',
+          color: 'var(--theme-text-primary)',
+          fontFamily: 'var(--theme-font-body)',
+        }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[46px] pb-[38px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
       >
-        <p className="text-[12.5px] font-medium" style={{ color: 'var(--slide-accent)' }}>
-          {merged.kicker}
-        </p>
-        <h1
-          className={`mt-1.5 ${isEditorial ? 'font-serif' : 'font-sans'} text-[38px] leading-[1.14] font-semibold tracking-[-0.02em] max-w-[920px] [text-wrap:balance]`}
-          style={{ color: 'var(--slide-text)' }}
+        <div
+          className="absolute top-0 left-0 right-0 h-[3px]"
+          style={{ backgroundColor: 'var(--theme-accent)' }}
+          aria-hidden="true"
+        />
+
+        <motion.header
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.32, ease: EASE }}
+          className="pb-5 border-b"
+          style={{ borderColor: 'var(--theme-border)' }}
         >
-          {merged.title}
-        </h1>
-        <p className="mt-2.5 text-[16px] leading-[1.55] max-w-[820px]" style={{ color: 'var(--slide-muted)' }}>
-          {merged.subtitle}
-        </p>
-      </motion.header>
+          <p className="text-[12.5px] font-medium" style={{ color: 'var(--theme-accent)' }}>
+            {merged.kicker}
+          </p>
+          <h1
+            className="mt-1.5 font-display text-[38px] leading-[1.14] font-semibold tracking-[-0.02em] max-w-[920px] [text-wrap:balance]"
+            style={{ color: 'var(--theme-text-primary)' }}
+          >
+            {merged.title}
+          </h1>
+          <p className="mt-2.5 text-[16px] leading-[1.55] max-w-[820px]" style={{ color: 'var(--theme-text-secondary)' }}>
+            {merged.subtitle}
+          </p>
+        </motion.header>
 
-      <div className="flex-1 min-h-0 flex flex-col justify-center py-6">
-        <div className="relative">
-          <motion.div
-            initial={prefersReducedMotion ? false : { scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.4, ease: EASE }}
-            aria-hidden="true"
-            className="absolute left-0 right-0 top-[46px] h-px origin-left opacity-40"
-            style={{ backgroundColor: 'var(--slide-accent)' }}
-          />
+        <div className="flex-1 min-h-0 flex flex-col justify-center py-6">
+          <div className="relative">
+            <motion.div
+              initial={prefersReducedMotion ? false : { scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.4, ease: EASE }}
+              aria-hidden="true"
+              className="absolute left-0 right-0 top-[46px] h-px origin-left opacity-40"
+              style={{ backgroundColor: 'var(--theme-accent)' }}
+            />
 
-          <div className={`grid ${colsClass} gap-6`}>
-            {visible.map((item, idx) => (
-              <motion.article
-                key={item.id || idx}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.3,
-                  delay: prefersReducedMotion ? 0 : 0.06 + idx * 0.05,
-                  ease: EASE,
-                }}
-                className="flex flex-col"
-              >
-                <span
-                  className={`${isEditorial ? 'font-serif' : 'font-mono'} text-[28px] leading-none font-semibold tabular-nums`}
-                  style={{ color: 'var(--slide-accent)' }}
+            <div className={`grid ${colsClass} gap-6`}>
+              {visible.map((item, idx) => (
+                <motion.article
+                  key={item.id || idx}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.3,
+                    delay: prefersReducedMotion ? 0 : 0.06 + idx * 0.05,
+                    ease: EASE,
+                  }}
+                  className="flex flex-col"
                 >
-                  {item.marker}
-                </span>
-
-                <div className="mt-3 mb-5 flex items-center" aria-hidden="true">
                   <span
-                    className="w-3 h-3 rounded-full border-2"
-                    style={{ backgroundColor: 'var(--slide-bg)', borderColor: 'var(--slide-accent)' }}
-                  />
-                </div>
-
-                <div
-                  className={`border rounded-lg p-5 flex-1 ${isChalkboard ? 'border-dashed' : ''}`}
-                  style={{ backgroundColor: 'var(--slide-surface)', borderColor: 'var(--slide-border)' }}
-                >
-                  <h2
-                    className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[19px] leading-[1.28] font-semibold`}
-                    style={{ color: 'var(--slide-text)' }}
+                    className={`${isEditorial ? 'font-display' : 'font-mono'} text-[28px] leading-none font-semibold tabular-nums`}
+                    style={{ color: 'var(--theme-accent)' }}
                   >
-                    {item.title}
-                  </h2>
-                  <p className="mt-2.5 text-[14px] leading-[1.58]" style={{ color: 'var(--slide-muted)' }}>
-                    {item.summary}
-                  </p>
-                </div>
-              </motion.article>
-            ))}
+                    {item.marker}
+                  </span>
+
+                  <div className="mt-3 mb-5 flex items-center" aria-hidden="true">
+                    <span
+                      className="w-3 h-3 rounded-full border-2"
+                      style={{ backgroundColor: 'var(--theme-background)', borderColor: 'var(--theme-accent)' }}
+                    />
+                  </div>
+
+                  <div
+                    className={`border rounded-lg p-5 flex-1 ${isChalkboard ? 'border-dashed' : ''}`}
+                    style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
+                  >
+                    <h2
+                      className="font-display text-[19px] leading-[1.28] font-semibold"
+                      style={{ color: 'var(--theme-text-primary)' }}
+                    >
+                      {item.title}
+                    </h2>
+                    <p className="mt-2.5 text-[14px] leading-[1.58]" style={{ color: 'var(--theme-text-secondary)' }}>
+                      {item.summary}
+                    </p>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
 
-      <footer
-        className="pt-3 border-t flex items-center justify-between text-[12.5px]"
-        style={{ borderColor: 'var(--slide-border)', color: 'var(--slide-muted)' }}
-      >
-        <span>{merged.footerNote}</span>
-        <span className="font-mono tabular-nums">{visible.length} cột mốc</span>
-      </footer>
-    </section>
+        <footer
+          className="pt-3 border-t flex items-center justify-between text-[12.5px]"
+          style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-secondary)' }}
+        >
+          <span>{merged.footerNote}</span>
+          <span className="font-mono tabular-nums">{visible.length} cột mốc</span>
+        </footer>
+      </section>
+    </SlideThemeProvider>
   );
 }

@@ -122,14 +122,14 @@ export const FocusInsetFrame: React.FC<FocusInsetFrameProps> = ({
     : {top: 0, right: 0, bottom: 0, left: 0};
 
   const insetPad = Math.round(
-    theme.layout.panelPadding * (stage.isPortrait ? 0.8 : 0.9)
+    theme.spacing[24] * (stage.isPortrait ? 0.8 : 0.9)
   );
   const insetTitleSize = Math.max(
     14,
-    Math.round(theme.typography.captionSize * uiScale * 0.95)
+    Math.round(theme.textSizes.caption * uiScale * 0.95)
   );
   const isAcademicInkTheme =
-    theme.mode === 'light' && theme.layout.radiusLg <= 10;
+    theme.mode === 'light' && theme.radius.lg <= 10;
 
   const renderInsetInner = (): React.ReactNode => {
     const innerContent = (
@@ -147,8 +147,9 @@ export const FocusInsetFrame: React.FC<FocusInsetFrameProps> = ({
           <div
             data-focus-inset-title="true"
             style={{
+              fontFamily: theme.fonts.display,
               fontSize: insetTitleSize,
-              fontWeight: 700,
+              fontWeight: theme.fonts.displayWeight,
               letterSpacing: '0.09em',
               textTransform: 'uppercase',
               color: resolvedAccent,
@@ -182,7 +183,7 @@ export const FocusInsetFrame: React.FC<FocusInsetFrameProps> = ({
           sheen={mode === 'pip' && !capabilities.reducedMotion}
           sheenMode="impulse"
           delayFrames={resolvedDelay + 6}
-          borderRadius={theme.layout.radiusLg}
+          borderRadius={theme.radius.lg}
           padding={insetPad}
           borderColor={accentColor ? toRgba(accentColor, 0.34) : undefined}
           style={{
@@ -202,7 +203,7 @@ export const FocusInsetFrame: React.FC<FocusInsetFrameProps> = ({
         style={{
           width: '100%',
           height: mode === 'marginalia' && !stage.isPortrait ? '100%' : undefined,
-          borderRadius: theme.layout.radiusLg,
+          borderRadius: theme.radius.lg,
           backgroundColor: isCard
             ? theme.colors.surface
             : theme.colors.surfaceElevated,
@@ -280,7 +281,7 @@ export const FocusInsetFrame: React.FC<FocusInsetFrameProps> = ({
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
-          fontFamily: theme.typography.fontFamily,
+          fontFamily: theme.fonts.body,
           boxSizing: 'border-box',
           ...style,
         }}
@@ -351,7 +352,7 @@ export const FocusInsetFrame: React.FC<FocusInsetFrameProps> = ({
     0.42
   );
   const resolvedGap =
-    gap ?? resolveSpacing(theme, isStacked ? 's4' : 's5', density, uiScale);
+    gap ?? resolveSpacing(theme, isStacked ? 16 : 24, density, uiScale);
 
   const primaryPane = (
     <div
@@ -435,7 +436,7 @@ export const FocusInsetFrame: React.FC<FocusInsetFrameProps> = ({
         paddingRight: padding + safeInsets.right,
         paddingBottom: padding + safeInsets.bottom,
         paddingLeft: padding + safeInsets.left,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         boxSizing: 'border-box',
         ...style,
       }}

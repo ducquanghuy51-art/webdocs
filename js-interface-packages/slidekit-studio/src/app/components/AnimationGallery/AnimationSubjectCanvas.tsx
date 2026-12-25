@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import {
+  SlideThemeProvider,
   AnimationSequence,
   CodeBlock,
   DEFAULT_ANIMATION_ACCENT,
@@ -17,10 +18,11 @@ import {
   type BuildOrderItemInput,
   type KineticTextMode,
 } from '../../../lib';
-import type {
-  AnimationBackdropId,
-  AnimationSubjectId,
-  BuildOrderDemoTrack,
+import {
+  ANIMATION_BACKDROP_OPTIONS,
+  type AnimationBackdropId,
+  type AnimationSubjectId,
+  type BuildOrderDemoTrack,
 } from './galleryUtils';
 
 export interface AnimationSubjectCanvasProps {
@@ -128,7 +130,15 @@ function getBackdropTokens(
  * Supports all 5 Subject Sandboxes + the 4-track Keynote Build Order choreography slide
  * across all 3 SlideKit visual themes.
  */
-export function AnimationSubjectCanvas({
+export function AnimationSubjectCanvas(props: AnimationSubjectCanvasProps) {
+  return (
+    <SlideThemeProvider theme={props.backdrop === 'obsidian-kinetic' ? 'modern' : 'editorial'}>
+      <AnimationSubject {...props} />
+    </SlideThemeProvider>
+  );
+}
+
+function AnimationSubject({
   animation,
   subject,
   backdrop,
@@ -146,6 +156,9 @@ export function AnimationSubjectCanvas({
     () => getBackdropTokens(backdrop, config.accentColor),
     [backdrop, config.accentColor],
   );
+  const backdropStyle = {
+    backgroundColor: ANIMATION_BACKDROP_OPTIONS.find((option) => option.id === backdrop)?.swatchHex,
+  };
 
   const effectiveConfig = useMemo<AnimationRuntimeConfig>(
     () => ({
@@ -179,6 +192,7 @@ export function AnimationSubjectCanvas({
         className={`w-full h-full relative overflow-hidden p-14 flex flex-col justify-between ${tokens.rootClass}`}
         data-stage-mode="build-order-timeline"
         data-backdrop={backdrop}
+        style={backdropStyle}
       >
         {/* Top Lecture Chrome */}
         <div
@@ -331,6 +345,7 @@ export function AnimationSubjectCanvas({
       data-stage-subject={subject}
       data-stage-animation={animation}
       data-backdrop={backdrop}
+      style={backdropStyle}
     >
       {/* Top Minimal Slide Header */}
       <div
@@ -699,7 +714,7 @@ export function AnimationSubjectCanvas({
                         textAnchor="middle"
                         fill="currentColor"
                         fontSize="14"
-                        fontFamily="JetBrains Mono"
+                        className="font-mono"
                       >
                         Input X
                       </text>
@@ -726,7 +741,7 @@ export function AnimationSubjectCanvas({
                         fill="currentColor"
                         fontSize="14"
                         fontWeight="600"
-                        fontFamily="JetBrains Mono"
+                        className="font-mono"
                       >
                         Transform
                       </text>
@@ -749,7 +764,7 @@ export function AnimationSubjectCanvas({
                         textAnchor="middle"
                         fill="currentColor"
                         fontSize="14"
-                        fontFamily="JetBrains Mono"
+                        className="font-mono"
                       >
                         f(X)
                       </text>

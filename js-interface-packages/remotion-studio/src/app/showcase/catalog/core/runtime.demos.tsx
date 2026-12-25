@@ -7,10 +7,7 @@ import {
   KATEX_DOM_BACKEND,
   MathBackendProvider,
   SeedProvider,
-  DARK_THEME,
-  LIGHT_THEME,
-  ACADEMIC_PAPER_THEME,
-  HIGH_CONTRAST_THEME,
+  VIDEO_THEMES,
   VideoThemeProvider,
   useSafeFrame,
   StaticFrameProvider,
@@ -55,7 +52,7 @@ const DEMO_PURE_SVG_MATH_BACKEND: MathRenderBackend = {
   heightPx: 96,
   svgMarkup: `<g>
         <rect x="6" y="8" width="408" height="80" rx="14" fill="${theme.colors.surfaceElevated}" stroke="${color}" stroke-width="2" />
-        <text x="210" y="56" text-anchor="middle" fill="${color}" font-size="30" font-weight="700" font-family="serif">${cleanText}</text>
+        <text x="210" y="56" text-anchor="middle" fill="${color}" font-size="30" font-weight="600" font-family="serif">${cleanText}</text>
       </g>`,
   };
   },
@@ -85,7 +82,7 @@ export const MathBackendProviderDemo: React.FC = () => {
             style={{
               backgroundColor: theme.colors.surface,
   border: `1px solid ${theme.colors.border}`,
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   padding: 28,
   display: 'flex',
   flexDirection: 'column',
@@ -93,13 +90,13 @@ export const MathBackendProviderDemo: React.FC = () => {
   }}
           >
             <div style={{fontSize: 22,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.accent,
-  fontFamily: theme.typography.monoFamily}}>
+  fontFamily: theme.fonts.mono}}>
               1. Default: KATEX_DOM_BACKEND (&lt;foreignObject&gt;)
             </div>
             <div style={{fontSize: 20,
-  color: theme.colors.textMuted}}>
+  color: theme.colors.textSecondary}}>
               Backend ID: <strong style={{color: theme.colors.textPrimary}}>{KATEX_DOM_BACKEND.id}</strong> · supportsPureSvg: false
             </div>
             <svg viewBox="0 0 560 150" style={{width: '100%',
@@ -110,7 +107,7 @@ export const MathBackendProviderDemo: React.FC = () => {
                 y={8}
                 width={544}
                 height={134}
-                rx={theme.layout.radiusMd}
+                rx={theme.radius.md}
                 fill={theme.colors.background}
                 stroke={theme.colors.border}
               />
@@ -134,7 +131,7 @@ export const MathBackendProviderDemo: React.FC = () => {
               style={{
                 backgroundColor: theme.colors.surface,
   border: `1px solid ${theme.colors.accent}`,
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   padding: 28,
   display: 'flex',
   flexDirection: 'column',
@@ -142,13 +139,13 @@ export const MathBackendProviderDemo: React.FC = () => {
   }}
             >
               <div style={{fontSize: 22,
-  fontWeight: 700,
-  color: theme.colors.success,
-  fontFamily: theme.typography.monoFamily}}>
+  fontWeight: 600,
+  color: theme.colors.tones.success.ink,
+  fontFamily: theme.fonts.mono}}>
                 2. Custom Pure-SVG Backend (Zero &lt;foreignObject&gt;)
               </div>
               <div style={{fontSize: 20,
-  color: theme.colors.textMuted}}>
+  color: theme.colors.textSecondary}}>
                 Backend ID: <strong style={{color: theme.colors.textPrimary}}>{DEMO_PURE_SVG_MATH_BACKEND.id}</strong> · supportsPureSvg: true
               </div>
               <svg viewBox="0 0 560 150" style={{width: '100%',
@@ -159,7 +156,7 @@ export const MathBackendProviderDemo: React.FC = () => {
                   y={8}
                   width={544}
                   height={134}
-                  rx={theme.layout.radiusMd}
+                  rx={theme.radius.md}
                   fill={theme.colors.background}
                   stroke={theme.colors.border}
                 />
@@ -168,7 +165,7 @@ export const MathBackendProviderDemo: React.FC = () => {
                   x={280}
                   y={75}
                   fontSize={34}
-                  color={theme.colors.success}
+                  color={theme.colors.tones.success.ink}
                   spokenLabel="Gia tốc bằng lực chia khối lượng dạng vector SVG thuần"
                 />
               </svg>
@@ -180,7 +177,7 @@ export const MathBackendProviderDemo: React.FC = () => {
           style={{
             backgroundColor: theme.colors.surface,
   border: `1px solid ${theme.colors.border}`,
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   padding: '22px 28px',
   display: 'flex',
   flexDirection: 'column',
@@ -188,15 +185,15 @@ export const MathBackendProviderDemo: React.FC = () => {
   }}
         >
           <div style={{fontSize: 22,
-  fontWeight: 700,
-  color: theme.colors.warning,
-  fontFamily: theme.typography.monoFamily}}>
+  fontWeight: 600,
+  color: theme.colors.tones.warning.ink,
+  fontFamily: theme.fonts.mono}}>
             Headless Font Readiness Guard · waitForCoreFonts() &amp; useWaitForCoreFonts()
           </div>
           <div style={{fontSize: 20,
   color: theme.colors.textSecondary}}>
             Auto-tracks <strong>{fontSpecs.length}</strong> font faces (Vietnamese UI + Mono + KaTeX) via Remotion{' '}
-            <code style={{fontFamily: theme.typography.monoFamily}}>delayRender()</code> to prevent FOUT on frame 0:
+            <code style={{fontFamily: theme.fonts.mono}}>delayRender()</code> to prevent FOUT on frame 0:
           </div>
           <div style={{display: 'flex',
   gap: 12,
@@ -206,12 +203,12 @@ export const MathBackendProviderDemo: React.FC = () => {
                 key={family}
                 style={{
                   padding: '6px 14px',
-  borderRadius: theme.layout.radiusSm,
+  borderRadius: theme.radius.sm,
   backgroundColor: theme.colors.background,
   border: `1px solid ${theme.colors.border}`,
   color: theme.colors.textPrimary,
   fontSize: 18,
-  fontFamily: theme.typography.monoFamily,
+  fontFamily: theme.fonts.mono,
   }}
               >
                 {family}
@@ -234,7 +231,7 @@ export const SeedProviderDemo: React.FC = () => {
   width: '100%',
   height: '100%'}}>
         <div style={{fontSize: 38,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
           SeedProvider — Hierarchical Deterministic Entropy (Zero Duplicate Siblings)
         </div>
@@ -249,7 +246,7 @@ export const SeedProviderDemo: React.FC = () => {
               key={scopeSeed}
               style={{
                 position: 'relative',
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   border: `1px solid ${theme.colors.border}`,
   backgroundColor: theme.colors.surface,
   overflow: 'hidden',
@@ -288,21 +285,21 @@ export const VideoThemeProviderDemo: React.FC = () => (
   }}
     >
       {[
-        {label: 'DARK_THEME',
+        {label: 'Modern',
   desc: 'Default studio dark',
-  preset: DARK_THEME,
+  preset: VIDEO_THEMES.modern,
   latex: 'E = mc^2'},
-  {label: 'LIGHT_THEME',
-  desc: 'Crisp editorial light',
-  preset: LIGHT_THEME,
+  {label: 'Chalkboard',
+  desc: 'Classroom chalkboard',
+  preset: VIDEO_THEMES.chalkboard,
   latex: 'a^2 + b^2 = c^2'},
-  {label: 'ACADEMIC_PAPER_THEME',
+  {label: 'Editorial',
   desc: 'Warm textbook ivory',
-  preset: ACADEMIC_PAPER_THEME,
+  preset: VIDEO_THEMES.editorial,
   latex: '\\int_0^1 x^2\\, dx = \\frac{1}{3}'},
-  {label: 'HIGH_CONTRAST_THEME',
-  desc: 'WCAG AAA projector contrast',
-  preset: HIGH_CONTRAST_THEME,
+  {label: 'Blueprint',
+  desc: 'Technical drawing',
+  preset: VIDEO_THEMES.blueprint,
   latex: 'F = G\\frac{m_1 m_2}{r^2}'},
   ].map((card,
   i) => (
@@ -311,8 +308,8 @@ export const VideoThemeProviderDemo: React.FC = () => (
             style={{
               width: '100%',
   height: '100%',
-  padding: card.preset.layout.panelPadding,
-  borderRadius: card.preset.layout.radiusLg,
+  padding: card.preset.spacing[24],
+  borderRadius: card.preset.radius.lg,
   backgroundColor: card.preset.colors.background,
   border: `1px solid ${card.preset.colors.border}`,
   display: 'flex',
@@ -323,7 +320,7 @@ export const VideoThemeProviderDemo: React.FC = () => (
   }}
           >
             <VideoStepBadge step={i + 1} label={card.label} description={card.desc} size={52} />
-            <CalloutBox label={`radiusMd: ${card.preset.layout.radiusMd}px · strokeBold: ${card.preset.layout.strokeBold}px`}>
+            <CalloutBox label={`radius.md: ${card.preset.radius.md}px · stroke.emphasis: ${card.preset.stroke.emphasis}px`}>
               <Latex latex={card.latex} fontSize={30} />
             </CalloutBox>
           </div>
@@ -346,7 +343,7 @@ const SubTimelineReadout: React.FC<{label: string; accent: string}> = ({label,
       style={{
         backgroundColor: theme.colors.surface,
   border: `1px solid ${theme.colors.border}`,
-  borderRadius: theme.layout.radiusMd,
+  borderRadius: theme.radius.md,
   padding: 20,
   display: 'flex',
   flexDirection: 'column',
@@ -357,15 +354,15 @@ const SubTimelineReadout: React.FC<{label: string; accent: string}> = ({label,
   justifyContent: 'space-between',
   alignItems: 'center'}}>
         <span style={{fontSize: 20,
-  fontWeight: 700,
+  fontWeight: 600,
   color: accent,
-  fontFamily: theme.typography.monoFamily}}>
+  fontFamily: theme.fonts.mono}}>
           {label}
         </span>
         <span style={{fontSize: 20,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary,
-  fontFamily: theme.typography.monoFamily}}>
+  fontFamily: theme.fonts.mono}}>
           f = {localFrame.toFixed(1)}
         </span>
       </div>
@@ -430,7 +427,7 @@ export const StaticFrameProviderDemo: React.FC = () => {
               style={{
                 backgroundColor: theme.colors.surface,
   border: `1px solid ${theme.colors.border}`,
-  borderRadius: theme.layout.radiusMd,
+  borderRadius: theme.radius.md,
   padding: 20,
   display: 'flex',
   flexDirection: 'column',
@@ -440,9 +437,9 @@ export const StaticFrameProviderDemo: React.FC = () => {
               <div
                 style={{
                   fontSize: 20,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.accent,
-  fontFamily: theme.typography.monoFamily,
+  fontFamily: theme.fonts.mono,
   }}
               >
                 {snap.label}
@@ -464,10 +461,10 @@ export const StaticFrameProviderDemo: React.FC = () => {
         >
           <SubTimelineReadout label="Root timeline (1.0x)" accent={theme.colors.accent} />
           <StaticFrameProvider playbackRate={0.5}>
-            <SubTimelineReadout label="Sub-timeline: playbackRate={0.5}" accent={theme.colors.warning} />
+            <SubTimelineReadout label="Sub-timeline: playbackRate={0.5}" accent={theme.colors.tones.warning.ink} />
           </StaticFrameProvider>
           <StaticFrameProvider offsetFrames={12} loopFrames={45}>
-            <SubTimelineReadout label="Sub-timeline: offset=12 loop=45" accent={theme.colors.success} />
+            <SubTimelineReadout label="Sub-timeline: offset=12 loop=45" accent={theme.colors.tones.success.ink} />
           </StaticFrameProvider>
         </div>
       </div>
@@ -501,7 +498,7 @@ const RenderCapabilitiesTile: React.FC<{title: string; badgeBg: string}> = ({
           <span
             style={{
               fontSize: 28,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary,
   }}
           >
@@ -513,9 +510,9 @@ const RenderCapabilitiesTile: React.FC<{title: string; badgeBg: string}> = ({
   borderRadius: 999,
   backgroundColor: badgeBg,
   color: badgeText,
-  fontFamily: theme.typography.monoFamily,
+  fontFamily: theme.fonts.mono,
   fontSize: 18,
-  fontWeight: 700,
+  fontWeight: 600,
   }}
           >
             {caps.quality}
@@ -524,7 +521,7 @@ const RenderCapabilitiesTile: React.FC<{title: string; badgeBg: string}> = ({
 
         <div
           style={{
-            fontFamily: theme.typography.monoFamily,
+            fontFamily: theme.fonts.mono,
   fontSize: 20,
   color: theme.colors.textSecondary,
   lineHeight: 1.5,
@@ -565,7 +562,7 @@ export const RenderCapabilitiesProviderDemo: React.FC = () => {
   gap: 28,
   width: '100%'}}>
         <div style={{fontSize: 40,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
           RenderCapabilitiesProvider — Global Quality,
   Reduced Motion &amp; Dual-Unit Time
@@ -583,10 +580,10 @@ export const RenderCapabilitiesProviderDemo: React.FC = () => {
             <RenderCapabilitiesTile title="Balanced Player" badgeBg={theme.colors.accent} />
           </RenderCapabilitiesProvider>
           <RenderCapabilitiesProvider quality="fast" environment="player">
-            <RenderCapabilitiesTile title="Fast Draft Tier" badgeBg={theme.colors.warning} />
+            <RenderCapabilitiesTile title="Fast Draft Tier" badgeBg={theme.colors.tones.warning.ink} />
           </RenderCapabilitiesProvider>
           <RenderCapabilitiesProvider quality="balanced" reducedMotion environment="static">
-            <RenderCapabilitiesTile title="Reduced Motion" badgeBg={theme.colors.success} />
+            <RenderCapabilitiesTile title="Reduced Motion" badgeBg={theme.colors.tones.success.ink} />
           </RenderCapabilitiesProvider>
         </div>
       </div>
@@ -602,17 +599,17 @@ export const UseMotionProgressDemo: React.FC = () => {
   color: theme.colors.accent},
   {label: 'emphasizedDecelerate',
   easing: 'emphasizedDecelerate' as const,
-  color: theme.colors.success},
+  color: theme.colors.tones.success.ink},
   {label: 'anticipate (Pullback)',
   easing: 'anticipate' as const,
-  color: theme.colors.warning},
+  color: theme.colors.tones.warning.ink},
   {label: 'springPreset="bouncy"',
   springPreset: 'bouncy' as const,
   easing: 'spring' as const,
-  color: theme.colors.seriesPalette[1]},
+  color: theme.colors.series[1]},
   {label: 'rate: thereAndBack',
   rateFunction: 'thereAndBack' as const,
-  color: theme.colors.danger},
+  color: theme.colors.tones.danger.ink},
   ];
 
   const TrackRow: React.FC<{item: (typeof tracks)[number]}> = ({item}) => {
@@ -639,7 +636,7 @@ export const UseMotionProgressDemo: React.FC = () => {
         <div
           style={{
             width: 320,
-  fontFamily: theme.typography.monoFamily,
+  fontFamily: theme.fonts.mono,
   fontSize: 21,
   fontWeight: 600,
   color: theme.colors.textPrimary,
@@ -671,9 +668,9 @@ export const UseMotionProgressDemo: React.FC = () => {
           style={{
             width: 240,
   textAlign: 'right',
-  fontFamily: theme.typography.monoFamily,
+  fontFamily: theme.fonts.mono,
   fontSize: 19,
-  color: theme.colors.textMuted,
+  color: theme.colors.textSecondary,
   fontVariantNumeric: 'tabular-nums',
   }}
         >
@@ -691,7 +688,7 @@ export const UseMotionProgressDemo: React.FC = () => {
   width: '100%',
   maxWidth: 1320}}>
         <div style={{fontSize: 40,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
           useMotionProgress v2: Cubic-Bezier,
   Perceptual Springs,

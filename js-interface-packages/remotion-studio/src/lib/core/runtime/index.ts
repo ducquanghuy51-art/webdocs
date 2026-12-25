@@ -24,9 +24,9 @@ export type {
 } from './MathBackendContext';
 export {
   DEFAULT_KATEX_FONT_SPECS,
-  extractPrimaryFontFamily,
   getThemeFontSpecs,
   waitForCoreFonts,
+  holdRenderForThemeFonts,
   useWaitForCoreFonts,
 } from './fonts';
 export type {

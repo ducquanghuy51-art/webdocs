@@ -8,7 +8,6 @@ export const focusSpotlightLensEntry: PrimitiveRegistryEntry<any> = {
   title: 'Dynamic Focus Spotlight',
   category: 'signature',
   origin: 'signature',
-  recommendedSurfaces: ['kinetic', 'editorial', 'blueprint'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -16,7 +15,6 @@ export const focusSpotlightLensEntry: PrimitiveRegistryEntry<any> = {
   tags: ['spotlight', 'focus', 'lens', '3b1b', 'step-sync', 'signature'],
   defaultProps: {
     title: 'Phân tích Luồng Dữ liệu theo Tiêu điểm',
-    surface: 'kinetic',
     stepSync: true,
     regions: [
       {
@@ -41,9 +39,7 @@ export const focusSpotlightLensEntry: PrimitiveRegistryEntry<any> = {
     children: null,
   } satisfies FocusSpotlightLensProps,
   buildJsxSnippet: (props: FocusSpotlightLensProps) =>
-    `<FocusSpotlightLens\n  title="${escapeJsxString(props.title ?? '')}"\n  surface="${
-      props.surface ?? 'kinetic'
-    }"\n  regions={${JSON.stringify(props.regions, null, 2)}}\n>\n  {/* Sơ đồ hoặc giao diện cần soi tiêu điểm */}\n</FocusSpotlightLens>`,
+    `<FocusSpotlightLens\n  title="${escapeJsxString(props.title ?? '')}"\n  regions={${JSON.stringify(props.regions, null, 2)}}\n>\n  {/* Sơ đồ hoặc giao diện cần soi tiêu điểm */}\n</FocusSpotlightLens>`,
   buildMdxSnippet: (props: FocusSpotlightLensProps) =>
     `<FocusSpotlightLens title="${escapeJsxString(props.title ?? '')}" regions={${JSON.stringify(
       props.regions,

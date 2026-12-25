@@ -51,19 +51,19 @@ export const VideoStepDerivationScene: React.FC<VideoStepDerivationSceneProps> =
                 alignItems: 'center',
                 gap: 14,
                 padding: '12px 16px',
-                borderRadius: theme.layout.radiusSm,
+                borderRadius: theme.radius.sm,
                 backgroundColor: theme.colors.surfaceElevated,
                 border: `1px solid ${theme.colors.border}`,
-                fontSize: theme.typography.bodySize,
+                fontSize: theme.textSizes.body,
                 color: theme.colors.textPrimary,
                 opacity: reveal.opacity,
                 transform: `translateY(${reveal.translateY}px)`,
               }}
             >
-              <span style={{ fontFamily: theme.typography.monoFamily, fontVariantNumeric: 'tabular-nums', fontWeight: 800, color: theme.colors.accent }}>
+              <span style={{ fontFamily: theme.fonts.mono, fontVariantNumeric: 'tabular-nums', fontWeight: 600, color: theme.colors.accent }}>
                 {idx + 1}.
               </span>
-              <TheoryRichText content={step} fontSize={theme.typography.bodySize} color={theme.colors.textPrimary} />
+              <TheoryRichText content={step} fontSize={theme.textSizes.body} color={theme.colors.textPrimary} />
             </div>
           );
         })}
@@ -71,18 +71,18 @@ export const VideoStepDerivationScene: React.FC<VideoStepDerivationSceneProps> =
       <div
         style={{
           padding: '12px 18px',
-          borderRadius: theme.layout.radiusMd,
+          borderRadius: theme.radius.md,
           backgroundColor: theme.colors.accentSoft,
           borderLeft: `4px solid ${theme.colors.accent}`,
           fontFamily: 'monospace',
-          fontWeight: 800,
-          fontSize: theme.typography.bodySize,
+          fontWeight: 600,
+          fontSize: theme.textSizes.body,
           color: theme.colors.textPrimary,
           opacity: conclusionReveal.opacity,
           transform: `translateY(${conclusionReveal.translateY}px)`,
         }}
       >
-        <TheoryRichText content={`Kết luận ∎ ${conclusion}`} fontSize={theme.typography.bodySize} color={theme.colors.textPrimary} />
+        <TheoryRichText content={`Kết luận ∎ ${conclusion}`} fontSize={theme.textSizes.body} color={theme.colors.textPrimary} />
       </div>
       {children}
     </VideoSceneScaffold>

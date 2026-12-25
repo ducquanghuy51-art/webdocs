@@ -54,7 +54,7 @@ export const VideoChemistryMolecularScene: React.FC<VideoChemistryMolecularScene
         <div
           style={{
             padding: 12,
-            borderRadius: theme.layout.radiusMd,
+            borderRadius: theme.radius.md,
             backgroundColor: theme.colors.surfaceElevated,
             border: `1px solid ${theme.colors.border}`,
             display: 'flex',
@@ -65,7 +65,7 @@ export const VideoChemistryMolecularScene: React.FC<VideoChemistryMolecularScene
           <VideoMoleculeDiagram
             atoms={[
               { id: 'o1', element: 'O', x: 140, y: 120 },
-              { id: 'c1', element: 'C', x: 240, y: 120, highlight: true },
+              { id: 'c1', element: 'C', x: 240, y: 120, emphasis: true },
               { id: 'o2', element: 'O', x: 340, y: 120 },
             ]}
             bonds={[
@@ -78,8 +78,8 @@ export const VideoChemistryMolecularScene: React.FC<VideoChemistryMolecularScene
           />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ fontWeight: 800, color: theme.colors.accent, fontSize: theme.typography.bodySize }}>{formula}</div>
-          <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textSecondary }}>{geometry}</div>
+          <div style={{ fontWeight: 600, color: theme.colors.accent, fontSize: theme.textSizes.body }}>{formula}</div>
+          <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>{geometry}</div>
           {visibleProps.map((p, idx) => {
             const reveal = resolveStaggeredReveal(frame, idx, staggerFrames, delayFrames + 4);
             return (
@@ -87,23 +87,23 @@ export const VideoChemistryMolecularScene: React.FC<VideoChemistryMolecularScene
                 key={idx}
                 style={{
                   padding: '8px 12px',
-                  borderRadius: theme.layout.radiusSm,
+                  borderRadius: theme.radius.sm,
                   backgroundColor: theme.colors.surfaceElevated,
                   border: `1px solid ${theme.colors.border}`,
                   display: 'flex',
                   justifyContent: 'space-between',
-                  fontSize: theme.typography.captionSize,
+                  fontSize: theme.textSizes.caption,
                   opacity: reveal.opacity,
                   transform: `translateY(${reveal.translateY}px)`,
                 }}
               >
                 <span style={{ color: theme.colors.textSecondary }}>{p.label}</span>
-                <strong style={{ fontFamily: theme.typography.monoFamily, fontVariantNumeric: 'tabular-nums', color: theme.colors.textPrimary }}>{p.value}</strong>
+                <strong style={{ fontFamily: theme.fonts.mono, fontVariantNumeric: 'tabular-nums', color: theme.colors.textPrimary }}>{p.value}</strong>
               </div>
             );
           })}
           {overflowCount > 0 ? (
-            <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textMuted }}>
+            <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
               +{overflowCount} tính chất khác
             </div>
           ) : null}

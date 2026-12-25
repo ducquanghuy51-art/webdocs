@@ -4,9 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { resolveVisualTokens } from '@webdocs/domain-visuals/theme';
+import { contrastRatio } from 'fastcalc/themes';
 import {
-  resolveSlideDomainTheme,
   SlideVariationTable,
   SlideSignTable,
   SlideNumberLine,
@@ -34,22 +33,15 @@ import {
   SlideBarChart,
   SlideLineChart,
 } from '../../../src/lib/domains/index';
-import type { SlideComputeStyleId } from '../../../src/lib/compute/theme/theme-mapper';
+import { CANONICAL_THEME_IDS, resolveSlideTheme } from '../../../src/lib/core/tokens';
 
-const STYLES: readonly SlideComputeStyleId[] = [
-  'academic-editorial',
-  'obsidian-kinetic',
-  'blueprint-studio',
-];
-
-test('resolveSlideDomainTheme maps all 3 slide styles to WCAG AA compliant visual tokens', () => {
-  for (const style of STYLES) {
-    const themeInput = resolveSlideDomainTheme(style);
-    const tokens = resolveVisualTokens(themeInput);
-    assert.ok(
-      tokens.passesWcagAa && tokens.contrastRatio >= 4.5,
-      `Slide style ${style} (${themeInput}) failed WCAG AA: ${tokens.contrastRatio}`,
-    );
+test('all 4 slide themes give WCAG AA compliant text colors', () => {
+  for (const theme of CANONICAL_THEME_IDS) {
+    const { textPrimary, textSecondary, background } = resolveSlideTheme(theme).colors;
+    for (const ink of [textPrimary, textSecondary]) {
+      const ratio = contrastRatio(ink, background);
+      assert.ok(ratio >= 4.5, `Theme ${theme} failed WCAG AA: ${ink} = ${ratio}`);
+    }
   }
 });
 
@@ -130,7 +122,7 @@ test('all 26 Slide* domain components render cleanly via SSR renderToStaticMarku
     [
       'SlideHistogram',
       React.createElement(SlideHistogram, {
-        bins: [{ label: '0-5', count: 3 }],
+        bins: [{ from: 0, to: 5, count: 3 }],
       }),
     ],
     [
@@ -165,7 +157,7 @@ test('all 26 Slide* domain components render cleanly via SSR renderToStaticMarku
         xMax: 2,
         yMin: -1,
         yMax: 4,
-        curves: [{ points: [{ x: -1, y: 1 }, { x: 1, y: 1 }] }],
+        curves: [{ kind: 'data', points: [{ x: -1, y: 1 }, { x: 1, y: 1 }] }],
       }),
     ],
     [

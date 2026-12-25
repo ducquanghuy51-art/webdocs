@@ -107,7 +107,7 @@ export const Example = () => (
   packageName: '@lib/general',
   name: 'CalloutBox',
   filePath: 'src/lib/primitives/overlays/CalloutBox.tsx',
-  summary: 'Highlighted definition or takeaway box styled by theme.layout tokens and animated with Fade + ClipWipe.',
+  summary: 'Highlighted definition or takeaway box styled by theme.radius tokens and animated with Fade + ClipWipe.',
   durationInFrames: 90,
   fps: 30,
   width: 1920,

@@ -1,13 +1,13 @@
 // Lựa chọn theo máy đang đọc: chủ đề, cỡ chữ (M2 nhóm 2) và cách đọc (M10). File này không chạy gì trên
 // trình duyệt, nên trang chạy ở máy chủ nạp được.
-import { CLASSIC_THEMES } from "../tokens/classic-theme-tokens.ts";
+import { BOOK_READING_MODES } from "../tokens/index.ts";
 
-/** Cỡ chữ thân bài. Giá trị thật nằm ở theme.css; hai nơi được test giữ khớp nhau. */
+/** Cỡ chữ thân bài. Số px nằm ở theme.css của từng theme; cỡ Vừa lấy từ nguồn theme. */
 export const TEXT_SIZES = [
-  { id: "small", label: "Nhỏ", px: 18 },
-  { id: "medium", label: "Vừa", px: 21 },
-  { id: "large", label: "Lớn", px: 24 },
-  { id: "x-large", label: "Rất lớn", px: 27 },
+  { id: "small", label: "Nhỏ" },
+  { id: "medium", label: "Vừa" },
+  { id: "large", label: "Lớn" },
+  { id: "x-large", label: "Rất lớn" },
 ] as const;
 
 export type TextSizeId = (typeof TEXT_SIZES)[number]["id"];
@@ -56,7 +56,7 @@ const entry = (key: keyof typeof PREFERENCE_KEYS, ids: readonly string[]) =>
  */
 export const READER_PREFERENCES_SCRIPT = `(function(){var e=document.documentElement;[${entry(
   "theme",
-  CLASSIC_THEMES.map((theme) => theme.id),
+  BOOK_READING_MODES.map((mode) => mode.id),
 )},${entry(
   "textSize",
   TEXT_SIZES.map((size) => size.id),

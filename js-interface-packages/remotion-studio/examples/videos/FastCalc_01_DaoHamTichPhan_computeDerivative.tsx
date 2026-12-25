@@ -75,23 +75,23 @@ const CalculusFastCalcScene: React.FC = () => {
       right={
         <div style={{display: 'flex', flexDirection: 'column', gap: 22, paddingRight: 24}}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 8}}>
-            <div style={{color: theme.colors.textMuted, fontSize: 21}}>Hàm số</div>
+            <div style={{color: theme.colors.textSecondary, fontSize: 21}}>Hàm số</div>
             <Latex latex="f(x)=x^2" fontSize={42} color={theme.colors.textPrimary} />
           </div>
           <div style={{padding: '16px 20px', borderRadius: 14, border: `1px solid ${theme.colors.border}`, background: theme.colors.surface}}>
-            <div style={{color: theme.colors.textMuted, fontSize: 19, marginBottom: 8}}>Đạo hàm tại x = 1 · fastcalc</div>
-            <Latex latex={`f'(x)=${result.derivative.expr ?? '2x'}`} fontSize={34} color={theme.colors.warning} />
+            <div style={{color: theme.colors.textSecondary, fontSize: 19, marginBottom: 8}}>Đạo hàm tại x = 1 · fastcalc</div>
+            <Latex latex={`f'(x)=${result.derivative.expr ?? '2x'}`} fontSize={34} color={theme.colors.tones.warning.ink} />
             <div style={{color: theme.colors.textPrimary, fontSize: 22, marginTop: 8}}>
               <Latex latex={`f'(1) = ${result.derivative.value?.toFixed(2) ?? '2.00'}`} fontSize={24} color={theme.colors.textPrimary} />
             </div>
           </div>
           <div style={{padding: '16px 20px', borderRadius: 14, border: `1px solid ${theme.colors.border}`, background: theme.colors.surface}}>
-            <div style={{color: theme.colors.textMuted, fontSize: 19, marginBottom: 8}}>Nguyên hàm và diện tích · fastcalc</div>
-            <Latex latex={`F(x)=${result.antiderivative.latex ?? '\\frac{x^3}{3}'}`} fontSize={32} color={theme.colors.success} />
+            <div style={{color: theme.colors.textSecondary, fontSize: 19, marginBottom: 8}}>Nguyên hàm và diện tích · fastcalc</div>
+            <Latex latex={`F(x)=${result.antiderivative.latex ?? '\\frac{x^3}{3}'}`} fontSize={32} color={theme.colors.tones.success.ink} />
             <div style={{marginTop: 8}}>
               <Latex latex="\int_0^2 x^2 \, dx = F(2) - F(0) = \frac{8}{3}" fontSize={26} color={theme.colors.textPrimary} />
             </div>
-            <div style={{color: theme.colors.textMuted, fontSize: 20, marginTop: 8}}>
+            <div style={{color: theme.colors.textSecondary, fontSize: 20, marginTop: 8}}>
               Simpson: {result.definiteIntegral.value.toFixed(6)}
             </div>
           </div>

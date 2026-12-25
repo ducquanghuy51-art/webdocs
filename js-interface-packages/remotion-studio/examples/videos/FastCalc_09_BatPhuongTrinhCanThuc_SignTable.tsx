@@ -56,7 +56,7 @@ const SignRadicalScene: React.FC = () => {
             latex="S = \left\{-\frac{5}{2},\; \frac{5}{2}\right\} \cup (3, +\infty)"
             mathStyle="display"
             fontSize={28}
-            color={theme.colors.success}
+            color={theme.colors.tones.success.ink}
           />
         </Fade>
       </div>

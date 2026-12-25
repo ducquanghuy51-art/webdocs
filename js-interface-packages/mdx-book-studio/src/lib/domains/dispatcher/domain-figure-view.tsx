@@ -1,19 +1,13 @@
 "use client";
 
 import type { ComponentType } from "react";
-import type { DomainLatexMode, VisualThemeInput } from "@webdocs/domain-visuals/theme";
+import type { DomainLatexMode } from "@webdocs/domain-visuals/theme";
 import { getCoreRenderer } from "@webdocs/domain-visuals/renderers";
 
 import type { DomainFigureBlock, DomainVisualComponentName } from "../../../schema/blocks.ts";
 import type { BookThemeId } from "../../../schema/document.ts";
 import { useBookStyle } from "../../core/runtime/book-style-context.tsx";
-
-export const BOOK_TO_DOMAIN_THEME: Record<BookThemeId, VisualThemeInput> = {
-  editorial: "book-classic",
-  modern: "book-modern",
-  blueprint: "book-notebook",
-  chalkboard: "chalkboard",
-};
+import { useReadingMode } from "../../core/runtime/reading-mode-context.tsx";
 
 export interface BookCoreRendererShellProps {
   readonly component: DomainVisualComponentName | string;
@@ -39,8 +33,8 @@ export function BookCoreRendererShell({
   latexMode = "svg-foreign-object",
 }: BookCoreRendererShellProps) {
   const contextStyle = useBookStyle();
-  const activeStyle = bookTheme ?? contextStyle;
-  const theme = BOOK_TO_DOMAIN_THEME[activeStyle] ?? "book-classic";
+  const theme = bookTheme ?? contextStyle;
+  const edition = useReadingMode();
   const resolvedLatexMode = (data.latexMode as DomainLatexMode | undefined) ?? latexMode;
   const Renderer = getCoreRenderer(component) as ComponentType<Record<string, unknown>> | undefined;
 
@@ -69,6 +63,7 @@ export function BookCoreRendererShell({
       <Renderer
         {...data}
         theme={theme}
+        edition={edition}
         medium="book"
         progress={1}
         latexMode={resolvedLatexMode}

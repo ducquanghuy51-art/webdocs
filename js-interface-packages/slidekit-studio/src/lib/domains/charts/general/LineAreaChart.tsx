@@ -5,9 +5,8 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { SvgPathDraw } from '../../../primitives/animation/SvgPathDraw';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
+import { useSlideTheme } from '../../../core/tokens';
 import type { LineChartSeries } from '../../../primitives/shared/charts/types';
-import type { PrimitiveSurface } from '../../../primitives/shared/types';
 import {
   buildAreaPath,
   buildLinearPath,
@@ -36,8 +35,6 @@ export interface LineAreaChartProps {
   showPoints?: boolean;
   /** Optional horizontal benchmark threshold line. */
   benchmark?: { value: number; label: string };
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Progressively draws / focuses series via `StepContext`. Defaults to `false`. */
   stepSync?: boolean;
   /** Optional explicit 1-based step override. */
@@ -64,7 +61,6 @@ export function LineAreaChart({
   showArea = true,
   showPoints = true,
   benchmark,
-  surface = 'editorial',
   stepSync = false,
   activeStep: activeStepProp,
   morphId,
@@ -76,7 +72,7 @@ export function LineAreaChart({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   useEffect(() => {
     if (!stepSync || !isWithinDeck || series.length <= 0) return;
@@ -123,7 +119,7 @@ export function LineAreaChart({
   const seriesGeometries = useMemo(() => {
     const count = Math.max(1, labels.length);
     const items = series.map((s, sIdx) => {
-      const color = s.color ?? tokens.seriesPalette[sIdx % tokens.seriesPalette.length];
+      const color = s.color ?? theme.colors.series[sIdx % theme.colors.series.length];
       const pts: ChartPoint2D[] = labels.map((_, idx) => {
         const raw = s.values[idx] ?? s.values[s.values.length - 1] ?? 0;
         const x = count === 1 ? pad.left + plotW / 2 : pad.left + (idx / (count - 1)) * plotW;
@@ -162,20 +158,19 @@ export function LineAreaChart({
       }
     }
     return items;
-  }, [labels, series, tokens.seriesPalette, plotW, plotH, pad.left, pad.top, scale.min, span, curve]);
+  }, [labels, series, theme.colors.series, plotW, plotH, pad.left, pad.top, scale.min, span, curve]);
 
   const chart = (
     <div
       data-testid="line-area-chart"
       data-primitive="line-area-chart"
-      data-surface={tokens.surface}
       data-curve={curve}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border px-4 py-3.5 flex flex-col gap-2 ${className}`}
     >
@@ -184,21 +179,21 @@ export function LineAreaChart({
           <div className="min-w-0">
             {title && (
               <div
-                style={{ color: tokens.inkPrimary }}
+                style={{ color: theme.colors.textPrimary }}
                 className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </div>
             )}
             {subtitle && (
-              <div style={{ color: tokens.inkMuted }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
                 {subtitle}
               </div>
             )}
           </div>
           {unit && (
             <span
-              style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+              style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
               className="text-[11px] shrink-0"
             >
               Đơn vị: {unit}
@@ -223,7 +218,7 @@ export function LineAreaChart({
               x2="0"
               y2="1"
             >
-              <stop offset="0%" stopColor={geo.color} stopOpacity={tokens.isDark ? 0.24 : 0.16} />
+              <stop offset="0%" stopColor={geo.color} stopOpacity={theme.mode === 'dark' ? 0.24 : 0.16} />
               <stop offset="100%" stopColor={geo.color} stopOpacity="0" />
             </linearGradient>
           ))}
@@ -239,16 +234,16 @@ export function LineAreaChart({
                 y1={y}
                 x2={pad.left + plotW}
                 y2={y}
-                stroke={tick === scale.min ? tokens.borderStrong : tokens.gridLine}
+                stroke={tick === scale.min ? theme.colors.borderStrong : theme.colors.grid}
                 strokeWidth={tick === scale.min ? 1.2 : 1}
               />
               <text
                 x={pad.left - 8}
                 y={y + 3.5}
                 textAnchor="end"
-                fill={tokens.inkMuted}
+                fill={theme.colors.textSecondary}
                 fontSize="10.5"
-                fontFamily="JetBrains Mono, monospace"
+                fontFamily={theme.fonts.mono}
               >
                 {formatMetricValue(tick, '')}
               </text>
@@ -268,9 +263,9 @@ export function LineAreaChart({
               x={x}
               y={pad.top + plotH + 18}
               textAnchor="middle"
-              fill={tokens.inkSecondary}
+              fill={theme.colors.textSecondary}
               fontSize="10.5"
-              fontFamily="JetBrains Mono, monospace"
+              fontFamily={theme.fonts.mono}
             >
               {label}
             </text>
@@ -287,17 +282,17 @@ export function LineAreaChart({
                 y1={y}
                 x2={pad.left + plotW}
                 y2={y}
-                stroke={tokens.warning}
+                stroke={theme.colors.tones.warning.ink}
                 strokeWidth="1.25"
                 strokeDasharray="4 3"
               />
               <text
                 x={pad.left + 4}
                 y={y - 5}
-                fill={tokens.warning}
+                fill={theme.colors.tones.warning.ink}
                 fontSize="10"
                 fontWeight="600"
-                fontFamily="JetBrains Mono, monospace"
+                fontFamily={theme.fonts.mono}
               >
                 {benchmark.label}
               </text>
@@ -351,7 +346,7 @@ export function LineAreaChart({
                     cx={pt.x}
                     cy={pt.y}
                     r={pIdx === geo.pts.length - 1 ? 3.8 : 2.6}
-                    fill={tokens.panelBg}
+                    fill={theme.colors.surface}
                     stroke={geo.color}
                     strokeWidth={2}
                   />
@@ -362,7 +357,7 @@ export function LineAreaChart({
                 <text
                   x={geo.lastPoint.x + 8}
                   y={geo.labelY + 3.5}
-                  fill={geo.color}
+                  fill={theme.colors.textPrimary}
                   fontSize="10.5"
                   fontWeight="600"
                 >
@@ -371,9 +366,9 @@ export function LineAreaChart({
                 <text
                   x={geo.lastPoint.x + 8}
                   y={geo.labelY + 14.5}
-                  fill={tokens.inkMuted}
+                  fill={theme.colors.textSecondary}
                   fontSize="9.5"
-                  fontFamily="JetBrains Mono, monospace"
+                  fontFamily={theme.fonts.mono}
                 >
                   {formatMetricValue(geo.lastValue, unit)}
                 </text>

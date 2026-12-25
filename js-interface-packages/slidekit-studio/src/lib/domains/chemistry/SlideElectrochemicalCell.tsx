@@ -6,7 +6,7 @@ import {
   type ElectrochemicalCellViewProps as BaseElectrochemicalCellViewProps,
 } from '@webdocs/domain-visuals/chemistry';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideElectrochemicalCellProps = Omit<BaseElectrochemicalCellViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideElectrochemicalCell: React.FC<SlideElectrochemicalCellProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseElectrochemicalCellView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

@@ -30,20 +30,20 @@ export const AlgFormulaReveal: React.FC<AlgFormulaRevealProps> = ({
   const theme = useVideoTheme();
   const resolvedAccent = accentColor ?? theme.colors.accent;
   const resolvedCaptionDelay = captionDelayFrames ?? delayFrames;
-  const resolvedFontSize = fontSize ?? Math.round(theme.typography.headingSize * 1.07);
+  const resolvedFontSize = fontSize ?? Math.round(theme.textSizes.title * 1.07);
 
   const containerStyle: React.CSSProperties = {
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'flex-start',
     gap: 20,
-    fontFamily: theme.typography.fontFamily,
+    fontFamily: theme.fonts.body,
   };
 
   const captionStyle: React.CSSProperties = {
-    fontSize: Math.round(theme.typography.bodySize * 1.143),
-    fontWeight: 500,
-    color: theme.colors.textMuted,
+    fontSize: Math.round(theme.textSizes.body * 1.143),
+    fontWeight: 400,
+    color: theme.colors.textSecondary,
     display: 'flex',
     alignItems: 'center',
     flexWrap: 'wrap',

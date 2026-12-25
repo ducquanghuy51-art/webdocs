@@ -167,13 +167,13 @@ describe("kiểu dáng giống bản mẫu cũ", () => {
   it.each([
     ["nhãn: cỡ", "font-size: 0.8em", "font-size: 0.8em"],
     ["nhãn: giãn chữ", "letter-spacing: 0.07em", "letter-spacing: 0.07em"],
-    ["vạch mảnh", "border-left: 1px solid var(--accent); padding-left: 1em", "border-left: 1px solid var(--accent)"],
+    ["vạch mảnh", "border-left: 1px solid var(--accent); padding-left: 1em", "border-left: 1px solid var(--theme-accent)"],
     ["vạch đậm", "border-left-width: 4px", "border-left-width: 4px"],
     ["ví dụ lùi vào", "margin-left: 1.6em; font-size: 0.92em", "margin-left: 1.6em"],
     ["dấu kết thúc chứng minh", "content: '∎' / 'Hết chứng minh'", 'content: "∎" / "Hết chứng minh"'],
     ["gạch đầu dòng", "list-style-type: '– '", 'list-style-type: "– "'],
     ["cỡ chữ bảng", "font-size: 0.9em", "font-size: 0.9em"],
-    ["đường kẻ bảng", "border-top: 1.5px solid var(--text)", "border-top: 1.5px solid var(--text)"],
+    ["đường kẻ bảng", "border-top: 1.5px solid var(--text)", "border-top: 1.5px solid var(--theme-text-primary)"],
     ["tiêu đề cột", "font-weight: 400; font-style: italic", "font-weight: 400"],
   ])("%s", (_name, inOriginal, inTheme) => {
     expect(original).toContain(inOriginal);

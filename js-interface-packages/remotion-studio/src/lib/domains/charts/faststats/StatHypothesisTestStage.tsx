@@ -26,9 +26,9 @@ export interface StatHypothesisTestStageProps extends MotionTimingProps {
 export const StatHypothesisTestStage: React.FC<StatHypothesisTestStageProps> = ({
   title = 'Kiểm định Giả thuyết Thống kê',
   tailMode = 'two-tailed',
-  criticalValue = 1.96,
+  criticalValue,
   observedStat,
-  pValue = 0.014,
+  pValue,
   alpha = 0.05,
   width = 880,
   height = 500,
@@ -50,7 +50,6 @@ export const StatHypothesisTestStage: React.FC<StatHypothesisTestStageProps> = (
         ? 1
         : 0;
 
-  const resolvedTheme = theme.mode === 'light' ? 'remotion-light' : 'remotion-dark';
 
   return (
     <div style={{display: 'inline-block', maxWidth: '100%', ...style}}>
@@ -63,7 +62,7 @@ export const StatHypothesisTestStage: React.FC<StatHypothesisTestStageProps> = (
         alpha={alpha}
         width={width}
         height={height}
-        theme={resolvedTheme}
+        theme={theme.id}
         medium="video"
         progress={progress}
       />

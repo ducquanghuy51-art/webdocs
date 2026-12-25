@@ -112,7 +112,7 @@ export const AppChemElectrochemicalCell: React.FC<AppChemElectrochemicalCellProp
         height={height}
         viewBox={`0 0 ${width} ${height}`}
         aria-label={ariaLabel}
-        style={{display: 'block', maxWidth: '100%', height: 'auto', fontFamily: theme.typography.fontFamily, ...style}}
+        style={{display: 'block', maxWidth: '100%', height: 'auto', fontFamily: theme.fonts.body, ...style}}
       >
         {/* Top external circuit wire & voltmeter */}
         <polyline
@@ -130,15 +130,15 @@ export const AppChemElectrochemicalCell: React.FC<AppChemElectrochemicalCellProp
             const ex = anodeCenterX + u * (cathodeCenterX - anodeCenterX);
             return (
               <g key={`el-${idx}`}>
-                <circle cx={ex} cy={wireY} r={6.5} fill={theme.colors.warning} />
+                <circle cx={ex} cy={wireY} r={6.5} fill={theme.colors.tones.warning.ink} />
                 <text
                   x={ex}
                   y={wireY - 14}
                   textAnchor="middle"
                   fontSize={14}
-                  fontWeight={700}
-                  fill={theme.colors.warning}
-                  fontFamily={theme.typography.fontFamily}
+                  fontWeight={600}
+                  fill={theme.colors.tones.warning.ink}
+                  fontFamily={theme.fonts.body}
                 >
                   e⁻
                 </text>
@@ -161,9 +161,9 @@ export const AppChemElectrochemicalCell: React.FC<AppChemElectrochemicalCellProp
               y={22}
               textAnchor="middle"
               fontSize={14}
-              fontWeight={700}
-              fill={theme.colors.textMuted}
-              fontFamily={theme.typography.fontFamily}
+              fontWeight={600}
+              fill={theme.colors.textSecondary}
+              fontFamily={theme.fonts.body}
             >
               VOLTMETER
             </text>
@@ -209,9 +209,9 @@ export const AppChemElectrochemicalCell: React.FC<AppChemElectrochemicalCellProp
           width={anodeW}
           height={240}
           rx={4}
-          fill={anode.color ?? theme.colors.textMuted}
+          fill={anode.color ?? theme.colors.textSecondary}
         />
-        <SvgLatex latex={`(-) ${anode.metal}`} x={anodeCenterX - 38} y={248} fontSize={20} color={theme.colors.danger} halo />
+        <SvgLatex latex={`(-) ${anode.metal}`} x={anodeCenterX - 38} y={248} fontSize={20} color={theme.colors.tones.danger.ink} halo />
         <SvgLatex latex={anode.ion} x={leftBeakerX + 185} y={428} fontSize={22} color={theme.colors.accent} />
 
         {/* Right Cathode Half-Cell */}
@@ -228,10 +228,10 @@ export const AppChemElectrochemicalCell: React.FC<AppChemElectrochemicalCellProp
           width={cathodeW}
           height={240}
           rx={4}
-          fill={cathode.color ?? theme.colors.warning}
+          fill={cathode.color ?? theme.colors.tones.warning.ink}
         />
-        <SvgLatex latex={`(+) ${cathode.metal}`} x={cathodeCenterX + 42} y={248} fontSize={20} color={theme.colors.success} halo />
-        <SvgLatex latex={cathode.ion} x={rightBeakerX + 105} y={428} fontSize={22} color={theme.colors.warning} />
+        <SvgLatex latex={`(+) ${cathode.metal}`} x={cathodeCenterX + 42} y={248} fontSize={20} color={theme.colors.tones.success.ink} halo />
+        <SvgLatex latex={cathode.ion} x={rightBeakerX + 105} y={428} fontSize={22} color={theme.colors.tones.warning.ink} />
 
         {/* Half-reactions footer */}
         <SvgLatex
@@ -239,14 +239,14 @@ export const AppChemElectrochemicalCell: React.FC<AppChemElectrochemicalCellProp
           x={leftBeakerX + beakerW / 2}
           y={568}
           fontSize={21}
-          color={theme.colors.danger}
+          color={theme.colors.tones.danger.ink}
         />
         <SvgLatex
           latex={`\\text{Cathode } (+):\\; ${cathode.ion} + me \\to ${cathode.metal}`}
           x={rightBeakerX + beakerW / 2}
           y={568}
           fontSize={21}
-          color={theme.colors.success}
+          color={theme.colors.tones.success.ink}
         />
       </svg>
     );
@@ -269,7 +269,7 @@ export const AppChemElectrochemicalCell: React.FC<AppChemElectrochemicalCellProp
       height={height}
       viewBox={`0 0 ${width} ${height}`}
       aria-label={ariaLabel}
-      style={{display: 'block', maxWidth: '100%', height: 'auto', fontFamily: theme.typography.fontFamily, ...style}}
+      style={{display: 'block', maxWidth: '100%', height: 'auto', fontFamily: theme.fonts.body, ...style}}
     >
       <defs>
         <clipPath id={tankClipId}>
@@ -281,7 +281,7 @@ export const AppChemElectrochemicalCell: React.FC<AppChemElectrochemicalCellProp
       <polyline
         points={`${anodeX},215 ${anodeX},96 ${width / 2 - 22},96`}
         fill="none"
-        stroke={theme.colors.danger}
+        stroke={theme.colors.tones.danger.ink}
         strokeWidth={3.5}
       />
       <polyline
@@ -290,9 +290,9 @@ export const AppChemElectrochemicalCell: React.FC<AppChemElectrochemicalCellProp
         stroke={theme.colors.accent}
         strokeWidth={3.5}
       />
-      <line x1={width / 2 - 18} y1={72} x2={width / 2 - 18} y2={120} stroke={theme.colors.danger} strokeWidth={4.5} />
+      <line x1={width / 2 - 18} y1={72} x2={width / 2 - 18} y2={120} stroke={theme.colors.tones.danger.ink} strokeWidth={4.5} />
       <line x1={width / 2 + 18} y1={82} x2={width / 2 + 18} y2={110} stroke={theme.colors.accent} strokeWidth={7} />
-      <SvgLatex latex="+" x={width / 2 - 36} y={72} fontSize={22} color={theme.colors.danger} />
+      <SvgLatex latex="+" x={width / 2 - 36} y={72} fontSize={22} color={theme.colors.tones.danger.ink} />
       <SvgLatex latex="-" x={width / 2 + 36} y={72} fontSize={22} color={theme.colors.accent} />
 
       {/* Tank solution */}
@@ -300,14 +300,14 @@ export const AppChemElectrochemicalCell: React.FC<AppChemElectrochemicalCellProp
         <rect x={tankLeft} y={liqTop} width={tankW} height={tankBottom - liqTop} fill={theme.colors.accent} fillOpacity={0.22} />
 
         {/* Anode & Cathode bars inside solution */}
-        <rect x={anodeX - 14} y={205} width={28} height={220} rx={4} fill={theme.colors.textMuted} />
+        <rect x={anodeX - 14} y={205} width={28} height={220} rx={4} fill={theme.colors.textSecondary} />
         <rect
           x={cathodeX - 14 - 4 * reactionProg}
           y={205}
           width={28 + 8 * reactionProg}
           height={220}
           rx={4}
-          fill={cathode.color ?? theme.colors.warning}
+          fill={cathode.color ?? theme.colors.tones.warning.ink}
         />
 
         {anodeGas &&
@@ -351,8 +351,8 @@ export const AppChemElectrochemicalCell: React.FC<AppChemElectrochemicalCellProp
       />
 
       <SvgLatex latex={electrolyteFormula} x={width / 2} y={448} fontSize={22} color={theme.colors.accent} halo />
-      <SvgLatex latex={`\\text{Anode } (+):\\; ${anodeReaction}`} x={anodeX - 30} y={530} fontSize={18} color={theme.colors.danger} />
-      <SvgLatex latex={`\\text{Cathode } (-):\\; ${cathodeReaction}`} x={cathodeX + 30} y={530} fontSize={18} color={theme.colors.success} />
+      <SvgLatex latex={`\\text{Anode } (+):\\; ${anodeReaction}`} x={anodeX - 30} y={530} fontSize={18} color={theme.colors.tones.danger.ink} />
+      <SvgLatex latex={`\\text{Cathode } (-):\\; ${cathodeReaction}`} x={cathodeX + 30} y={530} fontSize={18} color={theme.colors.tones.success.ink} />
 
       {/* Faraday quantitative law HUD */}
       <g transform={`translate(${width / 2 - 310}, 562)`}>

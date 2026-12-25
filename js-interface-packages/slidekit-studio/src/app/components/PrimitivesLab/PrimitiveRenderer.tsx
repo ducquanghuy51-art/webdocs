@@ -4,7 +4,7 @@ import {
   BeforeAfterCompare,
   BentoShowcaseGrid,
   BlueprintSpecSheet,
-  CalloutBox,
+  SlideCallout,
   CodeBlock,
   ConnectorAnnotation,
   CycleRadialDiagram,
@@ -35,10 +35,9 @@ import {
   TerminalBlock,
   TimelineRail,
   VennOverlapDiagram,
-  getEffectivePrimitiveTokens,
+  useSlideTheme,
   type BentoShowcaseItem,
   type PrimitiveRegistryEntry,
-  type ResolvedPrimitiveSurface,
   type SpotlightRegion,
   type SumiInkVariant,
 } from '../../../lib';
@@ -46,7 +45,6 @@ import type { StudioDatasetPresetId } from './labUtils';
 
 export interface PrimitiveRendererProps {
   entry: PrimitiveRegistryEntry<any>;
-  surface: ResolvedPrimitiveSurface;
   datasetPreset: StudioDatasetPresetId;
   propOverrides: Record<string, unknown>;
   stepSync: boolean;
@@ -153,20 +151,18 @@ function getDatasetOverrides(id: string, dataset: StudioDatasetPresetId): Record
 
 export function PrimitiveRenderer({
   entry,
-  surface,
   datasetPreset,
   propOverrides,
   stepSync,
   printMode,
 }: PrimitiveRendererProps) {
-  const tokens = getEffectivePrimitiveTokens(surface, entry.recommendedSurfaces[0] ?? 'editorial');
+  const theme = useSlideTheme();
   const datasetProps = getDatasetOverrides(entry.id, datasetPreset);
   const props: Record<string, any> = {
     ...entry.defaultProps,
     ...datasetProps,
     ...propOverrides,
-    surface,
-    printMode,
+      printMode,
   };
 
   if (entry.supportsStepSync) {
@@ -208,14 +204,14 @@ export function PrimitiveRenderer({
           ].map((row) => (
             <StepItem key={row.step} order={row.step} mode={(props.mode as any) ?? 'highlight'} printMode={printMode}>
               <div
-                style={{ backgroundColor: tokens.panelBg, borderColor: tokens.border, borderRadius: `${tokens.radiusPx}px` }}
+                style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: `${theme.radius.md}px` }}
                 className="border px-4 py-3 flex items-baseline justify-between gap-4"
               >
                 <div>
-                  <div style={{ color: tokens.inkPrimary }} className="text-[14px] font-semibold">{row.title}</div>
-                  <div style={{ color: tokens.inkSecondary }} className="text-[12px] mt-0.5">{row.desc}</div>
+                  <div style={{ color: theme.colors.textPrimary }} className="text-[14px] font-semibold">{row.title}</div>
+                  <div style={{ color: theme.colors.textSecondary }} className="text-[12px] mt-0.5">{row.desc}</div>
                 </div>
-                <span style={{ color: tokens.accent, fontFamily: tokens.fontMono }} className="text-[11px] font-semibold tabular-nums shrink-0">
+                <span style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[11px] font-semibold tabular-nums shrink-0">
                   Step {row.step}
                 </span>
               </div>
@@ -227,19 +223,19 @@ export function PrimitiveRenderer({
       return (
         <DiagramFrame {...(props as any)} className="w-full max-w-[760px]">
           <svg viewBox="0 0 640 300" className="w-full h-full block" aria-hidden="true">
-            <rect x="44" y="108" width="136" height="68" rx="8" fill={tokens.panelBg} stroke={tokens.borderStrong} strokeWidth="1.5" />
-            <text x="112" y="138" textAnchor="middle" fill={tokens.inkPrimary} fontSize="14" fontWeight="600">MDX Source</text>
-            <text x="112" y="158" textAnchor="middle" fill={tokens.inkMuted} fontSize="11" fontFamily="JetBrains Mono, monospace">Frontmatter + JSX</text>
-            <path d="M180 142 H250" stroke={tokens.accent} strokeWidth="2" />
-            <polygon points="246,136 256,142 246,148" fill={tokens.accent} />
-            <rect x="256" y="100" width="144" height="84" rx="8" fill={tokens.accentSoft} stroke={tokens.accent} strokeWidth="1.8" />
-            <text x="328" y="136" textAnchor="middle" fill={tokens.inkPrimary} fontSize="14" fontWeight="700">SlideStage Engine</text>
-            <text x="328" y="158" textAnchor="middle" fill={tokens.accent} fontSize="11" fontFamily="JetBrains Mono, monospace">1280×720 Vector</text>
-            <path d="M400 142 H464" stroke={tokens.accent} strokeWidth="2" />
-            <polygon points="460,136 470,142 460,148" fill={tokens.accent} />
-            <rect x="470" y="108" width="128" height="68" rx="8" fill={tokens.panelBg} stroke={tokens.borderStrong} strokeWidth="1.5" />
-            <text x="534" y="138" textAnchor="middle" fill={tokens.inkPrimary} fontSize="14" fontWeight="600">36 Primitives</text>
-            <text x="534" y="158" textAnchor="middle" fill={tokens.inkMuted} fontSize="11" fontFamily="JetBrains Mono, monospace">Print &amp; Motion</text>
+            <rect x="44" y="108" width="136" height="68" rx="8" fill={theme.colors.surface} stroke={theme.colors.borderStrong} strokeWidth="1.5" />
+            <text x="112" y="138" textAnchor="middle" fill={theme.colors.textPrimary} fontSize="14" fontWeight="600">MDX Source</text>
+            <text x="112" y="158" textAnchor="middle" fill={theme.colors.textSecondary} fontSize="11" fontFamily={theme.fonts.mono}>Frontmatter + JSX</text>
+            <path d="M180 142 H250" stroke={theme.colors.accent} strokeWidth="2" />
+            <polygon points="246,136 256,142 246,148" fill={theme.colors.accent} />
+            <rect x="256" y="100" width="144" height="84" rx="8" fill={theme.colors.accentSoft} stroke={theme.colors.accent} strokeWidth="1.8" />
+            <text x="328" y="136" textAnchor="middle" fill={theme.colors.textPrimary} fontSize="14" fontWeight="700">SlideStage Engine</text>
+            <text x="328" y="158" textAnchor="middle" fill={theme.colors.accent} fontSize="11" fontFamily={theme.fonts.mono}>1280×720 Vector</text>
+            <path d="M400 142 H464" stroke={theme.colors.accent} strokeWidth="2" />
+            <polygon points="460,136 470,142 460,148" fill={theme.colors.accent} />
+            <rect x="470" y="108" width="128" height="68" rx="8" fill={theme.colors.surface} stroke={theme.colors.borderStrong} strokeWidth="1.5" />
+            <text x="534" y="138" textAnchor="middle" fill={theme.colors.textPrimary} fontSize="14" fontWeight="600">36 Primitives</text>
+            <text x="534" y="158" textAnchor="middle" fill={theme.colors.textSecondary} fontSize="11" fontFamily={theme.fonts.mono}>Print &amp; Motion</text>
           </svg>
         </DiagramFrame>
       );
@@ -272,21 +268,21 @@ export function PrimitiveRenderer({
     case 'connector-annotation':
       return (
         <div
-          style={{ backgroundColor: tokens.panelBg, borderColor: tokens.border, borderRadius: `${tokens.radiusPx}px` }}
+          style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: `${theme.radius.md}px` }}
           className="relative w-full max-w-[760px] h-[340px] border overflow-hidden"
         >
           <div className="w-full h-full grid grid-cols-3 gap-6 p-10 items-center">
-            <div style={{ backgroundColor: tokens.panelElevatedBg, borderColor: tokens.border }} className="border rounded-lg p-4 text-center">
-              <div style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }} className="text-[11px]">INPUT</div>
-              <div style={{ color: tokens.inkPrimary }} className="text-[14px] font-semibold mt-1">Tokens Q, K, V</div>
+            <div style={{ backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }} className="border rounded-lg p-4 text-center">
+              <div style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[11px]">INPUT</div>
+              <div style={{ color: theme.colors.textPrimary }} className="text-[14px] font-semibold mt-1">Tokens Q, K, V</div>
             </div>
-            <div style={{ backgroundColor: tokens.accentSoft, borderColor: tokens.accent }} className="border rounded-lg p-4 text-center">
-              <div style={{ color: tokens.accent, fontFamily: tokens.fontMono }} className="text-[11px]">CORE</div>
-              <div style={{ color: tokens.inkPrimary }} className="text-[14px] font-semibold mt-1">Scaled Softmax</div>
+            <div style={{ backgroundColor: theme.colors.accentSoft, borderColor: theme.colors.accent }} className="border rounded-lg p-4 text-center">
+              <div style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[11px]">CORE</div>
+              <div style={{ color: theme.colors.textPrimary }} className="text-[14px] font-semibold mt-1">Scaled Softmax</div>
             </div>
-            <div style={{ backgroundColor: tokens.panelElevatedBg, borderColor: tokens.border }} className="border rounded-lg p-4 text-center">
-              <div style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }} className="text-[11px]">OUTPUT</div>
-              <div style={{ color: tokens.inkPrimary }} className="text-[14px] font-semibold mt-1">Context Vector</div>
+            <div style={{ backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }} className="border rounded-lg p-4 text-center">
+              <div style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[11px]">OUTPUT</div>
+              <div style={{ color: theme.colors.textPrimary }} className="text-[14px] font-semibold mt-1">Context Vector</div>
             </div>
           </div>
           <ConnectorAnnotation
@@ -305,12 +301,12 @@ export function PrimitiveRenderer({
       return (
         <MediaMaskFrame {...(props as any)} className="w-full max-w-[540px]">
           <svg viewBox="0 0 480 270" className="w-full h-full block" aria-hidden="true">
-            <rect width="480" height="270" fill={tokens.panelElevatedBg} />
-            <circle cx="145" cy="135" r="78" fill="none" stroke={tokens.accent} strokeOpacity="0.45" strokeWidth="1.6" />
-            <circle cx="145" cy="135" r="118" fill="none" stroke={tokens.accent} strokeOpacity="0.22" strokeWidth="1.2" />
-            <circle cx="335" cy="135" r="78" fill="none" stroke={tokens.seriesPalette[1]} strokeOpacity="0.45" strokeWidth="1.6" />
-            <circle cx="335" cy="135" r="118" fill="none" stroke={tokens.seriesPalette[1]} strokeOpacity="0.22" strokeWidth="1.2" />
-            <path d="M 24 180 Q 120 75, 240 135 T 456 96" fill="none" stroke={tokens.accent} strokeWidth="2.8" />
+            <rect width="480" height="270" fill={theme.colors.surfaceElevated} />
+            <circle cx="145" cy="135" r="78" fill="none" stroke={theme.colors.accent} strokeOpacity="0.45" strokeWidth="1.6" />
+            <circle cx="145" cy="135" r="118" fill="none" stroke={theme.colors.accent} strokeOpacity="0.22" strokeWidth="1.2" />
+            <circle cx="335" cy="135" r="78" fill="none" stroke={theme.colors.series[1]} strokeOpacity="0.45" strokeWidth="1.6" />
+            <circle cx="335" cy="135" r="118" fill="none" stroke={theme.colors.series[1]} strokeOpacity="0.22" strokeWidth="1.2" />
+            <path d="M 24 180 Q 120 75, 240 135 T 456 96" fill="none" stroke={theme.colors.accent} strokeWidth="2.8" />
           </svg>
         </MediaMaskFrame>
       );
@@ -319,18 +315,18 @@ export function PrimitiveRenderer({
         <DeviceMockupFrame {...(props as any)} className="w-full max-w-[640px] h-[360px]">
           <div className="p-5 flex-1 flex flex-col justify-between gap-4">
             <div className="flex items-center justify-between">
-              <span style={{ color: tokens.accent, fontFamily: tokens.fontMono }} className="text-[11px] font-semibold uppercase tracking-[0.06em]">
+              <span style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[11px] font-semibold uppercase tracking-[0.06em]">
                 SlideKit Presentation Engine
               </span>
-              <span style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }} className="text-[11px] tabular-nums">
+              <span style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[11px] tabular-nums">
                 1280×720 · 60 fps
               </span>
             </div>
             <div className="grid grid-cols-3 gap-3 flex-1 items-stretch">
               {[{ label: 'Primitives', val: '36' }, { label: 'Animations', val: '42' }, { label: 'Transitions', val: '32' }].map((m) => (
-                <div key={m.label} style={{ backgroundColor: tokens.panelElevatedBg, borderColor: tokens.border }} className="border rounded-lg p-3.5 flex flex-col justify-between">
-                  <span style={{ color: tokens.inkMuted }} className="text-[11px]">{m.label}</span>
-                  <span style={{ color: tokens.inkPrimary, fontFamily: tokens.fontMono }} className="text-[26px] font-bold tabular-nums leading-none">{m.val}</span>
+                <div key={m.label} style={{ backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }} className="border rounded-lg p-3.5 flex flex-col justify-between">
+                  <span style={{ color: theme.colors.textSecondary }} className="text-[11px]">{m.label}</span>
+                  <span style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.mono }} className="text-[26px] font-bold tabular-nums leading-none">{m.val}</span>
                 </div>
               ))}
             </div>
@@ -343,38 +339,38 @@ export function PrimitiveRenderer({
           {...(props as any)}
           className="w-full max-w-[700px] h-[340px]"
           before={
-            <div style={{ backgroundColor: tokens.panelElevatedBg }} className="w-full h-full px-8 pt-12 pb-6 flex flex-col justify-center">
+            <div style={{ backgroundColor: theme.colors.surfaceElevated }} className="w-full h-full px-8 pt-12 pb-6 flex flex-col justify-center">
               <div className="max-w-[44%]">
-                <div style={{ color: tokens.inkSecondary, fontFamily: tokens.fontMono }} className="text-[38px] font-bold tabular-nums leading-none">84.2 ms</div>
-                <div style={{ color: tokens.inkMuted }} className="text-[13px] mt-2">FP32 chuẩn · 14.6 GB VRAM · Chưa lượng tử hóa</div>
+                <div style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[38px] font-bold tabular-nums leading-none">84.2 ms</div>
+                <div style={{ color: theme.colors.textSecondary }} className="text-[13px] mt-2">FP32 chuẩn · 14.6 GB VRAM · Chưa lượng tử hóa</div>
               </div>
             </div>
           }
           after={
-            <div style={{ backgroundColor: tokens.accentSoft }} className="w-full h-full px-8 pt-12 pb-6 flex flex-col justify-center items-end text-right">
+            <div style={{ backgroundColor: theme.colors.accentSoft }} className="w-full h-full px-8 pt-12 pb-6 flex flex-col justify-center items-end text-right">
               <div className="max-w-[44%]">
-                <div style={{ color: tokens.accent, fontFamily: tokens.fontMono }} className="text-[38px] font-bold tabular-nums leading-none">19.4 ms</div>
-                <div style={{ color: tokens.inkPrimary }} className="text-[13px] font-medium mt-2">INT8 KV-Cache · 4.1 GB VRAM · Nhanh hơn 4.3×</div>
+                <div style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[38px] font-bold tabular-nums leading-none">19.4 ms</div>
+                <div style={{ color: theme.colors.textPrimary }} className="text-[13px] font-medium mt-2">INT8 KV-Cache · 4.1 GB VRAM · Nhanh hơn 4.3×</div>
               </div>
             </div>
           }
         />
       );
     case 'callout-box':
-      return <CalloutBox {...(props as any)} className="w-full max-w-[760px]" />;
+      return <SlideCallout {...(props as any)} className="w-full max-w-[760px]" />;
     case 'quote-pull-block':
       return <QuotePullBlock {...(props as any)} className="w-full max-w-[780px]" />;
     case 'footnote-reference-bar':
       return (
         <div className="w-full max-w-[900px] space-y-8">
-          <div style={{ backgroundColor: tokens.panelBg, borderColor: tokens.border, borderRadius: `${tokens.radiusPx}px` }} className="border p-6 space-y-2">
-            <div style={{ color: tokens.inkPrimary, fontFamily: tokens.fontDisplay }} className="text-[18px] font-semibold">
+          <div style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: `${theme.radius.md}px` }} className="border p-6 space-y-2">
+            <div style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.display }} className="text-[18px] font-semibold">
               Bối cảnh trích dẫn học thuật trên sân khấu 1280×720
             </div>
-            <p style={{ color: tokens.inkSecondary }} className="text-[13.5px] leading-relaxed">
+            <p style={{ color: theme.colors.textSecondary }} className="text-[13.5px] leading-relaxed">
               Dải <code className="font-mono">FootnoteReferenceBar</code> neo cố định ở đáy slide, đánh số tham chiếu{' '}
-              <sup style={{ color: tokens.accent }} className="font-mono font-bold">[1]</sup> và{' '}
-              <sup style={{ color: tokens.accent }} className="font-mono font-bold">[2]</sup> chuẩn xuất bản IEEE/Nature.
+              <sup style={{ color: theme.colors.accent }} className="font-mono font-bold">[1]</sup> và{' '}
+              <sup style={{ color: theme.colors.accent }} className="font-mono font-bold">[2]</sup> chuẩn xuất bản IEEE/Nature.
             </p>
           </div>
           <FootnoteReferenceBar {...(props as any)} />
@@ -387,22 +383,22 @@ export function PrimitiveRenderer({
     case 'sumi-ink-annotation': {
       const variant = (props.variant as SumiInkVariant) ?? 'underline';
       return (
-        <div style={{ backgroundColor: tokens.panelBg, borderColor: tokens.border, borderRadius: `${tokens.radiusPx}px` }} className="w-full max-w-[780px] border p-8 space-y-5">
-          <div style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }} className="text-[11px] uppercase tracking-[0.08em]">
+        <div style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: `${theme.radius.md}px` }} className="w-full max-w-[780px] border p-8 space-y-5">
+          <div style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[11px] uppercase tracking-[0.08em]">
             SumiInkAnnotation · Variant: {variant}
           </div>
-          <p style={{ color: tokens.inkPrimary, fontFamily: tokens.fontDisplay }} className="text-[24px] leading-[1.65]">
+          <p style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.display }} className="text-[24px] leading-[1.65]">
             Trong thiết kế bài giảng học thuật, một{' '}
-            <SumiInkAnnotation variant={variant} surface={surface} printMode={printMode}>
+            <SumiInkAnnotation variant={variant} printMode={printMode}>
               đại lượng bất biến P(k)
             </SumiInkAnnotation>{' '}
             được đánh dấu bằng nét bút hữu cơ sẽ giữ trọn ánh nhìn của người học mà không cần hộp nền nặng nề.
           </p>
-          <div className="flex flex-wrap items-center gap-6 pt-2 text-[14px]" style={{ color: tokens.inkSecondary }}>
-            <SumiInkAnnotation variant="underline" surface={surface} printMode={printMode}>Underline</SumiInkAnnotation>
-            <SumiInkAnnotation variant="circle" surface={surface} printMode={printMode}>Circle</SumiInkAnnotation>
-            <SumiInkAnnotation variant="bracket" surface={surface} printMode={printMode}>Bracket</SumiInkAnnotation>
-            <SumiInkAnnotation variant="highlight" surface={surface} printMode={printMode}>Highlight</SumiInkAnnotation>
+          <div className="flex flex-wrap items-center gap-6 pt-2 text-[14px]" style={{ color: theme.colors.textSecondary }}>
+            <SumiInkAnnotation variant="underline" printMode={printMode}>Underline</SumiInkAnnotation>
+            <SumiInkAnnotation variant="circle" printMode={printMode}>Circle</SumiInkAnnotation>
+            <SumiInkAnnotation variant="bracket" printMode={printMode}>Bracket</SumiInkAnnotation>
+            <SumiInkAnnotation variant="highlight" printMode={printMode}>Highlight</SumiInkAnnotation>
           </div>
         </div>
       );
@@ -411,17 +407,17 @@ export function PrimitiveRenderer({
       return (
         <LiquidGlassPanel {...(props as any)} className="w-full max-w-[720px]">
           <div className="space-y-3 py-2">
-            <div style={{ color: tokens.inkPrimary, fontFamily: tokens.fontDisplay }} className="text-[20px] font-semibold tracking-[-0.015em]">
+            <div style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.display }} className="text-[20px] font-semibold tracking-[-0.015em]">
               Độ sâu kính quang học chuẩn Apple VisionOS &amp; Keynote
             </div>
-            <p style={{ color: tokens.inkSecondary }} className="text-[13.5px] leading-relaxed">
+            <p style={{ color: theme.colors.textSecondary }} className="text-[13.5px] leading-relaxed">
               Kết hợp viền phản quang 1px trên đỉnh, lớp mờ quang học tiết chế và dải quét shimmer nhẹ; tự động hạ về bề mặt tương phản cao an toàn khi bật Print Mode hoặc Reduced Motion.
             </p>
             <div className="grid grid-cols-3 gap-3 pt-2">
               {[{ k: 'Specular Rim', v: '1px Top' }, { k: 'Backdrop Blur', v: '14px' }, { k: 'Print Fallback', v: 'WCAG AA' }].map((stat) => (
-                <div key={stat.k} style={{ backgroundColor: tokens.panelElevatedBg, borderColor: tokens.border }} className="border rounded-md px-3 py-2">
-                  <div style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }} className="text-[10px] uppercase">{stat.k}</div>
-                  <div style={{ color: tokens.accent, fontFamily: tokens.fontMono }} className="text-[13px] font-semibold mt-0.5">{stat.v}</div>
+                <div key={stat.k} style={{ backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }} className="border rounded-md px-3 py-2">
+                  <div style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[10px] uppercase">{stat.k}</div>
+                  <div style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[13px] font-semibold mt-0.5">{stat.v}</div>
                 </div>
               ))}
             </div>
@@ -453,22 +449,22 @@ export function PrimitiveRenderer({
         { id: 'r3', x: 4, y: 54, width: 92, height: 38, label: '3. SwiGLU FFN & RMSNorm', detail: 'Biến đổi phi tuyến có cổng kết hợp chuẩn hóa thặng dư ổn định gradient.', labelSide: 'top' },
       ];
       return (
-        <FocusSpotlightLens title="FocusSpotlightLens" regions={regions} stepSync={stepSync} surface={surface} printMode={printMode} className="w-full max-w-[820px] h-[380px]">
-          <div style={{ backgroundColor: tokens.canvasBg }} className="w-full h-full p-6 grid grid-cols-2 grid-rows-2 gap-4">
-            <div style={{ backgroundColor: tokens.panelElevatedBg, borderColor: tokens.border }} className="border rounded-lg p-4 flex flex-col justify-center">
-              <div style={{ color: tokens.accent, fontFamily: tokens.fontMono }} className="text-[11px] font-semibold">STAGE 01</div>
-              <div style={{ color: tokens.inkPrimary }} className="text-[15px] font-semibold mt-1">Token Embedding + RoPE</div>
+        <FocusSpotlightLens title="FocusSpotlightLens" regions={regions} stepSync={stepSync} printMode={printMode} className="w-full max-w-[820px] h-[380px]">
+          <div style={{ backgroundColor: theme.colors.background }} className="w-full h-full p-6 grid grid-cols-2 grid-rows-2 gap-4">
+            <div style={{ backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }} className="border rounded-lg p-4 flex flex-col justify-center">
+              <div style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[11px] font-semibold">STAGE 01</div>
+              <div style={{ color: theme.colors.textPrimary }} className="text-[15px] font-semibold mt-1">Token Embedding + RoPE</div>
             </div>
-            <div style={{ backgroundColor: tokens.panelElevatedBg, borderColor: tokens.border }} className="border rounded-lg p-4 flex flex-col justify-center">
-              <div style={{ color: tokens.accent, fontFamily: tokens.fontMono }} className="text-[11px] font-semibold">STAGE 02</div>
-              <div style={{ color: tokens.inkPrimary }} className="text-[15px] font-semibold mt-1">Multi-Head Self-Attention</div>
+            <div style={{ backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }} className="border rounded-lg p-4 flex flex-col justify-center">
+              <div style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[11px] font-semibold">STAGE 02</div>
+              <div style={{ color: theme.colors.textPrimary }} className="text-[15px] font-semibold mt-1">Multi-Head Self-Attention</div>
             </div>
-            <div style={{ backgroundColor: tokens.panelElevatedBg, borderColor: tokens.border }} className="col-span-2 border rounded-lg p-4 flex items-center justify-between">
+            <div style={{ backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }} className="col-span-2 border rounded-lg p-4 flex items-center justify-between">
               <div>
-                <div style={{ color: tokens.accent, fontFamily: tokens.fontMono }} className="text-[11px] font-semibold">STAGE 03</div>
-                <div style={{ color: tokens.inkPrimary }} className="text-[15px] font-semibold mt-1">SwiGLU Feed-Forward &amp; RMSNorm Residual</div>
+                <div style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[11px] font-semibold">STAGE 03</div>
+                <div style={{ color: theme.colors.textPrimary }} className="text-[15px] font-semibold mt-1">SwiGLU Feed-Forward &amp; RMSNorm Residual</div>
               </div>
-              <span style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }} className="text-[12px] tabular-nums">d_model = 4096</span>
+              <span style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[12px] tabular-nums">d_model = 4096</span>
             </div>
           </div>
         </FocusSpotlightLens>
