@@ -1,7 +1,6 @@
 import {
   CANONICAL_THEME_IDS,
   DEFAULT_THEME_ID,
-  MEDIUM_TUNING_LIMITS,
   resolveTheme,
   withAlpha,
   type CanonicalThemeId,
@@ -34,18 +33,10 @@ function buildEffects({colors, mode, shadow, glow, grain}: ResolvedTheme): Video
 
   return {
     spotlightBackdrop: withAlpha(colors.scrim, alpha.spotlight),
-    spotlightRing: colors.accent,
-    glassBg: colors.surfaceOverlay,
-    glassBorder: colors.border,
     glassBlurPx: GLASS_BLUR_PX,
     sheenColor: withAlpha(mode === 'dark' ? colors.textPrimary : colors.surface, alpha.sheen),
-    highlightMarker: colors.highlightSoft,
-    highlightStroke: colors.highlight,
     glowStrength: EFFECT_STRENGTH[glow],
     grainOpacity: EFFECT_STRENGTH[grain] * GRAIN_OPACITY_AT_FULL,
-    auroraPalette: [colors.accent, colors.secondary, colors.highlight],
-    glassFallbackBg: colors.surface,
-    glassRimTopLeft: colors.border,
     glassRimBottomRight: withAlpha(colors.scrim, alpha.rim),
     elevationShadows: {
       sm: elevation(1, 6, 0.7),
@@ -53,102 +44,16 @@ function buildEffects({colors, mode, shadow, glow, grain}: ResolvedTheme): Video
       lg: elevation(4, 26, 1.2),
       floating: elevation(7, 34, 1.4),
     },
-    calloutLineColor: colors.axis,
-    calloutHaloColor: colors.halo,
     vignetteColor: withAlpha(colors.scrim, alpha.vignette),
-    prismColors: [colors.accent, colors.highlight],
   };
 }
 
-/** Đưa theme của phương tiện `video` về tên trường mà component Remotion đọc. */
+/** Theme của phương tiện `video`, thêm chuyển động và lớp sáng tối. */
 function buildVideoTheme(id: CanonicalThemeId): VideoTheme {
   const theme = resolveTheme(id, 'screen', 'video');
-  const {colors, fonts, textSizes, stroke, spacing, radius} = theme;
-  const {minTextPx} = MEDIUM_TUNING_LIMITS.video;
-
   return {
-    id,
-    mode: theme.mode,
-    colors: {
-      background: colors.background,
-      surface: colors.surface,
-      surfaceElevated: colors.surfaceElevated,
-      surfaceOverlay: colors.surfaceOverlay,
-      surfaceCode: colors.codeBackground,
-      surfaceCodeHeader: colors.surfaceElevated,
-      border: colors.border,
-      borderSubtle: colors.borderSubtle,
-      borderStrong: colors.borderStrong,
-      textPrimary: colors.textPrimary,
-      textSecondary: colors.textSecondary,
-      textMuted: colors.textSecondary,
-      textOnAccent: colors.textOnAccent,
-      accent: colors.accent,
-      accentSoft: colors.accentSoft,
-      secondary: colors.secondary,
-      highlight: colors.highlight,
-      highlightSoft: colors.highlightSoft,
-      grid: colors.grid,
-      axis: colors.axis,
-      halo: colors.halo,
-      scrim: colors.scrim,
-      success: colors.tones.success.ink,
-      warning: colors.tones.warning.ink,
-      danger: colors.tones.danger.ink,
-      tones: colors.tones,
-      seriesPalette: [...colors.series],
-    },
-    typography: {
-      fontFamily: fonts.body,
-      displayFamily: fonts.display,
-      displayWeight: fonts.displayWeight,
-      monoFamily: fonts.mono,
-      fontFaces: fonts.faces,
-      titleSize: textSizes.display,
-      headingSize: textSizes.title,
-      subtitleSize: textSizes.subtitle,
-      bodySize: textSizes.body,
-      labelSize: textSizes.label,
-      captionSize: textSizes.caption,
-      figureLabelSize: textSizes.figureLabel,
-      codeSize: textSizes.code,
-      measureMaxCh: theme.measureCh,
-      scaleFloors: {
-        minBodyPx: minTextPx.body,
-        minCaptionPx: minTextPx.caption,
-        minSvgLabelPx: minTextPx.figureLabel,
-      },
-      lineHeights: theme.lineHeights,
-      letterSpacings: theme.letterSpacing,
-    },
-    layout: {
-      radiusSm: radius.sm,
-      radiusMd: radius.md,
-      radiusLg: radius.lg,
-      strokeThin: stroke.axis,
-      strokeBase: stroke.primary,
-      strokeBold: stroke.emphasis,
-      strokeCap: stroke.cap,
-      borderStyle: stroke.borderStyle,
-      panelPadding: spacing[24],
-      spacing: {
-        s1: spacing[4],
-        s2: spacing[8],
-        s3: spacing[12],
-        s4: spacing[16],
-        s5: spacing[24],
-        s6: spacing[32],
-        s7: spacing[48],
-        s8: spacing[64],
-      },
-      strokeScale: {
-        grid: stroke.grid,
-        axis: stroke.axis,
-        primary: stroke.primary,
-        emphasis: stroke.emphasis,
-      },
-    },
-    motion: resolveThemeMotion(id, theme.motion.tempo),
+    ...theme,
+    motion: {...theme.motion, ...resolveThemeMotion(id, theme.motion.tempo)},
     effects: buildEffects(theme),
   };
 }

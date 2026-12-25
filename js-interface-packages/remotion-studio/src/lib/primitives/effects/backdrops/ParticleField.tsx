@@ -3,7 +3,7 @@ import {random} from 'remotion';
 import {useRenderCapabilities} from '@lib/core';
 import {useDeterministicSeed} from '@lib/core';
 import {STAGE_Z_LAYERS} from '@lib/video';
-import {useVideoTheme} from '@lib/core';
+import {getAccentPalette, useVideoTheme} from '@lib/core';
 import {
   resolveTimingFrames,
   useSafeFrame,
@@ -104,11 +104,7 @@ export const ParticleField: React.FC<ParticleFieldProps> = ({
   const palette =
     colors && colors.length > 0
       ? colors
-      : [
-          ...(theme.effects?.auroraPalette ??
-            theme.colors.seriesPalette.slice(0, 3)),
-          theme.colors.warning,
-        ];
+      : [...getAccentPalette(theme.colors), theme.colors.tones.warning.ink];
 
   const maxCap =
     resolvedQuality === 'fast' ? 16 : resolvedQuality === 'balanced' ? 48 : 96;

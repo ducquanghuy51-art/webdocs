@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  MIN_TEXT_PX,
   resolveSpacing,
   toRgba,
   useMotionProgress,
@@ -59,21 +60,21 @@ export const VideoSceneScaffold: React.FC<VideoSceneScaffoldProps> = ({
   const { reducedMotion } = useRenderCapabilities();
   const stage = useStageContext();
   const stageScale = Math.max(0.62, Math.min(1, Math.min(stage.width / 1920, stage.height / 1080)));
-  const sceneTitleSize = Math.round(Math.min(54, theme.typography.headingSize * 0.92) * stageScale);
+  const sceneTitleSize = Math.round(Math.min(54, theme.textSizes.title * 0.92) * stageScale);
   const eyebrowFontSize = Math.max(
-    Math.round(theme.typography.scaleFloors.minCaptionPx * stageScale * 0.78),
-    Math.round(theme.typography.captionSize * 0.78 * stageScale),
+    Math.round(MIN_TEXT_PX.caption * stageScale * 0.78),
+    Math.round(theme.textSizes.caption * 0.78 * stageScale),
   );
   const subtitleFontSize = Math.max(
-    Math.round(theme.typography.scaleFloors.minBodyPx * stageScale),
-    Math.round(theme.typography.subtitleSize * 0.72 * stageScale),
+    Math.round(MIN_TEXT_PX.body * stageScale),
+    Math.round(theme.textSizes.subtitle * 0.72 * stageScale),
   );
   const isCenteredHero = archetype === 'editorial-hero';
   const showEyebrowBadge = chromeVariant === 'standard';
   const effectiveShowProgress = showProgressBar && chromeVariant === 'standard';
   const applyOpticalLift = opticalCenterLift || isCenteredHero;
-  const shellGap = resolveSpacing(theme, 's4', density, stageScale);
-  const bodyGap = resolveSpacing(theme, 's4', density, stageScale);
+  const shellGap = resolveSpacing(theme, 16, density, stageScale);
+  const bodyGap = resolveSpacing(theme, 16, density, stageScale);
   const opacity = resolveSceneEntranceOpacity(frame, delayFrames, 12, reducedMotion);
   const { progress: headerMotion } = useMotionProgress({
     delayFrames,
@@ -94,7 +95,7 @@ export const VideoSceneScaffold: React.FC<VideoSceneScaffoldProps> = ({
           flexDirection: 'column',
           alignItems: isCenteredHero ? 'center' : 'flex-start',
           textAlign: isCenteredHero ? 'center' : 'left',
-          gap: resolveSpacing(theme, 's2', density, stageScale),
+          gap: resolveSpacing(theme, 8, density, stageScale),
           transform: `translateY(${headerShiftY}px)`,
         }}
       >
@@ -109,7 +110,7 @@ export const VideoSceneScaffold: React.FC<VideoSceneScaffoldProps> = ({
                 border: `1px solid ${toRgba(theme.colors.accent, 0.4)}`,
                 color: theme.colors.textPrimary,
                 fontSize: eyebrowFontSize,
-                fontWeight: 700,
+                fontWeight: 600,
                 letterSpacing: '0.04em',
                 textTransform: 'uppercase',
               }}
@@ -120,8 +121,8 @@ export const VideoSceneScaffold: React.FC<VideoSceneScaffoldProps> = ({
               <span
                 style={{
                   fontSize: eyebrowFontSize,
-                  color: theme.colors.textMuted,
-                  fontFamily: theme.typography.monoFamily,
+                  color: theme.colors.textSecondary,
+                  fontFamily: theme.fonts.mono,
                   letterSpacing: '0.04em',
                 }}
               >
@@ -132,13 +133,14 @@ export const VideoSceneScaffold: React.FC<VideoSceneScaffoldProps> = ({
         ) : null}
         <div
           style={{
+            fontFamily: theme.fonts.display,
             fontSize: sceneTitleSize,
-            fontWeight: 800,
+            fontWeight: theme.fonts.displayWeight,
             color: theme.colors.textPrimary,
-            lineHeight: theme.typography.lineHeights.display,
-            letterSpacing: theme.typography.letterSpacings.display,
+            lineHeight: theme.lineHeights.display,
+            letterSpacing: theme.letterSpacing.display,
             textWrap: 'balance',
-            maxWidth: `${theme.typography.measureMaxCh}ch`,
+            maxWidth: `${theme.measureCh}ch`,
           }}
         >
           {title ?? defaultTitle}
@@ -148,9 +150,9 @@ export const VideoSceneScaffold: React.FC<VideoSceneScaffoldProps> = ({
             style={{
               fontSize: subtitleFontSize,
               color: theme.colors.textSecondary,
-              lineHeight: theme.typography.lineHeights.body,
+              lineHeight: theme.lineHeights.body,
               textWrap: 'pretty',
-              maxWidth: `${theme.typography.measureMaxCh}ch`,
+              maxWidth: `${theme.measureCh}ch`,
             }}
           >
             {subtitle}
@@ -192,11 +194,11 @@ export const VideoSceneScaffold: React.FC<VideoSceneScaffoldProps> = ({
                 key={idx}
                 style={{
                   padding: '6px 12px',
-                  borderRadius: theme.layout.radiusSm,
+                  borderRadius: theme.radius.sm,
                   backgroundColor: theme.colors.surfaceElevated,
                   border: `1px solid ${theme.colors.border}`,
                   color: theme.colors.textPrimary,
-                  fontSize: theme.typography.captionSize,
+                  fontSize: theme.textSizes.caption,
                   fontWeight: 600,
                   opacity: reveal.opacity,
                   transform: `translateY(${reveal.translateY}px)`,
@@ -211,8 +213,8 @@ export const VideoSceneScaffold: React.FC<VideoSceneScaffoldProps> = ({
       {caption ? (
         <div
           style={{
-            fontSize: theme.typography.captionSize,
-            color: theme.colors.textMuted,
+            fontSize: theme.textSizes.caption,
+            color: theme.colors.textSecondary,
           }}
         >
           {caption}
@@ -226,7 +228,7 @@ export const VideoSceneScaffold: React.FC<VideoSceneScaffoldProps> = ({
             width: '100%',
             height: 4,
             borderRadius: 999,
-            backgroundColor: toRgba(theme.colors.textMuted, 0.2),
+            backgroundColor: toRgba(theme.colors.textSecondary, 0.2),
             overflow: 'hidden',
           }}
         >
@@ -278,8 +280,8 @@ export const VideoSceneScaffold: React.FC<VideoSceneScaffoldProps> = ({
                   backgroundColor: theme.colors.surfaceElevated,
                   border: `1px solid ${theme.colors.border}`,
                   borderTop: `1px solid ${theme.colors.border}`,
-                  borderRadius: theme.layout.radiusLg,
-                  padding: Math.round(theme.layout.panelPadding * 0.85 * stageScale),
+                  borderRadius: theme.radius.lg,
+                  padding: Math.round(theme.spacing[24] * 0.85 * stageScale),
                 }
               : {
                   backgroundColor: theme.colors.surface,
@@ -287,8 +289,8 @@ export const VideoSceneScaffold: React.FC<VideoSceneScaffoldProps> = ({
                   borderTop: accentStrip
                     ? `3px solid ${theme.colors.accent}`
                     : `1px solid ${toRgba(theme.colors.accent, 0.35)}`,
-                  borderRadius: theme.layout.radiusLg,
-                  padding: Math.round(theme.layout.panelPadding * 0.85 * stageScale),
+                  borderRadius: theme.radius.lg,
+                  padding: Math.round(theme.spacing[24] * 0.85 * stageScale),
                 }),
           boxSizing: 'border-box',
         }}

@@ -74,7 +74,7 @@ export const SpaceSphere: React.FC<SpaceSphereProps> = ({
   const theme = useVideoTheme();
   const resolvedStroke = stroke ?? theme.colors.accent;
   const resolvedFill = fill ?? resolvedStroke;
-  const resolvedSection = sectionColor ?? theme.colors.warning;
+  const resolvedSection = sectionColor ?? theme.colors.tones.warning.ink;
   const frame = useSafeFrame();
   const {project, scale} = useSpace3D();
 

@@ -51,7 +51,7 @@ export const CalcHalfPlaneRegion: React.FC<CalcHalfPlaneRegionProps> = ({
 
   const isExcluded = shadeTarget === 'excluded';
   const resolvedColor =
-    color ?? (isExcluded ? theme.colors.danger : theme.colors.accent);
+    color ?? (isExcluded ? theme.colors.tones.danger.ink : theme.colors.accent);
   const isStrict = operator === '<' || operator === '>';
 
   const {polygonPath, boundarySegment} = useMemo(() => {

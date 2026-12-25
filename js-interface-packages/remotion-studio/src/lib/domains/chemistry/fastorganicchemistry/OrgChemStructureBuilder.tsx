@@ -181,7 +181,7 @@ export const OrgChemStructureBuilder: React.FC<OrgChemStructureBuilderProps> = (
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -340,7 +340,7 @@ export const OrgChemStructureBuilder: React.FC<OrgChemStructureBuilderProps> = (
               x={v.x + (v.x - centroid.x) * 0.16}
               y={v.y + (v.y - centroid.y) * 0.16 - (template === 'zigzag-chain' ? 18 : 0)}
               fontSize={16}
-              color={theme.colors.warning}
+              color={theme.colors.tones.warning.ink}
               halo
             />
           )}

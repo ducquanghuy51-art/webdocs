@@ -38,8 +38,8 @@ export const CalcCobwebPlot: React.FC<CalcCobwebPlotProps> = ({
   framesPerStep = 14,
 }) => {
   const theme = useVideoTheme();
-  const resolvedColor = color ?? theme.colors.warning;
-  const resolvedDiag = diagonalColor ?? theme.colors.textMuted;
+  const resolvedColor = color ?? theme.colors.tones.warning.ink;
+  const resolvedDiag = diagonalColor ?? theme.colors.textSecondary;
   const frame = useSafeFrame();
   const {xDomain, yDomain, toSvgX, toSvgY} = useCoordinateSystem();
 

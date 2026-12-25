@@ -49,13 +49,13 @@ export const VideoTheoremCorollaryScene: React.FC<VideoTheoremCorollarySceneProp
       <div
         style={{
           padding: '14px 18px',
-          borderRadius: theme.layout.radiusMd,
+          borderRadius: theme.radius.md,
           backgroundColor: theme.colors.accentSoft,
           borderLeft: `4px solid ${theme.colors.accent}`,
-          fontWeight: 700,
+          fontWeight: 600,
         }}
       >
-        <TheoryRichText content={theoremStatement} fontSize={theme.typography.bodySize} />
+        <TheoryRichText content={theoremStatement} fontSize={theme.textSizes.body} />
       </div>
 
       {conditions.length > 0 ? (
@@ -70,7 +70,7 @@ export const VideoTheoremCorollaryScene: React.FC<VideoTheoremCorollarySceneProp
                 border: `1px solid ${theme.colors.border}`,
               }}
             >
-              <TheoryRichText content={cond} fontSize={theme.typography.captionSize} color={theme.colors.textSecondary} />
+              <TheoryRichText content={cond} fontSize={theme.textSizes.caption} color={theme.colors.textSecondary} />
             </span>
           ))}
         </div>
@@ -84,17 +84,17 @@ export const VideoTheoremCorollaryScene: React.FC<VideoTheoremCorollarySceneProp
               key={idx}
               style={{
                 padding: '12px 16px',
-                borderRadius: theme.layout.radiusSm,
+                borderRadius: theme.radius.sm,
                 backgroundColor: theme.colors.surfaceElevated,
-                border: `1px solid ${toRgba(theme.colors.success, 0.35)}`,
+                border: `1px solid ${toRgba(theme.colors.tones.success.ink, 0.35)}`,
                 opacity: reveal.opacity,
                 transform: `translateY(${reveal.translateY}px)`,
               }}
             >
-              <div style={{fontWeight: 700, color: theme.colors.success, fontSize: theme.typography.captionSize, marginBottom: 4}}>
+              <div style={{fontFamily: theme.fonts.display, fontWeight: theme.fonts.displayWeight, color: theme.colors.tones.success.ink, fontSize: theme.textSizes.caption, marginBottom: 4}}>
                 {item.title}
               </div>
-              <TheoryRichText content={item.statement} fontSize={theme.typography.captionSize} color={theme.colors.textSecondary} />
+              <TheoryRichText content={item.statement} fontSize={theme.textSizes.caption} color={theme.colors.textSecondary} />
             </div>
           );
         })}
@@ -104,15 +104,15 @@ export const VideoTheoremCorollaryScene: React.FC<VideoTheoremCorollarySceneProp
         <div
           style={{
             padding: '12px 16px',
-            borderRadius: theme.layout.radiusSm,
-            backgroundColor: toRgba(theme.colors.warning, 0.1),
-            border: `1px solid ${toRgba(theme.colors.warning, 0.4)}`,
+            borderRadius: theme.radius.sm,
+            backgroundColor: toRgba(theme.colors.tones.warning.ink, 0.1),
+            border: `1px solid ${toRgba(theme.colors.tones.warning.ink, 0.4)}`,
           }}
         >
-          <div style={{fontWeight: 700, color: theme.colors.warning, fontSize: theme.typography.captionSize, marginBottom: 2}}>
+          <div style={{fontWeight: 600, color: theme.colors.tones.warning.ink, fontSize: theme.textSizes.caption, marginBottom: 2}}>
             Phản ví dụ khi vi phạm giả thiết
           </div>
-          <TheoryRichText content={counterexample} fontSize={theme.typography.captionSize} />
+          <TheoryRichText content={counterexample} fontSize={theme.textSizes.caption} />
         </div>
       ) : null}
     </div>

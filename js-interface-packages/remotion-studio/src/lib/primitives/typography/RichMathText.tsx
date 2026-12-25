@@ -112,9 +112,9 @@ export const RichMathText: React.FC<RichMathTextProps> = ({
   return (
     <div
       style={{
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         fontSize,
-        lineHeight: lineHeight ?? theme.typography.lineHeights.body,
+        lineHeight: lineHeight ?? theme.lineHeights.body,
         textWrap: 'pretty',
         color: textColor,
         textAlign: align,
@@ -152,7 +152,7 @@ export const RichMathText: React.FC<RichMathTextProps> = ({
         }
         if (tok.kind === 'bold') {
           return (
-            <strong key={i} style={{fontWeight: 700, color: textColor}}>
+            <strong key={i} style={{fontWeight: 600, color: textColor}}>
               {tok.content}
             </strong>
           );

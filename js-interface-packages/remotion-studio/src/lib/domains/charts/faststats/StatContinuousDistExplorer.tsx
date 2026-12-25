@@ -124,7 +124,7 @@ export const StatContinuousDistExplorer: React.FC<StatContinuousDistExplorerProp
         display: 'flex',
         flexDirection: 'column',
         gap: 10,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -136,21 +136,21 @@ export const StatContinuousDistExplorer: React.FC<StatContinuousDistExplorerProp
           gap: 12,
         }}
       >
-        <span style={{fontSize: 17, fontWeight: 700, color: theme.colors.textPrimary}}>
+        <span style={{fontFamily: theme.fonts.display, fontSize: 17, fontWeight: theme.fonts.displayWeight, color: theme.colors.textPrimary}}>
           {title ?? `Phân phối ${dist.toUpperCase()}`}
         </span>
         <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
           <Latex
             latex={`\\mu=${summary.mean.toFixed(2)},\\; \\sigma=${summary.stdDev.toFixed(2)}`}
             fontSize={14}
-            color={theme.colors.textMuted}
+            color={theme.colors.textSecondary}
           />
           {summary.betweenProb !== null && (
             <span
               style={{
                 fontSize: 14,
-                fontWeight: 700,
-                fontFamily: theme.typography.monoFamily,
+                fontWeight: 600,
+                fontFamily: theme.fonts.mono,
                 padding: '3px 9px',
                 borderRadius: 999,
                 background: toRgba(theme.colors.accent, 0.16),
@@ -214,7 +214,7 @@ export const StatContinuousDistExplorer: React.FC<StatContinuousDistExplorerProp
             y1={pad.top}
             x2={toX(quantileX)}
             y2={baseY}
-            stroke={theme.colors.warning}
+            stroke={theme.colors.tones.warning.ink}
             strokeWidth={2}
             strokeDasharray="5 4"
           />

@@ -77,8 +77,8 @@ export const GraphTwoSatView: React.FC<GraphTwoSatViewProps> = ({
           val === undefined
             ? theme.colors.accent
             : val
-              ? theme.colors.success
-              : theme.colors.textMuted,
+              ? theme.colors.tones.success.ink
+              : theme.colors.textSecondary,
       });
       out.push({
         id: `!${v}`,
@@ -89,10 +89,10 @@ export const GraphTwoSatView: React.FC<GraphTwoSatViewProps> = ({
         badge: val === undefined ? undefined : !val ? 'T' : 'F',
         color:
           val === undefined
-            ? theme.colors.warning
+            ? theme.colors.tones.warning.ink
             : !val
-              ? theme.colors.success
-              : theme.colors.textMuted,
+              ? theme.colors.tones.success.ink
+              : theme.colors.textSecondary,
       });
     });
     return out;

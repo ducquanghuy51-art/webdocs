@@ -194,7 +194,7 @@ export const SpacePlane: React.FC<SpacePlaneProps> = ({
             refY="5"
             orient="auto"
           >
-            <path d="M 1 1 L 8 5 L 1 9 z" fill={theme.colors.warning} />
+            <path d="M 1 1 L 8 5 L 1 9 z" fill={theme.colors.tones.warning.ink} />
           </marker>
         </defs>
       )}
@@ -225,7 +225,7 @@ export const SpacePlane: React.FC<SpacePlaneProps> = ({
           y1={normalArrow.y1}
           x2={normalArrow.x2}
           y2={normalArrow.y2}
-          stroke={theme.colors.warning}
+          stroke={theme.colors.tones.warning.ink}
           strokeWidth={2.5}
           markerEnd={`url(#${markerId})`}
         />

@@ -131,7 +131,7 @@ export const BlueprintGridBackdrop: React.FC<BlueprintGridBackdropProps> = ({
   const majorBaseColor =
     color ??
     (theme.mode === 'dark'
-      ? theme.colors.textMuted
+      ? theme.colors.textSecondary
       : isWarmLight
         ? theme.colors.accent
         : theme.colors.textPrimary);
@@ -144,7 +144,7 @@ export const BlueprintGridBackdrop: React.FC<BlueprintGridBackdropProps> = ({
 
   const majorStroke = toRgba(majorBaseColor, majorAlpha);
   const minorStroke = toRgba(
-    isWarmLight ? theme.colors.textMuted : majorBaseColor,
+    isWarmLight ? theme.colors.textSecondary : majorBaseColor,
     minorAlpha
   );
   const crosshairStroke = toRgba(resolvedAccent, majorAlpha * 1.35);

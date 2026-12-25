@@ -25,7 +25,7 @@ export const OLY_NEWTON_GAUSS_DURATION_FRAMES = 230;
 
 const OlyNewtonGaussScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const A = createPoint('A', -1.4, 1.5);
@@ -73,10 +73,10 @@ const OlyNewtonGaussScene: React.FC = () => {
       left={
         <Fade inFrames={12}>
           <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa đường thẳng Newton-Gauss bằng fastgeo">
-            <GeoSegment from={model.A} to={model.E} color={theme.colors.textMuted} strokeWidth={1.7} delayFrames={4} durationFrames={18} />
-            <GeoSegment from={model.D} to={model.E} color={theme.colors.textMuted} strokeWidth={1.7} delayFrames={6} durationFrames={18} />
-            <GeoSegment from={model.A} to={model.F} color={theme.colors.textMuted} strokeWidth={1.7} delayFrames={8} durationFrames={18} />
-            <GeoSegment from={model.B} to={model.F} color={theme.colors.textMuted} strokeWidth={1.7} delayFrames={10} durationFrames={18} />
+            <GeoSegment from={model.A} to={model.E} color={theme.colors.textSecondary} strokeWidth={1.7} delayFrames={4} durationFrames={18} />
+            <GeoSegment from={model.D} to={model.E} color={theme.colors.textSecondary} strokeWidth={1.7} delayFrames={6} durationFrames={18} />
+            <GeoSegment from={model.A} to={model.F} color={theme.colors.textSecondary} strokeWidth={1.7} delayFrames={8} durationFrames={18} />
+            <GeoSegment from={model.B} to={model.F} color={theme.colors.textSecondary} strokeWidth={1.7} delayFrames={10} durationFrames={18} />
             <GeoSegment from={model.A} to={model.C} color={palette[0]} dashed strokeWidth={1.7} delayFrames={16} durationFrames={18} />
             <GeoSegment from={model.B} to={model.D} color={palette[0]} dashed strokeWidth={1.7} delayFrames={18} durationFrames={18} />
             <GeoSegment from={model.E} to={model.F} color={palette[0]} dashed strokeWidth={1.7} delayFrames={20} durationFrames={18} />
@@ -85,8 +85,8 @@ const OlyNewtonGaussScene: React.FC = () => {
             <GeoPoint at={model.M1} label="M₁" color={palette[1]} radius={6} delayFrames={36} />
             <GeoPoint at={model.M2} label="M₂" color={palette[1]} radius={6} delayFrames={38} />
             <GeoPoint at={model.M3} label="M₃" color={palette[1]} radius={6} delayFrames={40} />
-            <GeoPoint at={model.E} label="E" color={theme.colors.textMuted} radius={5} delayFrames={12} />
-            <GeoPoint at={model.F} label="F" color={theme.colors.textMuted} radius={5} delayFrames={14} />
+            <GeoPoint at={model.E} label="E" color={theme.colors.textSecondary} radius={5} delayFrames={12} />
+            <GeoPoint at={model.F} label="F" color={theme.colors.textSecondary} radius={5} delayFrames={14} />
           </GeometryCanvas>
         </Fade>
       }
@@ -94,9 +94,9 @@ const OlyNewtonGaussScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={22} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học Olympiad · 4.2 Đường thẳng Newton–Gauss (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>M₁, M₂, M₃ thẳng hàng: {String(model.collinear)}</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>M₁, M₂, M₃ thẳng hàng: {String(model.collinear)}</strong>
             </div>
           </Fade>
         </div>

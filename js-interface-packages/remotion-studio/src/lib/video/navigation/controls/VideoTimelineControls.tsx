@@ -52,22 +52,22 @@ export const VideoTimelineControls: React.FC<VideoTimelineControlsProps> = ({
         alignItems: 'center',
         gap: 16,
         padding: '10px 18px',
-        borderRadius: theme.layout.radiusMd,
+        borderRadius: theme.radius.md,
         backgroundColor: theme.colors.surfaceOverlay,
         border: `1px solid ${theme.colors.border}`,
         color: theme.colors.textPrimary,
-        fontFamily: theme.typography.fontFamily,
-        fontSize: theme.typography.captionSize,
+        fontFamily: theme.fonts.body,
+        fontSize: theme.textSizes.caption,
         ...style,
       }}
     >
-      <span style={{ fontWeight: 700 }}>{label}</span>
+      <span style={{ fontWeight: 600 }}>{label}</span>
       <div
         style={{
           flex: 1,
           height: 6,
           borderRadius: 999,
-          backgroundColor: toRgba(theme.colors.textMuted, 0.25),
+          backgroundColor: toRgba(theme.colors.textSecondary, 0.25),
           overflow: 'hidden',
         }}
       >
@@ -82,7 +82,7 @@ export const VideoTimelineControls: React.FC<VideoTimelineControlsProps> = ({
       {showTimecode && (
         <span
           style={{
-            fontFamily: theme.typography.monoFamily,
+            fontFamily: theme.fonts.mono,
             fontVariantNumeric: 'tabular-nums',
             color: theme.colors.textSecondary,
             fontWeight: 600,

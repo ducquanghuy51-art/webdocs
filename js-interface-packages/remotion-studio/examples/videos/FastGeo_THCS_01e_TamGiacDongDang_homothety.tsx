@@ -34,7 +34,7 @@ export const THCS_SIMILAR_DURATION_FRAMES = 220;
 
 const ThcsSimilarTrianglesScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
   const frame = useSafeFrame();
 
   const scaleK = interpolate(frame, [65, 145], [0.45, 0.72], {
@@ -125,9 +125,9 @@ const ThcsSimilarTrianglesScene: React.FC = () => {
             height={720}
             ariaLabel="Minh họa hai tam giác đồng dạng và tỉ số diện tích k^2 bằng fastgeo"
           >
-            <GeoSegment from={model.O} to={model.A} color={theme.colors.textMuted} dashed strokeWidth={1.4} delayFrames={8} durationFrames={20} />
-            <GeoSegment from={model.O} to={model.B} color={theme.colors.textMuted} dashed strokeWidth={1.4} delayFrames={10} durationFrames={20} />
-            <GeoSegment from={model.O} to={model.C} color={theme.colors.textMuted} dashed strokeWidth={1.4} delayFrames={12} durationFrames={20} />
+            <GeoSegment from={model.O} to={model.A} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={8} durationFrames={20} />
+            <GeoSegment from={model.O} to={model.B} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={10} durationFrames={20} />
+            <GeoSegment from={model.O} to={model.C} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={12} durationFrames={20} />
 
             <GeoPolygon triangle={model.triABC} stroke={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={4} durationFrames={24} />
             <GeoPolygon triangle={model.triA1B1C1} stroke={palette[1]} strokeWidth={2.8} delayFrames={24} durationFrames={24} />
@@ -135,7 +135,7 @@ const ThcsSimilarTrianglesScene: React.FC = () => {
             <GeoAngle vertex={model.A} rayA={model.B} rayB={model.C} color={palette[0]} delayFrames={28} />
             <GeoAngle vertex={model.A1} rayA={model.B1} rayB={model.C1} color={palette[0]} delayFrames={34} />
 
-            <GeoPoint at={model.O} label="O" color={theme.colors.textMuted} radius={5} delayFrames={8} />
+            <GeoPoint at={model.O} label="O" color={theme.colors.textSecondary} radius={5} delayFrames={8} />
             <GeoPoint at={model.A} label="A" color={theme.colors.textPrimary} radius={5} delayFrames={8} />
             <GeoPoint at={model.B} label="B" color={theme.colors.textPrimary} radius={5} delayFrames={10} />
             <GeoPoint at={model.C} label="C" color={theme.colors.textPrimary} radius={5} delayFrames={12} />
@@ -149,9 +149,9 @@ const ThcsSimilarTrianglesScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={24} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={90} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học THCS · 1.1 Tam giác đồng dạng (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>
+              <strong style={{color: theme.colors.tones.success.ink}}>
                 k = {model.sideRatio.toFixed(3)} · S&apos;/S = {model.areaRatio.toFixed(3)} (= k² = {model.kSq.toFixed(3)})
               </strong>
             </div>

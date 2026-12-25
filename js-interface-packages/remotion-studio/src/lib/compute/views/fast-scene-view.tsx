@@ -43,7 +43,7 @@ export const FastSceneView: React.FC<FastSceneViewProps> = ({
         width: scene.width,
         maxWidth: '100%',
         background: resolvedBg,
-        borderRadius: theme.layout.radiusMd,
+        borderRadius: theme.radius.md,
         overflow: 'hidden',
         ...style,
       }}

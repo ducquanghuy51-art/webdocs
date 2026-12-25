@@ -115,7 +115,7 @@ export const GeoLocus: React.FC<GeoLocusProps> = ({
           y1={drvY}
           x2={tipX}
           y2={tipY}
-          stroke={theme.colors.warning}
+          stroke={theme.colors.tones.warning.ink}
           strokeWidth={1.8}
           strokeDasharray="5 4"
         />
@@ -127,7 +127,7 @@ export const GeoLocus: React.FC<GeoLocusProps> = ({
             cx={drvX}
             cy={drvY}
             r={5}
-            fill={theme.colors.warning}
+            fill={theme.colors.tones.warning.ink}
             stroke={theme.colors.background}
             strokeWidth={1.8}
           />
@@ -137,7 +137,7 @@ export const GeoLocus: React.FC<GeoLocusProps> = ({
               x={drvX}
               y={drvY - 22}
               fontSize={20}
-              color={theme.colors.warning}
+              color={theme.colors.tones.warning.ink}
             />
           )}
         </g>

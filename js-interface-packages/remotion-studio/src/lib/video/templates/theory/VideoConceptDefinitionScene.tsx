@@ -45,26 +45,26 @@ export const VideoConceptDefinitionScene: React.FC<VideoConceptDefinitionScenePr
           padding: 18,
           borderLeft: `4px solid ${theme.colors.accent}`,
           backgroundColor: theme.colors.surfaceElevated,
-          borderRadius: theme.layout.radiusMd,
+          borderRadius: theme.radius.md,
         }}
       >
-        <TheoryRichText content={definition} fontSize={theme.typography.bodySize} />
+        <TheoryRichText content={definition} fontSize={theme.textSizes.body} />
       </div>
       {formulaText ? (
         <div
           style={{
             padding: '12px 18px',
-            borderRadius: theme.layout.radiusMd,
+            borderRadius: theme.radius.md,
             backgroundColor: theme.colors.accentSoft,
             border: `1px solid ${theme.colors.border}`,
-            fontWeight: 700,
+            fontWeight: 600,
             textAlign: 'center',
           }}
         >
           <TheoryRichText
             content={formulaText}
             color={theme.colors.textPrimary}
-            fontSize={theme.typography.bodySize}
+            fontSize={theme.textSizes.body}
             displayAllAsMath={!formulaText.includes('$') && /[\\^_{}=]/.test(formulaText)}
           />
         </div>
@@ -78,18 +78,18 @@ export const VideoConceptDefinitionScene: React.FC<VideoConceptDefinitionScenePr
                 key={idx}
                 style={{
                   padding: '10px 14px',
-                  borderRadius: theme.layout.radiusSm,
+                  borderRadius: theme.radius.sm,
                   backgroundColor: theme.colors.surfaceElevated,
                   border: `1px solid ${theme.colors.border}`,
                   opacity: reveal.opacity,
                   transform: `translateY(${reveal.translateY}px)`,
                 }}
               >
-                <div style={{fontWeight: 800, color: theme.colors.accent}}>
-                  <TheoryRichText content={item.symbol} color={theme.colors.accent} fontSize={theme.typography.bodySize} />
+                <div style={{fontWeight: 600, color: theme.colors.accent}}>
+                  <TheoryRichText content={item.symbol} color={theme.colors.accent} fontSize={theme.textSizes.body} />
                 </div>
-                <div style={{fontSize: theme.typography.captionSize, color: theme.colors.textSecondary, marginTop: 2}}>
-                  <TheoryRichText content={item.meaning} color={theme.colors.textSecondary} fontSize={theme.typography.captionSize} />
+                <div style={{fontSize: theme.textSizes.caption, color: theme.colors.textSecondary, marginTop: 2}}>
+                  <TheoryRichText content={item.meaning} color={theme.colors.textSecondary} fontSize={theme.textSizes.caption} />
                 </div>
               </div>
             );
@@ -106,11 +106,11 @@ export const VideoConceptDefinitionScene: React.FC<VideoConceptDefinitionScenePr
                 borderRadius: 999,
                 backgroundColor: theme.colors.surfaceElevated,
                 border: `1px solid ${theme.colors.border}`,
-                fontSize: theme.typography.captionSize,
+                fontSize: theme.textSizes.caption,
                 color: theme.colors.textSecondary,
               }}
             >
-              <TheoryRichText content={cond} color={theme.colors.textSecondary} fontSize={theme.typography.captionSize} />
+              <TheoryRichText content={cond} color={theme.colors.textSecondary} fontSize={theme.textSizes.caption} />
             </span>
           ))}
         </div>

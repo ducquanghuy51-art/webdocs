@@ -50,7 +50,7 @@ const EmWaveScene: React.FC = () => {
       right={
         <Fade inFrames={24}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 20, padding: 24}}>
-            <div style={{fontSize: 28, fontWeight: 700, color: theme.colors.textPrimary}}>
+            <div style={{fontSize: 28, fontWeight: 600, color: theme.colors.textPrimary}}>
               Sóng Điện từ Lan truyền
             </div>
             <Latex

@@ -1,6 +1,7 @@
 export {
   DEFAULT_THEME,
   VIDEO_THEMES,
+  MIN_TEXT_PX,
   resolveSpacing,
   resolveSvgFontSize,
   resolveModularFontSize,
@@ -8,14 +9,8 @@ export {
 export type {
   VideoTheme,
   VideoThemeDensityMode,
-  VideoThemeSpacing,
-  VideoThemeStrokeScale,
-  VideoThemeScaleFloors,
-  VideoThemeLineHeights,
-  VideoThemeLetterSpacings,
   VideoThemeEffects,
   VideoThemeElevationShadows,
-  VideoThemeLayout,
   VideoThemeMotion,
   MotionTimingProps,
 } from './tokens';
@@ -50,6 +45,7 @@ export {
   getRelativeLuminance,
   getContrastRatio,
   pickReadableTextColor,
+  getAccentPalette,
   useSvgId,
   clampLayoutValue,
   deriveLayoutOrientation,

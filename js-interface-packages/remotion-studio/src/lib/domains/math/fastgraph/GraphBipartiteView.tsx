@@ -91,7 +91,7 @@ export const GraphBipartiteView: React.FC<GraphBipartiteViewProps> = ({
     return {
       positionedNodes: [
         ...layoutColumn(leftNodes, -2.4, theme.colors.accent),
-        ...layoutColumn(rightNodes, 2.4, theme.colors.success),
+        ...layoutColumn(rightNodes, 2.4, theme.colors.tones.success.ink),
       ],
       matchedSet: mSet,
       augSet: aSet,

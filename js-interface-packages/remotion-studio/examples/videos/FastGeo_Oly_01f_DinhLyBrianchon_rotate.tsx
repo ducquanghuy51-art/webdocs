@@ -33,7 +33,7 @@ export const OLY_BRIANCHON_DURATION_FRAMES = 230;
 
 const OlyBrianchonScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const O = createPoint('O', 0, 0);
@@ -103,7 +103,7 @@ const OlyBrianchonScene: React.FC = () => {
             <GeoSegment from={model.B} to={model.E} color={palette[1]} dashed strokeWidth={2.2} delayFrames={40} durationFrames={20} />
             <GeoSegment from={model.C} to={model.F} color={palette[1]} dashed strokeWidth={2.2} delayFrames={44} durationFrames={20} />
 
-            <GeoPoint at={model.K} label="K" color={theme.colors.warning} radius={7} delayFrames={52} />
+            <GeoPoint at={model.K} label="K" color={theme.colors.tones.warning.ink} radius={7} delayFrames={52} />
           </GeometryCanvas>
         </Fade>
       }
@@ -111,9 +111,9 @@ const OlyBrianchonScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học Olympiad · 4.1 Định lý Brianchon (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>AD, BE, CF đồng quy tại K: {String(model.concurrentCheck)}</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>AD, BE, CF đồng quy tại K: {String(model.concurrentCheck)}</strong>
             </div>
           </Fade>
         </div>

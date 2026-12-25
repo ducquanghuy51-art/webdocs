@@ -348,7 +348,7 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -396,18 +396,18 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
           <g>
             <path
               d={solidRegionD}
-              fill={theme.colors.seriesPalette[1] ?? theme.colors.accent}
+              fill={theme.colors.series[1] ?? theme.colors.accent}
               fillOpacity={0.14}
             />
             <path d={liquidRegionD} fill={theme.colors.accent} fillOpacity={0.16} />
-            <path d={gasRegionD} fill={theme.colors.warning} fillOpacity={0.12} />
+            <path d={gasRegionD} fill={theme.colors.tones.warning.ink} fillOpacity={0.12} />
             {supercriticalRect.w > 8 && supercriticalRect.h > 8 && (
               <rect
                 x={supercriticalRect.x}
                 y={supercriticalRect.y}
                 width={supercriticalRect.w}
                 height={supercriticalRect.h}
-                fill={theme.colors.seriesPalette[4] ?? theme.colors.seriesPalette[1] ?? theme.colors.accent}
+                fill={theme.colors.series[4] ?? theme.colors.series[1] ?? theme.colors.accent}
                 fillOpacity={0.16}
               />
             )}
@@ -449,7 +449,7 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
               y1={ref1AtmY}
               x2={padLeft + plotW}
               y2={ref1AtmY}
-              stroke={theme.colors.success}
+              stroke={theme.colors.tones.success.ink}
               strokeWidth={1.8}
               strokeDasharray="7 5"
               opacity={0.75}
@@ -459,9 +459,9 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
               y={ref1AtmY - 8}
               textAnchor="end"
               fontSize={14}
-              fontWeight={700}
-              fill={theme.colors.success}
-              fontFamily={theme.typography.fontFamily}
+              fontWeight={600}
+              fill={theme.colors.tones.success.ink}
+              fontFamily={theme.fonts.body}
             >
               p = 1 atm
             </text>
@@ -474,7 +474,7 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
           y1={critSvg.y}
           x2={critSvg.x}
           y2={padTop}
-          stroke={theme.colors.seriesPalette[4] ?? theme.colors.seriesPalette[1] ?? theme.colors.accent}
+          stroke={theme.colors.series[4] ?? theme.colors.series[1] ?? theme.colors.accent}
           strokeWidth={1.8}
           strokeDasharray="5 5"
         />
@@ -483,7 +483,7 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
           y1={critSvg.y}
           x2={padLeft + plotW}
           y2={critSvg.y}
-          stroke={theme.colors.seriesPalette[4] ?? theme.colors.seriesPalette[1] ?? theme.colors.accent}
+          stroke={theme.colors.series[4] ?? theme.colors.series[1] ?? theme.colors.accent}
           strokeWidth={1.8}
           strokeDasharray="5 5"
         />
@@ -493,14 +493,14 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
           <path
             d={toPolylineD(sublimationPts)}
             fill="none"
-            stroke={theme.colors.seriesPalette[1] ?? theme.colors.accent}
+            stroke={theme.colors.series[1] ?? theme.colors.accent}
             strokeWidth={3.6}
             strokeLinecap="round"
           />
           <path
             d={toPolylineD(vaporizationPts)}
             fill="none"
-            stroke={theme.colors.warning}
+            stroke={theme.colors.tones.warning.ink}
             strokeWidth={3.8}
             strokeLinecap="round"
           />
@@ -521,9 +521,9 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
               y={padTop + plotH * 0.36}
               textAnchor="middle"
               fontSize={22}
-              fontWeight={700}
+              fontWeight={600}
               fill={theme.colors.textPrimary}
-              fontFamily={theme.typography.fontFamily}
+              fontFamily={theme.fonts.body}
             >
               RẮN (Solid)
             </text>
@@ -532,9 +532,9 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
               y={padTop + plotH * 0.28}
               textAnchor="middle"
               fontSize={22}
-              fontWeight={700}
+              fontWeight={600}
               fill={theme.colors.accent}
-              fontFamily={theme.typography.fontFamily}
+              fontFamily={theme.fonts.body}
             >
               LỎNG (Liquid)
             </text>
@@ -543,9 +543,9 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
               y={padTop + plotH * 0.76}
               textAnchor="middle"
               fontSize={22}
-              fontWeight={700}
-              fill={theme.colors.warning}
-              fontFamily={theme.typography.fontFamily}
+              fontWeight={600}
+              fill={theme.colors.tones.warning.ink}
+              fontFamily={theme.fonts.body}
             >
               KHÍ / HƠI (Gas)
             </text>
@@ -555,9 +555,9 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
                 y={padTop + supercriticalRect.h * 0.52}
                 textAnchor="middle"
                 fontSize={16}
-                fontWeight={700}
-                fill={theme.colors.seriesPalette[4] ?? theme.colors.seriesPalette[1] ?? theme.colors.accent}
-                fontFamily={theme.typography.fontFamily}
+                fontWeight={600}
+                fill={theme.colors.series[4] ?? theme.colors.series[1] ?? theme.colors.accent}
+                fontFamily={theme.fonts.body}
               >
                 Siêu tới hạn
               </text>
@@ -570,7 +570,7 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
           <path
             d={toPolylineD(trajSvgPts.map((pt) => pt.svg))}
             fill="none"
-            stroke={theme.colors.danger}
+            stroke={theme.colors.tones.danger.ink}
             strokeWidth={2.8}
             strokeDasharray="6 4"
           />
@@ -581,7 +581,7 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
               cx={st.svg.x}
               cy={st.svg.y}
               r={5.5}
-              fill={theme.colors.danger}
+              fill={theme.colors.tones.danger.ink}
               stroke={theme.colors.background}
               strokeWidth={2}
             />
@@ -591,7 +591,7 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
                 x={st.svg.x + 14}
                 y={st.svg.y - 16}
                 fontSize={18}
-                color={theme.colors.danger}
+                color={theme.colors.tones.danger.ink}
                 halo={halo}
               />
             )}
@@ -605,7 +605,7 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
               cx={tripleSvg.x}
               cy={tripleSvg.y}
               r={7.5}
-              fill={theme.colors.success}
+              fill={theme.colors.tones.success.ink}
               stroke={theme.colors.background}
               strokeWidth={2.5}
             />
@@ -617,7 +617,7 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
               x={tripleSvg.x + 14}
               y={tripleSvg.y + 22}
               fontSize={16}
-              color={theme.colors.success}
+              color={theme.colors.tones.success.ink}
               anchor="start"
               boxWidth={300}
               halo={halo}
@@ -627,7 +627,7 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
               cx={critSvg.x}
               cy={critSvg.y}
               r={7.5}
-              fill={theme.colors.seriesPalette[4] ?? theme.colors.seriesPalette[1] ?? theme.colors.accent}
+              fill={theme.colors.series[4] ?? theme.colors.series[1] ?? theme.colors.accent}
               stroke={theme.colors.background}
               strokeWidth={2.5}
             />
@@ -639,7 +639,7 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
               x={critSvg.x - 14}
               y={critSvg.y - 22}
               fontSize={16}
-              color={theme.colors.seriesPalette[4] ?? theme.colors.seriesPalette[1] ?? theme.colors.accent}
+              color={theme.colors.series[4] ?? theme.colors.series[1] ?? theme.colors.accent}
               anchor="end"
               boxWidth={280}
               halo={halo}
@@ -653,7 +653,7 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
             cx={tracerPos.x}
             cy={tracerPos.y}
             r={8.5}
-            fill={theme.colors.warning}
+            fill={theme.colors.tones.warning.ink}
             stroke={theme.colors.textPrimary}
             strokeWidth={2.5}
           />
@@ -702,7 +702,7 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
             x={toX(tv)}
             y={padTop + plotH + 24}
             fontSize={16}
-            color={theme.colors.textMuted}
+            color={theme.colors.textSecondary}
           />
         </g>
       ))}
@@ -723,7 +723,7 @@ export const ChemPhaseDiagramPT: React.FC<ChemPhaseDiagramPTProps> = ({
               x={padLeft - 14}
               y={toY(pv)}
               fontSize={16}
-              color={theme.colors.textMuted}
+              color={theme.colors.textSecondary}
               anchor="end"
             />
           </g>

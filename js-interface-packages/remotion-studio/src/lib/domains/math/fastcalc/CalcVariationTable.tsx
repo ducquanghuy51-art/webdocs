@@ -282,7 +282,7 @@ export const CalcVariationTable: React.FC<CalcVariationTableProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         fontVariantNumeric: 'tabular-nums',
         ...style,
       }}
@@ -300,7 +300,7 @@ export const CalcVariationTable: React.FC<CalcVariationTableProps> = ({
             y1={0}
             x2={0}
             y2={12}
-            stroke={theme.colors.textMuted}
+            stroke={theme.colors.textSecondary}
             strokeWidth={2}
             strokeOpacity={0.35}
           />
@@ -441,8 +441,8 @@ export const CalcVariationTable: React.FC<CalcVariationTableProps> = ({
         const midX = (nodeXs[i] + nodeXs[i + 1]) / 2;
         const signColor = colorSigns
           ? iv.sign === '+'
-            ? theme.colors.success
-            : theme.colors.danger
+            ? theme.colors.tones.success.ink
+            : theme.colors.tones.danger.ink
           : theme.colors.textPrimary;
         const p = isSeq
           ? clamp01((signProgress * intervals.length - i * 0.5) / 0.65)
@@ -562,7 +562,7 @@ export const CalcVariationTable: React.FC<CalcVariationTableProps> = ({
           iv.trend === 'up'
             ? theme.colors.accent
             : iv.trend === 'down'
-              ? theme.colors.warning
+              ? theme.colors.tones.warning.ink
               : theme.colors.textSecondary;
 
         return (

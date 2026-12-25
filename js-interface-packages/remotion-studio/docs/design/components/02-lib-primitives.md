@@ -156,12 +156,12 @@ src/libs/core/
 - **`BackdropStage` (`Giai đoạn B3`)**: Trình điều phối 7 công thức nền (`studio-aurora`, `engineering-blueprint`, `academic-notebook`, `quantum-mesh`, `topographic-zen`, `cyber-constellation`, `horizon-stage`) tích hợp `AtmosphericVignette`, `FilmGrainOverlay` và cân bằng tương phản `quietCenter` trên cả 4 theme.
 
 ### 5. `GlassSurface`, `ShimmerSheen`, `TiltCard3D v2`, `DepthParallaxStack`, `CameraRig`, `PrismSplitReveal`, `AtmosphericVignette` & `MotionBlurTrail v2` (Nhóm Depth & Temporal — Hoàn thiện E2/E3)
-- **`GlassSurface`**: Thẻ vật liệu kính mờ Liquid Glass với 5 mức `elevation` (`flat | sm | md | lg | floating`) lấy từ `theme.effects.elevationShadows`, viền nổi $45^\circ$ (`rimLight`), hạt kính `frostNoiseOpacity` ở `quality="high"`, tùy chọn `sheen` (`ShimmerSheen`) và tự chuyển sang `glassFallbackBg` giữ chuẩn WCAG khi `quality="fast"`.
+- **`GlassSurface`**: Thẻ vật liệu kính mờ Liquid Glass với 5 mức `elevation` (`flat | sm | md | lg | floating`) lấy từ `theme.effects.elevationShadows`, viền nổi $45^\circ$ (`rimLight`), hạt kính `frostNoiseOpacity` ở `quality="high"`, tùy chọn `sheen` (`ShimmerSheen`) và tự chuyển sang `colors.surface` giữ chuẩn WCAG khi `quality="fast"`.
 - **`ShimmerSheen`**: Lớp lướt sáng chéo `angleDeg` chuẩn Tier-1 GPU (`loop` hoặc `impulse`), có `pauseRatio` nghỉ giữa chu kỳ và tự tắt khi `reducedMotion === true`.
 - **`TiltCard3D` v2**: Thẻ 2.5D (`perspective`, `rotateX`, `rotateY`) tích hợp `GlassSurface`, bóng đổ theme và hiệu ứng Fresnel (`computeFresnelSheenParams`) cập nhật vị trí điểm sáng & độ sắc nét viền theo góc nghiêng.
 - **`DepthParallaxStack` & `ParallaxLayer`**: Sắp xếp các lớp theo cao độ `z` âm/dương (`preserveSize`, `atmosphericFade`, `driftPx`, `focusZ` / `dofBlurMaxPx` và liên kết `CameraContext`), khóa tĩnh an toàn dưới `reducedMotion`.
 - **`CameraRig`**: Điều khiển góc quay toàn cảnh (`keyframes` hỗ trợ `px`/`percent`, `zoom`, `rotationDeg`, `tiltXDeg`/`tiltYDeg`), xung chấn tắt dần (`shakes` với vector `direction`), đồng bộ ngược vào `DepthParallaxStack` và triệt tiêu rung/xoay dưới `reducedMotion`.
-- **`PrismSplitReveal`**: Tán sắc quang học 2 kênh (`theme.effects.prismColors`) hội tụ bằng lò xo `snappy`, giải phóng 100% node phụ sau khi settled và hạ cấp thành fade an toàn dưới `reducedMotion`.
+- **`PrismSplitReveal`**: Tán sắc quang học 2 kênh (`colors.accent`, `colors.highlight`) hội tụ bằng lò xo `snappy`, giải phóng 100% node phụ sau khi settled và hạ cấp thành fade an toàn dưới `reducedMotion`.
 - **`AtmosphericVignette`**: Viền khí quyển `radial-gradient` tâm hội tụ linh hoạt `focusCenter` + ánh sáng góc `cornerGlowColor` tương thích mượt cả nền tối lẫn nền giấy học thuật.
 - **`MotionBlurTrail` v2**: Nhân bản các khung hình quá khứ `currentFrame - k * step` qua `<StaticFrameProvider>` lồng nhau kèm `stepSec`, cửa sổ `activeStart*`/`activeEnd*` tự ngắt nhân bản khi hết chuyển động, và `tintMode` (`neutral | chromatic | accent`).
 
@@ -171,7 +171,7 @@ src/libs/core/
 - **`SeedProvider` & `useDeterministicSeed()`**: Phân tách seed tự động theo phân cấp cây React khi nhiều `ParticleField`, `AuroraMeshBackdrop`, `FilmGrainOverlay`, hoặc `HighlighterSweep` dùng chung trang.
 
 ### 7. `MathBackendProvider`, `colorizeLatex`, `waitForCoreFonts` & Sub-Timeline (`Giai đoạn F3`)
-- **`colorizeLatex(latex, tokenColors, theme)` & `colorMap`**: Tô màu từng hạng tử trong công thức đồng bộ với `theme.colors.seriesPalette` qua `\textcolor` (an toàn `trust: false`).
+- **`colorizeLatex(latex, tokenColors, theme)` & `colorMap`**: Tô màu từng hạng tử trong công thức đồng bộ với `theme.colors.series` qua `\textcolor` (an toàn `trust: false`).
 - **`MathBackendProvider` & `MathRenderBackend`**: Giao diện trừu tượng mặc định dùng `KATEX_DOM_BACKEND` và hỗ trợ backend vector thuần (`supportsPureSvg: true`) giúp `<SvgLatex>` xuất SVG không cần `<foreignObject>`.
 - **`waitForCoreFonts()` & `useWaitForCoreFonts()`**: Đảm bảo sẵn sàng font KaTeX + tiếng Việt trên Linux headless / Lambda để không xảy ra FOUT ở frame đầu tiên.
 - **`StaticFrameProvider` Sub-Timeline (`offsetFrames`, `playbackRate`, `loopFrames`)**: Hỗ trợ dịch thời gian, tua chậm/nhanh và lặp vòng cục bộ trong cả React tĩnh lẫn Remotion `<Player>`.

@@ -81,7 +81,7 @@ export const MechTrajectoryMotion: React.FC<MechTrajectoryMotionProps> = ({
 }) => {
   const effMaxTime = maxTimeSec ?? 3;
   const theme = useVideoTheme();
-  const resolvedColor = color ?? theme.colors.warning;
+  const resolvedColor = color ?? theme.colors.tones.warning.ink;
   const frame = useSafeFrame();
   const {fps} = useSafeVideoConfig();
   const {timeScale, toSvgX, toSvgY} = usePhysicsStage();
@@ -191,8 +191,8 @@ export const MechTrajectoryMotion: React.FC<MechTrajectoryMotionProps> = ({
 
       {showProjections && (
         <g opacity={0.65}>
-          <line x1={svgX} y1={svgY} x2={svgX} y2={zeroY} stroke={theme.colors.textMuted} strokeWidth={1.8} strokeDasharray="5 5" />
-          <line x1={svgX} y1={svgY} x2={zeroX} y2={svgY} stroke={theme.colors.textMuted} strokeWidth={1.8} strokeDasharray="5 5" />
+          <line x1={svgX} y1={svgY} x2={svgX} y2={zeroY} stroke={theme.colors.textSecondary} strokeWidth={1.8} strokeDasharray="5 5" />
+          <line x1={svgX} y1={svgY} x2={zeroX} y2={svgY} stroke={theme.colors.textSecondary} strokeWidth={1.8} strokeDasharray="5 5" />
         </g>
       )}
 
@@ -216,7 +216,7 @@ export const MechTrajectoryMotion: React.FC<MechTrajectoryMotionProps> = ({
           svgY,
           toSvgX(currX + vx * vectorScale),
           toSvgY(currY + vy * vectorScale),
-          theme.colors.success,
+          theme.colors.tones.success.ink,
           '\\vec{v}'
         )}
 
@@ -226,7 +226,7 @@ export const MechTrajectoryMotion: React.FC<MechTrajectoryMotionProps> = ({
           svgY,
           toSvgX(currX + ax * vectorScale),
           toSvgY(currY + ay * vectorScale),
-          theme.colors.danger,
+          theme.colors.tones.danger.ink,
           '\\vec{a}'
         )}
 

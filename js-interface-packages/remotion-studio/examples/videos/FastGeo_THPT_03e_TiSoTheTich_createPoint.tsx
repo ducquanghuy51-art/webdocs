@@ -38,7 +38,7 @@ function projectIso(p: PointEntity): PointEntity {
 
 const ThptVolumeRatioScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const A = createPoint('A', -2.0, 1.0, 0);
@@ -116,7 +116,7 @@ const ThptVolumeRatioScene: React.FC = () => {
             height={720}
             ariaLabel="Minh họa công thức tỉ số thể tích khối chóp tam giác bằng fastgeo"
           >
-            <GeoSegment from={model.pA} to={model.pC} color={theme.colors.textMuted} dashed strokeWidth={1.8} delayFrames={6} durationFrames={20} />
+            <GeoSegment from={model.pA} to={model.pC} color={theme.colors.textSecondary} dashed strokeWidth={1.8} delayFrames={6} durationFrames={20} />
             <GeoSegment from={model.pA} to={model.pB} color={theme.colors.textPrimary} strokeWidth={2.3} delayFrames={8} durationFrames={20} />
             <GeoSegment from={model.pB} to={model.pC} color={theme.colors.textPrimary} strokeWidth={2.3} delayFrames={10} durationFrames={20} />
             <GeoSegment from={model.pS} to={model.pA} color={theme.colors.textPrimary} strokeWidth={2.3} delayFrames={14} durationFrames={20} />
@@ -141,9 +141,9 @@ const ThptVolumeRatioScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học THPT · 2.3 Công thức tỉ số thể tích (3D fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>
+              <strong style={{color: theme.colors.tones.success.ink}}>
                 V&apos;/V = {model.volRatio.toFixed(4)} = (SA&apos;/SA)·(SB&apos;/SB)·(SC&apos;/SC) = {model.prodK.toFixed(4)}
               </strong>
             </div>

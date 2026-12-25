@@ -38,7 +38,7 @@ export const Example = () => (
       {name: 'variant', type: "'orbs' | 'ribbons' | 'spotlight-wash'", defaultValue: "'orbs'", description: 'Visual topology (isotropic orbs, tilted ribbon bands, or overhead spotlight wash).'},
       {name: 'quietCenter', type: 'number', defaultValue: '0', description: 'Attenuates central focal area (0..0.9) so foreground titles remain crisp.'},
       {name: 'angleDeg', type: 'number', defaultValue: '-24', description: 'Tilt angle in degrees for ribbons variant.'},
-      {name: 'palette', type: 'string[]', defaultValue: 'theme.effects.auroraPalette', description: 'Array of orb/ribbon colors (hex or rgb).'},
+      {name: 'palette', type: 'string[]', defaultValue: 'accent, secondary, highlight', description: 'Array of orb/ribbon colors (hex or rgb).'},
       {name: 'periodFrames / periodSec', type: 'number', defaultValue: '240', description: 'Full ambient Lissajous cycle length.'},
       {name: 'baseOpacity', type: 'number', defaultValue: 'luminance-calibrated', description: 'Peak gradient opacity scaled by intensity.'},
     ],

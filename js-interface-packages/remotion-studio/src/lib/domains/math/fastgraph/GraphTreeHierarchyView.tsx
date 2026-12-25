@@ -168,7 +168,7 @@ export const GraphTreeHierarchyView: React.FC<GraphTreeHierarchyViewProps> = ({
             borderRadius: 999,
             backgroundColor: toRgba(theme.colors.surfaceElevated, 0.9),
             border: `1px solid ${toRgba(theme.colors.border, 0.85)}`,
-            fontFamily: theme.typography.monoFamily,
+            fontFamily: theme.fonts.mono,
             fontSize: 16,
             color: theme.colors.accent,
           }}

@@ -118,10 +118,10 @@ export const ComboChart: React.FC<ComboChartProps> = ({
 
   const barPalette = [
     theme.colors.accent,
-    theme.colors.seriesPalette[1] ?? theme.colors.accent,
-    theme.colors.seriesPalette[4] ?? theme.colors.accent,
+    theme.colors.series[1] ?? theme.colors.accent,
+    theme.colors.series[4] ?? theme.colors.accent,
   ];
-  const linePalette = [theme.colors.warning, theme.colors.danger, theme.colors.success];
+  const linePalette = [theme.colors.tones.warning.ink, theme.colors.tones.danger.ink, theme.colors.tones.success.ink];
 
   const resolvedBars = useMemo(
     () =>
@@ -222,7 +222,7 @@ export const ComboChart: React.FC<ComboChartProps> = ({
         : 0;
 
   const leftAxisColor = leftAxis?.color ?? resolvedBars[0]?.color ?? theme.colors.axis;
-  const rightAxisColor = rightAxis?.color ?? resolvedLines[0]?.color ?? theme.colors.warning;
+  const rightAxisColor = rightAxis?.color ?? resolvedLines[0]?.color ?? theme.colors.tones.warning.ink;
 
   return (
     <svg
@@ -234,17 +234,18 @@ export const ComboChart: React.FC<ComboChartProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
       {title && (
         <text
+          fontFamily={theme.fonts.display}
           x={width / 2}
           y={34}
           fill={theme.colors.textPrimary}
           fontSize={26}
-          fontWeight={700}
+          fontWeight={theme.fonts.displayWeight}
           textAnchor="middle"
         >
           {title}
@@ -414,7 +415,7 @@ export const ComboChart: React.FC<ComboChartProps> = ({
             <text
               x={slotCenter}
               y={padTop + plotH + 30}
-              fill={theme.colors.textMuted}
+              fill={theme.colors.textSecondary}
               fontSize={18}
               fontWeight={600}
               textAnchor="middle"
@@ -473,7 +474,7 @@ export const ComboChart: React.FC<ComboChartProps> = ({
                       y={pt.y - 12}
                       fill={ls.color}
                       fontSize={16}
-                      fontWeight={700}
+                      fontWeight={600}
                       textAnchor="middle"
                       style={{fontVariantNumeric: 'tabular-nums'}}
                     >
@@ -536,7 +537,7 @@ export const ComboChart: React.FC<ComboChartProps> = ({
             y={padTop + plotH / 2}
             fill={leftAxisColor}
             fontSize={19}
-            fontWeight={700}
+            fontWeight={600}
             textAnchor="middle"
             transform={`rotate(-90 26 ${padTop + plotH / 2})`}
           >
@@ -562,7 +563,7 @@ export const ComboChart: React.FC<ComboChartProps> = ({
               y={padTop + plotH / 2}
               fill={rightAxisColor}
               fontSize={19}
-              fontWeight={700}
+              fontWeight={600}
               textAnchor="middle"
               transform={`rotate(90 ${width - 26} ${padTop + plotH / 2})`}
             >

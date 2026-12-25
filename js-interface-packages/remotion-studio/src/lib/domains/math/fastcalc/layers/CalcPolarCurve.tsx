@@ -160,11 +160,11 @@ export const CalcPolarCurve: React.FC<CalcPolarCurveProps> = ({
             y1={toSvgY(0)}
             x2={tip[0]}
             y2={tip[1]}
-            stroke={theme.colors.warning}
+            stroke={theme.colors.tones.warning.ink}
             strokeWidth={1.8}
             strokeDasharray="5 4"
           />
-          <circle cx={tip[0]} cy={tip[1]} r={4.5} fill={theme.colors.warning} />
+          <circle cx={tip[0]} cy={tip[1]} r={4.5} fill={theme.colors.tones.warning.ink} />
         </g>
       )}
     </g>

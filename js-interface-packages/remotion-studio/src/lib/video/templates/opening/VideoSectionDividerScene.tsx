@@ -42,8 +42,8 @@ export const VideoSectionDividerScene: React.FC<VideoSectionDividerSceneProps> =
         <div
           style={{
             fontSize: typeScale.sectionDisplay,
-            fontWeight: 900,
-            fontFamily: theme.typography.monoFamily,
+            fontWeight: 600,
+            fontFamily: theme.fonts.mono,
             fontVariantNumeric: 'tabular-nums',
             lineHeight: 0.9,
             color: theme.colors.accent,

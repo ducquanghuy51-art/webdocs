@@ -46,8 +46,8 @@ export const VideoProgressTrack: React.FC<VideoProgressTrackProps> = ({
         width: '100%',
         display: 'flex',
         flexDirection: 'column',
-        gap: theme.layout.spacing.s2,
-        fontFamily: theme.typography.fontFamily,
+        gap: theme.spacing[8],
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -57,7 +57,7 @@ export const VideoProgressTrack: React.FC<VideoProgressTrackProps> = ({
           width: '100%',
           height: 8,
           borderRadius: 999,
-          backgroundColor: toRgba(theme.colors.textMuted, 0.22),
+          backgroundColor: toRgba(theme.colors.textSecondary, 0.22),
           overflow: 'hidden',
         }}
       >
@@ -74,10 +74,10 @@ export const VideoProgressTrack: React.FC<VideoProgressTrackProps> = ({
           style={{
             display: 'flex',
             justifyContent: 'space-between',
-            gap: theme.layout.spacing.s3,
-            fontSize: theme.typography.captionSize,
+            gap: theme.spacing[12],
+            fontSize: theme.textSizes.caption,
             fontVariantNumeric: 'tabular-nums',
-            color: theme.colors.textMuted,
+            color: theme.colors.textSecondary,
           }}
         >
           {chapters.map((chapter) => {
@@ -86,8 +86,8 @@ export const VideoProgressTrack: React.FC<VideoProgressTrackProps> = ({
               <span
                 key={chapter.id}
                 style={{
-                  color: isActive ? theme.colors.textPrimary : theme.colors.textMuted,
-                  fontWeight: isActive ? 700 : 500,
+                  color: isActive ? theme.colors.textPrimary : theme.colors.textSecondary,
+                  fontWeight: isActive ? 600 : 400,
                 }}
               >
                 {chapter.label}

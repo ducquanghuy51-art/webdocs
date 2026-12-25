@@ -235,7 +235,7 @@ const SimsonScene: React.FC = () => {
                 from={extBC[0]}
                 to={extBC[1]}
                 dashed
-                color={theme.colors.textMuted}
+                color={theme.colors.textSecondary}
                 strokeWidth={1.8}
                 delayFrames={30}
                 durationFrames={14}
@@ -246,7 +246,7 @@ const SimsonScene: React.FC = () => {
                 from={extCA[0]}
                 to={extCA[1]}
                 dashed
-                color={theme.colors.textMuted}
+                color={theme.colors.textSecondary}
                 strokeWidth={1.8}
                 delayFrames={30}
                 durationFrames={14}
@@ -257,7 +257,7 @@ const SimsonScene: React.FC = () => {
                 from={extAB[0]}
                 to={extAB[1]}
                 dashed
-                color={theme.colors.textMuted}
+                color={theme.colors.textSecondary}
                 strokeWidth={1.8}
                 delayFrames={30}
                 durationFrames={14}
@@ -269,7 +269,7 @@ const SimsonScene: React.FC = () => {
               from={ptP}
               to={ptD}
               dashed
-              color={theme.colors.seriesPalette[1]}
+              color={theme.colors.series[1]}
               strokeWidth={2.2}
               delayFrames={32}
               durationFrames={20}
@@ -278,7 +278,7 @@ const SimsonScene: React.FC = () => {
               from={ptP}
               to={ptE}
               dashed
-              color={theme.colors.seriesPalette[1]}
+              color={theme.colors.series[1]}
               strokeWidth={2.2}
               delayFrames={36}
               durationFrames={20}
@@ -287,7 +287,7 @@ const SimsonScene: React.FC = () => {
               from={ptP}
               to={ptF}
               dashed
-              color={theme.colors.seriesPalette[1]}
+              color={theme.colors.series[1]}
               strokeWidth={2.2}
               delayFrames={40}
               durationFrames={20}
@@ -298,7 +298,7 @@ const SimsonScene: React.FC = () => {
               from={ptP}
               to={ptH}
               dashed
-              color={theme.colors.textMuted}
+              color={theme.colors.textSecondary}
               strokeWidth={1.6}
               delayFrames={74}
               durationFrames={16}
@@ -311,7 +311,7 @@ const SimsonScene: React.FC = () => {
               rayB={ptB}
               isRightAngle
               radiusPx={14}
-              color={theme.colors.seriesPalette[1]}
+              color={theme.colors.series[1]}
               delayFrames={48}
               durationFrames={12}
             />
@@ -321,7 +321,7 @@ const SimsonScene: React.FC = () => {
               rayB={ptC}
               isRightAngle
               radiusPx={14}
-              color={theme.colors.seriesPalette[1]}
+              color={theme.colors.series[1]}
               delayFrames={48}
               durationFrames={12}
             />
@@ -331,7 +331,7 @@ const SimsonScene: React.FC = () => {
               rayB={ptA}
               isRightAngle
               radiusPx={14}
-              color={theme.colors.seriesPalette[1]}
+              color={theme.colors.series[1]}
               delayFrames={48}
               durationFrames={12}
             />
@@ -339,7 +339,7 @@ const SimsonScene: React.FC = () => {
             {/* Simson Line through D, E, F, and M */}
             <GeoLine
               line={simsonLine}
-              color={theme.colors.warning}
+              color={theme.colors.tones.warning.ink}
               strokeWidth={3.4}
               delayFrames={64}
               durationFrames={24}
@@ -354,7 +354,7 @@ const SimsonScene: React.FC = () => {
               at={ptH}
               label="H"
               labelAngleDeg={-45}
-              color={theme.colors.textMuted}
+              color={theme.colors.textSecondary}
               radius={5}
               delayFrames={70}
             />
@@ -370,7 +370,7 @@ const SimsonScene: React.FC = () => {
               at={ptD}
               label="D"
               labelAngleDeg={-70}
-              color={theme.colors.warning}
+              color={theme.colors.tones.warning.ink}
               radius={5.5}
               delayFrames={44}
             />
@@ -378,7 +378,7 @@ const SimsonScene: React.FC = () => {
               at={ptE}
               label="E"
               labelAngleDeg={145}
-              color={theme.colors.warning}
+              color={theme.colors.tones.warning.ink}
               radius={5.5}
               delayFrames={48}
             />
@@ -386,7 +386,7 @@ const SimsonScene: React.FC = () => {
               at={ptF}
               label="F"
               labelAngleDeg={-125}
-              color={theme.colors.warning}
+              color={theme.colors.tones.warning.ink}
               radius={5.5}
               delayFrames={52}
             />
@@ -394,7 +394,7 @@ const SimsonScene: React.FC = () => {
               at={ptM}
               label="M"
               labelAngleDeg={35}
-              color={theme.colors.success}
+              color={theme.colors.tones.success.ink}
               radius={5.5}
               delayFrames={80}
             />
@@ -416,25 +416,25 @@ const SimsonScene: React.FC = () => {
                 borderRadius: 12,
                 border: `1px solid ${theme.colors.border}`,
                 backgroundColor: theme.colors.surface,
-                fontFamily: theme.typography.fontFamily,
+                fontFamily: theme.fonts.body,
                 fontSize: 18,
                 lineHeight: 1.6,
-                color: theme.colors.textMuted,
+                color: theme.colors.textSecondary,
               }}
             >
               <div>
                 <span>fastgeo: </span>
-                <strong style={{color: theme.colors.success}}>
+                <strong style={{color: theme.colors.tones.success.ink}}>
                   isConcyclic(A, B, C, P) = {String(concyclicVerified)}
                 </strong>
                 <span> · Δθ = {deltaDeg.toFixed(0)}°</span>
               </div>
               <div>
-                <strong style={{color: theme.colors.success}}>
+                <strong style={{color: theme.colors.tones.success.ink}}>
                   isCollinear(D, E, F) = {String(collinearVerified)}
                 </strong>
                 <span> · </span>
-                <strong style={{color: theme.colors.success}}>
+                <strong style={{color: theme.colors.tones.success.ink}}>
                   M ∈ d_S = {String(midpointOnSimson)}
                 </strong>
               </div>

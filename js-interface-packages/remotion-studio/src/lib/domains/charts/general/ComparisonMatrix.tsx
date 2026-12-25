@@ -74,12 +74,12 @@ export const ComparisonMatrix: React.FC<ComparisonMatrixProps> = ({
     border: `1px solid ${theme.colors.border}`,
     borderRadius: 12,
     overflow: 'hidden',
-    fontFamily: theme.typography.fontFamily,
+    fontFamily: theme.fonts.body,
     ...style,
   };
 
-  const baseCellSize = Math.round(theme.typography.bodySize * 0.857);
-  const valueCellSize = Math.round(theme.typography.bodySize * 0.786);
+  const baseCellSize = Math.round(theme.textSizes.body * 0.857);
+  const valueCellSize = Math.round(theme.textSizes.body * 0.786);
 
   return (
     <div style={wrapperStyle}>
@@ -97,8 +97,8 @@ export const ComparisonMatrix: React.FC<ComparisonMatrixProps> = ({
               flex: 1.6,
               padding: '20px 26px',
               fontSize: baseCellSize,
-              fontWeight: 700,
-              color: theme.colors.textMuted,
+              fontWeight: 600,
+              color: theme.colors.textSecondary,
             }}
           >
             Capability
@@ -110,7 +110,7 @@ export const ComparisonMatrix: React.FC<ComparisonMatrixProps> = ({
                 flex: 1,
                 padding: '20px 22px',
                 fontSize: baseCellSize,
-                fontWeight: 700,
+                fontWeight: 600,
                 textAlign: 'center',
                 color:
                   highlightColumn === idx
@@ -145,7 +145,7 @@ export const ComparisonMatrix: React.FC<ComparisonMatrixProps> = ({
                     flex: 1.6,
                     padding: '18px 26px',
                     fontSize: baseCellSize,
-                    fontWeight: 500,
+                    fontWeight: 400,
                     color: theme.colors.textPrimary,
                   }}
                 >
@@ -173,12 +173,12 @@ export const ComparisonMatrix: React.FC<ComparisonMatrixProps> = ({
                     {typeof val === 'boolean' ? (
                       val ? (
                         <TickIcon
-                          color={theme.colors.success}
+                          color={theme.colors.tones.success.ink}
                           bgColor={theme.colors.borderSubtle}
                         />
                       ) : (
                         <CrossIcon
-                          color={theme.colors.textMuted}
+                          color={theme.colors.textSecondary}
                           bgColor={theme.colors.borderSubtle}
                         />
                       )

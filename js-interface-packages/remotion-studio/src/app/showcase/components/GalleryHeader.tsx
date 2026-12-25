@@ -25,11 +25,11 @@ export function GalleryHeader({
     <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-sm shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-semibold text-sm shrink-0">
             R
           </div>
           <div className="min-w-0">
-            <div className="text-[15px] font-bold tracking-tight text-slate-900 truncate">
+            <div className="text-[15px] font-semibold tracking-tight text-slate-900 truncate">
               Remotion Showcase
             </div>
             <div className="hidden sm:block text-[11px] text-slate-500 truncate">

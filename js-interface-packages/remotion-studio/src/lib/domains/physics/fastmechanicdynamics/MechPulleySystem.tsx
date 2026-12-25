@@ -116,11 +116,11 @@ export const MechPulleySystem: React.FC<MechPulleySystemProps> = ({
         height={height}
         viewBox={`0 0 ${width} ${height}`}
         aria-label={ariaLabel}
-        style={{display: 'block', maxWidth: '100%', height: 'auto', fontFamily: theme.typography.fontFamily, ...style}}
+        style={{display: 'block', maxWidth: '100%', height: 'auto', fontFamily: theme.fonts.body, ...style}}
       >
         <defs>
           <pattern id={hatchId} width={10} height={10} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1={0} y1={0} x2={0} y2={10} stroke={theme.colors.textMuted} strokeWidth={1.6} strokeOpacity={0.45} />
+            <line x1={0} y1={0} x2={0} y2={10} stroke={theme.colors.textSecondary} strokeWidth={1.6} strokeOpacity={0.45} />
           </pattern>
         </defs>
 
@@ -146,21 +146,21 @@ export const MechPulleySystem: React.FC<MechPulleySystemProps> = ({
         <SvgLatex latex={massLabels[0]} x={leftX} y={m1Y + blockH / 2} fontSize={23} color={theme.colors.textOnAccent} />
 
         {/* Mass m2 */}
-        <rect x={rightX - blockW / 2} y={m2Y} width={blockW} height={blockH} rx={8} fill={theme.colors.warning} />
+        <rect x={rightX - blockW / 2} y={m2Y} width={blockW} height={blockH} rx={8} fill={theme.colors.tones.warning.ink} />
         <SvgLatex latex={massLabels[1]} x={rightX} y={m2Y + blockH / 2} fontSize={23} color={theme.colors.textOnAccent} />
 
         {/* Tension T and Gravity P1, P2 vectors */}
         {showForces && (
           <g>
-            {drawForceArrow(leftX, m1Y, leftX, m1Y - 64, theme.colors.success)}
-            <SvgLatex latex="\vec{T}" x={leftX - 24} y={m1Y - 46} fontSize={20} color={theme.colors.success} halo={halo} />
-            {drawForceArrow(leftX, m1Y + blockH, leftX, m1Y + blockH + 58, theme.colors.danger)}
-            <SvgLatex latex="\vec{P}_1" x={leftX - 24} y={m1Y + blockH + 42} fontSize={20} color={theme.colors.danger} halo={halo} />
+            {drawForceArrow(leftX, m1Y, leftX, m1Y - 64, theme.colors.tones.success.ink)}
+            <SvgLatex latex="\vec{T}" x={leftX - 24} y={m1Y - 46} fontSize={20} color={theme.colors.tones.success.ink} halo={halo} />
+            {drawForceArrow(leftX, m1Y + blockH, leftX, m1Y + blockH + 58, theme.colors.tones.danger.ink)}
+            <SvgLatex latex="\vec{P}_1" x={leftX - 24} y={m1Y + blockH + 42} fontSize={20} color={theme.colors.tones.danger.ink} halo={halo} />
 
-            {drawForceArrow(rightX, m2Y, rightX, m2Y - 64, theme.colors.success)}
-            <SvgLatex latex="\vec{T}" x={rightX + 24} y={m2Y - 46} fontSize={20} color={theme.colors.success} halo={halo} />
-            {drawForceArrow(rightX, m2Y + blockH, rightX, m2Y + blockH + 74, theme.colors.danger)}
-            <SvgLatex latex="\vec{P}_2" x={rightX + 24} y={m2Y + blockH + 52} fontSize={20} color={theme.colors.danger} halo={halo} />
+            {drawForceArrow(rightX, m2Y, rightX, m2Y - 64, theme.colors.tones.success.ink)}
+            <SvgLatex latex="\vec{T}" x={rightX + 24} y={m2Y - 46} fontSize={20} color={theme.colors.tones.success.ink} halo={halo} />
+            {drawForceArrow(rightX, m2Y + blockH, rightX, m2Y + blockH + 74, theme.colors.tones.danger.ink)}
+            <SvgLatex latex="\vec{P}_2" x={rightX + 24} y={m2Y + blockH + 52} fontSize={20} color={theme.colors.tones.danger.ink} halo={halo} />
           </g>
         )}
       </svg>
@@ -190,11 +190,11 @@ export const MechPulleySystem: React.FC<MechPulleySystemProps> = ({
         height={height}
         viewBox={`0 0 ${width} ${height}`}
         aria-label={ariaLabel}
-        style={{display: 'block', maxWidth: '100%', height: 'auto', fontFamily: theme.typography.fontFamily, ...style}}
+        style={{display: 'block', maxWidth: '100%', height: 'auto', fontFamily: theme.fonts.body, ...style}}
       >
         <defs>
           <pattern id={hatchId} width={10} height={10} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1={0} y1={0} x2={0} y2={10} stroke={theme.colors.textMuted} strokeWidth={1.6} strokeOpacity={0.45} />
+            <line x1={0} y1={0} x2={0} y2={10} stroke={theme.colors.textSecondary} strokeWidth={1.6} strokeOpacity={0.45} />
           </pattern>
         </defs>
 
@@ -230,15 +230,15 @@ export const MechPulleySystem: React.FC<MechPulleySystemProps> = ({
         <rect x={movX - blockW / 2} y={m1TopY} width={blockW} height={blockH} rx={8} fill={theme.colors.accent} />
         <SvgLatex latex={massLabels[0]} x={movX} y={m1TopY + blockH / 2} fontSize={23} color={theme.colors.textOnAccent} />
 
-        <rect x={m2X - blockW / 2} y={m2TopY} width={blockW} height={blockH} rx={8} fill={theme.colors.warning} />
+        <rect x={m2X - blockW / 2} y={m2TopY} width={blockW} height={blockH} rx={8} fill={theme.colors.tones.warning.ink} />
         <SvgLatex latex={massLabels[1]} x={m2X} y={m2TopY + blockH / 2} fontSize={23} color={theme.colors.textOnAccent} />
 
         {showForces && (
           <g>
-            {drawForceArrow(anchorX, movY - 26, anchorX, movY - 82, theme.colors.success)}
-            <SvgLatex latex="\vec{T}_1" x={anchorX - 24} y={movY - 62} fontSize={19} color={theme.colors.success} halo={halo} />
-            {drawForceArrow(m2X, m2TopY, m2X, m2TopY - 60, theme.colors.success)}
-            <SvgLatex latex="\vec{T}_2" x={m2X + 24} y={m2TopY - 42} fontSize={19} color={theme.colors.success} halo={halo} />
+            {drawForceArrow(anchorX, movY - 26, anchorX, movY - 82, theme.colors.tones.success.ink)}
+            <SvgLatex latex="\vec{T}_1" x={anchorX - 24} y={movY - 62} fontSize={19} color={theme.colors.tones.success.ink} halo={halo} />
+            {drawForceArrow(m2X, m2TopY, m2X, m2TopY - 60, theme.colors.tones.success.ink)}
+            <SvgLatex latex="\vec{T}_2" x={m2X + 24} y={m2TopY - 42} fontSize={19} color={theme.colors.tones.success.ink} halo={halo} />
           </g>
         )}
       </svg>
@@ -263,11 +263,11 @@ export const MechPulleySystem: React.FC<MechPulleySystemProps> = ({
       height={height}
       viewBox={`0 0 ${width} ${height}`}
       aria-label={ariaLabel}
-      style={{display: 'block', maxWidth: '100%', height: 'auto', fontFamily: theme.typography.fontFamily, ...style}}
+      style={{display: 'block', maxWidth: '100%', height: 'auto', fontFamily: theme.fonts.body, ...style}}
     >
       <defs>
         <pattern id={hatchId} width={10} height={10} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1={0} y1={0} x2={0} y2={10} stroke={theme.colors.textMuted} strokeWidth={1.6} strokeOpacity={0.45} />
+          <line x1={0} y1={0} x2={0} y2={10} stroke={theme.colors.textSecondary} strokeWidth={1.6} strokeOpacity={0.45} />
         </pattern>
       </defs>
 
@@ -287,23 +287,23 @@ export const MechPulleySystem: React.FC<MechPulleySystemProps> = ({
       <SvgLatex latex={massLabels[0]} x={m1CenterX} y={m1TopY + blockH / 2} fontSize={23} color={theme.colors.textOnAccent} />
 
       {/* Block m2 */}
-      <rect x={m2CenterX - blockW / 2} y={m2TopY} width={blockW} height={blockH} rx={8} fill={theme.colors.warning} />
+      <rect x={m2CenterX - blockW / 2} y={m2TopY} width={blockW} height={blockH} rx={8} fill={theme.colors.tones.warning.ink} />
       <SvgLatex latex={massLabels[1]} x={m2CenterX} y={m2TopY + blockH / 2} fontSize={23} color={theme.colors.textOnAccent} />
 
       {showForces && (
         <g>
-          {drawForceArrow(m1CenterX + blockW / 2, ropeY, m1CenterX + blockW / 2 + 64, ropeY, theme.colors.success)}
-          <SvgLatex latex="\vec{T}" x={m1CenterX + blockW / 2 + 42} y={ropeY - 22} fontSize={20} color={theme.colors.success} halo={halo} />
+          {drawForceArrow(m1CenterX + blockW / 2, ropeY, m1CenterX + blockW / 2 + 64, ropeY, theme.colors.tones.success.ink)}
+          <SvgLatex latex="\vec{T}" x={m1CenterX + blockW / 2 + 42} y={ropeY - 22} fontSize={20} color={theme.colors.tones.success.ink} halo={halo} />
           {frictionCoeff > 0 && (
             <>
-              {drawForceArrow(m1CenterX, tableTopY - 8, m1CenterX - 52, tableTopY - 8, theme.colors.seriesPalette[1] ?? theme.colors.accent)}
-              <SvgLatex latex="\vec{F}_{ms}" x={m1CenterX - 36} y={tableTopY + 24} fontSize={19} color={theme.colors.seriesPalette[1] ?? theme.colors.accent} halo={halo} />
+              {drawForceArrow(m1CenterX, tableTopY - 8, m1CenterX - 52, tableTopY - 8, theme.colors.series[1] ?? theme.colors.accent)}
+              <SvgLatex latex="\vec{F}_{ms}" x={m1CenterX - 36} y={tableTopY + 24} fontSize={19} color={theme.colors.series[1] ?? theme.colors.accent} halo={halo} />
             </>
           )}
-          {drawForceArrow(m2CenterX, m2TopY, m2CenterX, m2TopY - 62, theme.colors.success)}
-          <SvgLatex latex="\vec{T}" x={m2CenterX + 24} y={m2TopY - 40} fontSize={20} color={theme.colors.success} halo={halo} />
-          {drawForceArrow(m2CenterX, m2TopY + blockH, m2CenterX, m2TopY + blockH + 68, theme.colors.danger)}
-          <SvgLatex latex="\vec{P}_2" x={m2CenterX + 24} y={m2TopY + blockH + 46} fontSize={20} color={theme.colors.danger} halo={halo} />
+          {drawForceArrow(m2CenterX, m2TopY, m2CenterX, m2TopY - 62, theme.colors.tones.success.ink)}
+          <SvgLatex latex="\vec{T}" x={m2CenterX + 24} y={m2TopY - 40} fontSize={20} color={theme.colors.tones.success.ink} halo={halo} />
+          {drawForceArrow(m2CenterX, m2TopY + blockH, m2CenterX, m2TopY + blockH + 68, theme.colors.tones.danger.ink)}
+          <SvgLatex latex="\vec{P}_2" x={m2CenterX + 24} y={m2TopY + blockH + 46} fontSize={20} color={theme.colors.tones.danger.ink} halo={halo} />
         </g>
       )}
     </svg>

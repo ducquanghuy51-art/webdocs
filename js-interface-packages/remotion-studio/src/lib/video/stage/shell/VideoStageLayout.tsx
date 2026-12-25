@@ -162,7 +162,7 @@ export const VideoStageLayout: React.FC<VideoStageLayoutProps> = ({
   const layoutStyle: React.CSSProperties = {
     backgroundColor: backgroundColor ?? theme.colors.background,
     color: theme.colors.textPrimary,
-    fontFamily: theme.typography.fontFamily,
+    fontFamily: theme.fonts.body,
     justifyContent: align === 'center' ? 'center' : 'flex-start',
     alignItems: align === 'center' ? 'center' : 'flex-start',
     ...resolvedPadding,
@@ -189,7 +189,7 @@ export const VideoStageLayout: React.FC<VideoStageLayoutProps> = ({
             bottom: safeInsets.bottom,
             left: safeInsets.left,
             border: `2px dashed ${toRgba(theme.colors.accent, 0.72)}`,
-            borderRadius: theme.layout.radiusSm,
+            borderRadius: theme.radius.sm,
             backgroundColor: 'transparent',
             boxSizing: 'border-box',
           }}
@@ -200,12 +200,12 @@ export const VideoStageLayout: React.FC<VideoStageLayoutProps> = ({
               top: 8,
               left: 10,
               padding: '3px 8px',
-              borderRadius: theme.layout.radiusSm,
+              borderRadius: theme.radius.sm,
               backgroundColor: toRgba(theme.colors.background, 0.86),
               border: `1px solid ${toRgba(theme.colors.accent, 0.5)}`,
               color: theme.colors.accent,
-              fontFamily: theme.typography.monoFamily,
-              fontSize: Math.max(12, Math.round(theme.typography.captionSize * 0.85)),
+              fontFamily: theme.fonts.mono,
+              fontSize: Math.max(12, Math.round(theme.textSizes.caption * 0.85)),
               fontWeight: 600,
             }}
           >

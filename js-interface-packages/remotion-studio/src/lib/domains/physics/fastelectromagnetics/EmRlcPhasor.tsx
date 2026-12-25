@@ -154,13 +154,13 @@ export const EmRlcPhasor: React.FC<EmRlcPhasorProps> = ({
       {mode === 'origin' ? (
         <>
           {/* UR along +x */}
-          {drawRlcArrow(ox, oy, ox + urPx, oy, theme.colors.success, 4.2)}
+          {drawRlcArrow(ox, oy, ox + urPx, oy, theme.colors.tones.success.ink, 4.2)}
           <SvgLatex
             latex={urLabel}
             x={ox + urPx * 0.56}
             y={oy + 26}
             fontSize={22}
-            color={theme.colors.success}
+            color={theme.colors.tones.success.ink}
             halo={halo}
           />
 
@@ -176,26 +176,26 @@ export const EmRlcPhasor: React.FC<EmRlcPhasorProps> = ({
           />
 
           {/* UC straight down */}
-          {drawRlcArrow(ox, oy, ox, oy + ucPx, theme.colors.warning, 4)}
+          {drawRlcArrow(ox, oy, ox, oy + ucPx, theme.colors.tones.warning.ink, 4)}
           <SvgLatex
             latex={ucLabel}
             x={ox - 32}
             y={oy + ucPx * 0.65}
             fontSize={22}
-            color={theme.colors.warning}
+            color={theme.colors.tones.warning.ink}
             halo={halo}
           />
 
           {/* Net U_LC if noticeably non-zero */}
           {Math.abs(ulcPx) > 8 && (
             <>
-              {drawRlcArrow(ox, oy, ox, oy - ulcPx, theme.colors.seriesPalette[1] ?? theme.colors.accent, 3.4, 11)}
+              {drawRlcArrow(ox, oy, ox, oy - ulcPx, theme.colors.series[1] ?? theme.colors.accent, 3.4, 11)}
               <SvgLatex
                 latex="\vec{U}_{LC}"
                 x={ox - 40}
                 y={oy - ulcPx * 0.5}
                 fontSize={19}
-                color={theme.colors.seriesPalette[1] ?? theme.colors.accent}
+                color={theme.colors.series[1] ?? theme.colors.accent}
                 halo={halo}
               />
             </>
@@ -209,7 +209,7 @@ export const EmRlcPhasor: React.FC<EmRlcPhasorProps> = ({
                 y1={oy}
                 x2={resEndX}
                 y2={resEndY}
-                stroke={theme.colors.textMuted}
+                stroke={theme.colors.textSecondary}
                 strokeWidth={2}
                 strokeDasharray="6 5"
               />
@@ -218,7 +218,7 @@ export const EmRlcPhasor: React.FC<EmRlcPhasorProps> = ({
                 y1={oy - ulcPx}
                 x2={resEndX}
                 y2={resEndY}
-                stroke={theme.colors.textMuted}
+                stroke={theme.colors.textSecondary}
                 strokeWidth={2}
                 strokeDasharray="6 5"
               />
@@ -228,13 +228,13 @@ export const EmRlcPhasor: React.FC<EmRlcPhasorProps> = ({
       ) : (
         <>
           {/* Polygon tip-to-tail mode: UR -> UL -> UC */}
-          {drawRlcArrow(ox, oy, ox + urPx, oy, theme.colors.success, 4.2)}
+          {drawRlcArrow(ox, oy, ox + urPx, oy, theme.colors.tones.success.ink, 4.2)}
           <SvgLatex
             latex={urLabel}
             x={ox + urPx * 0.5}
             y={oy + 26}
             fontSize={22}
-            color={theme.colors.success}
+            color={theme.colors.tones.success.ink}
             halo={halo}
           />
 
@@ -249,13 +249,13 @@ export const EmRlcPhasor: React.FC<EmRlcPhasorProps> = ({
           />
 
           {/* Slight horizontal offset (+8px) for downward UC so it stays distinct from UL */}
-          {drawRlcArrow(ox + urPx + 8, oy - ulPx, ox + urPx + 8, resEndY, theme.colors.warning, 4)}
+          {drawRlcArrow(ox + urPx + 8, oy - ulPx, ox + urPx + 8, resEndY, theme.colors.tones.warning.ink, 4)}
           <SvgLatex
             latex={ucLabel}
             x={ox + urPx + 42}
             y={(oy - ulPx + resEndY) / 2}
             fontSize={22}
-            color={theme.colors.warning}
+            color={theme.colors.tones.warning.ink}
             halo={halo}
           />
         </>
@@ -267,7 +267,7 @@ export const EmRlcPhasor: React.FC<EmRlcPhasorProps> = ({
           <path
             d={`M ${ox + arcR} ${oy} A ${arcR} ${arcR} 0 0 ${sweepFlag} ${arcEndX.toFixed(2)} ${arcEndY.toFixed(2)}`}
             fill="none"
-            stroke={theme.colors.danger}
+            stroke={theme.colors.tones.danger.ink}
             strokeWidth={2.2}
           />
           <SvgLatex
@@ -275,20 +275,20 @@ export const EmRlcPhasor: React.FC<EmRlcPhasorProps> = ({
             x={ox + (arcR + 22) * Math.cos(phiRad / 2)}
             y={oy - (arcR + 22) * Math.sin(phiRad / 2)}
             fontSize={21}
-            color={theme.colors.danger}
+            color={theme.colors.tones.danger.ink}
             halo={halo}
           />
         </g>
       )}
 
       {/* Resultant voltage vector U */}
-      {drawRlcArrow(ox, oy, resEndX, resEndY, theme.colors.danger, 4.8, 15)}
+      {drawRlcArrow(ox, oy, resEndX, resEndY, theme.colors.tones.danger.ink, 4.8, 15)}
       <SvgLatex
         latex={uTotalLabel}
         x={(ox + resEndX) / 2 - Math.sin(phiRad) * 28}
         y={(oy + resEndY) / 2 - Math.cos(phiRad) * 24}
         fontSize={25}
-        color={theme.colors.danger}
+        color={theme.colors.tones.danger.ink}
         halo={halo}
       />
 
@@ -311,19 +311,19 @@ export const EmRlcPhasor: React.FC<EmRlcPhasorProps> = ({
             width={205}
             height={38}
             rx={8}
-            fill={theme.colors.success}
+            fill={theme.colors.tones.success.ink}
             fillOpacity={0.18}
-            stroke={theme.colors.success}
+            stroke={theme.colors.tones.success.ink}
             strokeWidth={1.8}
           />
           <text
             x={102}
             y={24}
             textAnchor="middle"
-            fill={theme.colors.success}
+            fill={theme.colors.tones.success.ink}
             fontSize={15}
             fontWeight={600}
-            fontFamily={theme.typography.fontFamily}
+            fontFamily={theme.fonts.body}
           >
             Cộng hưởng (φ = 0)
           </text>
@@ -346,7 +346,7 @@ export const EmRlcPhasor: React.FC<EmRlcPhasorProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >

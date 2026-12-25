@@ -118,7 +118,7 @@ export const OrgChemMoleculeDiagram: React.FC<OrgChemMoleculeDiagramProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -184,9 +184,9 @@ export const OrgChemMoleculeDiagram: React.FC<OrgChemMoleculeDiagramProps> = ({
 
         const strokeCol =
           bondState === 'breaking'
-            ? theme.colors.danger
+            ? theme.colors.tones.danger.ink
             : bondState === 'forming'
-              ? theme.colors.success
+              ? theme.colors.tones.success.ink
               : kind === 'hbond'
                 ? theme.colors.accent
                 : resolvedBondColor;
@@ -278,8 +278,8 @@ export const OrgChemMoleculeDiagram: React.FC<OrgChemMoleculeDiagramProps> = ({
             ))}
             {bondState === 'breaking' && bondProgress > 0.5 && (
               <g transform={`translate(${(a.x + b.x) / 2}, ${(a.y + b.y) / 2})`}>
-                <line x1={-7} y1={-7} x2={7} y2={7} stroke={theme.colors.danger} strokeWidth={2.5} />
-                <line x1={7} y1={-7} x2={-7} y2={7} stroke={theme.colors.danger} strokeWidth={2.5} />
+                <line x1={-7} y1={-7} x2={7} y2={7} stroke={theme.colors.tones.danger.ink} strokeWidth={2.5} />
+                <line x1={7} y1={-7} x2={-7} y2={7} stroke={theme.colors.tones.danger.ink} strokeWidth={2.5} />
               </g>
             )}
           </g>
@@ -352,8 +352,8 @@ export const OrgChemMoleculeDiagram: React.FC<OrgChemMoleculeDiagramProps> = ({
                 const ty = Math.cos(ang) * 4.5;
                 return (
                   <g key={`lp-${lpIdx}`}>
-                    <circle cx={pcx - tx} cy={pcy - ty} r={2.8} fill={theme.colors.warning} />
-                    <circle cx={pcx + tx} cy={pcy + ty} r={2.8} fill={theme.colors.warning} />
+                    <circle cx={pcx - tx} cy={pcy - ty} r={2.8} fill={theme.colors.tones.warning.ink} />
+                    <circle cx={pcx + tx} cy={pcy + ty} r={2.8} fill={theme.colors.tones.warning.ink} />
                   </g>
                 );
               })}
@@ -366,7 +366,7 @@ export const OrgChemMoleculeDiagram: React.FC<OrgChemMoleculeDiagramProps> = ({
                 y={Math.sin(outAngle - 0.55) * (atomRadius + 14)}
                 fontSize={18}
                 color={
-                  atom.formalCharge.includes('-') ? theme.colors.danger : theme.colors.accent
+                  atom.formalCharge.includes('-') ? theme.colors.tones.danger.ink : theme.colors.accent
                 }
                 halo
               />
@@ -406,7 +406,7 @@ export const OrgChemMoleculeDiagram: React.FC<OrgChemMoleculeDiagramProps> = ({
         const dtx = 2 * (1 - u) * (cpx - p1[0]) + 2 * u * (p2[0] - cpx);
         const dty = 2 * (1 - u) * (cpy - p1[1]) + 2 * u * (p2[1] - cpy);
         const ang = Math.atan2(dty, dtx);
-        const col = ca.color ?? theme.colors.warning;
+        const col = ca.color ?? theme.colors.tones.warning.ink;
         const head = 11;
 
         // Subdivided polyline up to u = prog for crisp deterministic reveal

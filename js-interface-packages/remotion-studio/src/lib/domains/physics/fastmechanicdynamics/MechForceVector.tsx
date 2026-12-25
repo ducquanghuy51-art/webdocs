@@ -126,7 +126,7 @@ export const MechForceVector: React.FC<MechForceVectorProps> = ({
           y1={y1}
           x2={x1 + (r + 18) * Math.cos(refSvgRad)}
           y2={y1 + (r + 18) * Math.sin(refSvgRad)}
-          stroke={theme.colors.textMuted}
+          stroke={theme.colors.textSecondary}
           strokeWidth={1.6}
           strokeDasharray="5 4"
         />
@@ -160,7 +160,7 @@ export const MechForceVector: React.FC<MechForceVectorProps> = ({
             y1={y1}
             x2={x2}
             y2={y1}
-            stroke={theme.colors.textMuted}
+            stroke={theme.colors.textSecondary}
             strokeWidth={2.5}
             strokeDasharray="7 5"
           />
@@ -170,7 +170,7 @@ export const MechForceVector: React.FC<MechForceVectorProps> = ({
             y1={y1}
             x2={x2}
             y2={y2}
-            stroke={theme.colors.textMuted}
+            stroke={theme.colors.textSecondary}
             strokeWidth={2.5}
             strokeDasharray="7 5"
           />
@@ -179,7 +179,7 @@ export const MechForceVector: React.FC<MechForceVectorProps> = ({
             x={(x1 + x2) / 2}
             y={y1 + (vy >= 0 ? 24 : -24)}
             fontSize={22}
-            color={theme.colors.textMuted}
+            color={theme.colors.textSecondary}
             anchor="center"
             opacity={progress}
             halo={halo}
@@ -189,7 +189,7 @@ export const MechForceVector: React.FC<MechForceVectorProps> = ({
             x={x2 + (vx >= 0 ? 26 : -26)}
             y={(y1 + y2) / 2}
             fontSize={22}
-            color={theme.colors.textMuted}
+            color={theme.colors.textSecondary}
             anchor={vx >= 0 ? 'start' : 'end'}
             opacity={progress}
             halo={halo}

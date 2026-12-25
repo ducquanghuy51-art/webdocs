@@ -53,7 +53,7 @@ export const VideoClosingQaScene: React.FC<VideoClosingQaSceneProps> = ({
         <div
           style={{
             padding: 18,
-            borderRadius: theme.layout.radiusMd,
+            borderRadius: theme.radius.md,
             backgroundColor: theme.colors.accentSoft,
             borderLeft: `4px solid ${theme.colors.accent}`,
             display: 'flex',
@@ -61,10 +61,10 @@ export const VideoClosingQaScene: React.FC<VideoClosingQaSceneProps> = ({
             gap: 12,
           }}
         >
-          <div style={{ fontSize: typeScale.cardHeading, fontWeight: 700, color: theme.colors.textPrimary, lineHeight: 1.35 }}>
+          <div style={{ fontSize: typeScale.cardHeading, fontWeight: 600, color: theme.colors.textPrimary, lineHeight: 1.35 }}>
             “{promptText}”
           </div>
-          <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textSecondary, fontWeight: 700 }}>
+          <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary, fontWeight: 600 }}>
             {speaker}
           </div>
         </div>
@@ -79,16 +79,16 @@ export const VideoClosingQaScene: React.FC<VideoClosingQaSceneProps> = ({
                   alignItems: 'baseline',
                   gap: 10,
                   padding: '10px 14px',
-                  borderRadius: theme.layout.radiusSm,
+                  borderRadius: theme.radius.sm,
                   backgroundColor: theme.colors.surfaceElevated,
                   border: `1px solid ${theme.colors.border}`,
-                  fontSize: theme.typography.captionSize,
+                  fontSize: theme.textSizes.caption,
                   color: theme.colors.textPrimary,
                   opacity: reveal.opacity,
                   transform: `translateY(${reveal.translateY}px)`,
                 }}
               >
-                <span style={{ fontFamily: theme.typography.monoFamily, fontVariantNumeric: 'tabular-nums', fontWeight: 800, color: theme.colors.accent }}>
+                <span style={{ fontFamily: theme.fonts.mono, fontVariantNumeric: 'tabular-nums', fontWeight: 600, color: theme.colors.accent }}>
                   {idx + 1}.
                 </span>
                 <span>{q}</span>
@@ -96,7 +96,7 @@ export const VideoClosingQaScene: React.FC<VideoClosingQaSceneProps> = ({
             );
           })}
           {overflowCount > 0 ? (
-            <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textMuted }}>
+            <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
               +{overflowCount} câu hỏi khác
             </div>
           ) : null}

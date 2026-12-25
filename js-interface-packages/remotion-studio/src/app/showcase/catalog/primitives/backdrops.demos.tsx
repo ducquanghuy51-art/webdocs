@@ -49,12 +49,12 @@ export const AuroraMeshBackdropDemo: React.FC = () => {
   }}
       >
         <div style={{fontSize: 38,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
           AuroraMeshBackdrop v2
         </div>
         <div style={{fontSize: 20,
-  color: theme.colors.textMuted}}>
+  color: theme.colors.textSecondary}}>
           variant=&quot;ribbons&quot; · GPU translate3d · quietCenter=0.6 · 5-stop luminance ramp
         </div>
         <Latex
@@ -98,12 +98,12 @@ export const DotGridBackdropDemo: React.FC = () => {
   }}
       >
         <div style={{fontSize: 34,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
           DotGridBackdrop v2 (variant=&quot;ripple&quot; · shape=&quot;hex&quot;)
         </div>
         <div style={{fontSize: 20,
-  color: theme.colors.textMuted}}>
+  color: theme.colors.textSecondary}}>
           GPU &lt;mask&gt; wave engine · ≤ 12 SVG nodes · edgeFadePct + quietCenter
         </div>
       </div>
@@ -139,12 +139,12 @@ export const ParticleFieldDemo: React.FC = () => {
   }}
       >
         <div style={{fontSize: 32,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
           ParticleField v2 (preset=&quot;flow&quot; · shape=&quot;streak&quot;)
         </div>
         <div style={{fontSize: 21,
-  color: theme.colors.textMuted}}>
+  color: theme.colors.textSecondary}}>
           3 depth strata · seamlessLoop · edgeFadePx=72 · avoidCenterPct=0.6
         </div>
       </div>
@@ -181,7 +181,7 @@ export const FilmGrainOverlayDemo: React.FC = () => {
   }}
       >
         <div style={{fontSize: 52,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
           FilmGrainOverlay v2
         </div>
@@ -232,7 +232,7 @@ export const BlueprintGridBackdropDemo: React.FC = () => {
           <div
             style={{
               fontSize: 38,
-  fontWeight: 700,
+  fontWeight: 600,
   color: activeTheme.colors.textPrimary,
   }}
           >
@@ -250,7 +250,7 @@ export const BlueprintGridBackdropDemo: React.FC = () => {
             color={activeTheme.colors.accent}
           />
           <div style={{fontSize: 19,
-  color: activeTheme.colors.textMuted}}>
+  color: activeTheme.colors.textSecondary}}>
             Cycles polar (0–59) · horizon-3d (60–119) · graph-paper on Editorial (120–179)
           </div>
         </GlassSurface>
@@ -292,7 +292,7 @@ export const ContourWaveBackdropDemo: React.FC = () => {
   }}
       >
         <div style={{fontSize: 38,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
           ContourWaveBackdrop · variant=&quot;{variant}&quot;
         </div>
@@ -306,7 +306,7 @@ export const ContourWaveBackdropDemo: React.FC = () => {
           color={theme.colors.accent}
         />
         <div style={{fontSize: 19,
-  color: theme.colors.textMuted}}>
+  color: theme.colors.textSecondary}}>
           Cycles topographic isolines (0–89) · layered harmonic silks (90–179) · quietCenter=0.55
         </div>
       </GlassSurface>
@@ -347,7 +347,7 @@ export const ConstellationBackdropDemo: React.FC = () => {
   }}
       >
         <div style={{fontSize: 38,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
           ConstellationBackdrop · variant=&quot;{variant}&quot;
         </div>
@@ -361,7 +361,7 @@ export const ConstellationBackdropDemo: React.FC = () => {
           color={theme.colors.accent}
         />
         <div style={{fontSize: 19,
-  color: theme.colors.textMuted}}>
+  color: theme.colors.textSecondary}}>
           Cycles network proximity graph (0–104) · RK2 curl flow-streams (105–209)
         </div>
       </GlassSurface>
@@ -424,7 +424,7 @@ export const BackdropStageDemo: React.FC = () => {
               <div
                 style={{
                   fontSize: 38,
-  fontWeight: 700,
+  fontWeight: 600,
   color: activeTheme.colors.textPrimary,
   }}
               >
@@ -436,7 +436,7 @@ export const BackdropStageDemo: React.FC = () => {
                 color={activeTheme.colors.accent}
               />
               <div style={{fontSize: 19,
-  color: activeTheme.colors.textMuted}}>
+  color: activeTheme.colors.textSecondary}}>
                 7 curated WCAG-balanced STEM backdrop stacks · automatic vignette,
   grain &amp; theme calibration
               </div>
@@ -471,13 +471,13 @@ export const AtmosphericVignetteDemo: React.FC = () => {
   flexDirection: 'column',
   gap: 16}}>
             <div style={{fontSize: 22,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.accent}}>
               focusCenter=[32,
   50]
             </div>
             <div style={{fontSize: 40,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
               AtmosphericVignette
             </div>
@@ -493,7 +493,7 @@ export const AtmosphericVignetteDemo: React.FC = () => {
   flexDirection: 'column',
   gap: 12}}>
             <div style={{fontSize: 24,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
               Theme-Adapted Edge Falloff
             </div>

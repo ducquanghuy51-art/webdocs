@@ -27,7 +27,7 @@ export const HSG_EXTENDED_PTOLEMY_DURATION_FRAMES = 230;
 
 const HsgExtendedPtolemyScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
   const frame = useSafeFrame();
 
   // Điểm C dịch ra ngoài đường tròn (O) để minh họa bất đẳng thức Ptolemy mở rộng > AC·BD
@@ -93,7 +93,7 @@ const HsgExtendedPtolemyScene: React.FC = () => {
       left={
         <Fade inFrames={12}>
           <GeometryCanvas entities={unionBounds} width={920} height={720} ariaLabel="Minh họa bất đẳng thức Ptolemy mở rộng bằng fastgeo">
-            <GeoCircle circle={model.circle} stroke={theme.colors.textMuted} dashed strokeWidth={1.8} delayFrames={4} durationFrames={22} label="(O)" />
+            <GeoCircle circle={model.circle} stroke={theme.colors.textSecondary} dashed strokeWidth={1.8} delayFrames={4} durationFrames={22} label="(O)" />
             <GeoSegment from={model.A} to={model.B} color={palette[0]} strokeWidth={2.4} delayFrames={10} durationFrames={20} />
             <GeoSegment from={model.B} to={model.C} color={palette[0]} strokeWidth={2.4} delayFrames={12} durationFrames={20} />
             <GeoSegment from={model.C} to={model.D} color={palette[0]} strokeWidth={2.4} delayFrames={14} durationFrames={20} />
@@ -112,9 +112,9 @@ const HsgExtendedPtolemyScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học HSG · 3.2 Bất đẳng thức Ptolemy mở rộng (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>LHS = {model.lhs.toFixed(3)} ≥ RHS = {model.rhs.toFixed(3)}</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>LHS = {model.lhs.toFixed(3)} ≥ RHS = {model.rhs.toFixed(3)}</strong>
             </div>
           </Fade>
         </div>

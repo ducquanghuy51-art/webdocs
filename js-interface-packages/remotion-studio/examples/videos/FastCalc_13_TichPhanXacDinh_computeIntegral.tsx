@@ -76,13 +76,13 @@ export const DefiniteIntegral: React.FC = () => {
                   <Latex
                     latex="f(x) = x^2"
                     fontSize={32}
-                    color={theme.colors.textMuted}
+                    color={theme.colors.textSecondary}
                   />
                   <span>on</span>
                   <Latex
                     latex="[0, 2]"
                     fontSize={32}
-                    color={theme.colors.textMuted}
+                    color={theme.colors.textSecondary}
                   />
                 </>
               }

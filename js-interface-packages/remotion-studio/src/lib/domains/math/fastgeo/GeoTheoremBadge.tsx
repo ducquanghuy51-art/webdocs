@@ -21,7 +21,7 @@ export interface GeoTheoremBadgeProps extends MotionTimingProps {
   labelLatex?: string;
   /** Optional secondary LaTeX expression (e.g., computed power or invariant value). */
   detailLatex?: string;
-  /** Override badge accent color (defaults to `theme.colors.success` / `theme.colors.danger`). */
+  /** Override badge accent color (defaults to `theme.colors.tones.success.ink` / `theme.colors.tones.danger.ink`). */
   accentColor?: string;
   style?: React.CSSProperties;
 }
@@ -55,7 +55,7 @@ export const GeoTheoremBadge: React.FC<GeoTheoremBadgeProps> = ({
     return null;
   }
 
-  const tone = accentColor ?? (passed ? theme.colors.success : theme.colors.danger);
+  const tone = accentColor ?? (passed ? theme.colors.tones.success.ink : theme.colors.tones.danger.ink);
   const translateY = (1 - progress) * 10;
 
   return (
@@ -65,12 +65,12 @@ export const GeoTheoremBadge: React.FC<GeoTheoremBadgeProps> = ({
         alignItems: 'center',
         gap: 12,
         padding: '10px 16px',
-        borderRadius: theme.layout.radiusMd,
+        borderRadius: theme.radius.md,
         backgroundColor: toRgba(theme.colors.surfaceElevated, 0.92),
         border: `1.5px solid ${toRgba(tone, 0.55)}`,
         boxShadow: quality === 'fast' ? 'none' : theme.effects.elevationShadows.sm,
         color: theme.colors.textPrimary,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         opacity: progress,
         transform: `translateY(${translateY.toFixed(2)}px)`,
         ...style,

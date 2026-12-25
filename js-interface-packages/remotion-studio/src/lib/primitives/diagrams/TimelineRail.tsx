@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  MIN_TEXT_PX,
   toRgba,
   useMotionProgress,
   useVideoTheme,
@@ -40,9 +41,9 @@ export const TimelineRail: React.FC<TimelineRailProps> = ({
       style={{
         display: 'flex',
         flexDirection: isHoriz ? 'row' : 'column',
-        gap: theme.layout.spacing.s4,
+        gap: theme.spacing[16],
         width: '100%',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -77,8 +78,8 @@ const TimelineNode: React.FC<{
       style={{
         flex: 1,
         minWidth: 0,
-        padding: theme.layout.spacing.s4,
-        borderRadius: theme.layout.radiusMd,
+        padding: theme.spacing[16],
+        borderRadius: theme.radius.md,
         backgroundColor: item.highlighted
           ? theme.colors.surfaceElevated
           : theme.colors.surface,
@@ -87,25 +88,26 @@ const TimelineNode: React.FC<{
         transform: `translateY(${((1 - progress) * 10).toFixed(2)}px)`,
         display: 'flex',
         flexDirection: 'column',
-        gap: theme.layout.spacing.s2,
+        gap: theme.spacing[8],
       }}
     >
       <span
         style={{
-          fontSize: Math.max(theme.typography.scaleFloors.minCaptionPx, 18),
-          fontWeight: 700,
+          fontSize: Math.max(MIN_TEXT_PX.caption, 18),
+          fontWeight: 600,
           fontVariantNumeric: 'tabular-nums',
-          color: item.highlighted ? accent : theme.colors.textMuted,
+          color: item.highlighted ? accent : theme.colors.textSecondary,
         }}
       >
         {item.time.normalize('NFC')}
       </span>
       <div
         style={{
-          fontSize: Math.max(theme.typography.scaleFloors.minBodyPx, 24),
-          fontWeight: 700,
+          fontFamily: theme.fonts.display,
+          fontSize: Math.max(MIN_TEXT_PX.body, 24),
+          fontWeight: theme.fonts.displayWeight,
           color: theme.colors.textPrimary,
-          lineHeight: theme.typography.lineHeights.heading,
+          lineHeight: theme.lineHeights.heading,
           textWrap: 'balance',
         }}
       >
@@ -114,9 +116,9 @@ const TimelineNode: React.FC<{
       {item.detail ? (
         <div
           style={{
-            fontSize: Math.max(theme.typography.scaleFloors.minCaptionPx, 18),
+            fontSize: Math.max(MIN_TEXT_PX.caption, 18),
             color: theme.colors.textSecondary,
-            lineHeight: theme.typography.lineHeights.body,
+            lineHeight: theme.lineHeights.body,
             textWrap: 'pretty',
           }}
         >

@@ -1,6 +1,6 @@
 import React from 'react';
 import type {CSSProperties, ReactNode} from 'react';
-import {useMotionProgress, useVideoTheme, type MotionTimingProps} from '@lib/core';
+import {MIN_TEXT_PX, useMotionProgress, useVideoTheme, type MotionTimingProps} from '@lib/core';
 
 export interface VideoTextProps extends MotionTimingProps {
   children: ReactNode;
@@ -52,12 +52,12 @@ export const VideoHeading: React.FC<VideoTextProps> = ({
       style={{
         margin: 0,
         fontSize: 44,
-        lineHeight: theme.typography.lineHeights.heading,
-        letterSpacing: theme.typography.letterSpacings.heading,
+        lineHeight: theme.lineHeights.heading,
+        letterSpacing: theme.letterSpacing.heading,
         textWrap: 'balance',
-        maxWidth: `${theme.typography.measureMaxCh}ch`,
-        fontWeight: 700,
-        fontFamily: theme.typography.fontFamily,
+        maxWidth: `${theme.measureCh}ch`,
+        fontWeight: theme.fonts.displayWeight,
+        fontFamily: theme.fonts.display,
         color: color ?? theme.colors.textPrimary,
         textAlign: align,
         ...motionStyle,
@@ -87,11 +87,11 @@ export const VideoKicker: React.FC<VideoTextProps> = ({
   return (
     <div
       style={{
-        fontSize: Math.max(theme.typography.scaleFloors.minCaptionPx, 18),
+        fontSize: Math.max(MIN_TEXT_PX.caption, 18),
         fontWeight: 600,
         letterSpacing: '0.08em',
         textTransform: 'uppercase',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         color: color ?? theme.colors.accent,
         textAlign: align,
         ...motionStyle,
@@ -122,13 +122,13 @@ export const VideoBody: React.FC<VideoTextProps> = ({
     <p
       style={{
         margin: 0,
-        fontSize: Math.max(theme.typography.scaleFloors.minBodyPx, 28),
-        lineHeight: theme.typography.lineHeights.body,
-        letterSpacing: theme.typography.letterSpacings.body,
+        fontSize: Math.max(MIN_TEXT_PX.body, 28),
+        lineHeight: theme.lineHeights.body,
+        letterSpacing: theme.letterSpacing.body,
         textWrap: 'pretty',
-        maxWidth: `${theme.typography.measureMaxCh}ch`,
+        maxWidth: `${theme.measureCh}ch`,
         fontWeight: 400,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         color: color ?? theme.colors.textSecondary,
         textAlign: align,
         ...motionStyle,
@@ -159,12 +159,12 @@ export const VideoCaption: React.FC<VideoTextProps> = ({
     <p
       style={{
         margin: 0,
-        fontSize: Math.max(theme.typography.scaleFloors.minCaptionPx, 22),
+        fontSize: Math.max(MIN_TEXT_PX.caption, 22),
         lineHeight: 1.4,
         textWrap: 'pretty',
-        maxWidth: `${theme.typography.measureMaxCh}ch`,
-        fontFamily: theme.typography.fontFamily,
-        color: color ?? theme.colors.textMuted,
+        maxWidth: `${theme.measureCh}ch`,
+        fontFamily: theme.fonts.body,
+        color: color ?? theme.colors.textSecondary,
         textAlign: align,
         ...motionStyle,
         ...style,

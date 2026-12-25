@@ -107,27 +107,27 @@ const IMO2024GeometryScene: React.FC = () => {
     {id: 'result', left: '\\angle KIL+\\angle YPX', relation: '=', right: '180^\\circ', note: 'fastgeo tính hai góc và kiểm tra tổng trên cấu hình số; đây là minh họa tính toán, không thay cho chứng minh tổng quát.', accent: 'result', delayFrames: 112},
   ];
 
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
   return (
     <SplitFrame
       ratio={[1.2, 1]}
       left={
         <Fade inFrames={12}>
           <GeometryCanvas entities={geometry.bounds} width={920} height={720} ariaLabel="Mô hình bài hình học IMO 2024 Problem 4 với hai tiếp tuyến song song và tổng góc 180 độ">
-            <GeoCircle circle={geometry.circumcircle} stroke={theme.colors.textMuted} strokeWidth={1.8} dashed delayFrames={4} durationFrames={30} />
+            <GeoCircle circle={geometry.circumcircle} stroke={theme.colors.textSecondary} strokeWidth={1.8} dashed delayFrames={4} durationFrames={30} />
             <GeoCircle circle={geometry.incircle} stroke={palette[1]} strokeWidth={2.4} delayFrames={20} durationFrames={30} label="ω" />
             <GeoSegment from={geometry.points.A} to={geometry.points.B} color={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={4} durationFrames={24} />
             <GeoSegment from={geometry.points.A} to={geometry.points.C} color={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={8} durationFrames={24} />
             <GeoSegment from={geometry.points.B} to={geometry.points.C} color={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={12} durationFrames={24} />
-            <GeoLine line={geometry.lines.AI} color={theme.colors.warning} strokeWidth={2} delayFrames={28} durationFrames={24} label="AI" />
+            <GeoLine line={geometry.lines.AI} color={theme.colors.tones.warning.ink} strokeWidth={2} delayFrames={28} durationFrames={24} label="AI" />
             <GeoLine line={geometry.lines.tangentAC} color={palette[0]} strokeWidth={2.4} delayFrames={48} durationFrames={24} label="∥ AC" />
             <GeoLine line={geometry.lines.tangentAB} color={palette[2]} strokeWidth={2.4} delayFrames={54} durationFrames={24} label="∥ AB" />
-            <GeoSegment from={geometry.rightAngles[0][0]} to={geometry.rightAngles[0][1]} dashed color={theme.colors.textMuted} strokeWidth={1.5} delayFrames={76} durationFrames={18} />
-            <GeoSegment from={geometry.rightAngles[1][0]} to={geometry.rightAngles[1][1]} dashed color={theme.colors.textMuted} strokeWidth={1.5} delayFrames={80} durationFrames={18} />
-            <GeoAngle vertex={geometry.points.I} rayA={geometry.points.K} rayB={geometry.points.L} color={theme.colors.warning} label="∠KIL" delayFrames={98} />
-            <GeoAngle vertex={geometry.points.P} rayA={geometry.points.Y} rayB={geometry.points.X} color={theme.colors.success} label="∠YPX" delayFrames={106} />
+            <GeoSegment from={geometry.rightAngles[0][0]} to={geometry.rightAngles[0][1]} dashed color={theme.colors.textSecondary} strokeWidth={1.5} delayFrames={76} durationFrames={18} />
+            <GeoSegment from={geometry.rightAngles[1][0]} to={geometry.rightAngles[1][1]} dashed color={theme.colors.textSecondary} strokeWidth={1.5} delayFrames={80} durationFrames={18} />
+            <GeoAngle vertex={geometry.points.I} rayA={geometry.points.K} rayB={geometry.points.L} color={theme.colors.tones.warning.ink} label="∠KIL" delayFrames={98} />
+            <GeoAngle vertex={geometry.points.P} rayA={geometry.points.Y} rayB={geometry.points.X} color={theme.colors.tones.success.ink} label="∠YPX" delayFrames={106} />
             {Object.entries(geometry.points).map(([label, at]) => (
-              <GeoPoint key={label} at={at} label={label} color={label === 'P' ? theme.colors.success : label === 'I' ? theme.colors.warning : theme.colors.textPrimary} radius={label === 'I' || label === 'P' ? 7 : 5} delayFrames={label === 'P' ? 76 : 36} />
+              <GeoPoint key={label} at={at} label={label} color={label === 'P' ? theme.colors.tones.success.ink : label === 'I' ? theme.colors.tones.warning.ink : theme.colors.textPrimary} radius={label === 'I' || label === 'P' ? 7 : 5} delayFrames={label === 'P' ? 76 : 36} />
             ))}
           </GeometryCanvas>
         </Fade>
@@ -136,9 +136,9 @@ const IMO2024GeometryScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 24, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={24} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={118} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 17, lineHeight: 1.7}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 17, lineHeight: 1.7}}>
               <div>IMO 2024 · Bài 4 · mô hình số bằng fastgeo-ver-2</div>
-              <strong style={{color: theme.colors.success}}>∠KIL + ∠YPX = {geometry.angleSum.toFixed(6)}°</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>∠KIL + ∠YPX = {geometry.angleSum.toFixed(6)}°</strong>
               <div>Sai số so với 180°: {geometry.residual.toExponential(2)}</div>
               <div>isTangent(∥AC, ω) = {String(geometry.tangentX)} · isTangent(∥AB, ω) = {String(geometry.tangentY)}</div>
               <div>AB={geometry.lengths[0]?.toFixed(2)}, AC={geometry.lengths[1]?.toFixed(2)}, BC={geometry.lengths[2]?.toFixed(2)}</div>

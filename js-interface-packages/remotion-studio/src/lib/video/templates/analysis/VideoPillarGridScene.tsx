@@ -60,7 +60,7 @@ export const VideoPillarGridScene: React.FC<VideoPillarGridSceneProps> = ({
               key={idx}
               style={{
                 padding: 18,
-                borderRadius: theme.layout.radiusMd,
+                borderRadius: theme.radius.md,
                 backgroundColor: theme.colors.surfaceElevated,
                 border: `1px solid ${theme.colors.border}`,
                 display: 'flex',
@@ -72,18 +72,18 @@ export const VideoPillarGridScene: React.FC<VideoPillarGridSceneProps> = ({
               }}
             >
               <div>
-                <div style={{ fontFamily: theme.typography.monoFamily, fontVariantNumeric: 'tabular-nums', fontSize: typeScale.cardHeading, fontWeight: 900, color: theme.colors.accent }}>
+                <div style={{ fontFamily: theme.fonts.mono, fontVariantNumeric: 'tabular-nums', fontSize: typeScale.cardHeading, fontWeight: 600, color: theme.colors.accent }}>
                   {idx + 1}.
                 </div>
-                <div style={{ marginTop: 8, fontSize: theme.typography.bodySize, fontWeight: 800, color: theme.colors.textPrimary }}>
+                <div style={{ fontFamily: theme.fonts.display, marginTop: 8, fontSize: theme.textSizes.body, fontWeight: theme.fonts.displayWeight, color: theme.colors.textPrimary }}>
                   {p.title}
                 </div>
-                <div style={{ marginTop: 6, fontSize: theme.typography.captionSize, color: theme.colors.textSecondary, lineHeight: 1.45 }}>
+                <div style={{ marginTop: 6, fontSize: theme.textSizes.caption, color: theme.colors.textSecondary, lineHeight: 1.45 }}>
                   {p.summary}
                 </div>
               </div>
               {p.metric ? (
-                <div style={{ paddingTop: 10, borderTop: `1px solid ${theme.colors.border}`, fontFamily: 'monospace', fontSize: theme.typography.captionSize, color: theme.colors.accent }}>
+                <div style={{ paddingTop: 10, borderTop: `1px solid ${theme.colors.border}`, fontFamily: 'monospace', fontSize: theme.textSizes.caption, color: theme.colors.accent }}>
                   {p.metric}
                 </div>
               ) : null}
@@ -92,7 +92,7 @@ export const VideoPillarGridScene: React.FC<VideoPillarGridSceneProps> = ({
         })}
       </div>
       {overflowCount > 0 ? (
-        <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textMuted }}>
+        <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
           +{overflowCount} trụ cột khác
         </div>
       ) : null}

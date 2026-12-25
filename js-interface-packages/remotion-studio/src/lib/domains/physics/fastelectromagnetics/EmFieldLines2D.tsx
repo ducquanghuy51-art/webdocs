@@ -257,7 +257,7 @@ export const EmFieldLines2D: React.FC<EmFieldLines2DProps> = ({
             const cx = toSvgX(c.x);
             const cy = toSvgY(c.y);
             const isPos = c.q >= 0;
-            const cColor = isPos ? theme.colors.danger : theme.colors.accent;
+            const cColor = isPos ? theme.colors.tones.danger.ink : theme.colors.accent;
             return (
               <g key={`chg-${c.id ?? idx}`}>
                 <circle
@@ -274,7 +274,7 @@ export const EmFieldLines2D: React.FC<EmFieldLines2DProps> = ({
                   textAnchor="middle"
                   fill={theme.colors.textOnAccent}
                   fontSize={22}
-                  fontWeight={700}
+                  fontWeight={600}
                 >
                   {isPos ? '+' : '−'}
                 </text>
@@ -304,11 +304,11 @@ export const EmFieldLines2D: React.FC<EmFieldLines2DProps> = ({
                 cy={pt.y}
                 r={10}
                 fill="none"
-                stroke={theme.colors.textMuted}
+                stroke={theme.colors.textSecondary}
                 strokeWidth={1.6}
               />
               {magneticDirection === 'dot' ? (
-                <circle cx={pt.x} cy={pt.y} r={3.2} fill={theme.colors.textMuted} />
+                <circle cx={pt.x} cy={pt.y} r={3.2} fill={theme.colors.textSecondary} />
               ) : (
                 <>
                   <line
@@ -316,7 +316,7 @@ export const EmFieldLines2D: React.FC<EmFieldLines2DProps> = ({
                     y1={pt.y - 5.5}
                     x2={pt.x + 5.5}
                     y2={pt.y + 5.5}
-                    stroke={theme.colors.textMuted}
+                    stroke={theme.colors.textSecondary}
                     strokeWidth={1.6}
                   />
                   <line
@@ -324,7 +324,7 @@ export const EmFieldLines2D: React.FC<EmFieldLines2DProps> = ({
                     y1={pt.y - 5.5}
                     x2={pt.x - 5.5}
                     y2={pt.y + 5.5}
-                    stroke={theme.colors.textMuted}
+                    stroke={theme.colors.textSecondary}
                     strokeWidth={1.6}
                   />
                 </>
@@ -345,7 +345,7 @@ export const EmFieldLines2D: React.FC<EmFieldLines2DProps> = ({
 
           {/* Charged particles executing cyclotron circular motion under Lorentz force */}
           {particles.map((p, idx) => {
-            const pColor = p.color ?? (p.q >= 0 ? theme.colors.warning : theme.colors.accent);
+            const pColor = p.color ?? (p.q >= 0 ? theme.colors.tones.warning.ink : theme.colors.accent);
             const omegaC = (p.q * bz) / Math.max(1e-4, p.m);
             const speed = Math.hypot(p.vx0, p.vy0);
             if (Math.abs(omegaC) < 1e-4 || speed < 1e-4) {
@@ -429,20 +429,20 @@ export const EmFieldLines2D: React.FC<EmFieldLines2DProps> = ({
                   y1={curSvg.y}
                   x2={vEnd.x}
                   y2={vEnd.y}
-                  stroke={theme.colors.success}
+                  stroke={theme.colors.tones.success.ink}
                   strokeWidth={3.2}
                   strokeLinecap="round"
                 />
                 <polygon
                   points={`${vEnd.x},${vEnd.y} ${vEnd.x - 10 * Math.cos(vAng - Math.PI / 6)},${vEnd.y - 10 * Math.sin(vAng - Math.PI / 6)} ${vEnd.x - 10 * Math.cos(vAng + Math.PI / 6)},${vEnd.y - 10 * Math.sin(vAng + Math.PI / 6)}`}
-                  fill={theme.colors.success}
+                  fill={theme.colors.tones.success.ink}
                 />
                 <SvgLatex
                   latex="\vec{v}"
                   x={vEnd.x + Math.cos(vAng) * 16}
                   y={vEnd.y + Math.sin(vAng) * 16}
                   fontSize={20}
-                  color={theme.colors.success}
+                  color={theme.colors.tones.success.ink}
                   halo={halo}
                 />
 
@@ -454,20 +454,20 @@ export const EmFieldLines2D: React.FC<EmFieldLines2DProps> = ({
                       y1={curSvg.y}
                       x2={fxEnd.x}
                       y2={fxEnd.y}
-                      stroke={theme.colors.danger}
+                      stroke={theme.colors.tones.danger.ink}
                       strokeWidth={3.2}
                       strokeLinecap="round"
                     />
                     <polygon
                       points={`${fxEnd.x},${fxEnd.y} ${fxEnd.x - 10 * Math.cos(fAng - Math.PI / 6)},${fxEnd.y - 10 * Math.sin(fAng - Math.PI / 6)} ${fxEnd.x - 10 * Math.cos(fAng + Math.PI / 6)},${fxEnd.y - 10 * Math.sin(fAng + Math.PI / 6)}`}
-                      fill={theme.colors.danger}
+                      fill={theme.colors.tones.danger.ink}
                     />
                     <SvgLatex
                       latex="\vec{F}_L"
                       x={fxEnd.x + Math.cos(fAng) * 20}
                       y={fxEnd.y + Math.sin(fAng) * 20}
                       fontSize={20}
-                      color={theme.colors.danger}
+                      color={theme.colors.tones.danger.ink}
                       halo={halo}
                     />
                   </>
@@ -514,7 +514,7 @@ export const EmFieldLines2D: React.FC<EmFieldLines2DProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >

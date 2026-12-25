@@ -69,9 +69,9 @@ const AnnotationCallout: React.FC<{
       >
         <div
           style={{
-            fontFamily: theme.typography.fontFamily,
+            fontFamily: theme.fonts.body,
             fontSize: 18,
-            fontWeight: 700,
+            fontWeight: 600,
             color: col,
             lineHeight: 1.25,
           }}
@@ -81,10 +81,10 @@ const AnnotationCallout: React.FC<{
         {item.sublabel ? (
           <div
             style={{
-              fontFamily: theme.typography.fontFamily,
+              fontFamily: theme.fonts.body,
               fontSize: 14,
               color: theme.colors.textSecondary,
-              lineHeight: theme.typography.lineHeights.body,
+              lineHeight: theme.lineHeights.body,
               textWrap: 'pretty',
               marginTop: 2,
             }}
@@ -165,7 +165,7 @@ export const AnnotatedEquation: React.FC<AnnotatedEquationProps> = ({
           <AnnotationCallout
             key={ann.id}
             item={ann}
-            defaultColor={theme.colors.seriesPalette[idx % theme.colors.seriesPalette.length] ?? theme.colors.accent}
+            defaultColor={theme.colors.series[idx % theme.colors.series.length] ?? theme.colors.accent}
             delayFrames={ann.delayFrames ?? delayFrames + 12 + idx * staggerFrames}
             durationFrames={durationFrames}
           />

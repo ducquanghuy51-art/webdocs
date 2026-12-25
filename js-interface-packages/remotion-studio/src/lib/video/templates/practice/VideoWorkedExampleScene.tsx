@@ -49,32 +49,32 @@ export const VideoWorkedExampleScene: React.FC<VideoWorkedExampleSceneProps> = (
       <div
         style={{
           padding: '12px 16px',
-          borderRadius: theme.layout.radiusMd,
+          borderRadius: theme.radius.md,
           backgroundColor: theme.colors.accentSoft,
           border: `1px solid ${theme.colors.border}`,
-          fontSize: theme.typography.bodySize,
-          fontWeight: 700,
+          fontSize: theme.textSizes.body,
+          fontWeight: 600,
           color: theme.colors.textPrimary,
         }}
       >
-        <TheoryRichText content={problem} fontSize={theme.typography.bodySize} color={theme.colors.textPrimary} />
+        <TheoryRichText content={problem} fontSize={theme.textSizes.body} color={theme.colors.textPrimary} />
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: isPortrait ? '1fr' : '1fr 1.4fr', gap: 16, alignItems: 'start' }}>
         <div
           style={{
             padding: 14,
-            borderRadius: theme.layout.radiusSm,
+            borderRadius: theme.radius.sm,
             backgroundColor: theme.colors.surfaceElevated,
             border: `1px solid ${theme.colors.border}`,
-            fontSize: theme.typography.captionSize,
+            fontSize: theme.textSizes.caption,
             color: theme.colors.textSecondary,
             lineHeight: 1.5,
           }}
         >
-          <div style={{ fontFamily: 'monospace', fontWeight: 800, color: theme.colors.accent, marginBottom: 6 }}>
+          <div style={{ fontFamily: 'monospace', fontWeight: 600, color: theme.colors.accent, marginBottom: 6 }}>
             CHIẾN LƯỢC GIẢI
           </div>
-          <TheoryRichText content={solution} fontSize={theme.typography.captionSize} color={theme.colors.textSecondary} />
+          <TheoryRichText content={solution} fontSize={theme.textSizes.caption} color={theme.colors.textSecondary} />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {visibleSteps.map((st, idx) => {
@@ -89,24 +89,24 @@ export const VideoWorkedExampleScene: React.FC<VideoWorkedExampleSceneProps> = (
                   flexWrap: 'wrap',
                   gap: 12,
                   padding: '10px 14px',
-                  borderRadius: theme.layout.radiusSm,
+                  borderRadius: theme.radius.sm,
                   backgroundColor: theme.colors.surfaceElevated,
                   border: `1px solid ${theme.colors.border}`,
                   opacity: reveal.opacity,
                   transform: `translateY(${reveal.translateY}px)`,
                 }}
               >
-                <span style={{ fontSize: theme.typography.captionSize, fontWeight: 700, color: theme.colors.textPrimary, fontVariantNumeric: 'tabular-nums' }}>
+                <span style={{ fontFamily: theme.fonts.display, fontSize: theme.textSizes.caption, fontWeight: theme.fonts.displayWeight, color: theme.colors.textPrimary, fontVariantNumeric: 'tabular-nums' }}>
                   {idx + 1}. {st.title}
                 </span>
-                <span style={{ fontWeight: 700 }}>
-                  <TheoryRichText content={st.expr} fontSize={theme.typography.captionSize} color={theme.colors.accent} />
+                <span style={{ fontWeight: 600 }}>
+                  <TheoryRichText content={st.expr} fontSize={theme.textSizes.caption} color={theme.colors.accent} />
                 </span>
               </div>
             );
           })}
           {overflowCount > 0 ? (
-            <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textMuted }}>
+            <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
               +{overflowCount} bước khác
             </div>
           ) : null}

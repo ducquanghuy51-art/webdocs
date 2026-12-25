@@ -55,7 +55,7 @@ export const VideoDataStoryChartScene: React.FC<VideoDataStoryChartSceneProps> =
         <div
           style={{
             padding: 16,
-            borderRadius: theme.layout.radiusMd,
+            borderRadius: theme.radius.md,
             backgroundColor: theme.colors.surfaceElevated,
             border: `1px solid ${theme.colors.border}`,
           }}
@@ -69,10 +69,10 @@ export const VideoDataStoryChartScene: React.FC<VideoDataStoryChartSceneProps> =
               return (
                 <g key={idx}>
                   <rect x={x} y={145 - h} width="38" height={h} rx="4" fill={theme.colors.accent} />
-                  <text x={x + 19} y={138 - h} textAnchor="middle" fill={theme.colors.textPrimary} fontSize="11" fontFamily={theme.typography.monoFamily} style={{ fontVariantNumeric: 'tabular-nums' }}>
+                  <text x={x + 19} y={138 - h} textAnchor="middle" fill={theme.colors.textPrimary} fontSize="11" fontFamily={theme.fonts.mono} style={{ fontVariantNumeric: 'tabular-nums' }}>
                     {b.value}
                   </text>
-                  <text x={x + 19} y="164" textAnchor="middle" fill={theme.colors.textMuted} fontSize="11" fontFamily={theme.typography.monoFamily}>
+                  <text x={x + 19} y="164" textAnchor="middle" fill={theme.colors.textSecondary} fontSize="11" fontFamily={theme.fonts.mono}>
                     {b.label}
                   </text>
                 </g>
@@ -80,7 +80,7 @@ export const VideoDataStoryChartScene: React.FC<VideoDataStoryChartSceneProps> =
             })}
           </svg>
           {overflowCount > 0 ? (
-            <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textMuted, marginTop: 4 }}>
+            <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary, marginTop: 4 }}>
               +{overflowCount} cột khác
             </div>
           ) : null}
@@ -91,18 +91,18 @@ export const VideoDataStoryChartScene: React.FC<VideoDataStoryChartSceneProps> =
             flexDirection: 'column',
             gap: 10,
             padding: 20,
-            borderRadius: theme.layout.radiusMd,
+            borderRadius: theme.radius.md,
             backgroundColor: theme.colors.surfaceElevated,
             border: `1px solid ${theme.colors.border}`,
           }}
         >
-          <span style={{ fontSize: typeScale.heroStat, fontWeight: 900, color: theme.colors.accent, fontFamily: theme.typography.monoFamily, fontVariantNumeric: 'tabular-nums' }}>
+          <span style={{ fontSize: typeScale.heroStat, fontWeight: 600, color: theme.colors.accent, fontFamily: theme.fonts.mono, fontVariantNumeric: 'tabular-nums' }}>
             {metricValue}
           </span>
-          <span style={{ fontSize: theme.typography.bodySize, fontWeight: 700, color: theme.colors.textPrimary }}>
+          <span style={{ fontSize: theme.textSizes.body, fontWeight: 600, color: theme.colors.textPrimary }}>
             {metricLabel}
           </span>
-          <span style={{ fontSize: theme.typography.captionSize, color: theme.colors.textSecondary }}>
+          <span style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
             Đạt ngưỡng sai số ε = 10⁻⁴ với độ phức tạp O(1/k²).
           </span>
         </div>
