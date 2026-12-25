@@ -177,6 +177,7 @@ test('Giá trị viết bằng chữ được đọc thành số và viết lạ
   assert.equal(toPlainMath('\\frac{-1+\\sqrt{5}}{2}'), '(−1+√5)/2');
   assert.equal(toLatexMath('-7/3'), '-\\dfrac{7}{3}');
   assert.equal(toLatexMath('1.5'), '1{,}5');
+  assert.equal(toLatexMath('120 km'), '120\\,\\mathrm{km}');
   assert.equal(formatNumberVi(-3.3300000001), '−3,33');
   // Khi không dùng KaTeX, mã LaTeX không được lộ ra hình.
   assert.doesNotMatch(markup(VariationTableView, LONGEST), /\\|sqrt|frac/);

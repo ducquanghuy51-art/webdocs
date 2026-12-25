@@ -80,6 +80,8 @@ export function toLatexMath(text: string): string {
     .replace(/√\(([^()]*)\)/g, '\\sqrt{$1}')
     .replace(/√(\d+|[a-z])/g, '\\sqrt{$1}')
     .replace(/(\d)[.,](?=\d)/g, '$1{,}')
+    // Đơn vị sau số viết chữ đứng, cách một khoảng hẹp: `120 km`.
+    .replace(/(\d)\s+(\p{L}{1,3}(?:\/\p{L}{1,2})?)\s*$/u, '$1\\,\\mathrm{$2}')
     .replace(/′/g, "'")
     .replace(new RegExp(`(?<![\\\\\\p{L}])(${FUNCTION_NAMES})(?!\\p{L})`, 'gu'), '\\$1 ')
     .replace(/%/g, '\\%');
