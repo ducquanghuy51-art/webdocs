@@ -3,14 +3,14 @@ import {useVideoTheme} from '@lib/core';
 import {
   AuroraMeshBackdrop,
   DotGridBackdrop,
-  GlassSurface,
+  VideoSurfaceCard,
   Latex,
-  ShimmerSheen,
-  TiltCard3D,
+  VideoShimmerSheen,
+  VideoTiltCard3D,
 } from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
-export const GlassSurfaceDemo: React.FC = () => {
+export const VideoSurfaceCardDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={72}>
@@ -30,7 +30,7 @@ export const GlassSurfaceDemo: React.FC = () => {
         <div style={{fontSize: 40,
   fontWeight: 600,
   color: theme.colors.textPrimary}}>
-          GlassSurface — Liquid Glass Elevations &amp; 45° Rim Bevel
+          VideoSurfaceCard — Liquid Glass Elevations &amp; 45° Rim Bevel
         </div>
         <div style={{display: 'grid',
   gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
@@ -40,14 +40,14 @@ export const GlassSurfaceDemo: React.FC = () => {
   'lg',
   'floating'] as const).map((level,
   idx) => (
-            <GlassSurface
+            <VideoSurfaceCard
               key={level}
               elevation={level}
               rimLight
               sheen={idx === 2 || idx === 3}
               sheenMode="loop"
               delayFrames={idx * 10}
-              borderRadius={22}
+              radius="lg"
               padding={30}
             >
               <div style={{display: 'flex',
@@ -82,7 +82,7 @@ export const GlassSurfaceDemo: React.FC = () => {
                   Theme-aware elevation shadow + contrast-safe fast fallback.
                 </div>
               </div>
-            </GlassSurface>
+            </VideoSurfaceCard>
           ))}
         </div>
       </div>
@@ -90,7 +90,7 @@ export const GlassSurfaceDemo: React.FC = () => {
   );
 };
 
-export const ShimmerSheenDemo: React.FC = () => {
+export const VideoShimmerSheenDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={80}>
@@ -106,8 +106,8 @@ export const ShimmerSheenDemo: React.FC = () => {
   maxWidth: 1500,
   }}
       >
-        <ShimmerSheen mode="loop" periodSec={2.4} pauseRatio={0.35} borderRadius={24}>
-          <GlassSurface elevation="lg" padding={42} borderRadius={24}>
+        <VideoShimmerSheen mode="loop" periodSec={2.4} pauseRatio={0.35} radius="lg">
+          <VideoSurfaceCard elevation="lg" padding={42} radius="lg">
             <div style={{display: 'flex',
   flexDirection: 'column',
   gap: 16}}>
@@ -121,13 +121,13 @@ export const ShimmerSheenDemo: React.FC = () => {
   color: theme.colors.textPrimary}}>
                 Keynote Specular Pass
               </div>
-              <Latex latex="\\int_{-\\infty}^{\\infty} e^{-x^2}\\, dx = \\sqrt{\\pi}" fontSize={36} />
+              <Latex latex="\int_{-\infty}^{\infty} e^{-x^2}\, dx = \sqrt{\pi}" fontSize={36} />
             </div>
-          </GlassSurface>
-        </ShimmerSheen>
+          </VideoSurfaceCard>
+        </VideoShimmerSheen>
 
-        <ShimmerSheen mode="impulse" delayFrames={18} durationFrames={32} borderRadius={24}>
-          <GlassSurface elevation="lg" padding={42} borderRadius={24}>
+        <VideoShimmerSheen mode="impulse" delayFrames={18} durationFrames={32} radius="lg">
+          <VideoSurfaceCard elevation="lg" padding={42} radius="lg">
             <div style={{display: 'flex',
   flexDirection: 'column',
   gap: 16}}>
@@ -141,16 +141,16 @@ export const ShimmerSheenDemo: React.FC = () => {
   color: theme.colors.textPrimary}}>
                 Single Keyframe Glint
               </div>
-              <Latex latex="\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ" fontSize={36} />
+              <Latex latex="\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ" fontSize={36} />
             </div>
-          </GlassSurface>
-        </ShimmerSheen>
+          </VideoSurfaceCard>
+        </VideoShimmerSheen>
       </div>
     </VideoStageLayout>
   );
 };
 
-export const TiltCard3DDemo: React.FC = () => {
+export const VideoTiltCard3DDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={80}>
@@ -160,11 +160,11 @@ export const TiltCard3DDemo: React.FC = () => {
   display: 'flex',
   gap: 48,
   alignItems: 'center'}}>
-        <TiltCard3D
+        <VideoTiltCard3D
           mode="entrance"
           delayFrames={4}
           padding={40}
-          borderRadius={22}
+          radius="lg"
           elevation="lg"
           rimLight
           shimmer
@@ -181,19 +181,19 @@ export const TiltCard3DDemo: React.FC = () => {
             </div>
             <div style={{fontSize: 22,
   color: theme.colors.textSecondary}}>
-              Powered by GlassSurface,
+              Powered by VideoSurfaceCard,
   Fresnel specular tracking,
   and theme elevationShadows.
             </div>
           </div>
-        </TiltCard3D>
-        <TiltCard3D
+        </VideoTiltCard3D>
+        <VideoTiltCard3D
           mode="float"
           maxRotateX={7}
           maxRotateY={9}
           periodFrames={110}
           padding={40}
-          borderRadius={22}
+          radius="lg"
           elevation="floating"
           rimLight
         >
@@ -206,9 +206,9 @@ export const TiltCard3DDemo: React.FC = () => {
   color: theme.colors.accent}}>
               Ambient Float + Fresnel
             </div>
-            <Latex latex="|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle" fontSize={32} />
+            <Latex latex="|\psi\rangle = \alpha|0\rangle + \beta|1\rangle" fontSize={32} />
           </div>
-        </TiltCard3D>
+        </VideoTiltCard3D>
       </div>
     </VideoStageLayout>
   );

@@ -10,17 +10,17 @@ import {
   VideoKicker,
   VideoBody,
   VideoCaption,
-  RichMathText,
+  VideoRichMathText,
   parseRichMathTokens,
-  ScientificNumber,
+  VideoScientificNumber,
   buildScientificLatex,
-  BulletRevealList,
-  AnnotatedEquation,
-  KaraokeCaption,
-  InlineEmphasisText,
+  VideoBulletRevealList,
+  VideoAnnotatedEquation,
+  VideoKaraokeCaption,
+  VideoInlineEmphasisText,
   parseEmphasisSegments,
-  RotatingText,
-  TimecodeCounter,
+  VideoRotatingText,
+  VideoTimecodeCounter,
   formatTimecode,
 } from '../../../src/lib/primitives/index';
 
@@ -34,7 +34,7 @@ const wrap = (node: React.ReactNode, frame = 30) =>
   );
 
 describe('primitives/typography atomic primitives', () => {
-  it('parses mixed RichMathText tokens accurately', () => {
+  it('parses mixed VideoRichMathText tokens accurately', () => {
     const tokens = parseRichMathTokens(
       'Xét $x > 0$ với **điều kiện** ==quan trọng==: $$y = x^2$$'
     );
@@ -82,7 +82,7 @@ describe('primitives/typography atomic primitives', () => {
     ).toBe('[2.5,\\; 7.5]');
   });
 
-  it('parses InlineEmphasisText segments and formats Timecode', () => {
+  it('parses VideoInlineEmphasisText segments and formats Timecode', () => {
     const segs = parseEmphasisSegments('Giữ [[từ khóa]] đúng chỗ.');
     expect(segs).toEqual([
       {text: 'Giữ ', emphasized: false},
@@ -101,20 +101,20 @@ describe('primitives/typography atomic primitives', () => {
         <VideoHeading animate>Heading</VideoHeading>
         <VideoBody animate>Body</VideoBody>
         <VideoCaption animate>Caption</VideoCaption>
-        <RichMathText content="Tổng $a+b$ bằng ==c==." />
-        <ScientificNumber to={6.02e23} unit="mol^{-1}" />
-        <BulletRevealList
+        <VideoRichMathText content="Tổng $a+b$ bằng ==c==." />
+        <VideoScientificNumber value={6.02e23} unit="mol^{-1}" />
+        <VideoBulletRevealList
           activeIndex={0}
           items={[{title: 'Ý 1'}, {title: 'Ý 2'}]}
         />
-        <AnnotatedEquation
+        <VideoAnnotatedEquation
           latex="E = mc^2"
-          annotations={[{id: 'e', label: 'Năng lượng', offsetPercent: 10}]}
+          annotations={[{symbolLatex: 'E', meaning: 'Năng lượng', offsetPercent: 10}]}
         />
-        <KaraokeCaption text="Phụ đề từng từ" />
-        <InlineEmphasisText text="Nhấn [[trọng tâm]]" variant="underline" />
-        <RotatingText prefix="Học" words={['Toán', 'Lý']} />
-        <TimecodeCounter mode="countdown" startSeconds={20} />
+        <VideoKaraokeCaption text="Phụ đề từng từ" />
+        <VideoInlineEmphasisText text="Nhấn [[trọng tâm]]" variant="underline" />
+        <VideoRotatingText prefix="Học" words={['Toán', 'Lý']} />
+        <VideoTimecodeCounter mode="countdown" startSeconds={20} />
       </div>
     );
     expect(html).toContain('Kicker');

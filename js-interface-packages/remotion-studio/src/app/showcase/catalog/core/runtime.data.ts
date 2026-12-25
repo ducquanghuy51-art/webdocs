@@ -217,19 +217,19 @@ export const SubTimelineExample = () => (
   useSafeTime,
 } from '@lib/core';
 import {
-  TiltCard3D,
+  VideoTiltCard3D,
   VideoHeading,
   VideoKicker,
   VideoBody,
   VideoCaption,
-  RichMathText,
-  ScientificNumber,
-  BulletRevealList,
-  AnnotatedEquation,
-  KaraokeCaption,
-  InlineEmphasisText,
-  RotatingText,
-  TimecodeCounter,
+  VideoRichMathText,
+  VideoScientificNumber,
+  VideoBulletRevealList,
+  VideoAnnotatedEquation,
+  VideoKaraokeCaption,
+  VideoInlineEmphasisText,
+  VideoRotatingText,
+  VideoTimecodeCounter,
 } from '@lib/primitives';
 import {
   VideoStageLayout,
@@ -240,17 +240,17 @@ export const Example = () => {
   return (
     <RenderCapabilitiesProvider quality="balanced" reducedMotion={false}>
       <VideoStageLayout padding={80}>
-        <TiltCard3D durationSec={0.8} periodSec={4}>
+        <VideoTiltCard3D durationSec={0.8} periodSec={4}>
           <div style={{color: pickReadableTextColor('#0f172a')}}>
             Synced time: {seconds.toFixed(2)}s
           </div>
-        </TiltCard3D>
+        </VideoTiltCard3D>
       </VideoStageLayout>
     </RenderCapabilitiesProvider>
   );
 };`,
     props: [
-      {name: 'quality', type: "'fast' | 'balanced' | 'high'", defaultValue: "'balanced'", description: 'Default rasterization tier inherited by effects (ParticleField, FilmGrainOverlay, MotionBlurTrail, SpotlightMask, TiltCard3D) unless overridden per component.'},
+      {name: 'quality', type: "'fast' | 'balanced' | 'high'", defaultValue: "'balanced'", description: 'Default rasterization tier inherited by effects (ParticleField, FilmGrainOverlay, MotionBlurTrail, SpotlightMask, VideoTiltCard3D) unless overridden per component.'},
       {name: 'reducedMotion', type: 'boolean', defaultValue: 'false', description: 'Eliminates oscillations, motion blur ghosts, kinetic tilts, and slow entrance transitions, settling content cleanly.'},
       {name: 'staticBehavior', type: "'final' | 'rest' | 'disabled'", defaultValue: "'final'", description: 'Default fallback behavior outside Remotion when no explicit StaticFrameProvider frame is provided.'},
       {name: 'environment', type: "'remotion' | 'player' | 'static'", defaultValue: 'auto-detected', description: 'Explicit runtime tag or auto-detected via useSafeVideoConfig().isStatic.'},

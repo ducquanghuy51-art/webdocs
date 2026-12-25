@@ -1,2 +1,2 @@
-export {CodeSnippet} from './CodeSnippet';
-export type {CodeSnippetProps} from './CodeSnippet';
+export {VideoCodeBlock, parseHighlightLines} from './VideoCodeBlock';
+export type {VideoCodeBlockProps} from './VideoCodeBlock';
