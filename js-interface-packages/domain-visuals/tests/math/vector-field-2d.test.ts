@@ -66,3 +66,12 @@ test('Vẽ sạch ở mọi mốc, 4 theme và 3 phương tiện', () => {
     }
   }
 });
+
+test('rev-120 K1-23: tên trường không lộ dấu *', () => {
+  for (const latexMode of ['none', 'svg-foreign-object'] as const) {
+    const data = { field: ['1000*x', '1000*y'] as const, density: 7 };
+    const svg = markup(VectorField2DView, { ...data, latexMode });
+    assert.doesNotMatch(svg.replace(/<annotation[\s\S]*?<\/annotation>/g, ''), /\*|∗/, latexMode);
+    assert.doesNotMatch(vectorField2DProfile.describe(data), /\*/);
+  }
+});

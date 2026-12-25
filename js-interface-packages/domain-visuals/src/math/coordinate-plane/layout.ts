@@ -4,7 +4,7 @@ import { niceTicks } from '../../svg-frame.js';
 import type { ResolvedTheme } from '../../theme.js';
 import { fitLabels } from '../shared/fit-labels.js';
 import { formatNumberVi, measureMath } from '../shared/math-text.js';
-import { branchesOf, isInside, pointsOf } from './model.js';
+import { branchesOf, holesOf, isInside, pointsOf } from './model.js';
 import type { CoordinatePlaneData } from './types.js';
 
 export const DOT = 4.5;
@@ -96,7 +96,7 @@ function layoutAt({ data, theme, width, height, hasTitle, latex }: LayoutInput, 
   ];
   const taken: Box[] = [
     ...(originBox ? [originBox] : []),
-    ...points.map(project).map(({ x, y }) => ({ x: x - DOT - 2, y: y - DOT - 2, width: DOT * 2 + 4, height: DOT * 2 + 4 })),
+    ...[...points, ...curves.flatMap((curve) => holesOf(curve, data))].map(project).map(({ x, y }) => ({ x: x - DOT - 2, y: y - DOT - 2, width: DOT * 2 + 4, height: DOT * 2 + 4 })),
   ];
   let clear = true;
   const place = (text: string, anchors: readonly PlotPoint[], gap: number): PlacedLabel => {

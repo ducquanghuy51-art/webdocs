@@ -1,8 +1,7 @@
 import { expectKnownKeys, expectList, expectNumber, expectRecord, expectText, type ContractIssue, type IssueList } from '../../contracts/checks.js';
 import type { ScienceRule } from '../../contracts/domain-visual.js';
 import type { DomainFieldSpec } from '../../schemas/index.js';
-import { formatNumberVi } from '../shared/math-text.js';
-import { equationSides, numericSidesAgree, satisfies, statedSolution } from './checks.js';
+import { reviewDerivation, type DerivationReview } from './checks.js';
 import type { StepDerivationBoardData } from './types.js';
 import { MAX_STEPS } from './limits.js';
 
@@ -24,29 +23,25 @@ export function validateStepDerivationBoard(input: unknown): readonly ContractIs
   return issues;
 }
 
+/** Video gọi lại phép kiểm ở mỗi khung hình nên giữ kết quả của vài bảng gần nhất. */
+const REVIEWS = new Map<string, DerivationReview>();
+
+export function reviewOf(steps: StepDerivationBoardData['steps']): DerivationReview {
+  const key = JSON.stringify(steps);
+  let found = REVIEWS.get(key);
+  if (!found) {
+    found = reviewDerivation(steps);
+    if (REVIEWS.size >= 32) REVIEWS.delete(REVIEWS.keys().next().value!);
+    REVIEWS.set(key, found);
+  }
+  return found;
+}
+
 export const stepDerivationBoardRules: readonly ScienceRule<StepDerivationBoardData>[] = [
   {
-    id: 'numeric-equalities-hold',
-    statementVi: 'Đẳng thức chỉ gồm số phải đúng.',
-    check: ({ steps }) =>
-      steps.flatMap(({ expression }, i) => {
-        const sides = equationSides(expression);
-        return sides && !numericSidesAgree(sides) ? [{ path: `steps[${i}].expression`, message: `Hai vế của "${expression}" không bằng nhau.` }] : [];
-      }),
-  },
-  {
-    id: 'solution-satisfies-equation',
-    statementVi: 'Nghiệm kết luận dạng "x = …" phải thỏa phương trình ban đầu.',
-    check: ({ steps }) => {
-      const first = equationSides(steps[0].expression);
-      const names = first && [...new Set(first.flatMap((side) => side.variables))];
-      if (!first || names?.length !== 1) return [];
-      return steps.slice(1).flatMap(({ expression }, i) => {
-        const sides = equationSides(expression);
-        const solution = sides && statedSolution(sides);
-        if (!solution || solution[0] !== names[0] || satisfies(first, ...solution)) return [];
-        return [{ path: `steps[${i + 1}].expression`, message: `${solution[0]} = ${formatNumberVi(solution[1], 4)} không thỏa phương trình ở bước 1.` }];
-      });
-    },
+    id: 'steps-follow',
+    statementVi:
+      'Hệ thức chỉ gồm số phải đúng; hai bước một biến liền nhau có cùng tập nghiệm (trừ khi lý do nêu hệ quả, điều kiện, loại nghiệm); biểu thức sau dấu "=" bằng biểu thức trước; khai triển không thiếu hạng tử.',
+    check: ({ steps }) => reviewOf(steps).issues.map(({ step, message }) => ({ path: `steps[${step}].expression`, message })),
   },
 ];

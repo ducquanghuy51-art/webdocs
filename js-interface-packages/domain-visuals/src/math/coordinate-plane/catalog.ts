@@ -21,7 +21,7 @@ const EDGE: CoordinatePlaneData = {
   yMax: 6,
   curves: [
     { kind: 'curve', label: 'y = \\frac{x + 1}{x - 1}', expression: '\\frac{x + 1}{x - 1}' },
-    { kind: 'data', label: 'd', points: [{ x: -4, y: 4 }, { x: 0, y: 0 }, { x: 5, y: 5 }] },
+    { kind: 'data', label: 'y = |x|', points: [{ x: -4, y: 4 }, { x: 0, y: 0 }, { x: 5, y: 5 }] },
   ],
   points: [
     { x: 1 + Math.SQRT2, y: 1 + Math.SQRT2, label: 'A' },
@@ -58,7 +58,7 @@ export const coordinatePlaneProfile: DomainVisualProfile<CoordinatePlaneData> = 
           required: true,
         },
         expression: {
-          descriptionVi: 'Công thức theo x; hình tự lấy mẫu và ngắt nét ở tiệm cận.',
+          descriptionVi: 'Công thức theo x; hình tự lấy mẫu, ngắt nét ở tiệm cận và đánh chấm rỗng ở chỗ khuyết.',
           validVi: 'Ví dụ "x^2", "\\frac{x+1}{x-1}", "\\sin x". Dùng thay cho points.',
           type: 'công thức',
           required: false,
@@ -75,7 +75,7 @@ export const coordinatePlaneProfile: DomainVisualProfile<CoordinatePlaneData> = 
         },
         label: {
           descriptionVi: 'Tên đường, đặt cạnh đường.',
-          validVi: 'Ví dụ "y = x^2" hoặc "(C)". Phương trình được đối chiếu với đường đã vẽ.',
+          validVi: 'Ví dụ "y = x^2", "(P): y = x^2", "d: 2x - y + 1 = 0" hoặc "(C)". Phương trình đọc được thì đối chiếu với đường đã vẽ; phương trình có tham số hoặc ký hiệu chưa hỗ trợ không được kiểm.',
           type: 'công thức',
           required: false,
         },

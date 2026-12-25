@@ -89,3 +89,24 @@ test('Bộ vẽ lõi dùng chung nhận đủ tùy chọn', () => {
   assert.match(html, /π\/4/);
   assert.match(html, />M</);
 });
+
+test('rev-120 K1-13: tọa độ ở nhãn điểm M phải là (cos θ; sin θ)', () => {
+  assert.deepEqual(pathsOf({ angleDeg: 60, pointLabel: 'M(\\frac{\\sqrt{3}}{2}; \\frac{1}{2})' }), ['pointLabel']);
+  assert.deepEqual(pathsOf({ angleDeg: 60, pointLabel: 'M(\\frac{1}{2}, \\frac{\\sqrt{3}}{2})' }), ['pointLabel']);
+  for (const pointLabel of ['M(\\frac{1}{2}; \\frac{\\sqrt{3}}{2})', 'M', 'M(cos α; sin α)', 'M(0,5; 0,866)']) {
+    assert.deepEqual(pathsOf({ angleDeg: 60, pointLabel }), [], pointLabel);
+  }
+});
+
+test('rev-120 K1-22: nhãn M không sát nét trục', () => {
+  for (const angleDeg of [90, 180, 270, 0]) {
+    const svg = render({ angleDeg, pointLabel: 'M', width: 480, height: 460 });
+    const { boxes } = readFigure(svg);
+    const label = boxes.find((box) => box.part === 'point-label')!;
+    const size = Number(/font-size:([\d.]+)px/.exec(svg)![1]);
+    const [, cx, cy] = /data-part="circle" cx="([\d.]+)" cy="([\d.]+)"/.exec(svg)!.map(Number);
+    const clearOfVertical = label.x >= cx + size * 0.3 || label.x + label.width <= cx - size * 0.3;
+    const clearOfHorizontal = label.y >= cy + size * 0.3 || label.y + label.height <= cy - size * 0.3;
+    assert.ok(clearOfVertical && clearOfHorizontal, `${angleDeg}: ${JSON.stringify(label)} trục ${cx},${cy}`);
+  }
+});

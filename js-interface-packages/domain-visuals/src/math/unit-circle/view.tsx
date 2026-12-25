@@ -118,7 +118,8 @@ function DrawUnitCircle({
   const mid = shown / 2;
   const marks = [
     { part: 'angle', text: angleText, fill: colors.accent, at: at(mid, radiusAt(0.5)), preferred: -mid },
-    ...(pointLabel ? [{ part: 'point', text: pointLabel, fill: colors.textPrimary, at: M, preferred: -shown }] : []),
+    // M nằm trên đường tròn, nhiều góc trùng với trục: chừa khoảng hở để chữ không dính nét trục.
+    ...(pointLabel ? [{ part: 'point', text: pointLabel, fill: colors.textPrimary, at: M, preferred: -shown, gap: size * 0.8 }] : []),
     ...(showCos && Math.abs(cos) > 0.25
       ? [{ part: 'cos', text: 'cos θ', fill: readableInk(theme, styles.cos.stroke), at: { x: cx + (R * cos) / 2, y: cy }, preferred: sin < 0 ? 270 : 90 }]
       : []),
@@ -133,7 +134,7 @@ function DrawUnitCircle({
       : []),
   ];
   const placed = placeLabels(
-    marks.map((mark) => ({ at: mark.at, ...measureMath(mark.text, size, latexMode === 'svg-foreign-object'), preferredDeg: mark.preferred })),
+    marks.map((mark) => ({ at: mark.at, ...measureMath(mark.text, size, latexMode === 'svg-foreign-object'), preferredDeg: mark.preferred, gap: 'gap' in mark ? mark.gap : undefined })),
     { x: 4, y: plotTop, width: w - 8, height: plotBottom - plotTop },
     {
       boxes: cardinals.map(({ text, x, y }) => {

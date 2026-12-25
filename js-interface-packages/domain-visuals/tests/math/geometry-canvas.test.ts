@@ -136,3 +136,16 @@ test('Mô tả trợ năng nêu điểm, đoạn, đường tròn và số đo g
       'đường tròn tâm (2,5; 0) bán kính 2,5; góc BAC vuông; góc AHC vuông; góc ABC bằng 53,1°.',
   );
 });
+
+test('rev-120 K1-03: độ dài có đơn vị vẫn được đối chiếu tỉ lệ', () => {
+  const triangle = (ab: string, ac: string, bc?: string) => ({
+    points: [{ id: 'A', x: 0, y: 0 }, { id: 'B', x: 3, y: 0 }, { id: 'C', x: 0, y: 4 }],
+    segments: [{ from: 'A', to: 'B', label: ab }, { from: 'A', to: 'C', label: ac }, { from: 'B', to: 'C', label: bc }],
+  });
+  assert.deepEqual(pathsOf(triangle('7 cm', '1 cm', 'a')), ['segments[1].label']);
+  assert.deepEqual(pathsOf(triangle('AB = 3\\,\\text{cm}', 'AC = 5\\text{ cm}')), ['segments[1].label']);
+  assert.deepEqual(pathsOf(triangle('3 m', '4 cm')), ['segments[1].label']);
+  assert.deepEqual(pathsOf(triangle('3cm', '40 mm', '0,5 dm')), []);
+  assert.deepEqual(pathsOf(triangle('3', '4 cm', '5 đơn vị')), []);
+  assert.deepEqual(pathsOf(triangle('3a', '4a', '5 m')), []);
+});

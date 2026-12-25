@@ -74,7 +74,7 @@ export const geometryCanvasProfile: DomainVisualProfile<GeometryCanvasData> = {
         dashed: { descriptionVi: 'Nét đứt cho đường phụ.', validVi: 'true hoặc false.', type: 'đúng/sai', required: false },
         label: {
           descriptionVi: 'Độ dài hoặc tên đoạn.',
-          validVi: 'Ví dụ "3", "\\sqrt{2}", "a". Các độ dài bằng số phải cùng tỉ lệ với hình.',
+          validVi: 'Ví dụ "3", "\\sqrt{2}", "a". Các độ dài bằng số (kèm mm, cm, dm, m, km hoặc không) phải cùng tỉ lệ với hình; độ dài có tham số như "2a" không được kiểm.',
           type: 'công thức',
           required: false,
         },

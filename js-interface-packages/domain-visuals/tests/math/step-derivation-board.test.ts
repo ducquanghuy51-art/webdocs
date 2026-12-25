@@ -68,3 +68,75 @@ test('Lộ dần theo progress và vẽ sạch', () => {
   assert.deepEqual(opacities(1), [1, 1, 1]);
   assert.doesNotMatch(render({ ...typical, progress: 0.5 }), /NaN|Infinity|undefined/);
 });
+
+test('rev-120 K1-04: hai bước liền nhau được thử số (phương trình, bất phương trình, đẳng thức)', () => {
+  const wrong: readonly (readonly string[])[] = [
+    ['-2x > 4', 'x > -2'],
+    ['x^2 = x', 'x = 1'],
+    ['(x+1)^2 = 4', 'x^2 + 1 = 4'],
+    ['(a+b)^2 = a^2 + b^2'],
+    ['2x + 4 = 0', 'x + 4 = 0'],
+    ['x - 1 \\le 3', 'x < 4'],
+    ['(x+1)^2', '= x^2 + 1'],
+    ['y = (x+1)^2', 'y = x^2 + 1'],
+    ['f(x) = (x-1)(x+1)', 'f(x) = x^2 + 1'],
+    ['x^2 = 4', 'x = 2'],
+    ['3 > 5'],
+    ['x^2 = 4 \\Leftrightarrow x = 2'],
+    ['x^2 - 5x + 6 = 0', 'x = 2 \\text{ hoặc } x = 4'],
+  ];
+  for (const list of wrong) assert.equal(pathsOf(steps(...list)).length > 0, true, list.join(' | '));
+  assert.deepEqual(pathsOf(steps('-2x > 4', 'x > -2')), ['steps[1].expression']);
+  const right: readonly (readonly string[])[] = [
+    ['-2x > 4', 'x < -2'],
+    ['x^2 = x', 'x^2 - x = 0', 'x(x - 1) = 0', 'x = 0', 'x = 1'],
+    ['(x+1)^2 = 4', 'x = 1 \\text{ hoặc } x = -3'],
+    ['x^2 = 4', 'x = \\pm 2'],
+    ['x^2 - 5x + 6 = 0', 'x_1 = 2, x_2 = 3'],
+    ['(x-2)(x-3) = 0', 'x - 2 = 0', 'x = 2', 'x - 3 = 0', 'x = 3'],
+    ['x^2 > 4', 'x > 2', 'x < -2'],
+    ['(a+b)^2 = a^2 + 2ab + b^2'],
+    ['x^2 + y^2 = 2xy'],
+    ['(x+1)^2', '= x^2 + 2x + 1'],
+    ['\\frac{x-2}{x-1} > 0', '\\frac{x-2}{x-1} - 0 > 0'],
+    ['\\Delta = 5^2 - 4 \\cdot 6', '\\Delta = 1'],
+  ];
+  for (const list of right) assert.deepEqual(pathsOf(steps(...list)), [], list.join(' | '));
+  // Phép biến đổi hệ quả hoặc có điều kiện phải được lý do nêu ra.
+  const reasoned = (...items: readonly (readonly [string, string?])[]) => ({ steps: items.map(([expression, reason]) => ({ expression, reason })) });
+  assert.deepEqual(pathsOf(reasoned(['\\sqrt{x+2} = x'], ['x + 2 = x^2', 'Bình phương hai vế (phương trình hệ quả)'], ['x = 2', 'Loại x = -1'])), []);
+  assert.deepEqual(pathsOf(reasoned(['x^2 = 4'], ['x = 2', 'Loại nghiệm âm vì x là độ dài'])), []);
+});
+
+test('rev-120 K1-04: bước không kiểm được thì mô tả nói rõ, không khẳng định đã kiểm', () => {
+  const describe = (...list: string[]) => stepDerivationBoardProfile.describe(steps(...list));
+  assert.match(describe('a^2 + b^2 = c^2', 'c = \\sqrt{a^2 + b^2}'), /Chưa kiểm được bằng số: bước 1, 2/);
+  assert.match(describe('2x = 4', 'S = \\{2\\}'), /Chưa kiểm được bằng số: bước 2/);
+  assert.doesNotMatch(describe('2x + 3 = 7', '2x = 4', 'x = 2'), /Chưa kiểm/);
+  assert.match(stepDerivationBoardProfile.props.steps.fields.expression.validVi, /không kiểm được/);
+});
+
+test('rev-120 K1-15: chữ thường không lộ mã LaTeX và không mất ngoặc của phân số', () => {
+  const svg = markup(StepDerivationBoardView, {
+    ...steps(
+      '\\frac{b}{a}x + \\frac{b^2}{4a^2}',
+      'x_{1,2} = \\sqrt[3]{8} + \\int_0^1 x\\,dx + \\sum_{i=1}^{n} i',
+    ),
+    width: 1400,
+  });
+  const text = [...svg.matchAll(/<text data-part="expression"[^>]*>|<g data-part="expression"><text[^>]*>([^<]*)</g)].map((m) => m[1] ?? '').join(' ');
+  assert.ok(text.includes('(b/a)x'), text);
+  assert.ok(text.includes('b²/(4a²)'), text);
+  assert.ok(text.includes('x₁,₂'), text);
+  assert.ok(text.includes('∛8') && text.includes('∫₀¹') && text.includes('Σ'), text);
+  assert.doesNotMatch(text, /\\|int|sum|sqrt|frac|\{|\}/);
+});
+
+test('rev-120 K1-16: hệ phương trình cases cao đủ chỗ, không đè lý do', () => {
+  const svg = render({ steps: [{ expression: '\\begin{cases} x + y = 3 \\\\ x - y = 1 \\\\ 2x = 4 \\end{cases}', reason: 'Lý do nằm dưới hệ' }] });
+  const box = readFigure(svg).boxes.find((item) => item.part === 'expression')!;
+  const reasonY = Number(/data-part="reason" x="[\d.]+" y="([\d.]+)"/.exec(svg)![1]);
+  const size = Number(/font-size:([\d.]+)px/.exec(svg)![1]);
+  assert.ok(box.height >= size * 4.3, `${box.height} / ${size}`);
+  assert.ok(box.y + box.height <= reasonY - size * 0.7, `${box.y + box.height} > ${reasonY}`);
+});

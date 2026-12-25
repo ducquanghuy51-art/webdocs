@@ -23,7 +23,7 @@ export const unitCircleProfile: DomainVisualProfile<UnitCircleData> = {
     showTan: { descriptionVi: 'Vẽ đoạn tan θ trên tiếp tuyến x = 1.', validVi: 'true hoặc false (mặc định).', type: 'đúng/sai', required: false },
     showCotAxis: { descriptionVi: 'Vẽ trục côtang y = 1 và đoạn cot θ.', validVi: 'true hoặc false (mặc định).', type: 'đúng/sai', required: false },
     angleLabel: { descriptionVi: 'Nhãn góc thay cho "θ = …°".', validVi: 'Tên góc hoặc số đo đúng với angleDeg, ví dụ "π/4".', type: 'công thức', required: false },
-    pointLabel: { descriptionVi: 'Tên điểm trên đường tròn.', validVi: 'Ví dụ "M".', type: 'chữ', required: false },
+    pointLabel: { descriptionVi: 'Tên điểm trên đường tròn.', validVi: 'Ví dụ "M" hoặc "M(1/2; √3/2)"; tọa độ ghi bằng số được đối chiếu với góc.', type: 'chữ', required: false },
     specialAngles: { descriptionVi: 'Các góc đánh dấu chấm trên đường tròn.', validVi: 'Tối đa 48 số.', type: 'danh sách số', unit: 'độ', required: false },
   },
   validate: validateUnitCircle,

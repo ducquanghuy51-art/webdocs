@@ -5,7 +5,7 @@ import { MathTextLabel } from '../shared/math-text-label.js';
 import { isProse, measureMath } from '../shared/math-text.js';
 import { vennProbabilityProfile } from './catalog.js';
 import type { VennProbabilityData } from './types.js';
-import { unionFormula, vennNumbers } from './values.js';
+import { isUnionLabel, nestedSets, unionFormula, vennNumbers } from './values.js';
 
 /** Biểu đồ Venn hai hoặc ba biến cố: tên và giá trị ghi ngoài hình tròn, phần giao được chỉ riêng. */
 function DrawVennProbability(props: VennProbabilityData & DomainVisualDrawProps) {
@@ -61,10 +61,17 @@ function DrawVennProbability(props: VennProbabilityData & DomainVisualDrawProps)
   const { intersection } = vennNumbers(props);
   const disjoint = !three && intersection === 0;
   const spread = disjoint ? r * 1.08 : offset * (three ? 0.9 : 1);
+  const nested = nestedSets(props);
+  // Biến cố con: hình tròn nhỏ nằm trọn trong hình tròn lớn; hai biến cố trùng nhau thì hai viền sát nhau.
+  const innerRadius = nested?.equal ? r - 7 : r * 0.54;
+  const radii = sets.map((_, i) => (nested && i === nested.inner ? innerRadius : r));
+  const union = isUnionLabel(intersectionLabel);
   const used = three ? r * 2 + offset * 1.3 : r * 2;
   const cy = top + headerH + 12 + r + Math.max(0, inside - used) / 2;
-  const centers = three
-    ? [
+  const centers = nested
+    ? sets.map((_, i) => ({ x: cx + (i === nested.inner && !nested.equal ? r * 0.32 : 0), y: cy }))
+    : three
+      ? [
         { x: cx - spread, y: cy },
         { x: cx + spread, y: cy },
         { x: cx, y: cy + offset * 1.3 },
@@ -76,11 +83,13 @@ function DrawVennProbability(props: VennProbabilityData & DomainVisualDrawProps)
   const headers = centers.map((center, i) => {
     if (three && i === 2) return { x: cx - r - 10 - headerW[2] / 2, y: center.y + r * 0.45 };
     const half = headerW[i] / 2;
-    const wanted = center.x + (i === 0 ? -r * 0.3 : r * 0.3);
-    const x = i === 0 ? Math.max(boxX + half + 8, Math.min(wanted, cx - half - 6)) : Math.min(boxX + boxW - half - 8, Math.max(wanted, cx + half + 6));
+    // Hai hình tròn lồng nhau thì tên biến cố chứa đứng bên trái, tên biến cố con bên phải.
+    const left = nested ? i === nested.outer : i === 0;
+    const wanted = (nested ? cx : center.x) + (left ? -1 : 1) * r * (nested ? 0.8 : 0.3);
+    const x = left ? Math.max(boxX + half + 8, Math.min(wanted, cx - half - 6)) : Math.min(boxX + boxW - half - 8, Math.max(wanted, cx + half + 6));
     return { x, y: center.y - r - headerH + textSizes.label * 0.6 };
   });
-  const anchor = three ? { x: cx, y: cy + offset * 0.42 } : { x: cx, y: cy + r * 0.3 };
+  const anchor = three ? { x: cx, y: cy + offset * 0.42 } : nested ? { x: centers[nested.inner].x, y: cy + innerRadius * 0.45 } : { x: cx, y: cy + r * 0.3 };
   const pill = three ? { x: cx + r + 10 + pillW / 2, y: cy + offset * 1.3 + r * 0.45 } : { x: cx, y: cy + r + 16 + pillH / 2 };
   const shown = progress > 0.4 ? 1 : 0;
 
@@ -89,7 +98,7 @@ function DrawVennProbability(props: VennProbabilityData & DomainVisualDrawProps)
       <defs>
         {centers.map((center, i) => (
           <clipPath key={i} id={`${id}-clip${i}`}>
-            <circle cx={center.x} cy={center.y} r={r * progress} />
+            <circle cx={center.x} cy={center.y} r={radii[i] * progress} />
           </clipPath>
         ))}
         <pattern id={`${id}-hatch`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -100,9 +109,9 @@ function DrawVennProbability(props: VennProbabilityData & DomainVisualDrawProps)
       <MathTextLabel part="universe-label" x={boxX + 14} y={top + textSizes.label} text={universeLabel} textAnchor="start" fill={colors.textSecondary} fontSize={textSizes.label} latexMode={latexMode} />
 
       {centers.map((center, i) => (
-        <circle key={i} data-part="set" cx={center.x} cy={center.y} r={r * progress} fill={colors.series[i]} fillOpacity={0.12} />
+        <circle key={i} data-part="set" cx={center.x} cy={center.y} r={radii[i] * progress} fill={colors.series[i]} fillOpacity={0.12} />
       ))}
-      {emphasizeIntersection && !disjoint && intersectionLabel !== undefined ? (
+      {emphasizeIntersection && !disjoint && !union && intersectionLabel !== undefined ? (
         <g data-part="intersection" opacity={shown}>
           {centers.reduceRight(
             (inner, _, i) => <g clipPath={`url(#${id}-clip${i})`}>{inner}</g>,
@@ -111,13 +120,23 @@ function DrawVennProbability(props: VennProbabilityData & DomainVisualDrawProps)
         </g>
       ) : null}
       {centers.map((center, i) => (
-        <circle key={i} cx={center.x} cy={center.y} r={r * progress} fill="none" {...seriesLineStyle(theme, i)} />
+        <circle key={i} cx={center.x} cy={center.y} r={radii[i] * progress} fill="none" {...seriesLineStyle(theme, i)} />
       ))}
 
       {centers.map((_, i) => {
         const set = sets[i];
         return (
           <g key={i} opacity={progress}>
+            {nested && i === nested.inner ? (
+              <line
+                x1={headers[i].x}
+                y1={headers[i].y + textSizes.label * 0.75 + (set.value ? size * 1.6 : 0)}
+                x2={centers[i].x + radii[i] * 0.5}
+                y2={centers[i].y - radii[i] * 0.866}
+                stroke={colors.textSecondary}
+                strokeWidth={stroke.grid}
+              />
+            ) : null}
             {/* Mẫu nét cạnh tên để nối tên với đúng hình tròn khi in đen trắng. */}
             <line
               x1={headers[i].x - textWidth(set.label, textSizes.label) / 2 - 30}
@@ -136,7 +155,7 @@ function DrawVennProbability(props: VennProbabilityData & DomainVisualDrawProps)
 
       {intersectionLabel ? (
         <g opacity={shown}>
-          {disjoint ? null : (
+          {disjoint || union ? null : (
             <g>
               <line x1={anchor.x} y1={anchor.y} x2={three ? pill.x - pillW / 2 : pill.x} y2={three ? pill.y : pill.y - pillH / 2} stroke={colors.textPrimary} strokeWidth={stroke.axis} />
               <circle cx={anchor.x} cy={anchor.y} r={3.5 * unit} fill={colors.textPrimary} />

@@ -150,6 +150,60 @@ test('Đường vẽ dần theo tiến trình; các phần hiện dần đúng n
 test('Mô tả trợ năng nêu khung nhìn, đồ thị và điểm', () => {
   assert.equal(
     coordinatePlaneProfile.describe(edge),
-    'Mặt phẳng tọa độ Oxy, x từ −4 đến 5, y từ −4 đến 6. Đồ thị y = (x + 1)/(x − 1) và d. Các điểm A(2,414; 2,414), B(0; −1).',
+    'Mặt phẳng tọa độ Oxy, x từ −4 đến 5, y từ −4 đến 6. Đồ thị y = (x + 1)/(x − 1) và y = |x|. Các điểm A(2,414; 2,414), B(0; −1).',
   );
+});
+
+test('rev-120 K1-05: nhãn viết theo SGK ((P): …, d: …, phương trình tổng quát) vẫn được đối chiếu', () => {
+  const one = (expression: string, label: string) => ({ ...typical, curves: [{ kind: 'curve', expression, label }] });
+  const wrong = [
+    ['x^2', '(P): y = x^3'],
+    ['2x + 1', 'd: y = x + 1'],
+    ['x^2', '(C) y = x^2 + 1'],
+    ['x^2', 'y = x^3 (P)'],
+    ['2x + 1', 'Δ: x + y = 1'],
+    ['2x + 1', 'd: 2x - y - 1 = 0'],
+    ['x^2', 'Parabol (P): f(x) = -x^2'],
+    ['x^2', '(P): y = x^2 = x^3'],
+    ['x + 1', 'y = |x|'],
+  ];
+  for (const [expression, label] of wrong) assert.deepEqual(pathsOf(one(expression, label)), ['curves[0].label'], label);
+  const right = [
+    ['x^2', '(P): y = x^2'],
+    ['2x + 1', 'd: 2x - y + 1 = 0'],
+    ['2x + 1', 'y = 2x + 1 (d_1)'],
+    ['x^2', '(C): y = f(x)'],
+    ['x^2', 'y = ax^2'],
+    ['x^2', '(P)'],
+    ['x + 1', 'Đường thẳng d: y = x + 1'],
+  ];
+  for (const [expression, label] of right) assert.deepEqual(pathsOf(one(expression, label)), [], label);
+});
+
+test('rev-120 K1-14: chỗ khuyết được đánh dấu bằng chấm rỗng và nêu trong mô tả', () => {
+  const data: CoordinatePlaneData = { xMin: -3, xMax: 3, yMin: -1, yMax: 5, curves: [{ kind: 'curve', expression: '(x^2-1)/(x-1)' }] };
+  const svg = render(data);
+  const holes = [...svg.matchAll(/data-part="hole" cx="([\d.]+)" cy="([\d.]+)"/g)];
+  assert.equal(holes.length, 1);
+  const { segments, boxes } = readFigure(svg);
+  const axisX = segments.find((line) => line.part === 'y-axis')!.x1;
+  const axisY = segments.find((line) => line.part === 'x-axis')!.y1;
+  const center = (part: string, text: string, axis: 'x' | 'y') => {
+    const box = boxes.find((item) => item.part === part && item.text === text)!;
+    return axis === 'x' ? box.x + box.width / 2 : box.y + box.height / 2;
+  };
+  assert.ok(Math.abs(+holes[0][1] - center('x-tick', '1', 'x')) < 1 && axisX < +holes[0][1]);
+  assert.ok(Math.abs(+holes[0][2] - center('y-tick', '2', 'y')) < 1 && axisY > +holes[0][2]);
+  assert.match(coordinatePlaneProfile.describe(data), /không xác định tại x = 1/);
+  // Tiệm cận đứng và đầu mút tập xác định không phải chỗ khuyết.
+  for (const expression of ['1/x', '1/x^2', '\\sqrt{x}', '\\tan x', 'x^2']) {
+    assert.doesNotMatch(render({ ...data, curves: [{ kind: 'curve', expression }] }), /data-part="hole"/, expression);
+  }
+  assert.match(render({ ...data, curves: [{ kind: 'curve', expression: '\\frac{\\sin x}{x}' }] }), /data-part="hole"/);
+});
+
+test('rev-120 K1-20: mẫu biên không đặt tên đường thẳng cho đường gấp khúc', () => {
+  const bent = edge.curves.filter((curve) => curve.kind === 'data');
+  for (const curve of bent) assert.doesNotMatch(curve.label ?? '', /^(d|Δ)$/);
+  assert.equal(bent[0].label, 'y = |x|');
 });

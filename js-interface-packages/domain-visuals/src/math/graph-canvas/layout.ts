@@ -20,6 +20,9 @@ interface LayoutInput extends FrameSize {
 const mix = (a: Point2D, b: Point2D, part: number) => ({ x: a.x + (b.x - a.x) * part, y: a.y + (b.y - a.y) * part });
 const distance = (a: Point2D, b: Point2D) => Math.hypot(a.x - b.x, a.y - b.y);
 
+const turn = (a: Point2D, b: Point2D, c: Point2D) => Math.sign((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+const intersects = (a: Point2D, b: Point2D, c: Point2D, d: Point2D) => turn(a, b, c) !== turn(a, b, d) && turn(c, d, a) !== turn(c, d, b);
+
 /** Cung bậc hai từ tâm đỉnh này tới tâm đỉnh kia, đã cắt bớt phần nằm trong hai đỉnh. */
 function arcBetween(from: Point2D, to: Point2D, bend: number, radius: number) {
   const middle = mix(from, to, 0.5);
@@ -60,18 +63,29 @@ function layoutAt({ data, hasTitle, latex, width, height }: LayoutInput, labelSi
   let clear = spots.every((spot, i) => spots.slice(i + 1).every((other) => distance(spot, other) > radius * 2 + 16));
 
   const isPaired = ({ from, to }: GraphEdgeItem) => edges.some((other) => other.from === to && other.to === from);
+  /** Số cạnh không chung đỉnh (xét theo dây cung thẳng) mà đường này cắt qua. */
+  const crossingsOf = (edge: GraphEdgeItem, samples: readonly Point2D[]) =>
+    edges.filter((other) => {
+      if ([other.from, other.to].some((id) => id === edge.from || id === edge.to)) return false;
+      const [a, b] = [at(other.from), at(other.to)];
+      return samples.slice(1).some((spot, i) => intersects(samples[i], spot, a, b));
+    }).length;
   const arcs = edges.map((edge) => {
     const [from, to] = [at(edge.from), at(edge.to)];
     const others = spots.filter((spot) => spot !== from && spot !== to);
     // Hai cung ngược chiều cong về hai phía; cạnh vướng đỉnh khác thì vòng qua đỉnh đó.
-    const bends = isPaired(edge) ? [0.22, 0.36, 0.5, 0.7] : [0, 0.3, -0.3, 0.5, -0.5, 0.75, -0.75];
+    const bends = isPaired(edge) ? [0.22, 0.36, 0.5, 0.7] : [0, 0.25, -0.25, 0.3, -0.3, 0.5, -0.5, 0.75, -0.75];
     const tries = bends.map((bend) => {
       const arc = arcBetween(from, to, bend, radius);
       const samples = Array.from({ length: CURVE_STEPS + 1 }, (_, i) => arc.along(i / CURVE_STEPS));
       const passes = samples.every((spot) => others.every((other) => distance(spot, other) > radius + 6));
-      return { ...arc, bend, samples, passes, normal: (Math.atan2(to.x - from.x, -(to.y - from.y)) * 180) / Math.PI };
+      const inside = samples.every(({ x, y }) => x > 4 && y > top - 4 && x < width - 4 && y < height - 4);
+      return { ...arc, bend, samples, passes, inside, crossings: crossingsOf(edge, samples), normal: (Math.atan2(to.x - from.x, -(to.y - from.y)) * 180) / Math.PI };
     });
-    const chosen = tries.find(({ passes }) => passes);
+    // Cạnh phải vòng thì vòng về phía ít cắt cạnh khác, để trọng số không lọt vào giữa các cung khác.
+    const open = tries.filter(({ passes }) => passes);
+    const framed = open.filter(({ inside }) => inside);
+    const chosen = [...(framed.length ? framed : open)].sort((a, b) => a.crossings - b.crossings)[0];
     clear &&= chosen !== undefined;
     return chosen ?? tries[0];
   });
