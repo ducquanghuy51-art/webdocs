@@ -5,64 +5,40 @@ export type {
   LatexColorMap,
   LatexColorValue,
 } from './Latex';
-export {EquationSweep} from './EquationSweep';
-export type {EquationSweepProps, EquationSweepMode} from './EquationSweep';
-export {KineticText, segmentKineticText} from './KineticText';
-export type {
-  KineticTextProps,
-  KineticTextPreset,
-  KineticTextSplitBy,
-  KineticTextOrder,
-} from './KineticText';
-export {AnimatedNumber} from './AnimatedNumber';
-export type {AnimatedNumberProps, AnimatedNumberMode} from './AnimatedNumber';
+export {VideoRichMathText, parseRichMathTokens} from './VideoRichMathText';
+export type {VideoRichMathTextProps, RichMathToken, RichMathTokenKind} from './VideoRichMathText';
+export {VideoScientificNumber, buildScientificLatex} from './VideoScientificNumber';
+export type {VideoScientificNumberProps, ScientificNumberMode} from './VideoScientificNumber';
+export {VideoAnnotatedEquation} from './VideoAnnotatedEquation';
+export type {VideoAnnotatedEquationProps, VideoEquationAnnotation} from './VideoAnnotatedEquation';
+export {VideoEquationDerivation} from './VideoEquationDerivation';
+export type {VideoEquationDerivationProps, VideoDerivationStep} from './VideoEquationDerivation';
+export {VideoQuoteBlock} from './VideoQuoteBlock';
+export type {VideoQuoteBlockProps} from './VideoQuoteBlock';
 export {VideoHeading, VideoKicker, VideoBody, VideoCaption} from './VideoTypography';
 export type {VideoTextProps} from './VideoTypography';
-export {RichMathText, parseRichMathTokens} from './RichMathText';
+export {VideoEquationSweep} from './VideoEquationSweep';
+export type {VideoEquationSweepProps, VideoEquationSweepMode} from './VideoEquationSweep';
+export {VideoKineticText, segmentKineticText} from './VideoKineticText';
 export type {
-  RichMathTextProps,
-  RichMathToken,
-  RichMathTokenKind,
-  RichMathAnimation,
-} from './RichMathText';
-export {ScientificNumber, buildScientificLatex} from './ScientificNumber';
-export type {ScientificNumberProps, ScientificNumberMode} from './ScientificNumber';
-export {BulletRevealList} from './BulletRevealList';
+  VideoKineticTextProps,
+  VideoKineticTextPreset,
+  VideoKineticTextSplitBy,
+  VideoKineticTextOrder,
+} from './VideoKineticText';
+export {VideoAnimatedNumber} from './VideoAnimatedNumber';
+export type {VideoAnimatedNumberProps, VideoAnimatedNumberMode} from './VideoAnimatedNumber';
+export {VideoBulletRevealList} from './VideoBulletRevealList';
 export type {
-  BulletRevealListProps,
-  BulletListItem,
-  BulletListVariant,
-} from './BulletRevealList';
-export {AnnotatedEquation} from './AnnotatedEquation';
-export type {
-  AnnotatedEquationProps,
-  EquationTermAnnotation,
-} from './AnnotatedEquation';
-export {KaraokeCaption} from './KaraokeCaption';
-export type {KaraokeCaptionProps, KaraokeWordTiming} from './KaraokeCaption';
-export {InlineEmphasisText, parseEmphasisSegments} from './InlineEmphasisText';
-export type {
-  InlineEmphasisTextProps,
-  InlineEmphasisVariant,
-} from './InlineEmphasisText';
-export {RotatingText} from './RotatingText';
-export type {RotatingTextProps, RotatingTextTransition} from './RotatingText';
-export {TimecodeCounter, formatTimecode} from './TimecodeCounter';
-export type {TimecodeCounterProps, TimecodeMode} from './TimecodeCounter';
-export {
-  VideoRichMathText,
-  type VideoRichMathTextProps,
-} from './VideoRichMathText';
-export {
-  VideoScientificNumber,
-  type VideoScientificNumberProps,
-} from './VideoScientificNumber';
-export {
-  VideoAnnotatedEquation,
-  type VideoAnnotatedEquationProps,
-} from './VideoAnnotatedEquation';
-export {
-  VideoEquationDerivation,
-  type VideoEquationDerivationProps,
-  type VideoDerivationStep,
-} from './VideoEquationDerivation';
+  VideoBulletRevealListProps,
+  VideoBulletListItem,
+  VideoBulletListVariant,
+} from './VideoBulletRevealList';
+export {VideoKaraokeCaption} from './VideoKaraokeCaption';
+export type {VideoKaraokeCaptionProps, KaraokeWordTiming} from './VideoKaraokeCaption';
+export {VideoInlineEmphasisText, parseEmphasisSegments} from './VideoInlineEmphasisText';
+export type {VideoInlineEmphasisTextProps, VideoInlineEmphasisVariant} from './VideoInlineEmphasisText';
+export {VideoRotatingText} from './VideoRotatingText';
+export type {VideoRotatingTextProps, VideoRotatingTextTransition} from './VideoRotatingText';
+export {VideoTimecodeCounter, formatTimecode} from './VideoTimecodeCounter';
+export type {VideoTimecodeCounterProps, VideoTimecodeMode} from './VideoTimecodeCounter';

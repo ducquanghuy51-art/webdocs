@@ -9,7 +9,7 @@ import {
   type MotionTimingProps,
 } from '@lib/core';
 import {computeStageType} from '../../layouts/math/layoutMath';
-import {RichMathText} from '../typography/RichMathText';
+import {VideoRichMathText} from '../typography/VideoRichMathText';
 import {CALLOUT_TONE_LABELS, CalloutToneIcon} from './calloutTone';
 
 export type VideoCalloutVariant = 'accent-bar' | 'subtle' | 'outline';
@@ -98,7 +98,11 @@ export const VideoCallout: React.FC<VideoCalloutProps> = ({
       <div style={{flex: '1 1 0%', minWidth: 0, maxWidth: `${measureCh}ch`, textWrap: 'pretty'}}>
         {heading ? <div style={{fontWeight: 600, color: ink}}>{heading}</div> : null}
         {typeof children === 'string' ? (
-          <RichMathText content={children} fontSize={type.body} highlightColor={ink} animation="none" />
+          <VideoRichMathText
+            content={children}
+            animation="none"
+            style={{color: 'inherit', fontSize: 'inherit', ['--video-highlight' as string]: ink}}
+          />
         ) : (
           children
         )}

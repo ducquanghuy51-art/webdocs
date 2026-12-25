@@ -280,8 +280,8 @@ export const ScatterRegressionChartDemo: React.FC = () => (
       width={1100}
       height={660}
       title="Thí nghiệm con lắc đơn: Khảo sát T² theo chiều dài ℓ"
-      xLabelLatex="\\ell\\;(\\text{m})"
-      yLabelLatex="T^2\\;(\\text{s}^2)"
+      xLabelLatex="\ell\;(\text{m})"
+      yLabelLatex="T^2\;(\text{s}^2)"
       regression="linear"
       showConfidenceBand
       showResiduals

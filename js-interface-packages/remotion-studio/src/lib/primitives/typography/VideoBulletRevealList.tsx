@@ -1,47 +1,46 @@
 import React from 'react';
 import {
-  MIN_TEXT_PX,
   toRgba,
   useMotionProgress,
   useVideoTheme,
   type MotionTimingProps,
 } from '@lib/core';
-import {RichMathText} from './RichMathText';
+import {VideoRichMathText} from './VideoRichMathText';
+import {useBlockType} from './blockFrame';
+import type {TextSizeName} from '@webdocs/domain-visuals/contracts';
 
-export type BulletListVariant = 'bullet' | 'numbered' | 'check';
+export type VideoBulletListVariant = 'bullet' | 'numbered' | 'check';
 
-export interface BulletListItem {
+export interface VideoBulletListItem {
   id?: string;
   title: string;
   detail?: string;
   badge?: string;
 }
 
-export interface BulletRevealListProps extends MotionTimingProps {
-  items: readonly BulletListItem[];
-  variant?: BulletListVariant;
+export interface VideoBulletRevealListProps extends MotionTimingProps {
+  items: readonly VideoBulletListItem[];
+  variant?: VideoBulletListVariant;
   /** Index of the currently emphasized item (`undefined` = all equal). */
   activeIndex?: number;
   /** Opacity applied to non-active items when `activeIndex` is set (default `0.42`). */
   dimInactive?: number;
   staggerFrames?: number;
   gap?: number;
-  fontSize?: number;
-  accentColor?: string;
+  textSize?: TextSizeName;
   style?: React.CSSProperties;
 }
 
 const BulletRow: React.FC<{
-  item: BulletListItem;
+  item: VideoBulletListItem;
   index: number;
-  variant: BulletListVariant;
+  variant: VideoBulletListVariant;
   isActive: boolean;
   isDimmed: boolean;
   dimInactive: number;
   delayFrames: number;
   durationFrames: number;
-  fontSize: number;
-  accent: string;
+  textSize: TextSizeName;
 }> = ({
   item,
   index,
@@ -51,10 +50,11 @@ const BulletRow: React.FC<{
   dimInactive,
   delayFrames,
   durationFrames,
-  fontSize,
-  accent,
+  textSize,
 }) => {
-  const theme = useVideoTheme();
+  const {theme, type} = useBlockType();
+  const fontSize = type[textSize];
+  const accent = theme.colors.accent;
   const {progress} = useMotionProgress({
     delayFrames,
     durationFrames,
@@ -102,21 +102,20 @@ const BulletRow: React.FC<{
         {markerLabel}
       </div>
       <div style={{flex: 1, minWidth: 0}}>
-        <RichMathText
+        <VideoRichMathText
           content={item.title}
-          fontSize={fontSize}
+          textSize={textSize}
           lineHeight={1.4}
           animation="none"
           style={{fontWeight: isActive ? 600 : 400}}
         />
         {item.detail ? (
-          <RichMathText
+          <VideoRichMathText
             content={item.detail}
-            fontSize={Math.round(fontSize * 0.8)}
+            textSize="caption"
             lineHeight={1.45}
-            color={theme.colors.textSecondary}
             animation="none"
-            style={{marginTop: 4}}
+            style={{marginTop: 4, color: theme.colors.textSecondary}}
           />
         ) : null}
       </div>
@@ -127,23 +126,20 @@ const BulletRow: React.FC<{
 /**
  * Staggered key-points list supporting inline LaTeX and active-item spotlighting.
  */
-export const BulletRevealList: React.FC<BulletRevealListProps> = ({
+export const VideoBulletRevealList: React.FC<VideoBulletRevealListProps> = ({
   items,
   variant = 'numbered',
   activeIndex,
   dimInactive = 0.42,
   staggerFrames = 3,
   gap,
-  fontSize,
-  accentColor,
+  textSize = 'body',
   delayFrames = 0,
   durationFrames = 18,
   style,
 }) => {
   const theme = useVideoTheme();
   const resolvedGap = gap ?? theme.spacing[12];
-  const resolvedFontSize = fontSize ?? Math.max(MIN_TEXT_PX.body, 28);
-  const accent = accentColor ?? theme.colors.accent;
   const hasFocus = activeIndex !== undefined && activeIndex >= 0 && activeIndex < items.length;
 
   return (
@@ -167,8 +163,7 @@ export const BulletRevealList: React.FC<BulletRevealListProps> = ({
           dimInactive={dimInactive}
           delayFrames={delayFrames + idx * staggerFrames}
           durationFrames={durationFrames}
-          fontSize={resolvedFontSize}
-          accent={accent}
+          textSize={textSize}
         />
       ))}
     </div>

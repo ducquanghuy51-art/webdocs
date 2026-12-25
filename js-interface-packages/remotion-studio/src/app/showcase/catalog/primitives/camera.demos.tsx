@@ -8,7 +8,7 @@ import {
   ParallaxLayer,
   AuroraMeshBackdrop,
   DotGridBackdrop,
-  GlassSurface,
+  VideoSurfaceCard,
   Latex,
   CameraRig,
   AtmosphericVignette,
@@ -48,7 +48,7 @@ export const DepthParallaxStackDemo: React.FC = () => {
   justifyContent: 'center',
   }}
           >
-            <GlassSurface elevation="lg" padding={48} borderRadius={26} sheen sheenMode="loop">
+            <VideoSurfaceCard elevation="lg" padding={48} radius="lg" sheen sheenMode="loop">
               <div style={{display: 'flex',
   flexDirection: 'column',
   gap: 16,
@@ -64,11 +64,11 @@ export const DepthParallaxStackDemo: React.FC = () => {
                   DepthParallaxStack &amp; ParallaxLayer
                 </div>
                 <Latex
-                  latex="\\Delta x(z) = \\Delta x_{\\text{cam}} \\cdot \\frac{f}{f - z}"
+                  latex="\Delta x(z) = \Delta x_{\text{cam}} \cdot \frac{f}{f - z}"
                   fontSize={36}
                 />
               </div>
-            </GlassSurface>
+            </VideoSurfaceCard>
           </div>
         </ParallaxLayer>
 
@@ -84,29 +84,28 @@ export const DepthParallaxStackDemo: React.FC = () => {
             <div style={{position: 'absolute',
   top: 148,
   right: 165}}>
-              <GlassSurface
+              <VideoSurfaceCard
                 elevation="floating"
                 padding={20}
-                borderRadius={16}
-                borderColor={theme.colors.accent}
+                radius="md"
               >
                 <div style={{fontSize: 22,
   fontWeight: 600,
   color: theme.colors.textPrimary}}>
                   Foreground Layer · z = +190px
                 </div>
-              </GlassSurface>
+              </VideoSurfaceCard>
             </div>
             <div style={{position: 'absolute',
   bottom: 156,
   left: 160}}>
-              <GlassSurface elevation="md" padding={18} borderRadius={14}>
+              <VideoSurfaceCard elevation="md" padding={18} radius="md">
                 <div style={{fontSize: 20,
   fontWeight: 600,
   color: theme.colors.tones.success.ink}}>
                   preserveSize=true · 0px static distortion
                 </div>
-              </GlassSurface>
+              </VideoSurfaceCard>
             </div>
           </div>
         </ParallaxLayer>
@@ -163,23 +162,22 @@ export const CameraRigDemo: React.FC = () => {
               <div style={{position: 'absolute',
   left: 160,
   top: 140}}>
-                <GlassSurface elevation="md" padding={28} borderRadius={18}>
+                <VideoSurfaceCard elevation="md" padding={28} radius="lg">
                   <div style={{fontSize: 30,
   fontWeight: 600,
   color: theme.colors.textPrimary}}>
                     CameraRig · Pan,
   Zoom &amp; Impact Shake
                   </div>
-                </GlassSurface>
+                </VideoSurfaceCard>
               </div>
               <div style={{position: 'absolute',
   left: 1120,
   top: 240}}>
-                <GlassSurface
+                <VideoSurfaceCard
                   elevation="lg"
                   padding={32}
-                  borderRadius={20}
-                  borderColor={theme.colors.accent}
+                  radius="lg"
                 >
                   <div style={{display: 'flex',
   flexDirection: 'column',
@@ -189,18 +187,17 @@ export const CameraRigDemo: React.FC = () => {
   color: theme.colors.accent}}>
                       Focus Target A · t = 1.5s (1.75×)
                     </div>
-                    <Latex latex="F = m\\frac{dv}{dt}" fontSize={38} />
+                    <Latex latex="F = m\frac{dv}{dt}" fontSize={38} />
                   </div>
-                </GlassSurface>
+                </VideoSurfaceCard>
               </div>
               <div style={{position: 'absolute',
   left: 320,
   top: 610}}>
-                <GlassSurface
+                <VideoSurfaceCard
                   elevation="lg"
                   padding={32}
-                  borderRadius={20}
-                  borderColor={theme.colors.tones.success.ink}
+                  radius="lg"
                 >
                   <div style={{display: 'flex',
   flexDirection: 'column',
@@ -210,9 +207,9 @@ export const CameraRigDemo: React.FC = () => {
   color: theme.colors.tones.success.ink}}>
                       Focus Target B · t = 3.5s (1.55×)
                     </div>
-                    <Latex latex="\\Delta p = \\int_{t_1}^{t_2} F(t)\\, dt" fontSize={36} />
+                    <Latex latex="\Delta p = \int_{t_1}^{t_2} F(t)\, dt" fontSize={36} />
                   </div>
-                </GlassSurface>
+                </VideoSurfaceCard>
               </div>
             </div>
           </ParallaxLayer>
