@@ -283,7 +283,7 @@ export function UnifiedSceneView({
                         y={pos[1]}
                         fill={prim.fill ?? themeRes.spec.slots.ink}
                         fontSize={prim.fontSize ?? 12}
-                        textAnchor={prim.align ?? 'middle'}
+                        textAnchor={prim.align ?? 'start'}
                         fontWeight={textStyle.fontWeight === 'semibold' ? 600 : textStyle.fontWeight === 'medium' ? 500 : textStyle.fontWeight}
                         dominantBaseline={
                           textStyle.baseline === 'middle' ? 'central' : textStyle.baseline === 'top' ? 'hanging' : undefined

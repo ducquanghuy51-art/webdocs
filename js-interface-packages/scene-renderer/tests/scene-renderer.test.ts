@@ -560,3 +560,31 @@ test('text có rotationDeg được xoay quanh điểm neo', async () => {
   const markup = renderToStaticMarkup(React.createElement(UnifiedSceneView, { scene }));
   assert.match(markup, /transform="rotate\(-90 30 198\)"/);
 });
+
+test('text không khai align được canh trái, cả SVG lẫn lớp LaTeX', async () => {
+  const React = await import('react');
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const { UnifiedSceneView } = await import('../src/UnifiedSceneView');
+  const { extractLatexOverlays } = await import('../src/latex-overlay');
+
+  const base = buildSampleScene() as unknown as SceneIR;
+  const scene: SceneIR = {
+    ...base,
+    layers: [
+      {
+        kind: 'primitives',
+        id: 'labels',
+        visible: true,
+        primitives: [
+          { kind: 'text', id: 'plain', at: [1, 1], text: 'A' },
+          { kind: 'text', id: 'math', at: [2, 2], text: 'B', latex: 'B' },
+        ] as SceneIR['layers'][number]['primitives'],
+      },
+    ],
+  };
+
+  const markup = renderToStaticMarkup(React.createElement(UnifiedSceneView, { scene }));
+  assert.match(markup, /text-anchor="start"/);
+  assert.doesNotMatch(markup, /text-anchor="middle"/);
+  assert.deepEqual(extractLatexOverlays(scene, { width: 400, height: 300, padding: 40 }).map((item) => item.align), ['start']);
+});

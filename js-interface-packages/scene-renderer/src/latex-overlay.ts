@@ -47,7 +47,7 @@ export function extractLatexOverlays(
           yPx,
           xPercent: (xPx / Math.max(1, totalWidth)) * 100,
           yPercent: (yPx / Math.max(1, totalHeight)) * 100,
-          align: prim.align ?? 'middle',
+          align: prim.align ?? 'start',
         });
         idx += 1;
       }

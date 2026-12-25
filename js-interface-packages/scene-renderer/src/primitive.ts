@@ -64,9 +64,8 @@ export function normalizePrimitive(raw: object, scene: SceneIR): ScenePrimitive 
 
   if (prim.kind === 'text') {
     prim.fill = (typeof prim.fill === 'string' ? prim.fill : undefined) ?? prim.color;
-    prim.align ??= prim.anchor ?? prim.textAnchor ??
-      // Hai gói này canh trái khi không khai, giống driver SVG của chúng.
-      (scene.packageId === 'fastthermodynamics' || scene.packageId === 'fastappliedchemistry' ? 'start' : undefined);
+    // Canh trái khi không khai, giống driver SVG của mọi gói tính toán.
+    prim.align ??= prim.anchor ?? prim.textAnchor ?? 'start';
   }
 
   return prim as unknown as ScenePrimitive;
