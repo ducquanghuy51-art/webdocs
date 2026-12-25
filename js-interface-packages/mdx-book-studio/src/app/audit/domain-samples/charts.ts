@@ -6,13 +6,13 @@ export const CHARTS_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
     ],
   },
   HistogramView: {
-    bins: [{ label: "0-2", count: 3 }, { label: "2-4", count: 8 }, { label: "4-6", count: 14 }, { label: "6-8", count: 9 }],
+    bins: [{ from: 0, to: 2, count: 3 }, { from: 2, to: 4, count: 8 }, { from: 4, to: 6, count: 14 }, { from: 6, to: 8, count: 9 }],
   },
   ScatterRegressionView: {
     points: [{ x: 1, y: 2.1 }, { x: 2, y: 3.9 }, { x: 3, y: 6.2 }, { x: 4, y: 8.0 }],
-    slope: 1.98,
-    intercept: 0.1,
-    rSquared: 0.996,
+    slope: 2,
+    intercept: 0.05,
+    rSquared: 0.998,
   },
   BarChartView: { bars: [{ label: "Q1", value: 42 }, { label: "Q2", value: 68 }, { label: "Q3", value: 55 }] },
   LineChartView: {

@@ -268,7 +268,7 @@ describe("Kiểm tra schema từng component của <DomainFigure>", () => {
       ["BookTitrationBench", <BookTitrationBench key="17" points={[{ volumeMl: 0, ph: 1 }, { volumeMl: 25, ph: 7 }]} />],
       ["BookElectrochemicalCell", <BookElectrochemicalCell key="18" anodeLabel="Zn" cathodeLabel="Cu" />],
       ["BookBoxPlot", <BookBoxPlot key="19" groups={[{ label: "A", min: 1, q1: 2, median: 3, q3: 4, max: 5 }]} />],
-      ["BookHistogram", <BookHistogram key="20" bins={[{ label: "0-5", count: 3 }]} />],
+      ["BookHistogram", <BookHistogram key="20" bins={[{ from: 0, to: 5, count: 3 }]} />],
       ["BookScatterRegression", <BookScatterRegression key="21" points={[{ x: 1, y: 2 }]} />],
       ["BookBarChart", <BookBarChart key="22" bars={[{ label: "A", value: 10 }]} />],
       ["BookLineChart", <BookLineChart key="23" series={[{ label: "S1", points: [{ x: 0, y: 1 }] }]} />],

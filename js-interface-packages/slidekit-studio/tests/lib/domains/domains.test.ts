@@ -127,7 +127,7 @@ test('all 26 Slide* domain components render cleanly via SSR renderToStaticMarku
     [
       'SlideHistogram',
       React.createElement(SlideHistogram, {
-        bins: [{ label: '0-5', count: 3 }],
+        bins: [{ from: 0, to: 5, count: 3 }],
       }),
     ],
     [

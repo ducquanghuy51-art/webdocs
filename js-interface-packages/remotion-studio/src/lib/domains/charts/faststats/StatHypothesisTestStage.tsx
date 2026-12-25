@@ -26,9 +26,9 @@ export interface StatHypothesisTestStageProps extends MotionTimingProps {
 export const StatHypothesisTestStage: React.FC<StatHypothesisTestStageProps> = ({
   title = 'Kiểm định Giả thuyết Thống kê',
   tailMode = 'two-tailed',
-  criticalValue = 1.96,
+  criticalValue,
   observedStat,
-  pValue = 0.014,
+  pValue,
   alpha = 0.05,
   width = 880,
   height = 500,
