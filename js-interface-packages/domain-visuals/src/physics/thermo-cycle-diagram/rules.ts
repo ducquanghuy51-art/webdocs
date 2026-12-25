@@ -1,16 +1,28 @@
 import type { ContractIssue } from '../../contracts/checks.js';
 import { MIN_CURVE_POINTS } from '../../contracts/science.js';
 import type { ScienceRule } from '../../contracts/domain-visual.js';
-import { PROCESS_NAMES, cycleWork, legsOf, mismatchOf, pressureAt } from './model.js';
+import { formatNumberVi } from '../shared/quantity-text.js';
+import { PROCESS_NAMES, cycleWork, legsOf, misnamedCycle, mismatchOf, otherGammaLegs, pressureAt } from './model.js';
 import type { ThermoCycleDiagramData } from './types.js';
 
 type Rule = ScienceRule<ThermoCycleDiagramData>;
 
-const checkProcesses: Rule['check'] = (data) =>
-  legsOf(data).flatMap((leg, index) => {
+const checkProcesses: Rule['check'] = (data) => {
+  const issues = legsOf(data).flatMap((leg, index) => {
     const message = mismatchOf(leg);
     return message ? [{ path: `states[${index}].nextProcess`, message }] : [];
   });
+  if (issues.length > 0) return issues;
+  return otherGammaLegs(data).map(({ index, gamma }) => ({
+    path: `states[${index}].nextProcess`,
+    message: `Cùng một khối khí chỉ có một γ: quá trình đoạn nhiệt trước cho γ = ${formatNumberVi(gamma, 2)}, trạng thái cuối của quá trình này không khớp γ đó.`,
+  }));
+};
+
+const checkName: Rule['check'] = (data) => {
+  const message = misnamedCycle(data);
+  return message ? [{ path: 'cycleLabel', message }] : [];
+};
 
 const extent = (values: readonly number[]) => ({ min: Math.min(...values), max: Math.max(...values) });
 
@@ -95,6 +107,7 @@ export const thermoCycleDiagramRules: readonly Rule[] = [
     check: checkProcesses,
     checkDrawing: checkCurves,
   },
+  { id: 'named-cycle', statementVi: 'Tên chu trình (Carnot, Otto, Diesel…) đúng với các quá trình tạo nên nó.', check: checkName },
   {
     id: 'cycle-work',
     statementVi: 'Chu trình bao quanh một diện tích bằng độ lớn của công; cùng chiều kim đồng hồ thì khí sinh công (W > 0).',

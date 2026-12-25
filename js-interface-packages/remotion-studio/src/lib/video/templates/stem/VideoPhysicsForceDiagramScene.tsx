@@ -1,4 +1,5 @@
 import React from 'react';
+import { slidingInclineData } from '@webdocs/domain-visuals/physics';
 import { CANONICAL_TEMPLATE_SAMPLES } from '@webdocs/domain-visuals/templates';
 import {
   useRenderCapabilities,
@@ -20,13 +21,16 @@ export interface VideoPhysicsForceDiagramSceneProps extends VideoSceneTemplateBa
 }
 
 const SAMPLE = CANONICAL_TEMPLATE_SAMPLES['physics-force-diagram'];
-const PAYLOAD = (SAMPLE.domainPayload ?? {}) as {
-  objectLabel?: string;
-  vectors?: readonly { label: string; angleDeg: number; magnitude: number }[];
-};
+
+/** Dòng liệt kê lấy từ chính bộ số của hình, ví dụ "Phản lực N = 42,4 N". */
+const forceLines = ({ vectors = [] }: ReturnType<typeof slidingInclineData>) =>
+  vectors.map(
+    ({ label, symbolLatex = '', valueLabel, unit }) =>
+      `${label.replace(/^Lực ma sát.*/, 'Ma sát')} ${symbolLatex.replace('F_{\\text{ms}}', 'F_ms')} = ${valueLabel} ${unit}`,
+  );
 
 export const VideoPhysicsForceDiagramScene: React.FC<VideoPhysicsForceDiagramSceneProps> = ({
-  forces = ['Phản lực N = 42.4 N', 'Trọng lực P = 49.0 N', 'Ma sát F_ms = 8.5 N', 'Gia tốc a = 3.20 m/s²'],
+  forces: customForces,
   inclineDeg = 30,
   maxItems,
   delayFrames = 0,
@@ -39,6 +43,8 @@ export const VideoPhysicsForceDiagramScene: React.FC<VideoPhysicsForceDiagramSce
   const { reducedMotion } = useRenderCapabilities();
   const stage = useStageContext();
   const { isPortrait } = stage;
+  const diagram = slidingInclineData(inclineDeg);
+  const forces = customForces ?? forceLines(diagram);
   const visibleForces = maxItems !== undefined ? forces.slice(0, Math.max(1, maxItems)) : forces;
   const overflowCount = Math.max(0, forces.length - visibleForces.length);
   return (
@@ -74,18 +80,9 @@ export const VideoPhysicsForceDiagramScene: React.FC<VideoPhysicsForceDiagramSce
           }}
         >
           <VideoForceVector
-            bodyLabel={PAYLOAD.objectLabel ?? 'm = 2kg'}
-            vectors={
-              PAYLOAD.vectors ?? [
-                { label: 'P', angleDeg: -90, magnitude: 100 },
-                { label: 'N', angleDeg: 90, magnitude: 86 },
-                { label: 'F_ms', angleDeg: 180, magnitude: 35 },
-                { label: 'F_k', angleDeg: 0, magnitude: 75 },
-              ]
-            }
+            {...diagram}
             width={460}
             height={260}
-            showResultant
           />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

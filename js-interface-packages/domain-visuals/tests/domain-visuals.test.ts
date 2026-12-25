@@ -153,7 +153,7 @@ test('all 8 additional compute adapters produce schema-valid props and render cl
       { label: '2', V: 6, p: 4 },
       { label: '3', V: 6, p: 1 },
     ],
-    label: 'Carnot',
+    label: 'Chu trình ba quá trình',
   });
   assert.equal(validateDomainVisualData('ThermoCycleDiagramView', thermo as unknown as Record<string, unknown>).ok, true);
   assert.ok(renderToStaticMarkup(React.createElement(ThermoCycleDiagramView, thermo)).includes('<svg'));

@@ -5,6 +5,8 @@ export const MAX_LEVELS = 8;
 export const MAX_TRANSITIONS = 8;
 /** Tích hc tính bằng eV·m. */
 export const HC = 1.239842e-6;
+/** Hằng số Planck (eV·s). */
+export const PLANCK = 4.135668e-15;
 
 /** Năng lượng photon hf = |E đầu − E cuối| (eV). */
 export const photonEnergy = ({ levels }: EnergyLevelData, { fromIndex, toIndex }: EnergyLevelTransition) =>

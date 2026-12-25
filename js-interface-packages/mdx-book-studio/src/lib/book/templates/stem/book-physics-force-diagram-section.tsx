@@ -1,5 +1,5 @@
 import { CANONICAL_TEMPLATE_SAMPLES } from "@webdocs/domain-visuals/templates";
-import { BookForceVector } from "../../../domains/index.ts";
+import { BookForceVector, type BookForceVectorProps } from "../../../domains/index.ts";
 import { BookRichMathText } from "../../../primitives/typography/index.ts";
 import { useBookTheme } from "../../themes/book-theme.tsx";
 import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
@@ -10,10 +10,7 @@ export interface BookPhysicsForceDiagramSectionProps extends BookSectionTemplate
 }
 
 const SAMPLE = CANONICAL_TEMPLATE_SAMPLES["physics-force-diagram"];
-const PAYLOAD = (SAMPLE.domainPayload ?? {}) as {
-  objectLabel?: string;
-  vectors?: readonly { label: string; angleDeg: number; magnitude: number }[];
-};
+const PAYLOAD = SAMPLE.domainPayload as unknown as BookForceVectorProps;
 
 export function BookPhysicsForceDiagramSection(props: BookPhysicsForceDiagramSectionProps) {
   const theme = useBookTheme();
@@ -38,18 +35,9 @@ export function BookPhysicsForceDiagramSection(props: BookPhysicsForceDiagramSec
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 1fr)", gap: 16, alignItems: "center" }}>
         <div style={{ display: "flex", justifyContent: "center" }}>
           <BookForceVector
-            bodyLabel={PAYLOAD.objectLabel ?? "m = 2kg"}
-            vectors={
-              PAYLOAD.vectors ?? [
-                { label: "P", angleDeg: -90, magnitude: 100 },
-                { label: "N", angleDeg: 90, magnitude: 86 },
-                { label: "F_ms", angleDeg: 180, magnitude: 35 },
-                { label: "F_k", angleDeg: 0, magnitude: 75 },
-              ]
-            }
+            {...PAYLOAD}
             width={360}
             height={250}
-            showResultant
           />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>

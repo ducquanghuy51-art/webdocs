@@ -3,6 +3,7 @@ import { formatNumberVi, readMeasure } from '../shared/quantity-text.js';
 import type { SpringOscillatorData } from './types.js';
 
 export const MAX_LABEL = 24;
+export const MAX_UNIT = 6;
 /** Chu kì thường đã làm tròn (ví dụ lấy π² ≈ 10). */
 export const PERIOD_TOLERANCE = 0.01;
 
@@ -18,5 +19,8 @@ export function periodFromLabels({ massLabel, springConstantLabel }: SpringOscil
   return 2 * Math.PI * Math.sqrt(mass.value / 1000 / stiffness.value);
 }
 
+/** Đại lượng dài kèm đơn vị của biên độ. */
+export const withUnit = (text: string, { unit }: SpringOscillatorData) => (unit ? `${text} ${unit}` : text);
+
 export const positionText = (data: SpringOscillatorData, time: number) =>
-  formatNumberVi(displacementAt(data, time), data.amplitude < 1 ? 3 : 2);
+  withUnit(formatNumberVi(displacementAt(data, time), data.amplitude < 1 ? 3 : 2), data);

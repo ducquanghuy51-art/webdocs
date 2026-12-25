@@ -92,7 +92,9 @@ export function parseQuantity(input: string): readonly TextRun[] {
     if (rest[0] === '_' || rest[0] === '^') {
       const word = /^[_^](\p{L}{2,}|\d+)/u.exec(rest);
       const [inner, end] = word ? [word[1], at + word[0].length] : readGroup(text, at + 1);
-      push({ text: plainText(parseQuantity(inner)), script: rest[0] === '_' ? 'sub' : 'sup' });
+      // Số mũ là biểu thức nên đại lượng trong đó vẫn in nghiêng; chỉ số dưới là tên, in đứng.
+      if (rest[0] === '^') parseQuantity(inner).forEach((run) => push({ ...run, script: 'sup' }));
+      else push({ text: plainText(parseQuantity(inner)), script: 'sub' });
       at = end;
       continue;
     }
@@ -151,7 +153,7 @@ const escapeText = (text: string) => text.replace(/[%#&$_]/g, '\\$&');
 
 export function runsToLatex(runs: readonly TextRun[]): string {
   return runs
-    .map(({ text, script, italic, vector }) => {
+    .map(({ text, script, italic, vector }, index) => {
       const body = [...text.matchAll(/[\p{L}\u00a0 ]+|[^\p{L}\u00a0 ]/gu)]
         .map(([piece]) => {
           const symbols = [...piece].map((char) => LATEX_OF[char] ?? undefined);
@@ -165,7 +167,10 @@ export function runsToLatex(runs: readonly TextRun[]): string {
         })
         .join('');
       if (vector) return `\\vec{${body}}`;
-      return script ? `${script === 'sub' ? '_' : '^'}{${body}}` : body;
+      if (!script) return body;
+      // Nhiều đoạn cùng chỉ số gộp trong một cặp ngoặc.
+      const open = runs[index - 1]?.script === script ? '' : `${script === 'sub' ? '_' : '^'}{`;
+      return `${open}${body}${runs[index + 1]?.script === script ? '' : '}'}`;
     })
     .join('')
     // KaTeX đã tự chừa khoảng hở quanh dấu quan hệ.
@@ -184,7 +189,7 @@ export function quantityWidth(runs: readonly TextRun[], fontSize: number, minSiz
 }
 
 const PREFIXES: Readonly<Record<string, number>> = {
-  '': 1, G: 1e9, M: 1e6, k: 1e3, m: 1e-3, µ: 1e-6, μ: 1e-6, n: 1e-9, p: 1e-12,
+  '': 1, P: 1e15, T: 1e12, G: 1e9, M: 1e6, k: 1e3, m: 1e-3, µ: 1e-6, μ: 1e-6, n: 1e-9, p: 1e-12,
 };
 
 export interface MeasuredValue {
@@ -196,17 +201,29 @@ export interface MeasuredValue {
   readonly rounding: number;
 }
 
-/** Đọc số kèm đơn vị trong nhãn: `2,2 kΩ`, `hν = 10.2 eV`. Không đọc được thì trả về `undefined`. */
+/** Đọc số kèm đơn vị trong nhãn: `2,2 kΩ`, `hν = 10.2 eV`, `1,2·10⁻⁷ m`. Không đọc được thì trả về `undefined`. */
 export function readMeasure(label: string, units: readonly string[]): MeasuredValue | undefined {
-  const text = plainText(parseQuantity(label)).replace(/\u00a0/g, ' ');
+  const text = parseQuantity(label)
+    // Giữ dấu mũ của lũy thừa 10 để "10⁷" không bị đọc thành "107".
+    .map(({ text: piece, script }) => (script === 'sup' && /^[−+-]?\d+$/.test(piece) ? `^${piece}` : piece))
+    .join('')
+    .replace(/\u00a0/g, ' ');
   const unitPattern = units.join('|');
-  const match = new RegExp(`([−-]?)(\\d+(?:,(\\d+))?)\\s*([GMkmµμnp]?)(${unitPattern})(?!\\p{L})`, 'u').exec(text);
+  const match = new RegExp(
+    `([−-]?)(\\d+(?:,(\\d+))?)(\\s*[·×.]\\s*10\\^[−+-]?\\d+|\\^[−+-]?\\d+)?\\s*([PTGMkmµμnp]?)(${unitPattern})(?!\\p{L})`,
+    'u',
+  ).exec(text);
   if (!match) return undefined;
-  const [, sign, digits, decimals = '', prefix, unit] = match;
-  const scale = PREFIXES[prefix] * (sign ? -1 : 1);
+  const [, sign, digits, decimals = '', power = '', prefix, unit] = match;
+  const number = Number(digits.replace(',', '.'));
+  const exponent = power ? Number(power.slice(power.indexOf('^') + 1).replace('−', '-')) : 0;
+  // "10⁷ Hz" không có phần định trị: chính số 10 là cơ số.
+  const bare = power.startsWith('^');
+  const value = bare ? number ** exponent : number * 10 ** exponent;
+  const unitScale = PREFIXES[prefix] * (sign ? -1 : 1);
   return {
-    value: Number(digits.replace(',', '.')) * scale,
+    value: value * unitScale,
     unit,
-    rounding: 0.5 * 10 ** -decimals.length * Math.abs(scale),
+    rounding: bare ? 0.5 * Math.abs(value * unitScale) : 0.5 * 10 ** (exponent - decimals.length) * Math.abs(unitScale),
   };
 }

@@ -44,3 +44,25 @@ test('chữ đủ cỡ, không đè, không tràn, kể cả khung thấp của 
   assertCleanFigure(SpringOscillatorView, profile, { ...base, ...labels }, { width: 560, height: 230, progress: 0.66 });
   assertCleanFigure(SpringOscillatorView, profile, { ...base, ...labels }, { width: 580, height: 240 });
 });
+
+test('K2-04: cửa sổ đồ thị đã trượt thì ghi mốc ở gốc trục thời gian', () => {
+  for (const [data, origin] of [[profile.samples.edge, '4T'], [{ amplitude: 0.05, period: 1, time: 7.25 }, '6T']] as const) {
+    const figure = draw(data);
+    const axis = figure.segments.find(({ part }) => part === 'time-axis')!;
+    const mark = figure.boxes.find(({ part, text }) => part === 'time-label' && text === origin);
+    assert.ok(mark, `thiếu mốc ${origin} ở gốc trục`);
+    assert.ok(Math.abs(mark.x - axis.x1) < 8, 'mốc phải nằm ở gốc trục');
+    assert.deepEqual(checkDrawnFigure(profile, data, figure), []);
+    const bare = figure.boxes.filter((box) => box !== mark);
+    assert.ok(checkDrawnFigure(profile, data, { ...figure, boxes: bare }).some(({ path }) => path === 'time-mark'));
+  }
+});
+
+test('K2-20: biên độ có đơn vị, li độ và trục x ghi đơn vị đó', () => {
+  const data = { amplitude: 4, period: 2, time: 0, unit: 'cm' };
+  assert.deepEqual(rejectedPaths(profile, data), []);
+  const text = draw(data).boxes.map((box) => box.text.replace(/\u00a0/g, ' ')).join('|');
+  assert.match(text, /x = 4 cm/);
+  assert.match(text, /x \(cm\)/);
+  for (const sample of [profile.samples.typical, profile.samples.edge]) assert.ok(sample.unit, 'mẫu phải ghi đơn vị');
+});

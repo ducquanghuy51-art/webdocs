@@ -8,11 +8,13 @@ import {
   type IssueList,
 } from '../../contracts/checks.js';
 import type { DomainFieldSpec } from '../../schemas/index.js';
-import { MAX_BODY_LABEL } from './model.js';
+import { MAX_BODY_LABEL, MAX_UNIT } from './model.js';
 
 export const collisionTrackSchema: readonly DomainFieldSpec[] = [
   { name: 'bodies', kind: 'array', required: true },
   { name: 'elastic', kind: 'boolean', required: false },
+  { name: 'massUnit', kind: 'string', required: false },
+  { name: 'velocityUnit', kind: 'string', required: false },
   { name: 'showMomentumBar', kind: 'boolean', required: false },
 ];
 
@@ -25,6 +27,12 @@ export function validateCollisionTrack(input: unknown): readonly ContractIssue[]
   expectKnownKeys(issues, input, '', KEYS);
   for (const name of ['elastic', 'showMomentumBar']) {
     if (input[name] !== undefined && typeof input[name] !== 'boolean') issues.push({ path: name, message: 'Cần true hoặc false.' });
+  }
+  for (const name of ['massUnit', 'velocityUnit']) {
+    const value = input[name];
+    if (value !== undefined && expectText(issues, value, name) && value.length > MAX_UNIT) {
+      issues.push({ path: name, message: `Đơn vị dài quá ${MAX_UNIT} chữ.` });
+    }
   }
   if (!expectList(issues, input.bodies, 'bodies', { min: 2, max: 2 })) return issues;
   input.bodies.forEach((body, index) => {

@@ -57,3 +57,16 @@ test('chữ đủ cỡ, không đè, không tràn', () => {
     assertCleanFigure(CollisionTrackView, profile, { ...data, showMomentumBar: true });
   }
 });
+
+test('K2-21: đại lượng có đơn vị, hai thanh động lượng có chú giải, dính nhau là va chạm mềm', () => {
+  const data = profile.samples.edge;
+  const figure = draw(data);
+  const text = figure.boxes.map((box) => box.text.replace(/\u00a0/g, ' ')).join('|');
+  assert.match(text, /m = 3500 kg/);
+  assert.match(text, /v = 4 m\/s/);
+  assert.match(text, /kg·m\/s/);
+  assert.match(text, /ΣK:[^|]*J/);
+  assert.deepEqual(figure.boxes.filter(({ part }) => part === 'momentum-legend').map(({ text: name }) => name), ['trước', 'sau']);
+  assert.match(text, /Va chạm mềm/);
+  assert.doesNotMatch(draw(profile.samples.typical).boxes.map((box) => box.text).join('|'), /mềm/);
+});
