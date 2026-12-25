@@ -1,81 +1,46 @@
 'use client';
 
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, type CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { computeContiguousLineRanges } from '../../core/animation/paths';
-import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { resolveSyntaxColor } from '@webdocs/scene-renderer/theme';
+import type { CorePrimitiveProps } from '@webdocs/domain-visuals/contracts';
+import { resolveSyntaxColor, withAlpha } from '@webdocs/scene-renderer/theme';
 import { useSlideTheme } from '../../core/tokens';
-import { resolveStepHighlightLines, tokenizeCodeLine, type LineHighlightSpec } from './utils';
+import { resolveStepHighlightLines, tokenizeCodeLine } from './utils';
+import { SlideBlockStep } from '../surfaces/slide-step';
 
-export interface CodeBlockProps {
-  /** Raw source code string. Leading/trailing blank lines are preserved as passed. */
-  code: string;
-  /** Optional language label (e.g., `typescript`, `python`, `sql`, `rust`, `bash`). */
-  language?: string;
-  /** Optional filename or title displayed in the code header bar. */
-  filename?: string;
-  /** 1-based lines to highlight statically (e.g., `[2, 3]` or `"2-4, 7"`). */
-  highlightLines?: LineHighlightSpec;
-  /**
-   * Optional map from StepContext step index (`1`, `2`, ...) to highlighted lines.
-   * Automatically registers the maximum step order with StepContext when inside SlideDeck.
-   */
-  stepHighlightMap?: Record<number, LineHighlightSpec>;
-  /** Enables pure-TS syntax token highlighting. Defaults to `true`. */
-  syntaxHighlight?: boolean;
-  /** Optional Magic Move shared-element identifier for `SlideMorphElement`. */
-  morphId?: string;
-  /** Enables the smooth spring-gliding `code-line-spotlight` bar across active line ranges. Defaults to `true`. */
-  enableSpotlight?: boolean;
-  /** Accent color for the gliding spotlight rail. Defaults to the theme accent. */
-  spotlightAccentColor?: string;
-  /** Shows tabular 1-based line numbers. Defaults to `true`. */
-  showLineNumbers?: boolean;
-  /** Starting line number offset. Defaults to `1`. */
-  startLine?: number;
-  /** Softly dims non-highlighted lines when at least one line is highlighted. Defaults to `true`. */
-  dimInactiveLines?: boolean;
-  /** Optional override to reveal full code without dimming (e.g. print/PDF mode). */
-  printMode?: boolean;
-  /** Style-neutral wrapper classes supplied by the consuming slide style. */
-  className?: string;
-  /** Optional header classes supplied by the consuming slide style. */
-  headerClassName?: string;
-  /** Optional classes applied to highlighted rows. */
-  highlightLineClassName?: string;
-}
+export type SlideCodeBlockProps = CorePrimitiveProps<'slide', 'CodeBlock'>;
 
 /**
- * Style-neutral source code primitive with pure-TS syntax highlighting, tabular line numbers,
- * line-range highlighting, smooth spring-gliding `code-line-spotlight`, and StepContext sync.
+ * Khối mã nguồn: tô cú pháp theo theme, đánh số dòng, nhấn dòng và dải sáng trượt theo bước.
  */
-export function CodeBlock({
+export function SlideCodeBlock({
   code,
+  title,
+  caption,
   language,
-  filename,
   highlightLines,
   stepHighlightMap,
   syntaxHighlight = true,
   morphId,
   enableSpotlight = true,
-  spotlightAccentColor,
   showLineNumbers = true,
   startLine = 1,
   dimInactiveLines = true,
-  printMode: printModeProp,
+  stepSync,
+  activeStep,
+  printMode,
   className = '',
+  style,
   headerClassName = '',
   highlightLineClassName = '',
-}: CodeBlockProps) {
-  const { currentStep, registerStep, isWithinDeck, printMode: contextPrintMode } = useSlideStep();
+}: SlideCodeBlockProps) {
+  const { currentStep, registerStep, isWithinDeck, printMode: deckPrintMode } = useSlideStep();
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
-
+  const effectivePrintMode = Boolean(printMode ?? deckPrintMode);
   const theme = useSlideTheme();
-
-  const resolvedAccent = spotlightAccentColor ?? theme.colors.accent;
+  const accent = theme.colors.accent;
 
   const maxStepInMap = useMemo(() => {
     if (!stepHighlightMap) return 0;
@@ -104,12 +69,12 @@ export function CodeBlock({
   const activeLines = useMemo(
     () =>
       resolveStepHighlightLines(
-        currentStep,
-        highlightLines,
-        stepHighlightMap,
+        activeStep ?? currentStep,
+        highlightLines as number[] | string | undefined,
+        stepHighlightMap as Record<number, number[] | string> | undefined,
         effectivePrintMode,
       ),
-    [currentStep, highlightLines, stepHighlightMap, effectivePrintMode],
+    [activeStep, currentStep, highlightLines, stepHighlightMap, effectivePrintMode],
   );
 
   const contiguousBands = useMemo(
@@ -131,7 +96,9 @@ export function CodeBlock({
     color: theme.colors.textPrimary,
     borderRadius: `${theme.radius.md}px`,
     fontFamily: theme.fonts.mono,
-  };
+    fontSize: theme.textSizes.code,
+    ...style,
+  } as CSSProperties;
 
   const headerStyle = {
     backgroundColor: theme.colors.surfaceElevated,
@@ -142,24 +109,20 @@ export function CodeBlock({
   const content = (
     <div
       data-testid="code-block"
-      data-primitive="code-block"
+      data-primitive="slide-code-block"
       data-syntax-highlight={syntaxHighlight ? 'true' : 'false'}
       data-highlighted-count={activeLines.size}
       data-spotlight-enabled={showSpotlightBar ? 'true' : 'false'}
       style={containerStyle}
-      className={`w-full overflow-hidden font-mono text-[13.5px] border ${className}`}
+      className={`w-full overflow-hidden border ${className}`}
     >
-      {(filename || language) && (
+      {(title || language) && (
         <div
-          style={headerStyle}
-          className={`flex items-center justify-between px-4 py-2 text-[12px] border-b ${headerClassName}`}
+          style={{ ...headerStyle, fontSize: theme.textSizes.figureLabel }}
+          className={`flex items-center justify-between gap-3 px-4 py-2 border-b ${headerClassName}`}
         >
-          <span className="font-medium truncate">{filename ?? ''}</span>
-          {language && (
-            <span className="tracking-[0.04em] text-[11px] shrink-0">
-              {language}
-            </span>
-          )}
+          <span className="font-medium truncate">{title ?? ''}</span>
+          {language && <span className="shrink-0">{language}</span>}
         </div>
       )}
 
@@ -189,8 +152,8 @@ export function CodeBlock({
               }
               className="pointer-events-none absolute left-0 right-0 z-0"
               style={{
-                background: `linear-gradient(90deg, ${resolvedAccent}22 0%, ${resolvedAccent}0D 74%, transparent 100%)`,
-                boxShadow: `inset 2.5px 0 0 0 ${resolvedAccent}`,
+                background: `linear-gradient(90deg, ${withAlpha(accent, 0.14)} 0%, ${withAlpha(accent, 0.05)} 74%, transparent 100%)`,
+                boxShadow: `inset 3px 0 0 0 ${accent}`,
               }}
             />
           )}
@@ -261,16 +224,26 @@ export function CodeBlock({
           })}
         </code>
       </pre>
+
+      {caption && (
+        <div
+          style={{
+            borderColor: theme.colors.border,
+            color: theme.colors.textSecondary,
+            fontFamily: theme.fonts.body,
+            fontSize: theme.textSizes.caption,
+          }}
+          className="px-4 py-2 border-t"
+        >
+          {caption}
+        </div>
+      )}
     </div>
   );
 
-  if (morphId) {
-    return (
-      <SlideMorphElement morphId={morphId} className="w-full">
-        {content}
-      </SlideMorphElement>
-    );
-  }
-
-  return content;
+  return (
+    <SlideBlockStep stepSync={stepSync} activeStep={activeStep} printMode={printMode} morphId={morphId}>
+      {content}
+    </SlideBlockStep>
+  );
 }

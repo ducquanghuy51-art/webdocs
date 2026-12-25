@@ -20,13 +20,7 @@ Object.assign(globalThis, {
 });
 
 const lib = await import('../src/lib');
-const { SlideAnnotatedEquation } = await import('../src/lib/primitives/typography/SlideAnnotatedEquation');
-const { SlideRichMathText } = await import('../src/lib/primitives/typography/SlideRichMathText');
-const { SlideScientificNumber } = await import('../src/lib/primitives/typography/SlideScientificNumber');
-const COMPONENTS = { ...lib, SlideAnnotatedEquation, SlideRichMathText, SlideScientificNumber } as unknown as Record<
-  string,
-  ComponentType<Record<string, unknown>>
->;
+const COMPONENTS = lib as unknown as Record<string, ComponentType<Record<string, unknown>>>;
 const { PRIMITIVE_REGISTRY, SLIDE_REGISTRY, SLIDE_TEMPLATE_REGISTRY, SlideThemeProvider } = lib;
 
 const DIAGRAM_NAMES = [
@@ -39,23 +33,8 @@ const DIAGRAM_NAMES = [
   'ConnectorAnnotation',
 ];
 
-/** Ba khối chữ và công thức chưa có trong danh mục. */
-const TYPOGRAPHY_SAMPLES: Record<string, Record<string, unknown>> = {
-  SlideAnnotatedEquation: {
-    title: 'Định luật II Newton',
-    latex: 'F = m a',
-    annotations: [
-      { id: 'f', label: 'Hợp lực', sublabel: 'đơn vị N', offsetPercent: 10, position: 'top' },
-      { id: 'a', label: 'Gia tốc', sublabel: 'm/s²', offsetPercent: 90, position: 'bottom' },
-    ],
-  },
-  SlideRichMathText: { content: 'Với **mọi** $x$ thì ==đúng== khi $$x^2 \\ge 0$$' },
-  SlideScientificNumber: { value: 6.02e23, unit: 'mol^{-1}', label: 'Số Avogadro' },
-};
-
 const SAMPLES = [
   ...PRIMITIVE_REGISTRY.map((entry) => [entry.componentName, entry.defaultProps as Record<string, unknown>] as const),
-  ...Object.entries(TYPOGRAPHY_SAMPLES),
 ];
 
 function renderPrimitive(name: string, props: Record<string, unknown>, theme: CanonicalThemeId): string {
@@ -109,7 +88,7 @@ for (const theme of CANONICAL_THEME_IDS) {
 test('mỗi primitive có màu khác nhau giữa bốn theme', () => {
   const same: string[] = [];
   for (const [name, props] of SAMPLES) {
-    if (['MathBlock', 'StepItem'].includes(name)) continue; // chỉ thừa hưởng màu của nơi chứa
+    if (['SlideMathBlock', 'StepItem'].includes(name)) continue; // chỉ thừa hưởng màu của nơi chứa
     const colorsOf = (theme: CanonicalThemeId) =>
       (renderPrimitive(name, props, theme).match(/#[0-9a-f]{6}\b|rgba?\([^)]*\)/gi) ?? []).join('|');
     // Nét mực chỉ dùng màu nhấn, mà Modern và Blueprint có chung màu nhấn.
