@@ -20,10 +20,11 @@ import {
   PRIMITIVE_GROUPS,
   STUDIO_NAV_ITEMS,
   TEMPLATE_BASE_PROP_NAMES,
-  TEMPLATE_DATA_FIELDS,
   TEMPLATE_FIELDS,
   TEMPLATE_GROUPS,
   TEMPLATE_IDS,
+  TEMPLATE_NATIVE_REASONS,
+  TEMPLATE_RESERVED_FIELDS,
   checkDomainVisualData,
   checkTemplateProps,
   domainVisualComponentName,
@@ -64,14 +65,15 @@ test('Từ điển thuộc tính: không khai hai lần, không có tên thừa,
   const used = new Set<string>();
   for (const id of TEMPLATE_IDS) {
     for (const medium of MEDIUMS) {
-      const { required, optional, anyOf } = templateFieldNames(medium, id);
+      const { required, optional } = templateFieldNames(medium, id);
+      const reserved = TEMPLATE_RESERVED_FIELDS[id][medium] ?? [];
       assertUnique([...TEMPLATE_BASE_PROP_NAMES[medium], ...required, ...optional], `${medium}/${id}`);
-      [...required, ...optional].forEach((name) => used.add(name));
-      assert.ok(required.length + anyOf.length > 0, `${medium}/${id} chưa có dữ liệu cốt lõi`);
-    }
-    const native: object = 'native' in TEMPLATE_DATA_FIELDS[id] ? TEMPLATE_DATA_FIELDS[id].native : {};
-    for (const reason of Object.values(native).flatMap((fields) => Object.values(fields as object))) {
-      assert.match(reason as string, /^.{10,}\.$/u, `${id}: lý do phải là một câu`);
+      [...required, ...optional, ...reserved].forEach((name) => used.add(name));
+      const reasons = TEMPLATE_NATIVE_REASONS[`${medium}/${id}`] ?? {};
+      for (const [name, reason] of Object.entries(reasons)) {
+        assert.ok((optional as readonly string[]).includes(name), `${medium}/${id} không có ${name}`);
+        assert.match(reason, /^.{10,}\.$/u, `${id}: lý do phải là một câu`);
+      }
     }
   }
   assert.deepEqual([...used].sort(), Object.keys(TEMPLATE_FIELDS).sort());
@@ -187,8 +189,8 @@ const SIGN_PROFILE: DomainVisualProfile<SignData> = {
     purposeVi: 'Thấy dấu của biểu thức trên từng khoảng.',
   },
   props: {
-    roots: { descriptionVi: 'Các nghiệm', validVi: 'danh sách số tăng dần' },
-    signs: { descriptionVi: 'Dấu trên từng khoảng', validVi: '"+" hoặc "-"' },
+    roots: { descriptionVi: 'Các nghiệm', validVi: 'danh sách số tăng dần', type: 'danh sách số', required: true },
+    signs: { descriptionVi: 'Dấu trên từng khoảng', validVi: '"+" hoặc "-"', type: 'danh sách dấu', required: true },
   },
   validate(input) {
     const issues: ContractIssue[] = [];
@@ -222,7 +224,10 @@ const SIGN_PROFILE: DomainVisualProfile<SignData> = {
   usage: {
     video: { mdx: '```sign```', jsx: '<VideoSignTable />' },
     slide: { mdx: '```sign```', jsx: '<SlideSignTable />' },
-    book: { mdx: '```sign```', jsx: '<BookSignTable />' },
+    book: {
+      mdx: `<DomainFigure domain="math" component="SignTableView" data='{"roots":[0],"signs":["-","+"]}' alt="Bảng xét dấu" />`,
+      jsx: '<BookSignTable />',
+    },
   },
 };
 
@@ -234,6 +239,18 @@ test('Hồ sơ hình: có đúng 9 phần, hồ sơ mẫu đạt, dữ liệu sa
     const result = checkDomainVisualData(SIGN_PROFILE, input);
     assert.ok(!result.ok && result.issues.length > 0, JSON.stringify(input));
   }
+});
+
+test('Hồ sơ hình: dữ liệu mẫu phải khớp tài liệu thuộc tính', () => {
+  const { signs: _, ...docs } = SIGN_PROFILE.props;
+  const undocumented = { ...SIGN_PROFILE, props: { ...docs, roots: { ...docs.roots, type: '' }, unit: { ...docs.roots } } };
+  assert.deepEqual(paths(validateDomainVisualProfile(undocumented)), [
+    'props.roots.type',
+    'samples.typical.signs',
+    'samples.typical.unit',
+    'samples.edge.signs',
+    'samples.edge.unit',
+  ]);
 });
 
 test('Hồ sơ hình thiếu hoặc tự mâu thuẫn thì bị nêu đúng chỗ', () => {
@@ -257,28 +274,31 @@ test('Hồ sơ hình thiếu hoặc tự mâu thuẫn thì bị nêu đúng ch�
     'samples.invalid',
     'reveal.100',
     'usage.book.jsx',
+    'usage.book.mdx',
   ]);
   assert.deepEqual(paths(validateDomainVisualProfile({ ...SIGN_PROFILE, rules: [] })), ['rules', 'samples.invalid']);
 });
 
 const AXIOM = { title: 'Giao hoán', latex: 'a + b = b + a' };
+const LONG_AXIOM = { title: 'Phân phối của nhân với cộng', latex: 'a(b + c) = ab + ac' };
 const AXIOMS_PROFILE: TemplateProfile<'video', 'property-axioms'> = {
   id: 'property-axioms',
   medium: 'video',
   purposeVi: 'Nắm các tính chất của phép cộng.',
   rules: { enterFrames: 30, holdFrames: 60, exitFrames: 15, reducedMotion: 'final-frame' },
-  fields: { axioms: 'Các tính chất', statement: 'Phát biểu chung', activeIndex: 'Tính chất đang nói tới' },
+  fields: { axioms: 'Các tính chất', activeIndex: 'Tính chất đang nói tới' },
   capacity: {
-    title: { characters: { min: 4, ideal: 24, max: 48 } },
-    axioms: { items: { min: 1, ideal: 3, max: 4 }, characters: { min: 4, ideal: 16, max: 40 } },
+    title: { characters: { min: 4, ideal: 24, max: 30 } },
+    subtitle: { characters: { min: 10, ideal: 40, max: 80 } },
+    axioms: { items: { min: 1, ideal: 3, max: 4 }, characters: { min: 4, ideal: 16, max: 30 } },
   },
   overflow: { strategy: 'split', noteVi: 'Quá bốn tính chất thì chia hai cảnh.' },
   focalPoint: { field: 'axioms', reasonVi: 'Công thức là nội dung cần nhớ.' },
   layout: 'grid',
   samples: {
-    typical: { title: 'Phép cộng', axioms: [AXIOM, AXIOM, AXIOM] },
+    typical: { title: 'Phép cộng số thực', axioms: [AXIOM, AXIOM, AXIOM] },
     shortest: { title: 'Phép cộng', axioms: [AXIOM] },
-    longest: { title: 'Phép cộng', axioms: [AXIOM, AXIOM, AXIOM, AXIOM] },
+    longest: { title: 'Phép cộng và phép nhân số', axioms: Array.from({ length: 4 }, () => LONG_AXIOM) },
   },
   docs: { mdx: 'x', jsx: '<VideoPropertyAxiomsScene />' },
 };
@@ -288,11 +308,12 @@ test('Hồ sơ template: mẫu đạt; thiếu sức chứa, giữ hình quá ng
   const broken: TemplateProfile<'video', 'property-axioms'> = {
     ...AXIOMS_PROFILE,
     rules: { ...AXIOMS_PROFILE.rules, holdFrames: 30 },
-    capacity: { axioms: { items: { min: 1, ideal: 5, max: 3 } } },
+    capacity: { axioms: { items: { min: 1, ideal: 5, max: 3 }, characters: { min: 4, ideal: 16, max: 30 } } },
     docs: { mdx: 'x', jsx: '<PropertyAxioms />' },
   };
   assert.deepEqual(paths(validateTemplateProfile(broken)), [
     'capacity.title',
+    'capacity.subtitle',
     'capacity.axioms.items',
     'rules.holdFrames',
     'samples.longest.axioms',
@@ -316,13 +337,13 @@ test('Props template: bắt tên cũ, thiếu trường, dấu $ trong LaTeX; kh
     'axioms[0].latex',
   ]);
   // Trường chỉ có ở slide thì video không nhận.
-  assert.deepEqual(paths(checkTemplateProps('video', 'system-architecture', { title: 'x', layers: [AXIOM], nodes: [] })), ['nodes']);
+  assert.deepEqual(paths(checkTemplateProps('video', 'system-architecture', { title: 'x', layers: ['Lexer'], nodes: [] })), ['nodes']);
   // Phải có hình, theo bất kỳ cách nào studio đó nhận.
   const lesson = { title: 'Hàm bậc ba', formulaLatex: 'x^3' };
-  assert.deepEqual(paths(checkTemplateProps('slide', 'function-analysis', lesson)), ['variationTable']);
-  assert.deepEqual(checkTemplateProps('slide', 'function-analysis', { ...lesson, fastCalcExpression: 'x^3' }), []);
+  const { formulaLatex: _, ...untitled } = lesson;
+  assert.deepEqual(paths(checkTemplateProps('slide', 'function-analysis', untitled)), ['variationTable']);
+  assert.deepEqual(checkTemplateProps('slide', 'function-analysis', { ...untitled, fastCalcExpression: 'x^3' }), []);
   assert.deepEqual(paths(checkTemplateProps('book', 'function-analysis', { ...lesson, anchorId: 'a', fastCalcExpression: 'x^3' })), [
-    'variationTable',
     'fastCalcExpression',
   ]);
   const code = { title: 'x', code: 'a\nb\nc\n', language: 'ts', codeNotes: [{ lines: '1', title: 'x' }] };
@@ -332,8 +353,9 @@ test('Props template: bắt tên cũ, thiếu trường, dấu $ trong LaTeX; kh
   );
 });
 
-test('Phép kiểm kiểu: tệp contracts.types.ts biên dịch sạch', () => {
-  const program = ts.createProgram([fileURLToPath(new URL('./contracts.types.ts', import.meta.url))], {
+test('Phép kiểm kiểu: hai tệp .types.ts biên dịch sạch', () => {
+  const files = ['./contracts.types.ts', './contracts-content.types.ts'].map((file) => fileURLToPath(new URL(file, import.meta.url)));
+  const program = ts.createProgram(files, {
     target: ts.ScriptTarget.ES2022,
     module: ts.ModuleKind.NodeNext,
     moduleResolution: ts.ModuleResolutionKind.NodeNext,

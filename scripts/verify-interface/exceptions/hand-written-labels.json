@@ -1,0 +1,13 @@
+{
+  "js-interface-packages/mdx-book-studio/src/app/BookStudioApp.tsx": {"số đếm examplesCount viết tay: 7":1},
+  "js-interface-packages/mdx-book-studio/src/app/catalog/primitives/index.ts": {"nhãn \"synced-100\" viết tay":1},
+  "js-interface-packages/mdx-book-studio/src/app/catalog/workbench-items.ts": {"nhãn \"synced-100\" viết tay":3},
+  "js-interface-packages/remotion-studio/src/App.tsx": {"số đếm ngăn compute viết tay: 2":1},
+  "js-interface-packages/remotion-studio/src/app/domains/canonical-domains.tsx": {"nhãn \"synced-100\" viết tay":1},
+  "js-interface-packages/remotion-studio/src/app/lab/motionRegistry.ts": {"số đếm \"16/16\" viết tay":1},
+  "js-interface-packages/remotion-studio/src/app/screens/componentLibraryWorkbench.tsx": {"nhãn \"synced-100\" viết tay":4},
+  "js-interface-packages/slidekit-studio/src/app/CatalogApp.tsx": {"số đếm ngăn compute viết tay: 2":1,"số đếm ngăn core viết tay: 4":1,"số đếm ngăn layouts viết tay: 5":1},
+  "js-interface-packages/slidekit-studio/src/app/screens/components/workbench-items.ts": {"nhãn \"synced-100\" viết tay":6},
+  "js-interface-packages/studio-shell/src/components/AgentsDocModal.tsx": {"số đếm \"48/48\" viết tay":1},
+  "js-interface-packages/studio-shell/src/components/StudioShellLayout.tsx": {"số đếm \"28/28\" viết tay":1,"số đếm \"48/48\" viết tay":1}
+}
