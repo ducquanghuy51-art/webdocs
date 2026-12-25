@@ -37,7 +37,8 @@ export class RemotionAdapter extends ShellAdapter {
     const box = await stage.boundingBox();
     // Thanh điều khiển chỉ hiện khi con trỏ nằm trong khung.
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    if (await pause.count()) await pause.click({ timeout: 2000 });
+    // Hình vẽ nặng làm nút không đứng yên đủ hai khung, nên gửi thẳng sự kiện thay vì chờ như người dùng.
+    if (await pause.count()) await pause.dispatchEvent('click');
     for (const at of part === 'example' ? [0.35, 0.65, 0.97] : [0.97]) {
       await page.mouse.click(box.x + 14 + (box.width - 28) * at, box.y + box.height - 16);
       await page.waitForTimeout(120);
