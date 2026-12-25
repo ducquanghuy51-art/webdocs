@@ -1,5 +1,5 @@
 import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { SvgFrame } from '../../svg-frame.js';
 import type { VariationSign } from '../shared/variation-sign.js';
@@ -43,7 +43,7 @@ export const VariationTableView: FC<VariationTableViewProps> = ({
   functionLabel = 'f(x)',
   highlightColumn,
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 720,
   height = 280,
@@ -53,7 +53,7 @@ export const VariationTableView: FC<VariationTableViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const arrowId = `${idPrefix ?? 'vt'}-arrow-${reactId}`;
@@ -106,13 +106,12 @@ export const VariationTableView: FC<VariationTableViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Variation table"
       className={className}
-      medium={medium}
     >
       <defs>
         <marker
@@ -124,7 +123,7 @@ export const VariationTableView: FC<VariationTableViewProps> = ({
           markerHeight="6"
           orient="auto-start-reverse"
         >
-          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.primary} />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.colors.accent} />
         </marker>
       </defs>
 
@@ -133,15 +132,15 @@ export const VariationTableView: FC<VariationTableViewProps> = ({
         y={yRow0}
         width={width - padX * 2}
         height={yBottom - yRow0}
-        fill={t.surface}
-        stroke={t.axis}
+        fill={t.colors.surface}
+        stroke={t.colors.axis}
         strokeWidth={1.5}
         rx={8}
       />
 
-      <line x1={padX + labelColW} y1={yRow0} x2={padX + labelColW} y2={yBottom} stroke={t.axis} strokeWidth={1.5} />
-      <line x1={padX} y1={yRow1} x2={width - padX} y2={yRow1} stroke={t.axis} strokeWidth={1.25} />
-      <line x1={padX} y1={yRow2} x2={width - padX} y2={yRow2} stroke={t.axis} strokeWidth={1.25} />
+      <line x1={padX + labelColW} y1={yRow0} x2={padX + labelColW} y2={yBottom} stroke={t.colors.axis} strokeWidth={1.5} />
+      <line x1={padX} y1={yRow1} x2={width - padX} y2={yRow1} stroke={t.colors.axis} strokeWidth={1.25} />
+      <line x1={padX} y1={yRow2} x2={width - padX} y2={yRow2} stroke={t.colors.axis} strokeWidth={1.25} />
 
       {typeof highlightColumn === 'number' && highlightColumn >= 0 && highlightColumn < count ? (
         <rect
@@ -149,15 +148,15 @@ export const VariationTableView: FC<VariationTableViewProps> = ({
           y={yRow0}
           width={Math.min(stepX * 0.72, 64)}
           height={yBottom - yRow0}
-          fill={t.accent}
+          fill={t.colors.highlight}
           fillOpacity={0.12}
           rx={4}
         />
       ) : null}
 
-      <SvgMathLabel x={padX + labelColW / 2} y={yRow0 + rowX / 2 + 5} text={variableLabel} fill={t.ink} fontSize={14} fontWeight={600} latexMode={latexMode} boxWidth={labelColW - 8} />
-      <SvgMathLabel x={padX + labelColW / 2} y={yRow1 + rowDeriv / 2 + 5} text={derivativeLabel} fill={t.ink} fontSize={14} fontWeight={600} latexMode={latexMode} boxWidth={labelColW - 8} />
-      <SvgMathLabel x={padX + labelColW / 2} y={yRow2 + rowY / 2 + 5} text={functionLabel} fill={t.ink} fontSize={14} fontWeight={600} latexMode={latexMode} boxWidth={labelColW - 8} />
+      <SvgMathLabel x={padX + labelColW / 2} y={yRow0 + rowX / 2 + 5} text={variableLabel} fill={t.colors.textPrimary} fontSize={14} fontWeight={600} latexMode={latexMode} boxWidth={labelColW - 8} />
+      <SvgMathLabel x={padX + labelColW / 2} y={yRow1 + rowDeriv / 2 + 5} text={derivativeLabel} fill={t.colors.textPrimary} fontSize={14} fontWeight={600} latexMode={latexMode} boxWidth={labelColW - 8} />
+      <SvgMathLabel x={padX + labelColW / 2} y={yRow2 + rowY / 2 + 5} text={functionLabel} fill={t.colors.textPrimary} fontSize={14} fontWeight={600} latexMode={latexMode} boxWidth={labelColW - 8} />
 
       {xValues.map((xv, i) => {
         const cx = xPos(i);
@@ -169,7 +168,7 @@ export const VariationTableView: FC<VariationTableViewProps> = ({
           <g key={`col-${i}`} opacity={p > 0.05 ? 1 : 0}>
             {isDivider ? (
               divSign === '||' ? (
-                <g stroke={t.axis} strokeWidth={1.5}>
+                <g stroke={t.colors.axis} strokeWidth={1.5}>
                   <line x1={cx - 2} y1={yRow1} x2={cx - 2} y2={yBottom} />
                   <line x1={cx + 2} y1={yRow1} x2={cx + 2} y2={yBottom} />
                 </g>
@@ -179,19 +178,19 @@ export const VariationTableView: FC<VariationTableViewProps> = ({
                   y1={yRow1}
                   x2={cx}
                   y2={yBottom}
-                  stroke={t.grid}
+                  stroke={t.colors.grid}
                   strokeDasharray="4 4"
                   strokeWidth={1}
                 />
               )
             ) : null}
-            <SvgMathLabel x={cx} y={yRow0 + rowX / 2 + 5} text={xv} fill={t.ink} fontSize={13} fontWeight={600} latexMode={latexMode} />
+            <SvgMathLabel x={cx} y={yRow0 + rowX / 2 + 5} text={xv} fill={t.colors.textPrimary} fontSize={13} fontWeight={600} latexMode={latexMode} />
             {isDivider ? (
-              <text x={cx} y={yRow1 + rowDeriv / 2 + 5} textAnchor="middle" fill={t.muted} fontSize={13} fontWeight={700}>
+              <text x={cx} y={yRow1 + rowDeriv / 2 + 5} textAnchor="middle" fill={t.colors.textSecondary} fontSize={13} fontWeight={700}>
                 {divSign}
               </text>
             ) : null}
-            <SvgMathLabel x={cx} y={cy} text={yText} fill={t.ink} fontSize={13} fontWeight={600} dominantBaseline="middle" latexMode={latexMode} haloColor={t.surface} />
+            <SvgMathLabel x={cx} y={cy} text={yText} fill={t.colors.textPrimary} fontSize={13} fontWeight={600} dominantBaseline="middle" latexMode={latexMode} haloColor={t.colors.surface} />
           </g>
         );
       })}
@@ -210,7 +209,7 @@ export const VariationTableView: FC<VariationTableViewProps> = ({
         const ay1 = y1 + (dy / len) * trim;
         const ax2 = x1 + (dx / len) * (trim + Math.max(0, len - trim * 2) * p);
         const ay2 = y1 + (dy / len) * (trim + Math.max(0, len - trim * 2) * p);
-        const signColor = sign === '+' ? t.primary : sign === '-' ? t.secondary : t.muted;
+        const signColor = sign === '+' ? t.colors.accent : sign === '-' ? t.colors.secondary : t.colors.textSecondary;
         const displaySign = sign === '-' ? '−' : sign;
 
         return (
@@ -231,7 +230,7 @@ export const VariationTableView: FC<VariationTableViewProps> = ({
                 y1={ay1}
                 x2={ax2}
                 y2={ay2}
-                stroke={t.primary}
+                stroke={t.colors.accent}
                 strokeWidth={2.2}
                 markerEnd={`url(#${arrowId})`}
               />

@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgFrame } from '../../svg-frame.js';
 import type { PieDonutChartViewProps } from './types.js';
 
@@ -9,7 +9,7 @@ export const PieDonutChartView: FC<PieDonutChartViewProps> = ({
   innerRadiusRatio = 0.52,
   centerLabel,
   theme,
-  tokens: overrides,
+  edition,
   progress,
   width = 520,
   height = 340,
@@ -17,7 +17,7 @@ export const PieDonutChartView: FC<PieDonutChartViewProps> = ({
   className,
   medium,
 }) => {
-  const t = resolveVisualTokens(theme, overrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const padT = title ? 48 : 20;
   const stacked = width < 380;
@@ -28,7 +28,7 @@ export const PieDonutChartView: FC<PieDonutChartViewProps> = ({
     : Math.min(width * 0.26, (height - padT - 30) * 0.44);
   const rIn = rOut * Math.max(0, Math.min(0.85, innerRadiusRatio));
   const total = Math.max(1e-6, slices.reduce((sum, s) => sum + Math.max(0, s.value), 0));
-  const palette = [t.primary, t.secondary, t.accent, t.highlight];
+  const palette = t.colors.series;
 
   const legendBaseX = stacked ? 24 : cx + rOut + 26;
   const legendCols = slices.length > 6 || stacked ? 2 : 1;
@@ -38,13 +38,12 @@ export const PieDonutChartView: FC<PieDonutChartViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Pie and donut chart"
       className={className}
-      medium={medium}
     >
       {slices.map((sl, i) => {
         const frac = Math.max(0, sl.value) / total;
@@ -67,14 +66,14 @@ export const PieDonutChartView: FC<PieDonutChartViewProps> = ({
             ? `M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${rOut} ${rOut} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} L ${ix1.toFixed(1)} ${iy1.toFixed(1)} A ${rIn} ${rIn} 0 ${large} 0 ${ix0.toFixed(1)} ${iy0.toFixed(1)} Z`
             : `M ${cx} ${cy} L ${x0.toFixed(1)} ${y0.toFixed(1)} A ${rOut} ${rOut} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z`;
         const col = sl.color ?? palette[i % palette.length];
-        return <path key={`slice-${i}`} d={d} fill={col} stroke={t.canvas} strokeWidth={1.6} />;
+        return <path key={`slice-${i}`} d={d} fill={col} stroke={t.colors.background} strokeWidth={1.6} />;
       })}
       {centerLabel && rIn > 20 ? (
         <text
           x={cx}
           y={cy + 5}
           textAnchor="middle"
-          fill={t.ink}
+          fill={t.colors.textPrimary}
           fontSize={14}
           fontWeight={800}
         >
@@ -91,7 +90,7 @@ export const PieDonutChartView: FC<PieDonutChartViewProps> = ({
         return (
           <g key={`leg-${i}`}>
             <rect x={lx} y={ly - 10} width={11} height={11} rx={3} fill={col} />
-            <text x={lx + 17} y={ly} fill={t.ink} fontSize={11.5} fontWeight={600}>
+            <text x={lx + 17} y={ly} fill={t.colors.textPrimary} fontSize={11.5} fontWeight={600}>
               {sl.label} ({pct}%)
             </text>
           </g>

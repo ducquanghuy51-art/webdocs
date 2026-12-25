@@ -1,5 +1,5 @@
 import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { SvgFrame, fmtNum } from '../../svg-frame.js';
 import type { ReactionKineticsPlotViewProps } from './types.js';
@@ -12,7 +12,7 @@ export const ReactionKineticsPlotView: FC<ReactionKineticsPlotViewProps> = ({
   halfLife,
   timeUnit = 's',
   theme,
-  tokens: overrides,
+  edition,
   progress,
   width = 560,
   height = 300,
@@ -22,7 +22,7 @@ export const ReactionKineticsPlotView: FC<ReactionKineticsPlotViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, overrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const arrowId = `${idPrefix ?? 'rk'}-arrow-${reactId}`;
@@ -35,30 +35,30 @@ export const ReactionKineticsPlotView: FC<ReactionKineticsPlotViewProps> = ({
   const maxC = Math.max(0.0001, ...all.map((pt) => pt.concentration));
   const toX = (v: number) => padL + (v / maxT) * (width - padL - padR);
   const toY = (v: number) => padT + ((maxC - v) / maxC) * (height - padT - padB);
-  const palette = [t.primary, t.accent, t.secondary, t.highlight];
+  const palette = t.colors.series;
 
   return (
-    <SvgFrame tokens={t} width={width} height={height} title={title} ariaLabel="Reaction kinetics plot" className={className} medium={medium}>
+    <SvgFrame theme={t} width={width} height={height} title={title} ariaLabel="Reaction kinetics plot" className={className}>
       <defs>
         <marker id={arrowId} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.axis} />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.colors.axis} />
         </marker>
       </defs>
       {[0, maxC / 2, maxC].map((cVal, i) => (
         <g key={`rkc-${i}`}>
-          <line x1={padL} y1={toY(cVal)} x2={width - padR} y2={toY(cVal)} stroke={t.grid} strokeWidth={1} strokeDasharray="3 3" />
-          <text x={padL - 8} y={toY(cVal) + 4} textAnchor="end" fill={t.muted} fontSize={10.5} fontFamily={t.fontMono}>
+          <line x1={padL} y1={toY(cVal)} x2={width - padR} y2={toY(cVal)} stroke={t.colors.grid} strokeWidth={1} strokeDasharray="3 3" />
+          <text x={padL - 8} y={toY(cVal) + 4} textAnchor="end" fill={t.colors.textSecondary} fontSize={10.5} fontFamily={t.fonts.mono}>
             {fmtNum(cVal, 2)}
           </text>
         </g>
       ))}
       {[0, maxT / 2, maxT].map((tVal, i) => (
-        <text key={`rkt-${i}`} x={toX(tVal)} y={height - padB + 15} textAnchor="middle" fill={t.muted} fontSize={10.5} fontFamily={t.fontMono}>
+        <text key={`rkt-${i}`} x={toX(tVal)} y={height - padB + 15} textAnchor="middle" fill={t.colors.textSecondary} fontSize={10.5} fontFamily={t.fonts.mono}>
           {fmtNum(tVal, 1)}
         </text>
       ))}
-      <line x1={padL} y1={height - padB} x2={padL} y2={padT - 10} stroke={t.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
-      <line x1={padL} y1={height - padB} x2={width - padR + 10} y2={height - padB} stroke={t.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
+      <line x1={padL} y1={height - padB} x2={padL} y2={padT - 10} stroke={t.colors.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
+      <line x1={padL} y1={height - padB} x2={width - padR + 10} y2={height - padB} stroke={t.colors.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
       {series.map((s, si) => {
         const count = Math.max(2, Math.round(s.points.length * p));
         const d = s.points
@@ -81,7 +81,7 @@ export const ReactionKineticsPlotView: FC<ReactionKineticsPlotViewProps> = ({
                 fontSize={11.5}
                 fontWeight={700}
                 latexMode={latexMode}
-                haloColor={t.canvas}
+                haloColor={t.colors.background}
               />
             ) : null}
           </g>
@@ -89,25 +89,25 @@ export const ReactionKineticsPlotView: FC<ReactionKineticsPlotViewProps> = ({
       })}
       {typeof halfLife === 'number' && halfLife > 0 && halfLife <= maxT ? (
         <g opacity={p > 0.6 ? 1 : 0}>
-          <line x1={toX(halfLife)} y1={padT} x2={toX(halfLife)} y2={height - padB} stroke={t.muted} strokeWidth={1.4} strokeDasharray="5 4" />
+          <line x1={toX(halfLife)} y1={padT} x2={toX(halfLife)} y2={height - padB} stroke={t.colors.textSecondary} strokeWidth={1.4} strokeDasharray="5 4" />
           <SvgMathLabel
             x={toX(halfLife) + 8}
             y={padT + 14}
             text={`t_{1/2} = ${fmtNum(halfLife)}\\,${timeUnit}`}
             textAnchor="start"
             dominantBaseline="middle"
-            fill={t.muted}
+            fill={t.colors.textSecondary}
             fontSize={11.5}
             fontWeight={600}
             latexMode={latexMode}
-            haloColor={t.canvas}
+            haloColor={t.colors.background}
           />
         </g>
       ) : null}
-      <text x={(padL + width - padR) / 2} y={height - 10} textAnchor="middle" fill={t.muted} fontSize={11.5}>
+      <text x={(padL + width - padR) / 2} y={height - 10} textAnchor="middle" fill={t.colors.textSecondary} fontSize={11.5}>
         Thời gian ({timeUnit})
       </text>
-      <text x={16} y={(padT + height - padB) / 2} transform={`rotate(-90 16 ${(padT + height - padB) / 2})`} textAnchor="middle" fill={t.muted} fontSize={11.5}>
+      <text x={16} y={(padT + height - padB) / 2} transform={`rotate(-90 16 ${(padT + height - padB) / 2})`} textAnchor="middle" fill={t.colors.textSecondary} fontSize={11.5}>
         [C] (mol/L)
       </text>
       {(rateConstantLabel || order !== undefined) ? (
@@ -117,7 +117,7 @@ export const ReactionKineticsPlotView: FC<ReactionKineticsPlotViewProps> = ({
           text={[order !== undefined ? `\\text{bậc } ${order}` : '', rateConstantLabel ?? ''].filter(Boolean).join(',\\; ')}
           textAnchor="end"
           dominantBaseline="middle"
-          fill={t.ink}
+          fill={t.colors.textPrimary}
           fontSize={12}
           fontWeight={600}
           latexMode={latexMode}

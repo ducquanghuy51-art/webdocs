@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { formatScientificText } from '../../geometry-utils.js';
 import { SvgFrame } from '../../svg-frame.js';
@@ -14,7 +14,7 @@ export const VectorField2DView: FC<VectorField2DViewProps> = ({
   yMax = 3,
   density = 11,
   theme,
-  tokens: overrides,
+  edition,
   progress,
   width = 480,
   height = 400,
@@ -23,7 +23,7 @@ export const VectorField2DView: FC<VectorField2DViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, overrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const padL = 36;
   const padR = 32;
@@ -47,13 +47,13 @@ export const VectorField2DView: FC<VectorField2DViewProps> = ({
   const len = cellPx * 0.8;
 
   return (
-    <SvgFrame tokens={t} width={width} height={height} title={title} ariaLabel="2D vector field" className={className} medium={medium}>
-      <rect x={padL} y={padT} width={width - padL - padR} height={height - padT - padB} fill={t.surface} stroke={t.grid} strokeWidth={1} rx={6} />
+    <SvgFrame theme={t} width={width} height={height} title={title} ariaLabel="2D vector field" className={className}>
+      <rect x={padL} y={padT} width={width - padL - padR} height={height - padT - padB} fill={t.colors.surface} stroke={t.colors.grid} strokeWidth={1} rx={6} />
       {xMin <= 0 && xMax >= 0 ? (
-        <line x1={toX(0)} y1={padT} x2={toX(0)} y2={height - padB} stroke={t.axis} strokeWidth={1.3} opacity={0.55} />
+        <line x1={toX(0)} y1={padT} x2={toX(0)} y2={height - padB} stroke={t.colors.axis} strokeWidth={1.3} opacity={0.55} />
       ) : null}
       {yMin <= 0 && yMax >= 0 ? (
-        <line x1={padL} y1={toY(0)} x2={width - padR} y2={toY(0)} stroke={t.axis} strokeWidth={1.3} opacity={0.55} />
+        <line x1={padL} y1={toY(0)} x2={width - padR} y2={toY(0)} stroke={t.colors.axis} strokeWidth={1.3} opacity={0.55} />
       ) : null}
       <SvgMathLabel
         x={width - padR}
@@ -61,18 +61,18 @@ export const VectorField2DView: FC<VectorField2DViewProps> = ({
         text={'\\vec{F}(x, y)'}
         textAnchor="end"
         dominantBaseline="middle"
-        fill={t.primary}
+        fill={t.colors.accent}
         fontSize={12.5}
         fontWeight={700}
         latexMode={latexMode}
-        haloColor={t.canvas}
+        haloColor={t.colors.background}
       />
-      <text x={padL} y={height - 12} fill={t.muted} fontSize={11} fontFamily={t.fontMono}>{formatScientificText(`${xMin}`)}</text>
-      <text x={width - padR} y={height - 12} textAnchor="end" fill={t.muted} fontSize={11} fontFamily={t.fontMono}>{formatScientificText(`${xMax}`)}</text>
-      <text x={padL - 8} y={padT + 8} textAnchor="end" fill={t.muted} fontSize={11} fontFamily={t.fontMono}>{formatScientificText(`${yMax}`)}</text>
-      <text x={padL - 8} y={height - padB} textAnchor="end" fill={t.muted} fontSize={11} fontFamily={t.fontMono}>{formatScientificText(`${yMin}`)}</text>
+      <text x={padL} y={height - 12} fill={t.colors.textSecondary} fontSize={11} fontFamily={t.fonts.mono}>{formatScientificText(`${xMin}`)}</text>
+      <text x={width - padR} y={height - 12} textAnchor="end" fill={t.colors.textSecondary} fontSize={11} fontFamily={t.fonts.mono}>{formatScientificText(`${xMax}`)}</text>
+      <text x={padL - 8} y={padT + 8} textAnchor="end" fill={t.colors.textSecondary} fontSize={11} fontFamily={t.fonts.mono}>{formatScientificText(`${yMax}`)}</text>
+      <text x={padL - 8} y={height - padB} textAnchor="end" fill={t.colors.textSecondary} fontSize={11} fontFamily={t.fonts.mono}>{formatScientificText(`${yMin}`)}</text>
       {cells.map((c, i) => {
-        if (c.m < 1e-9) return <circle key={`vf-${i}`} cx={toX(c.x)} cy={toY(c.y)} r={2} fill={t.muted} />;
+        if (c.m < 1e-9) return <circle key={`vf-${i}`} cx={toX(c.x)} cy={toY(c.y)} r={2} fill={t.colors.textSecondary} />;
         const ux = c.fx / c.m;
         const uy = -c.fy / c.m;
         const L = len * p;
@@ -82,7 +82,7 @@ export const VectorField2DView: FC<VectorField2DViewProps> = ({
         const y1 = y0 + uy * L;
         const hx = ux * 5;
         const hy = uy * 5;
-        const color = c.m / maxM > 0.66 ? t.accent : c.m / maxM > 0.33 ? t.primary : t.secondary;
+        const color = c.m / maxM > 0.66 ? t.colors.highlight : c.m / maxM > 0.33 ? t.colors.accent : t.colors.secondary;
         return (
           <g key={`vf-${i}`} stroke={color} strokeWidth={1.8} strokeLinecap="round" fill="none">
             <line x1={x0} y1={y0} x2={x1} y2={y1} />

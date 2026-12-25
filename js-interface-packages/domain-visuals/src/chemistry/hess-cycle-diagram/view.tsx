@@ -1,5 +1,5 @@
 import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { SvgFrame } from '../../svg-frame.js';
 import { formatScientificText, trimEndpoint, computeLabelPillWidth } from '../../geometry-utils.js';
@@ -10,7 +10,7 @@ export const HessCycleDiagramView: FC<HessCycleDiagramViewProps> = ({
   states = [],
   steps = [],
   theme,
-  tokens: overrides,
+  edition,
   progress,
   width = 560,
   height = 340,
@@ -20,7 +20,7 @@ export const HessCycleDiagramView: FC<HessCycleDiagramViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, overrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const arrowId = `${idPrefix ?? 'hc'}-arrow-${reactId}`;
@@ -55,13 +55,12 @@ export const HessCycleDiagramView: FC<HessCycleDiagramViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Hess law thermodynamic cycle"
       className={className}
-      medium={medium}
     >
       <defs>
         <marker id={arrowId} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -81,7 +80,7 @@ export const HessCycleDiagramView: FC<HessCycleDiagramViewProps> = ({
           x: seg.start.x + (seg.end.x - seg.start.x) * p,
           y: seg.start.y + (seg.end.y - seg.start.y) * p,
         };
-        const color = s.highlight ? t.accent : t.primary;
+        const color = s.highlight ? t.colors.highlight : t.colors.accent;
         const mx = (seg.start.x + seg.end.x) / 2;
         const my = (seg.start.y + seg.end.y) / 2;
         const labelText = s.enthalpy ? `${s.label} (${formatScientificText(s.enthalpy)})` : s.label;
@@ -98,7 +97,7 @@ export const HessCycleDiagramView: FC<HessCycleDiagramViewProps> = ({
               strokeLinecap="round"
               markerEnd={p > 0.25 ? `url(#${arrowId})` : undefined}
             />
-            <rect x={mx - pillW / 2} y={my - 11} width={pillW} height={22} rx={6} fill={t.canvas} stroke={color} strokeWidth={0.8} strokeOpacity={0.35} />
+            <rect x={mx - pillW / 2} y={my - 11} width={pillW} height={22} rx={6} fill={t.colors.background} stroke={color} strokeWidth={0.8} strokeOpacity={0.35} />
             <SvgMathLabel
               x={mx}
               y={my}
@@ -108,7 +107,7 @@ export const HessCycleDiagramView: FC<HessCycleDiagramViewProps> = ({
               fontWeight={700}
               dominantBaseline="middle"
               latexMode={latexMode === 'svg-foreign-object' && /[\\^_{}Δ]/.test(labelText) ? latexMode : 'none'}
-              haloColor={t.canvas}
+              haloColor={t.colors.background}
             />
           </g>
         );
@@ -124,15 +123,15 @@ export const HessCycleDiagramView: FC<HessCycleDiagramViewProps> = ({
               width={w}
               height={boxH}
               rx={10}
-              fill={t.surface}
-              stroke={i === 0 ? t.primary : t.axis}
+              fill={t.colors.surface}
+              stroke={i === 0 ? t.colors.accent : t.colors.axis}
               strokeWidth={i === 0 ? 2 : 1.4}
             />
             <SvgMathLabel
               x={pt.x}
               y={pt.y}
               text={st}
-              fill={t.ink}
+              fill={t.colors.textPrimary}
               fontSize={12.5}
               fontWeight={700}
               dominantBaseline="middle"

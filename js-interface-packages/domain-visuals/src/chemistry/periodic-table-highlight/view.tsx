@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgFrame } from '../../svg-frame.js';
 import type { PeriodicTableHighlightViewProps } from './types.js';
 
@@ -23,7 +23,7 @@ const PERIODIC_SYMBOLS: Readonly<Record<string, string>> = {
 export const PeriodicTableHighlightView: FC<PeriodicTableHighlightViewProps> = ({
   highlighted,
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 640,
   height = 280,
@@ -31,7 +31,7 @@ export const PeriodicTableHighlightView: FC<PeriodicTableHighlightViewProps> = (
   className,
   medium,
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const padX = 20;
   const padY = title ? 42 : 20;
@@ -41,13 +41,12 @@ export const PeriodicTableHighlightView: FC<PeriodicTableHighlightViewProps> = (
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Periodic table highlight"
       className={className}
-      medium={medium}
     >
       {Array.from({ length: 7 }, (_, rIdx) =>
         Array.from({ length: 18 }, (_, cIdx) => {
@@ -68,12 +67,12 @@ export const PeriodicTableHighlightView: FC<PeriodicTableHighlightViewProps> = (
                 width={cellW - 2}
                 height={cellH - 2}
                 rx={3}
-                fill={item ? t.primary : t.surface}
-                stroke={item ? t.primary : t.grid}
+                fill={item ? t.colors.accent : t.colors.surface}
+                stroke={item ? t.colors.accent : t.colors.grid}
                 strokeWidth={item ? 1.4 : 0.9}
               />
               {item ? (
-                <text x={x + 4} y={y + 10} fill={t.canvas} fontSize={7} fontWeight={600} opacity={0.85}>
+                <text x={x + 4} y={y + 10} fill={t.colors.textOnAccent} fontSize={7} fontWeight={600} opacity={0.85}>
                   {item.atomicNumber}
                 </text>
               ) : null}
@@ -81,7 +80,7 @@ export const PeriodicTableHighlightView: FC<PeriodicTableHighlightViewProps> = (
                 x={x + cellW / 2}
                 y={y + cellH / 2 + (item ? 5 : 3.5)}
                 textAnchor="middle"
-                fill={item ? t.canvas : t.muted}
+                fill={item ? t.colors.textOnAccent : t.colors.textSecondary}
                 fontSize={item ? 10 : 8.5}
                 fontWeight={item ? 700 : 500}
               >
@@ -91,7 +90,7 @@ export const PeriodicTableHighlightView: FC<PeriodicTableHighlightViewProps> = (
           );
         }),
       )}
-      <text x={padX} y={height - 10} fill={t.muted} fontSize={10.5} fontStyle="italic">
+      <text x={padX} y={height - 10} fill={t.colors.textSecondary} fontSize={10.5} fontStyle="italic">
         *f-block: Lanthanides (57–71) · Actinides (89–103)
       </text>
     </SvgFrame>

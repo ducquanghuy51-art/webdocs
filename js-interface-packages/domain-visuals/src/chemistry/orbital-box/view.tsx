@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { SvgFrame } from '../../svg-frame.js';
 import { formatElectronConfigLatex } from '../shared/electron-config-latex.js';
@@ -11,7 +11,7 @@ import type { OrbitalBoxViewProps } from './types.js';
 export const OrbitalBoxView: FC<OrbitalBoxViewProps> = ({
   orbitals,
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 580,
   height = 170,
@@ -20,7 +20,7 @@ export const OrbitalBoxView: FC<OrbitalBoxViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
 
   const boxSize = 32;
@@ -31,13 +31,12 @@ export const OrbitalBoxView: FC<OrbitalBoxViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Orbital box diagram"
       className={className}
-      medium={medium}
     >
       {orbitals.map((orb, oIdx) => {
         const groupX = cursorX;
@@ -60,8 +59,8 @@ export const OrbitalBoxView: FC<OrbitalBoxViewProps> = ({
                     width={boxSize}
                     height={boxSize}
                     rx={4}
-                    fill={t.surface}
-                    stroke={t.axis}
+                    fill={t.colors.surface}
+                    stroke={t.colors.axis}
                     strokeWidth={1.6}
                   />
                   {/* IUPAC half-harpoon SVG spin arrows */}
@@ -69,7 +68,7 @@ export const OrbitalBoxView: FC<OrbitalBoxViewProps> = ({
                     <path
                       d={`M ${upX} ${cy + 9} L ${upX} ${cy - 9} L ${upX + 4} ${cy - 4}`}
                       fill="none"
-                      stroke={t.primary}
+                      stroke={t.colors.accent}
                       strokeWidth={2}
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -79,7 +78,7 @@ export const OrbitalBoxView: FC<OrbitalBoxViewProps> = ({
                     <path
                       d={`M ${dnX} ${cy - 9} L ${dnX} ${cy + 9} L ${dnX - 4} ${cy + 4}`}
                       fill="none"
-                      stroke={t.secondary}
+                      stroke={t.colors.secondary}
                       strokeWidth={2}
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -92,7 +91,7 @@ export const OrbitalBoxView: FC<OrbitalBoxViewProps> = ({
               x={groupX + groupW / 2}
               y={startY + boxSize + 19}
               text={formatElectronConfigLatex(orb.subshell)}
-              fill={t.muted}
+              fill={t.colors.textSecondary}
               fontSize={12.5}
               fontWeight={600}
               dominantBaseline="middle"

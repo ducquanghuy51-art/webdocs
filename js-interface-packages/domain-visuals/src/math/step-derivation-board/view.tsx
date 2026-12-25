@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { formatScientificText } from '../../geometry-utils.js';
 import { SvgFrame } from '../../svg-frame.js';
@@ -10,7 +10,7 @@ export const StepDerivationBoardView: FC<StepDerivationBoardViewProps> = ({
   steps,
   activeStep,
   theme,
-  tokens: overrides,
+  edition,
   progress,
   width = 560,
   height,
@@ -19,7 +19,7 @@ export const StepDerivationBoardView: FC<StepDerivationBoardViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, overrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const padT = title ? 50 : 20;
   const rowH = 60;
@@ -30,13 +30,12 @@ export const StepDerivationBoardView: FC<StepDerivationBoardViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={h}
       title={title}
       ariaLabel="Step derivation board"
       className={className}
-      medium={medium}
     >
       {steps.length > 1 ? (
         <line
@@ -44,7 +43,7 @@ export const StepDerivationBoardView: FC<StepDerivationBoardViewProps> = ({
           y1={padT + cardH / 2}
           x2={38}
           y2={padT + (steps.length - 1) * rowH + cardH / 2}
-          stroke={t.grid}
+          stroke={t.colors.grid}
           strokeWidth={2}
         />
       ) : null}
@@ -60,9 +59,9 @@ export const StepDerivationBoardView: FC<StepDerivationBoardViewProps> = ({
               width={width - 32}
               height={cardH}
               rx={10}
-              fill={active ? t.primary : t.surface}
+              fill={active ? t.colors.accent : t.colors.surface}
               fillOpacity={active ? 0.09 : 1}
-              stroke={active ? t.primary : t.grid}
+              stroke={active ? t.colors.accent : t.colors.grid}
               strokeWidth={active ? 1.5 : 1}
             />
             {active ? (
@@ -72,22 +71,22 @@ export const StepDerivationBoardView: FC<StepDerivationBoardViewProps> = ({
                 width={3.5}
                 height={cardH - 16}
                 rx={2}
-                fill={t.primary}
+                fill={t.colors.accent}
               />
             ) : null}
             <circle
               cx={38}
               cy={y + cardH / 2}
               r={11.5}
-              fill={active ? t.primary : t.surface}
-              stroke={active ? t.primary : t.muted}
+              fill={active ? t.colors.accent : t.colors.surface}
+              stroke={active ? t.colors.accent : t.colors.textSecondary}
               strokeWidth={1.6}
             />
             <text
               x={38}
               y={y + cardH / 2 + 4}
               textAnchor="middle"
-              fill={active ? t.canvas : t.muted}
+              fill={active ? t.colors.textOnAccent : t.colors.textSecondary}
               fontSize={12}
               fontWeight={800}
             >
@@ -97,7 +96,7 @@ export const StepDerivationBoardView: FC<StepDerivationBoardViewProps> = ({
               x={66}
               y={y + (s.reason ? 21 : cardH / 2)}
               text={s.expression}
-              fill={t.ink}
+              fill={t.colors.textPrimary}
               fontSize={15}
               fontWeight={600}
               textAnchor="start"
@@ -107,7 +106,7 @@ export const StepDerivationBoardView: FC<StepDerivationBoardViewProps> = ({
               boxHeight={32}
             />
             {s.reason ? (
-              <text x={66} y={y + 42} fill={t.muted} fontSize={11.5} fontWeight={500}>
+              <text x={66} y={y + 42} fill={t.colors.textSecondary} fontSize={11.5} fontWeight={500}>
                 {formatScientificText(s.reason)}
               </text>
             ) : null}

@@ -1,5 +1,5 @@
 import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { SvgFrame, fmtNum } from '../../svg-frame.js';
 import type { ThermoCycleDiagramViewProps } from './types.js';
@@ -11,7 +11,7 @@ export const ThermoCycleDiagramView: FC<ThermoCycleDiagramViewProps> = ({
   states,
   cycleLabel,
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 520,
   height = 280,
@@ -21,7 +21,7 @@ export const ThermoCycleDiagramView: FC<ThermoCycleDiagramViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const arrowId = `${idPrefix ?? 'tc'}-arrow-${reactId}`;
@@ -52,13 +52,12 @@ export const ThermoCycleDiagramView: FC<ThermoCycleDiagramViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Thermodynamic cycle"
       className={className}
-      medium={medium}
     >
       <defs>
         <marker id={arrowId} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -68,28 +67,28 @@ export const ThermoCycleDiagramView: FC<ThermoCycleDiagramViewProps> = ({
 
       {vTicks.map((vt, i) => (
         <g key={`vt-${i}`}>
-          <line x1={toX(vt)} y1={padT} x2={toX(vt)} y2={height - padB} stroke={t.grid} strokeWidth={1} strokeDasharray="3 3" />
-          <text x={toX(vt)} y={height - padB + 16} textAnchor="middle" fill={t.muted} fontSize={11} fontFamily={t.fontMono}>
+          <line x1={toX(vt)} y1={padT} x2={toX(vt)} y2={height - padB} stroke={t.colors.grid} strokeWidth={1} strokeDasharray="3 3" />
+          <text x={toX(vt)} y={height - padB + 16} textAnchor="middle" fill={t.colors.textSecondary} fontSize={11} fontFamily={t.fonts.mono}>
             {fmtNum(vt, 1)}
           </text>
         </g>
       ))}
       {pTicks.map((pt, i) => (
         <g key={`pt-${i}`}>
-          <line x1={padL} y1={toY(pt)} x2={width - padR} y2={toY(pt)} stroke={t.grid} strokeWidth={1} strokeDasharray="3 3" />
-          <text x={padL - 8} y={toY(pt) + 4} textAnchor="end" fill={t.muted} fontSize={11} fontFamily={t.fontMono}>
+          <line x1={padL} y1={toY(pt)} x2={width - padR} y2={toY(pt)} stroke={t.colors.grid} strokeWidth={1} strokeDasharray="3 3" />
+          <text x={padL - 8} y={toY(pt) + 4} textAnchor="end" fill={t.colors.textSecondary} fontSize={11} fontFamily={t.fonts.mono}>
             {fmtNum(pt, 1)}
           </text>
         </g>
       ))}
 
-      <line x1={padL} y1={height - padB} x2={padL} y2={padT - 10} stroke={t.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
-      <line x1={padL} y1={height - padB} x2={width - padR + 10} y2={height - padB} stroke={t.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
-      <SvgMathLabel x={padL - 22} y={padT + 2} text="P" fill={t.axis} fontSize={12.5} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} />
-      <SvgMathLabel x={width - padR + 18} y={height - padB} text="V" fill={t.axis} fontSize={12.5} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} />
+      <line x1={padL} y1={height - padB} x2={padL} y2={padT - 10} stroke={t.colors.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
+      <line x1={padL} y1={height - padB} x2={width - padR + 10} y2={height - padB} stroke={t.colors.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
+      <SvgMathLabel x={padL - 22} y={padT + 2} text="P" fill={t.colors.axis} fontSize={12.5} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} />
+      <SvgMathLabel x={width - padR + 18} y={height - padB} text="V" fill={t.colors.axis} fontSize={12.5} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} />
 
       {pts ? (
-        <polygon points={pts} fill={t.primary} fillOpacity={0.14} stroke={t.primary} strokeWidth={2.4} strokeLinejoin="round" opacity={p} />
+        <polygon points={pts} fill={t.colors.accent} fillOpacity={0.14} stroke={t.colors.accent} strokeWidth={2.4} strokeLinejoin="round" opacity={p} />
       ) : null}
 
       {/* Mid-edge cycle direction arrows */}
@@ -109,7 +108,7 @@ export const ThermoCycleDiagramView: FC<ThermoCycleDiagramViewProps> = ({
                 y1={my - (dy / dist) * 6}
                 x2={mx + (dx / dist) * 6}
                 y2={my + (dy / dist) * 6}
-                stroke={t.primary}
+                stroke={t.colors.accent}
                 strokeWidth={2.2}
                 markerEnd={`url(#${arrowId})`}
               />
@@ -122,34 +121,34 @@ export const ThermoCycleDiagramView: FC<ThermoCycleDiagramViewProps> = ({
           x={centroid.x}
           y={centroid.y}
           text="W"
-          fill={t.primary}
+          fill={t.colors.accent}
           fontSize={13.5}
           fontWeight={700}
           dominantBaseline="middle"
           latexMode={latexMode}
-          haloColor={t.canvas}
+          haloColor={t.colors.background}
         />
       ) : null}
 
       {mapped.map((m, idx) => (
         <g key={`ts-${idx}`}>
-          <circle cx={m.x} cy={m.y} r={4.5} fill={t.accent} stroke={t.canvas} strokeWidth={1.6} />
+          <circle cx={m.x} cy={m.y} r={4.5} fill={t.colors.highlight} stroke={t.colors.background} strokeWidth={1.6} />
           <SvgMathLabel
             x={m.x + (m.x >= centroid.x ? 10 : -10)}
             y={m.y + (m.y <= centroid.y ? -12 : 14)}
             text={m.s.label}
             textAnchor={m.x >= centroid.x ? 'start' : 'end'}
             dominantBaseline="middle"
-            fill={t.ink}
+            fill={t.colors.textPrimary}
             fontSize={12}
             fontWeight={700}
             latexMode={latexMode}
-            haloColor={t.canvas}
+            haloColor={t.colors.background}
           />
         </g>
       ))}
       {cycleLabel ? (
-        <text x={width - padR} y={padT + 12} textAnchor="end" fill={t.muted} fontSize={12}>
+        <text x={width - padR} y={padT + 12} textAnchor="end" fill={t.colors.textSecondary} fontSize={12}>
           {cycleLabel}
         </text>
       ) : null}
