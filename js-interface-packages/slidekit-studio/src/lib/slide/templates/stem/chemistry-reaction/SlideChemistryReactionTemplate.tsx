@@ -7,7 +7,7 @@ import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { Step, useSlideStep } from '../../../../core/state/StepContext';
 import type { ChemEnergyState } from '../../../../core/types';
-import { FootnoteReferenceBar, MathBlock } from '../../../../primitives';
+import { FootnoteReferenceBar, SlideMathBlock } from '../../../../primitives';
 import { buildReactionEnergyPath } from '../../shared/stem-geometry';
 import { SlideEnergyProfile, type SlideEnergyProfileProps } from '../../../../domains/chemistry';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
@@ -143,7 +143,7 @@ export function SlideChemistryReactionTemplate(props: SlideChemistryReactionTemp
           className="border px-6 py-3 mt-3 flex items-center justify-between gap-4"
           style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
         >
-          <MathBlock formula={merged.equationLatex} displayMode={false} className="text-[16px]" />
+          <SlideMathBlock latex={merged.equationLatex} displayMode={false} className="text-[16px]" />
           <span
             className="font-mono text-[11px] text-right max-w-[300px] leading-snug"
             style={{ color: 'var(--theme-text-secondary)' }}

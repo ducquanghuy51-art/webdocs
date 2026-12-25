@@ -7,7 +7,7 @@ import type { CanonicalThemeId } from '@webdocs/scene-renderer';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import type { AnalogyMappingItem } from '../../../../core/types';
-import { MathBlock } from '../../../../primitives';
+import { SlideMathBlock } from '../../../../primitives';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
 export interface SlideIntuitionAnalogyTemplateProps {
@@ -172,7 +172,7 @@ export function SlideIntuitionAnalogyTemplate(props: SlideIntuitionAnalogyTempla
                   color: 'var(--theme-text-primary)',
                 }}
               >
-                <MathBlock formula={merged.formalFormula} displayMode={true} />
+                <SlideMathBlock latex={merged.formalFormula} displayMode={true} />
               </div>
             </motion.article>
           </div>

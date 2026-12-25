@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
-import { EditorialTheoremCard, FootnoteReferenceBar } from '../../../../primitives';
+import { SlideTheoremCard, FootnoteReferenceBar } from '../../../../primitives';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
 export interface SlideTheoremCorollaryEdgeTemplateProps {
@@ -84,7 +84,8 @@ export function SlideTheoremCorollaryEdgeTemplate(props: SlideTheoremCorollaryEd
             {merged.eyebrow}
           </span>
 
-          <EditorialTheoremCard
+          <SlideTheoremCard
+            style={{ fontSize: 'var(--theme-size-label)' }}
             kind="Định lý"
             title={merged.theoremTitle}
             statement={merged.statement}

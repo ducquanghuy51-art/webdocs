@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { MathBlock } from '../../../primitives/typography/MathBlock';
+import { SlideMathBlock } from '../../../primitives/typography/SlideMathBlock';
 
 export interface FitMathProps {
   readonly latex: string;
@@ -38,7 +38,7 @@ export function FitMath({ latex, fontSize, equationNumber }: FitMathProps) {
   return (
     <div ref={box} style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%' }}>
       <div data-fit-room="" style={{ flex: 1, minWidth: 0, fontSize: size }}>
-        <MathBlock formula={latex} />
+        <SlideMathBlock latex={latex} />
       </div>
       {equationNumber ? (
         <span style={{ flexShrink: 0, fontSize: 'var(--theme-size-label)', color: 'var(--theme-text-secondary)' }}>

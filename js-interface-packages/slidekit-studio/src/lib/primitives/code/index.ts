@@ -1,4 +1,1 @@
-export {
-  CodeBlock,
-  type CodeBlockProps,
-} from './CodeBlock';
+export { SlideCodeBlock, type SlideCodeBlockProps } from './SlideCodeBlock';

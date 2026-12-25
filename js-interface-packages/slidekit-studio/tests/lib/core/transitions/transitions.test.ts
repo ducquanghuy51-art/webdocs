@@ -9,7 +9,7 @@ import {
   resolveEffectiveDurationSec,
   resolveTransitionMotion,
 } from '../../../../src/lib/core/transitions/easing';
-import { buildMorphLayoutId } from '../../../../src/lib/slide/navigation/transitions/SlideMorphElement';
+import { buildMorphLayoutId } from '../../../../src/lib/core/motion/SlideMorphElement';
 import {
   TRANSITION_LIST,
   TRANSITION_PRESETS,

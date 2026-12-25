@@ -1,11 +1,11 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
+import { SlideMorph } from '../surfaces/slide-step';
 import { useSlideTheme } from '../../core/tokens';
 import type { DeviceFrameType } from './types';
 
-export interface DeviceMockupFrameProps {
+export interface SlideDeviceMockupFrameProps {
   /** Minimalist vector device silhouette (`browser` | `laptop` | `phone` | `tablet`). Defaults to `'browser'`. */
   device?: DeviceFrameType;
   /** Optional window title or URL displayed in browser/laptop chrome. */
@@ -23,21 +23,21 @@ export interface DeviceMockupFrameProps {
  * Minimalist ultra-thin vector device frame (`browser`, `laptop`, `phone`, `tablet`)
  * inspired by Apple Keynote product showcases — hairline geometry that elevates screen content.
  */
-export function DeviceMockupFrame({
+export function SlideDeviceMockupFrame({
   device = 'browser',
   title = 'app.slidekit.dev',
   meta,
   children,
   morphId,
   className = '',
-}: DeviceMockupFrameProps) {
+}: SlideDeviceMockupFrameProps) {
   const theme = useSlideTheme();
 
   const innerFrame =
     device === 'phone' ? (
       <div
         data-testid="device-mockup-frame"
-        data-primitive="device-mockup-frame"
+        data-primitive="slide-device-mockup-frame"
         data-device="phone"
         style={{
           backgroundColor: theme.colors.surface,
@@ -73,7 +73,7 @@ export function DeviceMockupFrame({
     ) : device === 'tablet' ? (
       <div
         data-testid="device-mockup-frame"
-        data-primitive="device-mockup-frame"
+        data-primitive="slide-device-mockup-frame"
         data-device="tablet"
         style={{
           backgroundColor: theme.colors.surface,
@@ -84,8 +84,8 @@ export function DeviceMockupFrame({
       >
         <div className="flex items-center justify-between px-1">
           <span
-            style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
-            className="text-[10px] truncate"
+            style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono, fontSize: theme.textSizes.figureLabel }}
+            className="truncate"
           >
             {title}
           </span>
@@ -108,7 +108,7 @@ export function DeviceMockupFrame({
     ) : device === 'laptop' ? (
       <div
         data-testid="device-mockup-frame"
-        data-primitive="device-mockup-frame"
+        data-primitive="slide-device-mockup-frame"
         data-device="laptop"
         style={{ fontFamily: theme.fonts.body }}
         className={`w-full flex flex-col items-center ${className}`}
@@ -123,8 +123,8 @@ export function DeviceMockupFrame({
         >
           <div className="flex items-center justify-between px-1">
             <span
-              style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
-              className="text-[10px] truncate"
+              style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono, fontSize: theme.textSizes.figureLabel }}
+              className="truncate"
             >
               {title}
             </span>
@@ -135,8 +135,8 @@ export function DeviceMockupFrame({
             />
             {meta ? (
               <span
-                style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
-                className="text-[10px] shrink-0"
+                style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono, fontSize: theme.textSizes.figureLabel }}
+                className="shrink-0"
               >
                 {meta}
               </span>
@@ -173,7 +173,7 @@ export function DeviceMockupFrame({
       /* Minimalist Browser Window */
       <div
         data-testid="device-mockup-frame"
-        data-primitive="device-mockup-frame"
+        data-primitive="slide-device-mockup-frame"
         data-device="browser"
         style={{
           backgroundColor: theme.colors.surface,
@@ -188,7 +188,7 @@ export function DeviceMockupFrame({
             backgroundColor: theme.colors.surfaceElevated,
             borderColor: theme.colors.border,
           }}
-          className="h-8 px-3 border-b flex items-center justify-between gap-3 shrink-0"
+          className="h-9 px-3 border-b flex items-center justify-between gap-3 shrink-0"
         >
           <div className="flex items-center gap-1.5" aria-hidden="true">
             <span
@@ -211,15 +211,16 @@ export function DeviceMockupFrame({
               borderColor: theme.colors.border,
               color: theme.colors.textSecondary,
               fontFamily: theme.fonts.mono,
+              fontSize: theme.textSizes.figureLabel,
             }}
-            className="flex-1 max-w-[260px] h-5 px-2.5 rounded-[4px] border text-[10.5px] flex items-center justify-center truncate"
+            className="flex-1 max-w-[320px] h-6 px-2.5 rounded-[4px] border flex items-center justify-center truncate"
           >
             {title}
           </div>
 
           <span
-            style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
-            className="text-[10px] shrink-0"
+            style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono, fontSize: theme.textSizes.figureLabel }}
+            className="shrink-0"
           >
             {meta ?? ''}
           </span>
@@ -234,13 +235,5 @@ export function DeviceMockupFrame({
       </div>
     );
 
-  if (morphId) {
-    return (
-      <SlideMorphElement morphId={morphId} className="w-full">
-        {innerFrame}
-      </SlideMorphElement>
-    );
-  }
-
-  return innerFrame;
+  return <SlideMorph morphId={morphId}>{innerFrame}</SlideMorph>;
 }

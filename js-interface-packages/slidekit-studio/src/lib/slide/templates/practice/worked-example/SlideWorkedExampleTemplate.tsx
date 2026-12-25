@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import type { WorkedExampleStep } from '../../../../core/types';
-import { MathBlock, StepItem } from '../../../../primitives';
+import { SlideMathBlock, StepItem } from '../../../../primitives';
 import { computeFastCalcPlot } from '../../../../compute';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
@@ -146,7 +146,7 @@ export function SlideWorkedExampleTemplate(props: SlideWorkedExampleTemplateProp
               className="shrink-0 border rounded-md px-4 py-2 text-[15.5px]"
               style={{ backgroundColor: 'var(--theme-background)', borderColor: 'var(--theme-border)', color: 'var(--theme-text-primary)' }}
             >
-              <MathBlock formula={merged.givenFormula} displayMode={false} />
+              <SlideMathBlock latex={merged.givenFormula} displayMode={false} />
               {fastCalcCheck && (
                 <div className="mt-1 text-[11px] font-mono" style={{ color: 'var(--theme-accent)' }}>
                   {fastCalcCheck.error ? (
@@ -220,7 +220,7 @@ export function SlideWorkedExampleTemplate(props: SlideWorkedExampleTemplateProp
                     className="shrink-0 border rounded-md px-4 py-2 text-[16px]"
                     style={{ backgroundColor: 'var(--theme-background)', borderColor: 'var(--theme-border)', color: 'var(--theme-text-primary)' }}
                   >
-                    <MathBlock formula={step.expression} displayMode={false} />
+                    <SlideMathBlock latex={step.expression} displayMode={false} />
                   </div>
                 </div>
               </StepItem>
@@ -240,7 +240,7 @@ export function SlideWorkedExampleTemplate(props: SlideWorkedExampleTemplateProp
               ·
             </span>
             <span className="text-[18px]" style={{ color: 'var(--theme-text-primary)' }}>
-              <MathBlock formula={merged.finalAnswer} displayMode={false} />
+              <SlideMathBlock latex={merged.finalAnswer} displayMode={false} />
             </span>
           </div>
           <span className="font-mono text-[12.5px] uppercase" style={{ color: 'var(--theme-text-secondary)' }}>
