@@ -11,8 +11,8 @@ export {
   CalloutToneIcon,
   type CalloutToneIconProps,
 } from './calloutTone';
-export {SectionHeader} from './SectionHeader';
-export type {SectionHeaderProps} from './SectionHeader';
+export {VideoSectionHeader} from './VideoSectionHeader';
+export type {VideoSectionHeaderProps} from './VideoSectionHeader';
 export {VideoFloatingNotice} from './VideoFloatingNotice';
 export type {VideoFloatingNoticeProps, VideoFloatingNoticePosition} from './VideoFloatingNotice';
 export {VideoSpeechBubble} from './VideoSpeechBubble';

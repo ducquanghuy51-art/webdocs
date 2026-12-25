@@ -9,7 +9,7 @@ import {
 import {
   CALLOUT_TONE_LABELS,
   VideoCallout,
-  SectionHeader,
+  VideoSectionHeader,
   VideoFloatingNotice,
   VideoSpeechBubble,
   VideoTopicPillBar,
@@ -31,7 +31,7 @@ describe('primitives/overlays atomic primitives', () => {
         <VideoCallout tone="success" variant="subtle">
           Mẹo giải nhanh
         </VideoCallout>
-        <SectionHeader stepBadge="01" kicker="Kicker" title="Tiêu đề mục" />
+        <VideoSectionHeader badge="01" eyebrow="Kicker" title="Tiêu đề mục" />
         <VideoFloatingNotice message="Thông báo nổi" delayFrames={0} holdFrames={60} />
         <VideoSpeechBubble speaker="GV" tail="bottom">
           Ghi chú nhanh

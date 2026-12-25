@@ -7,7 +7,7 @@ import {
 } from '@lib/core';
 import {
   Latex,
-  SectionHeader,
+  VideoSectionHeader,
 } from '@lib/primitives';
 import {
   VideoStageLayout,
@@ -31,7 +31,7 @@ const VariationPolyScene: React.FC = () => {
   }, []);
 
   return (
-    <VideoFrame header={<SectionHeader title="Bảng biến thiên Hàm Đa thức" subtitle="buildVariationModel → fromFastCalcVariation → <CalcVariationTable />" />}>
+    <VideoFrame header={<VideoSectionHeader title="Bảng biến thiên Hàm Đa thức" subtitle="buildVariationModel → fromFastCalcVariation → <CalcVariationTable />" />}>
       <div style={{display: 'flex', flexDirection: 'column', gap: 28, alignItems: 'center', width: '100%'}}>
         <Fade inFrames={12}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center'}}>

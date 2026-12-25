@@ -485,7 +485,7 @@ export function resolveShowcaseClassification(input: {
   // 4. Primitives (Typography, Surfaces, Overlays, Attention, Camera, Backdrops)
   if (libraryId === 'primitives') {
     return {
-      audience: subgroupId === 'primitives-overlays' ? 'end-user' : 'author-advanced',
+      audience: subgroupId === 'primitives-overlays' || subgroupId === 'primitives-diagrams' ? 'end-user' : 'author-advanced',
       role: 'effect',
       compatiblePackages,
       compatibleCommands,

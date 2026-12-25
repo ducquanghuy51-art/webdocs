@@ -7,7 +7,7 @@ import {
 } from '@lib/core';
 import {
   Latex,
-  SectionHeader,
+  VideoSectionHeader,
 } from '@lib/primitives';
 import {
   VideoStageLayout,
@@ -27,7 +27,7 @@ const SignRationalScene: React.FC = () => {
   }, []);
 
   return (
-    <VideoFrame header={<SectionHeader title="Bảng xét dấu Tích – Thương Phân thức" subtitle="Phân biệt nghiệm tử (0) và nghiệm mẫu (||) với phân số đồng bộ" />}>
+    <VideoFrame header={<VideoSectionHeader title="Bảng xét dấu Tích – Thương Phân thức" subtitle="Phân biệt nghiệm tử (0) và nghiệm mẫu (||) với phân số đồng bộ" />}>
       <div style={{display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'center', width: '100%'}}>
         <Fade inFrames={10}>
           <Latex

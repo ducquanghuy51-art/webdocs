@@ -14,7 +14,7 @@ import {
   type VideoTheme,
 } from '../src/lib/core';
 import {VideoFrame} from '../src/lib/layouts';
-import {SectionHeader, VideoTitleCard, VideoHeading} from '../src/lib/primitives';
+import {VideoSectionHeader, VideoTitleCard, VideoHeading} from '../src/lib/primitives';
 import {VideoSceneScaffold} from '../src/lib/video/templates/shared/VideoSceneScaffold';
 import {CANONICAL_THEME_IDS} from '../src/lib/video/themes';
 
@@ -118,7 +118,7 @@ describe('Component đọc đúng tên của nguồn chung', () => {
     const family = display.replaceAll('"', '&quot;');
     const titles = {
       VideoTitleCard: <VideoTitleCard title="Đạo hàm" />,
-      SectionHeader: <SectionHeader title="Đạo hàm" />,
+      VideoSectionHeader: <VideoSectionHeader title="Đạo hàm" />,
       VideoHeading: <VideoHeading>Đạo hàm</VideoHeading>,
       VideoFrame: <VideoFrame header="Đạo hàm">nội dung</VideoFrame>,
       VideoSceneScaffold: (

@@ -7,7 +7,7 @@ import {
 } from '@lib/core';
 import {
   Latex,
-  SectionHeader,
+  VideoSectionHeader,
 } from '@lib/primitives';
 import {
   VideoStageLayout,
@@ -24,7 +24,7 @@ const VariationRadicalLogScene: React.FC = () => {
   const domainInfo = useMemo(() => computeDomain('sqrt(x^2 - 4)'), []);
 
   return (
-    <VideoFrame header={<SectionHeader title="Bảng biến thiên Căn thức & Lôgarit" subtitle="Miền cấm xác định (shadeForbidden) và biên không khả vi" />}>
+    <VideoFrame header={<VideoSectionHeader title="Bảng biến thiên Căn thức & Lôgarit" subtitle="Miền cấm xác định (shadeForbidden) và biên không khả vi" />}>
       <div style={{display: 'flex', flexDirection: 'column', gap: 28, alignItems: 'center', width: '100%'}}>
         <Fade inFrames={12}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center'}}>

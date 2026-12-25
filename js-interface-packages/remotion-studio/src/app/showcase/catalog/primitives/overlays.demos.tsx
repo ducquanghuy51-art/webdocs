@@ -3,7 +3,7 @@ import {useSafeVideoConfig} from '@lib/core';
 import {
   VideoTitleCard,
   Latex,
-  SectionHeader,
+  VideoSectionHeader,
   VideoFloatingNotice,
   VideoSpeechBubble,
   VideoTopicPillBar,
@@ -38,9 +38,9 @@ export const VideoTitleCardDemo: React.FC = () => (
 
 export const SectionHeaderDemo: React.FC = () => (
   <VideoStageLayout padding={84}>
-    <SectionHeader
-      stepBadge="01"
-      kicker="Khảo sát hàm số"
+    <VideoSectionHeader
+      badge="01"
+      eyebrow="Khảo sát hàm số"
       title="Tính đơn điệu và cực trị"
       subtitle="Xác định khoảng đồng biến, nghịch biến qua dấu của đạo hàm bậc nhất."
     />

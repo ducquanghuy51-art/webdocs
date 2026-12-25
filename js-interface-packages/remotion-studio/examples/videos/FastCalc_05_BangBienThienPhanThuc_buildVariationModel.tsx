@@ -7,7 +7,7 @@ import {
 } from '@lib/core';
 import {
   Latex,
-  SectionHeader,
+  VideoSectionHeader,
 } from '@lib/primitives';
 import {
   VideoStageLayout,
@@ -28,7 +28,7 @@ const VariationRationalScene: React.FC = () => {
   }, []);
 
   return (
-    <VideoFrame header={<SectionHeader title="Bảng biến thiên Hàm Phân thức" subtitle="Tiệm cận đứng (||), giới hạn trái/phải và nhiều khoảng biến thiên" />}>
+    <VideoFrame header={<VideoSectionHeader title="Bảng biến thiên Hàm Phân thức" subtitle="Tiệm cận đứng (||), giới hạn trái/phải và nhiều khoảng biến thiên" />}>
       <div style={{display: 'flex', flexDirection: 'column', gap: 28, alignItems: 'center', width: '100%'}}>
         <Fade inFrames={12}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center'}}>
