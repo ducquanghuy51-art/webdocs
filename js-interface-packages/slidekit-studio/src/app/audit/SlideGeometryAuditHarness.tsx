@@ -5,13 +5,13 @@ import {
   SlideCoreRendererShell,
   SLIDE_TEMPLATE_REGISTRY,
   SLIDE_REGISTRY,
-  TimelineRail,
-  ProcessChevronFlow,
-  CycleRadialDiagram,
-  HierarchyTreeGraph,
-  MatrixQuadrant2x2,
-  VennOverlapDiagram,
-  ConnectorAnnotation,
+  SlideTimelineRail,
+  SlideProcessChevronFlow,
+  SlideCycleRadialDiagram,
+  SlideHierarchyTreeGraph,
+  SlideMatrixQuadrant2x2,
+  SlideVennOverlapDiagram,
+  SlideConnectorAnnotation,
   type CanonicalThemeId,
 } from '../../lib';
 import { DOMAIN_AUDIT_SAMPLES } from './domain-audit-samples';
@@ -39,77 +39,13 @@ const DEFAULT_TEMPLATE_PROPS_BY_PURPOSE = new Map<string, Record<string, unknown
 );
 
 const DIAGRAM_ITEMS: ReadonlyArray<{ readonly id: string; readonly render: () => ReactElement }> = [
-  {
-    id: 'TimelineRail',
-    render: () => (
-      <TimelineRail
-        milestones={[
-          { id: 'm1', date: '2024', title: 'Mốc 1', highlight: true },
-          { id: 'm2', date: '2025', title: 'Mốc 2' },
-        ]}
-      />
-    ),
-  },
-  {
-    id: 'ProcessChevronFlow',
-    render: () => (
-      <ProcessChevronFlow
-        steps={[
-          { id: 's1', label: 'Bước 1' },
-          { id: 's2', label: 'Bước 2' },
-          { id: 's3', label: 'Bước 3' },
-        ]}
-      />
-    ),
-  },
-  {
-    id: 'CycleRadialDiagram',
-    render: () => (
-      <CycleRadialDiagram
-        centerLabel="Chu trình"
-        stages={[
-          { id: 'c1', label: 'A' },
-          { id: 'c2', label: 'B' },
-          { id: 'c3', label: 'C' },
-        ]}
-      />
-    ),
-  },
-  {
-    id: 'HierarchyTreeGraph',
-    render: () => <HierarchyTreeGraph root={{ id: 'r', label: 'Gốc', children: [{ id: 'c1', label: 'Nhánh 1' }] }} />,
-  },
-  {
-    id: 'MatrixQuadrant2x2',
-    render: () => (
-      <MatrixQuadrant2x2
-        xAxis="Độ khó"
-        yAxis="Tác động"
-        quadrants={['Q1', 'Q2', 'Q3', 'Q4']}
-        items={[{ id: 'i1', label: 'Mục tiêu', x: 75, y: 80, highlight: true }]}
-      />
-    ),
-  },
-  {
-    id: 'VennOverlapDiagram',
-    render: () => (
-      <VennOverlapDiagram
-        sets={[
-          { id: 'a', label: 'Tập A' },
-          { id: 'b', label: 'Tập B' },
-        ]}
-        intersectionLabel="A ∩ B"
-      />
-    ),
-  },
-  {
-    id: 'ConnectorAnnotation',
-    render: () => (
-      <ConnectorAnnotation
-        annotations={[{ id: 'a1', from: { x: 40, y: 40 }, to: { x: 200, y: 120 }, label: 'Điểm cực trị' }]}
-      />
-    ),
-  },
+  { id: 'SlideTimelineRail', render: () => <SlideTimelineRail items={[{ id: 'm1', time: '2024', title: 'Mốc 1', emphasis: true }, { id: 'm2', time: '2025', title: 'Mốc 2' }]} /> },
+  { id: 'SlideProcessChevronFlow', render: () => <SlideProcessChevronFlow steps={[{ id: 'a', title: 'A' }, { id: 'b', title: 'B' }, { id: 'c', title: 'C' }]} /> },
+  { id: 'SlideCycleRadialDiagram', render: () => <SlideCycleRadialDiagram centerLabel="Chu trình" nodes={[{ id: 'a', title: 'A' }, { id: 'b', title: 'B' }, { id: 'c', title: 'C' }]} /> },
+  { id: 'SlideHierarchyTreeGraph', render: () => <SlideHierarchyTreeGraph root={{ id: 'r', title: 'Gốc', children: [{ id: 'c1', title: 'Nhánh 1' }] }} /> },
+  { id: 'SlideMatrixQuadrant2x2', render: () => <SlideMatrixQuadrant2x2 xAxisLabel="Độ khó" yAxisLabel="Tác động" quadrants={[{ title: 'Q1' }, { title: 'Q2' }, { title: 'Q3' }, { title: 'Q4' }]} points={[{ title: 'Mục tiêu', x: 75, y: 80, emphasis: true }]} /> },
+  { id: 'SlideVennOverlapDiagram', render: () => <SlideVennOverlapDiagram sets={[{ title: 'Tập A' }, { title: 'Tập B' }]} intersectionLabel="A ∩ B" /> },
+  { id: 'SlideConnectorAnnotation', render: () => <SlideConnectorAnnotation from={{ x: 40, y: 40 }} to={{ x: 200, y: 120 }} title="Điểm cực trị" /> },
 ];
 
 export function SlideGeometryAuditHarness({

@@ -8,7 +8,7 @@ import { useSlideTheme } from '../../core/tokens';
 import type { MarginaliaRowItem } from './types';
 import { renderKatexToHtml } from '../shared/utils';
 
-export interface MarginaliaLayoutProps {
+export interface SlideMarginaliaLayoutProps {
   /** Synchronized editorial prose rows (`68%` main body + `28%` right margin commentary). */
   rows: MarginaliaRowItem[];
   /** Optional header title for the composition. */
@@ -30,7 +30,7 @@ export interface MarginaliaLayoutProps {
  * Edward Tufte *Visual Explanations*-inspired asymmetric `68% / 28%` Marginalia Layout
  * aligning main scholarly prose & KaTeX expressions directly beside crisp margin notes.
  */
-export function MarginaliaLayout({
+export function SlideMarginaliaLayout({
   rows,
   title,
   marginHeader = 'Ghi chú lề',
@@ -39,7 +39,7 @@ export function MarginaliaLayout({
   morphId,
   printMode: printModeProp,
   className = '',
-}: MarginaliaLayoutProps) {
+}: SlideMarginaliaLayoutProps) {
   const { currentStep, registerStep, isWithinDeck, printMode: contextPrintMode } = useSlideStep();
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
@@ -91,7 +91,7 @@ export function MarginaliaLayout({
         </div>
         <div
           style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
-          className="text-[10.5px] tracking-[0.08em] uppercase pl-3.5"
+          className="text-[14px] tracking-[0.08em] uppercase pl-3.5"
         >
           {marginHeader}
         </div>
@@ -122,12 +122,12 @@ export function MarginaliaLayout({
               <div className="space-y-1.5 min-w-0">
                 <p
                   style={{ color: theme.colors.textPrimary }}
-                  className="text-[12px] leading-[1.5]"
+                  className="text-[14px] leading-[1.5]"
                 >
                   {row.body}
                   <sup
                     style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
-                    className="ml-1 text-[10px] font-bold tabular-nums"
+                    className="ml-1 text-[14px] font-bold tabular-nums"
                   >
                     [{markerLabel}]
                   </sup>
@@ -139,7 +139,7 @@ export function MarginaliaLayout({
                       borderColor: theme.colors.border,
                       borderRadius: '4px',
                     }}
-                    className="inline-block border px-2.5 py-1 text-[12.5px]"
+                    className="inline-block border px-2.5 py-1 text-[14px]"
                     dangerouslySetInnerHTML={{ __html: renderedMath.html }}
                   />
                 )}
@@ -155,14 +155,14 @@ export function MarginaliaLayout({
                 <div className="flex items-baseline gap-1.5">
                   <span
                     style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
-                    className="text-[10px] font-bold tabular-nums shrink-0"
+                    className="text-[14px] font-bold tabular-nums shrink-0"
                   >
                     [{markerLabel}]
                   </span>
                   {row.noteTitle && (
                     <span
                       style={{ color: theme.colors.textPrimary }}
-                      className="text-[11px] font-semibold truncate"
+                      className="text-[14px] font-semibold truncate"
                     >
                       {row.noteTitle}
                     </span>
@@ -170,7 +170,7 @@ export function MarginaliaLayout({
                 </div>
                 <p
                   style={{ color: theme.colors.textSecondary }}
-                  className="text-[11px] leading-[1.48]"
+                  className="text-[14px] leading-[1.48]"
                 >
                   {row.note}
                 </p>

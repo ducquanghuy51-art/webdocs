@@ -3,13 +3,13 @@
 import { useEffect, useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
-import { SvgPathDraw } from '../../primitives/animation/SvgPathDraw';
+import { SlideSvgPathDraw } from '../../primitives/animation/SlideSvgPathDraw';
 import { SlideMorphElement } from '../../core/motion/SlideMorphElement';
 import { useSlideTheme } from '../../core/tokens';
 import type { ArchEdgeItem, ArchNodeItem } from './types';
 import { layoutArchitectureDag } from './utils';
 
-export interface ArchitectureNodeCanvasProps {
+export interface SlideArchitectureNodeCanvasProps {
   /** Layered distributed-system nodes (`layer: 0..3`). */
   nodes: ArchNodeItem[];
   /** Directed orthogonal Manhattan bus connections between node IDs. */
@@ -35,10 +35,10 @@ export interface ArchitectureNodeCanvasProps {
 
 /**
  * Stripe / Linear / CAD-grade Precision System Architecture DAG Canvas
- * with automatic layered column placement, orthogonal Manhattan bus routing via `SvgPathDraw`,
+ * with automatic layered column placement, orthogonal Manhattan bus routing via `SlideSvgPathDraw`,
  * haloed protocol tags, and subtle animated signal pulses.
  */
-export function ArchitectureNodeCanvas({
+export function SlideArchitectureNodeCanvas({
   nodes,
   edges,
   layerLabels = ['Client', 'Edge', 'Compute', 'Storage'],
@@ -50,7 +50,7 @@ export function ArchitectureNodeCanvas({
   morphId,
   printMode: printModeProp,
   className = '',
-}: ArchitectureNodeCanvasProps) {
+}: SlideArchitectureNodeCanvasProps) {
   const { currentStep, registerStep, isWithinDeck, printMode: contextPrintMode } = useSlideStep();
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
@@ -102,20 +102,20 @@ export function ArchitectureNodeCanvas({
             {title && (
               <h3
                 style={{ color: theme.colors.textPrimary }}
-                className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
+                className="text-[14px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </h3>
             )}
             {subtitle && (
-              <p style={{ color: theme.colors.textSecondary }} className="text-[11px] truncate">
+              <p style={{ color: theme.colors.textSecondary }} className="text-[14px] truncate">
                 {subtitle}
               </p>
             )}
           </div>
           <span
             style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
-            className="text-[10.5px] tabular-nums shrink-0"
+            className="text-[14px] tabular-nums shrink-0"
           >
             {layout.nodes.length} nodes · {layout.edges.length} buses
           </span>
@@ -139,7 +139,7 @@ export function ArchitectureNodeCanvas({
                 y={15}
                 textAnchor="middle"
                 fill={theme.colors.textSecondary}
-                fontSize="9.5"
+                fontSize="14"
                 fontWeight="600"
                 fontFamily={theme.fonts.mono}
               >
@@ -174,7 +174,7 @@ export function ArchitectureNodeCanvas({
               opacity={isVisible ? 1 : 0.22}
               style={{ transition: 'opacity 200ms ease' }}
             >
-              <SvgPathDraw
+              <SlideSvgPathDraw
                 d={edge.path}
                 stroke={strokeColor}
                 strokeWidth={1.5}
@@ -223,7 +223,7 @@ export function ArchitectureNodeCanvas({
                   stroke={theme.colors.surface}
                   strokeWidth="3.5"
                   paintOrder="stroke"
-                  fontSize="8.8"
+                  fontSize="14"
                   fontWeight="600"
                   fontFamily={theme.fonts.mono}
                 >
@@ -287,7 +287,7 @@ export function ArchitectureNodeCanvas({
                 y={node.y + (node.subtitle ? 19 : 26)}
                 textAnchor="middle"
                 fill={theme.colors.textPrimary}
-                fontSize="11.2"
+                fontSize="14"
                 fontWeight="600"
               >
                 {node.label}
@@ -298,7 +298,7 @@ export function ArchitectureNodeCanvas({
                   y={node.y + 33}
                   textAnchor="middle"
                   fill={theme.colors.textSecondary}
-                  fontSize="9"
+                  fontSize="14"
                   fontFamily={theme.fonts.mono}
                 >
                   {node.subtitle}

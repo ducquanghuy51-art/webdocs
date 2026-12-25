@@ -5,7 +5,6 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { useAnimationSequence } from '../../core/animation/AnimationSequence';
 import {
-  DEFAULT_ANIMATION_ACCENT,
   clampAnimationDelayMs,
   clampAnimationDurationMs,
   clampAnimationIntensity,
@@ -15,6 +14,7 @@ import {
   resolveEffectiveAnimationDurationSec,
   resolveEffectiveAnimationStaggerSec,
 } from '../../core/motion/physics';
+import { useSlideTheme } from '../../core/tokens';
 import {
   computeCipherFrame,
   segmentGraphemes,
@@ -24,17 +24,17 @@ import {
 import { isBuildItemActive } from '../../core/timeline/timeline';
 import type { AnimationRuntimeConfig, AnimationTrigger } from '../../core/animation/types';
 
-export type KineticTextMode =
+export type SlideKineticTextMode =
   | 'editorial-mask-rise'
   | 'kinetic-word-blur'
   | 'typewriter-cursor-cad'
   | 'cipher-decode-reveal';
 
-export interface KineticTextProps {
+export interface SlideKineticTextProps {
   /** Text content (Vietnamese diacritics & Unicode graphemes preserved atomically). */
   text: string;
   /** Kinetic typography choreography mode. Defaults to `'editorial-mask-rise'`. */
-  mode?: KineticTextMode;
+  mode?: SlideKineticTextMode;
   /** Semantic HTML tag for the accessible text wrapper. Defaults to `'span'`. */
   as?: 'h1' | 'h2' | 'h3' | 'p' | 'span' | 'div';
   /** Runtime tuning overrides (durationMs, delayMs, staggerMs, intensity, accentColor, playbackRate). */
@@ -55,14 +55,14 @@ export interface KineticTextProps {
   style?: CSSProperties;
 }
 
-const DEFAULT_DURATIONS: Record<KineticTextMode, number> = {
+const DEFAULT_DURATIONS: Record<SlideKineticTextMode, number> = {
   'editorial-mask-rise': 640,
   'kinetic-word-blur': 620,
   'typewriter-cursor-cad': 780,
   'cipher-decode-reveal': 840,
 };
 
-const DEFAULT_STAGGER: Record<KineticTextMode, number> = {
+const DEFAULT_STAGGER: Record<SlideKineticTextMode, number> = {
   'editorial-mask-rise': 70,
   'kinetic-word-blur': 55,
   'typewriter-cursor-cad': 0,
@@ -76,7 +76,7 @@ const DEFAULT_STAGGER: Record<KineticTextMode, number> = {
  * - `typewriter-cursor-cad`: Grapheme-safe terminal typing with auto-hiding CAD block cursor
  * - `cipher-decode-reveal`: Deterministic left-to-right technical glyph scramble & lock
  */
-export function KineticText({
+export function SlideKineticText({
   text,
   mode = 'editorial-mask-rise',
   as: Tag = 'span',
@@ -89,7 +89,8 @@ export function KineticText({
   printMode: printModeProp,
   className = '',
   style,
-}: KineticTextProps) {
+}: SlideKineticTextProps) {
+  const themeAccent = useSlideTheme().colors.accent;
   const autoId = useId();
   const itemId = sequenceId ?? autoId;
   const [hovered, setHovered] = useState(false);
@@ -201,7 +202,7 @@ export function KineticText({
       : resolveEffectiveAnimationStaggerSec(baseStaggerMs, effectivePlaybackRate);
 
   const intensity = clampAnimationIntensity(config?.intensity);
-  const accentColor = config?.accentColor?.trim() || DEFAULT_ANIMATION_ACCENT;
+  const accentColor = config?.accentColor?.trim() || themeAccent;
 
   // Reset post-settle filter release flag whenever animation replays or deactivates
   useEffect(() => {

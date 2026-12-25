@@ -8,7 +8,7 @@ import { useSlideTheme } from '../../core/tokens';
 import type { FormulaExpressionPart, FormulaTokenTerm } from './types';
 import { renderKatexToHtml } from '../shared/utils';
 
-export interface LiveFormulaInspectorProps {
+export interface SlideLiveFormulaInspectorProps {
   /** Segmented KaTeX fragments composing the full mathematical formula. */
   parts: FormulaExpressionPart[];
   /** Color-coded symbol dissection terms paired with interactive intuition cards. */
@@ -33,7 +33,7 @@ export interface LiveFormulaInspectorProps {
  * Each mathematical term is color-coded across the KaTeX formula and linked to
  * interactive intuition cards synchronized with hover, click, and `StepContext`.
  */
-export function LiveFormulaInspector({
+export function SlideLiveFormulaInspector({
   parts,
   terms,
   title,
@@ -43,7 +43,7 @@ export function LiveFormulaInspector({
   morphId,
   printMode: printModeProp,
   className = '',
-}: LiveFormulaInspectorProps) {
+}: SlideLiveFormulaInspectorProps) {
   const { currentStep, registerStep, isWithinDeck, printMode: contextPrintMode } = useSlideStep();
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
@@ -133,7 +133,7 @@ export function LiveFormulaInspector({
           </div>
           <div
             style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
-            className="flex items-center gap-2 text-[11px] tabular-nums shrink-0"
+            className="flex items-center gap-2 text-[14px] tabular-nums shrink-0"
           >
             {equationTag && <span>{equationTag}</span>}
             {!effectivePrintMode && (
@@ -256,25 +256,25 @@ export function LiveFormulaInspector({
               <div className="flex items-center justify-between gap-2">
                 <span
                   style={{ borderColor: color }}
-                  className="text-[13px] font-semibold leading-none pb-1 border-b-2"
+                  className="text-[14px] font-semibold leading-none pb-1 border-b-2"
                   dangerouslySetInnerHTML={{ __html: symbolHtml }}
                 />
                 <span
                   style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
-                  className="text-[9.5px] tabular-nums"
+                  className="text-[14px] tabular-nums"
                 >
                   0{idx + 1}
                 </span>
               </div>
               <div
                 style={{ color: isDimmed ? theme.colors.textSecondary : theme.colors.textPrimary }}
-                className="text-[11px] font-semibold leading-tight"
+                className="text-[14px] font-semibold leading-tight"
               >
                 {term.label}
               </div>
               <p
                 style={{ color: theme.colors.textSecondary }}
-                className="text-[10px] leading-[1.36]"
+                className="text-[14px] leading-[1.36]"
               >
                 {term.description}
               </p>

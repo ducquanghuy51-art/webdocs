@@ -1,8 +1,8 @@
 import type {
-  ArchitectureNodeCanvasProps,
-  BentoShowcaseGridProps,
-  LiveFormulaInspectorProps,
-  MarginaliaLayoutProps,
+  SlideArchitectureNodeCanvasProps,
+  SlideBentoShowcaseGridProps,
+  SlideLiveFormulaInspectorProps,
+  SlideMarginaliaLayoutProps,
 } from './index';
 import { escapeJsxString } from '../shared/escape-jsx';
 import katex from 'katex';
@@ -10,7 +10,7 @@ import type { PrimitiveRegistryEntry } from '../shared/types';
 
 export const marginaliaLayoutEntry: PrimitiveRegistryEntry<any> = {
   id: 'marginalia-layout',
-  componentName: 'MarginaliaLayout',
+  componentName: 'SlideMarginaliaLayout',
   title: 'Tufte Marginalia Layout',
   category: 'signature',
   origin: 'signature',
@@ -40,18 +40,18 @@ export const marginaliaLayoutEntry: PrimitiveRegistryEntry<any> = {
         note: 'Áp dụng nhất quán trên toàn bộ bộ Data Primitives P2.',
       },
     ],
-  } satisfies MarginaliaLayoutProps,
-  buildJsxSnippet: (props: MarginaliaLayoutProps) =>
-    `<MarginaliaLayout\n  title="${escapeJsxString(props.title ?? '')}"\n  rows={${JSON.stringify(props.rows, null, 2)}}\n/>`,
-  buildMdxSnippet: (props: MarginaliaLayoutProps) =>
-    `<MarginaliaLayout title="${escapeJsxString(props.title ?? '')}" rows={${JSON.stringify(
+  } satisfies SlideMarginaliaLayoutProps,
+  buildJsxSnippet: (props: SlideMarginaliaLayoutProps) =>
+    `<SlideMarginaliaLayout\n  title="${escapeJsxString(props.title ?? '')}"\n  rows={${JSON.stringify(props.rows, null, 2)}}\n/>`,
+  buildMdxSnippet: (props: SlideMarginaliaLayoutProps) =>
+    `<SlideMarginaliaLayout title="${escapeJsxString(props.title ?? '')}" rows={${JSON.stringify(
       props.rows,
     )}} />`,
 };
 
 export const bentoShowcaseGridEntry: PrimitiveRegistryEntry<any> = {
   id: 'bento-showcase-grid',
-  componentName: 'BentoShowcaseGrid',
+  componentName: 'SlideBentoShowcaseGrid',
   title: 'Keynote Bento Showcase',
   category: 'signature',
   origin: 'signature',
@@ -87,25 +87,25 @@ export const bentoShowcaseGridEntry: PrimitiveRegistryEntry<any> = {
         subtitle: 'An toàn Print Mode (?print=1)',
       },
     ],
-  } satisfies BentoShowcaseGridProps,
-  buildJsxSnippet: (props: BentoShowcaseGridProps) =>
-    `<BentoShowcaseGrid\n  preset="${props.preset ?? 'hero-left'}"\n  items={${JSON.stringify(props.items, null, 2)}}\n/>`,
-  buildMdxSnippet: (props: BentoShowcaseGridProps) =>
-    `<BentoShowcaseGrid preset="${props.preset ?? 'hero-left'}" items={${JSON.stringify(
+  } satisfies SlideBentoShowcaseGridProps,
+  buildJsxSnippet: (props: SlideBentoShowcaseGridProps) =>
+    `<SlideBentoShowcaseGrid\n  preset="${props.preset ?? 'hero-left'}"\n  items={${JSON.stringify(props.items, null, 2)}}\n/>`,
+  buildMdxSnippet: (props: SlideBentoShowcaseGridProps) =>
+    `<SlideBentoShowcaseGrid preset="${props.preset ?? 'hero-left'}" items={${JSON.stringify(
       props.items,
     )}} />`,
 };
 
 export const architectureNodeCanvasEntry: PrimitiveRegistryEntry<any> = {
   id: 'architecture-node-canvas',
-  componentName: 'ArchitectureNodeCanvas',
+  componentName: 'SlideArchitectureNodeCanvas',
   title: 'Precision System DAG Canvas',
   category: 'signature',
   origin: 'signature',
   supportsStepSync: true,
   supportsMotionLineDraw: true,
   supportsMagicMove: true,
-  summary: 'Sơ đồ kiến trúc phân lớp (Client → Edge → Compute → Storage) với đường bus Manhattan vuông góc vẽ bằng SvgPathDraw, nhãn giao thức và xung tín hiệu động.',
+  summary: 'Sơ đồ kiến trúc phân lớp (Client → Edge → Compute → Storage) với đường bus Manhattan vuông góc vẽ bằng SlideSvgPathDraw, nhãn giao thức và xung tín hiệu động.',
   tags: ['architecture', 'dag', 'system', 'blueprint', 'manhattan', 'signature'],
   defaultProps: {
     title: 'Kiến trúc Xử lý Suy luận Phân tán',
@@ -126,22 +126,22 @@ export const architectureNodeCanvasEntry: PrimitiveRegistryEntry<any> = {
       { id: 'e4', from: 'worker', to: 'store', label: 'JSON', dashed: true },
       { id: 'e5', from: 'gpu', to: 'store', label: 'Cache' },
     ],
-  } satisfies ArchitectureNodeCanvasProps,
-  buildJsxSnippet: (props: ArchitectureNodeCanvasProps) =>
-    `<ArchitectureNodeCanvas\n  title="${escapeJsxString(props.title ?? '')}"\n  nodes={${JSON.stringify(props.nodes, null, 2)}}\n  edges={${JSON.stringify(
+  } satisfies SlideArchitectureNodeCanvasProps,
+  buildJsxSnippet: (props: SlideArchitectureNodeCanvasProps) =>
+    `<SlideArchitectureNodeCanvas\n  title="${escapeJsxString(props.title ?? '')}"\n  nodes={${JSON.stringify(props.nodes, null, 2)}}\n  edges={${JSON.stringify(
       props.edges,
       null,
       2,
     )}}\n/>`,
-  buildMdxSnippet: (props: ArchitectureNodeCanvasProps) =>
-    `<ArchitectureNodeCanvas title="${escapeJsxString(props.title ?? '')}" nodes={${JSON.stringify(
+  buildMdxSnippet: (props: SlideArchitectureNodeCanvasProps) =>
+    `<SlideArchitectureNodeCanvas title="${escapeJsxString(props.title ?? '')}" nodes={${JSON.stringify(
       props.nodes,
     )}} edges={${JSON.stringify(props.edges)}} />`,
 };
 
 export const liveFormulaInspectorEntry: PrimitiveRegistryEntry<any> = {
   id: 'live-formula-inspector',
-  componentName: 'LiveFormulaInspector',
+  componentName: 'SlideLiveFormulaInspector',
   title: 'Interactive Formula Dissector',
   category: 'signature',
   origin: 'signature',
@@ -190,17 +190,17 @@ export const liveFormulaInspectorEntry: PrimitiveRegistryEntry<any> = {
         description: 'Trộn có trọng số các vector giá trị để tạo biểu diễn đầu ra giàu ngữ cảnh.',
       },
     ],
-  } satisfies LiveFormulaInspectorProps,
-  buildJsxSnippet: (props: LiveFormulaInspectorProps) =>
-    `<LiveFormulaInspector\n  title="${escapeJsxString(props.title ?? '')}"\n  equationTag="${escapeJsxString(
+  } satisfies SlideLiveFormulaInspectorProps,
+  buildJsxSnippet: (props: SlideLiveFormulaInspectorProps) =>
+    `<SlideLiveFormulaInspector\n  title="${escapeJsxString(props.title ?? '')}"\n  equationTag="${escapeJsxString(
       props.equationTag ?? '',
     )}"\n  parts={${JSON.stringify(
       props.parts,
       null,
       2,
     )}}\n  terms={${JSON.stringify(props.terms, null, 2)}}\n  stepSync\n/>`,
-  buildMdxSnippet: (props: LiveFormulaInspectorProps) =>
-    `<LiveFormulaInspector title="${escapeJsxString(props.title ?? '')}" parts={${JSON.stringify(
+  buildMdxSnippet: (props: SlideLiveFormulaInspectorProps) =>
+    `<SlideLiveFormulaInspector title="${escapeJsxString(props.title ?? '')}" parts={${JSON.stringify(
       props.parts,
     )}} terms={${JSON.stringify(props.terms)}} />`,
 };

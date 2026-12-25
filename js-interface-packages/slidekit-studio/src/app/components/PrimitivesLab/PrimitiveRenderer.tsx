@@ -1,8 +1,8 @@
 import {
-  ArchitectureNodeCanvas,
+  SlideArchitectureNodeCanvas,
   BarChartBlock,
   SlideBeforeAfterCompare,
-  BentoShowcaseGrid,
+  SlideBentoShowcaseGrid,
   SlideSpecSheet,
   SlideCallout,
   PRIMITIVE_REGISTRY,
@@ -10,8 +10,8 @@ import {
   SlideScientificNumber,
   SlideAnnotatedEquation,
   SlideCodeBlock,
-  ConnectorAnnotation,
-  CycleRadialDiagram,
+  SlideConnectorAnnotation,
+  SlideCycleRadialDiagram,
   DataTableBlock,
   SlideDeviceMockupFrame,
   SlideDiagramFrame,
@@ -19,26 +19,31 @@ import {
   DonutGaugeRing,
   SlideTheoremCard,
   SlideEquationDerivation,
-  FocusSpotlightLens,
-  FootnoteReferenceBar,
-  HierarchyTreeGraph,
+  SlideFocusSpotlightLens,
+  SlideFootnoteReferenceBar,
+  SlideHierarchyTreeGraph,
   KpiMetricTile,
   LineAreaChart,
   SlideSurfaceCard,
-  LiveFormulaInspector,
-  MarginaliaLayout,
+  SlideLiveFormulaInspector,
+  SlideMarginaliaLayout,
   SlideMathBlock,
-  MatrixQuadrant2x2,
+  SlideMatrixQuadrant2x2,
   SlideMediaFrame,
-  ProcessChevronFlow,
+  SlideProcessChevronFlow,
   ProgressBenchmarkBar,
-  QuotePullBlock,
+  SlideQuoteBlock,
+  SlideSectionHeader,
+  SlideMotionBlock,
+  SlideKineticText,
+  SlideSvgPathDraw,
+  SlideMotionPathTrack,
   ScatterPlotMatrix,
-  StepItem,
-  SumiInkAnnotation,
+  SlideStepItem,
+  SlideSumiInkAnnotation,
   TerminalBlock,
-  TimelineRail,
-  VennOverlapDiagram,
+  SlideTimelineRail,
+  SlideVennOverlapDiagram,
   useSlideTheme,
   type BentoShowcaseItem,
   type PrimitiveRegistryEntry,
@@ -206,7 +211,7 @@ export function PrimitiveRenderer({
             { step: 2, title: 'Bước 02 · Bảo toàn P(k) ⇒ P(k+1)', desc: 'Chứng minh mỗi phép chuyển trạng thái giữ nguyên bất biến cốt lõi.' },
             { step: 3, title: 'Bước 03 · Kết luận Điểm dừng P(n)', desc: 'Kết hợp đơn biến giảm nghiêm ngặt để khẳng định thuật toán dừng đúng.' },
           ].map((row) => (
-            <StepItem key={row.step} order={row.step} mode={(props.mode as any) ?? 'highlight'} printMode={printMode}>
+            <SlideStepItem key={row.step} order={row.step} mode={(props.mode as any) ?? 'highlight'} printMode={printMode}>
               <div
                 style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: `${theme.radius.md}px` }}
                 className="border px-4 py-3 flex items-baseline justify-between gap-4"
@@ -219,7 +224,7 @@ export function PrimitiveRenderer({
                   Step {row.step}
                 </span>
               </div>
-            </StepItem>
+            </SlideStepItem>
           ))}
         </div>
       );
@@ -258,48 +263,32 @@ export function PrimitiveRenderer({
     case 'progress-benchmark-bar':
       return <ProgressBenchmarkBar {...(props as any)} className="w-full max-w-[820px]" />;
     case 'process-chevron-flow':
-      return <ProcessChevronFlow {...(props as any)} className="w-full max-w-[980px]" />;
+      return <SlideProcessChevronFlow {...(props as any)} className="w-full max-w-[980px]" />;
     case 'hierarchy-tree-graph':
-      return <HierarchyTreeGraph {...(props as any)} className="w-full max-w-[860px]" />;
+      return <SlideHierarchyTreeGraph {...(props as any)} className="w-full max-w-[860px]" />;
     case 'cycle-radial-diagram':
-      return <CycleRadialDiagram {...(props as any)} className="w-full max-w-[680px]" />;
+      return <SlideCycleRadialDiagram {...(props as any)} className="w-full max-w-[680px]" />;
     case 'matrix-quadrant-2x2':
-      return <MatrixQuadrant2x2 {...(props as any)} className="w-full max-w-[720px]" />;
+      return <SlideMatrixQuadrant2x2 {...(props as any)} className="w-full max-w-[720px]" />;
     case 'venn-overlap-diagram':
-      return <VennOverlapDiagram {...(props as any)} className="w-full max-w-[740px]" />;
+      return <SlideVennOverlapDiagram {...(props as any)} className="w-full max-w-[740px]" />;
     case 'timeline-rail':
-      return <TimelineRail {...(props as any)} className="w-full max-w-[980px]" />;
+      return <SlideTimelineRail {...(props as any)} className="w-full max-w-[980px]" />;
     case 'connector-annotation':
       return (
-        <div
-          style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: `${theme.radius.md}px` }}
-          className="relative w-full max-w-[760px] h-[340px] border overflow-hidden"
-        >
-          <div className="w-full h-full grid grid-cols-3 gap-6 p-10 items-center">
-            <div style={{ backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }} className="border rounded-lg p-4 text-center">
-              <div style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[11px]">INPUT</div>
-              <div style={{ color: theme.colors.textPrimary }} className="text-[14px] font-semibold mt-1">Tokens Q, K, V</div>
-            </div>
-            <div style={{ backgroundColor: theme.colors.accentSoft, borderColor: theme.colors.accent }} className="border rounded-lg p-4 text-center">
-              <div style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[11px]">CORE</div>
-              <div style={{ color: theme.colors.textPrimary }} className="text-[14px] font-semibold mt-1">Scaled Softmax</div>
-            </div>
-            <div style={{ backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }} className="border rounded-lg p-4 text-center">
-              <div style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[11px]">OUTPUT</div>
-              <div style={{ color: theme.colors.textPrimary }} className="text-[14px] font-semibold mt-1">Context Vector</div>
-            </div>
+        <SlideConnectorAnnotation {...(props as any)} className="max-w-[760px]">
+          <div className="w-full h-full flex items-center justify-between px-6">
+            {['Đầu vào', 'Đầu ra'].map((name) => (
+              <div
+                key={name}
+                style={{ backgroundColor: theme.colors.surfaceElevated, border: `1px solid ${theme.colors.border}`, borderRadius: theme.radius.md, fontSize: theme.textSizes.body }}
+                className="px-6 py-4 font-semibold"
+              >
+                {name}
+              </div>
+            ))}
           </div>
-          <ConnectorAnnotation
-            {...(props as any)}
-            viewBoxWidth={760}
-            viewBoxHeight={340}
-            items={[
-              { id: 'ca-1', kind: 'curved-arrow', from: { x: 195, y: 120 }, to: { x: 300, y: 120 }, label: 'Ma trận QKᵀ', step: 1 },
-              { id: 'ca-2', kind: 'callout-pin', from: { x: 430, y: 112 }, to: { x: 525, y: 66 }, label: 'Chuẩn hóa √dₖ', step: 2 },
-              { id: 'ca-3', kind: 'brace', from: { x: 265, y: 248 }, to: { x: 515, y: 248 }, label: 'Độ phức tạp O(n²·d)', step: 3 },
-            ]}
-          />
-        </div>
+        </SlideConnectorAnnotation>
       );
     case 'media-frame':
       return (
@@ -362,8 +351,38 @@ export function PrimitiveRenderer({
       );
     case 'callout-box':
       return <SlideCallout {...(props as any)} className="w-full max-w-[760px]" />;
-    case 'quote-pull-block':
-      return <QuotePullBlock {...(props as any)} className="w-full max-w-[780px]" />;
+    case 'quote-block':
+      return <SlideQuoteBlock {...(props as any)} className="w-full max-w-[780px]" />;
+    case 'section-header':
+      return <SlideSectionHeader {...(props as any)} className="max-w-[860px]" />;
+    case 'motion-block':
+      return (
+        <SlideMotionBlock {...(props as any)} printMode={printMode}>
+          <div style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.border}`, borderRadius: theme.radius.md, fontSize: theme.textSizes.body }} className="px-8 py-6">
+            {props.children as string}
+          </div>
+        </SlideMotionBlock>
+      );
+    case 'kinetic-text':
+      return (
+        <div style={{ color: theme.colors.textPrimary, fontSize: theme.textSizes.title }} className="font-bold">
+          <SlideKineticText {...(props as any)} printMode={printMode} />
+        </div>
+      );
+    case 'svg-path-draw':
+      return (
+        <svg viewBox="0 0 380 180" className="w-full max-w-[640px]" aria-label="Đường được vẽ dần">
+          <SlideSvgPathDraw {...(props as any)} stroke={theme.colors.accent} printMode={printMode} />
+        </svg>
+      );
+    case 'motion-path-track':
+      return (
+        <div style={{ color: theme.colors.accent }} className="text-[32px]">
+          <SlideMotionPathTrack {...(props as any)} printMode={printMode}>
+            {props.children as string}
+          </SlideMotionPathTrack>
+        </div>
+      );
     case 'footnote-reference-bar':
       return (
         <div className="w-full max-w-[900px] space-y-8">
@@ -372,37 +391,37 @@ export function PrimitiveRenderer({
               Bối cảnh trích dẫn học thuật trên sân khấu 1280×720
             </div>
             <p style={{ color: theme.colors.textSecondary }} className="text-[13.5px] leading-relaxed">
-              Dải <code className="font-mono">FootnoteReferenceBar</code> neo cố định ở đáy slide, đánh số tham chiếu{' '}
+              Dải <code className="font-mono">SlideFootnoteReferenceBar</code> neo cố định ở đáy slide, đánh số tham chiếu{' '}
               <sup style={{ color: theme.colors.accent }} className="font-mono font-bold">[1]</sup> và{' '}
               <sup style={{ color: theme.colors.accent }} className="font-mono font-bold">[2]</sup> chuẩn xuất bản IEEE/Nature.
             </p>
           </div>
-          <FootnoteReferenceBar {...(props as any)} />
+          <SlideFootnoteReferenceBar {...(props as any)} />
         </div>
       );
     case 'theorem-card':
       return <SlideTheoremCard {...(props as any)} className="w-full max-w-[820px]" />;
     case 'marginalia-layout':
-      return <MarginaliaLayout {...(props as any)} className="w-full max-w-[920px]" />;
+      return <SlideMarginaliaLayout {...(props as any)} className="w-full max-w-[920px]" />;
     case 'sumi-ink-annotation': {
       const variant = (props.variant as SumiInkVariant) ?? 'underline';
       return (
         <div style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: `${theme.radius.md}px` }} className="w-full max-w-[780px] border p-8 space-y-5">
           <div style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[11px] uppercase tracking-[0.08em]">
-            SumiInkAnnotation · Variant: {variant}
+            SlideSumiInkAnnotation · Variant: {variant}
           </div>
           <p style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.display }} className="text-[24px] leading-[1.65]">
             Trong thiết kế bài giảng học thuật, một{' '}
-            <SumiInkAnnotation variant={variant} printMode={printMode}>
+            <SlideSumiInkAnnotation variant={variant} printMode={printMode}>
               đại lượng bất biến P(k)
-            </SumiInkAnnotation>{' '}
+            </SlideSumiInkAnnotation>{' '}
             được đánh dấu bằng nét bút hữu cơ sẽ giữ trọn ánh nhìn của người học mà không cần hộp nền nặng nề.
           </p>
           <div className="flex flex-wrap items-center gap-6 pt-2 text-[14px]" style={{ color: theme.colors.textSecondary }}>
-            <SumiInkAnnotation variant="underline" printMode={printMode}>Underline</SumiInkAnnotation>
-            <SumiInkAnnotation variant="circle" printMode={printMode}>Circle</SumiInkAnnotation>
-            <SumiInkAnnotation variant="bracket" printMode={printMode}>Bracket</SumiInkAnnotation>
-            <SumiInkAnnotation variant="highlight" printMode={printMode}>Highlight</SumiInkAnnotation>
+            <SlideSumiInkAnnotation variant="underline" printMode={printMode}>Underline</SlideSumiInkAnnotation>
+            <SlideSumiInkAnnotation variant="circle" printMode={printMode}>Circle</SlideSumiInkAnnotation>
+            <SlideSumiInkAnnotation variant="bracket" printMode={printMode}>Bracket</SlideSumiInkAnnotation>
+            <SlideSumiInkAnnotation variant="highlight" printMode={printMode}>Highlight</SlideSumiInkAnnotation>
           </div>
         </div>
       );
@@ -431,7 +450,7 @@ export function PrimitiveRenderer({
           : preset === 'asymmetric-5'
             ? extendedItems.slice(0, 5)
             : extendedItems.slice(0, 4);
-      return <BentoShowcaseGrid {...(props as any)} items={itemsToUse} className="w-full max-w-[960px] min-h-[380px]" />;
+      return <SlideBentoShowcaseGrid {...(props as any)} items={itemsToUse} className="w-full max-w-[960px] min-h-[380px]" />;
     }
     case 'focus-spotlight-lens': {
       const regions: SpotlightRegion[] = [
@@ -440,7 +459,7 @@ export function PrimitiveRenderer({
         { id: 'r3', x: 4, y: 54, width: 92, height: 38, label: '3. SwiGLU FFN & RMSNorm', detail: 'Biến đổi phi tuyến có cổng kết hợp chuẩn hóa thặng dư ổn định gradient.', labelSide: 'top' },
       ];
       return (
-        <FocusSpotlightLens title="FocusSpotlightLens" regions={regions} stepSync={stepSync} printMode={printMode} className="w-full max-w-[820px] h-[380px]">
+        <SlideFocusSpotlightLens title="SlideFocusSpotlightLens" regions={regions} stepSync={stepSync} printMode={printMode} className="w-full max-w-[820px] h-[380px]">
           <div style={{ backgroundColor: theme.colors.background }} className="w-full h-full p-6 grid grid-cols-2 grid-rows-2 gap-4">
             <div style={{ backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }} className="border rounded-lg p-4 flex flex-col justify-center">
               <div style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[11px] font-semibold">STAGE 01</div>
@@ -458,15 +477,15 @@ export function PrimitiveRenderer({
               <span style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[12px] tabular-nums">d_model = 4096</span>
             </div>
           </div>
-        </FocusSpotlightLens>
+        </SlideFocusSpotlightLens>
       );
     }
     case 'spec-sheet':
       return <SlideSpecSheet {...(props as any)} className="w-full max-w-[780px]" />;
     case 'architecture-node-canvas':
-      return <ArchitectureNodeCanvas {...(props as any)} className="w-full max-w-[920px]" />;
+      return <SlideArchitectureNodeCanvas {...(props as any)} className="w-full max-w-[920px]" />;
     case 'live-formula-inspector':
-      return <LiveFormulaInspector {...(props as any)} className="w-full max-w-[960px]" />;
+      return <SlideLiveFormulaInspector {...(props as any)} className="w-full max-w-[960px]" />;
     default:
       return null;
   }

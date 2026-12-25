@@ -45,14 +45,14 @@ export function useAnimationSequence(): AnimationSequenceContextValue {
 export interface AnimationSequenceProps {
   /** Starting 1-based step index when scheduling `on-step` items. Defaults to `1`. */
   baseOrder?: number;
-  /** Optional Slow-Mo / speed multiplier propagated to child `<MotionBlock />` instances. */
+  /** Optional Slow-Mo / speed multiplier propagated to child `<SlideMotionBlock />` instances. */
   playbackRate?: number;
-  /** Optional replay key propagated to child `<MotionBlock />` instances for Gallery replay. */
+  /** Optional replay key propagated to child `<SlideMotionBlock />` instances for Gallery replay. */
   replayKey?: number | string;
   /** Optional explicit step override (e.g. for Timeline scrubbing inside Animation Gallery). */
   activeStepOverride?: number;
   /**
-   * Optional declarative schedule. When omitted, child `<MotionBlock />` elements
+   * Optional declarative schedule. When omitted, child `<SlideMotionBlock />` elements
    * auto-register in mount order to form the Keynote Build Order timeline.
    */
   items?: BuildOrderItemInput[];
@@ -78,7 +78,7 @@ function serializeInputs(inputs: BuildOrderItemInput[]): string {
 
 /**
  * Keynote Build Order / PowerPoint Animation Pane container.
- * Coordinates `on-step`, `with-previous`, and `after-previous` child `<MotionBlock />`
+ * Coordinates `on-step`, `with-previous`, and `after-previous` child `<SlideMotionBlock />`
  * timings from a single pure `computeBuildOrderTimeline` source of truth.
  */
 export function AnimationSequence({

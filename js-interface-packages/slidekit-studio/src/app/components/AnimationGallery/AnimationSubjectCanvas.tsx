@@ -5,18 +5,18 @@ import {
   SlideCodeBlock,
   DEFAULT_ANIMATION_ACCENT,
   SlideDiagramFrame,
-  KineticText,
+  SlideKineticText,
   SlideMathBlock,
-  MotionBlock,
-  MotionPathTrack,
-  SvgPathDraw,
+  SlideMotionBlock,
+  SlideMotionPathTrack,
+  SlideSvgPathDraw,
   computeGridCascadeDelayMs,
   getAnimationPreset,
   type AnimationName,
   type AnimationRuntimeConfig,
   type AnimationTrigger,
   type BuildOrderItemInput,
-  type KineticTextMode,
+  type SlideKineticTextMode,
 } from '../../../lib';
 import {
   ANIMATION_BACKDROP_OPTIONS,
@@ -40,7 +40,7 @@ export interface AnimationSubjectCanvasProps {
   timelineStep?: number;
 }
 
-const KINETIC_MODES = new Set<KineticTextMode>([
+const KINETIC_MODES = new Set<SlideKineticTextMode>([
   'editorial-mask-rise',
   'kinetic-word-blur',
   'typewriter-cursor-cad',
@@ -185,7 +185,7 @@ function AnimationSubject({
   // Mode 0: Dedicated 4-track Build Order Choreography Slide inside <AnimationSequence />
   if (timelineMode && timelineTracks.length >= 4) {
     const [trackTitle, trackFormula, trackHighlight, trackNote] = timelineTracks;
-    const isTitleKinetic = KINETIC_MODES.has(trackTitle.animation as KineticTextMode);
+    const isTitleKinetic = KINETIC_MODES.has(trackTitle.animation as SlideKineticTextMode);
 
     return (
       <div
@@ -219,10 +219,10 @@ function AnimationSubject({
               01 · {trackTitle.animation} · {trackTitle.trigger}
             </p>
             {isTitleKinetic ? (
-              <KineticText
+              <SlideKineticText
                 as="h1"
                 sequenceId={trackTitle.id}
-                mode={trackTitle.animation as KineticTextMode}
+                mode={trackTitle.animation as SlideKineticTextMode}
                 trigger={trackTitle.trigger}
                 order={trackTitle.order}
                 text={'Định lý Thợ (Master Theorem)\n& Phân tích Đệ quy'}
@@ -236,7 +236,7 @@ function AnimationSubject({
                 className={`text-[50px] font-semibold leading-[1.16] ${tokens.headingClass}`}
               />
             ) : (
-              <MotionBlock
+              <SlideMotionBlock
                 sequenceId={trackTitle.id}
                 animation={trackTitle.animation}
                 trigger={trackTitle.trigger}
@@ -251,12 +251,12 @@ function AnimationSubject({
                 <h1 className={`text-[50px] font-semibold leading-[1.16] ${tokens.headingClass}`}>
                   Định lý Thợ (Master Theorem) &amp; Phân tích Đệ quy
                 </h1>
-              </MotionBlock>
+              </SlideMotionBlock>
             )}
           </div>
 
           {/* Track 2: KaTeX Formula (After Previous) */}
-          <MotionBlock
+          <SlideMotionBlock
             sequenceId={trackFormula.id}
             animation={trackFormula.animation}
             trigger={trackFormula.trigger}
@@ -275,12 +275,12 @@ function AnimationSubject({
               equationNumber="(3.1)"
               className="text-[28px]"
             />
-          </MotionBlock>
+          </SlideMotionBlock>
 
           {/* Bottom 2-Column Row: Track 3 (On Step 2) + Track 4 (With Previous) */}
           <div className="grid grid-cols-12 gap-6 items-stretch">
             <div className="col-span-7">
-              <MotionBlock
+              <SlideMotionBlock
                 sequenceId={trackHighlight.id}
                 animation={trackHighlight.animation}
                 trigger={trackHighlight.trigger}
@@ -299,11 +299,11 @@ function AnimationSubject({
                 <p className="text-[20px] font-semibold leading-[1.45]">
                   Khi f(n) = Θ(n^(log_b a)), công việc phân bổ cân bằng ở mọi tầng cây đệ quy.
                 </p>
-              </MotionBlock>
+              </SlideMotionBlock>
             </div>
 
             <div className="col-span-5">
-              <MotionBlock
+              <SlideMotionBlock
                 sequenceId={trackNote.id}
                 animation={trackNote.animation}
                 trigger={trackNote.trigger}
@@ -322,7 +322,7 @@ function AnimationSubject({
                 <p className={`text-[15px] leading-relaxed ${tokens.bodyClass}`}>
                   Chiều sâu cây đệ quy là log_b(n), dẫn tới độ phức tạp tổng thể Θ(n^d log n).
                 </p>
-              </MotionBlock>
+              </SlideMotionBlock>
             </div>
           </div>
         </AnimationSequence>
@@ -370,10 +370,10 @@ function AnimationSubject({
               CHƯƠNG 02 · KIẾN TRÚC CHUYỂN ĐỘNG HỌC THUẬT
             </p>
 
-            {KINETIC_MODES.has(animation as KineticTextMode) ? (
-              <KineticText
+            {KINETIC_MODES.has(animation as SlideKineticTextMode) ? (
+              <SlideKineticText
                 as="h1"
-                mode={animation as KineticTextMode}
+                mode={animation as SlideKineticTextMode}
                 text={'Thiết kế Nhịp điệu Giảng dạy\nChuẩn Độ phân giải 1280×720'}
                 config={effectiveConfig}
                 trigger={trigger === 'hover' ? 'hover' : 'on-mount'}
@@ -384,7 +384,7 @@ function AnimationSubject({
             ) : animation === 'ink-brush-underline' ? (
               <h1 className={`text-[60px] font-semibold leading-[1.18] ${tokens.headingClass}`}>
                 Tạo điểm nhấn sắc nét cho{' '}
-                <MotionBlock
+                <SlideMotionBlock
                   as="span"
                   animation="ink-brush-underline"
                   config={effectiveConfig}
@@ -394,11 +394,11 @@ function AnimationSubject({
                   className="inline-block pb-2"
                 >
                   Định lý Trọng tâm
-                </MotionBlock>{' '}
+                </SlideMotionBlock>{' '}
                 trong bài giảng
               </h1>
             ) : (
-              <MotionBlock
+              <SlideMotionBlock
                 animation={animation}
                 config={effectiveConfig}
                 trigger={trigger === 'hover' ? 'hover' : 'on-mount'}
@@ -413,10 +413,10 @@ function AnimationSubject({
                   Kiểm chứng độ sắc nét dấu thanh tiếng Việt, chân chữ descender và đường cong giảm
                   tốc vật lý ở cả tốc độ thực lẫn Slow-Mo 0.25x.
                 </p>
-              </MotionBlock>
+              </SlideMotionBlock>
             )}
 
-            {KINETIC_MODES.has(animation as KineticTextMode) && (
+            {KINETIC_MODES.has(animation as SlideKineticTextMode) && (
               <p className={`text-[20px] leading-[1.55] max-w-[760px] ${tokens.bodyClass}`}>
                 Hỗ trợ tách dòng, tách từ và tách grapheme Unicode nguyên vẹn không vỡ dấu thanh
                 tiếng Việt; giải phóng CSS filter tức thì sau khi hoàn tất.
@@ -430,7 +430,7 @@ function AnimationSubject({
             <div className="grid grid-cols-12 gap-6 items-stretch">
               {/* Primary KaTeX Theorem Card */}
               <div className="col-span-8">
-                <MotionBlock
+                <SlideMotionBlock
                   animation={animation === 'number-counter-roll' ? 'float-in' : animation}
                   config={effectiveConfig}
                   trigger={trigger === 'hover' ? 'hover' : 'on-mount'}
@@ -456,12 +456,12 @@ function AnimationSubject({
                     Khung công thức giữ nguyên sắc nét vectơ ở mọi tỷ lệ thu phóng sân khấu và hiển
                     thị tức thì 100% khi xuất PDF (?print=1).
                   </p>
-                </MotionBlock>
+                </SlideMotionBlock>
               </div>
 
               {/* KPI Odometer Readout Card */}
               <div className="col-span-4 flex flex-col gap-5">
-                <MotionBlock
+                <SlideMotionBlock
                   animation={animation}
                   config={effectiveConfig}
                   trigger={trigger === 'hover' ? 'hover' : 'on-mount'}
@@ -474,7 +474,7 @@ function AnimationSubject({
                   </span>
                   <div className="text-[52px] font-bold font-mono tabular-nums leading-none tracking-tight">
                     {animation === 'number-counter-roll' ? (
-                      <MotionBlock
+                      <SlideMotionBlock
                         as="span"
                         animation="number-counter-roll"
                         config={effectiveConfig}
@@ -483,7 +483,7 @@ function AnimationSubject({
                         replayKey={replayKey}
                       >
                         99.8%
-                      </MotionBlock>
+                      </SlideMotionBlock>
                     ) : (
                       <span>99.8%</span>
                     )}
@@ -491,7 +491,7 @@ function AnimationSubject({
                   <span className={`text-[14px] ${tokens.bodyClass}`}>
                     Ổn định 60fps trên GPU compositor
                   </span>
-                </MotionBlock>
+                </SlideMotionBlock>
 
                 <div className={`rounded-xl px-6 py-4 ${tokens.subtleCardClass}`}>
                   <div className="flex items-baseline justify-between font-mono text-[13px]">
@@ -546,7 +546,7 @@ function AnimationSubject({
                       : 'transition-opacity duration-300 opacity-100'
                   }
                 >
-                  <MotionBlock
+                  <SlideMotionBlock
                     animation={isSpotlightMode && !isSpotlightFocus ? 'dissolve-in' : animation}
                     config={{
                       ...effectiveConfig,
@@ -579,7 +579,7 @@ function AnimationSubject({
                       <span>{preset.id}</span>
                       <span className="tabular-nums">+{perCardDelay}ms</span>
                     </div>
-                  </MotionBlock>
+                  </SlideMotionBlock>
                 </div>
               );
             })}
@@ -599,7 +599,7 @@ function AnimationSubject({
                     : animation === 'path-arc-glide' ||
                         animation === 'path-orbit-loop' ||
                         animation === 'spring-magnet-snap'
-                      ? 'Quỹ đạo tọa độ MotionPathTrack (1280×720)'
+                      ? 'Quỹ đạo tọa độ SlideMotionPathTrack (1280×720)'
                       : 'Sơ đồ hình học vectơ & đồ thị hội tụ'
                 }
                 viewportClassName={`rounded-2xl ${tokens.cardClass}`}
@@ -625,7 +625,7 @@ function AnimationSubject({
                       strokeWidth="1.5"
                     />
                     {/* Animated Keynote Line Draw Paths */}
-                    <SvgPathDraw
+                    <SlideSvgPathDraw
                       d="M 56 268 C 144 252, 200 112, 294 128 S 392 56, 434 52"
                       stroke={effectiveConfig.accentColor}
                       strokeWidth={3.5}
@@ -634,7 +634,7 @@ function AnimationSubject({
                       active={isActive}
                       replayKey={replayKey}
                     />
-                    <SvgPathDraw
+                    <SlideSvgPathDraw
                       d="M 56 276 Q 210 248 434 148"
                       stroke={tokens.isDark ? '#94A3B8' : '#64748B'}
                       strokeWidth={2}
@@ -652,7 +652,7 @@ function AnimationSubject({
                   animation === 'path-orbit-loop' ||
                   animation === 'spring-magnet-snap' ? (
                   <div className="w-full h-full flex items-center justify-center relative">
-                    <MotionPathTrack
+                    <SlideMotionPathTrack
                       mode={
                         animation === 'path-orbit-loop'
                           ? 'orbit'
@@ -686,10 +686,10 @@ function AnimationSubject({
                       >
                         Node Δ(t)
                       </div>
-                    </MotionPathTrack>
+                    </SlideMotionPathTrack>
                   </div>
                 ) : (
-                  <MotionBlock
+                  <SlideMotionBlock
                     animation={animation}
                     config={effectiveConfig}
                     trigger={trigger === 'hover' ? 'hover' : 'on-mount'}
@@ -769,14 +769,14 @@ function AnimationSubject({
                         f(X)
                       </text>
                     </svg>
-                  </MotionBlock>
+                  </SlideMotionBlock>
                 )}
               </SlideDiagramFrame>
             </div>
 
             {/* Right: SlideCodeBlock with live Algorithm Line Tracer */}
             <div className="col-span-6">
-              <MotionBlock
+              <SlideMotionBlock
                 animation={animation === 'code-line-spotlight' ? 'appear' : animation}
                 config={effectiveConfig}
                 trigger={trigger === 'hover' ? 'hover' : 'on-mount'}
@@ -794,7 +794,7 @@ function AnimationSubject({
                   className={tokens.codeClass}
                   headerClassName={tokens.codeHeaderClass}
                 />
-              </MotionBlock>
+              </SlideMotionBlock>
               <p className={`mt-2.5 text-[12px] font-mono ${tokens.mutedClass}`}>
                 Nhấn &ldquo;Bước tiếp&rdquo; để trượt thanh Spotlight qua dòng 1-2 → 4-6 → 8.
               </p>
@@ -812,10 +812,10 @@ function AnimationSubject({
                 BỐI CẢNH SLIDE TOÀN KHUNG · {backdrop.toUpperCase()}
               </p>
 
-              {KINETIC_MODES.has(animation as KineticTextMode) ? (
-                <KineticText
+              {KINETIC_MODES.has(animation as SlideKineticTextMode) ? (
+                <SlideKineticText
                   as="h1"
-                  mode={animation as KineticTextMode}
+                  mode={animation as SlideKineticTextMode}
                   text={'Biên đạo Vật thể Tinh tế\ncho Bài giảng Trực quan'}
                   config={effectiveConfig}
                   trigger={trigger === 'hover' ? 'hover' : 'on-mount'}
@@ -844,7 +844,7 @@ function AnimationSubject({
             </div>
 
             <div className="col-span-5">
-              <MotionBlock
+              <SlideMotionBlock
                 animation={animation}
                 config={effectiveConfig}
                 trigger={trigger === 'hover' ? 'hover' : 'on-mount'}
@@ -869,7 +869,7 @@ function AnimationSubject({
                   Mọi biến đổi hình học, clip-path và ánh sáng đều chạy trực tiếp trên lớp tổng hợp
                   GPU không làm xô lệch lưới chữ xung quanh.
                 </p>
-              </MotionBlock>
+              </SlideMotionBlock>
             </div>
           </div>
         )}

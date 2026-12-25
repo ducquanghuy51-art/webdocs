@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
-import { SlideTheoremCard, FootnoteReferenceBar } from '../../../../primitives';
+import { SlideTheoremCard, SlideFootnoteReferenceBar } from '../../../../primitives';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
 export interface SlideTheoremCorollaryEdgeTemplateProps {
@@ -138,7 +138,7 @@ export function SlideTheoremCorollaryEdgeTemplate(props: SlideTheoremCorollaryEd
           </div>
         </div>
 
-        <FootnoteReferenceBar
+        <SlideFootnoteReferenceBar
           sectionTag={merged.sectionTag}
           references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
         />

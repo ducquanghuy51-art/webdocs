@@ -3,7 +3,7 @@
 import { useSlideTheme } from '../../core/tokens';
 import type { FootnoteReferenceItem } from './types';
 
-export interface FootnoteReferenceBarProps {
+export interface SlideFootnoteReferenceBarProps {
   /** Numbered academic or technical citations anchored to the slide bottom edge. */
   references: FootnoteReferenceItem[];
   /** Optional right-aligned lecture/section reference tag (e.g., `"CS204 · Lecture 04"`). */
@@ -15,11 +15,11 @@ export interface FootnoteReferenceBarProps {
  * Academic publication-grade slide citation footer with crisp hairline rule,
  * `tabular-nums` bracketed markers (`[1]`, `[2]`), and guaranteed non-overlapping clearance.
  */
-export function FootnoteReferenceBar({
+export function SlideFootnoteReferenceBar({
   references,
   sectionTag,
   className = '',
-}: FootnoteReferenceBarProps) {
+}: SlideFootnoteReferenceBarProps) {
   const theme = useSlideTheme();
 
   return (
@@ -36,7 +36,7 @@ export function FootnoteReferenceBar({
     >
       <ol className="flex flex-wrap items-baseline gap-x-4 gap-y-1 min-w-0">
         {references.map((ref, idx) => (
-          <li key={ref.id} className="flex items-baseline gap-1.5 text-[11px] leading-snug">
+          <li key={ref.id} className="flex items-baseline gap-1.5 text-[14px] leading-snug">
             <span
               style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
               className="font-semibold tabular-nums shrink-0"
@@ -51,7 +51,7 @@ export function FootnoteReferenceBar({
       {sectionTag && (
         <span
           style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
-          className="text-[10.5px] tabular-nums shrink-0 whitespace-nowrap"
+          className="text-[14px] tabular-nums shrink-0 whitespace-nowrap"
         >
           {sectionTag}
         </span>

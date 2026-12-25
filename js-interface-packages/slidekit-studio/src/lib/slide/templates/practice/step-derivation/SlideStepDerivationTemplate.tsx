@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import type { DerivationStep } from '../../../../core/types';
-import { SlideMathBlock, StepItem } from '../../../../primitives';
+import { SlideMathBlock, SlideStepItem } from '../../../../primitives';
 import { computeFastCalcPlot } from '../../../../compute';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
@@ -169,7 +169,7 @@ export function SlideStepDerivationTemplate(props: SlideStepDerivationTemplatePr
 
         <div className="flex-1 min-h-0 flex flex-col justify-center py-4 gap-3.5">
           {visibleSteps.map((step, index) => (
-            <StepItem key={step.id || index} order={index + 1} mode="highlight" inactiveOpacity={0.26} className="w-full">
+            <SlideStepItem key={step.id || index} order={index + 1} mode="highlight" inactiveOpacity={0.26} className="w-full">
               <div
                 className="grid grid-cols-12 items-center gap-5 border rounded-md px-5 py-3.5"
                 style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
@@ -205,7 +205,7 @@ export function SlideStepDerivationTemplate(props: SlideStepDerivationTemplatePr
                   {step.note}
                 </div>
               </div>
-            </StepItem>
+            </SlideStepItem>
           ))}
         </div>
 

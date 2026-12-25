@@ -36,18 +36,10 @@ export {
   type BenchmarkBarItem,
 } from './charts/types';
 export {
-  type ProcessFlowStep,
-  type HierarchyTreeNode,
   type PositionedTreeNode,
   type PositionedTreeEdge,
   type HierarchyTreeLayout,
-  type CycleStageItem,
   type RadialPositionedNode,
-  type QuadrantPointItem,
-  type VennSetItem,
-  type TimelineMilestoneItem,
-  type ConnectorAnnotationKind,
-  type ConnectorAnnotationItem,
 } from '../diagrams/types';
 export {
   type MediaMaskShape,

@@ -6,7 +6,7 @@ import type { CanonicalThemeId } from '@webdocs/scene-renderer';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
-import { ArchitectureNodeCanvas, SlideSpecSheet, FootnoteReferenceBar, type ArchEdgeItem, type ArchNodeItem, type SpecSheetRow, type TerminalLine } from '../../../../primitives';
+import { SlideArchitectureNodeCanvas, SlideSpecSheet, SlideFootnoteReferenceBar, type ArchEdgeItem, type ArchNodeItem, type SpecSheetRow, type TerminalLine } from '../../../../primitives';
 import { TerminalBlock } from '../../../../domains';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
@@ -127,7 +127,7 @@ export function SlideSystemArchitectureTemplate(props: SlideSystemArchitectureTe
             transition={{ duration: instant ? 0 : 0.48, ease: [0.22, 1, 0.36, 1] }}
             className="w-full max-w-[780px] mx-auto"
           >
-            <ArchitectureNodeCanvas
+            <SlideArchitectureNodeCanvas
               title={merged.canvasTitle}
               layerLabels={merged.layerLabels}
               nodes={merged.nodes}
@@ -158,7 +158,7 @@ export function SlideSystemArchitectureTemplate(props: SlideSystemArchitectureTe
           </div>
         </div>
 
-        <FootnoteReferenceBar
+        <SlideFootnoteReferenceBar
           sectionTag={merged.sectionTag}
           references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
         />
