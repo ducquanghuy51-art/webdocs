@@ -15,7 +15,7 @@ declare const massProfile: DomainVisualProfile<Mass>;
 declare const signProfile: DomainVisualProfile<{ readonly signs: readonly string[] }>;
 export const mixed: readonly AnyDomainVisualProfile[] = [massProfile, signProfile];
 
-const doc = { descriptionVi: 'Khối lượng', validVi: 'số dương', unit: 'kg' };
+const doc = { descriptionVi: 'Khối lượng', validVi: 'số dương', unit: 'kg', type: 'số', required: true } as const;
 export const docs: DomainPropDocs<Mass> = { mass: doc };
 
 // @ts-expect-error Thiếu mô tả của `mass`.
@@ -53,8 +53,10 @@ export const slideOnly: TemplateProps<'video', 'system-architecture'> = {
 export const steps: TemplateProps<'book', 'step-derivation'>['steps'] = [
   { latex: 'x = 1' },
   { title: 'Kết luận' },
-  // @ts-expect-error Bước phải có công thức hoặc tiêu đề.
+  'Chỉ có một câu',
   { detail: 'Chỉ có giải thích' },
+  // @ts-expect-error Bước phải có công thức, tiêu đề hoặc lời giải thích.
+  { emphasis: true },
 ];
 
 export const callout: CorePrimitiveProps<'slide', 'Callout'> = { tone: 'info', children: 'x', stepSync: true };
@@ -122,7 +124,7 @@ export const freeSize: CorePrimitiveProps<'video', 'RichMathText'> = {
 
 export const numberedQuestion: TemplateProps<'slide', 'closing-qa'> = {
   title: 'x',
-  questions: [{ marker: '01', question: 'y', hint: 'z' }],
+  questions: [{ badge: '01', question: 'y', hint: 'z' }],
 };
 
 export const quantityNote: TemplateProps<'slide', 'physics-force-diagram'> = {
