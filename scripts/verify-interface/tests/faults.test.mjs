@@ -51,7 +51,7 @@ const FAULTS = [
   // Lỗi tĩnh của rev-118, F-04.
   { name: 'gỡ dedupe React của SlideKit', check: 'app', expect: /slidekit-studio\/vite\.config\.ts.*dedupe thiếu "react/, plant: () => replace(`${PACKAGES}/slidekit-studio/vite.config.ts`, /dedupe: \[[^\]]*\],/, '') },
   { name: 'import chéo môn viết nhiều dòng', check: 'imports', expect: /domains\/charts\/SlideBoxPlot\.tsx.*charts → physics/, plant: () => add(lib('slidekit-studio', 'domains/charts/SlideBoxPlot.tsx'), "\nimport {\n  SlideForceVector,\n} from '../physics/SlideForceVector';\nexport const Mix = SlideForceVector;\n") },
-  { name: 'Math.random trong cảnh video', check: 'frames', expect: /VideoUnitCircle\.tsx.*Math\.random\(\)/, plant: () => replace(lib('remotion-studio', 'domains/math/VideoUnitCircle.tsx'), 'progress={ctx.progress}', 'progress={Math.random()}') },
+  { name: 'Math.random trong cảnh video', check: 'frames', expect: /VideoUnitCircle\.tsx.*Math\.random\(\)/, plant: () => replace(lib('remotion-studio', 'domains/math/VideoUnitCircle.tsx'), '{...ctx} {...rest}', '{...ctx} {...rest} progress={Math.random()}') },
   { name: 'chữ 3 px trong video', check: 'frames', expect: /VideoSignTable\.tsx.*3px, ít nhất 16px/, plant: () => add(lib('remotion-studio', 'domains/math/VideoSignTable.tsx'), '\nexport const tiny = { fontSize: 3 };\n') },
   { name: 'hình Venn của SlideKit không vẽ gì', check: 'domains', expect: /SlideVennProbability\.tsx.*không vẽ nó/, plant: () => replace(lib('slidekit-studio', 'domains/math/SlideVennProbability.tsx'), /return \(\s*<Base\w+[\s\S]*?\/>\s*\);/, 'return null;') },
   // Lỗi mới, mỗi lỗi một yêu cầu của chủ dự án.
