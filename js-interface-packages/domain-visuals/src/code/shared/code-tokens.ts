@@ -29,43 +29,104 @@ const CODE_KEYWORDS = new Set([
   'UPDATE', 'DELETE', 'LIMIT', 'AS', 'AND', 'OR', 'NOT',
 ]);
 
-const TOKEN_PATTERN =
-  /(\/\/.*$|#.*$|\/\*.*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|\b\d+(?:\.\d+)?\b|[A-Za-z_][A-Za-z0-9_]*|[=+\-*/%<>!&|^~?:]+|\s+|.)/g;
+const HASH_LANGUAGES = new Set(['py', 'python', 'sh', 'bash', 'shell', 'rb', 'ruby', 'r', 'yaml', 'yml', 'toml']);
+
+const BLOCK_COMMENT = String.raw`\/\*[\s\S]*?(?:\*\/|$)`;
+
+/** Mẫu tách mẩu theo ngôn ngữ: dấu chú thích và chuỗi nhiều dòng khác nhau. Không ghi ngôn ngữ thì nhận cả `//` và `#`. */
+function tokenPattern(language: string | undefined): RegExp {
+  const name = language?.toLowerCase();
+  const hash = name !== undefined && HASH_LANGUAGES.has(name);
+  const comments = hash
+    ? [String.raw`#[\s\S]*$`]
+    : name === 'sql'
+      ? [String.raw`--[\s\S]*$`, BLOCK_COMMENT]
+      : [String.raw`\/\/[\s\S]*$`, BLOCK_COMMENT, ...(name === undefined ? [String.raw`(?<!\S)#[\s\S]*$`] : [])];
+  return new RegExp(
+    [
+      ...comments,
+      String.raw`"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)`,
+      String.raw`"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'`,
+      // Chuỗi mẫu có thể kéo sang dòng sau.
+      '`(?:\\\\.|[^`\\\\])*(?:`|$)',
+      String.raw`\b\d+(?:\.\d+)?\b`,
+      String.raw`[\p{L}_$][\p{L}\p{M}\p{N}_$]*`,
+      String.raw`[=+\-*/%<>!&|^~?:]+|\s+|[\s\S]`,
+    ].join('|'),
+    'gu',
+  );
+}
+
+/** Chú thích hoặc chuỗi chưa đóng ở cuối dòng trước. */
+interface OpenSpan {
+  readonly closer: string;
+  readonly kind: 'comment' | 'string';
+}
+
+function openSpanOf(text: string, kind: CodeTokenKind): OpenSpan | undefined {
+  if (kind !== 'comment' && kind !== 'string') return undefined;
+  const opener = /^(?:\/\*|"""|'''|`)/.exec(text)?.[0];
+  if (!opener) return undefined;
+  const closer = opener === '/*' ? '*/' : opener;
+  const closed = text.length >= opener.length + closer.length && text.endsWith(closer);
+  return closed ? undefined : { closer, kind };
+}
+
+function kindOf(text: string, next: string): CodeTokenKind {
+  if (/^(?:\/\/|#[^\p{L}\p{N}_]|#$|#\p{L}|\/\*|--[\s\S])/u.test(text) && text.length > 1) return 'comment';
+  if (/^["'`]/.test(text)) return 'string';
+  if (/^\d/.test(text)) return 'number';
+  if (/^[\p{L}_$]/u.test(text)) {
+    if (CODE_KEYWORDS.has(text)) return 'keyword';
+    if (next === '(') return 'function';
+    return /^\p{Lu}/u.test(text) ? 'type' : 'plain';
+  }
+  return /^[=+\-*/%<>!&|^~?:]+$/.test(text) ? 'operator' : 'plain';
+}
+
+function tokenizeLine(line: string, pattern: RegExp, language: string | undefined, open?: OpenSpan) {
+  const tokens: CodeToken[] = [];
+  let rest = line;
+  if (open) {
+    const end = line.indexOf(open.closer);
+    const length = end < 0 ? line.length : end + open.closer.length;
+    if (length > 0) tokens.push({ kind: open.kind, text: line.slice(0, length) });
+    if (end < 0) return { tokens, open };
+    rest = line.slice(length);
+  }
+  let next: OpenSpan | undefined;
+  const matches = Array.from(rest.matchAll(pattern), (match) => match[0]);
+  const hash = language !== undefined && HASH_LANGUAGES.has(language.toLowerCase());
+  matches.forEach((text, index) => {
+    // `--` chỉ mở chú thích trong SQL; ở ngôn ngữ khác là toán tử.
+    const kind =
+      text.startsWith('--') && language?.toLowerCase() !== 'sql'
+        ? 'operator'
+        : text === '//' && hash
+          ? 'operator'
+          : kindOf(text, matches[index + 1] ?? '');
+    next = openSpanOf(text, kind);
+    tokens.push({ kind, text });
+  });
+  return { tokens, open: next };
+}
+
+/** Tô cú pháp cả đoạn mã; chú thích và chuỗi nhiều dòng giữ màu qua các dòng. Ghép các mẩu lại được đúng dòng gốc. */
+export function tokenizeCode(lines: readonly string[], language?: string): readonly (readonly CodeToken[])[] {
+  const pattern = tokenPattern(language);
+  let open: OpenSpan | undefined;
+  return lines.map((line) => {
+    const result = tokenizeLine(line, pattern, language, open);
+    open = result.open;
+    return result.tokens;
+  });
+}
 
 /**
  * Pure TypeScript syntax tokenizer (0 external dependencies, SSR/Video/Book safe).
  */
-export function tokenizeCodeLine(line: string): readonly CodeToken[] {
-  if (!line) return [{ kind: 'plain', text: ' ' }];
-  const tokens: CodeToken[] = [];
-  const matches = Array.from(line.matchAll(TOKEN_PATTERN));
-  for (let i = 0; i < matches.length; i += 1) {
-    const text = matches[i][0];
-    if (!text) continue;
-    if (/^(?:\/\/|#|\/\*)/.test(text)) {
-      tokens.push({ kind: 'comment', text });
-    } else if (/^["'`]/.test(text)) {
-      tokens.push({ kind: 'string', text });
-    } else if (/^\d/.test(text)) {
-      tokens.push({ kind: 'number', text });
-    } else if (/^[A-Za-z_]/.test(text)) {
-      const next = matches[i + 1]?.[0] ?? '';
-      if (CODE_KEYWORDS.has(text)) {
-        tokens.push({ kind: 'keyword', text });
-      } else if (next === '(') {
-        tokens.push({ kind: 'function', text });
-      } else if (/^[A-Z][A-Za-z0-9_]*$/.test(text)) {
-        tokens.push({ kind: 'type', text });
-      } else {
-        tokens.push({ kind: 'plain', text });
-      }
-    } else if (/^[=+\-*/%<>!&|^~?:]+$/.test(text)) {
-      tokens.push({ kind: 'operator', text });
-    } else {
-      tokens.push({ kind: 'plain', text });
-    }
-  }
-  return tokens;
+export function tokenizeCodeLine(line: string, language?: string): readonly CodeToken[] {
+  return tokenizeCode([line], language)[0];
 }
 
 const TOKEN_EMPHASIS: Partial<Readonly<Record<CodeTokenKind, CSSProperties>>> = {

@@ -110,12 +110,6 @@ export interface ObjectiveItem {
   description: string;
 }
 
-export interface NotationItem {
-  id: string;
-  symbol: string;
-  meaning: string;
-}
-
 export interface ComparisonRow {
   id: string;
   criterion: string;
@@ -288,6 +282,7 @@ export type SlidePropFieldType =
   | 'textarea'
   | 'objectives'
   | 'notations'
+  | 'lines'
   | 'comparison-rows'
   | 'annotations'
   | 'derivation-steps'

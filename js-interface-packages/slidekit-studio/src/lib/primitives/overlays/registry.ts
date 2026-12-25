@@ -1,5 +1,5 @@
 import type {
-  CalloutBoxProps,
+  SlideCalloutProps,
   FootnoteReferenceBarProps,
   QuotePullBlockProps,
   StepItemProps,
@@ -34,32 +34,31 @@ export const stepItemEntry: PrimitiveRegistryEntry<any> = {
     }>\n  Nội dung bước ${props.order}\n</StepItem>`,
 };
 
+function calloutAttrs({ tone = 'neutral', title }: SlideCalloutProps): string {
+  return typeof title === 'string' ? `tone="${tone}" title={${JSON.stringify(title)}}` : `tone="${tone}"`;
+}
+
 export const calloutBoxEntry: PrimitiveRegistryEntry<any> = {
   id: 'callout-box',
-  componentName: 'CalloutBox',
-  title: 'Editorial Callout Block',
+  componentName: 'SlideCallout',
+  title: 'Hộp ghi chú',
   category: 'media',
   origin: 'academic',
-  supportsStepSync: false,
+  supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
-  summary: 'Hộp nhấn ngữ nghĩa (Definition, Intuition, Warning, Insight, Note) chuẩn sách Thụy Sĩ với thanh tiêu đề hairline, không dùng border-l-4.',
-  tags: ['callout', 'definition', 'intuition', 'warning', 'editorial'],
+  summary: 'Năm sắc thái (ghi chú, cần nhớ, mẹo, lưu ý, sai lầm thường gặp), mỗi sắc thái có biểu tượng và nhãn riêng.',
+  tags: ['callout', 'note', 'warning', 'tone'],
   defaultProps: {
-    kind: 'definition',
-    title: 'Bất biến Vòng lặp (Loop Invariant)',
+    tone: 'info',
+    title: 'Bất biến vòng lặp',
     reference: 'Định nghĩa 2.1',
-    children:
-      'Một vị từ logic P(i) được gọi là bất biến nếu P(0) đúng trước vòng lặp và P(k) ⇒ P(k+1) bảo toàn sau mỗi bước lặp.',
-  } satisfies CalloutBoxProps,
-  buildJsxSnippet: (props: CalloutBoxProps) =>
-    `<CalloutBox\n  kind="${props.kind ?? 'insight'}"\n  title="${escapeJsxString(
-      props.title ?? 'Điểm mấu chốt',
-    )}"\n>\n  ${escapeJsxString(String(props.children ?? ''))}\n</CalloutBox>`,
-  buildMdxSnippet: (props: CalloutBoxProps) =>
-    `<CalloutBox kind="${props.kind ?? 'insight'}" title="${escapeJsxString(
-      props.title ?? 'Điểm mấu chốt',
-    )}">\n  Nội dung nhấn mạnh\n</CalloutBox>`,
+    children: 'Vị từ đúng trước vòng lặp và vẫn đúng sau mỗi lần lặp.',
+  } satisfies SlideCalloutProps,
+  buildJsxSnippet: (props: SlideCalloutProps) =>
+    `<SlideCallout ${calloutAttrs(props)}>\n  ${escapeJsxString(String(props.children ?? ''))}\n</SlideCallout>`,
+  buildMdxSnippet: (props: SlideCalloutProps) =>
+    `<SlideCallout ${calloutAttrs(props)}>\n  ${escapeJsxString(String(props.children ?? ''))}\n</SlideCallout>`,
 };
 
 export const quotePullBlockEntry: PrimitiveRegistryEntry<any> = {

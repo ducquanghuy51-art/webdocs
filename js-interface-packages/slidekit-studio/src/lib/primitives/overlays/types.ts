@@ -1,4 +1,3 @@
-export type CalloutSemanticKind = 'definition' | 'intuition' | 'warning' | 'insight' | 'note';
 
 export interface FootnoteReferenceItem {
   id: string;
