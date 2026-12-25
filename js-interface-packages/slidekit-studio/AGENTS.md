@@ -15,7 +15,7 @@ Mục đích Slide (5 nhóm · 26 purpose)  ──▶  Slide<Name>Template.tsx  
 ### Quy tắc bất biến: Tách biệt Nội dung và Token Theme
 
 - **Không nhân bản 3 file style** (`academic-editorial/`, `obsidian-kinetic/`, `blueprint-studio/`) cho cùng một mục đích slide.
-- Mỗi `purpose` là **1 component thuần duy nhất** (`Slide<Name>Template.tsx`) đọc theme hiện hoạt từ `useSlideTheme()` và CSS custom properties `--theme-*` (`themeCssVars(theme)` từ `@webdocs/scene-renderer/theme`, nguồn màu và phông duy nhất), tương thích đồng bộ cả **4 `CanonicalThemeId`**: `editorial`, `modern`, `blueprint`, `chalkboard`.
+- Mỗi `purpose` là **1 component thuần duy nhất** (`Slide<Name>Template.tsx`) đọc theme hiện hoạt từ `useSlideTheme()` và CSS custom properties `--slide-*` (`buildSlideThemeCssVars(activeId)`), tương thích đồng bộ cả **4 `CanonicalThemeId`**: `editorial`, `modern`, `blueprint`, `chalkboard`.
 - **Lợi ích kiến trúc:** Loại bỏ trùng lặp mã nguồn giữa các biến thể style, dễ dàng thêm mục đích mới và đồng bộ 100% với `remotion-studio` (`Video*Scene`) và `mdx-book-studio` (`Book*Section`).
 
 ---
@@ -56,10 +56,11 @@ slidekit-studio/
       primitives/               # 36 primitive blocks (core, data, diagrams, media, signatures)
       domains/                  # Wrapper trực quan theo miền (math, physics, chemistry, charts, code)
       compute/                  # Compute adapters kết nối js-compute-packages
-      slide/                    # Ngăn đặc thù Slide (4 tiểu-ngăn phân nhóm sâu: stage, navigation, compiler, templates)
+      slide/                    # Ngăn đặc thù Slide (5 tiểu-ngăn phân nhóm sâu: stage, navigation, compiler, themes, templates)
         stage/                  # shell/ (SlideDeck), view/ (SlideStage), flow/ (SlideFlowContainer)
         navigation/             # transitions/, overlays/, controls/, progress/, search/
         compiler/               # parser/, assets/, cli/
+        themes/                 # 4 CanonicalThemeId: editorial/, modern/, blueprint/, chalkboard/
         templates/              # 26 Slide*Template + 5 nhóm (opening, theory, analysis, practice, stem), shared/, registry.ts
         index.ts                # Public API của ngăn slide
       index.ts                  # Public API duy nhất của thư viện
@@ -87,7 +88,7 @@ Khi được yêu cầu bổ sung một slide mới, thực hiện lần lượt
 - [ ] **Bước 2 — Xây dựng Component chuẩn Stage Contract & Theme Tokens:**
   - Đặt `'use client';` ở dòng 1.
   - Định nghĩa `interface Slide<PurposePascal>TemplateProps` rõ ràng với TypeScript strict (kèm `readonly theme?: CanonicalThemeId`).
-  - Đọc `useSlideTheme(props.theme)`, bọc slide trong `SlideThemeProvider` và áp dụng `themeCssVars(theme)` cùng CSS custom properties `var(--theme-*)` để hỗ trợ cả 4 theme chuẩn (`editorial`, `modern`, `blueprint`, `chalkboard`).
+  - Đọc `useSlideTheme()` và áp dụng `buildSlideThemeCssVars(activeId)` cùng CSS custom properties `var(--slide-*)` để hỗ trợ cả 4 theme chuẩn (`editorial`, `modern`, `blueprint`, `chalkboard`).
   - Thiết kế chính xác cho khung `1280×720` (`w-full h-full`), sử dụng `motion/react` và tôn trọng `useReducedMotion()`.
   - Kèm theo `slide<PurposePascal>SampleProps`, `buildSlide<PurposePascal>Mdx(props)`, và `buildSlide<PurposePascal>Jsx(props)`.
   - Kiểm tra chắc chắn không có bất kỳ import nào trỏ tới `src/app/`.
