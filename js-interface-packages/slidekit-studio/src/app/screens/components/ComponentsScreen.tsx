@@ -2,14 +2,15 @@ import { lazy } from 'react';
 import { DOMAIN_CATALOG_METADATA } from '@webdocs/domain-visuals/catalog';
 import { COMPUTE_VISUAL_CONTRACT } from '@webdocs/domain-visuals/schemas';
 import {
+  StudioCatalogFilter,
   StudioComponentWorkbench,
-  StudioFilterRibbon,
   type CanonicalShellThemeId,
 } from '@webdocs/studio-shell';
 import { PRIMITIVE_REGISTRY } from '../../../lib/primitives/shared/registry';
 import type { DomainSubjectFilter } from '../../components/DomainCatalog/domainCatalogUtils';
 import { LazyScreen } from '../../shell/LazyScreen';
 import type { ComponentWorkbenchState } from './useComponentWorkbench';
+import { primitiveGroup } from './workbench-items';
 
 const DomainStage = lazy(() => import('./DomainStage').then((m) => ({ default: m.DomainStage })));
 const PrimitiveStage = lazy(() =>
@@ -18,18 +19,22 @@ const PrimitiveStage = lazy(() =>
 const LayoutStage = lazy(() => import('./LayoutStage').then((m) => ({ default: m.LayoutStage })));
 const ComputeStage = lazy(() => import('./ComputeStage').then((m) => ({ default: m.ComputeStage })));
 
+function countBy(ids: readonly string[]): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const id of ids) counts[id] = (counts[id] ?? 0) + 1;
+  return counts;
+}
+const DOMAIN_COUNTS = countBy(DOMAIN_CATALOG_METADATA.map((item) => item.domain));
+const PRIMITIVE_COUNTS = countBy(PRIMITIVE_REGISTRY.map((entry) => primitiveGroup(entry.componentName)));
+
 export interface ComponentsScreenProps {
   readonly workbench: ComponentWorkbenchState;
   readonly activeThemeId: CanonicalShellThemeId;
-  readonly inspectorOpen: boolean;
-  readonly onToggleInspector: () => void;
 }
 
 export function ComponentsScreen({
   workbench,
   activeThemeId,
-  inspectorOpen,
-  onToggleInspector,
 }: ComponentsScreenProps) {
   const {
     componentSlot,
@@ -69,68 +74,35 @@ export function ComponentsScreen({
       onViewModeChange={setWbViewMode}
       filterBar={
         componentSlot === 'domains' ? (
-          <StudioFilterRibbon
-            chips={[
-              { id: 'all', label: 'Tất cả', count: DOMAIN_CATALOG_METADATA.length },
-              { id: 'math', label: 'Toán', count: 12 },
-              { id: 'charts', label: 'Thống kê', count: 13 },
-              { id: 'physics', label: 'Vật lý', count: 10 },
-              { id: 'chemistry', label: 'Hóa học', count: 10 },
-              { id: 'code', label: 'Mã nguồn', count: 3 },
-            ]}
+          <StudioCatalogFilter
+            catalog="domains"
+            counts={DOMAIN_COUNTS}
             activeChipId={wbDomainFilter}
-            onSelectChip={(id) => setWbDomainFilter(id as DomainSubjectFilter | 'diagrams')}
+            onSelectChip={(id) => setWbDomainFilter(id as DomainSubjectFilter)}
             packageOptions={[
               { id: 'all', label: 'Mọi gói js-compute' },
               ...COMPUTE_VISUAL_CONTRACT.computePackages.map((pkg) => ({ id: pkg, label: pkg })),
             ]}
             activePackageId={wbComputeFilter}
-            onSelectPackage={(pkg) => setWbComputeFilter(pkg)}
+            onSelectPackage={setWbComputeFilter}
             viewMode={wbViewMode}
             onViewModeChange={setWbViewMode}
-            rightExtra={
-              <input
-                type="search"
-                value={wbQuery}
-                onChange={(e) => setWbQuery(e.target.value)}
-                placeholder="Tìm tên Slide*..."
-                className="px-2.5 py-1 rounded border border-zinc-200 text-xs bg-white"
-              />
-            }
+            query={wbQuery}
+            onQueryChange={setWbQuery}
+            queryPlaceholder="Tìm hình"
           />
         ) : componentSlot === 'primitives' ? (
-          (() => {
-            const counts = new Map<string, number>();
-            for (const p of PRIMITIVE_REGISTRY) {
-              counts.set(p.category, (counts.get(p.category) ?? 0) + 1);
-            }
-            const chips = [
-              { id: 'all', label: 'Tất cả', count: PRIMITIVE_REGISTRY.length },
-              ...Array.from(counts.entries()).map(([cat, count]) => ({
-                id: cat,
-                label: cat.charAt(0).toUpperCase() + cat.slice(1),
-                count,
-              })),
-            ];
-            return (
-              <StudioFilterRibbon
-                chips={chips}
-                activeChipId={wbPrimitiveFilter}
-                onSelectChip={setWbPrimitiveFilter}
-                viewMode={wbViewMode}
-                onViewModeChange={setWbViewMode}
-                rightExtra={
-                  <input
-                    type="search"
-                    value={wbQuery}
-                    onChange={(e) => setWbQuery(e.target.value)}
-                    placeholder="Tìm tên Primitive..."
-                    className="px-2.5 py-1 rounded border border-zinc-200 text-xs bg-white"
-                  />
-                }
-              />
-            );
-          })()
+          <StudioCatalogFilter
+            catalog="primitives"
+            counts={PRIMITIVE_COUNTS}
+            activeChipId={wbPrimitiveFilter}
+            onSelectChip={setWbPrimitiveFilter}
+            viewMode={wbViewMode}
+            onViewModeChange={setWbViewMode}
+            query={wbQuery}
+            onQueryChange={setWbQuery}
+            queryPlaceholder="Tìm khối"
+          />
         ) : undefined
       }
       mediaControls={
@@ -168,8 +140,6 @@ export function ComponentsScreen({
         setTimeout(() => setWbCopied(false), 1400);
       }}
       copied={wbCopied}
-      inspectorOpen={inspectorOpen}
-      onToggleInspector={onToggleInspector}
       renderStage={(wbItem) => {
         const stage = (() => {
           if (componentSlot === 'domains') {

@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {
+  conceptDefinitionProfile,
   VideoConceptDefinitionScene,
   VideoIntuitionAnalogyScene,
   VideoKeyTakeawayQuoteScene,
@@ -11,7 +12,7 @@ import {
 
 export const VideoConceptDefinitionSceneDemo: React.FC = () => (
   <AbsoluteFill>
-    <VideoConceptDefinitionScene />
+    <VideoConceptDefinitionScene {...conceptDefinitionProfile.samples.typical} />
   </AbsoluteFill>
 );
 

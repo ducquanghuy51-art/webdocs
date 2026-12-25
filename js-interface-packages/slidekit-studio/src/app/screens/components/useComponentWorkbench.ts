@@ -21,7 +21,7 @@ import { buildWorkbenchItems } from './workbench-items';
 export function useComponentWorkbench(activeThemeId: CanonicalShellThemeId) {
   const [componentSlot, setComponentSlot] = useState<ComponentSlotId>('domains');
   const [wbViewMode, setWbViewMode] = useState<StudioViewMode>('grid');
-  const [wbDomainFilter, setWbDomainFilter] = useState<DomainSubjectFilter | 'diagrams'>('all');
+  const [wbDomainFilter, setWbDomainFilter] = useState<DomainSubjectFilter>('all');
   const [wbPrimitiveFilter, setWbPrimitiveFilter] = useState<string>('all');
   const [wbComputeFilter, setWbComputeFilter] = useState<string>('all');
   const [wbQuery, setWbQuery] = useState<string>('');
@@ -33,13 +33,11 @@ export function useComponentWorkbench(activeThemeId: CanonicalShellThemeId) {
 
   const wbDomainItems = useMemo(
     () =>
-      wbDomainFilter === 'diagrams'
-        ? []
-        : filterDomainCatalog(DOMAIN_CATALOG_METADATA, {
-            domain: wbDomainFilter,
-            computePackage: wbComputeFilter,
-            query: wbQuery,
-          }),
+      filterDomainCatalog(DOMAIN_CATALOG_METADATA, {
+        domain: wbDomainFilter,
+        computePackage: wbComputeFilter,
+        query: wbQuery,
+      }),
     [wbDomainFilter, wbComputeFilter, wbQuery],
   );
 

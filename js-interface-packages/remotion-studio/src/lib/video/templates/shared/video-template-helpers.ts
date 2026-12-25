@@ -40,6 +40,7 @@ export interface VideoTemplateRegistryEntry {
   viLabel: string;
   archetype: VideoSceneArchetype;
   componentName: string;
+  /** Cảnh xem thử, chạy được khi không truyền dữ liệu. */
   component: React.FC<VideoSceneTemplateBaseProps>;
 }
 

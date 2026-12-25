@@ -77,8 +77,8 @@ export const FastStatsJointRVVideo: React.FC = () => {
       <Sequence from={70} durationInFrames={145}>
         <SplitFrame
           ratio={[1.2, 1]}
-          left={<StatJointRVMatrixView {...jointProps} />}
-          right={
+          primary={<StatJointRVMatrixView {...jointProps} />}
+          secondary={
             <StatDiscretePMFChart
               title="Phân phối biên của Y"
               outcomes={pmfItems}
@@ -91,8 +91,8 @@ export const FastStatsJointRVVideo: React.FC = () => {
       <Sequence from={215} durationInFrames={145}>
         <SplitFrame
           ratio={[1, 1]}
-          left={<StatOutlierFencePlot {...outlierProps} />}
-          right={<StatEmpiricalConvergencePlot {...empProps} />}
+          primary={<StatOutlierFencePlot {...outlierProps} />}
+          secondary={<StatEmpiricalConvergencePlot {...empProps} />}
         />
       </Sequence>
     </VideoStageLayout>

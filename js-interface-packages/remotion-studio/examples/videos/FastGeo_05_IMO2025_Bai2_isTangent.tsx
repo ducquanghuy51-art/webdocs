@@ -91,7 +91,7 @@ const IMO2025GeometryScene: React.FC = () => {
   return (
     <SplitFrame
       ratio={[1.2, 1]}
-      left={
+      primary={
         <Fade inFrames={12}>
           <GeometryCanvas entities={scene.bounds} width={920} height={720} ariaLabel="Mô hình bài hình học IMO 2025 Problem 2: đường thẳng qua trực tâm tiếp xúc đường tròn BEF">
             <GeoCircle circle={scene.omega} stroke={palette[0]} strokeWidth={2.3} delayFrames={8} durationFrames={34} label="Ω" />
@@ -107,7 +107,7 @@ const IMO2025GeometryScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      right={
+      secondary={
         <div style={{display: 'flex', flexDirection: 'column', gap: 24, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={24} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={112} inFrames={18}>

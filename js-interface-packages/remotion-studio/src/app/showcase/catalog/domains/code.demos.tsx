@@ -293,8 +293,8 @@ export const ExecutionWatchPanelDemo: React.FC = () => (
     <SplitFrame
       ratio={[1.15,
   1]}
-      gap={36}
-      left={
+      gap={24}
+      primary={
         <CodeWindow filename="binary_search.py" language="python" width="100%" fontSize={21} lineHeight={36} showWindowControls>
           <CodeLineHighlighter
             lines={BINARY_SEARCH_PY}
@@ -316,7 +316,7 @@ export const ExecutionWatchPanelDemo: React.FC = () => (
           />
         </CodeWindow>
       }
-      right={
+      secondary={
         <CodeExecutionWatchPanel
           title="Trace — target = 13"
           width="100%"
@@ -459,8 +459,8 @@ export const FileTreeExplorerDemo: React.FC = () => (
     <SplitFrame
       ratio={[1,
   1.35]}
-      gap={36}
-      left={
+      gap={24}
+      primary={
         <CodeFileTreeExplorer
           title="WEB-THPT-12"
           width="100%"
@@ -507,7 +507,7 @@ export const FileTreeExplorerDemo: React.FC = () => (
   ]}
         />
       }
-      right={
+      secondary={
         <CodeWindow filename="index.html" language="html" languageLabel="HTML5" width="100%" showWindowControls>
           <CodeReveal
             lines={[

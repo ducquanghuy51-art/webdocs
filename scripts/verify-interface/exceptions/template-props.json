@@ -24,7 +24,6 @@
   "remotion-studio:chemistry-reaction": {"lạ archetype":1,"lạ enthalpy":1,"lạ equation":1,"lạ mechanismNote":1,"lạ showDevMeta":1,"thiếu formulaLatex":1},
   "remotion-studio:closing-qa": {"lạ archetype":1,"lạ promptText":1,"lạ showDevMeta":1,"lạ speaker":1},
   "remotion-studio:code-walkthrough": {"lạ archetype":1,"lạ notes":1,"lạ showDevMeta":1,"thiếu codeNotes":1},
-  "remotion-studio:concept-definition": {"lạ archetype":1,"lạ definition":1,"lạ formulaText":1,"lạ showDevMeta":1,"lạ term":1,"thiếu statement":1},
   "remotion-studio:data-story-chart": {"lạ archetype":1,"lạ bars":1,"lạ metricLabel":1,"lạ metricValue":1,"lạ showDevMeta":1,"thiếu chart":1},
   "remotion-studio:function-analysis": {"lạ archetype":1,"lạ domain":1,"lạ expression":1,"lạ extrema":1,"lạ showDevMeta":1,"thiếu formulaLatex":1},
   "remotion-studio:intuition-analogy": {"lạ archetype":1,"lạ formalModel":1,"lạ showDevMeta":1,"thiếu concept":1},

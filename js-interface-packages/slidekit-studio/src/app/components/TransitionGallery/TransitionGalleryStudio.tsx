@@ -118,7 +118,7 @@ export function TransitionGalleryStudio() {
   return (
     <div className="flex-1 min-w-0 h-full p-3 lg:p-4 overflow-auto">
       <StudioLabWorkbench
-        title="Transitions Gallery"
+        title="Chuyển trang"
         countLabel={`${TRANSITION_LIST.length} hiệu ứng`}
         filtersSlot={
           <>

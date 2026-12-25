@@ -202,7 +202,7 @@ export function AnimationGalleryStudio() {
   return (
     <div className="flex-1 min-w-0 h-full p-3 lg:p-4 overflow-auto">
       <StudioLabWorkbench
-        title="Animation Gallery"
+        title="Hiệu ứng"
         countLabel={`${ANIMATION_LIST.length} hiệu ứng`}
         filtersSlot={
           <>

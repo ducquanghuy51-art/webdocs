@@ -24,7 +24,7 @@ const SYNCED_REMOTION_PRIMITIVE_NAMES = new Set([
   'RichMathText',
   'ScientificNumber',
   'AnnotatedEquation',
-  'CalloutBox',
+  'VideoCallout',
   'SectionHeader',
 ]);
 
