@@ -1,2 +1,3 @@
 export { ProbabilityTreeView } from './view.js';
-export type { ProbabilityTreeNode, ProbabilityTreeViewProps } from './types.js';
+export { probabilityTreeProfile } from './catalog.js';
+export type { ProbabilityTreeData, ProbabilityTreeNode, ProbabilityTreeViewProps } from './types.js';

@@ -1,32 +1,68 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
-import { VectorField2DView } from '../../src/index.js';
+import { checkDomainVisualData, checkDrawnFigure, validateDomainVisualProfile } from '../../src/contracts/index.js';
+import { VectorField2DView, vectorField2DProfile, type VectorField2DViewProps } from '../../src/index.js';
+import { assertCleanText, MEDIA, THEMES, markup, readFigure } from './read-figure.js';
 
-const h = React.createElement;
+const render = (props: VectorField2DViewProps) => markup(VectorField2DView, { latexMode: 'svg-foreign-object', ...props });
+const pathsOf = (input: unknown) => {
+  const result = checkDomainVisualData(vectorField2DProfile, input);
+  return result.ok ? [] : result.issues.map((issue) => issue.path);
+};
+const lengths = (svg: string) =>
+  readFigure(svg)
+    .segments.filter((segment) => segment.part === 'vector')
+    .map(({ x1, y1, x2, y2 }) => Math.hypot(x2 - x1, y2 - y1));
 
-test('VectorField2DView render SSR an toàn ở progress 0, 0.5, 1 (Wave 3)', () => {
-  for (const progress of [0, 0.5, 1]) {
-    const html = renderToStaticMarkup(
-      h(VectorField2DView, { progress, field: (x: number, y: number) => [-y, x] as const }),
-    );
-    assert.match(html, /<svg/, `VectorField2DView @${progress} phải render <svg>`);
-    assert.doesNotMatch(html, /NaN|Infinity|undefined/, `VectorField2DView @${progress} không được chứa NaN/Infinity/undefined`);
+test('Hồ sơ trường vectơ đủ và khớp với chính nó', () => {
+  assert.deepEqual(validateDomainVisualProfile(vectorField2DProfile), []);
+});
+
+test('Dữ liệu sai nêu đúng trường và không vẽ', () => {
+  const cases: readonly (readonly [object, string])[] = [
+    [{ field: ['1/x', 'y'], density: 9 }, 'field'],
+    [{ field: ['z', 'y'] }, 'field'],
+    [{}, 'field'],
+    [{ field: ['x', 'y'], xMin: 2, xMax: 2 }, 'xMax'],
+    [{ field: ['x', 'y'], density: 80 }, 'density'],
+  ];
+  for (const [input, path] of cases) {
+    assert.deepEqual(pathsOf(input), [path], JSON.stringify(input));
+    const html = render(input as VectorField2DViewProps);
+    assert.match(html, /role="alert"/);
+    assert.doesNotMatch(html, /<svg/);
   }
 });
 
-test('Phase 3 Math 12/12: VectorField2DView renders cleanly in SvgFrame', () => {
-  const html = renderToStaticMarkup(
-    React.createElement(VectorField2DView, {
-      theme: 'editorial',
-      latexMode: 'svg-foreign-object',
-      field: (x: number, y: number) => [-y, x] as const,
-    }),
-  );
-  assert.ok(html.includes('data-design-spec="design-001-v2"'), 'VectorField2DView must use SvgFrame');
-  assert.ok(html.includes('dv-katex'), 'VectorField2DView must render KaTeX');
-  assert.ok(!html.includes('NaN'), 'VectorField2DView must not contain NaN');
-  assert.ok(!html.includes('undefined'), 'VectorField2DView must not contain undefined');
-  assert.ok(!html.includes('vecF'), 'VectorField2DView must not contain double-escaped vecF');
+test('Độ dài mũi tên tỉ lệ độ lớn, hướng đúng, kể cả khi hai trục khác tỉ lệ', () => {
+  const data: VectorField2DViewProps[] = [
+    { field: ['-y', 'x'], density: 9 },
+    { field: ['x', '-y'], xMin: -10, xMax: 10, yMin: -5, yMax: 5 },
+    { field: (x, y) => [1, x + y], xMin: 0, xMax: 20, yMin: 0, yMax: 2 },
+  ];
+  for (const item of data) {
+    const svg = render(item);
+    assert.deepEqual(checkDrawnFigure(vectorField2DProfile, item, readFigure(svg)), [], String(item.field));
+    const found = lengths(svg);
+    assert.ok(Math.max(...found) / Math.min(...found) > 2, 'độ dài không được chuẩn hóa bằng nhau');
+  }
+});
+
+test('Có chú giải tỉ lệ; ba mức khác nhau cả về độ dày, không chỉ màu', () => {
+  const svg = render({ field: ['-y', 'x'], density: 9 });
+  assert.match(svg, /độ lớn \|F\| = 2</);
+  assert.match(svg, /\|F\| ≤ 1,26</);
+  const widths = new Set([...svg.matchAll(/data-part="vector"[^>]*stroke-width="([\d.]+)"/g)].map((m) => m[1]));
+  assert.equal(widths.size, 3);
+  assert.doesNotMatch(svg, />[^<]*\d\.\d[^<]*<\/text>/);
+});
+
+test('Vẽ sạch ở mọi mốc, 4 theme và 3 phương tiện', () => {
+  const { typical, edge } = vectorField2DProfile.samples;
+  for (const progress of [0, 0.25, 0.75, 1]) assert.doesNotMatch(render({ ...typical, progress }), /NaN|Infinity|undefined/);
+  for (const theme of THEMES) {
+    for (const media of MEDIA) {
+      for (const data of [typical, edge]) assertCleanText(render({ ...data, theme, ...media }), media.medium, `${theme} ${media.medium}`);
+    }
+  }
 });
