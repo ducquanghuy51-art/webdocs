@@ -1,51 +1,59 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
-import { CollisionTrackView } from '../../src/index.js';
+import { CollisionTrackView, collisionTrackProfile as profile } from '../../src/physics/index.js';
 import { CollisionTrackRenderer } from '../../src/renderers/index.js';
+import { assertCleanFigure, assertProfileHolds, markup, readFigure, rejectedPaths } from './read-figure.js';
 
-const h = React.createElement;
+const body = (mass: number, velocityBefore: number, velocityAfter: number, label = 'A') => ({ label, mass, velocityBefore, velocityAfter });
+const draw = (data: object) => readFigure(markup(CollisionTrackView, data));
 
-test('CollisionTrackView render SSR an toàn ở progress 0, 0.5, 1 (Wave 3)', () => {
-  for (const progress of [0, 0.5, 1]) {
-    const html = renderToStaticMarkup(
-      h(CollisionTrackView, { progress, elastic: true, bodies: [{ label: 'A', mass: 2, velocityBefore: 3, velocityAfter: 0 }, { label: 'B', mass: 2, velocityBefore: 0, velocityAfter: 3 }] }),
-    );
-    assert.match(html, /<svg/, `CollisionTrackView @${progress} phải render <svg>`);
-    assert.doesNotMatch(html, /NaN|Infinity|undefined/, `CollisionTrackView @${progress} không được chứa NaN/Infinity/undefined`);
-  }
+test('hồ sơ đủ, dữ liệu sai hiện thông báo, mốc tiến trình đúng', () => {
+  assertProfileHolds(CollisionTrackView, profile);
+  assert.deepEqual(rejectedPaths(profile, { bodies: [body(0, 3, 0), body(2, 0, 3)] }), ['bodies[0].mass']);
+  assert.deepEqual(rejectedPaths(profile, { bodies: [body(2, 3, 0)] }), ['bodies']);
 });
 
-test('Phase 4: CollisionTrackView renders cleanly in SvgFrame', () => {
-  const html = renderToStaticMarkup(
-    React.createElement(CollisionTrackView, {
-      theme: 'editorial',
-      latexMode: 'svg-foreign-object',
-      bodies: [
-        { label: 'm_1', mass: 2, velocityBefore: 3, velocityAfter: -1 },
-        { label: 'm_2', mass: 1, velocityBefore: -2, velocityAfter: 6 },
-      ],
-      showMomentumBar: true,
-    }),
-  );
-  assert.ok(html.includes('data-design-spec="design-001-v2"'), 'CollisionTrackView must use SvgFrame');
-  assert.ok(html.includes('dv-katex'), 'CollisionTrackView must render KaTeX');
-  assert.ok(!html.includes('NaN'), 'CollisionTrackView must not contain NaN');
-  assert.ok(!html.includes('undefined'), 'CollisionTrackView must not contain undefined');
+test('bảo toàn động lượng; đàn hồi giữ động năng; không đàn hồi phải mất động năng', () => {
+  assert.deepEqual(rejectedPaths(profile, { bodies: [body(2, 3, 1), body(2, 0, 3)] }), ['bodies']);
+  // Động lượng đúng (4 → 4) nhưng động năng tăng từ 11 lên 19.
+  assert.deepEqual(rejectedPaths(profile, { bodies: [body(2, 3, -1), body(1, -2, 6)] }), ['bodies']);
+  assert.deepEqual(rejectedPaths(profile, { elastic: true, bodies: [body(2, 3, 1.5), body(2, 0, 1.5)] }), ['elastic']);
+  assert.deepEqual(rejectedPaths(profile, { elastic: false, bodies: [body(2, 3, 0), body(2, 0, 3)] }), ['elastic']);
+  assert.deepEqual(rejectedPaths(profile, { elastic: false, bodies: [body(2, 3, 1.5), body(2, 0, 1.5)] }), []);
 });
 
-test('CollisionTrackRenderer supports extended options', () => {
-  const html = renderToStaticMarkup(
-    h(CollisionTrackRenderer, {
-      bodies: [
-        { label: 'm₁', mass: 2, velocityBefore: 4, velocityAfter: 0 },
-        { label: 'm₂', mass: 2, velocityBefore: 0, velocityAfter: 4 },
-      ],
-      elastic: true,
-      showMomentumBar: true,
-      progress: 1,
-    }),
-  );
+test('hai vật không đi xuyên qua nhau', () => {
+  // Không va chạm: vật sau vẫn nhanh hơn vật trước sau va chạm.
+  assert.deepEqual(rejectedPaths(profile, { bodies: [body(2, 3, 3), body(2, 0, 0)] }), ['bodies']);
+  assert.deepEqual(rejectedPaths(profile, { bodies: [body(2, 0, 3), body(2, 3, 0)] }), ['bodies']);
+});
+
+test('mũi tên vận tốc đúng chiều, dài tỉ lệ độ lớn', () => {
+  const figure = draw({ bodies: [body(2, 3, -1 / 3), body(1, -2, 14 / 3, 'B')] });
+  const arrows = figure.segments.filter(({ part }) => part === 'velocity');
+  const values = [3, -2, -1 / 3, 14 / 3];
+  assert.equal(arrows.length, 4);
+  // `Arrow` rút nét bớt 0,15 đầu mũi tên; cộng lại rồi mới so tỉ lệ.
+  const head = 0.8 * 16;
+  const scales = arrows.map((arrow, i) => {
+    assert.equal(Math.sign(arrow.x2 - arrow.x1), Math.sign(values[i]));
+    return (Math.abs(arrow.x2 - arrow.x1) + head * 0.15) / Math.abs(values[i]);
+  });
+  for (const scale of scales) assert.ok(Math.abs(scale - scales[0]) < 0.05 * scales[0], String(scales));
+});
+
+test('số viết kiểu Việt và thanh động lượng có dấu', () => {
+  const html = markup(CollisionTrackRenderer, { bodies: [body(2, 0, -4), body(2, -4, 0, 'B')], elastic: true, showMomentumBar: true });
   assert.match(html, /data-testid="collision-momentum-bar"/);
+  const figure = readFigure(html);
+  for (const bar of figure.segments.filter(({ part }) => part === 'momentum')) assert.ok(bar.x2 < bar.x1, 'p âm phải vẽ về bên trái');
+  const text = draw({ bodies: [body(2, 3, -1 / 3), body(1, -2, 14 / 3, 'B')] }).boxes.map(({ text }) => text).join(' | ');
+  assert.match(text, /−0,33/);
+});
+
+test('chữ đủ cỡ, không đè, không tràn', () => {
+  for (const data of [profile.samples.typical, profile.samples.edge]) {
+    assertCleanFigure(CollisionTrackView, profile, data);
+    assertCleanFigure(CollisionTrackView, profile, { ...data, showMomentumBar: true });
+  }
 });

@@ -1,5 +1,5 @@
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookVisualSpotlightSectionProps extends BookSectionTemplateBaseProps {
@@ -10,14 +10,12 @@ export function BookVisualSpotlightSection(props: BookVisualSpotlightSectionProp
   const theme = useBookTheme();
   const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
   return (
-    <BookSectionScaffold
-      purpose="visual-spotlight"
-      groupTag="ANALYSIS · 03"
-      defaultEyebrow="Tiêu điểm Trực quan"
-      defaultTitle="Phân rã Trực giao & Sai số Bình phương Tối thiểu"
-      title={title}
+    <BookTemplateFrame
+      id="visual-spotlight"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? "Tiêu điểm Trực quan"}
+      title={title ?? "Phân rã Trực giao & Sai số Bình phương Tối thiểu"}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -38,6 +36,6 @@ export function BookVisualSpotlightSection(props: BookVisualSpotlightSectionProp
         </p>
       </div>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

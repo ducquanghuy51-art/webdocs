@@ -1,6 +1,6 @@
 import { CANONICAL_TEMPLATE_SAMPLES } from "@webdocs/domain-visuals/templates";
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookLessonIntroSectionProps extends BookSectionTemplateBaseProps {
@@ -18,15 +18,12 @@ export function BookLessonIntroSection(props: BookLessonIntroSectionProps) {
   const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
   const objectives = props.objectives ?? SAMPLE.objectives ?? [];
   return (
-    <BookSectionScaffold
-      purpose="lesson-intro"
-      groupTag={SAMPLE.groupTag}
-      archetype="hero"
-      defaultEyebrow={SAMPLE.defaultEyebrow}
-      defaultTitle={SAMPLE.defaultTitle}
-      title={title}
+    <BookTemplateFrame
+      id="lesson-intro"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? SAMPLE.defaultEyebrow}
+      title={title ?? SAMPLE.defaultTitle}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -72,6 +69,6 @@ export function BookLessonIntroSection(props: BookLessonIntroSectionProps) {
         </div>
       </div>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

@@ -60,7 +60,7 @@ describe('Platform Profiles & Stage Wrappers', () => {
       <VideoThemeProvider>
         <StaticFrameProvider frame={30} durationInFrames={180} fps={30} width={1080} height={1920}>
           <VideoVerticalShortStage hookBanner="Hook 3 giây đầu">
-            <SplitFrame left={<div>Visual</div>} right={<div>Steps</div>} />
+            <SplitFrame primary={<div>Visual</div>} secondary={<div>Steps</div>} />
           </VideoVerticalShortStage>
         </StaticFrameProvider>
       </VideoThemeProvider>,
@@ -73,7 +73,7 @@ describe('Platform Profiles & Stage Wrappers', () => {
       <VideoThemeProvider>
         <StaticFrameProvider frame={30} durationInFrames={180} fps={30} width={1920} height={1080}>
           <VideoYoutubeStage>
-            <SplitFrame left={<div>Left</div>} right={<div>Right</div>} />
+            <SplitFrame primary={<div>Left</div>} secondary={<div>Right</div>} />
           </VideoYoutubeStage>
         </StaticFrameProvider>
       </VideoThemeProvider>,

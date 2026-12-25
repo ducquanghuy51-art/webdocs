@@ -1,5 +1,5 @@
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookSplitComparisonSectionProps extends BookSectionTemplateBaseProps {
@@ -19,14 +19,12 @@ export function BookSplitComparisonSection(props: BookSplitComparisonSectionProp
     { criterion: "Chi phí bộ nhớ", left: "O(b^d)", right: "O(h)" },
   ];
   return (
-    <BookSectionScaffold
-      purpose="split-comparison"
-      groupTag="ANALYSIS · 01"
-      defaultEyebrow="Đối chiếu Phương pháp"
-      defaultTitle="So sánh BFS và DFS trên Đồ thị"
-      title={title}
+    <BookTemplateFrame
+      id="split-comparison"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? "Đối chiếu Phương pháp"}
+      title={title ?? "So sánh BFS và DFS trên Đồ thị"}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -51,6 +49,6 @@ export function BookSplitComparisonSection(props: BookSplitComparisonSectionProp
         </tbody>
       </table>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

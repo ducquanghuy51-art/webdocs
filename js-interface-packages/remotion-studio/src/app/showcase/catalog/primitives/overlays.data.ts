@@ -105,53 +105,33 @@ export const Example = () => (
   libraryId: 'primitives',
   libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
   packageName: '@lib/general',
-  name: 'CalloutBox',
-  filePath: 'src/lib/primitives/overlays/CalloutBox.tsx',
-  summary: 'Highlighted definition or takeaway box styled by theme.radius tokens and animated with Fade + ClipWipe.',
-  durationInFrames: 90,
+  name: 'VideoCallout',
+  filePath: 'src/lib/primitives/overlays/VideoCallout.tsx',
+  summary: 'Hộp ghi chú năm sắc thái. Mỗi sắc thái có biểu tượng riêng nên nhận ra được cả khi không phân biệt được màu.',
+  durationInFrames: 120,
   fps: 30,
   width: 1920,
   height: 1080,
-  loadDemo: () => demos().then((m) => m.CalloutBoxDemo),
-  usageCode: `import {
-  Latex,
-} from '@lib/primitives';
-import {
-  VideoStageLayout,
-} from '@lib/video';
-import {
-  CalloutBox,
-} from '@lib/primitives';
+  supportsMultiAspect: true,
+  loadDemo: () => demos().then((m) => m.VideoCalloutDemo),
+  usageCode: `import {VideoCallout} from '@lib/primitives';
+import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout padding={140}>
-    <CalloutBox label="Key Definition" delayFrames={8} width={960}>
-      The definite integral <Latex latex="\\int_a^b f(x)\\,
-  dx" fontSize={32} /> measures signed area.
-    </CalloutBox>
+    <VideoCallout tone="success" title="Cần nhớ" delayFrames={8}>
+      {"Nếu $f'(x) > 0$ với mọi $x \\\\in K$ thì $f$ đồng biến trên $K$."}
+    </VideoCallout>
   </VideoStageLayout>
 );`,
   props: [
-      {name: 'label',
-  type: 'string',
-  defaultValue: 'undefined',
-  description: 'Header label above body.'},
-  {name: 'children',
-  type: 'ReactNode',
-  defaultValue: 'required',
-  description: 'Body content or inline Latex.'},
-  {name: 'accentColor',
-  type: 'string',
-  defaultValue: 'theme.colors.accent',
-  description: 'Left accent bar and label color.'},
-  {name: 'delayFrames / delaySec',
-  type: 'number',
-  defaultValue: '0',
-  description: 'Delay before wipe starts (frames or FPS-independent seconds).'},
-  {name: 'wipeDurationFrames',
-  type: 'number',
-  defaultValue: '26',
-  description: 'ClipWipe duration in frames.'},
+    {name: 'children', type: 'ReactNode', defaultValue: 'bắt buộc', description: 'Nội dung. Là chữ thì viết được $công thức$, **đậm** và ==điểm nhấn==.'},
+    {name: 'title', type: 'ReactNode', defaultValue: 'tùy chọn', description: 'Tiêu đề, mang màu của sắc thái.'},
+    {name: 'tone', type: "'neutral' | 'info' | 'success' | 'warning' | 'danger'", defaultValue: 'neutral', description: 'Sắc thái: quyết định màu và biểu tượng.'},
+    {name: 'variant', type: "'accent-bar' | 'subtle' | 'outline'", defaultValue: 'accent-bar', description: 'Vạch màu bên trái, nền nhạt, hoặc khung viền mảnh.'},
+    {name: 'showIcon', type: 'boolean', defaultValue: 'true', description: 'Tắt biểu tượng thì tên sắc thái được viết thành chữ khi không có tiêu đề.'},
+    {name: 'animate', type: 'boolean', defaultValue: 'true', description: 'Hiện dần và nhích lên khi vào cảnh.'},
+    {name: 'delayFrames, durationFrames', type: 'number', defaultValue: '0, 18', description: 'Lúc vào cảnh và độ dài chuyển động, tính bằng khung hình.'},
   ],
   },
   {

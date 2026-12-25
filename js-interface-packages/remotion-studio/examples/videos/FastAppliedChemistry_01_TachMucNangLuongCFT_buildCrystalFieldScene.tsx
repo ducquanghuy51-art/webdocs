@@ -42,7 +42,7 @@ const AppliedCftScene: React.FC = () => {
   return (
     <SplitFrame
       ratio={[1.35, 1]}
-      left={
+      primary={
         <Fade inFrames={12} style={{width: '100%'}}>
           <FastSceneView
             scene={data.scene}
@@ -52,7 +52,7 @@ const AppliedCftScene: React.FC = () => {
           />
         </Fade>
       }
-      right={
+      secondary={
         <Fade inFrames={24}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 20, padding: 24}}>
             <div style={{fontSize: 28, fontWeight: 600, color: theme.colors.textPrimary}}>

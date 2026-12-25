@@ -7,11 +7,8 @@ import {
   useVideoTheme,
   type MotionTimingProps,
 } from '@lib/core';
-import {
-  CalloutToneIcon,
-  resolveCalloutToneStyle,
-  type CalloutTone,
-} from './calloutTone';
+import type {Tone} from '@webdocs/scene-renderer/theme';
+import {CALLOUT_TONE_LABELS, CalloutToneIcon} from './calloutTone';
 
 export type FloatingNoticePosition =
   | 'top-left'
@@ -24,7 +21,7 @@ export type FloatingNoticePosition =
 export interface FloatingNoticeProps extends MotionTimingProps {
   title?: React.ReactNode;
   message: React.ReactNode;
-  tone?: CalloutTone;
+  tone?: Tone;
   position?: FloatingNoticePosition;
   /** Frames the toast stays visible after entering before exiting (default `60`). */
   holdFrames?: number;
@@ -55,7 +52,7 @@ export const FloatingNotice: React.FC<FloatingNoticeProps> = ({
   const frame = useSafeFrame();
   const theme = useVideoTheme();
   const {quality, reducedMotion} = useRenderCapabilities();
-  const palette = resolveCalloutToneStyle(theme, tone);
+  const {ink, border} = theme.colors.tones[tone];
 
   const local = frame - delayFrames;
   const total = inFrames + holdFrames + outFrames;
@@ -97,8 +94,8 @@ export const FloatingNotice: React.FC<FloatingNoticeProps> = ({
         padding: '14px 18px',
         borderRadius: theme.radius.md,
         backgroundColor: toRgba(theme.colors.surface, 0.94),
-        border: `1.5px solid ${palette.border}`,
-        borderLeft: `5px solid ${palette.accent}`,
+        border: `1.5px solid ${border}`,
+        borderLeft: `5px solid ${ink}`,
         boxShadow: quality === 'fast' ? 'none' : theme.effects.elevationShadows.lg,
         display: 'flex',
         alignItems: 'flex-start',
@@ -109,7 +106,7 @@ export const FloatingNotice: React.FC<FloatingNoticeProps> = ({
       }}
     >
       <div style={{marginTop: 2}}>
-        <CalloutToneIcon tone={tone} color={palette.accent} size={22} />
+        <CalloutToneIcon tone={tone} color={ink} size={22} label={CALLOUT_TONE_LABELS[tone]} />
       </div>
       <div style={{flex: 1, minWidth: 0}}>
         {title ? (
@@ -118,7 +115,7 @@ export const FloatingNotice: React.FC<FloatingNoticeProps> = ({
               fontFamily: theme.fonts.display,
               fontSize: 18,
               fontWeight: theme.fonts.displayWeight,
-              color: palette.accent,
+              color: ink,
               marginBottom: 3,
             }}
           >

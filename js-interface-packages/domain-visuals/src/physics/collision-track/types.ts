@@ -7,8 +7,11 @@ export interface CollisionBody {
   readonly velocityAfter: number;
 }
 
-export interface CollisionTrackViewProps extends DomainVisualBaseProps {
+export interface CollisionTrackData {
+  /** Vật bên trái, rồi vật bên phải; vận tốc dương là sang phải. */
   readonly bodies: readonly [CollisionBody, CollisionBody];
   readonly elastic?: boolean;
   readonly showMomentumBar?: boolean;
 }
+
+export interface CollisionTrackViewProps extends DomainVisualBaseProps, CollisionTrackData {}

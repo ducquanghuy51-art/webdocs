@@ -1,2 +1,3 @@
 export { UnitCircleView } from './view.js';
-export type { UnitCircleViewProps } from './types.js';
+export { unitCircleProfile } from './catalog.js';
+export type { UnitCircleData, UnitCircleViewProps } from './types.js';

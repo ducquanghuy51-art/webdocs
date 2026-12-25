@@ -176,7 +176,7 @@ const EulerScene: React.FC = () => {
   return (
     <SplitFrame
       ratio={[1.25, 1]}
-      left={
+      primary={
         <Fade inFrames={12}>
           <GeometryCanvas
             entities={unionEntities}
@@ -294,7 +294,7 @@ const EulerScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      right={
+      secondary={
         <div style={{display: 'flex', flexDirection: 'column', gap: 24, paddingRight: 24}}>
           <AlgStepDerivation
             steps={derivationSteps}

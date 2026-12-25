@@ -1,109 +1,163 @@
-import type { FC } from 'react';
-import { clampProgress, resolveVisualTheme } from '../../theme.js';
-import { SvgMathLabel } from '../../math-label.js';
-import { formatScientificText } from '../../geometry-utils.js';
-import { SvgFrame, fmtNum } from '../../svg-frame.js';
-import type { CollisionTrackViewProps } from './types.js';
+import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
+import { inkOnFill } from '../../figure-colors.js';
+import { ArrowMarker, SvgFrame, useSvgId } from '../../svg-frame.js';
+import { Arrow } from '../shared/arrow.js';
+import { QuantityLabel, measureLabel } from '../shared/quantity-label.js';
+import { formatNumberVi } from '../shared/quantity-text.js';
+import { collisionTrackProfile } from './catalog.js';
+import { kindText, totalsOf } from './model.js';
+import type { CollisionTrackData } from './types.js';
 
-/** Va chạm một chiều: trước/sau va chạm với vận tốc, động lượng tổng và động năng. */
-export const CollisionTrackView: FC<CollisionTrackViewProps> = ({
-  bodies,
-  elastic,
-  showMomentumBar = false,
+/** Va chạm một chiều: hai hàng trước và sau, mũi tên vận tốc cùng một tỉ lệ, tổng động lượng và động năng. */
+function CollisionTrackDrawing({
   theme,
-  edition,
-  progress,
+  progress: p,
   width = 560,
   height = 300,
   title,
   className,
-  medium,
-  latexMode = 'none',
-}) => {
-  const t = resolveVisualTheme({ theme, edition, medium });
-  const p = clampProgress(progress);
-  const padT = title ? 50 : 26;
-  const phaseH = (height - padT - 74) / 2;
-  const palette = t.colors.series;
-  const pBefore = bodies.reduce((s, b) => s + b.mass * b.velocityBefore, 0);
-  const pAfter = bodies.reduce((s, b) => s + b.mass * b.velocityAfter, 0);
-  const kBefore = bodies.reduce((s, b) => s + 0.5 * b.mass * b.velocityBefore ** 2, 0);
-  const kAfter = bodies.reduce((s, b) => s + 0.5 * b.mass * b.velocityAfter ** 2, 0);
-  const maxV = Math.max(1, ...bodies.flatMap((b) => [Math.abs(b.velocityBefore), Math.abs(b.velocityAfter)]));
-  const maxM = Math.max(1, ...bodies.map((b) => b.mass));
+  idPrefix = 'ct',
+  latexMode,
+  description,
+  ...data
+}: CollisionTrackData & DomainVisualDrawProps) {
+  const arrowId = useSvgId('arrow', idPrefix);
+  const { bodies, showMomentumBar } = data;
+  const { colors, stroke, textSizes } = theme;
+  const fontSize = textSizes.figureLabel;
+  const row = fontSize * 1.45;
+  const widthOf = (text: string) => measureLabel(theme, text).width;
+  const label = { theme, latexMode };
+  const fills = [colors.series[0], colors.series[1]];
 
-  const renderPhase = (phase: 'before' | 'after', row: number) => {
-    const cy = padT + phaseH * (row + 0.5);
-    const op = phase === 'before' ? Math.min(1, p * 2) : Math.max(0, p * 2 - 1);
-    return (
-      <g key={phase} opacity={op}>
-        <text x={20} y={cy - phaseH / 2 + 14} fill={t.colors.textSecondary} fontSize={12} fontWeight={700}>
-          {phase === 'before' ? 'Trước va chạm' : 'Sau va chạm'}
-        </text>
-        <line x1={20} y1={cy + 28} x2={width - 20} y2={cy + 28} stroke={t.colors.grid} strokeWidth={2} />
-        {bodies.map((b, i) => {
-          const v = phase === 'before' ? b.velocityBefore : b.velocityAfter;
-          const size = 28 + (b.mass / maxM) * 20;
-          const cx = width * (i === 0 ? 0.34 : 0.66);
-          const len = Math.max(18, (Math.abs(v) / maxV) * 58);
-          const dir = Math.sign(v);
-          const vStart = cx + dir * (size / 2 + 4);
-          const vEnd = vStart + dir * len;
-          const vy = cy + 28 - size / 2;
-          return (
-            <g key={`${phase}-${i}`}>
-              <rect x={cx - size / 2} y={cy + 28 - size} width={size} height={size} rx={6} fill={palette[i]} fillOpacity={0.92} />
-              <SvgMathLabel x={cx} y={vy} text={b.label} fill={t.colors.textOnAccent} fontSize={13} fontWeight={800} dominantBaseline="middle" latexMode={latexMode} />
-              {dir !== 0 ? (
-                <g stroke={palette[i]} strokeWidth={2.5} fill="none" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1={vStart} y1={vy} x2={vEnd} y2={vy} />
-                  <path d={`M ${vEnd - dir * 7} ${vy - 5} L ${vEnd} ${vy} L ${vEnd - dir * 7} ${vy + 5}`} />
-                </g>
-              ) : null}
-              <text x={cx} y={cy + 46} textAnchor="middle" fill={t.colors.textPrimary} fontSize={11} fontFamily={t.fonts.mono}>
-                {formatScientificText(`m=${fmtNum(b.mass)} · v=${fmtNum(v)}`)}
-              </text>
-            </g>
-          );
-        })}
-      </g>
-    );
-  };
+  const trackLeft = 16 + Math.max(widthOf('Trước'), widthOf('Sau')) + 14;
+  const trackRight = width - 16;
+  const track = trackRight - trackLeft;
+  const top = title ? 40 : 4;
+  const summaryTop = height - 2 * row - 4;
+  const phaseHeight = (summaryTop - top) / 2;
+  const base = Math.max(30, Math.min(phaseHeight - row - 8, Math.max(46, track * 0.085), 72));
+  const maxMass = Math.max(...bodies.map((b) => b.mass));
+  const sizes = bodies.map((b) => Math.max(base * (0.7 + 0.3 * Math.sqrt(b.mass / maxMass)), widthOf(b.label) + 10));
+  const centers = [trackLeft + track * 0.25, trackLeft + track * 0.75];
+  // Một tỉ lệ cho mọi mũi tên, không mũi tên nào chạm vật kia hay ra ngoài khung.
+  const longest = Math.max(
+    8,
+    Math.min(150, (track * 0.5 - (sizes[0] + sizes[1]) / 2) / 2 - 6, track * 0.25 - Math.max(...sizes) / 2 - 4),
+  );
+  const maxSpeed = Math.max(...bodies.flatMap((b) => [Math.abs(b.velocityBefore), Math.abs(b.velocityAfter)]));
+  const head = fontSize * 0.8;
+  const arrowWidth = Math.max(2.4, Math.min(stroke.primary, 3.4));
+
+  const phases = [
+    { id: 'before', title: 'Trước', mark: 'v', speed: (i: number) => bodies[i].velocityBefore, shown: Math.min(1, p * 2) },
+    { id: 'after', title: 'Sau', mark: 'v′', speed: (i: number) => bodies[i].velocityAfter, shown: Math.max(0, p * 2 - 1) },
+  ];
+
+  const { pBefore, pAfter, kBefore, kAfter } = totalsOf(data);
+  const momentum = `Σp: ${formatNumberVi(pBefore, 2)} → ${formatNumberVi(pAfter, 2)}`;
+  const energy = `ΣK: ${formatNumberVi(kBefore, 2)} → ${formatNumberVi(kAfter, 2)}`;
+  const kind = kindText(data);
+  // Thanh động lượng có dấu: từ vạch 0, sang phải là dương.
+  const barLeft = 16 + widthOf(momentum) + 24;
+  const barRoom = Math.max(0, width - 16 - barLeft);
+  const span = Math.max(0, pBefore, pAfter) - Math.min(0, pBefore, pAfter) || 1;
+  const zero = barLeft - (Math.min(0, pBefore, pAfter) / span) * barRoom;
 
   return (
-    <SvgFrame theme={t} width={width} height={height} title={title} ariaLabel="Collision track" className={className}>
-      {renderPhase('before', 0)}
-      {renderPhase('after', 1)}
-      {showMomentumBar ? (() => {
-        const maxMom = Math.max(1, Math.abs(pBefore), Math.abs(pAfter));
-        const barMaxW = Math.max(80, (width - 140) * 0.45);
-        const w1 = (Math.abs(pBefore) / maxMom) * barMaxW * p;
-        const w2 = (Math.abs(pAfter) / maxMom) * barMaxW * p;
+    <SvgFrame theme={theme} width={width} height={height} title={title} ariaLabel={description} className={className}>
+      <defs>
+        <ArrowMarker id={arrowId} size={head / arrowWidth} />
+      </defs>
+
+      {phases.map(({ id, title: name, mark, speed, shown }, index) => {
+        if (shown <= 0) return null;
+        const floor = top + phaseHeight * index + Math.max(...sizes) + 6 + Math.max(0, (phaseHeight - row - 8 - Math.max(...sizes)) / 2);
         return (
-          <g data-testid="collision-momentum-bar" opacity={p > 0.4 ? 1 : 0}>
-            <rect x={20} y={height - 38} width={w1} height={6} rx={3} fill={t.colors.accent} />
-            <rect x={20} y={height - 29} width={w2} height={6} rx={3} fill={t.colors.highlight} />
+          <g key={id} opacity={shown}>
+            <QuantityLabel {...label} x={16} y={floor - base / 2} text={name} textAnchor="start" fill={colors.textPrimary} part={`${id}-title`} />
+            <line data-part={`${id}-track`} x1={trackLeft} y1={floor} x2={trackRight} y2={floor} stroke={colors.axis} strokeWidth={stroke.axis} />
+            {bodies.map((body, i) => {
+              const size = sizes[i];
+              const x = centers[i];
+              const y = floor - size / 2;
+              const v = speed(i);
+              const reach = (Math.abs(v) / maxSpeed) * longest;
+              // Vectơ ngắn hơn đầu mũi tên thì lùi ra xa vật để đầu mũi tên không lẫn vào khối.
+              const from = x + Math.sign(v) * (size / 2 + Math.max(0, head - reach + 2));
+              return (
+                <g key={body.label + i}>
+                  <rect data-part={`${id}-body`} x={x - size / 2} y={floor - size} width={size} height={size} rx={theme.radius.sm} fill={fills[i]} />
+                  <QuantityLabel {...label} x={x} y={y} text={body.label} fill={inkOnFill(theme, fills[i])} haloColor={fills[i]} part={`${id}-name`} />
+                  {v !== 0 ? (
+                    <Arrow
+                      part="velocity"
+                      from={{ x: from, y }}
+                      to={{ x: from + Math.sign(v) * reach, y }}
+                      stroke={colors.textPrimary}
+                      strokeWidth={arrowWidth}
+                      markerId={arrowId}
+                      head={head}
+                    />
+                  ) : null}
+                  <QuantityLabel
+                    {...label}
+                    x={x}
+                    y={floor + row / 2 + 2}
+                    text={`m = ${formatNumberVi(body.mass)} · ${mark} = ${formatNumberVi(v, 2)}`}
+                    fontWeight={400}
+                    fill={colors.textPrimary}
+                    part={`${id}-value`}
+                  />
+                </g>
+              );
+            })}
           </g>
         );
-      })() : null}
-      <g opacity={p > 0.8 ? 1 : 0}>
-        <SvgMathLabel
-          x={20}
-          y={height - 14}
-          text={`\\Sigma p: ${fmtNum(pBefore)} \\to ${fmtNum(pAfter)},\\; \\Sigma K: ${fmtNum(kBefore)} \\to ${fmtNum(kAfter)}`}
-          textAnchor="start"
-          dominantBaseline="middle"
-          fill={t.colors.textPrimary}
-          fontSize={12}
-          fontWeight={600}
-          latexMode={latexMode}
-        />
-        {elastic !== undefined ? (
-          <text x={width - 20} y={height - 10} textAnchor="end" fill={t.colors.textSecondary} fontSize={11}>
-            {elastic ? '(đàn hồi)' : '(không đàn hồi)'}
-          </text>
-        ) : null}
-      </g>
+      })}
+
+      {showMomentumBar && p > 0.4 && barRoom > 24 ? (
+        <g data-testid="collision-momentum-bar">
+          {[pBefore, pAfter].map((value, i) => {
+            const y = summaryTop + row / 2 + (i === 0 ? -4 : 4);
+            return (
+              <line
+                key={i}
+                data-part="momentum"
+                x1={zero}
+                y1={y}
+                x2={zero + (value / span) * barRoom * p}
+                y2={y}
+                stroke={i === 0 ? colors.textSecondary : colors.accent}
+                strokeWidth={5}
+                strokeDasharray={i === 0 ? undefined : '7 3'}
+              />
+            );
+          })}
+          <line x1={zero} y1={summaryTop + 2} x2={zero} y2={summaryTop + row - 2} stroke={colors.axis} strokeWidth={stroke.axis} />
+        </g>
+      ) : null}
+
+      {p > 0.8 ? (
+        <g>
+          <QuantityLabel {...label} x={16} y={summaryTop + row / 2} text={momentum} textAnchor="start" fill={colors.textPrimary} part="summary" />
+          <QuantityLabel {...label} x={16} y={summaryTop + row * 1.5} text={energy} textAnchor="start" fill={colors.textPrimary} part="summary" />
+          {kind ? (
+            <QuantityLabel
+              {...label}
+              x={width - 16}
+              y={summaryTop + row * 1.5}
+              text={`Va chạm ${kind}`}
+              textAnchor="end"
+              fontWeight={400}
+              fill={colors.textSecondary}
+              part="collision-kind"
+            />
+          ) : null}
+        </g>
+      ) : null}
     </SvgFrame>
   );
-};
+}
+
+export const CollisionTrackView = defineDomainVisualView(collisionTrackProfile, CollisionTrackDrawing);
