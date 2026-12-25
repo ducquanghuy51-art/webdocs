@@ -87,7 +87,10 @@ test('all 26 Slide* domain components render cleanly via SSR renderToStaticMarku
     [
       'SlideElectricCircuit',
       React.createElement(SlideElectricCircuit, {
-        elements: [{ id: 'v', kind: 'source', label: 'E', value: '12V' }],
+        elements: [
+          { id: 'v', kind: 'source', label: 'E', value: '12V' },
+          { id: 'r', kind: 'resistor', label: 'R', value: '6Ω' },
+        ],
       }),
     ],
     [

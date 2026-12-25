@@ -80,7 +80,10 @@ describe('@webdocs/domain-visuals integration in remotion-studio', () => {
       [
         'VideoElectricCircuit',
         <VideoElectricCircuit
-          elements={[{id: 'v', kind: 'source', label: 'E', value: '12V'}]}
+          elements={[
+            {id: 'v', kind: 'source', label: 'E', value: '12V'},
+            {id: 'r', kind: 'resistor', label: 'R', value: '6Ω'},
+          ]}
           progress={0.5}
         />,
       ],

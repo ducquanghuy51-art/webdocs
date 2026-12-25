@@ -396,13 +396,13 @@ export function adaptEmCircuitToProps(
             id: 'src',
             kind: 'source',
             label: 'U',
-            value: input.voltageV !== undefined ? `${input.voltageV}V` : '12V',
+            value: input.voltageV === undefined ? undefined : `${input.voltageV} V`,
           },
           {
             id: 'res',
             kind: 'resistor',
             label: 'R',
-            value: input.resistanceOhm !== undefined ? `${input.resistanceOhm}Ω` : '6Ω',
+            value: input.resistanceOhm === undefined ? undefined : `${input.resistanceOhm} Ω`,
           },
         ];
 

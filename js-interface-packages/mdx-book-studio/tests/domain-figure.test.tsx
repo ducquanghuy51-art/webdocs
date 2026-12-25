@@ -256,7 +256,7 @@ describe("Kiểm tra schema từng component của <DomainFigure>", () => {
       ["BookGeometryCanvas", <BookGeometryCanvas key="5" points={[{ id: "A", x: 50, y: 50 }]} />],
       ["BookGraphCanvas", <BookGraphCanvas key="6" nodes={[{ id: "A", x: 50, y: 50 }]} edges={[]} />],
       ["BookForceVector", <BookForceVector key="7" vectors={[{ label: "F", angleDeg: 0, magnitude: 10 }]} />],
-      ["BookElectricCircuit", <BookElectricCircuit key="8" elements={[{ id: "v", kind: "source", label: "E", value: "12V" }]} />],
+      ["BookElectricCircuit", <BookElectricCircuit key="8" elements={[{ id: "v", kind: "source", label: "E", value: "12V" }, { id: "r", kind: "resistor", label: "R", value: "6Ω" }]} />],
       ["BookEnergyLevel", <BookEnergyLevel key="9" levels={[{ label: "n=1", energyEv: -13.6 }]} />],
       ["BookRayOpticsBench", <BookRayOpticsBench key="10" focalLength={30} objectDistance={60} objectHeight={20} />],
       ["BookThermoCycleDiagram", <BookThermoCycleDiagram key="11" states={[{ label: "1", volume: 2, pressure: 4 }]} />],

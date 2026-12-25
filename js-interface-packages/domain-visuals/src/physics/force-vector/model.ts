@@ -2,6 +2,10 @@
 import { formatNumberVi, isProse, parseQuantity, plainText } from '../shared/quantity-text.js';
 import type { ForceVectorData, ForceVectorItem } from './types.js';
 
+export const INCLINE_RANGE = { min: 5, max: 75 } as const;
+/** Mỗi vectơ một màu trong bảng sáu màu chuỗi. */
+export const MAX_VECTORS = 6;
+
 export type VectorRole = 'weight' | 'normal' | 'friction' | 'force' | 'acceleration' | 'velocity';
 
 const radians = (deg: number) => (deg * Math.PI) / 180;

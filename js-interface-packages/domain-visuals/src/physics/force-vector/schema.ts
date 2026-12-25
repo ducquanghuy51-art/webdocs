@@ -10,6 +10,7 @@ import {
   type IssueList,
 } from '../../contracts/checks.js';
 import type { DomainFieldSpec } from '../../schemas/index.js';
+import { INCLINE_RANGE, MAX_VECTORS } from './model.js';
 import type { ForceVectorData, ForceVectorItem } from './types.js';
 
 export const forceVectorSchema: readonly DomainFieldSpec[] = [
@@ -18,10 +19,6 @@ export const forceVectorSchema: readonly DomainFieldSpec[] = [
   { name: 'bodyLabel', kind: 'string', required: false },
   { name: 'showResultant', kind: 'boolean', required: false },
 ];
-
-export const INCLINE_RANGE = { min: 5, max: 75 } as const;
-/** Mỗi vectơ một màu trong bảng sáu màu chuỗi. */
-export const MAX_VECTORS = 6;
 
 const KEYS: readonly (keyof ForceVectorData)[] = ['bodyLabel', 'inclineAngleDeg', 'vectors', 'showResultant'];
 const VECTOR_KEYS: readonly (keyof ForceVectorItem)[] = [

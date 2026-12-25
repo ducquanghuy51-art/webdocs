@@ -1,8 +1,9 @@
 import type { DomainVisualProfile } from '../../contracts/domain-visual.js';
 import { catalogItemOf, physicsUsage } from '../shared/profile-parts.js';
 import { describeForceVector } from './describe.js';
+import { INCLINE_RANGE, MAX_VECTORS } from './model.js';
 import { forceVectorRules } from './rules.js';
-import { INCLINE_RANGE, MAX_VECTORS, validateForceVector } from './schema.js';
+import { validateForceVector } from './schema.js';
 import type { ForceVectorData } from './types.js';
 
 /** Hai lực vuông góc 30 N và 40 N, hợp lực 50 N. */
