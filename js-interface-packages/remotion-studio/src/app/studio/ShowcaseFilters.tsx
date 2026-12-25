@@ -1,58 +1,34 @@
 import {FilterRibbon} from '../showcase/components/FilterRibbon';
+import type {LibraryFilter} from '../showcase/catalogFilters';
+import {SLOT_ITEMS} from './slots';
 import type {StudioApp} from './useStudioApp';
 
-/** Bộ lọc Showcase, nối sẵn với trạng thái Studio. */
+/** Bộ lọc của ngăn Core và phần hình đặc thù, chỉ đưa ra các thư viện có trong ngăn. */
 export function ShowcaseFilters({app}: {app: StudioApp}) {
-  const {
-    showcaseMode,
-    exampleTrack,
-    setExampleTrack,
-    libraryFilter,
-    setLibraryFilter,
-    audienceView,
-    setAudienceView,
-    roleFilter,
-    setRoleFilter,
-    packageFilter,
-    setPackageFilter,
-    mathSubgroupFilter,
-    setMathSubgroupFilter,
-    aspectFilter,
-    setAspectFilter,
-    backendFilter,
-    setBackendFilter,
-    hasActiveFilters,
-    handleResetFilters,
-  } = app;
-
+  const libraries =
+    app.componentSlot === 'domains'
+      ? ([...new Set(SLOT_ITEMS.domains.map((item) => item.libraryId))] as Exclude<LibraryFilter, 'all'>[])
+      : [];
   return (
     <FilterRibbon
-      showcaseMode={showcaseMode}
-      audienceView={audienceView}
-      onAudienceViewChange={setAudienceView}
-      roleFilter={roleFilter}
-      onRoleFilterChange={setRoleFilter}
-      packageFilter={packageFilter}
-      onPackageFilterChange={setPackageFilter}
-      exampleTrack={exampleTrack}
-      onExampleTrackChange={setExampleTrack}
-      libraryFilter={libraryFilter}
-      onLibraryFilterChange={(lib) => {
-        setLibraryFilter(lib);
-        if (lib !== 'math' && lib !== 'charts') {
-          setMathSubgroupFilter('all');
-        } else if (lib !== libraryFilter) {
-          setMathSubgroupFilter('all');
-        }
+      libraries={libraries}
+      audienceView={app.audienceView}
+      onAudienceViewChange={app.setAudienceView}
+      roleFilter={app.roleFilter}
+      onRoleFilterChange={app.setRoleFilter}
+      packageFilter={app.packageFilter}
+      onPackageFilterChange={app.setPackageFilter}
+      libraryFilter={app.libraryFilter}
+      onLibraryFilterChange={(library) => {
+        if (library !== app.libraryFilter) app.setMathSubgroupFilter('all');
+        app.setLibraryFilter(library);
       }}
-      mathSubgroupFilter={mathSubgroupFilter}
-      onMathSubgroupFilterChange={setMathSubgroupFilter}
-      aspectFilter={aspectFilter}
-      onAspectFilterChange={setAspectFilter}
-      backendFilter={backendFilter}
-      onBackendFilterChange={setBackendFilter}
-      hasActiveFilters={hasActiveFilters}
-      onResetFilters={handleResetFilters}
+      mathSubgroupFilter={app.mathSubgroupFilter}
+      onMathSubgroupFilterChange={app.setMathSubgroupFilter}
+      aspectFilter={app.aspectFilter}
+      onAspectFilterChange={app.setAspectFilter}
+      hasActiveFilters={app.hasActiveFilters}
+      onResetFilters={app.handleResetFilters}
     />
   );
 }

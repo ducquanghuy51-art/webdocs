@@ -1,52 +1,26 @@
 import {
+  StudioCatalogFilter,
   StudioComponentWorkbench,
   StudioFilterRibbon,
+  FILTER_CATALOGS,
+  navEntry,
   type StudioSyncTier,
   type StudioWorkbenchItem,
 } from '@webdocs/studio-shell';
-import {SHOWCASE_ITEMS, type ShowcaseItem} from '../showcase/registry';
+import {DOMAIN_CATALOG_METADATA} from '@webdocs/domain-visuals/catalog';
+import type {ShowcaseItem} from '../showcase/registry';
 import {ItemStage} from '../studio/ItemStage';
 import {ShowcaseFilters} from '../studio/ShowcaseFilters';
+import {coreSpec, layoutGroup, primitiveGroup, SLOT_ITEMS} from '../studio/slots';
 import type {StudioApp} from '../studio/useStudioApp';
 
-const COMPUTE_NAMES = new Set(['FastSceneView', 'FastTableView']);
+const LAYOUT_GROUP_LABELS = {core: 'Bố cục lõi', frame: 'Khung hình và HUD'} as const;
 
-const CORE_REMOTION_LAYOUT_NAMES = new Set([
-  'VideoStageLayout',
-  'SplitFrame',
-  'BentoGridFrame',
-  'ComparisonFrame',
-  'FocusInsetFrame',
-  'VideoFrame',
-]);
-
-const SYNCED_REMOTION_PRIMITIVE_NAMES = new Set([
-  'VideoRichMathText',
-  'VideoScientificNumber',
-  'VideoAnnotatedEquation',
-  'VideoEquationDerivation',
-  'VideoQuoteBlock',
-  'VideoBeforeAfterCompare',
-  'VideoCodeBlock',
-  'VideoMediaFrame',
-  'VideoSurfaceCard',
-  'VideoCallout',
-  'SectionHeader',
-]);
-
-const layoutCat = (name: string) =>
-  CORE_REMOTION_LAYOUT_NAMES.has(name) ? 'Core Layouts' : 'Frames & HUD';
-
-const primShortCat = (name: string, label: string) => {
-  if (/Backdrop|ParticleField|FilmGrainOverlay|AtmosphericVignette/i.test(name)) return 'Backdrops';
-  if (/VideoSurfaceCard|VideoCodeBlock|VideoMediaFrame|VideoBeforeAfterCompare|VideoShimmerSheen|VideoTiltCard3D|DepthParallaxStack|FocusInsetFrame/i.test(name)) return 'Surfaces';
-  if (/StrokeDraw|MotionChoreography|MotionBlurTrail|PulseWave|PrismSplitReveal|SpotlightMask|HighlighterSweep/i.test(name)) return 'Motion';
-  if (/Callout|SectionHeader|FloatingNotice|SpeechBubble/i.test(name)) return 'Overlays';
-  const lower = label.toLowerCase();
-  if (lower.includes('văn bản') || lower.includes('chữ') || lower.includes('số liệu') || /Equation|Latex|Text|Number|Caption|List|Quote|Heading|Kicker|Body/i.test(name)) return 'Typography';
-  if (lower.includes('hộp') || lower.includes('ghi chú')) return 'Overlays';
-  return 'Motion';
-};
+function countBy(ids: readonly string[]): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const id of ids) counts[id] = (counts[id] ?? 0) + 1;
+  return counts;
+}
 
 function mapCompatibilityToSyncTier(tier: ShowcaseItem['compatibilityTier']): StudioSyncTier {
   if (tier === 'canonical-cross-studio') return 'synced-100';
@@ -54,7 +28,7 @@ function mapCompatibilityToSyncTier(tier: ShowcaseItem['compatibilityTier']): St
   return 'studio-native';
 }
 
-/** Các ngăn Primitives, Layouts, Compute, Core và phần Domains riêng của Remotion. */
+/** Các ngăn Primitives, Layouts, Compute, Core và phần hình đặc thù của Remotion. */
 export function renderComponentLibraryWorkbench(app: StudioApp) {
   const {
     componentSlot,
@@ -71,226 +45,136 @@ export function renderComponentLibraryWorkbench(app: StudioApp) {
     setShowNativeDomains,
     wbViewMode,
     setWbViewMode,
-    inspectorOpen,
-    setInspectorOpen,
     copiedId,
     renderMode,
     setRenderMode,
     activeItem,
-    filteredItems,
+    slotItems,
     handleSelectItem,
     handleCopyUsage,
   } = app;
-  const isPrimSlot = componentSlot === 'primitives';
-  const isLayoutSlot = componentSlot === 'layouts';
-  const isComputeSlot = componentSlot === 'compute';
-  const isDomainSlot = componentSlot === 'domains';
-  const allPrims = SHOWCASE_ITEMS.filter((it) => it.libraryId === 'primitives');
-  const allLayouts = SHOWCASE_ITEMS.filter(
-    (it) => it.libraryId === 'general' && !COMPUTE_NAMES.has(it.name),
-  );
-  const allCompute = SHOWCASE_ITEMS.filter((it) => COMPUTE_NAMES.has(it.name));
+  const viewMode = screen === 'detail' ? 'stage' : wbViewMode;
+  const onViewModeChange = (mode: typeof viewMode) => {
+    setWbViewMode(mode);
+    setScreen(mode === 'stage' ? 'detail' : 'gallery');
+  };
 
-  const sourceList = isPrimSlot
-    ? allPrims.filter((it) => {
-        const cat = primShortCat(it.name, it.subgroupLabel);
-        if (primSubgroupFilter !== 'all' && cat !== primSubgroupFilter) return false;
-        const q = primQuery.trim().toLowerCase();
-        if (!q) return true;
-        return (
-          it.name.toLowerCase().includes(q) ||
-          it.summary.toLowerCase().includes(q) ||
-          it.subgroupLabel.toLowerCase().includes(q)
-        );
-      })
-    : isLayoutSlot
-      ? allLayouts.filter((it) => {
-          const cat = layoutCat(it.name);
-          if (layoutGroupFilter !== 'all' && cat !== layoutGroupFilter) return false;
-          const q = layoutQuery.trim().toLowerCase();
-          if (!q) return true;
-          return (
-            it.name.toLowerCase().includes(q) ||
-            it.summary.toLowerCase().includes(q) ||
-            it.subgroupLabel.toLowerCase().includes(q)
-          );
-        })
-      : isComputeSlot
-        ? allCompute
-        : filteredItems;
-
-  const primCounts = new Map<string, number>();
-  if (isPrimSlot) {
-    for (const it of allPrims) {
-      const c = primShortCat(it.name, it.subgroupLabel);
-      primCounts.set(c, (primCounts.get(c) ?? 0) + 1);
+  const toWorkbenchItem = (item: ShowcaseItem): StudioWorkbenchItem => {
+    const base = {
+      id: item.id,
+      name: item.name,
+      title: item.name,
+      description: item.summary,
+      categoryLabel: item.libraryLabel,
+      badges: [item.packageName, `${item.width}×${item.height}`],
+      syncTier: mapCompatibilityToSyncTier(item.compatibilityTier),
+      syncNote: item.selectionHint,
+    };
+    if (componentSlot === 'primitives') {
+      const core = coreSpec(item.name);
+      return {
+        ...base,
+        title: core?.labelVi ?? item.name,
+        group: primitiveGroup(item.name),
+        categoryLabel: FILTER_CATALOGS.primitives.find((entry) => entry.id === primitiveGroup(item.name))!.labelVi,
+        // Nhóm "Đặc thù" của bộ lọc đã tách khối ngoài lõi; không thêm dải "Phạm vi" và nhãn phụ.
+        syncTier: undefined,
+        syncNote:
+          item.name === 'VideoEquationSweep'
+            ? 'Biến thể quét hiệu ứng video; bản dùng chung ba studio là VideoEquationDerivation.'
+            : item.name === 'TitleCard'
+              ? 'Thẻ mở đầu video; mẫu đầy đủ ở Mẫu dựng sẵn, mục Mở đầu bài học.'
+              : item.selectionHint,
+      };
     }
-  }
-  const layoutCoreCount = isLayoutSlot
-    ? allLayouts.filter((it) => CORE_REMOTION_LAYOUT_NAMES.has(it.name)).length
-    : 0;
-  const layoutHudCount = isLayoutSlot ? allLayouts.length - layoutCoreCount : 0;
+    if (componentSlot === 'layouts') {
+      const group = layoutGroup(item.name);
+      return {
+        ...base,
+        group,
+        categoryLabel: LAYOUT_GROUP_LABELS[group],
+        syncTier: undefined,
+        syncNote: group === 'core' ? undefined : 'Khung hình đặc thù video của Remotion.',
+      };
+    }
+    if (componentSlot === 'compute') {
+      return {
+        ...base,
+        categoryLabel: navEntry('compute').labelVi,
+        syncTier: 'synced-100',
+        syncNote: 'Cầu nối @webdocs/scene-renderer cho kết quả của các gói js-compute.',
+      };
+    }
+    return base;
+  };
+
+  const layoutCounts = countBy(SLOT_ITEMS.layouts.map((item) => layoutGroup(item.name)));
+
+  const filterBar =
+    componentSlot === 'primitives' ? (
+      <StudioCatalogFilter
+        catalog="primitives"
+        counts={countBy(SLOT_ITEMS.primitives.map((item) => primitiveGroup(item.name)))}
+        activeChipId={primSubgroupFilter}
+        onSelectChip={setPrimSubgroupFilter}
+        viewMode={viewMode}
+        onViewModeChange={onViewModeChange}
+        query={primQuery}
+        onQueryChange={setPrimQuery}
+        queryPlaceholder="Tìm khối"
+      />
+    ) : componentSlot === 'layouts' ? (
+      <StudioFilterRibbon
+        chips={[
+          {id: 'all', label: 'Tất cả', count: SLOT_ITEMS.layouts.length},
+          ...(['core', 'frame'] as const).map((id) => ({id, label: LAYOUT_GROUP_LABELS[id], count: layoutCounts[id]})),
+        ]}
+        activeChipId={layoutGroupFilter}
+        onSelectChip={setLayoutGroupFilter}
+        viewMode={viewMode}
+        onViewModeChange={onViewModeChange}
+        query={layoutQuery}
+        onQueryChange={setLayoutQuery}
+        queryPlaceholder="Tìm bố cục"
+      />
+    ) : componentSlot === 'compute' ? undefined : (
+      <div>
+        {componentSlot === 'domains' ? (
+          <div style={{display: 'flex', justifyContent: 'flex-end', marginBottom: 8}}>
+            <button type="button" onClick={() => setShowNativeDomains(false)} className="ws-btn ws-btn-outline">
+              ← Chỉ hiện hình dùng chung ({DOMAIN_CATALOG_METADATA.length})
+            </button>
+          </div>
+        ) : null}
+        <ShowcaseFilters app={app} />
+      </div>
+    );
 
   return (
     <StudioComponentWorkbench
-      items={sourceList.map(
-        (it): StudioWorkbenchItem => ({
-          id: it.id,
-          name: it.name,
-          title: isPrimSlot || isLayoutSlot || isComputeSlot
-            ? it.name
-            : it.subgroupLabel,
-          description: it.summary,
-          categoryLabel: isPrimSlot
-            ? primShortCat(it.name, it.subgroupLabel)
-            : isLayoutSlot
-              ? layoutCat(it.name)
-              : isComputeSlot
-                ? 'Compute'
-                : it.libraryLabel,
-          badges: [it.packageName, `${it.width}×${it.height}`],
-          syncTier: isPrimSlot && SYNCED_REMOTION_PRIMITIVE_NAMES.has(it.name)
-            ? 'synced-100'
-            : isLayoutSlot
-              ? CORE_REMOTION_LAYOUT_NAMES.has(it.name)
-                ? 'synced-100'
-                : 'studio-native'
-              : isComputeSlot
-                ? 'synced-100'
-                : mapCompatibilityToSyncTier(it.compatibilityTier),
-          syncNote: isPrimSlot && SYNCED_REMOTION_PRIMITIVE_NAMES.has(it.name)
-            ? 'Khối lõi dùng cùng tên gốc và thuộc tính ở ba studio.'
-            : isPrimSlot && it.name === 'VideoEquationSweep'
-              ? 'Biến thể quét hiệu ứng video — bản chuẩn đa studio là VideoEquationDerivation.'
-              : isPrimSlot && it.name === 'TitleCard'
-                ? 'Thẻ mở đầu video — xem mẫu đầy đủ trong Templates → Lesson Intro.'
-                : isLayoutSlot
-                  ? CORE_REMOTION_LAYOUT_NAMES.has(it.name)
-                    ? 'Khung bố cục lõi đồng bộ chuẩn trên cả 3 studio.'
-                    : 'Thành phần HUD / khung hình đặc thù video của Remotion.'
-                  : isComputeSlot
-                    ? 'Cầu nối chuẩn @webdocs/scene-renderer cho 12 gói js-compute trên cả 3 studio.'
-                    : it.selectionHint,
-        }),
-      )}
+      items={slotItems.map(toWorkbenchItem)}
       activeItemId={activeItem.id}
       onSelectItem={(id) => {
-        const found = SHOWCASE_ITEMS.find((it) => it.id === id);
+        const found = slotItems.find((item) => item.id === id);
         if (found) handleSelectItem(found);
       }}
-      viewMode={screen === 'detail' ? 'stage' : wbViewMode}
-      onViewModeChange={(mode) => {
-        setWbViewMode(mode);
-        setScreen(mode === 'stage' ? 'detail' : 'gallery');
-      }}
-      filterBar={
-        isPrimSlot ? (
-          <StudioFilterRibbon
-            chips={[
-              { id: 'all', label: 'Tất cả', count: allPrims.length },
-              ...Array.from(primCounts.entries()).map(([cat, count]) => ({
-                id: cat,
-                label: cat,
-                count,
-              })),
-            ]}
-            activeChipId={primSubgroupFilter}
-            onSelectChip={setPrimSubgroupFilter}
-            viewMode={screen === 'detail' ? 'stage' : wbViewMode}
-            onViewModeChange={(mode) => {
-              setWbViewMode(mode);
-              setScreen(mode === 'stage' ? 'detail' : 'gallery');
-            }}
-            rightExtra={
-              <input
-                type="search"
-                value={primQuery}
-                onChange={(e) => setPrimQuery(e.target.value)}
-                placeholder="Tìm tên Primitive..."
-                style={{
-                  height: 27,
-                  padding: '0 8px',
-                  borderRadius: 6,
-                  border: '1px solid var(--ws-border)',
-                  background: 'var(--ws-bg-surface)',
-                  color: 'var(--ws-ink)',
-                  fontSize: 11.5,
-                  width: 150,
-                }}
-              />
-            }
-          />
-        ) : isLayoutSlot ? (
-          <StudioFilterRibbon
-            chips={[
-              { id: 'all', label: 'Tất cả', count: allLayouts.length },
-              { id: 'Core Layouts', label: 'Core Layouts', count: layoutCoreCount },
-              { id: 'Frames & HUD', label: 'Frames & HUD', count: layoutHudCount },
-            ]}
-            activeChipId={layoutGroupFilter}
-            onSelectChip={setLayoutGroupFilter}
-            viewMode={screen === 'detail' ? 'stage' : wbViewMode}
-            onViewModeChange={(mode) => {
-              setWbViewMode(mode);
-              setScreen(mode === 'stage' ? 'detail' : 'gallery');
-            }}
-            rightExtra={
-              <input
-                type="search"
-                value={layoutQuery}
-                onChange={(e) => setLayoutQuery(e.target.value)}
-                placeholder="Tìm tên Layout..."
-                style={{
-                  height: 27,
-                  padding: '0 8px',
-                  borderRadius: 6,
-                  border: '1px solid var(--ws-border)',
-                  background: 'var(--ws-bg-surface)',
-                  color: 'var(--ws-ink)',
-                  fontSize: 11.5,
-                  width: 150,
-                }}
-              />
-            }
-          />
-        ) : isComputeSlot ? undefined : (
-          <div>
-            {isDomainSlot ? (
-              <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 8 }}>
-                <button
-                  type="button"
-                  onClick={() => setShowNativeDomains(false)}
-                  className="ws-btn ws-btn-outline"
-                  style={{ height: 26, fontSize: 11 }}
-                >
-                  ← Chỉ hiện Canonical (0)
-                </button>
-              </div>
-            ) : null}
-            <ShowcaseFilters app={app} />
-          </div>
-        )
-      }
+      viewMode={viewMode}
+      onViewModeChange={onViewModeChange}
+      filterBar={filterBar}
       mediaControls={
         <button
           type="button"
-          onClick={() =>
-            setRenderMode((m) => (m === 'player' ? 'static' : 'player'))
-          }
+          onClick={() => setRenderMode((mode) => (mode === 'player' ? 'static' : 'player'))}
           className="ws-btn ws-btn-outline"
         >
-          {renderMode === 'player' ? 'Player' : 'Static'}
+          {renderMode === 'player' ? 'Phát' : 'Khung tĩnh'}
         </button>
       }
       onCopySnippet={() => void handleCopyUsage()}
       copied={copiedId === activeItem.id}
-      inspectorOpen={inspectorOpen}
-      onToggleInspector={() => setInspectorOpen((v) => !v)}
-      renderStage={(wbItem) => {
-        const found =
-          SHOWCASE_ITEMS.find((it) => it.id === wbItem.id) ?? activeItem;
-        return <ItemStage app={app} item={found} />;
-      }}
+      renderStage={(wbItem) => (
+        <ItemStage app={app} item={slotItems.find((item) => item.id === wbItem.id) ?? activeItem} />
+      )}
     />
   );
 }

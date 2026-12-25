@@ -186,7 +186,7 @@ export const CanonicalVideoDomainPreview: React.FC<{
         <span
           style={{
             fontSize: 11.5,
-            color: 'var(--ws-ink-muted)',
+            color: 'var(--ws-ink-3)',
             fontVariantNumeric: 'tabular-nums',
           }}
         >
@@ -242,7 +242,7 @@ export const CanonicalVideoDomainPreview: React.FC<{
             fontSize: 11.5,
           }}
         >
-          <span style={{ color: 'var(--ws-ink-muted)', whiteSpace: 'nowrap' }}>Frame</span>
+          <span style={{ color: 'var(--ws-ink-3)', whiteSpace: 'nowrap' }}>Frame</span>
           <input
             type="range"
             min={0}
