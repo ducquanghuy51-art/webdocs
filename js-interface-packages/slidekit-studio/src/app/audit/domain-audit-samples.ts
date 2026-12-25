@@ -125,6 +125,7 @@ export const DOMAIN_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
     ],
   },
   SummaryStatsPanelView: {
+    divisor: 'n-1',
     stats: [
       { label: 'n', value: 30 },
       { label: 'Trung bình', value: 4.25 },

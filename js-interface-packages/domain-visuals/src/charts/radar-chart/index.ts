@@ -1,2 +1,3 @@
 export { RadarChartView } from './view.js';
-export type { RadarSeriesSpec, RadarChartViewProps } from './types.js';
+export { radarChartProfile } from './catalog.js';
+export type { RadarSeriesSpec, RadarChartData, RadarChartViewProps } from './types.js';
