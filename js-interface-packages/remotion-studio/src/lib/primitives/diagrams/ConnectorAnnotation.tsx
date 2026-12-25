@@ -47,7 +47,7 @@ export const ConnectorAnnotation: React.FC<ConnectorAnnotationProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         opacity: progress,
         ...style,
       }}
@@ -56,7 +56,7 @@ export const ConnectorAnnotation: React.FC<ConnectorAnnotationProps> = ({
         d={`M ${from.x} ${from.y} L ${midX} ${to.y} L ${to.x} ${to.y}`}
         fill="none"
         stroke={accent}
-        strokeWidth={theme.layout.strokeScale.axis}
+        strokeWidth={theme.stroke.axis}
       />
       <circle cx={from.x} cy={from.y} r={5} fill={accent} />
       <text
@@ -64,7 +64,7 @@ export const ConnectorAnnotation: React.FC<ConnectorAnnotationProps> = ({
         y={to.y + 6}
         fill={theme.colors.textPrimary}
         fontSize={18}
-        fontWeight={700}
+        fontWeight={600}
       >
         {label.normalize('NFC')}
       </text>

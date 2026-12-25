@@ -49,9 +49,8 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
 
   const padX = Math.round((isPortrait ? 72 : 112) * s);
   const padY = Math.round((isPortrait ? 84 : 76) * s);
-  const serifFont = '"Playfair Display", "EB Garamond", "Times New Roman", serif';
-  const sansFont = theme.typography.fontFamily || 'Inter, system-ui, sans-serif';
-  const monoFont = theme.typography.monoFamily || 'ui-monospace, SFMono-Regular, monospace';
+  const sansFont = theme.fonts.body || 'Inter, system-ui, sans-serif';
+  const monoFont = theme.fonts.mono || 'ui-monospace, SFMono-Regular, monospace';
 
   return (
     <div
@@ -88,17 +87,17 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: Math.round(14 * s), minWidth: 0 }}>
-          <span style={{ fontWeight: 700, color: theme.colors.textPrimary, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <span style={{ fontWeight: 600, color: theme.colors.textPrimary, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {courseLabel}
           </span>
-          <span style={{ color: theme.colors.textMuted }}>·</span>
-          <span style={{ color: theme.colors.textMuted, whiteSpace: 'nowrap' }}>{eyebrow}</span>
+          <span style={{ color: theme.colors.textSecondary }}>·</span>
+          <span style={{ color: theme.colors.textSecondary, whiteSpace: 'nowrap' }}>{eyebrow}</span>
         </div>
         <span
           style={{
             fontFamily: monoFont,
             fontSize: Math.max(16, Math.round(20 * s)),
-            color: theme.colors.textMuted,
+            color: theme.colors.textSecondary,
             letterSpacing: '0.06em',
             whiteSpace: 'nowrap',
           }}
@@ -125,9 +124,9 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: Math.round(22 * s) }}>
             <span
               style={{
-                fontFamily: serifFont,
+                fontFamily: theme.fonts.display,
                 fontSize: Math.round((isPortrait ? 116 : 124) * s),
-                fontWeight: 700,
+                fontWeight: theme.fonts.displayWeight,
                 lineHeight: 0.88,
                 color: theme.colors.accent,
                 fontVariantNumeric: 'tabular-nums',
@@ -140,7 +139,7 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
               <span
                 style={{
                   fontSize: Math.max(16, Math.round(20 * s)),
-                  fontWeight: 800,
+                  fontWeight: 600,
                   letterSpacing: '0.14em',
                   textTransform: 'uppercase',
                   color: theme.colors.accent,
@@ -162,9 +161,9 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
           <h1
             style={{
               margin: 0,
-              fontFamily: serifFont,
+              fontFamily: theme.fonts.display,
               fontSize: Math.round((isPortrait ? 72 : 82) * s),
-              fontWeight: 700,
+              fontWeight: theme.fonts.displayWeight,
               lineHeight: 1.12,
               letterSpacing: 0,
               color: theme.colors.textPrimary,
@@ -192,7 +191,7 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
         <div
           style={{
             padding: `${Math.round(40 * s)}px ${Math.round(44 * s)}px`,
-            borderRadius: Math.max(10, Math.round(theme.layout.radiusMd)),
+            borderRadius: Math.max(10, Math.round(theme.radius.md)),
             backgroundColor: theme.colors.surfaceElevated,
             border: `1px solid ${theme.colors.border}`,
             borderTop: `${Math.max(4, Math.round(5 * s))}px solid ${theme.colors.accent}`,
@@ -214,7 +213,7 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
             <span
               style={{
                 fontSize: Math.max(18, Math.round(22 * s)),
-                fontWeight: 800,
+                fontWeight: 600,
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
                 color: theme.colors.accent,
@@ -226,7 +225,7 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
               style={{
                 fontFamily: monoFont,
                 fontSize: Math.max(16, Math.round(20 * s)),
-                color: theme.colors.textMuted,
+                color: theme.colors.textSecondary,
               }}
             >
               {String(objectives.length).padStart(2, '0')} trọng tâm
@@ -255,7 +254,7 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
                       fontFamily: monoFont,
                       fontVariantNumeric: 'tabular-nums',
                       fontSize: Math.max(20, Math.round(24 * s)),
-                      fontWeight: 700,
+                      fontWeight: 600,
                       color: theme.colors.accent,
                       lineHeight: 1.35,
                       flexShrink: 0,
@@ -267,7 +266,7 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
                     style={{
                       fontSize: Math.max(22, Math.round(28 * s)),
                       lineHeight: 1.38,
-                      fontWeight: 500,
+                      fontWeight: 400,
                       color: theme.colors.textPrimary,
                     }}
                   >
@@ -280,7 +279,7 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
               <div
                 style={{
                   fontSize: Math.max(16, Math.round(20 * s)),
-                  color: theme.colors.textMuted,
+                  color: theme.colors.textSecondary,
                   paddingTop: Math.round(12 * s),
                 }}
               >
@@ -308,15 +307,15 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
           <span
             style={{
               fontSize: Math.max(14, Math.round(18 * s)),
-              fontWeight: 700,
+              fontWeight: 600,
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
-              color: theme.colors.textMuted,
+              color: theme.colors.textSecondary,
             }}
           >
             Giảng viên
           </span>
-          <strong style={{ color: theme.colors.textPrimary, fontWeight: 700 }}>{instructor}</strong>
+          <strong style={{ color: theme.colors.textPrimary, fontWeight: 600 }}>{instructor}</strong>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: Math.round(36 * s) }}>
@@ -324,10 +323,10 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
             <span
               style={{
                 fontSize: Math.max(14, Math.round(18 * s)),
-                fontWeight: 700,
+                fontWeight: 600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: theme.colors.textMuted,
+                color: theme.colors.textSecondary,
               }}
             >
               Thời lượng
@@ -341,10 +340,10 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
               <span
                 style={{
                   fontSize: Math.max(14, Math.round(18 * s)),
-                  fontWeight: 700,
+                  fontWeight: 600,
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase',
-                  color: theme.colors.textMuted,
+                  color: theme.colors.textSecondary,
                 }}
               >
                 Học phần

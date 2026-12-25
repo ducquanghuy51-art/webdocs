@@ -6,7 +6,7 @@ import {
   type VennProbabilityViewProps as BaseVennProbabilityViewProps,
 } from '@webdocs/domain-visuals/math';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -15,15 +15,16 @@ export type SlideVennProbabilityProps = Omit<BaseVennProbabilityViewProps, 'them
   SlideDomainBaseProps;
 
 export const SlideVennProbability: React.FC<SlideVennProbabilityProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseVennProbabilityView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

@@ -85,7 +85,7 @@ export const VideoTimelineEvolutionScene: React.FC<VideoTimelineEvolutionScenePr
                 <div
                   style={{
                     padding: 14,
-                    borderRadius: theme.layout.radiusMd,
+                    borderRadius: theme.radius.md,
                     backgroundColor: theme.colors.surfaceElevated,
                     border: `1px solid ${theme.colors.border}`,
                     display: 'flex',
@@ -93,10 +93,10 @@ export const VideoTimelineEvolutionScene: React.FC<VideoTimelineEvolutionScenePr
                     gap: 6,
                   }}
                 >
-                  <strong style={{ fontFamily: 'monospace', color: theme.colors.accent, fontSize: theme.typography.bodySize }}>
+                  <strong style={{ fontFamily: 'monospace', color: theme.colors.accent, fontSize: theme.textSizes.body }}>
                     {m.label}
                   </strong>
-                  <span style={{ fontSize: theme.typography.captionSize, color: theme.colors.textSecondary, lineHeight: 1.45 }}>
+                  <span style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary, lineHeight: 1.45 }}>
                     {m.detail}
                   </span>
                 </div>
@@ -106,7 +106,7 @@ export const VideoTimelineEvolutionScene: React.FC<VideoTimelineEvolutionScenePr
         </div>
       </div>
       {overflowCount > 0 ? (
-        <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textMuted }}>
+        <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
           +{overflowCount} cột mốc khác
         </div>
       ) : null}

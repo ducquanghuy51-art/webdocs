@@ -69,7 +69,7 @@ const RationalSurveyScene: React.FC = () => {
       right={
         <div style={{display: 'flex', flexDirection: 'column', gap: 22, paddingRight: 20}}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 6}}>
-            <div style={{color: theme.colors.textMuted, fontSize: 20}}>Hàm phân thức hữu tỉ · fastcalc</div>
+            <div style={{color: theme.colors.textSecondary, fontSize: 20}}>Hàm phân thức hữu tỉ · fastcalc</div>
             <Latex latex="y = \frac{x^2 + 1}{x - 1}" mathStyle="display" fontSize={36} color={theme.colors.textPrimary} />
           </div>
           <CalcVariationTable

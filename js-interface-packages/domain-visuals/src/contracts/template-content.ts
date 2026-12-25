@@ -794,7 +794,7 @@ export const TEMPLATE_FIELD_SHAPES: Readonly<Record<TemplateFieldName, ValueShap
       symbolLatex: latex,
       title: text,
       detail: text,
-      seriesIndex: optional(number),
+      seriesIndex: optional({ type: 'ordinal', max: 6 }),
     }),
   ),
   measurements: listOf(objectOf<FactItem>(factFields, { allowText: true })),

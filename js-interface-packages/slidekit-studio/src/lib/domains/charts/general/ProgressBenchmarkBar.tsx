@@ -4,9 +4,8 @@ import { useEffect, useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
+import { useSlideTheme } from '../../../core/tokens';
 import type { BenchmarkBarItem } from '../../../primitives/shared/charts/types';
-import type { PrimitiveSurface } from '../../../primitives/shared/types';
 import { formatMetricValue } from '../../../primitives/shared/charts/utils';
 
 export interface ProgressBenchmarkBarProps {
@@ -22,8 +21,6 @@ export interface ProgressBenchmarkBarProps {
   unit?: string;
   /** Optional vertical dashed baseline reference line. */
   baseline?: { value: number; label: string };
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Syncs focus row progression with `StepContext`. Defaults to `false`. */
   stepSync?: boolean;
   /** Optional explicit 1-based step override. */
@@ -46,7 +43,6 @@ export function ProgressBenchmarkBar({
   maxValue,
   unit = '',
   baseline,
-  surface = 'editorial',
   stepSync = false,
   activeStep: activeStepProp,
   morphId,
@@ -57,7 +53,7 @@ export function ProgressBenchmarkBar({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   useEffect(() => {
     if (!stepSync || !isWithinDeck || items.length <= 0) return;
@@ -92,13 +88,12 @@ export function ProgressBenchmarkBar({
     <div
       data-testid="progress-benchmark-bar"
       data-primitive="progress-benchmark-bar"
-      data-surface={tokens.surface}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border px-4 py-3.5 flex flex-col gap-3 ${className}`}
     >
@@ -107,21 +102,21 @@ export function ProgressBenchmarkBar({
           <div className="min-w-0">
             {title && (
               <div
-                style={{ color: tokens.inkPrimary }}
+                style={{ color: theme.colors.textPrimary }}
                 className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </div>
             )}
             {subtitle && (
-              <div style={{ color: tokens.inkMuted }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
                 {subtitle}
               </div>
             )}
           </div>
           {baseline && (
             <span
-              style={{ color: tokens.warning, fontFamily: tokens.fontMono }}
+              style={{ color: theme.colors.tones.warning.ink, fontFamily: theme.fonts.mono }}
               className="text-[11px] font-semibold tabular-nums shrink-0"
             >
               {baseline.label}: {formatMetricValue(baseline.value, unit)}
@@ -136,7 +131,7 @@ export function ProgressBenchmarkBar({
           const isLead = Boolean(item.highlight);
           const isStepFocused = !hasStepFocus || effectiveStep - 1 === idx;
           const barColor =
-            item.color ?? (isLead ? tokens.accent : tokens.seriesPalette[4]);
+            item.color ?? (isLead ? theme.colors.accent : theme.colors.series[4]);
           const valueLabel = item.displayValue ?? formatMetricValue(item.value, unit);
 
           return (
@@ -152,14 +147,14 @@ export function ProgressBenchmarkBar({
               <div className="flex items-baseline justify-between gap-3 text-[13px]">
                 <div className="flex items-baseline gap-2 min-w-0">
                   <span
-                    style={{ color: isLead ? tokens.inkPrimary : tokens.inkSecondary }}
+                    style={{ color: isLead ? theme.colors.textPrimary : theme.colors.textSecondary }}
                     className={`${isLead ? 'font-semibold' : 'font-medium'} truncate`}
                   >
                     {item.label}
                   </span>
                   {item.meta && (
                     <span
-                      style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+                      style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
                       className="text-[11px] shrink-0"
                     >
                       {item.meta}
@@ -169,8 +164,8 @@ export function ProgressBenchmarkBar({
 
                 <span
                   style={{
-                    color: isLead ? tokens.accent : tokens.inkPrimary,
-                    fontFamily: tokens.fontMono,
+                    color: isLead ? theme.colors.accent : theme.colors.textPrimary,
+                    fontFamily: theme.fonts.mono,
                   }}
                   className="text-[13px] font-semibold tabular-nums shrink-0"
                 >
@@ -180,7 +175,7 @@ export function ProgressBenchmarkBar({
 
               <div
                 style={{
-                  backgroundColor: tokens.panelElevatedBg,
+                  backgroundColor: theme.colors.surfaceElevated,
                 }}
                 className="relative h-[11px] w-full rounded-[3px] overflow-visible"
               >
@@ -205,7 +200,7 @@ export function ProgressBenchmarkBar({
                     aria-hidden="true"
                     style={{
                       left: `${baselinePct}%`,
-                      borderColor: tokens.warning,
+                      borderColor: theme.colors.tones.warning.ink,
                     }}
                     className="pointer-events-none absolute -top-1.5 -bottom-1.5 border-l-[1.5px] border-dashed"
                   />

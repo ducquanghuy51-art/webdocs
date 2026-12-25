@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { STUDIO_NAMES } from './generated/catalog.js';
+import { THEME_SWATCHES } from './generated/theme-swatches.js';
 
 export type StudioId = 'remotion' | 'slidekit' | 'mdxbook';
 
@@ -22,21 +24,21 @@ export const STUDIO_TARGETS: readonly StudioTargetInfo[] = [
   {
     id: 'remotion',
     label: 'Remotion',
-    fullName: 'Remotion Studio',
+    fullName: STUDIO_NAMES.remotion.name,
     port: 3100,
     url: 'http://localhost:3100',
   },
   {
     id: 'slidekit',
     label: 'SlideKit',
-    fullName: 'SlideKit Studio',
+    fullName: STUDIO_NAMES.slidekit.name,
     port: 3101,
     url: 'http://localhost:3101',
   },
   {
     id: 'mdxbook',
     label: 'MDX-Book',
-    fullName: 'MDX-Book Studio',
+    fullName: STUDIO_NAMES.mdxbook.name,
     port: 3102,
     url: 'http://localhost:3102',
   },
@@ -44,45 +46,45 @@ export const STUDIO_TARGETS: readonly StudioTargetInfo[] = [
 
 export const JSATLAS_URL = 'http://localhost:5173';
 
+/** Ô chọn theme: màu và chất liệu nền lấy từ nguồn theme chung (xem scripts/sync-sources.mjs). */
 export interface CanonicalThemeSwatch {
   readonly id: CanonicalShellThemeId;
   readonly label: string;
   readonly tone: 'Light' | 'Dark';
+  /** Màu nhấn chính. */
   readonly swatchHex: string;
+  readonly backgroundHex: string;
+  readonly cardHex: string;
+  readonly inkHex: string;
+  readonly texture: 'none' | 'paper' | 'grid' | 'chalk';
 }
 
-export const CANONICAL_THEME_SWATCHES: readonly CanonicalThemeSwatch[] = [
-  { id: 'editorial', label: 'Editorial', tone: 'Light', swatchHex: '#8a2a1f' },
-  { id: 'modern', label: 'Modern', tone: 'Dark', swatchHex: '#38bdf8' },
-  { id: 'blueprint', label: 'Blueprint', tone: 'Dark', swatchHex: '#38bdf8' },
-  { id: 'chalkboard', label: 'Chalkboard', tone: 'Dark', swatchHex: '#facc15' },
-];
+export const CANONICAL_THEME_SWATCHES: readonly CanonicalThemeSwatch[] = THEME_SWATCHES;
 
 export interface TemplateTreeStyleItem {
   readonly id: string;
   readonly themeId: CanonicalShellThemeId | string;
-  readonly label: string;
-  readonly swatchHex: string;
-  readonly tone: 'Light' | 'Dark';
 }
 
+/** Một template và mã mở nó ở từng theme. `purpose` là `id` trong danh mục chung. */
 export interface TemplateTreeGroup {
   readonly purpose: string;
-  readonly label: string;
-  readonly badge?: string;
+  /** Chỉ hiện khi `purpose` không có trong danh mục chung. */
+  readonly label?: string;
   readonly styles: readonly TemplateTreeStyleItem[];
 }
 
 export interface ComponentSlotMeta {
   readonly id: ComponentSlotId;
-  readonly label: string;
-  readonly count: number | string;
+  /** Khung không đọc, tên lấy từ danh mục chung. Xóa khi ba app thôi truyền. */
+  readonly label?: string;
+  readonly count: number;
 }
 
 export interface StudioLabNavItem {
   readonly id: string;
   readonly label: string;
-  readonly count?: number | string;
+  readonly count?: number;
 }
 
 export interface StudioSearchItem {
@@ -107,10 +109,14 @@ export interface StudioFilterRibbonProps {
   readonly onSelectPackage?: (id: string) => void;
   readonly viewMode?: StudioViewMode;
   readonly onViewModeChange?: (mode: StudioViewMode) => void;
+  /** Ô tìm trong danh sách; hiện khi có `onQueryChange`. */
+  readonly query?: string;
+  readonly onQueryChange?: (query: string) => void;
+  readonly queryPlaceholder?: string;
   readonly rightExtra?: ReactNode;
 }
 
-export type StudioInspectorTab = 'props' | 'code' | 'usage' | 'schema';
+export type StudioInspectorTab = 'props' | 'usage' | 'schema';
 
 export interface StudioSchemaRow {
   readonly name: string;
@@ -121,6 +127,7 @@ export interface StudioSchemaRow {
 
 export interface StudioInspectorDrawerProps {
   readonly open: boolean;
+  readonly onClose?: () => void;
   readonly activeTab: StudioInspectorTab;
   readonly onTabChange: (tab: StudioInspectorTab) => void;
   readonly propsPanel?: ReactNode;
@@ -133,39 +140,13 @@ export interface StudioInspectorDrawerProps {
 
 export type StudioSyncTier = 'synced-100' | 'studio-native' | 'core-infra';
 
-export interface StudioSyncTierMeta {
-  readonly id: StudioSyncTier;
-  readonly label: string;
-  readonly shortLabel: string;
-  readonly description: string;
-}
-
-export const STUDIO_SYNC_TIER_META: Readonly<Record<StudioSyncTier, StudioSyncTierMeta>> = {
-  'synced-100': {
-    id: 'synced-100',
-    label: 'Đồng bộ 100% · 3 Studio',
-    shortLabel: 'Đồng bộ 100%',
-    description: 'Có bản tương đương 1-1 trên cả Remotion, SlideKit và MDX-Book.',
-  },
-  'studio-native': {
-    id: 'studio-native',
-    label: 'Đặc thù Studio',
-    shortLabel: 'Đặc thù Studio',
-    description: 'Thành phần phục vụ bản chất riêng của phương tiện hiện tại.',
-  },
-  'core-infra': {
-    id: 'core-infra',
-    label: 'Hạ tầng Lõi / Dev',
-    shortLabel: 'Hạ tầng Lõi',
-    description: 'Tầng tokens, runtime, provider và vỏ điều phối dùng nội bộ.',
-  },
-};
-
 export interface StudioWorkbenchItem {
   readonly id: string;
   readonly name: string;
   readonly title: string;
   readonly description?: string;
+  /** Mã nhóm trong danh mục chung (môn, nhóm khối, nhóm bố cục), để lọc và đo. */
+  readonly group?: string;
   readonly categoryLabel: string;
   readonly slot?: ComponentSlotId;
   readonly badges?: readonly string[];
@@ -198,14 +179,25 @@ export interface StudioComponentWorkbenchProps {
   readonly filterBar?: ReactNode;
   readonly mediaControls?: ReactNode;
   readonly renderStage: (item: StudioWorkbenchItem) => ReactNode;
+  /** Mã nhúng của mục đang mở; có thì hiện ba phần xem Preview, MDX, JSX. */
+  readonly getSnippets?: (item: StudioWorkbenchItem) => StudioSnippets;
+  /** Thanh điều khiển riêng của studio, đặt dưới sân khấu. */
+  readonly stageFooter?: ReactNode;
   readonly onCopySnippet?: (item: StudioWorkbenchItem) => void;
   readonly copied?: boolean;
+  /** Khung không đọc. Xóa khi ba app thôi truyền. */
   readonly inspectorOpen?: boolean;
+  /** Khung không đọc. Xóa khi ba app thôi truyền. */
   readonly onToggleInspector?: () => void;
   readonly emptyText?: string;
 }
 
 export type StudioTemplateViewTab = 'preview' | 'mdx' | 'jsx';
+
+export interface StudioSnippets {
+  readonly mdx?: string;
+  readonly jsx?: string;
+}
 
 export interface StudioTemplateWorkbenchProps {
   readonly purpose: string;
@@ -213,6 +205,7 @@ export interface StudioTemplateWorkbenchProps {
   readonly description?: string;
   readonly themeId: CanonicalShellThemeId | string;
   readonly componentName?: string;
+  /** Khung không đọc. Xóa khi ba app thôi truyền. */
   readonly groupTag?: string;
   readonly mdxSnippet?: string;
   readonly jsxSnippet?: string;
@@ -220,7 +213,9 @@ export interface StudioTemplateWorkbenchProps {
   readonly activeViewTab?: StudioTemplateViewTab;
   readonly onViewTabChange?: (tab: StudioTemplateViewTab) => void;
   readonly mediaControls?: ReactNode;
+  /** Khung không đọc. Xóa khi ba app thôi truyền. */
   readonly inspectorOpen?: boolean;
+  /** Khung không đọc. Xóa khi ba app thôi truyền. */
   readonly onToggleInspector?: () => void;
   readonly children: ReactNode;
 }
@@ -234,11 +229,15 @@ export interface StudioExampleCardItem {
   readonly metaLabel?: string;
   readonly category?: string;
   readonly tags?: readonly string[];
+  /** Lý do mục này không mở được. */
+  readonly problem?: string;
+  /** Khung không đọc. Xóa khi ba app thôi truyền. */
   readonly actionLabel?: string;
   readonly onSelect: () => void;
 }
 
 export interface StudioExamplesGalleryProps {
+  /** Khung không đọc. Xóa khi ba app thôi truyền. */
   readonly title?: string;
   readonly subtitle?: string;
   readonly items: readonly StudioExampleCardItem[];
@@ -265,6 +264,7 @@ export interface StudioExampleCodeSources {
 
 export interface StudioExampleDetailViewProps {
   readonly title: string;
+  /** Khung không đọc. Xóa khi ba app thôi truyền. */
   readonly backLabel?: string;
   readonly onBack: () => void;
   readonly secondaryBackLabel?: string;
@@ -290,8 +290,9 @@ export interface StudioShellLayoutProps {
   readonly onSelectStudio?: (studio: StudioId) => void;
   readonly activePillar: StudioPillarId;
   readonly onSelectPillar: (pillar: StudioPillarId) => void;
-  readonly examplesCount?: number | string;
-  readonly templatesCount?: number | string;
+  readonly examplesCount?: number;
+  /** Khung không đọc. Xóa khi ba app thôi truyền. */
+  readonly templatesCount?: number;
   readonly templateGroups?: readonly TemplateTreeGroup[];
   readonly activeTemplateId?: string;
   readonly onSelectTemplate?: (templateId: string, themeId: string) => void;
@@ -307,7 +308,9 @@ export interface StudioShellLayoutProps {
   readonly onToggleShellDark?: () => void;
   readonly activeThemeId?: CanonicalShellThemeId | 'book';
   readonly onSelectTheme?: (themeId: CanonicalShellThemeId | 'book') => void;
-  readonly allowBookDefaultTheme?: boolean;
+  /** Tên mục đang mở, nối vào cuối đường dẫn. Template và Lab đã có sẵn tên nên không cần truyền. */
+  readonly itemTitle?: string;
+  /** Khung không đọc. Xóa khi ba app thôi truyền. */
   readonly breadcrumb?: readonly string[];
   readonly viewportControls?: ReactNode;
   readonly filterRibbon?: ReactNode;
@@ -316,7 +319,7 @@ export interface StudioShellLayoutProps {
   readonly inspectorProps?: StudioInspectorDrawerProps;
   readonly searchItems?: readonly StudioSearchItem[];
   readonly agentsDocContent?: ReactNode;
+  /** Khung không đọc. Xóa khi ba app thôi truyền. */
   readonly statusLeft?: string;
-  readonly statusRight?: string;
   readonly children: ReactNode;
 }

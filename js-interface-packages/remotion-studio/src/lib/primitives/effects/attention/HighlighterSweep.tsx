@@ -119,7 +119,7 @@ export const HighlighterSweep: React.FC<HighlighterSweepProps> = ({
 
   if (variant === 'marker') {
     const markerBg =
-      color ?? theme.effects?.highlightMarker ?? 'rgba(251, 191, 36, 0.34)';
+      color ?? theme.colors.highlightSoft;
     const hiddenRightPct = ((1 - clampedProgress) * 100).toFixed(2);
     const tiltDeg = (-1.1 + j3 * 0.15).toFixed(2);
 
@@ -139,7 +139,7 @@ export const HighlighterSweep: React.FC<HighlighterSweepProps> = ({
             position: 'absolute',
             inset: `${Math.round(-padding * 0.25)}px 0px`,
             backgroundColor: markerBg,
-            borderRadius: theme.layout.radiusSm,
+            borderRadius: theme.radius.sm,
             transform: `rotate(${tiltDeg}deg)`,
             clipPath: `inset(0% ${hiddenRightPct}% 0% 0%)`,
             opacity: clampedProgress > 0.002 ? clampedIntensity : 0,
@@ -155,10 +155,10 @@ export const HighlighterSweep: React.FC<HighlighterSweepProps> = ({
 
   const defaultColor =
     variant === 'cross' || variant === 'strikethrough'
-      ? theme.colors.danger
-      : theme.effects?.highlightStroke ?? theme.colors.warning;
+      ? theme.colors.tones.danger.ink
+      : theme.colors.highlight ?? theme.colors.tones.warning.ink;
   const strokeColor = color ?? defaultColor;
-  const resolvedStrokeWidth = strokeWidth ?? theme.layout.strokeBold;
+  const resolvedStrokeWidth = strokeWidth ?? theme.stroke.emphasis;
 
   const underlinePath = `M 2 ${(94 + j1 * 0.4).toFixed(2)} Q 50 ${(88 + j2).toFixed(2)} 98 ${(93 + j3 * 0.4).toFixed(2)}`;
   const doubleLine1 = `M 2 ${(89 + j1 * 0.3).toFixed(2)} Q 50 ${(85 + j2 * 0.5).toFixed(2)} 98 ${(88 + j3 * 0.3).toFixed(2)}`;

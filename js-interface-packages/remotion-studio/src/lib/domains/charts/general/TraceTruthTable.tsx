@@ -93,7 +93,7 @@ export const TraceTruthTable: React.FC<TraceTruthTableProps> = ({
         : -1;
 
   const cellPad = compact ? '10px 14px' : '14px 18px';
-  const fontSize = Math.round(theme.typography.bodySize * (compact ? 0.78 : 0.84));
+  const fontSize = Math.round(theme.textSizes.body * (compact ? 0.78 : 0.84));
 
   const getCellPalette = (state?: TraceCellState) => {
     if (state === 'write') {
@@ -105,13 +105,13 @@ export const TraceTruthTable: React.FC<TraceTruthTableProps> = ({
     }
     if (state === 'read') {
       return {
-        bg: toRgba(theme.colors.warning, theme.mode === 'dark' ? 0.2 : 0.15),
-        border: theme.colors.warning,
+        bg: toRgba(theme.colors.tones.warning.ink, theme.mode === 'dark' ? 0.2 : 0.15),
+        border: theme.colors.tones.warning.ink,
         color: theme.colors.textPrimary,
       };
     }
     if (state === 'compare') {
-      const compareColor = theme.colors.seriesPalette[1] ?? theme.colors.accent;
+      const compareColor = theme.colors.series[1] ?? theme.colors.accent;
       return {
         bg: toRgba(compareColor, theme.mode === 'dark' ? 0.22 : 0.14, theme.colors.accentSoft),
         border: compareColor,
@@ -120,8 +120,8 @@ export const TraceTruthTable: React.FC<TraceTruthTableProps> = ({
     }
     if (state === 'match') {
       return {
-        bg: toRgba(theme.colors.success, theme.mode === 'dark' ? 0.24 : 0.16),
-        border: theme.colors.success,
+        bg: toRgba(theme.colors.tones.success.ink, theme.mode === 'dark' ? 0.24 : 0.16),
+        border: theme.colors.tones.success.ink,
         color: theme.colors.textPrimary,
       };
     }
@@ -129,7 +129,7 @@ export const TraceTruthTable: React.FC<TraceTruthTableProps> = ({
       return {
         bg: 'transparent',
         border: 'transparent',
-        color: theme.colors.textMuted,
+        color: theme.colors.textSecondary,
       };
     }
     return null;
@@ -153,7 +153,7 @@ export const TraceTruthTable: React.FC<TraceTruthTableProps> = ({
         border: `1px solid ${theme.colors.border}`,
         borderRadius: 14,
         overflow: 'hidden',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         boxSizing: 'border-box',
         ...style,
       }}
@@ -176,8 +176,9 @@ export const TraceTruthTable: React.FC<TraceTruthTableProps> = ({
             {title && (
               <div
                 style={{
-                  fontSize: Math.round(theme.typography.bodySize * 0.92),
-                  fontWeight: 700,
+                  fontFamily: theme.fonts.display,
+                  fontSize: Math.round(theme.textSizes.body * 0.92),
+                  fontWeight: theme.fonts.displayWeight,
                   color: theme.colors.textPrimary,
                 }}
               >
@@ -187,7 +188,7 @@ export const TraceTruthTable: React.FC<TraceTruthTableProps> = ({
             {subtitle && (
               <div
                 style={{
-                  fontSize: Math.round(theme.typography.bodySize * 0.72),
+                  fontSize: Math.round(theme.textSizes.body * 0.72),
                   color: theme.colors.textSecondary,
                 }}
               >
@@ -259,7 +260,7 @@ export const TraceTruthTable: React.FC<TraceTruthTableProps> = ({
               grp.accent === 'input'
                 ? theme.colors.accent
                 : grp.accent === 'output'
-                  ? theme.colors.success
+                  ? theme.colors.tones.success.ink
                   : theme.colors.textSecondary;
             return (
               <div
@@ -269,7 +270,7 @@ export const TraceTruthTable: React.FC<TraceTruthTableProps> = ({
                   padding: '10px 14px',
                   textAlign: 'center',
                   fontSize: Math.round(fontSize * 0.88),
-                  fontWeight: 700,
+                  fontWeight: 600,
                   letterSpacing: '0.03em',
                   color: grpAccent,
                   borderRight:
@@ -304,8 +305,8 @@ export const TraceTruthTable: React.FC<TraceTruthTableProps> = ({
                 flex: '0 0 auto',
                 padding: cellPad,
                 fontSize,
-                fontWeight: 700,
-                color: theme.colors.textMuted,
+                fontWeight: 600,
+                color: theme.colors.textSecondary,
                 borderRight: `1px solid ${theme.colors.borderSubtle}`,
                 boxSizing: 'border-box',
               }}
@@ -319,9 +320,9 @@ export const TraceTruthTable: React.FC<TraceTruthTableProps> = ({
               mode === 'truth' && prevCol?.role === 'input' && col.role === 'output';
             const roleColor =
               col.role === 'output'
-                ? theme.colors.success
+                ? theme.colors.tones.success.ink
                 : col.role === 'pointer'
-                  ? theme.colors.warning
+                  ? theme.colors.tones.warning.ink
                   : theme.colors.textPrimary;
             return (
               <div
@@ -331,12 +332,12 @@ export const TraceTruthTable: React.FC<TraceTruthTableProps> = ({
                   padding: cellPad,
                   textAlign: col.align ?? (mode === 'truth' ? 'center' : 'center'),
                   fontSize,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: roleColor,
                   fontFamily:
                     col.role === 'pointer'
-                      ? theme.typography.monoFamily
-                      : theme.typography.fontFamily,
+                      ? theme.fonts.mono
+                      : theme.fonts.body,
                   borderLeft: isOutputBoundary
                     ? `2px solid ${theme.colors.border}`
                     : cIdx > 0
@@ -364,9 +365,9 @@ export const TraceTruthTable: React.FC<TraceTruthTableProps> = ({
 
           const rowBg =
             row.rowState === 'match'
-              ? toRgba(theme.colors.success, theme.mode === 'dark' ? 0.14 : 0.1)
+              ? toRgba(theme.colors.tones.success.ink, theme.mode === 'dark' ? 0.14 : 0.1)
               : row.rowState === 'error'
-                ? toRgba(theme.colors.danger, theme.mode === 'dark' ? 0.14 : 0.1)
+                ? toRgba(theme.colors.tones.danger.ink, theme.mode === 'dark' ? 0.14 : 0.1)
                 : isActiveStep || row.rowState === 'highlight'
                   ? theme.colors.accentSoft
                   : rIdx % 2 === 1
@@ -408,8 +409,8 @@ export const TraceTruthTable: React.FC<TraceTruthTableProps> = ({
                         flex: '0 0 auto',
                         padding: cellPad,
                         fontSize: Math.round(fontSize * 0.92),
-                        fontWeight: isActiveStep ? 700 : 600,
-                        color: isActiveStep ? theme.colors.accent : theme.colors.textMuted,
+                        fontWeight: 600,
+                        color: isActiveStep ? theme.colors.accent : theme.colors.textSecondary,
                         borderRight: `1px solid ${theme.colors.borderSubtle}`,
                         fontVariantNumeric: 'tabular-nums',
                         display: 'flex',
@@ -440,8 +441,8 @@ export const TraceTruthTable: React.FC<TraceTruthTableProps> = ({
                             cellPalette || isActiveStep || col.role === 'output' ? 600 : 400,
                           fontFamily:
                             col.role === 'pointer' || col.role === 'state'
-                              ? theme.typography.monoFamily
-                              : theme.typography.fontFamily,
+                              ? theme.fonts.mono
+                              : theme.fonts.body,
                           fontVariantNumeric: 'tabular-nums',
                           color: cellPalette
                             ? cellPalette.color
@@ -500,7 +501,7 @@ export const TraceTruthTable: React.FC<TraceTruthTableProps> = ({
               borderRadius: 6,
               backgroundColor: theme.colors.accentSoft,
               color: theme.colors.textPrimary,
-              fontWeight: 700,
+              fontWeight: 600,
               fontSize: Math.round(fontSize * 0.8),
               fontVariantNumeric: 'tabular-nums',
             }}

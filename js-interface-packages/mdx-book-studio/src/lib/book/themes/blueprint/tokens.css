@@ -1,0 +1,280 @@
+/* File sinh tự động từ @webdocs/scene-renderer/theme. Không sửa tay; chạy: npm run themes:css */
+
+[data-style="blueprint"] {
+  --theme-font-display: "Source Code Pro", ui-monospace, Consolas, monospace;
+  --theme-font-display-weight: 600;
+  --theme-font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --theme-font-mono: "Source Code Pro", ui-monospace, Consolas, monospace;
+  --theme-border-style: solid;
+  --theme-stroke-cap: butt;
+  --theme-measure: 68ch;
+  --theme-stroke-grid: 0.9px;
+  --theme-stroke-axis: 1.13px;
+  --theme-stroke-primary: 2.03px;
+  --theme-stroke-emphasis: 3.15px;
+  --theme-radius-sm: 2px;
+  --theme-radius-md: 4px;
+  --theme-radius-lg: 6px;
+  --theme-space-4: 4px;
+  --theme-space-8: 8px;
+  --theme-space-12: 12px;
+  --theme-space-16: 16px;
+  --theme-space-24: 24px;
+  --theme-space-32: 32px;
+  --theme-space-48: 48px;
+  --theme-space-64: 64px;
+  --theme-size-display: 40px;
+  --theme-size-title: 28px;
+  --theme-size-subtitle: 20px;
+  --theme-size-body: 17px;
+  --theme-size-label: 14px;
+  --theme-size-caption: 14px;
+  --theme-size-figure-label: 12px;
+  --theme-size-code: 15px;
+  --theme-line-height-display: 1.2;
+  --theme-line-height-heading: 1.3;
+  --theme-line-height-body: 1.65;
+  --theme-line-height-code: 1.55;
+  --theme-letter-spacing-display: -0.03em;
+  --theme-letter-spacing-heading: -0.02em;
+  --theme-letter-spacing-body: 0em;
+  --theme-letter-spacing-code: 0em;
+}
+
+/* Bốn kiểu đọc chỉ áp trên màn hình. */
+
+@media not print {
+  [data-style="blueprint"],
+  [data-style="blueprint"][data-theme="screen"],
+  :root[data-reader-theme="screen"] [data-style="blueprint"] {
+    color-scheme: dark;
+    --theme-background: #0a1628;
+    --theme-surface: #11223d;
+    --theme-surface-elevated: #172e52;
+    --theme-surface-overlay: rgba(17, 34, 61, 0.96);
+    --theme-scrim: #030812;
+    --theme-code-background: #0d1b31;
+    --theme-text-primary: #f8fafc;
+    --theme-text-secondary: #94a3b8;
+    --theme-text-on-accent: #0a1628;
+    --theme-accent: #38bdf8;
+    --theme-accent-soft: rgba(56, 189, 248, 0.05);
+    --theme-secondary: #60a5fa;
+    --theme-highlight: #fbbf24;
+    --theme-highlight-soft: rgba(251, 191, 36, 0.08);
+    --theme-border: rgba(56, 189, 248, 0.28);
+    --theme-border-subtle: rgba(56, 189, 248, 0.14);
+    --theme-border-strong: #6484ad;
+    --theme-grid: rgba(56, 189, 248, 0.16);
+    --theme-axis: #8fb0d6;
+    --theme-halo: #11223d;
+    --theme-series-1: #38bdf8;
+    --theme-series-2: #f5c22e;
+    --theme-series-3: #9483f2;
+    --theme-series-4: #83c582;
+    --theme-series-5: #eb8fc6;
+    --theme-series-6: #a9eafc;
+    --theme-tone-neutral-ink: #b6c4d6;
+    --theme-tone-neutral-soft: rgba(182, 196, 214, 0.05);
+    --theme-tone-neutral-border: rgba(182, 196, 214, 0.4);
+    --theme-tone-info-ink: #b0b6f9;
+    --theme-tone-info-soft: rgba(176, 182, 249, 0.05);
+    --theme-tone-info-border: rgba(176, 182, 249, 0.4);
+    --theme-tone-success-ink: #55e4a3;
+    --theme-tone-success-soft: rgba(85, 228, 163, 0.05);
+    --theme-tone-success-border: rgba(85, 228, 163, 0.4);
+    --theme-tone-warning-ink: #fde27d;
+    --theme-tone-warning-soft: rgba(253, 226, 125, 0.05);
+    --theme-tone-warning-border: rgba(253, 226, 125, 0.4);
+    --theme-tone-danger-ink: #fa8789;
+    --theme-tone-danger-soft: rgba(250, 135, 137, 0.05);
+    --theme-tone-danger-border: rgba(250, 135, 137, 0.4);
+  }
+
+  [data-style="blueprint"][data-theme="paper"],
+  :root[data-reader-theme="paper"] [data-style="blueprint"] {
+    color-scheme: light;
+    --theme-background: #f2f7fd;
+    --theme-surface: #ffffff;
+    --theme-surface-elevated: #e2ecf8;
+    --theme-surface-overlay: rgba(255, 255, 255, 0.96);
+    --theme-scrim: #0a1628;
+    --theme-code-background: #eaf1fa;
+    --theme-text-primary: #0a1628;
+    --theme-text-secondary: #40546f;
+    --theme-text-on-accent: #ffffff;
+    --theme-accent: #02609a;
+    --theme-accent-soft: rgba(2, 96, 154, 0.06);
+    --theme-secondary: #2352b8;
+    --theme-highlight: #a35a00;
+    --theme-highlight-soft: rgba(251, 191, 36, 0.22);
+    --theme-border: rgba(2, 96, 154, 0.32);
+    --theme-border-subtle: rgba(2, 96, 154, 0.16);
+    --theme-border-strong: #5f7ea3;
+    --theme-grid: rgba(2, 96, 154, 0.18);
+    --theme-axis: #2f5480;
+    --theme-halo: #ffffff;
+    --theme-series-1: #02609a;
+    --theme-series-2: #b06808;
+    --theme-series-3: #8058cd;
+    --theme-series-4: #3e886e;
+    --theme-series-5: #933a67;
+    --theme-series-6: #492d67;
+    --theme-tone-neutral-ink: #3a4a60;
+    --theme-tone-neutral-soft: rgba(58, 74, 96, 0.06);
+    --theme-tone-neutral-border: rgba(58, 74, 96, 0.4);
+    --theme-tone-info-ink: #423da0;
+    --theme-tone-info-soft: rgba(66, 61, 160, 0.06);
+    --theme-tone-info-border: rgba(66, 61, 160, 0.4);
+    --theme-tone-success-ink: #1b6047;
+    --theme-tone-success-soft: rgba(27, 96, 71, 0.06);
+    --theme-tone-success-border: rgba(27, 96, 71, 0.4);
+    --theme-tone-warning-ink: #654910;
+    --theme-tone-warning-soft: rgba(101, 73, 16, 0.06);
+    --theme-tone-warning-border: rgba(101, 73, 16, 0.4);
+    --theme-tone-danger-ink: #af123c;
+    --theme-tone-danger-soft: rgba(175, 18, 60, 0.06);
+    --theme-tone-danger-border: rgba(175, 18, 60, 0.4);
+  }
+
+  [data-style="blueprint"][data-theme="sepia"],
+  :root[data-reader-theme="sepia"] [data-style="blueprint"] {
+    color-scheme: light;
+    --theme-background: #eee6d3;
+    --theme-surface: #f6f0e1;
+    --theme-surface-elevated: #e4dac2;
+    --theme-surface-overlay: rgba(246, 240, 225, 0.96);
+    --theme-scrim: #0a1628;
+    --theme-code-background: #e9e0cb;
+    --theme-text-primary: #0f1b2d;
+    --theme-text-secondary: #3f4a58;
+    --theme-text-on-accent: #ffffff;
+    --theme-accent: #025689;
+    --theme-accent-soft: rgba(2, 86, 137, 0.06);
+    --theme-secondary: #1f4aa6;
+    --theme-highlight: #a35a00;
+    --theme-highlight-soft: rgba(251, 191, 36, 0.22);
+    --theme-border: rgba(2, 96, 154, 0.32);
+    --theme-border-subtle: rgba(2, 96, 154, 0.16);
+    --theme-border-strong: #56749a;
+    --theme-grid: rgba(2, 96, 154, 0.18);
+    --theme-axis: #2f5480;
+    --theme-halo: #f6f0e1;
+    --theme-series-1: #02609a;
+    --theme-series-2: #b06808;
+    --theme-series-3: #8058cd;
+    --theme-series-4: #3e886e;
+    --theme-series-5: #933a67;
+    --theme-series-6: #492d67;
+    --theme-tone-neutral-ink: #3a4a60;
+    --theme-tone-neutral-soft: rgba(58, 74, 96, 0.06);
+    --theme-tone-neutral-border: rgba(58, 74, 96, 0.4);
+    --theme-tone-info-ink: #423da0;
+    --theme-tone-info-soft: rgba(66, 61, 160, 0.06);
+    --theme-tone-info-border: rgba(66, 61, 160, 0.4);
+    --theme-tone-success-ink: #1b6047;
+    --theme-tone-success-soft: rgba(27, 96, 71, 0.06);
+    --theme-tone-success-border: rgba(27, 96, 71, 0.4);
+    --theme-tone-warning-ink: #654910;
+    --theme-tone-warning-soft: rgba(101, 73, 16, 0.06);
+    --theme-tone-warning-border: rgba(101, 73, 16, 0.4);
+    --theme-tone-danger-ink: #af123c;
+    --theme-tone-danger-soft: rgba(175, 18, 60, 0.06);
+    --theme-tone-danger-border: rgba(175, 18, 60, 0.4);
+  }
+
+  [data-style="blueprint"][data-theme="night"],
+  :root[data-reader-theme="night"] [data-style="blueprint"] {
+    color-scheme: dark;
+    --theme-background: #060d18;
+    --theme-surface: #0c182b;
+    --theme-surface-elevated: #12233e;
+    --theme-surface-overlay: rgba(12, 24, 43, 0.96);
+    --theme-scrim: #030812;
+    --theme-code-background: #081221;
+    --theme-text-primary: #c7d3e3;
+    --theme-text-secondary: #8c9cb3;
+    --theme-text-on-accent: #0a1628;
+    --theme-accent: #38bdf8;
+    --theme-accent-soft: rgba(56, 189, 248, 0.05);
+    --theme-secondary: #60a5fa;
+    --theme-highlight: #fbbf24;
+    --theme-highlight-soft: rgba(251, 191, 36, 0.08);
+    --theme-border: rgba(56, 189, 248, 0.28);
+    --theme-border-subtle: rgba(56, 189, 248, 0.14);
+    --theme-border-strong: #6484ad;
+    --theme-grid: rgba(56, 189, 248, 0.16);
+    --theme-axis: #8fb0d6;
+    --theme-halo: #0c182b;
+    --theme-series-1: #38bdf8;
+    --theme-series-2: #f5c22e;
+    --theme-series-3: #9483f2;
+    --theme-series-4: #83c582;
+    --theme-series-5: #eb8fc6;
+    --theme-series-6: #a9eafc;
+    --theme-tone-neutral-ink: #b6c4d6;
+    --theme-tone-neutral-soft: rgba(182, 196, 214, 0.05);
+    --theme-tone-neutral-border: rgba(182, 196, 214, 0.4);
+    --theme-tone-info-ink: #b0b6f9;
+    --theme-tone-info-soft: rgba(176, 182, 249, 0.05);
+    --theme-tone-info-border: rgba(176, 182, 249, 0.4);
+    --theme-tone-success-ink: #55e4a3;
+    --theme-tone-success-soft: rgba(85, 228, 163, 0.05);
+    --theme-tone-success-border: rgba(85, 228, 163, 0.4);
+    --theme-tone-warning-ink: #fde27d;
+    --theme-tone-warning-soft: rgba(253, 226, 125, 0.05);
+    --theme-tone-warning-border: rgba(253, 226, 125, 0.4);
+    --theme-tone-danger-ink: #fa8789;
+    --theme-tone-danger-soft: rgba(250, 135, 137, 0.05);
+    --theme-tone-danger-border: rgba(250, 135, 137, 0.4);
+  }
+}
+
+/* Bản in luôn là bản giấy, dù đang đọc ở kiểu nào. */
+
+@media print {
+  [data-style="blueprint"] {
+    color-scheme: light;
+    --theme-background: #f2f7fd;
+    --theme-surface: #ffffff;
+    --theme-surface-elevated: #e2ecf8;
+    --theme-surface-overlay: rgba(255, 255, 255, 0.96);
+    --theme-scrim: #0a1628;
+    --theme-code-background: #eaf1fa;
+    --theme-text-primary: #0a1628;
+    --theme-text-secondary: #40546f;
+    --theme-text-on-accent: #ffffff;
+    --theme-accent: #02609a;
+    --theme-accent-soft: rgba(2, 96, 154, 0.06);
+    --theme-secondary: #2352b8;
+    --theme-highlight: #a35a00;
+    --theme-highlight-soft: rgba(251, 191, 36, 0.22);
+    --theme-border: rgba(2, 96, 154, 0.32);
+    --theme-border-subtle: rgba(2, 96, 154, 0.16);
+    --theme-border-strong: #5f7ea3;
+    --theme-grid: rgba(2, 96, 154, 0.18);
+    --theme-axis: #2f5480;
+    --theme-halo: #ffffff;
+    --theme-series-1: #02609a;
+    --theme-series-2: #b06808;
+    --theme-series-3: #8058cd;
+    --theme-series-4: #3e886e;
+    --theme-series-5: #933a67;
+    --theme-series-6: #492d67;
+    --theme-tone-neutral-ink: #3a4a60;
+    --theme-tone-neutral-soft: rgba(58, 74, 96, 0.06);
+    --theme-tone-neutral-border: rgba(58, 74, 96, 0.4);
+    --theme-tone-info-ink: #423da0;
+    --theme-tone-info-soft: rgba(66, 61, 160, 0.06);
+    --theme-tone-info-border: rgba(66, 61, 160, 0.4);
+    --theme-tone-success-ink: #1b6047;
+    --theme-tone-success-soft: rgba(27, 96, 71, 0.06);
+    --theme-tone-success-border: rgba(27, 96, 71, 0.4);
+    --theme-tone-warning-ink: #654910;
+    --theme-tone-warning-soft: rgba(101, 73, 16, 0.06);
+    --theme-tone-warning-border: rgba(101, 73, 16, 0.4);
+    --theme-tone-danger-ink: #af123c;
+    --theme-tone-danger-soft: rgba(175, 18, 60, 0.06);
+    --theme-tone-danger-border: rgba(175, 18, 60, 0.4);
+  }
+}

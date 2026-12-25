@@ -9,6 +9,7 @@ import {
   useSafeVideoConfig,
 } from '@lib/core';
 import {
+  getAccentPalette,
   getRelativeLuminance,
   lerpRgbColor,
   toRgba,
@@ -47,9 +48,6 @@ const clamp = (v: number, min: number, max: number): number =>
   !Number.isFinite(v) ? min : Math.max(min, Math.min(max, v));
 
 function samplePaletteColor(palette: string[], t: number): string {
-  if (palette.length === 0) {
-    return 'rgb(56, 189, 248)';
-  }
   if (palette.length === 1) {
     return palette[0];
   }
@@ -129,7 +127,7 @@ export const ContourWaveBackdrop: React.FC<ContourWaveBackdropProps> = ({
   const palette =
     colors && colors.length > 0
       ? colors
-      : theme.effects?.auroraPalette ?? theme.colors.seriesPalette.slice(0, 3);
+      : getAccentPalette(theme.colors);
 
   const bgLuminance = getRelativeLuminance(theme.colors.background);
   const defaultStrokeAlpha =

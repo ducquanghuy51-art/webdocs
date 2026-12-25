@@ -234,10 +234,10 @@ export const SvgLeaderCallout: React.FC<SvgLeaderCalloutProps> = ({
   }
 
   const resolvedColor =
-    color ?? theme.effects?.calloutLineColor ?? theme.colors.accent;
+    color ?? theme.colors.axis ?? theme.colors.accent;
   const resolvedHaloColor =
-    theme.effects?.calloutHaloColor ?? theme.colors.background;
-  const resolvedStroke = strokeWidth ?? theme.layout.strokeBase;
+    theme.colors.halo ?? theme.colors.background;
+  const resolvedStroke = strokeWidth ?? theme.stroke.primary;
   const clampedIntensity = clamp01(intensity);
   const clampedProgress = clamp01(progress);
 
@@ -284,7 +284,7 @@ export const SvgLeaderCallout: React.FC<SvgLeaderCalloutProps> = ({
     badgeVariant === 'minimal'
       ? 'none'
       : badgeVariant === 'glass'
-        ? theme.effects?.glassBg ?? theme.colors.surface
+        ? theme.colors.surfaceOverlay
         : theme.colors.surfaceElevated;
   const cardBorder =
     badgeVariant === 'minimal' ? 'none' : resolvedColor;
@@ -342,8 +342,8 @@ export const SvgLeaderCallout: React.FC<SvgLeaderCalloutProps> = ({
               y={badgeY}
               width={badgeWidth}
               height={badgeHeight}
-              rx={theme.layout.radiusMd}
-              ry={theme.layout.radiusMd}
+              rx={theme.radius.md}
+              ry={theme.radius.md}
               fill={cardBg}
               stroke={cardBorder}
               strokeWidth={1.5}
@@ -357,7 +357,7 @@ export const SvgLeaderCallout: React.FC<SvgLeaderCalloutProps> = ({
               y={badgeY + badgeHeight / 2}
               boxWidth={Math.max(40, badgeWidth - 24)}
               boxHeight={Math.max(24, badgeHeight - 8)}
-              fontSize={Math.max(18, theme.typography.labelSize)}
+              fontSize={Math.max(18, theme.textSizes.label)}
               color={theme.colors.textPrimary}
               anchor={route.isRightward ? 'start' : 'end'}
               vAnchor="center"
@@ -371,9 +371,9 @@ export const SvgLeaderCallout: React.FC<SvgLeaderCalloutProps> = ({
                   textAnchor={route.isRightward ? 'start' : 'end'}
                   dominantBaseline="middle"
                   fill={theme.colors.textPrimary}
-                  fontSize={Math.max(16, theme.typography.captionSize + 2)}
-                  fontWeight={700}
-                  fontFamily={theme.typography.fontFamily}
+                  fontSize={Math.max(16, theme.textSizes.caption + 2)}
+                  fontWeight={600}
+                  fontFamily={theme.fonts.body}
                 >
                   {title}
                 </text>
@@ -385,9 +385,9 @@ export const SvgLeaderCallout: React.FC<SvgLeaderCalloutProps> = ({
                   textAnchor={route.isRightward ? 'start' : 'end'}
                   dominantBaseline="middle"
                   fill={theme.colors.textSecondary}
-                  fontSize={Math.max(13, theme.typography.captionSize - 2)}
-                  fontWeight={500}
-                  fontFamily={theme.typography.fontFamily}
+                  fontSize={Math.max(13, theme.textSizes.caption - 2)}
+                  fontWeight={400}
+                  fontFamily={theme.fonts.body}
                 >
                   {subtitle}
                 </text>
@@ -502,10 +502,10 @@ export const LeaderCallout: React.FC<LeaderCalloutProps> = ({
   }
 
   const resolvedColor =
-    color ?? theme.effects?.calloutLineColor ?? theme.colors.accent;
+    color ?? theme.colors.axis ?? theme.colors.accent;
   const resolvedHaloColor =
-    theme.effects?.calloutHaloColor ?? theme.colors.background;
-  const resolvedStroke = strokeWidth ?? theme.layout.strokeBase;
+    theme.colors.halo ?? theme.colors.background;
+  const resolvedStroke = strokeWidth ?? theme.stroke.primary;
 
   const route = computeElbowCalloutPath({
     anchorX: ax,
@@ -530,9 +530,9 @@ export const LeaderCallout: React.FC<LeaderCalloutProps> = ({
   const useGlass = badgeVariant === 'glass';
   const glassBg =
     resolvedQuality === 'fast'
-      ? theme.effects?.glassFallbackBg ?? theme.colors.surface
-      : theme.effects?.glassBg ?? theme.colors.surface;
-  const blurPx = theme.effects?.glassBlurPx ?? 12;
+      ? theme.colors.surface
+      : theme.colors.surfaceOverlay;
+  const blurPx = theme.effects.glassBlurPx;
   const badgeBg =
     badgeVariant === 'minimal'
       ? 'transparent'
@@ -625,19 +625,19 @@ export const LeaderCallout: React.FC<LeaderCalloutProps> = ({
             border:
               badgeVariant === 'minimal'
                 ? 'none'
-                : `1px solid ${badgeVariant === 'glass' ? theme.effects?.glassBorder ?? resolvedColor : resolvedColor}`,
+                : `1px solid ${badgeVariant === 'glass' ? theme.colors.border ?? resolvedColor : resolvedColor}`,
             borderBottom:
               badgeVariant === 'minimal'
                 ? `2px solid ${resolvedColor}`
                 : undefined,
-            borderRadius: badgeVariant === 'minimal' ? 0 : theme.layout.radiusMd,
+            borderRadius: badgeVariant === 'minimal' ? 0 : theme.radius.md,
             padding: badgeVariant === 'minimal' ? '4px 6px' : '10px 16px',
             boxShadow:
               badgeVariant === 'minimal'
                 ? undefined
                 : useGlass
-                  ? `inset 1px 1px 0 ${theme.effects?.glassRimTopLeft ?? 'rgba(255,255,255,0.22)'}, ${theme.effects?.elevationShadows?.sm ?? '0 8px 24px rgba(0,0,0,0.25)'}`
-                  : theme.effects?.elevationShadows?.sm,
+                  ? `inset 1px 1px 0 ${theme.colors.border}, ${theme.effects.elevationShadows.sm}`
+                  : theme.effects.elevationShadows.sm,
             backdropFilter:
               useGlass && resolvedQuality !== 'fast'
                 ? `blur(${blurPx}px)`
@@ -646,7 +646,7 @@ export const LeaderCallout: React.FC<LeaderCalloutProps> = ({
               useGlass && resolvedQuality !== 'fast'
                 ? `blur(${blurPx}px)`
                 : undefined,
-            fontFamily: theme.typography.fontFamily,
+            fontFamily: theme.fonts.body,
             textAlign: route.textAlign,
             display: 'inline-flex',
             flexDirection: 'column',
@@ -657,8 +657,8 @@ export const LeaderCallout: React.FC<LeaderCalloutProps> = ({
           {title && (
             <div
               style={{
-                fontSize: Math.max(18, theme.typography.labelSize),
-                fontWeight: 700,
+                fontSize: Math.max(18, theme.textSizes.label),
+                fontWeight: 600,
                 lineHeight: 1.25,
                 color: textColor,
               }}
@@ -669,15 +669,15 @@ export const LeaderCallout: React.FC<LeaderCalloutProps> = ({
           {latex && (
             <Latex
               latex={latex}
-              fontSize={Math.max(20, theme.typography.labelSize + 2)}
+              fontSize={Math.max(20, theme.textSizes.label + 2)}
               color={textColor}
             />
           )}
           {subtitle && (
             <div
               style={{
-                fontSize: Math.max(15, theme.typography.captionSize),
-                fontWeight: 500,
+                fontSize: Math.max(15, theme.textSizes.caption),
+                fontWeight: 400,
                 lineHeight: 1.35,
                 color: theme.colors.textSecondary,
               }}

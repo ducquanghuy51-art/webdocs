@@ -109,7 +109,7 @@ export const LineChart: React.FC<LineChartProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -154,7 +154,7 @@ export const LineChart: React.FC<LineChartProps> = ({
             <text
               x={padLeft - 14}
               y={y + 7}
-              fill={theme.colors.textMuted}
+              fill={theme.colors.textSecondary}
               fontSize={20}
               textAnchor="end"
               style={{fontVariantNumeric: 'tabular-nums'}}
@@ -175,7 +175,7 @@ export const LineChart: React.FC<LineChartProps> = ({
             key={`lx-${i}`}
             x={x}
             y={height - padBottom + 34}
-            fill={theme.colors.textMuted}
+            fill={theme.colors.textSecondary}
             fontSize={20}
             textAnchor="middle"
             style={{fontVariantNumeric: 'tabular-nums'}}

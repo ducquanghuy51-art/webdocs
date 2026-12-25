@@ -5,9 +5,8 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SvgPathDraw } from '../../primitives/animation/SvgPathDraw';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
+import { useSlideTheme } from '../../core/tokens';
 import type { HierarchyTreeNode } from './types';
-import type { PrimitiveSurface } from '../shared/types';
 import { layoutHierarchyTree } from './utils';
 
 export interface HierarchyTreeGraphProps {
@@ -23,8 +22,6 @@ export interface HierarchyTreeGraphProps {
   stepSync?: boolean;
   /** Explicit 1-based depth focus step override. */
   activeStep?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'blueprint'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Forces full static render for PDF/print export. */
@@ -43,7 +40,6 @@ export function HierarchyTreeGraph({
   edgeStyle = 'bezier',
   stepSync = false,
   activeStep: activeStepProp,
-  surface = 'blueprint',
   morphId,
   printMode: printModeProp,
   className = '',
@@ -52,7 +48,7 @@ export function HierarchyTreeGraph({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'blueprint');
+  const theme = useSlideTheme();
 
   const viewW = 540;
   const viewH = 228;
@@ -97,13 +93,12 @@ export function HierarchyTreeGraph({
     <div
       data-testid="hierarchy-tree-graph"
       data-primitive="hierarchy-tree-graph"
-      data-surface={tokens.surface}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border px-4 py-3.5 flex flex-col gap-2 ${className}`}
     >
@@ -112,20 +107,20 @@ export function HierarchyTreeGraph({
           <div className="min-w-0">
             {title && (
               <div
-                style={{ color: tokens.inkPrimary }}
+                style={{ color: theme.colors.textPrimary }}
                 className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </div>
             )}
             {subtitle && (
-              <div style={{ color: tokens.inkMuted }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
                 {subtitle}
               </div>
             )}
           </div>
           <span
-            style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+            style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
             className="text-[11px] tabular-nums shrink-0"
           >
             {layout.nodes.length} nodes · {layout.maxDepth + 1} tầng
@@ -159,7 +154,7 @@ export function HierarchyTreeGraph({
             >
               <SvgPathDraw
                 d={d}
-                stroke={tokens.borderStrong}
+                stroke={theme.colors.borderStrong}
                 strokeWidth={1.5}
                 showPenTip={false}
                 printMode={disableMotion}
@@ -176,11 +171,11 @@ export function HierarchyTreeGraph({
           const isVisible = !hasDepthFocus || node.depth < effectiveStep;
           const isCurrentLayer = hasDepthFocus && node.depth === effectiveStep - 1;
           const fill = isAccent
-            ? tokens.accentSoft
+            ? theme.colors.accentSoft
             : isCurrentLayer
-              ? tokens.panelElevatedBg
-              : tokens.canvasBg;
-          const stroke = isAccent || isCurrentLayer ? tokens.accent : tokens.borderStrong;
+              ? theme.colors.surfaceElevated
+              : theme.colors.background;
+          const stroke = isAccent || isCurrentLayer ? theme.colors.accent : theme.colors.borderStrong;
 
           return (
             <motion.g
@@ -199,7 +194,7 @@ export function HierarchyTreeGraph({
                 y={node.y - nodeH / 2}
                 width={nodeW}
                 height={nodeH}
-                rx={Math.max(4, tokens.radiusPx - 2)}
+                rx={Math.max(4, theme.radius.md - 2)}
                 fill={fill}
                 stroke={stroke}
                 strokeWidth={isAccent || isCurrentLayer ? 1.5 : 1.1}
@@ -208,7 +203,7 @@ export function HierarchyTreeGraph({
                 x={node.x}
                 y={node.subtitle ? node.y - 3 : node.y + 4}
                 textAnchor="middle"
-                fill={tokens.inkPrimary}
+                fill={theme.colors.textPrimary}
                 fontSize="11"
                 fontWeight="600"
               >
@@ -219,9 +214,9 @@ export function HierarchyTreeGraph({
                   x={node.x}
                   y={node.y + 11}
                   textAnchor="middle"
-                  fill={isAccent ? tokens.accent : tokens.inkMuted}
+                  fill={isAccent ? theme.colors.accent : theme.colors.textSecondary}
                   fontSize="9.5"
-                  fontFamily="JetBrains Mono, monospace"
+                  fontFamily={theme.fonts.mono}
                 >
                   {node.subtitle}
                 </text>

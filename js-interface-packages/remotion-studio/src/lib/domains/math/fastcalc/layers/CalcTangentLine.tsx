@@ -45,7 +45,7 @@ export const CalcTangentLine: React.FC<CalcTangentLineProps> = ({
   durationFrames = 42,
 }) => {
   const theme = useVideoTheme();
-  const resolvedColor = color ?? theme.colors.warning;
+  const resolvedColor = color ?? theme.colors.tones.warning.ink;
   const frame = useSafeFrame();
   const {toSvgX, toSvgY} = useCoordinateSystem();
 

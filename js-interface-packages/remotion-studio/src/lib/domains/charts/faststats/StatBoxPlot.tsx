@@ -98,9 +98,9 @@ export const StatBoxPlot: React.FC<StatBoxPlotProps> = ({
 
   const resolvedGroups = useMemo(() => {
     const palette =
-      theme.colors.seriesPalette.length > 0
-        ? theme.colors.seriesPalette
-        : [theme.colors.accent, theme.colors.success, theme.colors.warning];
+      theme.colors.series.length > 0
+        ? theme.colors.series
+        : [theme.colors.accent, theme.colors.tones.success.ink, theme.colors.tones.warning.ink];
     return groups.map((g, idx) => {
       const summary: QuartileSummary = g.stats
         ? {
@@ -171,17 +171,18 @@ export const StatBoxPlot: React.FC<StatBoxPlotProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
       {title && (
         <text
+          fontFamily={theme.fonts.display}
           x={width / 2}
           y={36}
           fill={theme.colors.textPrimary}
           fontSize={26}
-          fontWeight={700}
+          fontWeight={theme.fonts.displayWeight}
           textAnchor="middle"
         >
           {title}
@@ -205,7 +206,7 @@ export const StatBoxPlot: React.FC<StatBoxPlotProps> = ({
               <text
                 x={padLeft - 12}
                 y={pos + 6}
-                fill={theme.colors.textMuted}
+                fill={theme.colors.textSecondary}
                 fontSize={18}
                 textAnchor="end"
                 style={{fontVariantNumeric: 'tabular-nums'}}
@@ -228,7 +229,7 @@ export const StatBoxPlot: React.FC<StatBoxPlotProps> = ({
             <text
               x={pos}
               y={padTop + plotH + 28}
-              fill={theme.colors.textMuted}
+              fill={theme.colors.textSecondary}
               fontSize={18}
               textAnchor="middle"
               style={{fontVariantNumeric: 'tabular-nums'}}
@@ -249,7 +250,7 @@ export const StatBoxPlot: React.FC<StatBoxPlotProps> = ({
                 y1={toValPos(referenceLine.value)}
                 x2={padLeft + plotW}
                 y2={toValPos(referenceLine.value)}
-                stroke={referenceLine.color ?? theme.colors.danger}
+                stroke={referenceLine.color ?? theme.colors.tones.danger.ink}
                 strokeWidth={2}
                 strokeDasharray="7 5"
               />
@@ -257,7 +258,7 @@ export const StatBoxPlot: React.FC<StatBoxPlotProps> = ({
                 <text
                   x={padLeft + plotW - 6}
                   y={toValPos(referenceLine.value) - 8}
-                  fill={referenceLine.color ?? theme.colors.danger}
+                  fill={referenceLine.color ?? theme.colors.tones.danger.ink}
                   fontSize={16}
                   fontWeight={600}
                   textAnchor="end"
@@ -273,7 +274,7 @@ export const StatBoxPlot: React.FC<StatBoxPlotProps> = ({
                 y1={padTop}
                 x2={toValPos(referenceLine.value)}
                 y2={padTop + plotH}
-                stroke={referenceLine.color ?? theme.colors.danger}
+                stroke={referenceLine.color ?? theme.colors.tones.danger.ink}
                 strokeWidth={2}
                 strokeDasharray="7 5"
               />
@@ -281,7 +282,7 @@ export const StatBoxPlot: React.FC<StatBoxPlotProps> = ({
                 <text
                   x={toValPos(referenceLine.value) + 8}
                   y={padTop + 18}
-                  fill={referenceLine.color ?? theme.colors.danger}
+                  fill={referenceLine.color ?? theme.colors.tones.danger.ink}
                   fontSize={16}
                   fontWeight={600}
                   textAnchor="start"
@@ -422,7 +423,7 @@ export const StatBoxPlot: React.FC<StatBoxPlotProps> = ({
               {showMean && (
                 <polygon
                   points={`${cx},${pMean - 7} ${cx + 7},${pMean} ${cx},${pMean + 7} ${cx - 7},${pMean}`}
-                  fill={theme.colors.warning}
+                  fill={theme.colors.tones.warning.ink}
                   stroke={theme.colors.background}
                   strokeWidth={1.5}
                   opacity={whiskerProgress}
@@ -439,7 +440,7 @@ export const StatBoxPlot: React.FC<StatBoxPlotProps> = ({
                       cy={oy}
                       r={5.5}
                       fill={theme.colors.background}
-                      stroke={theme.colors.danger}
+                      stroke={theme.colors.tones.danger.ink}
                       strokeWidth={2.5}
                       opacity={whiskerProgress}
                     />
@@ -480,7 +481,7 @@ export const StatBoxPlot: React.FC<StatBoxPlotProps> = ({
                   <path
                     d={`M ${cx - boxW / 2 - 12} ${pQ3} L ${cx - boxW / 2 - 22} ${pQ3} L ${cx - boxW / 2 - 22} ${pQ1} L ${cx - boxW / 2 - 12} ${pQ1}`}
                     fill="none"
-                    stroke={theme.colors.textMuted}
+                    stroke={theme.colors.textSecondary}
                     strokeWidth={1.8}
                   />
                   <SvgLatex
@@ -587,7 +588,7 @@ export const StatBoxPlot: React.FC<StatBoxPlotProps> = ({
             {showMean && (
               <polygon
                 points={`${pMean},${cy - 7} ${pMean + 7},${cy} ${pMean},${cy + 7} ${pMean - 7},${cy}`}
-                fill={theme.colors.warning}
+                fill={theme.colors.tones.warning.ink}
                 stroke={theme.colors.background}
                 strokeWidth={1.5}
                 opacity={whiskerProgress}
@@ -601,7 +602,7 @@ export const StatBoxPlot: React.FC<StatBoxPlotProps> = ({
                   cy={cy}
                   r={5.5}
                   fill={theme.colors.background}
-                  stroke={theme.colors.danger}
+                  stroke={theme.colors.tones.danger.ink}
                   strokeWidth={2.5}
                   opacity={whiskerProgress}
                 />

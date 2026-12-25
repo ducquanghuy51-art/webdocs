@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { NAV_CATALOG, TEMPLATE_CATALOG } from '../src/generated/catalog.js';
 import {
   AgentsDocModal,
   CANONICAL_THEME_SWATCHES,
@@ -17,6 +18,12 @@ import {
   StudioSyncSummaryCard,
   StudioCompilerWorkbench,
   StudioLabWorkbench,
+  StudioCatalogFilter,
+  StudioOverview,
+  StudioStateView,
+  matchesQuery,
+  type StudioId,
+  type StudioShellLayoutProps,
 } from '../src/index.js';
 
 const h = React.createElement;
@@ -43,10 +50,8 @@ test('StudioShellLayout renders 4 pillars, switcher, theme swatches, devMode, an
       activePillar: 'examples',
       onSelectPillar: () => {},
       examplesCount: 7,
-      templatesCount: 28,
-      activeThemeId: 'book',
+      activeThemeId: 'editorial',
       onSelectTheme: () => {},
-      allowBookDefaultTheme: true,
       devMode: false,
       onToggleDevMode: () => {},
       shellDark: false,
@@ -55,7 +60,7 @@ test('StudioShellLayout renders 4 pillars, switcher, theme swatches, devMode, an
       onToggleInspector: () => {},
       inspectorProps: {
         open: true,
-        activeTab: 'code',
+        activeTab: 'usage',
         onTabChange: () => {},
         codeText: '<DomainFigure component="VariationTableView" />',
       },
@@ -75,13 +80,11 @@ test('StudioShellLayout renders 4 pillars, switcher, theme swatches, devMode, an
 
   assert.match(htmlLight, /data-studio-shell="mdxbook"/);
   assert.doesNotMatch(htmlLight, /ws-dark/);
-  assert.match(htmlLight, /Tổng quan Studio/);
+  assert.match(htmlLight, /Tổng quan/);
   assert.match(htmlLight, /Examples/);
   assert.match(htmlLight, /Templates/);
-  assert.match(htmlLight, /Components \(5 ngăn\)/);
-  assert.match(htmlLight, /Theo sách/);
   assert.match(htmlLight, /Editorial/);
-  assert.doesNotMatch(htmlLight, /Core \(Dev Runtime\)/);
+  assert.doesNotMatch(htmlLight, /Lõi vận hành/);
   assert.match(htmlLight, /DomainFigure/);
 
   const htmlDarkDev = renderToStaticMarkup(
@@ -99,7 +102,7 @@ test('StudioShellLayout renders 4 pillars, switcher, theme swatches, devMode, an
   );
 
   assert.match(htmlDarkDev, /ws-dark/);
-  assert.match(htmlDarkDev, /Core \(Dev Runtime\)/);
+  assert.match(htmlDarkDev, /Lõi vận hành/);
   assert.match(htmlDarkDev, /Studio Lab/);
   assert.match(htmlDarkDev, /Timeline Lab/);
 });
@@ -174,13 +177,12 @@ test('StudioComponentWorkbench, StudioTemplateWorkbench, and 3-tab StudioInspect
       onViewModeChange: () => {},
       mediaControls: h('span', null, 'Step 1/4'),
       onCopySnippet: () => {},
-      onToggleInspector: () => {},
       renderStage: (it) => h('div', { 'data-stage': it.id }, it.title),
     }),
   );
   assert.match(stageHtml, /data-studio-workbench="stage"/);
-  assert.match(stageHtml, /Prev/);
-  assert.match(stageHtml, /Next/);
+  assert.match(stageHtml, /data-studio-control="prev"/);
+  assert.match(stageHtml, /data-studio-control="next"/);
   assert.match(stageHtml, /Step 1\/4/);
   assert.match(stageHtml, /data-stage="VariationTableView"/);
 
@@ -190,7 +192,6 @@ test('StudioComponentWorkbench, StudioTemplateWorkbench, and 3-tab StudioInspect
       title: 'Định nghĩa khái niệm',
       themeId: 'editorial',
       componentName: 'SlideConceptDefinitionTemplate',
-      groupTag: 'THEORY · 01',
       mdxSnippet: '<SlideConceptDefinitionTemplate />',
       jsxSnippet: 'export const Demo = () => <SlideConceptDefinitionTemplate />;',
       stageFooter: h('div', null, 'Stage Controls'),
@@ -198,7 +199,7 @@ test('StudioComponentWorkbench, StudioTemplateWorkbench, and 3-tab StudioInspect
     }),
   );
   assert.match(tplHtml, /data-template-workbench="concept-definition"/);
-  assert.match(tplHtml, /THEORY · 01/);
+  assert.match(tplHtml, /data-item-id="concept-definition" data-item-group="(?!unknown)[a-z-]+"/);
   assert.match(tplHtml, /SlideConceptDefinitionTemplate/);
   assert.match(tplHtml, /Preview/);
   assert.match(tplHtml, /MDX/);
@@ -216,7 +217,7 @@ test('StudioComponentWorkbench, StudioTemplateWorkbench, and 3-tab StudioInspect
       ],
     }),
   );
-  assert.match(schemaHtml, /Props &amp; Đầu vào/);
+  assert.match(schemaHtml, />Props</);
   assert.match(schemaHtml, /Cú pháp/);
   assert.match(schemaHtml, /Schema/);
   assert.match(schemaHtml, /xValues/);
@@ -250,9 +251,9 @@ test('StudioComponentWorkbench renders SyncTier badges/filter and StudioSyncSumm
       renderStage: (it) => h('div', null, it.name),
     }),
   );
-  assert.match(wbHtml, /Phân loại đồng bộ:/);
-  assert.match(wbHtml, /Đồng bộ 100%/);
-  assert.match(wbHtml, /Đặc thù Studio/);
+  assert.match(wbHtml, /Lọc theo phạm vi/);
+  assert.match(wbHtml, /Lõi chung/);
+  assert.match(wbHtml, /Đặc thù/);
 
   const summaryHtml = renderToStaticMarkup(
     h(StudioSyncSummaryCard, {
@@ -263,14 +264,13 @@ test('StudioComponentWorkbench renders SyncTier badges/filter and StudioSyncSumm
     }),
   );
   assert.match(summaryHtml, /Canonical Domain Visuals/);
-  assert.match(summaryHtml, /Đặc thù SlideKit/);
+  assert.match(summaryHtml, /Riêng của SlideKit/);
   assert.match(summaryHtml, /Core Runtime/);
 });
 
 test('StudioExamplesGallery renders search, category chips, cards, and load more cleanly', () => {
   const html = renderToStaticMarkup(
     h(StudioExamplesGallery, {
-      title: 'Examples',
       subtitle: 'Danh mục mẫu',
       maxVisible: 1,
       onLoadMore: () => {},
@@ -298,10 +298,9 @@ test('StudioExamplesGallery renders search, category chips, cards, and load more
   );
   assert.match(html, /data-studio-examples-gallery/);
   assert.match(html, /Tích phân Gauss/);
-  assert.match(html, /EDITORIAL/);
+  assert.match(html, /Editorial/);
   assert.match(html, /fastcalc/);
-  assert.match(html, /Xem thêm \(còn 1 mục\)/);
-  assert.match(html, /Mở xem →/);
+  assert.match(html, /Xem thêm \(còn 1\)/);
 });
 
 test('StudioExampleDetailView renders subbar, horizontal split, and 4-tab code inspector cleanly', () => {
@@ -326,14 +325,14 @@ test('StudioExampleDetailView renders subbar, horizontal split, and 4-tab code i
     }),
   );
   assert.match(html, /data-studio-example-detail="split"/);
-  assert.match(html, /← Quay lại Gallery/);
+  assert.match(html, /data-studio-control="back"/);
   assert.match(html, /Preview/);
   assert.match(html, /Chia đôi/);
-  assert.match(html, /Code/);
-  assert.match(html, /js-compute/);
-  assert.match(html, /js-interface/);
+  assert.match(html, />Mã</);
+  assert.match(html, /Tính toán/);
+  assert.match(html, /JSX/);
   assert.match(html, /MDX/);
-  assert.match(html, /Runtime/);
+  assert.match(html, /Kết quả/);
   assert.match(html, /Preview Canvas/);
   assert.match(html, /Footer Controls/);
   assert.match(html, /export const area = 5\.476;/);
@@ -435,7 +434,7 @@ test('StudioCompilerWorkbench renders unified toolbar, split-pane editor/preview
   assert.match(html, /LIVE COMPILED/);
   assert.match(html, /scene-props\.json/);
   assert.match(html, /Mẫu gốc/);
-  assert.match(html, /Copy/);
+  assert.match(html, /Sao chép/);
   assert.match(html, /Live Player Preview/);
 });
 
@@ -462,4 +461,121 @@ test('StudioLabWorkbench renders split-pane stage, transport bar, and 3-tab insp
   assert.match(html, /Stage Canvas/);
   assert.match(html, /Playhead 12\/24f/);
   assert.match(html, /Preset List/);
+});
+
+const TEMPLATES = TEMPLATE_CATALOG.flatMap((group) => group.templates.map((entry) => entry.id));
+const shell = (props: Partial<StudioShellLayoutProps> = {}) =>
+  renderToStaticMarkup(
+    h(StudioShellLayout, {
+      activeStudio: 'slidekit',
+      activePillar: 'overview',
+      onSelectPillar: () => {},
+      examplesCount: 5,
+      // Đưa vào ngược thứ tự: khung phải tự xếp theo danh mục.
+      templateGroups: [...TEMPLATES].reverse().map((id) => ({ purpose: id, styles: [{ id: `${id}:modern`, themeId: 'modern' }] })),
+      componentSlots: [
+        { id: 'compute', count: 48 },
+        { id: 'layouts', count: 25 },
+        { id: 'primitives', count: 26 },
+        { id: 'domains', count: 55 },
+      ],
+      activeThemeId: 'modern',
+      onSelectTheme: () => {},
+      children: h('p', null, 'Nội dung'),
+      ...props,
+    }),
+  );
+const sidebarOf = (html: string) => html.slice(html.indexOf('data-studio-region="sidebar"'), html.indexOf('class="ws-main"'));
+
+test('Thanh bên xếp phần và 28 mẫu theo danh mục chung, với số đếm truyền vào', () => {
+  const sidebar = sidebarOf(shell());
+  const nav = [...sidebar.matchAll(/data-item-id="([^"]+)" data-item-group="nav"/g)].map((match) => match[1]);
+  const wanted = ['overview', 'examples', 'domains', 'primitives', 'layouts', 'compute'];
+  assert.deepEqual(nav.filter((id) => wanted.includes(id)), NAV_CATALOG.map((entry) => entry.id as string).filter((id) => wanted.includes(id)));
+
+  const ids = [...sidebar.matchAll(/data-item-id="([^"]+)"/g)].map((match) => match[1]).filter((id) => TEMPLATES.some((t) => t === id));
+  assert.equal(TEMPLATES.length, 28);
+  assert.deepEqual(ids, TEMPLATES);
+  for (const count of [5, 28, 55, 26, 25, 48]) assert.match(sidebar, new RegExp(`data-count="${count}"`));
+});
+
+test('Mẫu không có trong danh mục vẫn hiện, xếp vào nhóm unknown', () => {
+  const html = shell({ templateGroups: [{ purpose: 'mau-la', label: 'Mẫu lạ', styles: [{ id: 'x', themeId: 'modern' }] }] });
+  assert.match(html, /data-item-id="mau-la" data-item-group="unknown"/);
+  assert.match(html, /Mẫu lạ/);
+});
+
+test('Ba studio cho ra cùng một khung, chỉ khác ở chỗ đánh dấu data-ws-varies', () => {
+  const normalized = (['remotion', 'slidekit', 'mdxbook'] as const).map((studio: StudioId) =>
+    shell({ activeStudio: studio })
+      .replace(/data-studio-shell="\w+"/, '')
+      .replace(/<div class="ws-brand-mark" data-ws-varies="studio">.*?<\/div>/, '')
+      .replace(/<li[^>]*data-ws-varies="studio"[^>]*>.*?<\/li>/, '')
+      .replace(/<nav[^>]*class="ws-switcher".*?<\/nav>/, ''),
+  );
+  assert.equal(normalized[1], normalized[0]);
+  assert.equal(normalized[2], normalized[0]);
+});
+
+test('Mỗi vùng của khung mang data-studio-region', () => {
+  const html = shell({
+    activePillar: 'components',
+    filterRibbon: h(StudioCatalogFilter, { catalog: 'domains', counts: {}, activeChipId: 'all', onSelectChip: () => {} }),
+    inspectorOpen: true,
+    onToggleInspector: () => {},
+    inspectorProps: { open: true, activeTab: 'props', onTabChange: () => {} },
+  });
+  for (const region of ['sidebar', 'topbar', 'filter', 'stage', 'inspector', 'statusbar']) {
+    assert.equal(html.split(`data-studio-region="${region}"`).length - 1, 1, region);
+  }
+});
+
+test('Chân trang chỉ ghi số đếm thật, không tự nhận đạt chuẩn', () => {
+  const html = shell();
+  assert.doesNotMatch(html, /WCAG|100%/);
+  assert.match(html, /data-item-id="domains" data-item-group="totals" data-count="55"/);
+});
+
+test('Ô theme: bốn theme khác nhau ở cả nền lẫn cặp nền và màu nhấn', () => {
+  const pairs = CANONICAL_THEME_SWATCHES.map((theme) => `${theme.backgroundHex}|${theme.swatchHex}`);
+  assert.equal(new Set(pairs).size, 4);
+  const [modern, blueprint] = ['modern', 'blueprint'].map((id) => CANONICAL_THEME_SWATCHES.find((theme) => theme.id === id)!);
+  assert.notEqual(modern.backgroundHex, blueprint.backgroundHex);
+  assert.notEqual(modern.texture, blueprint.texture);
+});
+
+test('Bộ lọc danh mục: "Tất cả" bằng tổng các nhóm, nhóm rỗng không hiện', () => {
+  const html = renderToStaticMarkup(
+    h(StudioCatalogFilter, { catalog: 'domains', counts: { math: 3, physics: 2, chemistry: 0 }, activeChipId: 'all', onSelectChip: () => {} }),
+  );
+  assert.match(html, /data-item-id="all"[^>]*data-count="5"/);
+  assert.doesNotMatch(html, /data-item-id="chemistry"/);
+});
+
+test('Tổng quan chỉ liệt kê mẫu studio đang có', () => {
+  const html = renderToStaticMarkup(
+    h(StudioOverview, {
+      studio: 'mdxbook',
+      counts: { examples: 1, domains: 2, primitives: 3, layouts: 4, compute: 5 },
+      templateIds: TEMPLATES.slice(0, 2),
+      onOpenSection: () => {},
+      onOpenTemplate: () => {},
+    }),
+  );
+  assert.equal(html.match(/ws-flow-item/g)?.length, 2);
+});
+
+test('Bốn trạng thái có câu tiếng Việt và vai trò phù hợp', () => {
+  const texts = { loading: 'Đang tải', empty: 'Chưa có mục nào', error: 'Không mở được', 'not-found': 'Không tìm thấy' } as const;
+  for (const [kind, text] of Object.entries(texts)) {
+    const html = renderToStaticMarkup(h(StudioStateView, { kind: kind as keyof typeof texts }));
+    assert.match(html, new RegExp(text));
+    assert.match(html, kind === 'error' ? /role="alert"/ : /role="status"/);
+  }
+});
+
+test('Tìm không phân biệt dấu, chữ hoa và thứ tự từ', () => {
+  assert.ok(matchesQuery('dinh nghia', ['Định nghĩa khái niệm']));
+  assert.ok(matchesQuery('nghĩa ĐỊNH', ['Định nghĩa khái niệm']));
+  assert.ok(!matchesQuery('dinh ly', ['Định nghĩa khái niệm']));
 });

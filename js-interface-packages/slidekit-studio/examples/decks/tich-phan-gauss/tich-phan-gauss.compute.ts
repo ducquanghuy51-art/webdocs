@@ -41,7 +41,7 @@ export function computeIntegralGaussDeckData(): IntegralGaussRuntimeOutput {
     expression: GAUSS_EXPRESSION,
     bounds,
     integralRange: GAUSS_INTEGRAL_RANGE,
-    style: 'academic-editorial',
+    theme: 'editorial',
   });
 
   return {

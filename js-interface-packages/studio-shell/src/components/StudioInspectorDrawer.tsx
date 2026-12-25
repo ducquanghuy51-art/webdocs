@@ -1,111 +1,89 @@
-import { useState, type FC } from 'react';
-import type { StudioInspectorDrawerProps } from '../types.js';
+import type { FC } from 'react';
+import type { StudioInspectorDrawerProps, StudioInspectorTab } from '../types.js';
+import { StudioErrorBoundary, StudioStateView } from './StudioStates.js';
+import { StudioTabs, tabPanelProps, useTabsId } from './StudioTabs.js';
+import { IconClose } from './StudioIcons.js';
+import { COPY_LABELS, useCopy } from './use-copy.js';
+
+const TABS: readonly { readonly id: StudioInspectorTab; readonly label: string }[] = [
+  { id: 'props', label: 'Props' },
+  { id: 'usage', label: 'Cú pháp' },
+  { id: 'schema', label: 'Schema' },
+];
 
 export const StudioInspectorDrawer: FC<StudioInspectorDrawerProps> = ({
   open,
+  onClose,
   activeTab,
   onTabChange,
   propsPanel,
   codeText,
-  codeTitle = 'Mã nguồn / Usage (JSX / MDX)',
+  codeTitle,
   customCodePanel,
-  schemaRows,
+  schemaRows = [],
   schemaPanel,
 }) => {
-  const [copied, setCopied] = useState(false);
-
+  const idBase = useTabsId();
+  const [copyState, copy] = useCopy();
   if (!open) return null;
 
-  const isPropsTab = activeTab === 'props';
-  const isSchemaTab = activeTab === 'schema';
-  const isUsageTab = activeTab === 'usage' || activeTab === 'code';
+  const usage =
+    customCodePanel ??
+    (codeText ? (
+      <>
+        <div className="ws-code-head">
+          <span>{codeTitle}</span>
+          <button type="button" onClick={() => copy(codeText)} className="ws-btn ws-btn-outline">
+            {COPY_LABELS[copyState]}
+          </button>
+        </div>
+        <pre className="ws-code-box" tabIndex={0}>
+          {codeText}
+        </pre>
+      </>
+    ) : (
+      <StudioStateView kind="empty" title="Mục này chưa có đoạn mã mẫu" />
+    ));
 
-  const handleCopy = () => {
-    if (!codeText) return;
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      void navigator.clipboard.writeText(codeText);
-    }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1400);
+  const schema =
+    schemaPanel ??
+    (schemaRows.length > 0 ? (
+      <dl className="ws-schema-list" data-count={schemaRows.length}>
+        {schemaRows.map((row) => (
+          <div key={row.name} className="ws-schema-row" data-item-id={row.name}>
+            <dt>
+              <code className="ws-mono">{row.name}</code>
+              <span className="ws-schema-type ws-mono">{row.type}</span>
+              {row.required ? <span className="ws-schema-req">bắt buộc</span> : null}
+            </dt>
+            {row.description ? <dd>{row.description}</dd> : null}
+          </div>
+        ))}
+      </dl>
+    ) : (
+      <StudioStateView kind="empty" title="Mục này chưa có đặc tả dữ liệu" />
+    ));
+
+  const panels: Readonly<Record<StudioInspectorTab, typeof usage>> = {
+    props: propsPanel ?? <StudioStateView kind="empty" title="Mục này không có thuộc tính để chỉnh" />,
+    usage,
+    schema,
   };
 
   return (
-    <aside className="ws-inspector" aria-label="Inspector chi tiết">
-      <div className="ws-inspector-tabs" role="tablist">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={isPropsTab}
-          onClick={() => onTabChange('props')}
-          className={`ws-btn ws-ins-tab ${isPropsTab ? 'ws-active' : ''}`}
-        >
-          Props &amp; Đầu vào
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={isUsageTab}
-          onClick={() => onTabChange('usage')}
-          className={`ws-btn ws-ins-tab ${isUsageTab ? 'ws-active' : ''}`}
-        >
-          Cú pháp
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={isSchemaTab}
-          onClick={() => onTabChange('schema')}
-          className={`ws-btn ws-ins-tab ${isSchemaTab ? 'ws-active' : ''}`}
-        >
-          Schema
-        </button>
+    <aside className="ws-inspector" aria-label="Bảng thông tin" data-studio-region="inspector">
+      <div className="ws-inspector-head">
+        <StudioTabs look="line" label="Bảng thông tin" tabs={TABS} activeId={activeTab} onSelect={onTabChange} idBase={idBase} />
+        {onClose ? (
+          <button type="button" onClick={onClose} aria-label="Đóng bảng thông tin" className="ws-btn ws-icon-btn ws-inspector-close">
+            <IconClose />
+          </button>
+        ) : null}
       </div>
-
-      <div className="ws-inspector-body">
-        {isPropsTab ? (
-          propsPanel ?? (
-            <div style={{ fontSize: 12.5, color: 'var(--ws-ink-3)' }}>
-              Chọn một mẫu hoặc component để chỉnh sửa props trực tiếp.
-            </div>
-          )
-        ) : isSchemaTab ? (
-          schemaPanel ? (
-            schemaPanel
-          ) : schemaRows && schemaRows.length > 0 ? (
-            <div className="ws-schema-list">
-              {schemaRows.map((row) => (
-                <div key={row.name} className="ws-schema-row">
-                  <div className="ws-schema-head">
-                    <code className="ws-mono">{row.name}</code>
-                    <span className="ws-schema-type ws-mono">{row.type}</span>
-                    {row.required ? <span className="ws-schema-req">bắt buộc</span> : null}
-                  </div>
-                  {row.description ? (
-                    <div className="ws-schema-desc">{row.description}</div>
-                  ) : null}
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div style={{ fontSize: 12.5, color: 'var(--ws-ink-3)' }}>
-              Chưa có đặc tả schema cho mục đang chọn.
-            </div>
-          )
-        ) : customCodePanel ? (
-          customCodePanel
-        ) : (
-          <>
-            <div style={{ fontSize: 12, color: 'var(--ws-ink-3)' }}>{codeTitle}</div>
-            <pre className="ws-code-box" style={{ margin: 0 }}>
-              {codeText ?? '// Chưa có đoạn mã cho mục đang chọn.'}
-            </pre>
-            {codeText ? (
-              <button type="button" onClick={handleCopy} className="ws-btn ws-btn-outline">
-                {copied ? 'Đã sao chép ✓' : 'Sao chép đoạn mã'}
-              </button>
-            ) : null}
-          </>
-        )}
+      <div className="ws-inspector-body" {...tabPanelProps(idBase, activeTab)}>
+        <StudioErrorBoundary label="bảng thông tin" resetKey={`${activeTab}|${codeText ?? ''}`}>
+          {panels[activeTab]}
+        </StudioErrorBoundary>
       </div>
     </aside>
   );

@@ -43,7 +43,7 @@ const FourierFastCalcScene: React.FC = () => {
               fn={(x) => x}
               fromX={-Math.PI}
               toX={Math.PI}
-              stroke={theme.colors.textMuted}
+              stroke={theme.colors.textSecondary}
               strokeWidth={2.5}
               dashed
               delayFrames={6}
@@ -53,7 +53,7 @@ const FourierFastCalcScene: React.FC = () => {
               fn={series.s3}
               fromX={-Math.PI}
               toX={Math.PI}
-              stroke={theme.colors.warning}
+              stroke={theme.colors.tones.warning.ink}
               strokeWidth={3.5}
               delayFrames={24}
               durationFrames={36}
@@ -73,7 +73,7 @@ const FourierFastCalcScene: React.FC = () => {
       right={
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <div>
-            <div style={{color: theme.colors.textMuted, fontSize: 20, marginBottom: 6}}>Khai triển chuỗi Fourier · fastcalc</div>
+            <div style={{color: theme.colors.textSecondary, fontSize: 20, marginBottom: 6}}>Khai triển chuỗi Fourier · fastcalc</div>
             <Latex latex="f(x) = x, \quad x \in [-\pi, \pi]" fontSize={36} color={theme.colors.textPrimary} />
           </div>
           <div style={{padding: '16px 20px', borderRadius: 14, border: `1px solid ${theme.colors.border}`, background: theme.colors.surface}}>
@@ -84,8 +84,8 @@ const FourierFastCalcScene: React.FC = () => {
             />
           </div>
           <div style={{padding: '16px 20px', borderRadius: 14, border: `1px solid ${theme.colors.border}`, background: theme.colors.surface}}>
-            <div style={{color: theme.colors.warning, fontSize: 20, marginBottom: 8}}>
-              <Latex latex={`N = 3: \\; b_1 = ${series.s8.bn[0]?.toFixed(3)}, \\; b_2 = ${series.s8.bn[1]?.toFixed(3)}, \\; b_3 = ${series.s8.bn[2]?.toFixed(3)}`} fontSize={22} color={theme.colors.warning} />
+            <div style={{color: theme.colors.tones.warning.ink, fontSize: 20, marginBottom: 8}}>
+              <Latex latex={`N = 3: \\; b_1 = ${series.s8.bn[0]?.toFixed(3)}, \\; b_2 = ${series.s8.bn[1]?.toFixed(3)}, \\; b_3 = ${series.s8.bn[2]?.toFixed(3)}`} fontSize={22} color={theme.colors.tones.warning.ink} />
             </div>
             <div style={{color: theme.colors.accent, fontSize: 20}}>
               <Latex latex={`S_8(1) \\approx ${series.s8.evaluate(1).toFixed(4)}`} fontSize={24} color={theme.colors.accent} />

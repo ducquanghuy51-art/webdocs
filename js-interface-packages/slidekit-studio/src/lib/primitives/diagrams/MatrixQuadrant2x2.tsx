@@ -4,8 +4,7 @@ import { useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface } from '../shared/types';
+import { useSlideTheme } from '../../core/tokens';
 import type { QuadrantPointItem } from './types';
 
 export interface MatrixQuadrant2x2Props {
@@ -24,8 +23,6 @@ export interface MatrixQuadrant2x2Props {
   stepSync?: boolean;
   /** Explicit 1-based active item override. */
   activeStep?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Forces full static render for PDF/print export. */
@@ -46,7 +43,6 @@ export function MatrixQuadrant2x2({
   subtitle,
   stepSync = false,
   activeStep: activeStepProp,
-  surface = 'editorial',
   morphId,
   printMode: printModeProp,
   className = '',
@@ -55,7 +51,7 @@ export function MatrixQuadrant2x2({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   useEffect(() => {
     if (!stepSync || !isWithinDeck) return;
@@ -87,13 +83,12 @@ export function MatrixQuadrant2x2({
     <div
       data-testid="matrix-quadrant-2x2"
       data-primitive="matrix-quadrant-2x2"
-      data-surface={tokens.surface}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border px-4 py-3.5 flex flex-col gap-2 ${className}`}
     >
@@ -102,20 +97,20 @@ export function MatrixQuadrant2x2({
           <div className="min-w-0">
             {title && (
               <div
-                style={{ color: tokens.inkPrimary }}
+                style={{ color: theme.colors.textPrimary }}
                 className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </div>
             )}
             {subtitle && (
-              <div style={{ color: tokens.inkMuted }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
                 {subtitle}
               </div>
             )}
           </div>
           <span
-            style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+            style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
             className="text-[11px] shrink-0"
           >
             2×2 Matrix
@@ -135,7 +130,7 @@ export function MatrixQuadrant2x2({
           y={pad.top}
           width={plotW / 2}
           height={plotH / 2}
-          fill={tokens.accentSoft}
+          fill={theme.colors.accentSoft}
           opacity={0.65}
         />
 
@@ -146,7 +141,7 @@ export function MatrixQuadrant2x2({
           width={plotW}
           height={plotH}
           fill="none"
-          stroke={tokens.border}
+          stroke={theme.colors.border}
           strokeWidth="1"
           rx="4"
         />
@@ -155,7 +150,7 @@ export function MatrixQuadrant2x2({
           y1={pad.top}
           x2={midX}
           y2={pad.top + plotH}
-          stroke={tokens.borderStrong}
+          stroke={theme.colors.borderStrong}
           strokeWidth="1.2"
           strokeDasharray="4 3"
         />
@@ -164,20 +159,20 @@ export function MatrixQuadrant2x2({
           y1={midY}
           x2={pad.left + plotW}
           y2={midY}
-          stroke={tokens.borderStrong}
+          stroke={theme.colors.borderStrong}
           strokeWidth="1.2"
           strokeDasharray="4 3"
         />
 
         {/* Quadrant corner titles */}
-        <text x={pad.left + 10} y={pad.top + 15} fill={tokens.inkMuted} fontSize="10" fontWeight="600">
+        <text x={pad.left + 10} y={pad.top + 15} fill={theme.colors.textSecondary} fontSize="10" fontWeight="600">
           {topLeft}
         </text>
         <text
           x={pad.left + plotW - 10}
           y={pad.top + 15}
           textAnchor="end"
-          fill={tokens.accent}
+          fill={theme.colors.accent}
           fontSize="10"
           fontWeight="700"
         >
@@ -186,7 +181,7 @@ export function MatrixQuadrant2x2({
         <text
           x={pad.left + 10}
           y={pad.top + plotH - 8}
-          fill={tokens.inkMuted}
+          fill={theme.colors.textSecondary}
           fontSize="10"
           fontWeight="600"
         >
@@ -196,7 +191,7 @@ export function MatrixQuadrant2x2({
           x={pad.left + plotW - 10}
           y={pad.top + plotH - 8}
           textAnchor="end"
-          fill={tokens.inkMuted}
+          fill={theme.colors.textSecondary}
           fontSize="10"
           fontWeight="600"
         >
@@ -208,7 +203,7 @@ export function MatrixQuadrant2x2({
           x={pad.left + plotW / 2}
           y={viewH - 6}
           textAnchor="middle"
-          fill={tokens.inkSecondary}
+          fill={theme.colors.textSecondary}
           fontSize="10.5"
           fontWeight="600"
         >
@@ -218,7 +213,7 @@ export function MatrixQuadrant2x2({
           x={14}
           y={pad.top + plotH / 2}
           textAnchor="middle"
-          fill={tokens.inkSecondary}
+          fill={theme.colors.textSecondary}
           fontSize="10.5"
           fontWeight="600"
           transform={`rotate(-90 14 ${pad.top + plotH / 2})`}
@@ -234,8 +229,8 @@ export function MatrixQuadrant2x2({
           const isHighlight = Boolean(item.highlight);
           const placeLeft = item.x > 66;
           const dotColor = isHighlight
-            ? tokens.accent
-            : tokens.seriesPalette[(idx + 1) % tokens.seriesPalette.length];
+            ? theme.colors.accent
+            : theme.colors.series[(idx + 1) % theme.colors.series.length];
 
           return (
             <motion.g
@@ -250,22 +245,22 @@ export function MatrixQuadrant2x2({
               }}
             >
               {isHighlight && (
-                <circle cx={px} cy={py} r={10} fill={tokens.accentSoft} />
+                <circle cx={px} cy={py} r={10} fill={theme.colors.accentSoft} />
               )}
               <circle
                 cx={px}
                 cy={py}
                 r={isHighlight ? 5.5 : 4.5}
                 fill={dotColor}
-                stroke={tokens.panelBg}
+                stroke={theme.colors.surface}
                 strokeWidth="1.5"
               />
               <text
                 x={placeLeft ? px - 9 : px + 9}
                 y={py + 3.5}
                 textAnchor={placeLeft ? 'end' : 'start'}
-                fill={isHighlight ? tokens.inkPrimary : tokens.inkSecondary}
-                stroke={tokens.panelBg}
+                fill={isHighlight ? theme.colors.textPrimary : theme.colors.textSecondary}
+                stroke={theme.colors.surface}
                 strokeWidth="3.5"
                 paintOrder="stroke"
                 fontSize="10.5"

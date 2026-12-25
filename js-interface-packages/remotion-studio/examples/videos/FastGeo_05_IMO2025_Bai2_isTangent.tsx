@@ -86,7 +86,7 @@ const IMO2025GeometryScene: React.FC = () => {
     {id: 'orthocenter', left: 'H=H_{\\triangle PMN}', relation: ',\\quad HT\\parallel AP', right: '', note: 'Dựng trực tâm H và đường thẳng qua H song song AP bằng createParallelLine.', accent: 'highlight', delayFrames: 72},
     {id: 'claim', left: 'K=O_{BEF}', relation: '\\Longrightarrow', right: 'KT\\perp HT,\\quad KT=R_{BEF}', note: 'T là hình chiếu của K lên đường qua H. Điều cần chứng minh: HT tiếp xúc đường tròn ngoại tiếp △BEF tại T.', accent: 'result', delayFrames: 108},
   ];
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   return (
     <SplitFrame
@@ -97,12 +97,12 @@ const IMO2025GeometryScene: React.FC = () => {
             <GeoCircle circle={scene.omega} stroke={palette[0]} strokeWidth={2.3} delayFrames={8} durationFrames={34} label="Ω" />
             <GeoCircle circle={scene.gamma} stroke={palette[1]} strokeWidth={2.3} delayFrames={14} durationFrames={34} label="Γ" />
             <GeoCircle circle={scene.circleBEF} stroke={palette[2]} strokeWidth={2.1} dashed delayFrames={78} durationFrames={38} label="(BEF)" />
-            <GeoSegment from={scene.points.C} to={scene.points.D} color={theme.colors.textMuted} strokeWidth={2} delayFrames={0} durationFrames={20} />
-            <GeoLine line={scene.lines.secant} color={theme.colors.warning} strokeWidth={2.3} delayFrames={34} durationFrames={28} label="AP" />
-            <GeoLine line={scene.lines.tangent} color={theme.colors.success} strokeWidth={3.2} delayFrames={78} durationFrames={30} label="ℓ" />
-            <GeoSegment from={scene.points.K} to={scene.points.T} dashed color={theme.colors.textMuted} strokeWidth={1.8} delayFrames={94} durationFrames={20} />
+            <GeoSegment from={scene.points.C} to={scene.points.D} color={theme.colors.textSecondary} strokeWidth={2} delayFrames={0} durationFrames={20} />
+            <GeoLine line={scene.lines.secant} color={theme.colors.tones.warning.ink} strokeWidth={2.3} delayFrames={34} durationFrames={28} label="AP" />
+            <GeoLine line={scene.lines.tangent} color={theme.colors.tones.success.ink} strokeWidth={3.2} delayFrames={78} durationFrames={30} label="ℓ" />
+            <GeoSegment from={scene.points.K} to={scene.points.T} dashed color={theme.colors.textSecondary} strokeWidth={1.8} delayFrames={94} durationFrames={20} />
             {Object.entries(scene.points).map(([label, at]) => (
-              <GeoPoint key={label} at={at} label={label} color={label === 'T' ? theme.colors.success : label === 'H' ? theme.colors.warning : label === 'A' || label === 'B' ? palette[3] : theme.colors.textPrimary} radius={label === 'T' || label === 'H' ? 7 : 5} delayFrames={label === 'T' ? 110 : 52} />
+              <GeoPoint key={label} at={at} label={label} color={label === 'T' ? theme.colors.tones.success.ink : label === 'H' ? theme.colors.tones.warning.ink : label === 'A' || label === 'B' ? palette[3] : theme.colors.textPrimary} radius={label === 'T' || label === 'H' ? 7 : 5} delayFrames={label === 'T' ? 110 : 52} />
             ))}
           </GeometryCanvas>
         </Fade>
@@ -111,9 +111,9 @@ const IMO2025GeometryScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 24, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={24} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={112} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 17, lineHeight: 1.7}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 17, lineHeight: 1.7}}>
               <div>IMO 2025 · Bài 2 · mô hình số với fastgeo-ver-2</div>
-              <strong style={{color: scene.tangentVerified ? theme.colors.success : theme.colors.danger}}>
+              <strong style={{color: scene.tangentVerified ? theme.colors.tones.success.ink : theme.colors.tones.danger.ink}}>
                 isTangent(ℓ, (BEF)) = {String(scene.tangentVerified)}
               </strong>
               <div>Độ lệch |KT − R| = {scene.radiusResidual.toExponential(2)}</div>

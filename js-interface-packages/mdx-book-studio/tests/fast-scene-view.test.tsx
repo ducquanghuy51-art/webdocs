@@ -46,7 +46,7 @@ describe("Giai đoạn 3: FastSceneView & tích hợp renderBookBlocks", () => {
     const fastScene = sampleFastScene(true);
     for (const style of ["editorial", "modern", "blueprint"] as const) {
       const html = renderToStaticMarkup(
-        <BookTheme book={style === "editorial" ? {} : { theme: style }} theme="light">
+        <BookTheme book={style === "editorial" ? {} : { theme: style }} theme="paper">
           <FastSceneView fastScene={fastScene} />
         </BookTheme>,
       );
@@ -76,7 +76,7 @@ describe("Giai đoạn 3: FastSceneView & tích hợp renderBookBlocks", () => {
       children: [],
     };
     const html = renderToStaticMarkup(
-      <BookTheme book={{ theme: "blueprint" }} theme="light">
+      <BookTheme book={{ theme: "blueprint" }} theme="paper">
         {renderBookBlocks([block], {
           lessonId: "lesson-01",
           Link: "a",
@@ -124,7 +124,7 @@ describe("Giai đoạn 3: FastSceneView & tích hợp renderBookBlocks", () => {
           interactive: true,
         };
         const html = renderToStaticMarkup(
-          <BookTheme book={{ theme: "editorial" }} theme="light">
+          <BookTheme book={{ theme: "editorial" }} theme="paper">
             <FastSceneView fastScene={block} />
           </BookTheme>,
         );
@@ -151,7 +151,7 @@ describe("Giai đoạn 3: FastSceneView & tích hợp renderBookBlocks", () => {
         metadata: {},
       };
       const dupHtml = renderToStaticMarkup(
-        <BookTheme book={{ theme: "editorial" }} theme="light">
+        <BookTheme book={{ theme: "editorial" }} theme="paper">
           <FastSceneView
             fastScene={{
               kind: "fast-scene",

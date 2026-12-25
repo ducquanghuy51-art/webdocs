@@ -51,7 +51,7 @@ export const VideoPhysicsExperimentLabScene: React.FC<VideoPhysicsExperimentLabS
         <div
           style={{
             padding: 12,
-            borderRadius: theme.layout.radiusMd,
+            borderRadius: theme.radius.md,
             backgroundColor: theme.colors.surfaceElevated,
             border: `1px solid ${theme.colors.border}`,
             display: 'flex',
@@ -69,24 +69,24 @@ export const VideoPhysicsExperimentLabScene: React.FC<VideoPhysicsExperimentLabS
           />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div style={{ fontSize: theme.typography.bodySize, color: theme.colors.textPrimary, lineHeight: 1.45 }}>
+          <div style={{ fontSize: theme.textSizes.body, color: theme.colors.textPrimary, lineHeight: 1.45 }}>
             {hypothesis}
           </div>
           <div
             style={{
               padding: '12px 14px',
-              borderRadius: theme.layout.radiusSm,
+              borderRadius: theme.radius.sm,
               backgroundColor: theme.colors.accentSoft,
-              fontFamily: theme.typography.monoFamily,
+              fontFamily: theme.fonts.mono,
               fontVariantNumeric: 'tabular-nums',
               fontSize: typeScale.cardHeading,
-              fontWeight: 800,
+              fontWeight: 600,
               color: theme.colors.textPrimary,
             }}
           >
             {measurement}
           </div>
-          <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textSecondary }}>
+          <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
             {regressionNote}
           </div>
         </div>

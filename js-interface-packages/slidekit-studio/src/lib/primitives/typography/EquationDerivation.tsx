@@ -5,9 +5,8 @@ import { useEffect, useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
+import { useSlideTheme } from '../../core/tokens';
 import type { DerivationEquationRow } from './types';
-import type { PrimitiveSurface } from '../shared/types';
 import { renderKatexToHtml } from '../shared/utils';
 
 export interface EquationDerivationProps {
@@ -17,8 +16,6 @@ export interface EquationDerivationProps {
   title?: string;
   /** Optional equation series number or reference (e.g., `"Proof 2.1"`). */
   subtitle?: string;
-  /** Visual surface theme (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Connects row progression to `StepContext` inside `SlideDeck`. Defaults to `true`. */
   stepSync?: boolean;
   /** Optional explicit 1-based step override for standalone labs. */
@@ -44,7 +41,6 @@ export function EquationDerivation({
   steps,
   title,
   subtitle,
-  surface = 'editorial',
   stepSync = true,
   activeStep: activeStepProp,
   revealMode = 'dim',
@@ -58,7 +54,7 @@ export function EquationDerivation({
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
 
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   useEffect(() => {
     if (!stepSync || !isWithinDeck || steps.length <= 0) return;
@@ -101,29 +97,28 @@ export function EquationDerivation({
     <div
       data-testid="equation-derivation"
       data-primitive="equation-derivation"
-      data-surface={tokens.surface}
       data-active-step={effectiveStep}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border overflow-hidden ${className}`}
     >
       {(title || subtitle) && (
         <div
           style={{
-            backgroundColor: tokens.panelElevatedBg,
-            borderColor: tokens.border,
+            backgroundColor: theme.colors.surfaceElevated,
+            borderColor: theme.colors.border,
           }}
           className="px-5 py-2.5 border-b flex items-baseline justify-between gap-4"
         >
           <div className="min-w-0 flex items-baseline gap-2.5">
             {title && (
               <span
-                style={{ color: tokens.inkPrimary }}
+                style={{ color: theme.colors.textPrimary }}
                 className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
@@ -131,7 +126,7 @@ export function EquationDerivation({
             )}
             {subtitle && (
               <span
-                style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+                style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
                 className="text-[11.5px] shrink-0"
               >
                 {subtitle}
@@ -139,7 +134,7 @@ export function EquationDerivation({
             )}
           </div>
           <span
-            style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+            style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
             className="text-[11.5px] tabular-nums shrink-0"
           >
             {effectivePrintMode ? `${steps.length} bước` : `${effectiveStep}/${steps.length}`}
@@ -147,7 +142,7 @@ export function EquationDerivation({
         </div>
       )}
 
-      <div className="divide-y" style={{ borderColor: tokens.border }}>
+      <div className="divide-y" style={{ borderColor: theme.colors.border }}>
         {steps.map((row, idx) => {
           const stepNumber = idx + 1;
           const isReached = effectivePrintMode || effectiveStep >= stepNumber;
@@ -184,16 +179,16 @@ export function EquationDerivation({
                 gridTemplateColumns,
                 alignItems: 'center',
                 columnGap: '12px',
-                backgroundColor: isEmphasized ? tokens.accentSoft : 'transparent',
-                borderColor: tokens.border,
+                backgroundColor: isEmphasized ? theme.colors.accentSoft : 'transparent',
+                borderColor: theme.colors.border,
               }}
               className="px-5 py-3 text-[16px]"
             >
               {showStepIndex && (
                 <span
                   style={{
-                    color: isEmphasized ? tokens.accent : tokens.inkMuted,
-                    fontFamily: tokens.fontMono,
+                    color: isEmphasized ? theme.colors.accent : theme.colors.textSecondary,
+                    fontFamily: theme.fonts.mono,
                   }}
                   className="text-[11.5px] font-semibold tabular-nums select-none"
                 >
@@ -209,7 +204,7 @@ export function EquationDerivation({
               )}
 
               <div
-                style={{ color: isEmphasized ? tokens.accent : tokens.inkSecondary }}
+                style={{ color: isEmphasized ? theme.colors.accent : theme.colors.textSecondary }}
                 className="text-center select-none"
                 dangerouslySetInnerHTML={{ __html: rendered.opHtml }}
               />
@@ -225,7 +220,7 @@ export function EquationDerivation({
               {hasAnyReason && (
                 <div
                   style={{
-                    color: isEmphasized ? tokens.inkPrimary : tokens.inkSecondary,
+                    color: isEmphasized ? theme.colors.textPrimary : theme.colors.textSecondary,
                   }}
                   className="text-[12.5px] leading-[1.45] text-right pl-2"
                 >

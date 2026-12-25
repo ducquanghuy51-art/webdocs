@@ -72,21 +72,21 @@ const TangentAtPointScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <Latex latex="y = x^3 - 3x + 1" mathStyle="display" fontSize={36} color={theme.colors.textPrimary} />
           <div style={{padding: '16px 20px', borderRadius: 14, border: `1px solid ${theme.colors.border}`, background: theme.colors.surface}}>
-            <div style={{color: theme.colors.textMuted, fontSize: 19, marginBottom: 8}}>Tiếp điểm & Hệ số góc · fastcalc</div>
+            <div style={{color: theme.colors.textSecondary, fontSize: 19, marginBottom: 8}}>Tiếp điểm & Hệ số góc · fastcalc</div>
             <Latex
               latex={`M(2, 3), \\quad y'(2) = ${data.line?.slope ?? 9}`}
               mathStyle="display"
               fontSize={26}
-              color={theme.colors.warning}
+              color={theme.colors.tones.warning.ink}
             />
           </div>
           <div style={{padding: '16px 20px', borderRadius: 14, border: `1px solid ${theme.colors.border}`, background: theme.colors.surface}}>
-            <div style={{color: theme.colors.textMuted, fontSize: 19, marginBottom: 8}}>Phương trình tiếp tuyến</div>
+            <div style={{color: theme.colors.textSecondary, fontSize: 19, marginBottom: 8}}>Phương trình tiếp tuyến</div>
             <Latex
               latex={data.line?.latex ?? 'y = 9x - 15'}
               mathStyle="display"
               fontSize={30}
-              color={theme.colors.success}
+              color={theme.colors.tones.success.ink}
             />
           </div>
         </div>

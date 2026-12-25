@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface } from '../shared/types';
+import { useSlideTheme } from '../../core/tokens';
 
 export interface BeforeAfterCompareProps {
   /** Content rendered in the "Before" (left) state. */
@@ -25,8 +24,6 @@ export interface BeforeAfterCompareProps {
   stepSync?: boolean;
   /** Explicit 1-based step override. */
   activeStep?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Forces static 50/50 split for PDF/print export. */
@@ -50,14 +47,13 @@ export function BeforeAfterCompare({
   subtitle,
   stepSync = false,
   activeStep: activeStepProp,
-  surface = 'editorial',
   morphId,
   printMode: printModeProp,
   className = '',
 }: BeforeAfterCompareProps) {
   const { currentStep, registerStep, isWithinDeck, printMode: contextPrintMode } = useSlideStep();
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   const containerRef = useRef<HTMLDivElement>(null);
   const [dragPosition, setDragPosition] = useState<number>(initialPosition);
@@ -96,13 +92,12 @@ export function BeforeAfterCompare({
     <div
       data-testid="before-after-compare"
       data-primitive="before-after-compare"
-      data-surface={tokens.surface}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border px-4 py-3.5 flex flex-col gap-2.5 ${className}`}
     >
@@ -111,20 +106,20 @@ export function BeforeAfterCompare({
           <div className="min-w-0">
             {title && (
               <div
-                style={{ color: tokens.inkPrimary }}
+                style={{ color: theme.colors.textPrimary }}
                 className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </div>
             )}
             {subtitle && (
-              <div style={{ color: tokens.inkMuted }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
                 {subtitle}
               </div>
             )}
           </div>
           <span
-            style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+            style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
             className="text-[11px] tabular-nums shrink-0"
           >
             {Math.round(resolvedPosition)}% / {Math.round(100 - resolvedPosition)}%
@@ -147,8 +142,8 @@ export function BeforeAfterCompare({
         onPointerUp={() => setIsDragging(false)}
         onPointerCancel={() => setIsDragging(false)}
         style={{
-          borderColor: tokens.border,
-          borderRadius: `${Math.max(4, tokens.radiusPx - 2)}px`,
+          borderColor: theme.colors.border,
+          borderRadius: `${Math.max(4, theme.radius.md - 2)}px`,
         }}
         className={`relative flex-1 min-h-[150px] border overflow-hidden select-none ${
           effectivePrintMode || stepSync ? 'cursor-default' : 'cursor-ew-resize'
@@ -171,10 +166,10 @@ export function BeforeAfterCompare({
         {/* Corner Labels */}
         <span
           style={{
-            backgroundColor: tokens.panelBg,
-            borderColor: tokens.border,
-            color: tokens.inkPrimary,
-            fontFamily: tokens.fontMono,
+            backgroundColor: theme.colors.surface,
+            borderColor: theme.colors.border,
+            color: theme.colors.textPrimary,
+            fontFamily: theme.fonts.mono,
           }}
           className="pointer-events-none absolute top-2.5 left-2.5 px-2 py-0.5 text-[10.5px] font-semibold border rounded-[4px]"
         >
@@ -182,10 +177,10 @@ export function BeforeAfterCompare({
         </span>
         <span
           style={{
-            backgroundColor: tokens.panelBg,
-            borderColor: tokens.accent,
-            color: tokens.accent,
-            fontFamily: tokens.fontMono,
+            backgroundColor: theme.colors.surface,
+            borderColor: theme.colors.accent,
+            color: theme.colors.accent,
+            fontFamily: theme.fonts.mono,
           }}
           className="pointer-events-none absolute top-2.5 right-2.5 px-2 py-0.5 text-[10.5px] font-semibold border rounded-[4px]"
         >
@@ -218,15 +213,15 @@ export function BeforeAfterCompare({
         >
           <span
             aria-hidden="true"
-            style={{ backgroundColor: tokens.accent }}
+            style={{ backgroundColor: theme.colors.accent }}
             className="w-[2px] h-full"
           />
           <span
             aria-hidden="true"
             style={{
-              backgroundColor: tokens.panelBg,
-              borderColor: tokens.accent,
-              color: tokens.accent,
+              backgroundColor: theme.colors.surface,
+              borderColor: theme.colors.accent,
+              color: theme.colors.accent,
             }}
             className="absolute w-7 h-7 rounded-full border-2 flex items-center justify-center text-[10px] font-bold shadow-sm"
           >

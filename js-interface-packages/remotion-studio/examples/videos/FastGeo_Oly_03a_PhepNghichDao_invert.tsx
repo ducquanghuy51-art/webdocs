@@ -26,7 +26,7 @@ export const OLY_INVERSION_DURATION_FRAMES = 230;
 
 const OlyInversionScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const O = createPoint('O', -2.4, 0);
@@ -85,13 +85,13 @@ const OlyInversionScene: React.FC = () => {
       left={
         <Fade inFrames={12}>
           <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa phép nghịch đảo bằng fastgeo">
-            <GeoCircle circle={model.invCircle} stroke={theme.colors.textMuted} dashed strokeWidth={1.8} delayFrames={4} durationFrames={22} label="(O; R)" />
+            <GeoCircle circle={model.invCircle} stroke={theme.colors.textSecondary} dashed strokeWidth={1.8} delayFrames={4} durationFrames={22} label="(O; R)" />
             <GeoCircle circle={model.targetCircle} stroke={palette[0]} strokeWidth={2.5} delayFrames={10} durationFrames={22} label="(C)" />
             <GeoLine line={model.imgLine} color={palette[1]} strokeWidth={2.6} delayFrames={36} durationFrames={22} label="d" />
-            <GeoSegment from={model.O} to={model.A1} color={theme.colors.textMuted} dashed strokeWidth={1.4} delayFrames={24} durationFrames={18} />
-            <GeoSegment from={model.O} to={model.B1} color={theme.colors.textMuted} dashed strokeWidth={1.4} delayFrames={26} durationFrames={18} />
+            <GeoSegment from={model.O} to={model.A1} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={24} durationFrames={18} />
+            <GeoSegment from={model.O} to={model.B1} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={26} durationFrames={18} />
 
-            <GeoPoint at={model.O} label="O" color={theme.colors.warning} radius={6} delayFrames={6} />
+            <GeoPoint at={model.O} label="O" color={theme.colors.tones.warning.ink} radius={6} delayFrames={6} />
             <GeoPoint at={model.A} label="A" color={palette[0]} radius={5} delayFrames={14} />
             <GeoPoint at={model.B} label="B" color={palette[0]} radius={5} delayFrames={16} />
             <GeoPoint at={model.A1} label="A'" color={palette[1]} radius={6} delayFrames={36} />
@@ -104,9 +104,9 @@ const OlyInversionScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={22} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học Olympiad · 4.3 Phép nghịch đảo (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>A&apos;B&apos; = {model.a1b1.toFixed(3)} = R²·AB/(OA·OB) ({model.formulaVal.toFixed(3)})</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>A&apos;B&apos; = {model.a1b1.toFixed(3)} = R²·AB/(OA·OB) ({model.formulaVal.toFixed(3)})</strong>
             </div>
           </Fade>
         </div>

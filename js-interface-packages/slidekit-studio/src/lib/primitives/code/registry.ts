@@ -9,7 +9,6 @@ export const codeBlockEntry: PrimitiveRegistryEntry<any> = {
   title: 'Syntax Code Stage',
   category: 'core',
   origin: 'keynote',
-  recommendedSurfaces: ['kinetic', 'blueprint', 'editorial'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -19,7 +18,6 @@ export const codeBlockEntry: PrimitiveRegistryEntry<any> = {
     filename: 'binarySearch.ts',
     language: 'typescript',
     highlightLines: '3-5',
-    surface: 'kinetic',
     syntaxHighlight: true,
     code: `function binarySearch(arr: number[], target: number): number {
   let lo = 0, hi = arr.length - 1;
@@ -35,7 +33,7 @@ export const codeBlockEntry: PrimitiveRegistryEntry<any> = {
   buildJsxSnippet: (props: CodeBlockProps) =>
     `<CodeBlock\n  filename="${escapeJsxString(props.filename ?? 'example.ts')}"\n  language="${
       props.language ?? 'typescript'
-    }"\n  surface="${props.surface ?? 'kinetic'}"\n  highlightLines="${
+    }"\n  highlightLines="${
       typeof props.highlightLines === 'string'
         ? props.highlightLines
         : (props.highlightLines ?? []).join(', ')
@@ -43,7 +41,7 @@ export const codeBlockEntry: PrimitiveRegistryEntry<any> = {
   buildMdxSnippet: (props: CodeBlockProps) =>
     `<CodeBlock\n  filename="${escapeJsxString(props.filename ?? 'example.ts')}"\n  language="${
       props.language ?? 'typescript'
-    }"\n  surface="${props.surface ?? 'kinetic'}"\n  code={\`${props.code.replace(/`/g, '\\`')}\`}\n/>`,
+    }"\n  code={\`${props.code.replace(/`/g, '\\`')}\`}\n/>`,
 };
 
 export const diffCodeBlockEntry: PrimitiveRegistryEntry<any> = {
@@ -52,7 +50,6 @@ export const diffCodeBlockEntry: PrimitiveRegistryEntry<any> = {
   title: 'Before / After Code Diff',
   category: 'core',
   origin: 'keynote',
-  recommendedSurfaces: ['kinetic', 'blueprint', 'editorial'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -62,7 +59,6 @@ export const diffCodeBlockEntry: PrimitiveRegistryEntry<any> = {
     filename: 'midpoint.ts',
     language: 'typescript',
     mode: 'unified',
-    surface: 'kinetic',
     stepSync: true,
     beforeCode: `function midpoint(lo: number, hi: number): number {
   // Có thể tràn số nguyên 32-bit khi lo + hi lớn
@@ -76,13 +72,13 @@ export const diffCodeBlockEntry: PrimitiveRegistryEntry<any> = {
   buildJsxSnippet: (props: DiffCodeBlockProps) =>
     `<DiffCodeBlock\n  filename="${escapeJsxString(props.filename ?? 'refactor.ts')}"\n  language="${
       props.language ?? 'typescript'
-    }"\n  mode="${props.mode ?? 'unified'}"\n  surface="${props.surface ?? 'kinetic'}"\n  beforeCode={\`${(
+    }"\n  mode="${props.mode ?? 'unified'}"\n  beforeCode={\`${(
       props.beforeCode ?? ''
     ).replace(/`/g, '\\`')}\`}\n  afterCode={\`${(props.afterCode ?? '').replace(/`/g, '\\`')}\`}\n/>`,
   buildMdxSnippet: (props: DiffCodeBlockProps) =>
     `<DiffCodeBlock\n  filename="${escapeJsxString(props.filename ?? 'refactor.ts')}"\n  mode="${
       props.mode ?? 'unified'
-    }"\n  surface="${props.surface ?? 'kinetic'}"\n  beforeCode={\`${(
+    }"\n  beforeCode={\`${(
       props.beforeCode ?? ''
     ).replace(/`/g, '\\`')}\`}\n  afterCode={\`${(props.afterCode ?? '').replace(/`/g, '\\`')}\`}\n/>`,
 };
@@ -93,7 +89,6 @@ export const terminalBlockEntry: PrimitiveRegistryEntry<any> = {
   title: 'Precision CLI & Output',
   category: 'core',
   origin: 'keynote',
-  recommendedSurfaces: ['kinetic', 'blueprint', 'editorial'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -104,7 +99,6 @@ export const terminalBlockEntry: PrimitiveRegistryEntry<any> = {
     cwd: '~/slide-kit',
     shell: 'zsh',
     exitCode: 0,
-    surface: 'kinetic',
     stepSync: true,
     entries: [
       { kind: 'command', text: 'npx tsx --test tests/lib/primitives/primitives.test.ts', step: 1 },
@@ -120,9 +114,7 @@ export const terminalBlockEntry: PrimitiveRegistryEntry<any> = {
       props.cwd ?? '~/project',
     )}"\n  shell="${props.shell ?? 'zsh'}"${
       typeof props.exitCode === 'number' ? `\n  exitCode={${props.exitCode}}` : ''
-    }\n  surface="${props.surface ?? 'kinetic'}"\n  entries={${JSON.stringify(props.entries ?? [], null, 2)}}\n/>`,
+    }\n  entries={${JSON.stringify(props.entries ?? [], null, 2)}}\n/>`,
   buildMdxSnippet: (props: TerminalBlockProps) =>
-    `<TerminalBlock\n  title="${escapeJsxString(props.title ?? 'CLI Output')}"\n  surface="${
-      props.surface ?? 'kinetic'
-    }"\n  exitCode={${props.exitCode ?? 0}}\n  entries={${JSON.stringify(props.entries ?? [], null, 2)}}\n/>`,
+    `<TerminalBlock\n  title="${escapeJsxString(props.title ?? 'CLI Output')}"\n  exitCode={${props.exitCode ?? 0}}\n  entries={${JSON.stringify(props.entries ?? [], null, 2)}}\n/>`,
 };

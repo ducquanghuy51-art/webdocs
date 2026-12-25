@@ -3,8 +3,8 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react';
 import { FastComputeErrorBox, type CanonicalThemeId } from '@webdocs/scene-renderer';
 import { motion, useReducedMotion } from 'motion/react';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import type { VisualAnnotation } from '../../../../core/types';
 import { DiagramFrame } from '../../../../primitives/surfaces/DiagramFrame';
 import {
@@ -78,15 +78,14 @@ export function buildSlideVisualSpotlightJsx(props: SlideVisualSpotlightTemplate
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function SlideVisualSpotlightTemplate(props: SlideVisualSpotlightTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReducedMotion = useReducedMotion();
   const dur = (s: number) => (prefersReducedMotion ? 0 : s);
 
   const merged = { ...slideVisualSpotlightSampleProps, ...props };
-  const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   const fastComputeVisual = useMemo(() => {
     if (props.fastCalcPreset) {
@@ -95,7 +94,7 @@ export function SlideVisualSpotlightTemplate(props: SlideVisualSpotlightTemplate
           preset: props.fastCalcPreset,
           width: 480,
           height: 300,
-          style: ctxTheme.legacyStyle,
+          theme: activeId,
         }).scene;
         return { scene, error: null as unknown };
       } catch (error) {
@@ -106,135 +105,138 @@ export function SlideVisualSpotlightTemplate(props: SlideVisualSpotlightTemplate
     try {
       const scene =
         props.fastGeoPreset === 'cube-3d'
-          ? computeFastGeo3dCube({ width: 480, height: 300, style: ctxTheme.legacyStyle }).scene
-          : computeFastGeoFigure({ preset: props.fastGeoPreset, width: 480, height: 300, style: ctxTheme.legacyStyle }).scene;
+          ? computeFastGeo3dCube({ width: 480, height: 300, theme: activeId }).scene
+          : computeFastGeoFigure({ preset: props.fastGeoPreset, width: 480, height: 300, theme: activeId }).scene;
       return { scene, error: null as unknown };
     } catch (error) {
       return { scene: null, error };
     }
-  }, [props.fastCalcPreset, props.fastGeoPreset, ctxTheme.legacyStyle]);
+  }, [props.fastCalcPreset, props.fastGeoPreset, activeId]);
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={`Trực quan hóa: ${merged.title}`}
-      style={{
-        ...cssVars,
-        backgroundColor: 'var(--slide-bg)',
-        color: 'var(--slide-text)',
-      }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[44px] pb-[36px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <header
-        className="pb-3 border-b flex items-end justify-between gap-6"
-        style={{ borderColor: 'var(--slide-border)' }}
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={`Trực quan hóa: ${merged.title}`}
+        style={{
+          ...cssVars,
+          backgroundColor: 'var(--theme-background)',
+          color: 'var(--theme-text-primary)',
+          fontFamily: 'var(--theme-font-body)',
+        }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[44px] pb-[36px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
       >
-        <div>
-          <p
-            className="text-[12px] font-semibold uppercase tracking-[0.14em] mb-1.5"
-            style={{ color: 'var(--slide-accent)' }}
-          >
-            {merged.kicker}
-          </p>
-          <h1
-            className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[34px] leading-[1.15] font-semibold tracking-[-0.02em]`}
-            style={{ color: 'var(--slide-text)' }}
-          >
-            {merged.title}
-          </h1>
-        </div>
-        <span className="font-mono text-[12px] shrink-0" style={{ color: 'var(--slide-muted)' }}>
-          70 / 30 SPOTLIGHT
-        </span>
-      </header>
-
-      <div className="flex-1 grid grid-cols-12 gap-8 items-center py-5 min-h-0">
-        <motion.div
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: dur(0.48), ease: EASE }}
-          className="col-span-8"
+        <header
+          className="pb-3 border-b flex items-end justify-between gap-6"
+          style={{ borderColor: 'var(--theme-border)' }}
         >
-          <DiagramFrame
-            aspectRatio="16/9"
-            figureNumber={merged.figureNumber}
-            caption={merged.caption}
-            viewportClassName="border"
-          >
-            {props.visual ??
-              (fastComputeVisual ? (
-                <div className="w-full h-[300px]">
-                  {fastComputeVisual.error ? (
-                    <FastComputeErrorBox error={fastComputeVisual.error} />
-                  ) : (
-                    <FastSceneView
-                      scene={fastComputeVisual.scene!}
-                      style={ctxTheme.legacyStyle}
-                      ariaLabel={merged.title}
-                    />
-                  )}
-                </div>
-              ) : (
-                <SpotlightDiagramSvg
-                  preset={merged.diagramPreset}
-                  palette={{
-                    grid: ctxTheme.legacyStyle === 'obsidian-kinetic' ? 'rgba(255,255,255,0.08)' : 'rgba(24,24,27,0.06)',
-                    axis: ctxTheme.accent,
-                    ink: ctxTheme.text,
-                    muted: ctxTheme.legacyStyle === 'obsidian-kinetic' ? '#94a3b8' : '#71717A',
-                    primary: ctxTheme.accent,
-                    secondary: '#9F1239',
-                    surface: ctxTheme.surface,
-                  }}
-                />
-              ))}
-          </DiagramFrame>
-        </motion.div>
-
-        <aside
-          className="col-span-4 flex flex-col justify-center divide-y"
-          style={{ borderColor: 'var(--slide-border)' }}
-        >
-          {merged.annotations.slice(0, 3).map((item, idx) => (
-            <motion.div
-              key={item.id || idx}
-              initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: dur(0.4), delay: dur(0.14 + idx * 0.08), ease: EASE }}
-              className="py-4 first:pt-0 last:pb-0"
-              style={{ borderColor: 'var(--slide-border)' }}
+          <div>
+            <p
+              className="text-[12px] font-semibold uppercase tracking-[0.14em] mb-1.5"
+              style={{ color: 'var(--theme-accent)' }}
             >
-              <div className="flex items-center gap-2.5 mb-1.5">
-                <span
-                  className="font-mono text-[12px] font-semibold tabular-nums"
-                  style={{ color: 'var(--slide-accent)' }}
-                >
-                  {item.code}
-                </span>
-                <h2
-                  className="text-[16px] font-semibold leading-snug"
-                  style={{ color: 'var(--slide-text)' }}
-                >
-                  {item.title}
-                </h2>
-              </div>
-              <p className="text-[14px] leading-[1.55]" style={{ color: 'var(--slide-muted)' }}>
-                {item.detail}
-              </p>
-            </motion.div>
-          ))}
-        </aside>
-      </div>
+              {merged.kicker}
+            </p>
+            <h1
+              className="font-display text-[34px] leading-[1.15] font-semibold tracking-[-0.02em]"
+              style={{ color: 'var(--theme-text-primary)' }}
+            >
+              {merged.title}
+            </h1>
+          </div>
+          <span className="font-mono text-[12px] shrink-0" style={{ color: 'var(--theme-text-secondary)' }}>
+            70 / 30 SPOTLIGHT
+          </span>
+        </header>
 
-      <footer
-        className="pt-3 border-t flex items-center justify-between text-[12px] font-mono uppercase"
-        style={{ borderColor: 'var(--slide-border)', color: 'var(--slide-muted)' }}
-      >
-        <span>DIAGRAM FRAME · {merged.figureNumber.toUpperCase()}</span>
-        <span>{activeId} THEME</span>
-      </footer>
-    </section>
+        <div className="flex-1 grid grid-cols-12 gap-8 items-center py-5 min-h-0">
+          <motion.div
+            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: dur(0.48), ease: EASE }}
+            className="col-span-8"
+          >
+            <DiagramFrame
+              aspectRatio="16/9"
+              figureNumber={merged.figureNumber}
+              caption={merged.caption}
+              viewportClassName="border"
+            >
+              {props.visual ??
+                (fastComputeVisual ? (
+                  <div className="w-full h-[300px]">
+                    {fastComputeVisual.error ? (
+                      <FastComputeErrorBox error={fastComputeVisual.error} />
+                    ) : (
+                      <FastSceneView
+                        scene={fastComputeVisual.scene!}
+                        theme={activeId}
+                        ariaLabel={merged.title}
+                      />
+                    )}
+                  </div>
+                ) : (
+                  <SpotlightDiagramSvg
+                    preset={merged.diagramPreset}
+                    palette={{
+                      grid: theme.colors.grid,
+                      axis: theme.colors.axis,
+                      ink: theme.colors.textPrimary,
+                      muted: theme.colors.textSecondary,
+                      primary: theme.colors.accent,
+                      secondary: theme.colors.secondary,
+                      surface: theme.colors.surface,
+                    }}
+                  />
+                ))}
+            </DiagramFrame>
+          </motion.div>
+
+          <aside
+            className="col-span-4 flex flex-col justify-center divide-y"
+            style={{ borderColor: 'var(--theme-border)' }}
+          >
+            {merged.annotations.slice(0, 3).map((item, idx) => (
+              <motion.div
+                key={item.id || idx}
+                initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: dur(0.4), delay: dur(0.14 + idx * 0.08), ease: EASE }}
+                className="py-4 first:pt-0 last:pb-0"
+                style={{ borderColor: 'var(--theme-border)' }}
+              >
+                <div className="flex items-center gap-2.5 mb-1.5">
+                  <span
+                    className="font-mono text-[12px] font-semibold tabular-nums"
+                    style={{ color: 'var(--theme-accent)' }}
+                  >
+                    {item.code}
+                  </span>
+                  <h2
+                    className="text-[16px] font-semibold leading-snug"
+                    style={{ color: 'var(--theme-text-primary)' }}
+                  >
+                    {item.title}
+                  </h2>
+                </div>
+                <p className="text-[14px] leading-[1.55]" style={{ color: 'var(--theme-text-secondary)' }}>
+                  {item.detail}
+                </p>
+              </motion.div>
+            ))}
+          </aside>
+        </div>
+
+        <footer
+          className="pt-3 border-t flex items-center justify-between text-[12px] font-mono uppercase"
+          style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-secondary)' }}
+        >
+          <span>DIAGRAM FRAME · {merged.figureNumber.toUpperCase()}</span>
+          <span>{activeId} THEME</span>
+        </footer>
+      </section>
+    </SlideThemeProvider>
   );
 }

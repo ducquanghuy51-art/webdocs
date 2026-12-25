@@ -40,10 +40,6 @@ export {
   BOOK_TEMPLATE_REGISTRY,
   getBookTemplateByPurpose,
   getBookTemplatesByGroup,
-  CLASSIC_THEMES,
-  ClassicTheme,
-  isClassicThemeId,
-  type ClassicThemeId,
   type BookThemeProviderProps,
   type BookCanonicalThemeSpec,
   type CanonicalThemeId,
@@ -74,6 +70,7 @@ export {
   BookChemistryMolecularSection,
   BookAlgorithmTraceSection,
 } from "./book/index.ts";
+export { BOOK_READING_MODES, DEFAULT_READING_MODE, isReadingMode, type ReadingMode } from "./core/tokens/index.ts";
 export {
   READER_PREFERENCES_SCRIPT,
   READER_VIEWS,
@@ -87,7 +84,6 @@ export type { AssetUrl, LessonHref, LinkComponent, MediaUrl, SimulationUrl } fro
 export { FastSceneView, type FastSceneViewProps } from "./compute/views/fast-scene-view.tsx";
 export { FastTableView, type FastTableViewProps } from "./compute/views/fast-table-view.tsx";
 export {
-  BOOK_TO_DOMAIN_THEME,
   DomainFigureView,
   type DomainFigureViewProps,
   MathDomain,

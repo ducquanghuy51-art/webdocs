@@ -124,7 +124,7 @@ export const QuantumNuclearDecayView: React.FC<QuantumNuclearDecayViewProps> = (
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -159,7 +159,7 @@ export const QuantumNuclearDecayView: React.FC<QuantumNuclearDecayViewProps> = (
           x={width - 255}
           y={29}
           fontSize={21}
-          color={theme.colors.warning}
+          color={theme.colors.tones.warning.ink}
         />
       </g>
 
@@ -191,7 +191,7 @@ export const QuantumNuclearDecayView: React.FC<QuantumNuclearDecayViewProps> = (
                 cy={cy}
                 r={nucR + 6}
                 fill="none"
-                stroke={theme.colors.warning}
+                stroke={theme.colors.tones.warning.ink}
                 strokeWidth={2.2}
                 strokeOpacity={Math.max(0, 1 - (t - tDec) / 0.25)}
               />
@@ -200,7 +200,7 @@ export const QuantumNuclearDecayView: React.FC<QuantumNuclearDecayViewProps> = (
               cx={cx}
               cy={cy}
               r={nucR}
-              fill={decayed ? theme.colors.warning : theme.colors.accent}
+              fill={decayed ? theme.colors.tones.warning.ink : theme.colors.accent}
               fillOpacity={decayed ? 0.85 : 0.95}
               stroke={theme.colors.background}
               strokeWidth={1.5}
@@ -220,13 +220,13 @@ export const QuantumNuclearDecayView: React.FC<QuantumNuclearDecayViewProps> = (
           color={theme.colors.accent}
           halo={halo}
         />
-        <circle cx={230} cy={0} r={9} fill={theme.colors.warning} />
+        <circle cx={230} cy={0} r={9} fill={theme.colors.tones.warning.ink} />
         <SvgLatex
           latex={daughterLabel}
           x={312}
           y={0}
           fontSize={19}
-          color={theme.colors.warning}
+          color={theme.colors.tones.warning.ink}
           halo={halo}
         />
       </g>
@@ -263,7 +263,7 @@ export const QuantumNuclearDecayView: React.FC<QuantumNuclearDecayViewProps> = (
                   x={gx}
                   y={plotTop + plotH + 26}
                   fontSize={18}
-                  color={theme.colors.textMuted}
+                  color={theme.colors.textSecondary}
                   halo={halo}
                 />
                 <SvgLatex
@@ -271,7 +271,7 @@ export const QuantumNuclearDecayView: React.FC<QuantumNuclearDecayViewProps> = (
                   x={plotLeft - 32}
                   y={gy}
                   fontSize={17}
-                  color={theme.colors.textMuted}
+                  color={theme.colors.textSecondary}
                   halo={halo}
                 />
               </g>
@@ -331,7 +331,7 @@ export const QuantumNuclearDecayView: React.FC<QuantumNuclearDecayViewProps> = (
             y1={plotTop}
             x2={curPlotX}
             y2={plotTop + plotH}
-            stroke={theme.colors.danger}
+            stroke={theme.colors.tones.danger.ink}
             strokeWidth={1.8}
             strokeDasharray="4 4"
           />
@@ -347,7 +347,7 @@ export const QuantumNuclearDecayView: React.FC<QuantumNuclearDecayViewProps> = (
             cx={curPlotX}
             cy={curSampleY}
             r={5.5}
-            fill={theme.colors.success}
+            fill={theme.colors.tones.success.ink}
             stroke={theme.colors.background}
             strokeWidth={1.5}
           />

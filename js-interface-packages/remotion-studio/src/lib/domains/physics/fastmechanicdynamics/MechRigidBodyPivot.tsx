@@ -67,9 +67,9 @@ export const MechRigidBodyPivot: React.FC<MechRigidBodyPivotProps> = ({
 
   const palette = [
     theme.colors.accent,
-    theme.colors.warning,
-    theme.colors.success,
-    theme.colors.seriesPalette[1] ?? theme.colors.danger,
+    theme.colors.tones.warning.ink,
+    theme.colors.tones.success.ink,
+    theme.colors.series[1] ?? theme.colors.tones.danger.ink,
   ];
 
   return (
@@ -78,7 +78,7 @@ export const MechRigidBodyPivot: React.FC<MechRigidBodyPivotProps> = ({
       height={height}
       viewBox={`0 0 ${width} ${height}`}
       aria-label={ariaLabel}
-      style={{display: 'block', maxWidth: '100%', height: 'auto', fontFamily: theme.typography.fontFamily, ...style}}
+      style={{display: 'block', maxWidth: '100%', height: 'auto', fontFamily: theme.fonts.body, ...style}}
     >
       {/* Pivot stand base */}
       <polygon
@@ -150,14 +150,14 @@ export const MechRigidBodyPivot: React.FC<MechRigidBodyPivotProps> = ({
                   y1={oy}
                   x2={hx}
                   y2={hy}
-                  stroke={theme.colors.danger}
+                  stroke={theme.colors.tones.danger.ink}
                   strokeWidth={2.5}
                 />
                 {/* Right-angle marker at H */}
                 <polyline
                   points={`${hx - dUx * sq},${hy - dUy * sq} ${hx - dUx * sq + Math.sign(proj || 1) * ux * sq},${hy - dUy * sq + Math.sign(proj || 1) * uy * sq} ${hx + Math.sign(proj || 1) * ux * sq},${hy + Math.sign(proj || 1) * uy * sq}`}
                   fill="none"
-                  stroke={theme.colors.danger}
+                  stroke={theme.colors.tones.danger.ink}
                   strokeWidth={1.8}
                 />
                 <SvgLatex
@@ -165,7 +165,7 @@ export const MechRigidBodyPivot: React.FC<MechRigidBodyPivotProps> = ({
                   x={(ox + hx) / 2 - dUy * 16}
                   y={(oy + hy) / 2 + dUx * 16}
                   fontSize={19}
-                  color={theme.colors.danger}
+                  color={theme.colors.tones.danger.ink}
                   halo={halo}
                 />
               </g>
@@ -221,7 +221,7 @@ export const MechRigidBodyPivot: React.FC<MechRigidBodyPivotProps> = ({
             x={190}
             y={26}
             fontSize={21}
-            color={Math.abs(netTorque) < 0.05 ? theme.colors.success : theme.colors.textPrimary}
+            color={Math.abs(netTorque) < 0.05 ? theme.colors.tones.success.ink : theme.colors.textPrimary}
           />
         </g>
       )}

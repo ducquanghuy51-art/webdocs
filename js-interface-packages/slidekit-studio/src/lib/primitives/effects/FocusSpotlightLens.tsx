@@ -4,8 +4,7 @@ import { useEffect, useId, useMemo, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface } from '../shared/types';
+import { useSlideTheme } from '../../core/tokens';
 import type { SpotlightRegion } from './types';
 import { resolveSpotlightCallout } from './utils';
 
@@ -22,8 +21,6 @@ export interface FocusSpotlightLensProps {
   activeStep?: number;
   /** Scrim dim darkness in `[0.35, 0.82]`. Defaults to `0.62`. */
   dimOpacity?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'kinetic'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Forces full static render with clear border highlights for PDF/print export. */
@@ -43,7 +40,6 @@ export function FocusSpotlightLens({
   stepSync = true,
   activeStep: activeStepProp,
   dimOpacity = 0.62,
-  surface = 'kinetic',
   morphId,
   printMode: printModeProp,
   className = '',
@@ -52,7 +48,7 @@ export function FocusSpotlightLens({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'kinetic');
+  const theme = useSlideTheme();
   const maskId = useId();
 
   useEffect(() => {
@@ -81,30 +77,29 @@ export function FocusSpotlightLens({
     <div
       data-testid="focus-spotlight-lens"
       data-primitive="focus-spotlight-lens"
-      data-surface={tokens.surface}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border overflow-hidden flex flex-col ${className}`}
     >
       {title && (
         <div
-          style={{ borderColor: tokens.border }}
+          style={{ borderColor: theme.colors.border }}
           className="px-4 py-2 border-b flex items-baseline justify-between gap-3 shrink-0"
         >
           <span
-            style={{ color: tokens.inkPrimary }}
+            style={{ color: theme.colors.textPrimary }}
             className="text-[12.5px] font-semibold tracking-[-0.01em] truncate"
           >
             {title}
           </span>
           {activeRegion && (
             <span
-              style={{ color: tokens.accent, fontFamily: tokens.fontMono }}
+              style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
               className="text-[10.5px] tabular-nums shrink-0"
             >
               {effectivePrintMode
@@ -156,7 +151,7 @@ export function FocusSpotlightLens({
                 y="0"
                 width="100"
                 height="100"
-                fill={tokens.isDark ? '#030508' : '#0F172A'}
+                fill={theme.mode === 'dark' ? '#030508' : '#0F172A'}
                 fillOpacity={clampedDim}
                 mask={`url(#${maskId})`}
               />
@@ -178,7 +173,7 @@ export function FocusSpotlightLens({
                 rx="2.4"
                 ry="3.2"
                 fill="none"
-                stroke={tokens.accent}
+                stroke={theme.colors.accent}
                 strokeWidth="0.6"
                 vectorEffect="non-scaling-stroke"
                 style={{ strokeWidth: '1.8px' }}
@@ -202,21 +197,21 @@ export function FocusSpotlightLens({
                       : callout.calloutSide === 'right'
                         ? 'translate(0%, -50%)'
                         : 'translate(-100%, -50%)',
-                backgroundColor: tokens.isDark ? 'rgba(12, 16, 26, 0.94)' : 'rgba(255, 255, 255, 0.96)',
-                borderColor: tokens.accent,
+                backgroundColor: theme.mode === 'dark' ? 'rgba(12, 16, 26, 0.94)' : 'rgba(255, 255, 255, 0.96)',
+                borderColor: theme.colors.accent,
                 borderRadius: '6px',
               }}
               className="pointer-events-none absolute z-20 max-w-[230px] border px-2.5 py-1.5 shadow-lg"
             >
               <div
-                style={{ color: tokens.accent, fontFamily: tokens.fontMono }}
+                style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
                 className="text-[10px] font-semibold tracking-[0.03em]"
               >
                 {activeRegion.label}
               </div>
               {activeRegion.detail && (
                 <div
-                  style={{ color: tokens.inkPrimary }}
+                  style={{ color: theme.colors.textPrimary }}
                   className="text-[10.5px] leading-snug mt-0.5"
                 >
                   {activeRegion.detail}
@@ -243,7 +238,7 @@ export function FocusSpotlightLens({
                 height={r.height}
                 rx="2"
                 fill="none"
-                stroke={tokens.seriesPalette[idx % tokens.seriesPalette.length]}
+                stroke={theme.colors.series[idx % theme.colors.series.length]}
                 vectorEffect="non-scaling-stroke"
                 style={{ strokeWidth: '1.5px' }}
                 strokeDasharray="4 2"

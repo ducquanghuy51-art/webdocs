@@ -320,7 +320,7 @@ export const ChemReactionKineticsView: React.FC<ChemReactionKineticsViewProps> =
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -377,8 +377,8 @@ export const ChemReactionKineticsView: React.FC<ChemReactionKineticsViewProps> =
                 pt.kind === 'A'
                   ? theme.colors.accent
                   : pt.kind === 'B'
-                    ? theme.colors.warning
-                    : theme.colors.success;
+                    ? theme.colors.tones.warning.ink
+                    : theme.colors.tones.success.ink;
               const label =
                 pt.kind === 'A'
                   ? reactantALabel
@@ -400,9 +400,9 @@ export const ChemReactionKineticsView: React.FC<ChemReactionKineticsViewProps> =
                     y={chamberBox.y + pt.y + 4}
                     textAnchor="middle"
                     fontSize={14}
-                    fontWeight={700}
+                    fontWeight={600}
                     fill={theme.colors.textOnAccent}
-                    fontFamily={theme.typography.fontFamily}
+                    fontFamily={theme.fonts.body}
                   >
                     {label}
                   </text>
@@ -422,14 +422,14 @@ export const ChemReactionKineticsView: React.FC<ChemReactionKineticsViewProps> =
                     cy={chamberBox.y + sp.y}
                     r={r}
                     fill="none"
-                    stroke={theme.colors.danger}
+                    stroke={theme.colors.tones.danger.ink}
                     strokeWidth={2.5}
                   />
                   <circle
                     cx={chamberBox.x + sp.x}
                     cy={chamberBox.y + sp.y}
                     r={r * 0.45}
-                    fill={theme.colors.warning}
+                    fill={theme.colors.tones.warning.ink}
                     fillOpacity={0.55}
                   />
                 </g>
@@ -453,12 +453,12 @@ export const ChemReactionKineticsView: React.FC<ChemReactionKineticsViewProps> =
             <text x={35} y={28} fontSize={14} fontWeight={600} fill={theme.colors.textPrimary}>
               {reactantALabel}
             </text>
-            <circle cx={78} cy={23} r={7} fill={theme.colors.warning} />
+            <circle cx={78} cy={23} r={7} fill={theme.colors.tones.warning.ink} />
             <text x={91} y={28} fontSize={14} fontWeight={600} fill={theme.colors.textPrimary}>
               {reactantBLabel}
             </text>
-            <circle cx={134} cy={23} r={7.5} fill={theme.colors.success} />
-            <text x={147} y={28} fontSize={14} fontWeight={600} fill={theme.colors.success}>
+            <circle cx={134} cy={23} r={7.5} fill={theme.colors.tones.success.ink} />
+            <text x={147} y={28} fontSize={14} fontWeight={600} fill={theme.colors.tones.success.ink}>
               {productLabel}
             </text>
             <text
@@ -466,7 +466,7 @@ export const ChemReactionKineticsView: React.FC<ChemReactionKineticsViewProps> =
               y={28}
               textAnchor="end"
               fontSize={14}
-              fontWeight={700}
+              fontWeight={600}
               fill={theme.colors.textPrimary}
             >
               Va chạm hiệu quả: {currentSnap.reactedCount}
@@ -493,7 +493,7 @@ export const ChemReactionKineticsView: React.FC<ChemReactionKineticsViewProps> =
 
           {/* Shaded reactive tail areas */}
           {mbData.tailHigh && (
-            <path d={mbData.tailHigh} fill={theme.colors.danger} fillOpacity={0.28} />
+            <path d={mbData.tailHigh} fill={theme.colors.tones.danger.ink} fillOpacity={0.28} />
           )}
           {mbData.tailLow && (
             <path d={mbData.tailLow} fill={theme.colors.accent} fillOpacity={0.32} />
@@ -511,7 +511,7 @@ export const ChemReactionKineticsView: React.FC<ChemReactionKineticsViewProps> =
             <path
               d={mbData.lineHigh}
               fill="none"
-              stroke={theme.colors.danger}
+              stroke={theme.colors.tones.danger.ink}
               strokeWidth={3.4}
               strokeLinecap="round"
             />
@@ -523,7 +523,7 @@ export const ChemReactionKineticsView: React.FC<ChemReactionKineticsViewProps> =
             y1={plotTop + 10}
             x2={mbData.toSvgX(activationEnergyKJ)}
             y2={plotBottom}
-            stroke={theme.colors.warning}
+            stroke={theme.colors.tones.warning.ink}
             strokeWidth={2.6}
             strokeDasharray="7 5"
           />
@@ -532,7 +532,7 @@ export const ChemReactionKineticsView: React.FC<ChemReactionKineticsViewProps> =
             x={mbData.toSvgX(activationEnergyKJ)}
             y={plotTop - 4}
             fontSize={20}
-            color={theme.colors.warning}
+            color={theme.colors.tones.warning.ink}
             halo={halo}
           />
 
@@ -544,7 +544,7 @@ export const ChemReactionKineticsView: React.FC<ChemReactionKineticsViewProps> =
                 y1={plotTop + 18}
                 x2={mbData.toSvgX(catalystActivationKJ)}
                 y2={plotBottom}
-                stroke={theme.colors.success}
+                stroke={theme.colors.tones.success.ink}
                 strokeWidth={2.6}
                 strokeDasharray="6 4"
               />
@@ -553,7 +553,7 @@ export const ChemReactionKineticsView: React.FC<ChemReactionKineticsViewProps> =
                 x={mbData.toSvgX(catalystActivationKJ)}
                 y={plotTop + 6}
                 fontSize={19}
-                color={theme.colors.success}
+                color={theme.colors.tones.success.ink}
                 halo={halo}
               />
             </g>
@@ -600,7 +600,7 @@ export const ChemReactionKineticsView: React.FC<ChemReactionKineticsViewProps> =
                 x={mbData.toSvgX(ev)}
                 y={plotBottom + 23}
                 fontSize={16}
-                color={theme.colors.textMuted}
+                color={theme.colors.textSecondary}
               />
             </g>
           ))}
@@ -645,13 +645,13 @@ export const ChemReactionKineticsView: React.FC<ChemReactionKineticsViewProps> =
             />
             {tHigh !== tLow && (
               <>
-                <line x1={14} y1={58} x2={38} y2={58} stroke={theme.colors.danger} strokeWidth={3.2} />
+                <line x1={14} y1={58} x2={38} y2={58} stroke={theme.colors.tones.danger.ink} strokeWidth={3.2} />
                 <SvgLatex
                   latex={`T_2 = ${tHigh}\\text{ K}\\;(${mbData.fracHigh.toFixed(1)}\\% \\ge E_{\\text{eff}})`}
                   x={46}
                   y={58}
                   fontSize={15}
-                  color={theme.colors.danger}
+                  color={theme.colors.tones.danger.ink}
                   anchor="start"
                   boxWidth={200}
                 />

@@ -35,10 +35,10 @@ import {
 } from '../../../src/lib/compute/runtime/scene-helpers';
 import { checkSlideFastThemeContrast } from '../../../src/lib/compute/theme/theme-mapper';
 
-test('theme mapper passes WCAG AA contrast for all 3 SlideKit styles', () => {
-  for (const style of ['academic-editorial', 'obsidian-kinetic', 'blueprint-studio'] as const) {
-    const check = checkSlideFastThemeContrast(style);
-    assert.ok(check.passesAa, `Expected WCAG AA contrast >= 4.5 for ${style}, got ${check.ratio}`);
+test('theme mapper passes WCAG AA contrast for all 4 slide themes', () => {
+  for (const theme of ['editorial', 'modern', 'blueprint', 'chalkboard'] as const) {
+    const check = checkSlideFastThemeContrast(theme);
+    assert.ok(check.passesAa, `Expected WCAG AA contrast >= 4.5 for ${theme}, got ${check.ratio}`);
   }
 });
 
@@ -46,7 +46,7 @@ test('computeFastCalcPlot renders SVG and definite integral via fastcalc', () =>
   const out = computeFastCalcPlot({
     expression: 'x^2',
     integralRange: [0, 3],
-    style: 'academic-editorial',
+    theme: 'editorial',
   });
   assert.ok(out.svg.startsWith('<svg'));
   assert.ok(out.integralValue !== null && Math.abs(out.integralValue - 9) < 1e-2);
@@ -117,7 +117,7 @@ test('convertFastTableToBlockData maps headers, numeric alignment, and booleans'
 });
 
 test('computeFastGeo3dCube projects 12 edges via project3D', () => {
-  const out = computeFastGeo3dCube({ width: 480, height: 300, style: 'blueprint-studio' });
+  const out = computeFastGeo3dCube({ width: 480, height: 300, theme: 'blueprint' });
   assert.ok(out.svg.startsWith('<svg'));
   assert.equal(out.scene.width, 480);
   const lineCount = out.scene.layers.reduce(

@@ -46,6 +46,7 @@ export {
   getRelativeLuminance,
   getContrastRatio,
   pickReadableTextColor,
+  getAccentPalette,
 } from './colorUtils';
 export {useSvgId} from './useSvgId';
 export {

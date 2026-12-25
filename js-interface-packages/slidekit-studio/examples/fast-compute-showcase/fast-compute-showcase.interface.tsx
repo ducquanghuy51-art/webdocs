@@ -22,12 +22,12 @@ export function createFastComputeShowcaseSlides(): ReactNode[] {
           ? createElement(
               'div',
               { style: { display: 'grid', gap: 12, width: '100%' } },
-              createElement(FastSceneView, { scene: env.scene as never, style: 'academic-editorial' }),
-              createElement(FastTableView, { data: env.table, compact: true, style: 'academic-editorial' }),
+              createElement(FastSceneView, { scene: env.scene as never, theme: 'editorial' }),
+              createElement(FastTableView, { data: env.table, compact: true, theme: 'editorial' }),
             )
           : createElement(FastSceneView, {
               scene: env.scene as never,
-              style: 'academic-editorial',
+              theme: 'editorial',
             }),
         annotations: [
           {

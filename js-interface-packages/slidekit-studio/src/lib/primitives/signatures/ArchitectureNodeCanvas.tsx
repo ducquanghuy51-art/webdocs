@@ -5,9 +5,8 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SvgPathDraw } from '../../primitives/animation/SvgPathDraw';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
+import { useSlideTheme } from '../../core/tokens';
 import type { ArchEdgeItem, ArchNodeItem } from './types';
-import type { PrimitiveSurface } from '../shared/types';
 import { layoutArchitectureDag } from './utils';
 
 export interface ArchitectureNodeCanvasProps {
@@ -27,8 +26,6 @@ export interface ArchitectureNodeCanvasProps {
   stepSync?: boolean;
   /** Explicit 1-based step override. */
   activeStep?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'blueprint'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Forces full static render for PDF/print export. */
@@ -50,7 +47,6 @@ export function ArchitectureNodeCanvas({
   showSignalPulses = true,
   stepSync = false,
   activeStep: activeStepProp,
-  surface = 'blueprint',
   morphId,
   printMode: printModeProp,
   className = '',
@@ -59,7 +55,7 @@ export function ArchitectureNodeCanvas({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'blueprint');
+  const theme = useSlideTheme();
 
   const viewW = 600;
   const viewH = 205;
@@ -88,15 +84,14 @@ export function ArchitectureNodeCanvas({
     <section
       data-testid="architecture-node-canvas"
       data-primitive="architecture-node-canvas"
-      data-surface={tokens.surface}
       aria-label={title ?? 'Sơ đồ kiến trúc hệ thống phân lớp'}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.borderStrong,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
-        backgroundImage: `radial-gradient(${tokens.gridLine} 1px, transparent 1px)`,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.borderStrong,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
+        backgroundImage: `radial-gradient(${theme.colors.grid} 1px, transparent 1px)`,
         backgroundSize: '16px 16px',
       }}
       className={`w-full border px-4 py-3 flex flex-col gap-1.5 overflow-hidden ${className}`}
@@ -106,20 +101,20 @@ export function ArchitectureNodeCanvas({
           <div className="min-w-0">
             {title && (
               <h3
-                style={{ color: tokens.inkPrimary }}
+                style={{ color: theme.colors.textPrimary }}
                 className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </h3>
             )}
             {subtitle && (
-              <p style={{ color: tokens.inkMuted }} className="text-[11px] truncate">
+              <p style={{ color: theme.colors.textSecondary }} className="text-[11px] truncate">
                 {subtitle}
               </p>
             )}
           </div>
           <span
-            style={{ color: tokens.accent, fontFamily: tokens.fontMono }}
+            style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
             className="text-[10.5px] tabular-nums shrink-0"
           >
             {layout.nodes.length} nodes · {layout.edges.length} buses
@@ -143,10 +138,10 @@ export function ArchitectureNodeCanvas({
                 x={hdr.x}
                 y={15}
                 textAnchor="middle"
-                fill={tokens.inkMuted}
+                fill={theme.colors.textSecondary}
                 fontSize="9.5"
                 fontWeight="600"
-                fontFamily="JetBrains Mono, monospace"
+                fontFamily={theme.fonts.mono}
               >
                 {tierName.toUpperCase()}
               </text>
@@ -155,7 +150,7 @@ export function ArchitectureNodeCanvas({
                 y1={22}
                 x2={hdr.x}
                 y2={viewH - 8}
-                stroke={tokens.border}
+                stroke={theme.colors.border}
                 strokeDasharray="2 4"
                 strokeWidth="0.9"
                 strokeOpacity={0.55}
@@ -169,7 +164,7 @@ export function ArchitectureNodeCanvas({
           const targetNode = layout.nodes.find((n) => n.id === edge.to);
           const edgeStep = edge.step ?? (targetNode ? targetNode.layer + 1 : idx + 1);
           const isVisible = !hasStepControl || edgeStep <= effectiveStep;
-          const strokeColor = edge.dashed ? tokens.inkMuted : tokens.accent;
+          const strokeColor = edge.dashed ? theme.colors.textSecondary : theme.colors.accent;
           const endPt = edge.waypoints[edge.waypoints.length - 1];
 
           return (
@@ -202,7 +197,7 @@ export function ArchitectureNodeCanvas({
               {showSignalPulses && !disableMotion && isVisible && edge.waypoints.length >= 2 && (
                 <motion.circle
                   r={2.8}
-                  fill={tokens.accent}
+                  fill={theme.colors.accent}
                   initial={{ cx: edge.waypoints[0].x, cy: edge.waypoints[0].y, opacity: 0 }}
                   animate={{
                     cx: edge.waypoints.map((pt) => pt.x),
@@ -224,13 +219,13 @@ export function ArchitectureNodeCanvas({
                   x={edge.labelPos.x}
                   y={edge.labelPos.y}
                   textAnchor="middle"
-                  fill={tokens.inkSecondary}
-                  stroke={tokens.panelBg}
+                  fill={theme.colors.textSecondary}
+                  stroke={theme.colors.surface}
                   strokeWidth="3.5"
                   paintOrder="stroke"
                   fontSize="8.8"
                   fontWeight="600"
-                  fontFamily="JetBrains Mono, monospace"
+                  fontFamily={theme.fonts.mono}
                 >
                   {edge.label}
                 </text>
@@ -261,9 +256,9 @@ export function ArchitectureNodeCanvas({
                 y={node.y}
                 width={node.width}
                 height={node.height}
-                rx={Math.max(3, Math.min(6, tokens.radiusPx))}
-                fill={isHighlighted ? tokens.accentSoft : tokens.panelBg}
-                stroke={isHighlighted ? tokens.accent : tokens.borderStrong}
+                rx={Math.max(3, Math.min(6, theme.radius.md))}
+                fill={isHighlighted ? theme.colors.accentSoft : theme.colors.surface}
+                stroke={isHighlighted ? theme.colors.accent : theme.colors.borderStrong}
                 strokeWidth={isHighlighted ? 1.7 : 1.15}
               />
 
@@ -273,8 +268,8 @@ export function ArchitectureNodeCanvas({
                   cx={node.x}
                   cy={node.y + node.height / 2}
                   r={2.2}
-                  fill={tokens.panelBg}
-                  stroke={isHighlighted ? tokens.accent : tokens.borderStrong}
+                  fill={theme.colors.surface}
+                  stroke={isHighlighted ? theme.colors.accent : theme.colors.borderStrong}
                   strokeWidth="1.2"
                 />
               )}
@@ -282,8 +277,8 @@ export function ArchitectureNodeCanvas({
                 cx={node.x + node.width}
                 cy={node.y + node.height / 2}
                 r={2.2}
-                fill={tokens.panelBg}
-                stroke={isHighlighted ? tokens.accent : tokens.borderStrong}
+                fill={theme.colors.surface}
+                stroke={isHighlighted ? theme.colors.accent : theme.colors.borderStrong}
                 strokeWidth="1.2"
               />
 
@@ -291,7 +286,7 @@ export function ArchitectureNodeCanvas({
                 x={node.x + node.width / 2}
                 y={node.y + (node.subtitle ? 19 : 26)}
                 textAnchor="middle"
-                fill={tokens.inkPrimary}
+                fill={theme.colors.textPrimary}
                 fontSize="11.2"
                 fontWeight="600"
               >
@@ -302,9 +297,9 @@ export function ArchitectureNodeCanvas({
                   x={node.x + node.width / 2}
                   y={node.y + 33}
                   textAnchor="middle"
-                  fill={tokens.inkMuted}
+                  fill={theme.colors.textSecondary}
                   fontSize="9"
-                  fontFamily="JetBrains Mono, monospace"
+                  fontFamily={theme.fonts.mono}
                 >
                   {node.subtitle}
                 </text>

@@ -34,7 +34,7 @@ export const SpaceDihedralAngleMarker: React.FC<SpaceDihedralAngleMarkerProps> =
   durationFrames = 24,
 }) => {
   const theme = useVideoTheme();
-  const resolvedColor = color ?? theme.colors.warning;
+  const resolvedColor = color ?? theme.colors.tones.warning.ink;
   const frame = useSafeFrame();
   const {project} = useSpace3D();
 

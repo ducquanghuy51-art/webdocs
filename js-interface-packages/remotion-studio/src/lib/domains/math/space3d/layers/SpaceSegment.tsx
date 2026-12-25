@@ -40,7 +40,7 @@ export const SpaceSegment: React.FC<SpaceSegmentProps> = ({
 }) => {
   const theme = useVideoTheme();
   const resolvedColor =
-    color ?? (kind === 'altitude' ? theme.colors.warning : theme.colors.accent);
+    color ?? (kind === 'altitude' ? theme.colors.tones.warning.ink : theme.colors.accent);
   const isDashed = dashed ?? (kind === 'dashed' || kind === 'altitude');
   const frame = useSafeFrame();
   const {project} = useSpace3D();

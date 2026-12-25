@@ -6,7 +6,7 @@ import {
   type EnergyLevelViewProps as BaseEnergyLevelViewProps,
 } from '@webdocs/domain-visuals/physics';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideEnergyLevelProps = Omit<BaseEnergyLevelViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideEnergyLevel: React.FC<SlideEnergyLevelProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseEnergyLevelView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

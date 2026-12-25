@@ -44,10 +44,12 @@ it("BookCoreRendererShell renders all 48 DOMAIN_CATALOG_METADATA entries cleanly
 it("BookStudioApp renders unified StudioShellLayout cleanly with 4 pillars", () => {
   const html = renderToStaticMarkup(<BookStudioApp />);
   expect(html).toContain('data-studio-shell="mdxbook"');
-  expect(html).toContain("Tổng quan Studio");
+  for (const label of ["Tổng quan", "Ví dụ", "Mẫu dựng sẵn", "Hình chuyên ngành", "Khối cơ bản", "Bố cục", "Tính toán", "Phòng thử nghiệm", "Chế độ phát triển"]) {
+    expect(html).toContain(label);
+  }
   expect(html).toContain("Examples");
   expect(html).toContain("Templates");
-  expect(html).toContain("Components (5 ngăn)");
+  expect(html).not.toContain("Components (5 ngăn)");
   expect(html).not.toContain("Theo sách");
   expect(html).toContain("Editorial");
   expect(html).toContain("Chalkboard");

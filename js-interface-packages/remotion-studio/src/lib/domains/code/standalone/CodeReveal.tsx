@@ -112,7 +112,7 @@ export const CodeReveal: React.FC<CodeRevealProps> = ({
         paddingRight: 28,
         fontSize: resolvedFontSize,
         lineHeight: `${resolvedLineHeight}px`,
-        fontFamily: theme.typography.monoFamily,
+        fontFamily: theme.fonts.mono,
         ...style,
       }}
     >
@@ -150,7 +150,7 @@ export const CodeReveal: React.FC<CodeRevealProps> = ({
         }
 
         // Tokenize the full line first, then slice in typewriter mode to eliminate mid-string color flicker.
-        const fullTokens = resolvedTokenizer(line, theme.mode);
+        const fullTokens = resolvedTokenizer(line, theme.colors);
         const tokens =
           mode === 'typewriter'
             ? sliceTokensToLength(fullTokens, displayText.length)
@@ -189,7 +189,7 @@ export const CodeReveal: React.FC<CodeRevealProps> = ({
                   minWidth: 42,
                   marginRight: 24,
                   textAlign: 'right',
-                  color: theme.colors.textMuted,
+                  color: theme.colors.textSecondary,
                   fontVariantNumeric: 'tabular-nums',
                   userSelect: 'none',
                 }}

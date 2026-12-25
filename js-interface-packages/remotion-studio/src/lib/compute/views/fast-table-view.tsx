@@ -4,7 +4,7 @@ import {
   type FastTableData,
 } from '@webdocs/scene-renderer';
 import {useVideoTheme} from '@lib/core';
-import {resolveVideoUnifiedTheme} from '../theme/theme-mapper';
+import {videoViewTheme} from '../theme/theme-mapper';
 
 export interface FastTableViewProps {
   data: FastTableData;
@@ -23,12 +23,11 @@ export const FastTableView: React.FC<FastTableViewProps> = ({
   style,
 }) => {
   const theme = useVideoTheme();
-  const unifiedTheme = resolveVideoUnifiedTheme(theme.mode);
 
   return (
     <UnifiedFastTableView
       data={data}
-      theme={unifiedTheme}
+      {...videoViewTheme(theme)}
       compact={compact}
       className={className}
       style={style}

@@ -235,7 +235,7 @@ export const CodePseudocodeBlock: React.FC<CodePseudocodeBlockProps> = ({
               return (
                 <span
                   key={`kw-${pIdx}`}
-                  style={{fontWeight: 700, color: activeAccent, letterSpacing: '0.01em'}}
+                  style={{fontWeight: 600, color: activeAccent, letterSpacing: '0.01em'}}
                 >
                   {part}
                 </span>
@@ -268,13 +268,13 @@ export const CodePseudocodeBlock: React.FC<CodePseudocodeBlockProps> = ({
       style={{
         width,
         maxWidth: '100%',
-        backgroundColor: theme.colors.surfaceCode,
+        backgroundColor: theme.colors.codeBackground,
         borderTop: `2.5px solid ${theme.colors.textSecondary}`,
         borderBottom: `2.5px solid ${theme.colors.textSecondary}`,
         borderLeft: `1px solid ${theme.colors.border}`,
         borderRight: `1px solid ${theme.colors.border}`,
         borderRadius: 10,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         boxSizing: 'border-box',
         overflow: 'hidden',
         ...style,
@@ -284,7 +284,7 @@ export const CodePseudocodeBlock: React.FC<CodePseudocodeBlockProps> = ({
       <div
         style={{
           padding: '14px 24px',
-          backgroundColor: theme.colors.surfaceCodeHeader,
+          backgroundColor: theme.colors.surfaceElevated,
           borderBottom: `1.5px solid ${theme.colors.border}`,
           display: 'flex',
           flexDirection: 'column',
@@ -295,7 +295,7 @@ export const CodePseudocodeBlock: React.FC<CodePseudocodeBlockProps> = ({
           <span
             style={{
               fontSize: fontSize + 1,
-              fontWeight: 700,
+              fontWeight: 600,
               color: activeAccent,
             }}
           >
@@ -325,7 +325,7 @@ export const CodePseudocodeBlock: React.FC<CodePseudocodeBlockProps> = ({
           >
             {inputLatex && (
               <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 10}}>
-                <span style={{fontWeight: 700, color: theme.colors.textSecondary, minWidth: 74}}>
+                <span style={{fontWeight: 600, color: theme.colors.textSecondary, minWidth: 74}}>
                   Input:
                 </span>
                 {renderRichMeta(inputLatex)}
@@ -333,7 +333,7 @@ export const CodePseudocodeBlock: React.FC<CodePseudocodeBlockProps> = ({
             )}
             {outputLatex && (
               <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 10}}>
-                <span style={{fontWeight: 700, color: theme.colors.textSecondary, minWidth: 74}}>
+                <span style={{fontWeight: 600, color: theme.colors.textSecondary, minWidth: 74}}>
                   Output:
                 </span>
                 {renderRichMeta(outputLatex)}
@@ -415,8 +415,8 @@ export const CodePseudocodeBlock: React.FC<CodePseudocodeBlockProps> = ({
                       marginRight: 18,
                       textAlign: 'right',
                       fontSize: Math.max(15, fontSize - 4),
-                      fontFamily: theme.typography.monoFamily,
-                      color: hasFocus && inTarget ? activeAccent : theme.colors.textMuted,
+                      fontFamily: theme.fonts.mono,
+                      color: hasFocus && inTarget ? activeAccent : theme.colors.textSecondary,
                       fontVariantNumeric: 'tabular-nums',
                       userSelect: 'none',
                       flexShrink: 0,
@@ -470,7 +470,7 @@ export const CodePseudocodeBlock: React.FC<CodePseudocodeBlockProps> = ({
                   style={{
                     marginLeft: 18,
                     fontSize: Math.max(15, fontSize - 3),
-                    color: theme.colors.textMuted,
+                    color: theme.colors.textSecondary,
                     display: 'inline-flex',
                     alignItems: 'center',
                     flexShrink: 0,

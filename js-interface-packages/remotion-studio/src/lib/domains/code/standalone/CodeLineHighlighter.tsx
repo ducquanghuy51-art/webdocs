@@ -253,7 +253,7 @@ export const CodeLineHighlighter: React.FC<CodeLineHighlighterProps> = ({
         paddingRight: 28,
         fontSize: resolvedFontSize,
         lineHeight: `${resolvedLineHeight}px`,
-        fontFamily: theme.typography.monoFamily,
+        fontFamily: theme.fonts.mono,
         ...style,
       }}
     >
@@ -301,7 +301,7 @@ export const CodeLineHighlighter: React.FC<CodeLineHighlighterProps> = ({
         const startOpacity = inPrev ? 1 : dimOpacity;
         const lineOpacity = interpolate(progress, [0, 1], [startOpacity, targetOpacity]);
 
-        const tokens = resolvedTokenizer(line, theme.mode);
+        const tokens = resolvedTokenizer(line, theme.colors);
         const lineInlineHighlights = inlineHighlights
           ? inlineHighlights.filter((h) => h.line === lineNum)
           : [];
@@ -335,7 +335,7 @@ export const CodeLineHighlighter: React.FC<CodeLineHighlighterProps> = ({
                   minWidth: 42,
                   marginRight: 24,
                   textAlign: 'right',
-                  color: inTarget ? activeAccent : theme.colors.textMuted,
+                  color: inTarget ? activeAccent : theme.colors.textSecondary,
                   fontVariantNumeric: 'tabular-nums',
                   userSelect: 'none',
                 }}

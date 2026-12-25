@@ -25,7 +25,7 @@ export const OLY_JACOBI_DURATION_FRAMES = 230;
 
 const OlyJacobiScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     // Tam giác ABC định hướng ngược chiều kim đồng hồ: A(0, 1.5), B(-1.6, -1.0), C(1.7, -0.8)
@@ -97,7 +97,7 @@ const OlyJacobiScene: React.FC = () => {
             <GeoSegment from={model.B} to={model.B1} color={palette[1]} strokeWidth={2.4} delayFrames={44} durationFrames={20} />
             <GeoSegment from={model.C} to={model.C1} color={palette[1]} strokeWidth={2.4} delayFrames={48} durationFrames={20} />
 
-            <GeoPoint at={model.J} label="J" color={theme.colors.warning} radius={7} delayFrames={56} />
+            <GeoPoint at={model.J} label="J" color={theme.colors.tones.warning.ink} radius={7} delayFrames={56} />
           </GeometryCanvas>
         </Fade>
       }
@@ -105,9 +105,9 @@ const OlyJacobiScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={19} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học Olympiad · 4.3 Định lý Jacobi (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>AA₁, BB₁, CC₁ đồng quy tại J: {String(model.concurrent)}</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>AA₁, BB₁, CC₁ đồng quy tại J: {String(model.concurrent)}</strong>
             </div>
           </Fade>
         </div>

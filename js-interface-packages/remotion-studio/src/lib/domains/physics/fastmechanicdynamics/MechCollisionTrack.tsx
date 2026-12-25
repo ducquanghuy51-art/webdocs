@@ -72,7 +72,6 @@ export const MechCollisionTrack: React.FC<MechCollisionTrackProps> = ({
     ? Math.max(0, Math.min(1, t / Math.max(0.25, tCol * 1.6)))
     : Math.max(0, Math.min(1, t / 1.5));
 
-  const resolvedTheme = theme.mode === 'light' ? 'remotion-light' : 'remotion-dark';
 
   return (
     <div
@@ -98,7 +97,7 @@ export const MechCollisionTrack: React.FC<MechCollisionTrackProps> = ({
         showMomentumBar={showMomentumBar}
         width={width}
         height={height}
-        theme={resolvedTheme}
+        theme={theme.id}
         medium="video"
         progress={progress}
       />

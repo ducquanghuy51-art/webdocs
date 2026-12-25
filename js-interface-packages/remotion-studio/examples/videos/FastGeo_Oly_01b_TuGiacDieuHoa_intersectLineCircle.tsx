@@ -34,7 +34,7 @@ export const OLY_HARMONIC_QUAD_DURATION_FRAMES = 230;
 
 const OlyHarmonicQuadScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const O = createPoint('O', 0, 0);
@@ -111,9 +111,9 @@ const OlyHarmonicQuadScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học Olympiad · 4.1 Tứ giác điều hòa (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>AB·CD = {model.abCd.toFixed(4)} = AD·BC ({model.adBc.toFixed(4)})</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>AB·CD = {model.abCd.toFixed(4)} = AD·BC ({model.adBc.toFixed(4)})</strong>
             </div>
           </Fade>
         </div>

@@ -88,10 +88,10 @@ export const ChemEquilibriumShiftLab: React.FC<ChemEquilibriumShiftLabProps> = (
 
   const palette = [
     theme.colors.accent,
-    theme.colors.warning,
-    theme.colors.success,
-    theme.colors.seriesPalette[1] ?? theme.colors.accent,
-    theme.colors.danger,
+    theme.colors.tones.warning.ink,
+    theme.colors.tones.success.ink,
+    theme.colors.series[1] ?? theme.colors.accent,
+    theme.colors.tones.danger.ink,
   ];
 
   const {speciesList, maxConc, shiftSummary} = useMemo(() => {
@@ -295,7 +295,7 @@ export const ChemEquilibriumShiftLab: React.FC<ChemEquilibriumShiftLabProps> = (
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -325,9 +325,9 @@ export const ChemEquilibriumShiftLab: React.FC<ChemEquilibriumShiftLabProps> = (
             y={56}
             textAnchor="middle"
             fontSize={16}
-            fontWeight={700}
+            fontWeight={600}
             fill={theme.colors.accent}
-            fontFamily={theme.typography.fontFamily}
+            fontFamily={theme.fonts.body}
           >
             {shiftSummary}
           </text>
@@ -352,7 +352,7 @@ export const ChemEquilibriumShiftLab: React.FC<ChemEquilibriumShiftLabProps> = (
             y={barsBox.y + 30}
             textAnchor="middle"
             fontSize={16}
-            fontWeight={700}
+            fontWeight={600}
             fill={theme.colors.textSecondary}
           >
             Nồng độ tức thời (M)
@@ -384,7 +384,7 @@ export const ChemEquilibriumShiftLab: React.FC<ChemEquilibriumShiftLabProps> = (
                   y={baseBottom - bh - 10}
                   textAnchor="middle"
                   fontSize={14}
-                  fontWeight={700}
+                  fontWeight={600}
                   fill={theme.colors.textPrimary}
                 >
                   {conc.toFixed(2)}
@@ -428,7 +428,7 @@ export const ChemEquilibriumShiftLab: React.FC<ChemEquilibriumShiftLabProps> = (
               x={plotLeft - 14}
               y={toY(cv)}
               fontSize={16}
-              color={theme.colors.textMuted}
+              color={theme.colors.textSecondary}
               anchor="end"
             />
           </g>
@@ -449,7 +449,7 @@ export const ChemEquilibriumShiftLab: React.FC<ChemEquilibriumShiftLabProps> = (
               x={toX(tv)}
               y={plotBottom + 23}
               fontSize={16}
-              color={theme.colors.textMuted}
+              color={theme.colors.textSecondary}
             />
           </g>
         ))}
@@ -460,7 +460,7 @@ export const ChemEquilibriumShiftLab: React.FC<ChemEquilibriumShiftLabProps> = (
           y1={plotTop}
           x2={toX(t1)}
           y2={plotBottom}
-          stroke={theme.colors.danger}
+          stroke={theme.colors.tones.danger.ink}
           strokeWidth={2.2}
           strokeDasharray="6 5"
         />
@@ -469,7 +469,7 @@ export const ChemEquilibriumShiftLab: React.FC<ChemEquilibriumShiftLabProps> = (
           x={toX(t1) + 8}
           y={plotTop + 16}
           fontSize={15}
-          color={theme.colors.danger}
+          color={theme.colors.tones.danger.ink}
           anchor="start"
           boxWidth={170}
           halo={halo}
@@ -482,7 +482,7 @@ export const ChemEquilibriumShiftLab: React.FC<ChemEquilibriumShiftLabProps> = (
           textAnchor="middle"
           fontSize={14}
           fontWeight={600}
-          fill={theme.colors.textMuted}
+          fill={theme.colors.textSecondary}
         >
           Cân bằng 1 (v_t = v_n)
         </text>
@@ -492,7 +492,7 @@ export const ChemEquilibriumShiftLab: React.FC<ChemEquilibriumShiftLabProps> = (
           textAnchor="middle"
           fontSize={14}
           fontWeight={600}
-          fill={theme.colors.textMuted}
+          fill={theme.colors.textSecondary}
         >
           Chuyển dịch → Cân bằng 2
         </text>

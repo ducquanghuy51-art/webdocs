@@ -1,13 +1,11 @@
 // Canonical Slot 1: Core Runtime, Tokens, State, Preferences, Progress, Links, Text & Types
 export { BookStyleProvider, useBookStyle } from "./runtime/index.ts";
 export {
-  CLASSIC_THEMES,
-  isClassicThemeId,
-  BOOK_CORE_TOKENS,
-  BOOK_SPACING_SCALE,
-  BOOK_TYPOGRAPHY_STANDARDS,
-  buildBookThemeCssVars,
-  type BookCoreThemeTokens,
+  BOOK_READING_MODES,
+  DEFAULT_READING_MODE,
+  isReadingMode,
+  BOOK_THEME_TOKENS,
+  type ReadingMode,
 } from "./tokens/index.ts";
 export { NOT_LOADED, progressState, type ProgressState } from "./state/index.ts";
 export {
@@ -37,6 +35,5 @@ export {
 export { plainText, romanNumeral } from "./text/index.ts";
 export {
   type ProgressStore,
-  type ClassicThemeId,
   type BookThemeId,
 } from "./types/index.ts";

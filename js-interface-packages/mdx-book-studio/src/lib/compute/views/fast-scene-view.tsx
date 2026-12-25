@@ -1,18 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { UnifiedSceneView, type InterfaceThemeName } from "@webdocs/scene-renderer";
+import { UnifiedSceneView } from "@webdocs/scene-renderer";
 
 import type { FastSceneBlock } from "../../../schema/blocks.ts";
 import type { BookThemeId } from "../../../schema/document.ts";
 import { useBookStyle } from "../../core/runtime/book-style-context.tsx";
-
-const BOOK_TO_UNIFIED_THEME: Record<BookThemeId, InterfaceThemeName> = {
-  editorial: "book-classic",
-  modern: "book-modern",
-  blueprint: "book-notebook",
-  chalkboard: "book-chalkboard",
-};
 
 /** Hình được phóng tối đa chừng này lần cỡ gốc, khớp quy ước của Figure. */
 const FIGURE_SCALE = 1.5;
@@ -25,8 +18,7 @@ export interface FastSceneViewProps {
 
 export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
   const contextStyle = useBookStyle();
-  const activeStyle = bookTheme ?? contextStyle;
-  const unifiedTheme = BOOK_TO_UNIFIED_THEME[activeStyle];
+  const theme = bookTheme ?? contextStyle;
 
   const layerCount = fastScene.scene?.layers?.length ?? 0;
   const hasSteps = layerCount >= 2;
@@ -50,7 +42,7 @@ export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
         {fastScene.scene ? (
           <UnifiedSceneView
             scene={fastScene.scene}
-            theme={unifiedTheme}
+            theme={theme}
             playback={hasSteps && !showAll ? { stepIndex, progress: 1 } : { progress: 1 }}
             latexOverlay={{ enabled: true, mode: "dom-overlay" }}
             interactive={Boolean(fastScene.interactive)}
@@ -76,7 +68,7 @@ export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
         >
           <UnifiedSceneView
             scene={fastScene.scene}
-            theme={unifiedTheme}
+            theme={theme}
             playback={{ progress: 1 }}
             latexOverlay={{ enabled: true, mode: "dom-overlay" }}
             interactive={false}

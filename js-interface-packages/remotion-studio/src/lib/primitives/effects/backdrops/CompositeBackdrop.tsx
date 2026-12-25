@@ -79,7 +79,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
   const isHighContrastDark = theme.mode === 'dark' && bgLuminance < 0.006;
 
   const customPalette = accentColor
-    ? [accentColor, ...(theme.effects?.auroraPalette?.slice(1) ?? [theme.colors.accent])]
+    ? [accentColor, theme.colors.secondary, theme.colors.highlight]
     : undefined;
 
   const sharedTiming: BaseEffectProps = {

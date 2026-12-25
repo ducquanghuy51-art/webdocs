@@ -110,7 +110,7 @@ export const Space3DCanvas: React.FC<Space3DCanvasProps> = ({
           display: 'block',
           maxWidth: '100%',
           height: 'auto',
-          fontFamily: theme.typography.fontFamily,
+          fontFamily: theme.fonts.body,
           ...style,
         }}
       >

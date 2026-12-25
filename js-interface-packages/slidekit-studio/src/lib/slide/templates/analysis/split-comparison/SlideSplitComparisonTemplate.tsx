@@ -3,8 +3,8 @@
 import type { CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import type { ComparisonRow } from '../../../../core/types';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
@@ -74,146 +74,148 @@ export function buildSlideSplitComparisonJsx(props: SlideSplitComparisonTemplate
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function SlideSplitComparisonTemplate(props: SlideSplitComparisonTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReducedMotion = useReducedMotion();
   const dur = (s: number) => (prefersReducedMotion ? 0 : s);
 
   const merged = { ...slideSplitComparisonSampleProps, ...props };
-  const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
   const isChalkboard = activeId === 'chalkboard';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={`Đối chiếu: ${merged.title}`}
-      style={{
-        ...cssVars,
-        backgroundColor: 'var(--slide-bg)',
-        color: 'var(--slide-text)',
-      }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[44px] pb-[38px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <header>
-        <p
-          className="text-[12.5px] font-semibold uppercase tracking-[0.14em] mb-2"
-          style={{ color: 'var(--slide-accent)' }}
-        >
-          {merged.kicker}
-        </p>
-        <h1
-          className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[38px] leading-[1.15] font-semibold tracking-[-0.02em]`}
-          style={{ color: 'var(--slide-text)' }}
-        >
-          {merged.title}
-        </h1>
-      </header>
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={`Đối chiếu: ${merged.title}`}
+        style={{
+          ...cssVars,
+          backgroundColor: 'var(--theme-background)',
+          color: 'var(--theme-text-primary)',
+          fontFamily: 'var(--theme-font-body)',
+        }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[44px] pb-[38px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
+      >
+        <header>
+          <p
+            className="text-[12.5px] font-semibold uppercase tracking-[0.14em] mb-2"
+            style={{ color: 'var(--theme-accent)' }}
+          >
+            {merged.kicker}
+          </p>
+          <h1
+            className="font-display text-[38px] leading-[1.15] font-semibold tracking-[-0.02em]"
+            style={{ color: 'var(--theme-text-primary)' }}
+          >
+            {merged.title}
+          </h1>
+        </header>
 
-      <div className="flex-1 flex flex-col justify-center py-4">
-        <div
-          className={`border ${isChalkboard ? 'border-dashed' : ''}`}
-          style={{
-            backgroundColor: 'var(--slide-surface)',
-            borderColor: 'var(--slide-border)',
-          }}
-        >
-          <div className="grid grid-cols-12 border-b" style={{ borderColor: 'var(--slide-border)' }}>
-            <div className="col-span-3 px-5 py-4 flex items-end">
-              <span
-                className="font-mono text-[11.5px] uppercase tracking-[0.12em]"
-                style={{ color: 'var(--slide-muted)' }}
+        <div className="flex-1 flex flex-col justify-center py-4">
+          <div
+            className={`border ${isChalkboard ? 'border-dashed' : ''}`}
+            style={{
+              backgroundColor: 'var(--theme-surface)',
+              borderColor: 'var(--theme-border)',
+            }}
+          >
+            <div className="grid grid-cols-12 border-b" style={{ borderColor: 'var(--theme-border)' }}>
+              <div className="col-span-3 px-5 py-4 flex items-end">
+                <span
+                  className="font-mono text-[11.5px] uppercase tracking-[0.12em]"
+                  style={{ color: 'var(--theme-text-secondary)' }}
+                >
+                  Tiêu chí đánh giá
+                </span>
+              </div>
+              <div
+                className="col-span-4 px-6 py-4 border-l"
+                style={{ borderColor: 'var(--theme-border)', backgroundColor: 'var(--theme-background)' }}
               >
-                Tiêu chí đánh giá
-              </span>
-            </div>
-            <div
-              className="col-span-4 px-6 py-4 border-l"
-              style={{ borderColor: 'var(--slide-border)', backgroundColor: 'var(--slide-bg)' }}
-            >
-              <h2
-                className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[22px] font-semibold`}
-                style={{ color: 'var(--slide-accent)' }}
+                <h2
+                  className="font-display text-[22px] font-semibold"
+                  style={{ color: 'var(--theme-accent)' }}
+                >
+                  {merged.leftTitle}
+                </h2>
+                <p className="text-[13px] mt-0.5" style={{ color: 'var(--theme-text-secondary)' }}>
+                  {merged.leftSubtitle}
+                </p>
+              </div>
+              <div
+                className="col-span-5 px-6 py-4 border-l"
+                style={{ borderColor: 'var(--theme-border)', backgroundColor: 'var(--theme-background)' }}
               >
-                {merged.leftTitle}
-              </h2>
-              <p className="text-[13px] mt-0.5" style={{ color: 'var(--slide-muted)' }}>
-                {merged.leftSubtitle}
-              </p>
+                <h2
+                  className="font-display text-[22px] font-semibold"
+                  style={{ color: 'var(--theme-text-primary)' }}
+                >
+                  {merged.rightTitle}
+                </h2>
+                <p className="text-[13px] mt-0.5" style={{ color: 'var(--theme-text-secondary)' }}>
+                  {merged.rightSubtitle}
+                </p>
+              </div>
             </div>
-            <div
-              className="col-span-5 px-6 py-4 border-l"
-              style={{ borderColor: 'var(--slide-border)', backgroundColor: 'var(--slide-bg)' }}
-            >
-              <h2
-                className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[22px] font-semibold`}
-                style={{ color: 'var(--slide-text)' }}
-              >
-                {merged.rightTitle}
-              </h2>
-              <p className="text-[13px] mt-0.5" style={{ color: 'var(--slide-muted)' }}>
-                {merged.rightSubtitle}
-              </p>
-            </div>
-          </div>
 
-          <div className="divide-y" style={{ borderColor: 'var(--slide-border)' }}>
-            {merged.rows.slice(0, 4).map((row, idx) => (
-              <motion.div
-                key={row.id || idx}
-                initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: dur(0.38), delay: dur(0.08 + idx * 0.06), ease: EASE }}
-                className="grid grid-cols-12 items-center"
-                style={{ backgroundColor: 'var(--slide-bg)', borderColor: 'var(--slide-border)' }}
-              >
-                <div
-                  className="col-span-3 px-5 py-4 h-full flex items-center"
-                  style={{ backgroundColor: 'var(--slide-surface)' }}
+            <div className="divide-y" style={{ borderColor: 'var(--theme-border)' }}>
+              {merged.rows.slice(0, 4).map((row, idx) => (
+                <motion.div
+                  key={row.id || idx}
+                  initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: dur(0.38), delay: dur(0.08 + idx * 0.06), ease: EASE }}
+                  className="grid grid-cols-12 items-center"
+                  style={{ backgroundColor: 'var(--theme-background)', borderColor: 'var(--theme-border)' }}
                 >
-                  <span className="text-[14.5px] font-semibold" style={{ color: 'var(--slide-text)' }}>
-                    {row.criterion}
-                  </span>
-                </div>
-                <div
-                  className="col-span-4 px-6 py-4 border-l h-full flex items-center"
-                  style={{ borderColor: 'var(--slide-border)' }}
-                >
-                  <p className="text-[15px] leading-[1.48]" style={{ color: 'var(--slide-text)' }}>
-                    {row.leftValue}
-                  </p>
-                </div>
-                <div
-                  className="col-span-5 px-6 py-4 border-l h-full flex items-center"
-                  style={{ borderColor: 'var(--slide-border)' }}
-                >
-                  <p className="text-[15px] leading-[1.48]" style={{ color: 'var(--slide-text)' }}>
-                    {row.rightValue}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+                  <div
+                    className="col-span-3 px-5 py-4 h-full flex items-center"
+                    style={{ backgroundColor: 'var(--theme-surface)' }}
+                  >
+                    <span className="text-[14.5px] font-semibold" style={{ color: 'var(--theme-text-primary)' }}>
+                      {row.criterion}
+                    </span>
+                  </div>
+                  <div
+                    className="col-span-4 px-6 py-4 border-l h-full flex items-center"
+                    style={{ borderColor: 'var(--theme-border)' }}
+                  >
+                    <p className="text-[15px] leading-[1.48]" style={{ color: 'var(--theme-text-primary)' }}>
+                      {row.leftValue}
+                    </p>
+                  </div>
+                  <div
+                    className="col-span-5 px-6 py-4 border-l h-full flex items-center"
+                    style={{ borderColor: 'var(--theme-border)' }}
+                  >
+                    <p className="text-[15px] leading-[1.48]" style={{ color: 'var(--theme-text-primary)' }}>
+                      {row.rightValue}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
 
-      <footer
-        className="pt-3.5 border-t flex items-baseline justify-between gap-6"
-        style={{ borderColor: 'var(--slide-border)' }}
-      >
-        <p className="text-[14.5px]" style={{ color: 'var(--slide-muted)' }}>
-          <span className="font-semibold mr-2" style={{ color: 'var(--slide-text)' }}>
-            Kết luận:
+        <footer
+          className="pt-3.5 border-t flex items-baseline justify-between gap-6"
+          style={{ borderColor: 'var(--theme-border)' }}
+        >
+          <p className="text-[14.5px]" style={{ color: 'var(--theme-text-secondary)' }}>
+            <span className="font-semibold mr-2" style={{ color: 'var(--theme-text-primary)' }}>
+              Kết luận:
+            </span>
+            {merged.takeaway}
+          </p>
+          <span className="font-mono text-[11.5px] uppercase shrink-0" style={{ color: 'var(--theme-text-secondary)' }}>
+            {activeId} THEME
           </span>
-          {merged.takeaway}
-        </p>
-        <span className="font-mono text-[11.5px] uppercase shrink-0" style={{ color: 'var(--slide-muted)' }}>
-          {activeId} THEME
-        </span>
-      </footer>
-    </section>
+        </footer>
+      </section>
+    </SlideThemeProvider>
   );
 }

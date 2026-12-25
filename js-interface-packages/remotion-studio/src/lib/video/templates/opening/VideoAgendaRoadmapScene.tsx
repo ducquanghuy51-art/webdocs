@@ -48,7 +48,7 @@ export const VideoAgendaRoadmapScene: React.FC<VideoAgendaRoadmapSceneProps> = (
               key={idx}
               style={{
                 padding: 18,
-                borderRadius: theme.layout.radiusMd,
+                borderRadius: theme.radius.md,
                 backgroundColor: theme.colors.surfaceElevated,
                 border: `1px solid ${theme.colors.border}`,
                 display: 'flex',
@@ -60,15 +60,15 @@ export const VideoAgendaRoadmapScene: React.FC<VideoAgendaRoadmapSceneProps> = (
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <span style={{ fontFamily: theme.typography.monoFamily, fontVariantNumeric: 'tabular-nums', fontWeight: 800, fontSize: typeScale.cardHeading, color: theme.colors.accent }}>
+                <span style={{ fontFamily: theme.fonts.mono, fontVariantNumeric: 'tabular-nums', fontWeight: 600, fontSize: typeScale.cardHeading, color: theme.colors.accent }}>
                   {idx + 1}.
                 </span>
-                <span style={{ fontSize: theme.typography.bodySize, fontWeight: 700, color: theme.colors.textPrimary }}>
+                <span style={{ fontSize: theme.textSizes.body, fontWeight: 600, color: theme.colors.textPrimary }}>
                   {step}
                 </span>
               </div>
               {dur ? (
-                <span style={{ fontFamily: 'monospace', fontSize: theme.typography.captionSize, color: theme.colors.textMuted }}>
+                <span style={{ fontFamily: 'monospace', fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
                   {dur}
                 </span>
               ) : null}

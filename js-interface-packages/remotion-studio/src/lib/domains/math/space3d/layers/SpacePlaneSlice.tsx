@@ -30,8 +30,8 @@ export const SpacePlaneSlice: React.FC<SpacePlaneSliceProps> = ({
   durationFrames = 26,
 }) => {
   const theme = useVideoTheme();
-  const resolvedStroke = stroke ?? theme.colors.success;
-  const resolvedFill = fill ?? theme.colors.success;
+  const resolvedStroke = stroke ?? theme.colors.tones.success.ink;
+  const resolvedFill = fill ?? theme.colors.tones.success.ink;
   const frame = useSafeFrame();
   const {project} = useSpace3D();
 

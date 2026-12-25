@@ -175,7 +175,7 @@ export const WaveInterference2D: React.FC<WaveInterference2DProps> = ({
                   cy={s1Svg.y}
                   r={rt1}
                   fill="none"
-                  stroke={theme.colors.textMuted}
+                  stroke={theme.colors.textSecondary}
                   strokeOpacity={0.2}
                   strokeWidth={1.3}
                   strokeDasharray="4 5"
@@ -185,7 +185,7 @@ export const WaveInterference2D: React.FC<WaveInterference2DProps> = ({
                   cy={s2Svg.y}
                   r={rt2}
                   fill="none"
-                  stroke={theme.colors.textMuted}
+                  stroke={theme.colors.textSecondary}
                   strokeOpacity={0.2}
                   strokeWidth={1.3}
                   strokeDasharray="4 5"
@@ -200,7 +200,7 @@ export const WaveInterference2D: React.FC<WaveInterference2DProps> = ({
             key={`hyp-min-${idx}`}
             d={d}
             fill="none"
-            stroke={theme.colors.warning}
+            stroke={theme.colors.tones.warning.ink}
             strokeOpacity={0.65}
             strokeWidth={2}
             strokeDasharray="7 6"
@@ -213,7 +213,7 @@ export const WaveInterference2D: React.FC<WaveInterference2DProps> = ({
             key={`hyp-max-${idx}`}
             d={d}
             fill="none"
-            stroke={theme.colors.danger}
+            stroke={theme.colors.tones.danger.ink}
             strokeOpacity={0.85}
             strokeWidth={2.6}
           />
@@ -238,7 +238,7 @@ export const WaveInterference2D: React.FC<WaveInterference2DProps> = ({
             y1={s1Svg.y}
             x2={probeSvg.x}
             y2={probeSvg.y}
-            stroke={theme.colors.success}
+            stroke={theme.colors.tones.success.ink}
             strokeWidth={2.5}
             strokeDasharray="6 4"
           />
@@ -247,7 +247,7 @@ export const WaveInterference2D: React.FC<WaveInterference2DProps> = ({
             y1={s2Svg.y}
             x2={probeSvg.x}
             y2={probeSvg.y}
-            stroke={theme.colors.success}
+            stroke={theme.colors.tones.success.ink}
             strokeWidth={2.5}
             strokeDasharray="6 4"
           />
@@ -256,7 +256,7 @@ export const WaveInterference2D: React.FC<WaveInterference2DProps> = ({
             x={(s1Svg.x + probeSvg.x) / 2 - 16}
             y={(s1Svg.y + probeSvg.y) / 2}
             fontSize={20}
-            color={theme.colors.success}
+            color={theme.colors.tones.success.ink}
             halo={halo}
           />
           <SvgLatex
@@ -264,14 +264,14 @@ export const WaveInterference2D: React.FC<WaveInterference2DProps> = ({
             x={(s2Svg.x + probeSvg.x) / 2 + 16}
             y={(s2Svg.y + probeSvg.y) / 2}
             fontSize={20}
-            color={theme.colors.success}
+            color={theme.colors.tones.success.ink}
             halo={halo}
           />
           <circle
             cx={probeSvg.x}
             cy={probeSvg.y}
             r={7}
-            fill={theme.colors.success}
+            fill={theme.colors.tones.success.ink}
             stroke={theme.colors.background}
             strokeWidth={2}
           />
@@ -280,7 +280,7 @@ export const WaveInterference2D: React.FC<WaveInterference2DProps> = ({
             x={probeSvg.x}
             y={probeSvg.y - 24}
             fontSize={22}
-            color={theme.colors.success}
+            color={theme.colors.tones.success.ink}
             halo={halo}
           />
         </g>
@@ -337,7 +337,7 @@ export const WaveInterference2D: React.FC<WaveInterference2DProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >

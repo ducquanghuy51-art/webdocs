@@ -89,7 +89,7 @@ export function FilterRibbon({
               <button
                 type="button"
                 onClick={() => onExampleTrackChange('all')}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                className={`px-3 py-1.5 rounded-full text-xs font-normal transition-colors ${
                   exampleTrack === 'all'
                     ? 'bg-slate-900 text-white font-semibold'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
@@ -110,7 +110,7 @@ export function FilterRibbon({
                     type="button"
                     title={EXAMPLE_TRACK_LABELS[trackId]}
                     onClick={() => onExampleTrackChange(trackId)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-normal transition-colors ${
                       active
                         ? 'bg-slate-900 text-white font-semibold'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
@@ -126,7 +126,7 @@ export function FilterRibbon({
               <button
                 type="button"
                 onClick={() => onLibraryFilterChange('all')}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                className={`px-3 py-1.5 rounded-full text-xs font-normal transition-colors ${
                   libraryFilter === 'all'
                     ? 'bg-slate-900 text-white font-semibold'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
@@ -146,7 +146,7 @@ export function FilterRibbon({
                     key={libId}
                     type="button"
                     onClick={() => onLibraryFilterChange(libId)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-normal transition-colors ${
                       active
                         ? 'bg-slate-900 text-white font-semibold'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
@@ -246,7 +246,7 @@ export function FilterRibbon({
                 aria-label="Lọc theo vai trò"
                 value={roleFilter}
                 onChange={(e) => onRoleFilterChange(e.target.value as RoleFilter)}
-                className="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-[11px] font-medium text-slate-700"
+                className="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-[11px] font-normal text-slate-700"
               >
                 <option value="all">Mọi vai trò</option>
                 {(Object.keys(ROLE_LABELS) as ShowcaseRole[]).map((role) => (
@@ -264,7 +264,7 @@ export function FilterRibbon({
                 onChange={(e) =>
                   onPackageFilterChange(e.target.value as PackageFilter)
                 }
-                className="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-[11px] font-medium text-slate-700"
+                className="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-[11px] font-normal text-slate-700"
               >
                 <option value="all">Mọi gói tương thích</option>
                 {(Object.keys(FAST_PACKAGE_LABELS) as FastPackageId[]).map(
@@ -314,7 +314,7 @@ export function FilterRibbon({
                   key={sub.id}
                   type="button"
                   onClick={() => onMathSubgroupFilterChange(sub.id)}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-normal transition-colors ${
                     active
                       ? 'bg-indigo-600 text-white font-semibold'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'

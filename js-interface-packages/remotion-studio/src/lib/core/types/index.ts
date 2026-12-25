@@ -1,9 +1,7 @@
 export type {
   VideoTheme,
-  PartialVideoTheme,
   VideoThemeEffects,
   VideoThemeElevationShadows,
-  VideoThemeLayout,
   VideoThemeMotion,
   MotionTimingProps,
 } from '../tokens';

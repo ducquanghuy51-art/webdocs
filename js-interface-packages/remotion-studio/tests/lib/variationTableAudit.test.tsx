@@ -5,7 +5,7 @@ import {
   it} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {
-  LIGHT_THEME,
+  VIDEO_THEMES,
   StaticFrameProvider,
   VideoThemeProvider,
 } from '@lib/core';
@@ -42,7 +42,7 @@ function parseSvgBoxes(html: string): Box2D[] {
 
 function renderTable(props: CalcVariationTableProps, frame = 300, light = false): string {
   return renderToStaticMarkup(
-    <VideoThemeProvider theme={light ? LIGHT_THEME : undefined}>
+    <VideoThemeProvider theme={light ? VIDEO_THEMES.editorial : undefined}>
       <StaticFrameProvider frame={frame}>
         <CalcVariationTable revealMode="all" {...props} />
       </StaticFrameProvider>
@@ -300,7 +300,7 @@ describe('CalcVariationTable Visual & Geometry Audit across 10 Function Families
     );
   });
 
-  it('10. Trigonometric function with long LaTeX labels on [0, 2pi] & LIGHT_THEME', () => {
+  it('10. Trigonometric function with long LaTeX labels on [0, 2pi] & VIDEO_THEMES.editorial', () => {
     const props: CalcVariationTableProps = {
       width: 980,
       nodes: [

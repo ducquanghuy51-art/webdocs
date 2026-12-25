@@ -41,7 +41,7 @@ export function MediaFrame({
         style={{
           width: '100%',
           aspectRatio,
-          borderRadius: theme.layout.radiusMd,
+          borderRadius: theme.radius.md,
           border: `1px solid ${theme.colors.border}`,
           backgroundColor: theme.colors.surface,
           overflow: 'hidden',
@@ -55,9 +55,9 @@ export function MediaFrame({
       {caption ? (
         <figcaption
           style={{
-            fontFamily: theme.typography.fontFamily,
+            fontFamily: theme.fonts.body,
             fontSize: 20,
-            color: theme.colors.textMuted,
+            color: theme.colors.textSecondary,
             textAlign: 'center',
           }}
         >

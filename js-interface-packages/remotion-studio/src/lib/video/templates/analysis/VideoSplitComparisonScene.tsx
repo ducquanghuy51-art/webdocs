@@ -56,24 +56,24 @@ export const VideoSplitComparisonScene: React.FC<VideoSplitComparisonSceneProps>
         <div
           style={{
             padding: 14,
-            borderRadius: theme.layout.radiusMd,
+            borderRadius: theme.radius.md,
             backgroundColor: theme.colors.accentSoft,
             border: `1px solid ${theme.colors.border}`,
           }}
         >
-          <div style={{ fontWeight: 800, color: theme.colors.textPrimary, fontSize: typeScale.cardHeading }}>{leftTitle}</div>
-          <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textSecondary }}>{leftBody}</div>
+          <div style={{ fontFamily: theme.fonts.display, fontWeight: theme.fonts.displayWeight, color: theme.colors.textPrimary, fontSize: typeScale.cardHeading }}>{leftTitle}</div>
+          <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>{leftBody}</div>
         </div>
         <div
           style={{
             padding: 14,
-            borderRadius: theme.layout.radiusMd,
+            borderRadius: theme.radius.md,
             backgroundColor: theme.colors.surfaceElevated,
             border: `1px solid ${theme.colors.border}`,
           }}
         >
-          <div style={{ fontWeight: 800, color: theme.colors.textPrimary, fontSize: typeScale.cardHeading }}>{rightTitle}</div>
-          <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textSecondary }}>{rightBody}</div>
+          <div style={{ fontFamily: theme.fonts.display, fontWeight: theme.fonts.displayWeight, color: theme.colors.textPrimary, fontSize: typeScale.cardHeading }}>{rightTitle}</div>
+          <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>{rightBody}</div>
         </div>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -87,10 +87,10 @@ export const VideoSplitComparisonScene: React.FC<VideoSplitComparisonSceneProps>
                 gridTemplateColumns: isPortrait ? '1fr' : '1fr 1.2fr 1.2fr',
                 gap: 12,
                 padding: '10px 14px',
-                borderRadius: theme.layout.radiusSm,
+                borderRadius: theme.radius.sm,
                 backgroundColor: theme.colors.surfaceElevated,
                 border: `1px solid ${theme.colors.border}`,
-                fontSize: theme.typography.captionSize,
+                fontSize: theme.textSizes.caption,
                 opacity: reveal.opacity,
                 transform: `translateY(${reveal.translateY}px)`,
               }}
@@ -103,7 +103,7 @@ export const VideoSplitComparisonScene: React.FC<VideoSplitComparisonSceneProps>
         })}
       </div>
       {overflowCount > 0 ? (
-        <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textMuted }}>
+        <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
           +{overflowCount} tiêu chí khác
         </div>
       ) : null}

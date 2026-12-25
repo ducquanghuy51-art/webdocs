@@ -95,8 +95,8 @@ export const StatGrowthRatePlot: React.FC<StatGrowthRatePlotProps> = ({
         y={36}
         fill={theme.colors.textPrimary}
         fontSize={22}
-        fontWeight={700}
-        fontFamily={theme.typography.fontFamily}
+        fontWeight={theme.fonts.displayWeight}
+        fontFamily={theme.fonts.display}
       >
         {title}
       </text>
@@ -109,18 +109,18 @@ export const StatGrowthRatePlot: React.FC<StatGrowthRatePlotProps> = ({
             width={170}
             height={32}
             rx={8}
-            fill={toRgba(theme.colors.success, 0.16)}
-            stroke={theme.colors.success}
+            fill={toRgba(theme.colors.tones.success.ink, 0.16)}
+            stroke={theme.colors.tones.success.ink}
             strokeWidth={1.5}
           />
           <text
             x={width - padRight - 85}
             y={39}
             textAnchor="middle"
-            fill={theme.colors.success}
+            fill={theme.colors.tones.success.ink}
             fontSize={14}
-            fontWeight={700}
-            fontFamily={theme.typography.monoFamily}
+            fontWeight={600}
+            fontFamily={theme.fonts.mono}
           >
             {cagrLabel}
           </text>
@@ -171,7 +171,7 @@ export const StatGrowthRatePlot: React.FC<StatGrowthRatePlotProps> = ({
               textAnchor="middle"
               fill={theme.colors.textSecondary}
               fontSize={14}
-              fontFamily={theme.typography.fontFamily}
+              fontFamily={theme.fonts.body}
             >
               {pt.label}
             </text>
@@ -180,10 +180,10 @@ export const StatGrowthRatePlot: React.FC<StatGrowthRatePlotProps> = ({
                 x={(toX(idx - 1) + cx) / 2}
                 y={(toY(prev!.value) + cy) / 2 - 12}
                 textAnchor="middle"
-                fill={pct >= 0 ? theme.colors.success : theme.colors.danger}
+                fill={pct >= 0 ? theme.colors.tones.success.ink : theme.colors.tones.danger.ink}
                 fontSize={14}
-                fontWeight={700}
-                fontFamily={theme.typography.monoFamily}
+                fontWeight={600}
+                fontFamily={theme.fonts.mono}
               >
                 {pct >= 0 ? `+${pct.toFixed(1)}%` : `${pct.toFixed(1)}%`}
               </text>

@@ -13,25 +13,6 @@ export interface VideoDomainVisualProps {
 export type RemotionDomainVisualProps = VideoDomainVisualProps;
 
 /**
- * Map Remotion VideoTheme names/modes to @webdocs/domain-visuals theme inputs.
- */
-export function resolveVideoDomainTheme(themeName?: string): VisualThemeInput {
-  switch (themeName) {
-    case 'light':
-    case 'remotion-light':
-      return 'remotion-light';
-    case 'paper':
-      return 'book-classic';
-    case 'chalkboard':
-    case 'contrast':
-    case 'dark':
-    case 'remotion-dark':
-    default:
-      return 'remotion-dark';
-  }
-}
-
-/**
  * Compute deterministic 0..1 animation progress from useSafeFrame().
  */
 export function useDomainVisualProgress(startFrame = 0, durationFrames = 24): number {
@@ -56,8 +37,5 @@ export function useResolvedVideoDomainContext(props: VideoDomainVisualProps): {
     startFrame: (props.startFrame ?? 0) + (props.beatDelayFrames ?? 0),
     durationFrames: props.durationFrames ?? 24,
   });
-  const theme: VisualThemeInput =
-    props.theme ??
-    resolveVideoDomainTheme(videoTheme.mode === 'light' ? 'light' : 'dark');
-  return {progress, theme, medium: 'video'};
+  return {progress, theme: props.theme ?? videoTheme.id, medium: 'video'};
 }

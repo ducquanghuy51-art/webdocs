@@ -4,11 +4,8 @@ import { useEffect, useState, type ReactNode } from "react";
 
 import type { BookDocument } from "../../schema/document";
 import { BookTheme } from "../../lib/book/themes/book-theme";
-import {
-  CLASSIC_THEMES,
-  isClassicThemeId,
-  type ClassicThemeId,
-} from "../../lib/book/themes/editorial/theme-root";
+import { useReaderPreferences } from "../../lib/core/preferences/preferences-store";
+import { BOOK_READING_MODES, DEFAULT_READING_MODE, type ReadingMode } from "../../lib/core/tokens";
 import {
   DESIGN_KEY,
   DESIGNS,
@@ -68,20 +65,22 @@ function useStoredChoice<T extends string>(
   return [choice, choose];
 }
 
-export function useThemeChoice() {
-  return useStoredChoice<ClassicThemeId>("mdx-books.theme", isClassicThemeId, "paper");
+/** Cùng một lựa chọn với "Tùy chọn đọc" trong bài. */
+export function useThemeChoice(): [ReadingMode, (theme: ReadingMode) => void] {
+  const { preferences, choose } = useReaderPreferences();
+  return [preferences?.theme ?? DEFAULT_READING_MODE, (theme) => choose({ theme })];
 }
 
 export function ThemeButtons({
   theme,
   onChoose,
 }: {
-  theme: ClassicThemeId;
-  onChoose: (theme: ClassicThemeId) => void;
+  theme: ReadingMode;
+  onChoose: (theme: ReadingMode) => void;
 }) {
   return (
     <div data-part="toolbar" role="group" aria-label="Chủ đề màu">
-      {CLASSIC_THEMES.map((item) => (
+      {BOOK_READING_MODES.map((item) => (
         <button
           key={item.id}
           type="button"

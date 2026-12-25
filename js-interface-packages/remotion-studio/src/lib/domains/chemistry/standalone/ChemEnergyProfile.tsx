@@ -96,7 +96,7 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
     reactants: labels?.reactants ?? 'Reactants',
     products: labels?.products ?? 'Products',
   };
-  const labelFontSize = Math.round(theme.typography.bodySize * 0.786);
+  const labelFontSize = Math.round(theme.textSizes.body * 0.786);
   const frame = useSafeFrame();
 
   const padLeft = 120;
@@ -252,7 +252,7 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -279,8 +279,8 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
         y={padTop - 32}
         fontSize={labelFontSize}
         fontWeight={600}
-        fontFamily={theme.typography.fontFamily}
-        fill={theme.colors.textMuted}
+        fontFamily={theme.fonts.body}
+        fill={theme.colors.textSecondary}
         textAnchor="start"
       >
         {resolvedLabels.yAxis}
@@ -290,8 +290,8 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
         y={height - padBottom + 46}
         fontSize={labelFontSize}
         fontWeight={600}
-        fontFamily={theme.typography.fontFamily}
-        fill={theme.colors.textMuted}
+        fontFamily={theme.fonts.body}
+        fill={theme.colors.textSecondary}
         textAnchor="middle"
       >
         {resolvedLabels.xAxis}
@@ -303,7 +303,7 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
         y1={yR}
         x2={peakX + 60}
         y2={yR}
-        stroke={theme.colors.textMuted}
+        stroke={theme.colors.textSecondary}
         strokeWidth={2}
         strokeDasharray="6 6"
         opacity={labelOpacity}
@@ -313,7 +313,7 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
         y1={peakY}
         x2={peakX + 60}
         y2={peakY}
-        stroke={theme.colors.textMuted}
+        stroke={theme.colors.textSecondary}
         strokeWidth={2}
         strokeDasharray="6 6"
         opacity={labelOpacity}
@@ -323,7 +323,7 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
         y1={yP}
         x2={xEnd}
         y2={yP}
-        stroke={theme.colors.textMuted}
+        stroke={theme.colors.textSecondary}
         strokeWidth={2}
         strokeDasharray="6 6"
         opacity={labelOpacity}
@@ -334,7 +334,7 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
         <path
           d={catPath}
           fill="none"
-          stroke={theme.colors.success}
+          stroke={theme.colors.tones.success.ink}
           strokeWidth={3.5}
           strokeDasharray="9 7"
           opacity={labelOpacity * 0.92}
@@ -355,13 +355,13 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
       {/* Intermediate markers */}
       {intermediateMarkers.map((im, iIdx) => (
         <g key={`im-${iIdx}`} opacity={labelOpacity}>
-          <circle cx={im.x} cy={im.y} r={5.5} fill={theme.colors.warning} />
+          <circle cx={im.x} cy={im.y} r={5.5} fill={theme.colors.tones.warning.ink} />
           <SvgLatex
             latex={im.label}
             x={im.x}
             y={im.y + 24}
             fontSize={20}
-            color={theme.colors.warning}
+            color={theme.colors.tones.warning.ink}
             halo
           />
         </g>
@@ -376,7 +376,7 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
             y1={peakY}
             x2={peakX + 36}
             y2={yR}
-            stroke={theme.colors.warning}
+            stroke={theme.colors.tones.warning.ink}
             strokeWidth={2.5}
           />
           <SvgLatex
@@ -384,7 +384,7 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
             x={peakX + 48}
             y={(peakY + yR) / 2}
             fontSize={21}
-            color={theme.colors.warning}
+            color={theme.colors.tones.warning.ink}
             anchor="start"
             halo
           />
@@ -396,7 +396,7 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
                 y1={toY(catalystActivationPeak)}
                 x2={peakX - 32}
                 y2={yR}
-                stroke={theme.colors.success}
+                stroke={theme.colors.tones.success.ink}
                 strokeWidth={2.4}
               />
               <SvgLatex
@@ -404,7 +404,7 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
                 x={peakX - 42}
                 y={(toY(catalystActivationPeak) + yR) / 2}
                 fontSize={20}
-                color={theme.colors.success}
+                color={theme.colors.tones.success.ink}
                 anchor="end"
                 halo
               />
@@ -417,7 +417,7 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
             y1={yR}
             x2={xEnd - 44}
             y2={yP}
-            stroke={deltaH < 0 ? theme.colors.danger : theme.colors.accent}
+            stroke={deltaH < 0 ? theme.colors.tones.danger.ink : theme.colors.accent}
             strokeWidth={2.5}
           />
           <SvgLatex
@@ -425,7 +425,7 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
             x={xEnd - 58}
             y={(yR + yP) / 2}
             fontSize={21}
-            color={deltaH < 0 ? theme.colors.danger : theme.colors.accent}
+            color={deltaH < 0 ? theme.colors.tones.danger.ink : theme.colors.accent}
             anchor="end"
             halo
           />
@@ -435,7 +435,7 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
             y={yR - 18}
             fontSize={labelFontSize}
             fontWeight={600}
-            fontFamily={theme.typography.fontFamily}
+            fontFamily={theme.fonts.body}
             fill={theme.colors.textPrimary}
             textAnchor="start"
           >
@@ -446,7 +446,7 @@ export const ChemEnergyProfile: React.FC<ChemEnergyProfileProps> = ({
             y={yP - 18}
             fontSize={labelFontSize}
             fontWeight={600}
-            fontFamily={theme.typography.fontFamily}
+            fontFamily={theme.fonts.body}
             fill={theme.colors.textPrimary}
             textAnchor="end"
           >
