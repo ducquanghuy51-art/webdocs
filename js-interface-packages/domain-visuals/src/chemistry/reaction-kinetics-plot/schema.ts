@@ -22,13 +22,14 @@ export const reactionKineticsPlotSchema: readonly DomainFieldSpec[] = [
   { name: 'rateConstantLabel', kind: 'string', required: false },
   { name: 'order', kind: 'number', required: false },
   { name: 'halfLife', kind: 'number', required: false },
+  { name: 'reactantCoefficient', kind: 'number', required: false },
   { name: 'timeUnit', kind: 'string', required: false },
 ];
 
 export function validateReactionKineticsPlot(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];
   if (!expectRecord(issues, input, '')) return issues;
-  expectKnownKeys(issues, input, '', ['series', 'rateConstantLabel', 'order', 'halfLife', 'timeUnit']);
+  expectKnownKeys(issues, input, '', ['series', 'rateConstantLabel', 'order', 'halfLife', 'reactantCoefficient', 'timeUnit']);
   if (expectList(issues, input.series, 'series', { max: MAX_SERIES })) {
     input.series.forEach((item, s) => {
       const path = `series[${s}]`;
@@ -50,6 +51,10 @@ export function validateReactionKineticsPlot(input: unknown): readonly ContractI
   }
   if (input.halfLife !== undefined && expectNumber(issues, input.halfLife, 'halfLife') && input.halfLife <= 0) {
     issues.push({ path: 'halfLife', message: 'Phải lớn hơn 0.' });
+  }
+  const coefficient = input.reactantCoefficient;
+  if (coefficient !== undefined && expectNumber(issues, coefficient, 'reactantCoefficient') && coefficient <= 0) {
+    issues.push({ path: 'reactantCoefficient', message: 'Phải lớn hơn 0.' });
   }
   for (const key of ['rateConstantLabel', 'timeUnit'] as const) {
     if (input[key] !== undefined) expectText(issues, input[key], key);
@@ -129,8 +134,8 @@ export const reactionKineticsPlotRules: readonly ScienceRule<ReactionKineticsPlo
   },
   {
     id: 'rate-constant-matches-half-life',
-    statementVi: 'Hằng số tốc độ khớp chu kì bán hủy: k = [A]₀/2t½ (bậc 0), k = ln2/t½ (bậc 1), k = 1/([A]₀t½) (bậc 2).',
-    check: ({ series, order, halfLife, rateConstantLabel, timeUnit = 's' }) => {
+    statementVi: 'Hằng số tốc độ khớp chu kì bán hủy, với a là hệ số tỉ lượng của A: k = [A]₀/(2a·t½) (bậc 0), k = ln2/(a·t½) (bậc 1), k = 1/(a[A]₀t½) (bậc 2).',
+    check: ({ series, order, halfLife, reactantCoefficient, rateConstantLabel, timeUnit = 's' }) => {
       const written = rateConstantLabel === undefined ? undefined : parseRateConstant(rateConstantLabel.normalize('NFC'));
       if (!written || order === undefined) return [];
       const fail = (message: string) => [{ path: 'rateConstantLabel', message }];
@@ -149,7 +154,7 @@ export const reactionKineticsPlotRules: readonly ScienceRule<ReactionKineticsPlo
       // Nhãn ghi đơn vị thời gian khác của hình thì đổi về đơn vị của hình.
       const figureSeconds = secondsPer(timeUnit);
       const value = dimension && figureSeconds ? (written.value * figureSeconds) / dimension.seconds : written.value;
-      const expected = rateConstant(order, initial, period);
+      const expected = rateConstant(order, initial, period, reactantCoefficient);
       return Math.abs(value - expected) <= expected * DATA_TOLERANCE
         ? []
         : fail(

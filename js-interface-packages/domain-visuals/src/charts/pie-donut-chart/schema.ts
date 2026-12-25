@@ -57,7 +57,7 @@ const checkAngles: ScienceRule<PieDonutChartData>['checkDrawing'] = (drawing, { 
 export const pieDonutChartScienceRules: readonly ScienceRule<PieDonutChartData>[] = [
   {
     id: 'parts-of-whole',
-    statementVi: 'Tổng dương, góc mỗi lát tỉ lệ với giá trị, phần trăm cộng đúng 100.',
+    statementVi: 'Tổng dương, góc mỗi lát tỉ lệ với giá trị, phần trăm làm tròn cộng đúng 100 (các lát bằng nhau hết thì ghi cùng một số).',
     check: ({ slices }) =>
       slices.some((slice) => slice.value > 0) ? [] : [{ path: 'slices', message: 'Cần ít nhất một giá trị lớn hơn 0.' }],
     checkDrawing: checkAngles,

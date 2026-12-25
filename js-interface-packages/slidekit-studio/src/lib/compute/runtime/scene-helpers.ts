@@ -11,7 +11,7 @@ import {
   adaptMechanicsForcesToProps,
   adaptOrganicMoleculeToProps,
   adaptStatsRegressionToScatterProps,
-  adaptStatsSummaryToBoxGroup,
+  adaptDatasetToBoxGroup,
   adaptThermoCycleToProps,
   adaptVariationModelToProps,
 } from '@webdocs/domain-visuals/adapters';
@@ -81,7 +81,7 @@ export function convertFastTableToBlockData(table: FastTable | FastTableData): {
 export const SLIDE_DOMAIN_ADAPTERS = {
   variation: adaptVariationModelToProps,
   domainNumberLine: adaptDomainToNumberLineProps,
-  statsBoxGroup: adaptStatsSummaryToBoxGroup,
+  statsBoxGroup: adaptDatasetToBoxGroup,
   statsScatter: adaptStatsRegressionToScatterProps,
   bohrConfig: adaptBohrConfigToProps,
   bohrLevels: adaptBohrLevelsToEnergyProps,

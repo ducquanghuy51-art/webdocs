@@ -10,7 +10,7 @@ export function describeNumberLine({ min, max, intervals = [], points = [] }: Nu
   };
   const sentences = [`Trục số từ ${formatNumberVi(min)} đến ${formatNumberVi(max)}.`];
   if (intervals.length > 0) {
-    sentences.push(`Tô ${intervals.map((interval) => nameOf(interval.label, intervalNotation(interval), /^\s*[[(].*;/.test(interval.label ?? ''))).join(' và ')}.`);
+    sentences.push(`Tô ${intervals.map((interval) => nameOf(interval.label, intervalNotation(interval), /^\s*[[(].*;/.test(interval.label ?? ''))).join(' và ')}; phần còn lại gạch chéo.`);
   }
   if (points.length > 0) {
     const list = points.map(({ value, label, hollow }) => `${nameOf(label, formatNumberVi(value), /\d/.test(label ?? '') && parseMathValue((label ?? '').replace(/^.*=/, '')) !== undefined)}${hollow ? ' (không lấy)' : ''}`);
