@@ -14,7 +14,7 @@ import { formatNumber } from '../shared/number.js';
 import { equivalenceVolumeMl, slopesAround, titrationPh } from './model.js';
 import { TITRATION_KINDS, type TitrationBenchData } from './types.js';
 
-export const titrationBenchFieldSpecs: readonly DomainFieldSpec[] = [
+export const titrationBenchSchema: readonly DomainFieldSpec[] = [
   { name: 'setup', kind: 'object', required: false },
   { name: 'points', kind: 'array', required: false },
   { name: 'equivalencePoint', kind: 'object', required: false },

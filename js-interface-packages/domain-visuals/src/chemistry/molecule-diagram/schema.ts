@@ -15,7 +15,7 @@ import { markScripts } from '../shared/chem-notation.js';
 import { ELEMENT_SYMBOLS } from '../shared/elements.js';
 import type { MoleculeAtomNode, MoleculeDiagramData } from './types.js';
 
-export const moleculeDiagramFieldSpecs: readonly DomainFieldSpec[] = [
+export const moleculeDiagramSchema: readonly DomainFieldSpec[] = [
   { name: 'atoms', kind: 'array', required: true },
   { name: 'bonds', kind: 'array', required: true },
 ];
