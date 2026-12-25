@@ -11,6 +11,8 @@
     "cloud:setup": "node scripts/cloud-workspace.mjs setup",
     "cloud:check": "node scripts/cloud-workspace.mjs check",
     "cloud:smoke": "node scripts/cloud-smoke.mjs",
+    "interface:check": "node scripts/verify-interface-symmetry.mjs",
+    "interface:test": "node --test \"scripts/verify-interface/tests/*.test.mjs\"",
     "verify:interface-symmetry": "node scripts/verify-interface-symmetry.mjs",
     "dev": "node scripts/dev.mjs",
     "portal": "node scripts/portal.mjs",
