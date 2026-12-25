@@ -4,6 +4,7 @@ Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay 
 
 ## Chưa đóng gói: một nguồn màu cho bốn theme, kiểu đọc "Màn hình" (plan-087 T4)
 - **Phá vỡ:** bỏ `ClassicTheme`, `CLASSIC_THEMES`, `isClassicThemeId`, `ClassicThemeId`. Cách chuyển: `BookTheme` (`book={{}}` cho trang không thuộc cuốn nào), `BOOK_READING_MODES`, `isReadingMode`, `ReadingMode`.
+- **Phá vỡ:** bỏ `BOOK_TO_DOMAIN_THEME`; hình chuyên ngành nhận thẳng tên theme của sách.
 - **Phá vỡ:** `BookThemeProvider` không còn đặt biến `--book-*` trong `style`; nhận `mode` là kiểu đọc. `resolveBookTheme` trả về tham chiếu biến CSS, không còn mã màu.
 - **Đổi hiển thị:** `modern`, `blueprint`, `chalkboard` mở nền tối; `BookTheme` không khai `theme` thì dùng `screen`. Bản in luôn là bản giấy. `paper` của `editorial` đổi nền từ ngà sang trắng ấm; nền ngà nay là `screen`.
 - Màu, phông sinh từ `@webdocs/scene-renderer/theme` (`npm run themes:css`).
