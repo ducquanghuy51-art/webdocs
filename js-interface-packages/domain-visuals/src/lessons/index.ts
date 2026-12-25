@@ -274,10 +274,10 @@ export const CANONICAL_UNIFIED_LESSONS: readonly UnifiedLessonSpec[] = [
         videoStartFrame: 24,
         videoDurationFrames: 24,
         data: {
-          columns: ['step', 'lo', 'hi'],
+          columns: ['lo', 'hi'],
           steps: [
-            { step: 1, values: { step: 1, lo: 0, hi: 7 } },
-            { step: 2, values: { step: 2, lo: 4, hi: 7 } },
+            { step: 1, values: { lo: 0, hi: 7 } },
+            { step: 2, values: { lo: 4, hi: 7 } },
           ],
         },
       },

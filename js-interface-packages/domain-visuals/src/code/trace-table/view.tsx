@@ -1,123 +1,131 @@
-import type { FC } from 'react';
-import { clampProgress, resolveVisualTheme } from '../../theme.js';
-import type { TraceTableViewProps } from './types.js';
+import type { CSSProperties } from 'react';
+import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
+import { CodeFrame } from '../shared/frame.js';
+import { fitMonoBlock, monoColumns } from '../shared/layout.js';
+import { traceTableProfile } from './catalog.js';
+import type { TraceTableData } from './types.js';
+
+/** Giá trị dài hơn mức này được phép ngắt giữa chừng; ngắn hơn thì giữ liền để số không bị chẻ. */
+const UNBROKEN_CHARS = 14;
+const STEP_HEADING = 'Bước';
 
 /**
  * Pure React/HTML booktabs algorithm execution trace table highlighting active row & changed cells.
  */
-export const TraceTableView: FC<TraceTableViewProps> = ({
+function DrawTraceTable({
   columns,
   steps,
-  theme,
-  edition,
-  medium,
+  theme: t,
   progress,
-  width = 640,
+  width,
   title,
   className,
-}) => {
-  const t = resolveVisualTheme({ theme, edition, medium });
-  const p = clampProgress(progress);
-  const visibleCount = Math.max(1, Math.round(steps.length * p));
+  description,
+}: TraceTableData & DomainVisualDrawProps) {
+  const visibleCount = Math.max(1, Math.round(steps.length * progress));
   const visibleSteps = steps.slice(0, visibleCount);
+  const padX = t.spacing[12];
+  const widest = (texts: readonly string[]) => Math.max(...texts.map(monoColumns));
+  const tableColumns =
+    widest([STEP_HEADING, ...steps.map((row) => String(row.step))]) +
+    columns.reduce((sum, column) => sum + widest([column, ...steps.map((row) => String(row.values[column]))]), 0);
+  const fit = fitMonoBlock(
+    t,
+    t.textSizes.code,
+    tableColumns,
+    () => (columns.length + 1) * 2 * padX + t.stroke.emphasis,
+    width,
+  );
+  const rule = `${t.stroke.primary}px solid ${t.colors.axis}`;
+  const cell = (text: string): CSSProperties => ({
+    padding: `${t.spacing[8]}px ${padX}px`,
+    textAlign: 'left',
+    verticalAlign: 'top',
+    whiteSpace: 'pre-wrap',
+    overflowWrap: monoColumns(text) > UNBROKEN_CHARS ? 'anywhere' : 'normal',
+  });
 
   return (
-    <div
-      className={className}
-      data-domain-code="trace-table"
-      style={{
-        width,
-        maxWidth: '100%',
-        background: t.colors.surface,
-        border: `1px solid ${t.colors.grid}`,
-        borderRadius: 12,
-        overflow: 'hidden',
-        fontFamily: t.fonts.body,
-        color: t.colors.textPrimary,
-      }}
-    >
-      {title ? (
-        <div
+    <CodeFrame kind="trace-table" theme={t} width={fit.width} description={description} title={title} className={className}>
+      <div style={{ overflowX: 'auto' }}>
+        <table
           style={{
-            padding: '10px 14px',
-            background: t.colors.background,
-            fontSize: 13.5,
-            fontWeight: 700,
+            width: '100%',
+            margin: 0,
+            borderCollapse: 'collapse',
+            fontFamily: t.fonts.mono,
+            fontSize: fit.size,
+            lineHeight: t.lineHeights.code,
+            color: t.colors.textPrimary,
+            borderBottom: rule,
           }}
         >
-          {title}
-        </div>
-      ) : null}
-      <table
-        style={{
-          width: '100%',
-          borderCollapse: 'collapse',
-          fontSize: 13,
-          borderTop: `2px solid ${t.colors.axis}`,
-          borderBottom: `2px solid ${t.colors.axis}`,
-          fontVariantNumeric: 'tabular-nums',
-        }}
-      >
-        <thead>
-          <tr style={{ background: t.colors.background, borderBottom: `1.5px solid ${t.colors.axis}` }}>
-            <th style={{ padding: '8px 12px', textAlign: 'left', color: t.colors.textSecondary, fontWeight: 700 }}>
-              Bước
-            </th>
-            {columns.map((col) => (
-              <th key={col} style={{ padding: '8px 12px', textAlign: 'left', color: t.colors.textPrimary, fontFamily: t.fonts.mono, fontWeight: 700 }}>
-                {col}
+          <thead data-part="columns" style={{ display: 'table-header-group' }}>
+            <tr style={{ background: t.colors.surfaceElevated, borderBottom: rule }}>
+              <th scope="col" style={{ ...cell(STEP_HEADING), fontFamily: t.fonts.body, fontWeight: 600, color: t.colors.textSecondary }}>
+                {STEP_HEADING}
               </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {visibleSteps.map((row, idx) => {
-            const isActive = idx === visibleSteps.length - 1;
-            const prevRow = idx > 0 ? visibleSteps[idx - 1] : undefined;
-            return (
-              <tr
-                key={`tr-${idx}`}
-                data-active-step={isActive ? 'true' : undefined}
-                style={{
-                  borderBottom: idx < visibleSteps.length - 1 ? `1px solid ${t.colors.grid}` : 'none',
-                  background: isActive ? `${t.colors.accent}12` : 'transparent',
-                }}
-              >
-                <td
+              {columns.map((column) => (
+                <th key={column} scope="col" style={{ ...cell(column), fontWeight: 600 }}>
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {visibleSteps.map((row, idx) => {
+              const isActive = idx === visibleSteps.length - 1;
+              const previous = visibleSteps[idx - 1];
+              return (
+                <tr
+                  key={idx}
+                  data-part={isActive ? 'active-row' : 'row'}
+                  data-active-step={isActive ? 'true' : undefined}
                   style={{
-                    padding: '7px 12px',
-                    fontFamily: t.fonts.mono,
-                    color: isActive ? t.colors.accent : t.colors.textSecondary,
-                    fontWeight: 700,
+                    breakInside: 'avoid',
+                    borderBottom: isActive ? 'none' : `${t.stroke.grid}px solid ${t.colors.borderSubtle}`,
+                    background: isActive ? t.colors.accentSoft : 'transparent',
                   }}
                 >
-                  {row.step}
-                </td>
-                {columns.map((col) => {
-                  const val = String(row.values[col] ?? '');
-                  const prevVal = prevRow ? String(prevRow.values[col] ?? '') : val;
-                  const changed = Boolean(prevRow && val !== prevVal);
-                  return (
-                    <td
-                      key={`${idx}-${col}`}
-                      data-changed={changed ? 'true' : undefined}
-                      style={{
-                        padding: '7px 12px',
-                        fontFamily: t.fonts.mono,
-                        fontWeight: changed ? 700 : 400,
-                        color: changed ? t.colors.highlight : t.colors.textPrimary,
-                        background: changed ? `${t.colors.highlight}18` : 'transparent',
-                      }}
-                    >
-                      {val}
-                    </td>
-                  );
-                })}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+                  <th
+                    scope="row"
+                    style={{
+                      ...cell(String(row.step)),
+                      fontWeight: 600,
+                      color: isActive ? t.colors.accent : t.colors.textSecondary,
+                      boxShadow: isActive ? `inset ${t.stroke.emphasis}px 0 0 ${t.colors.accent}` : undefined,
+                    }}
+                  >
+                    {row.step}
+                  </th>
+                  {columns.map((column) => {
+                    const value = String(row.values[column]);
+                    const changed = previous !== undefined && value !== String(previous.values[column]);
+                    return (
+                      <td
+                        key={column}
+                        data-value=""
+                        data-changed={changed ? 'true' : undefined}
+                        style={{
+                          ...cell(value),
+                          // Gạch chân ô để còn phân biệt được khi in xám.
+                          boxShadow: changed ? `inset 0 -${t.stroke.primary}px 0 ${t.colors.highlight}` : undefined,
+                          background: changed ? t.colors.highlightSoft : undefined,
+                          fontWeight: changed ? 600 : 400,
+                        }}
+                      >
+                        {value}
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </CodeFrame>
   );
-};
+}
+
+export const TraceTableView = defineDomainVisualView(traceTableProfile, DrawTraceTable);
