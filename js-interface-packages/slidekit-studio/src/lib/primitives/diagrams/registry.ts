@@ -194,9 +194,9 @@ export const connectorAnnotationEntry: PrimitiveRegistryEntry<any> = {
   defaultProps: {
     width: 540,
     height: 180,
-    from: { x: 90, y: 130 },
-    to: { x: 400, y: 60 },
-    title: 'Giá trị tăng dần',
+    from: { x: 122, y: 90 },
+    to: { x: 434, y: 90 },
+    title: 'Biến đổi',
   } satisfies SlideConnectorAnnotationProps,
   buildJsxSnippet: (props: SlideConnectorAnnotationProps) => jsx('SlideConnectorAnnotation', props),
   buildMdxSnippet: (props: SlideConnectorAnnotationProps) => jsx('SlideConnectorAnnotation', props),

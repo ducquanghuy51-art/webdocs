@@ -125,7 +125,7 @@ export function SlideLiveFormulaInspector({
             {title && (
               <h3
                 style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.display }}
-                className="text-[14px] font-semibold tracking-[-0.01em] truncate"
+                className="text-[14px] font-semibold tracking-[-0.01em] leading-tight"
               >
                 {title}
               </h3>
@@ -139,7 +139,7 @@ export function SlideLiveFormulaInspector({
             {!effectivePrintMode && (
               <>
                 <span aria-hidden="true">·</span>
-                <span>Di chuột hoặc bấm ký hiệu</span>
+                <span>Bấm ký hiệu</span>
               </>
             )}
           </div>

@@ -139,7 +139,7 @@ export function SlideArchitectureNodeCanvas({
                 y={15}
                 textAnchor="middle"
                 fill={theme.colors.textSecondary}
-                fontSize="14"
+                fontSize="12"
                 fontWeight="600"
                 fontFamily={theme.fonts.mono}
               >
@@ -223,7 +223,7 @@ export function SlideArchitectureNodeCanvas({
                   stroke={theme.colors.surface}
                   strokeWidth="3.5"
                   paintOrder="stroke"
-                  fontSize="14"
+                  fontSize="12"
                   fontWeight="600"
                   fontFamily={theme.fonts.mono}
                 >
@@ -287,7 +287,7 @@ export function SlideArchitectureNodeCanvas({
                 y={node.y + (node.subtitle ? 19 : 26)}
                 textAnchor="middle"
                 fill={theme.colors.textPrimary}
-                fontSize="14"
+                fontSize="12"
                 fontWeight="600"
               >
                 {node.label}
@@ -298,7 +298,7 @@ export function SlideArchitectureNodeCanvas({
                   y={node.y + 33}
                   textAnchor="middle"
                   fill={theme.colors.textSecondary}
-                  fontSize="14"
+                  fontSize="12"
                   fontFamily={theme.fonts.mono}
                 >
                   {node.subtitle}

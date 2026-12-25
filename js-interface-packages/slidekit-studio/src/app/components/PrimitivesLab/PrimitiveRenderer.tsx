@@ -281,7 +281,7 @@ export function PrimitiveRenderer({
             {['Đầu vào', 'Đầu ra'].map((name) => (
               <div
                 key={name}
-                style={{ backgroundColor: theme.colors.surfaceElevated, border: `1px solid ${theme.colors.border}`, borderRadius: theme.radius.md, fontSize: theme.textSizes.body }}
+                style={{ backgroundColor: theme.colors.surfaceElevated, border: `1px solid ${theme.colors.border}`, borderRadius: theme.radius.md, color: theme.colors.textPrimary, fontSize: theme.textSizes.body }}
                 className="px-6 py-4 font-semibold"
               >
                 {name}
