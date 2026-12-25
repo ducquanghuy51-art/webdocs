@@ -1,16 +1,23 @@
-import { resolveUnifiedTheme } from '@webdocs/scene-renderer';
 import { DEFAULT_THEME_ID, type CanonicalThemeId } from '@webdocs/scene-renderer/theme';
-import type { getTheme, THEME_IDS } from 'fastcalc/themes';
+import { contrastRatio, getTheme, type THEME_IDS } from 'fastcalc/themes';
 
 export type FastThemeId = (typeof THEME_IDS)[number];
 export type FastThemeSpec = ReturnType<typeof getTheme>;
 
+/** Theme gần nhất trong các gói `fast*`, vì các gói này có bảng màu riêng. */
+const FAST_THEMES: Readonly<Record<CanonicalThemeId, FastThemeId>> = {
+  editorial: 'manuscript-parchment',
+  modern: 'obsidian-glass',
+  blueprint: 'blueprint-cad',
+  chalkboard: 'chalkboard-atelier',
+};
+
 export function resolveFastThemeId(theme: CanonicalThemeId = DEFAULT_THEME_ID): FastThemeId {
-  return resolveUnifiedTheme(theme).fastThemeId;
+  return FAST_THEMES[theme];
 }
 
 export function getSlideFastThemeSpec(theme: CanonicalThemeId = DEFAULT_THEME_ID): FastThemeSpec {
-  return resolveUnifiedTheme(theme).spec;
+  return getTheme(resolveFastThemeId(theme));
 }
 
 export function checkSlideFastThemeContrast(theme: CanonicalThemeId): {
@@ -18,10 +25,7 @@ export function checkSlideFastThemeContrast(theme: CanonicalThemeId): {
   ratio: number;
   passesAa: boolean;
 } {
-  const res = resolveUnifiedTheme(theme);
-  return {
-    themeId: res.fastThemeId,
-    ratio: res.contrastRatio,
-    passesAa: res.passesWcagAa,
-  };
+  const { ink, canvas } = getSlideFastThemeSpec(theme).slots;
+  const ratio = contrastRatio(ink, canvas);
+  return { themeId: resolveFastThemeId(theme), ratio: Number(ratio.toFixed(2)), passesAa: ratio >= 4.5 };
 }

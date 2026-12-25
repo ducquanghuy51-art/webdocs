@@ -5,7 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/lib/index.ts",
-    "./fonts.css": "./src/lib/fonts.css"
+    "./fonts.css": "./src/lib/core/tokens/fonts.css"
   },
   "scripts": {
     "dev": "vite --port=3101 --host=0.0.0.0",

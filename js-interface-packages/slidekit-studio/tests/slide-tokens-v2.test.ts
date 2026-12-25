@@ -7,7 +7,7 @@ import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { CANONICAL_THEME_IDS, resolveSlideTheme } from '../src/lib/core/tokens';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const FONT_CSS = path.join(ROOT, 'src/lib/fonts.css');
+const FONT_CSS = path.join(ROOT, 'src/lib/core/tokens/fonts.css');
 
 function sourceFiles(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

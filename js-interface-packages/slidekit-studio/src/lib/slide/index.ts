@@ -57,14 +57,6 @@ export {
   SlideCompilerError,
 } from './compiler';
 export {
-  resolveSlideTheme,
-  SlideThemeProvider,
-  useSlideTheme,
-  CANONICAL_THEME_IDS,
-  type CanonicalThemeId,
-  type SlideThemeProviderProps,
-} from '../core/tokens';
-export {
   SLIDE_PURPOSES,
   SLIDE_REGISTRY,
   SLIDE_TEMPLATE_REGISTRY,

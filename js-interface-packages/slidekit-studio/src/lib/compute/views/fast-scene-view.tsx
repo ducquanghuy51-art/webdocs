@@ -4,11 +4,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import {
   UnifiedSceneView,
-  type InterfaceThemeName,
   type SceneIR,
   type ScenePlaybackState,
   FastComputeErrorBox,
-  type ThemeId,
 } from '@webdocs/scene-renderer';
 import { useSlideStep } from '../../core/state/StepContext';
 import { extractInteractiveSceneMetadata } from '../runtime/scene-helpers';
@@ -27,7 +25,7 @@ export interface FastSceneViewProps {
   /** 2D canvas draw callback when `renderer="canvas"`. */
   draw?: (ctx: CanvasRenderingContext2D, size: { width: number; height: number }) => void;
   /** Mặc định theo theme của slide. */
-  theme?: CanonicalThemeId | InterfaceThemeName | ThemeId;
+  theme?: CanonicalThemeId;
   playback?: ScenePlaybackState;
   visibleLayerCount?: number;
   stepIndex?: number;

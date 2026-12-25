@@ -1,12 +1,1 @@
-{
-  "js-interface-packages/slidekit-studio/src/lib/primitives/code/registry.ts": {"lạ kinetic":3,"thiếu chalkboard":3,"thiếu modern":3},
-  "js-interface-packages/slidekit-studio/src/lib/primitives/diagrams/registry.ts": {"lạ kinetic":7,"thiếu chalkboard":7,"thiếu modern":7},
-  "js-interface-packages/slidekit-studio/src/lib/primitives/effects/registry.ts": {"lạ kinetic":1,"thiếu chalkboard":1,"thiếu modern":1},
-  "js-interface-packages/slidekit-studio/src/lib/primitives/media/registry.ts": {"lạ kinetic":3,"thiếu chalkboard":3,"thiếu modern":3},
-  "js-interface-packages/slidekit-studio/src/lib/primitives/overlays/registry.ts": {"lạ kinetic":5,"thiếu chalkboard":5,"thiếu modern":5},
-  "js-interface-packages/slidekit-studio/src/lib/primitives/shared/charts/registry.ts": {"lạ kinetic":7,"thiếu chalkboard":7,"thiếu modern":7},
-  "js-interface-packages/slidekit-studio/src/lib/primitives/shared/tokens.ts": {"lạ kinetic":1,"thiếu chalkboard":1,"thiếu modern":1},
-  "js-interface-packages/slidekit-studio/src/lib/primitives/signatures/registry.ts": {"lạ kinetic":3,"thiếu chalkboard":4,"thiếu modern":4},
-  "js-interface-packages/slidekit-studio/src/lib/primitives/surfaces/registry.ts": {"lạ kinetic":4,"thiếu chalkboard":4,"thiếu modern":4},
-  "js-interface-packages/slidekit-studio/src/lib/primitives/typography/registry.ts": {"lạ kinetic":2,"thiếu chalkboard":2,"thiếu modern":2}
-}
+{}

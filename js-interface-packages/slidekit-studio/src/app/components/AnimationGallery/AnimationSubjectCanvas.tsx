@@ -18,10 +18,11 @@ import {
   type BuildOrderItemInput,
   type KineticTextMode,
 } from '../../../lib';
-import type {
-  AnimationBackdropId,
-  AnimationSubjectId,
-  BuildOrderDemoTrack,
+import {
+  ANIMATION_BACKDROP_OPTIONS,
+  type AnimationBackdropId,
+  type AnimationSubjectId,
+  type BuildOrderDemoTrack,
 } from './galleryUtils';
 
 export interface AnimationSubjectCanvasProps {
@@ -94,7 +95,7 @@ function getBackdropTokens(
 
   if (backdrop === 'blueprint-studio') {
     return {
-      rootClass: 'blueprint-grid bg-[#f4f6f9] text-slate-900',
+      rootClass: 'blueprint-grid text-slate-900',
       cardClass: 'bg-white/95 border border-slate-300 text-slate-900',
       subtleCardClass: 'bg-white/80 border border-slate-300/80 text-slate-700',
       headingClass: 'font-sans tracking-[-0.025em] text-slate-950',
@@ -155,6 +156,9 @@ function AnimationSubject({
     () => getBackdropTokens(backdrop, config.accentColor),
     [backdrop, config.accentColor],
   );
+  const backdropStyle = {
+    backgroundColor: ANIMATION_BACKDROP_OPTIONS.find((option) => option.id === backdrop)?.swatchHex,
+  };
 
   const effectiveConfig = useMemo<AnimationRuntimeConfig>(
     () => ({
@@ -188,6 +192,7 @@ function AnimationSubject({
         className={`w-full h-full relative overflow-hidden p-14 flex flex-col justify-between ${tokens.rootClass}`}
         data-stage-mode="build-order-timeline"
         data-backdrop={backdrop}
+        style={backdropStyle}
       >
         {/* Top Lecture Chrome */}
         <div
@@ -340,6 +345,7 @@ function AnimationSubject({
       data-stage-subject={subject}
       data-stage-animation={animation}
       data-backdrop={backdrop}
+      style={backdropStyle}
     >
       {/* Top Minimal Slide Header */}
       <div

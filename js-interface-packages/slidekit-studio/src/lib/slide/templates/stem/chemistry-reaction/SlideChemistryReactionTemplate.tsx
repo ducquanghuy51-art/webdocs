@@ -195,14 +195,14 @@ export function SlideChemistryReactionTemplate(props: SlideChemistryReactionTemp
                   transition={{ duration: instant ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }}
                 />
                 {geom.catalyzedPath && (
-                  <path d={geom.catalyzedPath} fill="none" stroke="#0F766E" strokeWidth="2" strokeDasharray="6 4" />
+                  <path d={geom.catalyzedPath} fill="none" stroke="var(--theme-tone-success-ink)" strokeWidth="2" strokeDasharray="6 4" />
                 )}
-                <line x1={geom.eaArrowX} y1={geom.reactantsY} x2={geom.eaArrowX} y2={geom.peakY} stroke="#9F1239" strokeWidth="1.6" />
-                <text x={geom.eaArrowX - 8} y={(geom.reactantsY + geom.peakY) / 2 + 4} textAnchor="end" fill="#9F1239" fontSize="11" fontWeight="700" fontFamily="var(--theme-font-mono)">
+                <line x1={geom.eaArrowX} y1={geom.reactantsY} x2={geom.eaArrowX} y2={geom.peakY} stroke="var(--theme-tone-danger-ink)" strokeWidth="1.6" />
+                <text x={geom.eaArrowX - 8} y={(geom.reactantsY + geom.peakY) / 2 + 4} textAnchor="end" fill="var(--theme-tone-danger-ink)" fontSize="11" fontWeight="700" fontFamily="var(--theme-font-mono)">
                   {merged.energy.eaLabel}
                 </text>
-                <line x1={geom.deltaHArrowX} y1={geom.reactantsY} x2={geom.deltaHArrowX} y2={geom.productsY} stroke="#0F766E" strokeWidth="1.8" />
-                <text x={geom.deltaHArrowX - 8} y={(geom.reactantsY + geom.productsY) / 2 + 4} textAnchor="end" fill="#0F766E" fontSize="11" fontWeight="700" fontFamily="var(--theme-font-mono)">
+                <line x1={geom.deltaHArrowX} y1={geom.reactantsY} x2={geom.deltaHArrowX} y2={geom.productsY} stroke="var(--theme-tone-success-ink)" strokeWidth="1.8" />
+                <text x={geom.deltaHArrowX - 8} y={(geom.reactantsY + geom.productsY) / 2 + 4} textAnchor="end" fill="var(--theme-tone-success-ink)" fontSize="11" fontWeight="700" fontFamily="var(--theme-font-mono)">
                   {merged.energy.deltaHLabel}
                 </text>
                 <text x="54" y={geom.reactantsY - 9} fill="var(--theme-text-primary)" fontSize="11.5" fontWeight="700" fontFamily="var(--theme-font-mono)">

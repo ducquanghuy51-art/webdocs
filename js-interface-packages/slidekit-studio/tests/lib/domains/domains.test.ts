@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { resolveVisualTokens } from '@webdocs/domain-visuals/theme';
+import { contrastRatio } from 'fastcalc/themes';
 import {
   SlideVariationTable,
   SlideSignTable,
@@ -33,15 +33,15 @@ import {
   SlideBarChart,
   SlideLineChart,
 } from '../../../src/lib/domains/index';
-import { CANONICAL_THEME_IDS } from '../../../src/lib/core/tokens';
+import { CANONICAL_THEME_IDS, resolveSlideTheme } from '../../../src/lib/core/tokens';
 
-test('all 4 slide themes give WCAG AA compliant visual tokens', () => {
+test('all 4 slide themes give WCAG AA compliant text colors', () => {
   for (const theme of CANONICAL_THEME_IDS) {
-    const tokens = resolveVisualTokens(theme);
-    assert.ok(
-      tokens.passesWcagAa && tokens.contrastRatio >= 4.5,
-      `Theme ${theme} failed WCAG AA: ${tokens.contrastRatio}`,
-    );
+    const { textPrimary, textSecondary, background } = resolveSlideTheme(theme).colors;
+    for (const ink of [textPrimary, textSecondary]) {
+      const ratio = contrastRatio(ink, background);
+      assert.ok(ratio >= 4.5, `Theme ${theme} failed WCAG AA: ${ink} = ${ratio}`);
+    }
   }
 });
 
