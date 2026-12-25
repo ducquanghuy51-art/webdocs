@@ -1,115 +1,95 @@
-import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTheme } from '../../theme.js';
-import { SvgMathLabel } from '../../math-label.js';
-import { formatScientificText } from '../../geometry-utils.js';
-import { SvgFrame } from '../../svg-frame.js';
-import type { EnergyLevelViewProps } from './types.js';
+import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
+import { ArrowMarker, SvgFrame, useSvgId } from '../../svg-frame.js';
+import { Arrow } from '../shared/arrow.js';
+import { QuantityLabel } from '../shared/quantity-label.js';
+import { energyLevelProfile } from './catalog.js';
+import { layoutEnergyLevel } from './layout.js';
+import { SCALE_NOTE, energyText, isEmission } from './model.js';
+import type { EnergyLevelData } from './types.js';
 
-/**
- * Pure SVG quantized energy level diagram with optional transition arrows.
- */
-export const EnergyLevelView: FC<EnergyLevelViewProps> = ({
+/** Giản đồ mức năng lượng: vạch theo thang eV, mũi tên cho chuyển dời phát xạ và hấp thụ. */
+function EnergyLevelDrawing({
   levels,
   transitions = [],
   theme,
-  edition,
-  progress,
+  progress: p,
   width = 480,
   height = 320,
   title,
   className,
-  idPrefix,
-  medium,
-  latexMode = 'none',
-}) => {
-  const t = resolveVisualTheme({ theme, edition, medium });
-  const p = clampProgress(progress);
-  const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const arrowId = `${idPrefix ?? 'el'}-arrow-${reactId}`;
-
-  const padTop = title ? 48 : 28;
-  const padBottom = 28;
-  const lineLeft = 104;
-  const lineRight = width - 96;
-
-  const energies = levels.map((l) => l.energyEv);
-  const minE = energies.length ? Math.min(...energies) : -13.6;
-  const maxE = energies.length ? Math.max(...energies) : 0;
-  const span = maxE - minE || 1;
-  const toY = (e: number) =>
-    padTop + ((maxE - e) / span) * Math.max(60, height - padTop - padBottom);
+  idPrefix = 'el',
+  latexMode,
+  description,
+}: EnergyLevelData & DomainVisualDrawProps) {
+  const arrowId = useSvgId('arrow', idPrefix);
+  const { colors, stroke } = theme;
+  const layout = layoutEnergyLevel({ levels, transitions }, theme, width, height, Boolean(title));
+  const { left, right } = layout;
+  const line = Math.min(stroke.primary, 3.2);
+  const head = theme.textSizes.figureLabel * 0.8;
+  const label = { theme, latexMode };
 
   return (
-    <SvgFrame
-      theme={t}
-      width={width}
-      height={height}
-      title={title}
-      ariaLabel="Energy level diagram"
-      className={className}
-    >
+    <SvgFrame theme={theme} width={width} height={height} title={title} ariaLabel={description} className={className}>
       <defs>
-        <marker id={arrowId} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="context-stroke" />
-        </marker>
+        <ArrowMarker id={arrowId} size={head / line} />
       </defs>
 
-      {levels.map((lvl, idx) => {
-        const y = toY(lvl.energyEv);
+      {levels.map((level, index) => {
+        const { y, labelY } = layout.levels[index];
         return (
-          <g key={`lvl-${idx}`}>
-            <line x1={lineLeft} y1={y} x2={lineRight} y2={y} stroke={t.colors.accent} strokeWidth={2.4} strokeLinecap="round" />
-            <SvgMathLabel
-              x={lineLeft - 12}
-              y={y}
-              text={lvl.label}
-              textAnchor="end"
-              dominantBaseline="middle"
-              fill={t.colors.textPrimary}
-              fontSize={12.5}
-              fontWeight={700}
-              latexMode={latexMode}
-              haloColor={t.colors.background}
-            />
-            <text x={lineRight + 12} y={y + 4} textAnchor="start" fill={t.colors.textSecondary} fontSize={12} fontFamily={t.fonts.mono}>
-              {formatScientificText(`${lvl.energyEv} eV`)}
-            </text>
+          <g key={index}>
+            <line data-part="level" x1={left} y1={y} x2={right} y2={y} stroke={colors.accent} strokeWidth={line} strokeLinecap="round" />
+            {Math.abs(labelY - y) > 1.5 ? (
+              // Nhãn phải dời khỏi vạch thì có đoạn gióng chỉ về đúng vạch.
+              <g stroke={colors.textSecondary} strokeWidth={stroke.grid} fill="none">
+                <path d={`M ${left - 4} ${y} L ${left - 16} ${labelY}`} />
+                <path d={`M ${right + 4} ${y} L ${right + 16} ${labelY}`} />
+              </g>
+            ) : null}
+            <QuantityLabel {...label} x={left - 20} y={labelY} text={level.label} textAnchor="end" fill={colors.textPrimary} part="level-label" />
+            <QuantityLabel {...label} x={right + 20} y={labelY} text={energyText(level.energyEv)} textAnchor="start" fill={colors.textSecondary} part="level-energy" />
           </g>
         );
       })}
 
-      {transitions.map((tr, idx) => {
-        const from = levels[tr.fromIndex];
-        const to = levels[tr.toIndex];
-        if (!from || !to) return null;
-        const x = lineLeft + ((idx + 1) / (transitions.length + 1)) * (lineRight - lineLeft);
-        const y1Raw = toY(from.energyEv);
-        const y2Raw = toY(to.energyEv);
-        const goingDown = y2Raw > y1Raw;
-        const y1 = y1Raw + (goingDown ? 3 : -3);
-        const y2 = y2Raw + (goingDown ? -3 : 3);
-        const curY2 = y1 + (y2 - y1) * p;
-        const color = goingDown ? t.colors.highlight : t.colors.secondary;
+      {transitions.map((transition, index) => {
+        const { x, text, labelY } = layout.arrows[index];
+        const emission = isEmission({ levels }, transition);
+        const color = emission ? colors.highlight : colors.secondary;
+        const from = layout.levels[transition.fromIndex].y;
+        const to = layout.levels[transition.toIndex].y + (emission ? -1 : 1) * (line / 2);
         return (
-          <g key={`tr-${idx}`}>
-            <line x1={x} y1={y1} x2={x} y2={curY2} stroke={color} strokeWidth={2.2} markerEnd={`url(#${arrowId})`} />
-            {tr.label && p > 0.3 ? (
-              <SvgMathLabel
-                x={x + 10}
-                y={(y1 + curY2) / 2}
-                text={tr.label}
-                textAnchor="start"
-                dominantBaseline="middle"
-                fill={color}
-                fontSize={11.5}
-                fontWeight={700}
-                latexMode={latexMode}
-                haloColor={t.colors.background}
-              />
+          <g key={index}>
+            <Arrow
+              part={emission ? 'emission' : 'absorption'}
+              from={{ x, y: from }}
+              to={{ x, y: from + (to - from) * p }}
+              stroke={color}
+              strokeWidth={line}
+              markerId={arrowId}
+              head={head}
+              // Hấp thụ vẽ nét gạch, để phân biệt cả khi in đen trắng.
+              dash={emission ? undefined : '7 4'}
+            />
+            <circle cx={x} cy={from} r={line * 1.15} fill={color} />
+            {text && p > 0.3 ? (
+              <QuantityLabel {...label} x={x + 8 + line / 2} y={labelY} text={text} textAnchor="start" fill={color} part="transition-label" />
             ) : null}
           </g>
         );
       })}
+
+      {p > 0.3
+        ? layout.legend.map(({ x, y, text }, index) => (
+            <QuantityLabel key={index} {...label} x={x} y={y} text={text} textAnchor="start" fill={colors.textPrimary} part="transition-key" />
+          ))
+        : null}
+      {layout.noteY === undefined ? null : (
+        <QuantityLabel {...label} x={width / 2} y={layout.noteY} text={SCALE_NOTE} fontWeight={400} fill={colors.textSecondary} part="scale-note" />
+      )}
     </SvgFrame>
   );
-};
+}
+
+export const EnergyLevelView = defineDomainVisualView(energyLevelProfile, EnergyLevelDrawing);

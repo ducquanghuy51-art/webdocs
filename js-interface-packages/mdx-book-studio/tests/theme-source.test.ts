@@ -10,6 +10,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { buildFontsCss, buildTokensCss } from "../scripts/build-theme-css";
 import { CompileError } from "../src/lib/book/compiler/cli/errors";
 import { compileBook } from "../src/lib/book/compiler/parser/read-book";
+import { COLOR_VARIABLES } from "../src/lib/compute/theme/figure-palette";
 import { BOOK_READING_MODES } from "../src/lib/core/tokens/index";
 
 const THEMES = "src/lib/book/themes";
@@ -66,6 +67,50 @@ describe("CSS sinh từ nguồn theme", () => {
     const loaded = new Set<string>(THEME_SOURCES[id].fonts.faces.map((face) => String(face.weight)));
     const used = handWritten(id).flatMap((name) => [...read(id, name).matchAll(/font-weight:\s*(\d+)/g)].map((m) => m[1]!));
     expect(used.filter((weight) => !loaded.has(weight))).toEqual([]);
+  });
+});
+
+describe("cỡ chữ thân bài đã duyệt", () => {
+  it.each([
+    ["editorial", 21],
+    ["modern", 18],
+    ["blueprint", 18],
+    ["chalkboard", 18],
+  ])("%s: %ipx, khai ở phần tinh chỉnh của nguồn; cỡ mặc định và cỡ Vừa cùng đọc từ đó", (id, px) => {
+    expect(read(id, "tokens.css")).toContain(`--theme-size-body: ${px}px;`);
+    const theme = read(id, "theme.css");
+    expect(theme.match(/--font-size: var\(--theme-size-body\);/g)).toHaveLength(2);
+    expect(theme).not.toContain(`--font-size: ${px}px`);
+  });
+});
+
+describe("tên biến màu", () => {
+  const CONTRACT = ["--text", "--muted", "--line", "--accent", "--accent-2", "--bg"];
+  const figureColors = read("published-figure-colors.css");
+
+  it("sáu tên màu của hình là định dạng đăng bán: không thêm, bớt, đổi tên", () => {
+    expect([...COLOR_VARIABLES.values()]).toEqual(CONTRACT.map((name) => `var(${name})`));
+    expect([...figureColors.matchAll(/^  (--[a-z0-9-]+): var\(--theme-[a-z-]+\);$/gm)].map((m) => m[1])).toEqual(CONTRACT);
+    for (const id of CANONICAL_THEME_IDS) expect(read(id, "theme.css")).toContain('@import "../published-figure-colors.css";');
+  });
+
+  it("hình trong dữ liệu biên dịch chỉ dùng sáu tên đó", () => {
+    const { lessons } = compileBook("examples/books/modern-sample");
+    const used = new Set([...JSON.stringify(lessons).matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]!));
+    expect(used.size).toBeGreaterThan(0);
+    expect([...used].filter((name) => !CONTRACT.includes(name))).toEqual([]);
+  });
+
+  it("CSS và thành phần của thư viện không đọc sáu tên đó, cũng không đọc biến chưa ai khai", () => {
+    const files = readdirSync("src/lib", { recursive: true, encoding: "utf8" })
+      .map((name) => name.replaceAll("\\", "/"))
+      .filter((name) => /\.(css|tsx?)$/.test(name) && !name.endsWith("compute/theme/figure-palette.ts"));
+    const sources = files.map((name) => [name, readFileSync(path.join("src/lib", name), "utf8")] as const);
+    const declared = new Set(sources.flatMap(([, text]) => [...text.matchAll(/["\s{;](--[a-z0-9-]+)(?::|":|", )/g)].map((m) => m[1]!)));
+    const wrong = sources.flatMap(([name, text]) =>
+      [...text.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]!).filter((v) => CONTRACT.includes(v) || !declared.has(v)).map((v) => `${name}: ${v}`),
+    );
+    expect(wrong).toEqual([]);
   });
 });
 

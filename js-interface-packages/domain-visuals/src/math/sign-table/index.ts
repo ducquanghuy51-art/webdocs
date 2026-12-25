@@ -1,2 +1,3 @@
 export { SignTableView } from './view.js';
-export type { SignTableRow, SignTableViewProps } from './types.js';
+export { signTableProfile } from './catalog.js';
+export type { SignTableData, SignTableRow, SignTableViewProps } from './types.js';

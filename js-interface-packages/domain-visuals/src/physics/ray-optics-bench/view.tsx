@@ -1,245 +1,193 @@
-import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTheme } from '../../theme.js';
-import { SvgMathLabel } from '../../math-label.js';
-import { formatScientificText, trimEndpoint } from '../../geometry-utils.js';
-import { SvgFrame, fmtNum } from '../../svg-frame.js';
-import type { RayOpticsBenchViewProps } from './types.js';
+import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
+import type { Segment } from '../../label-layout.js';
+import { ArrowMarker, SvgFrame, useSvgId } from '../../svg-frame.js';
+import { Arrow } from '../shared/arrow.js';
+import { QuantityLabel } from '../shared/quantity-label.js';
+import { rayOpticsBenchProfile } from './catalog.js';
+import { readoutOf } from './describe.js';
+import { layoutRayOpticsBench } from './layout.js';
+import { imageOf } from './model.js';
+import type { RayOpticsBenchData } from './types.js';
 
-/**
- * Pure SVG thin-lens geometric ray optics diagram.
- */
-export const RayOpticsBenchView: FC<RayOpticsBenchViewProps> = ({
-  focalLength,
-  objectDistance,
-  objectHeight,
-  lensKind = 'converging',
+/** Nét của tia (2): chấm gạch, khác hẳn nét đứt ngắn dành cho đường kéo dài và ảnh ảo. */
+const CENTRAL_DASH = '14 4 2.5 4';
+const VIRTUAL_DASH = '5 4';
+
+/** Đường đi của tia sáng qua thấu kính mỏng; trục ngang và trục dọc có thang riêng. */
+function RayOpticsBenchDrawing({
   theme,
-  edition,
-  progress,
+  progress: p,
   width = 560,
   height = 280,
   title,
   className,
-  idPrefix,
-  medium,
-  latexMode = 'none',
-}) => {
-  const t = resolveVisualTheme({ theme, edition, medium });
-  const p = clampProgress(progress);
-  const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const arrowId = `${idPrefix ?? 'ro'}-arrow-${reactId}`;
+  idPrefix = 'ro',
+  latexMode,
+  description,
+  ...data
+}: RayOpticsBenchData & DomainVisualDrawProps) {
+  const arrowId = useSvgId('arrow', idPrefix);
+  const imageArrowId = useSvgId('image-arrow', idPrefix);
+  const { colors, stroke } = theme;
+  const layout = layoutRayOpticsBench(data, theme, width, height, Boolean(title));
+  const { axisY, lens } = layout;
+  const { virtual } = imageOf(data);
+  const converging = data.focalLength > 0;
 
-  const absF = Math.max(10, Math.abs(focalLength));
-  const f = (lensKind === 'converging' ? 1 : -1) * absF;
-  const safeD = Math.max(10, Math.abs(objectDistance));
-  const isAtFocus = Math.abs(safeD - f) < 0.5;
-  const di = isAtFocus ? 999 : (safeD * f) / (safeD - f);
-  const imgH = isAtFocus ? 0 : (-di / safeD) * objectHeight;
-  const isVirtual = di < 0;
+  const thick = Math.min(stroke.primary, 3) + 0.2;
+  const thin = Math.max(1.8, thick * 0.72);
+  const head = theme.textSizes.figureLabel * 0.75;
+  const markerSize = head / thin;
+  const ink = {
+    'ray-parallel': colors.highlight,
+    'ray-central': colors.tones.info.ink,
+    object: colors.secondary,
+    image: colors.accent,
+    point: colors.textPrimary,
+  } as const;
+  const wing = 7 * (converging ? 1 : -1);
 
-  const usableW = width * 0.78;
-  const usableH = (height - (title ? 72 : 44)) * 0.76;
-  const clampedDi = Math.min(Math.abs(di), absF * 3.5);
-  const maxXWorld = Math.max(safeD, absF * 1.15, isAtFocus ? absF * 1.5 : clampedDi);
-  const maxYWorld = Math.max(Math.abs(objectHeight), isAtFocus ? Math.abs(objectHeight) : Math.abs(imgH), 1);
-  const scaleX = usableW / 2 / maxXWorld;
-  const scaleY = usableH / 2 / maxYWorld;
-  const scale = Math.max(0.25, Math.min(scaleX, scaleY));
-
-  const cx = width / 2;
-  const cy = (title ? height + 16 : height - 8) / 2;
-  const lensHalfH = Math.min(92, Math.max(64, maxYWorld * scale + 24));
-
-  const fLeftX = cx - absF * scale;
-  const fRightX = cx + absF * scale;
-  const objX = cx - safeD * scale;
-  const objTopY = cy - objectHeight * scale;
-  const imgX = cx + Math.max(-usableW / 2, Math.min(usableW / 2, di * scale));
-  const imgTopY = cy - imgH * scale;
-  const rayHitRightX = width - 34;
-
-  const midRay = (x1: number, y1: number, x2: number, y2: number, color: string, key: string) => {
-    const seg = trimEndpoint({ x: x1, y: y1 }, { x: x2, y: y2 }, 0, 0);
-    const mx = (seg.start.x + seg.end.x) / 2;
-    const my = (seg.start.y + seg.end.y) / 2;
+  const ray = (part: 'ray-parallel' | 'ray-central', [from, to]: Segment, ratio = 0.55) => {
+    const length = Math.hypot(to.x - from.x, to.y - from.y) || 1;
+    const unit = { x: (to.x - from.x) / length, y: (to.y - from.y) / length };
+    const tip = { x: from.x + (to.x - from.x) * ratio, y: from.y + (to.y - from.y) * ratio };
     return (
-      <g key={key}>
-        <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={1.8} />
+      <g key={`${from.x}-${to.x}`}>
         <line
-          x1={mx - (x2 - x1) * 0.04}
-          y1={my - (y2 - y1) * 0.04}
-          x2={mx + (x2 - x1) * 0.04}
-          y2={my + (y2 - y1) * 0.04}
-          stroke={color}
-          strokeWidth={1.8}
-          markerEnd={`url(#${arrowId})`}
+          data-part={part}
+          x1={from.x}
+          y1={from.y}
+          x2={to.x}
+          y2={to.y}
+          stroke={ink[part]}
+          strokeWidth={thin}
+          strokeDasharray={part === 'ray-central' ? CENTRAL_DASH : undefined}
+        />
+        <Arrow
+          part="ray-direction"
+          from={{ x: tip.x - unit.x * head, y: tip.y - unit.y * head }}
+          to={tip}
+          stroke={ink[part]}
+          strokeWidth={thin}
+          markerId={arrowId}
+          head={head}
         />
       </g>
     );
   };
-
-  // Lens head arrows: outward for converging, inward for diverging
-  const dir = lensKind === 'converging' ? 1 : -1;
+  const bodyHead = markerSize * thick;
+  // Ảnh rất nhỏ thì đầu mũi tên nhỏ theo, để còn thấy thân.
+  const imageHead = layout.image ? Math.min(bodyHead, Math.abs(layout.image[1].y - layout.image[0].y) * 0.55) : bodyHead;
+  const [f1, f2] = layout.foci;
+  const visible = p > 0 ? layout.labels : layout.labels.filter(({ role }) => role === 'object' || role === 'point');
 
   return (
-    <SvgFrame
-      theme={t}
-      width={width}
-      height={height}
-      title={title}
-      ariaLabel="Ray optics bench"
-      className={className}
-    >
+    <SvgFrame theme={theme} width={width} height={height} title={title} ariaLabel={description} className={className}>
       <defs>
-        <marker
-          id={arrowId}
-          viewBox="0 0 10 10"
-          refX="8.5"
-          refY="5"
-          markerWidth="6"
-          markerHeight="6"
-          orient="auto"
-        >
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="context-stroke" />
-        </marker>
+        <ArrowMarker id={arrowId} size={markerSize} />
+        <ArrowMarker id={imageArrowId} size={imageHead / thick} />
       </defs>
 
-      {/* Principal optical axis */}
-      <line x1={22} y1={cy} x2={width - 22} y2={cy} stroke={t.colors.axis} strokeWidth={1.5} markerEnd={`url(#${arrowId})`} />
+      <line data-part="axis" x1={12} y1={axisY} x2={width - 12} y2={axisY} stroke={colors.axis} strokeWidth={stroke.axis} />
 
-      {/* Lens vertical body & optical arrowheads */}
-      {lensKind === 'converging' ? (
+      {converging ? (
         <path
-          d={`M ${cx} ${cy - lensHalfH} Q ${cx + 12} ${cy} ${cx} ${cy + lensHalfH} Q ${cx - 12} ${cy} ${cx} ${cy - lensHalfH} Z`}
-          fill={t.colors.accent}
-          fillOpacity={0.08}
-          stroke="none"
+          d={`M ${lens.x} ${lens.top} Q ${lens.x + 14} ${axisY} ${lens.x} ${lens.bottom} Q ${lens.x - 14} ${axisY} ${lens.x} ${lens.top} Z`}
+          fill={colors.accent}
+          fillOpacity={0.12}
         />
-      ) : null}
-      <line x1={cx} y1={cy - lensHalfH} x2={cx} y2={cy + lensHalfH} stroke={t.colors.accent} strokeWidth={2.8} />
-      <polyline
-        points={`${cx - 8},${cy - lensHalfH + 10 * dir} ${cx},${cy - lensHalfH} ${cx + 8},${cy - lensHalfH + 10 * dir}`}
-        fill="none"
-        stroke={t.colors.accent}
-        strokeWidth={2.5}
-        strokeLinejoin="round"
-        strokeLinecap="round"
-      />
-      <polyline
-        points={`${cx - 8},${cy + lensHalfH - 10 * dir} ${cx},${cy + lensHalfH} ${cx + 8},${cy + lensHalfH - 10 * dir}`}
-        fill="none"
-        stroke={t.colors.accent}
-        strokeWidth={2.5}
-        strokeLinejoin="round"
-        strokeLinecap="round"
+      ) : (
+        <path
+          d={`M ${lens.x - 8} ${lens.top} H ${lens.x + 8} Q ${lens.x - 4} ${axisY} ${lens.x + 8} ${lens.bottom} H ${lens.x - 8} Q ${lens.x + 4} ${axisY} ${lens.x - 8} ${lens.top} Z`}
+          fill={colors.accent}
+          fillOpacity={0.12}
+        />
+      )}
+      <line data-part="lens" x1={lens.x} y1={lens.top} x2={lens.x} y2={lens.bottom} stroke={colors.accent} strokeWidth={thick} />
+      <g fill="none" stroke={colors.accent} strokeWidth={thick} strokeLinejoin="round" strokeLinecap="round">
+        <polyline points={`${lens.x - 7},${lens.top + wing} ${lens.x},${lens.top} ${lens.x + 7},${lens.top + wing}`} />
+        <polyline points={`${lens.x - 7},${lens.bottom - wing} ${lens.x},${lens.bottom} ${lens.x + 7},${lens.bottom - wing}`} />
+      </g>
+
+      {[f1, f2].map(({ x }, index) => (
+        <g key={index}>
+          <line data-part="focus" x1={x} y1={axisY - 5} x2={x} y2={axisY + 5} stroke={colors.axis} strokeWidth={stroke.axis} />
+          <circle cx={x} cy={axisY} r={3} fill={colors.textPrimary} />
+        </g>
+      ))}
+      <circle cx={lens.x} cy={axisY} r={3} fill={colors.textPrimary} />
+      <Arrow
+        part="object"
+        from={layout.object[0]}
+        to={layout.object[1]}
+        stroke={ink.object}
+        strokeWidth={thick}
+        markerId={arrowId}
+        head={bodyHead}
       />
 
-      {/* Focal points F, F' and optical center O */}
-      {[
-        { x: fLeftX, label: 'F' },
-        { x: fRightX, label: "F'" },
-      ].map((fp) => (
-        <g key={fp.label}>
-          <line x1={fp.x} y1={cy - 4} x2={fp.x} y2={cy + 4} stroke={t.colors.axis} strokeWidth={1.8} />
-          <circle cx={fp.x} cy={cy} r={3.2} fill={t.colors.accent} />
-          <SvgMathLabel
-            x={fp.x}
-            y={cy + 18}
-            text={fp.label}
-            fill={t.colors.textPrimary}
-            fontSize={12}
-            fontWeight={700}
-            dominantBaseline="middle"
+      {p > 0 ? (
+        <g opacity={p}>
+          {layout.extensions.map(({ ray: part, line: [from, to] }) => (
+            <line
+              key={part}
+              data-part="ray-extension"
+              x1={from.x}
+              y1={from.y}
+              x2={to.x}
+              y2={to.y}
+              stroke={ink[part]}
+              strokeWidth={thin * 0.8}
+              strokeDasharray={VIRTUAL_DASH}
+            />
+          ))}
+          {ray('ray-parallel', layout.parallelRay[0], 0.5)}
+          {ray('ray-parallel', layout.parallelRay[1], 0.45)}
+          {ray('ray-central', layout.centralRay, 0.24)}
+          {layout.image ? (
+            <Arrow
+              part="image"
+              from={layout.image[0]}
+              to={layout.image[1]}
+              stroke={ink.image}
+              strokeWidth={thick}
+              markerId={imageArrowId}
+              head={imageHead}
+              dash={virtual ? VIRTUAL_DASH : undefined}
+            />
+          ) : null}
+        </g>
+      ) : null}
+
+      {visible.map(({ x, y, text, role }) => (
+        <g key={text} opacity={role === 'object' || role === 'point' ? undefined : p}>
+          <QuantityLabel
+            theme={theme}
             latexMode={latexMode}
-            haloColor={t.colors.background}
+            x={x}
+            y={y}
+            text={text}
+            fill={ink[role]}
+            part={role === 'object' ? 'object-label' : role === 'image' ? 'image-label' : role === 'point' ? 'point-label' : 'ray-label'}
           />
         </g>
       ))}
-      <circle cx={cx} cy={cy} r={3} fill={t.colors.axis} />
-      <SvgMathLabel
-        x={cx - 10}
-        y={cy + 16}
-        text="O"
-        fill={t.colors.textSecondary}
-        fontSize={11.5}
-        fontWeight={700}
-        dominantBaseline="middle"
-        latexMode={latexMode}
-        haloColor={t.colors.background}
-      />
 
-      {/* Object AB */}
-      <line
-        x1={objX}
-        y1={cy}
-        x2={objX}
-        y2={objTopY}
-        stroke={t.colors.secondary}
-        strokeWidth={2.8}
-        markerEnd={`url(#${arrowId})`}
-      />
-      <SvgMathLabel x={objX} y={cy + (objectHeight >= 0 ? 18 : -18)} text="A" fill={t.colors.secondary} fontSize={12} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} haloColor={t.colors.background} />
-      <SvgMathLabel x={objX} y={objTopY + (objectHeight >= 0 ? -15 : 15)} text="B" fill={t.colors.secondary} fontSize={12} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} haloColor={t.colors.background} />
-
-      {/* Principal rays with propagation arrows */}
-      <g opacity={p}>
-        {midRay(objX, objTopY, cx, objTopY, t.colors.highlight, 'ray1-in')}
-        {!isAtFocus && !isVirtual ? (
-          <>
-            {midRay(cx, objTopY, imgX, imgTopY, t.colors.highlight, 'ray1-out')}
-            {midRay(objX, objTopY, imgX, imgTopY, t.colors.tones.danger.ink, 'ray2-center')}
-          </>
-        ) : (
-          <>
-            {/* Virtual or diverging outgoing rays + dashed extensions */}
-            <line
-              x1={cx}
-              y1={objTopY}
-              x2={rayHitRightX}
-              y2={objTopY + ((objTopY - cy) / Math.max(1, absF * scale)) * (rayHitRightX - cx) * (lensKind === 'converging' ? -1 : 1)}
-              stroke={t.colors.highlight}
-              strokeWidth={1.8}
-              markerEnd={`url(#${arrowId})`}
-            />
-            {!isAtFocus ? (
-              <>
-                <line x1={cx} y1={objTopY} x2={imgX} y2={imgTopY} stroke={t.colors.highlight} strokeWidth={1.4} strokeDasharray="4 4" />
-                <line x1={objX} y1={objTopY} x2={imgX} y2={imgTopY} stroke={t.colors.tones.danger.ink} strokeWidth={1.4} strokeDasharray="4 4" />
-              </>
-            ) : null}
-          </>
-        )}
-      </g>
-
-      {/* Image A'B' */}
-      {!isAtFocus ? (
-        <g opacity={p}>
-          <line
-            x1={imgX}
-            y1={cy}
-            x2={imgX}
-            y2={imgTopY}
-            stroke={t.colors.accent}
-            strokeWidth={2.8}
-            strokeDasharray={isVirtual ? '5 4' : undefined}
-            markerEnd={`url(#${arrowId})`}
-          />
-          <SvgMathLabel x={imgX} y={cy + (imgH >= 0 ? 18 : -18)} text="A'" fill={t.colors.accent} fontSize={12} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} haloColor={t.colors.background} />
-          <SvgMathLabel x={imgX} y={imgTopY + (imgH >= 0 ? -15 : 15)} text="B'" fill={t.colors.accent} fontSize={12} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} haloColor={t.colors.background} />
-        </g>
+      {layout.note ? (
+        <QuantityLabel theme={theme} x={width - 14} y={layout.noteY} text={layout.note} textAnchor="end" fontWeight={400} fill={colors.textSecondary} part="note" />
       ) : null}
-
-      {/* Compact optical readout */}
-      <text
-        x={width - 18}
-        y={height - 12}
+      <QuantityLabel
+        theme={theme}
+        latexMode={latexMode}
+        x={width - 14}
+        y={layout.readoutY}
+        text={readoutOf(data)}
         textAnchor="end"
-        fill={t.colors.textSecondary}
-        fontSize={11}
-        fontFamily={t.fonts.mono}
-      >
-        {formatScientificText(`f = ${fmtNum(f, 0)} · d = ${fmtNum(safeD, 0)} · d' = ${isAtFocus ? '∞' : fmtNum(di, 1)}`)}
-      </text>
+        fill={colors.textSecondary}
+        part="readout"
+      />
     </SvgFrame>
   );
-};
+}
+
+export const RayOpticsBenchView = defineDomainVisualView(rayOpticsBenchProfile, RayOpticsBenchDrawing);

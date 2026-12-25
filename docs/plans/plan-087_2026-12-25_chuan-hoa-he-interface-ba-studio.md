@@ -1,6 +1,6 @@
 # Kế hoạch `plan-087`: Chuẩn hóa hệ Interface ba studio, chạy song song tối đa
 
-- **Trạng thái:** 🔵 Đang làm Giai đoạn 1, 2 và 4 song song (14 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
+- **Trạng thái:** 🔵 Đang làm Giai đoạn 1, 2 và 4 song song (20 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
 - **Ngày tạo:** 2026-12-25
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · `studio-shell` · `scene-renderer` · `domain-visuals` · `fastdocs` (chỉ gói `mdx-books` và lockfile) · `scripts/`, `.github/`, `docs/` ở gốc
 - **Tiền nhiệm (Trước đó):** [guide-008 — Mô tả chuẩn hóa](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) (đã duyệt) · [rev-118 — Kiểm toán ba studio](../reviews/rev-118_2026-12-25_kiem-toan-toan-dien-ba-studio.md) · [plan-086](plan-086_2026-12-25_xu-ly-rev-118-ba-studio.md) (đã đóng, nhập vào kế hoạch này)
@@ -81,8 +81,8 @@ Khôi phục phần đang hỏng, chốt hợp đồng và **tách các tệp m�
 | ✅ N8 | `mdx-book-studio/src/app` | Tách `BookStudioApp` theo màn hình | – | F-18 |
 | ✅ N9 | `fastdocs` lockfile, `scripts/sync-mdx-books.mjs` | Cài đặt sạch chạy được; đồng bộ gói và lockfile cùng lúc | – | F-06 |
 
-**Tiến độ (25/12/2026):** ✅ là gói đã được điều phối kiểm lại và ghép. Đang làm: N2, T5, D1, D3, D5, D7, D8, và T2b (Remotion đổi hết sang tên vai trò màu chuẩn). Chờ suất: T4b (bỏ lớp tên biến CSS cũ của sách). **Hợp đồng N1 đã khóa**: người phản biện độc lập nêu 9 điểm rồi 5 điểm nhỏ, tất cả đã sửa kèm test.
-- `interface:check` xanh, nghĩa là **không có lỗi mới**. Danh sách lỗi cũ còn 4.868 chỗ (ban đầu 5.801); chỉ được ngắn đi và phải rỗng trước Giai đoạn 8.
+**Tiến độ (25/12/2026):** ✅ là gói đã được điều phối kiểm lại và ghép. Đang làm: N2, D2, D4, D6, D9, G1, G2, G3. Ngoài 69 gói đã làm thêm hai việc chuyển hết sang tên màu chuẩn (Remotion, sách). Chờ chủ dự án: màu đổi so với bảng 4.3 của guide-008 (T5), câu thay thế cho hai AGENTS.md (mục 8 design-005).
+- `interface:check` xanh, nghĩa là **không có lỗi mới**. Danh sách lỗi cũ còn 4.683 chỗ (ban đầu 5.801); chỉ được ngắn đi và phải rỗng trước Giai đoạn 8.
 - Năm demo Remotion hỏng sẵn, gồm `charts-continuous-dist-explorer` mới phát hiện (D3/P1).
 - Bộ hình học của MDX-Book nay chạy thật: 1.096/1.128 đạt. 32 mục hỏng thuộc `worked-example`, `closing-qa` (dòng quá dài; B4) và `BohrAtomView`, `PeriodicTableHighlightView` (chữ quá nhỏ; D7).
 - Từ N5: chữ chú giải của `ThermoCarnotCycle` tối trên nền tối; `VerticalPythagoreShorts` bỏ trống nửa dưới và nhãn A đè ký hiệu góc vuông (nhóm V).
@@ -104,7 +104,7 @@ Một nguồn màu, một khung app.
 | ✅ T2 | `remotion-studio`: `core/tokens`, `video/themes` | Xóa bảng màu chép tay, đọc từ nguồn; khai báo tinh chỉnh video | T1 | THM-2, 3 |
 | ✅ T3 | `slidekit-studio`: `core/tokens`, `slide/themes`, `primitives/shared/tokens.ts` | Xóa bảng màu chép tay và bản Blueprint nền sáng; xóa thuộc tính `surface` | T1, N7 | F-08, F-09 |
 | ✅ T4 | `mdx-book-studio`: `core/tokens`, `book/themes`, `compute/theme` | Sách mở nền tối đúng theme (D1), nút chuyển giấy, in bằng bản giấy; bỏ bảng `classic`, `notebook` | T1, N4 | F-16, THM-4 |
-| T5 | `domain-visuals/src/theme.ts`, khung SVG | Đọc từ nguồn duy nhất, theo bảng màu design-003 | T1 | THM-1, 3 |
+| ✅ T5 | `domain-visuals/src/theme.ts`, khung SVG | Đọc từ nguồn duy nhất, theo bảng màu design-003 | T1 | THM-1, 3 |
 | ✅ A1 | `studio-shell` | Giải phẫu khung, danh mục tên chung, bộ lọc, ô chọn theme, trạng thái lỗi, tương phản, màn hẹp | T1 | F-14, F-25, APP-3, 4 |
 | A2 | `remotion-studio/src/app` | Áp khung chung, tên từ danh mục, số đếm thật, mở bằng Editorial | A1, N6 | APP-1, 2, 5 |
 | A3 | `slidekit-studio/src/app` | Áp khung chung, tên từ danh mục, số đếm thật, mở bằng Editorial | A1, N7 | APP-1, 2, 5 |
@@ -133,14 +133,14 @@ Chín gói theo môn, không chung tệp. Người kiểm khoa học không ph�
 
 | Gói | Sở hữu | Việc | Chờ gói | Đóng |
 | --- | --- | --- | --- | --- |
-| D1 | Thư mục 6 hình đầu, môn Toán | Đủ 9 phần hồ sơ; kiểm dữ liệu; sửa lỗi khoa học; bỏ màu viết cứng | T5 | DOM-1 đến 6 |
+| ✅ D1 | Thư mục 6 hình đầu, môn Toán | Đủ 9 phần hồ sơ; kiểm dữ liệu; sửa lỗi khoa học; bỏ màu viết cứng | T5 | DOM-1 đến 6 |
 | D2 | Thư mục 6 hình sau, môn Toán | Đủ 9 phần hồ sơ; kiểm dữ liệu; sửa lỗi khoa học; bỏ màu viết cứng | T5 | DOM-1 đến 6 |
-| D3 | Thư mục 7 hình, môn Thống kê | Đủ 9 phần hồ sơ; kiểm dữ liệu; sửa lỗi khoa học; bỏ màu viết cứng | T5 | DOM-1 đến 6 |
+| ✅ D3 | Thư mục 7 hình, môn Thống kê | Đủ 9 phần hồ sơ; kiểm dữ liệu; sửa lỗi khoa học; bỏ màu viết cứng | T5 | DOM-1 đến 6 |
 | D4 | Thư mục 6 hình, môn Thống kê | Đủ 9 phần hồ sơ; kiểm dữ liệu; sửa lỗi khoa học; bỏ màu viết cứng | T5 | DOM-1 đến 6 |
-| D5 | Thư mục 5 hình đầu, môn Vật lý | Đủ 9 phần hồ sơ; kiểm dữ liệu; sửa lỗi khoa học; bỏ màu viết cứng | T5 | DOM-1 đến 6 |
+| ✅ D5 | Thư mục 5 hình đầu, môn Vật lý | Đủ 9 phần hồ sơ; kiểm dữ liệu; sửa lỗi khoa học; bỏ màu viết cứng | T5 | DOM-1 đến 6 |
 | D6 | Thư mục 5 hình sau, môn Vật lý | Đủ 9 phần hồ sơ; kiểm dữ liệu; sửa lỗi khoa học; bỏ màu viết cứng | T5 | DOM-1 đến 6 |
-| D7 | Thư mục 5 hình đầu, môn Hóa học | Đủ 9 phần hồ sơ; kiểm dữ liệu; sửa lỗi khoa học; bỏ màu viết cứng | T5 | DOM-1 đến 6 |
-| D8 | Thư mục 5 hình sau, môn Hóa học | Đủ 9 phần hồ sơ; kiểm dữ liệu; sửa lỗi khoa học; bỏ màu viết cứng | T5 | DOM-1 đến 6 |
+| ✅ D7 | Thư mục 5 hình đầu, môn Hóa học | Đủ 9 phần hồ sơ; kiểm dữ liệu; sửa lỗi khoa học; bỏ màu viết cứng | T5 | DOM-1 đến 6 |
+| ✅ D8 | Thư mục 5 hình sau, môn Hóa học | Đủ 9 phần hồ sơ; kiểm dữ liệu; sửa lỗi khoa học; bỏ màu viết cứng | T5 | DOM-1 đến 6 |
 | D9 | Thư mục 3 hình, môn Lập trình | Đủ 9 phần hồ sơ; kiểm dữ liệu; sửa lỗi khoa học; bỏ màu viết cứng | T5 | DOM-1 đến 6 |
 | K1 | Không sửa mã | Kiểm khoa học độc lập: Toán và Thống kê | D1–D4 | DOM-2, 7 |
 | K2 | Không sửa mã | Kiểm khoa học độc lập: Vật lý, Hóa học, Lập trình | D5–D9 | DOM-2, 7 |

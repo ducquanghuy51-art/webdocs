@@ -26,7 +26,7 @@ export function BookTimelineRail({
       style={{
         display: "grid",
         gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-        gap: "var(--book-space-3, 12px)",
+        gap: "var(--theme-space-12)",
         ...style,
       }}
     >
@@ -35,12 +35,12 @@ export function BookTimelineRail({
           key={item.id ?? idx}
           data-part="node"
           style={{
-            padding: "var(--book-space-3, 12px) var(--book-space-4, 16px)",
+            padding: "var(--theme-space-12) var(--theme-space-16)",
             borderRadius: "0.5rem",
             background: item.highlighted
-              ? "var(--book-surface-elevated, #f3efe6)"
-              : "var(--book-surface, #ffffff)",
-            border: `1px solid ${item.highlighted ? "var(--book-accent, #1d4ed8)" : "var(--book-border, rgba(28, 25, 23, 0.18))"}`,
+              ? "var(--theme-surface-elevated)"
+              : "var(--theme-surface)",
+            border: `1px solid ${item.highlighted ? "var(--theme-accent)" : "var(--theme-border)"}`,
           }}
         >
           <div
@@ -49,7 +49,7 @@ export function BookTimelineRail({
               fontSize: "0.85em",
               fontWeight: 700,
               fontVariantNumeric: "tabular-nums",
-              color: item.highlighted ? "var(--book-accent, #1d4ed8)" : "var(--book-muted, inherit)",
+              color: item.highlighted ? "var(--theme-accent)" : "var(--theme-text-secondary)",
             }}
           >
             {item.time.normalize("NFC")}
@@ -58,7 +58,7 @@ export function BookTimelineRail({
             {item.title.normalize("NFC")}
           </div>
           {item.detail ? (
-            <div data-part="detail" style={{ color: "var(--book-muted, inherit)", fontSize: "0.9em", marginTop: 4, textWrap: "pretty" }}>
+            <div data-part="detail" style={{ color: "var(--theme-text-secondary)", fontSize: "0.9em", marginTop: 4, textWrap: "pretty" }}>
               {item.detail.normalize("NFC")}
             </div>
           ) : null}

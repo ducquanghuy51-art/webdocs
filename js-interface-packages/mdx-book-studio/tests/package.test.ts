@@ -47,7 +47,7 @@ describe("gói mdx-books", () => {
     expect(packed).toContain("dist/lib/book/themes/editorial/theme.css");
     expect(packed).toContain("dist/lib/book/themes/editorial/fonts.css");
     expect(packed).toContain("dist/lib/book/themes/editorial/tokens.css");
-    expect(packed).toContain("dist/lib/book/themes/shared-vars.css");
+    expect(packed).toContain("dist/lib/book/themes/published-figure-colors.css");
     expect(packed).toContain("dist/lib/book/themes/editorial/layout.css");
     expect(packed).toContain("dist/lib/book/themes/editorial/blocks.css");
     expect(packed).toContain("dist/lib/book/themes/editorial/book.css");

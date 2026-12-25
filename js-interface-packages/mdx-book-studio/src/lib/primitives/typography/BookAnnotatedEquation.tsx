@@ -32,9 +32,9 @@ export const BookAnnotatedEquation: React.FC<BookAnnotatedEquationProps> = ({
       data-block="book-annotated-equation"
       style={{
         margin: 0,
-        padding: "var(--book-space-4, 16px) var(--book-space-5, 24px)",
-        background: "var(--book-surface, #ffffff)",
-        border: "1px solid var(--book-border, rgba(28, 25, 23, 0.18))",
+        padding: "var(--theme-space-16) var(--theme-space-24)",
+        background: "var(--theme-surface)",
+        border: "1px solid var(--theme-border)",
         borderRadius: "0.5rem",
         ...style,
       }}
@@ -44,8 +44,8 @@ export const BookAnnotatedEquation: React.FC<BookAnnotatedEquationProps> = ({
           data-part="title"
           style={{
             fontWeight: 700,
-            color: "var(--book-text, inherit)",
-            marginBottom: "var(--book-space-2, 8px)",
+            color: "var(--theme-text-primary)",
+            marginBottom: "var(--theme-space-8)",
           }}
         >
           {title.normalize("NFC")}
@@ -53,19 +53,19 @@ export const BookAnnotatedEquation: React.FC<BookAnnotatedEquationProps> = ({
       ) : null}
       <div
         data-part="equation"
-        style={{ textAlign: "center", margin: "var(--book-space-2, 8px) 0" }}
+        style={{ textAlign: "center", margin: "var(--theme-space-8) 0" }}
         dangerouslySetInnerHTML={{ __html: html }}
       />
       <ul
         data-part="annotations"
         style={{
           listStyle: "none",
-          margin: "var(--book-space-3, 12px) 0 0",
+          margin: "var(--theme-space-12) 0 0",
           padding: 0,
           display: "grid",
           gap: "0.45rem",
-          borderTop: "1px solid var(--book-border, rgba(28, 25, 23, 0.12))",
-          paddingTop: "var(--book-space-2, 8px)",
+          borderTop: "1px solid var(--theme-border)",
+          paddingTop: "var(--theme-space-8)",
         }}
       >
         {annotations.map((item, idx) => (
@@ -81,13 +81,13 @@ export const BookAnnotatedEquation: React.FC<BookAnnotatedEquationProps> = ({
             <code
               style={{
                 fontWeight: 700,
-                color: "var(--book-accent, #047857)",
+                color: "var(--theme-accent)",
                 minWidth: "3.2rem",
               }}
             >
               {item.symbol}
             </code>
-            <span style={{ color: "var(--book-text, inherit)" }}>
+            <span style={{ color: "var(--theme-text-primary)" }}>
               {item.meaning.normalize("NFC")}
               {item.unit ? ` (${item.unit})` : ""}
             </span>

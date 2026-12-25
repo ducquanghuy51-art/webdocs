@@ -1,13 +1,20 @@
 import type { DomainVisualBaseProps } from '../../theme.js';
 
-export interface PhaseDiagramPTViewProps extends DomainVisualBaseProps {
-  /** Điểm ba (T, P) theo thang chuẩn hóa 0..1. */
-  readonly triplePoint: { readonly t: number; readonly p: number; readonly label?: string };
-  /** Điểm tới hạn (T, P) theo thang chuẩn hóa 0..1. */
-  readonly criticalPoint: { readonly t: number; readonly p: number; readonly label?: string };
-  /** Nhiệt độ nóng chảy ở áp suất p=1 (chuẩn hóa), tạo độ nghiêng đường nóng chảy. */
+/** Một điểm trên giản đồ: nhiệt độ `t` và áp suất `p` theo thang 0..1 của hai trục. */
+export interface PhasePoint {
+  readonly t: number;
+  readonly p: number;
+  readonly label?: string;
+}
+
+export interface PhaseDiagramPTData {
+  readonly triplePoint: PhasePoint;
+  readonly criticalPoint: PhasePoint;
+  /** Nhiệt độ nóng chảy ở mép trên (p = 1). Nhỏ hơn điểm ba thì đường nóng chảy dốc âm, như nước. */
   readonly meltingTopT?: number;
   readonly substance?: string;
-  /** Điểm trạng thái đang xét (chuẩn hóa 0..1). */
-  readonly state?: { readonly t: number; readonly p: number; readonly label?: string };
+  /** Trạng thái đang xét. */
+  readonly state?: PhasePoint;
 }
+
+export interface PhaseDiagramPTViewProps extends DomainVisualBaseProps, PhaseDiagramPTData {}

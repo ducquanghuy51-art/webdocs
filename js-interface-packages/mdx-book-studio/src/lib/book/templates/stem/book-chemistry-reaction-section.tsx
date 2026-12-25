@@ -40,7 +40,7 @@ export function BookChemistryReactionSection(props: BookChemistryReactionSection
           padding: "8px 14px",
           borderRadius: 8,
           backgroundColor: theme.accentSoft,
-          border: `1px solid var(--line, ${theme.border})`,
+          border: `1px solid ${theme.border}`,
         }}
       >
         <BookRichMathText content={`$$${formula}$$`} align="center" />

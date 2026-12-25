@@ -1,195 +1,210 @@
-import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTheme } from '../../theme.js';
-import { SvgMathLabel } from '../../math-label.js';
-import { SvgFrame } from '../../svg-frame.js';
-import type { CircuitElement, ElectricCircuitViewProps } from './types.js';
+import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
+import { ArrowMarker, SvgFrame, useSvgId } from '../../svg-frame.js';
+import type { ResolvedTheme } from '../../theme.js';
+import { Arrow } from '../shared/arrow.js';
+import { QuantityLabel, measureLabel } from '../shared/quantity-label.js';
+import { electricCircuitProfile } from './catalog.js';
+import { HALF_WIDTH, MAX_SCALE, isOpen, isSource, sidesOf } from './model.js';
+import type { CircuitElement, ElectricCircuitData } from './types.js';
 
-/**
- * Pure SVG rectangular series loop circuit diagram.
- */
-export const ElectricCircuitView: FC<ElectricCircuitViewProps> = ({
+const PLATE = 18;
+
+interface SymbolProps {
+  readonly element: CircuitElement;
+  readonly theme: ResolvedTheme;
+  readonly cx: number;
+  readonly cy: number;
+  readonly scale: number;
+  readonly color: string;
+  /** Cực dương ở bên phải (1) hay bên trái (−1), để dòng điện ra khỏi cực dương. */
+  readonly plusSide: 1 | -1;
+}
+
+/** Ký hiệu theo sách giáo khoa Vật lí Việt Nam: điện trở là hình chữ nhật, cực dương của nguồn là vạch dài mảnh. */
+function CircuitSymbol({ element: { kind, state }, theme, cx, cy, scale: s, color, plusSide }: SymbolProps) {
+  const half = HALF_WIDTH[kind] * s;
+  const line = theme.stroke.axis + 0.9;
+  switch (kind) {
+    case 'source': {
+      const [plus, minus] = [cx + plusSide * half, cx - plusSide * half];
+      return (
+        <g stroke={color}>
+          <line data-part="plate-plus" x1={plus} y1={cy - PLATE * s} x2={plus} y2={cy + PLATE * s} strokeWidth={line} />
+          <line data-part="plate-minus" x1={minus} y1={cy - 9 * s} x2={minus} y2={cy + 9 * s} strokeWidth={line * 2.1} />
+          <g strokeWidth={line * 0.8}>
+            <path d={`M ${plus + plusSide * 6 * s} ${cy - 11 * s} h ${plusSide * 7 * s} m ${-plusSide * 3.5 * s} ${-3.5 * s} v ${7 * s}`} fill="none" />
+            <path d={`M ${minus - plusSide * 6 * s} ${cy - 11 * s} h ${-plusSide * 7 * s}`} fill="none" />
+          </g>
+        </g>
+      );
+    }
+    case 'ac-source':
+      return (
+        <g fill="none" stroke={color} strokeWidth={line}>
+          <circle cx={cx} cy={cy} r={half} fill={theme.colors.surface} />
+          <path d={`M ${cx - 9 * s} ${cy} q ${4.5 * s} ${-10 * s} ${9 * s} 0 t ${9 * s} 0`} />
+        </g>
+      );
+    case 'capacitor':
+      return (
+        <g stroke={color} strokeWidth={line * 1.3}>
+          <line x1={cx - half} y1={cy - 15 * s} x2={cx - half} y2={cy + 15 * s} />
+          <line x1={cx + half} y1={cy - 15 * s} x2={cx + half} y2={cy + 15 * s} />
+        </g>
+      );
+    case 'inductor': {
+      const radius = half / 4;
+      return (
+        <path
+          d={`M ${cx - half} ${cy} ${`a ${radius} ${radius * 1.25} 0 0 1 ${radius * 2} 0 `.repeat(4)}`}
+          fill="none"
+          stroke={color}
+          strokeWidth={line}
+          strokeLinejoin="round"
+        />
+      );
+    }
+    case 'switch': {
+      const r = 3 * s;
+      const lift = state === 'open' ? 14 * s : 0;
+      return (
+        <g stroke={color} strokeWidth={line}>
+          <line x1={cx - half + r} y1={cy} x2={cx + half - r - (state === 'open' ? 2 * s : 0)} y2={cy - lift} strokeLinecap="round" />
+          <circle cx={cx - half + r} cy={cy} r={r} fill={theme.colors.background} />
+          <circle cx={cx + half - r} cy={cy} r={r} fill={theme.colors.background} />
+        </g>
+      );
+    }
+    case 'resistor':
+      return (
+        <rect x={cx - half} y={cy - 8 * s} width={half * 2} height={16 * s} fill={theme.colors.surface} stroke={color} strokeWidth={line} />
+      );
+  }
+}
+
+/** Mạch điện nối tiếp một vòng; dòng điện chạy cùng chiều kim đồng hồ. */
+function ElectricCircuitDrawing({
   elements,
   currentLabel = 'I',
   theme,
-  edition,
-  progress,
+  progress: p,
   width = 560,
   height = 280,
   title,
   className,
-  idPrefix,
-  medium,
-  latexMode = 'none',
-}) => {
-  const t = resolveVisualTheme({ theme, edition, medium });
-  const p = clampProgress(progress);
-  const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const arrowId = `${idPrefix ?? 'ec'}-arrow-${reactId}`;
+  idPrefix = 'ec',
+  latexMode,
+  description,
+}: ElectricCircuitData & DomainVisualDrawProps) {
+  const arrowId = useSvgId('arrow', idPrefix);
+  const { colors, stroke } = theme;
+  const fontSize = theme.textSizes.figureLabel;
+  const scale = Math.min(MAX_SCALE, fontSize / 13);
+  const labelOffset = PLATE * scale + fontSize * 0.75;
+  const margin = labelOffset + fontSize * 0.7 + 6;
+  const left = 56;
+  const right = width - 56;
+  const top = (title ? 34 : 0) + margin;
+  const bottom = height - margin;
 
-  const left = 64;
-  const right = width - 64;
-  const top = title ? 82 : 64;
-  const bottom = height - 62;
-
-  const topElements = elements.slice(0, Math.max(1, Math.ceil(elements.length / 2)));
-  const bottomElements = elements.slice(topElements.length);
-
-  const renderIecSymbol = (el: CircuitElement, cx: number, cy: number, color: string) => {
-    switch (el.kind) {
-      case 'source':
-        return (
-          <g>
-            {/* Long thin positive plate */}
-            <line x1={cx - 6} y1={cy - 18} x2={cx - 6} y2={cy + 18} stroke={color} strokeWidth={2.2} />
-            {/* Short thick negative plate */}
-            <line x1={cx + 6} y1={cy - 10} x2={cx + 6} y2={cy + 10} stroke={color} strokeWidth={4.2} />
-            {/* Wire stubs into plates */}
-            <line x1={cx - 28} y1={cy} x2={cx - 6} y2={cy} stroke={t.colors.axis} strokeWidth={2.2} />
-            <line x1={cx + 6} y1={cy} x2={cx + 28} y2={cy} stroke={t.colors.axis} strokeWidth={2.2} />
-            <text x={cx - 14} y={cy - 10} textAnchor="middle" fill={color} fontSize={11} fontWeight={800}>+</text>
-            <text x={cx + 15} y={cy - 10} textAnchor="middle" fill={t.colors.textSecondary} fontSize={11} fontWeight={800}>−</text>
-          </g>
-        );
-      case 'capacitor':
-        return (
-          <g>
-            <line x1={cx - 5} y1={cy - 16} x2={cx - 5} y2={cy + 16} stroke={color} strokeWidth={2.8} />
-            <line x1={cx + 5} y1={cy - 16} x2={cx + 5} y2={cy + 16} stroke={color} strokeWidth={2.8} />
-            <line x1={cx - 28} y1={cy} x2={cx - 5} y2={cy} stroke={t.colors.axis} strokeWidth={2.2} />
-            <line x1={cx + 5} y1={cy} x2={cx + 28} y2={cy} stroke={t.colors.axis} strokeWidth={2.2} />
-          </g>
-        );
-      case 'inductor':
-        return (
-          <g>
-            <line x1={cx - 28} y1={cy} x2={cx - 24} y2={cy} stroke={t.colors.axis} strokeWidth={2.2} />
-            <path
-              d={`M ${cx - 24} ${cy} A 6 7 0 0 1 ${cx - 12} ${cy} A 6 7 0 0 1 ${cx} ${cy} A 6 7 0 0 1 ${cx + 12} ${cy} A 6 7 0 0 1 ${cx + 24} ${cy}`}
-              fill="none"
-              stroke={color}
-              strokeWidth={2.4}
-              strokeLinecap="round"
-            />
-            <line x1={cx + 24} y1={cy} x2={cx + 28} y2={cy} stroke={t.colors.axis} strokeWidth={2.2} />
-          </g>
-        );
-      case 'switch':
-        return (
-          <g>
-            <line x1={cx - 28} y1={cy} x2={cx - 14} y2={cy} stroke={t.colors.axis} strokeWidth={2.2} />
-            <line x1={cx + 14} y1={cy} x2={cx + 28} y2={cy} stroke={t.colors.axis} strokeWidth={2.2} />
-            <line x1={cx - 12} y1={cy} x2={cx + 11} y2={cy - 13} stroke={color} strokeWidth={2.4} strokeLinecap="round" />
-            <circle cx={cx - 14} cy={cy} r={3.5} fill={t.colors.background} stroke={color} strokeWidth={2} />
-            <circle cx={cx + 14} cy={cy} r={3.5} fill={t.colors.background} stroke={color} strokeWidth={2} />
-          </g>
-        );
-      case 'resistor':
-      default:
-        return (
-          <g>
-            <line x1={cx - 28} y1={cy} x2={cx - 20} y2={cy} stroke={t.colors.axis} strokeWidth={2.2} />
-            <rect x={cx - 20} y={cy - 8} width={40} height={16} rx={2} fill={t.colors.surface} stroke={color} strokeWidth={2.2} />
-            <line x1={cx + 20} y1={cy} x2={cx + 28} y2={cy} stroke={t.colors.axis} strokeWidth={2.2} />
-          </g>
-        );
-    }
-  };
-
-  const renderElement = (el: CircuitElement, cx: number, cy: number, isTop: boolean, color: string) => {
-    const labelY = isTop ? cy - 28 : cy + 28;
-    const valueY = isTop ? cy + 28 : cy - 28;
-    return (
-      <g key={el.id} opacity={0.3 + 0.7 * p}>
-        {/* Wire knockout mask so loop wire never slices through symbols */}
-        <rect x={cx - 28} y={cy - 20} width={56} height={40} fill={t.colors.background} stroke="none" />
-        {renderIecSymbol(el, cx, cy, color)}
-        <SvgMathLabel
-          x={cx}
-          y={labelY}
-          text={el.label}
-          fill={t.colors.textPrimary}
-          fontSize={13}
-          fontWeight={700}
-          dominantBaseline="middle"
-          latexMode={latexMode}
-          haloColor={t.colors.background}
-        />
-        {el.value ? (
-          <SvgMathLabel
-            x={cx}
-            y={valueY}
-            text={el.value}
-            fill={t.colors.textSecondary}
-            fontSize={11.5}
-            fontWeight={600}
-            dominantBaseline="middle"
-            latexMode={latexMode}
-            haloColor={t.colors.background}
-          />
-        ) : null}
-      </g>
+  /** Chia chỗ theo bề rộng nhãn để nhãn dài không chạm nhãn bên cạnh. */
+  const arrange = (side: readonly CircuitElement[], y: number, plusSide: 1 | -1) => {
+    const widths = side.map(({ kind, label, value }) =>
+      Math.max(HALF_WIDTH[kind] * 2 * scale + 12, ...[label, value ?? ''].map((text) => measureLabel(theme, text).width)),
     );
+    const gap = (right - left - widths.reduce((sum, item) => sum + item, 0)) / (side.length + 1);
+    let x = left;
+    return side.map((element, index) => {
+      const cx = x + gap + widths[index] / 2;
+      x += gap + widths[index];
+      return { element, cx, cy: y, plusSide };
+    });
   };
+  const sides = sidesOf(elements);
+  const upper = arrange(sides.top, top, 1);
+  const lower = arrange(sides.bottom, bottom, -1);
+
+  /** Các điểm của vòng dây theo chiều dòng điện; mỗi phần tử để lại một khoảng hở đúng bằng ký hiệu. */
+  const halfOf = ({ kind }: CircuitElement) => HALF_WIDTH[kind] * scale;
+  const loop = [
+    { x: left, y: top },
+    ...upper.flatMap(({ element, cx }) => [{ x: cx - halfOf(element), y: top }, { x: cx + halfOf(element), y: top }]),
+    { x: right, y: top },
+    { x: right, y: bottom },
+    ...[...lower].reverse().flatMap(({ element, cx }) => [{ x: cx + halfOf(element), y: bottom }, { x: cx - halfOf(element), y: bottom }]),
+    { x: left, y: bottom },
+    { x: left, y: top },
+  ];
+  const isSymbol = (index: number) => {
+    const insideTop = index >= 1 && index <= upper.length * 2 && index % 2 === 1;
+    const start = upper.length * 2 + 3;
+    return insideTop || (index >= start && index < start + lower.length * 2 && (index - start) % 2 === 0);
+  };
+
+  const wire = stroke.axis + 0.7;
+  const middle = (top + bottom) / 2;
+  const arrowWidth = wire + 0.8;
+  const head = fontSize * 0.95;
+  const closed = !isOpen({ elements });
 
   return (
-    <SvgFrame
-      theme={t}
-      width={width}
-      height={height}
-      title={title}
-      ariaLabel="Electric circuit"
-      className={className}
-    >
+    <SvgFrame theme={theme} width={width} height={height} title={title} ariaLabel={description} className={className}>
       <defs>
-        <marker id={arrowId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.colors.accent} />
-        </marker>
+        <ArrowMarker id={arrowId} size={head / arrowWidth} />
       </defs>
 
-      <rect
-        x={left}
-        y={top}
-        width={right - left}
-        height={bottom - top}
-        fill="none"
-        stroke={t.colors.axis}
-        strokeWidth={2.2}
-        rx={8}
-      />
+      <g stroke={colors.axis} strokeWidth={wire} strokeLinecap="square">
+        {loop.slice(1).map((to, index) =>
+          isSymbol(index) ? null : <line key={index} data-part="wire" x1={loop[index].x} y1={loop[index].y} x2={to.x} y2={to.y} />,
+        )}
+      </g>
 
-      {/* Current direction arrow on top-left wire */}
-      <line
-        x1={left + 20}
-        y1={top}
-        x2={left + 58}
-        y2={top}
-        stroke={t.colors.accent}
-        strokeWidth={2.6}
-        markerEnd={`url(#${arrowId})`}
-      />
-      <SvgMathLabel
-        x={left + 38}
-        y={top - 18}
-        text={currentLabel}
-        fill={t.colors.accent}
-        fontSize={13}
-        fontWeight={700}
-        dominantBaseline="middle"
-        latexMode={latexMode}
-        haloColor={t.colors.background}
-      />
-
-      {topElements.map((el, i) => {
-        const segW = (right - left) / (topElements.length + 1);
-        const cx = left + segW * (i + 1);
-        return renderElement(el, cx, top, true, t.colors.accent);
+      {[...upper, ...lower].map(({ element, cx, cy, plusSide }) => {
+        const outside = cy === top ? -labelOffset : labelOffset;
+        return (
+          <g key={element.id} data-part="element" opacity={0.3 + 0.7 * p}>
+            <CircuitSymbol
+              element={element}
+              theme={theme}
+              cx={cx}
+              cy={cy}
+              scale={scale}
+              color={isSource(element) ? colors.accent : colors.secondary}
+              plusSide={plusSide}
+            />
+            <QuantityLabel theme={theme} x={cx} y={cy + outside} text={element.label} fill={colors.textPrimary} part="element-label" latexMode={latexMode} />
+            {element.value ? (
+              <QuantityLabel theme={theme} x={cx} y={cy - outside} text={element.value} fill={colors.textSecondary} part="element-value" latexMode={latexMode} />
+            ) : null}
+          </g>
+        );
       })}
 
-      {bottomElements.map((el, i) => {
-        const segW = (right - left) / (bottomElements.length + 1);
-        const cx = left + segW * (i + 1);
-        return renderElement(el, cx, bottom, false, t.colors.secondary);
-      })}
+      {closed ? (
+        <g>
+          <Arrow
+            part="current"
+            from={{ x: left, y: middle + head * 0.9 }}
+            to={{ x: left, y: middle - head * 0.9 }}
+            stroke={colors.accent}
+            strokeWidth={arrowWidth}
+            markerId={arrowId}
+            head={head}
+          />
+          <QuantityLabel
+            theme={theme}
+            x={left + head * 0.6 + 6}
+            y={middle}
+            text={currentLabel}
+            textAnchor="start"
+            fill={colors.accent}
+            part="current-label"
+            latexMode={latexMode}
+          />
+        </g>
+      ) : null}
     </SvgFrame>
   );
-};
+}
+
+export const ElectricCircuitView = defineDomainVisualView(electricCircuitProfile, ElectricCircuitDrawing);

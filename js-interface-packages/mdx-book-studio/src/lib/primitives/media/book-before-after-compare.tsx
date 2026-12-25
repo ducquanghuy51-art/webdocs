@@ -27,7 +27,7 @@ export function BookBeforeAfterCompare({
         margin: 0,
         display: "flex",
         flexDirection: "column",
-        gap: "var(--book-space-3, 12px)",
+        gap: "var(--theme-space-12)",
         ...style,
       }}
     >
@@ -35,24 +35,24 @@ export function BookBeforeAfterCompare({
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-          gap: "var(--book-space-4, 16px)",
+          gap: "var(--theme-space-16)",
         }}
       >
         <div
           data-part="before"
           style={{
-            padding: "var(--book-space-4, 16px)",
+            padding: "var(--theme-space-16)",
             borderRadius: "0.5rem",
-            background: "var(--book-surface, #ffffff)",
-            border: "1px solid var(--book-border, rgba(28, 25, 23, 0.18))",
+            background: "var(--theme-surface)",
+            border: "1px solid var(--theme-border)",
           }}
         >
           <div
             style={{
               fontWeight: 700,
               fontSize: "0.88em",
-              color: "var(--book-muted, inherit)",
-              marginBottom: "var(--book-space-2, 8px)",
+              color: "var(--theme-text-secondary)",
+              marginBottom: "var(--theme-space-8)",
             }}
           >
             {beforeLabel.normalize("NFC")}
@@ -62,18 +62,18 @@ export function BookBeforeAfterCompare({
         <div
           data-part="after"
           style={{
-            padding: "var(--book-space-4, 16px)",
+            padding: "var(--theme-space-16)",
             borderRadius: "0.5rem",
-            background: "var(--book-surface-elevated, #f3efe6)",
-            border: "1px solid var(--book-accent, #1d4ed8)",
+            background: "var(--theme-surface-elevated)",
+            border: "1px solid var(--theme-accent)",
           }}
         >
           <div
             style={{
               fontWeight: 700,
               fontSize: "0.88em",
-              color: "var(--book-accent, #1d4ed8)",
-              marginBottom: "var(--book-space-2, 8px)",
+              color: "var(--theme-accent)",
+              marginBottom: "var(--theme-space-8)",
             }}
           >
             {afterLabel.normalize("NFC")}
@@ -85,7 +85,7 @@ export function BookBeforeAfterCompare({
         <figcaption
           data-part="caption"
           style={{
-            color: "var(--book-muted, inherit)",
+            color: "var(--theme-text-secondary)",
             fontSize: "0.9em",
             textAlign: "center",
           }}

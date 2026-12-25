@@ -37,12 +37,12 @@ export const BookScientificNumber: React.FC<BookScientificNumberProps> = ({
         alignItems: "baseline",
         gap: "0.35em",
         fontVariantNumeric: "tabular-nums",
-        color: "var(--book-text, inherit)",
+        color: "var(--theme-text-primary)",
         ...style,
       }}
     >
       {label ? (
-        <span data-part="label" style={{ color: "var(--book-muted, inherit)" }}>
+        <span data-part="label" style={{ color: "var(--theme-text-secondary)" }}>
           {label.normalize("NFC")}:
         </span>
       ) : null}
@@ -57,7 +57,7 @@ export const BookScientificNumber: React.FC<BookScientificNumberProps> = ({
         ) : null}
       </span>
       {formatted.unitText ? (
-        <span data-part="unit" style={{ color: "var(--book-muted, inherit)" }}>
+        <span data-part="unit" style={{ color: "var(--theme-text-secondary)" }}>
           {formatted.unitText}
         </span>
       ) : null}

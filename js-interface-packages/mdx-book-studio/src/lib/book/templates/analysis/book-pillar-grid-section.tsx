@@ -35,11 +35,11 @@ export function BookPillarGridSection(props: BookPillarGridSectionProps) {
             style={{
               padding: 14,
               borderRadius: 8,
-              backgroundColor: `var(--code-bg, ${theme.surfaceElevated})`,
-              border: `1px solid var(--line, ${theme.border})`,
+              backgroundColor: theme.codeBackground,
+              border: `1px solid ${theme.border}`,
             }}
           >
-            <div style={{ fontWeight: 800, color: `var(--accent, ${theme.accent})`, marginBottom: 6 }}>
+            <div style={{ fontWeight: 800, color: theme.accent, marginBottom: 6 }}>
               Trụ cột {String(idx + 1).padStart(2, "0")}
             </div>
             <div>{item}</div>
