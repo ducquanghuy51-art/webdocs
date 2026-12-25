@@ -6,8 +6,7 @@ export function ExamplesGalleryScreen({app}: {app: StudioApp}) {
 
   return (
     <StudioExamplesGallery
-      title="Examples"
-      subtitle="Video bài giảng và minh họa hoàn chỉnh — nhấn vào thẻ để mở Live Preview."
+      subtitle="Video bài giảng và minh họa hoàn chỉnh — nhấn vào thẻ để mở bản xem trực tiếp."
       maxVisible={visibleCount}
       onLoadMore={() => setVisibleCount((prev) => prev + 24)}
       items={filteredItems.map((it) => ({
@@ -19,7 +18,6 @@ export function ExamplesGalleryScreen({app}: {app: StudioApp}) {
         metaLabel: `${Math.round(it.durationInFrames / it.fps)}s · ${it.fps}fps`,
         category: it.subgroupLabel,
         tags: it.compatibleCommands.slice(0, 3),
-        actionLabel: 'Mở xem →',
         onSelect: () => handleSelectItem(it),
       }))}
     />

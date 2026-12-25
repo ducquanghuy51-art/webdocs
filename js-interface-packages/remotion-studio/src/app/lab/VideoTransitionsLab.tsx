@@ -251,7 +251,7 @@ export function VideoTransitionsLab() {
 
   return (
     <StudioLabWorkbench
-      title="Video Transitions Lab"
+      title="Chuyển cảnh"
       countLabel={`${VIDEO_TRANSITION_PRESETS.length} hiệu ứng`}
       filtersSlot={
         <>

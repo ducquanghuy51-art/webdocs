@@ -9,35 +9,6 @@ export const CANONICAL_DOMAIN_META_BY_ID: ReadonlyMap<string, DomainCatalogItem>
   DOMAIN_CATALOG_METADATA.map((item) => [item.id, item]),
 );
 
-export const CANONICAL_DOMAIN_SUBJECT_CHIPS = [
-  { id: 'all', label: 'Tất cả', count: DOMAIN_CATALOG_METADATA.length },
-  {
-    id: 'math',
-    label: 'Toán',
-    count: DOMAIN_CATALOG_METADATA.filter((d) => d.domain === 'math').length,
-  },
-  {
-    id: 'charts',
-    label: 'Thống kê',
-    count: DOMAIN_CATALOG_METADATA.filter((d) => d.domain === 'charts').length,
-  },
-  {
-    id: 'physics',
-    label: 'Vật lý',
-    count: DOMAIN_CATALOG_METADATA.filter((d) => d.domain === 'physics').length,
-  },
-  {
-    id: 'chemistry',
-    label: 'Hóa học',
-    count: DOMAIN_CATALOG_METADATA.filter((d) => d.domain === 'chemistry').length,
-  },
-  {
-    id: 'code',
-    label: 'Mã nguồn',
-    count: DOMAIN_CATALOG_METADATA.filter((d) => d.domain === 'code').length,
-  },
-] as const;
-
 export const CANONICAL_DOMAIN_PACKAGE_OPTIONS = [
   { id: 'all', label: 'Mọi gói js-compute' },
   ...Array.from(

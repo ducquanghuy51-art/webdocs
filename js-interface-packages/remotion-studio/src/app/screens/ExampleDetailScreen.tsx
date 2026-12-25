@@ -9,7 +9,6 @@ export default function ExampleDetailScreen({app}: {app: StudioApp}) {
     <div style={{ height: 'calc(100vh - 114px)', minHeight: 460 }}>
       <StudioExampleDetailView
         title={activeItem.name}
-        backLabel="← Quay lại Gallery"
         onBack={() => setScreen('gallery')}
         badges={[activeItem.subgroupLabel, `${activeItem.width}×${activeItem.height}`]}
         metaText={`${activeItem.fps} fps · ${activeItem.durationInFrames}f`}
