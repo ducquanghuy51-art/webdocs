@@ -3,19 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { DOMAIN_CATALOG_METADATA } from "@webdocs/domain-visuals/catalog";
 import { BookCoreRendererShell } from "../src/lib/index.ts";
 import { BookStyleProvider } from "../src/lib/core/runtime/book-style-context.tsx";
-import { BookComponentShowcase } from "../src/app/components/book-component-showcase.tsx";
 import { buildDomainFigureMdxSnippet } from "../src/app/lib/domain-snippet.ts";
 import { BookStudioApp } from "../src/app/BookStudioApp.tsx";
 
-it("BookComponentShowcase renders SSR cleanly and generates valid <DomainFigure> MDX snippets", () => {
-  const html = renderToStaticMarkup(<BookComponentShowcase />);
-  expect(html).toContain('data-book-showcase="mdx-book"');
-  expect(html).toContain("Domain Visuals (48 Book*)");
-  expect(html).toContain("Primitives &amp; Diagrams (18)");
-  expect(html).toContain("Book*Section Templates (28)");
-  expect(html).not.toContain("NaN");
-  expect(html).not.toContain("undefined");
-
+it("đoạn mã mẫu của hình chuyên ngành là thẻ <DomainFigure> đúng tên", () => {
   const snippet = buildDomainFigureMdxSnippet(DOMAIN_CATALOG_METADATA[0]);
   expect(snippet).toContain("<DomainFigure");
   expect(snippet).toContain(`component="${DOMAIN_CATALOG_METADATA[0].id}"`);

@@ -11,9 +11,8 @@ const slotBox = (label: string, sub: string, accent = false) => (
   <div
     style={{
       borderRadius: 10,
-      border: accent ? "2px dashed #3b82f6" : "2px dashed #cbd5e1",
-      background: accent ? "rgba(59, 130, 246, 0.08)" : "rgba(148, 163, 184, 0.08)",
-      color: accent ? "#1e3a8a" : "#334155",
+      border: accent ? "2px dashed currentColor" : "2px dashed color-mix(in srgb, currentColor 35%, transparent)",
+      background: accent ? "color-mix(in srgb, currentColor 8%, transparent)" : "transparent",
       padding: "22px 16px",
       minHeight: 120,
       display: "flex",
@@ -65,9 +64,9 @@ export function LayoutStage({ wbItem }: SlotStageProps) {
       ) : (
         <BookSectionShell
           gap={16}
-          style={{ borderRadius: 12, border: "2px dashed #cbd5e1", padding: 20, background: "rgba(148, 163, 184, 0.04)" }}
-          header={<div style={{ fontSize: 18, fontWeight: 700, color: "var(--ws-ink)" }}>header · Phần đầu của mục</div>}
-          footer={<div className="ws-mono" style={{ borderTop: "1px dashed #cbd5e1", paddingTop: 8, fontSize: 11, color: "var(--ws-ink-3)" }}>footer · Nguồn trích dẫn / Số trang / Tiến độ đọc</div>}
+          style={{ borderRadius: 12, border: "2px dashed color-mix(in srgb, currentColor 35%, transparent)", padding: 20 }}
+          header={<div style={{ fontSize: 18, fontWeight: 700 }}>header · Phần đầu của mục</div>}
+          footer={<div className="ws-mono" style={{ borderTop: "1px dashed currentColor", paddingTop: 8, fontSize: 11 }}>footer · Nguồn trích dẫn / Số trang / Tiến độ đọc</div>}
         >
           {slotBox("children", "Nội dung chính của mục", true)}
         </BookSectionShell>

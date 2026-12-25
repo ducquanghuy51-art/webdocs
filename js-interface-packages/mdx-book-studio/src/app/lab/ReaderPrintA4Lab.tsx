@@ -33,7 +33,7 @@ export function ReaderPrintA4Lab({ paperTheme, onChoosePaperTheme }: ReaderPrint
 
   return (
     <StudioLabWorkbench
-      title="Reader & Print A4 Lab"
+      title="Đọc và in A4"
       countLabel="Web vs A4 (794px)"
       toolbarActions={
         <div className="ws-lab-mode-tabs">

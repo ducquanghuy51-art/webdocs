@@ -1,17 +1,14 @@
 import "@webdocs/studio-shell/styles.css";
 import { DOMAIN_CATALOG_METADATA } from "@webdocs/domain-visuals/catalog";
-import { StudioFilterRibbon, StudioShellLayout } from "@webdocs/studio-shell";
+import { StudioFilterRibbon, StudioShellLayout, StudioViewportControls } from "@webdocs/studio-shell";
 import { COMPUTE_CATALOG } from "./catalog/compute";
 import { CORE_CATALOG } from "./catalog/core";
 import { LAYOUT_CATALOG } from "./catalog/layouts";
 import { PRIMITIVE_CATALOG } from "./catalog/primitives";
-import { TEMPLATE_CATALOG, TEMPLATE_TREE_GROUPS } from "./catalog/templates";
+import { TEMPLATE_CATALOG, TEMPLATE_TREE_GROUPS, templateComponentName } from "./catalog/templates";
 import { DomainPropsPanel } from "./components/DomainPropsPanel";
-import { ViewportControls } from "./components/ViewportControls";
 import { buildDomainFigureMdxSnippet } from "./lib/domain-snippet";
 import { StudioScreen } from "./screens/StudioScreen";
-import { useStudioBreadcrumb } from "./state/studio-breadcrumb";
-import { navigateHash } from "./state/studio-route";
 import { useStudioSearchItems } from "./state/studio-search";
 import { useStudioState, type LabId } from "./state/use-studio-state";
 
@@ -19,15 +16,18 @@ import { useStudioState, type LabId } from "./state/use-studio-state";
 export function BookStudioApp() {
   const studio = useStudioState();
   const {
+    route,
     pillar,
     setPillar,
     entries,
+    activeBook,
+    activeLesson,
     componentSlot,
-    setComponentSlot,
     labId,
     setLabId,
     designChoice,
     setDesignChoice,
+    resolvedCanonicalTheme,
     shellDark,
     setShellDark,
     devMode,
@@ -39,55 +39,55 @@ export function BookStudioApp() {
     inspectorTab,
     setInspectorTab,
     viewMode,
-    setViewMode,
+    templateLayout,
+    setTemplateLayout,
     domainJsonOverride,
     setDomainJsonOverride,
     selectedPurpose,
-    setSelectedPurpose,
-    selectedTplStyleId,
-    setSelectedTplStyleId,
     activeDomainItem,
     activeWbId,
+    wbItems,
+    openSlot,
+    openTemplate,
     handleSelectPillar,
   } = studio;
-  const breadcrumb = useStudioBreadcrumb(studio);
   const searchItems = useStudioSearchItems(studio);
+
+  const itemTitle =
+    pillar === "examples" && route.kind === "book"
+      ? (activeBook?.title ?? route.book)
+      : pillar === "examples" && route.kind === "lesson"
+        ? (activeLesson?.title ?? route.lesson)
+        : pillar === "components" && viewMode === "stage"
+          ? wbItems.find((item) => item.id === activeWbId)?.title
+          : undefined;
+
+  const domainOpen = pillar === "components" && componentSlot === "domains";
+  const templateTag = templateComponentName(selectedPurpose);
 
   return (
     <StudioShellLayout
       activeStudio="mdxbook"
       activePillar={pillar}
       onSelectPillar={handleSelectPillar}
-      examplesCount={entries.length || 7}
+      examplesCount={entries.length || undefined}
       templatesCount={TEMPLATE_CATALOG.length}
       templateGroups={TEMPLATE_TREE_GROUPS}
-      activeTemplateId={selectedTplStyleId}
-      onSelectTemplate={(tplId, thId) => {
-        const [purpose] = tplId.split(":");
-        setSelectedPurpose(purpose);
-        setSelectedTplStyleId(tplId);
-        if (thId === "editorial" || thId === "modern" || thId === "blueprint" || thId === "chalkboard") {
-          setDesignChoice(thId);
-        }
-        navigateHash("#/templates");
-      }}
+      activeTemplateId={`${selectedPurpose}:${resolvedCanonicalTheme}`}
+      onSelectTemplate={(templateId) => openTemplate(templateId.split(":")[0])}
       componentSlots={[
-        { id: "domains", label: "Domains (Chuyên ngành)", count: DOMAIN_CATALOG_METADATA.length },
-        { id: "primitives", label: "Primitives (Nguyên tử)", count: PRIMITIVE_CATALOG.length },
-        { id: "layouts", label: "Layouts (Khung bố cục)", count: LAYOUT_CATALOG.length },
-        { id: "compute", label: "Compute (js-compute)", count: COMPUTE_CATALOG.length },
-        { id: "core", label: "Core (Dev Runtime)", count: CORE_CATALOG.length },
+        { id: "domains", count: DOMAIN_CATALOG_METADATA.length },
+        { id: "primitives", count: PRIMITIVE_CATALOG.length },
+        { id: "layouts", count: LAYOUT_CATALOG.length },
+        { id: "compute", count: COMPUTE_CATALOG.length },
+        { id: "core", count: CORE_CATALOG.length },
       ]}
       activeComponentSlot={componentSlot}
-      onSelectComponentSlot={(slot) => {
-        setComponentSlot(slot);
-        setViewMode("grid");
-        navigateHash("#/catalog");
-      }}
+      onSelectComponentSlot={openSlot}
       labItems={[
-        { id: "page-flow", label: "Page Turn & Flow Lab" },
-        { id: "reader-a4", label: "Reader & Print A4 Lab" },
-        { id: "toc-compiler", label: "MDX-Book Compiler" },
+        { id: "page-flow", label: "Lật trang" },
+        { id: "reader-a4", label: "Đọc và in A4" },
+        { id: "toc-compiler", label: "Biên dịch MDX" },
       ]}
       activeLabId={labId}
       onSelectLab={(id) => {
@@ -99,23 +99,18 @@ export function BookStudioApp() {
       shellDark={shellDark}
       onToggleShellDark={() => setShellDark((v) => !v)}
       activeThemeId={designChoice}
-      onSelectTheme={(th) => {
-        setDesignChoice(th);
-        if (th !== "book") {
-          setSelectedTplStyleId(`${selectedPurpose}:${th}`);
-        }
-      }}
-      breadcrumb={breadcrumb}
-      viewportControls={<ViewportControls viewport={viewport} onChoose={setViewport} />}
+      onSelectTheme={setDesignChoice}
+      itemTitle={itemTitle}
+      viewportControls={<StudioViewportControls studio="mdxbook" activeId={viewport} onSelect={setViewport} />}
       filterRibbon={
-        pillar === "templates" && viewMode === "grid" ? (
+        pillar === "templates" && templateLayout === "all" ? (
           <StudioFilterRibbon
             chips={[
-              { id: "stage", label: "Xem theo mục chọn" },
-              { id: "grid", label: `Hiện cả ${TEMPLATE_CATALOG.length} templates` },
+              { id: "stage", label: "Xem một mẫu" },
+              { id: "all", label: "Tất cả mẫu", count: TEMPLATE_CATALOG.length },
             ]}
-            activeChipId="grid"
-            onSelectChip={(id) => setViewMode(id === "stage" ? "stage" : "grid")}
+            activeChipId="all"
+            onSelectChip={(id) => setTemplateLayout(id === "stage" ? "stage" : "all")}
           />
         ) : null
       }
@@ -126,37 +121,30 @@ export function BookStudioApp() {
         activeTab: inspectorTab,
         onTabChange: setInspectorTab,
         codeTitle:
-          componentSlot === "domains"
-            ? `Snippet MDX cho Book${activeDomainItem.baseName}`
-            : `Sử dụng ${activeWbId}`,
+          pillar === "templates"
+            ? `Template ${templateTag}`
+            : domainOpen
+              ? `Snippet MDX cho Book${activeDomainItem.baseName}`
+              : `Sử dụng ${activeWbId}`,
         codeText:
-          componentSlot === "domains"
-            ? buildDomainFigureMdxSnippet(activeDomainItem)
-            : `<${activeWbId} />`,
-        schemaRows:
-          componentSlot === "domains"
-            ? activeDomainItem.props.map((p) => ({
-                name: p.name,
-                type: p.type,
-                required: p.required,
-                description: p.description,
-              }))
-            : undefined,
-        propsPanel:
-          componentSlot === "domains" ? (
-            <DomainPropsPanel
-              item={activeDomainItem}
-              jsonOverride={domainJsonOverride}
-              onChangeJson={setDomainJsonOverride}
-            />
-          ) : (
-            <div style={{ fontSize: 12.5, color: "var(--ws-ink-3)" }}>
-              Đang xem: <strong>{activeWbId}</strong>
-            </div>
-          ),
+          pillar === "templates"
+            ? `<${templateTag} />`
+            : domainOpen
+              ? buildDomainFigureMdxSnippet(activeDomainItem)
+              : `<${activeWbId} />`,
+        schemaRows: domainOpen
+          ? activeDomainItem.props.map((p) => ({
+              name: p.name,
+              type: p.type,
+              required: p.required,
+              description: p.description,
+            }))
+          : undefined,
+        propsPanel: domainOpen ? (
+          <DomainPropsPanel item={activeDomainItem} jsonOverride={domainJsonOverride} onChangeJson={setDomainJsonOverride} />
+        ) : undefined,
       }}
       searchItems={searchItems}
-      statusLeft={`MDX-Book Studio · ${entries.length || 7} sách mẫu · Giao diện: ${designChoice} · Khung: ${viewport}`}
     >
       <StudioScreen studio={studio} />
     </StudioShellLayout>
