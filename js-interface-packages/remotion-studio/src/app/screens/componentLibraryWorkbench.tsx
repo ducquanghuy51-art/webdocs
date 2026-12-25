@@ -77,7 +77,9 @@ export function renderComponentLibraryWorkbench(app: StudioApp) {
         title: core?.labelVi ?? item.name,
         group: primitiveGroup(item.name),
         categoryLabel: FILTER_CATALOGS.primitives.find((entry) => entry.id === primitiveGroup(item.name))!.labelVi,
-        syncTier: core ? 'synced-100' : 'studio-native',
+        // Nhóm "Đặc thù" của bộ lọc đã tách khối ngoài lõi; không thêm dải "Phạm vi" và nhãn phụ.
+        syncTier: undefined,
+        badges: undefined,
         syncNote:
           item.name === 'EquationSweep'
             ? 'Biến thể quét hiệu ứng video; bản dùng chung ba studio là VideoEquationDerivation.'
@@ -92,7 +94,8 @@ export function renderComponentLibraryWorkbench(app: StudioApp) {
         ...base,
         group,
         categoryLabel: LAYOUT_GROUP_LABELS[group],
-        syncTier: group === 'core' ? 'synced-100' : 'studio-native',
+        syncTier: undefined,
+        badges: undefined,
         syncNote: group === 'core' ? undefined : 'Khung hình đặc thù video của Remotion.',
       };
     }

@@ -53,7 +53,6 @@ export function toVideoDomainWorkbenchItem(item: DomainCatalogItem): StudioWorkb
     categoryLabel: item.domainLabelVi,
     slot: 'domains',
     syncTier: 'synced-100',
-    syncNote: `Đồng bộ 1-1 với Slide${item.baseName} & Book${item.baseName} qua @webdocs/domain-visuals.`,
     badges: [...item.computePackages],
   };
 }
