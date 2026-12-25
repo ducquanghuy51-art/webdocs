@@ -2,7 +2,7 @@ import type { PrimitiveCatalogItem } from "./types";
 
 /** Nhóm diagrams, overlays và phần đặc thù. Mã dựng mẫu nằm ở screens/components/primitives/structure-demos.tsx. */
 export const STRUCTURE_PRIMITIVES: readonly PrimitiveCatalogItem[] = [
-  { id: "BookSectionHeader", audited: true, titleVi: "Tiêu đề mục sách", descriptionVi: "Cụm mở đầu chương/mục gồm số thứ tự, kicker, tiêu đề chính và phụ đề." },
+  { id: "BookSectionHeader", audited: true, titleVi: "Tiêu đề mục sách", descriptionVi: "Cụm mở đầu chương/mục gồm dòng dẫn, số hiệu mục, tên mục và phụ đề." },
   { id: "BookFootnoteBar", audited: true, titleVi: "Thanh chú thích cuối mục", descriptionVi: "Ghi nguồn tham khảo, lưu ý biên tập hoặc chú thích chân trang dạng đánh số." },
   { id: "BookQuoteBlock", audited: true, titleVi: "Trích dẫn nổi bật", descriptionVi: "Khối trích dẫn nhận định học thuật hoặc câu nói kinh điển kèm tên tác giả." },
   { id: "BookTopicPillBar", audited: true, titleVi: "Thanh nhãn chủ đề", descriptionVi: "Dải tag phân loại nhánh kiến thức, bài học hoặc từ khóa cần nhấn mạnh." },

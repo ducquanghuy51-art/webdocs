@@ -2,7 +2,7 @@ import React, { type CSSProperties } from "react";
 
 export interface BookTopicPillItem {
   label: string;
-  highlighted?: boolean;
+  emphasis?: boolean;
 }
 
 export interface BookTopicPillBarProps {
@@ -42,12 +42,13 @@ export function BookTopicPillBar({
         <React.Fragment key={idx}>
           <span
             data-part="pill"
+            data-emphasis={item.emphasis || undefined}
             style={{
-              fontWeight: item.highlighted ? 700 : 500,
-              color: item.highlighted ? "var(--theme-text-primary)" : "var(--theme-text-secondary)",
-              padding: item.highlighted ? "2px 10px" : 0,
+              fontWeight: item.emphasis ? 700 : 500,
+              color: item.emphasis ? "var(--theme-text-primary)" : "var(--theme-text-secondary)",
+              padding: item.emphasis ? "2px 10px" : 0,
               borderRadius: 999,
-              background: item.highlighted
+              background: item.emphasis
                 ? "var(--theme-accent-soft)"
                 : "transparent",
             }}

@@ -1,46 +1,35 @@
-import type { CSSProperties } from "react";
+import type { CorePrimitiveProps } from "@webdocs/domain-visuals/contracts";
 
-export interface BookConnectorAnnotationProps {
-  from: { x: number; y: number };
-  to: { x: number; y: number };
-  label: string;
-  width?: number;
-  height?: number;
-  className?: string;
-  style?: CSSProperties;
-}
+import { SMALL_TEXT } from "../surfaces/book-primitive-frame.tsx";
 
-export function BookConnectorAnnotation({
-  from,
-  to,
-  label,
-  width = 420,
-  height = 200,
-  className,
-  style,
-}: BookConnectorAnnotationProps) {
+export type BookConnectorAnnotationProps = CorePrimitiveProps<"book", "ConnectorAnnotation">;
+
+/** Đường gấp khúc từ `from` tới `to` kèm một dòng tên. Tên là chữ HTML nên không co theo hình khi hẹp. */
+export function BookConnectorAnnotation({ from, to, title, width = 420, height = 200, tone, className, style }: BookConnectorAnnotationProps) {
+  const ink = tone ? `var(--theme-tone-${tone}-ink)` : "var(--theme-accent)";
   const midX = (from.x + to.x) / 2;
+  const percent = (value: number, total: number) => `${(value / total) * 100}%`;
+  // Đầu đường ở nửa trái thì tên đi tiếp sang phải; ở nửa phải thì tên nằm trên đầu đường, căn phải, để không tràn.
+  const label =
+    to.x <= width / 2
+      ? { left: percent(to.x, width), top: percent(to.y, height), right: 0, transform: "translateY(-50%)", paddingLeft: "var(--theme-space-8)" }
+      : { right: percent(width - to.x, width), bottom: percent(height - to.y, height), maxWidth: percent(to.x, width), textAlign: "right" as const, paddingBottom: "var(--theme-space-4)" };
   return (
-    <svg
+    <div
       className={className}
       data-block="book-connector-annotation"
-      viewBox={`0 0 ${width} ${height}`}
-      width={width}
-      height={height}
-      role="img"
-      aria-label={label}
-      style={{ display: "block", maxWidth: "100%", height: "auto", ...style }}
+      data-tone={tone}
+      style={{ position: "relative", width: "100%", maxWidth: width, aspectRatio: `${width} / ${height}`, breakInside: "avoid", ...style }}
     >
-      <path
-        d={`M ${from.x} ${from.y} L ${midX} ${to.y} L ${to.x} ${to.y}`}
-        fill="none"
-        stroke="var(--theme-accent)"
-        strokeWidth={1.75}
-      />
-      <circle cx={from.x} cy={from.y} r={4} fill="var(--theme-accent)" />
-      <text x={to.x + 8} y={to.y + 5} fill="var(--theme-text-primary)" fontSize={14} fontWeight={700}>
-        {label.normalize("NFC")}
-      </text>
-    </svg>
+      <svg aria-hidden="true" viewBox={`0 0 ${width} ${height}`} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>
+        <path d={`M ${from.x} ${from.y} L ${midX} ${to.y} L ${to.x} ${to.y}`} fill="none" stroke={ink} strokeWidth={1.75} />
+        <circle cx={from.x} cy={from.y} r={4} fill={ink} />
+      </svg>
+      {title ? (
+        <div data-part="title" style={{ position: "absolute", fontSize: SMALL_TEXT, fontWeight: 700, lineHeight: 1.3, color: "var(--theme-text-primary)", overflowWrap: "anywhere", ...label }}>
+          {title.normalize("NFC")}
+        </div>
+      ) : null}
+    </div>
   );
 }

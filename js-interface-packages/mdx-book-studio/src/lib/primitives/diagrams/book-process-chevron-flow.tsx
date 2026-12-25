@@ -1,70 +1,37 @@
-import type { CSSProperties } from "react";
+import type { CorePrimitiveProps } from "@webdocs/domain-visuals/contracts";
 
-export interface BookProcessChevronStep {
-  id?: string;
-  label: string;
-  detail?: string;
-  active?: boolean;
-}
+import { BookPrimitiveFrame } from "../surfaces/book-primitive-frame.tsx";
+import { ItemText, PLAIN_LIST, itemBox } from "./book-diagram-item.tsx";
 
-export interface BookProcessChevronFlowProps {
-  steps: readonly BookProcessChevronStep[];
-  className?: string;
-  style?: CSSProperties;
-}
+export type BookProcessChevronFlowProps = CorePrimitiveProps<"book", "ProcessChevronFlow">;
 
-export function BookProcessChevronFlow({
-  steps,
-  className,
-  style,
-}: BookProcessChevronFlowProps) {
+/** Các bước nối tiếp. Bước không ghi `badge` được đánh số theo thứ tự. */
+export function BookProcessChevronFlow({ steps, orientation = "horizontal", title, caption, className, style }: BookProcessChevronFlowProps) {
+  const vertical = orientation === "vertical";
   return (
-    <div
-      className={className}
-      data-block="book-process-chevron-flow"
-      style={{
-        display: "flex",
-        flexWrap: "wrap",
-        alignItems: "stretch",
-        gap: "var(--theme-space-8)",
-        ...style,
-      }}
-    >
-      {steps.map((step, idx) => (
-        <div
-          key={step.id ?? idx}
-          data-part="step"
-          style={{
-            flex: "1 1 160px",
-            display: "flex",
-            alignItems: "center",
-            gap: "var(--theme-space-8)",
-          }}
-        >
-          <div
-            style={{
-              flex: 1,
-              padding: "var(--theme-space-12) var(--theme-space-16)",
-              borderRadius: "0.5rem",
-              background: step.active
-                ? "var(--theme-accent-soft)"
-                : "var(--theme-surface-elevated)",
-              border: `1px solid ${step.active ? "var(--theme-accent)" : "var(--theme-border)"}`,
-            }}
+    <BookPrimitiveFrame block="book-process-chevron-flow" title={title} caption={caption} className={className} style={style}>
+      <ol
+        data-orientation={orientation}
+        style={{ ...PLAIN_LIST, display: "flex", flexDirection: vertical ? "column" : "row", flexWrap: vertical ? "nowrap" : "wrap", gap: "var(--theme-space-8)" }}
+      >
+        {steps.map((step, index) => (
+          <li
+            key={step.id ?? index}
+            data-part="step"
+            data-emphasis={step.emphasis || undefined}
+            style={{ display: "flex", flexDirection: vertical ? "column" : "row", alignItems: vertical ? "stretch" : "center", gap: "var(--theme-space-8)", flex: vertical ? "none" : "1 1 170px", minWidth: 0 }}
           >
-            <div style={{ fontSize: "0.85em", fontWeight: 700, fontVariantNumeric: "tabular-nums", color: "var(--theme-accent)" }}>
-              {String(idx + 1).padStart(2, "0")}
+            <div style={{ ...itemBox(step.emphasis), flex: 1, alignSelf: "stretch" }}>
+              <ItemText item={step} badge={step.badge ?? String(index + 1).padStart(2, "0")} />
             </div>
-            <div style={{ fontWeight: 700 }}>{step.label.normalize("NFC")}</div>
-            {step.detail ? (
-              <div style={{ fontSize: "0.9em", color: "var(--theme-text-secondary)", marginTop: 4 }}>
-                {step.detail.normalize("NFC")}
-              </div>
+            {index < steps.length - 1 ? (
+              <span aria-hidden="true" style={{ alignSelf: "center", color: "var(--theme-accent)", fontWeight: 700 }}>
+                {vertical ? "↓" : "→"}
+              </span>
             ) : null}
-          </div>
-          {idx < steps.length - 1 ? <span aria-hidden="true">→</span> : null}
-        </div>
-      ))}
-    </div>
+          </li>
+        ))}
+      </ol>
+    </BookPrimitiveFrame>
   );
 }
