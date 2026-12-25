@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Copy, Scissors } from 'lucide-react';
-import { splitMdxSlides, type SlideRegistryEntry } from '../../lib';
+import type { SlideRegistryEntry } from '../../lib/core/types';
+import { splitMdxSlides } from '../../lib/slide/compiler/parser/splitMdxSlides';
 const SAMPLE_MULTI_SLIDE_MDX = `<LessonIntroEditorial
   lessonNumber="01"
   seriesLabel="SlideKit MDX"

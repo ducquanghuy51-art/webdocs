@@ -5,7 +5,8 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
-import type { PrimitiveSurface, TerminalLine } from '../../../primitives/shared/types';
+import type { PrimitiveSurface } from '../../../primitives/shared/types';
+import type { TerminalLine } from '../../../primitives/code/types';
 
 export interface TerminalBlockProps {
   /** Structured terminal interaction lines (commands, stdout, stderr, success, info). */

@@ -5,7 +5,8 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface, QuadrantPointItem } from '../shared/types';
+import type { PrimitiveSurface } from '../shared/types';
+import type { QuadrantPointItem } from './types';
 
 export interface MatrixQuadrant2x2Props {
   /** Axis labels for horizontal (`xAxis`) and vertical (`yAxis`) dimensions. */

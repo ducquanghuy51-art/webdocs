@@ -7,11 +7,7 @@ import { computeContiguousLineRanges } from '../../core/animation/paths';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { PRIMITIVE_SURFACE_TOKENS, resolvePrimitiveTokens } from '../shared/tokens';
 import type { PrimitiveSurface, PrimitiveSyntaxPalette } from '../shared/types';
-import {
-  resolveStepHighlightLines,
-  tokenizeCodeLine,
-  type LineHighlightSpec,
-} from '../shared/utils';
+import { resolveStepHighlightLines, tokenizeCodeLine, type LineHighlightSpec } from './utils';
 
 export interface CodeBlockProps {
   /** Raw source code string. Leading/trailing blank lines are preserved as passed. */

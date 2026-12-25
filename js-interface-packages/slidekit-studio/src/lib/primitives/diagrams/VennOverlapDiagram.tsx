@@ -5,8 +5,9 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface, VennSetItem } from '../shared/types';
-import { computeVennLayout } from '../shared/utils';
+import type { PrimitiveSurface } from '../shared/types';
+import type { VennSetItem } from './types';
+import { computeVennLayout } from './utils';
 
 export interface VennOverlapDiagramProps {
   /** 2 or 3 conceptual sets to intersect. */

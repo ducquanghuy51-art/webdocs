@@ -44,7 +44,8 @@ export interface LiveDeckSources {
   slideMdxBlocks?: string[];
 }
 
-export interface LiveDeckExample {
+/** Phần nhẹ của một deck, đủ cho thư viện, tìm kiếm và thanh điều hướng. */
+export interface LiveDeckInfo {
   id: string;
   shortLabel: string;
   title: string;
@@ -55,6 +56,9 @@ export interface LiveDeckExample {
   stepHint: string;
   slideCount: number;
   slideMeta: LiveDeckSlideInfo[];
+}
+
+export interface LiveDeckExample extends LiveDeckInfo {
   /** Hàm tạo các ReactNode slide thực tế từ compute + interface */
   createSlides: () => ReactNode[];
   /** Nguồn code thật (khuyến nghị import qua ?raw từ file nguồn thực thi) */

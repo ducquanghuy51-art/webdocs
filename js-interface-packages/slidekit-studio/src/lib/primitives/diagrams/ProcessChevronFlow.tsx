@@ -5,7 +5,8 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface, ProcessFlowStep } from '../shared/types';
+import type { PrimitiveSurface } from '../shared/types';
+import type { ProcessFlowStep } from './types';
 
 export interface ProcessChevronFlowProps {
   /** Ordered sequence of 3–6 workflow stages. */

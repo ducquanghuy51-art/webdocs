@@ -3,7 +3,8 @@
 import type { ReactNode } from 'react';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { DeviceFrameType, PrimitiveSurface } from '../shared/types';
+import type { DeviceFrameType } from './types';
+import type { PrimitiveSurface } from '../shared/types';
 
 export interface DeviceMockupFrameProps {
   /** Minimalist vector device silhouette (`browser` | `laptop` | `phone` | `tablet`). Defaults to `'browser'`. */
