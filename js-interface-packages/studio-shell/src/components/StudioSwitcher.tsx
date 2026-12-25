@@ -6,43 +6,24 @@ export interface StudioSwitcherProps {
   readonly onSelectStudio?: (studio: StudioId) => void;
 }
 
-export const StudioSwitcher: FC<StudioSwitcherProps> = ({
-  activeStudio,
-  onSelectStudio,
-}) => {
-  return (
-    <div className="ws-switcher" role="tablist" aria-label="Chuyển đổi Studio trong hệ sinh thái">
-      {STUDIO_TARGETS.map((target) => {
-        const isActive = target.id === activeStudio;
-        if (onSelectStudio) {
-          return (
-            <button
-              key={target.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => onSelectStudio(target.id)}
-              className={`ws-btn ws-switcher-btn ${isActive ? 'ws-active' : ''}`}
-            >
-              <span>{target.label}</span>
-              <span className="ws-switcher-port">:{target.port}</span>
-            </button>
-          );
-        }
-
-        return (
-          <a
-            key={target.id}
-            href={target.url}
-            role="tab"
-            aria-selected={isActive}
-            className={`ws-switcher-btn ${isActive ? 'ws-active' : ''}`}
-          >
-            <span>{target.label}</span>
-            <span className="ws-switcher-port">:{target.port}</span>
-          </a>
-        );
-      })}
-    </div>
-  );
-};
+export const StudioSwitcher: FC<StudioSwitcherProps> = ({ activeStudio, onSelectStudio }) => (
+  <nav className="ws-switcher" aria-label="Chuyển studio" data-ws-varies="studio">
+    {STUDIO_TARGETS.map((target) => (
+      <a
+        key={target.id}
+        href={target.url}
+        title={target.fullName}
+        aria-current={target.id === activeStudio ? 'page' : undefined}
+        data-item-id={target.id}
+        onClick={(event) => {
+          if (!onSelectStudio) return;
+          event.preventDefault();
+          onSelectStudio(target.id);
+        }}
+        className={`ws-switcher-btn ${target.id === activeStudio ? 'ws-active' : ''}`}
+      >
+        {target.label}
+      </a>
+    ))}
+  </nav>
+);
