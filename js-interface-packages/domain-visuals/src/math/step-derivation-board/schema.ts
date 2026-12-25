@@ -4,10 +4,9 @@ import type { DomainFieldSpec } from '../../schemas/index.js';
 import { formatNumberVi } from '../shared/math-text.js';
 import { equationSides, numericSidesAgree, satisfies, statedSolution } from './checks.js';
 import type { StepDerivationBoardData } from './types.js';
+import { MAX_STEPS } from './limits.js';
 
 export const STEP_DERIVATION_BOARD_FIELDS: readonly DomainFieldSpec[] = [{ name: 'steps', kind: 'array', required: true }];
-
-export const MAX_STEPS = 12;
 
 export function validateStepDerivationBoard(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];

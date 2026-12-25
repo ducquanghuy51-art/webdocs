@@ -1,7 +1,8 @@
 import type { DomainVisualProfile } from '../../contracts/domain-visual.js';
 import { catalogItemOf, figureUsage } from '../shared/profile-parts.js';
 import { describeVectorField2D } from './describe.js';
-import { DENSITY, validateVectorField2D, vectorField2DRules } from './schema.js';
+import { DENSITY } from './limits.js';
+import { validateVectorField2D, vectorField2DRules } from './schema.js';
 import type { VectorField2DData } from './types.js';
 
 // Sách nhúng bằng JSON nên đoạn mẫu viết trường dưới dạng hai biểu thức.

@@ -1,7 +1,8 @@
 import type { DomainVisualProfile } from '../../contracts/domain-visual.js';
 import { catalogItemOf, figureUsage } from '../shared/profile-parts.js';
 import { describeProbabilityTree } from './describe.js';
-import { MAX_DEPTH, MAX_LEAVES, probabilityTreeRules, validateProbabilityTree } from './schema.js';
+import { MAX_DEPTH, MAX_LEAVES } from './limits.js';
+import { probabilityTreeRules, validateProbabilityTree } from './schema.js';
 import type { ProbabilityTreeData } from './types.js';
 
 const TYPICAL: ProbabilityTreeData = {

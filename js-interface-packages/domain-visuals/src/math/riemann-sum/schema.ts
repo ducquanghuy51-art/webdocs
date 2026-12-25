@@ -4,14 +4,13 @@ import type { DomainFieldSpec } from '../../schemas/index.js';
 import { formatNumberVi } from '../shared/math-text.js';
 import { integrate, partition, toFunction } from './sums.js';
 import type { RiemannSumData } from './types.js';
+import { MAX_PIECES } from './limits.js';
 
 export const RIEMANN_SUM_FIELDS: readonly DomainFieldSpec[] = [
   { name: 'a', kind: 'number', required: true },
   { name: 'b', kind: 'number', required: true },
   { name: 'n', kind: 'number', required: true },
 ];
-
-export const MAX_PIECES = 200;
 
 export function validateRiemannSum(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];

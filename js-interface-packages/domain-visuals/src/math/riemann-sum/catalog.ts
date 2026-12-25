@@ -1,7 +1,8 @@
 import type { DomainVisualProfile } from '../../contracts/domain-visual.js';
 import { catalogItemOf, figureUsage } from '../shared/profile-parts.js';
 import { describeRiemannSum } from './describe.js';
-import { MAX_PIECES, riemannSumRules, validateRiemannSum } from './schema.js';
+import { MAX_PIECES } from './limits.js';
+import { riemannSumRules, validateRiemannSum } from './schema.js';
 import type { RiemannSumData } from './types.js';
 
 // Sách nhúng bằng JSON nên đoạn mẫu viết hàm dưới dạng biểu thức.

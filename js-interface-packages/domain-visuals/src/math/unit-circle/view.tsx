@@ -1,8 +1,8 @@
 import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
-import { inkFromColor } from '../../figure-colors.js';
 import { placeLabels, type Segment } from '../../label-layout.js';
 import { ArrowMarker, SvgFrame, useSvgId } from '../../svg-frame.js';
 import { MathTextLabel } from '../shared/math-text-label.js';
+import { readableInk } from '../shared/readable-ink.js';
 import { formatNumberVi, measureMath } from '../shared/math-text.js';
 import { unitCircleProfile } from './catalog.js';
 import type { UnitCircleData } from './types.js';
@@ -120,16 +120,16 @@ function DrawUnitCircle({
     { part: 'angle', text: angleText, fill: colors.accent, at: at(mid, radiusAt(0.5)), preferred: -mid },
     ...(pointLabel ? [{ part: 'point', text: pointLabel, fill: colors.textPrimary, at: M, preferred: -shown }] : []),
     ...(showCos && Math.abs(cos) > 0.25
-      ? [{ part: 'cos', text: 'cos θ', fill: inkFromColor(theme, styles.cos.stroke), at: { x: cx + (R * cos) / 2, y: cy }, preferred: sin < 0 ? 270 : 90 }]
+      ? [{ part: 'cos', text: 'cos θ', fill: readableInk(theme, styles.cos.stroke), at: { x: cx + (R * cos) / 2, y: cy }, preferred: sin < 0 ? 270 : 90 }]
       : []),
     ...(showSin && Math.abs(sin) > 0.25
-      ? [{ part: 'sin', text: 'sin θ', fill: inkFromColor(theme, styles.sin.stroke), at: { x: M.x, y: cy - (R * sin) / 2 }, preferred: cos < 0 ? 180 : 0 }]
+      ? [{ part: 'sin', text: 'sin θ', fill: readableInk(theme, styles.sin.stroke), at: { x: M.x, y: cy - (R * sin) / 2 }, preferred: cos < 0 ? 180 : 0 }]
       : []),
     ...(tanEnd !== undefined && Math.abs(cy - tanEnd) > size
-      ? [{ part: 'tan', text: 'tan θ', fill: inkFromColor(theme, styles.tan.stroke), at: { x: cx + R, y: (cy + tanEnd) / 2 }, preferred: 0 }]
+      ? [{ part: 'tan', text: 'tan θ', fill: readableInk(theme, styles.tan.stroke), at: { x: cx + R, y: (cy + tanEnd) / 2 }, preferred: 0 }]
       : []),
     ...(cotEnd !== undefined && Math.abs(cotEnd - cx) > size * 2
-      ? [{ part: 'cot', text: 'cot θ', fill: inkFromColor(theme, styles.cot.stroke), at: { x: (cx + cotEnd) / 2, y: cy - R }, preferred: 270 }]
+      ? [{ part: 'cot', text: 'cot θ', fill: readableInk(theme, styles.cot.stroke), at: { x: (cx + cotEnd) / 2, y: cy - R }, preferred: 270 }]
       : []),
   ];
   const placed = placeLabels(
@@ -213,7 +213,7 @@ function DrawUnitCircle({
         return (
           <g key={name} data-part="readout">
             <line x1={x} y1={y} x2={x + 28} y2={y} {...styles[name]} />
-            <text x={x + 36} y={y + size * 0.35} fill={inkFromColor(theme, styles[name].stroke)} fontSize={size} fontWeight={600}>
+            <text x={x + 36} y={y + size * 0.35} fill={readableInk(theme, styles[name].stroke)} fontSize={size} fontWeight={600}>
               {text}
             </text>
           </g>

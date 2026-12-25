@@ -1,5 +1,5 @@
 import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
-import { inkFromColor, seriesLineStyle } from '../../figure-colors.js';
+import { seriesLineStyle } from '../../figure-colors.js';
 import { SvgFrame, useSvgId } from '../../svg-frame.js';
 import { MathTextLabel } from '../shared/math-text-label.js';
 import { isProse, measureMath } from '../shared/math-text.js';
@@ -116,7 +116,6 @@ function DrawVennProbability(props: VennProbabilityData & DomainVisualDrawProps)
 
       {centers.map((_, i) => {
         const set = sets[i];
-        const ink = inkFromColor(theme, colors.series[i], colors.surface);
         return (
           <g key={i} opacity={progress}>
             {/* Mẫu nét cạnh tên để nối tên với đúng hình tròn khi in đen trắng. */}
@@ -127,7 +126,7 @@ function DrawVennProbability(props: VennProbabilityData & DomainVisualDrawProps)
               y2={headers[i].y}
               {...seriesLineStyle(theme, i)}
             />
-            <MathTextLabel part="set-label" x={headers[i].x} y={headers[i].y} text={set.label} fill={ink} fontSize={textSizes.label} fontWeight={800} latexMode={latexMode} />
+            <MathTextLabel part="set-label" x={headers[i].x} y={headers[i].y} text={set.label} fill={colors.textPrimary} fontSize={textSizes.label} fontWeight={800} latexMode={latexMode} />
             {set.value ? (
               <MathTextLabel part="set-value" x={headers[i].x} y={headers[i].y + textSizes.label * 0.75 + size * 0.75} text={set.value} fill={colors.textPrimary} fontSize={size} latexMode={latexMode} />
             ) : null}

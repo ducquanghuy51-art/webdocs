@@ -1,7 +1,8 @@
 import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
-import { inkFromColor, inkOnFill } from '../../figure-colors.js';
+import { inkOnFill } from '../../figure-colors.js';
 import { SvgFrame } from '../../svg-frame.js';
 import { MathTextLabel } from '../shared/math-text-label.js';
+import { readableInk } from '../shared/readable-ink.js';
 import { isProse, measureMath } from '../shared/math-text.js';
 import { probabilityTreeProfile } from './catalog.js';
 import type { ProbabilityTreeData, ProbabilityTreeNode } from './types.js';
@@ -126,7 +127,7 @@ function DrawProbabilityTree({
             {text ? (
               <g>
                 <rect x={mx - boxW / 2} y={my - probabilityH / 2} width={boxW} height={probabilityH} rx={radius.sm} fill={colors.background} stroke={color} strokeWidth={emphasis ? stroke.primary : stroke.grid} />
-                <MathTextLabel part={`probability-${i}`} x={mx} y={my} text={text} fill={inkFromColor(theme, color)} fontSize={size} fontWeight={emphasis ? 800 : 600} latexMode={latexMode} />
+                <MathTextLabel part={`probability-${i}`} x={mx} y={my} text={text} fill={readableInk(theme, color)} fontSize={size} fontWeight={emphasis ? 800 : 600} latexMode={latexMode} />
               </g>
             ) : null}
           </g>
@@ -147,7 +148,7 @@ function DrawProbabilityTree({
                 y={flat ? y : y + dot + size}
                 text={label}
                 textAnchor={flat ? 'start' : 'middle'}
-                fill={emphasis ? inkFromColor(theme, colors.highlight) : colors.textPrimary}
+                fill={emphasis ? readableInk(theme, colors.highlight) : colors.textPrimary}
                 fontSize={size}
                 fontWeight={emphasis ? 800 : 600}
                 latexMode={latexMode}

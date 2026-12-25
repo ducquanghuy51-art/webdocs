@@ -1,7 +1,7 @@
 import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
-import { inkFromColor } from '../../figure-colors.js';
 import { ArrowMarker, SvgFrame, niceTicks, useSvgId } from '../../svg-frame.js';
 import { MathTextLabel } from '../shared/math-text-label.js';
+import { readableInk } from '../shared/readable-ink.js';
 import { formatNumberVi, measureMath } from '../shared/math-text.js';
 import { vectorField2DProfile } from './catalog.js';
 import { domainOf, sampleField } from './sample.js';
@@ -156,7 +156,7 @@ function DrawVectorField2D({
           return (
             <g key={i}>
               <line x1={x} y1={legendY + legendRow} x2={x + 28} y2={legendY + legendRow} stroke={tier.color} strokeWidth={tier.width} strokeLinecap="round" />
-              <text x={x + 36} y={legendY + legendRow + size * 0.35} fill={inkFromColor(theme, tier.color)} fontSize={size}>
+              <text x={x + 36} y={legendY + legendRow + size * 0.35} fill={readableInk(theme, tier.color)} fontSize={size}>
                 {tierLabels[i]}
               </text>
             </g>

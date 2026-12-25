@@ -4,10 +4,9 @@ import type { DomainFieldSpec } from '../../schemas/index.js';
 import { formatNumberVi } from '../shared/math-text.js';
 import { domainOf, sampleField, toField } from './sample.js';
 import type { VectorField2DData } from './types.js';
+import { DENSITY } from './limits.js';
 
 export const VECTOR_FIELD_2D_FIELDS: readonly DomainFieldSpec[] = [];
-
-export const DENSITY = { min: 3, max: 30 } as const;
 
 export function validateVectorField2D(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];

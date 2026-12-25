@@ -4,11 +4,9 @@ import type { DrawnSegment } from '../../contracts/science.js';
 import type { DomainFieldSpec } from '../../schemas/index.js';
 import { claimedJoint, leavesOf, probabilityText, readProbability } from './probability.js';
 import type { ProbabilityTreeData, ProbabilityTreeNode } from './types.js';
+import { MAX_DEPTH, MAX_LEAVES } from './limits.js';
 
 export const PROBABILITY_TREE_FIELDS: readonly DomainFieldSpec[] = [{ name: 'root', kind: 'object', required: true }];
-
-export const MAX_DEPTH = 4;
-export const MAX_LEAVES = 16;
 
 export function validateProbabilityTree(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];

@@ -1,7 +1,8 @@
 import type { DomainVisualProfile } from '../../contracts/domain-visual.js';
 import { catalogItemOf, figureUsage } from '../shared/profile-parts.js';
 import { describeStepDerivationBoard } from './describe.js';
-import { MAX_STEPS, stepDerivationBoardRules, validateStepDerivationBoard } from './schema.js';
+import { MAX_STEPS } from './limits.js';
+import { stepDerivationBoardRules, validateStepDerivationBoard } from './schema.js';
 import type { StepDerivationBoardData } from './types.js';
 
 const TYPICAL: StepDerivationBoardData = {

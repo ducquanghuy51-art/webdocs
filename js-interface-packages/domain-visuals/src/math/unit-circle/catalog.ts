@@ -1,7 +1,8 @@
 import type { DomainVisualProfile } from '../../contracts/domain-visual.js';
 import { catalogItemOf, figureUsage } from '../shared/profile-parts.js';
 import { describeUnitCircle } from './describe.js';
-import { MAX_ANGLE, unitCircleRules, validateUnitCircle } from './schema.js';
+import { MAX_ANGLE } from './limits.js';
+import { unitCircleRules, validateUnitCircle } from './schema.js';
 import type { UnitCircleData } from './types.js';
 
 const TYPICAL: UnitCircleData = { angleDeg: 120, showSin: true, showCos: true, showTan: true };

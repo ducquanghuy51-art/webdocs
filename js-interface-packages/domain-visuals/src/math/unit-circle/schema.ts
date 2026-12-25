@@ -4,13 +4,13 @@ import type { DrawnSegment } from '../../contracts/science.js';
 import type { DomainFieldSpec } from '../../schemas/index.js';
 import { formatNumberVi } from '../shared/math-text.js';
 import type { UnitCircleData } from './types.js';
+import { MAX_ANGLE } from './limits.js';
 import { labelDegrees, normalizeDeg, trigValue } from './values.js';
 
 export const UNIT_CIRCLE_FIELDS: readonly DomainFieldSpec[] = [{ name: 'angleDeg', kind: 'number', required: true }];
 
 const FLAGS = ['showSin', 'showCos', 'showTan', 'showCotAxis'] as const;
 const KEYS = ['angleDeg', ...FLAGS, 'angleLabel', 'pointLabel', 'specialAngles'];
-export const MAX_ANGLE = 1080;
 
 export function validateUnitCircle(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];
