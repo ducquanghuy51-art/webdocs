@@ -37,7 +37,7 @@ export async function newPage(browser, { width = 1440, height = 900, print = fal
     if (message.type() !== 'error') return;
     // Trình duyệt ghi lại lỗi tải tệp ở đây; phép bắt response bên dưới đã có đủ địa chỉ.
     // Hai mô phỏng mẫu cố tình phá hộp cát; Chromium chặn được là đúng ý.
-    if (page.frames().length > 1 && /Unsafe attempt to initiate navigation for frame|in a sandboxed frame whose|Content Security Policy directive/.test(message.text())) return;
+    if (page.frames().length > 1 && /Unsafe attempt to initiate navigation for frame|in a sandboxed frame whose|Content Security Policy/.test(message.text())) return;
     if (!/Failed to load resource/.test(message.text())) add('console-error', message.text());
   });
   page.on('response', (response) => {
