@@ -137,7 +137,7 @@ describe('@webdocs/domain-visuals integration in remotion-studio', () => {
           xMax={2}
           yMin={-1}
           yMax={4}
-          curves={[{points: [{x: -1, y: 1}, {x: 1, y: 1}]}]}
+          curves={[{kind: 'data', points: [{x: -1, y: 1}, {x: 1, y: 1}]}]}
         />,
       ],
       [

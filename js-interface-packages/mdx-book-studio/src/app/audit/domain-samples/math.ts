@@ -22,7 +22,7 @@ export const MATH_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknown>
     xMax: 3,
     yMin: -1,
     yMax: 5,
-    curves: [{ label: "y = x²", points: [{ x: -2, y: 4 }, { x: 0, y: 0 }, { x: 2, y: 4 }] }],
+    curves: [{ kind: "curve", label: "y = x²", expression: "x^2" }],
   },
   GeometryCanvasView: {
     points: [

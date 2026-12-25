@@ -1,66 +1,155 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
-import { CoordinatePlaneView } from '../../src/index.js';
-import { CoordinatePlaneRenderer } from '../../src/renderers/index.js';
+import { checkDomainVisualData, checkDrawnFigure, validateDomainVisualProfile } from '../../src/contracts/index.js';
+import { CoordinatePlaneView, coordinatePlaneProfile, type CoordinatePlaneData, type CoordinatePlaneViewProps } from '../../src/index.js';
+import { assertCleanText, MEDIA, THEMES, markup, readFigure, visibleParts } from './read-figure.js';
 
-const h = React.createElement;
-
-test('Phase 3 Math 12/12: CoordinatePlaneView renders curve.label, axes arrows, and ticks', () => {
-  const html = renderToStaticMarkup(
-    React.createElement(CoordinatePlaneView, {
-      theme: 'editorial',
-      latexMode: 'svg-foreign-object',
-      xMin: -2,
-      xMax: 2,
-      yMin: -1,
-      yMax: 4,
-      curves: [
-        {
-          label: 'y = x^2',
-          points: [
-            { x: -2, y: 4 },
-            { x: 0, y: 0 },
-            { x: 2, y: 4 },
-          ],
-        },
-      ],
-    }),
+const { typical, edge } = coordinatePlaneProfile.samples;
+const render = (props: CoordinatePlaneViewProps) => markup(CoordinatePlaneView, { latexMode: 'svg-foreign-object', ...props });
+const pathsOf = (input: unknown) => {
+  const result = checkDomainVisualData(coordinatePlaneProfile, input);
+  return result.ok ? [] : result.issues.map((issue) => issue.path);
+};
+const textsOf = (svg: string, part: string) => readFigure(svg).boxes.flatMap((box) => (box.part === part ? [box.text] : []));
+const pathsDrawn = (svg: string) =>
+  Array.from(svg.matchAll(/data-part="curve" d="([^"]+)"/g), ([, d]) =>
+    d
+      .split('M ')
+      .filter(Boolean)
+      .map((branch) => Array.from(branch.matchAll(/([-\d.]+) ([-\d.]+)/g), ([, x, y]) => ({ x: +x, y: +y }))),
   );
-  assert.ok(html.includes('dv-katex'), 'Expected KaTeX axis/curve labels');
-  assert.ok(html.includes('marker-end="url(#cp-arrow-'), 'Expected axis arrowheads');
-  assert.ok(html.includes('data-design-spec="design-001-v2"'), 'Expected SvgFrame');
+
+const V_SHAPE = [{ x: -2, y: 4 }, { x: 0, y: 0 }, { x: 2, y: 4 }];
+const CROWDED: CoordinatePlaneData = {
+  xMin: -5,
+  xMax: 5,
+  yMin: -4,
+  yMax: 4,
+  curves: ['\\sin x', 'x^2 - 3', '-\\frac{x}{2} + 1', '\\sqrt{x+4}', '\\frac{1}{x}', '2^x'].map((expression) => ({
+    kind: 'curve',
+    label: `y = ${expression}`,
+    expression,
+  })),
+  points: [{ x: 2, y: 1, label: 'M(2; 1)' }, { x: 0, y: 1, label: 'N(0; 1)' }],
+};
+const MEASURED: CoordinatePlaneData = {
+  xMin: 0,
+  xMax: 10,
+  yMin: 0,
+  yMax: 0.5,
+  curves: [{ kind: 'data', label: 'v(t)', points: [{ x: 0, y: 0 }, { x: 3, y: 0.3 }, { x: 6, y: 0.35 }, { x: 10, y: 0.2 }] }],
+};
+const AWAY: CoordinatePlaneData = {
+  xMin: 1990,
+  xMax: 2030,
+  yMin: 12000,
+  yMax: 48000,
+  curves: [{ kind: 'data', points: [{ x: 1990, y: 13000 }, { x: 2020, y: 44000 }] }],
+};
+const SAMPLES = { typical, edge, CROWDED, MEASURED, AWAY };
+
+test('Hồ sơ mặt phẳng tọa độ đủ và khớp với chính nó', () => {
+  assert.deepEqual(validateDomainVisualProfile(coordinatePlaneProfile), []);
+  for (const [name, data] of Object.entries(SAMPLES)) assert.deepEqual(pathsOf(data), [], name);
 });
 
-test('CoordinatePlaneView renders safely via SSR renderToStaticMarkup (Wave 2)', () => {
-  const html = renderToStaticMarkup(
-    React.createElement(CoordinatePlaneView, {
-      xMin: -2,
-      xMax: 2,
-      yMin: -1,
-      yMax: 4,
-      curves: [{ points: [{ x: -2, y: 4 }, { x: 0, y: 0 }, { x: 2, y: 4 }] }],
-      points: [{ x: 0, y: 0, label: 'O' }],
-      progress: 0.5,
-    }),
-  );
-  assert.ok(html.length > 40, 'CoordinatePlaneView rendered empty markup');
+test('Parabol y = x² cong thật: mọi điểm trên đường đã vẽ thỏa phương trình, kể cả giữa hai điểm mẫu', () => {
+  const svg = render(typical);
+  const { segments, boxes } = readFigure(svg);
+  const axisX = segments.find((line) => line.part === 'y-axis')!.x1;
+  const axisY = segments.find((line) => line.part === 'x-axis')!.y1;
+  const one = (part: string) => boxes.find((box) => box.part === part && box.text === '1')!;
+  const unitX = one('x-tick').x + one('x-tick').width / 2 - axisX;
+  const unitY = axisY - one('y-tick').y - one('y-tick').height / 2;
+  const [[branch]] = pathsDrawn(svg);
+  assert.ok(branch.length > 150);
+  branch.forEach((point, i) => {
+    const middle = i > 0 ? { x: (point.x + branch[i - 1].x) / 2, y: (point.y + branch[i - 1].y) / 2 } : point;
+    for (const { x, y } of [point, middle]) assert.ok(Math.abs((axisY - y) / unitY - ((x - axisX) / unitX) ** 2) < 0.02);
+  });
 });
 
-test('CoordinatePlaneRenderer renders cleanly at progress 0, 0.5, 1', () => {
-  for (const progress of [0, 0.5, 1]) {
-    const html = renderToStaticMarkup(
-      h(CoordinatePlaneRenderer, {
-        progress,
-        xMin: -2,
-        xMax: 2,
-        yMin: -1,
-        yMax: 4,
-        curves: [{ label: 'y=x²', points: [{ x: -2, y: 4 }, { x: 0, y: 0 }, { x: 2, y: 4 }] }],
-      }),
-    );
-    assert.match(html, /<(svg|div|table)/, `CoordinatePlaneRenderer@${progress} must render valid markup`);
-    assert.doesNotMatch(html, /NaN|Infinity|undefined/, `CoordinatePlaneRenderer@${progress} must not contain NaN/Infinity/undefined`);
+test('Dữ liệu sai bị nêu đúng trường và không vẽ thành hình', () => {
+  const curve = (item: object) => ({ ...typical, curves: [item] });
+  const cases: readonly (readonly [string, unknown, readonly string[]])[] = [
+    ['parabol chữ V không khai kind', curve({ label: 'y = x²', points: V_SHAPE }), ['curves[0].kind']],
+    ['parabol khai data', curve({ kind: 'data', label: 'y = x²', points: V_SHAPE }), ['curves[0].kind']],
+    ['đường cong ba điểm', curve({ kind: 'curve', points: V_SHAPE }), ['curves[0].points']],
+    ['nhãn không phải phương trình của đường', curve({ kind: 'curve', label: 'y = x^2 + 1', expression: 'x^2' }), ['curves[0].label']],
+    ['công thức không đọc được', curve({ kind: 'curve', expression: 'x^2 + a' }), ['curves[0].expression']],
+    ['vừa điểm vừa công thức', curve({ kind: 'curve', expression: 'x', points: V_SHAPE }), ['curves[0].points']],
+    ['màu tự do', curve({ kind: 'curve', expression: 'x', color: '#f00' }), ['curves[0].color']],
+    ['đường ngoài khung', curve({ kind: 'curve', expression: 'x + 100' }), ['curves[0]']],
+    ['điểm ngoài khung', { ...typical, points: [{ x: 9, y: 0 }] }, ['points[0]']],
+    ['nhãn điểm sai tọa độ', { ...typical, points: [{ x: 1, y: 1, label: 'A(1; 2)' }] }, ['points[0].label']],
+    ['ngược trục', { ...typical, xMin: 3, xMax: -3 }, ['xMax']],
+  ];
+  for (const [name, input, expected] of cases) {
+    assert.deepEqual(pathsOf(input), expected, name);
+    const html = render(input as CoordinatePlaneViewProps);
+    assert.match(html, /role="alert"/, name);
+    assert.doesNotMatch(html, /<svg/, name);
   }
+  assert.deepEqual(pathsOf(curve({ kind: 'data', label: 'y = 2x', points: [{ x: -0.5, y: -1 }, { x: 2, y: 4 }] })), []);
+});
+
+test('Vạch chia tròn số và có số 0; chữ O thay số 0 khi hai trục nằm sát mép', () => {
+  const svg = render(typical);
+  assert.deepEqual(textsOf(svg, 'x-tick'), ['−3', '−2', '−1', '0', '1', '2', '3']);
+  assert.deepEqual(textsOf(svg, 'y-tick'), ['−1', '0', '1', '2', '3', '4', '5']);
+  const measured = render(MEASURED);
+  assert.ok(textsOf(measured, 'y-tick').includes('0,1'));
+  assert.deepEqual(textsOf(measured, 'origin'), ['O']);
+  assert.deepEqual(textsOf(render(AWAY), 'origin'), []);
+});
+
+test('Hình đã vẽ: thang đều, đủ mọi nhãn, chữ không đè và không dưới cỡ nhỏ nhất', () => {
+  for (const [name, data] of Object.entries(SAMPLES)) {
+    for (const theme of THEMES) {
+      for (const frame of MEDIA) {
+        const svg = render({ ...data, ...frame, theme });
+        const where = `${name}/${theme}/${frame.medium}`;
+        assert.deepEqual(checkDrawnFigure(coordinatePlaneProfile, data, readFigure(svg)), [], where);
+        assert.equal(textsOf(svg, 'curve-label').length, data.curves.filter((curve) => curve.label).length, where);
+        assertCleanText(svg, frame.medium, where);
+        const labels = readFigure(svg).boxes.filter((box) => /-label|origin/.test(box.part));
+        for (const { x, y } of pathsDrawn(svg).flat(2)) {
+          for (const box of labels) {
+            const hit = x > box.x && x < box.x + box.width && y > box.y && y < box.y + box.height;
+            assert.ok(!hit, `${where}: đường cắt qua "${box.text}"`);
+          }
+        }
+      }
+    }
+  }
+  const drawing = readFigure(render(typical));
+  const boxes = drawing.boxes.map((box) => (box.part === 'x-tick' && box.text === '1' ? { ...box, x: box.x + 5 } : box));
+  assert.deepEqual(checkDrawnFigure(coordinatePlaneProfile, typical, { ...drawing, boxes }).map(({ path }) => path), ['x-tick']);
+});
+
+test('Đồ thị ngắt nét ở tiệm cận đứng; các đường khác nhau cả kiểu nét', () => {
+  const svg = render(edge);
+  assert.equal(pathsDrawn(svg)[0].length, 2);
+  const tangent = render({ ...edge, points: [], curves: [{ kind: 'curve', expression: '\\tan x' }] });
+  assert.equal(pathsDrawn(tangent)[0].length, 4);
+  const styles = Array.from(render(CROWDED).matchAll(/data-part="curve"[^>]*>/g), ([tag]) => /stroke-dasharray="([^"]+)"/.exec(tag)?.[1]);
+  assert.equal(new Set(styles).size, 6);
+});
+
+test('Đường vẽ dần theo tiến trình; các phần hiện dần đúng như hồ sơ', () => {
+  for (const [milestone, parts] of Object.entries(coordinatePlaneProfile.reveal)) {
+    assert.deepEqual([...visibleParts(render({ ...edge, progress: Number(milestone) / 100 }))].sort(), [...parts].sort(), milestone);
+  }
+  const widthAt = (progress: number) => {
+    const [[branch]] = pathsDrawn(render({ ...typical, progress }));
+    return branch[branch.length - 1].x - branch[0].x;
+  };
+  assert.ok(Math.abs(widthAt(0.5) / widthAt(1) - 0.5) < 1e-3);
+});
+
+test('Mô tả trợ năng nêu khung nhìn, đồ thị và điểm', () => {
+  assert.equal(
+    coordinatePlaneProfile.describe(edge),
+    'Mặt phẳng tọa độ Oxy, x từ −4 đến 5, y từ −4 đến 6. Đồ thị y = (x + 1)/(x − 1) và d. Các điểm A(2,414; 2,414), B(0; −1).',
+  );
 });
