@@ -11,5 +11,5 @@ export type BookProbabilityTreeProps = Omit<BaseProbabilityTreeViewProps, "theme
   BookDomainBaseProps;
 
 export const BookProbabilityTree: FC<BookProbabilityTreeProps> = ({ bookTheme, ...rest }) => {
-  return <BaseProbabilityTreeView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseProbabilityTreeView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

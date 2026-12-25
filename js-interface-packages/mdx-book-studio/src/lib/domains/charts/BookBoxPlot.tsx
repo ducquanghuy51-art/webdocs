@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookBoxPlotProps = Omit<BaseBoxPlotViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookBoxPlot: FC<BookBoxPlotProps> = ({ bookTheme, ...rest }) => {
-  return <BaseBoxPlotView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseBoxPlotView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

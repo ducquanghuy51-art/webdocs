@@ -5,6 +5,7 @@ import { createContext, useContext, type ReactNode } from "react";
 import { BOOK_THEMES, type BookDocument, type BookThemeId } from "../../../schema/document.ts";
 import { BOOK_THEME_TOKENS, DEFAULT_READING_MODE, type ReadingMode } from "../../core/tokens/index.ts";
 import { BookStyleProvider } from "../../core/runtime/book-style-context.tsx";
+import { ReadingModeProvider } from "../../core/runtime/reading-mode-context.tsx";
 
 export const CANONICAL_THEME_IDS = BOOK_THEMES;
 export type CanonicalThemeId = BookThemeId;
@@ -41,7 +42,9 @@ export function BookThemeProvider({ theme, mode = DEFAULT_READING_MODE, children
   return (
     <BookThemeContext.Provider value={resolved}>
       <div data-style={resolved.id} data-theme={mode}>
-        <BookStyleProvider style={resolved.id}>{children}</BookStyleProvider>
+        <ReadingModeProvider mode={mode}>
+          <BookStyleProvider style={resolved.id}>{children}</BookStyleProvider>
+        </ReadingModeProvider>
       </div>
     </BookThemeContext.Provider>
   );

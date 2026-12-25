@@ -6,6 +6,7 @@ import { UnifiedSceneView } from "@webdocs/scene-renderer";
 import type { FastSceneBlock } from "../../../schema/blocks.ts";
 import type { BookThemeId } from "../../../schema/document.ts";
 import { useBookStyle } from "../../core/runtime/book-style-context.tsx";
+import { useReadingMode } from "../../core/runtime/reading-mode-context.tsx";
 
 /** Hình được phóng tối đa chừng này lần cỡ gốc, khớp quy ước của Figure. */
 const FIGURE_SCALE = 1.5;
@@ -19,6 +20,7 @@ export interface FastSceneViewProps {
 export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
   const contextStyle = useBookStyle();
   const theme = bookTheme ?? contextStyle;
+  const edition = useReadingMode();
 
   const layerCount = fastScene.scene?.layers?.length ?? 0;
   const hasSteps = layerCount >= 2;
@@ -43,6 +45,8 @@ export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
           <UnifiedSceneView
             scene={fastScene.scene}
             theme={theme}
+            edition={edition}
+            medium="book"
             playback={hasSteps && !showAll ? { stepIndex, progress: 1 } : { progress: 1 }}
             latexOverlay={{ enabled: true, mode: "dom-overlay" }}
             interactive={Boolean(fastScene.interactive)}
@@ -69,6 +73,8 @@ export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
           <UnifiedSceneView
             scene={fastScene.scene}
             theme={theme}
+            edition="paper"
+            medium="book"
             playback={{ progress: 1 }}
             latexOverlay={{ enabled: true, mode: "dom-overlay" }}
             interactive={false}

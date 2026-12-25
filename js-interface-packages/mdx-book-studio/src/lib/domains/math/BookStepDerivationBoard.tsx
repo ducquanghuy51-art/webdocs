@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookStepDerivationBoardProps = Omit<BaseStepDerivationBoardViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookStepDerivationBoard: FC<BookStepDerivationBoardProps> = ({ bookTheme, ...rest }) => {
-  return <BaseStepDerivationBoardView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseStepDerivationBoardView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };
