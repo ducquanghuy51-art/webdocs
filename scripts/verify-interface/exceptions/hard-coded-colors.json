@@ -80,7 +80,7 @@
   "js-interface-packages/slidekit-studio/src/app/components/TransitionGallery/galleryUtils.ts": {"#07090f":1,"#1e40af":1,"#38bdf8":1,"#a855f7":1,"#ea580c":1,"#faf8f4":1},
   "js-interface-packages/slidekit-studio/src/app/screens/components/ComponentsScreen.tsx": {"bg-white":2,"border-zinc-200":3,"text-blue-600":1,"text-zinc-600":1},
   "js-interface-packages/slidekit-studio/src/app/screens/components/ComputeStage.tsx": {"#059669":2,"#2563eb":1,"#334155":1,"#64748b":2,"#dc2626":1},
-  "js-interface-packages/slidekit-studio/src/app/screens/components/LayoutStage.tsx": {"bg-blue-50/70":1,"bg-zinc-50":1,"bg-zinc-50/60":1,"border-blue-400":1,"border-zinc-300":3,"text-blue-600":1,"text-blue-900":1,"text-zinc-500":2,"text-zinc-700":1,"text-zinc-900":1},
+  "js-interface-packages/slidekit-studio/src/app/screens/components/LayoutStage.tsx": {"bg-blue-50/70":1,"bg-zinc-50":1,"bg-zinc-50/60":1,"border-blue-400":1,"border-zinc-300":3,"text-blue-900":1,"text-zinc-500":1,"text-zinc-700":1,"text-zinc-900":1},
   "js-interface-packages/slidekit-studio/src/app/screens/examples/ExampleDetailScreen.tsx": {"bg-zinc-950":1},
   "js-interface-packages/slidekit-studio/src/app/screens/examples/PrintDeckScreen.tsx": {"bg-zinc-200/80":1},
   "js-interface-packages/slidekit-studio/src/app/screens/overview/OverviewScreen.tsx": {"bg-white":4,"border-zinc-200":4,"border-zinc-400":3,"text-zinc-400":1,"text-zinc-500":5},

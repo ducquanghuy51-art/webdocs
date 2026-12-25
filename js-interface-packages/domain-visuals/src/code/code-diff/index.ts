@@ -1,2 +1,3 @@
 export { CodeDiffView } from './view.js';
-export type { CodeDiffLine, CodeDiffViewProps } from './types.js';
+export { codeDiffProfile } from './catalog.js';
+export type { CodeDiffData, CodeDiffLine, CodeDiffViewProps } from './types.js';

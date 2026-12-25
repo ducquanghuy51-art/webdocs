@@ -1,2 +1,3 @@
 export { LineChartView } from './view.js';
-export type { LineChartSeries, LineChartViewProps } from './types.js';
+export { lineChartProfile } from './catalog.js';
+export type { LineChartData, LineChartPoint, LineChartSeries, LineChartViewProps } from './types.js';

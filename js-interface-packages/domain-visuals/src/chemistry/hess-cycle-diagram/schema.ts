@@ -6,7 +6,7 @@ import { formatNumber } from '../shared/number.js';
 import { enthalpyDigits, enthalpyTerms, findRoute, routeEnthalpy } from './model.js';
 import type { HessCycleDiagramData } from './types.js';
 
-export const hessCycleDiagramFieldSpecs: readonly DomainFieldSpec[] = [
+export const hessCycleDiagramSchema: readonly DomainFieldSpec[] = [
   { name: 'states', kind: 'array', required: true },
   { name: 'steps', kind: 'array', required: true },
   { name: 'enthalpyUnit', kind: 'string', required: false },

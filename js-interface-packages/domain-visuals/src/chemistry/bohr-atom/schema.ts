@@ -25,7 +25,7 @@ import {
 } from '../shared/elements.js';
 import type { BohrAtomData } from './types.js';
 
-export const bohrAtomFieldSpecs: readonly DomainFieldSpec[] = [
+export const bohrAtomSchema: readonly DomainFieldSpec[] = [
   { name: 'symbol', kind: 'string', required: true },
   { name: 'atomicNumber', kind: 'number', required: true },
   { name: 'shells', kind: 'array', required: true },

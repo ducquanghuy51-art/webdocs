@@ -22,7 +22,7 @@ export interface VideoPhysicsForceDiagramSceneProps extends VideoSceneTemplateBa
 const SAMPLE = CANONICAL_TEMPLATE_SAMPLES['physics-force-diagram'];
 const PAYLOAD = (SAMPLE.domainPayload ?? {}) as {
   objectLabel?: string;
-  vectors?: readonly { label: string; angleDeg: number; magnitude: number; color?: string }[];
+  vectors?: readonly { label: string; angleDeg: number; magnitude: number }[];
 };
 
 export const VideoPhysicsForceDiagramScene: React.FC<VideoPhysicsForceDiagramSceneProps> = ({

@@ -38,8 +38,8 @@ export {
   type EditorialTheoremCardProps,
 } from './surfaces';
 export {
-  CalloutBox,
-  type CalloutBoxProps,
+  SlideCallout,
+  type SlideCalloutProps,
   QuotePullBlock,
   type QuotePullBlockProps,
   FootnoteReferenceBar,
@@ -151,7 +151,6 @@ export {
   type DeviceFrameType,
 } from './media/types';
 export {
-  type CalloutSemanticKind,
   type FootnoteReferenceItem,
   type SumiInkVariant,
 } from './overlays/types';
