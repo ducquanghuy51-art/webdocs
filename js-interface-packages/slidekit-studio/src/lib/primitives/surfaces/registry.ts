@@ -13,7 +13,6 @@ export const diagramFrameEntry: PrimitiveRegistryEntry<any> = {
   title: 'Figure & Diagram Canvas',
   category: 'core',
   origin: 'academic',
-  recommendedSurfaces: ['blueprint', 'editorial', 'kinetic'],
   supportsStepSync: false,
   supportsMotionLineDraw: true,
   supportsMagicMove: true,
@@ -25,7 +24,6 @@ export const diagramFrameEntry: PrimitiveRegistryEntry<any> = {
     caption: 'Chiếu trực giao véc-tơ trên mặt phẳng chuẩn hóa',
     source: 'Scale 1:1',
     showGrid: true,
-    surface: 'blueprint',
     children: null,
   } satisfies DiagramFrameProps,
   buildJsxSnippet: (props: DiagramFrameProps) =>
@@ -33,7 +31,7 @@ export const diagramFrameEntry: PrimitiveRegistryEntry<any> = {
       props.figureNumber ?? 'Fig. 1.1',
     )}"\n  caption="${escapeJsxString(props.caption ?? '')}"${
       props.showGrid ? '\n  showGrid' : ''
-    }${props.surface && props.surface !== 'inherit' ? `\n  surface="${props.surface}"` : ''}\n>\n  {/* SVG hoặc Canvas minh họa */}\n</DiagramFrame>`,
+    }\n>\n  {/* SVG hoặc Canvas minh họa */}\n</DiagramFrame>`,
   buildMdxSnippet: (props: DiagramFrameProps) =>
     `<DiagramFrame aspectRatio="${String(props.aspectRatio ?? '16/9')}" figureNumber="${escapeJsxString(
       props.figureNumber ?? 'Fig. 1.1',
@@ -46,7 +44,6 @@ export const editorialTheoremCardEntry: PrimitiveRegistryEntry<any> = {
   title: 'Knuth Theorem & Proof Plate',
   category: 'signature',
   origin: 'signature',
-  recommendedSurfaces: ['editorial', 'blueprint', 'kinetic'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -66,7 +63,6 @@ export const editorialTheoremCardEntry: PrimitiveRegistryEntry<any> = {
     ],
     stepSync: true,
     showQed: true,
-    surface: 'editorial',
   } satisfies EditorialTheoremCardProps,
   buildJsxSnippet: (props: EditorialTheoremCardProps) =>
     `<EditorialTheoremCard\n  kind="${escapeJsxString(props.kind ?? 'Định lý')}"\n  number="${escapeJsxString(
@@ -92,7 +88,6 @@ export const liquidGlassPanelEntry: PrimitiveRegistryEntry<any> = {
   title: 'Apple Liquid Glass Panel',
   category: 'signature',
   origin: 'signature',
-  recommendedSurfaces: ['kinetic', 'editorial', 'blueprint'],
   supportsStepSync: false,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -103,13 +98,12 @@ export const liquidGlassPanelEntry: PrimitiveRegistryEntry<any> = {
     meta: 'FP8 · 60 fps',
     shimmer: true,
     depth: 'elevated',
-    surface: 'kinetic',
     children: 'Kiến trúc bề mặt kính phản quang đa tầng tối ưu cho nền Obsidian Kinetic.',
   } satisfies LiquidGlassPanelProps,
   buildJsxSnippet: (props: LiquidGlassPanelProps) =>
     `<LiquidGlassPanel\n  title="${escapeJsxString(props.title ?? '')}"\n  meta="${escapeJsxString(
       props.meta ?? '',
-    )}"\n  surface="${props.surface ?? 'kinetic'}"\n>\n  {/* Nội dung nổi bật */}\n</LiquidGlassPanel>`,
+    )}"\n>\n  {/* Nội dung nổi bật */}\n</LiquidGlassPanel>`,
   buildMdxSnippet: (props: LiquidGlassPanelProps) =>
     `<LiquidGlassPanel title="${escapeJsxString(props.title ?? '')}" meta="${escapeJsxString(
       props.meta ?? '',
@@ -122,7 +116,6 @@ export const blueprintSpecSheetEntry: PrimitiveRegistryEntry<any> = {
   title: 'CAD Engineering Spec Plate',
   category: 'signature',
   origin: 'signature',
-  recommendedSurfaces: ['blueprint', 'editorial', 'kinetic'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -133,7 +126,6 @@ export const blueprintSpecSheetEntry: PrimitiveRegistryEntry<any> = {
     drawingCode: 'SK-CAD-04',
     revision: 'REV 2.4',
     dimensionLabel: '1280 × 720 px · 16:9',
-    surface: 'blueprint',
     stepSync: true,
     rows: [
       { id: 's1', code: 'A1', parameter: 'Khung tọa độ chuẩn', value: '1280 × 720', tolerance: '±0 px', highlight: true },

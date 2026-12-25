@@ -3,8 +3,7 @@
 import 'katex/dist/katex.min.css';
 import { useMemo } from 'react';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { resolvePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface } from '../shared/types';
+import { useSlideTheme } from '../../core/tokens';
 import { renderKatexToHtml } from '../shared/utils';
 
 export interface MathBlockProps {
@@ -16,8 +15,6 @@ export interface MathBlockProps {
   equationNumber?: string;
   /** Optional quiet typographic caption label displayed above the formula in display mode. */
   label?: string;
-  /** Optional surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'inherit'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move shared-element identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Accessible description for screen readers. Defaults to the raw LaTeX expression. */
@@ -29,16 +26,14 @@ export interface MathBlockProps {
 }
 
 /**
- * Style-neutral KaTeX math rendering primitive (supports both inline & display math).
- * Inherits parent colors by default (`surface="inherit"`), or adapts seamlessly to
- * `editorial`, `kinetic`, and `blueprint` surfaces when `surface` is specified.
+ * KaTeX math primitive (inline & display). Kế thừa màu chữ của khối cha, không tự vẽ khung;
+ * nhãn và số phương trình dùng màu chữ phụ của theme.
  */
 export function MathBlock({
   formula,
   displayMode = true,
   equationNumber,
   label,
-  surface = 'inherit',
   morphId,
   ariaLabel,
   className = '',
@@ -48,7 +43,7 @@ export function MathBlock({
     () => renderKatexToHtml(formula, displayMode),
     [formula, displayMode],
   );
-  const tokens = resolvePrimitiveTokens(surface);
+  const theme = useSlideTheme();
 
   if (!displayMode) {
     return (
@@ -57,22 +52,11 @@ export function MathBlock({
         aria-label={ariaLabel ?? formula}
         data-math-error={rendered.hasError ? 'true' : 'false'}
         data-primitive="math-block"
-        data-surface={surface}
-        style={tokens ? { color: tokens.accentInk } : undefined}
         className={`inline-block align-baseline ${className}`}
         dangerouslySetInnerHTML={{ __html: rendered.html }}
       />
     );
   }
-
-  const surfaceStyle = tokens
-    ? {
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-      }
-    : undefined;
 
   const content = (
     <div
@@ -80,16 +64,12 @@ export function MathBlock({
       aria-label={ariaLabel ?? formula}
       data-math-error={rendered.hasError ? 'true' : 'false'}
       data-primitive="math-block"
-      data-surface={surface}
-      style={surfaceStyle}
-      className={`relative w-full ${
-        tokens ? 'border px-6 py-4 flex flex-col gap-2' : 'flex items-center justify-center'
-      } ${className}`}
+      className={`relative w-full flex flex-col items-center justify-center gap-2 ${className}`}
     >
       {label && (
         <div
-          style={tokens ? { color: tokens.inkMuted, fontFamily: tokens.fontMono } : undefined}
-          className="text-[11.5px] font-medium tracking-[0.04em] opacity-80"
+          style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
+          className="text-[11.5px] font-medium tracking-[0.04em] self-start"
         >
           {label}
         </div>
@@ -102,8 +82,8 @@ export function MathBlock({
         />
         {equationNumber && (
           <span
-            style={tokens ? { color: tokens.inkMuted } : undefined}
-            className={`absolute right-0 font-mono text-[0.78em] opacity-70 tabular-nums select-none ${numberClassName}`}
+            style={{ color: theme.colors.textSecondary }}
+            className={`absolute right-0 font-mono text-[0.78em] tabular-nums select-none ${numberClassName}`}
           >
             {equationNumber}
           </span>

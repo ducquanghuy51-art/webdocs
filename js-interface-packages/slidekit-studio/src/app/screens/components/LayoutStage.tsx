@@ -6,7 +6,7 @@ import {
   SlideLayoutShell,
   SplitSlideLayout,
 } from '../../../lib/layouts';
-import { SlideThemeProvider } from '../../../lib/slide/themes';
+import { SlideThemeProvider } from '../../../lib/core/tokens';
 
 export interface LayoutStageProps {
   readonly itemId: string;

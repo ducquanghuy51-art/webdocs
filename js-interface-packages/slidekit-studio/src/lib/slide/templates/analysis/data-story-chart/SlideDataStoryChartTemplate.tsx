@@ -3,8 +3,8 @@
 import type { CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
 import { FootnoteReferenceBar, type BarChartSeries, type KpiMetricItem } from '../../../../primitives';
 import { BarChartBlock, KpiMetricTile } from '../../../../domains';
@@ -90,125 +90,124 @@ export function buildSlideDataStoryChartJsx(props: SlideDataStoryChartTemplatePr
 }
 
 export function SlideDataStoryChartTemplate(props: SlideDataStoryChartTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReduced = Boolean(useReducedMotion());
   const { printMode } = useSlideStep();
   const instant = prefersReduced || printMode;
 
   const merged = { ...slideDataStoryChartSampleProps, ...props };
   const parsedStatsValues = parseFastStatsCsv(props.fastStatsCsv, props.fastStatsValues);
-  const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
-  const surfaceKind = activeId === 'editorial' ? 'editorial' : activeId === 'blueprint' ? 'blueprint' : 'kinetic';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={merged.title}
-      style={{
-        ...cssVars,
-        backgroundColor: 'var(--slide-bg)',
-        color: 'var(--slide-text)',
-      }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[44px] pb-[34px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <header className="flex flex-col gap-2 border-b pb-4" style={{ borderColor: 'var(--slide-border)' }}>
-        <div className="flex items-baseline justify-between">
-          <span
-            className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em]"
-            style={{ color: 'var(--slide-accent)' }}
-          >
-            {merged.eyebrow}
-          </span>
-          <span
-            className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
-            style={{ color: 'var(--slide-muted)' }}
-          >
-            {merged.sectionCode}
-          </span>
-        </div>
-        <h1
-          className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[34px] leading-[1.16] tracking-[-0.02em] font-semibold`}
-          style={{ color: 'var(--slide-text)', textWrap: 'balance' }}
-        >
-          {merged.title}
-        </h1>
-      </header>
-
-      <div className="grid grid-cols-12 gap-8 items-center flex-1 py-4">
-        <motion.div
-          initial={instant ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: instant ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="col-span-7"
-        >
-          {parsedStatsValues.length > 0 ? (
-            <div
-              className="w-full h-[350px] border p-4 rounded"
-              style={{ backgroundColor: 'var(--slide-surface)', borderColor: 'var(--slide-border)' }}
-            >
-              <FastSceneView
-                ariaLabel={merged.chartTitle}
-                render={() =>
-                  computeFastStatsSummary({
-                    values: parsedStatsValues,
-                    width: 560,
-                    height: 310,
-                    style: ctxTheme.legacyStyle,
-                  }).svg
-                }
-              />
-            </div>
-          ) : (
-            <BarChartBlock
-              categories={merged.categories}
-              series={merged.series}
-              title={merged.chartTitle}
-              subtitle={merged.chartSubtitle}
-              unit={merged.unit}
-              baseline={
-                typeof merged.baselineValue === 'number'
-                  ? { value: merged.baselineValue, label: merged.baselineLabel }
-                  : undefined
-              }
-              surface={surfaceKind}
-              stepSync
-              printMode={printMode}
-            />
-          )}
-        </motion.div>
-
-        <motion.aside
-          initial={instant ? false : { opacity: 0, x: 14 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: instant ? 0 : 0.52, delay: instant ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="col-span-5 flex flex-col gap-5"
-        >
-          <KpiMetricTile items={merged.kpis} surface={surfaceKind} printMode={printMode} />
-
-          <div className="border-t pt-4 flex flex-col gap-2" style={{ borderColor: 'var(--slide-border)' }}>
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={merged.title}
+        style={{
+          ...cssVars,
+          backgroundColor: 'var(--theme-background)',
+          color: 'var(--theme-text-primary)',
+          fontFamily: 'var(--theme-font-body)',
+        }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[44px] pb-[34px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
+      >
+        <header className="flex flex-col gap-2 border-b pb-4" style={{ borderColor: 'var(--theme-border)' }}>
+          <div className="flex items-baseline justify-between">
             <span
-              className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em]"
-              style={{ color: 'var(--slide-accent)' }}
+              className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em]"
+              style={{ color: 'var(--theme-accent)' }}
             >
-              {merged.insightHeading}
+              {merged.eyebrow}
             </span>
-            <p className="font-sans text-[15px] leading-[1.64]" style={{ color: 'var(--slide-muted)' }}>
-              {merged.insightBody}
-            </p>
+            <span
+              className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
+              {merged.sectionCode}
+            </span>
           </div>
-        </motion.aside>
-      </div>
+          <h1
+            className="font-display text-[34px] leading-[1.16] tracking-[-0.02em] font-semibold"
+            style={{ color: 'var(--theme-text-primary)', textWrap: 'balance' }}
+          >
+            {merged.title}
+          </h1>
+        </header>
 
-      <FootnoteReferenceBar
-        surface={surfaceKind}
-        sectionTag={merged.sectionTag}
-        references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
-      />
-    </section>
+        <div className="grid grid-cols-12 gap-8 items-center flex-1 py-4">
+          <motion.div
+            initial={instant ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: instant ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="col-span-7"
+          >
+            {parsedStatsValues.length > 0 ? (
+              <div
+                className="w-full h-[350px] border p-4 rounded"
+                style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
+              >
+                <FastSceneView
+                  ariaLabel={merged.chartTitle}
+                  render={() =>
+                    computeFastStatsSummary({
+                      values: parsedStatsValues,
+                      width: 560,
+                      height: 310,
+                      theme: activeId,
+                    }).svg
+                  }
+                />
+              </div>
+            ) : (
+              <BarChartBlock
+                categories={merged.categories}
+                series={merged.series}
+                title={merged.chartTitle}
+                subtitle={merged.chartSubtitle}
+                unit={merged.unit}
+                baseline={
+                  typeof merged.baselineValue === 'number'
+                    ? { value: merged.baselineValue, label: merged.baselineLabel }
+                    : undefined
+                }
+                stepSync
+                printMode={printMode}
+              />
+            )}
+          </motion.div>
+
+          <motion.aside
+            initial={instant ? false : { opacity: 0, x: 14 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: instant ? 0 : 0.52, delay: instant ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="col-span-5 flex flex-col gap-5"
+          >
+            <KpiMetricTile items={merged.kpis} printMode={printMode} />
+
+            <div className="border-t pt-4 flex flex-col gap-2" style={{ borderColor: 'var(--theme-border)' }}>
+              <span
+                className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em]"
+                style={{ color: 'var(--theme-accent)' }}
+              >
+                {merged.insightHeading}
+              </span>
+              <p className="font-sans text-[15px] leading-[1.64]" style={{ color: 'var(--theme-text-secondary)' }}>
+                {merged.insightBody}
+              </p>
+            </div>
+          </motion.aside>
+        </div>
+
+        <FootnoteReferenceBar
+          sectionTag={merged.sectionTag}
+          references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
+        />
+      </section>
+    </SlideThemeProvider>
   );
 }

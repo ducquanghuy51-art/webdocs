@@ -4,8 +4,7 @@ import { useMemo, type ReactNode } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SvgPathDraw } from '../../primitives/animation/SvgPathDraw';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface } from '../shared/types';
+import { useSlideTheme } from '../../core/tokens';
 import type { SumiInkVariant } from './types';
 import { buildSumiInkPath } from './utils';
 
@@ -14,12 +13,10 @@ export interface SumiInkAnnotationProps {
   children: ReactNode;
   /** Organic calligraphy stroke style (`underline` | `circle` | `bracket` | `highlight`). Defaults to `'underline'`. */
   variant?: SumiInkVariant;
-  /** Optional custom ink stroke color (defaults to `tokens.accent`). */
+  /** Optional custom ink stroke color (defaults to `theme.colors.accent`). */
   color?: string;
   /** Optional 1-based step index at which the brush stroke draws when inside a deck. */
   step?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Forces full static render for PDF/print export. */
   printMode?: boolean;
   className?: string;
@@ -35,7 +32,6 @@ export function SumiInkAnnotation({
   variant = 'underline',
   color,
   step,
-  surface = 'editorial',
   printMode: printModeProp,
   className = '',
 }: SumiInkAnnotationProps) {
@@ -43,9 +39,9 @@ export function SumiInkAnnotation({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
-  const strokeColor = color ?? tokens.accent;
+  const strokeColor = color ?? theme.colors.accent;
   const isRevealed =
     effectivePrintMode || typeof step !== 'number' || !isWithinDeck || currentStep >= step;
 
@@ -56,7 +52,6 @@ export function SumiInkAnnotation({
       data-testid="sumi-ink-annotation"
       data-primitive="sumi-ink-annotation"
       data-variant={variant}
-      data-surface={tokens.surface}
       className={`relative inline-flex items-center align-baseline ${
         variant === 'circle'
           ? 'px-2.5 py-0.5 mx-0.5'
@@ -75,7 +70,7 @@ export function SumiInkAnnotation({
         style={{ opacity: isRevealed ? 1 : 0, transition: 'opacity 180ms ease' }}
       >
         {variant === 'highlight' ? (
-          <g opacity={tokens.isDark ? 0.28 : 0.17}>
+          <g opacity={theme.mode === 'dark' ? 0.28 : 0.17}>
             <SvgPathDraw
               d={paths.primary}
               stroke={strokeColor}

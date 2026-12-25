@@ -4,8 +4,7 @@ import { useEffect, useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
-import type { PrimitiveSurface } from '../../../primitives/shared/types';
+import { useSlideTheme } from '../../../core/tokens';
 import type { TerminalLine } from '../../../primitives/code/types';
 
 export interface TerminalBlockProps {
@@ -23,8 +22,6 @@ export interface TerminalBlockProps {
   shell?: string;
   /** Optional process exit code rendered as explicit unboxed status text (`exit 0` or `exit 1`). */
   exitCode?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'kinetic'`. */
-  surface?: PrimitiveSurface;
   /** Displays a subtle CAD block cursor at the end of the active command. Defaults to `true`. */
   showCursor?: boolean;
   /** Synchronizes entry reveal with `StepContext` based on each entry's `step` property. */
@@ -52,7 +49,6 @@ export function TerminalBlock({
   cwd = '~/project',
   shell = 'zsh',
   exitCode,
-  surface = 'kinetic',
   showCursor = true,
   stepSync = true,
   activeStep: activeStepProp,
@@ -65,7 +61,7 @@ export function TerminalBlock({
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
 
-  const tokens = getEffectivePrimitiveTokens(surface, 'kinetic');
+  const theme = useSlideTheme();
 
   const resolvedEntries = useMemo<TerminalLine[]>(() => {
     if (explicitEntries && explicitEntries.length > 0) return explicitEntries;
@@ -124,36 +120,35 @@ export function TerminalBlock({
     <div
       data-testid="terminal-block"
       data-primitive="terminal-block"
-      data-surface={tokens.surface}
       data-exit-code={hasExitCode ? String(exitCode) : undefined}
       style={{
-        backgroundColor: tokens.codeBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontMono,
+        backgroundColor: theme.colors.codeBackground,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.mono,
       }}
       className={`w-full border overflow-hidden ${className}`}
     >
       {/* Minimalist Engineering Header */}
       <div
         style={{
-          backgroundColor: tokens.codeHeaderBg,
-          borderColor: tokens.border,
-          color: tokens.inkSecondary,
+          backgroundColor: theme.colors.surfaceElevated,
+          borderColor: theme.colors.border,
+          color: theme.colors.textSecondary,
         }}
         className="px-4 py-2 border-b flex items-center justify-between gap-4 text-[11.5px]"
       >
         <div className="flex items-center gap-2 min-w-0">
-          <span style={{ color: tokens.inkPrimary }} className="font-semibold truncate">
+          <span style={{ color: theme.colors.textPrimary }} className="font-semibold truncate">
             {title ?? cwd}
           </span>
           {title && cwd && (
             <>
-              <span style={{ color: tokens.inkMuted }} aria-hidden="true">
+              <span style={{ color: theme.colors.textSecondary }} aria-hidden="true">
                 ·
               </span>
-              <span style={{ color: tokens.inkMuted }} className="truncate">
+              <span style={{ color: theme.colors.textSecondary }} className="truncate">
                 {cwd}
               </span>
             </>
@@ -161,14 +156,14 @@ export function TerminalBlock({
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0 tabular-nums">
-          <span style={{ color: tokens.inkMuted }}>{shell}</span>
+          <span style={{ color: theme.colors.textSecondary }}>{shell}</span>
           {hasExitCode && (
             <>
-              <span style={{ color: tokens.inkMuted }} aria-hidden="true">
+              <span style={{ color: theme.colors.textSecondary }} aria-hidden="true">
                 ·
               </span>
               <span
-                style={{ color: exitOk ? tokens.positive : tokens.negative }}
+                style={{ color: exitOk ? theme.colors.tones.success.ink : theme.colors.tones.danger.ink }}
                 className="font-semibold"
               >
                 exit {exitCode}
@@ -189,14 +184,14 @@ export function TerminalBlock({
 
           const textColor =
             entry.kind === 'command'
-              ? tokens.inkPrimary
+              ? theme.colors.textPrimary
               : entry.kind === 'stderr'
-                ? tokens.negative
+                ? theme.colors.tones.danger.ink
                 : entry.kind === 'success'
-                  ? tokens.positive
+                  ? theme.colors.tones.success.ink
                   : entry.kind === 'info'
-                    ? tokens.accentInk
-                    : tokens.inkSecondary;
+                    ? theme.colors.accent
+                    : theme.colors.textSecondary;
 
           return (
             <motion.div
@@ -217,7 +212,7 @@ export function TerminalBlock({
               {isCommand ? (
                 <span
                   aria-hidden="true"
-                  style={{ color: tokens.accent }}
+                  style={{ color: theme.colors.accent }}
                   className="font-bold select-none shrink-0"
                 >
                   {entry.prompt ?? '$'}
@@ -239,7 +234,7 @@ export function TerminalBlock({
                     aria-hidden="true"
                     animate={{ opacity: [1, 0, 1] }}
                     transition={{ duration: 1.05, repeat: Infinity, ease: 'linear' }}
-                    style={{ backgroundColor: tokens.accent }}
+                    style={{ backgroundColor: theme.colors.accent }}
                     className="inline-block w-[7px] h-[13px] ml-1.5 align-[-2px]"
                   />
                 )}

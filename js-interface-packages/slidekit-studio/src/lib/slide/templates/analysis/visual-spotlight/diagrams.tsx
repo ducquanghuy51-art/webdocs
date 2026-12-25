@@ -91,7 +91,7 @@ export function SpotlightDiagramSvg({
               fill={idx === 3 ? palette.secondary : palette.ink}
               fontSize="14"
               fontWeight="600"
-              fontFamily="JetBrains Mono, monospace"
+              fontFamily="var(--theme-font-mono)"
             >
               {pt.label}
             </text>
@@ -103,7 +103,7 @@ export function SpotlightDiagramSvg({
           fill={palette.primary}
           fontSize="15"
           fontWeight="600"
-          fontFamily="JetBrains Mono, monospace"
+          fontFamily="var(--theme-font-mono)"
         >
           f(x)
         </text>
@@ -113,7 +113,7 @@ export function SpotlightDiagramSvg({
           fill={palette.secondary}
           fontSize="13.5"
           fontWeight="600"
-          fontFamily="JetBrains Mono, monospace"
+          fontFamily="var(--theme-font-mono)"
         >
           ∇f(x*) = 0
         </text>
@@ -122,7 +122,7 @@ export function SpotlightDiagramSvg({
           y="58"
           fill={palette.muted}
           fontSize="13"
-          fontFamily="JetBrains Mono, monospace"
+          fontFamily="var(--theme-font-mono)"
         >
           Loss L(θ)
         </text>
@@ -177,10 +177,10 @@ export function SpotlightDiagramSvg({
           stroke={palette.secondary}
           strokeOpacity="0.4"
         />
-        <text x="64" y="164" fill={palette.primary} fontSize="12" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+        <text x="64" y="164" fill={palette.primary} fontSize="12" fontWeight="600" fontFamily="var(--theme-font-mono)">
           prev[j] — Hàng i−1
         </text>
-        <text x="64" y="264" fill={palette.secondary} fontSize="12" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+        <text x="64" y="264" fill={palette.secondary} fontSize="12" fontWeight="600" fontFamily="var(--theme-font-mono)">
           curr[j] — Hàng i (đang tính)
         </text>
 
@@ -208,14 +208,14 @@ export function SpotlightDiagramSvg({
               fill={n.id === '2,2' ? '#FFFFFF' : palette.ink}
               fontSize="13"
               fontWeight="600"
-              fontFamily="JetBrains Mono, monospace"
+              fontFamily="var(--theme-font-mono)"
             >
               dp[{n.id}]
             </text>
           </g>
         ))}
 
-        <text x="320" y="54" textAnchor="middle" fill={palette.muted} fontSize="13" fontFamily="JetBrains Mono, monospace">
+        <text x="320" y="54" textAnchor="middle" fill={palette.muted} fontSize="13" fontFamily="var(--theme-font-mono)">
           dp[i][j] chỉ phụ thuộc vào prev[j] và prev[j−w] ⇒ Khử chiều bộ nhớ O(W)
         </text>
       </svg>
@@ -262,19 +262,19 @@ export function SpotlightDiagramSvg({
       <circle cx="418" cy="108" r="6" fill={palette.primary} />
       <circle cx="418" cy="322" r="6" fill={palette.secondary} />
       {/* Labels */}
-      <text x="230" y="196" fill={palette.primary} fontSize="18" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+      <text x="230" y="196" fill={palette.primary} fontSize="18" fontWeight="700" fontFamily="var(--theme-font-mono)">
         u
       </text>
-      <text x="434" y="218" fill={palette.secondary} fontSize="15" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+      <text x="434" y="218" fill={palette.secondary} fontSize="15" fontWeight="600" fontFamily="var(--theme-font-mono)">
         e = u − proj_v(u) ⊥ v
       </text>
-      <text x="218" y="356" fill={palette.secondary} fontSize="15" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+      <text x="218" y="356" fill={palette.secondary} fontSize="15" fontWeight="700" fontFamily="var(--theme-font-mono)">
         proj_v(u) = (u·v / ‖v‖²) v
       </text>
-      <text x="550" y="328" fill={palette.ink} fontSize="16" fontWeight="600" fontFamily="JetBrains Mono, monospace">
+      <text x="550" y="328" fill={palette.ink} fontSize="16" fontWeight="600" fontFamily="var(--theme-font-mono)">
         v
       </text>
-      <text x="58" y="346" fill={palette.muted} fontSize="14" fontFamily="JetBrains Mono, monospace">
+      <text x="58" y="346" fill={palette.muted} fontSize="14" fontFamily="var(--theme-font-mono)">
         O
       </text>
     </svg>

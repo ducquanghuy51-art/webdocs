@@ -5,17 +5,15 @@ import {
   getPrimitiveById,
   type AnimationName,
   type PrimitiveCategory,
-  type ResolvedPrimitiveSurface,
+  type CanonicalThemeId,
 } from '../../../lib';
 import {
   COMPOSITION_SANDBOX_PRESETS,
   filterPrimitives,
   getPrimitiveCategoryMeta,
   resolvePrimitiveStepCount,
-  resolveRecommendedSurface,
   type CompositionSandboxId,
   type PrimitiveOriginFilter,
-  type PrimitiveSurfaceFilter,
   type StudioDatasetPresetId,
   type StudioStageMode,
 } from './labUtils';
@@ -33,12 +31,11 @@ export function PrimitivesLabStudio() {
   const [activePrimitiveId, setActivePrimitiveId] = useState<string>('live-formula-inspector');
   const [category, setCategory] = useState<'all' | PrimitiveCategory>('all');
   const [origin, setOrigin] = useState<PrimitiveOriginFilter>('all');
-  const [surfaceFilter, setSurfaceFilter] = useState<PrimitiveSurfaceFilter>('all');
   const [query, setQuery] = useState<string>('');
 
   const [stageMode, setStageMode] = useState<StudioStageMode>('single');
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>('library');
-  const [surface, setSurface] = useState<ResolvedPrimitiveSurface>('editorial');
+  const [themeId, setThemeId] = useState<CanonicalThemeId>('editorial');
   const [datasetPreset, setDatasetPreset] = useState<StudioDatasetPresetId>('ml-eval');
   const [sandboxId, setSandboxId] = useState<CompositionSandboxId>('math-lecture');
 
@@ -63,10 +60,9 @@ export function PrimitivesLabStudio() {
       filterPrimitives(PRIMITIVE_REGISTRY, {
         category,
         origin,
-        surface: surfaceFilter,
         query,
       }),
-    [category, origin, surfaceFilter, query],
+    [category, origin, query],
   );
 
   const activeSandbox = useMemo(
@@ -80,10 +76,9 @@ export function PrimitivesLabStudio() {
     () => ({
       ...activeEntry.defaultProps,
       ...propOverrides,
-      surface,
       stepSync,
     }),
-    [activeEntry, propOverrides, surface, stepSync],
+    [activeEntry, propOverrides, stepSync],
   );
 
   const totalSteps = useMemo(() => {
@@ -100,7 +95,6 @@ export function PrimitivesLabStudio() {
     if (!next) return;
     setActivePrimitiveId(next.id);
     setPropOverrides({});
-    setSurface(resolveRecommendedSurface(next));
     setCurrentStep(Math.min(2, resolvePrimitiveStepCount(next)));
     setReplayTick((t) => t + 1);
     setStageMode((mode) => (mode === 'sandbox' ? 'single' : mode));
@@ -110,7 +104,7 @@ export function PrimitivesLabStudio() {
     (nextMode: StudioStageMode) => {
       setStageMode(nextMode);
       if (nextMode === 'sandbox') {
-        setSurface(activeSandbox.recommendedSurface);
+        setThemeId(activeSandbox.recommendedTheme);
         setCurrentStep(Math.min(2, activeSandbox.totalSteps));
       } else {
         setCurrentStep((prev) => Math.min(prev, resolvePrimitiveStepCount(activeEntry)));
@@ -124,7 +118,7 @@ export function PrimitivesLabStudio() {
     setSandboxId(nextId);
     const meta = COMPOSITION_SANDBOX_PRESETS.find((item) => item.id === nextId);
     if (meta) {
-      setSurface(meta.recommendedSurface);
+      setThemeId(meta.recommendedTheme);
       setCurrentStep(Math.min(2, meta.totalSteps));
     }
     setReplayTick((t) => t + 1);
@@ -150,7 +144,6 @@ export function PrimitivesLabStudio() {
   const handleResetFilters = useCallback(() => {
     setCategory('all');
     setOrigin('all');
-    setSurfaceFilter('all');
     setQuery('');
   }, []);
 
@@ -295,8 +288,8 @@ export function PrimitivesLabStudio() {
         <PrimitiveStageLab
           entry={activeEntry}
           stageMode={stageMode}
-          surface={surface}
-          onSurfaceChange={setSurface}
+          themeId={themeId}
+          onThemeChange={setThemeId}
           datasetPreset={datasetPreset}
           onDatasetPresetChange={setDatasetPreset}
           sandboxId={sandboxId}
@@ -376,8 +369,6 @@ export function PrimitivesLabStudio() {
                   onQueryChange={setQuery}
                   origin={origin}
                   onOriginChange={setOrigin}
-                  surfaceFilter={surfaceFilter}
-                  onSurfaceFilterChange={setSurfaceFilter}
                 />
               </div>
               <div className="flex-1 min-h-0 overflow-y-auto p-3">

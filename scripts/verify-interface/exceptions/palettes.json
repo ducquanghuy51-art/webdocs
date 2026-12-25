@@ -11,11 +11,5 @@
   "js-interface-packages/mdx-book-studio/src/lib/book/themes/editorial/theme.css": {"chép bảng màu editorial bản giấy":1,"chép bảng màu editorial bản màn hình":1},
   "js-interface-packages/mdx-book-studio/src/lib/book/themes/modern/modern.ts": {"chép bảng màu modern bản màn hình":1,"tự khai bảng màu":1},
   "js-interface-packages/mdx-book-studio/src/lib/compute/theme/figure-palette.ts": {"tự khai bảng màu":3},
-  "js-interface-packages/mdx-book-studio/src/lib/core/tokens/book-design-tokens.ts": {"chép bảng màu blueprint bản màn hình":1,"chép bảng màu chalkboard bản màn hình":1,"chép bảng màu editorial bản giấy":1,"chép bảng màu editorial bản màn hình":1,"chép bảng màu modern bản màn hình":1,"tự khai bảng màu":4},
-  "js-interface-packages/slidekit-studio/src/lib/core/tokens/slideTokens.ts": {"chép bảng màu blueprint bản màn hình":1,"chép bảng màu chalkboard bản màn hình":1,"chép bảng màu editorial bản giấy":1,"chép bảng màu editorial bản màn hình":1,"chép bảng màu modern bản màn hình":1,"tự khai bảng màu":4},
-  "js-interface-packages/slidekit-studio/src/lib/primitives/shared/tokens.ts": {"tự khai bảng màu":3},
-  "js-interface-packages/slidekit-studio/src/lib/slide/themes/blueprint/blueprint.ts": {"chép bảng màu blueprint bản màn hình":1,"tự khai bảng màu":1},
-  "js-interface-packages/slidekit-studio/src/lib/slide/themes/chalkboard/chalkboard.ts": {"chép bảng màu chalkboard bản màn hình":1,"tự khai bảng màu":1},
-  "js-interface-packages/slidekit-studio/src/lib/slide/themes/editorial/editorial.ts": {"chép bảng màu editorial bản giấy":1,"chép bảng màu editorial bản màn hình":1,"tự khai bảng màu":1},
-  "js-interface-packages/slidekit-studio/src/lib/slide/themes/modern/modern.ts": {"chép bảng màu modern bản màn hình":1,"tự khai bảng màu":1}
+  "js-interface-packages/mdx-book-studio/src/lib/core/tokens/book-design-tokens.ts": {"chép bảng màu blueprint bản màn hình":1,"chép bảng màu chalkboard bản màn hình":1,"chép bảng màu editorial bản giấy":1,"chép bảng màu editorial bản màn hình":1,"chép bảng màu modern bản màn hình":1,"tự khai bảng màu":4}
 }

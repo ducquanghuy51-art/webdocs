@@ -3,9 +3,8 @@
 import type { ReactNode } from 'react';
 import { AlertTriangle, BookOpen, Compass, FileText, Lightbulb } from 'lucide-react';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
+import { useSlideTheme } from '../../core/tokens';
 import type { CalloutSemanticKind } from './types';
-import type { PrimitiveSurface } from '../shared/types';
 
 export interface CalloutBoxProps {
   /** Semantic callout role (`definition` | `intuition` | `warning` | `insight` | `note`). Defaults to `'insight'`. */
@@ -16,8 +15,6 @@ export interface CalloutBoxProps {
   reference?: string;
   /** Body content inside the callout block. */
   children: ReactNode;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   className?: string;
@@ -57,29 +54,28 @@ export function CalloutBox({
   title,
   reference,
   children,
-  surface = 'editorial',
   morphId,
   className = '',
 }: CalloutBoxProps) {
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   const toneColor =
     kind === 'warning'
-      ? tokens.warning
+      ? theme.colors.tones.warning.ink
       : kind === 'intuition'
-        ? tokens.positive
+        ? theme.colors.tones.success.ink
         : kind === 'note'
-          ? tokens.inkSecondary
-          : tokens.accent;
+          ? theme.colors.textSecondary
+          : theme.colors.accent;
 
   const headerTint =
     kind === 'warning'
-      ? tokens.warningSoft
+      ? theme.colors.tones.warning.soft
       : kind === 'intuition'
-        ? tokens.positiveSoft
+        ? theme.colors.tones.success.soft
         : kind === 'note'
-          ? tokens.panelElevatedBg
-          : tokens.accentSoft;
+          ? theme.colors.surfaceElevated
+          : theme.colors.accentSoft;
 
   const resolvedTitle = title ?? CALLOUT_LABELS[kind];
 
@@ -88,13 +84,12 @@ export function CalloutBox({
       data-testid="callout-box"
       data-primitive="callout-box"
       data-kind={kind}
-      data-surface={tokens.surface}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border overflow-hidden flex flex-col ${className}`}
     >
@@ -102,7 +97,7 @@ export function CalloutBox({
       <div
         style={{
           backgroundColor: headerTint,
-          borderColor: tokens.border,
+          borderColor: theme.colors.border,
         }}
         className="px-4 py-2 border-b flex items-center justify-between gap-3 shrink-0"
       >
@@ -117,7 +112,7 @@ export function CalloutBox({
         </div>
         {reference && (
           <span
-            style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+            style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
             className="text-[10.5px] shrink-0"
           >
             {reference}
@@ -126,7 +121,7 @@ export function CalloutBox({
       </div>
 
       <div
-        style={{ color: tokens.inkPrimary }}
+        style={{ color: theme.colors.textPrimary }}
         className="px-4 py-3 text-[13px] leading-relaxed"
       >
         {children}

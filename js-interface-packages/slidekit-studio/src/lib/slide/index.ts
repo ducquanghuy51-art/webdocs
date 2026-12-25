@@ -1,4 +1,4 @@
-// Canonical Slot 6: SlideKit Slide-Specific Library (5 MECE subdirs, 4 CanonicalThemeId, 26 Slide*Templates)
+// Canonical Slot 6: SlideKit Slide-Specific Library (4 MECE subdirs, 4 CanonicalThemeId, 26 Slide*Templates)
 export {
   SlideDeck,
   SlideStage,
@@ -56,16 +56,6 @@ export {
   type MdxComponentMap,
   SlideCompilerError,
 } from './compiler';
-export {
-  resolveSlideTheme,
-  SlideThemeProvider,
-  useSlideTheme,
-  CANONICAL_THEME_IDS,
-  type CanonicalThemeId,
-  type SlideThemeSpec,
-  SLIDE_CANONICAL_THEMES,
-  type SlideThemeProviderProps,
-} from './themes';
 export {
   SLIDE_PURPOSES,
   SLIDE_REGISTRY,

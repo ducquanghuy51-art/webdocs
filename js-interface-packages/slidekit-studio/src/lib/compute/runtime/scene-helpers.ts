@@ -15,18 +15,11 @@ import {
   adaptThermoCycleToProps,
   adaptVariationModelToProps,
 } from '@webdocs/domain-visuals/adapters';
-import { sliceSceneByStep, type SceneIR } from '@webdocs/scene-renderer';
+import { sliceSceneByStep, type FastTableData, type SceneIR } from '@webdocs/scene-renderer';
 import { getSceneLatexLabels } from 'fastcalc/ir';
 import type { LatexLabel } from 'fastcalc/types';
 import type { Table as FastTable } from 'faststats/types';
-import type { DataTableColumn, DataTableRow, PrimitiveSurface } from '../../primitives';
-import type { SlideComputeStyleId } from '../theme/theme-mapper';
-
-export const COMPUTE_STYLE_TO_SURFACE: Record<SlideComputeStyleId, PrimitiveSurface> = {
-  'academic-editorial': 'editorial',
-  'obsidian-kinetic': 'kinetic',
-  'blueprint-studio': 'blueprint',
-};
+import type { DataTableColumn, DataTableRow } from '../../primitives';
 
 export function extractInteractiveSceneMetadata(
   scene: SceneIR,
@@ -54,7 +47,7 @@ export function parseFastStatsCsv(csv?: string, fallback?: number[]): number[] {
     .filter((n) => Number.isFinite(n));
 }
 
-export function convertFastTableToBlockData(table: FastTable): {
+export function convertFastTableToBlockData(table: FastTable | FastTableData): {
   columns: DataTableColumn[];
   rows: DataTableRow[];
 } {
@@ -63,7 +56,7 @@ export function convertFastTableToBlockData(table: FastTable): {
     return {
       key: `col_${idx}`,
       label: header,
-      align: hasNumeric ? 'right' : 'left',
+      align: ('alignments' in table && table.alignments?.[idx]) || (hasNumeric ? 'right' : 'left'),
       numeric: hasNumeric,
     };
   });

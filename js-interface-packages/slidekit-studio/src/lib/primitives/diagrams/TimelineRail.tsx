@@ -4,8 +4,7 @@ import { useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface } from '../shared/types';
+import { useSlideTheme } from '../../core/tokens';
 import type { TimelineMilestoneItem } from './types';
 
 export interface TimelineRailProps {
@@ -21,8 +20,6 @@ export interface TimelineRailProps {
   stepSync?: boolean;
   /** Explicit 1-based active milestone override. */
   activeStep?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Forces full static render for PDF/print export. */
@@ -41,7 +38,6 @@ export function TimelineRail({
   orientation = 'horizontal',
   stepSync = false,
   activeStep: activeStepProp,
-  surface = 'editorial',
   morphId,
   printMode: printModeProp,
   className = '',
@@ -50,7 +46,7 @@ export function TimelineRail({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   useEffect(() => {
     if (!stepSync || !isWithinDeck) return;
@@ -74,14 +70,13 @@ export function TimelineRail({
     <div
       data-testid="timeline-rail"
       data-primitive="timeline-rail"
-      data-surface={tokens.surface}
       data-orientation={orientation}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border px-4 py-3.5 flex flex-col gap-3 ${className}`}
     >
@@ -90,20 +85,20 @@ export function TimelineRail({
           <div className="min-w-0">
             {title && (
               <div
-                style={{ color: tokens.inkPrimary }}
+                style={{ color: theme.colors.textPrimary }}
                 className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </div>
             )}
             {subtitle && (
-              <div style={{ color: tokens.inkMuted }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
                 {subtitle}
               </div>
             )}
           </div>
           <span
-            style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+            style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
             className="text-[11px] tabular-nums shrink-0"
           >
             {milestones[0]?.date ?? ''} — {milestones[milestones.length - 1]?.date ?? ''}
@@ -116,7 +111,7 @@ export function TimelineRail({
           {/* Vertical rail track */}
           <span
             aria-hidden="true"
-            style={{ backgroundColor: tokens.border }}
+            style={{ backgroundColor: theme.colors.border }}
             className="absolute left-[7px] top-3 bottom-3 w-[2px]"
           />
           {milestones.map((ms, idx) => {
@@ -132,35 +127,35 @@ export function TimelineRail({
                 <span
                   aria-hidden="true"
                   style={{
-                    backgroundColor: isHighlighted ? tokens.accent : tokens.panelBg,
-                    borderColor: isHighlighted ? tokens.accent : tokens.borderStrong,
+                    backgroundColor: isHighlighted ? theme.colors.accent : theme.colors.surface,
+                    borderColor: isHighlighted ? theme.colors.accent : theme.colors.borderStrong,
                   }}
                   className="absolute -left-[18px] top-[11px] w-2.5 h-2.5 rounded-full border-2"
                 />
                 <div className="min-w-0">
                   <div className="flex items-baseline gap-2">
                     <span
-                      style={{ color: tokens.accent, fontFamily: tokens.fontMono }}
+                      style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
                       className="text-[11.5px] font-semibold tabular-nums shrink-0"
                     >
                       {ms.date}
                     </span>
                     <span
-                      style={{ color: tokens.inkPrimary }}
+                      style={{ color: theme.colors.textPrimary }}
                       className="text-[12.5px] font-semibold truncate"
                     >
                       {ms.title}
                     </span>
                   </div>
                   {ms.detail && (
-                    <p style={{ color: tokens.inkSecondary }} className="text-[11.5px] mt-0.5">
+                    <p style={{ color: theme.colors.textSecondary }} className="text-[11.5px] mt-0.5">
                       {ms.detail}
                     </p>
                   )}
                 </div>
                 {ms.phase && (
                   <span
-                    style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+                    style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
                     className="text-[10.5px] shrink-0"
                   >
                     {ms.phase}
@@ -187,23 +182,23 @@ export function TimelineRail({
                   key={ms.id}
                   style={{
                     opacity: isReached ? 1 : 0.5,
-                    borderColor: isHighlighted ? tokens.accent : tokens.border,
-                    backgroundColor: isHighlighted ? tokens.accentSoft : tokens.canvasBg,
-                    borderRadius: `${Math.max(4, tokens.radiusPx - 2)}px`,
+                    borderColor: isHighlighted ? theme.colors.accent : theme.colors.border,
+                    backgroundColor: isHighlighted ? theme.colors.accentSoft : theme.colors.background,
+                    borderRadius: `${Math.max(4, theme.radius.md - 2)}px`,
                     transition: 'opacity 180ms ease, background-color 180ms ease',
                   }}
                   className="border px-2.5 py-2"
                 >
                   <div className="flex items-baseline justify-between gap-1.5">
                     <span
-                      style={{ color: tokens.accent, fontFamily: tokens.fontMono }}
+                      style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
                       className="text-[10.5px] font-bold tabular-nums"
                     >
                       {ms.date}
                     </span>
                     {ms.phase && (
                       <span
-                        style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+                        style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
                         className="text-[9.5px] truncate"
                       >
                         {ms.phase}
@@ -211,14 +206,14 @@ export function TimelineRail({
                     )}
                   </div>
                   <div
-                    style={{ color: tokens.inkPrimary }}
+                    style={{ color: theme.colors.textPrimary }}
                     className="text-[12px] font-semibold leading-tight mt-0.5"
                   >
                     {ms.title}
                   </div>
                   {ms.detail && (
                     <div
-                      style={{ color: tokens.inkSecondary }}
+                      style={{ color: theme.colors.textSecondary }}
                       className="text-[10.5px] leading-snug mt-0.5 line-clamp-2"
                     >
                       {ms.detail}
@@ -232,7 +227,7 @@ export function TimelineRail({
           {/* Center Horizontal Rail + Nodes */}
           <div className="relative h-6 flex items-center">
             <div
-              style={{ backgroundColor: tokens.border }}
+              style={{ backgroundColor: theme.colors.border }}
               className="absolute left-4 right-4 h-[2px] rounded-full"
             />
             <motion.div
@@ -241,7 +236,7 @@ export function TimelineRail({
               transition={{ duration: disableMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 transformOrigin: 'left center',
-                backgroundColor: tokens.accent,
+                backgroundColor: theme.colors.accent,
               }}
               className="absolute left-4 right-4 h-[2px] rounded-full"
             />
@@ -258,11 +253,11 @@ export function TimelineRail({
                     <span
                       style={{
                         backgroundColor: isHighlighted
-                          ? tokens.accent
+                          ? theme.colors.accent
                           : isReached
-                            ? tokens.panelBg
-                            : tokens.canvasBg,
-                        borderColor: isReached ? tokens.accent : tokens.borderStrong,
+                            ? theme.colors.surface
+                            : theme.colors.background,
+                        borderColor: isReached ? theme.colors.accent : theme.colors.borderStrong,
                       }}
                       className={`w-3 h-3 rounded-full border-2 transition-transform ${
                         isHighlighted ? 'scale-125' : ''
@@ -289,23 +284,23 @@ export function TimelineRail({
                   key={ms.id}
                   style={{
                     opacity: isReached ? 1 : 0.5,
-                    borderColor: isHighlighted ? tokens.accent : tokens.border,
-                    backgroundColor: isHighlighted ? tokens.accentSoft : tokens.canvasBg,
-                    borderRadius: `${Math.max(4, tokens.radiusPx - 2)}px`,
+                    borderColor: isHighlighted ? theme.colors.accent : theme.colors.border,
+                    backgroundColor: isHighlighted ? theme.colors.accentSoft : theme.colors.background,
+                    borderRadius: `${Math.max(4, theme.radius.md - 2)}px`,
                     transition: 'opacity 180ms ease, background-color 180ms ease',
                   }}
                   className="border px-2.5 py-2"
                 >
                   <div className="flex items-baseline justify-between gap-1.5">
                     <span
-                      style={{ color: tokens.accent, fontFamily: tokens.fontMono }}
+                      style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
                       className="text-[10.5px] font-bold tabular-nums"
                     >
                       {ms.date}
                     </span>
                     {ms.phase && (
                       <span
-                        style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+                        style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
                         className="text-[9.5px] truncate"
                       >
                         {ms.phase}
@@ -313,14 +308,14 @@ export function TimelineRail({
                     )}
                   </div>
                   <div
-                    style={{ color: tokens.inkPrimary }}
+                    style={{ color: theme.colors.textPrimary }}
                     className="text-[12px] font-semibold leading-tight mt-0.5"
                   >
                     {ms.title}
                   </div>
                   {ms.detail && (
                     <div
-                      style={{ color: tokens.inkSecondary }}
+                      style={{ color: theme.colors.textSecondary }}
                       className="text-[10.5px] leading-snug mt-0.5 line-clamp-2"
                     >
                       {ms.detail}

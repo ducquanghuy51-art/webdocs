@@ -16,7 +16,6 @@ export const processChevronFlowEntry: PrimitiveRegistryEntry<any> = {
   title: 'SmartArt Process Flow',
   category: 'diagrams',
   origin: 'powerpoint',
-  recommendedSurfaces: ['editorial', 'kinetic', 'blueprint'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -26,7 +25,6 @@ export const processChevronFlowEntry: PrimitiveRegistryEntry<any> = {
     title: 'Quy trình Biên dịch & Tối ưu Slide MDX',
     subtitle: '4 giai đoạn xử lý tuyến tính',
     orientation: 'horizontal',
-    surface: 'editorial',
     stepSync: true,
     steps: [
       { id: 's1', label: 'Phân tách MDX', description: 'Tách frontmatter & ranh giới ---', meta: '1.2 ms' },
@@ -38,7 +36,7 @@ export const processChevronFlowEntry: PrimitiveRegistryEntry<any> = {
   buildJsxSnippet: (props: ProcessChevronFlowProps) =>
     `<ProcessChevronFlow\n  title="${escapeJsxString(props.title ?? 'Quy trình')}"\n  orientation="${
       props.orientation ?? 'horizontal'
-    }"\n  surface="${props.surface ?? 'editorial'}"\n  steps={${JSON.stringify(props.steps, null, 2)}}\n/>`,
+    }"\n  steps={${JSON.stringify(props.steps, null, 2)}}\n/>`,
   buildMdxSnippet: (props: ProcessChevronFlowProps) =>
     `<ProcessChevronFlow title="${escapeJsxString(props.title ?? 'Quy trình')}" steps={${JSON.stringify(
       props.steps,
@@ -51,7 +49,6 @@ export const hierarchyTreeGraphEntry: PrimitiveRegistryEntry<any> = {
   title: 'SmartArt Hierarchy Tree',
   category: 'diagrams',
   origin: 'powerpoint',
-  recommendedSurfaces: ['blueprint', 'editorial', 'kinetic'],
   supportsStepSync: true,
   supportsMotionLineDraw: true,
   supportsMagicMove: true,
@@ -61,7 +58,6 @@ export const hierarchyTreeGraphEntry: PrimitiveRegistryEntry<any> = {
     title: 'Kiến trúc Cây Thành phần SlideKit',
     subtitle: 'Reingold–Tilford Layout · SvgPathDraw',
     edgeStyle: 'bezier',
-    surface: 'blueprint',
     root: {
       id: 'root',
       label: 'SlideStage',
@@ -92,7 +88,7 @@ export const hierarchyTreeGraphEntry: PrimitiveRegistryEntry<any> = {
   buildJsxSnippet: (props: HierarchyTreeGraphProps) =>
     `<HierarchyTreeGraph\n  title="${escapeJsxString(props.title ?? 'Sơ đồ cây')}"\n  edgeStyle="${
       props.edgeStyle ?? 'bezier'
-    }"\n  surface="${props.surface ?? 'blueprint'}"\n  root={${JSON.stringify(props.root, null, 2)}}\n/>`,
+    }"\n  root={${JSON.stringify(props.root, null, 2)}}\n/>`,
   buildMdxSnippet: (props: HierarchyTreeGraphProps) =>
     `<HierarchyTreeGraph title="${escapeJsxString(props.title ?? 'Sơ đồ cây')}" root={${JSON.stringify(
       props.root,
@@ -105,7 +101,6 @@ export const cycleRadialDiagramEntry: PrimitiveRegistryEntry<any> = {
   title: 'SmartArt Cycle Loop',
   category: 'diagrams',
   origin: 'powerpoint',
-  recommendedSurfaces: ['editorial', 'kinetic', 'blueprint'],
   supportsStepSync: true,
   supportsMotionLineDraw: true,
   supportsMagicMove: true,
@@ -116,7 +111,6 @@ export const cycleRadialDiagramEntry: PrimitiveRegistryEntry<any> = {
     subtitle: 'Cải tiến liên tục theo chu kỳ khép kín',
     centerLabel: 'Ultra Loop',
     centerSubtitle: '4 Pha',
-    surface: 'editorial',
     stages: [
       { id: 'c1', label: 'Thiết kế Token', detail: 'Khóa tỷ lệ & tương phản WCAG' },
       { id: 'c2', label: 'Xây dựng SVG', detail: 'Thuần React + Motion, 0 thư viện nặng' },
@@ -127,7 +121,7 @@ export const cycleRadialDiagramEntry: PrimitiveRegistryEntry<any> = {
   buildJsxSnippet: (props: CycleRadialDiagramProps) =>
     `<CycleRadialDiagram\n  title="${escapeJsxString(props.title ?? 'Chu trình')}"\n  centerLabel="${escapeJsxString(
       props.centerLabel ?? 'Chu trình',
-    )}"\n  surface="${props.surface ?? 'editorial'}"\n  stages={${JSON.stringify(props.stages, null, 2)}}\n/>`,
+    )}"\n  stages={${JSON.stringify(props.stages, null, 2)}}\n/>`,
   buildMdxSnippet: (props: CycleRadialDiagramProps) =>
     `<CycleRadialDiagram title="${escapeJsxString(props.title ?? 'Chu trình')}" stages={${JSON.stringify(
       props.stages,
@@ -140,7 +134,6 @@ export const matrixQuadrant2x2Entry: PrimitiveRegistryEntry<any> = {
   title: 'Strategic 2×2 Quadrant',
   category: 'diagrams',
   origin: 'powerpoint',
-  recommendedSurfaces: ['editorial', 'blueprint', 'kinetic'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -152,7 +145,6 @@ export const matrixQuadrant2x2Entry: PrimitiveRegistryEntry<any> = {
     xAxis: 'Hiệu quả Chi phí',
     yAxis: 'Độ chính xác Suy luận',
     quadrants: ['Chính xác cao · Đắt', 'Vùng Tối ưu ★', 'Cần nâng cấp', 'Nhanh · Cơ bản'],
-    surface: 'editorial',
     items: [
       { id: 'q1', label: 'SlideNet-7B FP8', x: 78, y: 86, highlight: true },
       { id: 'q2', label: 'Frontier-70B', x: 24, y: 90 },
@@ -178,7 +170,6 @@ export const vennOverlapDiagramEntry: PrimitiveRegistryEntry<any> = {
   title: 'Analytical Venn Diagram',
   category: 'diagrams',
   origin: 'powerpoint',
-  recommendedSurfaces: ['editorial', 'kinetic', 'blueprint'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -189,7 +180,6 @@ export const vennOverlapDiagramEntry: PrimitiveRegistryEntry<any> = {
     subtitle: 'Kết hợp Sư phạm, Kỹ thuật & Thẩm mỹ',
     intersectionLabel: 'SlideKit v2',
     intersectionDetail: '1280×720',
-    surface: 'editorial',
     sets: [
       { id: 'v1', label: 'Sư phạm Học thuật', items: ['KaTeX chính xác', 'StepContext'] },
       { id: 'v2', label: 'Đồ họa Keynote', items: ['Thuần SVG sắc nét', 'Magic Move'] },
@@ -199,7 +189,7 @@ export const vennOverlapDiagramEntry: PrimitiveRegistryEntry<any> = {
   buildJsxSnippet: (props: VennOverlapDiagramProps) =>
     `<VennOverlapDiagram\n  title="${escapeJsxString(props.title ?? 'Sơ đồ Venn')}"\n  intersectionLabel="${escapeJsxString(
       props.intersectionLabel,
-    )}"\n  surface="${props.surface ?? 'editorial'}"\n  sets={${JSON.stringify(props.sets, null, 2)}}\n/>`,
+    )}"\n  sets={${JSON.stringify(props.sets, null, 2)}}\n/>`,
   buildMdxSnippet: (props: VennOverlapDiagramProps) =>
     `<VennOverlapDiagram intersectionLabel="${escapeJsxString(
       props.intersectionLabel,
@@ -212,7 +202,6 @@ export const timelineRailEntry: PrimitiveRegistryEntry<any> = {
   title: 'Milestone Timeline Rail',
   category: 'diagrams',
   origin: 'keynote',
-  recommendedSurfaces: ['editorial', 'kinetic', 'blueprint'],
   supportsStepSync: true,
   supportsMotionLineDraw: true,
   supportsMagicMove: true,
@@ -222,7 +211,6 @@ export const timelineRailEntry: PrimitiveRegistryEntry<any> = {
     title: 'Lộ trình Phát triển Kiến trúc Primitives',
     subtitle: 'Từ nền tảng lõi đến hệ sinh thái 36 thành phần',
     orientation: 'horizontal',
-    surface: 'editorial',
     stepSync: true,
     milestones: [
       { id: 'm1', date: 'P1', title: 'Core & Tokens', detail: 'KaTeX, Tokenizer & 3 bề mặt', phase: 'Done' },
@@ -234,7 +222,7 @@ export const timelineRailEntry: PrimitiveRegistryEntry<any> = {
   buildJsxSnippet: (props: TimelineRailProps) =>
     `<TimelineRail\n  title="${escapeJsxString(props.title ?? 'Lộ trình')}"\n  orientation="${
       props.orientation ?? 'horizontal'
-    }"\n  surface="${props.surface ?? 'editorial'}"\n  milestones={${JSON.stringify(props.milestones, null, 2)}}\n/>`,
+    }"\n  milestones={${JSON.stringify(props.milestones, null, 2)}}\n/>`,
   buildMdxSnippet: (props: TimelineRailProps) =>
     `<TimelineRail title="${escapeJsxString(props.title ?? 'Lộ trình')}" milestones={${JSON.stringify(
       props.milestones,
@@ -247,7 +235,6 @@ export const connectorAnnotationEntry: PrimitiveRegistryEntry<any> = {
   title: 'Vector Callout & Brace',
   category: 'diagrams',
   origin: 'both',
-  recommendedSurfaces: ['blueprint', 'editorial', 'kinetic'],
   supportsStepSync: true,
   supportsMotionLineDraw: true,
   supportsMagicMove: false,
@@ -256,7 +243,6 @@ export const connectorAnnotationEntry: PrimitiveRegistryEntry<any> = {
   defaultProps: {
     width: 520,
     height: 180,
-    surface: 'blueprint',
     annotations: [
       {
         id: 'a1',
@@ -277,9 +263,7 @@ export const connectorAnnotationEntry: PrimitiveRegistryEntry<any> = {
     ],
   } satisfies ConnectorAnnotationProps,
   buildJsxSnippet: (props: ConnectorAnnotationProps) =>
-    `<ConnectorAnnotation\n  width={${props.width ?? 520}}\n  height={${props.height ?? 180}}\n  surface="${
-      props.surface ?? 'blueprint'
-    }"\n  annotations={${JSON.stringify(props.annotations, null, 2)}}\n/>`,
+    `<ConnectorAnnotation\n  width={${props.width ?? 520}}\n  height={${props.height ?? 180}}\n  annotations={${JSON.stringify(props.annotations, null, 2)}}\n/>`,
   buildMdxSnippet: (props: ConnectorAnnotationProps) =>
     `<ConnectorAnnotation annotations={${JSON.stringify(props.annotations)}} />`,
 };
