@@ -277,7 +277,7 @@ Tên dành sẵn: Slide `visual`; Sách `notations`, `conditions`, `visual`, `eq
 | --- | --- | --- | --- | --- | --- |
 | Video | `analogy`, `concept` | `formalModel` → `concept` | `mappings[].formal` → `mappings[].concept`; công thức vẫn nằm trong `$…$` | `analogy`, `mappings`, `visual` | – |
 | Slide | `analogy`, `concept` | `kicker` → `eyebrow`; `analogyTitle` → `analogy.title`; `analogyDescription` → `analogy.detail`; `formalTitle` → `concept.title`; `formalDescription` → `concept.detail`; `formalFormula` → `formulaLatex`; `footerNote` → `footer` | `mappings[]` như bên | `title`, `mappings`, `theme` | – |
-| Sách | `analogy`, `concept` | `formalModel` → `concept` | – | `analogy` | – |
+| Sách | `analogy`, `concept` | `formalModel` → `concept` | `formalModel` là LaTeX trần → bọc trong `$…$` | `analogy` | – |
 
 Tên dành sẵn: Video `formulaLatex`; Slide `visual`; Sách `formulaLatex`, `mappings`, `visual`.
 
@@ -286,7 +286,7 @@ Tên dành sẵn: Video `formulaLatex`; Slide `visual`; Sách `formulaLatex`, `m
 | Studio | Bắt buộc | Đổi tên | Chuyển đổi giá trị | Giữ nguyên | Bỏ |
 | --- | --- | --- | --- | --- | --- |
 | Video | `quote` | `contextTag` → `context` | – | `quote`, `author`, `source`, `takeaways` | – |
-| Slide | `quote` | `kicker` → `eyebrow`; `contextNote` → `context` | – | `quote`, `author`, `source`, `theme` | – |
+| Slide | `quote` | `kicker` → `eyebrow`; `contextNote` → `context` | – | `quote`, `author`, `source`, `theme`; template này không có `title`, `subtitle` | – |
 | Sách | `quote` | – | – | `quote`, `author`, `source` | – |
 
 Tên dành sẵn: Slide `takeaways`; Sách `context`, `takeaways`.
@@ -442,7 +442,7 @@ Tên dành sẵn: Video `specs`; Sách `specs`.
 | Studio | Bắt buộc | Đổi tên | Chuyển đổi giá trị | Giữ nguyên | Bỏ |
 | --- | --- | --- | --- | --- | --- |
 | Video | `formulaLatex` | `expression` → `formulaLatex`; `domain` → `domainLatex`; `extrema` → `keyPoints` | `expression`, `domain`: chữ Unicode → LaTeX (`x³/3` → `\frac{x^3}{3}`) | – | – |
-| Slide | một trong `variationTable`, `plot`, `fastCalcExpression` | `formulaTitle` → `headings.formulaParts`; `equationTag` → `equationNumber`; `sourceCitation` → `source` | `plot.keyPoints` → `plot.points`; `formulaTerms[]`: `label` → `title`, `description` → `detail`, `colorIndex` → `seriesIndex` | `eyebrow`, `sectionCode`, `title`, `subtitle`, `plot`, `fastCalcExpression`, `variationTable`, `formulaParts`, `formulaTerms`, `sectionTag`, `theme` | – |
+| Slide | một trong `variationTable`, `plot`, `fastCalcExpression` | `formulaTitle` → `headings.formulaParts`; `equationTag` → `equationNumber`; `sourceCitation` → `source` | `plot.keyPoints` → `plot.points`; `formulaTerms[]`: `label` → `title`, `description` → `detail`, `colorIndex` → `seriesIndex` và cộng 1 (cũ đếm từ 0, mới từ 1 đến 6) | `eyebrow`, `sectionCode`, `title`, `subtitle`, `plot`, `fastCalcExpression`, `variationTable`, `formulaParts`, `formulaTerms`, `sectionTag`, `theme` | – |
 | Sách | `formulaLatex` | `expression` → `formulaLatex` | `expression`: chữ Unicode → LaTeX | – | – |
 
 Tên dành sẵn: Video `notations`, `variationTable`, `visual`; Slide `formulaLatex`, `domainLatex`, `keyPoints`, `notations`, `visual`; Sách `domainLatex`, `keyPoints`, `notations`, `variationTable`, `visual`.
