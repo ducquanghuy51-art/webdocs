@@ -32,11 +32,6 @@ export type {
   CalloutAnchorMarker,
   CalloutBadgeVariant,
 } from './attention/LeaderCallout';
-export {EquationSweep} from '../typography/EquationSweep';
-export type {
-  EquationSweepProps,
-  EquationSweepMode,
-} from '../typography/EquationSweep';
 export {
   computeElbowCalloutPath,
   resolveAutoCalloutLabelPoint,
@@ -140,12 +135,6 @@ export type {
   CameraContextValue,
   CameraContextProviderProps,
 } from '@lib/core';
-export {ShimmerSheen} from '../surfaces/ShimmerSheen';
-export type {ShimmerSheenProps, ShimmerSheenMode} from '../surfaces/ShimmerSheen';
-export {GlassSurface} from '../surfaces/GlassSurface';
-export type {GlassSurfaceProps, GlassElevation} from '../surfaces/GlassSurface';
-export {TiltCard3D} from '../surfaces/TiltCard3D';
-export type {TiltCard3DProps, TiltCardMode} from '../surfaces/TiltCard3D';
 export {
   DepthParallaxStack,
   ParallaxLayer,

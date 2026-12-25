@@ -5,16 +5,19 @@ import {
   useVideoTheme,
   type MotionTimingProps,
 } from '@lib/core';
+import {useBlockType} from './blockFrame';
+import type {TextSizeName} from '@webdocs/domain-visuals/contracts';
+import type {Tone} from '@webdocs/scene-renderer/theme';
 
-export type InlineEmphasisVariant = 'marker' | 'underline' | 'glow' | 'pop';
+export type VideoInlineEmphasisVariant = 'marker' | 'underline' | 'glow' | 'pop';
 
-export interface InlineEmphasisTextProps extends MotionTimingProps {
+export interface VideoInlineEmphasisTextProps extends MotionTimingProps {
   /** Text with `[[keyword]]` markers for inline animated emphasis. */
   text: string;
-  variant?: InlineEmphasisVariant;
-  fontSize?: number;
-  color?: string;
-  emphasisColor?: string;
+  variant?: VideoInlineEmphasisVariant;
+  textSize?: TextSizeName;
+  /** Sắc thái của từ được nhấn; bỏ trống thì dùng màu nhấn của theme. */
+  tone?: Tone;
   /** Delay in frames before the keyword emphasis triggers (default `12`). */
   emphasisDelayFrames?: number;
   emphasisDurationFrames?: number;
@@ -49,12 +52,11 @@ export function parseEmphasisSegments(input: string): EmphasisSegment[] {
 /**
  * Sentence primitive with animated inline emphasis on `[[bracketed]]` keywords.
  */
-export const InlineEmphasisText: React.FC<InlineEmphasisTextProps> = ({
+export const VideoInlineEmphasisText: React.FC<VideoInlineEmphasisTextProps> = ({
   text,
   variant = 'marker',
-  fontSize = 32,
-  color,
-  emphasisColor,
+  textSize = 'body',
+  tone,
   emphasisDelayFrames = 12,
   emphasisDurationFrames = 18,
   lineHeight = 1.5,
@@ -64,6 +66,7 @@ export const InlineEmphasisText: React.FC<InlineEmphasisTextProps> = ({
   style,
 }) => {
   const theme = useVideoTheme();
+  const fontSize = useBlockType().type[textSize];
   const segments = useMemo(() => parseEmphasisSegments(text), [text]);
   const {progress: textProgress} = useMotionProgress({
     delayFrames,
@@ -76,8 +79,8 @@ export const InlineEmphasisText: React.FC<InlineEmphasisTextProps> = ({
     easing: 'editorialOut',
   });
 
-  const baseColor = color ?? theme.colors.textPrimary;
-  const empColor = emphasisColor ?? theme.colors.accent;
+  const baseColor = theme.colors.textPrimary;
+  const empColor = tone ? theme.colors.tones[tone].ink : theme.colors.accent;
 
   return (
     <div

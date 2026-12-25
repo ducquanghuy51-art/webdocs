@@ -5,21 +5,23 @@ import {
 } from '@lib/core';
 import {
   Latex,
-  KineticText,
+  VideoKineticText,
   VideoKicker,
   VideoHeading,
   VideoBody,
   VideoCaption,
-  RichMathText,
-  ScientificNumber,
-  BulletRevealList,
-  AnnotatedEquation,
-  KaraokeCaption,
-  InlineEmphasisText,
-  RotatingText,
-  TimecodeCounter,
-  AnimatedNumber,
-  EquationSweep,
+  VideoRichMathText,
+  VideoScientificNumber,
+  VideoEquationDerivation,
+  VideoQuoteBlock,
+  VideoBulletRevealList,
+  VideoAnnotatedEquation,
+  VideoKaraokeCaption,
+  VideoInlineEmphasisText,
+  VideoRotatingText,
+  VideoTimecodeCounter,
+  VideoAnimatedNumber,
+  VideoEquationSweep,
 } from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
@@ -99,7 +101,7 @@ export const LatexDemo: React.FC = () => {
   );
 };
 
-export const KineticTextDemo: React.FC = () => {
+export const VideoKineticTextDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={76}>
@@ -108,7 +110,7 @@ export const KineticTextDemo: React.FC = () => {
   gap: 28,
   width: '100%',
   maxWidth: 1460}}>
-        <KineticText
+        <VideoKineticText
           text="Đạo hàm & Tích phân xác định — Chuẩn dấu tiếng Việt"
           splitBy="word"
           preset="mask-up"
@@ -161,7 +163,7 @@ export const KineticTextDemo: React.FC = () => {
   color: theme.colors.accent}}>
                 {item.label}
               </div>
-              <KineticText
+              <VideoKineticText
                 text={item.text}
                 preset={item.preset}
                 splitBy={item.splitBy}
@@ -198,30 +200,30 @@ export const VideoTypographyDemo: React.FC = () => (
   </VideoStageLayout>
 );
 
-export const RichMathTextDemo: React.FC = () => (
+export const VideoRichMathTextDemo: React.FC = () => (
   <VideoStageLayout padding={84}>
     <div style={{maxWidth: 1200}}>
-      <RichMathText
-        fontSize={38}
-        content="Nếu hàm số $f(x)$ liên tục trên $[a,b]$ và khả vi trên $(a,b)$, khi đó tồn tại ==ít nhất một điểm== $c \\in (a,b)$ sao cho **đạo hàm** thỏa mãn: $$f'(c) = \\frac{f(b) - f(a)}{b - a}$$"
+      <VideoRichMathText
+        textSize="subtitle"
+        content="Nếu hàm số $f(x)$ liên tục trên $[a,b]$ và khả vi trên $(a,b)$, khi đó tồn tại ==ít nhất một điểm== $c \in (a,b)$ sao cho **đạo hàm** thỏa mãn: $$f'(c) = \frac{f(b) - f(a)}{b - a}$$"
       />
     </div>
   </VideoStageLayout>
 );
 
-export const ScientificNumberDemo: React.FC = () => (
+export const VideoScientificNumberDemo: React.FC = () => (
   <VideoStageLayout padding={84}>
     <div style={{display: 'flex', flexDirection: 'column', gap: 32, alignItems: 'center'}}>
-      <ScientificNumber from={1.0e23} to={6.022e23} mode="scientific" decimals={3} unit="mol^{-1}" fontSize={54} />
-      <ScientificNumber from={9.5} to={9.81} uncertaintyFrom={0.12} uncertaintyTo={0.02} mode="uncertainty" decimals={2} unit="m/s^2" fontSize={44} />
-      <ScientificNumber to={2.45} rangeEnd={7.85} mode="range" decimals={2} unit="V" fontSize={40} />
+      <VideoScientificNumber from={1.0e23} value={6.022e23} mode="scientific" decimals={3} unit="mol^{-1}" textSize="title" />
+      <VideoScientificNumber from={9.5} value={9.81} uncertaintyFrom={0.12} uncertainty={0.02} mode="uncertainty" decimals={2} unit="m/s^2" textSize="subtitle" />
+      <VideoScientificNumber value={2.45} rangeEnd={7.85} mode="range" decimals={2} unit="V" textSize="subtitle" />
     </div>
   </VideoStageLayout>
 );
 
-export const BulletRevealListDemo: React.FC = () => (
+export const VideoBulletRevealListDemo: React.FC = () => (
   <VideoStageLayout padding={84}>
-    <BulletRevealList
+    <VideoBulletRevealList
       activeIndex={1}
       style={{maxWidth: 1100, width: '100%'}}
       items={[
@@ -233,66 +235,66 @@ export const BulletRevealListDemo: React.FC = () => (
   </VideoStageLayout>
 );
 
-export const AnnotatedEquationDemo: React.FC = () => (
+export const VideoAnnotatedEquationDemo: React.FC = () => (
   <VideoStageLayout padding={84}>
-    <AnnotatedEquation
-      latex="F = G \\frac{m_1 m_2}{r^2}"
-      fontSize={64}
+    <VideoAnnotatedEquation
+      latex="F = G \frac{m_1 m_2}{r^2}"
+      textSize="display"
       annotations={[
-        {id: 'f', label: 'Lực hấp dẫn', sublabel: 'Đơn vị: Newton (N)', offsetPercent: 8, position: 'top'},
-        {id: 'g', label: 'Hằng số hấp dẫn', offsetPercent: 32, position: 'bottom'},
-        {id: 'm', label: 'Khối lượng 2 vật', offsetPercent: 68, position: 'top'},
-        {id: 'r', label: 'Khoảng cách tâm', offsetPercent: 72, position: 'bottom'},
+        {symbolLatex: 'F', meaning: 'Lực hấp dẫn', unit: 'N', offsetPercent: 8, position: 'top'},
+        {symbolLatex: 'G', meaning: 'Hằng số hấp dẫn', offsetPercent: 32, position: 'bottom'},
+        {meaning: 'Khối lượng 2 vật', offsetPercent: 68, position: 'top'},
+        {symbolLatex: 'r', meaning: 'Khoảng cách tâm', offsetPercent: 72, position: 'bottom'},
       ]}
     />
   </VideoStageLayout>
 );
 
-export const KaraokeCaptionDemo: React.FC = () => (
+export const VideoKaraokeCaptionDemo: React.FC = () => (
   <VideoStageLayout padding={84}>
     <div style={{display: 'flex', justifyContent: 'center', width: '100%'}}>
-      <KaraokeCaption
+      <VideoKaraokeCaption
         text="Mỗi từ trên phụ đề sẽ tự động phát sáng đúng nhịp giọng đọc trong video."
         durationFrames={85}
-        fontSize={42}
+        textSize="subtitle"
       />
     </div>
   </VideoStageLayout>
 );
 
-export const InlineEmphasisTextDemo: React.FC = () => (
+export const VideoInlineEmphasisTextDemo: React.FC = () => (
   <VideoStageLayout padding={84}>
     <div style={{display: 'flex', flexDirection: 'column', gap: 28, maxWidth: 1160}}>
-      <InlineEmphasisText variant="marker" text="Nhấn mạnh [[từ khóa trọng tâm]] bằng vệt bút dạ tự động." fontSize={38} />
-      <InlineEmphasisText variant="underline" text="Hoặc [[gạch chân động]] dưới định lý cốt lõi đúng thời điểm." fontSize={38} delayFrames={12} />
-      <InlineEmphasisText variant="glow" text="Và [[phát sáng nổi bật]] khi cần thu hút chú ý." fontSize={38} delayFrames={24} />
+      <VideoInlineEmphasisText variant="marker" text="Nhấn mạnh [[từ khóa trọng tâm]] bằng vệt bút dạ tự động." textSize="subtitle" />
+      <VideoInlineEmphasisText variant="underline" text="Hoặc [[gạch chân động]] dưới định lý cốt lõi đúng thời điểm." textSize="subtitle" delayFrames={12} />
+      <VideoInlineEmphasisText variant="glow" text="Và [[phát sáng nổi bật]] khi cần thu hút chú ý." textSize="subtitle" delayFrames={24} />
     </div>
   </VideoStageLayout>
 );
 
-export const RotatingTextDemo: React.FC = () => (
+export const VideoRotatingTextDemo: React.FC = () => (
   <VideoStageLayout padding={84}>
-    <RotatingText
+    <VideoRotatingText
       prefix="FastGeo trực quan hóa"
       words={['Đường tròn Ngoại tiếp', 'Đường thẳng Euler', 'Tứ giác Nội tiếp', 'Quỹ tích Hình học']}
       suffix="trong vài dòng code."
       holdFrames={28}
-      fontSize={44}
+      textSize="subtitle"
     />
   </VideoStageLayout>
 );
 
-export const TimecodeCounterDemo: React.FC = () => (
+export const VideoTimecodeCounterDemo: React.FC = () => (
   <VideoStageLayout padding={84}>
     <div style={{display: 'flex', gap: 36}}>
-      <TimecodeCounter mode="stopwatch" label="Thời gian thí nghiệm" durationFrames={90} />
-      <TimecodeCounter mode="countdown" startSeconds={15} label="Đếm ngược" durationFrames={90} />
-      <TimecodeCounter mode="step" totalSteps={8} label="Tiến độ bài học" durationFrames={90} />
+      <VideoTimecodeCounter mode="stopwatch" label="Thời gian thí nghiệm" durationFrames={90} />
+      <VideoTimecodeCounter mode="countdown" startSeconds={15} label="Đếm ngược" durationFrames={90} />
+      <VideoTimecodeCounter mode="step" totalSteps={8} label="Tiến độ bài học" durationFrames={90} />
     </div>
   </VideoStageLayout>
 );
 
-export const AnimatedNumberDemo: React.FC = () => {
+export const VideoAnimatedNumberDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={84}>
@@ -304,7 +306,7 @@ export const AnimatedNumberDemo: React.FC = () => {
         <div style={{fontSize: 40,
   fontWeight: 600,
   color: theme.colors.textPrimary}}>
-          AnimatedNumber — Tabular Precision,
+          VideoAnimatedNumber — Tabular Precision,
   Scientific LaTeX &amp; Mechanical Odometer
         </div>
         <div style={{display: 'grid',
@@ -322,7 +324,7 @@ export const AnimatedNumberDemo: React.FC = () => {
   color: theme.colors.accent}}>
               mode=&quot;odometer&quot;
             </div>
-            <AnimatedNumber
+            <VideoAnimatedNumber
               from={0}
               to={2847}
               mode="odometer"
@@ -348,7 +350,7 @@ export const AnimatedNumberDemo: React.FC = () => {
   color: theme.colors.tones.success.ink}}>
               mode=&quot;interpolate&quot; · locale=&quot;vi-VN&quot;
             </div>
-            <AnimatedNumber
+            <VideoAnimatedNumber
               from={0}
               to={98.45}
               decimals={2}
@@ -376,12 +378,12 @@ export const AnimatedNumberDemo: React.FC = () => {
   color: theme.colors.tones.warning.ink}}>
               formatLatex (Riemann → 8/3)
             </div>
-            <AnimatedNumber
+            <VideoAnimatedNumber
               from={1.85}
               to={2.667}
               delayFrames={16}
               durationFrames={50}
-              latexFontSize={48}
+              textSize="title"
               formatLatex={(v) => `S \\approx ${v.toFixed(3)}`}
               style={{color: theme.colors.textPrimary}}
             />
@@ -394,7 +396,7 @@ export const AnimatedNumberDemo: React.FC = () => {
   );
 };
 
-export const EquationSweepDemo: React.FC = () => {
+export const VideoEquationSweepDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={90}>
@@ -412,15 +414,14 @@ export const EquationSweepDemo: React.FC = () => {
   marginBottom: 14}}>
             mode=&quot;reveal&quot; (Tia sáng bộc lộ công thức KaTeX)
           </div>
-          <EquationSweep
+          <VideoEquationSweep
             latex="\int_0^2 x^2 \,
   dx = \left[\frac{x^3}{3}\right]_0^2 = \frac{8}{3}"
             displayMode
-            fontSize={56}
+            textSize="title"
             mode="reveal"
             delayFrames={4}
             durationFrames={42}
-            beamColor={theme.colors.accent}
           />
         </div>
 
@@ -430,18 +431,41 @@ export const EquationSweepDemo: React.FC = () => {
   marginBottom: 14}}>
             mode=&quot;sweep-highlight&quot; (Dẫn mắt đọc theo từng hạng tử)
           </div>
-          <EquationSweep
+          <VideoEquationSweep
             latex="e^{i\pi} + 1 = 0 \quad \Longleftrightarrow \quad \nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}"
             displayMode
-            fontSize={48}
+            textSize="title"
             mode="sweep-highlight"
             dimBaseOpacity={0.28}
             delayFrames={36}
             durationFrames={50}
-            beamColor={theme.colors.tones.warning.ink}
           />
         </div>
       </div>
     </VideoStageLayout>
   );
 };
+
+export const VideoEquationDerivationDemo: React.FC = () => (
+  <VideoStageLayout padding={84}>
+    <VideoEquationDerivation
+      title="Giải phương trình bậc hai"
+      caption="Phương trình có đúng hai nghiệm."
+      steps={[
+        {latex: 'x^2 - 5x + 6 &= 0', detail: 'Đề bài'},
+        {latex: '(x - 2)(x - 3) &= 0', detail: 'Phân tích thành nhân tử'},
+        {latex: 'x &\\in \\{2;\\,3\\}', detail: 'Một thừa số bằng 0', emphasis: true},
+      ]}
+    />
+  </VideoStageLayout>
+);
+
+export const VideoQuoteBlockDemo: React.FC = () => (
+  <VideoStageLayout padding={120}>
+    <VideoQuoteBlock
+      quote="Toán học là ngôn ngữ để viết nên cuốn sách của vũ trụ."
+      author="Galileo Galilei"
+      source="Il Saggiatore, 1623"
+    />
+  </VideoStageLayout>
+);

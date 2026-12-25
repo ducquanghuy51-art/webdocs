@@ -26,7 +26,7 @@ export const TitleCardDemo: React.FC = () => (
   dx" fontSize={72} />
         </span>
       }
-      subtitle="Trực quan hóa diện tích hình thang cong bằng tổng Riemann & GlassSurface"
+      subtitle="Trực quan hóa diện tích hình thang cong bằng tổng Riemann & VideoSurfaceCard"
       meta="30 fps · Hỗ trợ đa tỷ lệ 16:9 / 9:16"
       showAccentRule
       fadeInFrames={18}

@@ -7,7 +7,7 @@ import {
 } from '@lib/core';
 import {
   AuroraMeshBackdrop,
-  GlassSurface,
+  VideoSurfaceCard,
   Latex,
   DotGridBackdrop,
   ParticleField,
@@ -32,11 +32,11 @@ export const AuroraMeshBackdropDemo: React.FC = () => {
         periodFrames={180}
         intensity={1}
       />
-      <GlassSurface
+      <VideoSurfaceCard
         elevation="lg"
         rimLight
         sheen
-        borderRadius={24}
+        radius="lg"
         padding={40}
         style={{
           position: 'relative',
@@ -64,7 +64,7 @@ export const AuroraMeshBackdropDemo: React.FC = () => {
           fontSize={36}
           color={theme.colors.accent}
         />
-      </GlassSurface>
+      </VideoSurfaceCard>
     </VideoStageLayout>
   );
 };
@@ -214,10 +214,10 @@ export const BlueprintGridBackdropDemo: React.FC = () => {
           periodFrames={120}
           radialFade={0.62}
         />
-        <GlassSurface
+        <VideoSurfaceCard
           elevation="lg"
           rimLight
-          borderRadius={22}
+          radius="lg"
           padding={36}
           style={{
             position: 'relative',
@@ -253,7 +253,7 @@ export const BlueprintGridBackdropDemo: React.FC = () => {
   color: activeTheme.colors.textSecondary}}>
             Cycles polar (0–59) · horizon-3d (60–119) · graph-paper on Editorial (120–179)
           </div>
-        </GlassSurface>
+        </VideoSurfaceCard>
       </VideoStageLayout>
     </VideoThemeProvider>
   );
@@ -275,11 +275,11 @@ export const ContourWaveBackdropDemo: React.FC = () => {
         quietCenter={0.55}
         periodFrames={180}
       />
-      <GlassSurface
+      <VideoSurfaceCard
         elevation="lg"
         rimLight
         sheen
-        borderRadius={22}
+        radius="lg"
         padding={36}
         style={{
           position: 'relative',
@@ -309,7 +309,7 @@ export const ContourWaveBackdropDemo: React.FC = () => {
   color: theme.colors.textSecondary}}>
           Cycles topographic isolines (0–89) · layered harmonic silks (90–179) · quietCenter=0.55
         </div>
-      </GlassSurface>
+      </VideoSurfaceCard>
     </VideoStageLayout>
   );
 };
@@ -330,11 +330,11 @@ export const ConstellationBackdropDemo: React.FC = () => {
         showPulse
         periodFrames={210}
       />
-      <GlassSurface
+      <VideoSurfaceCard
         elevation="lg"
         rimLight
         sheen
-        borderRadius={22}
+        radius="lg"
         padding={36}
         style={{
           position: 'relative',
@@ -364,7 +364,7 @@ export const ConstellationBackdropDemo: React.FC = () => {
   color: theme.colors.textSecondary}}>
           Cycles network proximity graph (0–104) · RK2 curl flow-streams (105–209)
         </div>
-      </GlassSurface>
+      </VideoSurfaceCard>
     </VideoStageLayout>
   );
 };
@@ -407,11 +407,11 @@ export const BackdropStageDemo: React.FC = () => {
   justifyContent: 'center',
   }}
           >
-            <GlassSurface
+            <VideoSurfaceCard
               elevation="lg"
               rimLight
               sheen={preset !== 'academic-notebook'}
-              borderRadius={24}
+              radius="lg"
               padding={40}
               style={{
                 padding: '40px 60px',
@@ -440,7 +440,7 @@ export const BackdropStageDemo: React.FC = () => {
                 7 curated WCAG-balanced STEM backdrop stacks · automatic vignette,
   grain &amp; theme calibration
               </div>
-            </GlassSurface>
+            </VideoSurfaceCard>
           </div>
         </CompositeBackdrop>
       </VideoStageLayout>
@@ -466,7 +466,7 @@ export const AtmosphericVignetteDemo: React.FC = () => {
   alignItems: 'center',
   }}
       >
-        <GlassSurface elevation="lg" padding={42} borderRadius={24}>
+        <VideoSurfaceCard elevation="lg" padding={42} radius="lg">
           <div style={{display: 'flex',
   flexDirection: 'column',
   gap: 16}}>
@@ -487,8 +487,8 @@ export const AtmosphericVignetteDemo: React.FC = () => {
               Tier-1 GPU radial framing spotlighting the primary left panel while softly tinting outer corners.
             </div>
           </div>
-        </GlassSurface>
-        <GlassSurface elevation="sm" padding={34} borderRadius={20}>
+        </VideoSurfaceCard>
+        <VideoSurfaceCard elevation="sm" padding={34} radius="lg">
           <div style={{display: 'flex',
   flexDirection: 'column',
   gap: 12}}>
@@ -497,9 +497,9 @@ export const AtmosphericVignetteDemo: React.FC = () => {
   color: theme.colors.textPrimary}}>
               Theme-Adapted Edge Falloff
             </div>
-            <Latex latex="I(r) = I_0 \\cdot \\left(1 - \\text{smoothstep}(r_{\\text{in}}, r_{\\text{out}}, r)\\right)" fontSize={28} />
+            <Latex latex="I(r) = I_0 \cdot \left(1 - \text{smoothstep}(r_{\text{in}}, r_{\text{out}}, r)\right)" fontSize={28} />
           </div>
-        </GlassSurface>
+        </VideoSurfaceCard>
       </div>
       <AtmosphericVignette
         focusCenter={[32,

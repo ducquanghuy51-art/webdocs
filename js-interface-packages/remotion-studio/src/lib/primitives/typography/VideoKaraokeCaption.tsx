@@ -6,6 +6,8 @@ import {
   useVideoTheme,
   type MotionTimingProps,
 } from '@lib/core';
+import {useBlockType} from './blockFrame';
+import type {TextSizeName} from '@webdocs/domain-visuals/contracts';
 
 export interface KaraokeWordTiming {
   text: string;
@@ -13,13 +15,11 @@ export interface KaraokeWordTiming {
   endFrame?: number;
 }
 
-export interface KaraokeCaptionProps extends MotionTimingProps {
+export interface VideoKaraokeCaptionProps extends MotionTimingProps {
   /** Plain caption string (auto-segmented evenly over `durationFrames`) or explicit word timings. */
   text?: string;
   words?: readonly KaraokeWordTiming[];
-  fontSize?: number;
-  activeColor?: string;
-  spokenColor?: string;
+  textSize?: TextSizeName;
   upcomingOpacity?: number;
   showBackdrop?: boolean;
   maxWidth?: number | string;
@@ -30,12 +30,10 @@ export interface KaraokeCaptionProps extends MotionTimingProps {
 /**
  * Word-by-word synchronized caption bar with active highlight and contrast-safe backdrop.
  */
-export const KaraokeCaption: React.FC<KaraokeCaptionProps> = ({
+export const VideoKaraokeCaption: React.FC<VideoKaraokeCaptionProps> = ({
   text = '',
   words,
-  fontSize = 34,
-  activeColor,
-  spokenColor,
+  textSize = 'subtitle',
   upcomingOpacity = 0.45,
   showBackdrop = true,
   maxWidth = 1040,
@@ -46,6 +44,7 @@ export const KaraokeCaption: React.FC<KaraokeCaptionProps> = ({
 }) => {
   const frame = useSafeFrame();
   const theme = useVideoTheme();
+  const fontSize = useBlockType().type[textSize];
   const {reducedMotion, quality} = useRenderCapabilities();
 
   const resolvedWords = useMemo(() => {
@@ -68,8 +67,8 @@ export const KaraokeCaption: React.FC<KaraokeCaptionProps> = ({
     }));
   }, [words, text, delayFrames, durationFrames]);
 
-  const activeCol = activeColor ?? theme.colors.accent;
-  const spokenCol = spokenColor ?? theme.colors.textPrimary;
+  const activeCol = theme.colors.accent;
+  const spokenCol = theme.colors.textPrimary;
 
   return (
     <div
@@ -77,7 +76,7 @@ export const KaraokeCaption: React.FC<KaraokeCaptionProps> = ({
         display: 'inline-block',
         maxWidth,
         padding: showBackdrop ? '14px 24px' : 0,
-        borderRadius: showBackdrop ? 16 : 0,
+        borderRadius: showBackdrop ? theme.radius.lg : 0,
         backgroundColor: showBackdrop ? toRgba(theme.colors.surface, 0.84) : 'transparent',
         border: showBackdrop ? `1px solid ${toRgba(theme.colors.border, 0.7)}` : 'none',
         textAlign: align,
