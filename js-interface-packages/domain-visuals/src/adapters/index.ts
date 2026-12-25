@@ -31,30 +31,46 @@ export interface VariationModelLike {
   readonly xValues: readonly string[];
   readonly derivativeSigns: readonly string[];
   readonly yValues: readonly string[];
+  /** Cột của `buildVariationModel`: cho biết ký hiệu đạo hàm tại từng mốc. */
+  readonly columns?: readonly { readonly derivativeSign: string }[];
 }
 
-function normalizeVariationSign(sign: string): VariationSign {
-  if (sign === '+' || sign === '-' || sign === '0' || sign === '||') {
-    return sign;
-  }
-  return sign.includes('+') ? '+' : sign.includes('-') ? '-' : '0';
+/** fastcalc ghi `undef` cho khoảng hoặc phía mà hàm số không xác định. */
+function readIntervalSign(sign: string): VariationSign {
+  if (sign === '+' || sign === '-' || sign === '0') return sign;
+  return '||';
+}
+
+function readVariationValue(value: string, x: string, index: number, last: number): string {
+  const text = value.replace(/undef/g, '').trim();
+  if (text === '') return '||';
+  const infinite = (label: string) => /^[+\-−](?:∞|\\infty)$/.test(label);
+  // Giá trị vô cực ở mút hữu hạn là giới hạn một bên.
+  if (!infinite(text) || infinite(x)) return text;
+  return index === 0 ? `|| ${text}` : index === last ? `${text} ||` : text;
 }
 
 /**
  * Adapt a fastcalc VariationModel into VariationTableViewProps.
  */
 export function adaptVariationModelToProps(
-  model: VariationModelLike,
+  { xValues, derivativeSigns, yValues, columns }: VariationModelLike,
   overrides: Partial<DomainVisualBaseProps> & {
     readonly variableLabel?: string;
     readonly derivativeLabel?: string;
     readonly functionLabel?: string;
   } = {},
 ): VariationTableViewProps {
+  const intervals = derivativeSigns.map(readIntervalSign);
+  const last = xValues.length - 1;
+  const signAtPoint = (index: number): VariationSign => (columns?.[index].derivativeSign.includes('|') ? '||' : '0');
   return {
-    xValues: model.xValues,
-    derivativeSigns: model.derivativeSigns.map(normalizeVariationSign),
-    yValues: model.yValues,
+    xValues,
+    derivativeSigns:
+      columns && intervals.length === last
+        ? intervals.flatMap((sign, index) => (index === 0 ? [sign] : [signAtPoint(index), sign]))
+        : intervals,
+    yValues: yValues.map((value, index) => readVariationValue(value, xValues[index], index, last)),
     ...overrides,
   };
 }
