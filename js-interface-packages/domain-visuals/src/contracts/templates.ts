@@ -160,8 +160,16 @@ export const TEMPLATE_BASE_PROP_NAMES: Readonly<Record<InterfaceMedium, readonly
   book: Object.keys(BASE_SHAPES.book),
 };
 
+/** Template không có tiêu đề: câu trích là điểm nhấn duy nhất của trang. */
+const UNTITLED_TEMPLATES = ['slide/key-takeaway-quote'] as const;
+type UntitledTemplate = (typeof UNTITLED_TEMPLATES)[number];
+const hasTitle = (medium: InterfaceMedium, id: TemplateId) =>
+  !(UNTITLED_TEMPLATES as readonly string[]).includes(`${medium}/${id}`);
+
 /** Props công khai của một template, ví dụ `TemplateProps<'video', 'concept-definition'>`. */
-export type TemplateProps<M extends InterfaceMedium, Id extends TemplateId> = TemplateBasePropsMap[M] &
+export type TemplateProps<M extends InterfaceMedium, Id extends TemplateId> = (`${M}/${Id}` extends UntitledTemplate
+  ? Omit<TemplateBasePropsMap[M], 'title' | 'subtitle'>
+  : TemplateBasePropsMap[M]) &
   TemplateData<M, Id> &
   (M extends 'slide' ? { readonly headings?: SlideHeadings<Id> } : unknown);
 
@@ -317,7 +325,8 @@ export function checkTemplateProps(
   const reserved: readonly string[] = TEMPLATE_RESERVED_FIELDS[id][medium] ?? [];
   const baseShapes: Readonly<Record<string, ValueShape>> = BASE_SHAPES[medium];
 
-  for (const name of ['title', ...(medium === 'book' ? ['anchorId'] : []), ...required]) {
+  const titled = hasTitle(medium, id);
+  for (const name of [...(titled ? ['title'] : []), ...(medium === 'book' ? ['anchorId'] : []), ...required]) {
     if (isMissing(props[name])) issues.push({ path: name, message: 'Trường bắt buộc đang thiếu hoặc trống.' });
   }
   if (anyOf.length > 0 && anyOf.every((name) => isMissing(props[name]))) {
@@ -332,7 +341,8 @@ export function checkTemplateProps(
 
   for (const [name, value] of Object.entries(props)) {
     const isData = dataFields.includes(name);
-    if (!isData && !TEMPLATE_BASE_PROP_NAMES[medium].includes(name)) {
+    const isBase = TEMPLATE_BASE_PROP_NAMES[medium].includes(name) && (titled || (name !== 'title' && name !== 'subtitle'));
+    if (!isData && !isBase) {
       issues.push({
         path: name,
         message: reserved.includes(name)
@@ -371,10 +381,21 @@ function checkHeadings(value: unknown, dataFields: readonly string[]): ContractI
 
 /** Ea tính từ mức chất đầu; nhầm với mức tuyệt đối của đỉnh thì đỉnh bị vẽ cao gấp nhiều lần. */
 function checkEnergyProfile(data: EnergyProfileData, path: string): ContractIssue[] {
-  const { reactantsEnergy, activationEnergy, productsEnergy, activationLabel } = data;
+  const { reactantsEnergy, activationEnergy, catalyzedActivationEnergy, productsEnergy, activationLabel } = data;
   const at = `${path}.activationEnergy`;
   if (activationEnergy <= 0 || reactantsEnergy + activationEnergy < productsEnergy) {
     return [{ path: at, message: 'Đỉnh năng lượng phải cao hơn cả chất đầu và sản phẩm.' }];
+  }
+  if (catalyzedActivationEnergy !== undefined) {
+    const lowest = Math.max(0, productsEnergy - reactantsEnergy);
+    if (!(catalyzedActivationEnergy > lowest && catalyzedActivationEnergy < activationEnergy)) {
+      return [
+        {
+          path: `${path}.catalyzedActivationEnergy`,
+          message: `Xúc tác phải làm giảm Ea: cần lớn hơn ${lowest} và nhỏ hơn ${activationEnergy}, đang là ${catalyzedActivationEnergy}. Ea tính từ mức chất đầu.`,
+        },
+      ];
+    }
   }
   const printed = activationLabel?.match(/\d+(?:[.,]\d+)?/g)?.map((text) => Number(text.replace(',', '.'))) ?? [];
   if (printed.length > 0 && !printed.some((value) => Math.abs(value - activationEnergy) <= activationEnergy * 0.01)) {
@@ -457,8 +478,10 @@ export function validateTemplateProfile<M extends InterfaceMedium, Id extends Te
     return name === 'code' || kind === 'list' || ((kind === 'text' || kind === 'item') && hasReadableText(TEMPLATE_FIELD_SHAPES[name]));
   });
   const needed: [string, readonly (keyof FieldCapacity)[]][] = [
-    ['title', ['characters']],
-    ['subtitle', ['characters']],
+    ...(hasTitle(profile.medium, profile.id) ? ['title', 'subtitle'] : []).map((name): [string, readonly (keyof FieldCapacity)[]] => [
+      name,
+      ['characters'],
+    ]),
     ...measured.map((name): [string, readonly (keyof FieldCapacity)[]] => {
       if (name === 'code') return [name, ['lines']];
       const characters = hasReadableText(TEMPLATE_FIELD_SHAPES[name]) ? (['characters'] as const) : [];
