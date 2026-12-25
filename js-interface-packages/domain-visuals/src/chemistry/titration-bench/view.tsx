@@ -1,8 +1,8 @@
 import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
-import { inkFromColor } from '../../figure-colors.js';
 import { estimateTextWidth } from '../../label-layout.js';
 import { SvgFrame, niceTicks, useSvgId } from '../../svg-frame.js';
 import { findFreeSpot } from '../shared/free-spot.js';
+import { labelInk } from '../shared/label-ink.js';
 import { formatNumber } from '../shared/number.js';
 import { PlotAxes, axisFooter, axisGutter } from '../shared/plot-axes.js';
 import { toPath, toSegments } from '../shared/smooth-curve.js';
@@ -52,7 +52,7 @@ function DrawTitrationBench({
 
   const marked = titration.equivalencePoint;
   const mark = marked && { x: toX(marked.volumeMl), y: toY(marked.ph) };
-  const highlightInk = inkFromColor(theme, colors.highlight);
+  const highlightInk = labelInk(theme, colors.highlight);
   const lines = marked
     ? [...wrapText(marked.label ?? 'Điểm tương đương', size, (area.right - area.left) * 0.36), `V = ${formatNumber(marked.volumeMl)} mL; pH = ${formatNumber(marked.ph)}`]
     : [];

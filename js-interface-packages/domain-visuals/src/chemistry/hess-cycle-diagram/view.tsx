@@ -1,11 +1,11 @@
 import type { Point2D } from '../../geometry-utils.js';
 import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
-import { inkFromColor } from '../../figure-colors.js';
 import type { Box, Segment } from '../../label-layout.js';
 import { ArrowMarker, SvgFrame, useSvgId } from '../../svg-frame.js';
 import { formulaRuns, quantityRuns, type TextRuns } from '../shared/chem-notation.js';
 import { ChemLabel, runsWidth } from '../shared/chem-text.js';
 import { findFreeSpot } from '../shared/free-spot.js';
+import { labelInk } from '../shared/label-ink.js';
 import { hessCycleDiagramProfile } from './catalog.js';
 import { enthalpyDigits, hessEquation, stepText } from './model.js';
 import type { HessCycleDiagramData } from './types.js';
@@ -114,7 +114,7 @@ function DrawHessCycleDiagram({
   const labels = steps.map((step, i) => {
     const pieces = stepText(step, digits, enthalpyUnit);
     const place = (texts: readonly string[]) => {
-      const lines: readonly TextRuns[] = texts.map(quantityRuns);
+      const lines: readonly TextRuns[] = texts.map(equationRuns);
       const spot = findFreeSpot({
         width: Math.max(...lines.map((line) => runsWidth(theme, line, small))) + 4,
         height: lines.length * small * 1.4,
@@ -122,7 +122,7 @@ function DrawHessCycleDiagram({
         segments,
         boxes: taken,
         near: arrows[i].middle,
-        enough: 4 * unit,
+        enough: 8 * unit,
       });
       return spot && { ...spot, lines };
     };
@@ -149,7 +149,7 @@ function DrawHessCycleDiagram({
               x2={start.x + (end.x - start.x) * progress}
               y2={start.y + (end.y - start.y) * progress}
               stroke={steps[i].emphasis ? colors.highlight : colors.accent}
-              strokeWidth={stroke.primary * (steps[i].emphasis ? 1.7 : 0.8)}
+              strokeWidth={stroke.primary * (steps[i].emphasis ? 1.4 : 0.8)}
               markerEnd={progress >= 0.25 ? `url(#${arrowId})` : undefined}
             />
           ))
@@ -182,7 +182,7 @@ function DrawHessCycleDiagram({
                 x={label.x}
                 y={label.y + (line - (label.lines.length - 1) / 2) * small * 1.4}
                 runs={runs}
-                fill={steps[i].emphasis ? inkFromColor(theme, colors.highlight) : colors.accent}
+                fill={steps[i].emphasis ? labelInk(theme, colors.highlight) : colors.accent}
                 fontSize={small}
                 latexMode={latexMode}
               />
@@ -210,7 +210,7 @@ function DrawHessCycleDiagram({
   );
 }
 
-/** Đẳng thức nhiều ký hiệu ΔH: mỗi ký hiệu in nghiêng chữ H như trên mũi tên. */
+/** Dòng chữ có thể chứa nhiều ký hiệu ΔH: mỗi ký hiệu đều in nghiêng chữ H. */
 function equationRuns(line: string): TextRuns {
   return line.split(/(?=Δ|\\Delta)/).flatMap((piece) => {
     const trailing = piece.match(/\s+$/)?.[0] ?? '';

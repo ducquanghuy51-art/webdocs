@@ -1,17 +1,20 @@
 import type { Point2D } from '../../geometry-utils.js';
 import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
-import { inkFromColor } from '../../figure-colors.js';
 import { estimateTextWidth, type Box } from '../../label-layout.js';
 import { SvgFrame, useSvgId } from '../../svg-frame.js';
 import { formulaRuns, quantityRuns } from '../shared/chem-notation.js';
 import { ChemLabel } from '../shared/chem-text.js';
 import { findFreeSpot } from '../shared/free-spot.js';
+import { labelInk } from '../shared/label-ink.js';
 import { PlotAxes, axisFooter, axisGutter } from '../shared/plot-axes.js';
 import { spread, toSegments } from '../shared/smooth-curve.js';
 import { wrapText } from '../shared/text-lines.js';
 import { phaseDiagramPTProfile } from './catalog.js';
 import { PHASE_NAMES, arcPoint, phaseAt, phaseBoundaries, phaseNamed, type Arc, type Phase } from './model.js';
 import type { PhaseDiagramPTData } from './types.js';
+
+/** Khoảng hở (px ở cỡ slide) đủ để nhãn không dính vào nét bên cạnh. */
+const ROOMY = 2.5;
 
 /** Giản đồ pha P–T: vùng rắn, lỏng, khí, điểm ba, điểm tới hạn và một điểm trạng thái. */
 function DrawPhaseDiagramPT({
@@ -61,7 +64,7 @@ function DrawPhaseDiagramPT({
   };
   const inks: Readonly<Record<Phase, string>> = {
     solid: colors.accent,
-    liquid: inkFromColor(theme, colors.highlight),
+    liquid: labelInk(theme, colors.highlight),
     gas: colors.secondary,
     supercritical: colors.textSecondary,
   };
@@ -95,11 +98,11 @@ function DrawPhaseDiagramPT({
     const spot = findFreeSpot({
       width: Math.max(...lines.map((line) => estimateTextWidth(line, size))) * 1.05 + 4,
       height: size * (lines.length * 1.25 + 0.05),
-      bounds: options.phase ? bounds : { x: area.left + 4, y: area.top - 4, width: w - 8 - area.left, height: bounds.height },
-      segments: options.phase ? [...segments, ...edges] : segments,
+      bounds,
+      segments: options.phase ? [...segments, ...edges] : [...segments, edges[1]],
       boxes: taken,
       near: options.near,
-      enough: options.near ? 4 * unit : undefined,
+      enough: options.near ? ROOMY * unit : undefined,
       accepts: options.phase
         ? ({ x, y }) =>
             phaseAt(boundaries, { x: (x - area.left) / bounds.width, y: (area.bottom - y) / bounds.height }) === options.phase
@@ -112,12 +115,14 @@ function DrawPhaseDiagramPT({
     if (spot) taken.push(spot.box);
     return spot;
   };
+  // Chạm nét là hỏng; đã đủ hở thì chỉ còn tính gần hay xa, ngắt dòng ít được ưu tiên.
+  const cost = (spot: NonNullable<Placed>) => Math.max(0, ROOMY * unit - spot.clearance) * 1000 + spot.distance + spot.lines.length * small * 0.5;
   /** Thử ngắt dòng ngắn dần rồi lấy cách đặt được nhãn sát điểm nhất. */
   const beside = (label: string, near: Point2D): Placed =>
     keep(
       [0.34, 0.26, 0.18]
         .map((share) => find(wrapText(label, small, bounds.width * share), small, { near }))
-        .reduce((best, spot) => (spot && (!best || spot.clearance > best.clearance + unit || (spot.clearance > best.clearance - unit && spot.distance < best.distance - small)) ? spot : best)),
+        .reduce((best, spot) => (spot && (!best || cost(spot) < cost(best)) ? spot : best)),
     );
   // Tên điểm có ít chỗ hơn tên vùng nên đặt trước.
   const tripleLabel = beside(triplePoint.label ?? 'Điểm ba', points.triple);

@@ -1,10 +1,11 @@
 import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
-import { inkFromColor, seriesLineStyle } from '../../figure-colors.js';
+import { seriesLineStyle } from '../../figure-colors.js';
 import type { Box } from '../../label-layout.js';
 import { SvgFrame, niceTicks, useSvgId } from '../../svg-frame.js';
 import { formulaRuns, quantityRuns, type TextRuns } from '../shared/chem-notation.js';
 import { ChemLabel, runsWidth } from '../shared/chem-text.js';
 import { findFreeSpot } from '../shared/free-spot.js';
+import { labelInk } from '../shared/label-ink.js';
 import { formatNumber } from '../shared/number.js';
 import { PlotAxes, axisFooter, axisGutter } from '../shared/plot-axes.js';
 import { spread, toPath, toSegments } from '../shared/smooth-curve.js';
@@ -96,10 +97,10 @@ function DrawReactionKineticsPlot({
 
   const infoRuns: TextRuns = [
     ...(order === undefined ? [] : [{ text: `Phản ứng bậc ${order}${rateConstantLabel ? ';  ' : ''}` }]),
-    ...(/^k(?=\s*=)/.test(rateConstantLabel ?? '') ? [{ text: 'k', italic: true }] : []),
+    ...(/^k(?=\s*=)/.test(rateConstantLabel ?? '') ? [{ text: 'k', italic: true }, { text: '\u00a0' }] : []),
     ...(rateConstantLabel ? quantityRuns(rateConstantLabel.replace(/^k(?=\s*=)/, '')) : []),
   ];
-  const highlightInk = inkFromColor(theme, colors.highlight);
+  const highlightInk = labelInk(theme, colors.highlight);
   const guide = { stroke: colors.highlight, strokeWidth: stroke.grid * 1.4, strokeDasharray: '5 4' };
   return (
     <SvgFrame theme={theme} width={w} height={h} title={title} ariaLabel={description} className={className}>
@@ -148,7 +149,7 @@ function DrawReactionKineticsPlot({
       {lines.map(({ label, style, shown }, index) => {
         const spot = labelSpots[index];
         return spot && shown.length > 1 ? (
-          <ChemLabel key={index} theme={theme} part="series-label" x={spot.x} y={spot.y} runs={label} fill={inkFromColor(theme, style.stroke)} fontSize={size} latexMode={latexMode} haloColor={colors.halo} />
+          <ChemLabel key={index} theme={theme} part="series-label" x={spot.x} y={spot.y} runs={label} fill={labelInk(theme, style.stroke)} fontSize={size} latexMode={latexMode} haloColor={colors.halo} />
         ) : null;
       })}
     </SvgFrame>

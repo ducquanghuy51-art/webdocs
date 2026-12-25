@@ -71,7 +71,9 @@ export function findFreeSpot({
         1e4,
       );
       const distance = near ? distanceToBox(near, box) : 0;
-      const score = Math.min(clearance, enough) * 1000 - distance;
+      // Gần như nhau thì chọn nhãn có tâm cân với điểm.
+      const drift = near ? Math.hypot(center.x - near.x, center.y - near.y) * 0.15 : 0;
+      const score = Math.min(clearance, enough) * 1000 - distance - drift;
       if (score > bestScore) {
         bestScore = score;
         best = { ...center, box, clearance, distance };

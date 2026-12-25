@@ -1,9 +1,9 @@
 import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
-import { inkFromColor } from '../../figure-colors.js';
 import { estimateTextWidth } from '../../label-layout.js';
 import { ArrowMarker, SvgFrame, useSvgId } from '../../svg-frame.js';
 import { formulaRuns, type TextRuns } from '../shared/chem-notation.js';
 import { ChemLabel, runsWidth } from '../shared/chem-text.js';
+import { labelInk } from '../shared/label-ink.js';
 import { formatNumber, parenthesizeNegative } from '../shared/number.js';
 import { wrapText } from '../shared/text-lines.js';
 import { electrochemicalCellProfile } from './catalog.js';
@@ -44,7 +44,7 @@ function DrawElectrochemicalCell({
   const reading = potential === undefined ? 'V' : `${formatNumber(potential, 2, true)} V`;
   const wireY = Y(50);
   const meter = Math.min(wireY - top - 6, Math.max(22 * unit, estimateTextWidth(reading, small) / 2 + 7));
-  const electronInk = inkFromColor(theme, colors.highlight);
+  const electronInk = labelInk(theme, colors.highlight);
 
   const fits = (runs: TextRuns, size: number, room: number) => Math.max(small, Math.min(size, (size * room) / runsWidth(theme, runs, size)));
   const sides = [
