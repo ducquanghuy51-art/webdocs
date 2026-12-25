@@ -588,3 +588,29 @@ test('text không khai align được canh trái, cả SVG lẫn lớp LaTeX', a
   assert.doesNotMatch(markup, /text-anchor="middle"/);
   assert.deepEqual(extractLatexOverlays(scene, { width: 400, height: 300, padding: 40 }).map((item) => item.align), ['start']);
 });
+
+test('công thức dài trong foreignObject không xuống dòng', async () => {
+  const React = await import('react');
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const { UnifiedSceneView } = await import('../src/UnifiedSceneView');
+
+  const base = buildSampleScene() as unknown as SceneIR;
+  const scene: SceneIR = {
+    ...base,
+    layers: [
+      {
+        kind: 'primitives',
+        id: 'labels',
+        visible: true,
+        primitives: [
+          { kind: 'text', id: 'long', at: [1, 1], text: 'A', latex: 'A = 1.73\\,\\text{kJ},\\; \\eta = 50.0\\%' },
+        ] as SceneIR['layers'][number]['primitives'],
+      },
+    ],
+  };
+
+  const markup = renderToStaticMarkup(
+    React.createElement(UnifiedSceneView, { scene, latexOverlay: { enabled: true, mode: 'svg-foreign-object' } }),
+  );
+  assert.match(markup, /<foreignObject[^>]*><div style="[^"]*white-space:nowrap/);
+});

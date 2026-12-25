@@ -585,6 +585,8 @@ export function UnifiedSceneView({
                 style={{
                   display: 'flex',
                   alignItems: 'center',
+                  // Khung rộng cố định chỉ để neo; công thức dài tràn ra chứ không xuống dòng.
+                  whiteSpace: 'nowrap',
                   justifyContent: item.align === 'start' ? 'flex-start' : item.align === 'end' ? 'flex-end' : 'center',
                   fontSize: `${13 * overlayScale}px`,
                   color: themeRes.spec.slots.ink,
