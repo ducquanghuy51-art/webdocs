@@ -8,7 +8,7 @@ const PACKAGES = 'js-interface-packages';
 
 /** Chèn mã vào đầu thân của một hàm hoặc component. */
 function insertInBody(text, name, code) {
-  const start = text.search(new RegExp(`export (?:function|const) ${name}\\b`));
+  const start = text.search(new RegExp(`^(?:export )?(?:function|const) ${name}\\b`, 'm'));
   const arrow = text.indexOf('=> {', start);
   const plain = text.indexOf(') {', start);
   const at = Math.min(...[arrow >= 0 ? arrow + 4 : Infinity, plain >= 0 ? plain + 3 : Infinity]);
@@ -113,7 +113,7 @@ const MUTATIONS = [
     title: 'Math.random trong cảnh video',
     studio: 'remotion',
     file: (dir) => findFile(path.join(dir, 'remotion-studio/src/lib/video/templates'), 'VideoConceptDefinitionScene'),
-    change: (text) => insertInBody(text, 'VideoConceptDefinitionScene', 'const mutant = Math.random(); void mutant;'),
+    change: (text) => insertInBody(text, 'planBeats', 'const mutant = Math.random(); void mutant;'),
     gate: ['source'],
     expect: { check: 'nondeterministic', item: 'file:*VideoConceptDefinitionScene*' },
   },
@@ -122,7 +122,7 @@ const MUTATIONS = [
     title: 'Chữ 3 px trong template Remotion',
     studio: 'remotion',
     file: (dir) => findFile(path.join(dir, 'remotion-studio/src/lib/video/templates'), 'VideoConceptDefinitionScene'),
-    change: (text) => text.replaceAll('fontSize={theme.textSizes.caption}', 'fontSize={3}'),
+    change: (text) => text.replaceAll('fontSize: scene.type.label', 'fontSize: 3'),
     gate: ['geometry'],
     expect: { check: /^font-/, item: 'template:concept-definition', detail: ': 3.0px' },
   },
