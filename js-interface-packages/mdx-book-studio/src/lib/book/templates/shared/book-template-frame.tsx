@@ -3,6 +3,7 @@ import type { TemplateId } from "@webdocs/domain-visuals/contracts";
 
 import { BookSectionShell } from "../../../layouts/shell/index.ts";
 import { FocusBlockLayout } from "../../../layouts/focus/index.ts";
+import { useBookTheme } from "../../themes/book-theme.tsx";
 import type { BookSectionTemplateBaseProps } from "./book-template-helpers.ts";
 import { BookTemplateStyles } from "./book-template-styles.tsx";
 import { BookText } from "./book-template-text.tsx";
@@ -24,6 +25,7 @@ export function BookTemplateFrame({
   children,
 }: BookTemplateFrameProps) {
   const hasHighlights = Boolean(highlights?.length);
+  const theme = useBookTheme();
   return (
     <>
       <BookTemplateStyles />
@@ -31,6 +33,7 @@ export function BookTemplateFrame({
         id={anchorId}
         data-block="book-section"
         data-book-section-purpose={id}
+        data-book-theme={theme.id}
         data-has-aside={caption ? "" : undefined}
         style={{ backgroundColor: "var(--theme-surface)", breakInside: "avoid", ...style }}
       >

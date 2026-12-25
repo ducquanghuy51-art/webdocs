@@ -1,7 +1,7 @@
 import type { ComparisonLayoutProps, ComparisonSide } from "@webdocs/domain-visuals/contracts";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 
-import { LayoutStyles, space } from "../layout-base.tsx";
+import { LayoutStyles, space } from "../shell/layout-base.tsx";
 
 export interface ComparisonBlockLayoutProps extends ComparisonLayoutProps {
   /** Hai cột cao thấp khác nhau. */

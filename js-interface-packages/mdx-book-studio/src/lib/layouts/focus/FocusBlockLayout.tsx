@@ -1,7 +1,7 @@
 import type { FocusLayoutProps } from "@webdocs/domain-visuals/contracts";
 import type { CSSProperties } from "react";
 
-import { LayoutStyles, space } from "../layout-base.tsx";
+import { LayoutStyles, space } from "../shell/layout-base.tsx";
 
 export type FocusBlockMode = "marginalia" | "inset";
 export type FocusBlockSide = "left" | "right";

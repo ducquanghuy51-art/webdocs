@@ -32,7 +32,7 @@ export const bookConceptDefinitionProfile: TemplateProfile<"book", "concept-defi
       title: "Đạo hàm tại một điểm",
       subtitle: "Tốc độ biến thiên tức thời của hàm số",
       statement:
-        "Cho hàm số $y = f(x)$ xác định trên khoảng $(a; b)$ và điểm $x_0 \\in (a; b)$. Nếu tỉ số giữa số gia của hàm số và số gia của biến số có giới hạn hữu hạn khi $x \\to x_0$ thì giới hạn đó được gọi là ==đạo hàm== của $f$ tại $x_0$, kí hiệu $f'(x_0)$.",
+        "Cho hàm số $y = f(x)$ xác định trên khoảng $(a; b)$ và điểm $x_0 \\in (a; b)$. Nếu tỉ số giữa số gia của hàm số và số gia của biến số có giới hạn hữu hạn khi $x \\to x_0$ thì giới hạn đó gọi là ==đạo hàm== của $f$ tại $x_0$, kí hiệu $f'(x_0)$.",
       formulaLatex: "f'(x_0) = \\lim_{x \\to x_0} \\dfrac{f(x) - f(x_0)}{x - x_0}",
       caption: "Về hình học, $f'(x_0)$ là hệ số góc của tiếp tuyến với đồ thị hàm số tại điểm $M\\big(x_0; f(x_0)\\big)$.",
       highlights: ["Giới hạn phải hữu hạn", "Đạo hàm tại một điểm là một số"],

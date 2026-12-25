@@ -1,7 +1,7 @@
 import type { SplitLayoutProps } from "@webdocs/domain-visuals/contracts";
 import type { CSSProperties } from "react";
 
-import { LayoutStyles, space } from "../layout-base.tsx";
+import { LayoutStyles, space } from "../shell/layout-base.tsx";
 
 export interface SplitBlockLayoutProps extends SplitLayoutProps {
   /** Đoạn chữ và hình cao thấp khác nhau. */

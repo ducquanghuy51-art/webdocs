@@ -1,6 +1,6 @@
 import type { ShellLayoutProps } from "@webdocs/domain-visuals/contracts";
 
-import { LayoutStyles, space } from "../layout-base.tsx";
+import { LayoutStyles, space } from "./layout-base.tsx";
 
 export type BookSectionShellProps = ShellLayoutProps;
 

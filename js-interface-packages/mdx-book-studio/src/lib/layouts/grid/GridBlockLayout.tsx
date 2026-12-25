@@ -1,7 +1,7 @@
 import type { GridLayoutProps } from "@webdocs/domain-visuals/contracts";
 import type { CSSProperties } from "react";
 
-import { LayoutStyles, space } from "../layout-base.tsx";
+import { LayoutStyles, space } from "../shell/layout-base.tsx";
 
 export interface GridBlockLayoutProps extends GridLayoutProps {
   /** Các ô cao thấp khác nhau. Mặc định mỗi ô cao theo nội dung, không kéo giãn thành khoảng trống. */
