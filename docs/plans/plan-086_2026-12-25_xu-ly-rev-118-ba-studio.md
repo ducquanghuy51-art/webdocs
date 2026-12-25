@@ -1,6 +1,6 @@
 # Kế hoạch `plan-086`: Xử lý rev-118 cho ba studio, làm song song bằng subagent
 
-- **Trạng thái:** 🟡 Chờ chủ dự án chốt 4 quyết định ở mục 3 và cho phép bắt đầu. Chưa sửa dòng mã nào
+- **Trạng thái:** ⏸️ Tạm dừng, chưa sửa dòng mã nào. Kế hoạch này chỉ sửa lỗi, chưa phải chuẩn hóa; sẽ được viết lại sau khi chủ dự án duyệt [guide-008](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md)
 - **Ngày tạo:** 2026-12-25
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · `studio-shell` · `scene-renderer` · `domain-visuals` · `fastdocs` (chỉ gói `mdx-books` đã đóng và lockfile) · `scripts/` và `.github/workflows/` ở gốc
 - **Tiền nhiệm (Trước đó):** [rev-118 — Kiểm toán toàn diện ba studio](../reviews/rev-118_2026-12-25_kiem-toan-toan-dien-ba-studio.md)
