@@ -4,7 +4,7 @@ import type { PrimitiveCatalogItem } from "./types";
 export const STRUCTURE_PRIMITIVES: readonly PrimitiveCatalogItem[] = [
   { id: "BookSectionHeader", audited: true, titleVi: "Tiêu đề mục sách", descriptionVi: "Cụm mở đầu chương/mục gồm số thứ tự, kicker, tiêu đề chính và phụ đề." },
   { id: "BookFootnoteBar", audited: true, titleVi: "Thanh chú thích cuối mục", descriptionVi: "Ghi nguồn tham khảo, lưu ý biên tập hoặc chú thích chân trang dạng đánh số." },
-  { id: "BookQuotePullBlock", audited: true, titleVi: "Trích dẫn nổi bật", descriptionVi: "Khối trích dẫn nhận định học thuật hoặc câu nói kinh điển kèm tên tác giả." },
+  { id: "BookQuoteBlock", audited: true, titleVi: "Trích dẫn nổi bật", descriptionVi: "Khối trích dẫn nhận định học thuật hoặc câu nói kinh điển kèm tên tác giả." },
   { id: "BookTopicPillBar", audited: true, titleVi: "Thanh nhãn chủ đề", descriptionVi: "Dải tag phân loại nhánh kiến thức, bài học hoặc từ khóa cần nhấn mạnh." },
   { id: "BookCallout", audited: true, titleVi: "Hộp lưu ý / Định lý", descriptionVi: "Khung nhấn mạnh định lý, mẹo nhớ, cảnh báo lỗi sai thường gặp trong sách." },
   { id: "BookTimelineRail", audited: true, titleVi: "Trục thời gian", descriptionVi: "Sơ đồ các mốc sự kiện, lịch sử phát triển hoặc tiến trình theo thời gian." },

@@ -43,7 +43,7 @@ export function BookIntuitionAnalogySection(props: BookIntuitionAnalogySectionPr
         <BookAnnotatedEquation
           title="02 · Mô hình Hình thức"
           latex={props.formalModel ?? SAMPLE.formulaLatex ?? ""}
-          annotations={SAMPLE.notations ?? []}
+          annotations={(SAMPLE.notations ?? []).map(({ symbol, ...rest }) => ({ symbolLatex: symbol, ...rest }))}
           style={{
             background: theme.accentSoft,
             borderColor: theme.border,
