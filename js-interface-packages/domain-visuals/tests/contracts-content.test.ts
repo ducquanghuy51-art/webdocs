@@ -60,6 +60,38 @@ test('A2: bắt LaTeX trần trong trường chữ, dấu % và chữ thường 
   assert.deepEqual(checkTemplateProps('book', 'code-walkthrough', { title: 'x', anchorId: 'a', code: "print('\\n')" }), []);
 });
 
+test('A2: ký tự Hy Lạp, dấu nhân và khai báo cột của bảng là công thức hợp lệ', () => {
+  const step = (latex: string) => checkTemplateProps('slide', 'step-derivation', { title: 'Lực', steps: [{ latex }] });
+  for (const good of ['F = μN', 'a = g(sin α - μ cos α)'.replace(/sin|cos/g, (name) => `\\${name}`), '3 × 4 ÷ 2', raw`\begin{array}{ccc} 1 & 2 & 3 \end{array}`]) {
+    assert.deepEqual(step(good), [], good);
+  }
+  assert.deepEqual(paths(step('F với N')), ['steps[0].latex']);
+});
+
+test('A2: seriesIndex chỉ nhận số nguyên từ 1 đến 6', () => {
+  const analysis = (seriesIndex: number) =>
+    checkTemplateProps('slide', 'function-analysis', {
+      title: 'Khảo sát',
+      fastCalcExpression: 'x^2',
+      formulaTerms: [{ id: 'a', symbolLatex: 'a', title: 'Hệ số', detail: 'Hệ số bậc hai', seriesIndex }],
+    });
+  assert.deepEqual(analysis(1), []);
+  for (const wrong of [0, 7, 1.5]) assert.deepEqual(paths(analysis(wrong)), ['formulaTerms[0].seriesIndex']);
+});
+
+test('A1: xúc tác phải làm giảm năng lượng hoạt hóa', () => {
+  const energyProfile = { ...SLIDE_REACTION.energyProfile, activationEnergy: 83, catalyzedActivationEnergy: 122 };
+  assert.deepEqual(paths(checkTemplateProps('slide', 'chemistry-reaction', { ...SLIDE_REACTION, energyProfile })), [
+    'energyProfile.catalyzedActivationEnergy',
+  ]);
+});
+
+test('Slide key-takeaway-quote không có tiêu đề; các template khác vẫn bắt buộc', () => {
+  assert.deepEqual(checkTemplateProps('slide', 'key-takeaway-quote', { quote: 'Đạo hàm là tốc độ thay đổi.' }), []);
+  assert.deepEqual(paths(checkTemplateProps('slide', 'key-takeaway-quote', { title: 'Ý chính', quote: 'Câu.' })), ['title']);
+  assert.deepEqual(paths(checkTemplateProps('video', 'key-takeaway-quote', { quote: 'Câu.' })), ['title']);
+});
+
 test('A3: dữ liệu hiện có vẫn viết được, không phải bịa nhãn', () => {
   for (const [medium, accepted] of [['video', ACCEPTED_VIDEO], ['slide', ACCEPTED_SLIDE], ['book', ACCEPTED_BOOK]] as const) {
     for (const [id, props] of Object.entries(accepted)) {
