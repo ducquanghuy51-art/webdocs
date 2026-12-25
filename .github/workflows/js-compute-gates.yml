@@ -4,7 +4,7 @@ on:
   pull_request:
     paths: ['js-compute-packages/**', 'js-interface-packages/**', 'fastdocs/**', '.github/workflows/js-compute-gates.yml']
   push:
-    branches: [main]
+    branches: [master]
     paths: ['js-compute-packages/**', '.github/workflows/js-compute-gates.yml']
 
 permissions:
