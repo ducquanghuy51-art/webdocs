@@ -1,5 +1,5 @@
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookDataStoryChartSectionProps extends BookSectionTemplateBaseProps {
@@ -16,14 +16,12 @@ export function BookDataStoryChartSection(props: BookDataStoryChartSectionProps)
     { label: "κ=1000", h: 112, val: "285" },
   ];
   return (
-    <BookSectionScaffold
-      purpose="data-story-chart"
-      groupTag="ANALYSIS · 05"
-      defaultEyebrow="Phân tích Số liệu"
-      defaultTitle="Hội tụ Nhanh gấp 3.4× với Momentum Nesterov"
-      title={title}
+    <BookTemplateFrame
+      id="data-story-chart"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? "Phân tích Số liệu"}
+      title={title ?? "Hội tụ Nhanh gấp 3.4× với Momentum Nesterov"}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -45,6 +43,6 @@ export function BookDataStoryChartSection(props: BookDataStoryChartSectionProps)
         </div>
       </div>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

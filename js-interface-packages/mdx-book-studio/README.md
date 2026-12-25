@@ -21,6 +21,7 @@ Thư viện cá nhân hiển thị sách giáo dục, khoa học kỹ thuật th
 | Biết khi nào nâng phiên bản gói và cái gì đã đổi | [Quy ước phiên bản](docs/technical/versioning.md), [Ghi thay đổi](docs/technical/changelog.md) |
 | Xem quy tắc giao diện `editorial`, `modern`, `blueprint`, `chalkboard`: màu, phông, công thức | [Theme](docs/technical/theme.md) |
 | Biết các dự án nằm cạnh mdx-book trong thư mục Web Docs nối nhau thế nào, và lệnh chạy chung | [Thư mục Web Docs](docs/guides/web-docs-layout.md) |
+| Viết thêm một template sách (`Book*Section`) theo mẫu vàng | [Template sách theo mẫu vàng](docs/guides/book-template-gold-sample.md) |
 | Xem các lựa chọn nhỏ AI đã tự quyết | [Lựa chọn giao diện](docs/technical/ui-choices.md) |
 | Xem lại đánh giá và kế hoạch sửa | [Đánh giá và kế hoạch sửa](docs/reviews/README.md) |
 | Xem quy tắc AI phải theo | [AGENTS.md](AGENTS.md) |

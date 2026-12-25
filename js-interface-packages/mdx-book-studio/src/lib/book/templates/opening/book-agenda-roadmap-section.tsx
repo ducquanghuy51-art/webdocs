@@ -1,5 +1,5 @@
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookAgendaRoadmapSectionProps extends BookSectionTemplateBaseProps {
@@ -16,14 +16,12 @@ export function BookAgendaRoadmapSection(props: BookAgendaRoadmapSectionProps) {
     "Bài tập vận dụng & Tổng kết (20 phút)",
   ];
   return (
-    <BookSectionScaffold
-      purpose="agenda-roadmap"
-      groupTag="OPENING · 02"
-      defaultEyebrow="Lộ trình Chương"
-      defaultTitle="Nội dung Trọng tâm Bài giảng"
-      title={title}
+    <BookTemplateFrame
+      id="agenda-roadmap"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? "Lộ trình Chương"}
+      title={title ?? "Nội dung Trọng tâm Bài giảng"}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -45,6 +43,6 @@ export function BookAgendaRoadmapSection(props: BookAgendaRoadmapSectionProps) {
         ))}
       </ol>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

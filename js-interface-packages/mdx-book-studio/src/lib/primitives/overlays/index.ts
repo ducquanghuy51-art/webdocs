@@ -1,7 +1,6 @@
 export {
   BookCallout,
   type BookCalloutProps,
-  type BookCalloutTone,
 } from "./BookCallout.tsx";
 export {
   BookSectionHeader,

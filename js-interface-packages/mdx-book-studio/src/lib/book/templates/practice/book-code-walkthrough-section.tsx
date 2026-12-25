@@ -1,5 +1,5 @@
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookCodeWalkthroughSectionProps extends BookSectionTemplateBaseProps {
@@ -21,14 +21,12 @@ export function BookCodeWalkthroughSection(props: BookCodeWalkthroughSectionProp
   return left;
 }`;
   return (
-    <BookSectionScaffold
-      purpose="code-walkthrough"
-      groupTag="PRACTICE · 02"
-      defaultEyebrow="Phân tích Mã nguồn"
-      defaultTitle="Bảo toàn Bất biến Khoảng tìm kiếm trong Binary Search"
-      title={title}
+    <BookTemplateFrame
+      id="code-walkthrough"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? "Phân tích Mã nguồn"}
+      title={title ?? "Bảo toàn Bất biến Khoảng tìm kiếm trong Binary Search"}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -48,6 +46,6 @@ export function BookCodeWalkthroughSection(props: BookCodeWalkthroughSectionProp
         <code>{code}</code>
       </pre>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }
