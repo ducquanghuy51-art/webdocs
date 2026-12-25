@@ -1,5 +1,5 @@
 /** Đại lượng của mạch nối tiếp, đọc từ chính nhãn trên hình. */
-import { readMeasure } from '../shared/quantity-text.js';
+import { parseQuantity, plainText, readMeasure } from '../shared/quantity-text.js';
 import type { CircuitElement, CircuitElementKind, ElectricCircuitData } from './types.js';
 
 export const CIRCUIT_KINDS: readonly CircuitElementKind[] = ['source', 'ac-source', 'resistor', 'capacitor', 'inductor', 'switch'];
@@ -58,6 +58,49 @@ export function seriesCurrent(data: ElectricCircuitData): { readonly value: numb
   const voltage = total('source');
   const resistance = total('resistor');
   return voltage && resistance ? { value: voltage / resistance, voltage, resistance } : undefined;
+}
+
+/** Chữ thường `i` là cường độ tức thời, không phải dòng ổn định. */
+export const isInstantaneous = ({ currentLabel }: ElectricCircuitData) =>
+  currentLabel !== undefined && /^\s*i(?!\p{L})/u.test(plainText(parseQuantity(currentLabel)));
+
+/**
+ * Phần tử làm mạch một chiều không có dòng ổn định: tụ điện chặn dòng (I = 0),
+ * cuộn thuần cảm không kèm điện trở thì dòng tăng mãi.
+ */
+export function unsteadyCause(data: ElectricCircuitData): 'capacitor' | 'inductor' | undefined {
+  const has = (kind: CircuitElementKind) => data.elements.some((element) => element.kind === kind);
+  if (isOpen(data) || has('ac-source') || !has('source')) return undefined;
+  if (has('capacitor')) return 'capacitor';
+  return has('inductor') && !has('resistor') ? 'inductor' : undefined;
+}
+
+export const UNSTEADY_TEXT = {
+  capacitor: 'Tụ điện không cho dòng một chiều không đổi đi qua: khi đã nạp xong, I = 0.',
+  inductor: 'Cuộn thuần cảm nối nguồn một chiều mà không có điện trở: dòng điện tăng mãi, không có giá trị ổn định.',
+} as const;
+
+const PEAK = /^\s*\p{L}0/u;
+const isPeak = (label: string) => PEAK.test(plainText(parseQuantity(label)));
+
+/**
+ * Giới hạn U : R của mạch xoay chiều nối tiếp một nguồn (tổng trở Z ≥ R); `exact` khi mạch thuần trở.
+ * `undefined` khi thiếu số liệu.
+ */
+export function alternatingLimit(data: ElectricCircuitData): { readonly value: number; readonly exact: boolean } | undefined {
+  const sources = data.elements.filter(isSource);
+  const resistors = data.elements.filter(({ kind }) => kind === 'resistor');
+  if (sources.length !== 1 || sources[0].kind !== 'ac-source' || resistors.length === 0) return undefined;
+  const voltage = measureOf(sources[0])?.value;
+  const values = resistors.map((element) => measureOf(element)?.value);
+  if (!voltage || values.some((value) => !value)) return undefined;
+  const effective = voltage / (isPeak(sources[0].label) ? Math.SQRT2 : 1) / values.reduce<number>((sum, value) => sum + value!, 0);
+  const instant = isInstantaneous(data);
+  const peak = instant || (data.currentLabel !== undefined && isPeak(data.currentLabel));
+  return {
+    value: effective * (peak ? Math.SQRT2 : 1),
+    exact: !instant && !data.elements.some(({ kind }) => kind === 'capacitor' || kind === 'inductor'),
+  };
 }
 
 export const statedCurrent = ({ currentLabel }: ElectricCircuitData) =>

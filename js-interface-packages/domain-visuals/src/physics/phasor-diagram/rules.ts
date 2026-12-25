@@ -3,30 +3,49 @@ import type { ScienceRule } from '../../contracts/domain-visual.js';
 import { formatNumberVi } from '../shared/quantity-text.js';
 import {
   ANGLE_TOLERANCE,
-  isSeriesCircuit,
   keyOf,
   normalizeAngle,
   partsOf,
   phaseTargetOf,
+  quantityOf,
+  referenceOf,
   resultantOf,
   statedAngle,
+  type CircuitQuantity,
+  type Element,
 } from './model.js';
 import type { PhasorDiagramData } from './types.js';
 
 type Rule = ScienceRule<PhasorDiagramData>;
 
-/** Đoạn mạch nối tiếp: U_R cùng pha với I, U_L sớm pha 90°, U_C trễ pha 90°. */
-const CIRCUIT_ANGLES: Readonly<Record<string, number>> = { UR: 0, UL: 90, UC: -90 };
+/** Góc của đại lượng trên phần tử so với đại lượng chung: điện áp so với dòng điện, dòng điện so với điện áp. */
+const ELEMENT_ANGLES: Readonly<Record<CircuitQuantity['kind'], Readonly<Record<Element, number>>>> = {
+  voltage: { R: 0, L: 90, C: -90 },
+  current: { R: 0, L: -90, C: 90 },
+};
 
-const checkCircuit: Rule['check'] = (data) =>
-  isSeriesCircuit(data)
-    ? data.phasors.flatMap(({ label, magnitude, angleDeg }, index) => {
-        const expected = CIRCUIT_ANGLES[keyOf(label)];
-        return expected === undefined || magnitude === 0 || Math.abs(normalizeAngle(angleDeg - expected)) <= ANGLE_TOLERANCE
-          ? []
-          : [{ path: `phasors[${index}].angleDeg`, message: `Trong mạch nối tiếp, góc của ${keyOf(label)} so với dòng điện là ${formatNumberVi(expected)}°.` }];
-      })
-    : [];
+const checkCircuit: Rule['check'] = (data) => {
+  const reference = referenceOf(data);
+  const members = data.phasors.flatMap((phasor, index) => {
+    const quantity = quantityOf(phasor.label);
+    return quantity?.element && phasor.magnitude > 0 ? [{ ...phasor, index, kind: quantity.kind, element: quantity.element }] : [];
+  });
+  return members.flatMap(({ label, angleDeg, index, kind, element }) => {
+    const family = members.filter((member) => member.kind === kind);
+    const anchor = family.find((member) => member.element === 'R') ?? family[0];
+    // Trục chuẩn là đại lượng chung thì so với trục; không thì so các đại lượng cùng loại với nhau.
+    const base = reference && reference.kind !== kind ? 0 : anchor.angleDeg - ELEMENT_ANGLES[kind][anchor.element];
+    const expected = normalizeAngle(base + ELEMENT_ANGLES[kind][element]);
+    return Math.abs(normalizeAngle(angleDeg - expected)) <= ANGLE_TOLERANCE
+      ? []
+      : [
+          {
+            path: `phasors[${index}].angleDeg`,
+            message: `${keyOf(label)} phải có góc ${formatNumberVi(expected, 2)}°: ${kind === 'voltage' ? 'điện áp trên cuộn cảm sớm pha 90°, trên tụ trễ pha 90° so với dòng điện' : 'dòng điện qua cuộn cảm trễ pha 90°, qua tụ sớm pha 90° so với điện áp'}; trên điện trở thì cùng pha.`,
+          },
+        ];
+  });
+};
 
 const checkSum: Rule['check'] = (data) => {
   const sum = resultantOf(data);
@@ -99,7 +118,7 @@ const checkArc: Rule['checkDrawing'] = ({ segments }, data) => {
 };
 
 export const phasorDiagramRules: readonly Rule[] = [
-  { id: 'circuit', statementVi: 'Mạch RLC nối tiếp: U_R cùng pha, U_L sớm pha 90°, U_C trễ pha 90° so với I.', check: checkCircuit },
+  { id: 'circuit', statementVi: 'Trên R điện áp và dòng điện cùng pha; trên L điện áp sớm pha 90°, trên C điện áp trễ pha 90° so với dòng điện.', check: checkCircuit },
   { id: 'vector-sum', statementVi: 'Vectơ tổng bằng tổng vectơ của các thành phần.', check: checkSum },
   { id: 'phase-angle', statementVi: 'Góc pha ghi ra đúng bằng góc giữa trục chuẩn và vectơ tổng; cung vẽ đúng góc đó.', check: checkPhase, checkDrawing: checkArc },
   { id: 'vectors', statementVi: 'Mỗi vectơ vẽ đúng góc và dài tỉ lệ với độ lớn, cùng một thang.', checkDrawing: checkVectors },

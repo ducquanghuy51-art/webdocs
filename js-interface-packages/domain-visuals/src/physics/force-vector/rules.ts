@@ -72,6 +72,25 @@ const checkValues: Check = (data) => {
   );
 };
 
+/** Vật không rời cũng không lún vào mặt nghiêng: tổng các thành phần vuông góc với mặt bằng 0. */
+const checkPerpendicular: Check = (data) => {
+  const incline = data.inclineAngleDeg;
+  const roles = (data.vectors ?? []).map(roleOf);
+  if (incline === undefined || !roles.includes('weight') || !roles.includes('normal')) return [];
+  // Góc hoặc thang đã sai thì chỉ báo lỗi đó.
+  if (checkWeight(data).length + checkContact(data).length + checkValues(data).length > 0) return [];
+  const forces = vectorsOf(data).filter(isForce);
+  const across = forces.reduce((sum, { magnitude, angleDeg }) => sum + magnitude * Math.sin(((angleDeg - incline) * Math.PI) / 180), 0);
+  return Math.abs(across) <= 0.02 * Math.max(...forces.map(({ magnitude }) => magnitude))
+    ? []
+    : [
+        {
+          path: 'vectors',
+          message: `Theo phương vuông góc với mặt nghiêng các lực phải cân bằng (vật không rời, không lún vào mặt), đang dư ${formatNumberVi(Math.abs(across), 2)} ${across > 0 ? 'hướng ra khỏi mặt' : 'hướng vào mặt'}.`,
+        },
+      ];
+};
+
 /** Định luật II Newton: gia tốc cùng hướng với hợp lực. */
 const checkAcceleration: Check = (data) => {
   const resultant = resultantOf(data);
@@ -133,6 +152,7 @@ export const forceVectorRules: readonly ScienceRule<ForceVectorData>[] = [
     check: checkContact,
     checkDrawing: checkIncline,
   },
+  { id: 'incline-equilibrium', statementVi: 'Trên mặt nghiêng, tổng các lực vuông góc với mặt bằng 0.', check: checkPerpendicular },
   { id: 'value-scale', statementVi: 'Số ghi cạnh mũi tên cùng thang với độ lớn của vectơ.', check: checkValues },
   { id: 'newton-second', statementVi: 'Gia tốc cùng hướng với hợp lực.', check: checkAcceleration },
   { id: 'arrow-scale', statementVi: 'Mũi tên vẽ đúng góc ghi và dài tỉ lệ với độ lớn.', checkDrawing: checkArrows },

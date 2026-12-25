@@ -77,3 +77,13 @@ test('Số có dấu phẩy; phát xạ nét liền, hấp thụ nét gạch', (
   assert.ok(markup(EnergyLevelView, { ...typical, latexMode: 'svg-foreign-object' }).includes('dv-katex'));
   assert.match(energyLevelProfile.describe(typical), /hấp thụ từ n = 1 đến n = 2, photon 10,2 eV/);
 });
+
+test('K2-19: tần số ghi trên nhãn phải bằng ΔE/h', () => {
+  const of = (label: string) => rejected({ levels: typical.levels, transitions: [{ fromIndex: 0, toIndex: 1, label }] });
+  assert.deepEqual(of('f = 1·10¹⁵ Hz'), ['transitions[0].label']);
+  assert.deepEqual(of('f = 2,47·10¹⁵ Hz'), []);
+  assert.deepEqual(of('f = 2466 THz'), []);
+  assert.deepEqual(of('f = 2,47×10^{15} Hz'), []);
+  // Bước sóng viết lũy thừa 10 không bị đọc nhầm thành số mũ.
+  assert.deepEqual(of('λ = 1,216·10⁻⁷ m'), []);
+});

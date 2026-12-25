@@ -1,3 +1,5 @@
+import { slidingInclineData } from '../physics/force-vector/model.js';
+
 export type CanonicalTemplateGroupId =
   | 'opening'
   | 'theory'
@@ -202,15 +204,8 @@ export const CANONICAL_TEMPLATE_SAMPLES: Readonly<Record<string, CanonicalTempla
     defaultTitle: 'Phân tích Lực trên Vật trên Mặt Phẳng Nghiêng',
     formulaLatex: '\\vec{P} + \\vec{N} + \\vec{F}_{ms} = m\\vec{a}',
     domainComponentId: 'ForceVectorView',
-    domainPayload: {
-      objectLabel: 'm = 2kg',
-      vectors: [
-        { label: 'P', angleDeg: -90, magnitude: 100 },
-        { label: 'N', angleDeg: 90, magnitude: 86 },
-        { label: 'F_ms', angleDeg: 180, magnitude: 35 },
-        { label: 'F_k', angleDeg: 0, magnitude: 75 },
-      ],
-    },
+    /** Vật 5,0 kg trượt xuống mặt nghiêng 30°, μ = 0,20. */
+    domainPayload: { ...slidingInclineData(30) },
   },
   'physics-experiment-lab': {
     purpose: 'physics-experiment-lab',

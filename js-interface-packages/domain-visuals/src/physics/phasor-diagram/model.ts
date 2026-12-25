@@ -1,4 +1,4 @@
-/** Phép cộng vectơ quay và quy ước RLC nối tiếp, dùng chung cho phép kiểm, mô tả và hình vẽ. */
+/** Phép cộng vectơ quay và quan hệ pha của R, L, C, dùng chung cho phép kiểm, mô tả và hình vẽ. */
 import { parseQuantity, plainText, readMeasure } from '../shared/quantity-text.js';
 import type { PhasorDiagramData, PhasorVectorSpec } from './types.js';
 
@@ -21,20 +21,49 @@ export const partsOf = ({ magnitude, angleDeg }: PhasorVectorSpec) => ({
   y: magnitude * Math.sin((angleDeg * Math.PI) / 180),
 });
 
-/** Đoạn mạch RLC nối tiếp lấy dòng điện làm trục chuẩn. */
-export function isSeriesCircuit({ referenceLabel = 'I', phasors }: PhasorDiagramData): boolean {
-  return keyOf(referenceLabel) === 'I' && phasors.some(({ label }) => ['UR', 'UL', 'UC'].includes(keyOf(label)));
+export type Element = 'R' | 'L' | 'C';
+
+export interface CircuitQuantity {
+  readonly kind: 'voltage' | 'current';
+  /** Phần tử R, L, C mà đại lượng thuộc về; không có là đại lượng của cả đoạn mạch. */
+  readonly element?: Element;
 }
+
+/** Đọc từ tên: `I`, `u`, `U_R`, `i_L`, `U_{0C}`; tên khác thì trả về `undefined`. */
+export function quantityOf(label: string): CircuitQuantity | undefined {
+  const match = /^([UuVvIi])(?:[0O])?([RLC])?$/.exec(keyOf(label));
+  if (!match) return undefined;
+  return { kind: /i/i.test(match[1]) ? 'current' : 'voltage', element: match[2] as Element | undefined };
+}
+
+/** Đại lượng trên trục chuẩn; mặc định là dòng điện. */
+export const referenceOf = ({ referenceLabel = 'I' }: PhasorDiagramData) => quantityOf(referenceLabel);
 
 /** Vectơ tổng và các vectơ thành phần của nó, nếu hình có. */
 export function resultantOf(data: PhasorDiagramData): { readonly index: number; readonly terms: readonly PhasorVectorSpec[] } | undefined {
-  const names = data.phasors.map(({ label }) => keyOf(label));
-  const flagged = data.phasors.findIndex((phasor) => phasor.resultant);
-  const index = flagged >= 0 ? flagged : isSeriesCircuit(data) && names.includes('UR') && (names.includes('UL') || names.includes('UC')) ? names.indexOf('U') : -1;
+  const quantities = data.phasors.map(({ label }) => quantityOf(label));
+  const combined = (label: string) => /^[UV]LC$|^ILC$/i.test(keyOf(label));
+  let index = data.phasors.findIndex((phasor) => phasor.resultant);
+  const flagged = index >= 0;
+  // "U" cạnh U_R, U_L, U_C (hoặc "I" cạnh I_R, I_L, I_C) là vectơ tổng.
+  if (!flagged) {
+    index = quantities.findIndex(
+      (total) =>
+        total !== undefined &&
+        total.element === undefined &&
+        new Set(quantities.flatMap((item) => (item?.kind === total.kind && item.element ? [item.element] : []))).size > 1,
+    );
+  }
   if (index < 0) return undefined;
   // U_LC đã là tổng của U_L và U_C nên không cộng thêm lần nữa.
-  const combined = names.includes('UL') && names.includes('UC');
-  return { index, terms: data.phasors.filter((_, i) => i !== index && !(combined && names[i] === 'ULC')) };
+  const hasBoth = ['L', 'C'].every((element) => quantities.some((item) => item?.element === element));
+  const terms = data.phasors.filter(
+    (phasor, i) =>
+      i !== index &&
+      !(hasBoth && combined(phasor.label)) &&
+      (flagged || !quantities[i] || quantities[i]!.kind === quantities[index]!.kind),
+  );
+  return { index, terms };
 }
 
 /** Góc pha mà nhãn ghi, nếu nhãn có số đo độ. */
@@ -46,7 +75,12 @@ const onAxis = (phasor: PhasorVectorSpec) => Math.abs(normalizeAngle(phasor.angl
 export function phaseTargetOf(data: PhasorDiagramData): PhasorVectorSpec | undefined {
   const sum = resultantOf(data);
   if (sum) return data.phasors[sum.index];
-  const named = data.phasors.find(({ label }) => keyOf(label) === 'U');
+  // Góc pha đo giữa dòng điện và điện áp của cả đoạn mạch.
+  const wanted = referenceOf(data)?.kind === 'voltage' ? 'current' : 'voltage';
+  const named = data.phasors.find(({ label }) => {
+    const quantity = quantityOf(label);
+    return quantity?.kind === wanted && !quantity.element;
+  });
   if (named) return named;
   const stated = data.phaseAngleLabel ? statedAngle(data.phaseAngleLabel) : undefined;
   const offAxis = data.phasors.filter((phasor) => !onAxis(phasor));

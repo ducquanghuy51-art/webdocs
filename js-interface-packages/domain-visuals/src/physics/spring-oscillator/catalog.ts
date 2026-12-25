@@ -1,15 +1,16 @@
 import type { DomainVisualProfile } from '../../contracts/domain-visual.js';
 import { catalogItemOf, physicsUsage } from '../shared/profile-parts.js';
 import { describeSpringOscillator } from './describe.js';
-import { MAX_LABEL } from './model.js';
+import { MAX_LABEL, MAX_UNIT } from './model.js';
 import { springOscillatorRules } from './rules.js';
 import { validateSpringOscillator } from './schema.js';
 import type { SpringOscillatorData } from './types.js';
 
-const TYPICAL: SpringOscillatorData = { amplitude: 0.1, period: 2 };
+const TYPICAL: SpringOscillatorData = { amplitude: 0.1, period: 2, unit: 'm' };
 /** T = 2π√(0,25/25) = 0,628 s. */
 const EDGE: SpringOscillatorData = {
   amplitude: 12.5,
+  unit: 'cm',
   period: 0.628,
   time: 3.3,
   massLabel: 'm = 250 g',
@@ -29,6 +30,7 @@ export const springOscillatorProfile: DomainVisualProfile<SpringOscillatorData> 
   },
   props: {
     amplitude: { descriptionVi: 'Biên độ A.', validVi: 'Số dương.', type: 'số', required: true },
+    unit: { descriptionVi: 'Đơn vị của biên độ và li độ.', validVi: `Không quá ${MAX_UNIT} chữ, ví dụ "cm", "m". Bỏ trống thì li độ không ghi đơn vị.`, type: 'chữ', required: false },
     period: {
       descriptionVi: 'Chu kì T.',
       validVi: 'Số dương; khớp 2π√(m/k) khi hai nhãn m và k có ghi số.',

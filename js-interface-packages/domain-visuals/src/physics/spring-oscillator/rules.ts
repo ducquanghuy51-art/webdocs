@@ -14,7 +14,7 @@ const checkPeriod: Rule['check'] = (data) => {
 };
 
 /** Đo li độ trên lò xo và trên đồ thị theo vạch ±A của từng bên rồi so với phương trình. */
-const checkMotion: Rule['checkDrawing'] = ({ segments }, data) => {
+const checkMotion: Rule['checkDrawing'] = ({ segments, boxes }, data) => {
   const of = (part: string) => segments.filter((segment) => segment.part === part);
   const [equilibrium] = of('equilibrium');
   const [, plus] = of('amplitude-mark');
@@ -37,6 +37,10 @@ const checkMotion: Rule['checkDrawing'] = ({ segments }, data) => {
     return Math.abs(axis.y1 - y2 - value * (axis.y1 - upper.y1)) > 0.6;
   });
   if (off) issues.push({ path: 'curve', message: 'Đường cong không đúng x = A cos(2πt/T).' });
+  const slid = data.time !== undefined && data.time > 2 * data.period;
+  if (slid && !boxes.some((box) => box.part === 'time-label' && Math.abs(box.x - axis.x1) < 8)) {
+    issues.push({ path: 'time-mark', message: 'Trục thời gian không bắt đầu từ 0 nên phải ghi mốc ở gốc.' });
+  }
   return issues;
 };
 

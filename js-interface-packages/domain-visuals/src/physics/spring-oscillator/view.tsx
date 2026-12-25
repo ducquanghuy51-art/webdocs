@@ -165,6 +165,19 @@ function SpringOscillatorDrawing({
         markerId={arrowId}
         head={head}
       />
+      {/* Cửa sổ đã trượt: ghi mốc ở gốc, nếu không vạch đầu dễ bị đọc là một chu kì. */}
+      {first > 0 ? (
+        <QuantityLabel
+          {...label}
+          x={graph.left - 4}
+          y={toY(-1) + row * 0.6}
+          text={periodName(first)}
+          textAnchor="start"
+          fontWeight={400}
+          fill={colors.textSecondary}
+          part="time-label"
+        />
+      ) : null}
       {[1, 2].map((k) => (
         <g key={k}>
           <line data-part="time-mark" x1={toX((first + k) * period)} y1={graph.axisY - 4} x2={toX((first + k) * period)} y2={graph.axisY + 4} stroke={colors.axis} strokeWidth={stroke.axis} />
@@ -182,7 +195,7 @@ function SpringOscillatorDrawing({
       ))}
       <QuantityLabel {...label} x={graph.left - 8} y={toY(1)} text="A" textAnchor="end" fontWeight={400} fill={colors.textSecondary} part="value-label" />
       <QuantityLabel {...label} x={graph.left - 8} y={toY(-1)} text="−A" textAnchor="end" fontWeight={400} fill={colors.textSecondary} part="value-label" />
-      <QuantityLabel {...label} x={graph.left + 8} y={toY(1) - row * 0.7} text="x" textAnchor="start" fill={colors.textPrimary} part="axis-title" />
+      <QuantityLabel {...label} x={graph.left + 8} y={toY(1) - row * 0.7} text={data.unit ? `x (${data.unit})` : 'x'} textAnchor="start" fill={colors.textPrimary} part="axis-title" />
       <QuantityLabel {...label} x={graph.right + 18} y={graph.axisY} text="t" textAnchor="start" fill={colors.textPrimary} part="axis-title" />
 
       {count > 0 ? (
