@@ -1,6 +1,6 @@
 # Kế hoạch `plan-081`: Chương trình chuẩn hóa triệt để JSAtlas và 12 package
 
-- **Trạng thái:** 🟡 GĐ0–GĐ6 hoàn tất; GĐ7 đang làm (đã chuyển bốn dự án downstream, chưa phát hành); GĐ8 chưa bắt đầu.
+- **Trạng thái:** 🟡 GĐ0–GĐ7 hoàn tất ở phạm vi dùng trong kho (25/12/2026, không phát hành); CI chưa từng chạy; GĐ8 chưa bắt đầu. Rà soát ở [rev-116](../reviews/rev-116_2026-12-25_ra-soat-plan-081-gd0-gd7.md).
 - **Ngày tạo:** 2026-12-21
 - **Phạm vi:** JSAtlas và 12 package trong `js-compute-packages`; downstream integrations được kiểm kê/điều phối trước breaking release, thay đổi code dự án khác cần kế hoạch và sự đồng thuận riêng
 - **Tiền nhiệm (Trước đó):** [rev-110 — Kiểm toán chuẩn hóa toàn bộ 12 package JSAtlas](../reviews/rev-110_2026-12-21_kiem-toan-chuan-hoa-toan-bo-12-goi-jsatlas.md) · [plan-080 — GĐ1 hợp đồng SceneIR/SVG/Canvas](plan-080_2026-12-21_chuan-hoa-hop-dong-sceneir-va-renderer-12-goi.md)
@@ -117,7 +117,7 @@ These are **consumer identities**, not edits to those projects. The user confirm
 
 - [x] Hoàn tất plan-084 GĐ4–GĐ5: bundle baseline/budgets và downstream release register.
 - [x] Đóng R110-08 đến R110-11; tạo gate ngăn drift tái diễn.
-- **Nghiệm thu:** Plan-084 ordering/API-manifest/test-runner/performance gates sẵn sàng; downstream register đủ owner và budget gate có evidence. Đạt theo [rev-113](../reviews/rev-113_2026-12-24_nghiem-thu-plan-081-gd5.md); phát hành major còn chờ xác nhận downstream.
+- **Nghiệm thu:** Plan-084 ordering/API-manifest/test-runner/performance gates sẵn sàng; downstream register đủ owner và budget gate có evidence. Đạt theo [rev-113](../reviews/rev-113_2026-12-24_nghiem-thu-plan-081-gd5.md); phát hành major còn chờ xác nhận downstream. *Rà lại 25/12/2026: các cổng đạt trên máy; workflow CI chưa từng chạy ([rev-116](../reviews/rev-116_2026-12-25_ra-soat-plan-081-gd0-gd7.md)).*
 
 ### Giai đoạn 6 — Integrated cross-package acceptance — ✅ Hoàn thành
 
@@ -128,13 +128,15 @@ These are **consumer identities**, not edits to those projects. The user confirm
 - [x] Xác nhận upstream package export tables, `api-surface.json`, guides, MWE registry, catalog, examples, worker và UI đều trỏ cùng contract version.
 - **Nghiệm thu:** Toàn bộ R110-01…R110-11 có evidence link; suite không có skipped package/kind; mọi exception đã bị xóa hoặc chương trình còn mở. Đạt theo [rev-114](../reviews/rev-114_2026-12-24_nghiem-thu-plan-081-gd6.md).
 
-### Giai đoạn 7 — Breaking release/cutover gate — 🟡 Đang làm
+### Giai đoạn 7 — Breaking release/cutover gate — ✅ Hoàn thành ở phạm vi dùng trong kho
+
+> **Quyết định của chủ dự án (25/12/2026):** 12 gói chỉ dùng trong kho này. Các việc phục vụ phát hành ra ngoài không áp dụng (➖). Nếu sau này phát hành, mở lại các mục ➖ và lỗi đóng gói ghi ở [rev-116](../reviews/rev-116_2026-12-25_ra-soat-plan-081-gd0-gd7.md).
 
 - [x] Chuyển `scene-renderer` và ba studio sang SceneIR v1; còn mở ghi ở [rev-115](../reviews/rev-115_2026-12-24_chuyen-doi-downstream-sang-hop-dong-sceneir-v1.md).
-- [ ] Thu xác nhận chuyển đổi từ owner của downstream consumers; phát hành migration notes chính xác cho đổi signature/type/schema.
-- [ ] Tăng major version cho packages nếu public contract đổi theo semver; publish khi downstream readiness và các gates đã pass.
-- [ ] Không ship compatibility adapter/alias/fallback; old SceneIR input bị reject rõ với error code mới.
-- **Nghiệm thu:** Downstream consumer inventory đủ 100%, release artifacts và migration notes thống nhất, không có public legacy path.
+- ➖ Thu xác nhận chuyển đổi từ owner của downstream consumers; phát hành migration notes chính xác cho đổi signature/type/schema. *Không áp dụng: không phát hành. Bốn dự án dùng gói đã chuyển và không còn lời gọi lỗi; `releaseAcknowledgement` giữ nguyên `pending`.*
+- ➖ Tăng major version cho packages nếu public contract đổi theo semver; publish khi downstream readiness và các gates đã pass. *Không áp dụng: không publish; 12 gói giữ `2.0.0`.*
+- [x] Không ship compatibility adapter/alias/fallback; old SceneIR input bị reject rõ với error code mới. *Cổng `sceneir` đạt 25/12/2026: dạng cũ bị từ chối ở cả SVG và Canvas (`INVALID_SCENE`).*
+- **Nghiệm thu:** Downstream consumer inventory đủ 100%, release artifacts và migration notes thống nhất, không có public legacy path. *Đạt phần kiểm kê (4 dự án, 165 file import) và không có đường cũ; phần release artifacts và migration notes không áp dụng.*
 
 ### Giai đoạn 8 — Hậu kiểm toàn diện — ⬜ Chưa bắt đầu
 
