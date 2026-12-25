@@ -20,6 +20,19 @@ const PHASE_WORDS: Readonly<Record<string, Phase>> = {
 /** Pha mà một nhãn gọi tên; `undefined` khi nhãn là tên khác, ví dụ "A". */
 export const phaseNamed = (label: string | undefined): Phase | undefined => PHASE_WORDS[label?.normalize('NFC').trim().toLowerCase() ?? ''];
 
+/** Tên gọi thường ngày của một chất ở một thể. */
+const STATE_PHRASES: readonly (readonly [RegExp, Phase])[] = [
+  [/nước đá|đá khô|băng tuyết|^băng$/, 'solid'],
+  [/nước lỏng/, 'liquid'],
+  [/hơi nước/, 'gas'],
+];
+/** Pha mà tên điểm trạng thái nói tới, kể cả "Nước đá", "CO₂ thể khí". */
+export function phaseDescribed(label: string | undefined): Phase | undefined {
+  const text = label?.normalize('NFC').trim().toLowerCase() ?? '';
+  const inside = text.match(/(?:thể|pha|trạng thái) (rắn|lỏng|khí|hơi)/)?.[1];
+  return phaseNamed(label) ?? (inside ? PHASE_WORDS[inside] : STATE_PHRASES.find(([pattern]) => pattern.test(text))?.[1]);
+}
+
 /** Chất rắn nhẹ hơn chất lỏng nên tăng áp suất thì nóng chảy ở nhiệt độ thấp hơn. */
 const EXPANDS_ON_FREEZING = ['H2O', 'D2O', 'nước', 'Ga', 'Bi', 'Sb', 'Si', 'Ge'];
 const SUBSCRIPTS = '₀₁₂₃₄₅₆₇₈₉';

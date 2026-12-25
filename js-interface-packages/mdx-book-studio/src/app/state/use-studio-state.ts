@@ -40,8 +40,11 @@ export function useStudioState() {
   const [selectedPrimId, setSelectedPrimId] = useState<string>(PRIMITIVE_CATALOG[0].id);
   const [selectedSpecId, setSelectedSpecId] = useState<string>(LAYOUT_CATALOG[0].id);
 
-  const [selectedPurpose, setSelectedPurpose] = useState<string>(TEMPLATE_CATALOG[0]?.purpose ?? "lesson-intro");
-  const [selectedTplStyleId, setSelectedTplStyleId] = useState<string>(`${TEMPLATE_CATALOG[0]?.purpose ?? "lesson-intro"}:editorial`);
+  const [selectedPurpose, setSelectedPurpose] = useState<string>(TEMPLATE_CATALOG[0].purpose);
+  /** Xem một mẫu như hai studio kia, hoặc xếp cả 28 mẫu trên một trang. */
+  const [templateLayout, setTemplateLayout] = useState<"stage" | "all">("stage");
+  /** Tăng mỗi lần người dùng chọn mẫu, để chọn lại đúng mẫu đang chọn vẫn cuộn tới nó. */
+  const [templateFocus, setTemplateFocus] = useState(0);
 
   const [subjectFilter, setSubjectFilter] = useState<SubjectFilterId>("all");
   const [computePkg, setComputePkg] = useState<string>("all");
@@ -62,7 +65,7 @@ export function useStudioState() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  const { entries, activeBook, activeLesson, lockedPage, error } = useLibrary(route);
+  const { entries, activeBook, activeLesson, lockedPage, error, loading } = useLibrary(route);
 
   const resolvedCanonicalTheme: CanonicalThemeId =
     designChoice === "book" ? "editorial" : designChoice;
@@ -108,6 +111,25 @@ export function useStudioState() {
     else if (next === "examples" && (route.kind === "templates" || route.kind === "catalog")) navigateHash("#/");
   };
 
+  const openTemplate = (purpose: string) => {
+    setSelectedPurpose(purpose);
+    setTemplateFocus((n) => n + 1);
+    setPillar("templates");
+    navigateHash("#/templates");
+  };
+
+  const openExamples = () => {
+    setPillar("examples");
+    navigateHash("#/");
+  };
+
+  const openSlot = (slot: ComponentSlotId) => {
+    setPillar("components");
+    setComponentSlot(slot);
+    setViewMode("grid");
+    navigateHash("#/catalog");
+  };
+
   return {
     route,
     pillar,
@@ -117,6 +139,7 @@ export function useStudioState() {
     activeLesson,
     lockedPage,
     error,
+    loading,
     componentSlot,
     setComponentSlot,
     labId,
@@ -147,8 +170,12 @@ export function useStudioState() {
     setSelectedSpecId,
     selectedPurpose,
     setSelectedPurpose,
-    selectedTplStyleId,
-    setSelectedTplStyleId,
+    templateLayout,
+    setTemplateLayout,
+    templateFocus,
+    openTemplate,
+    openExamples,
+    openSlot,
     subjectFilter,
     setSubjectFilter,
     computePkg,

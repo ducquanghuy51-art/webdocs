@@ -1,4 +1,4 @@
-import { StudioExampleDetailView } from "@webdocs/studio-shell";
+import { CANONICAL_THEME_SWATCHES, StudioExampleDetailView } from "@webdocs/studio-shell";
 import { BookReaderOptions } from "../../../lib/book/navigation/controls/book-reader-options";
 import { BookReaderToolbar } from "../../../lib/book/navigation/controls/book-reader-toolbar";
 import { BookPreviewProvider, type PreviewLoader } from "../../../lib/book/navigation/overlays/book-preview";
@@ -38,15 +38,14 @@ export function BookReaderScreen({ studio, route }: { studio: StudioState; route
     <div style={{ height: "calc(100vh - 114px)", minHeight: 460 }}>
       <StudioExampleDetailView
         title={displayTitle}
-        backLabel="← Quay lại Gallery"
         onBack={() => navigateHash("#/")}
         secondaryBackLabel={route.kind === "lesson" ? "← Mục lục sách" : undefined}
         onSecondaryBack={
           route.kind === "lesson" ? () => navigateHash(`#/books/${bookPath}`) : undefined
         }
         badges={[
-          "Book",
-          (designChoice === "book" ? (activeBook?.theme ?? "editorial") : designChoice).toUpperCase(),
+          "Sách",
+          CANONICAL_THEME_SWATCHES.find((swatch) => swatch.id === (designChoice === "book" ? (activeBook?.theme ?? "editorial") : designChoice))?.label ?? "",
         ]}
         metaText={
           route.kind === "lesson"

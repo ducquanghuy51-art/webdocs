@@ -19,6 +19,7 @@ export function useLibrary(route: RouteState) {
   /** Có giá trị khi máy chủ báo bài thuộc phần khóa; chỉ gồm tên bài và chương. */
   const [lockedPage, setLockedPage] = useState<LockedLessonPage | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(() => typeof fetch === "function");
 
   useEffect(() => {
     if (typeof fetch !== "function") return;
@@ -28,7 +29,8 @@ export function useLibrary(route: RouteState) {
         setEntries(data.entries ?? []);
         setError(null);
       })
-      .catch((err) => setError(err instanceof Error ? err.message : "Không tải được thư viện sách"));
+      .catch((err) => setError(err instanceof Error ? err.message : "Không tải được thư viện sách"))
+      .finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
@@ -55,5 +57,5 @@ export function useLibrary(route: RouteState) {
       .catch((err) => setError(err instanceof Error ? err.message : "Không tải được bài học"));
   }, [route, entries]);
 
-  return { entries, activeBook, activeLesson, lockedPage, error };
+  return { entries, activeBook, activeLesson, lockedPage, error, loading };
 }

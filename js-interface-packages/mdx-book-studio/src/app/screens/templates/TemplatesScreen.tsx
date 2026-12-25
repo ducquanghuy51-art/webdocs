@@ -1,93 +1,93 @@
-import { CANONICAL_TEMPLATE_GROUP_TAGS } from "@webdocs/domain-visuals/templates";
-import { StudioTemplateWorkbench } from "@webdocs/studio-shell";
+import { useEffect, useRef } from "react";
+import { StudioTemplateWorkbench, templateEntry } from "@webdocs/studio-shell";
 import { BOOK_TEMPLATE_REGISTRY } from "../../../lib/book/templates/registry";
-import { BookThemeProvider } from "../../../lib/book/themes/book-theme";
-import { BookStyleProvider } from "../../../lib/core/runtime/book-style-context";
-import { formatHumanLabel } from "../../lib/format-label";
-import { VIEWPORT_WIDTHS } from "../../lib/viewport";
+import { templateTitle } from "../../catalog/templates";
+import { BookPreview } from "../../components/book-preview";
 import type { StudioState } from "../../state/use-studio-state";
 import { TEMPLATE_DEMOS } from "./demos";
 
 export function TemplatesScreen({ studio }: { studio: StudioState }) {
   const {
     designChoice,
-    inspectorOpen,
     resolvedCanonicalTheme,
     selectedPurpose,
     setDesignChoice,
-    setInspectorOpen,
-    setViewMode,
-    viewMode,
+    setTemplateLayout,
+    templateFocus,
+    templateLayout,
     viewport,
   } = studio;
-  const selectedEntry = BOOK_TEMPLATE_REGISTRY.find((e) => e.purpose === selectedPurpose) ?? BOOK_TEMPLATE_REGISTRY[0];
-  if (viewMode === "stage" && selectedEntry) {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // Chọn mẫu ở thanh bên, ô tìm hay Tổng quan thì cuộn tới đúng mẫu đó; mẫu đang xem riêng thì về đầu.
+  useEffect(() => {
+    if (templateLayout === "all") rootRef.current?.querySelector(`[data-template="${selectedPurpose}"]`)?.scrollIntoView({ block: "start" });
+    // Gốc màn hình nằm ngay trong khung cuộn của sân khấu.
+    else rootRef.current?.parentElement?.scrollTo(0, 0);
+  }, [selectedPurpose, templateFocus, templateLayout]);
+
+  const preview = (purpose: string) => (
+    <BookPreview theme={resolvedCanonicalTheme} viewport={viewport}>
+      {TEMPLATE_DEMOS[purpose]()}
+    </BookPreview>
+  );
+
+  if (templateLayout === "stage") {
+    const entry = BOOK_TEMPLATE_REGISTRY.find((item) => item.purpose === selectedPurpose) ?? BOOK_TEMPLATE_REGISTRY[0];
     return (
-      <div style={{ width: VIEWPORT_WIDTHS[viewport], maxWidth: "100%", margin: "0 auto" }}>
-        <BookThemeProvider theme={resolvedCanonicalTheme}>
-          <BookStyleProvider style={resolvedCanonicalTheme}>
-            <StudioTemplateWorkbench
-              purpose={selectedEntry.purpose}
-              title={formatHumanLabel(selectedEntry.label)}
-              themeId={resolvedCanonicalTheme}
-              componentName={selectedEntry.componentName}
-              groupTag={CANONICAL_TEMPLATE_GROUP_TAGS[selectedEntry.purpose] ?? "TEMPLATE"}
-              mdxSnippet={
-                selectedEntry.profile
-                  ? "Trình biên dịch sách không nhận thẻ template. Dùng ví dụ JSX."
-                  : `import { ${selectedEntry.componentName} } from "mdx-books/book";\n\n<${selectedEntry.componentName} />`
-              }
-              jsxSnippet={selectedEntry.profile?.docs.jsx ?? `<${selectedEntry.componentName} />`}
-              stageFooter={
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: 12, color: "var(--ws-ink-3)", gap: 8 }}>
-                  <span>Khung đọc: <strong className="ws-mono">{viewport.toUpperCase()}</strong> · Theme: <strong>{resolvedCanonicalTheme}</strong></span>
-                  <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                    <button
-                      type="button"
-                      onClick={() => setViewMode("grid")}
-                      className="ws-btn ws-btn-outline"
-                      style={{ padding: "4px 10px", fontSize: 12 }}
-                    >
-                      Hiện cả {BOOK_TEMPLATE_REGISTRY.length} templates
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setDesignChoice(designChoice === "book" ? resolvedCanonicalTheme : "book")}
-                      className="ws-btn ws-btn-outline"
-                      style={{ padding: "4px 10px", fontSize: 12 }}
-                    >
-                      {designChoice === "book" ? "Đang dùng: Theo sách gốc" : "Theo sách gốc"}
-                    </button>
-                  </div>
-                </div>
-              }
-              inspectorOpen={inspectorOpen}
-              onToggleInspector={() => setInspectorOpen((v) => !v)}
-            >
-              {TEMPLATE_DEMOS[selectedEntry.purpose]()}
-            </StudioTemplateWorkbench>
-          </BookStyleProvider>
-        </BookThemeProvider>
+      <div className="ws-workbench" ref={rootRef}>
+        <StudioTemplateWorkbench
+          purpose={entry.purpose}
+          title={templateTitle(entry.purpose)}
+          themeId={resolvedCanonicalTheme}
+          componentName={entry.componentName}
+          mdxSnippet={
+            entry.profile
+              ? "Trình biên dịch sách không nhận thẻ template. Dùng ví dụ JSX."
+              : `import { ${entry.componentName} } from "mdx-books/book";\n\n<${entry.componentName} />`
+          }
+          jsxSnippet={entry.profile?.docs.jsx ?? `<${entry.componentName} />`}
+          stageFooter={
+            <>
+              <span>
+                Khổ đọc: <strong className="ws-mono">{viewport.toUpperCase()}</strong>
+              </span>
+              <button type="button" onClick={() => setTemplateLayout("all")} className="ws-btn ws-btn-outline">
+                Hiện cả {BOOK_TEMPLATE_REGISTRY.length} mẫu
+              </button>
+              <button
+                type="button"
+                onClick={() => setDesignChoice(designChoice === "book" ? resolvedCanonicalTheme : "book")}
+                className="ws-btn ws-btn-outline"
+              >
+                {designChoice === "book" ? "Đang dùng: Theo sách gốc" : "Theo sách gốc"}
+              </button>
+            </>
+          }
+        >
+          {preview(entry.purpose)}
+        </StudioTemplateWorkbench>
       </div>
     );
   }
   return (
-    <div style={{ width: VIEWPORT_WIDTHS[viewport], maxWidth: "100%", margin: "0 auto" }}>
-      <BookThemeProvider theme={resolvedCanonicalTheme}>
-        <BookStyleProvider style={resolvedCanonicalTheme}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-            {BOOK_TEMPLATE_REGISTRY.map((entry) => (
-              <div key={entry.purpose} style={{ border: "1px solid var(--ws-border)", borderRadius: 12, overflow: "hidden", background: "var(--ws-bg-surface)" }}>
-                <div style={{ padding: "8px 14px", borderBottom: "1px solid var(--ws-border)", display: "flex", justifyContent: "space-between", fontSize: 12 }}>
-                  <strong>{entry.label}</strong>
-                  <span className="ws-mono" style={{ color: "var(--ws-ink-3)" }}>{entry.purpose} · {resolvedCanonicalTheme}</span>
-                </div>
-                {TEMPLATE_DEMOS[entry.purpose]()}
-              </div>
-            ))}
+    <div className="ws-workbench" ref={rootRef}>
+      {BOOK_TEMPLATE_REGISTRY.map((entry) => (
+        <section
+          key={entry.purpose}
+          data-template={entry.purpose}
+          aria-current={entry.purpose === selectedPurpose ? "true" : undefined}
+          style={{ display: "flex", flexDirection: "column", gap: 8 }}
+        >
+          <div className="ws-stage-head">
+            <strong>{templateTitle(entry.purpose)}</strong>
+            <span className="ws-item-meta">
+              <span className="ws-mono">{entry.componentName}</span> · {templateEntry(entry.purpose)?.group.labelVi}
+            </span>
           </div>
-        </BookStyleProvider>
-      </BookThemeProvider>
+          {preview(entry.purpose)}
+        </section>
+      ))}
     </div>
   );
 }

@@ -111,3 +111,25 @@ test('EnergyProfile từ chối Ea, xúc tác và nhãn mâu thuẫn', () => {
   assert.deepEqual(paths({ deltaHLabel: 'ΔH = +50 kJ', activationLabel: 'Ea = 90 kJ' }), []);
   assert.deepEqual(paths({ activationEnergy: Number.NaN }), ['activationEnergy']);
 });
+
+test('K2-05: trạng thái chuyển tiếp của SN2 giữ điện tích âm; thiếu điện tích bị báo', () => {
+  const { typical } = energyProfileProfile.samples;
+  assert.equal(typical.transitionLabel, '[HO···CH₃···Br]⁻‡');
+  assert.deepEqual(rejectedPaths(energyProfileProfile, { ...typical, transitionLabel: '[HO···CH₃···Br]‡' }), ['transitionLabel']);
+  assert.deepEqual(rejectedPaths(energyProfileProfile, { ...typical, productsLabel: 'CH₃OH + Br' }), ['productsLabel']);
+});
+
+test('K2-07: nhãn không có dấu "=" hoặc chỉ ghi chữ vẫn được đối chiếu với số liệu', () => {
+  const base = { reactantsEnergy: 0, activationEnergy: 80, productsEnergy: -40 };
+  const rejected = (extra: object) => rejectedPaths(energyProfileProfile, { ...base, ...extra });
+  assert.deepEqual(rejected({ activationLabel: 'Eₐ: 200 kJ/mol' }), ['activationLabel']);
+  assert.deepEqual(rejected({ deltaHLabel: 'ΔH: +40 kJ/mol' }), ['deltaHLabel']);
+  assert.deepEqual(rejected({ deltaHLabel: 'ΔH +40 kJ/mol' }), ['deltaHLabel']);
+  assert.deepEqual(rejected({ activationLabel: 'Ea khoảng 200 kJ' }), ['activationLabel']);
+  assert.deepEqual(rejected({ deltaHLabel: 'Phản ứng thu nhiệt' }), ['deltaHLabel']);
+  assert.deepEqual(rejected({ deltaHLabel: 'ΔH > 0' }), ['deltaHLabel']);
+  assert.deepEqual(rejected({ unit: 'kcal/mol', deltaHLabel: 'ΔH = −40 kJ/mol' }), ['deltaHLabel']);
+  assert.deepEqual(rejected({ activationLabel: 'Eₐ: 80 kJ/mol', deltaHLabel: 'Phản ứng tỏa nhiệt' }), []);
+  assert.deepEqual(rejected({ unit: 'kJ/mol', deltaHLabel: 'ΔH° (298 K): −40 kJ' }), []);
+  assert.deepEqual(rejected({ activationLabel: 'Ea', deltaHLabel: 'ΔH < 0, toả nhiệt' }), []);
+});

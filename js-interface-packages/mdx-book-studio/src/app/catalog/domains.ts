@@ -1,30 +1,24 @@
 import { DOMAIN_CATALOG_METADATA, type DomainCatalogItem } from "@webdocs/domain-visuals/catalog";
 import type { CoreRendererDomain } from "@webdocs/domain-visuals/renderers";
+import { matchesQuery } from "@webdocs/studio-shell";
 
 export type SubjectFilterId = "all" | CoreRendererDomain;
 
-export const SUBJECT_CHIPS: ReadonlyArray<{ readonly id: SubjectFilterId; readonly label: string; readonly count: number }> = [
-  { id: "all", label: "Tất cả", count: DOMAIN_CATALOG_METADATA.length },
-  { id: "math", label: "Toán", count: DOMAIN_CATALOG_METADATA.filter((d) => d.domain === "math").length },
-  { id: "charts", label: "Thống kê", count: DOMAIN_CATALOG_METADATA.filter((d) => d.domain === "charts").length },
-  { id: "physics", label: "Vật lý", count: DOMAIN_CATALOG_METADATA.filter((d) => d.domain === "physics").length },
-  { id: "chemistry", label: "Hóa học", count: DOMAIN_CATALOG_METADATA.filter((d) => d.domain === "chemistry").length },
-  { id: "code", label: "Mã nguồn", count: DOMAIN_CATALOG_METADATA.filter((d) => d.domain === "code").length },
-];
+/** Số hình của từng môn, đếm từ danh mục; nhãn do bộ lọc của khung lấy từ danh mục chung. */
+export const DOMAIN_COUNTS: Readonly<Record<string, number>> = DOMAIN_CATALOG_METADATA.reduce<Record<string, number>>(
+  (counts, item) => ({ ...counts, [item.domain]: (counts[item.domain] ?? 0) + 1 }),
+  {},
+);
 
 export function filterDomains(
   subjectFilter: SubjectFilterId,
   computePkg: string,
   domainQuery: string,
 ): DomainCatalogItem[] {
-  return DOMAIN_CATALOG_METADATA.filter((item) => {
-    if (subjectFilter !== "all" && item.domain !== subjectFilter) return false;
-    if (computePkg !== "all" && !item.computePackages.includes(computePkg)) return false;
-    const q = domainQuery.trim().toLowerCase();
-    if (q) {
-      const hay = `book${item.baseName} ${item.id} ${item.titleVi} ${item.descriptionVi}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
+  return DOMAIN_CATALOG_METADATA.filter(
+    (item) =>
+      (subjectFilter === "all" || item.domain === subjectFilter) &&
+      (computePkg === "all" || item.computePackages.includes(computePkg)) &&
+      matchesQuery(domainQuery, [`Book${item.baseName}`, item.id, item.titleVi, item.descriptionVi]),
+  );
 }
