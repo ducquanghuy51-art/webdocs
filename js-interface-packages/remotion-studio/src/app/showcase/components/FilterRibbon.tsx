@@ -1,14 +1,10 @@
 import {
   COMPONENT_LIBRARY_LABELS,
-  EXAMPLE_TRACK_LABELS,
   type AspectFilter,
   type AudienceViewMode,
-  type BackendFilter,
-  type ExampleTrackId,
   type LibraryFilter,
   type PackageFilter,
   type RoleFilter,
-  type ShowcaseMode,
 } from '../catalogFilters';
 import {
   FAST_PACKAGE_LABELS,
@@ -18,23 +14,20 @@ import {
 } from '../classification';
 
 export interface FilterRibbonProps {
-  showcaseMode: ShowcaseMode;
-  audienceView?: AudienceViewMode;
-  onAudienceViewChange?: (view: AudienceViewMode) => void;
-  roleFilter?: RoleFilter;
-  onRoleFilterChange?: (role: RoleFilter) => void;
-  packageFilter?: PackageFilter;
-  onPackageFilterChange?: (pkg: PackageFilter) => void;
-  exampleTrack: ExampleTrackId;
-  onExampleTrackChange: (track: ExampleTrackId) => void;
+  /** Các thư viện có thể chọn; rỗng thì không hiện hàng chọn thư viện. */
+  libraries: readonly Exclude<LibraryFilter, 'all'>[];
+  audienceView: AudienceViewMode;
+  onAudienceViewChange: (view: AudienceViewMode) => void;
+  roleFilter: RoleFilter;
+  onRoleFilterChange: (role: RoleFilter) => void;
+  packageFilter: PackageFilter;
+  onPackageFilterChange: (pkg: PackageFilter) => void;
   libraryFilter: LibraryFilter;
   onLibraryFilterChange: (library: LibraryFilter) => void;
-  mathSubgroupFilter?: string;
-  onMathSubgroupFilterChange?: (subgroup: string) => void;
+  mathSubgroupFilter: string;
+  onMathSubgroupFilterChange: (subgroup: string) => void;
   aspectFilter: AspectFilter;
   onAspectFilterChange: (aspect: AspectFilter) => void;
-  backendFilter: BackendFilter;
-  onBackendFilterChange: (backend: BackendFilter) => void;
   hasActiveFilters: boolean;
   onResetFilters: () => void;
 }
@@ -48,116 +41,43 @@ const ASPECT_OPTIONS: ReadonlyArray<{id: AspectFilter; label: string}> = [
   {id: 'multi-aspect', label: 'Multi'},
 ];
 
-const SHORT_TRACK_LABELS: Record<Exclude<ExampleTrackId, 'all'>, string> = {
-  fastcalc: 'FastCalc',
-  faststats: 'FastStats',
-  thcs: 'THCS',
-  thpt: 'THPT',
-  hsg: 'HSG',
-  olympiad: 'Olympiad',
-  mixed: 'Tổng hợp',
-};
-
 export function FilterRibbon({
-  showcaseMode,
-  audienceView = 'end-user',
+  libraries,
+  audienceView,
   onAudienceViewChange,
-  roleFilter = 'all',
+  roleFilter,
   onRoleFilterChange,
-  packageFilter = 'all',
+  packageFilter,
   onPackageFilterChange,
-  exampleTrack,
-  onExampleTrackChange,
   libraryFilter,
   onLibraryFilterChange,
-  mathSubgroupFilter = 'all',
+  mathSubgroupFilter,
   onMathSubgroupFilterChange,
   aspectFilter,
   onAspectFilterChange,
-  backendFilter,
-  onBackendFilterChange,
   hasActiveFilters,
   onResetFilters,
 }: FilterRibbonProps) {
   return (
     <div className="bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
-        {/* Left: Primary Track / Library Pills */}
+        {/* Trái: chọn thư viện */}
         <div className="flex flex-wrap items-center gap-1.5">
-          {showcaseMode === 'examples' ? (
-            <>
+          {libraries.length > 0 &&
+            (['all', ...libraries] as const).map((libId) => (
               <button
+                key={libId}
                 type="button"
-                onClick={() => onExampleTrackChange('all')}
+                onClick={() => onLibraryFilterChange(libId)}
                 className={`px-3 py-1.5 rounded-full text-xs font-normal transition-colors ${
-                  exampleTrack === 'all'
+                  libraryFilter === libId
                     ? 'bg-slate-900 text-white font-semibold'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
                 }`}
               >
-                Tất cả cấp độ
+                {libId === 'all' ? 'Tất cả thư viện' : COMPONENT_LIBRARY_LABELS[libId]}
               </button>
-              {(
-                Object.keys(EXAMPLE_TRACK_LABELS) as Exclude<
-                  ExampleTrackId,
-                  'all'
-                >[]
-              ).map((trackId) => {
-                const active = exampleTrack === trackId;
-                return (
-                  <button
-                    key={trackId}
-                    type="button"
-                    title={EXAMPLE_TRACK_LABELS[trackId]}
-                    onClick={() => onExampleTrackChange(trackId)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-normal transition-colors ${
-                      active
-                        ? 'bg-slate-900 text-white font-semibold'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
-                    }`}
-                  >
-                    {SHORT_TRACK_LABELS[trackId]}
-                  </button>
-                );
-              })}
-            </>
-          ) : (
-            <>
-              <button
-                type="button"
-                onClick={() => onLibraryFilterChange('all')}
-                className={`px-3 py-1.5 rounded-full text-xs font-normal transition-colors ${
-                  libraryFilter === 'all'
-                    ? 'bg-slate-900 text-white font-semibold'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
-                }`}
-              >
-                Tất cả thư viện
-              </button>
-              {(
-                Object.keys(COMPONENT_LIBRARY_LABELS) as Exclude<
-                  LibraryFilter,
-                  'all'
-                >[]
-              ).map((libId) => {
-                const active = libraryFilter === libId;
-                return (
-                  <button
-                    key={libId}
-                    type="button"
-                    onClick={() => onLibraryFilterChange(libId)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-normal transition-colors ${
-                      active
-                        ? 'bg-slate-900 text-white font-semibold'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
-                    }`}
-                  >
-                    {COMPONENT_LIBRARY_LABELS[libId]}
-                  </button>
-                );
-              })}
-            </>
-          )}
+            ))}
         </div>
 
         {/* Right: Aspect Ratio & Backend Quick Chips */}
@@ -180,25 +100,6 @@ export function FilterRibbon({
             );
           })}
 
-          {showcaseMode === 'examples' && (
-            <button
-              type="button"
-              aria-pressed={backendFilter === 'pure-fast'}
-              onClick={() =>
-                onBackendFilterChange(
-                  backendFilter === 'pure-fast' ? 'all' : 'pure-fast',
-                )
-              }
-              className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors ${
-                backendFilter === 'pure-fast'
-                  ? 'border-emerald-600 bg-emerald-600 text-white'
-                  : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-              }`}
-            >
-              100% fast*
-            </button>
-          )}
-
           {hasActiveFilters && (
             <button
               type="button"
@@ -211,10 +112,9 @@ export function FilterRibbon({
         </div>
       </div>
 
-      {showcaseMode === 'components' && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            {onAudienceViewChange && (
+            {(
               <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5">
                 <button
                   type="button"
@@ -241,7 +141,7 @@ export function FilterRibbon({
               </div>
             )}
 
-            {onRoleFilterChange && (
+            {(
               <select
                 aria-label="Lọc theo vai trò"
                 value={roleFilter}
@@ -257,7 +157,7 @@ export function FilterRibbon({
               </select>
             )}
 
-            {onPackageFilterChange && (
+            {(
               <select
                 aria-label="Lọc theo gói fast*"
                 value={packageFilter}
@@ -278,11 +178,8 @@ export function FilterRibbon({
             )}
           </div>
         </div>
-      )}
 
-      {showcaseMode === 'components' &&
-        (libraryFilter === 'math' || libraryFilter === 'charts') &&
-        onMathSubgroupFilterChange && (
+      {(libraryFilter === 'math' || libraryFilter === 'charts') && (
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-3 flex flex-wrap items-center gap-1.5">
             <span className="text-[11px] font-semibold text-slate-400 mr-1">
               {libraryFilter === 'math' ? 'Nhóm Math:' : 'Nhóm Charts:'}

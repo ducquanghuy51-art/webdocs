@@ -47,9 +47,9 @@ export const FastStatsJointRVVideo: React.FC = () => {
     });
 
     const pmf = joint.marginalY.map((p, idx) => ({
+      // Để trống `label`: hình chỉ đối chiếu được kỳ vọng khi mọi giá trị là số.
       x: idx + 1,
       p,
-      label: `Y=${idx + 1}`,
     }));
 
     return {

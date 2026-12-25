@@ -31,6 +31,8 @@ export interface ShowcaseItem {
   id: string;
   libraryId: ShowcaseLibraryId;
   libraryLabel: string;
+  /** Mã mục đích trong danh mục chung; chỉ template mới có. */
+  templatePurpose?: string;
   subgroupId: string;
   subgroupLabel: string;
   packageName: string;

@@ -1,5 +1,1 @@
-export {
-  BookSurfaceCard,
-  type BookSurfaceCardProps,
-  type BookSurfaceVariant,
-} from "./BookSurfaceCard.tsx";
+export { BookSurfaceCard, type BookSurfaceCardProps } from "./book-surface-card.tsx";

@@ -48,7 +48,7 @@ export function BookTheoremProofSection(props: BookTheoremProofSectionProps) {
           </ol>
         ) : (
           <BookEquationDerivation
-            steps={SAMPLE.steps ?? []}
+            steps={(SAMPLE.steps ?? []).map(({ latex, reason, highlight }) => ({ latex, detail: reason, emphasis: highlight }))}
             style={{
               background: theme.codeBackground,
               borderColor: theme.border,

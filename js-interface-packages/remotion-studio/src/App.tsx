@@ -1,16 +1,15 @@
 import '@webdocs/studio-shell/styles.css';
 import {DOMAIN_CATALOG_METADATA} from '@webdocs/domain-visuals/catalog';
-import {StudioShellLayout} from '@webdocs/studio-shell';
-import {Suspense, lazy} from 'react';
 import {
-  CANONICAL_DOMAIN_META_BY_ID,
-  buildVideoDomainSnippet,
-} from './app/domains/canonical-domains';
+  StudioLazyBoundary,
+  StudioShellLayout,
+} from '@webdocs/studio-shell';
+import {lazy} from 'react';
+import {buildVideoDomainSnippet} from './app/domains/canonical-domains';
 import {ExamplesGalleryScreen} from './app/screens/ExamplesGalleryScreen';
-import {SHOWCASE_ITEMS} from './app/showcase/registry';
-import {ErrorBoundary, LoadingNotice} from './app/studio/LoadBoundary';
-import {ShowcaseFilters} from './app/studio/ShowcaseFilters';
-import {buildBreadcrumb} from './app/studio/breadcrumb';
+import {TemplateFilters} from './app/studio/TemplateFilters';
+import {describeLocation} from './app/studio/location';
+import {SLOT_ITEMS} from './app/studio/slots';
 import {useStudioApp, type LabId} from './app/studio/useStudioApp';
 
 // Màn hình mở đầu (Examples) nằm trong gói đầu tiên; các màn hình khác tải khi mở.
@@ -31,14 +30,14 @@ export default function App() {
     setLabId,
     componentSlot,
     screen,
-    selectedCanonicalDomainId,
+    activeDomain,
     showNativeDomains,
-    setAudienceView,
     setAspectFilter,
     shellDark,
     setShellDark,
     devMode,
     setDevMode,
+    setAudienceView,
     canonicalTheme,
     inspectorOpen,
     setInspectorOpen,
@@ -50,7 +49,7 @@ export default function App() {
     activeItem,
     templateItems,
     templateGroups,
-    modeCounts,
+    examplesCount,
     handleSelectItem,
     handleSelectPillar,
     handleSelectComponentSlot,
@@ -58,7 +57,9 @@ export default function App() {
     searchItems,
     isCodeOpen,
   } = app;
-  const breadcrumb = buildBreadcrumb(app);
+  const {activeTemplateId, itemTitle} = describeLocation(app);
+  const isCanonicalDomain = pillar === 'components' && componentSlot === 'domains' && !showNativeDomains;
+  const activeDomainMeta = isCanonicalDomain ? activeDomain : null;
 
   const viewportControls = (
     <div className="ws-seg-group" role="group" aria-label="Tỷ lệ khung hình Video">
@@ -103,57 +104,31 @@ export default function App() {
         activeStudio="remotion"
         activePillar={pillar}
         onSelectPillar={handleSelectPillar}
-        examplesCount={modeCounts.examples}
+        examplesCount={examplesCount}
         templatesCount={templateItems.length}
         templateGroups={templateGroups}
-        activeTemplateId={`${activeItem.id}:${canonicalTheme}`}
-        onSelectTemplate={(tplWithTheme, thId) => {
-          const [tplId] = tplWithTheme.split(':');
-          const found = SHOWCASE_ITEMS.find((it) => it.id === tplId);
-          if (found) {
-            if (
-              thId === 'editorial' ||
-              thId === 'modern' ||
-              thId === 'blueprint' ||
-              thId === 'chalkboard'
-            ) {
-              handleSelectTheme(thId);
-            }
-            setPillar('templates');
-            handleSelectItem(found);
-          }
+        activeTemplateId={activeTemplateId}
+        onSelectTemplate={(idWithTheme, themeId) => {
+          const [purpose] = idWithTheme.split('::');
+          const found = templateItems.find((item) => item.templatePurpose === purpose);
+          if (!found) return;
+          handleSelectTheme(themeId as Parameters<typeof handleSelectTheme>[0]);
+          setPillar('templates');
+          handleSelectItem(found);
         }}
         componentSlots={[
-          {
-            id: 'domains',
-            label: 'Domains (Chuyên ngành)',
-            count: DOMAIN_CATALOG_METADATA.length,
-          },
-          {
-            id: 'primitives',
-            label: 'Primitives (Nguyên tử)',
-            count: SHOWCASE_ITEMS.filter((it) => it.libraryId === 'primitives').length,
-          },
-          {
-            id: 'layouts',
-            label: 'Layouts (Khung bố cục)',
-            count: SHOWCASE_ITEMS.filter(
-              (it) => it.libraryId === 'general' && it.name !== 'FastSceneView' && it.name !== 'FastTableView',
-            ).length,
-          },
-          {id: 'compute', label: 'Compute (js-compute)', count: 2},
-          {
-            id: 'core',
-            label: 'Core (Dev Runtime)',
-            count: SHOWCASE_ITEMS.filter((it) => it.libraryId === 'core').length,
-          },
+          {id: 'domains', count: DOMAIN_CATALOG_METADATA.length},
+          {id: 'primitives', count: SLOT_ITEMS.primitives.length},
+          {id: 'layouts', count: SLOT_ITEMS.layouts.length},
+          {id: 'compute', count: SLOT_ITEMS.compute.length},
+          {id: 'core', count: SLOT_ITEMS.core.length},
         ]}
         activeComponentSlot={componentSlot}
         onSelectComponentSlot={handleSelectComponentSlot}
         labItems={[
-          {id: 'transitions', label: 'Video Transitions Lab'},
-          {id: 'animations', label: 'Video Motion Lab'},
-          {id: 'player-timeline', label: 'Remotion Compiler'},
+          {id: 'transitions', label: 'Chuyển cảnh'},
+          {id: 'animations', label: 'Chuyển động'},
+          {id: 'player-timeline', label: 'Biên dịch MDX'},
         ]}
         activeLabId={labId}
         onSelectLab={(id) => {
@@ -169,26 +144,18 @@ export default function App() {
         onToggleShellDark={() => setShellDark((v) => !v)}
         activeThemeId={canonicalTheme}
         onSelectTheme={handleSelectTheme}
-        breadcrumb={breadcrumb}
+        itemTitle={itemTitle}
         viewportControls={viewportControls}
         filterRibbon={
-          pillar !== 'overview' &&
-          pillar !== 'examples' &&
-          pillar !== 'components' &&
-          pillar !== 'lab' &&
-          screen === 'gallery' ? (
-            <ShowcaseFilters app={app} />
+          pillar === 'templates' && screen === 'gallery' ? (
+            <TemplateFilters app={app} />
           ) : null
         }
         inspectorOpen={inspectorOpen}
         onToggleInspector={() => setInspectorOpen((v) => !v)}
         inspectorProps={(() => {
-          const isCanonicalDomain = pillar === 'components' && componentSlot === 'domains' && !showNativeDomains;
-          const activeDomainMeta = isCanonicalDomain
-            ? (CANONICAL_DOMAIN_META_BY_ID.get(selectedCanonicalDomainId) ?? DOMAIN_CATALOG_METADATA[0])
-            : null;
           return {
-            open: (pillar === 'templates' || pillar === 'components' || pillar === 'examples') && inspectorOpen,
+            open: (pillar === 'components' || ((pillar === 'templates' || pillar === 'examples') && screen === 'detail')) && inspectorOpen,
             activeTab: inspectorTab,
             onTabChange: setInspectorTab,
             codeTitle: activeDomainMeta ? `Sử dụng Video${activeDomainMeta.baseName}` : `Sử dụng ${activeItem.name}`,
@@ -235,25 +202,16 @@ export default function App() {
           };
         })()}
         searchItems={searchItems}
-        statusLeft={`Remotion Studio · ${modeCounts.examples} Examples · ${modeCounts.components} Components · Aspect: ${previewAspect}`}
       >
-        <ErrorBoundary
-          resetKey={[pillar, screen, componentSlot, labId, activeItem.id].join('|')}
-          text="Không mở được màn hình này. Hãy tải lại trang rồi thử lại."
-        >
-          <Suspense fallback={<LoadingNotice />}>{screenView}</Suspense>
-        </ErrorBoundary>
+        <StudioLazyBoundary label="màn hình" resetKey={[pillar, screen, componentSlot, labId, activeItem.id].join('|')}>
+          {screenView}
+        </StudioLazyBoundary>
       </StudioShellLayout>
 
       {isCodeOpen && (
-        <ErrorBoundary
-          resetKey={activeItem.id}
-          text="Không mở được mã nguồn. Hãy tải lại trang rồi thử lại."
-        >
-          <Suspense fallback={null}>
-            <SourceCodePanel item={activeItem} onClose={() => setIsCodeOpen(false)} />
-          </Suspense>
-        </ErrorBoundary>
+        <StudioLazyBoundary label="mã nguồn" resetKey={activeItem.id}>
+          <SourceCodePanel item={activeItem} onClose={() => setIsCodeOpen(false)} />
+        </StudioLazyBoundary>
       )}
     </>
   );
