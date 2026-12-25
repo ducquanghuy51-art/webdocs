@@ -1,8 +1,2 @@
 export {FocusInsetFrame} from './FocusInsetFrame';
-export type {
-  FocusInsetFrameProps,
-  FocusInsetMode,
-  FocusInsetSurface,
-  FocusMarginaliaSide,
-  FocusPipCorner,
-} from './FocusInsetFrame';
+export type {FocusInsetFrameProps, FocusInsetMode, FocusPipCorner} from './FocusInsetFrame';

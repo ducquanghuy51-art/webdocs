@@ -33,46 +33,43 @@ export function LayoutStage({ wbItem }: SlotStageProps) {
     <div style={{ padding: 12 }}>
       {wbItem.id === "SplitBlockLayout" ? (
         <SplitBlockLayout
-          ratio="60-40"
+          ratio={[3, 2]}
           gap={16}
           align="stretch"
-          left={slotBox("left (60%)", "Hình minh họa / Đồ thị / Công thức", true)}
-          right={slotBox("right (40%)", "Đoạn văn giải thích trong sách")}
+          primary={slotBox("primary (3)", "Hình minh họa / Đồ thị / Công thức", true)}
+          secondary={slotBox("secondary (2)", "Đoạn văn giải thích trong sách")}
         />
       ) : wbItem.id === "GridBlockLayout" ? (
-        <GridBlockLayout columns={3} gap={14}>
-          {slotBox("Ô 1", "Khái niệm chính", true)}
-          {slotBox("Ô 2", "Định lý / Hệ quả")}
-          {slotBox("Ô 3", "Ứng dụng")}
-          {slotBox("Ô 4", "Ví dụ mẫu")}
-          {slotBox("Ô 5", "Lưu ý sai lầm")}
-          {slotBox("Ô 6", "Tóm tắt")}
-        </GridBlockLayout>
+        <GridBlockLayout
+          columns={3}
+          gap={12}
+          items={["Khái niệm chính", "Định lý / Hệ quả", "Ứng dụng", "Ví dụ mẫu", "Lưu ý sai lầm", "Tóm tắt"].map((sub, index) => ({
+            id: sub,
+            content: slotBox(`items[${index}]`, sub, index === 0),
+          }))}
+        />
       ) : wbItem.id === "FocusBlockLayout" ? (
         <FocusBlockLayout
           ratio="70-30"
           gap={16}
-          primary={slotBox("primary (70%)", "Khối nội dung / Định lý trọng tâm", true)}
-          secondary={slotBox("secondary (30%)", "Ghi chú lề (Marginalia)")}
+          focus={slotBox("focus (70%)", "Khối nội dung / Định lý trọng tâm", true)}
+          aside={slotBox("aside (30%)", "Ghi chú lề")}
         />
       ) : wbItem.id === "ComparisonBlockLayout" ? (
         <ComparisonBlockLayout
           gap={16}
-          columns={[
-            { key: "a", title: "Trường hợp A", content: slotBox("Cột A", "Đặc điểm / Chứng minh A", true) },
-            { key: "b", title: "Trường hợp B", content: slotBox("Cột B", "Đặc điểm / Chứng minh B") },
-          ]}
+          left={{ title: "Trường hợp A", content: slotBox("left", "Đặc điểm / Chứng minh A", true) }}
+          right={{ title: "Trường hợp B", content: slotBox("right", "Đặc điểm / Chứng minh B") }}
+          verdict="verdict · Kết luận chọn phương án nào"
         />
       ) : (
         <BookSectionShell
-          gap={14}
+          gap={16}
           style={{ borderRadius: 12, border: "2px dashed #cbd5e1", padding: 20, background: "rgba(148, 163, 184, 0.04)" }}
-          kicker={<span className="ws-mono" style={{ fontSize: 11, color: "#2563eb", textTransform: "uppercase" }}>kicker · Mục 01</span>}
-          title={<div style={{ fontSize: 18, fontWeight: 700, color: "var(--ws-ink)" }}>title · Tiêu đề Section sách chuẩn</div>}
-          subtitle={<div style={{ fontSize: 12.5, color: "var(--ws-ink-3)" }}>subtitle · Vỏ khung chuẩn cho 28 Book*Section Templates</div>}
+          header={<div style={{ fontSize: 18, fontWeight: 700, color: "var(--ws-ink)" }}>header · Phần đầu của mục</div>}
           footer={<div className="ws-mono" style={{ borderTop: "1px dashed #cbd5e1", paddingTop: 8, fontSize: 11, color: "var(--ws-ink-3)" }}>footer · Nguồn trích dẫn / Số trang / Tiến độ đọc</div>}
         >
-          {slotBox("children", "Nội dung chính của Section (Split / Grid / Focus / Domain)", true)}
+          {slotBox("children", "Nội dung chính của mục", true)}
         </BookSectionShell>
       )}
     </div>

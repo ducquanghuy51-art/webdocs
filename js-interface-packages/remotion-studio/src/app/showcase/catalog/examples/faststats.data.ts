@@ -68,7 +68,7 @@ export const RemotionRoot = () => (
   },
   {
         name: 'Slide 2 (120–299)',
-  type: 'StatVennDiagram + AlgFormulaReveal + CalloutBox',
+  type: 'StatVennDiagram + AlgFormulaReveal + VideoCallout',
   defaultValue: '6.0s',
   description: 'Sample space, event intersection, addition rule, and conditional probability P(A|B).',
   },
@@ -98,7 +98,7 @@ export const RemotionRoot = () => (
   },
   {
         name: 'Slide 7 (1065–1259)',
-  type: 'StatScatterRegression + CalloutBox',
+  type: 'StatScatterRegression + VideoCallout',
   defaultValue: '6.5s',
   description: 'OLS linear regression with residuals, confidence band, R^2, and presentation summary.',
   },

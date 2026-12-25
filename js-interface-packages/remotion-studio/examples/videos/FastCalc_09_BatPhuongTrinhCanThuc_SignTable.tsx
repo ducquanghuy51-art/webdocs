@@ -7,6 +7,7 @@ import {
 } from '@lib/core';
 import {
   Latex,
+  SectionHeader,
 } from '@lib/primitives';
 import {
   VideoStageLayout,
@@ -23,7 +24,7 @@ const SignRadicalScene: React.FC = () => {
   const domainInfo = useMemo(() => computeDomain('sqrt(4*x^2 - 25)'), []);
 
   return (
-    <VideoFrame title="Bảng xét dấu Hàm chứa Căn thức" subtitle="computeDomain + miền cấm xác định (forbidden) & biên phân số">
+    <VideoFrame header={<SectionHeader title="Bảng xét dấu Hàm chứa Căn thức" subtitle="computeDomain + miền cấm xác định (forbidden) & biên phân số" />}>
       <div style={{display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'center', width: '100%'}}>
         <Fade inFrames={10}>
           <Latex

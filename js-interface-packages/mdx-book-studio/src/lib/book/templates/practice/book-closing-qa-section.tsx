@@ -1,5 +1,5 @@
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookClosingQaSectionProps extends BookSectionTemplateBaseProps {
@@ -16,14 +16,12 @@ export function BookClosingQaSection(props: BookClosingQaSectionProps) {
     "Bài toán nào trong lĩnh vực của bạn có thể chuẩn hóa về tối ưu lồi?",
   ];
   return (
-    <BookSectionScaffold
-      purpose="closing-qa"
-      groupTag="PRACTICE · 05"
-      defaultEyebrow="Thảo luận Mở"
-      defaultTitle="Câu hỏi Gợi mở & Bài đọc thêm"
-      title={title}
+    <BookTemplateFrame
+      id="closing-qa"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? "Thảo luận Mở"}
+      title={title ?? "Câu hỏi Gợi mở & Bài đọc thêm"}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -38,6 +36,6 @@ export function BookClosingQaSection(props: BookClosingQaSectionProps) {
         ))}
       </ol>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

@@ -1,5 +1,4 @@
 import { lazy } from 'react';
-import { CANONICAL_TEMPLATE_GROUP_TAGS } from '@webdocs/domain-visuals/templates';
 import { StudioTemplateWorkbench, type CanonicalShellThemeId } from '@webdocs/studio-shell';
 import type { TransitionName } from '../../../lib/core/transitions';
 import { LazyScreen } from '../../shell/LazyScreen';
@@ -39,11 +38,8 @@ export function TemplatesScreen({
       title={slide.purposeLabel}
       themeId={activeThemeId}
       componentName={slide.componentName}
-      groupTag={CANONICAL_TEMPLATE_GROUP_TAGS[slide.purpose] ?? 'TEMPLATE'}
       mdxSnippet={`import { ${slide.componentName} } from '@webdocs/slidekit-studio/slide';\n\n<${slide.componentName} theme="${activeThemeId}" />`}
       jsxSnippet={`<${slide.componentName} theme="${activeThemeId}" />`}
-      inspectorOpen={inspectorOpen}
-      onToggleInspector={onToggleInspector}
     >
       <div
         className="h-[calc(100vh-176px)] min-h-[420px] max-h-[560px] flex rounded-xl border border-zinc-200 overflow-hidden bg-white mx-auto w-full"

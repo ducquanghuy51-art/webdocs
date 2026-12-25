@@ -1,12 +1,1 @@
-{
-  "mdx-book-studio:comparison": {"lạ columns":1,"thiếu left":1,"thiếu others":1,"thiếu right":1,"thiếu verdict":1},
-  "mdx-book-studio:focus": {"lạ primary":1,"lạ secondary":1,"thiếu aside":1,"thiếu focus":1},
-  "mdx-book-studio:grid": {"lạ children":1,"thiếu items":1},
-  "mdx-book-studio:shell": {"lạ kicker":1,"lạ subtitle":1,"lạ title":1,"thiếu header":1},
-  "mdx-book-studio:split": {"lạ left":1,"lạ right":1,"thiếu primary":1,"thiếu secondary":1},
-  "remotion-studio:comparison": {"lạ accentColor":1,"lạ animateColumns":1,"lạ columns":1,"lạ delaySec":1,"lạ durationSec":1,"lạ footer":1,"lạ surface":1,"thiếu left":1,"thiếu others":1,"thiếu right":1,"thiếu verdict":1},
-  "remotion-studio:focus": {"lạ accentColor":1,"lạ animateInset":1,"lạ delaySec":1,"lạ durationSec":1,"lạ inset":1,"lạ insetSurface":1,"lạ insetTitle":1,"lạ marginaliaRatio":1,"lạ marginaliaSide":1,"lạ primary":1,"thiếu aside":1,"thiếu focus":1},
-  "remotion-studio:grid": {"lạ accentColor":1,"lạ animateItems":1,"lạ defaultSurface":1,"lạ delaySec":1,"lạ durationSec":1},
-  "remotion-studio:shell": {"lạ accentColor":1,"lạ animateHeader":1,"lạ delaySec":1,"lạ durationSec":1,"lạ footerLeft":1,"lạ footerRight":1,"lạ headerRight":1,"lạ kicker":1,"lạ subtitle":1,"lạ title":1,"thiếu footer":1,"thiếu header":1},
-  "remotion-studio:split": {"lạ accentColor":1,"lạ animatePanes":1,"lạ delaySec":1,"lạ durationSec":1,"lạ left":1,"lạ leftAlign":1,"lạ ratioPreset":1,"lạ right":1,"lạ rightAlign":1,"thiếu primary":1,"thiếu secondary":1}
-}
+{}

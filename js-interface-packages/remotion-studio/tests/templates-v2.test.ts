@@ -22,21 +22,26 @@ describe('plan-050 28 templates archetype diversity & temporal stagger', () => {
     }
   });
 
-  it('declares archetype= and avoids legacy staggerFrames=5..8 in all 28 template files', () => {
+  // Template làm theo hợp đồng nằm trong thư mục riêng và không còn khai báo `archetype`.
+  it('declares archetype= and avoids legacy staggerFrames=5..8 in every template file not yet rebuilt', () => {
     const templatesDir = path.resolve(
       __dirname,
       '../src/lib/video/templates',
     );
     const files: string[] = [];
+    const rebuilt: string[] = [];
     for (const group of ['opening', 'theory', 'analysis', 'practice', 'stem']) {
       const dir = path.join(templatesDir, group);
       for (const name of fs.readdirSync(dir)) {
-        if (name.startsWith('Video') && name.endsWith('Scene.tsx')) {
+        if (fs.statSync(path.join(dir, name)).isDirectory()) {
+          rebuilt.push(name);
+        } else if (name.startsWith('Video') && name.endsWith('Scene.tsx')) {
           files.push(path.join(dir, name));
         }
       }
     }
-    expect(files).toHaveLength(28);
+    expect(files.length + rebuilt.length).toBe(28);
+    expect(rebuilt).toContain('concept-definition');
     for (const file of files) {
       const content = fs.readFileSync(file, 'utf8');
       expect(content).toMatch(/archetype="/);

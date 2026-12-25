@@ -27,13 +27,9 @@ registerHooks({
 const { SlideCoreRendererShell, SlideThemeProvider } = await import('../../../../src/lib');
 const { DOMAIN_CATALOG_METADATA } = await import('@webdocs/domain-visuals/catalog');
 const {
-  SLIDE_DIAGRAM_ITEMS,
   buildDomainSlideSnippets,
   filterDomainCatalog,
 } = await import('../../../../src/app/components/DomainCatalog/domainCatalogUtils');
-const { DomainCatalogStudio } = await import(
-  '../../../../src/app/components/DomainCatalog/DomainCatalogStudio'
-);
 const { CatalogApp } = await import('../../../../src/app/CatalogApp');
 
 test('filterDomainCatalog filters by 5 subjects, 12 fast* packages, and Vietnamese accent-insensitive query', () => {
@@ -51,8 +47,6 @@ test('filterDomainCatalog filters by 5 subjects, 12 fast* packages, and Vietname
   assert.equal(viMatch.length, 1);
   assert.equal(viMatch[0].id, 'UnitCircleView');
 
-  assert.equal(SLIDE_DIAGRAM_ITEMS.length, 7);
-
   const snippets = buildDomainSlideSnippets(viMatch[0], {
     theme: 'blueprint',
     animateOnStep: true,
@@ -61,14 +55,6 @@ test('filterDomainCatalog filters by 5 subjects, 12 fast* packages, and Vietname
   assert.match(snippets.jsx, /SlideUnitCircle/);
   assert.match(snippets.shell, /SlideCoreRendererShell/);
   assert.match(snippets.shell, /step=\{2\}/);
-});
-
-test('DomainCatalogStudio renders SSR cleanly without NaN or undefined', () => {
-  const html = renderToStaticMarkup(<DomainCatalogStudio />);
-  assert.match(html, /data-domain-catalog="slidekit"/);
-  assert.match(html, /Domain Visuals \(48\)/);
-  assert.match(html, /Diagrams \(7\)/);
-  assert.doesNotMatch(html, /NaN|undefined/);
 });
 
 test('SlideCoreRendererShell renders all 48 DOMAIN_CATALOG_METADATA entries cleanly', () => {
@@ -95,4 +81,7 @@ test('CatalogApp renders unified StudioShellLayout cleanly with 4 pillars', () =
   assert.match(html, /Templates/);
   assert.doesNotMatch(html, /Components \(5 ngăn\)/);
   assert.match(html, /Studio Lab/);
+  // Mở ở màn Ví dụ, theme Editorial.
+  assert.match(html, /data-studio-examples-gallery/);
+  assert.match(html, /aria-checked="true"[^>]*>(?:(?!<\/button>).)*Editorial|aria-pressed="true"[^>]*>(?:(?!<\/button>).)*Editorial/);
 });

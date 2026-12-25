@@ -56,7 +56,7 @@ export const FastStatsHypothesisTestVideo: React.FC = () => {
       <Sequence from={75} durationInFrames={145}>
         <SplitFrame
           ratio={[1.25, 1]}
-          left={
+          primary={
             <Fade inFrames={14}>
               <StatHypothesisTestStage
                 title="Miền bác bỏ α = 0.05 (Two-tailed Z-test)"
@@ -68,14 +68,14 @@ export const FastStatsHypothesisTestVideo: React.FC = () => {
               />
             </Fade>
           }
-          right={<StatSymbolicStepsCard {...stepsProps} delayFrames={10} />}
+          secondary={<StatSymbolicStepsCard {...stepsProps} delayFrames={10} />}
         />
       </Sequence>
 
       <Sequence from={220} durationInFrames={140}>
         <SplitFrame
           ratio={[1.15, 1]}
-          left={
+          primary={
             <StatContinuousDistExplorer
               dist="normal"
               params={{mean: 0, stdDev: 1}}
@@ -84,7 +84,7 @@ export const FastStatsHypothesisTestVideo: React.FC = () => {
               quantileX={distInfo.quantile}
             />
           }
-          right={
+          secondary={
             <div style={{display: 'flex', flexDirection: 'column', gap: 16}}>
               <StatConfidenceIntervalPlot
                 title="Khoảng tin cậy 95%"
