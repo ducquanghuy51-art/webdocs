@@ -1,37 +1,37 @@
-# Theme `classic`, `modern` và `notebook`
+# Theme `editorial`, `modern`, `blueprint`, `chalkboard`
 
-Sách chọn giao diện bằng `theme` trong `book.yaml`. Các mục từ đầu đến hết mục 6 nói về `classic` (riêng cách dựng công thức ở mục 5 dùng chung cho mọi theme); `modern` ở [phần `modern`](#theme-modern-m7), `notebook` ở [phần cuối](#theme-notebook-m8).
-
-Tên ở dự án cũ của `classic`: `co-dien`. Theme này có chữ, màu, bố cục, kiểu dáng mọi khối, thanh đi lại, trang sách và trang phụ. Từng phần được chủ dự án xác nhận ở mốc ghi trong tiêu đề mục.
+Sách chọn giao diện bằng `theme` trong `book.yaml`, chỉ nhận bốn tên trên. Các mục từ đầu đến hết mục 6 nói về `editorial` (riêng mục 1, 2, 3 và cách dựng công thức ở mục 5 dùng chung cho mọi theme); `modern` ở [phần `modern`](#theme-modern-m7), `blueprint` ở [phần `blueprint`](#theme-blueprint-m8), `chalkboard` ở [phần cuối](#theme-chalkboard).
 
 ## 1. Cách dùng
 
 ```tsx
-import "mdx-books/themes/classic.css";
-import { ClassicTheme, LessonView } from "mdx-books/reader";
+import "mdx-books/themes/editorial.css";
+import { BookTheme, LessonView } from "mdx-books/reader";
 
-<ClassicTheme theme="paper">
+<BookTheme book={book}>
   <LessonView lesson={lesson} />
-</ClassicTheme>;
+</BookTheme>;
 ```
 
 Web quyết định vùng áp theme lớn đến đâu; muốn nền phủ cả trang thì cho vùng đó cao bằng màn hình.
 
 ## 2. Quy ước
 
-- Kiểu dáng bám vào `data-style="classic"`, `data-theme`, và `data-block`, `data-part` do trình đọc đặt.
-- Component không ghi cứng màu, phông; chỉ dùng biến CSS.
-- CSS nằm ở `src/reader/themes/classic/`: `theme.css` (màu, chữ), `layout.css` (bố cục), `blocks.css` (khối), `navigation.css` (đi lại, tùy chọn đọc, xem nhanh), `book.css` (trang sách, ảnh, trang phụ), `fonts.css` (phông).
+- **Màu, phông, góc bo, nét chỉ có một nguồn:** `@webdocs/scene-renderer/theme`. `npm run themes:css` sinh `tokens.css` (biến `--theme-*`) và `fonts.css` cho từng theme; test `tests/theme-source.test.ts` báo lỗi khi file đã lưu khác nguồn. Không sửa tay hai file này.
+- CSS viết tay ở `src/lib/book/themes/<tên>/`: `theme.css` (nền, cỡ chữ, tiêu đề), `layout.css` (bố cục), `blocks.css` (khối), `navigation.css` (đi lại, tùy chọn đọc, xem nhanh), `book.css` (trang sách, ảnh, trang phụ). Các file này không được chứa mã màu.
+- Kiểu dáng bám vào `data-style="<tên>"`, `data-theme="<kiểu đọc>"`, và `data-block`, `data-part` do trình đọc đặt.
+- `shared-vars.css` cho các tên ngắn (`--text`, `--accent`...) trỏ vào `--theme-*`. Sáu tên đầu là hợp đồng dữ liệu: SVG trong sách đã đăng ghi sẵn chúng.
 
-## 3. Ba chủ đề
+## 3. Bốn kiểu đọc
 
-| `theme` | Tên hiển thị | Nền | Chữ | Màu nhấn |
-|---|---|---|---|---|
-| `paper` | Giấy | `#f7f2e6` | `#2a231a` | `#8a2a1f` |
-| `sepia` | Sepia | `#ecdcbc` | `#33261a` | `#7a2418` |
-| `night` | Đêm | `#17140f` | `#ddd3c0` | `#e08b72` |
+| `theme` của `BookTheme` | Tên hiển thị | Nghĩa |
+|---|---|---|
+| `screen` (mặc định) | Màn hình | Bản gốc của theme: `editorial` nền sáng, ba theme còn lại nền tối |
+| `paper` | Giấy | Nền sáng, dùng để đọc và là bản **duy nhất** khi in |
+| `sepia` | Sepia | Nền vàng ấm |
+| `night` | Đêm | Nền tối, dịu hơn bản màn hình |
 
-Bảng màu là C1 "Son" của bản mẫu cũ. Các biến còn lại (`--muted`, `--line`, `--control`, `--on-accent`, `--accent-2`, `--code-bg`) xem trong `theme.css`. Test `tests/theme.test.ts` so màu với CSS mẫu gốc.
+Lựa chọn của người đọc lưu trong trình duyệt và thắng mặc định của web. Mọi kiểu đọc giữ chữ từ 4,5:1 và viền điều khiển từ 3:1.
 
 ## 4. Chữ
 
@@ -43,7 +43,7 @@ Bảng màu là C1 "Son" của bản mẫu cũ. Các biến còn lại (`--muted
 | Chữ trong `\text{...}` | Phông thân bài |
 
 - Chữ thân bài 21px, giãn dòng 1,65. Chỉ nạp độ đậm 400 và 600; tắt giả lập kiểu chữ (`font-synthesis: none`).
-- Tiêu đề không in đậm.
+- Tiêu đề đậm 600.
 - Đoạn thân bài canh đều, đoạn nối tiếp thụt đầu dòng; màn hình hẹp hơn 600px canh trái.
 - Phông đi kèm gói, giấy phép OFL-1.1.
 
@@ -74,7 +74,7 @@ Kiểu "vạch lề" của bản mẫu cũ.
 | Công thức đánh số | Số ở bên phải, nằm ngoài vùng cuộn |
 | Danh sách | Dấu đầu dòng màu nhấn; không số thì dùng gạch ngang |
 | Bảng | Chỉ kẻ ngang; tiêu đề cột nghiêng, không đậm; cuộn trong vùng riêng, nhận tiêu điểm bàn phím |
-| Đoạn mã | Nền `--code-bg`, vạch trái; chuỗi, số, tên hàm màu `--accent-2` |
+| Đoạn mã | Nền `--theme-code-background`, vạch trái; chuỗi, số, tên hàm dùng ba sắc thái thành công, lưu ý, thông tin |
 
 Bài tập và lời giải có kiểu từ nhóm 5, xem mục "Bài tập".
 
@@ -133,7 +133,7 @@ Mục lục và nút chuyển bài nằm thẳng với cột chữ. **Mục lụ
 
 ## Lật trang (M10 nhóm 1, chờ chủ dự án kiểm)
 
-Dùng chung cho ba giao diện (`themes/paged.css`), chỉ lấy màu, phông từ biến của giao diện. Trang là một cột bằng cột đọc, cao bằng chỗ còn lại của cửa sổ (tối thiểu 320px), khe giữa hai cột 48px. Thanh "← Trước | 3 / 12 | Sau →" dưới bài, nút cao ít nhất 44px, viền mảnh. Chi tiết kỹ thuật ở [architecture.md](architecture.md).
+Dùng chung cho bốn giao diện (`themes/paged.css`), chỉ lấy màu, phông từ biến của giao diện. Trang là một cột bằng cột đọc, cao bằng chỗ còn lại của cửa sổ (tối thiểu 320px), khe giữa hai cột 48px. Thanh "← Trước | 3 / 12 | Sau →" dưới bài, nút cao ít nhất 44px, viền mảnh. Chi tiết kỹ thuật ở [architecture.md](architecture.md).
 
 ## Xem nhanh (M2 nhóm 3, chủ dự án xác nhận đạt ngày 01/12/2026)
 
@@ -178,18 +178,12 @@ Chiều cao đo từ EB Garamond. **Đổi phông chữ của theme thì phải 
 
 # Theme `modern` (M7)
 
-Hướng nhìn M-A "Phẳng", chủ dự án chọn ngày 03/12/2026. Sách chọn bằng `theme: modern` trong `book.yaml`; web áp bằng `BookTheme` và nạp `mdx-books/themes/modern.css`. Mã ở `src/reader/themes/modern/`.
+Hướng nhìn M-A "Phẳng", chủ dự án chọn ngày 03/12/2026. Sách chọn bằng `theme: modern` trong `book.yaml`; web áp bằng `BookTheme` và nạp `mdx-books/themes/modern.css`. Mã ở `src/lib/book/themes/modern/`.
 
-| `theme` | Nền | Chữ | Màu nhấn | Định lý | Ví dụ | Coi chừng |
-|---|---|---|---|---|---|---|
-| `paper` | `#ffffff` | `#1c2128` | `#1f5fbf` | `#7a3fb0` | `#0d6353` | `#9a4b00` |
-| `sepia` | `#f4ead5` | `#33291c` | `#1b4a8c` | `#653090` | `#0b5445` | `#7c3a00` |
-| `night` | `#12151a` | `#dce1e8` | `#82b1ff` | `#c8a2f2` | `#74d3bb` | `#f2b071` |
-
-- Chữ thân bài và tiêu đề: Inter (đậm 600); mã: Source Code Pro. Cỡ chữ: 16, **18** (Vừa), 21, 24px. Test `tests/modern-theme.test.ts` giữ độ tương phản từ 4,5:1.
+- Chữ thân bài và tiêu đề: Inter (đậm 600); mã: Source Code Pro. Cỡ chữ: 16, **18** (Vừa), 21, 24px.
 - Cột đọc 36em; vùng đọc rộng từ 36em + 292px thì ghi chú ra lề phải.
 - Đã có kiểu cho mọi phần trình đọc vẽ ra: khối nội dung, bài tập (`blocks.css`); mục lục, tùy chọn đọc, chuyển bài, tìm kiếm (`navigation.css`); trang sách, bìa, trang phụ, danh sách định lý, màn hình khóa, mô phỏng, âm thanh, video (`book.css`). Hình bên trong mô phỏng không đổi theo chế độ màu; nút web chèn vào màn hình khóa do web tự tạo kiểu.
-- Điều khiển: nền `--accent` với chữ `--on-accent` cho nút chính và lựa chọn đang dùng; viền `--control` (từ 3:1); chữ khớp khi tìm tô nền `--highlight`.
+- Điều khiển: nền `--theme-accent` với chữ `--theme-text-on-accent` cho nút chính và lựa chọn đang dùng; viền `--theme-border-strong` (từ 3:1); chữ khớp khi tìm tô nền `--theme-highlight-soft`.
 - Cách phân biệt khối (nhóm 3):
 
 | Khối | Cách trình bày |
@@ -199,25 +193,19 @@ Hướng nhìn M-A "Phẳng", chủ dự án chọn ngày 03/12/2026. Sách ch�
 | Dạng toán và phương pháp | Dấu vuông, màu nhấn |
 | Trực giác, ý tưởng chìa khóa, phân tích | Dấu thoi, màu ví dụ |
 | Lưu ý, nhận xét | Dấu tròn, màu chữ phụ |
-| Cạm bẫy, trường hợp biên, phản ví dụ | Dấu tam giác, màu `--warn` |
+| Cạm bẫy, trường hợp biên, phản ví dụ | Dấu tam giác, sắc thái lưu ý |
 | Bài tập | Kẻ màu nhấn ở trên, kẻ mảnh ở dưới; gợi ý và lời giải là các hàng đóng mở |
 - Chiều cao chữ Việt trong công thức đo theo EB Garamond (mục 5); với Inter chữ không đè nét nhưng khoảng hở dưới `\overline` rất hẹp.
-- Web xem trước có nút "Giao diện: Theo sách, classic, modern, notebook" để thử một cuốn bất kỳ mà không sửa file. Lựa chọn ghi cả vào cookie `mdx-demo-design`, nên máy chủ dựng đúng giao diện ngay từ lần vẽ đầu.
+- Web xem trước có nút "Giao diện" để thử một cuốn bất kỳ mà không sửa file. Lựa chọn ghi cả vào cookie `mdx-demo-design`, nên máy chủ dựng đúng giao diện ngay từ lần vẽ đầu.
 
-# Theme `notebook` (M8)
+# Theme `blueprint` (M8)
 
-Hướng nhìn N-A "Vở ô li", chủ dự án chọn ngày 03/12/2026. Sách chọn bằng `theme: notebook` trong `book.yaml`; web áp bằng `BookTheme` và nạp `mdx-books/themes/notebook.css`. Mã ở `src/reader/themes/notebook/`.
+Bản vẽ kỹ thuật trên lưới tọa độ (tên cũ: `notebook`). Sách chọn bằng `theme: blueprint` trong `book.yaml`; web áp bằng `BookTheme` và nạp `mdx-books/themes/blueprint.css`. Mã ở `src/lib/book/themes/blueprint/`.
 
-| `theme` | Nền giấy | Đường kẻ ô | Chữ | Màu nhấn | Định lý | Ví dụ | Lưu ý |
-|---|---|---|---|---|---|---|---|
-| `paper` | `#fdfdf8` | `#dfeaf6` | `#1f2733` | `#1a519f` | `#862865` | `#0f5a45` | `#8a3d06` |
-| `sepia` | `#f3e9d2` | `#e4d5b2` | `#30261a` | `#153f7c` | `#681f4c` | `#094433` | `#6d2f00` |
-| `night` | `#14181d` | `#232d39` | `#e1e6ec` | `#93c0ff` | `#eca9d4` | `#86d9bd` | `#f5b97e` |
-
-- Giấy kẻ ô 24px (`--grid`, `--rule`). Chữ vẫn đạt từ 4,5:1 cả khi nằm đè lên đường kẻ (test `tests/notebook-theme.test.ts`).
-- Tiêu đề, nhãn khối, dòng "Chương": Patrick Hand (chỉ một độ đậm); thân bài: Nunito (400, 700); mã: Source Code Pro. Cỡ chữ: 16, **18** (Vừa), 21, 24px. Không dùng chữ viết tay cho đoạn văn.
+- Lưới 24px (`--grid`, `--theme-grid`). Chữ vẫn đạt từ 4,5:1 cả khi nằm đè lên đường lưới.
+- Tiêu đề, nhãn khối, dòng "Chương": Source Code Pro 600; thân bài: Inter (400, 600). Cỡ chữ: 16, **18** (Vừa), 21, 24px.
 - Cột đọc 36em; vùng đọc rộng từ 36em + 292px thì ghi chú ra lề phải.
-- Định nghĩa, định lý, ví dụ, lưu ý, hình: khung nét mảnh trên nền `--surface`, mỗi loại một màu viền và nhãn; hình viền `--line`. Đầu bài đóng khung như nhãn vở.
+- Định nghĩa, định lý, ví dụ, lưu ý, hình: khung nét mảnh trên nền `--theme-surface`, mỗi loại một màu viền và nhãn; hình viền `--theme-border`. Đầu bài đóng khung như nhãn vở.
 - Cách phân biệt khối (nhóm 3, gói 0.32.1):
 
 | Khối | Cách trình bày |
@@ -234,9 +222,13 @@ Hướng nhìn N-A "Vở ô li", chủ dự án chọn ngày 03/12/2026. Sách c
 |---|---|
 | Hàng đầu trang, chuyển bài | Mỗi mục là một thẻ đóng khung trên giấy trắng; mở ra thành tờ giấy viền màu nhấn |
 | Trang sách | Bìa bên trái, thông tin bên phải trong một nhãn vở; mục lục là tờ đóng khung, mỗi bài một dòng kẻ đứt; hẹp thì xếp dọc |
-| Bìa chữ (sách không có ảnh) | Bìa vở màu mực, viền trong, chữ viết tay canh giữa |
+| Bìa chữ (sách không có ảnh) | Bìa vở màu mực, viền trong, chữ canh giữa |
 | Tìm kiếm, danh sách định lý | Mỗi kết quả là một thẻ đóng khung |
 | Màn hình khóa | Phiếu khung đậm |
 | Mô phỏng, âm thanh, video | Khung nét mảnh như hình |
 
-- Bên trong mô phỏng giữ nguyên như mô phỏng tự vẽ, không đổi theo chế độ màu. Chưa có kiểu cho bản in.
+- Bên trong mô phỏng giữ nguyên như mô phỏng tự vẽ, không đổi theo chế độ màu. Bản in dùng kiểu đọc `paper`.
+
+# Theme `chalkboard`
+
+Bảng phấn. Bố cục và cách phân biệt khối như `modern`; tiêu đề Patrick Hand 400, thân bài Nunito (400, 600), mã Source Code Pro. Web nạp `mdx-books/themes/chalkboard.css`. Mã ở `src/lib/book/themes/chalkboard/`.

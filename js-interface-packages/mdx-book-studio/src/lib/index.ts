@@ -40,10 +40,6 @@ export {
   BOOK_TEMPLATE_REGISTRY,
   getBookTemplateByPurpose,
   getBookTemplatesByGroup,
-  CLASSIC_THEMES,
-  ClassicTheme,
-  isClassicThemeId,
-  type ClassicThemeId,
   type BookThemeProviderProps,
   type BookCanonicalThemeSpec,
   type CanonicalThemeId,
@@ -74,6 +70,7 @@ export {
   BookChemistryMolecularSection,
   BookAlgorithmTraceSection,
 } from "./book/index.ts";
+export { BOOK_READING_MODES, DEFAULT_READING_MODE, isReadingMode, type ReadingMode } from "./core/tokens/index.ts";
 export {
   READER_PREFERENCES_SCRIPT,
   READER_VIEWS,

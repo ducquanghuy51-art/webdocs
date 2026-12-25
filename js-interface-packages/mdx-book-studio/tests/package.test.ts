@@ -46,6 +46,8 @@ describe("gói mdx-books", () => {
   it("có đủ CSS của theme, và gói phông được khai là phụ thuộc", () => {
     expect(packed).toContain("dist/lib/book/themes/editorial/theme.css");
     expect(packed).toContain("dist/lib/book/themes/editorial/fonts.css");
+    expect(packed).toContain("dist/lib/book/themes/editorial/tokens.css");
+    expect(packed).toContain("dist/lib/book/themes/shared-vars.css");
     expect(packed).toContain("dist/lib/book/themes/editorial/layout.css");
     expect(packed).toContain("dist/lib/book/themes/editorial/blocks.css");
     expect(packed).toContain("dist/lib/book/themes/editorial/book.css");
@@ -54,13 +56,13 @@ describe("gói mdx-books", () => {
     for (const name of new Set(used)) expect(Object.keys(manifest.dependencies)).toContain(name);
   });
 
-  it("có đủ CSS của theme notebook; phông của nó đi theo gói", () => {
-    for (const name of ["theme", "fonts", "layout", "blocks", "navigation", "book"]) expect(packed).toContain(`dist/lib/book/themes/blueprint/${name}.css`);
+  it("có đủ CSS của theme blueprint; phông của nó đi theo gói", () => {
+    for (const name of ["theme", "fonts", "tokens", "layout", "blocks", "navigation", "book"]) expect(packed).toContain(`dist/lib/book/themes/blueprint/${name}.css`);
     for (const name of ["patrick-hand", "nunito"]) expect(Object.keys(manifest.dependencies)).toContain(`@fontsource/${name}`);
   });
 
   it("có đủ CSS của theme modern và chalkboard", () => {
-    for (const name of ["theme", "fonts", "layout", "blocks"]) {
+    for (const name of ["theme", "fonts", "tokens", "layout", "blocks"]) {
       expect(packed).toContain(`dist/lib/book/themes/modern/${name}.css`);
       expect(packed).toContain(`dist/lib/book/themes/chalkboard/${name}.css`);
     }
