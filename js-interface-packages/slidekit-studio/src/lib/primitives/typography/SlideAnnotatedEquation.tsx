@@ -1,113 +1,96 @@
 'use client';
 
 import 'katex/dist/katex.min.css';
-import React, { useMemo } from 'react';
-import type { EquationTermAnnotation } from '@webdocs/domain-visuals/typography';
+import { useMemo } from 'react';
+import type { CorePrimitiveProps, EquationAnnotationItem } from '@webdocs/domain-visuals/contracts';
 import { useSlideTheme } from '../../core/tokens';
 import { renderKatexToHtml } from '../shared/utils';
+import { SlideBlockStep } from '../surfaces/slide-step';
+import { colorizeSymbols } from './annotate-latex';
 
-export type SlideAnnotatedEquationProps = {
-  latex: string;
-  annotations: readonly EquationTermAnnotation[];
-  title?: string;
-  className?: string;
-  style?: React.CSSProperties;
-};
+export type SlideAnnotatedEquationProps = CorePrimitiveProps<'slide', 'AnnotatedEquation'>;
 
-/**
- * Renders a display equation with anchored top/bottom callout annotations for SlideKit.
- */
-export const SlideAnnotatedEquation: React.FC<SlideAnnotatedEquationProps> = ({
+/** Công thức lớn; mỗi ký hiệu được tô một màu chuỗi và giải nghĩa ngay bên dưới bằng cùng màu. */
+export function SlideAnnotatedEquation({
   latex,
   annotations,
   title,
+  caption,
   className,
   style,
-}) => {
+  stepSync,
+  activeStep,
+  printMode,
+  morphId,
+}: SlideAnnotatedEquationProps) {
   const theme = useSlideTheme();
-  const html = useMemo(() => renderKatexToHtml(latex, true).html, [latex]);
-  const hasTop = annotations.some((a) => (a.position ?? 'top') === 'top');
-  const hasBottom = annotations.some((a) => a.position === 'bottom');
+  // Quá sáu màu chuỗi thì dùng màu chữ chính, không lặp màu.
+  const colorOf = (item: EquationAnnotationItem, index: number) =>
+    theme.colors.series[(item.seriesIndex ?? index + 1) - 1] ?? theme.colors.textPrimary;
+  const html = renderKatexToHtml(
+    colorizeSymbols(latex, annotations.map((item, i) => ({ symbolLatex: item.symbolLatex, color: colorOf(item, i) }))),
+    true,
+  ).html;
+  const symbols = useMemo(
+    () => annotations.map((item) => renderKatexToHtml(item.symbolLatex, false).html),
+    [annotations],
+  );
 
   return (
-    <figure
-      className={className}
-      data-primitive="slide-annotated-equation"
-      style={{
-        margin: 0,
-        padding: '16px 20px',
-        borderRadius: 12,
-        backgroundColor: theme.colors.surface,
-        border: `1px solid ${theme.colors.border}`,
-        color: theme.colors.textPrimary,
-        ...style,
-      }}
-    >
-      {title ? (
-        <figcaption
-          style={{
-            fontSize: '0.85em',
-            fontWeight: 700,
-            color: theme.colors.textSecondary,
-            marginBottom: 12,
-          }}
-        >
-          {title.normalize('NFC')}
-        </figcaption>
-      ) : null}
-      <div
+    <SlideBlockStep stepSync={stepSync} activeStep={activeStep} printMode={printMode} morphId={morphId}>
+      <figure
+        className={className}
+        data-primitive="slide-annotated-equation"
         style={{
-          position: 'relative',
-          paddingTop: hasTop ? 68 : 8,
-          paddingBottom: hasBottom ? 68 : 8,
-          display: 'flex',
-          justifyContent: 'center',
+          margin: 0,
+          padding: `${theme.spacing[16]}px ${theme.spacing[24]}px`,
+          borderRadius: theme.radius.md,
+          backgroundColor: theme.colors.surface,
+          border: `1px solid ${theme.colors.border}`,
+          color: theme.colors.textPrimary,
+          fontFamily: theme.fonts.body,
+          fontSize: theme.textSizes.body,
+          ...style,
         }}
       >
-        <div style={{ position: 'relative', display: 'inline-block', minWidth: '40%' }}>
-          <div dangerouslySetInnerHTML={{ __html: html }} />
-          {annotations.map((item) => {
-            const isTop = (item.position ?? 'top') === 'top';
-            const col = item.color ?? theme.colors.accent;
-            return (
-              <div
-                key={item.id}
-                style={{
-                  position: 'absolute',
-                  left: `${item.offsetPercent}%`,
-                  ...(isTop ? { bottom: '100%', marginBottom: 6 } : { top: '100%', marginTop: 6 }),
-                  transform: 'translateX(-50%)',
-                  display: 'flex',
-                  flexDirection: isTop ? 'column' : 'column-reverse',
-                  alignItems: 'center',
-                  pointerEvents: 'none',
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                <div
-                  style={{
-                    padding: '4px 10px',
-                    borderRadius: 8,
-                    backgroundColor: theme.colors.accentSoft,
-                    border: `1px solid ${col}`,
-                    textAlign: 'center',
-                  }}
-                >
-                  <div style={{ fontSize: '0.78em', fontWeight: 700, color: col }}>
-                    {item.label.normalize('NFC')}
-                  </div>
-                  {item.sublabel ? (
-                    <div style={{ fontSize: '0.68em', color: theme.colors.textSecondary }}>
-                      {item.sublabel.normalize('NFC')}
-                    </div>
-                  ) : null}
-                </div>
-                <div style={{ width: 2, height: 14, backgroundColor: col }} />
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </figure>
+        {title ? (
+          <div style={{ fontWeight: 700, color: theme.colors.textSecondary, fontSize: theme.textSizes.label }}>
+            {title.normalize('NFC')}
+          </div>
+        ) : null}
+        <div style={{ fontSize: '1.25em' }} dangerouslySetInnerHTML={{ __html: html }} />
+        <dl
+          style={{
+            margin: 0,
+            paddingTop: theme.spacing[12],
+            borderTop: `1px solid ${theme.colors.border}`,
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            gap: `${theme.spacing[8]}px ${theme.spacing[32]}px`,
+          }}
+        >
+          {annotations.map((item, index) => (
+            <div key={item.symbolLatex} style={{ display: 'flex', alignItems: 'baseline', gap: theme.spacing[8] }}>
+              <dt
+                style={{ color: colorOf(item, index) }}
+                dangerouslySetInnerHTML={{ __html: symbols[index] }}
+              />
+              <dd style={{ margin: 0, fontSize: theme.textSizes.label }}>
+                {item.meaning.normalize('NFC')}
+                {item.unit ? <span style={{ color: theme.colors.textSecondary }}> ({item.unit})</span> : null}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        {caption ? (
+          <figcaption
+            style={{ marginTop: theme.spacing[12], color: theme.colors.textSecondary, fontSize: theme.textSizes.caption }}
+          >
+            {caption}
+          </figcaption>
+        ) : null}
+      </figure>
+    </SlideBlockStep>
   );
-};
+}

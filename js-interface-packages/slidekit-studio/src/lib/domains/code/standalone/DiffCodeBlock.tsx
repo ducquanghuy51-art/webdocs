@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo } from 'react';
 import { useSlideStep } from '../../../core/state/StepContext';
-import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
+import { SlideMorphElement } from '../../../core/motion/SlideMorphElement';
 import { resolveSyntaxColor, type ThemeColors } from '@webdocs/scene-renderer/theme';
 import { useSlideTheme } from '../../../core/tokens';
 import type { CodeDiffLine } from '../../../primitives/code/types';

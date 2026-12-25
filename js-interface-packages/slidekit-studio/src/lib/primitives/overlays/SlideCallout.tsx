@@ -6,7 +6,7 @@ import { CircleCheck, FileText, Info, OctagonAlert, TriangleAlert, type LucideIc
 import type { CalloutProps, PrimitiveMediumPropsMap } from '@webdocs/domain-visuals/contracts';
 import type { Tone } from '@webdocs/scene-renderer/theme';
 import { SlideRichMathText } from '../typography/SlideRichMathText';
-import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
+import { SlideMorphElement } from '../../core/motion/SlideMorphElement';
 import { useSlideStep } from '../../core/state/StepContext';
 import { useSlideTheme } from '../../core/tokens';
 

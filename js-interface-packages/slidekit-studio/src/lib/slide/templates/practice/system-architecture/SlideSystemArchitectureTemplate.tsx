@@ -6,7 +6,7 @@ import type { CanonicalThemeId } from '@webdocs/scene-renderer';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
-import { ArchitectureNodeCanvas, BlueprintSpecSheet, FootnoteReferenceBar, type ArchEdgeItem, type ArchNodeItem, type SpecSheetRow, type TerminalLine } from '../../../../primitives';
+import { ArchitectureNodeCanvas, SlideSpecSheet, FootnoteReferenceBar, type ArchEdgeItem, type ArchNodeItem, type SpecSheetRow, type TerminalLine } from '../../../../primitives';
 import { TerminalBlock } from '../../../../domains';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
@@ -48,9 +48,9 @@ export const slideSystemArchitectureSampleProps: Required<Omit<SlideSystemArchit
   ],
   specTitle: 'Thông số Hiệu năng Biên dịch',
   specRows: [
-    { id: 's1', code: 'AST', parameter: 'Phân tích cú pháp', value: 'O(n)', unit: 'LL(k)' },
-    { id: 's2', code: 'SSA', parameter: 'Giảm lệnh dư (DCE)', value: '−34%', unit: 'instr', highlight: true },
-    { id: 's3', code: 'REG', parameter: 'Tô màu đồ thị thanh ghi', value: '98.4%', unit: 'hit' },
+    { id: 's1', badge: 'AST', title: 'Phân tích cú pháp', value: 'O(n)', unit: 'LL(k)' },
+    { id: 's2', badge: 'SSA', title: 'Giảm lệnh dư (DCE)', value: '−34%', unit: 'instr', emphasis: true },
+    { id: 's3', badge: 'REG', title: 'Tô màu đồ thị thanh ghi', value: '98.4%', unit: 'hit' },
   ],
   terminalTitle: 'clang-ir-verify',
   terminalEntries: [
@@ -139,7 +139,7 @@ export function SlideSystemArchitectureTemplate(props: SlideSystemArchitectureTe
 
           <div className="grid grid-cols-12 gap-5 items-stretch">
             <div className="col-span-6">
-              <BlueprintSpecSheet
+              <SlideSpecSheet
                 title={merged.specTitle}
                 drawingCode={merged.sectionCode}
                 revision="IR-V2"

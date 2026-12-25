@@ -1,13 +1,12 @@
 'use client';
 
-import { useEffect, useMemo, type ReactNode } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { useSlideStep } from '../../core/state/StepContext';
-import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
+import { useMemo, type CSSProperties, type ReactNode } from 'react';
+import { motion } from 'motion/react';
 import { useSlideTheme } from '../../core/tokens';
 import { renderKatexToHtml } from '../shared/utils';
+import { SlideMorph, useSlideReveal } from './slide-step';
 
-export interface EditorialTheoremCardProps {
+export interface SlideTheoremCardProps {
   /** Theorem classification label (e.g. `"Định lý"`, `"Bổ đề"`, `"Theorem"`). */
   kind?: string;
   /** Numbering identifier (e.g. `"3.2"`, `"1.4"`). */
@@ -17,7 +16,7 @@ export interface EditorialTheoremCardProps {
   /** Formal theorem statement rendered in refined italic serif. */
   statement: ReactNode;
   /** Optional displayed KaTeX equation inside the theorem statement. */
-  formula?: string;
+  latex?: string;
   /** Optional progressive proof lines revealed step-by-step via `StepContext`. */
   proofSteps?: string[];
   /** Shows the classic hollow Halmos Q.E.D. square `□` at the end of the proof. Defaults to `true`. */
@@ -31,67 +30,50 @@ export interface EditorialTheoremCardProps {
   /** Forces full static render for PDF/print export. */
   printMode?: boolean;
   className?: string;
+  style?: CSSProperties;
 }
 
-/**
- * Donald Knuth & Swiss Academic Publishing-inspired Theorem & Proof Plate
- * featuring a double hairline top rule, tracked editorial header, italic serif
- * theorem statement, optional KaTeX display math, stepped proof lines, and
- * right-aligned hollow Q.E.D. tombstone `□`.
- */
-export function EditorialTheoremCard({
+/** Thẻ định lý: phát biểu, công thức, chứng minh hiện từng bước và dấu kết thúc chứng minh. */
+export function SlideTheoremCard({
   kind = 'Định lý',
-  number = '3.2',
+  number,
   title,
   statement,
-  formula,
+  latex,
   proofSteps = [],
   showQed = true,
   stepSync = false,
-  activeStep: activeStepProp,
+  activeStep,
   morphId,
-  printMode: printModeProp,
+  printMode,
   className = '',
-}: EditorialTheoremCardProps) {
-  const { currentStep, registerStep, isWithinDeck, printMode: contextPrintMode } = useSlideStep();
-  const prefersReducedMotion = Boolean(useReducedMotion());
-  const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
-  const disableMotion = effectivePrintMode || prefersReducedMotion;
+  style,
+}: SlideTheoremCardProps) {
+  const reveal = useSlideReveal(Math.max(1, proofSteps.length), { stepSync, activeStep, printMode });
+  const disableMotion = reveal.still;
+  const hasStepControl = reveal.controlled && reveal.step > 0;
+  const effectiveStep = reveal.step;
   const theme = useSlideTheme();
 
-  useEffect(() => {
-    if (!stepSync || !isWithinDeck) return;
-    const total = Math.max(1, proofSteps.length);
-    for (let i = 1; i <= total; i += 1) {
-      registerStep(i);
-    }
-  }, [stepSync, isWithinDeck, proofSteps.length, registerStep]);
-
-  const effectiveStep =
-    typeof activeStepProp === 'number'
-      ? activeStepProp
-      : stepSync && !effectivePrintMode
-        ? currentStep
-        : 0;
-  const hasStepControl = effectiveStep > 0 && !effectivePrintMode;
-
   const renderedFormula = useMemo(
-    () => (formula ? renderKatexToHtml(formula, true) : null),
-    [formula],
+    () => (latex ? renderKatexToHtml(latex, true) : null),
+    [latex],
   );
 
   const allProofRevealed = !hasStepControl || effectiveStep >= proofSteps.length;
 
   const plate = (
     <article
-      data-testid="editorial-theorem-card"
-      data-primitive="editorial-theorem-card"
+      data-testid="theorem-card"
+      data-primitive="slide-theorem-card"
       style={{
         backgroundColor: theme.colors.surface,
         borderColor: theme.colors.border,
         color: theme.colors.textPrimary,
         borderRadius: `${theme.radius.md}px`,
         fontFamily: theme.fonts.body,
+        fontSize: theme.textSizes.body,
+        ...style,
       }}
       className={`w-full border px-4 py-3 flex flex-col justify-between gap-2 overflow-hidden ${className}`}
     >
@@ -105,10 +87,10 @@ export function EditorialTheoremCard({
         <header className="flex items-baseline justify-between gap-3">
           <div className="flex items-baseline gap-2 min-w-0">
             <span
-              style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
-              className="text-[11px] font-semibold tracking-[0.12em] uppercase tabular-nums shrink-0"
+              style={{ color: theme.colors.accent, fontSize: theme.textSizes.figureLabel }}
+              className="font-semibold uppercase tabular-nums shrink-0"
             >
-              {kind} {number}
+              {[kind, number].filter(Boolean).join(' ')}
             </span>
             {title && (
               <>
@@ -117,7 +99,7 @@ export function EditorialTheoremCard({
                 </span>
                 <h3
                   style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.display }}
-                  className="text-[14.5px] font-semibold tracking-[-0.01em] truncate"
+                  className="font-semibold truncate"
                 >
                   {title}
                 </h3>
@@ -126,8 +108,8 @@ export function EditorialTheoremCard({
           </div>
           {proofSteps.length > 0 && (
             <span
-              style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
-              className="text-[10.5px] tabular-nums shrink-0"
+              style={{ color: theme.colors.textSecondary, fontSize: theme.textSizes.figureLabel }}
+              className="tabular-nums shrink-0"
             >
               {hasStepControl
                 ? `Chứng minh ${Math.min(effectiveStep, proofSteps.length)}/${proofSteps.length}`
@@ -142,7 +124,7 @@ export function EditorialTheoremCard({
             color: theme.colors.textPrimary,
             fontFamily: theme.fonts.display,
           }}
-          className="text-[13.5px] italic leading-[1.48] tracking-[-0.005em]"
+          className="italic leading-[1.48]"
         >
           {statement}
         </div>
@@ -157,7 +139,7 @@ export function EditorialTheoremCard({
             className="border px-3 py-1.5 text-center overflow-x-auto"
           >
             <div
-              className="text-[13px] [&_.katex-display]:my-0"
+              className="[&_.katex-display]:my-0"
               dangerouslySetInnerHTML={{ __html: renderedFormula.html }}
             />
           </div>
@@ -172,8 +154,12 @@ export function EditorialTheoremCard({
         >
           <div className="flex items-center justify-between">
             <span
-              style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.display }}
-              className="text-[11.5px] italic font-medium"
+              style={{
+                color: theme.colors.textSecondary,
+                fontFamily: theme.fonts.display,
+                fontSize: theme.textSizes.figureLabel,
+              }}
+              className="italic font-medium"
             >
               Chứng minh.
             </span>
@@ -198,15 +184,16 @@ export function EditorialTheoremCard({
                   style={{
                     backgroundColor: isCurrent ? theme.colors.accentSoft : 'transparent',
                     borderRadius: '4px',
+                    fontSize: theme.textSizes.label,
                   }}
-                  className="flex items-baseline gap-2 px-1.5 py-0.5 text-[11.5px] leading-[1.38]"
+                  className="flex items-baseline gap-2 px-1.5 py-0.5 leading-[1.4]"
                 >
                   <span
                     style={{
                       color: isCurrent ? theme.colors.accent : theme.colors.textSecondary,
                       fontFamily: theme.fonts.mono,
                     }}
-                    className="text-[10.5px] font-semibold tabular-nums shrink-0"
+                    className="font-semibold tabular-nums shrink-0"
                   >
                     ({stepNum})
                   </span>
@@ -223,9 +210,9 @@ export function EditorialTheoremCard({
               <span
                 style={{
                   color: allProofRevealed ? theme.colors.accent : theme.colors.textSecondary,
-                  fontFamily: theme.fonts.mono,
+                  fontSize: theme.textSizes.figureLabel,
                 }}
-                className="text-[10px] tracking-[0.14em] uppercase"
+                className="uppercase"
               >
                 Q.E.D.
               </span>
@@ -244,13 +231,5 @@ export function EditorialTheoremCard({
     </article>
   );
 
-  if (morphId) {
-    return (
-      <SlideMorphElement morphId={morphId} className="w-full">
-        {plate}
-      </SlideMorphElement>
-    );
-  }
-
-  return plate;
+  return <SlideMorph morphId={morphId}>{plate}</SlideMorph>;
 }

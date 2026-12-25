@@ -2,11 +2,11 @@ import { useMemo } from 'react';
 import {
   SlideThemeProvider,
   AnimationSequence,
-  CodeBlock,
+  SlideCodeBlock,
   DEFAULT_ANIMATION_ACCENT,
-  DiagramFrame,
+  SlideDiagramFrame,
   KineticText,
-  MathBlock,
+  SlideMathBlock,
   MotionBlock,
   MotionPathTrack,
   SvgPathDraw,
@@ -269,8 +269,8 @@ function AnimationSubject({
             }}
             className={`rounded-2xl px-8 py-6 ${tokens.cardClass}`}
           >
-            <MathBlock
-              formula="T(n) = a\,T\!\left(\frac{n}{b}\right) + f(n), \quad a \ge 1,\; b > 1"
+            <SlideMathBlock
+              latex="T(n) = a\,T\!\left(\frac{n}{b}\right) + f(n), \quad a \ge 1,\; b > 1"
               displayMode={true}
               equationNumber="(3.1)"
               className="text-[28px]"
@@ -445,8 +445,8 @@ function AnimationSubject({
                     <span className={tokens.mutedClass}>KaTeX Display</span>
                   </div>
 
-                  <MathBlock
-                    formula="T(n) = 2T\!\left(\frac{n}{2}\right) + \Theta(n \log n)"
+                  <SlideMathBlock
+                    latex="T(n) = 2T\!\left(\frac{n}{2}\right) + \Theta(n \log n)"
                     displayMode={true}
                     equationNumber="(2.4)"
                     className="text-[30px]"
@@ -590,7 +590,7 @@ function AnimationSubject({
           <div className="w-full max-w-[1100px] grid grid-cols-12 gap-7 items-center">
             {/* Left: SVG Geometry & Motion Path Lab */}
             <div className="col-span-6">
-              <DiagramFrame
+              <SlideDiagramFrame
                 aspectRatio="4/3"
                 figureNumber="Fig. 4.1"
                 caption={
@@ -771,10 +771,10 @@ function AnimationSubject({
                     </svg>
                   </MotionBlock>
                 )}
-              </DiagramFrame>
+              </SlideDiagramFrame>
             </div>
 
-            {/* Right: CodeBlock with live Algorithm Line Tracer */}
+            {/* Right: SlideCodeBlock with live Algorithm Line Tracer */}
             <div className="col-span-6">
               <MotionBlock
                 animation={animation === 'code-line-spotlight' ? 'appear' : animation}
@@ -783,15 +783,14 @@ function AnimationSubject({
                 active={trigger === 'hover' ? undefined : isActive}
                 replayKey={replayKey}
               >
-                <CodeBlock
+                <SlideCodeBlock
                   code={DEMO_CODE}
-                  filename="divide-and-conquer.ts"
+                  title="divide-and-conquer.ts"
                   language="typescript"
                   highlightLines={
                     CODE_SPOTLIGHT_RANGES[stepCycle % CODE_SPOTLIGHT_RANGES.length]
                   }
                   enableSpotlight={true}
-                  spotlightAccentColor={effectiveConfig.accentColor}
                   className={tokens.codeClass}
                   headerClassName={tokens.codeHeaderClass}
                 />
@@ -860,8 +859,8 @@ function AnimationSubject({
                   <span className={tokens.mutedClass}>GPU 60fps</span>
                 </div>
 
-                <MathBlock
-                  formula="\nabla_{\theta}\mathcal{L}(\theta) = \frac{1}{m}\sum_{i=1}^{m}\nabla_{\theta}\ell(f_{\theta}(x_i), y_i)"
+                <SlideMathBlock
+                  latex="\nabla_{\theta}\mathcal{L}(\theta) = \frac{1}{m}\sum_{i=1}^{m}\nabla_{\theta}\ell(f_{\theta}(x_i), y_i)"
                   displayMode={true}
                   className="text-[20px]"
                 />

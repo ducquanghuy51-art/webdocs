@@ -7,7 +7,8 @@ import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
 import type { PhysicsForceVector, PhysicsQuantityItem } from '../../../../core/types';
-import { EquationDerivation, FootnoteReferenceBar, type DerivationEquationRow } from '../../../../primitives';
+import { SlideEquationDerivation, FootnoteReferenceBar } from '../../../../primitives';
+import type { EquationStepItem } from '@webdocs/domain-visuals/contracts';
 import { computeForceVectorGeometry } from '../../shared/stem-geometry';
 import { SlideForceVector } from '../../../../domains/physics';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
@@ -22,7 +23,7 @@ export interface SlidePhysicsForceDiagramTemplateProps {
   readonly bodyLabel?: string;
   readonly vectors?: PhysicsForceVector[];
   readonly equationTitle?: string;
-  readonly equations?: DerivationEquationRow[];
+  readonly equations?: EquationStepItem[];
   readonly quantities?: PhysicsQuantityItem[];
   readonly sourceCitation?: string;
   readonly sectionTag?: string;
@@ -46,10 +47,10 @@ export const slidePhysicsForceDiagramSampleProps: Required<
   ],
   equationTitle: 'Phương trình Định luật II Newton theo hai trục',
   equations: [
-    { lhs: '\\sum F_y', operator: '=', rhs: 'N - P\\cos\\alpha = 0', reason: 'Cân bằng theo Oy' },
-    { lhs: 'F_{\\text{ms}}', operator: '=', rhs: '\\mu_k N = \\mu_k mg\\cos\\alpha', reason: 'Ma sát trượt' },
-    { lhs: 'm a_x', operator: '=', rhs: 'mg\\sin\\alpha - \\mu_k mg\\cos\\alpha', reason: 'Chiếu lên trục Ox' },
-    { lhs: 'a_x', operator: '=', rhs: 'g(\\sin 30^\\circ - 0.20\\cos 30^\\circ) \\approx 3.20\\;\\text{m/s}^2', reason: 'Kết quả SI', highlight: true },
+    { latex: '\\sum F_y &= N - P\\cos\\alpha = 0', detail: 'Cân bằng theo Oy' },
+    { latex: 'F_{\\text{ms}} &= \\mu_k N = \\mu_k mg\\cos\\alpha', detail: 'Ma sát trượt' },
+    { latex: 'm a_x &= mg\\sin\\alpha - \\mu_k mg\\cos\\alpha', detail: 'Chiếu lên trục Ox' },
+    { latex: 'a_x &= g(\\sin 30^\\circ - 0.20\\cos 30^\\circ) \\approx 3.20\\;\\text{m/s}^2', detail: 'Kết quả SI', emphasis: true },
   ],
   quantities: [
     { id: 'q1', symbol: 'm', name: 'Khối lượng vật', value: '5.0', unit: 'kg' },
@@ -233,7 +234,8 @@ export function SlidePhysicsForceDiagramTemplate(props: SlidePhysicsForceDiagram
             transition={{ duration: instant ? 0 : 0.52, delay: instant ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="col-span-6 flex flex-col gap-4"
           >
-            <EquationDerivation
+            <SlideEquationDerivation
+              style={{ fontSize: 'calc(var(--theme-size-code) - 4px)' }}
               title={merged.equationTitle}
               steps={merged.equations}
               stepSync

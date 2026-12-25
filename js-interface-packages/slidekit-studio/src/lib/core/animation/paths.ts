@@ -182,7 +182,7 @@ export function computeGridCascadeDelayMs(
 
 /**
  * Groups 1-based highlighted line numbers into sorted contiguous 0-based row bands
- * for smooth `code-line-spotlight` gliding inside `<CodeBlock />`.
+ * for smooth `code-line-spotlight` gliding inside `<SlideCodeBlock />`.
  */
 export function computeContiguousLineRanges(
   activeLines: Set<number>,

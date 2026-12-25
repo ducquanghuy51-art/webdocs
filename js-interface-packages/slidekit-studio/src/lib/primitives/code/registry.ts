@@ -1,11 +1,11 @@
-import type { CodeBlockProps } from './index';
+import type { SlideCodeBlockProps } from './index';
 import type { DiffCodeBlockProps, TerminalBlockProps } from '../../domains/code';
 import { escapeJsxString } from '../shared/escape-jsx';
 import type { PrimitiveRegistryEntry } from '../shared/types';
 
 export const codeBlockEntry: PrimitiveRegistryEntry<any> = {
   id: 'code-block',
-  componentName: 'CodeBlock',
+  componentName: 'SlideCodeBlock',
   title: 'Syntax Code Stage',
   category: 'core',
   origin: 'keynote',
@@ -15,7 +15,8 @@ export const codeBlockEntry: PrimitiveRegistryEntry<any> = {
   summary: 'Khối mã nguồn có tô màu cú pháp thuần TS, đánh số dòng tabular và thanh spotlight trượt spring theo bước.',
   tags: ['code', 'syntax', 'spotlight', 'step-sync', 'programming'],
   defaultProps: {
-    filename: 'binarySearch.ts',
+    title: 'binarySearch.ts',
+    caption: 'Mỗi vòng lặp thu khoảng tìm kiếm còn một nửa',
     language: 'typescript',
     highlightLines: '3-5',
     syntaxHighlight: true,
@@ -29,17 +30,17 @@ export const codeBlockEntry: PrimitiveRegistryEntry<any> = {
   }
   return -1;
 }`,
-  } satisfies CodeBlockProps,
-  buildJsxSnippet: (props: CodeBlockProps) =>
-    `<CodeBlock\n  filename="${escapeJsxString(props.filename ?? 'example.ts')}"\n  language="${
+  } satisfies SlideCodeBlockProps,
+  buildJsxSnippet: (props: SlideCodeBlockProps) =>
+    `<SlideCodeBlock\n  title="${escapeJsxString(props.title ?? 'example.ts')}"\n  language="${
       props.language ?? 'typescript'
     }"\n  highlightLines="${
       typeof props.highlightLines === 'string'
         ? props.highlightLines
         : (props.highlightLines ?? []).join(', ')
     }"\n  code={\`${props.code.replace(/`/g, '\\`')}\`}\n/>`,
-  buildMdxSnippet: (props: CodeBlockProps) =>
-    `<CodeBlock\n  filename="${escapeJsxString(props.filename ?? 'example.ts')}"\n  language="${
+  buildMdxSnippet: (props: SlideCodeBlockProps) =>
+    `<SlideCodeBlock\n  title="${escapeJsxString(props.title ?? 'example.ts')}"\n  language="${
       props.language ?? 'typescript'
     }"\n  code={\`${props.code.replace(/`/g, '\\`')}\`}\n/>`,
 };

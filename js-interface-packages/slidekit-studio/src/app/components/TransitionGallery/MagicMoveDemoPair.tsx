@@ -1,4 +1,4 @@
-import { MathBlock, SlideMorphElement } from '../../../lib';
+import { SlideMathBlock, SlideMorphElement } from '../../../lib';
 
 /**
  * Shared-element 2-slide showcase built specifically for Apple Keynote *Magic Move*
@@ -63,8 +63,8 @@ export function MagicMoveDemoSlideA() {
               Hệ thức truy hồi chuẩn
             </div>
             <div className="text-[22px] text-[#18181B]">
-              <MathBlock
-                formula="T(n) = a\,T\!\left(\frac{n}{b}\right) + f(n)"
+              <SlideMathBlock
+                latex="T(n) = a\,T\!\left(\frac{n}{b}\right) + f(n)"
                 displayMode={true}
               />
             </div>
@@ -172,8 +172,8 @@ export function MagicMoveDemoSlideB() {
                 Trường hợp cân bằng (Case 2 · Tổng mỗi tầng bằng nhau)
               </div>
               <div className="text-[26px] text-white">
-                <MathBlock
-                  formula="T(n) = 2\,T\!\left(\frac{n}{2}\right) + c\,n \;=\; \sum_{k=0}^{\log_2 n - 1} c\,n \;=\; \Theta(n \log n)"
+                <SlideMathBlock
+                  latex="T(n) = 2\,T\!\left(\frac{n}{2}\right) + c\,n \;=\; \sum_{k=0}^{\log_2 n - 1} c\,n \;=\; \Theta(n \log n)"
                   displayMode={true}
                 />
               </div>

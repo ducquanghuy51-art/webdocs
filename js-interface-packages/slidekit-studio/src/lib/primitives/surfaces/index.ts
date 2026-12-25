@@ -1,16 +1,4 @@
-export {
-  DiagramFrame,
-  type DiagramFrameProps,
-} from './DiagramFrame';
-export {
-  LiquidGlassPanel,
-  type LiquidGlassPanelProps,
-} from './LiquidGlassPanel';
-export {
-  BlueprintSpecSheet,
-  type BlueprintSpecSheetProps,
-} from './BlueprintSpecSheet';
-export {
-  EditorialTheoremCard,
-  type EditorialTheoremCardProps,
-} from './EditorialTheoremCard';
+export { SlideDiagramFrame, type SlideDiagramFrameProps } from './SlideDiagramFrame';
+export { SlideSurfaceCard, type SlideSurfaceCardProps } from './SlideSurfaceCard';
+export { SlideSpecSheet, type SlideSpecSheetProps } from './SlideSpecSheet';
+export { SlideTheoremCard, type SlideTheoremCardProps } from './SlideTheoremCard';

@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
-import { FootnoteReferenceBar, MathBlock } from '../../../../primitives';
+import { FootnoteReferenceBar, SlideMathBlock } from '../../../../primitives';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
 export interface SlidePropertyAxiomItem {
@@ -101,7 +101,7 @@ export function SlidePropertyAxiomsTemplate(props: SlidePropertyAxiomsTemplatePr
                 <div className="text-sm font-bold" style={{ color: 'var(--theme-accent)' }}>
                   {idx + 1}. {item.name}
                 </div>
-                <MathBlock formula={item.formula} displayMode={false} />
+                <SlideMathBlock latex={item.formula} displayMode={false} />
                 {item.note ? (
                   <p className="text-xs leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
                     {item.note}
