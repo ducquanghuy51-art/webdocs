@@ -6,8 +6,7 @@ import {
   type NuclearDecayCurveViewProps as BaseNuclearDecayCurveViewProps,
 } from '@webdocs/domain-visuals/physics';
 import {
-  useSlideDomainTheme,
-  useSlideDomainProgress,
+  useSlideDomainContext,
   type SlideDomainBaseProps,
 } from '../shared/theme';
 
@@ -23,13 +22,6 @@ export const SlideNuclearDecayCurve: React.FC<SlideNuclearDecayCurveProps> = ({
   step,
   ...rest
 }) => {
-  const progress = useSlideDomainProgress(animateOnStep, step);
-  const visualTheme = useSlideDomainTheme(theme);
-  return (
-    <BaseNuclearDecayCurveView
-      theme={visualTheme}
-      progress={progress}
-      {...rest}
-    />
-  );
+  const context = useSlideDomainContext(theme, animateOnStep, step);
+  return <BaseNuclearDecayCurveView {...context} {...rest} />;
 };

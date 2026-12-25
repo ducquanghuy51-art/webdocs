@@ -6,8 +6,7 @@ import {
   type GeometryCanvasViewProps as BaseGeometryCanvasViewProps,
 } from '@webdocs/domain-visuals/math';
 import {
-  useSlideDomainTheme,
-  useSlideDomainProgress,
+  useSlideDomainContext,
   type SlideDomainBaseProps,
 } from '../shared/theme';
 
@@ -19,13 +18,6 @@ export const SlideGeometryCanvas: React.FC<SlideGeometryCanvasProps> = ({
   step,
   ...rest
 }) => {
-  const progress = useSlideDomainProgress(animateOnStep, step);
-  const visualTheme = useSlideDomainTheme(theme);
-  return (
-    <BaseGeometryCanvasView
-      theme={visualTheme}
-      progress={progress}
-      {...rest}
-    />
-  );
+  const context = useSlideDomainContext(theme, animateOnStep, step);
+  return <BaseGeometryCanvasView {...context} {...rest} />;
 };

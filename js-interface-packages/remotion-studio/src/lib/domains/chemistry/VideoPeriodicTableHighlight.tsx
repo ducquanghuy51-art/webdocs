@@ -16,5 +16,5 @@ export const VideoPeriodicTableHighlight: React.FC<VideoPeriodicTableHighlightPr
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BasePeriodicTableHighlightView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BasePeriodicTableHighlightView {...ctx} {...rest} />;
 };

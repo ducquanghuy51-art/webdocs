@@ -6,6 +6,7 @@ Bốn theme chỉ được khai báo ở `sources/`. Nơi khác đọc qua `@web
 | --- | --- |
 | `contract.ts` | Kiểu, tên vai trò, giới hạn, phép kiểm |
 | `sources/<theme>.ts` | Màu, phông, góc, nét của một theme |
+| `tone-icons.ts` | Nét vẽ biểu tượng của năm sắc thái, chung cho hộp ghi chú ở ba studio |
 | `tuning.ts` | Phần ba studio được chỉnh, mỗi mục kèm lý do |
 | `resolve.ts` | Lấy theme đã chọn bản và áp tinh chỉnh |
 

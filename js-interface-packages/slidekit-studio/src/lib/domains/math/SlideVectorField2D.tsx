@@ -6,8 +6,7 @@ import {
   type VectorField2DViewProps as BaseVectorField2DViewProps,
 } from '@webdocs/domain-visuals/math';
 import {
-  useSlideDomainTheme,
-  useSlideDomainProgress,
+  useSlideDomainContext,
   type SlideDomainBaseProps,
 } from '../shared/theme';
 
@@ -19,13 +18,6 @@ export const SlideVectorField2D: React.FC<SlideVectorField2DProps> = ({
   step,
   ...rest
 }) => {
-  const progress = useSlideDomainProgress(animateOnStep, step);
-  const visualTheme = useSlideDomainTheme(theme);
-  return (
-    <BaseVectorField2DView
-      theme={visualTheme}
-      progress={progress}
-      {...rest}
-    />
-  );
+  const context = useSlideDomainContext(theme, animateOnStep, step);
+  return <BaseVectorField2DView {...context} {...rest} />;
 };

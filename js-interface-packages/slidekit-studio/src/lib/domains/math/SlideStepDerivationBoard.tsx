@@ -6,8 +6,7 @@ import {
   type StepDerivationBoardViewProps as BaseStepDerivationBoardViewProps,
 } from '@webdocs/domain-visuals/math';
 import {
-  useSlideDomainTheme,
-  useSlideDomainProgress,
+  useSlideDomainContext,
   type SlideDomainBaseProps,
 } from '../shared/theme';
 
@@ -19,13 +18,6 @@ export const SlideStepDerivationBoard: React.FC<SlideStepDerivationBoardProps> =
   step,
   ...rest
 }) => {
-  const progress = useSlideDomainProgress(animateOnStep, step);
-  const visualTheme = useSlideDomainTheme(theme);
-  return (
-    <BaseStepDerivationBoardView
-      theme={visualTheme}
-      progress={progress}
-      {...rest}
-    />
-  );
+  const context = useSlideDomainContext(theme, animateOnStep, step);
+  return <BaseStepDerivationBoardView {...context} {...rest} />;
 };

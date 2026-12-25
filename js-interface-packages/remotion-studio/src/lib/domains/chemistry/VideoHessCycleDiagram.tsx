@@ -27,11 +27,5 @@ export const VideoHessCycleDiagram: React.FC<VideoHessCycleDiagramProps> = ({
     progress,
     theme,
   });
-  return (
-    <BaseHessCycleDiagramView
-      {...rest}
-      progress={ctx.progress}
-      theme={ctx.theme}
-    />
-  );
+  return <BaseHessCycleDiagramView {...ctx} {...rest} />;
 };

@@ -16,5 +16,5 @@ export const VideoWaveInterference: React.FC<VideoWaveInterferenceProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseWaveInterferenceView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseWaveInterferenceView {...ctx} {...rest} />;
 };

@@ -6,8 +6,7 @@ import {
   type CodeWindowViewProps as BaseCodeWindowViewProps,
 } from '@webdocs/domain-visuals/code';
 import {
-  useSlideDomainTheme,
-  useSlideDomainProgress,
+  useSlideDomainContext,
   type SlideDomainBaseProps,
 } from '../shared/theme';
 
@@ -19,13 +18,6 @@ export const SlideCodeWindow: React.FC<SlideCodeWindowProps> = ({
   step,
   ...rest
 }) => {
-  const progress = useSlideDomainProgress(animateOnStep, step);
-  const visualTheme = useSlideDomainTheme(theme);
-  return (
-    <BaseCodeWindowView
-      theme={visualTheme}
-      progress={progress}
-      {...rest}
-    />
-  );
+  const context = useSlideDomainContext(theme, animateOnStep, step);
+  return <BaseCodeWindowView {...context} {...rest} />;
 };

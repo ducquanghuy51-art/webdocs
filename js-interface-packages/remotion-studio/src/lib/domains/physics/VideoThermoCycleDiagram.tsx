@@ -16,5 +16,5 @@ export const VideoThermoCycleDiagram: React.FC<VideoThermoCycleDiagramProps> = (
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseThermoCycleDiagramView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseThermoCycleDiagramView {...ctx} {...rest} />;
 };

@@ -27,11 +27,5 @@ export const VideoPieDonutChart: React.FC<VideoPieDonutChartProps> = ({
     progress,
     theme,
   });
-  return (
-    <BasePieDonutChartView
-      {...rest}
-      progress={ctx.progress}
-      theme={ctx.theme}
-    />
-  );
+  return <BasePieDonutChartView {...ctx} {...rest} />;
 };

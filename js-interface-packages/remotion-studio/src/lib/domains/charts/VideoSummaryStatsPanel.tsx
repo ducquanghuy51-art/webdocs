@@ -16,5 +16,5 @@ export const VideoSummaryStatsPanel: React.FC<VideoSummaryStatsPanelProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseSummaryStatsPanelView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseSummaryStatsPanelView {...ctx} {...rest} />;
 };

@@ -27,11 +27,5 @@ export const VideoNuclearDecayCurve: React.FC<VideoNuclearDecayCurveProps> = ({
     progress,
     theme,
   });
-  return (
-    <BaseNuclearDecayCurveView
-      {...rest}
-      progress={ctx.progress}
-      theme={ctx.theme}
-    />
-  );
+  return <BaseNuclearDecayCurveView {...ctx} {...rest} />;
 };

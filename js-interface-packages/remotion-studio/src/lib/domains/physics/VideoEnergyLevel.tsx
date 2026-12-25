@@ -16,5 +16,5 @@ export const VideoEnergyLevel: React.FC<VideoEnergyLevelProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseEnergyLevelView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseEnergyLevelView {...ctx} {...rest} />;
 };

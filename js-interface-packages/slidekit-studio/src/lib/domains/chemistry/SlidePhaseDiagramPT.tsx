@@ -6,8 +6,7 @@ import {
   type PhaseDiagramPTViewProps as BasePhaseDiagramPTViewProps,
 } from '@webdocs/domain-visuals/chemistry';
 import {
-  useSlideDomainTheme,
-  useSlideDomainProgress,
+  useSlideDomainContext,
   type SlideDomainBaseProps,
 } from '../shared/theme';
 
@@ -19,13 +18,6 @@ export const SlidePhaseDiagramPT: React.FC<SlidePhaseDiagramPTProps> = ({
   step,
   ...rest
 }) => {
-  const progress = useSlideDomainProgress(animateOnStep, step);
-  const visualTheme = useSlideDomainTheme(theme);
-  return (
-    <BasePhaseDiagramPTView
-      theme={visualTheme}
-      progress={progress}
-      {...rest}
-    />
-  );
+  const context = useSlideDomainContext(theme, animateOnStep, step);
+  return <BasePhaseDiagramPTView {...context} {...rest} />;
 };

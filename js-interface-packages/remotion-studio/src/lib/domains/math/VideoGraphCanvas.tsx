@@ -16,5 +16,5 @@ export const VideoGraphCanvas: React.FC<VideoGraphCanvasProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseGraphCanvasView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseGraphCanvasView {...ctx} {...rest} />;
 };

@@ -16,5 +16,5 @@ export const VideoOrbitalBox: React.FC<VideoOrbitalBoxProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseOrbitalBoxView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseOrbitalBoxView {...ctx} {...rest} />;
 };

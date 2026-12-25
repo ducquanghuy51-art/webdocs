@@ -27,11 +27,5 @@ export const VideoProbabilityTree: React.FC<VideoProbabilityTreeProps> = ({
     progress,
     theme,
   });
-  return (
-    <BaseProbabilityTreeView
-      {...rest}
-      progress={ctx.progress}
-      theme={ctx.theme}
-    />
-  );
+  return <BaseProbabilityTreeView {...ctx} {...rest} />;
 };
