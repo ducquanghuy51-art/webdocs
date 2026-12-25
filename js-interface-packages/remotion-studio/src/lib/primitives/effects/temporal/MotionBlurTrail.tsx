@@ -126,7 +126,7 @@ export const MotionBlurTrail: React.FC<MotionBlurTrailProps> = ({
     (_, idx) => effectiveGhosts - idx
   );
 
-  const chromaticColors = theme.effects.prismColors;
+  const chromaticColors = [theme.colors.accent, theme.colors.highlight];
 
   return (
     <div

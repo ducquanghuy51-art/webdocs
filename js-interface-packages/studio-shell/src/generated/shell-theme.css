@@ -1,0 +1,57 @@
+/* Sinh bởi scripts/sync-sources.mjs. Không sửa tay; sửa ở nguồn rồi chạy `npm run sync`. */
+.ws-shell {
+  color-scheme: light;
+  --ws-bg-app: #fafafa;
+  --ws-bg-surface: #ffffff;
+  --ws-bg-muted: #f0f0f3;
+  --ws-bg-code: #f5f5f7;
+  --ws-border: rgba(82, 82, 91, 0.24);
+  --ws-border-subtle: rgba(82, 82, 91, 0.12);
+  --ws-border-strong: #7b7b85;
+  --ws-ink: #18181b;
+  --ws-ink-2: #48484f;
+  --ws-ink-3: #52525b;
+  --ws-accent: #18181b;
+  --ws-accent-ink: #ffffff;
+  --ws-brand: #0369a1;
+  --ws-brand-soft: rgba(3, 105, 161, 0.07);
+  --ws-scrim: #09090b;
+  --ws-ok-ink: #0c6240;
+  --ws-ok-soft: rgba(12, 98, 64, 0.07);
+  --ws-ok-border: rgba(12, 98, 64, 0.4);
+  --ws-danger-ink: #af123c;
+  --ws-danger-soft: rgba(175, 18, 60, 0.07);
+  --ws-danger-border: rgba(175, 18, 60, 0.4);
+  --ws-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ws-font-mono: "Source Code Pro", ui-monospace, Consolas, monospace;
+  --ws-weight-strong: 600;
+  --ws-tracking-heading: -0.015em;
+  --ws-radius-sm: 8px;
+  --ws-radius-md: 10px;
+  --ws-radius-lg: 12px;
+}
+
+.ws-shell.ws-dark {
+  color-scheme: dark;
+  --ws-bg-app: #09090b;
+  --ws-bg-surface: #141418;
+  --ws-bg-muted: #1e1e24;
+  --ws-bg-code: #0f0f12;
+  --ws-border: rgba(161, 161, 170, 0.22);
+  --ws-border-subtle: rgba(161, 161, 170, 0.11);
+  --ws-border-strong: #76767f;
+  --ws-ink: #f4f4f5;
+  --ws-ink-2: #c4c4cc;
+  --ws-ink-3: #a1a1aa;
+  --ws-accent: #f4f4f5;
+  --ws-accent-ink: #09090b;
+  --ws-brand: #38bdf8;
+  --ws-brand-soft: rgba(56, 189, 248, 0.08);
+  --ws-scrim: #000000;
+  --ws-ok-ink: #2fde85;
+  --ws-ok-soft: rgba(47, 222, 133, 0.08);
+  --ws-ok-border: rgba(47, 222, 133, 0.4);
+  --ws-danger-ink: #fc7182;
+  --ws-danger-soft: rgba(252, 113, 130, 0.08);
+  --ws-danger-border: rgba(252, 113, 130, 0.4);
+}

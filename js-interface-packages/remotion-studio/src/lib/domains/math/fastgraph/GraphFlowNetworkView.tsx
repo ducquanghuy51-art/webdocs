@@ -99,7 +99,7 @@ export const GraphFlowNetworkView: React.FC<GraphFlowNetworkViewProps> = ({
           const cutColor = sSet.has(node.id)
             ? theme.colors.accent
             : tSet.has(node.id)
-              ? theme.colors.warning
+              ? theme.colors.tones.warning.ink
               : node.color;
           const cutBadge = sSet.has(node.id)
             ? 'S'

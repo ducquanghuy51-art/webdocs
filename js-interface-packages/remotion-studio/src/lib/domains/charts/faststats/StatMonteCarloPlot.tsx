@@ -104,8 +104,8 @@ export const StatMonteCarloPlot: React.FC<StatMonteCarloPlotProps> = ({
         y={36}
         fill={theme.colors.textPrimary}
         fontSize={22}
-        fontWeight={700}
-        fontFamily={theme.typography.fontFamily}
+        fontWeight={theme.fonts.displayWeight}
+        fontFamily={theme.fonts.display}
       >
         {title}
       </text>
@@ -134,7 +134,7 @@ export const StatMonteCarloPlot: React.FC<StatMonteCarloPlotProps> = ({
         y1={refY}
         x2={width - padRight}
         y2={refY}
-        stroke={theme.colors.success}
+        stroke={theme.colors.tones.success.ink}
         strokeWidth={2.2}
         strokeDasharray="7 5"
       />
@@ -142,10 +142,10 @@ export const StatMonteCarloPlot: React.FC<StatMonteCarloPlotProps> = ({
         x={width - padRight}
         y={refY - 10}
         textAnchor="end"
-        fill={theme.colors.success}
+        fill={theme.colors.tones.success.ink}
         fontSize={14}
-        fontWeight={700}
-        fontFamily={theme.typography.monoFamily}
+        fontWeight={600}
+        fontFamily={theme.fonts.mono}
       >
         {theoreticalLabel}: {theoreticalValue}
       </text>
@@ -167,7 +167,7 @@ export const StatMonteCarloPlot: React.FC<StatMonteCarloPlotProps> = ({
             cx={toX(visible.length - 1)}
             cy={toY(latest.value)}
             r={5.5}
-            fill={theme.colors.warning}
+            fill={theme.colors.tones.warning.ink}
             stroke={theme.colors.background}
             strokeWidth={2}
           />
@@ -185,7 +185,7 @@ export const StatMonteCarloPlot: React.FC<StatMonteCarloPlotProps> = ({
             y={padTop + plotH + 35}
             fill={theme.colors.textPrimary}
             fontSize={14}
-            fontFamily={theme.typography.monoFamily}
+            fontFamily={theme.fonts.mono}
           >
             N = {latest.n} · Ước lượng = {latest.value.toFixed(4)}
           </text>

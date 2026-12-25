@@ -151,7 +151,7 @@ describe("kiểu bài tập giống bản mẫu cũ", () => {
     const css = readFileSync("src/lib/book/themes/editorial/blocks.css", "utf8");
     for (const line of ["border-top: 3px double var(--control)", "border-bottom: 3px double var(--control)"]) {
       expect(original).toContain(line);
-      expect(css).toContain(line);
+      expect(css).toContain(line.replace("--control", "--theme-border-strong"));
     }
   });
 });

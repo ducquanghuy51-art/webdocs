@@ -42,7 +42,7 @@ export const DataTable: React.FC<DataTableProps> = ({
     border: `1px solid ${theme.colors.border}`,
     borderRadius: 12,
     overflow: 'hidden',
-    fontFamily: theme.typography.fontFamily,
+    fontFamily: theme.fonts.body,
     ...style,
   };
 
@@ -56,7 +56,7 @@ export const DataTable: React.FC<DataTableProps> = ({
 
   const baseCellStyle: React.CSSProperties = {
     padding: '18px 24px',
-    fontSize: Math.round(theme.typography.bodySize * 0.857),
+    fontSize: Math.round(theme.textSizes.body * 0.857),
     fontVariantNumeric: 'tabular-nums',
     boxSizing: 'border-box',
     overflow: 'hidden',
@@ -79,7 +79,7 @@ export const DataTable: React.FC<DataTableProps> = ({
                   flex: col.width ? undefined : 1,
                   width: col.width,
                   textAlign: col.align ?? 'left',
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: isHighlightedCol ? resolvedAccent : theme.colors.textPrimary,
                 }}
               >

@@ -6,7 +6,7 @@ import {
   type HeatmapMatrixViewProps as BaseHeatmapMatrixViewProps,
 } from '@webdocs/domain-visuals/charts';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -15,15 +15,16 @@ export type SlideHeatmapMatrixProps = Omit<BaseHeatmapMatrixViewProps, 'theme' |
   SlideDomainBaseProps;
 
 export const SlideHeatmapMatrix: React.FC<SlideHeatmapMatrixProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseHeatmapMatrixView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

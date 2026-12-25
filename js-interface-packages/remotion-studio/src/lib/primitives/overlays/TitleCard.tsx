@@ -123,14 +123,14 @@ export const TitleCard: React.FC<TitleCardProps> = ({
     (variant === 'editorial' || variant === 'split-hero' ? 'left' : 'center');
 
   const resolvedAccent = accentColor ?? theme.colors.accent;
-  const subtitleColor = accentColor ?? theme.colors.textMuted;
+  const subtitleColor = accentColor ?? theme.colors.textSecondary;
   const resolvedShowRule =
     showAccentRule ?? (variant !== 'centered' || Boolean(eyebrow));
 
-  const titleSize = Math.round(theme.typography.titleSize * typeScale);
-  const subtitleSize = Math.round(theme.typography.subtitleSize * typeScale);
-  const eyebrowSize = Math.max(15, Math.round(theme.typography.labelSize * uiScale));
-  const metaSize = Math.max(14, Math.round(theme.typography.captionSize * uiScale));
+  const titleSize = Math.round(theme.textSizes.display * typeScale);
+  const subtitleSize = Math.round(theme.textSizes.subtitle * typeScale);
+  const eyebrowSize = Math.max(15, Math.round(theme.textSizes.label * uiScale));
+  const metaSize = Math.max(14, Math.round(theme.textSizes.caption * uiScale));
   const chapterSize = Math.round(titleSize * (variant === 'split-hero' ? 1.05 : 1.25));
 
   const safeInsets = respectSafeArea
@@ -217,7 +217,7 @@ export const TitleCard: React.FC<TitleCardProps> = ({
 
   const eyebrowStyle: React.CSSProperties = {
     fontSize: eyebrowSize,
-    fontWeight: 700,
+    fontWeight: 600,
     letterSpacing: '0.14em',
     textTransform: 'uppercase',
     color: resolvedAccent,
@@ -226,9 +226,10 @@ export const TitleCard: React.FC<TitleCardProps> = ({
   };
 
   const titleStyle: React.CSSProperties = {
+    fontFamily: theme.fonts.display,
     fontSize: titleSize,
-    fontWeight: 700,
-    letterSpacing: theme.typography.letterSpacings.display,
+    fontWeight: theme.fonts.displayWeight,
+    letterSpacing: theme.letterSpacing.display,
     color: theme.colors.textPrimary,
     margin: 0,
     lineHeight: 1.18,
@@ -237,19 +238,19 @@ export const TitleCard: React.FC<TitleCardProps> = ({
 
   const subtitleStyle: React.CSSProperties = {
     fontSize: subtitleSize,
-    fontWeight: 500,
+    fontWeight: 400,
     color: subtitleColor,
     margin: 0,
-    lineHeight: theme.typography.lineHeights.body,
+    lineHeight: theme.lineHeights.body,
     textWrap: 'pretty',
-    maxWidth: `${theme.typography.measureMaxCh}ch`,
+    maxWidth: `${theme.measureCh}ch`,
   };
 
   const metaStyle: React.CSSProperties = {
     fontSize: metaSize,
     fontWeight: 600,
     letterSpacing: '0.04em',
-    color: theme.colors.textMuted,
+    color: theme.colors.textSecondary,
     margin: 0,
     lineHeight: 1.35,
   };
@@ -262,8 +263,8 @@ export const TitleCard: React.FC<TitleCardProps> = ({
       data-title-accent-rule="true"
       style={{
         width: ruleWidthPx,
-        height: Math.max(3, Math.round(theme.layout.strokeBold * uiScale)),
-        borderRadius: theme.layout.radiusSm,
+        height: Math.max(3, Math.round(theme.stroke.emphasis * uiScale)),
+        borderRadius: theme.radius.sm,
         background: `linear-gradient(90deg, ${resolvedAccent}, ${toRgba(resolvedAccent, 0.35)})`,
         transform: `scaleX(${ruleProgress.toFixed(3)})`,
         transformOrigin: effectiveAlign === 'center' ? 'center' : 'left center',
@@ -287,9 +288,9 @@ export const TitleCard: React.FC<TitleCardProps> = ({
             display: 'flex',
             alignItems: 'center',
             gap: Math.round(16 * uiScale),
-            fontFamily: theme.typography.monoFamily,
+            fontFamily: theme.fonts.mono,
             fontSize: Math.round(chapterSize * 0.62),
-            fontWeight: 800,
+            fontWeight: 600,
             letterSpacing: '0.08em',
             color: toRgba(resolvedAccent, 0.88),
             lineHeight: 1,
@@ -387,9 +388,9 @@ export const TitleCard: React.FC<TitleCardProps> = ({
             style={{
               minWidth: Math.round(140 * uiScale),
               padding: `${Math.round(22 * uiScale)}px ${Math.round(28 * uiScale)}px`,
-              borderRadius: theme.layout.radiusLg,
+              borderRadius: theme.radius.lg,
               backgroundColor: toRgba(resolvedAccent, 0.14),
-              border: `${theme.layout.strokeThin}px solid ${toRgba(resolvedAccent, 0.42)}`,
+              border: `${theme.stroke.axis}px solid ${toRgba(resolvedAccent, 0.42)}`,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -400,9 +401,9 @@ export const TitleCard: React.FC<TitleCardProps> = ({
           >
             <span
               style={{
-                fontFamily: theme.typography.monoFamily,
+                fontFamily: theme.fonts.mono,
                 fontSize: Math.round(chapterSize * 0.72),
-                fontWeight: 800,
+                fontWeight: 600,
                 color: resolvedAccent,
                 lineHeight: 1,
               }}
@@ -422,7 +423,7 @@ export const TitleCard: React.FC<TitleCardProps> = ({
         sheen={!capabilities.reducedMotion}
         sheenMode="impulse"
         delayFrames={resolvedDelay}
-        borderRadius={Math.round(theme.layout.radiusLg * 1.4)}
+        borderRadius={Math.round(theme.radius.lg * 1.4)}
         padding={Math.round(44 * uiScale)}
         borderColor={
           accentColor ? toRgba(accentColor, 0.34) : undefined
@@ -463,7 +464,7 @@ export const TitleCard: React.FC<TitleCardProps> = ({
     paddingBottom: safeInsets.bottom,
     paddingLeft: padLeft,
     paddingRight: padRight,
-    fontFamily: theme.typography.fontFamily,
+    fontFamily: theme.fonts.body,
     boxSizing: 'border-box',
     ...style,
   };

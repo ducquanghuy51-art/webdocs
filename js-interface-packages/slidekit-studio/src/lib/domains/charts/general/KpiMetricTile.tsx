@@ -4,9 +4,8 @@ import { useMemo } from 'react';
 import { MotionBlock } from '../../../primitives/animation/MotionBlock';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
 import { useSlideStep } from '../../../core/state/StepContext';
-import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
+import { useSlideTheme } from '../../../core/tokens';
 import type { KpiMetricItem } from '../../../primitives/shared/charts/types';
-import type { PrimitiveSurface } from '../../../primitives/shared/types';
 import {
   buildMonotoneSplinePath,
   formatMetricValue,
@@ -15,8 +14,6 @@ import {
 export interface KpiMetricTileProps {
   /** One to four KPI metric items arranged in a clean single-elevation horizontal strip. */
   items: KpiMetricItem[];
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Renders numerals immediately without odometer roll for print/PDF export. */
@@ -72,14 +69,13 @@ function MiniSparkline({
  */
 export function KpiMetricTile({
   items,
-  surface = 'editorial',
   morphId,
   printMode: printModeProp,
   className = '',
 }: KpiMetricTileProps) {
   const { printMode: contextPrintMode } = useSlideStep();
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   const colsClass =
     items.length <= 1
@@ -94,13 +90,12 @@ export function KpiMetricTile({
     <div
       data-testid="kpi-metric-tile"
       data-primitive="kpi-metric-tile"
-      data-surface={tokens.surface}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border overflow-hidden grid ${colsClass} divide-x ${className}`}
     >
@@ -112,30 +107,30 @@ export function KpiMetricTile({
 
         const trendColor =
           item.trend === 'up'
-            ? tokens.positive
+            ? theme.colors.tones.success.ink
             : item.trend === 'down'
-              ? tokens.negative
-              : tokens.inkMuted;
+              ? theme.colors.tones.danger.ink
+              : theme.colors.textSecondary;
 
         const trendGlyph =
           item.trend === 'up' ? '▲' : item.trend === 'down' ? '▼' : '—';
 
         const sparkColor = item.highlight
-          ? tokens.accent
-          : tokens.seriesPalette[idx % tokens.seriesPalette.length];
+          ? theme.colors.accent
+          : theme.colors.series[idx % theme.colors.series.length];
 
         return (
           <div
             key={item.id}
             style={{
-              borderColor: tokens.border,
-              backgroundColor: item.highlight ? tokens.accentSoft : 'transparent',
+              borderColor: theme.colors.border,
+              backgroundColor: item.highlight ? theme.colors.accentSoft : 'transparent',
             }}
             className="px-5 py-4 flex flex-col justify-between gap-2 min-w-0"
           >
             <div className="flex items-start justify-between gap-2">
               <span
-                style={{ color: tokens.inkSecondary }}
+                style={{ color: theme.colors.textSecondary }}
                 className="text-[12px] font-medium leading-snug truncate"
               >
                 {item.label}
@@ -148,8 +143,8 @@ export function KpiMetricTile({
             <div className="flex items-baseline gap-2.5 flex-wrap">
               <div
                 style={{
-                  color: item.highlight ? tokens.accent : tokens.inkPrimary,
-                  fontFamily: tokens.fontMono,
+                  color: item.highlight ? theme.colors.accent : theme.colors.textPrimary,
+                  fontFamily: theme.fonts.mono,
                 }}
                 className="text-[28px] font-bold tracking-[-0.03em] leading-none tabular-nums"
               >
@@ -165,7 +160,7 @@ export function KpiMetricTile({
 
               {item.delta && (
                 <span
-                  style={{ color: trendColor, fontFamily: tokens.fontMono }}
+                  style={{ color: trendColor, fontFamily: theme.fonts.mono }}
                   className="inline-flex items-center gap-1 text-[11.5px] font-semibold tabular-nums whitespace-nowrap"
                 >
                   <span aria-hidden="true" className="text-[9px]">
@@ -177,7 +172,7 @@ export function KpiMetricTile({
             </div>
 
             {item.caption && (
-              <div style={{ color: tokens.inkMuted }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
                 {item.caption}
               </div>
             )}

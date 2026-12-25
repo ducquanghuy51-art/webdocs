@@ -207,7 +207,7 @@ export default function App() {
                 })),
             propsPanel: activeDomainMeta ? (
               <div className="space-y-3 text-xs">
-                <div className="font-bold text-sm">Video{activeDomainMeta.baseName}</div>
+                <div className="font-semibold text-sm">Video{activeDomainMeta.baseName}</div>
                 <div className="text-slate-500">
                   {activeDomainMeta.domainLabelVi} · {activeDomainMeta.computePackages.join(', ')}
                 </div>
@@ -218,7 +218,7 @@ export default function App() {
               </div>
             ) : (
               <div className="space-y-3 text-xs">
-                <div className="font-bold text-sm">{activeItem.name}</div>
+                <div className="font-semibold text-sm">{activeItem.name}</div>
                 <div className="text-slate-500">{activeItem.subgroupLabel} · {activeItem.packageName}</div>
                 <div className="font-mono text-[11px] text-slate-600">
                   {activeItem.filePath}

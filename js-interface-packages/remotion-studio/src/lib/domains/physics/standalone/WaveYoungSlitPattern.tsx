@@ -147,7 +147,7 @@ export const WaveYoungSlitPattern: React.FC<WaveYoungSlitPatternProps> = ({
   const rayColor =
     mode === 'monochromatic'
       ? `rgb(${monoRgb[0]}, ${monoRgb[1]}, ${monoRgb[2]})`
-      : theme.colors.warning;
+      : theme.colors.tones.warning.ink;
 
   const isBright = Math.abs(clampedOrder - Math.round(clampedOrder)) < 0.18;
 
@@ -161,7 +161,7 @@ export const WaveYoungSlitPattern: React.FC<WaveYoungSlitPatternProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -185,15 +185,15 @@ export const WaveYoungSlitPattern: React.FC<WaveYoungSlitPatternProps> = ({
       <SvgLatex latex="S_2" x={slitX - 28} y={s2Y} fontSize={21} color={theme.colors.textPrimary} halo={halo} />
 
       {/* Slit separation bracket a */}
-      <line x1={slitX - 66} y1={s1Y} x2={slitX - 66} y2={s2Y} stroke={theme.colors.textMuted} strokeWidth={1.8} />
-      <line x1={slitX - 73} y1={s1Y} x2={slitX - 59} y2={s1Y} stroke={theme.colors.textMuted} strokeWidth={1.8} />
-      <line x1={slitX - 73} y1={s2Y} x2={slitX - 59} y2={s2Y} stroke={theme.colors.textMuted} strokeWidth={1.8} />
+      <line x1={slitX - 66} y1={s1Y} x2={slitX - 66} y2={s2Y} stroke={theme.colors.textSecondary} strokeWidth={1.8} />
+      <line x1={slitX - 73} y1={s1Y} x2={slitX - 59} y2={s1Y} stroke={theme.colors.textSecondary} strokeWidth={1.8} />
+      <line x1={slitX - 73} y1={s2Y} x2={slitX - 59} y2={s2Y} stroke={theme.colors.textSecondary} strokeWidth={1.8} />
       <SvgLatex latex="a" x={slitX - 84} y={midY} fontSize={21} color={theme.colors.textSecondary} halo={halo} />
 
       {/* Distance D bracket */}
-      <line x1={slitX} y1={height - 46} x2={screenX} y2={height - 46} stroke={theme.colors.textMuted} strokeWidth={1.8} />
-      <line x1={slitX} y1={height - 54} x2={slitX} y2={height - 38} stroke={theme.colors.textMuted} strokeWidth={1.8} />
-      <line x1={screenX} y1={height - 54} x2={screenX} y2={height - 38} stroke={theme.colors.textMuted} strokeWidth={1.8} />
+      <line x1={slitX} y1={height - 46} x2={screenX} y2={height - 46} stroke={theme.colors.textSecondary} strokeWidth={1.8} />
+      <line x1={slitX} y1={height - 54} x2={slitX} y2={height - 38} stroke={theme.colors.textSecondary} strokeWidth={1.8} />
+      <line x1={screenX} y1={height - 54} x2={screenX} y2={height - 38} stroke={theme.colors.textSecondary} strokeWidth={1.8} />
       <SvgLatex
         latex={`D = ${screenDistanceM.toFixed(1)}\\,\\text{m}`}
         x={(slitX + screenX) / 2}
@@ -205,7 +205,7 @@ export const WaveYoungSlitPattern: React.FC<WaveYoungSlitPatternProps> = ({
 
       {/* Observation screen axis E */}
       <line x1={screenX} y1={bandTop} x2={screenX} y2={bandTop + bandH} stroke={theme.colors.axis} strokeWidth={3} />
-      <SvgLatex latex="O" x={screenX - 18} y={midY + 20} fontSize={20} color={theme.colors.textMuted} halo={halo} />
+      <SvgLatex latex="O" x={screenX - 18} y={midY + 20} fontSize={20} color={theme.colors.textSecondary} halo={halo} />
       <SvgLatex latex="E" x={screenX} y={bandTop - 22} fontSize={22} color={theme.colors.textPrimary} />
 
       {/* Coherent rays S1->M and S2->M */}
@@ -226,7 +226,7 @@ export const WaveYoungSlitPattern: React.FC<WaveYoungSlitPatternProps> = ({
         cx={screenX}
         cy={probeY}
         r={6.5}
-        fill={isBright ? theme.colors.success : theme.colors.warning}
+        fill={isBright ? theme.colors.tones.success.ink : theme.colors.tones.warning.ink}
         stroke={theme.colors.background}
         strokeWidth={2}
       />
@@ -246,7 +246,7 @@ export const WaveYoungSlitPattern: React.FC<WaveYoungSlitPatternProps> = ({
         width={bandW}
         height={bandH}
         rx={8}
-        fill={theme.colors.surfaceCode}
+        fill={theme.colors.codeBackground}
         stroke={theme.colors.border}
         strokeWidth={2}
       />
@@ -265,7 +265,7 @@ export const WaveYoungSlitPattern: React.FC<WaveYoungSlitPatternProps> = ({
               y1={yk}
               x2={bandLeft + bandW + 10}
               y2={yk}
-              stroke={theme.colors.textMuted}
+              stroke={theme.colors.textSecondary}
               strokeWidth={1.8}
             />
             <SvgLatex
@@ -273,7 +273,7 @@ export const WaveYoungSlitPattern: React.FC<WaveYoungSlitPatternProps> = ({
               x={bandLeft + bandW + 28}
               y={yk}
               fontSize={18}
-              color={k === 0 ? theme.colors.textPrimary : theme.colors.textMuted}
+              color={k === 0 ? theme.colors.textPrimary : theme.colors.textSecondary}
             />
           </g>
         );

@@ -80,7 +80,7 @@ export const ChemReactionEquation: React.FC<ChemReactionEquationProps> = ({
     justifyContent: 'center',
     flexWrap: 'wrap',
     gap: 20,
-    fontFamily: theme.typography.fontFamily,
+    fontFamily: theme.fonts.body,
     ...style,
   };
 
@@ -91,7 +91,7 @@ export const ChemReactionEquation: React.FC<ChemReactionEquationProps> = ({
           <Latex
             latex="+"
             fontSize={fontSize * 0.85}
-            color={theme.colors.textMuted}
+            color={theme.colors.textSecondary}
           />
         )}
         <span
@@ -107,7 +107,7 @@ export const ChemReactionEquation: React.FC<ChemReactionEquationProps> = ({
               <Latex
                 latex={item.oxidationNumber}
                 fontSize={Math.round(fontSize * 0.46)}
-                color={theme.colors.warning}
+                color={theme.colors.tones.warning.ink}
               />
             </Fade>
           )}
@@ -142,14 +142,14 @@ export const ChemReactionEquation: React.FC<ChemReactionEquationProps> = ({
               <Latex
                 latex="\downarrow"
                 fontSize={Math.round(fontSize * 0.72)}
-                color={theme.colors.warning}
+                color={theme.colors.tones.warning.ink}
               />
             )}
             {item.gas && (
               <Latex
                 latex="\uparrow"
                 fontSize={Math.round(fontSize * 0.72)}
-                color={theme.colors.success}
+                color={theme.colors.tones.success.ink}
               />
             )}
           </span>
@@ -234,7 +234,7 @@ export const ChemReactionEquation: React.FC<ChemReactionEquationProps> = ({
                 <Latex
                   latex={conditionLatex}
                   fontSize={Math.round(fontSize * 0.55)}
-                  color={theme.colors.warning}
+                  color={theme.colors.tones.warning.ink}
                 />
               </Fade>
             )}
@@ -253,13 +253,13 @@ export const ChemReactionEquation: React.FC<ChemReactionEquationProps> = ({
                   padding: '6px 14px',
                   borderRadius: 10,
                   backgroundColor: theme.colors.surfaceElevated,
-                  border: `1.5px solid ${isExothermic ? theme.colors.danger : theme.colors.accent}`,
+                  border: `1.5px solid ${isExothermic ? theme.colors.tones.danger.ink : theme.colors.accent}`,
                 }}
               >
                 <Latex
                   latex={enthalpyLatex}
                   fontSize={Math.round(fontSize * 0.58)}
-                  color={isExothermic ? theme.colors.danger : theme.colors.accent}
+                  color={isExothermic ? theme.colors.tones.danger.ink : theme.colors.accent}
                 />
               </div>
             </Fade>
@@ -286,7 +286,7 @@ export const ChemReactionEquation: React.FC<ChemReactionEquationProps> = ({
                 const toSp = products[st.toSpeciesIdx];
                 if (!fromSp || !toSp) return null;
                 const isOxidation = st.electronDeltaLabel.includes('-');
-                const stepCol = isOxidation ? theme.colors.danger : theme.colors.success;
+                const stepCol = isOxidation ? theme.colors.tones.danger.ink : theme.colors.tones.success.ink;
                 return (
                   <div
                     key={`ox-${sIdx}`}
@@ -301,7 +301,7 @@ export const ChemReactionEquation: React.FC<ChemReactionEquationProps> = ({
                       <Latex
                         latex={`(${st.multiplier})`}
                         fontSize={Math.round(fontSize * 0.45)}
-                        color={theme.colors.warning}
+                        color={theme.colors.tones.warning.ink}
                       />
                     )}
                   </div>

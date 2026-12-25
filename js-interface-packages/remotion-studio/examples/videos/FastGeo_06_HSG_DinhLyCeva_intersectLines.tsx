@@ -32,7 +32,7 @@ export const HSG_CEVA_DURATION_FRAMES = 270;
 
 const CevaScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const A = createPoint('A', 0, 0);
@@ -81,7 +81,7 @@ const CevaScene: React.FC = () => {
             <GeoLine line={model.BE} color={palette[1]} strokeWidth={2.6} delayFrames={42} durationFrames={28} label="BE" />
             <GeoLine line={model.CF} color={palette[2]} strokeWidth={2.6} delayFrames={50} durationFrames={28} label="CF" />
             {Object.entries({A: model.A, B: model.B, C: model.C, D: model.D, E: model.E, F: model.F, P: model.P}).map(([label, at]) => (
-              <GeoPoint key={label} at={at} label={label} color={label === 'P' ? theme.colors.success : theme.colors.textPrimary} radius={label === 'P' ? 7 : 5} delayFrames={label === 'P' ? 78 : 54} />
+              <GeoPoint key={label} at={at} label={label} color={label === 'P' ? theme.colors.tones.success.ink : theme.colors.textPrimary} radius={label === 'P' ? 7 : 5} delayFrames={label === 'P' ? 78 : 54} />
             ))}
           </GeometryCanvas>
         </Fade>
@@ -90,9 +90,9 @@ const CevaScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 24, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={24} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={132} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 17, lineHeight: 1.7}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 17, lineHeight: 1.7}}>
               <div>HSG · Ceva thuận và đảo · tính toán bằng fastgeo-ver-2</div>
-              <strong style={{color: model.concurrent ? theme.colors.success : theme.colors.danger}}>
+              <strong style={{color: model.concurrent ? theme.colors.tones.success.ink : theme.colors.tones.danger.ink}}>
                 BD/DC · CE/EA · AF/FB = {model.product.toFixed(6)}
               </strong>
               <div>AD ∩ BE = P({model.P.x.toFixed(2)}, {model.P.y.toFixed(2)})</div>

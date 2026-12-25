@@ -200,7 +200,7 @@ export const MechInclinedPlaneRig: React.FC<MechInclinedPlaneRigProps> = ({
             y1={0}
             x2={0}
             y2={10}
-            stroke={theme.colors.textMuted}
+            stroke={theme.colors.textSecondary}
             strokeWidth={1.5}
             strokeOpacity={0.45}
           />
@@ -232,7 +232,7 @@ export const MechInclinedPlaneRig: React.FC<MechInclinedPlaneRigProps> = ({
       <polyline
         points={`${bx - 16},${by} ${bx - 16},${by - 16} ${bx},${by - 16}`}
         fill="none"
-        stroke={theme.colors.textMuted}
+        stroke={theme.colors.textSecondary}
         strokeWidth={1.8}
       />
 
@@ -301,7 +301,7 @@ export const MechInclinedPlaneRig: React.FC<MechInclinedPlaneRigProps> = ({
             width={hangSize}
             height={hangSize}
             rx={6}
-            fill={theme.colors.warning}
+            fill={theme.colors.tones.warning.ink}
           />
           {hangingMassLabel && (
             <SvgLatex
@@ -349,7 +349,7 @@ export const MechInclinedPlaneRig: React.FC<MechInclinedPlaneRigProps> = ({
             y1={pTip.y}
             x2={pxTip.x}
             y2={pxTip.y}
-            stroke={theme.colors.textMuted}
+            stroke={theme.colors.textSecondary}
             strokeWidth={2}
             strokeDasharray="6 5"
           />
@@ -358,64 +358,64 @@ export const MechInclinedPlaneRig: React.FC<MechInclinedPlaneRigProps> = ({
             y1={pTip.y}
             x2={pyTip.x}
             y2={pyTip.y}
-            stroke={theme.colors.textMuted}
+            stroke={theme.colors.textSecondary}
             strokeWidth={2}
             strokeDasharray="6 5"
           />
 
           {/* Px and Py component arrows */}
-          {renderVector(blockCx, blockCy, pxTip.x, pxTip.y, theme.colors.warning, 3.2, 11)}
+          {renderVector(blockCx, blockCy, pxTip.x, pxTip.y, theme.colors.tones.warning.ink, 3.2, 11)}
           <SvgLatex
             latex="\vec{P}_x"
             x={pxTip.x - tx * 22 + nx * 16}
             y={pxTip.y - ty * 22 + ny * 16}
             fontSize={20}
-            color={theme.colors.warning}
+            color={theme.colors.tones.warning.ink}
             halo={halo}
           />
 
-          {renderVector(blockCx, blockCy, pyTip.x, pyTip.y, theme.colors.warning, 3.2, 11)}
+          {renderVector(blockCx, blockCy, pyTip.x, pyTip.y, theme.colors.tones.warning.ink, 3.2, 11)}
           <SvgLatex
             latex="\vec{P}_y"
             x={pyTip.x - nx * 22 + tx * 20}
             y={pyTip.y - ny * 22 + ty * 20}
             fontSize={20}
-            color={theme.colors.warning}
+            color={theme.colors.tones.warning.ink}
             halo={halo}
           />
 
           {/* Gravity P */}
-          {renderVector(blockCx, blockCy, pTip.x, pTip.y, theme.colors.danger, 4.2, 13)}
+          {renderVector(blockCx, blockCy, pTip.x, pTip.y, theme.colors.tones.danger.ink, 4.2, 13)}
           <SvgLatex
             latex="\vec{P}"
             x={pTip.x + 18}
             y={pTip.y + 8}
             fontSize={24}
-            color={theme.colors.danger}
+            color={theme.colors.tones.danger.ink}
             halo={halo}
           />
 
           {/* Normal force N */}
-          {renderVector(blockCx, blockCy, nTip.x, nTip.y, theme.colors.success, 4.2, 13)}
+          {renderVector(blockCx, blockCy, nTip.x, nTip.y, theme.colors.tones.success.ink, 4.2, 13)}
           <SvgLatex
             latex="\vec{N}"
             x={nTip.x + nx * 24 - 14}
             y={nTip.y + ny * 24}
             fontSize={24}
-            color={theme.colors.success}
+            color={theme.colors.tones.success.ink}
             halo={halo}
           />
 
           {/* Optional friction force Fms */}
           {mu > 0 && fmsLen > 8 && (
             <>
-              {renderVector(blockCx, blockCy, fmsTip.x, fmsTip.y, theme.colors.seriesPalette[1] ?? theme.colors.accent, 3.8, 12)}
+              {renderVector(blockCx, blockCy, fmsTip.x, fmsTip.y, theme.colors.series[1] ?? theme.colors.accent, 3.8, 12)}
               <SvgLatex
                 latex="\vec{F}_{ms}"
                 x={fmsTip.x + tx * 20 + nx * 18}
                 y={fmsTip.y + ty * 20 + ny * 18}
                 fontSize={21}
-                color={theme.colors.seriesPalette[1] ?? theme.colors.accent}
+                color={theme.colors.series[1] ?? theme.colors.accent}
                 halo={halo}
               />
             </>
@@ -462,7 +462,7 @@ export const MechInclinedPlaneRig: React.FC<MechInclinedPlaneRigProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >

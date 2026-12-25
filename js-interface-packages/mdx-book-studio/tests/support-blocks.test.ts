@@ -187,7 +187,7 @@ describe("kiểu cạm bẫy giống bản mẫu cũ", () => {
     const original = readFileSync("src/app/reference/original-blocks.css", "utf8");
     const css = readFileSync("src/lib/book/themes/editorial/blocks.css", "utf8");
     expect(original).toContain("border-left: 4px double var(--accent)");
-    expect(css).toContain("border-left: 4px double var(--accent)");
+    expect(css).toContain("border-left: 4px double var(--theme-accent)");
     expect(original).toContain("☞");
     expect(css).toContain("☞");
   });

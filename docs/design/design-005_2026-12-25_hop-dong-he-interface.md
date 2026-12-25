@@ -1,7 +1,7 @@
 # Hợp đồng hệ interface: theme, hình, template, layout, primitives
 
 - **Ngày:** 2026-12-25
-- **Trạng thái:** Hợp đồng đã có mã; các studio chưa chuyển sang
+- **Trạng thái:** Hợp đồng đã khóa (2026-12-25), đã có mã; các studio chưa chuyển sang. Đổi hợp đồng phải qua người điều phối plan-087
 - **Sản phẩm:** `js-interface-packages` (`scene-renderer`, `domain-visuals` và ba studio)
 - **Tiền nhiệm (Trước đó):** [guide-008](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) · [design-003](design-003_2026-12-21_hien-phap-thiet-ke-toi-thuong-48-domain-visuals-ba-studio.md)
 - **Kế nhiệm (Tiếp theo):** [plan-087](../plans/plan-087_2026-12-25_chuan-hoa-he-interface-ba-studio.md)
@@ -191,7 +191,7 @@ Hình lấy dữ liệu từ gói tính toán thì thay `data` bằng `engine` v
 **Sức chứa và mẫu**
 
 - `capacity` khai cho `title`, `subtitle` và mọi trường có chữ, kể cả trường tùy chọn. Danh sách khai cả `items` lẫn `characters`; `code` khai `lines`. Công thức và hình tự co nên không khai.
-- Mẫu `longest` có đủ trường tùy chọn và nằm trong 20% cuối của mỗi khoảng sức chứa; `shortest` nằm trong 20% đầu. Ba mẫu không được giống nhau.
+- Mẫu `longest` có đủ trường tùy chọn và nằm trong 20% cuối của mỗi khoảng sức chứa; `shortest` nằm trong 20% đầu. Danh sách có khoảng hẹp (dưới 6 mức) phải chạm đúng hai đầu. Ba mẫu không được giống nhau.
 - `rules.steps` của slide là một số, hoặc một hàm nhận props khi số bước theo dữ liệu: `steps: ({ proofSteps }) => proofSteps.length`.
 
 **Cách dùng thật hiện nay**
@@ -277,7 +277,7 @@ Tên dành sẵn: Slide `visual`; Sách `notations`, `conditions`, `visual`, `eq
 | --- | --- | --- | --- | --- | --- |
 | Video | `analogy`, `concept` | `formalModel` → `concept` | `mappings[].formal` → `mappings[].concept`; công thức vẫn nằm trong `$…$` | `analogy`, `mappings`, `visual` | – |
 | Slide | `analogy`, `concept` | `kicker` → `eyebrow`; `analogyTitle` → `analogy.title`; `analogyDescription` → `analogy.detail`; `formalTitle` → `concept.title`; `formalDescription` → `concept.detail`; `formalFormula` → `formulaLatex`; `footerNote` → `footer` | `mappings[]` như bên | `title`, `mappings`, `theme` | – |
-| Sách | `analogy`, `concept` | `formalModel` → `concept` | – | `analogy` | – |
+| Sách | `analogy`, `concept` | `formalModel` → `concept` | `formalModel` là LaTeX trần → bọc trong `$…$` | `analogy` | – |
 
 Tên dành sẵn: Video `formulaLatex`; Slide `visual`; Sách `formulaLatex`, `mappings`, `visual`.
 
@@ -286,7 +286,7 @@ Tên dành sẵn: Video `formulaLatex`; Slide `visual`; Sách `formulaLatex`, `m
 | Studio | Bắt buộc | Đổi tên | Chuyển đổi giá trị | Giữ nguyên | Bỏ |
 | --- | --- | --- | --- | --- | --- |
 | Video | `quote` | `contextTag` → `context` | – | `quote`, `author`, `source`, `takeaways` | – |
-| Slide | `quote` | `kicker` → `eyebrow`; `contextNote` → `context` | – | `quote`, `author`, `source`, `theme` | – |
+| Slide | `quote` | `kicker` → `eyebrow`; `contextNote` → `context` | – | `quote`, `author`, `source`, `theme`; template này không có `title`, `subtitle` | – |
 | Sách | `quote` | – | – | `quote`, `author`, `source` | – |
 
 Tên dành sẵn: Slide `takeaways`; Sách `context`, `takeaways`.
@@ -442,7 +442,7 @@ Tên dành sẵn: Video `specs`; Sách `specs`.
 | Studio | Bắt buộc | Đổi tên | Chuyển đổi giá trị | Giữ nguyên | Bỏ |
 | --- | --- | --- | --- | --- | --- |
 | Video | `formulaLatex` | `expression` → `formulaLatex`; `domain` → `domainLatex`; `extrema` → `keyPoints` | `expression`, `domain`: chữ Unicode → LaTeX (`x³/3` → `\frac{x^3}{3}`) | – | – |
-| Slide | một trong `variationTable`, `plot`, `fastCalcExpression` | `formulaTitle` → `headings.formulaParts`; `equationTag` → `equationNumber`; `sourceCitation` → `source` | `plot.keyPoints` → `plot.points`; `formulaTerms[]`: `label` → `title`, `description` → `detail`, `colorIndex` → `seriesIndex` | `eyebrow`, `sectionCode`, `title`, `subtitle`, `plot`, `fastCalcExpression`, `variationTable`, `formulaParts`, `formulaTerms`, `sectionTag`, `theme` | – |
+| Slide | một trong `variationTable`, `plot`, `fastCalcExpression` | `formulaTitle` → `headings.formulaParts`; `equationTag` → `equationNumber`; `sourceCitation` → `source` | `plot.keyPoints` → `plot.points`; `formulaTerms[]`: `label` → `title`, `description` → `detail`, `colorIndex` → `seriesIndex` và cộng 1 (cũ đếm từ 0, mới từ 1 đến 6) | `eyebrow`, `sectionCode`, `title`, `subtitle`, `plot`, `fastCalcExpression`, `variationTable`, `formulaParts`, `formulaTerms`, `sectionTag`, `theme` | – |
 | Sách | `formulaLatex` | `expression` → `formulaLatex` | `expression`: chữ Unicode → LaTeX | – | – |
 
 Tên dành sẵn: Video `notations`, `variationTable`, `visual`; Slide `formulaLatex`, `domainLatex`, `keyPoints`, `notations`, `visual`; Sách `domainLatex`, `keyPoints`, `notations`, `variationTable`, `visual`.
@@ -788,4 +788,22 @@ Dòng 93, hiện nay:
 
 ````md
   - Kèm hồ sơ `slide<PurposePascal>Profile` đủ 9 phần, đạt `validateTemplateProfile`; dữ liệu mẫu ở `samples`, đoạn MDX và JSX ở `docs`.
+````
+
+### 8.4. Theme trong hai AGENTS.md
+
+Bốn theme nay chỉ khai báo ở `@webdocs/scene-renderer/theme`, nên các câu nhắc tên preset và thư mục đã xóa cần thay. Dòng `-` là hiện nay, dòng `+` là đề xuất.
+
+Remotion Studio, quy tắc "Theming động qua `useVideoTheme()`": thay cụm "với preset `DARK_THEME` / `LIGHT_THEME`" bằng "`<VideoThemeProvider theme="editorial | modern | blueprint | chalkboard">`, giá trị lấy từ `@webdocs/scene-renderer/theme`".
+
+SlideKit Studio:
+
+````diff
+-- Mỗi `purpose` là **1 component thuần duy nhất** (`Slide<Name>Template.tsx`) đọc theme hiện hoạt từ `useSlideTheme()` và CSS custom properties `--slide-*` (`buildSlideThemeCssVars(activeId)`), tương thích đồng bộ cả **4 `CanonicalThemeId`**: `editorial`, `modern`, `blueprint`, `chalkboard`.
++- Mỗi `purpose` là **1 component thuần duy nhất** (`Slide<Name>Template.tsx`) đọc theme hiện hoạt từ `useSlideTheme()` và CSS custom properties `--theme-*` (`themeCssVars(theme)` từ `@webdocs/scene-renderer/theme`, nguồn màu và phông duy nhất), tương thích đồng bộ cả **4 `CanonicalThemeId`**: `editorial`, `modern`, `blueprint`, `chalkboard`.
+-      slide/                    # Ngăn đặc thù Slide (5 tiểu-ngăn phân nhóm sâu: stage, navigation, compiler, themes, templates)
++      slide/                    # Ngăn đặc thù Slide (4 tiểu-ngăn phân nhóm sâu: stage, navigation, compiler, templates)
+-        themes/                 # 4 CanonicalThemeId: editorial/, modern/, blueprint/, chalkboard/
+-  - Đọc `useSlideTheme()` và áp dụng `buildSlideThemeCssVars(activeId)` cùng CSS custom properties `var(--slide-*)` để hỗ trợ cả 4 theme chuẩn (`editorial`, `modern`, `blueprint`, `chalkboard`).
++  - Đọc `useSlideTheme(props.theme)`, bọc slide trong `SlideThemeProvider` và áp dụng `themeCssVars(theme)` cùng CSS custom properties `var(--theme-*)` để hỗ trợ cả 4 theme chuẩn (`editorial`, `modern`, `blueprint`, `chalkboard`).
 ````

@@ -50,8 +50,8 @@ export const VideoStepBadge: React.FC<VideoStepBadgeProps> = ({
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.layout.spacing.s5,
-    fontFamily: theme.typography.fontFamily,
+    gap: theme.spacing[24],
+    fontFamily: theme.fonts.body,
     ...style,
   };
 
@@ -62,7 +62,7 @@ export const VideoStepBadge: React.FC<VideoStepBadgeProps> = ({
     backgroundColor: resolvedAccent,
     color: theme.colors.textOnAccent,
     fontSize: Math.round(size * 0.45),
-    fontWeight: 700,
+    fontWeight: 600,
     fontVariantNumeric: 'tabular-nums',
     display: 'flex',
     alignItems: 'center',
@@ -72,18 +72,18 @@ export const VideoStepBadge: React.FC<VideoStepBadgeProps> = ({
   };
 
   const labelStyle: React.CSSProperties = {
-    fontSize: theme.typography.subtitleSize,
-    fontWeight: 700,
+    fontSize: theme.textSizes.subtitle,
+    fontWeight: 600,
     color: theme.colors.textPrimary,
     lineHeight: 1.2,
   };
 
   const descStyle: React.CSSProperties = {
-    fontSize: Math.round(theme.typography.bodySize * 0.857),
-    fontWeight: 500,
-    color: theme.colors.textMuted,
+    fontSize: Math.round(theme.textSizes.body * 0.857),
+    fontWeight: 400,
+    color: theme.colors.textSecondary,
     marginTop: 6,
-    lineHeight: theme.typography.lineHeightRatio,
+    lineHeight: theme.lineHeights.body,
   };
 
   return (

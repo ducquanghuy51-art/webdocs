@@ -53,7 +53,7 @@ export const GenChemBohrAtom: React.FC<GenChemBohrAtomProps> = ({
   const theme = useVideoTheme();
   const {reducedMotion} = useRenderCapabilities();
   const resolvedNucleusColor = nucleusColor ?? theme.colors.accent;
-  const resolvedElectronColor = electronColor ?? theme.colors.warning;
+  const resolvedElectronColor = electronColor ?? theme.colors.tones.warning.ink;
   const frame = useSafeFrame();
   const {fps} = useSafeVideoConfig();
 
@@ -101,7 +101,7 @@ export const GenChemBohrAtom: React.FC<GenChemBohrAtomProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -175,13 +175,13 @@ export const GenChemBohrAtom: React.FC<GenChemBohrAtomProps> = ({
             const ang = -Math.PI / 4 + k * 0.45 + 0.5 * t;
             return (
               <g key={`cap-${k}`} opacity={0.35 + 0.65 * ionProgress}>
-                <circle cx={rNow * Math.cos(ang)} cy={rNow * Math.sin(ang)} r={10} fill={theme.colors.success} />
+                <circle cx={rNow * Math.cos(ang)} cy={rNow * Math.sin(ang)} r={10} fill={theme.colors.tones.success.ink} />
                 <circle
                   cx={rNow * Math.cos(ang)}
                   cy={rNow * Math.sin(ang)}
                   r={15}
                   fill="none"
-                  stroke={theme.colors.success}
+                  stroke={theme.colors.tones.success.ink}
                   strokeWidth={2}
                 />
               </g>
@@ -230,17 +230,17 @@ export const GenChemBohrAtom: React.FC<GenChemBohrAtomProps> = ({
                   y1={rFrom * Math.sin(jAng)}
                   x2={jx}
                   y2={jy}
-                  stroke={theme.colors.danger}
+                  stroke={theme.colors.tones.danger.ink}
                   strokeWidth={2.5}
                   strokeDasharray="4 4"
                 />
-                <circle cx={jx} cy={jy} r={10} fill={theme.colors.danger} />
+                <circle cx={jx} cy={jy} r={10} fill={theme.colors.tones.danger.ink} />
                 {wavePts.length > 2 && (
                   <g>
                     <polyline
                       points={wavePts.join(' ')}
                       fill="none"
-                      stroke={theme.colors.danger}
+                      stroke={theme.colors.tones.danger.ink}
                       strokeWidth={2.4}
                     />
                     {photonProg > 0.6 && (
@@ -249,7 +249,7 @@ export const GenChemBohrAtom: React.FC<GenChemBohrAtomProps> = ({
                         x={rTo * Math.cos(jAng) + 104}
                         y={rTo * Math.sin(jAng) - 10}
                         fontSize={18}
-                        color={theme.colors.danger}
+                        color={theme.colors.tones.danger.ink}
                         halo
                       />
                     )}

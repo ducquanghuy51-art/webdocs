@@ -3,8 +3,8 @@
 import type { CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
 import { EditorialTheoremCard, FootnoteReferenceBar, MathBlock } from '../../../../primitives';
 import { FastSceneView, computeFastGeoFigure } from '../../../../compute';
@@ -99,150 +99,148 @@ export function buildSlideTheoremProofJsx(props: SlideTheoremProofTemplateProps)
 }
 
 export function SlideTheoremProofTemplate(props: SlideTheoremProofTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReduced = Boolean(useReducedMotion());
   const { printMode } = useSlideStep();
   const instant = prefersReduced || printMode;
 
   const merged = { ...slideTheoremProofSampleProps, ...props };
-  const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
-  const surfaceKind = activeId === 'editorial' ? 'editorial' : activeId === 'blueprint' ? 'blueprint' : 'kinetic';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={`${merged.theoremKind} ${merged.theoremNumber}`}
-      style={{
-        ...cssVars,
-        backgroundColor: 'var(--slide-bg)',
-        color: 'var(--slide-text)',
-      }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[42px] pb-[34px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <header
-        className="flex items-baseline justify-between border-b pb-3"
-        style={{ borderColor: 'var(--slide-border)' }}
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={`${merged.theoremKind} ${merged.theoremNumber}`}
+        style={{
+          ...cssVars,
+          backgroundColor: 'var(--theme-background)',
+          color: 'var(--theme-text-primary)',
+          fontFamily: 'var(--theme-font-body)',
+        }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[42px] pb-[34px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
       >
-        <span
-          className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em]"
-          style={{ color: 'var(--slide-accent)' }}
+        <header
+          className="flex items-baseline justify-between border-b pb-3"
+          style={{ borderColor: 'var(--theme-border)' }}
         >
-          {merged.eyebrow}
-        </span>
-        <span
-          className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
-          style={{ color: 'var(--slide-muted)' }}
-        >
-          {merged.sectionCode}
-        </span>
-      </header>
-
-      <div className="grid grid-cols-12 gap-8 items-start flex-1 py-5">
-        <motion.div
-          initial={instant ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: instant ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="col-span-8"
-        >
-          <EditorialTheoremCard
-            kind={merged.theoremKind}
-            number={merged.theoremNumber}
-            title={merged.theoremTitle}
-            statement={merged.statement}
-            formula={merged.formula}
-            proofSteps={merged.proofSteps}
-            showQed
-            stepSync
-            surface={surfaceKind}
-            printMode={printMode}
-          />
-        </motion.div>
-
-        <motion.aside
-          initial={instant ? false : { opacity: 0, x: 14 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: instant ? 0 : 0.52, delay: instant ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="col-span-4 border-l pl-7 flex flex-col gap-4"
-          style={{ borderColor: 'var(--slide-border)' }}
-        >
-          <div
-            className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em]"
-            style={{ color: 'var(--slide-accent)' }}
+          <span
+            className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em]"
+            style={{ color: 'var(--theme-accent)' }}
           >
-            {merged.marginHeading}
-          </div>
+            {merged.eyebrow}
+          </span>
+          <span
+            className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
+            style={{ color: 'var(--theme-text-secondary)' }}
+          >
+            {merged.sectionCode}
+          </span>
+        </header>
 
-          {props.fastGeoPreset && (
+        <div className="grid grid-cols-12 gap-8 items-start flex-1 py-5">
+          <motion.div
+            initial={instant ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: instant ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="col-span-8"
+          >
+            <EditorialTheoremCard
+              kind={merged.theoremKind}
+              number={merged.theoremNumber}
+              title={merged.theoremTitle}
+              statement={merged.statement}
+              formula={merged.formula}
+              proofSteps={merged.proofSteps}
+              showQed
+              stepSync
+              printMode={printMode}
+            />
+          </motion.div>
+
+          <motion.aside
+            initial={instant ? false : { opacity: 0, x: 14 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: instant ? 0 : 0.52, delay: instant ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="col-span-4 border-l pl-7 flex flex-col gap-4"
+            style={{ borderColor: 'var(--theme-border)' }}
+          >
             <div
-              className="w-full h-[180px] rounded border p-2"
-              style={{
-                backgroundColor: 'var(--slide-surface)',
-                borderColor: 'var(--slide-border)',
-              }}
+              className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em]"
+              style={{ color: 'var(--theme-accent)' }}
             >
-              <FastSceneView
-                ariaLabel={`${merged.theoremKind} ${merged.theoremNumber} figure`}
-                render={() =>
-                  computeFastGeoFigure({
-                    preset: props.fastGeoPreset,
-                    stepIndex: props.fastGeoStepIndex ?? 3,
-                    width: 340,
-                    height: 164,
-                    style: ctxTheme.legacyStyle,
-                  }).svg
-                }
-              />
+              {merged.marginHeading}
             </div>
-          )}
 
-          <div className="flex flex-col divide-y" style={{ borderColor: 'var(--slide-border)' }}>
-            {merged.marginNotes.map((note) => (
+            {props.fastGeoPreset && (
               <div
-                key={note.id}
-                className="py-3.5 first:pt-0 flex flex-col gap-1.5"
-                style={{ borderColor: 'var(--slide-border)' }}
+                className="w-full h-[180px] rounded border p-2"
+                style={{
+                  backgroundColor: 'var(--theme-surface)',
+                  borderColor: 'var(--theme-border)',
+                }}
               >
-                <span
-                  className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em]"
-                  style={{ color: 'var(--slide-accent)' }}
-                >
-                  {note.tag}
-                </span>
-                <h3
-                  className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[16px] font-semibold leading-snug`}
-                  style={{ color: 'var(--slide-text)' }}
-                >
-                  {note.title}
-                </h3>
-                <p className="font-sans text-[13px] leading-[1.55]" style={{ color: 'var(--slide-muted)' }}>
-                  {note.detail}
-                </p>
-                {note.latex && (
-                  <div className="mt-1">
-                    <MathBlock
-                      formula={note.latex}
-                      displayMode={false}
-                      surface={surfaceKind}
-                      className="text-[12.5px]"
-                    />
-                  </div>
-                )}
+                <FastSceneView
+                  ariaLabel={`${merged.theoremKind} ${merged.theoremNumber} figure`}
+                  render={() =>
+                    computeFastGeoFigure({
+                      preset: props.fastGeoPreset,
+                      stepIndex: props.fastGeoStepIndex ?? 3,
+                      width: 340,
+                      height: 164,
+                      theme: activeId,
+                    }).svg
+                  }
+                />
               </div>
-            ))}
-          </div>
-        </motion.aside>
-      </div>
+            )}
 
-      <FootnoteReferenceBar
-        surface={surfaceKind}
-        sectionTag={merged.sectionTag}
-        references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
-      />
-    </section>
+            <div className="flex flex-col divide-y" style={{ borderColor: 'var(--theme-border)' }}>
+              {merged.marginNotes.map((note) => (
+                <div
+                  key={note.id}
+                  className="py-3.5 first:pt-0 flex flex-col gap-1.5"
+                  style={{ borderColor: 'var(--theme-border)' }}
+                >
+                  <span
+                    className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em]"
+                    style={{ color: 'var(--theme-accent)' }}
+                  >
+                    {note.tag}
+                  </span>
+                  <h3
+                    className="font-display text-[16px] font-semibold leading-snug"
+                    style={{ color: 'var(--theme-text-primary)' }}
+                  >
+                    {note.title}
+                  </h3>
+                  <p className="font-sans text-[13px] leading-[1.55]" style={{ color: 'var(--theme-text-secondary)' }}>
+                    {note.detail}
+                  </p>
+                  {note.latex && (
+                    <div className="mt-1">
+                      <MathBlock
+                        formula={note.latex}
+                        displayMode={false}
+                        className="text-[12.5px]"
+                      />
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </motion.aside>
+        </div>
+
+        <FootnoteReferenceBar
+          sectionTag={merged.sectionTag}
+          references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
+        />
+      </section>
+    </SlideThemeProvider>
   );
 }

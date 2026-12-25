@@ -8,7 +8,6 @@ export const mediaMaskFrameEntry: PrimitiveRegistryEntry<any> = {
   title: 'Keynote Masked Media',
   category: 'media',
   origin: 'keynote',
-  recommendedSurfaces: ['editorial', 'kinetic', 'blueprint'],
   supportsStepSync: false,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -19,14 +18,11 @@ export const mediaMaskFrameEntry: PrimitiveRegistryEntry<any> = {
     aspectRatio: '16/9',
     caption: 'Hình minh họa mặt cắt sóng giao thoa chuẩn hóa',
     credit: 'SlideKit Studio',
-    surface: 'editorial',
   } satisfies MediaMaskFrameProps,
   buildJsxSnippet: (props: MediaMaskFrameProps) =>
     `<MediaMaskFrame\n  shape="${props.shape ?? 'rounded'}"\n  aspectRatio="${String(
       props.aspectRatio ?? '16/9',
-    )}"\n  caption="${escapeJsxString(props.caption ?? '')}"\n  surface="${
-      props.surface ?? 'editorial'
-    }"\n>\n  {/* Ảnh hoặc đồ họa SVG */}\n</MediaMaskFrame>`,
+    )}"\n  caption="${escapeJsxString(props.caption ?? '')}"\n>\n  {/* Ảnh hoặc đồ họa SVG */}\n</MediaMaskFrame>`,
   buildMdxSnippet: (props: MediaMaskFrameProps) =>
     `<MediaMaskFrame shape="${props.shape ?? 'rounded'}" caption="${escapeJsxString(
       props.caption ?? '',
@@ -39,7 +35,6 @@ export const deviceMockupFrameEntry: PrimitiveRegistryEntry<any> = {
   title: 'Minimalist Device Frame',
   category: 'media',
   origin: 'keynote',
-  recommendedSurfaces: ['kinetic', 'blueprint', 'editorial'],
   supportsStepSync: false,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -49,13 +44,12 @@ export const deviceMockupFrameEntry: PrimitiveRegistryEntry<any> = {
     device: 'browser',
     title: 'studio.slidekit.dev/preview',
     meta: '1280×720',
-    surface: 'kinetic',
     children: null,
   } satisfies DeviceMockupFrameProps,
   buildJsxSnippet: (props: DeviceMockupFrameProps) =>
     `<DeviceMockupFrame\n  device="${props.device ?? 'browser'}"\n  title="${escapeJsxString(
       props.title ?? 'app.slidekit.dev',
-    )}"\n  surface="${props.surface ?? 'kinetic'}"\n>\n  {/* Giao diện sản phẩm */}\n</DeviceMockupFrame>`,
+    )}"\n>\n  {/* Giao diện sản phẩm */}\n</DeviceMockupFrame>`,
   buildMdxSnippet: (props: DeviceMockupFrameProps) =>
     `<DeviceMockupFrame device="${props.device ?? 'browser'}" title="${escapeJsxString(
       props.title ?? 'app.slidekit.dev',
@@ -68,7 +62,6 @@ export const beforeAfterCompareEntry: PrimitiveRegistryEntry<any> = {
   title: 'Split Comparison Lens',
   category: 'media',
   origin: 'keynote',
-  recommendedSurfaces: ['editorial', 'kinetic', 'blueprint'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -79,7 +72,6 @@ export const beforeAfterCompareEntry: PrimitiveRegistryEntry<any> = {
     beforeLabel: 'Trước (FP32)',
     afterLabel: 'Sau (INT8)',
     initialPosition: 50,
-    surface: 'editorial',
     before: null,
     after: null,
   } satisfies BeforeAfterCompareProps,

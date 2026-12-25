@@ -12,11 +12,11 @@ import {
   type ReaderViewId,
   type TextSizeId,
 } from "./preferences.ts";
-import { isClassicThemeId, type ClassicThemeId } from "../tokens/classic-theme-tokens.ts";
+import { isReadingMode, type ReadingMode } from "../tokens/index.ts";
 
 export interface ReaderPreferences {
   /** `null`: người đọc chưa chọn, dùng mặc định của web. */
-  theme: ClassicThemeId | null;
+  theme: ReadingMode | null;
   textSize: TextSizeId | null;
   /** `null`: chưa chọn, đọc bằng cách cuộn. */
   view: ReaderViewId | null;
@@ -40,7 +40,7 @@ function load(): ReaderPreferences {
   const textSize = stored(PREFERENCE_KEYS.textSize);
   const view = stored(PREFERENCE_KEYS.view);
   return {
-    theme: isClassicThemeId(theme) ? theme : null,
+    theme: isReadingMode(theme) ? theme : null,
     textSize: isTextSizeId(textSize) ? textSize : null,
     view: isReaderViewId(view) ? view : null,
   };

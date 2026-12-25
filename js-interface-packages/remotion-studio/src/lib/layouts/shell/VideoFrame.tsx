@@ -125,7 +125,7 @@ export const VideoFrame: React.FC<VideoFrameProps> = ({
   const resolvedPad =
     padding ?? Math.round((stage.isPortrait ? 32 : 48) * uiScale);
   const resolvedGap =
-    gap ?? resolveSpacing(theme, stage.isPortrait ? 's4' : 's5', density, uiScale);
+    gap ?? resolveSpacing(theme, stage.isPortrait ? 16 : 24, density, uiScale);
 
   const hasValidSlides =
     typeof slideNumber === 'number' &&
@@ -136,18 +136,18 @@ export const VideoFrame: React.FC<VideoFrameProps> = ({
     ? clampLayoutValue(slideNumber / totalSlides, 0, 1)
     : 0;
 
-  const headingSize = Math.round(theme.typography.headingSize * typeScale * 0.86);
+  const headingSize = Math.round(theme.textSizes.title * typeScale * 0.86);
   const subtitleSize = Math.max(
     18,
-    Math.round(theme.typography.bodySize * typeScale * 0.92)
+    Math.round(theme.textSizes.body * typeScale * 0.92)
   );
   const kickerSize = Math.max(
     14,
-    Math.round(theme.typography.captionSize * uiScale * 0.95)
+    Math.round(theme.textSizes.caption * uiScale * 0.95)
   );
   const captionSize = Math.max(
     14,
-    Math.round(theme.typography.captionSize * uiScale)
+    Math.round(theme.textSizes.caption * uiScale)
   );
   const badgeSize = Math.round(52 * uiScale);
 
@@ -198,13 +198,13 @@ export const VideoFrame: React.FC<VideoFrameProps> = ({
               minWidth: badgeSize,
               height: badgeSize,
               padding: `0 ${Math.round(12 * uiScale)}px`,
-              borderRadius: theme.layout.radiusMd,
+              borderRadius: theme.radius.md,
               backgroundColor: toRgba(resolvedAccent, 0.16),
-              border: `${Math.max(1.5, theme.layout.strokeThin)}px solid ${toRgba(resolvedAccent, 0.52)}`,
+              border: `${Math.max(1.5, theme.stroke.axis)}px solid ${toRgba(resolvedAccent, 0.52)}`,
               color: resolvedAccent,
-              fontFamily: theme.typography.monoFamily,
+              fontFamily: theme.fonts.mono,
               fontSize: Math.round(badgeSize * 0.44),
-              fontWeight: 800,
+              fontWeight: 600,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -227,7 +227,7 @@ export const VideoFrame: React.FC<VideoFrameProps> = ({
             <div
               style={{
                 fontSize: kickerSize,
-                fontWeight: 700,
+                fontWeight: 600,
                 letterSpacing: '0.13em',
                 textTransform: 'uppercase',
                 color: resolvedAccent,
@@ -240,9 +240,10 @@ export const VideoFrame: React.FC<VideoFrameProps> = ({
           {title && (
             <h2
               style={{
+                fontFamily: theme.fonts.display,
                 margin: 0,
                 fontSize: headingSize,
-                fontWeight: 700,
+                fontWeight: theme.fonts.displayWeight,
                 letterSpacing: '-0.02em',
                 color: theme.colors.textPrimary,
                 lineHeight: 1.18,
@@ -257,7 +258,7 @@ export const VideoFrame: React.FC<VideoFrameProps> = ({
               style={{
                 margin: 0,
                 fontSize: subtitleSize,
-                fontWeight: 500,
+                fontWeight: 400,
                 color: theme.colors.textSecondary,
                 lineHeight: 1.35,
                 textWrap: 'pretty',
@@ -283,11 +284,11 @@ export const VideoFrame: React.FC<VideoFrameProps> = ({
             <div
               data-slide-counter={slideCounterText}
               style={{
-                fontFamily: theme.typography.monoFamily,
+                fontFamily: theme.fonts.mono,
                 fontSize: captionSize,
-                fontWeight: 700,
+                fontWeight: 600,
                 padding: `${Math.round(6 * uiScale)}px ${Math.round(14 * uiScale)}px`,
-                borderRadius: theme.layout.radiusSm,
+                borderRadius: theme.radius.sm,
                 backgroundColor: theme.colors.surfaceElevated,
                 border: `1px solid ${theme.colors.border}`,
                 color: theme.colors.textSecondary,
@@ -337,7 +338,7 @@ export const VideoFrame: React.FC<VideoFrameProps> = ({
             justifyContent: 'space-between',
             gap: Math.round(16 * uiScale),
             fontSize: captionSize,
-            color: theme.colors.textMuted,
+            color: theme.colors.textSecondary,
           }}
         >
           <div style={{minWidth: 0}}>{footerLeft}</div>
@@ -393,7 +394,7 @@ export const VideoFrame: React.FC<VideoFrameProps> = ({
             display: 'flex',
             flexDirection: 'column',
             gap: resolvedGap,
-            fontFamily: theme.typography.fontFamily,
+            fontFamily: theme.fonts.body,
             boxSizing: 'border-box',
             ...style,
           }}

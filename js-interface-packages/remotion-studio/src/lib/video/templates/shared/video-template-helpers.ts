@@ -147,11 +147,11 @@ export function resolveTemplateTypeScale(
   const scale = Math.max(0.62, Math.min(1, Math.min(stage.width / 1920, stage.height / 1080)));
   return {
     scale,
-    heroStat: Math.round(Math.min(72, theme.typography.titleSize * 0.75) * scale),
-    sectionDisplay: Math.round(Math.min(112, theme.typography.titleSize * 1.15) * scale),
-    cardHeading: Math.round(Math.min(32, theme.typography.headingSize * 0.56) * scale),
-    body: Math.round(Math.min(24, theme.typography.bodySize * 0.85) * scale),
-    caption: Math.max(13, Math.round(Math.min(18, theme.typography.captionSize * 0.82) * scale)),
+    heroStat: Math.round(Math.min(72, theme.textSizes.display * 0.75) * scale),
+    sectionDisplay: Math.round(Math.min(112, theme.textSizes.display * 1.15) * scale),
+    cardHeading: Math.round(Math.min(32, theme.textSizes.title * 0.56) * scale),
+    body: Math.round(Math.min(24, theme.textSizes.body * 0.85) * scale),
+    caption: Math.max(13, Math.round(Math.min(18, theme.textSizes.caption * 0.82) * scale)),
     svgMaxH: Math.round(160 * scale),
   };
 }

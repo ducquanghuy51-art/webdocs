@@ -26,7 +26,7 @@ export const OLY_DESARGUES_DURATION_FRAMES = 230;
 
 const OlyDesarguesScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const O = createPoint('O', -2.8, 2.2);
@@ -78,14 +78,14 @@ const OlyDesarguesScene: React.FC = () => {
       left={
         <Fade inFrames={12}>
           <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa định lý Desargues bằng fastgeo">
-            <GeoSegment from={model.O} to={model.A1} color={theme.colors.textMuted} dashed strokeWidth={1.5} delayFrames={6} durationFrames={20} />
-            <GeoSegment from={model.O} to={model.B1} color={theme.colors.textMuted} dashed strokeWidth={1.5} delayFrames={8} durationFrames={20} />
-            <GeoSegment from={model.O} to={model.C1} color={theme.colors.textMuted} dashed strokeWidth={1.5} delayFrames={10} durationFrames={20} />
+            <GeoSegment from={model.O} to={model.A1} color={theme.colors.textSecondary} dashed strokeWidth={1.5} delayFrames={6} durationFrames={20} />
+            <GeoSegment from={model.O} to={model.B1} color={theme.colors.textSecondary} dashed strokeWidth={1.5} delayFrames={8} durationFrames={20} />
+            <GeoSegment from={model.O} to={model.C1} color={theme.colors.textSecondary} dashed strokeWidth={1.5} delayFrames={10} durationFrames={20} />
             <GeoPolygon triangle={model.tri1} stroke={palette[0]} strokeWidth={2.5} delayFrames={14} durationFrames={22} />
             <GeoPolygon triangle={model.tri2} stroke={palette[2]} strokeWidth={2.5} delayFrames={22} durationFrames={22} />
             <GeoLine line={model.axis} color={palette[1]} strokeWidth={2.6} delayFrames={48} durationFrames={22} label="Trục" />
 
-            <GeoPoint at={model.O} label="O" color={theme.colors.warning} radius={6} delayFrames={6} />
+            <GeoPoint at={model.O} label="O" color={theme.colors.tones.warning.ink} radius={6} delayFrames={6} />
             <GeoPoint at={model.P} label="P" color={palette[1]} radius={6} delayFrames={42} />
             <GeoPoint at={model.Q} label="Q" color={palette[1]} radius={6} delayFrames={44} />
             <GeoPoint at={model.R} label="R" color={palette[1]} radius={6} delayFrames={46} />
@@ -96,9 +96,9 @@ const OlyDesarguesScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={20} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học Olympiad · 4.1 Định lý Desargues (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>P, Q, R thẳng hàng: {String(model.collinear)}</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>P, Q, R thẳng hàng: {String(model.collinear)}</strong>
             </div>
           </Fade>
         </div>

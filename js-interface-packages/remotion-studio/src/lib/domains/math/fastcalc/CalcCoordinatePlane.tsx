@@ -247,7 +247,7 @@ export const CalcCoordinatePlane: React.FC<CalcCoordinatePlaneProps> = ({
           display: 'block',
           maxWidth: '100%',
           height: 'auto',
-          fontFamily: theme.typography.fontFamily,
+          fontFamily: theme.fonts.body,
           ...style,
         }}
       >
@@ -417,7 +417,7 @@ export const CalcCoordinatePlane: React.FC<CalcCoordinatePlaneProps> = ({
           x={plotBounds.right + 16}
           y={originSvgY}
           fontSize={24}
-          color={theme.colors.textMuted}
+          color={theme.colors.textSecondary}
           anchor="start"
           boxWidth={80}
           boxHeight={40}
@@ -427,7 +427,7 @@ export const CalcCoordinatePlane: React.FC<CalcCoordinatePlaneProps> = ({
           x={originSvgX}
           y={plotBounds.top - 26}
           fontSize={24}
-          color={theme.colors.textMuted}
+          color={theme.colors.textSecondary}
           anchor="center"
           boxWidth={80}
           boxHeight={40}

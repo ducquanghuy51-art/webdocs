@@ -62,11 +62,11 @@ export const VideoCodeWalkthroughScene: React.FC<VideoCodeWalkthroughSceneProps>
         <div
           style={{
             padding: 16,
-            borderRadius: theme.layout.radiusMd,
-            backgroundColor: theme.colors.surfaceCode,
+            borderRadius: theme.radius.md,
+            backgroundColor: theme.colors.codeBackground,
             border: `1px solid ${theme.colors.border}`,
-            fontFamily: theme.typography.monoFamily,
-            fontSize: theme.typography.codeSize,
+            fontFamily: theme.fonts.mono,
+            fontSize: theme.textSizes.code,
             lineHeight: 1.55,
           }}
         >
@@ -84,13 +84,13 @@ export const VideoCodeWalkthroughScene: React.FC<VideoCodeWalkthroughSceneProps>
                   color: theme.colors.textPrimary,
                 }}
               >
-                <span style={{ color: theme.colors.textMuted, width: 22, userSelect: 'none' }}>{idx + 1}</span>
+                <span style={{ color: theme.colors.textSecondary, width: 22, userSelect: 'none' }}>{idx + 1}</span>
                 <span>{line}</span>
               </div>
             );
           })}
           {overflowCount > 0 ? (
-            <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textMuted }}>
+            <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
               +{overflowCount} ghi chú khác
             </div>
           ) : null}
@@ -103,24 +103,24 @@ export const VideoCodeWalkthroughScene: React.FC<VideoCodeWalkthroughSceneProps>
                 key={idx}
                 style={{
                   padding: '10px 14px',
-                  borderRadius: theme.layout.radiusSm,
+                  borderRadius: theme.radius.sm,
                   backgroundColor: theme.colors.surfaceElevated,
                   border: `1px solid ${theme.colors.border}`,
                   opacity: reveal.opacity,
                   transform: `translateY(${reveal.translateY}px)`,
                 }}
               >
-                <div style={{ fontFamily: 'monospace', fontSize: theme.typography.captionSize, fontWeight: 800, color: theme.colors.accent }}>
+                <div style={{ fontFamily: 'monospace', fontSize: theme.textSizes.caption, fontWeight: 600, color: theme.colors.accent }}>
                   Dòng {note.lines} · {note.title}
                 </div>
-                <div style={{ marginTop: 4, fontSize: theme.typography.captionSize, color: theme.colors.textSecondary }}>
+                <div style={{ marginTop: 4, fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
                   {note.detail}
                 </div>
               </div>
             );
           })}
           {overflowCount > 0 ? (
-            <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textMuted }}>
+            <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
               +{overflowCount} ghi chú khác
             </div>
           ) : null}

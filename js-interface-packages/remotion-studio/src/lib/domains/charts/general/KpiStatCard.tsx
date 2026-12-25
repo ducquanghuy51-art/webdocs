@@ -108,16 +108,16 @@ export const KpiStatCard: React.FC<KpiStatCardProps> = ({
   const isFavorable = deltaInvertColor ? !isPositiveDelta : isPositiveDelta;
   const deltaColor =
     delta === 0
-      ? theme.colors.textMuted
+      ? theme.colors.textSecondary
       : isFavorable
-        ? theme.colors.success
-        : theme.colors.danger;
+        ? theme.colors.tones.success.ink
+        : theme.colors.tones.danger.ink;
   const deltaBg =
     delta === 0
       ? theme.colors.surfaceElevated
       : isFavorable
-        ? toRgba(theme.colors.success, theme.mode === 'dark' ? 0.16 : 0.12)
-        : toRgba(theme.colors.danger, theme.mode === 'dark' ? 0.16 : 0.12);
+        ? toRgba(theme.colors.tones.success.ink, theme.mode === 'dark' ? 0.16 : 0.12)
+        : toRgba(theme.colors.tones.danger.ink, theme.mode === 'dark' ? 0.16 : 0.12);
 
   const sparkSvgW = 360;
   const sparkSvgH = compact ? 58 : 78;
@@ -158,7 +158,7 @@ export const KpiStatCard: React.FC<KpiStatCardProps> = ({
             borderTop: `4px solid ${resolvedAccent}`,
             borderRadius: 16,
             padding: compact ? '18px 22px' : '24px 28px',
-            fontFamily: theme.typography.fontFamily,
+            fontFamily: theme.fonts.body,
             display: 'flex',
             flexDirection: 'column',
             gap: compact ? 10 : 14,
@@ -177,7 +177,7 @@ export const KpiStatCard: React.FC<KpiStatCardProps> = ({
           >
             <div
               style={{
-                fontSize: Math.round(theme.typography.bodySize * 0.78),
+                fontSize: Math.round(theme.textSizes.body * 0.78),
                 fontWeight: 600,
                 color: theme.colors.textSecondary,
               }}
@@ -191,8 +191,8 @@ export const KpiStatCard: React.FC<KpiStatCardProps> = ({
                   borderRadius: 8,
                   backgroundColor: theme.colors.surfaceElevated,
                   border: `1px solid ${theme.colors.borderSubtle}`,
-                  fontSize: Math.round(theme.typography.bodySize * 0.56),
-                  fontWeight: 700,
+                  fontSize: Math.round(theme.textSizes.body * 0.56),
+                  fontWeight: 600,
                   color: resolvedAccent,
                 }}
               >
@@ -214,9 +214,9 @@ export const KpiStatCard: React.FC<KpiStatCardProps> = ({
             <div
               style={{
                 fontSize: Math.round(
-                  theme.typography.headingSize * (compact ? 0.85 : 1.05)
+                  theme.textSizes.title * (compact ? 0.85 : 1.05)
                 ),
-                fontWeight: 800,
+                fontWeight: 600,
                 lineHeight: 1.05,
                 color: theme.colors.textPrimary,
                 fontVariantNumeric: 'tabular-nums',
@@ -237,8 +237,8 @@ export const KpiStatCard: React.FC<KpiStatCardProps> = ({
                   borderRadius: 8,
                   backgroundColor: deltaBg,
                   color: deltaColor,
-                  fontSize: Math.round(theme.typography.bodySize * 0.64),
-                  fontWeight: 700,
+                  fontSize: Math.round(theme.textSizes.body * 0.64),
+                  fontWeight: 600,
                   fontVariantNumeric: 'tabular-nums',
                 }}
               >
@@ -265,8 +265,8 @@ export const KpiStatCard: React.FC<KpiStatCardProps> = ({
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: 10,
-                fontSize: Math.round(theme.typography.bodySize * 0.62),
-                color: theme.colors.textMuted,
+                fontSize: Math.round(theme.textSizes.body * 0.62),
+                color: theme.colors.textSecondary,
               }}
             >
               <span>{deltaLabel}</span>

@@ -34,7 +34,7 @@ export const HSG_HARUKI_DURATION_FRAMES = 230;
 
 const HsgHarukiScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
   const frame = useSafeFrame();
 
   // Dây EF di chuyển trên cung lớn AB để minh họa xy/z = const
@@ -111,8 +111,8 @@ const HsgHarukiScene: React.FC = () => {
             <GeoSegment from={model.E} to={model.F} color={palette[1]} strokeWidth={2.8} delayFrames={22} durationFrames={20} />
             <GeoPoint at={model.E} label="E" color={palette[1]} radius={5} delayFrames={22} />
             <GeoPoint at={model.F} label="F" color={palette[1]} radius={5} delayFrames={24} />
-            <GeoPoint at={model.P} label="P" color={theme.colors.warning} radius={6} delayFrames={28} />
-            <GeoPoint at={model.Q} label="Q" color={theme.colors.warning} radius={6} delayFrames={30} />
+            <GeoPoint at={model.P} label="P" color={theme.colors.tones.warning.ink} radius={6} delayFrames={28} />
+            <GeoPoint at={model.Q} label="Q" color={theme.colors.tones.warning.ink} radius={6} delayFrames={30} />
           </GeometryCanvas>
         </Fade>
       }
@@ -120,9 +120,9 @@ const HsgHarukiScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học HSG · 3.2 Bổ đề Haruki (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>xy / z = {model.val.toFixed(4)}</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>xy / z = {model.val.toFixed(4)}</strong>
             </div>
           </Fade>
         </div>

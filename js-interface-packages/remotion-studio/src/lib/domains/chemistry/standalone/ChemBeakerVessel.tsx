@@ -64,7 +64,7 @@ export const ChemBeakerVessel: React.FC<ChemBeakerVesselProps> = ({
 }) => {
   const theme = useVideoTheme();
   const resolvedStartColor = startColor ?? theme.colors.accent;
-  const resolvedEndColor = endColor ?? theme.colors.seriesPalette[3] ?? theme.colors.accent;
+  const resolvedEndColor = endColor ?? theme.colors.series[3] ?? theme.colors.accent;
   const resolvedBubbleColor = bubbleColor ?? theme.colors.textPrimary;
   const frame = useSafeFrame();
   const {fps} = useSafeVideoConfig();
@@ -112,7 +112,7 @@ export const ChemBeakerVessel: React.FC<ChemBeakerVesselProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -150,7 +150,7 @@ export const ChemBeakerVessel: React.FC<ChemBeakerVesselProps> = ({
               y1={innerTop - 10}
               x2={innerLeft + 114}
               y2={innerBottom - 20}
-              stroke={electrodeStrip.color ?? theme.colors.textMuted}
+              stroke={electrodeStrip.color ?? theme.colors.textSecondary}
               strokeWidth={18}
               strokeLinecap="round"
             />
@@ -215,7 +215,7 @@ export const ChemBeakerVessel: React.FC<ChemBeakerVesselProps> = ({
             y1={innerTop - 32}
             x2={innerLeft + 62}
             y2={innerTop + 10}
-            stroke={electrodeStrip.color ?? theme.colors.textMuted}
+            stroke={electrodeStrip.color ?? theme.colors.textSecondary}
             strokeWidth={18}
             strokeLinecap="round"
           />
@@ -263,11 +263,11 @@ export const ChemBeakerVessel: React.FC<ChemBeakerVesselProps> = ({
         <g transform={`translate(${(innerLeft + innerRight) / 2}, ${innerBottom + 18})`}>
           <path
             d={`M 0 ${-4 + Math.sin(t * 9) * 2} C 12 8, 10 24, 0 26 C -10 24, -12 8, 0 ${-4 + Math.sin(t * 9) * 2} Z`}
-            fill={theme.colors.warning}
+            fill={theme.colors.tones.warning.ink}
           />
           <path
             d="M 0 6 C 6 12, 5 22, 0 24 C -5 22, -6 12, 0 6 Z"
-            fill={theme.colors.danger}
+            fill={theme.colors.tones.danger.ink}
           />
           <rect x={-26} y={26} width={52} height={14} rx={5} fill={theme.colors.surfaceElevated} stroke={theme.colors.border} strokeWidth={1.6} />
         </g>

@@ -52,7 +52,7 @@ export const CycleRadialDiagram: React.FC<CycleRadialDiagramProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         opacity: progress,
         ...style,
       }}
@@ -76,7 +76,7 @@ export const CycleRadialDiagram: React.FC<CycleRadialDiagramProps> = ({
         r={r}
         fill="none"
         stroke={toRgba(theme.colors.accent, 0.45)}
-        strokeWidth={theme.layout.strokeScale.primary}
+        strokeWidth={theme.stroke.primary}
         strokeDasharray="6 6"
         markerEnd={`url(#${arrowId})`}
       />
@@ -87,7 +87,7 @@ export const CycleRadialDiagram: React.FC<CycleRadialDiagramProps> = ({
           textAnchor="middle"
           fill={theme.colors.textPrimary}
           fontSize={22}
-          fontWeight={700}
+          fontWeight={600}
         >
           {centerLabel.normalize('NFC')}
         </text>
@@ -96,7 +96,7 @@ export const CycleRadialDiagram: React.FC<CycleRadialDiagramProps> = ({
         const angle = (idx / safeNodes.length) * Math.PI * 2 - Math.PI / 2;
         const x = cx + Math.cos(angle) * r;
         const y = cy + Math.sin(angle) * r;
-        const col = theme.colors.seriesPalette[idx % theme.colors.seriesPalette.length] ?? theme.colors.accent;
+        const col = theme.colors.series[idx % theme.colors.series.length] ?? theme.colors.accent;
         return (
           <g key={node.id ?? idx}>
             <rect
@@ -104,10 +104,10 @@ export const CycleRadialDiagram: React.FC<CycleRadialDiagramProps> = ({
               y={y - 26}
               width={148}
               height={52}
-              rx={theme.layout.radiusMd}
+              rx={theme.radius.md}
               fill={theme.colors.surfaceElevated}
               stroke={col}
-              strokeWidth={theme.layout.strokeScale.axis}
+              strokeWidth={theme.stroke.axis}
             />
             <text
               x={x}
@@ -115,7 +115,7 @@ export const CycleRadialDiagram: React.FC<CycleRadialDiagramProps> = ({
               textAnchor="middle"
               fill={theme.colors.textPrimary}
               fontSize={18}
-              fontWeight={700}
+              fontWeight={600}
             >
               {node.label.normalize('NFC')}
             </text>

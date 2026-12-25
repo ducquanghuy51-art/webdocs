@@ -6,7 +6,7 @@ import {
   type ReactionKineticsPlotViewProps as BaseReactionKineticsPlotViewProps,
 } from '@webdocs/domain-visuals/chemistry';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideReactionKineticsPlotProps = Omit<BaseReactionKineticsPlotViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideReactionKineticsPlot: React.FC<SlideReactionKineticsPlotProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseReactionKineticsPlotView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

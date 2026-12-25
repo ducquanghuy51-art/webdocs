@@ -54,13 +54,13 @@ export const StatEmpiricalConvergencePlot: React.FC<StatEmpiricalConvergencePlot
       color: theme.colors.accent,
     },
     ...(theoreticalProb !== undefined
-      ? [{label: 'Lý thuyết P(A)', val: theoreticalProb, color: theme.colors.success}]
+      ? [{label: 'Lý thuyết P(A)', val: theoreticalProb, color: theme.colors.tones.success.ink}]
       : []),
     ...(upperTailBound !== undefined
-      ? [{label: 'Cận trên (Markov/Chebyshev)', val: Math.min(1, upperTailBound), color: theme.colors.warning}]
+      ? [{label: 'Cận trên (Markov/Chebyshev)', val: Math.min(1, upperTailBound), color: theme.colors.tones.warning.ink}]
       : []),
     ...(lowerInsideBound !== undefined && lowerInsideBound !== null
-      ? [{label: 'Cận dưới miền trong', val: Math.max(0, lowerInsideBound), color: theme.colors.textMuted}]
+      ? [{label: 'Cận dưới miền trong', val: Math.max(0, lowerInsideBound), color: theme.colors.textSecondary}]
       : []),
   ];
 
@@ -78,23 +78,23 @@ export const StatEmpiricalConvergencePlot: React.FC<StatEmpiricalConvergencePlot
         display: 'flex',
         flexDirection: 'column',
         gap: 12,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
       <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-        <span style={{fontSize: 17, fontWeight: 700, color: theme.colors.textPrimary}}>
+        <span style={{fontFamily: theme.fonts.display, fontSize: 17, fontWeight: theme.fonts.displayWeight, color: theme.colors.textPrimary}}>
           {title}
         </span>
         <span
           style={{
             fontSize: 14,
-            fontFamily: theme.typography.monoFamily,
+            fontFamily: theme.fonts.mono,
             color: theme.colors.accent,
             background: toRgba(theme.colors.accent, 0.14),
             padding: '3px 10px',
             borderRadius: 999,
-            fontWeight: 700,
+            fontWeight: 600,
           }}
         >
           n = {trials}
@@ -118,7 +118,7 @@ export const StatEmpiricalConvergencePlot: React.FC<StatEmpiricalConvergencePlot
                 fill={theme.colors.textPrimary}
                 fontSize={14}
                 fontWeight={600}
-                fontFamily={theme.typography.fontFamily}
+                fontFamily={theme.fonts.body}
               >
                 {row.label}
               </text>
@@ -143,8 +143,8 @@ export const StatEmpiricalConvergencePlot: React.FC<StatEmpiricalConvergencePlot
                 y={y + 18}
                 fill={row.color}
                 fontSize={14}
-                fontWeight={700}
-                fontFamily={theme.typography.monoFamily}
+                fontWeight={600}
+                fontFamily={theme.fonts.mono}
               >
                 {(row.val * 100).toFixed(1)}%
               </text>

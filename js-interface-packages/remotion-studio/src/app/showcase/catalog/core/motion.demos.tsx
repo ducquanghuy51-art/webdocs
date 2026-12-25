@@ -44,7 +44,7 @@ export const FadeDemo: React.FC = () => {
           <div
             style={{
               fontSize: 72,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary,
   letterSpacing: '-0.02em',
   }}
@@ -56,12 +56,12 @@ export const FadeDemo: React.FC = () => {
           <div
             style={{
               padding: '16px 32px',
-  borderRadius: theme.layout.radiusMd,
+  borderRadius: theme.radius.md,
   backgroundColor: theme.colors.surface,
   border: `1px solid ${theme.colors.border}`,
   fontSize: 30,
   color: theme.colors.accent,
-  fontFamily: theme.typography.monoFamily,
+  fontFamily: theme.fonts.mono,
   }}
           >
             fromOpacity: 0.22 → 1.00 · exit=&quot;emphasizedAccelerate&quot;
@@ -82,7 +82,7 @@ export const SpringSlideDemo: React.FC = () => {
   alignItems: 'center'}}>
         <SpringSlide fromY={64} fromOpacity={0} springPreset="editorial" totalFrames={90} exit="auto">
           <div style={{fontSize: 64,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
             Perceptual Spring &amp; Auto Exit
           </div>
@@ -91,7 +91,7 @@ export const SpringSlideDemo: React.FC = () => {
           <div
             style={{
               padding: '16px 28px',
-  borderRadius: theme.layout.radiusMd,
+  borderRadius: theme.radius.md,
   backgroundColor: theme.colors.surface,
   border: `2px solid ${theme.colors.accent}`,
   fontSize: 32,
@@ -126,17 +126,17 @@ export const ClipWipeDemo: React.FC = () => {
   label: 'center-x · Symmetrical Open',
   feather: 0,
   delay: 10,
-  color: theme.colors.success},
+  color: theme.colors.tones.success.ink},
   {dir: 'circle' as const,
   label: 'circle · Radial Iris Clip',
   feather: 0,
   delay: 20,
-  color: theme.colors.warning},
+  color: theme.colors.tones.warning.ink},
   {dir: 'diagonal' as const,
   label: 'diagonal · Polygon Sweep',
   feather: 0,
   delay: 30,
-  color: theme.colors.seriesPalette[1]},
+  color: theme.colors.series[1]},
   ].map((item) => (
           <ClipWipe
             key={item.dir}
@@ -150,9 +150,9 @@ export const ClipWipeDemo: React.FC = () => {
                 padding: '32px 28px',
   backgroundColor: theme.colors.surface,
   border: `2px solid ${item.color}`,
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   fontSize: 30,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary,
   textAlign: 'center',
   }}
@@ -186,13 +186,13 @@ export const ScalePopDemo: React.FC = () => {
   delay: 12,
   preset: 'snappy' as const,
   squash: 0.06,
-  color: theme.colors.success},
+  color: theme.colors.tones.success.ink},
   {title: 'Editorial Settled',
   sub: 'springPreset="editorial" · exit="auto"',
   delay: 24,
   preset: 'editorial' as const,
   squash: 0,
-  color: theme.colors.warning},
+  color: theme.colors.tones.warning.ink},
   ].map((card) => (
           <ScalePop
             key={card.title}
@@ -207,7 +207,7 @@ export const ScalePopDemo: React.FC = () => {
               style={{
                 width: 400,
   padding: '44px 32px',
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   backgroundColor: theme.colors.surface,
   border: `2px solid ${card.color}`,
   display: 'flex',
@@ -217,14 +217,14 @@ export const ScalePopDemo: React.FC = () => {
   }}
             >
               <div style={{fontSize: 32,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
                 {card.title}
               </div>
               <div
                 style={{
                   fontSize: 19,
-  fontFamily: theme.typography.monoFamily,
+  fontFamily: theme.fonts.mono,
   color: card.color,
   textAlign: 'center',
   }}
@@ -249,7 +249,7 @@ export const StaggerGroupDemo: React.FC = () => {
   width: '100%',
   maxWidth: 1180}}>
         <div style={{fontSize: 36,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
           StaggerGroup v2 (order=&quot;grid-radial&quot; · totalStaggerFrames=45 · lagRatio=0.25 · distribution=&quot;easeOut&quot;)
         </div>
@@ -282,7 +282,7 @@ export const StaggerGroupDemo: React.FC = () => {
               key={label}
               style={{
                 padding: '24px 20px',
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   backgroundColor: theme.colors.surface,
   border: `1px solid ${theme.colors.border}`,
   display: 'flex',
@@ -291,12 +291,12 @@ export const StaggerGroupDemo: React.FC = () => {
   }}
             >
               <div style={{fontSize: 25,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.accent}}>
                 {label}
               </div>
               <div style={{fontSize: 18,
-  color: theme.colors.textMuted}}>
+  color: theme.colors.textSecondary}}>
                 Cell #{idx + 1} bounded radial wave
               </div>
             </div>
@@ -325,7 +325,7 @@ export const MaskedRiseDemo: React.FC = () => {
           exit="auto"
         >
           <div style={{fontSize: 64,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary,
   lineHeight: 1.2}}>
             Đạo hàm &amp; Tích phân xác định — Định lý Cơ bản
@@ -360,7 +360,7 @@ export const MaskedRiseDemo: React.FC = () => {
               <div
                 style={{
                   padding: 32,
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   backgroundColor: theme.colors.surface,
   border: `1px solid ${theme.colors.border}`,
   display: 'flex',
@@ -369,11 +369,11 @@ export const MaskedRiseDemo: React.FC = () => {
   }}
               >
                 <div style={{fontSize: 28,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.accent}}>{item.title}</div>
                 <div style={{fontSize: 20,
-  fontFamily: theme.typography.monoFamily,
-  color: theme.colors.textMuted}}>
+  fontFamily: theme.fonts.mono,
+  color: theme.colors.textSecondary}}>
                   {item.label}
                 </div>
               </div>
@@ -398,7 +398,7 @@ export const BlurFocusRevealDemo: React.FC = () => {
           <div
             style={{
               padding: '44px 64px',
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   backgroundColor: theme.colors.surface,
   border: `2px solid ${theme.colors.accent}`,
   textAlign: 'center',
@@ -419,7 +419,7 @@ export const BlurFocusRevealDemo: React.FC = () => {
   gap: 28}}>
           <BlurFocusReveal delayFrames={14} fromBlurPx={12} fromScale={1.06} fromY={-8} durationFrames={24}>
             <div style={{padding: '22px 32px',
-  borderRadius: theme.layout.radiusMd,
+  borderRadius: theme.radius.md,
   backgroundColor: theme.colors.surface,
   border: `1px solid ${theme.colors.border}`,
   fontSize: 24,
@@ -429,7 +429,7 @@ export const BlurFocusRevealDemo: React.FC = () => {
           </BlurFocusReveal>
           <BlurFocusReveal delayFrames={24} quality="fast" durationFrames={24}>
             <div style={{padding: '22px 32px',
-  borderRadius: theme.layout.radiusMd,
+  borderRadius: theme.radius.md,
   backgroundColor: theme.colors.surface,
   border: `1px solid ${theme.colors.border}`,
   fontSize: 24,
@@ -450,7 +450,7 @@ export const ArcMotionDemo: React.FC = () => {
       <div style={{position: 'relative',
   width: 1440,
   height: 780,
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   backgroundColor: theme.colors.surface,
   border: `1px solid ${theme.colors.border}`}}>
         <div style={{position: 'absolute',
@@ -458,11 +458,11 @@ export const ArcMotionDemo: React.FC = () => {
   top: 560,
   transform: 'translate(-50%, -50%)',
   padding: '14px 24px',
-  borderRadius: theme.layout.radiusMd,
+  borderRadius: theme.radius.md,
   backgroundColor: theme.colors.background,
   border: `2px solid ${theme.colors.border}`,
   fontSize: 24,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
           A (Origin)
         </div>
@@ -471,12 +471,12 @@ export const ArcMotionDemo: React.FC = () => {
   top: 240,
   transform: 'translate(-50%, -50%)',
   padding: '14px 24px',
-  borderRadius: theme.layout.radiusMd,
+  borderRadius: theme.radius.md,
   backgroundColor: theme.colors.background,
-  border: `2px solid ${theme.colors.success}`,
+  border: `2px solid ${theme.colors.tones.success.ink}`,
   fontSize: 24,
-  fontWeight: 700,
-  color: theme.colors.success}}>
+  fontWeight: 600,
+  color: theme.colors.tones.success.ink}}>
           B (Target)
         </div>
         <ArcMotion
@@ -499,7 +499,7 @@ export const ArcMotionDemo: React.FC = () => {
   backgroundColor: theme.colors.accent,
   color: theme.colors.textOnAccent,
   fontSize: 24,
-  fontWeight: 700,
+  fontWeight: 600,
   boxShadow: '0 10px 28px rgba(0, 0, 0, 0.35)',
   display: 'flex',
   alignItems: 'center',
@@ -517,7 +517,7 @@ export const ArcMotionDemo: React.FC = () => {
   y: 240}}
           curvature={-0.25}
           showGhostPath
-          ghostPathColor={theme.colors.warning}
+          ghostPathColor={theme.colors.tones.warning.ink}
           delayFrames={22}
           durationFrames={56}
           springPreset="gentle"
@@ -525,11 +525,11 @@ export const ArcMotionDemo: React.FC = () => {
           <div
             style={{
               padding: '12px 20px',
-  borderRadius: theme.layout.radiusMd,
-  backgroundColor: theme.colors.warning,
+  borderRadius: theme.radius.md,
+  backgroundColor: theme.colors.tones.warning.ink,
   color: '#0f172a',
   fontSize: 22,
-  fontWeight: 700,
+  fontWeight: 600,
   }}
           >
             <Latex latex="\Delta E = h\nu" fontSize={26} color="#0f172a" />
@@ -561,7 +561,7 @@ export const FlipCard3DDemo: React.FC = () => {
               style={{
                 width: '100%',
   height: '100%',
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   backgroundColor: theme.colors.surface,
   border: `2px solid ${theme.colors.accent}`,
   padding: 40,
@@ -573,7 +573,7 @@ export const FlipCard3DDemo: React.FC = () => {
   }}
             >
               <div style={{fontSize: 22,
-  fontFamily: theme.typography.monoFamily,
+  fontFamily: theme.fonts.mono,
   color: theme.colors.accent}}>
                 ĐỀ BÀI (FRONT FACE · 0°)
               </div>
@@ -586,9 +586,9 @@ export const FlipCard3DDemo: React.FC = () => {
               style={{
                 width: '100%',
   height: '100%',
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   backgroundColor: theme.colors.surfaceElevated,
-  border: `2px solid ${theme.colors.success}`,
+  border: `2px solid ${theme.colors.tones.success.ink}`,
   padding: 40,
   display: 'flex',
   flexDirection: 'column',
@@ -598,11 +598,11 @@ export const FlipCard3DDemo: React.FC = () => {
   }}
             >
               <div style={{fontSize: 22,
-  fontFamily: theme.typography.monoFamily,
-  color: theme.colors.success}}>
+  fontFamily: theme.fonts.mono,
+  color: theme.colors.tones.success.ink}}>
                 LỜI GIẢI (BACK FACE · 180°)
               </div>
-              <Latex latex="\left[\frac{x^3}{3}\right]_0^2 = \frac{8}{3}" displayMode fontSize={48} color={theme.colors.success} />
+              <Latex latex="\left[\frac{x^3}{3}\right]_0^2 = \frac{8}{3}" displayMode fontSize={48} color={theme.colors.tones.success.ink} />
             </div>
           }
         />
@@ -619,9 +619,9 @@ export const FlipCard3DDemo: React.FC = () => {
               style={{
                 width: '100%',
   height: '100%',
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   backgroundColor: theme.colors.surface,
-  border: `2px solid ${theme.colors.warning}`,
+  border: `2px solid ${theme.colors.tones.warning.ink}`,
   padding: 40,
   display: 'flex',
   flexDirection: 'column',
@@ -630,12 +630,12 @@ export const FlipCard3DDemo: React.FC = () => {
   }}
             >
               <div style={{fontSize: 22,
-  fontFamily: theme.typography.monoFamily,
-  color: theme.colors.warning}}>
+  fontFamily: theme.fonts.mono,
+  color: theme.colors.tones.warning.ink}}>
                 UNFOLD MODE (axis=&quot;x&quot;)
               </div>
               <div style={{fontSize: 30,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
                 Mở gập bản vẽ từ -78° → 0°
               </div>
@@ -660,27 +660,27 @@ export const EmphasisImpulseDemo: React.FC = () => {
   desc: 'thereAndBack scale'},
   {type: 'shake-x',
   delay: 22,
-  color: theme.colors.danger,
+  color: theme.colors.tones.danger.ink,
   desc: 'damped error shake'},
   {type: 'nod-y',
   delay: 36,
-  color: theme.colors.success,
+  color: theme.colors.tones.success.ink,
   desc: 'vertical confirm nod'},
   {type: 'wiggle',
   delay: 50,
-  color: theme.colors.warning,
+  color: theme.colors.tones.warning.ink,
   desc: 'Manim Wiggle ±5.5°'},
   {type: 'jello-squash',
   delay: 64,
-  color: theme.colors.seriesPalette[1],
+  color: theme.colors.series[1],
   desc: 'sx * sy = 1 squash'},
   {type: 'heartbeat',
   delay: 78,
-  color: theme.colors.seriesPalette[2],
+  color: theme.colors.series[2],
   desc: 'double pulse beat'},
   {type: 'float-ambient',
   delay: 0,
-  color: theme.colors.seriesPalette[3],
+  color: theme.colors.series[3],
   desc: 'continuous float'},
   ];
 
@@ -692,7 +692,7 @@ export const EmphasisImpulseDemo: React.FC = () => {
   width: '100%',
   maxWidth: 1400}}>
         <div style={{fontSize: 40,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
           EmphasisImpulse — 7 Manim-Inspired Closed-Form Micro-Impulses
         </div>
@@ -711,7 +711,7 @@ export const EmphasisImpulseDemo: React.FC = () => {
               <div
                 style={{
                   padding: '28px 22px',
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   backgroundColor: theme.colors.surface,
   border: `2px solid ${item.color}`,
   display: 'flex',
@@ -720,8 +720,8 @@ export const EmphasisImpulseDemo: React.FC = () => {
   }}
               >
                 <div style={{fontSize: 26,
-  fontWeight: 700,
-  fontFamily: theme.typography.monoFamily,
+  fontWeight: 600,
+  fontFamily: theme.fonts.mono,
   color: item.color}}>
                   {item.type}
                 </div>
@@ -746,7 +746,7 @@ export const SvgMotionGroupDemo: React.FC = () => {
   width: '100%',
   maxWidth: 1320}}>
         <div style={{fontSize: 38,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
           SvgMotionGroup — Exact User-Space Anchor Matrix inside &lt;svg&gt;
         </div>
@@ -754,9 +754,9 @@ export const SvgMotionGroupDemo: React.FC = () => {
   height: 'auto',
   display: 'block',
   backgroundColor: theme.colors.surface,
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   border: `1px solid ${theme.colors.border}`}}>
-          <circle cx={320} cy={260} r={8} fill={theme.colors.danger} />
+          <circle cx={320} cy={260} r={8} fill={theme.colors.tones.danger.ink} />
           <text x={320} y={440} textAnchor="middle" fill={theme.colors.textSecondary} fontSize={24}>
             origin=[320,
   260] · rotate -45° → 0° &amp; scale
@@ -767,15 +767,15 @@ export const SvgMotionGroupDemo: React.FC = () => {
             <circle cx={320} cy={260} r={42} fill={theme.colors.accentSoft} stroke={theme.colors.accent} strokeWidth={3} />
           </SvgMotionGroup>
 
-          <circle cx={860} cy={260} r={8} fill={theme.colors.success} />
+          <circle cx={860} cy={260} r={8} fill={theme.colors.tones.success.ink} />
           <text x={860} y={440} textAnchor="middle" fill={theme.colors.textSecondary} fontSize={24}>
             origin=[860,
   260] · squashStretch=0.18
           </text>
           <SvgMotionGroup origin={[860,
   260]} fromX={140} fromScale={0.5} squashStretch={0.18} springPreset="snappy" delayFrames={16} totalFrames={100} exit="auto">
-            <rect x={750} y={170} width={220} height={180} rx={20} fill={theme.colors.surfaceElevated} stroke={theme.colors.success} strokeWidth={4} />
-            <SvgLatex latex="\vec{v}_0" x={860} y={260} fontSize={44} color={theme.colors.success} />
+            <rect x={750} y={170} width={220} height={180} rx={20} fill={theme.colors.surfaceElevated} stroke={theme.colors.tones.success.ink} strokeWidth={4} />
+            <SvgLatex latex="\vec{v}_0" x={860} y={260} fontSize={44} color={theme.colors.tones.success.ink} />
           </SvgMotionGroup>
         </svg>
       </div>
@@ -793,7 +793,7 @@ export const StrokeDrawDemo: React.FC = () => {
   width: '100%',
   maxWidth: 1320}}>
         <div style={{fontSize: 38,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
           StrokeDraw — SSR-Safe pathLength=1 (Manim Write &amp; DrawBorderThenFill)
         </div>
@@ -801,7 +801,7 @@ export const StrokeDrawDemo: React.FC = () => {
   height: 'auto',
   display: 'block',
   backgroundColor: theme.colors.surface,
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   border: `1px solid ${theme.colors.border}`}}>
           <StrokeDraw direction="forward" durationFrames={38} delayFrames={4} fillFadeRatio={0.3} targetFillOpacity={0.22}>
             <polygon
@@ -820,7 +820,7 @@ export const StrokeDrawDemo: React.FC = () => {
             <path
               d="M 430 240 Q 515 90 600 240 T 770 240"
               fill="none"
-              stroke={theme.colors.warning}
+              stroke={theme.colors.tones.warning.ink}
               strokeWidth={6}
               strokeLinecap="round"
             />
@@ -834,8 +834,8 @@ export const StrokeDrawDemo: React.FC = () => {
               cx={990}
               cy={220}
               r={105}
-              fill={theme.colors.success}
-              stroke={theme.colors.success}
+              fill={theme.colors.tones.success.ink}
+              stroke={theme.colors.tones.success.ink}
               strokeWidth={5}
             />
           </StrokeDraw>
@@ -855,7 +855,7 @@ export const MorphContainerDemo: React.FC = () => {
       <div style={{position: 'relative',
   width: 1440,
   height: 780,
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   backgroundColor: theme.colors.background,
   border: `1px solid ${theme.colors.border}`,
   overflow: 'hidden'}}>
@@ -882,7 +882,7 @@ export const MorphContainerDemo: React.FC = () => {
   height: 400,
   borderRadius: 28,
   backgroundColor: theme.colors.surfaceElevated,
-  borderColor: theme.colors.success,
+  borderColor: theme.colors.tones.success.ink,
   borderWidth: 3,
   },
   {
@@ -893,7 +893,7 @@ export const MorphContainerDemo: React.FC = () => {
   height: 150,
   borderRadius: 999,
   backgroundColor: theme.colors.surface,
-  borderColor: theme.colors.warning,
+  borderColor: theme.colors.tones.warning.ink,
   borderWidth: 3,
   },
   ]}
@@ -913,7 +913,7 @@ export const MorphContainerDemo: React.FC = () => {
   }}
             >
               <div style={{fontSize: 20,
-  fontFamily: theme.typography.monoFamily,
+  fontFamily: theme.fonts.mono,
   color: curr.borderColor}}>
                 State #{curr.stateIndex + 1} · {Math.round(curr.width)}×{Math.round(curr.height)}px · r={Math.round(curr.borderRadius)}
               </div>
@@ -921,7 +921,7 @@ export const MorphContainerDemo: React.FC = () => {
                 <Latex latex="\Delta E = h\nu = \frac{hc}{\lambda}" displayMode fontSize={48} />
               ) : (
                 <div style={{fontSize: 28,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
                   {curr.stateIndex === 0 ? 'Magic Move Card' : 'Docked Summary Pill'}
                 </div>
@@ -954,7 +954,7 @@ export const MotionChoreographyDemo: React.FC = () => {
               splitBy="word"
               totalRevealFrames={22}
               style={{fontSize: isCompact ? 50 : 62,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}
             />
           </MotionBeat>
@@ -964,7 +964,7 @@ export const MotionChoreographyDemo: React.FC = () => {
               <div
                 style={{
                   padding: isCompact ? '24px 28px' : '28px 44px',
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   backgroundColor: theme.colors.surface,
   border: `2px solid ${theme.colors.accent}`,
   display: 'flex',
@@ -980,15 +980,15 @@ export const MotionChoreographyDemo: React.FC = () => {
   alignItems: 'center',
   gap: 16}}>
                   <span style={{fontSize: 24,
-  color: theme.colors.textMuted}}>Giá trị số:</span>
+  color: theme.colors.textSecondary}}>Giá trị số:</span>
                   <AnimatedNumber
                     from={0}
                     to={2.667}
                     decimals={3}
                     durationFrames={28}
                     style={{fontSize: 46,
-  fontWeight: 700,
-  color: theme.colors.success}}
+  fontWeight: 600,
+  color: theme.colors.tones.success.ink}}
                   />
                 </div>
               </div>
@@ -1017,7 +1017,7 @@ export const MotionChoreographyDemo: React.FC = () => {
                   key={card.step}
                   style={{
                     padding: '20px 24px',
-  borderRadius: theme.layout.radiusMd,
+  borderRadius: theme.radius.md,
   backgroundColor: theme.colors.surfaceElevated,
   border: `1px solid ${theme.colors.border}`,
   display: 'flex',
@@ -1026,7 +1026,7 @@ export const MotionChoreographyDemo: React.FC = () => {
   }}
                 >
                   <div style={{fontSize: 24,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.accent}}>{card.step}</div>
                   <div style={{fontSize: 21,
   color: theme.colors.textSecondary}}>{card.desc}</div>
@@ -1057,7 +1057,7 @@ export const PrismSplitRevealDemo: React.FC = () => {
       >
         <PrismSplitReveal spreadPx={28} durationFrames={30} springPreset="snappy">
           <div style={{fontSize: 64,
-  fontWeight: 800,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
             PrismSplitReveal
           </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  MIN_TEXT_PX,
   toRgba,
   useMotionProgress,
   useVideoTheme,
@@ -92,8 +93,8 @@ const BulletRow: React.FC<{
           justifyContent: 'center',
           backgroundColor: variant === 'bullet' ? 'transparent' : toRgba(accent, 0.16),
           color: accent,
-          fontFamily: theme.typography.fontFamily,
-          fontWeight: 700,
+          fontFamily: theme.fonts.body,
+          fontWeight: 600,
           fontSize: variant === 'bullet' ? Math.round(fontSize * 0.95) : Math.round(fontSize * 0.62),
           flexShrink: 0,
         }}
@@ -106,7 +107,7 @@ const BulletRow: React.FC<{
           fontSize={fontSize}
           lineHeight={1.4}
           animation="none"
-          style={{fontWeight: isActive ? 600 : 500}}
+          style={{fontWeight: isActive ? 600 : 400}}
         />
         {item.detail ? (
           <RichMathText
@@ -140,8 +141,8 @@ export const BulletRevealList: React.FC<BulletRevealListProps> = ({
   style,
 }) => {
   const theme = useVideoTheme();
-  const resolvedGap = gap ?? theme.layout.spacing.s3;
-  const resolvedFontSize = fontSize ?? Math.max(theme.typography.scaleFloors.minBodyPx, 28);
+  const resolvedGap = gap ?? theme.spacing[12];
+  const resolvedFontSize = fontSize ?? Math.max(MIN_TEXT_PX.body, 28);
   const accent = accentColor ?? theme.colors.accent;
   const hasFocus = activeIndex !== undefined && activeIndex >= 0 && activeIndex < items.length;
 
@@ -151,7 +152,7 @@ export const BulletRevealList: React.FC<BulletRevealListProps> = ({
         display: 'flex',
         flexDirection: 'column',
         gap: resolvedGap,
-        maxWidth: `${theme.typography.measureMaxCh}ch`,
+        maxWidth: `${theme.measureCh}ch`,
         ...style,
       }}
     >

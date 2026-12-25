@@ -53,22 +53,22 @@ export const VideoSummaryChecklistScene: React.FC<VideoSummaryChecklistSceneProp
                 alignItems: 'center',
                 gap: 12,
                 padding: '10px 14px',
-                borderRadius: theme.layout.radiusSm,
+                borderRadius: theme.radius.sm,
                 backgroundColor: theme.colors.surfaceElevated,
                 border: `1px solid ${theme.colors.border}`,
-                fontSize: theme.typography.bodySize,
+                fontSize: theme.textSizes.body,
                 color: theme.colors.textPrimary,
                 opacity: reveal.opacity,
                 transform: `translateY(${reveal.translateY}px)`,
               }}
             >
-              <span style={{ color: theme.colors.accent, fontWeight: 800 }}>✓</span>
+              <span style={{ color: theme.colors.accent, fontWeight: 600 }}>✓</span>
               <span>{item}</span>
             </div>
           );
         })}
         {overflowCount > 0 ? (
-          <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textMuted }}>
+          <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
             +{overflowCount} mục khác
           </div>
         ) : null}
@@ -76,11 +76,11 @@ export const VideoSummaryChecklistScene: React.FC<VideoSummaryChecklistSceneProp
       <div
         style={{
           padding: '10px 14px',
-          borderRadius: theme.layout.radiusSm,
+          borderRadius: theme.radius.sm,
           backgroundColor: theme.colors.accentSoft,
-          fontSize: theme.typography.captionSize,
+          fontSize: theme.textSizes.caption,
           color: theme.colors.textPrimary,
-          fontWeight: 700,
+          fontWeight: 600,
         }}
       >
         Tiếp theo: {nextAction}

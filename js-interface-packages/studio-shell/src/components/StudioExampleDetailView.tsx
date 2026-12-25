@@ -1,24 +1,71 @@
-import { useMemo, useState, type FC } from 'react';
-import type {
-  StudioExampleCodeTab,
-  StudioExampleDetailViewProps,
-  StudioExampleViewMode,
-} from '../types.js';
+import { useState, type FC } from 'react';
+import { foldText } from '../search-text.js';
+import type { StudioExampleCodeTab, StudioExampleDetailViewProps, StudioExampleViewMode } from '../types.js';
+import { StudioErrorBoundary, StudioStateView } from './StudioStates.js';
+import { StudioSearchField } from './StudioSearchField.js';
+import { StudioSegmented } from './StudioSegmented.js';
+import { StudioTabs, tabPanelProps, useTabsId } from './StudioTabs.js';
+import { COPY_LABELS, useCopy } from './use-copy.js';
 
-const CODE_TABS: readonly { readonly id: StudioExampleCodeTab; readonly label: string }[] = [
-  { id: 'compute', label: 'js-compute' },
-  { id: 'interface', label: 'js-interface' },
-  { id: 'mdx', label: 'MDX' },
-  { id: 'runtime', label: 'Runtime' },
+const VIEW_MODES: readonly { readonly id: StudioExampleViewMode; readonly label: string }[] = [
+  { id: 'preview', label: 'Preview' },
+  { id: 'split', label: 'Chia đôi' },
+  { id: 'code', label: 'Mã' },
 ];
+
+const CODE_TABS: readonly { readonly id: StudioExampleCodeTab; readonly label: string; readonly filename: string }[] = [
+  { id: 'compute', label: 'Tính toán', filename: 'example.compute.ts' },
+  { id: 'interface', label: 'JSX', filename: 'example.interface.tsx' },
+  { id: 'mdx', label: 'MDX', filename: 'example.mdx' },
+  { id: 'runtime', label: 'Kết quả', filename: 'runtime.output.json' },
+];
+
+const CodePanel: FC<Pick<StudioExampleDetailViewProps, 'codeSources' | 'codeFilenameMap'>> = ({
+  codeSources,
+  codeFilenameMap,
+}) => {
+  const [tab, setTab] = useState<StudioExampleCodeTab>('compute');
+  const [query, setQuery] = useState('');
+  const [copyState, copy] = useCopy();
+  const idBase = useTabsId();
+
+  const code = codeSources?.[tab]?.trim() ? codeSources[tab] : undefined;
+  const lines = code?.split('\n') ?? [];
+  const wanted = foldText(query.trim());
+  const shown = wanted ? lines.filter((line) => foldText(line).includes(wanted)) : lines;
+  const filename = codeFilenameMap?.[tab] ?? CODE_TABS.find((entry) => entry.id === tab)!.filename;
+
+  return (
+    <aside className="ws-exd-code" aria-label="Mã nguồn của ví dụ">
+      <StudioTabs look="line" label="Mã nguồn" tabs={CODE_TABS} activeId={tab} onSelect={setTab} idBase={idBase} />
+      <div className="ws-code-head">
+        <span className="ws-mono" title={`${lines.length} dòng`}>
+          {filename}
+        </span>
+        <StudioSearchField value={query} onChange={setQuery} label="Tìm trong mã" />
+        <button type="button" disabled={!code} onClick={() => code && copy(code)} className="ws-btn ws-btn-outline">
+          {COPY_LABELS[copyState]}
+        </button>
+      </div>
+      <div className="ws-exd-code-body" {...tabPanelProps(idBase, tab)}>
+        {!code ? (
+          <StudioStateView kind="empty" title="Ví dụ này chưa có phần mã này" />
+        ) : shown.length === 0 ? (
+          <StudioStateView kind="empty" title={`Không có dòng nào chứa “${query.trim()}”`} />
+        ) : (
+          <pre>{shown.join('\n')}</pre>
+        )}
+      </div>
+    </aside>
+  );
+};
 
 export const StudioExampleDetailView: FC<StudioExampleDetailViewProps> = ({
   title,
-  backLabel = '← Quay lại Gallery',
   onBack,
   secondaryBackLabel,
   onSecondaryBack,
-  badges,
+  badges = [],
   metaText,
   defaultViewMode = 'split',
   viewMode,
@@ -34,189 +81,67 @@ export const StudioExampleDetailView: FC<StudioExampleDetailViewProps> = ({
   children,
 }) => {
   const [internalMode, setInternalMode] = useState<StudioExampleViewMode>(defaultViewMode);
-  const [activeTab, setActiveTab] = useState<StudioExampleCodeTab>('compute');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [copied, setCopied] = useState(false);
-
-  const currentMode = viewMode ?? internalMode;
-  const setMode = (next: StudioExampleViewMode) => {
-    if (onViewModeChange) onViewModeChange(next);
-    else setInternalMode(next);
-  };
-
-  const activeCode = useMemo(() => {
-    const raw = codeSources?.[activeTab];
-    return raw && raw.trim().length > 0
-      ? raw
-      : `// Chưa có mã nguồn cho tab "${activeTab}" của ví dụ này.`;
-  }, [codeSources, activeTab]);
-
-  const filteredCode = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return activeCode;
-    return activeCode
-      .split('\n')
-      .filter((line) => line.toLowerCase().includes(q))
-      .join('\n');
-  }, [activeCode, searchQuery]);
-
-  const lineCount = activeCode.split('\n').length;
-  const activeFilename =
-    codeFilenameMap?.[activeTab] ??
-    (activeTab === 'compute'
-      ? 'example.compute.ts'
-      : activeTab === 'interface'
-        ? 'example.interface.tsx'
-        : activeTab === 'mdx'
-          ? 'example.mdx'
-          : 'runtime.output.json');
-
-  const handleCopy = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      void navigator.clipboard.writeText(activeCode);
-    }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1400);
-  };
+  const mode = viewMode ?? internalMode;
 
   return (
-    <div className="ws-exd-wrap" data-studio-example-detail={currentMode}>
-      <div className="ws-exd-subbar">
-        <div className="ws-exd-subbar-left">
-          <button type="button" onClick={onBack} className="ws-btn ws-btn-outline ws-exd-back">
-            {backLabel}
+    <div className="ws-exd" data-studio-example-detail={mode}>
+      <div className="ws-stage-head">
+        <div className="ws-btn-pair">
+          <button type="button" onClick={onBack} data-studio-control="back" className="ws-btn ws-btn-outline">
+            ← Ví dụ
           </button>
           {secondaryBackLabel && onSecondaryBack ? (
-            <button
-              type="button"
-              onClick={onSecondaryBack}
-              className="ws-btn ws-btn-outline ws-exd-back"
-            >
+            <button type="button" onClick={onSecondaryBack} className="ws-btn ws-btn-outline">
               {secondaryBackLabel}
             </button>
           ) : null}
-          <span className="ws-exd-title" title={title}>
-            {title}
-          </span>
-          {badges && badges.length > 0 ? (
-            <div className="ws-exd-badges">
-              {badges.slice(0, 3).map((b) => (
-                <span key={b} className="ws-ex-badge-theme ws-mono">
-                  {b}
-                </span>
-              ))}
-            </div>
-          ) : null}
         </div>
-
-        <div className="ws-exd-subbar-right">
-          {metaText ? <span className="ws-exd-meta ws-mono">{metaText}</span> : null}
-
-          <div className="ws-tpl-tabs" role="tablist" aria-label="Chế độ xem ví dụ">
-            {(
-              [
-                ['preview', 'Preview'],
-                ['split', 'Chia đôi'],
-                ['code', 'Code'],
-              ] as const
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={currentMode === id}
-                onClick={() => setMode(id)}
-                className={`ws-tpl-tab ${currentMode === id ? 'ws-active' : ''}`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
+        <div className="ws-stage-title">
+          <h1 title={title}>{title}</h1>
+          <p className="ws-stage-sub">
+            <span className="ws-item-meta">{[metaText, ...badges.slice(0, 3)].filter(Boolean).join(' · ')}</span>
+          </p>
+        </div>
+        <div className="ws-stage-tools">
+          <StudioSegmented
+            label="Cách xem ví dụ"
+            options={VIEW_MODES}
+            activeId={mode}
+            onSelect={onViewModeChange ?? setInternalMode}
+          />
           {onPrev || onNext ? (
-            <div className="ws-exd-nav">
-              <button
-                type="button"
-                disabled={!hasPrev}
-                onClick={onPrev}
-                aria-label="Ví dụ trước"
-                className="ws-btn ws-icon-btn ws-exd-nav-btn"
-              >
-                ‹
+            <div className="ws-btn-pair" role="group" aria-label="Chuyển ví dụ">
+              <button type="button" disabled={!hasPrev} onClick={onPrev} data-studio-control="prev" className="ws-btn ws-btn-outline">
+                Trước
               </button>
-              <button
-                type="button"
-                disabled={!hasNext}
-                onClick={onNext}
-                aria-label="Ví dụ kế tiếp"
-                className="ws-btn ws-icon-btn ws-exd-nav-btn"
-              >
-                ›
+              <button type="button" disabled={!hasNext} onClick={onNext} data-studio-control="next" className="ws-btn ws-btn-outline">
+                Sau
               </button>
             </div>
           ) : null}
-
-          <button type="button" onClick={handleCopy} className="ws-btn ws-btn-outline">
-            {copied ? 'Đã sao chép ✓' : 'Sao chép'}
-          </button>
         </div>
       </div>
 
-      <div
-        className={`ws-exd-grid ${
-          currentMode === 'preview'
-            ? 'ws-exd-grid--preview'
-            : currentMode === 'code'
-              ? 'ws-exd-grid--code'
-              : 'ws-exd-grid--split'
-        }`}
-      >
-        {currentMode !== 'code' ? (
+      <div className={`ws-exd-grid ws-exd-grid-${mode}`}>
+        {mode !== 'code' ? (
           <div className="ws-exd-stage-col">
-            <div className="ws-exd-stage-box">{children}</div>
-            {stageFooter ? <div className="ws-exd-stage-footer">{stageFooter}</div> : null}
+            <div className="ws-exd-stage-box" tabIndex={0} role="region" aria-label="Bản xem">
+              <StudioErrorBoundary label={title} resetKey={title}>
+                {children}
+              </StudioErrorBoundary>
+            </div>
+            {stageFooter ? (
+              <div className="ws-stage-footer" data-ws-varies="stage-controls">
+                {stageFooter}
+              </div>
+            ) : null}
           </div>
         ) : null}
-
-        {currentMode !== 'preview' ? (
-          customInspector ? (
-            <div className="ws-exd-code-col">{customInspector}</div>
-          ) : (
-            <aside className="ws-exd-code-col ws-exd-inspector" aria-label="Code & Compute Inspector">
-              <div className="ws-exd-code-tabs" role="tablist">
-                {CODE_TABS.map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeTab === tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`ws-exd-code-tab ${activeTab === tab.id ? 'ws-active' : ''}`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="ws-exd-code-meta">
-                <span className="ws-mono ws-exd-filename">{activeFilename}</span>
-                <div className="ws-exd-code-tools">
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Tìm trong mã..."
-                    aria-label="Tìm trong mã"
-                    className="ws-exd-code-search"
-                  />
-                  <span className="ws-mono ws-exd-lines">{lineCount} dòng</span>
-                </div>
-              </div>
-
-              <pre className="ws-exd-code-pre">{filteredCode || '// Không tìm thấy dòng khớp.'}</pre>
-            </aside>
-          )
-        ) : null}
+        {mode === 'preview' ? null : customInspector ? (
+          <div className="ws-exd-custom">{customInspector}</div>
+        ) : (
+          <CodePanel codeSources={codeSources} codeFilenameMap={codeFilenameMap} />
+        )}
       </div>
     </div>
   );

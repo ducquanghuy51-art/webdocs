@@ -139,7 +139,7 @@ const PresentationChrome: React.FC = () => {
         right: 0,
         zIndex: 20,
         pointerEvents: 'none',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
       }}
     >
       {/* Top progress rail */}
@@ -169,7 +169,7 @@ const PresentationChrome: React.FC = () => {
             padding: '18px 68px 0 68px',
             fontSize: 20,
             fontWeight: 600,
-            color: theme.colors.textMuted,
+            color: theme.colors.textSecondary,
           }}
         >
           <span>Xác suất &amp; Thống kê Ứng dụng</span>
@@ -234,7 +234,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
           label: '+',
           edgeLabel: '0.05',
           terminalLabel: 'P(\\bar{D} \\cap +) = 0.049',
-          color: theme.colors.warning,
+          color: theme.colors.tones.warning.ink,
         },
         {
           id: 'notD-neg',
@@ -290,7 +290,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                 highlightRegion="A_AND_B"
                 sets={[
                   {id: 'A', label: 'A', color: theme.colors.accent},
-                  {id: 'B', label: 'B', color: theme.colors.warning},
+                  {id: 'B', label: 'B', color: theme.colors.tones.warning.ink},
                 ]}
                 regionLabels={{
                   onlyA: '0.35',
@@ -314,7 +314,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                   caption={
                     <>
                       <span>Công thức cộng với</span>
-                      <Latex latex="P(A) = 0.50,\; P(B) = 0.40" fontSize={26} color={theme.colors.textMuted} />
+                      <Latex latex="P(A) = 0.50,\; P(B) = 0.40" fontSize={26} color={theme.colors.textSecondary} />
                     </>
                   }
                   latex="P(A \cup B) = P(A) + P(B) - P(A \cap B) = 0.75"
@@ -403,7 +403,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                 />
                 <CalloutBox
                   label="Trực giác quan trọng"
-                  accentColor={theme.colors.warning}
+                  accentColor={theme.colors.tones.warning.ink}
                   delayFrames={108}
                 >
                   Dù xét nghiệm chính xác 95%, tỷ lệ bệnh nền thấp (
@@ -473,8 +473,8 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                     value={1.33}
                     decimalPlaces={2}
                     suffix=" đ"
-                    accentColor={theme.colors.warning}
-                    badge={<Latex latex="\sigma" fontSize={22} color={theme.colors.warning} />}
+                    accentColor={theme.colors.tones.warning.ink}
+                    badge={<Latex latex="\sigma" fontSize={22} color={theme.colors.tones.warning.ink} />}
                     compact
                     width="100%"
                     delayFrames={36}
@@ -537,7 +537,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                 />
                 <CalloutBox
                   label="Quy tắc ngoại lai Tukey"
-                  accentColor={theme.colors.success}
+                  accentColor={theme.colors.tones.success.ink}
                   delayFrames={58}
                 >
                   <div style={{display: 'flex', flexDirection: 'column', gap: 8}}>
@@ -545,7 +545,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                     <Latex
                       latex="\left[Q_1 - 1.5\,\mathrm{IQR},\; Q_3 + 1.5\,\mathrm{IQR}\right]"
                       fontSize={25}
-                      color={theme.colors.success}
+                      color={theme.colors.tones.success.ink}
                     />
                   </div>
                 </CalloutBox>
@@ -637,7 +637,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                     <Latex
                       latex="P(|Z| \le 3) \approx 99.7\%"
                       fontSize={25}
-                      color={theme.colors.textMuted}
+                      color={theme.colors.textSecondary}
                     />
                   </div>
                 </CalloutBox>
@@ -691,7 +691,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                 />
                 <CalloutBox
                   label="Kết luận"
-                  accentColor={theme.colors.success}
+                  accentColor={theme.colors.tones.success.ink}
                   delayFrames={72}
                 >
                   Xác suất định lượng sự bất định qua <Latex latex="P(A\mid B)" fontSize={24} /> và phân phối; thống kê biến dữ liệu thực nghiệm thành mô hình dự báo đáng tin cậy.

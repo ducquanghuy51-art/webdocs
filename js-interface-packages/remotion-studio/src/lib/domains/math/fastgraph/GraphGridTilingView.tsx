@@ -87,7 +87,7 @@ export const GraphGridTilingView: React.FC<GraphGridTilingViewProps> = ({
               height={cellSize}
               fill={
                 isBlocked
-                  ? toRgba(theme.colors.danger, 0.25)
+                  ? toRgba(theme.colors.tones.danger.ink, 0.25)
                   : toRgba(theme.colors.surfaceElevated, 0.75)
               }
               stroke={theme.colors.border}
@@ -101,7 +101,7 @@ export const GraphGridTilingView: React.FC<GraphGridTilingViewProps> = ({
       {tiles.slice(0, visibleTiles).map((tile, idx) => {
         const tone =
           tile.color ??
-          theme.colors.seriesPalette[idx % theme.colors.seriesPalette.length];
+          theme.colors.series[idx % theme.colors.series.length];
         return (
           <g key={tile.id}>
             {tile.cells.map(([r, c]) => (

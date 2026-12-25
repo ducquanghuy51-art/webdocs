@@ -35,7 +35,7 @@ export const TheoryRichText: React.FC<TheoryRichTextProps> = ({
   const theme = useVideoTheme();
   const resolvedColor = color ?? theme.colors.textPrimary;
   const resolvedAccent = accentColor ?? theme.colors.accent;
-  const resolvedSize = fontSize ?? theme.typography.bodySize;
+  const resolvedSize = fontSize ?? theme.textSizes.body;
 
   const nodes = useMemo(() => {
     const text = content.normalize('NFC');
@@ -66,7 +66,7 @@ export const TheoryRichText: React.FC<TheoryRichTextProps> = ({
   }, [content, displayAllAsMath]);
 
   return (
-    <span style={{fontSize: resolvedSize, color: resolvedColor, lineHeight: theme.typography.lineHeightRatio, ...style}}>
+    <span style={{fontSize: resolvedSize, color: resolvedColor, lineHeight: theme.lineHeights.body, ...style}}>
       {nodes.map((n, idx) => {
         if (n.kind === 'display') {
           return (
@@ -91,7 +91,7 @@ export const TheoryRichText: React.FC<TheoryRichTextProps> = ({
             <strong
               key={idx}
               style={{
-                fontWeight: 700,
+                fontWeight: 600,
                 color: resolvedAccent,
                 backgroundColor: toRgba(resolvedAccent, 0.1),
                 padding: '0 5px',

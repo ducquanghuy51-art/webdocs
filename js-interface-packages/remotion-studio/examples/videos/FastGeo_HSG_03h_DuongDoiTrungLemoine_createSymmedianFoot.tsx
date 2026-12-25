@@ -30,7 +30,7 @@ export const HSG_LEMOINE_DURATION_FRAMES = 230;
 
 const HsgSymmedianLemoineScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const A = createPoint('A', -0.9, 2.4);
@@ -84,7 +84,7 @@ const HsgSymmedianLemoineScene: React.FC = () => {
             <GeoPoint at={model.Sa} label="Sₐ" color={palette[0]} radius={5} delayFrames={18} />
             <GeoPoint at={model.Sb} label="S_b" color={palette[1]} radius={5} delayFrames={22} />
             <GeoPoint at={model.Sc} label="S_c" color={palette[2]} radius={5} delayFrames={26} />
-            <GeoPoint at={model.K} label="K" color={theme.colors.warning} radius={7} delayFrames={36} />
+            <GeoPoint at={model.K} label="K" color={theme.colors.tones.warning.ink} radius={7} delayFrames={36} />
           </GeometryCanvas>
         </Fade>
       }
@@ -92,9 +92,9 @@ const HsgSymmedianLemoineScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học HSG · 3.3 Đường đối trung &amp; Điểm Lemoine (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>K({model.K.x.toFixed(2)}, {model.K.y.toFixed(2)})</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>K({model.K.x.toFixed(2)}, {model.K.y.toFixed(2)})</strong>
             </div>
           </Fade>
         </div>

@@ -6,7 +6,7 @@ import {
   type ElectricCircuitViewProps as BaseElectricCircuitViewProps,
 } from '@webdocs/domain-visuals/physics';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideElectricCircuitProps = Omit<BaseElectricCircuitViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideElectricCircuit: React.FC<SlideElectricCircuitProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseElectricCircuitView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

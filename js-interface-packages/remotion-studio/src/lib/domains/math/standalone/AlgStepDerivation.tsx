@@ -65,7 +65,7 @@ export const AlgStepDerivation: React.FC<AlgStepDerivationProps> = ({
     display: 'flex',
     flexDirection: 'column',
     gap: 14,
-    fontFamily: theme.typography.fontFamily,
+    fontFamily: theme.fonts.body,
     ...style,
   };
 
@@ -105,7 +105,7 @@ export const AlgStepDerivation: React.FC<AlgStepDerivationProps> = ({
           const mathColor = isResult
             ? theme.colors.accent
             : isHighlight
-              ? theme.colors.warning
+              ? theme.colors.tones.warning.ink
               : theme.colors.textPrimary;
 
           const resultPillStyle: React.CSSProperties = isResult
@@ -137,8 +137,8 @@ export const AlgStepDerivation: React.FC<AlgStepDerivationProps> = ({
                   isActiveOrResult ? theme.colors.accent : theme.colors.border
                 }`,
                 fontSize: Math.max(18, Math.round(fontSize * 0.62)),
-                fontWeight: 500,
-                color: isActiveOrResult ? theme.colors.textSecondary : theme.colors.textMuted,
+                fontWeight: 400,
+                color: isActiveOrResult ? theme.colors.textSecondary : theme.colors.textSecondary,
                 lineHeight: 1.35,
                 opacity: finalOpacity,
                 transform: rowTransform,

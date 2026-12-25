@@ -41,19 +41,20 @@ export const VideoChapterIndex: React.FC<VideoChapterIndexProps> = ({
         display: 'flex',
         flexDirection: 'column',
         gap: 10,
-        padding: theme.layout.panelPadding,
-        borderRadius: theme.layout.radiusMd,
+        padding: theme.spacing[24],
+        borderRadius: theme.radius.md,
         backgroundColor: theme.colors.surface,
         border: `1px solid ${theme.colors.border}`,
         color: theme.colors.textPrimary,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
       <div
         style={{
-          fontSize: theme.typography.labelSize,
-          fontWeight: 700,
+          fontFamily: theme.fonts.display,
+          fontSize: theme.textSizes.label,
+          fontWeight: theme.fonts.displayWeight,
           color: theme.colors.textSecondary,
         }}
       >
@@ -61,7 +62,7 @@ export const VideoChapterIndex: React.FC<VideoChapterIndexProps> = ({
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         {filtered.length === 0 ? (
-          <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textMuted }}>
+          <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
             Không tìm thấy cảnh phù hợp
           </div>
         ) : (
@@ -75,24 +76,24 @@ export const VideoChapterIndex: React.FC<VideoChapterIndexProps> = ({
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   padding: '8px 12px',
-                  borderRadius: theme.layout.radiusSm,
+                  borderRadius: theme.radius.sm,
                   backgroundColor: isActive
                     ? toRgba(theme.colors.accent, 0.16)
                     : theme.colors.surfaceElevated,
                   border: `1px solid ${
                     isActive ? theme.colors.accent : theme.colors.borderSubtle
                   }`,
-                  fontSize: theme.typography.captionSize,
+                  fontSize: theme.textSizes.caption,
                 }}
               >
-                <span style={{ fontWeight: isActive ? 700 : 500 }}>
+                <span style={{ fontWeight: isActive ? 600 : 400 }}>
                   {chapter.title}
                 </span>
                 <span
                   style={{
-                    fontFamily: theme.typography.monoFamily,
+                    fontFamily: theme.fonts.mono,
                     fontVariantNumeric: 'tabular-nums',
-                    color: theme.colors.textMuted,
+                    color: theme.colors.textSecondary,
                   }}
                 >
                   f{chapter.startFrame}

@@ -48,9 +48,9 @@ export const VideoEquationDerivation: React.FC<VideoEquationDerivationProps> = (
       {title ? (
         <div
           style={{
-            fontFamily: theme.typography.fontFamily,
+            fontFamily: theme.fonts.display,
             fontSize: Math.round(fontSize * 0.78),
-            fontWeight: 700,
+            fontWeight: theme.fonts.displayWeight,
             color: theme.colors.textSecondary,
             marginBottom: 4,
           }}
@@ -108,10 +108,10 @@ const DerivationRow: React.FC<{
       <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
         <span
           style={{
-            fontFamily: theme.typography.monoFamily,
+            fontFamily: theme.fonts.mono,
             fontSize: Math.round(fontSize * 0.68),
-            fontWeight: 700,
-            color: theme.colors.textMuted,
+            fontWeight: 600,
+            color: theme.colors.textSecondary,
             minWidth: 34,
           }}
         >
@@ -127,7 +127,7 @@ const DerivationRow: React.FC<{
       {step.reason ? (
         <span
           style={{
-            fontFamily: theme.typography.fontFamily,
+            fontFamily: theme.fonts.body,
             fontSize: Math.round(fontSize * 0.68),
             color: theme.colors.textSecondary,
           }}

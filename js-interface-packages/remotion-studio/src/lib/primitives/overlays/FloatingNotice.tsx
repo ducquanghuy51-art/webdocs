@@ -95,7 +95,7 @@ export const FloatingNotice: React.FC<FloatingNoticeProps> = ({
         maxWidth,
         opacity: progress,
         padding: '14px 18px',
-        borderRadius: theme.layout.radiusMd,
+        borderRadius: theme.radius.md,
         backgroundColor: toRgba(theme.colors.surface, 0.94),
         border: `1.5px solid ${palette.border}`,
         borderLeft: `5px solid ${palette.accent}`,
@@ -103,7 +103,7 @@ export const FloatingNotice: React.FC<FloatingNoticeProps> = ({
         display: 'flex',
         alignItems: 'flex-start',
         gap: 12,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         pointerEvents: 'none',
         ...style,
       }}
@@ -115,8 +115,9 @@ export const FloatingNotice: React.FC<FloatingNoticeProps> = ({
         {title ? (
           <div
             style={{
+              fontFamily: theme.fonts.display,
               fontSize: 18,
-              fontWeight: 700,
+              fontWeight: theme.fonts.displayWeight,
               color: palette.accent,
               marginBottom: 3,
             }}

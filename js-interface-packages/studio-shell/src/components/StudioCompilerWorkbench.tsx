@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { StudioErrorBoundary } from './StudioStates.js';
+import { StudioTabs, tabPanelProps, useTabsId } from './StudioTabs.js';
 
 export interface StudioLabModeTab {
   id: string;
@@ -18,7 +20,7 @@ export interface StudioCompilerWorkbenchProps {
   onCopy?: () => void;
   copied?: boolean;
   copyLabel?: string;
-  /** When false, renders full-width `alternateSlot` (e.g., Next.js App Router / Sách mẫu TOC). */
+  /** `false` thì `alternateSlot` chiếm cả bề ngang, ví dụ mục lục sách mẫu. */
   showSplitPane?: boolean;
   alternateSlot?: ReactNode;
   editorFilename: string;
@@ -29,14 +31,13 @@ export interface StudioCompilerWorkbenchProps {
   previewSlot: ReactNode;
   previewFooter?: ReactNode;
   previewBackground?: string;
-  dark?: boolean;
 }
 
 export function StudioCompilerWorkbench({
   title,
   statusText,
   statusTone = 'ok',
-  modeTabs,
+  modeTabs = [],
   activeModeTab,
   onSelectModeTab,
   toolbarActions,
@@ -44,7 +45,7 @@ export function StudioCompilerWorkbench({
   resetLabel = 'Mẫu gốc',
   onCopy,
   copied = false,
-  copyLabel = 'Copy',
+  copyLabel = 'Sao chép',
   showSplitPane = true,
   alternateSlot,
   editorFilename,
@@ -55,99 +56,72 @@ export function StudioCompilerWorkbench({
   previewSlot,
   previewFooter,
   previewBackground,
-  dark,
 }: StudioCompilerWorkbenchProps) {
-  const toneClass =
-    statusTone === 'error'
-      ? 'ws-lab-status-error'
-      : statusTone === 'neutral'
-        ? 'ws-lab-status-neutral'
-        : 'ws-lab-status-ok';
-
+  const idBase = useTabsId();
+  const activeTab = activeModeTab ?? modeTabs[0]?.id;
   return (
-    <section
-      className={`ws-compiler-wb${dark ? ' ws-compiler-dark' : ''}`}
-      data-studio-compiler-workbench=""
-    >
-      <header className="ws-lab-toolbar">
-        <div className="ws-lab-toolbar-left">
-          <h2 className="ws-lab-title">{title}</h2>
-          {statusText && (
-            <span className={`ws-lab-status ${toneClass}`}>{statusText}</span>
-          )}
-          {modeTabs && modeTabs.length > 0 && (
-            <div className="ws-lab-mode-tabs" role="tablist">
-              {modeTabs.map((tab) => {
-                const active = tab.id === activeModeTab;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    className={`ws-lab-mode-tab${active ? ' is-active' : ''}`}
-                    onClick={() => onSelectModeTab?.(tab.id)}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+    <section className="ws-lab" data-studio-compiler-workbench="" aria-label={title}>
+      <div className="ws-stage-head">
+        <div className="ws-stage-title">
+          <h1>{title}</h1>
+          {statusText ? (
+            <p className={`ws-status ws-status-${statusTone}`} role="status">
+              {statusText}
+            </p>
+          ) : null}
         </div>
-
-        <div className="ws-lab-toolbar-right">
+        <div className="ws-stage-tools">
+          {activeTab ? (
+            <StudioTabs
+              label="Chế độ"
+              tabs={modeTabs}
+              activeId={activeTab}
+              onSelect={(id) => onSelectModeTab?.(id)}
+              idBase={idBase}
+            />
+          ) : null}
           {toolbarActions}
-          {onReset && (
-            <button type="button" className="ws-lab-btn" onClick={onReset}>
+          {onReset ? (
+            <button type="button" className="ws-btn ws-btn-outline" onClick={onReset}>
               {resetLabel}
             </button>
-          )}
-          {onCopy && (
-            <button
-              type="button"
-              className={`ws-lab-btn${copied ? ' is-copied' : ''}`}
-              onClick={onCopy}
-            >
-              {copied ? 'Đã copy' : copyLabel}
+          ) : null}
+          {onCopy ? (
+            <button type="button" className="ws-btn ws-btn-outline" onClick={onCopy}>
+              {copied ? 'Đã sao chép' : copyLabel}
             </button>
-          )}
+          ) : null}
         </div>
-      </header>
+      </div>
 
-      {showSplitPane ? (
-        <div className="ws-compiler-grid">
-          <div className="ws-compiler-pane ws-compiler-editor-pane">
-            <div className="ws-compiler-pane-head">
-              <span className="ws-compiler-filename ws-mono">{editorFilename}</span>
-              {editorBadge && (
-                <span className="ws-compiler-badge ws-mono">{editorBadge}</span>
-              )}
-            </div>
-            <div className="ws-compiler-editor-body">{editorSlot}</div>
-            {editorError && (
-              <div className="ws-compiler-error ws-mono" role="alert">
-                {editorError}
+      <div className="ws-compiler-panel" {...(activeTab ? tabPanelProps(idBase, activeTab) : {})}>
+        {showSplitPane ? (
+          <div className="ws-compiler-grid">
+            <div className="ws-compiler-pane">
+              <div className="ws-compiler-pane-head">
+                <span className="ws-mono">{editorFilename}</span>
+                {editorBadge ? <span className="ws-item-meta">{editorBadge}</span> : null}
               </div>
-            )}
-            {editorFooter && (
-              <div className="ws-compiler-pane-foot">{editorFooter}</div>
-            )}
-          </div>
+              <div className="ws-compiler-editor-body">{editorSlot}</div>
+              {editorError ? (
+                <div className="ws-compiler-error ws-mono" role="alert">
+                  {editorError}
+                </div>
+              ) : null}
+              {editorFooter ? <div className="ws-compiler-pane-foot">{editorFooter}</div> : null}
+            </div>
 
-          <div
-            className="ws-compiler-pane ws-compiler-preview-pane"
-            style={previewBackground ? { background: previewBackground } : undefined}
-          >
-            <div className="ws-compiler-preview-body">{previewSlot}</div>
-            {previewFooter && (
-              <div className="ws-compiler-pane-foot">{previewFooter}</div>
-            )}
+            <div className="ws-compiler-pane" style={previewBackground ? { background: previewBackground } : undefined}>
+              <div className="ws-compiler-preview-body" tabIndex={0} role="region" aria-label="Bản xem">
+                <StudioErrorBoundary label="bản xem">{previewSlot}</StudioErrorBoundary>
+              </div>
+              {previewFooter ? <div className="ws-compiler-pane-foot">{previewFooter}</div> : null}
+            </div>
           </div>
-        </div>
-      ) : (
-        <div className="ws-compiler-alt">{alternateSlot}</div>
-      )}
+        ) : (
+          alternateSlot
+        )}
+      </div>
     </section>
   );
 }

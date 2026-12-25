@@ -33,7 +33,7 @@ export const THCS_INTERIOR_EXTERIOR_ANGLE_DURATION_FRAMES = 230;
 
 const ThcsInteriorExteriorAngleScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const O = createPoint('O', 0, 0);
@@ -125,7 +125,7 @@ const ThcsInteriorExteriorAngleScene: React.FC = () => {
             <GeoAngle vertex={model.I} rayA={model.A} rayB={model.B} color={palette[0]} label="I" delayFrames={24} />
             <GeoAngle vertex={model.E} rayA={model.A} rayB={model.D} color={palette[1]} label="E" delayFrames={60} />
 
-            <GeoPoint at={model.O} label="O" color={theme.colors.textMuted} radius={4} delayFrames={8} />
+            <GeoPoint at={model.O} label="O" color={theme.colors.textSecondary} radius={4} delayFrames={8} />
             <GeoPoint at={model.A} label="A" color={theme.colors.textPrimary} radius={5} delayFrames={10} />
             <GeoPoint at={model.B} label="B" color={theme.colors.textPrimary} radius={5} delayFrames={12} />
             <GeoPoint at={model.C} label="C" color={theme.colors.textPrimary} radius={5} delayFrames={14} />
@@ -139,9 +139,9 @@ const ThcsInteriorExteriorAngleScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={24} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học THCS · 1.2 Góc bên trong &amp; bên ngoài (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>
+              <strong style={{color: theme.colors.tones.success.ink}}>
                 ∠AIB = {model.angAIB.toFixed(1)}° (nửa tổng = {model.halfSum.toFixed(1)}°) · ∠AED = {model.angBEC.toFixed(1)}° (nửa hiệu = {model.halfDiff.toFixed(1)}°)
               </strong>
             </div>

@@ -199,7 +199,7 @@ const EulerScene: React.FC = () => {
             <GeoCircle
               circle={ninePt}
               dashed
-              stroke={theme.colors.success}
+              stroke={theme.colors.tones.success.ink}
               strokeWidth={2}
               delayFrames={52}
               durationFrames={24}
@@ -219,7 +219,7 @@ const EulerScene: React.FC = () => {
               from={ptA}
               to={ptMa}
               dashed
-              color={theme.colors.textMuted}
+              color={theme.colors.textSecondary}
               strokeWidth={1.6}
               delayFrames={28}
               durationFrames={18}
@@ -228,7 +228,7 @@ const EulerScene: React.FC = () => {
               from={ptA}
               to={ptHa}
               dashed
-              color={theme.colors.seriesPalette[1]}
+              color={theme.colors.series[1]}
               strokeWidth={1.6}
               delayFrames={34}
               durationFrames={18}
@@ -237,7 +237,7 @@ const EulerScene: React.FC = () => {
               from={ptB}
               to={ptHb}
               dashed
-              color={theme.colors.seriesPalette[1]}
+              color={theme.colors.series[1]}
               strokeWidth={1.6}
               delayFrames={38}
               durationFrames={18}
@@ -246,7 +246,7 @@ const EulerScene: React.FC = () => {
             {/* Euler Line through O, G, N9, H */}
             <GeoLine
               line={eulerLine}
-              color={theme.colors.warning}
+              color={theme.colors.tones.warning.ink}
               strokeWidth={3.5}
               delayFrames={62}
               durationFrames={24}
@@ -271,7 +271,7 @@ const EulerScene: React.FC = () => {
               at={ptG}
               label="G"
               labelAngleDeg={-110}
-              color={theme.colors.warning}
+              color={theme.colors.tones.warning.ink}
               radius={6.5}
               delayFrames={44}
             />
@@ -279,7 +279,7 @@ const EulerScene: React.FC = () => {
               at={ptN9}
               label="N_9"
               labelAngleDeg={135}
-              color={theme.colors.success}
+              color={theme.colors.tones.success.ink}
               radius={5.5}
               delayFrames={56}
             />
@@ -287,7 +287,7 @@ const EulerScene: React.FC = () => {
               at={ptH}
               label="H"
               labelAngleDeg={40}
-              color={theme.colors.seriesPalette[1]}
+              color={theme.colors.series[1]}
               radius={6.5}
               delayFrames={48}
             />
@@ -309,21 +309,21 @@ const EulerScene: React.FC = () => {
                 borderRadius: 12,
                 border: `1px solid ${theme.colors.border}`,
                 backgroundColor: theme.colors.surface,
-                fontFamily: theme.typography.fontFamily,
+                fontFamily: theme.fonts.body,
                 fontSize: 18,
                 lineHeight: 1.6,
-                color: theme.colors.textMuted,
+                color: theme.colors.textSecondary,
               }}
             >
               <div>
                 <span>fastgeo: </span>
-                <strong style={{color: theme.colors.success}}>
+                <strong style={{color: theme.colors.tones.success.ink}}>
                   isCollinear(O, G, N₉, H) = {String(collinearVerified)}
                 </strong>
               </div>
               <div>
                 <span>Tỉ số bất biến: </span>
-                <strong style={{color: theme.colors.warning}}>
+                <strong style={{color: theme.colors.tones.warning.ink}}>
                   GH / OG = {ghOverOg.toFixed(2)}
                 </strong>
                 <span> · C = ({cx.toFixed(2)}, {cy.toFixed(2)})</span>

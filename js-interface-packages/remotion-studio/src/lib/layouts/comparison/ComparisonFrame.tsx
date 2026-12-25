@@ -117,16 +117,16 @@ export const ComparisonFrame: React.FC<ComparisonFrameProps> = ({
     (stage.orientation === 'square' && columns.length <= 2);
 
   const resolvedGap =
-    gap ?? resolveSpacing(theme, isHorizontal ? 's5' : 's4', density, uiScale);
-  const cardPad = Math.round(theme.layout.panelPadding * (isHorizontal ? 1 : 0.85));
-  const titleSize = Math.max(22, Math.round(theme.typography.subtitleSize * typeScale * 0.78));
-  const badgeSize = Math.max(13, Math.round(theme.typography.captionSize * uiScale * 0.88));
-  const summarySize = Math.max(15, Math.round(theme.typography.captionSize * uiScale * 0.96));
+    gap ?? resolveSpacing(theme, isHorizontal ? 24 : 16, density, uiScale);
+  const cardPad = Math.round(theme.spacing[24] * (isHorizontal ? 1 : 0.85));
+  const titleSize = Math.max(22, Math.round(theme.textSizes.subtitle * typeScale * 0.78));
+  const badgeSize = Math.max(13, Math.round(theme.textSizes.caption * uiScale * 0.88));
+  const summarySize = Math.max(15, Math.round(theme.textSizes.caption * uiScale * 0.96));
 
   const safeInsets = effectiveRespectSafeArea
     ? stage.safeInsets
     : {top: 0, right: 0, bottom: 0, left: 0};
-  const isAcademicInkTheme = theme.mode === 'light' && theme.layout.radiusLg <= 10;
+  const isAcademicInkTheme = theme.mode === 'light' && theme.radius.lg <= 10;
 
   const resolveToneColor = (
     tone: ComparisonTone = 'neutral',
@@ -135,11 +135,11 @@ export const ComparisonFrame: React.FC<ComparisonFrameProps> = ({
     if (colAccent) return colAccent;
     switch (tone) {
       case 'positive':
-        return theme.colors.success;
+        return theme.colors.tones.success.ink;
       case 'negative':
-        return theme.colors.danger;
+        return theme.colors.tones.danger.ink;
       case 'warning':
-        return theme.colors.warning;
+        return theme.colors.tones.warning.ink;
       case 'accent':
         return accentColor ?? theme.colors.accent;
       case 'neutral':
@@ -187,12 +187,12 @@ export const ComparisonFrame: React.FC<ComparisonFrameProps> = ({
           padding: `0 ${Math.round(10 * uiScale)}px`,
           borderRadius: 999,
           backgroundColor: theme.colors.surfaceElevated,
-          border: `${Math.max(1.5, theme.layout.strokeThin)}px solid ${toRgba(pillAccent, 0.56)}`,
+          border: `${Math.max(1.5, theme.stroke.axis)}px solid ${toRgba(pillAccent, 0.56)}`,
           boxShadow: !isAcademicInkTheme ? theme.effects.elevationShadows.sm : undefined,
           color: pillAccent,
-          fontFamily: theme.typography.monoFamily,
+          fontFamily: theme.fonts.mono,
           fontSize: Math.max(16, Math.round(connectorSize * 0.38)),
-          fontWeight: 800,
+          fontWeight: 600,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -256,7 +256,7 @@ export const ComparisonFrame: React.FC<ComparisonFrameProps> = ({
         paddingRight: padding + safeInsets.right,
         paddingBottom: padding + safeInsets.bottom,
         paddingLeft: padding + safeInsets.left,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         boxSizing: 'border-box',
         ...style,
       }}
@@ -317,12 +317,12 @@ export const ComparisonFrame: React.FC<ComparisonFrameProps> = ({
                     style={{
                       alignSelf: 'flex-start',
                       padding: `${Math.round(4 * uiScale)}px ${Math.round(10 * uiScale)}px`,
-                      borderRadius: theme.layout.radiusSm,
+                      borderRadius: theme.radius.sm,
                       backgroundColor: toRgba(toneColor, 0.14),
                       border: `1px solid ${toRgba(toneColor, 0.42)}`,
                       color: toneColor,
                       fontSize: badgeSize,
-                      fontWeight: 700,
+                      fontWeight: 600,
                       letterSpacing: '0.06em',
                       textTransform: 'uppercase',
                     }}
@@ -332,8 +332,9 @@ export const ComparisonFrame: React.FC<ComparisonFrameProps> = ({
                 )}
                 <div
                   style={{
+                    fontFamily: theme.fonts.display,
                     fontSize: titleSize,
-                    fontWeight: 700,
+                    fontWeight: theme.fonts.displayWeight,
                     color: theme.colors.textPrimary,
                     lineHeight: 1.22,
                   }}
@@ -377,14 +378,14 @@ export const ComparisonFrame: React.FC<ComparisonFrameProps> = ({
               <GlassSurface
                 elevation="md"
                 rimLight
-                borderRadius={theme.layout.radiusLg}
+                borderRadius={theme.radius.lg}
                 padding={cardPad}
                 borderColor={borderAccent}
                 style={{
                   width: '100%',
                   height: '100%',
                   boxSizing: 'border-box',
-                  borderTop: `${Math.max(3, Math.round(theme.layout.strokeBold))}px solid ${toneColor}`,
+                  borderTop: `${Math.max(3, Math.round(theme.stroke.emphasis))}px solid ${toneColor}`,
                 }}
               >
                 {colBody}
@@ -394,13 +395,13 @@ export const ComparisonFrame: React.FC<ComparisonFrameProps> = ({
                 style={{
                   width: '100%',
                   height: '100%',
-                  borderRadius: theme.layout.radiusLg,
+                  borderRadius: theme.radius.lg,
                   backgroundColor:
                     surface === 'subtle'
                       ? theme.colors.surfaceElevated
                       : theme.colors.surface,
                   border: `1px solid ${borderAccent}`,
-                  borderTop: `${Math.max(3, Math.round(theme.layout.strokeBold))}px solid ${toneColor}`,
+                  borderTop: `${Math.max(3, Math.round(theme.stroke.emphasis))}px solid ${toneColor}`,
                   boxShadow:
                     surface === 'card' && !isAcademicInkTheme
                       ? theme.effects.elevationShadows.sm

@@ -52,10 +52,10 @@ export const CalcAlgebraicTransformBoard: React.FC<
         flexDirection: 'column',
         gap: 10,
         padding: 24,
-        borderRadius: theme.layout.radiusLg,
+        borderRadius: theme.radius.lg,
         backgroundColor: toRgba(theme.colors.surfaceElevated, 0.9),
         border: `1.5px solid ${toRgba(theme.colors.border, 0.9)}`,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         color: theme.colors.textPrimary,
         ...style,
       }}
@@ -100,7 +100,7 @@ export const CalcAlgebraicTransformBoard: React.FC<
                   style={{
                     color: resolvedAccent,
                     fontSize: 16,
-                    fontWeight: 700,
+                    fontWeight: 600,
                   }}
                 >
                   ↓
@@ -124,13 +124,13 @@ export const CalcAlgebraicTransformBoard: React.FC<
             <div
               style={{
                 padding: '10px 16px',
-                borderRadius: theme.layout.radiusMd,
+                borderRadius: theme.radius.md,
                 backgroundColor: isLast
-                  ? toRgba(theme.colors.success, 0.12)
+                  ? toRgba(theme.colors.tones.success.ink, 0.12)
                   : toRgba(theme.colors.surface, 0.75),
                 border: `1px solid ${
                   isLast
-                    ? toRgba(theme.colors.success, 0.45)
+                    ? toRgba(theme.colors.tones.success.ink, 0.45)
                     : toRgba(theme.colors.border, 0.7)
                 }`,
               }}

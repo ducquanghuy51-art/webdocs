@@ -1,7 +1,6 @@
 export {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
-  SLIDE_STYLE_TO_DOMAIN_THEME,
   type SlideDomainBaseProps,
 } from './shared/theme';
 export {

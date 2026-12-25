@@ -3,8 +3,8 @@
 import type { CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
 import { FootnoteReferenceBar, ProcessChevronFlow, type ProcessFlowStep } from '../../../../primitives';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
@@ -81,105 +81,104 @@ export function buildSlideProcessFrameworkJsx(props: SlideProcessFrameworkTempla
 }
 
 export function SlideProcessFrameworkTemplate(props: SlideProcessFrameworkTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReduced = Boolean(useReducedMotion());
   const { printMode } = useSlideStep();
   const instant = prefersReduced || printMode;
 
   const merged = { ...slideProcessFrameworkSampleProps, ...props };
-  const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
-  const surfaceKind = activeId === 'editorial' ? 'editorial' : activeId === 'blueprint' ? 'blueprint' : 'kinetic';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={merged.title}
-      style={{
-        ...cssVars,
-        backgroundColor: 'var(--slide-bg)',
-        color: 'var(--slide-text)',
-      }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[46px] pb-[36px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <header className="flex flex-col gap-2.5 border-b pb-4" style={{ borderColor: 'var(--slide-border)' }}>
-        <div className="flex items-baseline justify-between">
-          <span
-            className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em]"
-            style={{ color: 'var(--slide-accent)' }}
-          >
-            {merged.eyebrow}
-          </span>
-          <span
-            className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
-            style={{ color: 'var(--slide-muted)' }}
-          >
-            {merged.sectionCode}
-          </span>
-        </div>
-        <h1
-          className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[36px] leading-[1.15] tracking-[-0.02em] font-semibold`}
-          style={{ color: 'var(--slide-text)', textWrap: 'balance' }}
-        >
-          {merged.title}
-        </h1>
-        <p className="font-sans text-[15.5px] leading-[1.52] max-w-[880px]" style={{ color: 'var(--slide-muted)' }}>
-          {merged.subtitle}
-        </p>
-      </header>
-
-      <motion.div
-        initial={instant ? false : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: instant ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="my-auto py-4 flex flex-col gap-6"
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={merged.title}
+        style={{
+          ...cssVars,
+          backgroundColor: 'var(--theme-background)',
+          color: 'var(--theme-text-primary)',
+          fontFamily: 'var(--theme-font-body)',
+        }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[46px] pb-[36px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
       >
-        <ProcessChevronFlow
-          steps={merged.steps}
-          orientation="horizontal"
-          stepSync
-          surface={surfaceKind}
-          printMode={printMode}
-        />
-
-        <div className="grid grid-cols-12 gap-8 pt-4 border-t" style={{ borderColor: 'var(--slide-border)' }}>
-          <div className="col-span-6 flex flex-col gap-1.5">
+        <header className="flex flex-col gap-2.5 border-b pb-4" style={{ borderColor: 'var(--theme-border)' }}>
+          <div className="flex items-baseline justify-between">
             <span
-              className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em]"
-              style={{ color: 'var(--slide-accent)' }}
+              className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em]"
+              style={{ color: 'var(--theme-accent)' }}
             >
-              01 · {merged.principleHeading}
+              {merged.eyebrow}
             </span>
-            <p className="font-sans text-[14.5px] leading-[1.6]" style={{ color: 'var(--slide-muted)' }}>
-              {merged.principleBody}
-            </p>
+            <span
+              className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
+              {merged.sectionCode}
+            </span>
           </div>
-          <div
-            className="col-span-6 flex flex-col gap-1.5 pl-8 border-l"
-            style={{ borderColor: 'var(--slide-border)' }}
+          <h1
+            className="font-display text-[36px] leading-[1.15] tracking-[-0.02em] font-semibold"
+            style={{ color: 'var(--theme-text-primary)', textWrap: 'balance' }}
           >
-            <span
-              className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em]"
-              style={{ color: 'var(--slide-accent)' }}
-            >
-              02 · {merged.constraintHeading}
-            </span>
-            <p className="font-sans text-[14.5px] leading-[1.6]" style={{ color: 'var(--slide-muted)' }}>
-              {merged.constraintBody}
-            </p>
-          </div>
-        </div>
-      </motion.div>
+            {merged.title}
+          </h1>
+          <p className="font-sans text-[15.5px] leading-[1.52] max-w-[880px]" style={{ color: 'var(--theme-text-secondary)' }}>
+            {merged.subtitle}
+          </p>
+        </header>
 
-      <FootnoteReferenceBar
-        surface={surfaceKind}
-        sectionTag={merged.sectionTag}
-        references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
-      />
-    </section>
+        <motion.div
+          initial={instant ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: instant ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="my-auto py-4 flex flex-col gap-6"
+        >
+          <ProcessChevronFlow
+            steps={merged.steps}
+            orientation="horizontal"
+            stepSync
+            printMode={printMode}
+          />
+
+          <div className="grid grid-cols-12 gap-8 pt-4 border-t" style={{ borderColor: 'var(--theme-border)' }}>
+            <div className="col-span-6 flex flex-col gap-1.5">
+              <span
+                className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em]"
+                style={{ color: 'var(--theme-accent)' }}
+              >
+                01 · {merged.principleHeading}
+              </span>
+              <p className="font-sans text-[14.5px] leading-[1.6]" style={{ color: 'var(--theme-text-secondary)' }}>
+                {merged.principleBody}
+              </p>
+            </div>
+            <div
+              className="col-span-6 flex flex-col gap-1.5 pl-8 border-l"
+              style={{ borderColor: 'var(--theme-border)' }}
+            >
+              <span
+                className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em]"
+                style={{ color: 'var(--theme-accent)' }}
+              >
+                02 · {merged.constraintHeading}
+              </span>
+              <p className="font-sans text-[14.5px] leading-[1.6]" style={{ color: 'var(--theme-text-secondary)' }}>
+                {merged.constraintBody}
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        <FootnoteReferenceBar
+          sectionTag={merged.sectionTag}
+          references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
+        />
+      </section>
+    </SlideThemeProvider>
   );
 }

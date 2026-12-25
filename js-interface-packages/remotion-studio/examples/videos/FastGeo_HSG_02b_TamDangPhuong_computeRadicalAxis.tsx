@@ -31,7 +31,7 @@ export const HSG_RADICAL_CENTER_DURATION_FRAMES = 230;
 
 const HsgRadicalCenterScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const O1 = createPoint('O1', -1.8, -0.8);
@@ -84,10 +84,10 @@ const HsgRadicalCenterScene: React.FC = () => {
             <GeoCircle circle={model.c1} stroke={palette[0]} strokeWidth={2.4} delayFrames={4} durationFrames={22} label="(O₁)" />
             <GeoCircle circle={model.c2} stroke={palette[1]} strokeWidth={2.4} delayFrames={8} durationFrames={22} label="(O₂)" />
             <GeoCircle circle={model.c3} stroke={palette[2]} strokeWidth={2.4} delayFrames={12} durationFrames={22} label="(O₃)" />
-            <GeoLine line={model.d12} color={theme.colors.textMuted} dashed strokeWidth={1.8} delayFrames={28} durationFrames={20} />
-            <GeoLine line={model.d23} color={theme.colors.textMuted} dashed strokeWidth={1.8} delayFrames={32} durationFrames={20} />
-            <GeoLine line={model.d31} color={theme.colors.textMuted} dashed strokeWidth={1.8} delayFrames={36} durationFrames={20} />
-            <GeoPoint at={model.K} label="K" color={theme.colors.warning} radius={7} delayFrames={48} />
+            <GeoLine line={model.d12} color={theme.colors.textSecondary} dashed strokeWidth={1.8} delayFrames={28} durationFrames={20} />
+            <GeoLine line={model.d23} color={theme.colors.textSecondary} dashed strokeWidth={1.8} delayFrames={32} durationFrames={20} />
+            <GeoLine line={model.d31} color={theme.colors.textSecondary} dashed strokeWidth={1.8} delayFrames={36} durationFrames={20} />
+            <GeoPoint at={model.K} label="K" color={theme.colors.tones.warning.ink} radius={7} delayFrames={48} />
           </GeometryCanvas>
         </Fade>
       }
@@ -95,9 +95,9 @@ const HsgRadicalCenterScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={22} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học HSG · 3.2 Tâm đẳng phương (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>K({model.K.x.toFixed(2)}, {model.K.y.toFixed(2)}) · P = {model.p1.toFixed(3)}</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>K({model.K.x.toFixed(2)}, {model.K.y.toFixed(2)}) · P = {model.p1.toFixed(3)}</strong>
             </div>
           </Fade>
         </div>

@@ -39,7 +39,7 @@ export const GeoSweep: React.FC<GeoSweepProps> = ({
 }) => {
   const theme = useVideoTheme();
   const resolvedStroke = stroke ?? theme.colors.accent;
-  const resolvedExtremum = extremumColor ?? theme.colors.warning;
+  const resolvedExtremum = extremumColor ?? theme.colors.tones.warning.ink;
   const frame = useSafeFrame();
   const {toSvgX, toSvgY} = useGeometryCanvas();
 

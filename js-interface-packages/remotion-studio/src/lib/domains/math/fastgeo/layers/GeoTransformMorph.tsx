@@ -204,7 +204,7 @@ export const GeoTransformMorph: React.FC<GeoTransformMorphProps> = ({
           refY="4.5"
           orient="auto"
         >
-          <path d="M 1 1 L 7 4.5 L 1 8 z" fill={theme.colors.warning} />
+          <path d="M 1 1 L 7 4.5 L 1 8 z" fill={theme.colors.tones.warning.ink} />
         </marker>
       </defs>
 
@@ -215,7 +215,7 @@ export const GeoTransformMorph: React.FC<GeoTransformMorphProps> = ({
           cy={toSvgY(centerNorm[1])}
           r={inversionRadius * pxPerUnit}
           fill="none"
-          stroke={theme.colors.warning}
+          stroke={theme.colors.tones.warning.ink}
           strokeWidth={2}
           strokeDasharray="7 5"
         />
@@ -229,7 +229,7 @@ export const GeoTransformMorph: React.FC<GeoTransformMorphProps> = ({
           cx={toSvgX(centerNorm[0])}
           cy={toSvgY(centerNorm[1])}
           r={4.5}
-          fill={theme.colors.warning}
+          fill={theme.colors.tones.warning.ink}
         />
       )}
 
@@ -239,7 +239,7 @@ export const GeoTransformMorph: React.FC<GeoTransformMorphProps> = ({
           y1={toSvgY(axisNorm[0][1])}
           x2={toSvgX(axisNorm[1][0])}
           y2={toSvgY(axisNorm[1][1])}
-          stroke={theme.colors.warning}
+          stroke={theme.colors.tones.warning.ink}
           strokeWidth={2.2}
           strokeDasharray="8 5"
         />
@@ -266,7 +266,7 @@ export const GeoTransformMorph: React.FC<GeoTransformMorphProps> = ({
               y1={toSvgY(s[1])}
               x2={toSvgX(end[0])}
               y2={toSvgY(end[1])}
-              stroke={theme.colors.warning}
+              stroke={theme.colors.tones.warning.ink}
               strokeWidth={1.5}
               strokeDasharray="4 4"
               markerEnd={mode === 'translate' ? `url(#${markerId})` : undefined}

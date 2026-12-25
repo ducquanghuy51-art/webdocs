@@ -104,10 +104,6 @@ export function PrimitiveExportDrawer({
 
       <div className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2.5 space-y-1.5 text-[11.5px]">
         <div className="flex items-center justify-between">
-          <span className="text-zinc-500">Bề mặt khuyên dùng</span>
-          <span className="font-mono text-zinc-800 capitalize">{entry.recommendedSurfaces.join(' · ')}</span>
-        </div>
-        <div className="flex items-center justify-between">
           <span className="text-zinc-500">Tích hợp Engine</span>
           <span className="font-mono text-zinc-800">
             {[

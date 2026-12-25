@@ -35,7 +35,7 @@ export const THCS_ANGLE_SUM_DURATION_FRAMES = 220;
 
 const ThcsAngleSumScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
   const frame = useSafeFrame();
 
   const cx = interpolate(frame, [65, 145], [0.6, 2.2], {
@@ -124,17 +124,17 @@ const ThcsAngleSumScene: React.FC = () => {
           >
             <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={2.8} delayFrames={4} durationFrames={24} />
             <GeoLine line={model.parallelC} color={palette[1]} dashed strokeWidth={2} delayFrames={16} durationFrames={22} label="d ∥ AB" />
-            <GeoSegment from={model.B} to={model.X} color={theme.colors.warning} strokeWidth={2.2} dashed delayFrames={68} durationFrames={20} />
+            <GeoSegment from={model.B} to={model.X} color={theme.colors.tones.warning.ink} strokeWidth={2.2} dashed delayFrames={68} durationFrames={20} />
 
             <GeoAngle vertex={model.A} rayA={model.B} rayB={model.C} color={palette[0]} label="A" delayFrames={24} />
             <GeoAngle vertex={model.B} rayA={model.A} rayB={model.C} color={palette[2]} label="B" delayFrames={28} />
             <GeoAngle vertex={model.C} rayA={model.A} rayB={model.B} color={palette[1]} label="C" delayFrames={32} />
-            <GeoAngle vertex={model.B} rayA={model.C} rayB={model.X} color={theme.colors.warning} label="∠CBx" delayFrames={76} />
+            <GeoAngle vertex={model.B} rayA={model.C} rayB={model.X} color={theme.colors.tones.warning.ink} label="∠CBx" delayFrames={76} />
 
             <GeoPoint at={model.A} label="A" color={theme.colors.textPrimary} radius={6} delayFrames={8} />
             <GeoPoint at={model.B} label="B" color={theme.colors.textPrimary} radius={6} delayFrames={10} />
             <GeoPoint at={model.C} label="C" color={palette[1]} radius={6} delayFrames={12} />
-            <GeoPoint at={model.X} label="x" color={theme.colors.warning} radius={4} delayFrames={72} />
+            <GeoPoint at={model.X} label="x" color={theme.colors.tones.warning.ink} radius={4} delayFrames={72} />
           </GeometryCanvas>
         </Fade>
       }
@@ -142,9 +142,9 @@ const ThcsAngleSumScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={26} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={90} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học THCS · 1.1 Tổng ba góc &amp; Góc ngoài (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>∠A + ∠B + ∠C = {model.sum.toFixed(2)}°</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>∠A + ∠B + ∠C = {model.sum.toFixed(2)}°</strong>
               <div>Góc ngoài ∠CBx = {model.extB.toFixed(1)}° = ∠A + ∠C ({model.sumAC.toFixed(1)}°)</div>
             </div>
           </Fade>

@@ -4,8 +4,7 @@ import { useEffect, useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface } from '../shared/types';
+import { useSlideTheme } from '../../core/tokens';
 import type { VennSetItem } from './types';
 import { computeVennLayout } from './utils';
 
@@ -24,8 +23,6 @@ export interface VennOverlapDiagramProps {
   stepSync?: boolean;
   /** Explicit 1-based step override. */
   activeStep?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Forces full static render for PDF/print export. */
@@ -45,7 +42,6 @@ export function VennOverlapDiagram({
   subtitle,
   stepSync = false,
   activeStep: activeStepProp,
-  surface = 'editorial',
   morphId,
   printMode: printModeProp,
   className = '',
@@ -54,7 +50,7 @@ export function VennOverlapDiagram({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   const normalizedSets = sets.slice(0, 3);
   const setCount: 2 | 3 = normalizedSets.length >= 3 ? 3 : 2;
@@ -84,13 +80,12 @@ export function VennOverlapDiagram({
     <div
       data-testid="venn-overlap-diagram"
       data-primitive="venn-overlap-diagram"
-      data-surface={tokens.surface}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border px-4 py-3.5 flex flex-col gap-2 ${className}`}
     >
@@ -99,20 +94,20 @@ export function VennOverlapDiagram({
           <div className="min-w-0">
             {title && (
               <div
-                style={{ color: tokens.inkPrimary }}
+                style={{ color: theme.colors.textPrimary }}
                 className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </div>
             )}
             {subtitle && (
-              <div style={{ color: tokens.inkMuted }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
                 {subtitle}
               </div>
             )}
           </div>
           <span
-            style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+            style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
             className="text-[11px] shrink-0"
           >
             {setCount}-Set Venn
@@ -130,9 +125,9 @@ export function VennOverlapDiagram({
         {layout.circles.map((circle, idx) => {
           const item = normalizedSets[idx];
           if (!item) return null;
-          const color = item.color ?? tokens.seriesPalette[idx % tokens.seriesPalette.length];
+          const color = item.color ?? theme.colors.series[idx % theme.colors.series.length];
           const isSetFocused = !hasFocus || focusIntersection || effectiveStep - 1 === idx;
-          const fillAlpha = tokens.isDark ? 0.22 : 0.14;
+          const fillAlpha = theme.mode === 'dark' ? 0.22 : 0.14;
 
           const isRightLabel = circle.labelAnchor === 'start';
           const edgeX = isRightLabel ? circle.cx + circle.r * 0.96 : circle.cx - circle.r * 0.96;
@@ -175,8 +170,8 @@ export function VennOverlapDiagram({
                 x={circle.labelX}
                 y={circle.labelY - (item.items && item.items.length > 0 ? 5 : 0)}
                 textAnchor={circle.labelAnchor}
-                fill={color}
-                stroke={tokens.panelBg}
+                fill={theme.colors.textPrimary}
+                stroke={theme.colors.surface}
                 strokeWidth="3.5"
                 paintOrder="stroke"
                 fontSize="11.5"
@@ -191,8 +186,8 @@ export function VennOverlapDiagram({
                   x={circle.labelX}
                   y={circle.labelY + 10 + bIdx * 13}
                   textAnchor={circle.labelAnchor}
-                  fill={tokens.inkSecondary}
-                  stroke={tokens.panelBg}
+                  fill={theme.colors.textSecondary}
+                  stroke={theme.colors.surface}
                   strokeWidth="3"
                   paintOrder="stroke"
                   fontSize="9.8"
@@ -216,16 +211,16 @@ export function VennOverlapDiagram({
             width={108}
             height={intersectionDetail ? 36 : 26}
             rx={6}
-            fill={tokens.panelBg}
+            fill={theme.colors.surface}
             fillOpacity={0.94}
-            stroke={tokens.accent}
+            stroke={theme.colors.accent}
             strokeWidth={focusIntersection ? 1.8 : 1.2}
           />
           <text
             x={layout.center.x}
             y={layout.center.y + (intersectionDetail ? -2 : 4)}
             textAnchor="middle"
-            fill={tokens.inkPrimary}
+            fill={theme.colors.textPrimary}
             fontSize="10.8"
             fontWeight="700"
           >
@@ -236,9 +231,9 @@ export function VennOverlapDiagram({
               x={layout.center.x}
               y={layout.center.y + 11}
               textAnchor="middle"
-              fill={tokens.accent}
+              fill={theme.colors.accent}
               fontSize="9"
-              fontFamily="JetBrains Mono, monospace"
+              fontFamily={theme.fonts.mono}
             >
               {intersectionDetail}
             </text>

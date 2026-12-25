@@ -1,4 +1,5 @@
 import type { FC, ReactNode } from 'react';
+import { useDialog } from './use-dialog.js';
 
 export interface AgentsDocModalProps {
   readonly open: boolean;
@@ -7,50 +8,42 @@ export interface AgentsDocModalProps {
   readonly children?: ReactNode;
 }
 
+/** Tóm tắt quy tắc mã nguồn, chỉ mở được ở chế độ phát triển. */
 export const AgentsDocModal: FC<AgentsDocModalProps> = ({
   open,
   onClose,
-  title = 'AGENTS.md — Quy chuẩn Kiến trúc 5 Ngăn',
+  title = 'Quy tắc mã nguồn (AGENTS.md)',
   children,
 }) => {
+  const ref = useDialog<HTMLDivElement>(open, onClose);
   if (!open) return null;
 
   return (
     <div
       className="ws-modal-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="ws-modal-box">
+      <div ref={ref} className="ws-modal-box" role="dialog" aria-modal="true" aria-label={title}>
         <div className="ws-modal-head">
-          <span className="ws-mono" style={{ fontWeight: 700, fontSize: 13 }}>
-            {title}
-          </span>
+          <h2 className="ws-modal-title">{title}</h2>
           <button type="button" onClick={onClose} className="ws-btn ws-btn-outline">
             Đóng
           </button>
         </div>
-        <div style={{ padding: 16, maxHeight: '65vh', overflowY: 'auto', fontSize: 13, lineHeight: 1.6, color: 'var(--ws-ink-2)' }}>
+        <div className="ws-modal-body" tabIndex={0}>
           {children ?? (
-            <>
-              <p style={{ marginTop: 0 }}>
-                <strong>1. Kiến trúc 1 Nguồn Chân lý — 3 Hình thái:</strong> 48/48 component miền dùng chung lõi vẽ SVG tại{' '}
-                <code className="ws-mono">@webdocs/domain-visuals/renderers</code>.
-              </p>
-              <p>
-                <strong>2. Từ điển 5 Trụ cột thống nhất:</strong> <em>Tổng quan Studio</em> · <em>Examples</em> · <em>Templates (28)</em> ·{' '}
-                <em>Components (5 ngăn)</em> · <em>Studio Lab</em>.
-              </p>
-              <p style={{ marginBottom: 0 }}>
-                <strong>3. 4 Phong cách chuẩn (WCAG AA):</strong>{' '}
-                <code className="ws-mono">editorial</code>, <code className="ws-mono">modern</code>,{' '}
-                <code className="ws-mono">blueprint</code>, <code className="ws-mono">chalkboard</code>.
-              </p>
-            </>
+            <ul>
+              <li>
+                Hình chuyên ngành chỉ vẽ ở <code className="ws-mono">@webdocs/domain-visuals</code>; ba studio bọc lại, không vẽ lại.
+              </li>
+              <li>
+                Màu và phông chỉ khai báo ở <code className="ws-mono">@webdocs/scene-renderer/theme</code>; thành phần hỏi theo vai trò.
+              </li>
+              <li>Tên, nhóm và thứ tự hiển thị lấy từ danh mục chung; app chỉ truyền dữ liệu và số đếm.</li>
+              <li>Thư viện không import từ app.</li>
+            </ul>
           )}
         </div>
       </div>

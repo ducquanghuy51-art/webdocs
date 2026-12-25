@@ -11,6 +11,10 @@ export type ValueShape = {
    */
   readonly type: 'text' | 'latex' | 'raw' | 'number' | 'boolean' | 'textOrNumber' | 'node';
 } | {
+  /** Số nguyên từ 1 đến `max`. */
+  readonly type: 'ordinal';
+  readonly max: number;
+} | {
   readonly type: 'option';
   readonly options: readonly string[];
 } | {
@@ -77,14 +81,17 @@ const BARE_PERCENT = /(?<!\\)%/;
 /** Lệnh nhận chữ thường làm tham số; phần trong ngoặc không phải công thức. */
 const TEXT_ARGUMENT =
   /\\(?:text\w*|math(?:rm|bf|it|sf|tt)|operatorname\*?|ce|pu|begin|end|color|textcolor|htmlClass|class|tag\*?|label)\s*\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}/g;
-const VIETNAMESE_LETTER = /[À-ỹĐđ]/;
+/** Khai báo cột của bảng, ví dụ `\begin{array}{ccc}`. */
+const ARRAY_COLUMNS = /\\begin\{array\}\s*\{[^{}]*\}/g;
+/** Chữ có dấu tiếng Việt. Ký tự Hy Lạp và dấu `×`, `÷` là công thức hợp lệ. */
+const VIETNAMESE_LETTER = /(?![A-Za-z])\p{Script=Latin}/u;
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz';
 
 /** Tích các biến liền nhau như `abc`, `xyz` viết trần là đúng; từ như `mol`, `max` thì không. */
 function findBareWord(latex: string): string | undefined {
-  const bare = latex.replace(TEXT_ARGUMENT, ' ').replace(/\\[A-Za-z]+/g, ' ');
+  const bare = latex.replace(ARRAY_COLUMNS, ' ').replace(TEXT_ARGUMENT, ' ').replace(/\\[A-Za-z]+/g, ' ');
   return bare
-    .match(/[A-Za-zÀ-ỹĐđ]+/g)
+    .match(/\p{Script=Latin}+/gu)
     ?.find((word) => VIETNAMESE_LETTER.test(word) || (/[a-z]{3}/.test(word) && !ALPHABET.includes(word)));
 }
 
@@ -130,6 +137,11 @@ export function checkShape(issues: IssueList, value: unknown, shape: ValueShape,
       return;
     case 'number':
       expectNumber(issues, value, path);
+      return;
+    case 'ordinal':
+      if (!Number.isInteger(value) || (value as number) < 1 || (value as number) > shape.max) {
+        issues.push({ path, message: `Cần số nguyên từ 1 đến ${shape.max}.` });
+      }
       return;
     case 'textOrNumber':
       if (typeof value === 'number') expectNumber(issues, value, path);

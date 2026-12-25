@@ -52,7 +52,7 @@ export const VideoVisualSpotlightScene: React.FC<VideoVisualSpotlightSceneProps>
         <div
           style={{
             padding: 16,
-            borderRadius: theme.layout.radiusMd,
+            borderRadius: theme.radius.md,
             backgroundColor: theme.colors.surfaceElevated,
             border: `1px solid ${theme.colors.accent}`,
             display: 'flex',
@@ -82,12 +82,12 @@ export const VideoVisualSpotlightScene: React.FC<VideoVisualSpotlightSceneProps>
               strokeDasharray="260"
               strokeDashoffset={dashOffset}
             />
-            <line x1="265" y1="45" x2="265" y2="145" stroke={theme.colors.textMuted} strokeWidth="2" strokeDasharray="5 4" />
+            <line x1="265" y1="45" x2="265" y2="145" stroke={theme.colors.textSecondary} strokeWidth="2" strokeDasharray="5 4" />
             <text x="155" y="165" fill={theme.colors.accent} fontSize="13" fontFamily="monospace">proj_v(u)</text>
             <text x="140" y="82" fill={theme.colors.textPrimary} fontSize="13" fontFamily="monospace">u</text>
-            <text x="275" y="100" fill={theme.colors.textMuted} fontSize="13" fontFamily="monospace">e ⊥ v</text>
+            <text x="275" y="100" fill={theme.colors.textSecondary} fontSize="13" fontFamily="monospace">e ⊥ v</text>
           </svg>
-          <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textSecondary }}>{focusLabel}</div>
+          <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>{focusLabel}</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {visibleAnnotations.map((item, idx) => {
@@ -97,22 +97,22 @@ export const VideoVisualSpotlightScene: React.FC<VideoVisualSpotlightSceneProps>
                 key={idx}
                 style={{
                   padding: '10px 14px',
-                  borderRadius: theme.layout.radiusSm,
+                  borderRadius: theme.radius.sm,
                   backgroundColor: theme.colors.surfaceElevated,
                   border: `1px solid ${theme.colors.border}`,
                   opacity: reveal.opacity,
                   transform: `translateY(${reveal.translateY}px)`,
                 }}
               >
-                <div style={{ fontFamily: 'monospace', fontWeight: 800, color: theme.colors.accent }}>
+                <div style={{ fontFamily: 'monospace', fontWeight: 600, color: theme.colors.accent }}>
                   {item.code} · {item.title}
                 </div>
-                <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textSecondary }}>{item.detail}</div>
+                <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>{item.detail}</div>
               </div>
             );
           })}
           {overflowCount > 0 ? (
-            <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textMuted }}>
+            <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
               +{overflowCount} chú thích khác
             </div>
           ) : null}

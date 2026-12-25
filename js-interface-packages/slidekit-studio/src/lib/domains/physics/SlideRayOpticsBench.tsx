@@ -6,7 +6,7 @@ import {
   type RayOpticsBenchViewProps as BaseRayOpticsBenchViewProps,
 } from '@webdocs/domain-visuals/physics';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideRayOpticsBenchProps = Omit<BaseRayOpticsBenchViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideRayOpticsBench: React.FC<SlideRayOpticsBenchProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseRayOpticsBenchView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

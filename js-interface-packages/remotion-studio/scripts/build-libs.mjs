@@ -38,6 +38,7 @@ const EXTERNAL_DEPS = [
   '@lib/video',
   '@lib/general',
   '@webdocs/scene-renderer',
+  '@webdocs/scene-renderer/theme',
   '@webdocs/domain-visuals',
   '@webdocs/domain-visuals/math',
   '@webdocs/domain-visuals/physics',
@@ -80,7 +81,7 @@ function emitDeclarations() {
 async function buildLibrary(libName) {
   const pkgDir = LIB_DIRS[libName];
   const entryFile = path.join(pkgDir, 'index.ts');
-  // Outside src/lib, next to the declarations: verify:interface-symmetry forbids dist there.
+  // Outside src/lib, next to the declarations: interface:check forbids dist there.
   const distDir = path.join(OUT_DIR, path.relative(LIB_ROOT, pkgDir));
 
   fs.mkdirSync(distDir, {recursive: true});
@@ -113,9 +114,11 @@ async function buildLibrary(libName) {
     logLevel: 'silent',
   });
 
-  const katexCssSrc = path.join(pkgDir, 'katex.css');
-  if (fs.existsSync(katexCssSrc)) {
-    fs.copyFileSync(katexCssSrc, path.join(distDir, 'katex.css'));
+  for (const cssFile of ['katex.css', 'tokens/fonts.css']) {
+    const cssSrc = path.join(pkgDir, cssFile);
+    if (fs.existsSync(cssSrc)) {
+      fs.copyFileSync(cssSrc, path.join(distDir, cssFile));
+    }
   }
   console.log(`Built @lib/${libName} -> ${path.relative(ROOT_DIR, distDir).replace(/\\/g, '/')}/index.js`);
 }

@@ -143,10 +143,10 @@ describe("BookSearchResults: số lượng và thông báo", () => {
     expect(error).toContain('role="alert"');
   });
 
-  it("theme classic có kiểu cho tô sáng và hai phương án, dùng biến màu, không ghi cứng màu", () => {
+  it("theme editorial có kiểu cho tô sáng và hai phương án, dùng biến màu, không ghi cứng màu", () => {
     const css = readFileSync("src/lib/book/themes/editorial/book.css", "utf8");
     const part = css.slice(css.indexOf("Tìm kiếm (M4 nhóm 2)"));
-    expect(part).toContain("var(--highlight)");
+    expect(part).toContain("var(--theme-highlight-soft)");
     expect(part).toContain('[data-variant="flat"]');
     expect(part).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(part).toContain("min-height: 44px");

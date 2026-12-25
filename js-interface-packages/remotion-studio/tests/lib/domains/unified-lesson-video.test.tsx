@@ -13,7 +13,7 @@ describe('Unified Lesson -> VideoCoreRendererShell Parity (plan-053 GĐ 4)', () 
           <VideoCoreRendererShell
             component={block.component}
             data={block.data}
-            theme={compiled.theme.canonicalId}
+            theme={lesson.canonicalTheme}
             progress={block.progress}
             aspectRatio="16:9"
           />,

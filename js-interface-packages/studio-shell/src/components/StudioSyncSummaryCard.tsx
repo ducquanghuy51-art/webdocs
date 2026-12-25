@@ -1,6 +1,37 @@
 import type { FC } from 'react';
-import type { StudioSyncSummaryCardProps } from '../types.js';
+import type { StudioSyncSummaryCardProps, StudioSyncSummaryGroup } from '../types.js';
 
+interface ColumnProps {
+  readonly title: string;
+  readonly groups: readonly StudioSyncSummaryGroup[];
+  readonly onOpen?: () => void;
+}
+
+const Column: FC<ColumnProps> = ({ title, groups, onOpen }) => (
+  <div className="ws-sync-col">
+    <div className="ws-sync-head">
+      <h2>{title}</h2>
+      {onOpen ? (
+        <button type="button" onClick={onOpen} className="ws-btn ws-link">
+          Mở danh mục
+        </button>
+      ) : null}
+    </div>
+    <dl>
+      {groups.map((group) => (
+        <div key={group.label} className="ws-sync-row">
+          <dt>
+            {group.label}
+            {group.detail ? <span>{group.detail}</span> : null}
+          </dt>
+          <dd>{group.count}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+);
+
+/** Thay bằng `StudioOverview`; xóa khi ba app thôi dùng. */
 export const StudioSyncSummaryCard: FC<StudioSyncSummaryCardProps> = ({
   studioLabel,
   syncedGroups,
@@ -8,66 +39,10 @@ export const StudioSyncSummaryCard: FC<StudioSyncSummaryCardProps> = ({
   infraGroups = [],
   onSelectSynced,
   onSelectNative,
-}) => {
-  return (
-    <section
-      className="ws-sync-summary"
-      aria-label={`Phân loại Đồng bộ vs Đặc thù — ${studioLabel}`}
-    >
-      <div className="ws-sync-col ws-sync-col--synced">
-        <div className="ws-sync-col-head">
-          <span className="ws-tier-badge ws-tier-badge--synced">Đồng bộ 100% · 3 Studio</span>
-          {onSelectSynced ? (
-            <button type="button" onClick={onSelectSynced} className="ws-btn ws-btn-outline">
-              Mở danh mục →
-            </button>
-          ) : null}
-        </div>
-        <div className="ws-sync-list">
-          {syncedGroups.map((g) => (
-            <div key={g.label} className="ws-sync-row">
-              <div>
-                <div className="ws-sync-row-label">{g.label}</div>
-                {g.detail ? <div className="ws-sync-row-detail">{g.detail}</div> : null}
-              </div>
-              <span className="ws-mono ws-sync-row-count">{g.count}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="ws-sync-col ws-sync-col--native">
-        <div className="ws-sync-col-head">
-          <span className="ws-tier-badge ws-tier-badge--native">Đặc thù {studioLabel}</span>
-          {onSelectNative ? (
-            <button type="button" onClick={onSelectNative} className="ws-btn ws-btn-outline">
-              Mở danh mục →
-            </button>
-          ) : null}
-        </div>
-        <div className="ws-sync-list">
-          {nativeGroups.map((g) => (
-            <div key={g.label} className="ws-sync-row">
-              <div>
-                <div className="ws-sync-row-label">{g.label}</div>
-                {g.detail ? <div className="ws-sync-row-detail">{g.detail}</div> : null}
-              </div>
-              <span className="ws-mono ws-sync-row-count">{g.count}</span>
-            </div>
-          ))}
-          {infraGroups.length > 0 ? (
-            <div className="ws-sync-infra-block">
-              <span className="ws-tier-badge ws-tier-badge--infra">Hạ tầng Lõi / Dev</span>
-              {infraGroups.map((ig) => (
-                <div key={ig.label} className="ws-sync-row">
-                  <span className="ws-sync-row-label">{ig.label}</span>
-                  <span className="ws-mono ws-sync-row-count">{ig.count}</span>
-                </div>
-              ))}
-            </div>
-          ) : null}
-        </div>
-      </div>
-    </section>
-  );
-};
+}) => (
+  <section className="ws-sync-summary" aria-label="Phạm vi thành phần">
+    <Column title="Dùng chung ở ba studio" groups={syncedGroups} onOpen={onSelectSynced} />
+    <Column title={`Riêng của ${studioLabel}`} groups={nativeGroups} onOpen={onSelectNative} />
+    {infraGroups.length > 0 ? <Column title="Nội bộ" groups={infraGroups} /> : null}
+  </section>
+);
