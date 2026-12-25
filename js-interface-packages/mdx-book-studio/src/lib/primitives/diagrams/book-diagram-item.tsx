@@ -21,15 +21,15 @@ export function ItemText({ item, badge = item.badge }: { item: PrimitiveItem; ba
   return (
     <>
       {badge ? (
-        <div data-part="badge" style={{ fontSize: SMALL_TEXT, fontWeight: 700, fontVariantNumeric: "tabular-nums", color: "var(--theme-text-secondary)" }}>
+        <div data-part="item-badge" style={{ fontSize: SMALL_TEXT, fontWeight: 700, fontVariantNumeric: "tabular-nums", color: "var(--theme-text-secondary)" }}>
           {badge.normalize("NFC")}
         </div>
       ) : null}
-      <div data-part="title" style={{ fontWeight: 700 }}>
+      <div data-part="item-title" style={{ fontWeight: 700 }}>
         {item.title.normalize("NFC")}
       </div>
       {item.detail ? (
-        <div data-part="detail" style={{ fontSize: SMALL_TEXT, color: "var(--theme-text-secondary)", textWrap: "pretty" }}>
+        <div data-part="item-detail" style={{ fontSize: SMALL_TEXT, color: "var(--theme-text-secondary)", textWrap: "pretty" }}>
           {item.detail.normalize("NFC")}
         </div>
       ) : null}

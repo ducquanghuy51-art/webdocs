@@ -26,7 +26,7 @@ export function BookConnectorAnnotation({ from, to, title, width = 420, height =
         <circle cx={from.x} cy={from.y} r={4} fill={ink} />
       </svg>
       {title ? (
-        <div data-part="title" style={{ position: "absolute", fontSize: SMALL_TEXT, fontWeight: 700, lineHeight: 1.3, color: "var(--theme-text-primary)", overflowWrap: "anywhere", ...label }}>
+        <div data-part="connector-title" style={{ position: "absolute", fontSize: SMALL_TEXT, fontWeight: 700, lineHeight: 1.3, color: "var(--theme-text-primary)", overflowWrap: "anywhere", ...label }}>
           {title.normalize("NFC")}
         </div>
       ) : null}
