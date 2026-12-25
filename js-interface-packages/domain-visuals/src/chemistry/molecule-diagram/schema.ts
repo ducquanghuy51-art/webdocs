@@ -20,14 +20,13 @@ export const moleculeDiagramFieldSpecs: readonly DomainFieldSpec[] = [
   { name: 'bonds', kind: 'array', required: true },
 ];
 
-export const MAX_ATOMS = 24;
-export const MAX_BOND_LABEL = 12;
+export const moleculeLimits = { atoms: 24, bondLabel: 12 } as const;
 
 export function validateMoleculeDiagram(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];
   if (!expectRecord(issues, input, '')) return issues;
   expectKnownKeys(issues, input, '', ['atoms', 'bonds']);
-  if (expectList(issues, input.atoms, 'atoms', { min: 1, max: MAX_ATOMS })) {
+  if (expectList(issues, input.atoms, 'atoms', { min: 1, max: moleculeLimits.atoms })) {
     input.atoms.forEach((atom, index) => {
       const path = `atoms[${index}]`;
       if (!expectRecord(issues, atom, path)) return;
@@ -54,8 +53,8 @@ export function validateMoleculeDiagram(input: unknown): readonly ContractIssue[
       if (bond.order !== undefined) expectNumber(issues, bond.order, `${path}.order`, { min: 1, max: 3, integer: true });
       if (bond.dashed !== undefined && typeof bond.dashed !== 'boolean') issues.push({ path: `${path}.dashed`, message: 'Chỉ nhận true hoặc false.' });
       if (bond.stereo !== undefined) expectOneOf(issues, bond.stereo, `${path}.stereo`, ['wedge', 'hash']);
-      if (bond.label !== undefined && expectText(issues, bond.label, `${path}.label`) && bond.label.length > MAX_BOND_LABEL) {
-        issues.push({ path: `${path}.label`, message: `Nhãn dài ${bond.label.length} ký tự, tối đa ${MAX_BOND_LABEL}.` });
+      if (bond.label !== undefined && expectText(issues, bond.label, `${path}.label`) && bond.label.length > moleculeLimits.bondLabel) {
+        issues.push({ path: `${path}.label`, message: `Nhãn dài ${bond.label.length} ký tự, tối đa ${moleculeLimits.bondLabel}.` });
       }
     });
   }

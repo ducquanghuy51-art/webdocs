@@ -22,7 +22,8 @@ import {
   type ElectronConfig,
   type NobleGas,
 } from '../shared/elements.js';
-import type { OrbitalBoxData, OrbitalBoxItem } from './types.js';
+import { countElectrons } from './electrons.js';
+import type { OrbitalBoxData } from './types.js';
 
 export const orbitalBoxFieldSpecs: readonly DomainFieldSpec[] = [
   { name: 'orbitals', kind: 'array', required: true },
@@ -58,12 +59,6 @@ export function validateOrbitalBox(input: unknown): readonly ContractIssue[] {
   }
   return issues;
 }
-
-export const countElectrons = ({ boxes }: OrbitalBoxItem): number =>
-  boxes.reduce((sum, box) => sum + (box === 'both' ? 2 : box === 'empty' ? 0 : 1), 0);
-
-export const countUnpaired = ({ boxes }: OrbitalBoxItem): number =>
-  boxes.filter((box) => box === 'up' || box === 'down').length;
 
 const coreConfig = (core: NobleGas | undefined): ElectronConfig => new Map(core ? groundConfig(NOBLE_GASES[core]) : []);
 const byShell = (a: string, b: string) => Number(a[0]) - Number(b[0]) || orbitalCount(a) - orbitalCount(b);

@@ -2,7 +2,7 @@ import type { DomainCatalogItem } from '../../catalog.js';
 import type { DomainVisualProfile } from '../../contracts/domain-visual.js';
 import { chemistryUsage } from '../shared/usage.js';
 import { describePeriodicTableHighlight } from './describe.js';
-import { MAX_LABELS, MAX_LABEL_LENGTH, periodicTableHighlightRules, validatePeriodicTableHighlight } from './schema.js';
+import { periodicTableHighlightRules, periodicTableLimits, validatePeriodicTableHighlight } from './schema.js';
 import type { PeriodicTableHighlightData } from './types.js';
 
 const typical: PeriodicTableHighlightData = {
@@ -23,13 +23,13 @@ export const periodicTableHighlightProfile: DomainVisualProfile<PeriodicTableHig
       type: 'danh sách nguyên tố',
       required: true,
       descriptionVi: 'Các nguyên tố được đánh dấu.',
-      validVi: `từ 1 đến 118 nguyên tố, không lặp; tối đa ${MAX_LABELS} nguyên tố có ghi chú`,
+      validVi: `từ 1 đến 118 nguyên tố, không lặp; tối đa ${periodicTableLimits.labels} nguyên tố có ghi chú`,
       fields: {
         symbol: { type: 'chữ', required: true, descriptionVi: 'Ký hiệu nguyên tố.', validVi: 'ký hiệu IUPAC ứng với Z' },
         atomicNumber: { type: 'số', required: true, descriptionVi: 'Số hiệu nguyên tử Z.', validVi: 'số nguyên từ 1 đến 118' },
         group: { type: 'số', required: true, descriptionVi: 'Số nhóm theo IUPAC.', validVi: 'số nguyên từ 1 đến 18, đúng với Z; lanthanide và actinide ghi 3' },
         period: { type: 'số', required: true, descriptionVi: 'Số chu kỳ.', validVi: 'số nguyên từ 1 đến 7, đúng với Z' },
-        label: { type: 'chữ', required: false, descriptionVi: 'Ghi chú in ở chú giải của bảng.', validVi: `tối đa ${MAX_LABEL_LENGTH} ký tự` },
+        label: { type: 'chữ', required: false, descriptionVi: 'Ghi chú in ở chú giải của bảng.', validVi: `tối đa ${periodicTableLimits.labelLength} ký tự` },
       },
     },
   },

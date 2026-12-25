@@ -1,5 +1,5 @@
 import { ELEMENT_SYMBOLS, chargeText } from '../shared/elements.js';
-import { countElectrons, countUnpaired } from './schema.js';
+import { countElectrons, countUnpaired } from './electrons.js';
 import type { OrbitalBoxData } from './types.js';
 
 export function describeOrbitalBox({ orbitals, core, atomicNumber, charge = 0 }: OrbitalBoxData): string {

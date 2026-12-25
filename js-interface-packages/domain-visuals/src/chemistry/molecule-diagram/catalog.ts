@@ -2,7 +2,7 @@ import type { DomainCatalogItem } from '../../catalog.js';
 import type { DomainVisualProfile } from '../../contracts/domain-visual.js';
 import { chemistryUsage } from '../shared/usage.js';
 import { describeMoleculeDiagram } from './describe.js';
-import { MAX_ATOMS, MAX_BOND_LABEL, moleculeDiagramRules, validateMoleculeDiagram } from './schema.js';
+import { moleculeDiagramRules, moleculeLimits, validateMoleculeDiagram } from './schema.js';
 import type { MoleculeDiagramData } from './types.js';
 
 /** Nước: hai liên kết O–H dài bằng nhau, góc H–O–H 104,5°. */
@@ -33,7 +33,7 @@ export const moleculeDiagramProfile: DomainVisualProfile<MoleculeDiagramData> = 
       type: 'danh sách nguyên tử',
       required: true,
       descriptionVi: 'Các đỉnh của công thức.',
-      validVi: `từ 1 đến ${MAX_ATOMS} đỉnh, mã không trùng, không nằm trùng chỗ`,
+      validVi: `từ 1 đến ${moleculeLimits.atoms} đỉnh, mã không trùng, không nằm trùng chỗ`,
       fields: {
         id: { type: 'chữ', required: true, descriptionVi: 'Mã để liên kết trỏ tới.', validVi: 'chữ không trùng trong hình' },
         element: { type: 'chữ', required: true, descriptionVi: 'Nguyên tố hoặc nhóm nguyên tử; chữ số tự thành chỉ số dưới.', validVi: 'ví dụ "O", "CH3", "NH₃", "R"' },
@@ -54,7 +54,7 @@ export const moleculeDiagramProfile: DomainVisualProfile<MoleculeDiagramData> = 
         from: { type: 'chữ', required: true, descriptionVi: 'Mã đỉnh đầu; là đầu nhọn của nét nêm.', validVi: 'một id trong atoms' },
         to: { type: 'chữ', required: true, descriptionVi: 'Mã đỉnh cuối.', validVi: 'một id trong atoms, khác from' },
         order: { type: 'số', required: false, descriptionVi: 'Bậc liên kết; bỏ trống là liên kết đơn.', validVi: '1, 2 hoặc 3; không vượt hóa trị' },
-        label: { type: 'chữ', required: false, descriptionVi: 'Nhãn cạnh liên kết, thường là độ dài.', validVi: `tối đa ${MAX_BOND_LABEL} ký tự, ví dụ "96 pm"` },
+        label: { type: 'chữ', required: false, descriptionVi: 'Nhãn cạnh liên kết, thường là độ dài.', validVi: `tối đa ${moleculeLimits.bondLabel} ký tự, ví dụ "96 pm"` },
         dashed: { type: 'đúng/sai', required: false, descriptionVi: 'Nét đứt cho liên kết yếu như liên kết hydrogen.', validVi: 'true hoặc false' },
         stereo: { type: 'lựa chọn', required: false, descriptionVi: 'Nét nêm: đậm là hướng về người xem, gạch là hướng ra sau.', validVi: 'wedge hoặc hash, chỉ cho liên kết đơn' },
       },

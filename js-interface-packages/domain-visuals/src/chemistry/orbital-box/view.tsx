@@ -3,7 +3,7 @@ import { SvgFrame } from '../../svg-frame.js';
 import type { TextRuns } from '../shared/chem-notation.js';
 import { ChemLabel, runsWidth } from '../shared/chem-text.js';
 import { orbitalBoxProfile } from './catalog.js';
-import { countElectrons } from './schema.js';
+import { countElectrons } from './electrons.js';
 import type { OrbitalBoxData, OrbitalOccupancy } from './types.js';
 
 interface PlacedGroup {

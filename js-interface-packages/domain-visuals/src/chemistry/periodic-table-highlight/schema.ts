@@ -15,8 +15,7 @@ import type { PeriodicTableHighlightData } from './types.js';
 export const periodicTableHighlightFieldSpecs: readonly DomainFieldSpec[] = [{ name: 'highlighted', kind: 'array', required: true }];
 
 /** Phần chú giải nằm ở khoảng trống phía trên bảng, chỉ đủ chỗ cho bấy nhiêu ghi chú. */
-export const MAX_LABELS = 6;
-export const MAX_LABEL_LENGTH = 32;
+export const periodicTableLimits = { labels: 6, labelLength: 32 } as const;
 
 export function validatePeriodicTableHighlight(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];
@@ -34,11 +33,11 @@ export function validatePeriodicTableHighlight(input: unknown): readonly Contrac
     expectNumber(issues, item.period, `${path}.period`, { min: 1, max: 7, integer: true });
     if (item.label === undefined || !expectText(issues, item.label, `${path}.label`)) return;
     labels += 1;
-    if (item.label.length > MAX_LABEL_LENGTH) {
-      issues.push({ path: `${path}.label`, message: `Ghi chú dài ${item.label.length} ký tự, tối đa ${MAX_LABEL_LENGTH}.` });
+    if (item.label.length > periodicTableLimits.labelLength) {
+      issues.push({ path: `${path}.label`, message: `Ghi chú dài ${item.label.length} ký tự, tối đa ${periodicTableLimits.labelLength}.` });
     }
   });
-  if (labels > MAX_LABELS) issues.push({ path: 'highlighted', message: `Có ${labels} ghi chú, phần chú giải chỉ đủ chỗ cho ${MAX_LABELS}.` });
+  if (labels > periodicTableLimits.labels) issues.push({ path: 'highlighted', message: `Có ${labels} ghi chú, phần chú giải chỉ đủ chỗ cho ${periodicTableLimits.labels}.` });
   return issues;
 }
 

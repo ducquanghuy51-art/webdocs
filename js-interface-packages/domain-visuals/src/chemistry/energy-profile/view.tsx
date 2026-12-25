@@ -43,7 +43,8 @@ function DrawEnergyProfile({
   const w = width ?? 520 * scale;
   const h = height ?? 300 * scale;
   const labels = energyLabels(data);
-  const activationInk = inkFromColor(theme, colors.highlight);
+  // Bản nào màu nhấn quá nhạt để viết chữ thì nhãn dùng màu chữ chính; hình chỉ được dùng màu có sẵn của theme.
+  const activationInk = inkFromColor(theme, colors.highlight) === colors.highlight ? colors.highlight : colors.textPrimary;
   const catalyzedStyle = seriesLineStyle(theme, 1);
 
   // Trục và năm mốc theo chiều ngang.

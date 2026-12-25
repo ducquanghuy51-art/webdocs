@@ -17,7 +17,7 @@ export const energyProfileFieldSpecs: readonly DomainFieldSpec[] = [
 ];
 
 /** Dài hơn mức này thì nhãn không còn chỗ trong hình, kể cả khi xuống hai dòng. */
-export const LABEL_LIMITS = {
+export const labelLimits = {
   unit: 12,
   reactantsLabel: 36,
   productsLabel: 36,
@@ -30,11 +30,11 @@ export function validateEnergyProfile(input: unknown): readonly ContractIssue[] 
   const issues: IssueList = [];
   if (!expectRecord(issues, input, '')) return issues;
   const numbers = ['reactantsEnergy', 'activationEnergy', 'productsEnergy', 'catalyzedActivationEnergy'];
-  expectKnownKeys(issues, input, '', [...numbers, ...Object.keys(LABEL_LIMITS)]);
+  expectKnownKeys(issues, input, '', [...numbers, ...Object.keys(labelLimits)]);
   for (const name of numbers) {
     if (name !== 'catalyzedActivationEnergy' || input[name] !== undefined) expectNumber(issues, input[name], name);
   }
-  for (const [name, limit] of Object.entries(LABEL_LIMITS)) {
+  for (const [name, limit] of Object.entries(labelLimits)) {
     const value = input[name];
     if (value === undefined || !expectText(issues, value, name)) continue;
     const shown = value.replace(/\\[a-zA-Z]+/g, '').replace(/[{}_^\\]/g, '');

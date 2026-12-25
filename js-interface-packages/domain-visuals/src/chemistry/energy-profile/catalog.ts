@@ -2,7 +2,7 @@ import type { DomainCatalogItem } from '../../catalog.js';
 import type { DomainVisualProfile } from '../../contracts/domain-visual.js';
 import { chemistryUsage } from '../shared/usage.js';
 import { describeEnergyProfile } from './describe.js';
-import { LABEL_LIMITS, energyProfileRules, validateEnergyProfile } from './schema.js';
+import { labelLimits, energyProfileRules, validateEnergyProfile } from './schema.js';
 import type { EnergyProfileData } from './types.js';
 
 const typical: EnergyProfileData = {
@@ -18,7 +18,7 @@ const typical: EnergyProfileData = {
 const FRAME = ['axis', 'axis-label', 'level-label', 'reactants-level', 'products-level'];
 const CURVE = [...FRAME, 'curve'];
 const ALL = [...CURVE, 'peak-level', 'transition-label', 'activation-arrow', 'activation-label', 'enthalpy-arrow', 'enthalpy-label'];
-const upTo = (name: keyof typeof LABEL_LIMITS) => `tối đa ${LABEL_LIMITS[name]} ký tự`;
+const upTo = (name: keyof typeof labelLimits) => `tối đa ${labelLimits[name]} ký tự`;
 
 export const energyProfileProfile: DomainVisualProfile<EnergyProfileData> = {
   identity: {
