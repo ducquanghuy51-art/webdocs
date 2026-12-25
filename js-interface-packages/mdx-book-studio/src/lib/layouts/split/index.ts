@@ -1,5 +1,1 @@
-export {
-  SplitBlockLayout,
-  type SplitBlockLayoutProps,
-  type SplitBlockRatio,
-} from "./SplitBlockLayout.tsx";
+export { SplitBlockLayout, type SplitBlockLayoutProps } from "./SplitBlockLayout.tsx";

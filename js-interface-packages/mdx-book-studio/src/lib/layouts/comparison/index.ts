@@ -1,5 +1,1 @@
-export {
-  ComparisonBlockLayout,
-  type ComparisonBlockColumn,
-  type ComparisonBlockLayoutProps,
-} from "./ComparisonBlockLayout.tsx";
+export { ComparisonBlockLayout, type ComparisonBlockLayoutProps } from "./ComparisonBlockLayout.tsx";

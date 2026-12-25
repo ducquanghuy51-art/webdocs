@@ -20,6 +20,7 @@ import {
   BookTheoremProofSection,
   BookTheoremCorollarySection,
   BookPropertyAxiomsSection,
+  bookConceptDefinitionProfile,
 } from "./theory/index.ts";
 import {
   BookDataStoryChartSection,
@@ -48,13 +49,18 @@ import {
 
 const SECTION_COMPONENT_BY_PURPOSE: Record<
   string,
-  { componentName: string; component: FC<BookSectionTemplateBaseProps> }
+  Pick<BookTemplateRegistryEntry, "componentName" | "component" | "profile">
 > = {
   "lesson-intro": { componentName: "BookLessonIntroSection", component: BookLessonIntroSection },
   "agenda-roadmap": { componentName: "BookAgendaRoadmapSection", component: BookAgendaRoadmapSection },
   "section-divider": { componentName: "BookSectionDividerSection", component: BookSectionDividerSection },
   "narrative-hook": { componentName: "BookNarrativeHookSection", component: BookNarrativeHookSection },
-  "concept-definition": { componentName: "BookConceptDefinitionSection", component: BookConceptDefinitionSection },
+  // Component có hồ sơ tự kiểm props lúc chạy, nên đăng ký được dưới kiểu phần chung.
+  "concept-definition": {
+    componentName: "BookConceptDefinitionSection",
+    component: BookConceptDefinitionSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookConceptDefinitionProfile,
+  },
   "intuition-analogy": { componentName: "BookIntuitionAnalogySection", component: BookIntuitionAnalogySection },
   "key-takeaway-quote": { componentName: "BookKeyTakeawayQuoteSection", component: BookKeyTakeawayQuoteSection },
   "theorem-proof": { componentName: "BookTheoremProofSection", component: BookTheoremProofSection },
@@ -90,6 +96,7 @@ export const BOOK_TEMPLATE_REGISTRY: ReadonlyArray<BookTemplateRegistryEntry> =
       viLabel: spec.labelVi,
       componentName: entry.componentName,
       component: entry.component,
+      profile: entry.profile,
     };
   });
 

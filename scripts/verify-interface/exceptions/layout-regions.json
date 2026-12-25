@@ -1,7 +1,1 @@
-{
-  "mdx-book-studio:comparison": {"lạ columns":1,"thiếu left":1,"thiếu others":1,"thiếu right":1,"thiếu verdict":1},
-  "mdx-book-studio:focus": {"lạ primary":1,"lạ secondary":1,"thiếu aside":1,"thiếu focus":1},
-  "mdx-book-studio:grid": {"lạ children":1,"thiếu items":1},
-  "mdx-book-studio:shell": {"lạ kicker":1,"lạ subtitle":1,"lạ title":1,"thiếu header":1},
-  "mdx-book-studio:split": {"lạ left":1,"lạ right":1,"thiếu primary":1,"thiếu secondary":1}
-}
+{}
