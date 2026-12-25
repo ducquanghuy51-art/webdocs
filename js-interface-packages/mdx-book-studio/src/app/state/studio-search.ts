@@ -1,56 +1,69 @@
 import { useMemo } from "react";
 import { DOMAIN_CATALOG_METADATA } from "@webdocs/domain-visuals/catalog";
-import type { StudioSearchItem } from "@webdocs/studio-shell";
-import { TEMPLATE_CATALOG } from "../catalog/templates";
+import { navEntry, type StudioSearchItem } from "@webdocs/studio-shell";
+import { TEMPLATE_CATALOG, templateTitle } from "../catalog/templates";
+import { buildWorkbenchItems } from "../catalog/workbench-items";
 import { navigateHash } from "./studio-route";
 import type { StudioState } from "./use-studio-state";
 
-/** Mục của ô tìm nhanh (Ctrl K): sách mẫu, template, rồi hình chuyên ngành. */
+const SEARCH_SLOTS = ["domains", "primitives", "layouts", "compute"] as const;
+
+/** Mục của ô tìm nhanh (Ctrl K): ví dụ, template, rồi thành phần của bốn ngăn. */
 export function useStudioSearchItems({
   entries,
-  resolvedCanonicalTheme,
+  openSlot,
+  openTemplate,
   setPillar,
-  setSelectedPurpose,
-  setSelectedTplStyleId,
-  setComponentSlot,
   setSelectedDomainId,
-  setInspectorOpen,
+  setSelectedPrimId,
+  setSelectedSpecId,
+  setSubjectFilter,
+  setComputePkg,
+  setDomainQuery,
+  setViewMode,
 }: StudioState): StudioSearchItem[] {
   return useMemo(
     () => [
-      ...entries.map((e) => ({
-        id: `book:${e.folder}`,
-        title: e.book?.title ?? e.folder,
-        category: "Sách mẫu",
+      ...entries.map((entry) => ({
+        id: `book:${entry.folder}`,
+        title: entry.book?.title ?? entry.folder,
+        category: navEntry("examples").labelVi,
         onSelect: () => {
           setPillar("examples");
-          navigateHash(`#/books/${encodeURIComponent(e.folder)}`);
+          navigateHash(`#/books/${encodeURIComponent(entry.folder)}`);
         },
       })),
-      ...TEMPLATE_CATALOG.map((t) => ({
-        id: `tpl:${t.purpose}`,
-        title: `${t.label} (${t.purpose})`,
-        category: "Template",
-        onSelect: () => {
-          setPillar("templates");
-          setSelectedPurpose(t.purpose);
-          setSelectedTplStyleId(`${t.purpose}:${resolvedCanonicalTheme}`);
-          navigateHash("#/templates");
-        },
+      ...TEMPLATE_CATALOG.map(({ purpose }) => ({
+        id: `tpl:${purpose}`,
+        title: templateTitle(purpose),
+        category: navEntry("templates").labelVi,
+        onSelect: () => openTemplate(purpose),
       })),
-      ...DOMAIN_CATALOG_METADATA.map((d) => ({
-        id: `dom:${d.id}`,
-        title: `Book${d.baseName} — ${d.titleVi}`,
-        category: d.domain,
-        onSelect: () => {
-          setPillar("components");
-          setComponentSlot("domains");
-          setSelectedDomainId(d.id);
-          setInspectorOpen(true);
-          navigateHash("#/catalog");
-        },
-      })),
+      ...SEARCH_SLOTS.flatMap((slot) =>
+        buildWorkbenchItems({
+          componentSlot: slot,
+          filteredDomains: DOMAIN_CATALOG_METADATA,
+          primFilter: "all",
+          primQuery: "",
+        }).map((item) => ({
+          id: `${slot}:${item.id}`,
+          title: `${item.title} — ${item.name}`,
+          category: navEntry(slot).labelVi,
+          onSelect: () => {
+            openSlot(slot);
+            if (slot === "domains") {
+              // Bỏ bộ lọc đang đặt, kẻo hình vừa chọn bị lọc mất.
+              setSubjectFilter("all");
+              setComputePkg("all");
+              setDomainQuery("");
+              setSelectedDomainId(item.id);
+            } else if (slot === "primitives") setSelectedPrimId(item.id);
+            else setSelectedSpecId(item.id);
+            setViewMode("stage");
+          },
+        })),
+      ),
     ],
-    [entries, resolvedCanonicalTheme],
+    [entries],
   );
 }

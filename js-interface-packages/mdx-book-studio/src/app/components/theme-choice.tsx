@@ -8,7 +8,6 @@ import { useReaderPreferences } from "../../lib/core/preferences/preferences-sto
 import { BOOK_READING_MODES, DEFAULT_READING_MODE, type ReadingMode } from "../../lib/core/tokens";
 import {
   DESIGN_KEY,
-  DESIGNS,
   designCookie,
   designFromCookies,
   isDesignChoice,
@@ -104,20 +103,6 @@ const designMirror: Mirror<DesignChoice> = {
 /** Giao diện đang xem thử ở web xem trước. Không sửa file sách. */
 export const useDesignChoice = (initial: DesignChoice = "book") =>
   useStoredChoice<DesignChoice>(DESIGN_KEY, isDesignChoice, initial, designMirror);
-
-export function DesignButtons() {
-  const [design, choose] = useDesignChoice();
-  return (
-    <div data-part="toolbar" role="group" aria-label="Giao diện">
-      <span>Giao diện:</span>
-      {DESIGNS.map((item) => (
-        <button key={item.id} type="button" aria-pressed={item.id === design} onClick={() => choose(item.id)}>
-          {item.label}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 type ThemedBook = Pick<BookDocument, "theme"> | undefined;
 

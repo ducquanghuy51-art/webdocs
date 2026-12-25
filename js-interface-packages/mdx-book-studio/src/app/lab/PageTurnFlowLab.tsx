@@ -62,7 +62,7 @@ export function PageTurnFlowLab() {
 
   return (
     <StudioLabWorkbench
-      title="Page Turn & Flow Lab"
+      title="Lật trang"
       countLabel={`${SAMPLE_PAGES.length} trang mẫu`}
       toolbarActions={
         <label className="ws-lab-btn" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>

@@ -1,4 +1,6 @@
-export type ViewportPreset = "web" | "tablet" | "mobile" | "a4";
+import type { StudioViewportId } from "@webdocs/studio-shell";
+
+export type ViewportPreset = StudioViewportId<"mdxbook">;
 
 export const VIEWPORT_WIDTHS: Record<ViewportPreset, string> = {
   web: "100%",
