@@ -13,6 +13,7 @@
     "cloud:smoke": "node scripts/cloud-smoke.mjs",
     "verify:interface-symmetry": "node scripts/verify-interface-symmetry.mjs",
     "dev": "node scripts/dev.mjs",
+    "interface-gates": "node scripts/interface-gates/run.mjs",
     "portal": "node scripts/portal.mjs",
     "sync:mdx-books": "node scripts/sync-mdx-books.mjs --force",
     "check": "node scripts/check.mjs",
