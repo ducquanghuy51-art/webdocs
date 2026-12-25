@@ -7,7 +7,7 @@ import {
   type InterfaceThemeName,
   type ThemeId,
   type UnifiedThemeResolution,
-} from './types';
+} from './types.js';
 
 export const CANONICAL_THEMES: Readonly<Record<CanonicalThemeId, CanonicalThemeSpec>> = {
   editorial: {
