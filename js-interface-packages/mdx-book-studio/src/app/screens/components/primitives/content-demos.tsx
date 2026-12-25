@@ -1,9 +1,13 @@
 import type { ReactElement } from "react";
+import type { ContentBlock } from "../../../../schema/document";
 import { BookCodeBlock } from "../../../../lib/primitives/code/index";
 import {
   BookBeforeAfterCompare,
+  BookAudioView,
   BookMediaFrame,
+  BookSimulationView,
   BookVideoPlayer,
+  BookVideoView,
 } from "../../../../lib/primitives/media/index";
 import { BookSurfaceCard } from "../../../../lib/primitives/surfaces/index";
 import {
@@ -12,6 +16,9 @@ import {
   BookRichMathText,
   BookScientificNumber,
 } from "../../../../lib/primitives/typography/index";
+
+/** Khối bài tối thiểu để dựng ba khối phương tiện; trang mẫu không khai địa chỉ tệp. */
+const mediaBlock = (tag: string, media: Partial<ContentBlock>): ContentBlock => ({ type: "block", tag, label: tag === "Audio" ? "Âm thanh" : tag === "Video" ? "Video" : "Mô phỏng", id: `mau-${tag.toLowerCase()}`, children: [], ...media }) as ContentBlock;
 
 /** Mẫu dựng của nhóm typography, code, media, surfaces, theo id trong catalog/primitives/content.ts. */
 export const CONTENT_PRIMITIVE_DEMOS: Record<string, () => ReactElement> = {
@@ -55,9 +62,9 @@ export const CONTENT_PRIMITIVE_DEMOS: Record<string, () => ReactElement> = {
   ),
   BookCodeBlock: () => (
     <BookCodeBlock
-      title="derivative.ts"
-      language="typescript"
-      code={"export function derivative(x: number): number {\n  // Đạo hàm của x^3 - 3x\n  return 3 * x * x - 3;\n}"}
+      title="dao_ham.py"
+      language="python"
+      code={"def f1(x):\n    # đạo hàm x³ - 3x\n    return 3*x*x - 3"}
       highlightLines="3"
       showLineNumbers
       caption="Dòng được tô là công thức đạo hàm."
@@ -72,20 +79,17 @@ export const CONTENT_PRIMITIVE_DEMOS: Record<string, () => ReactElement> = {
     </BookMediaFrame>
   ),
   BookAudioView: () => (
-    <div style={{ padding: 14, borderRadius: 10, border: "1px dashed var(--ws-border)", background: "var(--ws-bg-muted)" }}>
-      <div className="ws-mono" style={{ fontSize: 12, fontWeight: 700, color: "var(--ws-brand)" }}>{"<BookAudioView />"}</div>
-      <p style={{ margin: "6px 0 0", fontSize: 12.5, color: "var(--ws-ink-2)" }}>
-        Hỗ trợ controls chuẩn trình duyệt, chỉ tải khi bấm phát, kèm <code>&lt;details&gt; Bản ghi lời</code>.
-      </p>
-    </div>
+    <BookAudioView block={mediaBlock("Audio", { audio: { lessonId: "mau", file: "media/mau.mp3", description: "Đọc định lý Pythagore." } })} title="Nghe đọc định lý">
+      <p>Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.</p>
+    </BookAudioView>
   ),
   BookSimulationView: () => (
-    <div style={{ padding: 14, borderRadius: 10, border: "1px dashed var(--ws-border)", background: "var(--ws-bg-muted)" }}>
-      <div className="ws-mono" style={{ fontSize: 12, fontWeight: 700, color: "var(--ws-brand)" }}>{"<BookSimulationView />"}</div>
-      <p style={{ margin: "6px 0 0", fontSize: 12.5, color: "var(--ws-ink-2)" }}>
-        Iframe cách ly an toàn qua <code>sandbox=&quot;allow-scripts&quot;</code>, phục vụ bài thí nghiệm tương tác.
-      </p>
-    </div>
+    <BookSimulationView
+      block={mediaBlock("Simulation", { simulation: { lessonId: "mau", file: "simulations/mau.html", description: "Kéo con trượt để đổi hệ số của parabol.", height: 320 } })}
+      title="Đồ thị parabol"
+    >
+      {null}
+    </BookSimulationView>
   ),
   BookVideoPlayer: () => (
     <BookVideoPlayer
@@ -95,11 +99,8 @@ export const CONTENT_PRIMITIVE_DEMOS: Record<string, () => ReactElement> = {
     />
   ),
   BookVideoView: () => (
-    <div style={{ padding: 14, borderRadius: 10, border: "1px dashed var(--ws-border)", background: "var(--ws-bg-muted)" }}>
-      <div className="ws-mono" style={{ fontSize: 12, fontWeight: 700, color: "var(--ws-brand)" }}>{"<BookVideoView />"}</div>
-      <p style={{ margin: "6px 0 0", fontSize: 12.5, color: "var(--ws-ink-2)" }}>
-        Tự dựng URL nhúng an toàn (youtube-nocookie / player.vimeo) và liên kết mở ngoài.
-      </p>
-    </div>
+    <BookVideoView block={mediaBlock("Video", { video: { provider: "youtube", video: "WUvTyaaNkzM", description: "Bài giảng mở đầu về đạo hàm." } })} title="Đạo hàm là gì">
+      {null}
+    </BookVideoView>
   ),
 };

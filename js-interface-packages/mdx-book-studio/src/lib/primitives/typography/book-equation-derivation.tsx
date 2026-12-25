@@ -49,7 +49,7 @@ export function BookEquationDerivation({ steps, title, caption, className, style
             const split = sides(step.latex);
             return (
               <li key={index} data-emphasis={step.emphasis || undefined}>
-                <span data-part="step-index">({index + 1})</span>
+                <span data-part="step-index" data-text-role="label">({index + 1})</span>
                 {split ? (
                   <>
                     {math("step-left", split[0])}
