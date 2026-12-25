@@ -639,6 +639,7 @@ export function buildBohrEnergyScene(options?: BohrSceneOptions): SceneIR {
   const transitionPrimitives: ScenePrimitive[] = [];
   const labelPrimitives: ScenePrimitive[] = [];
   const count = defaultTransitions.length;
+  let lastGroundArrowX = 1;
 
   defaultTransitions.forEach((pair, idx) => {
     const [fromN, toN] = pair;
@@ -647,6 +648,7 @@ export function buildBohrEnergyScene(options?: BohrSceneOptions): SceneIR {
     const xPos = 1.45 + (idx / Math.max(1, count - 1)) * 7.15;
     const yFrom = levelY(fromN);
     const yTo = levelY(toN);
+    if (Math.min(fromN, toN) === 1) lastGroundArrowX = Math.max(lastGroundArrowX, xPos);
     const color =
       tr.region === 'visible'
         ? tr.displayColor
@@ -686,12 +688,20 @@ export function buildBohrEnergyScene(options?: BohrSceneOptions): SceneIR {
     });
   });
 
+  // The legend sits between n = 1 and n = 2, right of the arrows that reach n = 1,
+  // where no other transition is drawn.
+  const padding = { top: 44, right: 76, bottom: 26, left: 78 };
+  const plotWidth = width - padding.left - padding.right;
+  const plotHeight = height - padding.top - padding.bottom;
+  const legendX = padding.left + (lastGroundArrowX / 10) * plotWidth + 16;
+  const legendY = height - padding.bottom - (levelY(2) / 10.1) * plotHeight + 8;
+
   return createSceneBuilder({
     width,
     height,
     theme,
     title: `Giản đồ mức năng lượng Bohr (Z = ${Z}, Eₙ = -13.6·Z²/n² eV)`,
-    padding: { top: 44, right: 76, bottom: 26, left: 78 },
+    padding,
   })
     .setViewport({ x: [0, 10], y: [0, 10.1] })
     .addLayer({ kind: 'primitives', visible: true,  id: 'energy_levels', label: 'Các quỹ đạo dừng Eₙ', step: 1, primitives: levelPrimitives })
@@ -705,7 +715,7 @@ export function buildBohrEnergyScene(options?: BohrSceneOptions): SceneIR {
           { label: 'Paschen (Hồng ngoại)', color: theme.slots.accent },
         ],
         theme,
-        { x: Math.max(240, width - 278), y: Math.max(180, height - 130) },
+        { x: legendX, y: legendY },
       ),
     )
     .build();

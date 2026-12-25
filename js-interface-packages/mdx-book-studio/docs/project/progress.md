@@ -96,7 +96,8 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 ### 24/12/2026: sơ đồ Bohr trong sách mẫu hết đè nhãn
 
 - `fastnuclearquantum` vẽ một nhãn bước sóng dọc theo mỗi mũi tên. Hình `bohr-energy` của `fast-compute-showcase` đổi theo, nên ghi lại bản ghi biên dịch của cuốn này (chỉ bài `fast-figures-demo` đổi). Typecheck, build, test 1196/1196 đạt. Chờ chủ dự án xem.
-- Còn mở: khung chú giải che đầu vài mũi tên; `npm run perf` hỏng vì thiếu thư mục `books/`.
+- Ngày 25/12/2026: dời khung chú giải xuống giữa mức n=1 và n=2 nên không còn che mũi tên; ghi lại bản ghi lần nữa (vẫn chỉ bài đó đổi). Test 1196/1196 đạt.
+- Còn mở: `npm run perf` hỏng vì thiếu thư mục `books/`.
 
 ### 24/12/2026: chuyển sang SceneIR v1 (Đạt)
 

@@ -83,3 +83,27 @@ test('Bohr wavelength labels are one vertical label per arrow', () => {
   assert.equal((svg.match(/id="tr_wl_\d+"[^>]*transform="rotate\(-90 /g) ?? []).length, 7);
   assert.doesNotMatch(svg, /id="tr_lbl_/);
 });
+
+test('Bohr legend covers no transition arrow', () => {
+  for (const size of [{}, { width: 640, height: 360 }]) {
+    for (const maxLevelN of [5, 6]) {
+      const scene = buildBohrEnergyScene({ maxLevelN, ...size });
+      const viewport = fitViewport({ x: [0, 10], y: [0, 10.1] }, {
+        width: scene.width,
+        height: scene.height,
+      }, { top: 44, right: 76, bottom: 26, left: 78 });
+      const primitives = scene.layers.flatMap((layer) => (layer.kind === 'primitives' ? layer.primitives : []));
+      const box = primitives.find((p) => p.id === 'legend_bg');
+      assert.ok(box?.kind === 'rect');
+      for (const arrow of primitives) {
+        if (arrow.kind !== 'arrow') continue;
+        const [x, from] = toViewportPoint(arrow.from, viewport);
+        const [, to] = toViewportPoint(arrow.to, viewport);
+        const covered = x >= box.x && x <= box.x + box.width
+          && Math.max(from, to) >= box.y && Math.min(from, to) <= box.y + box.height;
+        assert.ok(!covered, `${arrow.id} at maxN=${maxLevelN}, height=${scene.height}`);
+      }
+      assert.ok(box.y + box.height < toViewportPoint([0, 0.9], viewport)[1], 'legend stays above the n=1 line');
+    }
+  }
+});
