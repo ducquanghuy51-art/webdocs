@@ -200,7 +200,7 @@ describe('@webdocs/domain-visuals integration in remotion-studio', () => {
 
     const levelProps = fromFastNuclearBohrLevels(1, 4);
     expect(levelProps.levels.length).toBe(4);
-    expect(renderToStaticMarkup(<VideoEnergyLevel {...levelProps} />)).toContain('−13.6');
+    expect(renderToStaticMarkup(<VideoEnergyLevel {...levelProps} />)).toContain('−13,6');
 
     const model = buildVariationModel(createFunction('x^2 - 4', {id: 'q'}), [-3, 3]);
     const varProps = fromFastCalcVariationToDomain(model);
