@@ -81,7 +81,7 @@ export const electrochemicalCellRules: readonly ScienceRule<ElectrochemicalCellD
       (['anode', 'cathode'] as const).flatMap((side) => {
         const known = standardCouple(data[`${side}Label`]);
         const written = data[`${side}PotentialV`];
-        return known === undefined || written === undefined || Math.abs(known.volts - written) <= known.tolerance
+        return known === undefined || written === undefined || [known.volts, known.otherTabulated ?? known.volts].some((value) => Math.abs(value - written) <= known.tolerance)
           ? []
           : [{ path: `${side}PotentialV`, message: `E° của điện cực "${data[`${side}Label`]}" là ${volts(known.volts)}, đang ghi ${volts(written)}.` }];
       }),

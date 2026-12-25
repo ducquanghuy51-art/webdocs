@@ -9,7 +9,7 @@ export function describePieDonutChart({ slices }: PieDonutChartData): string {
   const highest = Math.max(...slices.map((slice) => slice.value));
   const leaders = slices.filter((slice) => slice.value === highest).map((slice) => slice.label);
   const head = `Biểu đồ cơ cấu gồm ${slices.length} thành phần`;
-  // Bằng nhau hết thì không đọc phần trăm: số đã làm tròn trên hình có thể lệch nhau 0,1.
+  // Bằng nhau hết thì nói thẳng, khỏi đọc lặp một số phần trăm.
   if (slices.length > 1 && leaders.length === slices.length) {
     return `${head}: ${joinVi(leaders)}. Các thành phần bằng nhau.`;
   }

@@ -16,12 +16,15 @@ test('Pie: hồ sơ, mẫu, tiến trình và dữ liệu sai theo hợp đồng
 });
 
 test('Pie: phần trăm cộng đúng 100 theo số dư lớn nhất và viết bằng dấu phẩy', () => {
-  assert.deepEqual(percentages([1, 1, 1]), [33.4, 33.3, 33.3]);
-  for (const values of [[1, 1, 1, 1, 1, 1], [7, 11, 13], [1, 999999]]) {
+  // Lát bằng nhau thì ghi cùng một số (chủ dự án duyệt), lát không bằng nhau vẫn cộng đúng 100.
+  assert.deepEqual(percentages([1, 1, 1]), [33.3, 33.3, 33.3]);
+  assert.deepEqual(percentages([1, 1, 1, 1, 1, 1]), [16.7, 16.7, 16.7, 16.7, 16.7, 16.7]);
+  assert.deepEqual(percentages([5, 0, 5, 5]), [33.3, 0, 33.3, 33.3]);
+  for (const values of [[1, 2, 3, 1], [7, 11, 13], [1, 999999]]) {
     assert.equal(Math.round(percentages(values).reduce((a, b) => a + b, 0) * 10), 1000);
   }
   const html = render(PieDonutChartView, { slices: slices(1, 1, 1) });
-  assert.match(html, />N1: 33,4%</);
+  for (const name of ['N1', 'N2', 'N3']) assert.match(html, new RegExp(`>${name}: 33,3%<`));
 });
 
 test('Pie: góc lát tỉ lệ giá trị; một lát duy nhất vẫn là cả vòng tròn', () => {

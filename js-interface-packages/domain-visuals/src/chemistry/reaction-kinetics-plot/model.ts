@@ -8,10 +8,10 @@ export function remainingFraction(order: ReactionOrder, elapsed: number, halfLif
   return order === 1 ? 2 ** -ratio : 1 / (1 + ratio);
 }
 
-/** Hằng số tốc độ tính từ chu kì bán hủy. */
-export function rateConstant(order: ReactionOrder, initial: number, halfLife: number): number {
-  if (order === 0) return initial / (2 * halfLife);
-  return order === 1 ? Math.LN2 / halfLife : 1 / (initial * halfLife);
+/** Hằng số tốc độ tính từ chu kì bán hủy, với v = −(1/a)Δ[A]/Δt = k[A]ⁿ nên [A] giảm nhanh gấp a lần tốc độ phản ứng. */
+export function rateConstant(order: ReactionOrder, initial: number, halfLife: number, coefficient = 1): number {
+  const consumption = order === 0 ? initial / (2 * halfLife) : order === 1 ? Math.LN2 / halfLife : 1 / (initial * halfLife);
+  return consumption / coefficient;
 }
 
 /** Chu kì bán hủy mà riêng một số liệu cho thấy; `undefined` khi chất chưa giảm hoặc đã hết. */

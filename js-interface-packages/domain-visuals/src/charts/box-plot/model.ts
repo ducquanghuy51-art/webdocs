@@ -26,3 +26,21 @@ export function plottedValues({ groups, showOutliers = true, showMean = false, r
     ...(referenceLine === undefined ? [] : [referenceLine]),
   ];
 }
+
+const medianOfSorted = (sorted: readonly number[]): number => (sorted[Math.floor((sorted.length - 1) / 2)] + sorted[Math.floor(sorted.length / 2)]) / 2;
+
+/**
+ * Năm số đặc trưng theo sách giáo khoa: Q₁, Q₃ là trung vị của nửa dưới và nửa trên của mẫu đã sắp xếp
+ * (cỡ mẫu lẻ thì hai nửa không chứa trung vị). Đầu râu là giá trị xa nhất còn trong hàng rào Tukey.
+ */
+export function boxGroupOf(label: string, values: readonly number[]): BoxPlotGroup {
+  if (values.length === 0 || !values.every(Number.isFinite)) throw new Error('Biểu đồ hộp cần ít nhất một số liệu và mọi số liệu phải là số.');
+  const sorted = [...values].sort((a, b) => a - b);
+  const half = Math.floor(sorted.length / 2);
+  const median = medianOfSorted(sorted);
+  const [q1, q3] = half === 0 ? [median, median] : [medianOfSorted(sorted.slice(0, half)), medianOfSorted(sorted.slice(-half))];
+  const { lower, upper } = fencesOf({ label, min: q1, q1, median, q3, max: q3 });
+  const inliers = sorted.filter((value) => value >= lower && value <= upper);
+  const outliers = sorted.filter((value) => value < lower || value > upper);
+  return { label, min: inliers[0], q1, median, q3, max: inliers[inliers.length - 1], ...(outliers.length ? { outliers } : {}) };
+}
