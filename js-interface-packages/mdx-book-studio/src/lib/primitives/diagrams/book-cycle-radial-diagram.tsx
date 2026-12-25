@@ -1,4 +1,5 @@
 import type { CorePrimitiveProps } from "@webdocs/domain-visuals/contracts";
+import type { CSSProperties } from "react";
 
 import { BookPrimitiveFrame, SMALL_TEXT } from "../surfaces/book-primitive-frame.tsx";
 import { ItemText, PLAIN_LIST, itemBox } from "./book-diagram-item.tsx";
@@ -44,7 +45,7 @@ export function BookCycleRadialDiagram({ nodes, centerLabel, size = 480, title, 
                   key={node.id ?? index}
                   data-part="node"
                   data-emphasis={node.emphasis || undefined}
-                  style={{ ...itemBox(node.emphasis), ["--x" as string]: at(Math.cos(angle)), ["--y" as string]: at(Math.sin(angle)) }}
+                  style={{ ...itemBox(node.emphasis), "--x": at(Math.cos(angle)), "--y": at(Math.sin(angle)) } as CSSProperties}
                 >
                   <ItemText item={node} badge={node.badge ?? String(index + 1)} />
                 </li>

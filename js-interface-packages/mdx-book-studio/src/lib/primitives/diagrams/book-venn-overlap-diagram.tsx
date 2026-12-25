@@ -29,7 +29,7 @@ const at = ([x, y]: readonly [number, number], width: string) =>
     overflowWrap: "anywhere",
   }) as const;
 
-const color = (index: number) => `var(--theme-series-${index + 1})`;
+const SERIES = ["var(--theme-series-1)", "var(--theme-series-2)", "var(--theme-series-3)"] as const;
 
 /** Hai hoặc ba tập giao nhau. Tên là chữ HTML nên không co theo hình; phần tử và diễn giải ghi ở chú giải. */
 export function BookVennOverlapDiagram({ sets, intersectionLabel, width = 480, height, title, caption, className, style }: BookVennOverlapDiagramProps) {
@@ -48,9 +48,9 @@ export function BookVennOverlapDiagram({ sets, intersectionLabel, width = 480, h
               cx={layout.circles[index]![0]}
               cy={layout.circles[index]![1]}
               r={layout.r}
-              fill={color(index)}
+              fill={SERIES[index]}
               fillOpacity={set.emphasis ? 0.24 : 0.1}
-              stroke={color(index)}
+              stroke={SERIES[index]}
               strokeWidth={set.emphasis ? 4 : 2}
             />
           ))}
@@ -65,7 +65,7 @@ export function BookVennOverlapDiagram({ sets, intersectionLabel, width = 480, h
       {legend ? (
         <ul data-part="legend" style={{ ...PLAIN_LIST, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(150px, 100%), 1fr))", gap: "var(--theme-space-12)" }}>
           {sets.map((set, index) => (
-            <li key={set.id ?? index} style={{ minWidth: 0, fontSize: SMALL_TEXT, lineHeight: 1.45, overflowWrap: "anywhere", borderTop: `var(--theme-stroke-emphasis) solid ${color(index)}`, paddingTop: "var(--theme-space-4)" }}>
+            <li key={set.id ?? index} style={{ minWidth: 0, fontSize: SMALL_TEXT, lineHeight: 1.45, overflowWrap: "anywhere", borderTop: `var(--theme-stroke-emphasis) solid ${SERIES[index]}`, paddingTop: "var(--theme-space-4)" }}>
               <div style={{ fontWeight: 700 }}>
                 {set.badge ? `${set.badge.normalize("NFC")} · ` : null}
                 {set.title.normalize("NFC")}

@@ -1,12 +1,21 @@
 import type { CorePrimitiveProps } from "@webdocs/domain-visuals/contracts";
+import type { Tone } from "@webdocs/scene-renderer/theme";
 
 import { SMALL_TEXT } from "../surfaces/book-primitive-frame.tsx";
 
 export type BookConnectorAnnotationProps = CorePrimitiveProps<"book", "ConnectorAnnotation">;
 
+const TONE_INK: Record<Tone, string> = {
+  neutral: "var(--theme-tone-neutral-ink)",
+  info: "var(--theme-tone-info-ink)",
+  success: "var(--theme-tone-success-ink)",
+  warning: "var(--theme-tone-warning-ink)",
+  danger: "var(--theme-tone-danger-ink)",
+};
+
 /** Đường gấp khúc từ `from` tới `to` kèm một dòng tên. Tên là chữ HTML nên không co theo hình khi hẹp. */
 export function BookConnectorAnnotation({ from, to, title, width = 420, height = 200, tone, className, style }: BookConnectorAnnotationProps) {
-  const ink = tone ? `var(--theme-tone-${tone}-ink)` : "var(--theme-accent)";
+  const ink = tone ? TONE_INK[tone] : "var(--theme-accent)";
   const midX = (from.x + to.x) / 2;
   const percent = (value: number, total: number) => `${(value / total) * 100}%`;
   // Đầu đường ở nửa trái thì tên đi tiếp sang phải; ở nửa phải thì tên nằm trên đầu đường, căn phải, để không tràn.
