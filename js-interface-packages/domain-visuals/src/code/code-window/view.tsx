@@ -1,117 +1,107 @@
-import type { FC } from 'react';
-import { clampProgress, resolveVisualTheme } from '../../theme.js';
-import { tokenizeCodeLine, tokenStyle } from '../shared/code-tokens.js';
-import type { CodeWindowViewProps } from './types.js';
+import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
+import { tokenizeCode } from '../shared/code-tokens.js';
+import { CodeFrame } from '../shared/frame.js';
+import { fitMonoBlock, monoColumns } from '../shared/layout.js';
+import { SourceLine } from '../shared/source-line.js';
+import { codeWindowProfile } from './catalog.js';
+import { sourceLines } from './describe.js';
+import type { CodeWindowData } from './types.js';
 
 /**
  * Pure React/HTML code window with syntax highlighting, tabular line numbers, and highlighted lines.
  */
-export const CodeWindowView: FC<CodeWindowViewProps> = ({
+function DrawCodeWindow({
   code,
   language = 'ts',
   highlightLines = [],
-  theme,
-  edition,
-  medium,
+  theme: t,
   progress,
-  width = 640,
+  width,
   title,
   className,
-}) => {
-  const t = resolveVisualTheme({ theme, edition, medium });
-  const p = clampProgress(progress);
-  const lines = code.split(/\r?\n/);
-  const visibleCount = Math.max(1, Math.round(lines.length * p));
+  description,
+}: CodeWindowData & DomainVisualDrawProps) {
+  const lines = sourceLines(code);
+  const tokens = tokenizeCode(lines, language);
+  const visibleCount = Math.max(1, Math.round(lines.length * progress));
   const highlightSet = new Set(highlightLines);
+  const digits = String(lines.length).length;
+  const gap = t.spacing[12];
+  const fit = fitMonoBlock(
+    t,
+    t.textSizes.code,
+    Math.max(...lines.map(monoColumns)),
+    (size) => t.stroke.emphasis + digits * 0.6 * size + 3 * gap + t.spacing[16] + 3 * t.stroke.grid,
+    width,
+  );
 
   return (
-    <div
+    <CodeFrame
+      kind="window"
+      theme={t}
+      width={fit.width}
+      description={description}
+      title={title ?? 'Code'}
       className={className}
-      data-domain-code="window"
-      style={{
-        width,
-        maxWidth: '100%',
-        background: t.colors.surface,
-        border: `1px solid ${t.colors.grid}`,
-        borderRadius: 12,
-        overflow: 'hidden',
-        fontFamily: t.fonts.mono,
-        fontVariantNumeric: 'tabular-nums',
-        color: t.colors.textPrimary,
-      }}
-    >
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '8px 14px',
-          borderBottom: `1px solid ${t.colors.grid}`,
-          background: t.colors.background,
-          fontFamily: t.fonts.body,
-          fontSize: 12,
-          color: t.colors.textSecondary,
-        }}
-      >
-        <span style={{ fontWeight: 700, color: t.colors.textPrimary }}>{title ?? 'Code'}</span>
+      aside={
         <span
           style={{
-            padding: '1px 8px',
-            borderRadius: 999,
-            border: `1px solid ${t.colors.grid}`,
+            flexShrink: 0,
+            padding: `1px ${t.spacing[8]}px`,
+            borderRadius: t.radius.sm,
+            border: `${t.stroke.grid}px solid ${t.colors.border}`,
             fontFamily: t.fonts.mono,
-            fontSize: 10.5,
-            fontWeight: 700,
+            fontSize: t.textSizes.figureLabel,
+            fontWeight: 600,
             textTransform: 'uppercase',
-            color: t.colors.secondary,
+            color: t.colors.textSecondary,
           }}
         >
           {language}
         </span>
-      </div>
-      <div style={{ padding: '10px 0', fontSize: 13, lineHeight: 1.58 }}>
-        {lines.slice(0, visibleCount).map((line, idx) => {
+      }
+    >
+      <div data-code-body="" style={{ padding: `${t.spacing[8]}px 0`, fontFamily: t.fonts.mono, fontSize: fit.size, lineHeight: t.lineHeights.code }}>
+        {tokens.slice(0, visibleCount).map((line, idx) => {
           const lineNo = idx + 1;
           const isHighlighted = highlightSet.has(lineNo);
-          const toks = tokenizeCodeLine(line);
           return (
             <div
-              key={`cw-${lineNo}`}
+              key={lineNo}
+              data-part={isHighlighted ? 'highlight' : 'line'}
               data-highlighted={isHighlighted ? 'true' : undefined}
               style={{
                 display: 'flex',
-                padding: '1px 14px 1px 0',
-                background: isHighlighted ? `${t.colors.accent}18` : 'transparent',
-                borderLeft: isHighlighted ? `3px solid ${t.colors.accent}` : '3px solid transparent',
+                alignItems: 'stretch',
+                breakInside: 'avoid',
+                paddingRight: t.spacing[16],
+                background: isHighlighted ? t.colors.accentSoft : 'transparent',
+                borderLeft: `${t.stroke.emphasis}px solid ${isHighlighted ? t.colors.accent : 'transparent'}`,
               }}
             >
               <span
                 style={{
-                  width: 38,
-                  paddingRight: 10,
-                  marginRight: 12,
+                  boxSizing: 'content-box',
+                  width: `${digits}ch`,
+                  flexShrink: 0,
+                  padding: `0 ${gap}px`,
+                  marginRight: gap,
                   textAlign: 'right',
                   color: isHighlighted ? t.colors.accent : t.colors.textSecondary,
-                  fontWeight: isHighlighted ? 700 : 400,
-                  borderRight: `1px solid ${t.colors.grid}`,
+                  fontWeight: isHighlighted ? 600 : 400,
+                  borderRight: `${t.stroke.grid}px solid ${t.colors.borderSubtle}`,
                   userSelect: 'none',
-                  flexShrink: 0,
-                  fontVariantNumeric: 'tabular-nums',
                 }}
               >
                 {lineNo}
               </span>
-              <span style={{ whiteSpace: 'pre-wrap' }}>
-                {toks.map((tok, ti) => (
-                  <span key={ti} data-token={tok.kind} style={tokenStyle(tok.kind, t)}>
-                    {tok.text}
-                  </span>
-                ))}
-              </span>
+              <SourceLine tokens={line} theme={t} />
             </div>
           );
         })}
       </div>
-    </div>
+    </CodeFrame>
   );
-};
+}
+
+export const CodeWindowView = defineDomainVisualView(codeWindowProfile, DrawCodeWindow);

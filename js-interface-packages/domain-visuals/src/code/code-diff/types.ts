@@ -5,6 +5,9 @@ export interface CodeDiffLine {
   readonly text: string;
 }
 
-export interface CodeDiffViewProps extends DomainVisualBaseProps {
+export interface CodeDiffData {
   readonly lines: readonly CodeDiffLine[];
+  readonly language?: string;
 }
+
+export interface CodeDiffViewProps extends DomainVisualBaseProps, CodeDiffData {}

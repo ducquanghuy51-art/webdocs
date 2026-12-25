@@ -57,12 +57,12 @@ export const VideoAlgorithmTraceScene: React.FC<VideoAlgorithmTraceSceneProps> =
         }}
       >
         <VideoTraceTable
-          columns={PAYLOAD.columns ?? ['step', 'lo', 'mid', 'hi', 'arr[mid]']}
+          columns={PAYLOAD.columns ?? ['lo', 'mid', 'hi', 'arr[mid]']}
           steps={
             PAYLOAD.steps ?? [
-              { step: 1, values: { step: 1, lo: 0, mid: 3, hi: 7, 'arr[mid]': 12 } },
-              { step: 2, values: { step: 2, lo: 4, mid: 5, hi: 7, 'arr[mid]': 24 } },
-              { step: 3, values: { step: 3, lo: 5, mid: 5, hi: 5, 'arr[mid]': 24 } },
+              { step: 1, values: { lo: 0, mid: 3, hi: 7, 'arr[mid]': 12 } },
+              { step: 2, values: { lo: 4, mid: 5, hi: 7, 'arr[mid]': 24 } },
+              { step: 3, values: { lo: 5, mid: 5, hi: 5, 'arr[mid]': 24 } },
             ]
           }
           width={680}

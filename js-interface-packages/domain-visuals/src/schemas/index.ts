@@ -35,9 +35,9 @@ import { springOscillatorSchema } from '../physics/spring-oscillator/schema.js';
 import { collisionTrackSchema } from '../physics/collision-track/schema.js';
 import { phaseDiagramPTFieldSpecs } from '../chemistry/phase-diagram-pt/schema.js';
 import { reactionKineticsPlotFieldSpecs } from '../chemistry/reaction-kinetics-plot/schema.js';
-import { codeWindowSchema } from '../code/code-window/schema.js';
-import { codeDiffSchema } from '../code/code-diff/schema.js';
-import { traceTableSchema } from '../code/trace-table/schema.js';
+import { codeWindowFieldSpecs } from '../code/code-window/schema.js';
+import { codeDiffFieldSpecs } from '../code/code-diff/schema.js';
+import { traceTableFieldSpecs } from '../code/trace-table/schema.js';
 import { probabilityTreeSchema } from '../math/probability-tree/schema.js';
 import { vennProbabilitySchema } from '../math/venn-probability/schema.js';
 import { phasorDiagramSchema } from '../physics/phasor-diagram/schema.js';
@@ -106,9 +106,9 @@ export const DOMAIN_VISUAL_SCHEMAS: Readonly<Record<string, readonly DomainField
   PhaseDiagramPTView: phaseDiagramPTFieldSpecs,
   ReactionKineticsPlotView: reactionKineticsPlotFieldSpecs,
   // Code (3)
-  CodeWindowView: codeWindowSchema,
-  CodeDiffView: codeDiffSchema,
-  TraceTableView: traceTableSchema,
+  CodeWindowView: codeWindowFieldSpecs,
+  CodeDiffView: codeDiffFieldSpecs,
+  TraceTableView: traceTableFieldSpecs,
   // Wave 4 — Math (+2), Physics (+2), Chemistry (+1), Charts (+3)
   ProbabilityTreeView: probabilityTreeSchema,
   VennProbabilityView: vennProbabilitySchema,
