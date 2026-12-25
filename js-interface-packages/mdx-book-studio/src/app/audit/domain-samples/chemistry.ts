@@ -18,20 +18,14 @@ export const CHEMISTRY_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unk
     bonds: [{ from: "O", to: "H1", order: 1 }, { from: "O", to: "H2", order: 1 }],
   },
   TitrationBenchView: {
-    points: [
-      { volumeMl: 0, ph: 1.0 },
-      { volumeMl: 12.5, ph: 2.2 },
-      { volumeMl: 25.0, ph: 7.0 },
-      { volumeMl: 35.0, ph: 12.0 },
-    ],
-    equivalencePoint: { volumeMl: 25.0, ph: 7.0 },
+    setup: { kind: "strong-acid-strong-base", analyteVolumeMl: 25, analyteConcentrationM: 0.1, titrantConcentrationM: 0.1 },
   },
-  ElectrochemicalCellView: { anodeLabel: "Zn | Zn²⁺", cathodeLabel: "Cu²⁺ | Cu", cellPotentialV: 1.1 },
+  ElectrochemicalCellView: { anodeLabel: "Zn | Zn²⁺", cathodeLabel: "Cu²⁺ | Cu", anodePotentialV: -0.76, cathodePotentialV: 0.34 },
   PhaseDiagramPTView: {
     substance: "H₂O",
     triplePoint: { t: 0.35, p: 0.2 },
     criticalPoint: { t: 0.85, p: 0.75 },
-    state: { t: 0.6, p: 0.5, label: "Lỏng" },
+    state: { t: 0.6, p: 0.5, label: "A" },
   },
   ReactionKineticsPlotView: {
     order: 1,
