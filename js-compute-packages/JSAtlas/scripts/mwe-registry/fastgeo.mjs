@@ -1,10 +1,34 @@
 export const FASTGEO_MWES = {
+  "buildScene": {
+    "exampleCode": "import { createCircle, createTriangle } from 'fastgeo';\nimport { buildScene } from 'fastgeo/ir';\nconst triangle = createTriangle('ABC', [0, 0], [4, 0], [1, 3]);\nconst circle = createCircle('C', [2, 1], 2.2);\nreturn buildScene([triangle, circle], { title: 'Tam giác và đường tròn', theme: 'sgk-vietnam' });",
+  },
+  hitTestScene: {
+    summary: "Tìm primitive dưới con trỏ trên SceneIR.",
+    exampleCode: "import { createSceneBuilder, fitViewport, toViewportPoint, hitTestScene } from 'fastgeo/ir';\nconst scene = createSceneBuilder({ width: 400, height: 300 })\n  .setViewport({ x: [0, 4], y: [0, 4] })\n  .addCircle({ id: 'peak', center: [2, 2], radiusPx: 6 })\n  .build();\nconst { x, y, padding } = scene.viewport;\nconst viewport = fitViewport({ x, y }, { width: scene.width, height: scene.height, padding: padding[0] });\nreturn hitTestScene(scene, toViewportPoint(viewport, [2, 2]), 10);",
+  },
+  CanvasDriver: {
+    summary: "Dùng CanvasDriver vẽ SceneIR.",
+    exampleCode: "import { createTriangle, createCircle } from 'fastgeo';\nimport { buildScene } from 'fastgeo/ir';\nimport { CanvasDriver } from 'fastgeo/canvas';\nconst triangle = createTriangle('T', [0, 0], [5, 0], [2, 3]);\nconst circle = createCircle('C', [2.5, 1], 1.5);\nconst scene = buildScene([triangle, circle]);\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nconst driver = new CanvasDriver({ scale: 2 });\nreturn { summary: driver.render(scene, ctx), scene };",
+  },
+  renderCanvas: {
+    summary: "Vẽ SceneIR lên Canvas 2D.",
+    exampleCode: "import { createTriangle, createCircle } from 'fastgeo';\nimport { buildScene } from 'fastgeo/ir';\nimport { renderCanvas } from 'fastgeo/canvas';\nconst triangle = createTriangle('T', [0, 0], [5, 0], [2, 3]);\nconst circle = createCircle('C', [2.5, 1], 1.5);\nconst scene = buildScene([triangle, circle]);\nconst ctx = Object.fromEntries(['save','restore','setTransform','scale','translate','rotate','clearRect','fillRect','strokeRect','beginPath','closePath','moveTo','lineTo','arc','ellipse','quadraticCurveTo','rect','clip','fill','stroke','fillText','setLineDash'].map((m) => [m, () => {}]));\nreturn { summary: renderCanvas(scene, ctx, { themeId: 'nordic-textbook' }), scene };",
+  },
+  SvgDriver: {
+    summary: "Dùng SvgDriver với tùy chọn mặc định cho SceneIR.",
+    exampleCode: "import { createTriangle, createCircle } from 'fastgeo';\nimport { buildScene } from 'fastgeo/ir';\nimport { SvgDriver } from 'fastgeo/svg';\nconst triangle = createTriangle('T', [0, 0], [5, 0], [2, 3]);\nconst circle = createCircle('C', [2.5, 1], 1.5);\nconst scene = buildScene([triangle, circle]);\nconst driver = new SvgDriver({ background: '#ffffff' });\nreturn driver.renderToString(scene, { description: 'Kết xuất từ SvgDriver' });",
+  },
+  renderSvg: {
+    summary: "Dựng SceneIR rồi xuất SVG bằng renderSvg.",
+    exampleCode: "import { createTriangle, createCircle } from 'fastgeo';\nimport { buildScene } from 'fastgeo/ir';\nimport { renderSvg } from 'fastgeo/svg';\nconst triangle = createTriangle('T', [0, 0], [5, 0], [2, 3]);\nconst circle = createCircle('C', [2.5, 1], 1.5);\nconst scene = buildScene([triangle, circle]);\nreturn renderSvg(scene, { themeId: 'swiss-editorial', title: 'Xem trước SVG' });",
+  },
   createContext: {
     title: 'Quản lý workspace, scope cô lập & realize thực thể trên FastGeoContext',
     summary: 'Tạo FastGeoContext với hạt giống PRNG (seed), ngăn xếp setup tạm thời, scope cô lập thực thể và hiện thực hóa đối tượng từ thông số bằng realize().',
     definition: 'createContext(options?: ContextOptions) trả về FastGeoContext hỗ trợ beginScope/endScope/withScope, pushSetup/popSetup, setSeed/randomPoint và realize.',
     signature: 'createContext(options?: ContextOptions): FastGeoContext',
-    exampleCode: `import { computeArea, createContext, createPoint, createTriangle } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeArea, createContext, createPoint, createTriangle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const ws = createContext({ locale: 'vi', seed: 2026 });
@@ -20,7 +44,7 @@ return {
   area: computeArea(tri).value,
   seededPoint: [Number(randInTri.x.toFixed(3)), Number(randInTri.y.toFixed(3))],
   tempLeaked: ws.has('Temp'),
-  svg: renderSvg([tri, randInTri]),
+  svg: renderSvg(buildScene([tri, randInTri])),
 };`,
   },
   createFigure: {
@@ -103,7 +127,8 @@ return {
     summary: 'Xác định chân đường phân giác trong hoặc ngoài kẻ từ một đỉnh xuống đường thẳng cạnh đối diện.',
     definition: 'Hỗ trợ truyền TriangleEntity với { vertex, external } hoặc 3 điểm (A, B, C) với B là đỉnh góc và chân đường phân giác nằm trên đường thẳng AC.',
     signature: 'createAngleBisectorFoot(id: Identifier, triangle: TriangleEntity, options?: { vertex?: "A"|"B"|"C"; external?: boolean; meta? }): PointEntity',
-    exampleCode: `import { createAngleBisectorFoot, createLine, createTriangle } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createAngleBisectorFoot, createLine, createTriangle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [4, 0], [0, 3]);
@@ -114,7 +139,7 @@ const segIn = createLine('ADa', A, Da, { segment: true });
 return {
   internal: [Da.x, Da.y],
   external: [DaExt.x, DaExt.y],
-  svg: renderSvg([tri, segIn, Da, DaExt]),
+  svg: renderSvg(buildScene([tri, segIn, Da, DaExt])),
 };`,
   },
   createSymmedianFoot: {
@@ -122,7 +147,8 @@ return {
     summary: 'Xác định chân đường đối trung kẻ từ một đỉnh xuống cạnh đối diện theo tọa độ tỷ cự (b² : c²).',
     definition: 'Đường đối trung là ảnh đối xứng đẳng giác của đường trung tuyến; chân đường đối trung từ A lên BC có tọa độ tỷ cự (0 : b² : c²).',
     signature: 'createSymmedianFoot(id: Identifier, triangle: TriangleEntity, options?: { vertex?: "A"|"B"|"C"; meta? }): PointEntity',
-    exampleCode: `import { createLine, createSymmedianFoot, createTriangle, createTriangleCenter } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createLine, createSymmedianFoot, createTriangle, createTriangleCenter } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [5, 0], [1.5, 4]);
@@ -133,7 +159,7 @@ const sym = createLine('AKa', A, Ka, { segment: true });
 return {
   symmedianFoot: [Ka.x, Ka.y],
   lemoinePoint: [K.x, K.y],
-  svg: renderSvg([tri, sym, K, Ka]),
+  svg: renderSvg(buildScene([tri, sym, K, Ka])),
 };`,
   },
   createTriangleTouchpoint: {
@@ -141,7 +167,8 @@ return {
     summary: 'Tìm tiếp điểm của đường tròn nội tiếp hoặc đường tròn bàng tiếp với một cạnh (hoặc đường thẳng kéo dài cạnh) của tam giác.',
     definition: 'Với circleType = "incircle" chọn cạnh qua { side: "BC"|"CA"|"AB" }; với "excircle" chọn thêm góc { vertex: "A"|"B"|"C" } và cạnh tiếp xúc.',
     signature: 'createTriangleTouchpoint(id: Identifier, triangle: TriangleEntity, circleType: "incircle"|"excircle", options?: { vertex?: "A"|"B"|"C"; side?: "BC"|"CA"|"AB"; meta? }): PointEntity',
-    exampleCode: `import { createSpecialCircle, createTriangle, createTriangleTouchpoint } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createSpecialCircle, createTriangle, createTriangleTouchpoint } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [4, 0], [0, 3]);
@@ -154,7 +181,7 @@ return {
   incircleBC: [Ta.x, Ta.y],
   excircleBC: [Xa.x, Xa.y],
   excircleAB: [Xab.x, Xab.y],
-  svg: renderSvg([tri, inc, exA, Ta, Xa, Xab]),
+  svg: renderSvg(buildScene([tri, inc, exA, Ta, Xa, Xab])),
 };`,
   },
   intersectLines: {
@@ -162,20 +189,22 @@ return {
     summary: 'Tìm giao điểm duy nhất của hai đường thẳng, đoạn thẳng hoặc tia 2D/3D theo domain = "line" | "segment" | "ray".',
     definition: 'Giải hệ phương trình 2D hoặc giao đồng phẳng 3D; báo lỗi COMPUTATION_FAILED nếu song song, chéo nhau hoặc ngoài miền đoạn/tia.',
     signature: 'intersectLines(id: Identifier, l1: LineEntity, l2: LineEntity, options?: { domain?; domain1?; domain2?; tolerance?; meta? }): PointEntity',
-    exampleCode: `import { createLine, intersectLines } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createLine, intersectLines } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const l1 = createLine('d1', [0, 0], [4, 4], { segment: true });
 const l2 = createLine('d2', [0, 4], [4, 0], { segment: true });
 const M = intersectLines('M', l1, l2, { domain: 'segment' });
-return { intersection: [M.x, M.y], svg: renderSvg([l1, l2, M]) };`,
+return { intersection: [M.x, M.y], svg: renderSvg(buildScene([l1, l2, M])) };`,
   },
   intersectLineCircle: {
     title: 'Giao điểm của đường thẳng / đoạn / tia và đường tròn',
     summary: 'Trả về 0, 1 hoặc 2 giao điểm; hỗ trợ domain ("segment"|"ray"), otherThan, which ("first"|"second"|"near"|"far"|"left"|"right"|"top"|"bottom") và filter.',
     definition: 'Tính hình chiếu tâm đường tròn lên đường thẳng rồi áp dụng lọc theo miền đoạn/tia và bộ chọn điểm.',
     signature: 'intersectLineCircle(line: LineEntity, circle: CircleEntity, options?: IntersectLineQueryOptions): readonly PointEntity[]',
-    exampleCode: `import { createCircle, createLine, createPoint, intersectLineCircle } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createCircle, createLine, createPoint, intersectLineCircle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const c = createCircle('cO', [0, 0], 5);
@@ -183,28 +212,30 @@ const A = createPoint('A', -5, 0);
 const d = createLine('d', A, [3, 4]);
 const pts = intersectLineCircle(d, c, { idPrefix: 'P' });
 const [B] = intersectLineCircle(d, c, { id: 'B', otherThan: A });
-return { count: pts.length, otherPoint: B ? [B.x, B.y] : null, svg: renderSvg([c, d, A, ...(B ? [B] : [])]) };`,
+return { count: pts.length, otherPoint: B ? [B.x, B.y] : null, svg: renderSvg(buildScene([c, d, A, ...(B ? [B] : [])])) };`,
   },
   intersectCircles: {
     title: 'Giao điểm của hai đường tròn',
     summary: 'Trả về mảng 0, 1 hoặc 2 giao điểm giữa hai đường tròn, hỗ trợ otherThan, which, filter và id.',
     definition: 'Tính giao điểm dựa trên trục đẳng phương của hai đường tròn; hỗ trợ lọc trực tiếp giao điểm thứ hai bằng otherThan hoặc which.',
     signature: 'intersectCircles(c1: CircleEntity, c2: CircleEntity, options?: IntersectQueryOptions): readonly PointEntity[]',
-    exampleCode: `import { createCircle, intersectCircles } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createCircle, intersectCircles } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const c1 = createCircle('c1', [0, 0], 5);
 const c2 = createCircle('c2', [6, 0], 5);
 const [topHit] = intersectCircles(c1, c2, { id: 'K1', which: 'top' });
 const [bottomHit] = intersectCircles(c1, c2, { id: 'K2', otherThan: topHit });
-return { top: [topHit.x, topHit.y], bottom: [bottomHit.x, bottomHit.y], svg: renderSvg([c1, c2, topHit, bottomHit]) };`,
+return { top: [topHit.x, topHit.y], bottom: [bottomHit.x, bottomHit.y], svg: renderSvg(buildScene([c1, c2, topHit, bottomHit])) };`,
   },
   computeTangentPoints: {
     title: 'Tiếp điểm kẻ từ một điểm tới đường tròn',
     summary: 'Tìm 1 tiếp điểm (nếu điểm nằm trên đường tròn) hoặc 2 tiếp điểm (nếu điểm nằm ngoài đường tròn).',
     definition: 'Báo lỗi COMPUTATION_FAILED nếu điểm nằm hẳn bên trong đường tròn.',
     signature: 'computeTangentPoints(point: PointInput, circle: CircleEntity, options?: { idPrefix?: string; tolerance?: number; meta? }): readonly PointEntity[]',
-    exampleCode: `import { computeTangentPoints, createCircle, createLine, createPoint } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeTangentPoints, createCircle, createLine, createPoint } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const c = createCircle('cO', [0, 0], 3);
@@ -215,7 +246,7 @@ const t2 = createLine('PT2', P, T2, { segment: true });
 return {
   t1: [T1.x, T1.y],
   t2: [T2.x, T2.y],
-  svg: renderSvg([c, P, T1, T2, t1, t2]),
+  svg: renderSvg(buildScene([c, P, T1, T2, t1, t2])),
 };`,
   },
   createParallelLine: {
@@ -223,7 +254,8 @@ return {
     summary: 'Dựng đường thẳng đi qua điểm P và song song với đường thẳng cho trước.',
     definition: 'Lấy vectơ chỉ phương (-b, a) của đường thẳng ax + by + c = 0 để dựng đường thẳng song song đi qua P.',
     signature: 'createParallelLine(id: Identifier, line: LineEntity, throughPoint: PointInput, options?: { meta? }): LineEntity',
-    exampleCode: `import { createLine, createParallelLine, createPoint, isParallel } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createLine, createParallelLine, createPoint, isParallel } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const d = createLine('d', [-2, -1], [4, 2]);
@@ -232,7 +264,7 @@ const par = createParallelLine('par', d, P);
 return {
   parallel: isParallel(d, par),
   equation: [par.a, par.b, par.c],
-  svg: renderSvg([d, P, par]),
+  svg: renderSvg(buildScene([d, P, par])),
 };`,
   },
   createPerpendicularBisector: {
@@ -240,7 +272,8 @@ return {
     summary: 'Dựng đường thẳng vuông góc với đoạn AB tại trung điểm của nó (hỗ trợ LineEntity hoặc 2 điểm).',
     definition: 'Hỗ trợ cả hai dạng gọi: createPerpendicularBisector(id, line) và createPerpendicularBisector(id, p1, p2).',
     signature: 'createPerpendicularBisector(id: Identifier, p1OrLine: PointInput | LineEntity, p2OrOpts?: PointInput | { meta? }, options?: { meta? }): LineEntity',
-    exampleCode: `import { createLine, createPerpendicularBisector, isPerpendicular } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createLine, createPerpendicularBisector, isPerpendicular } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const AB = createLine('AB', [-3, 0], [3, 2], { segment: true });
@@ -248,7 +281,7 @@ const bis = createPerpendicularBisector('d', AB);
 return {
   perpendicular: isPerpendicular(AB, bis),
   midpoint: [bis.p1.x, bis.p1.y],
-  svg: renderSvg([AB, bis]),
+  svg: renderSvg(buildScene([AB, bis])),
 };`,
   },
   createMedian: {
@@ -256,7 +289,8 @@ return {
     summary: 'Dựng đoạn/đường trung tuyến nối một đỉnh của tam giác với trung điểm cạnh đối diện.',
     definition: 'Mặc định chọn đỉnh A và segment = true; có thể truyền { vertex: "A"|"B"|"C", segment?: boolean }.',
     signature: 'createMedian(id: Identifier, triangle: TriangleEntity, options?: { vertex?: "A"|"B"|"C"; segment?: boolean; meta? }): LineEntity',
-    exampleCode: `import { createMedian, createTriangle, createTriangleCenter, getValue, isConcurrent } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createMedian, createTriangle, createTriangleCenter, getValue, isConcurrent } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [6, 0], [2, 4]);
@@ -267,7 +301,7 @@ const G = createTriangleCenter('G', tri, 'centroid');
 return {
   lengthA: getValue(mA, 'length').value,
   concurrent: isConcurrent(mA, mB, mC),
-  svg: renderSvg([tri, mA, mB, mC, G]),
+  svg: renderSvg(buildScene([tri, mA, mB, mC, G])),
 };`,
   },
   createAltitude: {
@@ -275,7 +309,8 @@ return {
     summary: 'Dựng đoạn/đường cao hạ từ một đỉnh vuông góc xuống đường thẳng cạnh đối diện.',
     definition: 'Tính chân đường cao bằng phép chiếu vuông góc và nối với đỉnh; ba đường cao đồng quy tại trực tâm H.',
     signature: 'createAltitude(id: Identifier, triangle: TriangleEntity, options?: { vertex?: "A"|"B"|"C"; segment?: boolean; meta? }): LineEntity',
-    exampleCode: `import { createAltitude, createTriangle, createTriangleCenter, getValue, isConcurrent } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createAltitude, createTriangle, createTriangleCenter, getValue, isConcurrent } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [6, 0], [2, 4]);
@@ -286,7 +321,7 @@ const H = createTriangleCenter('H', tri, 'orthocenter');
 return {
   ha: getValue(hA, 'length').value,
   concurrent: isConcurrent(hA, hB, hC),
-  svg: renderSvg([tri, hA, hB, hC, H]),
+  svg: renderSvg(buildScene([tri, hA, hB, hC, H])),
 };`,
   },
   createMidsegment: {
@@ -294,7 +329,8 @@ return {
     summary: 'Dựng đoạn nối trung điểm hai cạnh bên của tam giác (đối diện vertex) hoặc của hình thang ABCD (đáy AB, CD).',
     definition: 'Với tam giác: createMidsegment(id, tri, { vertex }). Với hình thang/tứ giác ABCD: createMidsegment(id, A, B, C, D) nối trung điểm AD và BC.',
     signature: 'createMidsegment(id: Identifier, triangleOrA: TriangleEntity | PointInput, ...): LineEntity',
-    exampleCode: `import { createLine, createMidsegment, createTriangle, getValue, isParallel } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createLine, createMidsegment, createTriangle, getValue, isParallel } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [6, 0], [2, 4]);
@@ -304,7 +340,7 @@ return {
   parallelToAB: isParallel(mn, createLine('AB', [0, 0], [6, 0])),
   triangleMidLength: getValue(mn, 'length').value,
   trapezoidMidLength: getValue(trapMid, 'length').value,
-  svg: renderSvg([tri, mn, trapMid]),
+  svg: renderSvg(buildScene([tri, mn, trapMid])),
 };`,
   },
   computeTangentLines: {
@@ -312,7 +348,8 @@ return {
     summary: 'Trả về mảng 1 tiếp tuyến (nếu điểm nằm trên đường tròn) hoặc 2 tiếp tuyến (nếu điểm nằm ngoài đường tròn).',
     definition: 'Báo lỗi COMPUTATION_FAILED nếu điểm nằm hẳn bên trong đường tròn.',
     signature: 'computeTangentLines(point: PointInput, circle: CircleEntity, options?: { idPrefix?: string; tolerance?: number; meta? }): readonly LineEntity[]',
-    exampleCode: `import { computeTangentLines, createCircle, createPoint, isTangent } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeTangentLines, createCircle, createPoint, isTangent } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const c = createCircle('cO', [0, 0], 3);
@@ -321,7 +358,7 @@ const lines = computeTangentLines(P, c, { idPrefix: 't' });
 return {
   count: lines.length,
   allTangent: lines.every((l) => isTangent(l, c)),
-  svg: renderSvg([c, P, ...lines]),
+  svg: renderSvg(buildScene([c, P, ...lines])),
 };`,
   },
   createCircleDiameter: {
@@ -329,7 +366,8 @@ return {
     summary: 'Dựng đường tròn nhận đoạn thẳng AB hoặc LineEntity làm đường kính (tâm là trung điểm AB, bán kính AB/2).',
     definition: 'Hỗ trợ cả hai dạng gọi: createCircleDiameter(id, line) và createCircleDiameter(id, p1, p2).',
     signature: 'createCircleDiameter(id: Identifier, lineOrP1: LineEntity | PointInput, p2OrOpts?: PointInput | { meta? }, options?: { meta? }): CircleEntity',
-    exampleCode: `import { createCircleDiameter, createLine, createPoint } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createCircleDiameter, createLine, createPoint } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const A = createPoint('A', -3, 0);
@@ -339,7 +377,7 @@ const c = createCircleDiameter('cAB', A, B);
 return {
   center: [c.center.x, c.center.y],
   radius: c.radius,
-  svg: renderSvg([c, seg, A, B, c.center]),
+  svg: renderSvg(buildScene([c, seg, A, B, c.center])),
 };`,
   },
   createCircleFromPoints: {
@@ -347,7 +385,8 @@ return {
     summary: 'Dựng trực tiếp đường tròn ngoại tiếp 3 điểm (A, B, C) mà không cần tạo TriangleEntity trung gian.',
     definition: 'Tính tâm ngoại tiếp theo công thức tọa độ tương đối để giữ ổn định số; báo lỗi COMPUTATION_FAILED nếu 3 điểm thẳng hàng.',
     signature: 'createCircleFromPoints(id: Identifier, p1: PointInput, p2: PointInput, p3: PointInput, options?: { meta? }): CircleEntity',
-    exampleCode: `import { createCircleFromPoints, createPoint } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createCircleFromPoints, createPoint } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const A = createPoint('A', 0, 0);
@@ -357,7 +396,7 @@ const c = createCircleFromPoints('cABC', A, B, C);
 return {
   center: [c.center.x, c.center.y],
   radius: c.radius,
-  svg: renderSvg([c, A, B, C, c.center]),
+  svg: renderSvg(buildScene([c, A, B, C, c.center])),
 };`,
   },
   projectPointOnPlane: {
@@ -380,7 +419,8 @@ return {
     summary: 'Biến đổi đối xứng thực thể qua tâm đối xứng, đường thẳng 2D/3D, trục { point, direction } hoặc mặt phẳng Oxyz.',
     definition: 'Hỗ trợ cả đối xứng phẳng lẫn không gian Oxyz (qua PlaneEntity, LineEntity 3D hoặc { point, direction }).',
     signature: 'reflect<T extends GeoEntity>(entity: T, axis: LineEntity | PlaneEntity | PointInput | ReflectAxis3D): T',
-    exampleCode: `import { createLine, createPlane, createPoint, reflect } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createLine, createPlane, createPoint, reflect } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const axis2d = createLine('d', [0, 0], [1, 1]);
@@ -393,7 +433,7 @@ const M3Ref = reflect(M3, plane);
 return {
   reflected2D: [A2.x, A2.y],
   reflectedPlane3D: [M3Ref.x, M3Ref.y, M3Ref.z],
-  svg: renderSvg([axis2d, A, A2]),
+  svg: renderSvg(buildScene([axis2d, A, A2])),
 };`,
   },
   computeConicFoci: {
@@ -401,7 +441,8 @@ return {
     summary: 'Trích xuất mảng 1 hoặc 2 tiêu điểm của ConicEntity từ thông số bán trục/tiêu cự hoặc hệ số bậc hai.',
     definition: 'Hỗ trợ ellipse, hyperbola, parabola và general conic (tính cả góc xoay rotation và tọa độ tâm).',
     signature: 'computeConicFoci(conic: ConicEntity, options?: { idPrefix?: string; tolerance?: number; meta? }): readonly PointEntity[]',
-    exampleCode: `import { computeConicFoci, createConic } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeConicFoci, createConic } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const ell = createConic({ id: 'E', conicType: 'ellipse', center: [0, 0], semiMajor: 5, semiMinor: 3 });
@@ -411,7 +452,7 @@ const [HF1, HF2] = computeConicFoci(hyp, { idPrefix: 'HF' });
 return {
   ellipseFoci: [[F1.x, F1.y], [F2.x, F2.y]],
   hyperbolaFoci: [[HF1.x, HF1.y], [HF2.x, HF2.y]],
-  svg: renderSvg([F1, F2]),
+  svg: renderSvg(buildScene([F1, F2])),
 };`,
   },
   createLine3D: {
@@ -455,7 +496,8 @@ return {
     summary: 'Tìm hai đường thẳng tiệm cận của đường hypebol từ bán trục hoặc phương trình bậc hai tổng quát.',
     definition: 'Hỗ trợ cả góc xoay rotation và hypebol nhập qua coefficients; báo lỗi COMPUTATION_FAILED nếu đường cô-nic không phải hypebol.',
     signature: 'computeConicAsymptotes(conic: ConicEntity, options?: { idPrefix?: string; tolerance?: number; meta? }): readonly LineEntity[]',
-    exampleCode: `import { computeConicAsymptotes, createConic, formatGeo } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeConicAsymptotes, createConic, formatGeo } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const hyp = createConic({ id: 'H', conicType: 'hyperbola', semiMajor: 3, semiMinor: 4 });
@@ -463,7 +505,7 @@ const [a1, a2] = computeConicAsymptotes(hyp, { idPrefix: 'asym' });
 return {
   asymptote1: formatGeo(a1),
   asymptote2: formatGeo(a2),
-  svg: renderSvg([a1, a2, hyp.center]),
+  svg: renderSvg(buildScene([a1, a2, hyp.center])),
 };`,
   },
   computeConicDirectrices: {
@@ -471,7 +513,8 @@ return {
     summary: 'Tìm 2 đường chuẩn (elip khác đường tròn, hypebol) hoặc 1 đường chuẩn (parabol) của ConicEntity.',
     definition: 'Trả về các LineEntity vuông góc trục tiêu; báo lỗi COMPUTATION_FAILED nếu là đường tròn (tâm sai e = 0).',
     signature: 'computeConicDirectrices(conic: ConicEntity, options?: { idPrefix?: string; tolerance?: number; meta? }): readonly LineEntity[]',
-    exampleCode: `import { computeConicDirectrices, computeConicFoci, computeDistance, createConic, formatGeo } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeConicDirectrices, computeConicFoci, computeDistance, createConic, formatGeo } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const par = createConic({ id: 'P', conicType: 'parabola', center: [1, -1], focalLength: 2 });
@@ -480,7 +523,7 @@ const [dir] = computeConicDirectrices(par);
 return {
   directrix: formatGeo(dir),
   focusToDirectrix: computeDistance(F, dir).value,
-  svg: renderSvg([dir, F]),
+  svg: renderSvg(buildScene([dir, F])),
 };`,
   },
   intersectSpherePlane: {
@@ -520,7 +563,8 @@ return {
     summary: 'Dựng trọng tâm, tâm ngoại tiếp, nội tiếp, trực tâm, tâm 9 điểm, Lemoine, Gergonne, Nagel, Feuerbach, Fermat, Spieker, Bevan, Brocard, Schiffler, Kosnita, Steiner, Tarry, Taylor, Isodynamic 1/2, Terquem, Musselman và Johnson.',
     definition: 'Hỗ trợ đầy đủ bộ TriangleCenterKind chuẩn hình học phẳng và Olympic Toán (bao gồm X(15)/X(16), X(495), X(1157), Terquem, Taylor).',
     signature: 'createTriangleCenter(id: Identifier, triangle: TriangleEntity, centerType: TriangleCenterKind, options?: { vertex?: TriangleVertexKind; point?: PointInput; meta? }): PointEntity',
-    exampleCode: `import { createTriangle, createTriangleCenter } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createTriangle, createTriangleCenter } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [8, 0], [2.5, 5.5]);
@@ -537,7 +581,7 @@ return {
   terquemOfG: [Ter.x, Ter.y],
   musselman: [Mus.x, Mus.y],
   johnsonMidpoint: [Jon.x, Jon.y],
-  svg: renderSvg([tri, S1, Tay, Mus, Jon]),
+  svg: renderSvg(buildScene([tri, S1, Tay, Mus, Jon])),
 };`,
   },
   createConjugatePoint: {
@@ -545,7 +589,8 @@ return {
     summary: 'Tính điểm liên hợp đẳng giác, đẳng cự, liên hợp điều hòa, điểm cực của đường thẳng qua đường tròn/cô-nic, cực của mặt phẳng qua mặt cầu và điểm Terquem.',
     definition: 'Hỗ trợ isogonal, isotomic, cyclocevian / terquem-point đối với tam giác; harmonic đối với 3 điểm; pole đối với đường tròn, cô-nic (2D) và mặt cầu + mặt phẳng (3D).',
     signature: 'createConjugatePoint(id: Identifier, target: ConjugateTarget, conjugateType: ConjugateKind, options?: { meta? }): PointEntity',
-    exampleCode: `import { createConic, createConjugatePoint, createLine, createPlane, createSphere, createTriangle, createTriangleCenter } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createConic, createConjugatePoint, createLine, createPlane, createSphere, createTriangle, createTriangleCenter } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [6, 0], [2, 4]);
@@ -561,7 +606,7 @@ return {
   isogonalOfG: [K.x, K.y],
   conicPole: [conicPole.x, conicPole.y],
   spherePole: [spherePole.x, spherePole.y, spherePole.z],
-  svg: renderSvg([tri, G, K, ell, polarLine, conicPole]),
+  svg: renderSvg(buildScene([tri, G, K, ell, polarLine, conicPole])),
 };`,
   },
   createSimilarityCenter: {
@@ -569,7 +614,8 @@ return {
     summary: 'Tìm tâm vị tự ngoài/trong của hai đường tròn 2D hoặc hai mặt cầu Oxyz, và tìm tâm đồng dạng xoắn (spiral similarity center) biến đoạn AB thành đoạn CD trong 2D hoặc 3D đồng phẳng.',
     definition: 'Với 2 hình tròn/cầu: S+ = (r1*O2 - r2*O1)/(r1 - r2), S- = (r1*O2 + r2*O1)/(r1 + r2). Với 2 đoạn AB và CD: s = (b*c - a*d)/((b - a) - (d - c)) trên mặt phẳng phức địa phương.',
     signature: 'createSimilarityCenter(id, c1OrSeg1, c2OrSeg2, options?) | createSimilarityCenter(id, A, B, C, D, options?)',
-    exampleCode: `import { createCircle, createSimilarityCenter } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createCircle, createSimilarityCenter } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const c1 = createCircle('c1', [0, 0], 3);
@@ -581,7 +627,7 @@ return {
   external: [Splus.x, Splus.y],
   internal: [Sminus.x, Sminus.y],
   spiralCenter: [Sspiral.x, Sspiral.y],
-  svg: renderSvg([c1, c2, Splus, Sminus, Sspiral]),
+  svg: renderSvg(buildScene([c1, c2, Splus, Sminus, Sspiral])),
 };`,
   },
   createOrthopole: {
@@ -589,7 +635,8 @@ return {
     summary: 'Tìm điểm đồng quy của 3 đường thẳng hạ từ hình chiếu các đỉnh lên đường thẳng d vuông góc với các cạnh tương ứng.',
     definition: 'Chiếu A, B xuống d được A\', B\'; lấy giao điểm đường thẳng qua A\' vuông góc BC và qua B\' vuông góc CA.',
     signature: 'createOrthopole(id: Identifier, triangle: TriangleEntity, line: LineEntity, options?: { meta? }): PointEntity',
-    exampleCode: `import { createLine, createOrthopole, createTriangle } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createLine, createOrthopole, createTriangle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [6, 0], [2, 4]);
@@ -597,7 +644,7 @@ const d = createLine('d', [-1, 2], [7, 3]);
 const Op = createOrthopole('Op', tri, d);
 return {
   orthopole: [Op.x, Op.y],
-  svg: renderSvg([tri, d, Op]),
+  svg: renderSvg(buildScene([tri, d, Op])),
 };`,
   },
   createMiquelPoint: {
@@ -605,7 +652,8 @@ return {
     summary: 'Tìm điểm đồng quy chung của 4 đường tròn ngoại tiếp 4 tam giác tạo bởi tứ giác ABCD hoặc 4 đường thẳng l1, l2, l3, l4.',
     definition: 'Tính qua phép đối xứng đỉnh qua đường nối tâm hai đường tròn ngoại tiếp; hỗ trợ truyền 4 điểm, 4 đường thẳng hoặc object options.',
     signature: 'createMiquelPoint(id: Identifier, aOrL1, bOrL2, cOrL3, dOrL4, options?): PointEntity',
-    exampleCode: `import { createMiquelPoint, createPoint } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createMiquelPoint, createPoint } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const A = createPoint('A', 0, 0);
@@ -615,7 +663,7 @@ const D = createPoint('D', 1, 2);
 const M = createMiquelPoint('M', A, B, C, D);
 return {
   miquel: [M.x, M.y],
-  svg: renderSvg([A, B, C, D, M]),
+  svg: renderSvg(buildScene([A, B, C, D, M])),
 };`,
   },
   createArcMidpoint: {
@@ -623,7 +671,8 @@ return {
     summary: 'Tìm điểm chính giữa cung BC không chứa (hoặc chứa) đỉnh A trên (ABC), hoặc trung điểm cung nhỏ/lớn/gần điểm tham chiếu P1P2 trên đường tròn.',
     definition: 'Với tam giác, điểm chính giữa cung BC không chứa A là giao phân giác trong góc A với (O); với đường tròn hỗ trợ major, refPoint và which: 1 | 2.',
     signature: 'createArcMidpoint(id: Identifier, triOrCircle, p1OrOpts?, p2?, circleOpts?): PointEntity',
-    exampleCode: `import { createArcMidpoint, createCircle, createSpecialCircle, createTriangle } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createArcMidpoint, createCircle, createSpecialCircle, createTriangle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [6, 0], [2, 4]);
@@ -634,7 +683,7 @@ const Mnear = createArcMidpoint('Mnear', c, [5, 0], [0, 5], { refPoint: [4, 4] }
 return {
   internalArcMidpoint: [Ma.x, Ma.y],
   circleArcMidpoint: [Mnear.x, Mnear.y],
-  svg: renderSvg([tri, circum, Ma]),
+  svg: renderSvg(buildScene([tri, circum, Ma])),
 };`,
   },
   createTheoremLine: {
@@ -642,7 +691,8 @@ return {
     summary: 'Dựng Euler, Simson, Steiner, Newton–Gauss, Pascal, Pappus, trục Desargues/Lemoine/trực tâm, Droz–Farny, Monge, đường đối cực qua đường tròn/cô-nic (polar), trilinear-polar, isogonal-line, splitter, cleaver, trục phân giác ngoài, chord-of-contact, butterfly-chord và đường vuông góc chung 3D.',
     definition: 'Hỗ trợ toàn bộ TheoremLineKind cho tam giác, tứ giác, đường tròn, cô-nic (bao gồm polar và chord-of-contact) và cặp đường chéo nhau Oxyz.',
     signature: 'createTheoremLine(id: Identifier, target: TheoremLineTarget, lineType: TheoremLineKind, options?: TheoremLineOptions): LineEntity',
-    exampleCode: `import { createConic, createMedian, createSpecialCircle, createTheoremLine, createTriangle, createTriangleCenter, formatGeo } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createConic, createMedian, createSpecialCircle, createTheoremLine, createTriangle, createTriangleCenter, formatGeo } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [8, 0], [2.5, 5.5]);
@@ -664,7 +714,7 @@ return {
   cleaver: formatGeo(clA),
   externalBisectorAxis: formatGeo(extAx),
   conicPolar: formatGeo(conicPolar),
-  svg: renderSvg([tri, createSpecialCircle('O', tri, 'circumcircle'), euler, spA, clA]),
+  svg: renderSvg(buildScene([tri, createSpecialCircle('O', tri, 'circumcircle'), euler, spA, clA])),
 };`,
   },
   createSpecialCircle: {
@@ -672,7 +722,8 @@ return {
     summary: 'Dựng ngoại tiếp, nội tiếp, bàng tiếp, 9 điểm, Apollonius, trực giao, đồng trục (coaxial), Mixtilinear, Spieker, Fuhrmann, Brocard, Lemoine 1/2, Taylor, Tucker, Adams, Hagge, Pedal, Terquem-circle và 5 bài toán tiếp xúc.',
     definition: 'Hỗ trợ 25 loại SpecialCircleKind với tham số { vertex, ratio, t, lambda, solution, contact }.',
     signature: 'createSpecialCircle(id: Identifier, target: SpecialCircleTarget, circleType: SpecialCircleKind, options?: SpecialCircleOptions): CircleEntity',
-    exampleCode: `import { createCircle, createSpecialCircle, createTriangle } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createCircle, createSpecialCircle, createTriangle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [0, 0], [8, 0], [2.5, 5.5]);
@@ -684,7 +735,7 @@ return {
   terquemRadius: terqCircle.radius,
   coaxialCenter: [coax.center.x, coax.center.y],
   coaxialRadius: coax.radius,
-  svg: renderSvg([tri, terqCircle, c1, c2, coax]),
+  svg: renderSvg(buildScene([tri, terqCircle, c1, c2, coax])),
 };`,
   },
   computePolygonPerimeter: {
@@ -723,7 +774,8 @@ return {
     summary: 'Tính độ dài dây cung cắt bởi đường thẳng, theo khoảng cách tới tâm, góc ở tâm hoặc từ Arc/Sector.',
     definition: 'Công thức 2*sqrt(R^2 - d^2) hoặc 2*R*sin(theta/2); trả về 0 khi tiếp xúc và báo lỗi nếu đường thẳng không cắt đường tròn.',
     signature: 'computeChordLength(circleOrArcOrRadius, lineOrParam?, options?): MathValue',
-    exampleCode: `import { computeChordLength, createCircle, createLine } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeChordLength, createCircle, createLine } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const c = createCircle('cO', [0, 0], 5);
@@ -731,7 +783,7 @@ const sec = createLine('d', [-6, 3], [6, 3]);
 return {
   chordFromLine: computeChordLength(c, sec).value,
   chordFromAngle60Deg: computeChordLength(5, Math.PI / 3, { mode: 'angle' }).value,
-  svg: renderSvg([c, sec]),
+  svg: renderSvg(buildScene([c, sec])),
 };`,
   },
   computeCircularSegmentArea: {
@@ -739,7 +791,8 @@ return {
     summary: 'Tính diện tích hình viên phân từ Arc/Sector, từ (circle, line) hoặc từ bán kính và góc ở tâm.',
     definition: 'S = 0.5 * R^2 * (theta - sin(theta)); hỗ trợ { major: true } khi lấy phần viên phân lớn.',
     signature: 'computeCircularSegmentArea(circleOrArcOrRadius, lineOrAngle?, options?): MathValue',
-    exampleCode: `import { computeCircularSegmentArea, createCircle, createLine } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeCircularSegmentArea, createCircle, createLine } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const c = createCircle('cO', [0, 0], 5);
@@ -748,7 +801,7 @@ return {
   minorArea: computeCircularSegmentArea(c, sec).value,
   majorArea: computeCircularSegmentArea(c, sec, { major: true }).value,
   fromRadiusAngle90Deg: computeCircularSegmentArea(4, Math.PI / 2).value,
-  svg: renderSvg([c, sec]),
+  svg: renderSvg(buildScene([c, sec])),
 };`,
   },
   computeAnnulusArea: {
@@ -756,7 +809,8 @@ return {
     summary: 'Tính diện tích phần nằm giữa hai đường tròn đồng tâm theo công thức pi * (R^2 - r^2).',
     definition: 'Hỗ trợ truyền hai bán kính (R, r) hoặc hai CircleEntity đồng tâm.',
     signature: 'computeAnnulusArea(outerCircleOrRadius: CircleEntity | number, innerCircleOrRadius: CircleEntity | number, options?): MathValue',
-    exampleCode: `import { computeAnnulusArea, createCircle } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeAnnulusArea, createCircle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const cOut = createCircle('cOut', [0, 0], 5);
@@ -764,7 +818,7 @@ const cIn = createCircle('cIn', [0, 0], 3);
 return {
   fromRadii: computeAnnulusArea(5, 3).value,
   fromCircles: computeAnnulusArea(cOut, cIn).value,
-  svg: renderSvg([cOut, cIn]),
+  svg: renderSvg(buildScene([cOut, cIn])),
 };`,
   },
   computeSegmentRatio: {
@@ -981,7 +1035,8 @@ return {
     summary: 'Tìm khoảng cách ngắn nhất, dài nhất và các điểm đạt cực trị từ điểm P tới CircleEntity, SphereEntity hoặc ConicEntity.',
     definition: 'Dùng giải tích chính xác cho đường tròn/mặt cầu/parabol và tối ưu chuẩn xác cho elip/hypebol.',
     signature: 'computeDistanceExtrema(point: PointInput, target: CircleEntity | SphereEntity | ConicEntity, options?): DistanceExtremaResult',
-    exampleCode: `import { computeDistanceExtrema, createCircle, createConic, createSphere } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeDistanceExtrema, createCircle, createConic, createSphere } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const c = createCircle('cO', [1, 2], 3);
@@ -995,7 +1050,7 @@ return {
   circleMax: resC.maxDistance?.value,
   ellipseMin: resEll.minDistance.value,
   sphereMax: resSph.maxDistance?.value,
-  svg: renderSvg([c, resC.closestPoint, resC.farthestPoint]),
+  svg: renderSvg(buildScene([c, resC.closestPoint, resC.farthestPoint])),
 };`,
   },
   solveLinePlaneExtrema: {
@@ -1026,7 +1081,8 @@ return {
     summary: 'Tạo LineEntity theo 2 điểm, phương trình tổng quát, slope+intercept, intercepts, horizontal/vertical, angle, normal, parallelTo hoặc perpTo (2D & 3D).',
     definition: 'Hỗ trợ cả đường thẳng Oxy và đoạn/đường thẳng Oxyz khi đầu vào có tọa độ z hoặc tham chiếu đường 3D.',
     signature: 'createLine(options: CreateLineOptions) | createLine(id, p1, p2, options?)',
-    exampleCode: `import { createLine, isPerpendicular } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createLine, isPerpendicular } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const lSlope = createLine({ id: 'd1', slope: 1, intercept: 1 });
@@ -1037,7 +1093,7 @@ return {
   slopeEq: [lSlope.a, lSlope.b, lSlope.c],
   interceptEq: [lInt.a, lInt.b, lInt.c],
   orthogonalAxes: isPerpendicular(lVert, lHoriz),
-  svg: renderSvg([lSlope, lInt, lVert, lHoriz]),
+  svg: renderSvg(buildScene([lSlope, lInt, lVert, lHoriz])),
 };`,
   },
   createPlane: {
@@ -1064,7 +1120,8 @@ return {
     summary: 'Dựng CircleEntity từ tâm–bán kính, điểm đi qua, hệ số x²+y²+Dx+Ey+F=0, đường kính, 3 điểm (2D/3D), đồng tâm, tiếp xúc đường thẳng hoặc tâm nằm trên đường thẳng và qua 2 điểm.',
     definition: 'Hỗ trợ cả đường tròn trong không gian Oxyz khi truyền normal hoặc 3 điểm 3D.',
     signature: 'createCircle(options: CreateCircleOptions) | createCircle(id, center, radiusOrThrough, options?)',
-    exampleCode: `import { createCircle, createLine } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createCircle, createLine } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const cCoeffs = createCircle({ id: 'c1', coefficients: [-4, 6, -12] });
@@ -1074,7 +1131,7 @@ return {
   center: [cCoeffs.center.x, cCoeffs.center.y],
   radiusCoeffs: cCoeffs.radius,
   radiusTangent: cTan.radius,
-  svg: renderSvg([cCoeffs, cTan, tan]),
+  svg: renderSvg(buildScene([cCoeffs, cTan, tan])),
 };`,
   },
   createSphere: {
@@ -1097,7 +1154,8 @@ return {
     summary: 'Tạo ArcEntity theo góc đầu/cuối, theo đường tròn + 2 điểm mút (cung nhỏ/lớn hoặc chiều quay), đi qua 3 điểm, hoặc theo 2 đầu dây cung và bán kính.',
     definition: 'Tương thích trực tiếp với getValue(arc, "angle"|"length"|"chordLength") và renderSvg.',
     signature: 'createArc(options: CreateArcOptions) | createArc(id, center, radius, startAngle, endAngle, options?)',
-    exampleCode: `import { createArc, createCircle, getValue } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createArc, createCircle, getValue } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const c = createCircle('O', [0, 0], 4);
@@ -1106,7 +1164,7 @@ const arc3 = createArc({ id: 'arc2', points: [[4, 0], [0, -4], [-4, 0]] });
 return {
   minorLength: getValue(arcMinor, 'length').value,
   arc3Angle: getValue(arc3, 'angle').value,
-  svg: renderSvg([c, arcMinor, arc3]),
+  svg: renderSvg(buildScene([c, arcMinor, arc3])),
 };`,
   },
   createSector: {
@@ -1114,7 +1172,8 @@ return {
     summary: 'Tạo SectorEntity với sectorType = "sector" (quạt tròn), "segment" (viên phân) hoặc "annulus" (vành khăn có innerRadius).',
     definition: 'Hỗ trợ đầy đủ computeArea và getValue("area"|"perimeter"|"innerRadius") cho cả 3 loại miền tròn.',
     signature: 'createSector(options: CreateSectorOptions) | createSector(id, center, radius, startAngle, endAngle, options?)',
-    exampleCode: `import { computeArea, createSector, getValue } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeArea, createSector, getValue } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const sec = createSector({ id: 'Q', center: [0, 0], radius: 4, startAngle: 0, endAngle: Math.PI / 2 });
@@ -1125,7 +1184,7 @@ return {
   segmentArea: computeArea(seg).value,
   annulusArea: computeArea(ann).value,
   annulusPerimeter: getValue(ann, 'perimeter').value,
-  svg: renderSvg([sec]),
+  svg: renderSvg(buildScene([sec])),
 };`,
   },
   createConic: {
@@ -1182,7 +1241,8 @@ return {
     summary: 'Tìm tối đa 4 tiếp tuyến chung (2 tiếp tuyến chung ngoài, 2 tiếp tuyến chung trong) của hai đường tròn 2D.',
     definition: 'Hỗ trợ lọc nhánh branch ("all" | "external" | "internal") và chọn tiếp tuyến which ("all" | "first" | "second" | 1 | 2).',
     signature: 'computeBitangents(circle1: CircleEntity, circle2: CircleEntity, options?: BitangentsOptions): readonly LineEntity[]',
-    exampleCode: `import { computeBitangents, createCircle } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeBitangents, createCircle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const c1 = createCircle('C1', [-4, 0], 2);
@@ -1192,7 +1252,7 @@ const int1 = computeBitangents(c1, c2, { branch: 'internal', which: 1, idPrefix:
 return {
   externalCount: ext.length,
   internalFirstSlope: int1[0].slope,
-  svg: renderSvg([c1, c2, ...ext, ...int1]),
+  svg: renderSvg(buildScene([c1, c2, ...ext, ...int1])),
 };`,
   },
   createAngleBisector: {
@@ -1200,7 +1260,8 @@ return {
     summary: 'Dựng đường phân giác trong/ngoài qua 3 điểm (hoặc góc ở đỉnh) và dựng phân giác góc tạo bởi 2 đường thẳng cắt nhau (2D hoặc 3D đồng phẳng).',
     definition: 'Với 2 đường thẳng cắt nhau, hỗ trợ chọn nhánh which ("first" | "second" | 1 | 2 | "acute" | "obtuse") và external.',
     signature: 'createAngleBisector(id, p1OrL1, vOrL2, p2OrOpts?, options?): LineEntity',
-    exampleCode: `import { createAngleBisector, createLine } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createAngleBisector, createLine } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const l1 = createLine('l1', [0, 0], [4, 1]);
@@ -1210,7 +1271,7 @@ const bisObtuse = createAngleBisector('bObtuse', l1, l2, { which: 'obtuse' });
 return {
   acuteSlope: bisAcute.slope,
   obtuseSlope: bisObtuse.slope,
-  svg: renderSvg([l1, l2, bisAcute, bisObtuse]),
+  svg: renderSvg(buildScene([l1, l2, bisAcute, bisObtuse])),
 };`,
   },
   computeParallelTangents: {
@@ -1218,7 +1279,8 @@ return {
     summary: 'Tìm các tiếp tuyến của CircleEntity hoặc ConicEntity (Elip, Hypebol, Parabol) song song với một đường thẳng, vector hoặc góc nghiêng.',
     definition: 'Hỗ trợ bộ chọn which ("all" | "first" | "second" | "near" | "far" | "left" | "right" | "top" | "bottom" | 0 | 1) và điểm tham chiếu nearTo.',
     signature: 'computeParallelTangents(directionOrLine: DirectionTargetInput, target: CircleEntity | ConicEntity, options?: ParallelTangentsOptions): readonly LineEntity[]',
-    exampleCode: `import { computeParallelTangents, createCircle, createConic, createLine } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeParallelTangents, createCircle, createConic, createLine } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const dir = createLine('d', [0, 0], [3, 4]);
@@ -1229,7 +1291,7 @@ const topTangent = computeParallelTangents([1, 0], ell, { which: 'top', idPrefix
 return {
   circleTangentCount: circleTangents.length,
   topEllipseInterceptY: topTangent[0].yIntercept,
-  svg: renderSvg([circle, dir, ...circleTangents]),
+  svg: renderSvg(buildScene([circle, dir, ...circleTangents])),
 };`,
   },
   createSecant: {
@@ -1237,7 +1299,8 @@ return {
     summary: 'Dựng đường thẳng hoặc đoạn dây cung cát tuyến đi qua điểm P và cắt CircleEntity hoặc ConicEntity tại 2 giao điểm.',
     definition: 'Hỗ trợ định hướng theo angle/direction/line, quét tham số đối xứng param t ∈ [0, 1], hoặc ép độ dài dây cung chordLength qua P trên đường tròn.',
     signature: 'createSecant(id: Identifier, point: PointInput, target: CircleEntity | ConicEntity, options?: CreateSecantOptions): LineEntity',
-    exampleCode: `import { computeDistance, createCircle, createConic, createSecant } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeDistance, createCircle, createConic, createSecant } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const c = createCircle('O', [0, 0], 5);
@@ -1247,7 +1310,7 @@ const secEll = createSecant('secE', [0, 0], ell, { angle: Math.PI / 6, segment: 
 return {
   circleChordLength: computeDistance(secLen.p1, secLen.p2).value,
   ellipseChordLength: computeDistance(secEll.p1, secEll.p2).value,
-  svg: renderSvg([c, secLen]),
+  svg: renderSvg(buildScene([c, secLen])),
 };`,
   },
   createChordOfLength: {
@@ -1255,7 +1318,8 @@ return {
     summary: 'Dựng đoạn dây cung (hoặc đường thẳng chứa dây) có độ dài 0 < L ≤ 2R của đường tròn, đi qua điểm M cho trước hoặc song song với hướng cho trước.',
     definition: 'Đáp ứng đúng khoảng cách d = √(R² - (L/2)²) từ tâm O đến đường dây; hỗ trợ chọn nghiệm solution: 1 | 2 và mode segment (mặc định true).',
     signature: 'createChordOfLength(id: Identifier, circle: CircleEntity, length: number, options?: CreateChordOfLengthOptions): LineEntity',
-    exampleCode: `import { computeDistance, createChordOfLength, createCircle } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeDistance, createChordOfLength, createCircle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const c = createCircle('O', [0, 0], 5);
@@ -1264,7 +1328,7 @@ const chordDir = createChordOfLength('CD', c, 6, { direction: [1, 0], solution: 
 return {
   abLength: computeDistance(chordFromPt.p1, chordFromPt.p2).value,
   cdLength: computeDistance(chordDir.p1, chordDir.p2).value,
-  svg: renderSvg([c, chordFromPt, chordDir]),
+  svg: renderSvg(buildScene([c, chordFromPt, chordDir])),
 };`,
   },
   computeTangentCircles: {
@@ -1272,7 +1336,8 @@ return {
     summary: 'Tìm toàn bộ đường tròn thỏa điều kiện tiếp xúc: qua 2 điểm + tiếp xúc đường (PPL), qua 1 điểm + tiếp xúc 2 đường (PLL), qua 2 điểm + tiếp xúc đường tròn (PPC), bán kính R + tiếp xúc 2 đường (LLR), và tiếp xúc 3 đường tròn (Apollonius CCC).',
     definition: 'Hỗ trợ lọc kiểu tiếp xúc contact ("all" | "external" | "internal" | "enclosing" | "enclosed" | [m1, m2, m3]) cho CCC và bộ chọn solution/which/nearTo/filter.',
     signature: 'computeTangentCircles(spec: TangentCirclesSpec, options?: TangentCirclesOptions): readonly CircleEntity[]',
-    exampleCode: `import { computeTangentCircles, createCircle, createLine } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeTangentCircles, createCircle, createLine } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const ox = createLine('Ox', [0, 0], [1, 0]);
@@ -1289,7 +1354,7 @@ return {
   pllRadii: pll.map((c) => c.radius).sort((a, b) => a - b),
   cccTotalSolutions: ccc.length,
   externalApolloniusRadius: cccExt[0].radius,
-  svg: renderSvg([c1, c2, c3, cccExt[0]]),
+  svg: renderSvg(buildScene([c1, c2, c3, cccExt[0]])),
 };`,
   },
   createPoint: {
@@ -1297,7 +1362,8 @@ return {
     summary: 'Tạo điểm từ tọa độ (x, y, z?), hoàn thành hình bình hành ABCD (parallelogram), tâm phối cảnh Desargues (perspectiveCenter), điểm Euler–Poncelet của 4 điểm (poncelet), điểm đồng quy 3 đường tròn Johnson (johnson), hoặc sinh điểm ngẫu nhiên có hạt giống (random).',
     definition: 'Hỗ trợ cả chữ ký truyền tham số createPoint(id, x, y, z?) lẫn object options { id, parallelogram | perspectiveCenter | poncelet | johnson | random }.',
     signature: 'createPoint(idOrOpts: Identifier | CreatePointOptions, x?, y?, zOrOpts?, opts?): PointEntity',
-    exampleCode: `import { createCircle, createPoint, createTriangle, homothety } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createCircle, createPoint, createTriangle, homothety } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const P = createPoint('P', 1, 2);
@@ -1313,7 +1379,7 @@ return {
   perspectiveCenter: [persp.x, persp.y],
   poncelet: [ponc.x, ponc.y],
   randomOnCircle: [randPt.x, randPt.y],
-  svg: renderSvg([t1, t2, persp, ponc, randPt]),
+  svg: renderSvg(buildScene([t1, t2, persp, ponc, randPt])),
 };`,
   },
   createPerpendicularLine: {
@@ -1342,7 +1408,8 @@ return {
     summary: 'Lấy mẫu các điểm trên đường cong tham số P(t) hoặc sinh n điểm ngẫu nhiên có seed cố định trên/trong đoạn, đường thẳng, đường tròn, tam giác, cung tròn, cô-nic, hình hộp và mặt cầu.',
     definition: 'Hỗ trợ đủ 12 mode: on-segment, on-line, on-circle, in-circle, on-triangle, in-triangle, on-arc, on-conic, in-conic, in-box, on-sphere, in-sphere với mulberry32 PRNG xác định.',
     signature: 'computeLocusSamples(fnOrSpec, rangeOrCount?, stepsOrOptions?, maybeOptions?): readonly PointEntity[]',
-    exampleCode: `import { computeLocusSamples, createCircle, createTriangle, isInside } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeLocusSamples, createCircle, createTriangle, isInside } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const locusPts = computeLocusSamples((t) => [2 * Math.cos(t), Math.sin(t)], [0, 2 * Math.PI], 12);
@@ -1354,7 +1421,7 @@ return {
   locusCount: locusPts.length,
   inCircleAllInside: inCir.every((p) => isInside(p, cir)),
   onTriangleCount: onTri.length,
-  svg: renderSvg([cir, tri, ...inCir, ...onTri]),
+  svg: renderSvg(buildScene([cir, tri, ...inCir, ...onTri])),
 };`,
   },
   computeArea: {
@@ -1597,7 +1664,8 @@ return {
     summary: 'Tịnh tiến điểm, đoạn thẳng, tam giác, cung, quạt, đường tròn, cô-nic, vectơ và mặt phẳng theo thành phần hoặc vectơ trực tiếp.',
     definition: 'Hỗ trợ cả translate(entity, dx, dy, dz?) và overload translate(entity, vector) với VectorEntity hoặc tuple [dx, dy] / [dx, dy, dz].',
     signature: 'translate<T extends GeoEntity>(entity: T, dxOrVector: number | VectorInput, dy?: number, dz?: number): T',
-    exampleCode: `import { createConic, createPoint, createVector, translate } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createConic, createPoint, createVector, translate } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const P = createPoint('P', 1, 2);
@@ -1608,7 +1676,7 @@ const ellShifted = translate(ell, [2, 1]);
 return {
   translatedPoint: [Q.x, Q.y],
   shiftedConicCenter: [ellShifted.center.x, ellShifted.center.y],
-  svg: renderSvg([P, Q, ell, ellShifted]),
+  svg: renderSvg(buildScene([P, Q, ell, ellShifted])),
 };`,
   },
   rotate: {
@@ -1616,7 +1684,8 @@ return {
     summary: 'Quay mọi thực thể 2D quanh tâm (bao gồm cô-nic, cung, quạt, vectơ) hoặc quay thực thể 3D theo công thức Rodrigues quanh trục LineEntity, VectorEntity hoặc { point, direction }.',
     definition: 'Cho phép chọn đơn vị góc "rad" (mặc định) hoặc "deg" thông qua options { center?, axis?, unit? }.',
     signature: 'rotate<T extends GeoEntity>(entity: T, angle: number, target?: PointInput | LineEntity | RotateAxisSpec | RotateOptions): T',
-    exampleCode: `import { createConic, createLine3D, createPoint, rotate } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createConic, createLine3D, createPoint, rotate } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const ell = createConic({ id: 'E', conicType: 'ellipse', semiMajor: 5, semiMinor: 3 });
@@ -1627,7 +1696,7 @@ const p3Rot = rotate(p3, 90, { axis: yAxis, unit: 'deg' });
 return {
   rotatedConicAngleRad: ellRot.rotation,
   rotated3DPoint: [p3Rot.x, p3Rot.y, p3Rot.z],
-  svg: renderSvg([ell, ellRot]),
+  svg: renderSvg(buildScene([ell, ellRot])),
 };`,
   },
   invert: {
@@ -1635,7 +1704,8 @@ return {
     summary: 'Nghịch đảo điểm, đường thẳng 2D/3D, đường tròn 2D/3D, mặt phẳng và mặt cầu qua CircleEntity, SphereEntity hoặc { center, radius | power }.',
     definition: 'Biến đổi bảo toàn đường/tròn tổng quát trong cả mặt phẳng lẫn Oxyz; tự xử lý trường hợp đi qua tâm nghịch đảo (đường <-> tròn, mặt phẳng <-> mặt cầu).',
     signature: 'invert(entity: PointEntity | LineEntity | CircleEntity | PlaneEntity | SphereEntity, target: CircleEntity | SphereEntity | InversionSpec)',
-    exampleCode: `import { createCircle, createLine, createPlane, createPoint, createSphere, invert } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createCircle, createLine, createPlane, createPoint, createSphere, invert } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const invC = createCircle('Inv', [0, 0], 3);
@@ -1649,7 +1719,7 @@ return {
   invertedLineCenter: L_inv.kind === 'circle' ? [L_inv.center.x, L_inv.center.y] : null,
   negativePowerPt: [P3_neg.x, P3_neg.y, P3_neg.z],
   planeToSphereRadius: sphImg.kind === 'sphere' ? sphImg.radius : null,
-  svg: renderSvg([invC, L, L_inv]),
+  svg: renderSvg(buildScene([invC, L, L_inv])),
 };`,
   },
   transformGeo: {
@@ -1657,7 +1727,8 @@ return {
     summary: 'Áp dụng linh hoạt 8 phép biến hình qua TransformSpec: translate, rotate, reflect, homothety, invert, spiral, glide-reflection và angle-copy.',
     definition: 'Bổ sung 3 phép biến hình hợp thành 1 bước: spiral (vị tự quay), glide-reflection (đối xứng trượt 2D/3D) và angle-copy (quay theo góc định hướng).',
     signature: 'transformGeo(entity: GeoEntity, spec: TransformSpec): GeoEntity',
-    exampleCode: `import { createLine, createPoint, transformGeo } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createLine, createPoint, transformGeo } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const P = createPoint('P', 2, 1);
@@ -1669,7 +1740,7 @@ return {
   spiral: [P_spiral.x, P_spiral.y],
   glideReflection: [P_glide.x, P_glide.y],
   angleCopy: [P_copy.x, P_copy.y],
-  svg: renderSvg([axis, P, P_spiral, P_glide, P_copy]),
+  svg: renderSvg(buildScene([axis, P, P_spiral, P_glide, P_copy])),
 };`,
   },
   createTriangle: {
@@ -1677,7 +1748,8 @@ return {
     summary: 'Tạo TriangleEntity từ 3 điểm 2D/3D hoặc dựng tam giác đối cực (polar triangle) của tam giác cho trước qua đường tròn hoặc cô-nic.',
     definition: 'Với { polarOf: { triangle, wrt } }, ba đỉnh của tam giác mới lần lượt là điểm cực của 3 đường thẳng cạnh BC, CA, AB qua đường tròn hoặc cô-nic.',
     signature: 'createTriangle(id, A, B, C, opts?) | createTriangle({ id, vertices?, polarOf?, meta? }): TriangleEntity',
-    exampleCode: `import { createCircle, createTriangle } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { createCircle, createTriangle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tri = createTriangle('ABC', [2, 1], [-1, 3], [0, -2]);
@@ -1685,7 +1757,7 @@ const c = createCircle('O', [0, 0], 2);
 const polarTri = createTriangle({ id: 'Polar', polarOf: { triangle: tri, wrt: c } });
 return {
   vertices: polarTri.vertices.map((v) => [Number(v.x.toFixed(3)), Number(v.y.toFixed(3))]),
-  svg: renderSvg([c, tri, polarTri]),
+  svg: renderSvg(buildScene([c, tri, polarTri])),
 };`,
   },
   configureGlobal: {
@@ -1693,32 +1765,15 @@ return {
     summary: 'Thiết lập tolerance/locale/theme/seed toàn cục và lưu/khôi phục tạm thời qua configureGlobal.push(), configureGlobal.pop(), configureGlobal.withSetup() hoặc setSeed().',
     definition: 'Dung sai mặc định từ getGlobalSetup().tolerance ảnh hưởng trực tiếp tới các hàm kiểm tra như isCollinear, checkValue và assertRelation.',
     signature: 'configureGlobal: ConfigureGlobalFn (call + .push() / .pop() / .withSetup() / .setSeed() / .nextRandom() / .reset())',
-    exampleCode: `import { configureGlobal, createCircle, createPoint, getGlobalSetup, isCollinear } from 'fastgeo';
-
-const beforeStrict = isCollinear([0, 0], [2, 0], [4, 1e-4]);
-const relaxedInside = configureGlobal.withSetup({ tolerance: 1e-3, angleUnit: 'deg' }, () => {
-  return isCollinear([0, 0], [2, 0], [4, 1e-4]);
-});
-const disk = createCircle('D', [0, 0], 4);
-configureGlobal.setSeed(42);
-const r1 = createPoint({ id: 'R1', random: { in: disk } });
-configureGlobal.setSeed(42);
-const r2 = createPoint({ id: 'R2', random: { in: disk } });
-configureGlobal.setSeed(null);
-
-return {
-  beforeStrict,
-  relaxedInside,
-  restoredTolerance: getGlobalSetup().tolerance,
-  reproducibleSeed: r1.x === r2.x && r1.y === r2.y,
-};`,
+    exampleCode: "import { configureGlobal, getGlobalSetup, isCollinear } from 'fastgeo';\nconst strict = isCollinear([0, 0], [2, 0], [4, 1e-4]);\nconst previous = getGlobalSetup();\nconst applied = configureGlobal({ tolerance: 1e-3 });\nconst relaxed = isCollinear([0, 0], [2, 0], [4, 1e-4]);\nconfigureGlobal({ tolerance: previous.tolerance });\nreturn { strict, relaxed, tolerance: applied.tolerance };",
   },
   FastGeoContext: {
     title: 'Ngăn xếp cấu hình, scope cô lập, PRNG & realize trên FastGeoContext',
     summary: 'Quản lý vòng đời dựng hình theo khối lệnh: pushSetup/popSetup/withSetup, beginScope/endScope/withScope, setSeed/randomPoint và realize đa thực thể.',
     definition: 'FastGeoContext giữ kho lưu trữ bất biến cục bộ, cho phép hoàn tác mọi thêm/sửa/xóa thực thể khi rời scope hoặc khôi phục cấu hình/PRNG.',
     signature: 'class FastGeoContext<T> (pushSetup, popSetup, withSetup, beginScope, endScope, withScope, setSeed, randomPoint, realize)',
-    exampleCode: `import { computeArea, createPoint, FastGeoContext } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeArea, createPoint, FastGeoContext } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const ws = new FastGeoContext({ locale: 'vi', seed: 101 });
@@ -1735,7 +1790,7 @@ return {
   circleRemovedAfterScope: !ws.has('C'),
   restoredTolerance: ws.getSettings().tolerance,
   equilateralArea: Number(computeArea(eqTri).value.toFixed(4)),
-  svg: renderSvg([eqTri, c]),
+  svg: renderSvg(buildScene([eqTri, c])),
 };`,
   },
   createRealizedTriangle: {
@@ -1743,7 +1798,8 @@ return {
     summary: 'Dựng TriangleEntity từ độ dài 3 cạnh (a, b, c) hoặc object cấu hình hỗ trợ SAS, ASA/AAS, tam giác đều, anchor, góc xoay (rad/deg) và hướng đỉnh (ccw/cw).',
     definition: 'Hỗ trợ cả signature cổ điển createRealizedTriangle(id, a, b, c) và overload RealizeTriangleSpec với { sides | equilateral | b, c, angleA | a, angleB, angleC, unit, anchor, rotation, orientation }.',
     signature: 'createRealizedTriangle(id, a, b, c, opts?) | createRealizedTriangle(options: Omit<RealizeTriangleSpec, "kind" | "register">): TriangleEntity',
-    exampleCode: `import { computeArea, computeTriangleSides, createRealizedTriangle } from 'fastgeo';
+    exampleCode: `import { buildScene } from 'fastgeo/ir';
+import { computeArea, computeTriangleSides, createRealizedTriangle } from 'fastgeo';
 import { renderSvg } from 'fastgeo/svg';
 
 const tSAS = createRealizedTriangle({ id: 'TSAS', b: 4, c: 3, angleA: 90, unit: 'deg' });
@@ -1758,7 +1814,7 @@ const tASA = createRealizedTriangle({
 return {
   sasArea: computeArea(tSAS).value,
   asaSides: computeTriangleSides(tASA).map((s) => Number(s.value.toFixed(3))),
-  svg: renderSvg([tSAS, tASA]),
+  svg: renderSvg(buildScene([tSAS, tASA])),
 };`,
   },
 };

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { apiFetch } from "@/lib/api/client";
 
@@ -31,6 +31,19 @@ export function StoreHeader({ user, initialTheme }: StoreHeaderProps) {
   const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const wasDrawerOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (drawerOpen) {
+      wasDrawerOpenRef.current = true;
+      closeButtonRef.current?.focus();
+    } else if (wasDrawerOpenRef.current) {
+      wasDrawerOpenRef.current = false;
+      menuButtonRef.current?.focus();
+    }
+  }, [drawerOpen]);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -56,13 +69,14 @@ export function StoreHeader({ user, initialTheme }: StoreHeaderProps) {
     <header
       className="sticky top-0 z-40 border-b backdrop-blur-sm"
       style={{
-        backgroundColor: "var(--store-bg)",
+        backgroundColor: "color-mix(in srgb, var(--store-bg) 88%, transparent)",
         borderColor: "var(--store-border)",
       }}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <div className="flex items-center gap-2">
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setDrawerOpen(true)}
             aria-label="Mở menu điều hướng"
@@ -73,9 +87,17 @@ export function StoreHeader({ user, initialTheme }: StoreHeaderProps) {
               color: "var(--store-text)",
             }}
           >
-            <span aria-hidden="true" className="text-lg">
-              ☰
-            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.75}
+              strokeLinecap="round"
+              className="h-5 w-5"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
           </button>
 
           <Link
@@ -172,13 +194,24 @@ export function StoreHeader({ user, initialTheme }: StoreHeaderProps) {
               <div className="mb-6 flex items-center justify-between">
                 <span className="font-serif-display text-xl font-bold">FastDocs</span>
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Đóng menu"
                   className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border text-sm"
                   style={{ borderColor: "var(--store-border)" }}
                 >
-                  ✕
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.75}
+                    strokeLinecap="round"
+                    className="h-4 w-4"
+                  >
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
                 </button>
               </div>
 

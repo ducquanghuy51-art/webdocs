@@ -1,0 +1,66 @@
+---
+id: fast-figures-demo
+title: "Minh họa 8 gói js-compute-packages"
+---
+
+<Lead>
+Trang mẫu này kiểm chứng tám loại hình vẽ được biên dịch từ 4 gói Toán (`fastcalc`, `fastgeo`, `fastgraph`, `faststats`) và 4 gói Vật lý (`fastmechanicdynamics`, `fastthermodynamics`, `fastelectromagnetics`, `fastnuclearquantum`) và hiển thị qua `UnifiedSceneView`.
+</Lead>
+
+## 1. Đồ thị tích phân (`fastcalc`)
+
+<FastFigure id="fig-calc" engine="fastcalc" src="./integral-area.fig.ts" alt="Đồ thị parabol y = x^2 và miền tích phân từ 0 đến 2" caption="Tích phân xác định của y = x^2 trên đoạn [0, 2]." interactive />
+
+## 2. Hình học phẳng (`fastgeo`)
+
+<FastFigure id="fig-geo" engine="fastgeo" src="./euler-triangle.fig.ts" alt="Tam giác ABC, đường tròn ngoại tiếp và đường thẳng Euler" caption="Đường thẳng Euler đi qua tâm ngoại tiếp O, trọng tâm G và trực tâm H." interactive />
+
+## 3. Đồ thị đường đi (`fastgraph`)
+
+<FastFigure id="fig-graph" engine="fastgraph" src="./shortest-path.fig.ts" alt="Đồ thị có trọng số gồm 5 đỉnh A, B, C, D, E" caption="Mô hình đồ thị có trọng số dựng từ fastgraph." />
+
+## 4. Biểu đồ thống kê (`faststats`)
+
+<FastFigure id="fig-stats" engine="faststats" src="./score-distribution.fig.ts" alt="Biểu đồ cột phân bố 4 nhóm điểm" caption="Biểu đồ tần số phân bố 4 nhóm dựng từ faststats." />
+
+## 5. Quỹ đạo ném xiên (`fastmechanicdynamics`)
+
+<FastFigure id="fig-mechanics" engine="fastmechanicdynamics" src="./projectile-motion.fig.ts" alt="Quỹ đạo chuyển động ném xiên v0 = 20 m/s, góc 45 độ" caption="Quỹ đạo chuyển động ném xiên tính bằng fastmechanicdynamics." interactive />
+
+## 6. Chu trình Carnot trên giản đồ p-V (`fastthermodynamics`)
+
+<FastFigure id="fig-thermo" engine="fastthermodynamics" src="./carnot-cycle.fig.ts" alt="Giản đồ p-V chu trình Carnot thuận nghịch 600K - 300K" caption="Chu trình Carnot dựng từ fastthermodynamics." interactive />
+
+## 7. Sóng điện từ ngang (`fastelectromagnetics`)
+
+<FastFigure id="fig-em" engine="fastelectromagnetics" src="./em-wave.fig.ts" alt="Sóng điện từ lan truyền với E vuông góc B" caption="Mô hình sóng điện từ E ⊥ B ⊥ v từ fastelectromagnetics." />
+
+## 8. Mức năng lượng Bohr (`fastnuclearquantum`)
+
+<FastFigure id="fig-nuclear" engine="fastnuclearquantum" src="./bohr-energy.fig.ts" alt="Các mức năng lượng dừng nguyên tử Hydro theo mẫu Bohr" caption="Sơ đồ mức năng lượng Bohr (n = 1..5) từ fastnuclearquantum." interactive />
+
+## 9. Hóa đại cương — Cấu tạo nguyên tử Bohr (`fastgeneralchemistry`)
+
+<FastFigure id="fig-chem-general" engine="fastgeneralchemistry" src="./bohr-atom-mg.fig.ts" alt="Sơ đồ lớp vỏ electron nguyên tử Magie (Z = 12)" caption="Sơ đồ lớp vỏ Bohr của Mg (Z = 12) từ fastgeneralchemistry." interactive />
+
+## 10. Hóa vô cơ — Hình học phức chất bát diện (`fastinorganicchemistry`)
+
+<FastFigure id="fig-chem-inorganic" engine="fastinorganicchemistry" src="./complex-geometry.fig.ts" alt="Hình học bát diện của phức chất [Cu(NH3)4(H2O)2]2+" caption="Phức chất bát diện [Cu(NH3)4(H2O)2]2+ từ fastinorganicchemistry." interactive />
+
+## 11. Hóa hữu cơ — Công thức cấu tạo 2D (`fastorganicchemistry`)
+
+<FastFigure id="fig-chem-organic" engine="fastorganicchemistry" src="./ethyl-acetate.fig.ts" alt="Công thức cấu tạo 2D của Ethyl acetate" caption="Cấu trúc phân tử Ethyl acetate từ fastorganicchemistry." interactive />
+
+## 12. Hóa ứng dụng — Tách mức trường tinh thể CFT (`fastappliedchemistry`)
+
+<FastFigure id="fig-chem-applied" engine="fastappliedchemistry" src="./crystal-field.fig.ts" alt="Sơ đồ tách mức trường tinh thể của phức [Fe(CN)6]4-" caption="Tách mức t2g/eg spin thấp của [Fe(CN)6]4- từ fastappliedchemistry." interactive />
+
+## 13. Component Miền Dùng Chung (`@webdocs/domain-visuals`)
+
+<DomainFigure id="fig-domain-variation" domain="math" component="VariationTableView" data='{"xValues":["-∞","-1","1","+∞"],"derivativeSigns":["+","-","+"],"yValues":["-∞","2","-2","+∞"],"title":"Bảng biến thiên y = x³ - 3x"}' alt="Bảng biến thiên hàm bậc ba y = x^3 - 3x" caption="Bảng biến thiên dùng chung từ @webdocs/domain-visuals/math." />
+
+<DomainFigure id="fig-domain-bohr" domain="chemistry" component="BohrAtomView" data='{"symbol":"Mg","atomicNumber":12,"shells":[2,8,2],"condensedNotation":"[Ne] 3s²","title":"Cấu hình electron Mg (Z = 12)"}' alt="Sơ đồ nguyên tử Bohr của Magie (Z = 12)" caption="Sơ đồ lớp vỏ Bohr dùng chung từ @webdocs/domain-visuals/chemistry." />
+
+<DomainFigure id="fig-domain-boxplot" domain="charts" component="BoxPlotView" data='{"groups":[{"label":"Lớp A","min":4,"q1":6,"median":7.5,"q3":8.5,"max":10},{"label":"Lớp B","min":3,"q1":5.5,"median":7,"q3":8,"max":9.5}],"title":"Phân bố điểm kiểm tra"}' alt="Biểu đồ hộp so sánh phân bố điểm giữa Lớp A và Lớp B" caption="Biểu đồ hộp dùng chung từ @webdocs/domain-visuals/charts." />
+
+<DomainFigure id="fig-domain-bohr-live" domain="chemistry" component="BohrAtomView" engine="fastgeneralchemistry" src="./bohr-mg-domain.fig.ts" alt="Sơ đồ lớp vỏ Bohr của Magie (Z = 12) tính toán trực tiếp ở build-time" caption="Tính toán cấu hình electron bằng fastgeneralchemistry ở build-time và hiển thị qua BohrAtomView." />

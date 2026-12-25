@@ -1,0 +1,1876 @@
+{
+  "schemaVersion": "3.0",
+  "package": "fastmechanicdynamics",
+  "packageId": "fastmechanicdynamics",
+  "version": "2.0.0",
+  "generatedFrom": "package.json exports + TypeScript declaration entrypoints",
+  "totalRuntimeSymbols": 93,
+  "uniqueRuntimeSymbols": 93,
+  "contractReferences": {
+    "scene": "design-003",
+    "graphicsSubpaths": [
+      "./ir",
+      "./svg",
+      "./canvas"
+    ],
+    "schemaVersion": 1
+  },
+  "subpaths": {
+    ".": {
+      "declaration": "dist/index.d.ts",
+      "symbols": [
+        "VERSION",
+        "VERSION_DATE",
+        "requireVersion",
+        "configureGlobal",
+        "getGlobalSetup",
+        "createContext",
+        "defaultContext",
+        "FastMechanicDynamicsContext",
+        "PHYSICS_CONSTANTS",
+        "convertUnit",
+        "createForceVector",
+        "createBody",
+        "createRigidBody",
+        "createSpring",
+        "createInclinedPlane",
+        "createMechanicalSystem",
+        "createHarmonicOscillator",
+        "createMechanicalWave",
+        "CreateForceVectorOptions",
+        "CreateBodyOptions",
+        "CreateRigidBodyOptions",
+        "CreateSpringOptions",
+        "CreateInclinedPlaneOptions",
+        "CreateMechanicalSystemOptions",
+        "CreateHarmonicOscillatorOptions",
+        "CreateMechanicalWaveOptions",
+        "sumForces",
+        "decomposeForce",
+        "isInStaticEquilibrium",
+        "computeMomentOfInertia",
+        "SumForcesOptions",
+        "DecomposeForceOptions",
+        "ComputeMomentOfInertiaOptions",
+        "solveLinearMotion",
+        "solveFreeFall",
+        "solveProjectileMotion",
+        "addRelativeVelocity",
+        "solveCircularMotion",
+        "SolveLinearMotionOptions",
+        "SolveFreeFallOptions",
+        "SolveProjectileMotionOptions",
+        "SolveCircularMotionOptions",
+        "solveNewtonSecondLaw",
+        "solveFrictionForce",
+        "solveHookeSpring",
+        "solveUniversalGravitation",
+        "solveInclinedPlane",
+        "solvePulleySystem",
+        "solveCentripetalDynamics",
+        "solveNonInertialFrame",
+        "SolveFrictionOptions",
+        "SolveHookeSpringOptions",
+        "SolveUniversalGravitationOptions",
+        "SolveInclinedPlaneOptions",
+        "SolvePulleySystemOptions",
+        "SolveCentripetalDynamicsOptions",
+        "SolveNonInertialFrameOptions",
+        "computeMechanicalWork",
+        "solveEnergyConservation",
+        "solveImpulseMomentum",
+        "solveCollision1D",
+        "solveCollision2D",
+        "solveRecoilExplosion",
+        "ComputeMechanicalWorkOptions",
+        "SolveEnergyConservationOptions",
+        "SolveImpulseMomentumOptions",
+        "SolveCollision1DOptions",
+        "SolveCollision2DOptions",
+        "SolveRecoilExplosionOptions",
+        "computeTorque",
+        "solveRigidEquilibrium",
+        "isRigidEquilibrium",
+        "solveRotationalDynamics",
+        "ComputeTorqueOptions",
+        "LeverForceEntry",
+        "SolveRigidEquilibriumOptions",
+        "SolveRotationalDynamicsOptions",
+        "solveHarmonicMotion",
+        "superposeHarmonicMotions",
+        "solvePendulumSystem",
+        "solveDampedForcedOscillation",
+        "solveMechanicalWave",
+        "solveWaveInterference",
+        "solveStandingWave",
+        "solveAcousticsDoppler",
+        "SolveHarmonicMotionOptions",
+        "SuperposeHarmonicOptions",
+        "SolvePendulumSystemOptions",
+        "SolveDampedForcedOptions",
+        "SolveMechanicalWaveOptions",
+        "SolveWaveInterferenceOptions",
+        "SolveStandingWaveOptions",
+        "SolveAcousticsDopplerOptions"
+      ],
+      "symbolKinds": {
+        "VERSION": "const",
+        "VERSION_DATE": "const",
+        "requireVersion": "function",
+        "configureGlobal": "function",
+        "getGlobalSetup": "function",
+        "createContext": "function",
+        "defaultContext": "const",
+        "FastMechanicDynamicsContext": "type",
+        "PHYSICS_CONSTANTS": "const",
+        "convertUnit": "function",
+        "createForceVector": "function",
+        "createBody": "function",
+        "createRigidBody": "function",
+        "createSpring": "function",
+        "createInclinedPlane": "function",
+        "createMechanicalSystem": "function",
+        "createHarmonicOscillator": "function",
+        "createMechanicalWave": "function",
+        "CreateForceVectorOptions": "type",
+        "CreateBodyOptions": "type",
+        "CreateRigidBodyOptions": "type",
+        "CreateSpringOptions": "type",
+        "CreateInclinedPlaneOptions": "type",
+        "CreateMechanicalSystemOptions": "type",
+        "CreateHarmonicOscillatorOptions": "type",
+        "CreateMechanicalWaveOptions": "type",
+        "sumForces": "function",
+        "decomposeForce": "function",
+        "isInStaticEquilibrium": "function",
+        "computeMomentOfInertia": "function",
+        "SumForcesOptions": "type",
+        "DecomposeForceOptions": "type",
+        "ComputeMomentOfInertiaOptions": "type",
+        "solveLinearMotion": "function",
+        "solveFreeFall": "function",
+        "solveProjectileMotion": "function",
+        "addRelativeVelocity": "function",
+        "solveCircularMotion": "function",
+        "SolveLinearMotionOptions": "type",
+        "SolveFreeFallOptions": "type",
+        "SolveProjectileMotionOptions": "type",
+        "SolveCircularMotionOptions": "type",
+        "solveNewtonSecondLaw": "function",
+        "solveFrictionForce": "function",
+        "solveHookeSpring": "function",
+        "solveUniversalGravitation": "function",
+        "solveInclinedPlane": "function",
+        "solvePulleySystem": "function",
+        "solveCentripetalDynamics": "function",
+        "solveNonInertialFrame": "function",
+        "SolveFrictionOptions": "type",
+        "SolveHookeSpringOptions": "type",
+        "SolveUniversalGravitationOptions": "type",
+        "SolveInclinedPlaneOptions": "type",
+        "SolvePulleySystemOptions": "type",
+        "SolveCentripetalDynamicsOptions": "type",
+        "SolveNonInertialFrameOptions": "type",
+        "computeMechanicalWork": "function",
+        "solveEnergyConservation": "function",
+        "solveImpulseMomentum": "function",
+        "solveCollision1D": "function",
+        "solveCollision2D": "function",
+        "solveRecoilExplosion": "function",
+        "ComputeMechanicalWorkOptions": "type",
+        "SolveEnergyConservationOptions": "type",
+        "SolveImpulseMomentumOptions": "type",
+        "SolveCollision1DOptions": "type",
+        "SolveCollision2DOptions": "type",
+        "SolveRecoilExplosionOptions": "type",
+        "computeTorque": "function",
+        "solveRigidEquilibrium": "function",
+        "isRigidEquilibrium": "function",
+        "solveRotationalDynamics": "function",
+        "ComputeTorqueOptions": "type",
+        "LeverForceEntry": "type",
+        "SolveRigidEquilibriumOptions": "type",
+        "SolveRotationalDynamicsOptions": "type",
+        "solveHarmonicMotion": "function",
+        "superposeHarmonicMotions": "function",
+        "solvePendulumSystem": "function",
+        "solveDampedForcedOscillation": "function",
+        "solveMechanicalWave": "function",
+        "solveWaveInterference": "function",
+        "solveStandingWave": "function",
+        "solveAcousticsDoppler": "function",
+        "SolveHarmonicMotionOptions": "type",
+        "SuperposeHarmonicOptions": "type",
+        "SolvePendulumSystemOptions": "type",
+        "SolveDampedForcedOptions": "type",
+        "SolveMechanicalWaveOptions": "type",
+        "SolveWaveInterferenceOptions": "type",
+        "SolveStandingWaveOptions": "type",
+        "SolveAcousticsDopplerOptions": "type"
+      },
+      "signatures": {
+        "VERSION": [
+          {
+            "signature": "\"2.0.0\""
+          }
+        ],
+        "VERSION_DATE": [
+          {
+            "signature": "\"2026-12-12\""
+          }
+        ],
+        "requireVersion": [
+          {
+            "signature": "(minVersion: string): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "configureGlobal": [
+          {
+            "signature": "(options: GlobalSetupOptions): ResolvedGlobalSetup",
+            "returnType": "ResolvedGlobalSetup"
+          }
+        ],
+        "getGlobalSetup": [
+          {
+            "signature": "(): ResolvedGlobalSetup",
+            "returnType": "ResolvedGlobalSetup"
+          }
+        ],
+        "createContext": [
+          {
+            "signature": "(options?: GlobalSetupOptions): FastMechanicDynamicsContext",
+            "returnType": "FastMechanicDynamicsContext"
+          }
+        ],
+        "defaultContext": [
+          {
+            "signature": "FastMechanicDynamicsContext"
+          }
+        ],
+        "FastMechanicDynamicsContext": [
+          {
+            "signature": "FastMechanicDynamicsContext"
+          }
+        ],
+        "PHYSICS_CONSTANTS": [
+          {
+            "signature": "Readonly<{ G: number; gStandard: number; gTextbook: number; earthMass: number; earthRadius: number; speedOfSoundAir: number; I0: number; atm: number; }>"
+          }
+        ],
+        "convertUnit": [
+          {
+            "signature": "(value: number, fromUnit: string, toUnit: string): UnitConversionResult",
+            "returnType": "UnitConversionResult"
+          }
+        ],
+        "createForceVector": [
+          {
+            "signature": "(id: Identifier, options: CreateForceVectorOptions): ForceVectorEntity",
+            "returnType": "ForceVectorEntity"
+          }
+        ],
+        "createBody": [
+          {
+            "signature": "(id: Identifier, options: CreateBodyOptions): BodyEntity",
+            "returnType": "BodyEntity"
+          }
+        ],
+        "createRigidBody": [
+          {
+            "signature": "(id: Identifier, options: CreateRigidBodyOptions): RigidBodyEntity",
+            "returnType": "RigidBodyEntity"
+          }
+        ],
+        "createSpring": [
+          {
+            "signature": "(id: Identifier, options: CreateSpringOptions): SpringEntity",
+            "returnType": "SpringEntity"
+          }
+        ],
+        "createInclinedPlane": [
+          {
+            "signature": "(id: Identifier, options: CreateInclinedPlaneOptions): InclinedPlaneEntity",
+            "returnType": "InclinedPlaneEntity"
+          }
+        ],
+        "createMechanicalSystem": [
+          {
+            "signature": "(id: Identifier, options: CreateMechanicalSystemOptions): MechanicalSystemEntity",
+            "returnType": "MechanicalSystemEntity"
+          }
+        ],
+        "createHarmonicOscillator": [
+          {
+            "signature": "(id: Identifier, options: CreateHarmonicOscillatorOptions): HarmonicOscillatorEntity",
+            "returnType": "HarmonicOscillatorEntity"
+          }
+        ],
+        "createMechanicalWave": [
+          {
+            "signature": "(id: Identifier, options: CreateMechanicalWaveOptions): MechanicalWaveEntity",
+            "returnType": "MechanicalWaveEntity"
+          }
+        ],
+        "CreateForceVectorOptions": [
+          {
+            "signature": "CreateForceVectorOptions"
+          }
+        ],
+        "CreateBodyOptions": [
+          {
+            "signature": "CreateBodyOptions"
+          }
+        ],
+        "CreateRigidBodyOptions": [
+          {
+            "signature": "CreateRigidBodyOptions"
+          }
+        ],
+        "CreateSpringOptions": [
+          {
+            "signature": "CreateSpringOptions"
+          }
+        ],
+        "CreateInclinedPlaneOptions": [
+          {
+            "signature": "CreateInclinedPlaneOptions"
+          }
+        ],
+        "CreateMechanicalSystemOptions": [
+          {
+            "signature": "CreateMechanicalSystemOptions"
+          }
+        ],
+        "CreateHarmonicOscillatorOptions": [
+          {
+            "signature": "CreateHarmonicOscillatorOptions"
+          }
+        ],
+        "CreateMechanicalWaveOptions": [
+          {
+            "signature": "CreateMechanicalWaveOptions"
+          }
+        ],
+        "sumForces": [
+          {
+            "signature": "(forces: readonly ForceVectorEntity[], options?: SumForcesOptions): ForceSumResult",
+            "returnType": "ForceSumResult"
+          }
+        ],
+        "decomposeForce": [
+          {
+            "signature": "(force: ForceVectorEntity, options?: DecomposeForceOptions): ForceDecompositionResult",
+            "returnType": "ForceDecompositionResult"
+          }
+        ],
+        "isInStaticEquilibrium": [
+          {
+            "signature": "(forces: readonly ForceVectorEntity[], tolerance?: number): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "computeMomentOfInertia": [
+          {
+            "signature": "(options: ComputeMomentOfInertiaOptions): MomentOfInertiaResult",
+            "returnType": "MomentOfInertiaResult"
+          }
+        ],
+        "SumForcesOptions": [
+          {
+            "signature": "SumForcesOptions"
+          }
+        ],
+        "DecomposeForceOptions": [
+          {
+            "signature": "DecomposeForceOptions"
+          }
+        ],
+        "ComputeMomentOfInertiaOptions": [
+          {
+            "signature": "ComputeMomentOfInertiaOptions"
+          }
+        ],
+        "solveLinearMotion": [
+          {
+            "signature": "(options: SolveLinearMotionOptions): LinearMotionResult",
+            "returnType": "LinearMotionResult"
+          }
+        ],
+        "solveFreeFall": [
+          {
+            "signature": "(options: SolveFreeFallOptions): FreeFallResult",
+            "returnType": "FreeFallResult"
+          }
+        ],
+        "solveProjectileMotion": [
+          {
+            "signature": "(options: SolveProjectileMotionOptions): ProjectileMotionResult",
+            "returnType": "ProjectileMotionResult"
+          }
+        ],
+        "addRelativeVelocity": [
+          {
+            "signature": "(v12: Vec2, v23: Vec2): RelativeVelocityResult",
+            "returnType": "RelativeVelocityResult"
+          }
+        ],
+        "solveCircularMotion": [
+          {
+            "signature": "(options: SolveCircularMotionOptions): CircularMotionResult",
+            "returnType": "CircularMotionResult"
+          }
+        ],
+        "SolveLinearMotionOptions": [
+          {
+            "signature": "SolveLinearMotionOptions"
+          }
+        ],
+        "SolveFreeFallOptions": [
+          {
+            "signature": "SolveFreeFallOptions"
+          }
+        ],
+        "SolveProjectileMotionOptions": [
+          {
+            "signature": "SolveProjectileMotionOptions"
+          }
+        ],
+        "SolveCircularMotionOptions": [
+          {
+            "signature": "SolveCircularMotionOptions"
+          }
+        ],
+        "solveNewtonSecondLaw": [
+          {
+            "signature": "(body: BodyEntity, forces: readonly ForceVectorEntity[], tolerance?: number): NewtonSecondLawResult",
+            "returnType": "NewtonSecondLawResult"
+          }
+        ],
+        "solveFrictionForce": [
+          {
+            "signature": "(options: SolveFrictionOptions): FrictionResult",
+            "returnType": "FrictionResult"
+          }
+        ],
+        "solveHookeSpring": [
+          {
+            "signature": "(options: SolveHookeSpringOptions): HookeSpringResult",
+            "returnType": "HookeSpringResult"
+          }
+        ],
+        "solveUniversalGravitation": [
+          {
+            "signature": "(options: SolveUniversalGravitationOptions): GravitationResult",
+            "returnType": "GravitationResult"
+          }
+        ],
+        "solveInclinedPlane": [
+          {
+            "signature": "(options: SolveInclinedPlaneOptions): InclinedPlaneResult",
+            "returnType": "InclinedPlaneResult"
+          }
+        ],
+        "solvePulleySystem": [
+          {
+            "signature": "(options: SolvePulleySystemOptions): PulleySystemResult",
+            "returnType": "PulleySystemResult"
+          }
+        ],
+        "solveCentripetalDynamics": [
+          {
+            "signature": "(options: SolveCentripetalDynamicsOptions): CentripetalDynamicsResult",
+            "returnType": "CentripetalDynamicsResult"
+          }
+        ],
+        "solveNonInertialFrame": [
+          {
+            "signature": "(options: SolveNonInertialFrameOptions): NonInertialFrameResult",
+            "returnType": "NonInertialFrameResult"
+          }
+        ],
+        "SolveFrictionOptions": [
+          {
+            "signature": "SolveFrictionOptions"
+          }
+        ],
+        "SolveHookeSpringOptions": [
+          {
+            "signature": "SolveHookeSpringOptions"
+          }
+        ],
+        "SolveUniversalGravitationOptions": [
+          {
+            "signature": "SolveUniversalGravitationOptions"
+          }
+        ],
+        "SolveInclinedPlaneOptions": [
+          {
+            "signature": "SolveInclinedPlaneOptions"
+          }
+        ],
+        "SolvePulleySystemOptions": [
+          {
+            "signature": "SolvePulleySystemOptions"
+          }
+        ],
+        "SolveCentripetalDynamicsOptions": [
+          {
+            "signature": "SolveCentripetalDynamicsOptions"
+          }
+        ],
+        "SolveNonInertialFrameOptions": [
+          {
+            "signature": "SolveNonInertialFrameOptions"
+          }
+        ],
+        "computeMechanicalWork": [
+          {
+            "signature": "(options: ComputeMechanicalWorkOptions): MechanicalWorkResult",
+            "returnType": "MechanicalWorkResult"
+          }
+        ],
+        "solveEnergyConservation": [
+          {
+            "signature": "(options: SolveEnergyConservationOptions): EnergyConservationResult",
+            "returnType": "EnergyConservationResult"
+          }
+        ],
+        "solveImpulseMomentum": [
+          {
+            "signature": "(options: SolveImpulseMomentumOptions): ImpulseMomentumResult",
+            "returnType": "ImpulseMomentumResult"
+          }
+        ],
+        "solveCollision1D": [
+          {
+            "signature": "(options: SolveCollision1DOptions): Collision1DResult",
+            "returnType": "Collision1DResult"
+          }
+        ],
+        "solveCollision2D": [
+          {
+            "signature": "(options: SolveCollision2DOptions): Collision2DResult",
+            "returnType": "Collision2DResult"
+          }
+        ],
+        "solveRecoilExplosion": [
+          {
+            "signature": "(options: SolveRecoilExplosionOptions): RecoilExplosionResult",
+            "returnType": "RecoilExplosionResult"
+          }
+        ],
+        "ComputeMechanicalWorkOptions": [
+          {
+            "signature": "ComputeMechanicalWorkOptions"
+          }
+        ],
+        "SolveEnergyConservationOptions": [
+          {
+            "signature": "SolveEnergyConservationOptions"
+          }
+        ],
+        "SolveImpulseMomentumOptions": [
+          {
+            "signature": "SolveImpulseMomentumOptions"
+          }
+        ],
+        "SolveCollision1DOptions": [
+          {
+            "signature": "SolveCollision1DOptions"
+          }
+        ],
+        "SolveCollision2DOptions": [
+          {
+            "signature": "SolveCollision2DOptions"
+          }
+        ],
+        "SolveRecoilExplosionOptions": [
+          {
+            "signature": "SolveRecoilExplosionOptions"
+          }
+        ],
+        "computeTorque": [
+          {
+            "signature": "(options: ComputeTorqueOptions): TorqueResult",
+            "returnType": "TorqueResult"
+          }
+        ],
+        "solveRigidEquilibrium": [
+          {
+            "signature": "(options: SolveRigidEquilibriumOptions): RigidEquilibriumResult",
+            "returnType": "RigidEquilibriumResult"
+          }
+        ],
+        "isRigidEquilibrium": [
+          {
+            "signature": "(forces: readonly LeverForceEntry[], tolerance?: number): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "solveRotationalDynamics": [
+          {
+            "signature": "(options: SolveRotationalDynamicsOptions): RotationalDynamicsResult",
+            "returnType": "RotationalDynamicsResult"
+          }
+        ],
+        "ComputeTorqueOptions": [
+          {
+            "signature": "ComputeTorqueOptions"
+          }
+        ],
+        "LeverForceEntry": [
+          {
+            "signature": "LeverForceEntry"
+          }
+        ],
+        "SolveRigidEquilibriumOptions": [
+          {
+            "signature": "SolveRigidEquilibriumOptions"
+          }
+        ],
+        "SolveRotationalDynamicsOptions": [
+          {
+            "signature": "SolveRotationalDynamicsOptions"
+          }
+        ],
+        "solveHarmonicMotion": [
+          {
+            "signature": "(oscillator: HarmonicOscillatorEntity, options?: SolveHarmonicMotionOptions): HarmonicMotionResult",
+            "returnType": "HarmonicMotionResult"
+          }
+        ],
+        "superposeHarmonicMotions": [
+          {
+            "signature": "(options: SuperposeHarmonicOptions): HarmonicSuperpositionResult",
+            "returnType": "HarmonicSuperpositionResult"
+          }
+        ],
+        "solvePendulumSystem": [
+          {
+            "signature": "(options: SolvePendulumSystemOptions): PendulumSystemResult",
+            "returnType": "PendulumSystemResult"
+          }
+        ],
+        "solveDampedForcedOscillation": [
+          {
+            "signature": "(options: SolveDampedForcedOptions): DampedForcedResult",
+            "returnType": "DampedForcedResult"
+          }
+        ],
+        "solveMechanicalWave": [
+          {
+            "signature": "(wave: MechanicalWaveEntity, options?: SolveMechanicalWaveOptions): MechanicalWaveResult",
+            "returnType": "MechanicalWaveResult"
+          }
+        ],
+        "solveWaveInterference": [
+          {
+            "signature": "(options: SolveWaveInterferenceOptions): WaveInterferenceResult",
+            "returnType": "WaveInterferenceResult"
+          }
+        ],
+        "solveStandingWave": [
+          {
+            "signature": "(options: SolveStandingWaveOptions): StandingWaveResult",
+            "returnType": "StandingWaveResult"
+          }
+        ],
+        "solveAcousticsDoppler": [
+          {
+            "signature": "(options: SolveAcousticsDopplerOptions): AcousticsDopplerResult",
+            "returnType": "AcousticsDopplerResult"
+          }
+        ],
+        "SolveHarmonicMotionOptions": [
+          {
+            "signature": "SolveHarmonicMotionOptions"
+          }
+        ],
+        "SuperposeHarmonicOptions": [
+          {
+            "signature": "SuperposeHarmonicOptions"
+          }
+        ],
+        "SolvePendulumSystemOptions": [
+          {
+            "signature": "SolvePendulumSystemOptions"
+          }
+        ],
+        "SolveDampedForcedOptions": [
+          {
+            "signature": "SolveDampedForcedOptions"
+          }
+        ],
+        "SolveMechanicalWaveOptions": [
+          {
+            "signature": "SolveMechanicalWaveOptions"
+          }
+        ],
+        "SolveWaveInterferenceOptions": [
+          {
+            "signature": "SolveWaveInterferenceOptions"
+          }
+        ],
+        "SolveStandingWaveOptions": [
+          {
+            "signature": "SolveStandingWaveOptions"
+          }
+        ],
+        "SolveAcousticsDopplerOptions": [
+          {
+            "signature": "SolveAcousticsDopplerOptions"
+          }
+        ]
+      }
+    },
+    "./ir": {
+      "declaration": "dist/ir/index.d.ts",
+      "symbols": [
+        "PackageId",
+        "SceneIR",
+        "SceneViewport",
+        "SceneLayer",
+        "SceneLayerBase",
+        "SceneMetadataValue",
+        "niceTicks",
+        "fitViewport",
+        "toViewportPoint",
+        "axesLayer",
+        "legendLayer",
+        "getSceneLatexLabels",
+        "hitTestScene",
+        "createSceneBuilder",
+        "buildScene",
+        "LegendItem",
+        "HitTestMatch",
+        "SceneBuilder",
+        "buildFreeBodyScene",
+        "buildInclinedPlaneScene",
+        "buildPulleyScene",
+        "buildProjectileScene",
+        "buildCollisionScene",
+        "buildKinematicsGraphScene",
+        "buildPhaseCircleScene",
+        "buildWaveScene",
+        "DiagramOptions",
+        "KinematicsSeries"
+      ],
+      "symbolKinds": {
+        "PackageId": "type",
+        "SceneIR": "type",
+        "SceneViewport": "type",
+        "SceneLayer": "type",
+        "SceneLayerBase": "type",
+        "SceneMetadataValue": "type",
+        "niceTicks": "function",
+        "fitViewport": "function",
+        "toViewportPoint": "function",
+        "axesLayer": "function",
+        "legendLayer": "function",
+        "getSceneLatexLabels": "function",
+        "hitTestScene": "function",
+        "createSceneBuilder": "function",
+        "buildScene": "function",
+        "LegendItem": "type",
+        "HitTestMatch": "type",
+        "SceneBuilder": "type",
+        "buildFreeBodyScene": "function",
+        "buildInclinedPlaneScene": "function",
+        "buildPulleyScene": "function",
+        "buildProjectileScene": "function",
+        "buildCollisionScene": "function",
+        "buildKinematicsGraphScene": "function",
+        "buildPhaseCircleScene": "function",
+        "buildWaveScene": "function",
+        "DiagramOptions": "type",
+        "KinematicsSeries": "type"
+      },
+      "signatures": {
+        "PackageId": [
+          {
+            "signature": "PackageId"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "niceTicks": [
+          {
+            "signature": "(min: number, max: number, targetCount?: number): readonly number[]",
+            "returnType": "readonly number[]"
+          }
+        ],
+        "fitViewport": [
+          {
+            "signature": "(bounds: Bounds2D, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly padding?: Partial<Viewport[\"padding\"]> | undefined; }): Viewport",
+            "returnType": "Viewport"
+          }
+        ],
+        "toViewportPoint": [
+          {
+            "signature": "(point: readonly [number, number], viewport: Viewport): readonly [number, number]",
+            "returnType": "readonly [number, number]"
+          }
+        ],
+        "axesLayer": [
+          {
+            "signature": "(viewport: Viewport, themeId?: ThemeId, options?: { readonly grid?: boolean | undefined; readonly xLabel?: string | undefined; readonly yLabel?: string | undefined; readonly tickCount?: number | undefined; }): SceneLayer",
+            "returnType": "SceneLayer"
+          }
+        ],
+        "legendLayer": [
+          {
+            "signature": "(items: readonly LegendItem[], viewport: Viewport, themeId?: ThemeId): SceneLayer",
+            "returnType": "SceneLayer"
+          }
+        ],
+        "getSceneLatexLabels": [
+          {
+            "signature": "(scene: SceneIR): readonly LatexLabelEntry[]",
+            "returnType": "readonly LatexLabelEntry[]"
+          }
+        ],
+        "hitTestScene": [
+          {
+            "signature": "(scene: SceneIR, pixelPoint: readonly [number, number], radiusPx?: number): readonly HitTestMatch[]",
+            "returnType": "readonly HitTestMatch[]"
+          }
+        ],
+        "createSceneBuilder": [
+          {
+            "signature": "(options?: SceneBuilderOptions): SceneBuilder",
+            "returnType": "SceneBuilder"
+          }
+        ],
+        "buildScene": [
+          {
+            "signature": "(layers: readonly SceneLayer[], options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; readonly bounds?: Bounds2D | undefined; readonly title?: string | undefined; readonly padding?: Partial<Viewport[\"padding\"]> | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "LegendItem": [
+          {
+            "signature": "LegendItem"
+          }
+        ],
+        "HitTestMatch": [
+          {
+            "signature": "HitTestMatch"
+          }
+        ],
+        "SceneBuilder": [
+          {
+            "signature": "SceneBuilder"
+          }
+        ],
+        "buildFreeBodyScene": [
+          {
+            "signature": "(forces: readonly ForceVectorEntity[], options?: DiagramOptions & { readonly showSurface?: boolean | undefined; readonly bodyLabel?: string | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildInclinedPlaneScene": [
+          {
+            "signature": "(result: InclinedPlaneResult, options?: DiagramOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildPulleyScene": [
+          {
+            "signature": "(result: PulleySystemResult, options?: DiagramOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildProjectileScene": [
+          {
+            "signature": "(result: ProjectileMotionResult, options?: DiagramOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildCollisionScene": [
+          {
+            "signature": "(result: Collision1DResult, options?: DiagramOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildKinematicsGraphScene": [
+          {
+            "signature": "(series: readonly KinematicsSeries[], options?: DiagramOptions & { readonly xLabel?: string | undefined; readonly yLabel?: string | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildPhaseCircleScene": [
+          {
+            "signature": "(result: HarmonicMotionResult, options?: DiagramOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildWaveScene": [
+          {
+            "signature": "(waveOrStanding: MechanicalWaveResult | StandingWaveResult, options?: DiagramOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "DiagramOptions": [
+          {
+            "signature": "DiagramOptions"
+          }
+        ],
+        "KinematicsSeries": [
+          {
+            "signature": "KinematicsSeries"
+          }
+        ]
+      }
+    },
+    "./svg": {
+      "declaration": "dist/drivers/svg/index.d.ts",
+      "symbols": [
+        "renderSvg",
+        "SvgRenderOptions",
+        "RenderOptions",
+        "SvgDriver"
+      ],
+      "symbolKinds": {
+        "renderSvg": "function",
+        "SvgRenderOptions": "type",
+        "RenderOptions": "type",
+        "SvgDriver": "class"
+      },
+      "signatures": {
+        "renderSvg": [
+          {
+            "signature": "(scene: SceneIR, options?: SvgRenderOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgDriver": [
+          {
+            "signature": "typeof SvgDriver"
+          }
+        ]
+      }
+    },
+    "./canvas": {
+      "declaration": "dist/drivers/canvas/index.d.ts",
+      "symbols": [
+        "renderCanvas",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "CanvasLike",
+        "Canvas2DContextLike",
+        "RenderOptions",
+        "CanvasDriver"
+      ],
+      "symbolKinds": {
+        "renderCanvas": "function",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "CanvasLike": "type",
+        "Canvas2DContextLike": "type",
+        "RenderOptions": "type",
+        "CanvasDriver": "class"
+      },
+      "signatures": {
+        "renderCanvas": [
+          {
+            "signature": "(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+            "returnType": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "CanvasDriver": [
+          {
+            "signature": "typeof CanvasDriver"
+          }
+        ]
+      }
+    },
+    "./themes": {
+      "declaration": "dist/themes/index.d.ts",
+      "symbols": [
+        "relativeLuminance",
+        "contrastRatio",
+        "isWcagAA",
+        "defineTheme",
+        "getTheme",
+        "resolveTheme",
+        "withTheme",
+        "resolveContrastSafeColor",
+        "toThemeCssVars",
+        "listThemes",
+        "THEME_IDS",
+        "THEMES"
+      ],
+      "symbolKinds": {
+        "relativeLuminance": "function",
+        "contrastRatio": "function",
+        "isWcagAA": "function",
+        "defineTheme": "function",
+        "getTheme": "function",
+        "resolveTheme": "function",
+        "withTheme": "function",
+        "resolveContrastSafeColor": "function",
+        "toThemeCssVars": "function",
+        "listThemes": "function",
+        "THEME_IDS": "const",
+        "THEMES": "const"
+      },
+      "signatures": {
+        "relativeLuminance": [
+          {
+            "signature": "(hex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "contrastRatio": [
+          {
+            "signature": "(foregroundHex: string, backgroundHex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "isWcagAA": [
+          {
+            "signature": "(foregroundHex: string, backgroundHex: string, largeText?: boolean): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "defineTheme": [
+          {
+            "signature": "(id: string, spec: ThemeSpec): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "getTheme": [
+          {
+            "signature": "(id: ThemeId): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "resolveTheme": [
+          {
+            "signature": "(themeOrId?: ThemeId | ThemeSpec | string): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "withTheme": [
+          {
+            "signature": "<T>(themeOrId: ThemeId | ThemeSpec | string, fn: (active: ThemeSpec) => T): T",
+            "returnType": "T"
+          }
+        ],
+        "resolveContrastSafeColor": [
+          {
+            "signature": "(preferred: string, fallback: string, background: string, minRatio?: number): string",
+            "returnType": "string"
+          }
+        ],
+        "toThemeCssVars": [
+          {
+            "signature": "(themeOrId?: ThemeId | ThemeSpec | string): Readonly<Record<string, string>>",
+            "returnType": "Readonly<Record<string, string>>"
+          }
+        ],
+        "listThemes": [
+          {
+            "signature": "(): readonly ThemeSpec[]",
+            "returnType": "readonly ThemeSpec[]"
+          }
+        ],
+        "THEME_IDS": [
+          {
+            "signature": "readonly ThemeId[]"
+          }
+        ],
+        "THEMES": [
+          {
+            "signature": "Readonly<Record<ThemeId, ThemeSpec>>"
+          }
+        ]
+      }
+    },
+    "./errors": {
+      "declaration": "dist/errors/index.d.ts",
+      "symbols": [
+        "isFastMechanicDynamicsError",
+        "isFastMechanicDynamicsErrorCode",
+        "FASTMECHANICDYNAMICS_ERROR_CODES",
+        "FastMechanicDynamicsError"
+      ],
+      "symbolKinds": {
+        "isFastMechanicDynamicsError": "function",
+        "isFastMechanicDynamicsErrorCode": "function",
+        "FASTMECHANICDYNAMICS_ERROR_CODES": "const",
+        "FastMechanicDynamicsError": "class"
+      },
+      "signatures": {
+        "isFastMechanicDynamicsError": [
+          {
+            "signature": "(value: unknown): value is FastMechanicDynamicsError",
+            "returnType": "boolean"
+          }
+        ],
+        "isFastMechanicDynamicsErrorCode": [
+          {
+            "signature": "(value: unknown): value is ErrorCode",
+            "returnType": "boolean"
+          }
+        ],
+        "FASTMECHANICDYNAMICS_ERROR_CODES": [
+          {
+            "signature": "readonly ErrorCode[]"
+          }
+        ],
+        "FastMechanicDynamicsError": [
+          {
+            "signature": "typeof FastMechanicDynamicsError"
+          }
+        ]
+      }
+    },
+    "./serialization": {
+      "declaration": "dist/serialization/index.d.ts",
+      "symbols": [
+        "encodeJson",
+        "decodeJson",
+        "toTable",
+        "toCsv"
+      ],
+      "symbolKinds": {
+        "encodeJson": "function",
+        "decodeJson": "function",
+        "toTable": "function",
+        "toCsv": "function"
+      },
+      "signatures": {
+        "encodeJson": [
+          {
+            "signature": "<T>(target: T): string",
+            "returnType": "string"
+          }
+        ],
+        "decodeJson": [
+          {
+            "signature": "<T = unknown>(json: string): Readonly<T>",
+            "returnType": "Readonly<T>"
+          }
+        ],
+        "toTable": [
+          {
+            "signature": "(title: string, columns: readonly string[], rows: readonly (readonly (string | number | boolean | null)[])[]): DataTable",
+            "returnType": "DataTable"
+          }
+        ],
+        "toCsv": [
+          {
+            "signature": "(table: DataTable): string",
+            "returnType": "string"
+          }
+        ]
+      }
+    },
+    "./types": {
+      "declaration": "dist/types/index.d.ts",
+      "symbols": [
+        "Identifier",
+        "AngleUnit",
+        "BaseEntity",
+        "Payload",
+        "MathValue",
+        "BigRat",
+        "GlobalSetupOptions",
+        "ResolvedGlobalSetup",
+        "ErrorCode",
+        "ErrorDetails",
+        "ThemeId",
+        "ThemeMeta",
+        "ThemeSlots",
+        "ThemeSpec",
+        "Vec2",
+        "Vec3",
+        "ForceCategory",
+        "ForceVectorEntity",
+        "BodyEntity",
+        "RigidShapeKind",
+        "RigidBodyEntity",
+        "SpringEntity",
+        "InclinedPlaneEntity",
+        "MechanicalSystemTopology",
+        "MechanicalSystemEntity",
+        "HarmonicOscillatorEntity",
+        "MechanicalWaveEntity",
+        "UnitConversionResult",
+        "ForceSumResult",
+        "ForceDecompositionResult",
+        "MomentOfInertiaResult",
+        "LinearMotionSample",
+        "LinearMotionResult",
+        "FreeFallResult",
+        "ProjectilePoint",
+        "ProjectileMotionResult",
+        "RelativeVelocityResult",
+        "CircularMotionResult",
+        "NewtonSecondLawResult",
+        "FrictionResult",
+        "HookeSpringResult",
+        "GravitationResult",
+        "InclinedPlaneResult",
+        "PulleySystemResult",
+        "CentripetalDynamicsResult",
+        "NonInertialFrameResult",
+        "MechanicalWorkResult",
+        "EnergyConservationResult",
+        "ImpulseMomentumResult",
+        "Collision1DResult",
+        "Collision2DResult",
+        "RecoilExplosionResult",
+        "TorqueResult",
+        "RigidEquilibriumResult",
+        "RotationalDynamicsResult",
+        "HarmonicSample",
+        "HarmonicMotionResult",
+        "HarmonicSuperpositionResult",
+        "PendulumSystemResult",
+        "DampedForcedResult",
+        "MechanicalWaveResult",
+        "WaveInterferenceResult",
+        "StandingWaveResult",
+        "AcousticsDopplerResult",
+        "Bounds2D",
+        "Viewport",
+        "SceneStyle",
+        "LinePrimitive",
+        "ArrowPrimitive",
+        "PolylinePrimitive",
+        "CirclePrimitive",
+        "RectPrimitive",
+        "ArcPrimitive",
+        "TextPrimitive",
+        "ScenePrimitive",
+        "SceneLayer",
+        "LatexLabelEntry",
+        "PackageId",
+        "SceneViewport",
+        "SceneMetadataValue",
+        "SceneLayerBase",
+        "SceneIR",
+        "SceneBuilderOptions",
+        "RenderOptions",
+        "SvgRenderOptions",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "Canvas2DContextLike",
+        "DataTable",
+        "SerializedEnvelope",
+        "CanvasLike"
+      ],
+      "symbolKinds": {
+        "Identifier": "type",
+        "AngleUnit": "type",
+        "BaseEntity": "type",
+        "Payload": "type",
+        "MathValue": "type",
+        "BigRat": "type",
+        "GlobalSetupOptions": "type",
+        "ResolvedGlobalSetup": "type",
+        "ErrorCode": "type",
+        "ErrorDetails": "type",
+        "ThemeId": "type",
+        "ThemeMeta": "type",
+        "ThemeSlots": "type",
+        "ThemeSpec": "type",
+        "Vec2": "type",
+        "Vec3": "type",
+        "ForceCategory": "type",
+        "ForceVectorEntity": "type",
+        "BodyEntity": "type",
+        "RigidShapeKind": "type",
+        "RigidBodyEntity": "type",
+        "SpringEntity": "type",
+        "InclinedPlaneEntity": "type",
+        "MechanicalSystemTopology": "type",
+        "MechanicalSystemEntity": "type",
+        "HarmonicOscillatorEntity": "type",
+        "MechanicalWaveEntity": "type",
+        "UnitConversionResult": "type",
+        "ForceSumResult": "type",
+        "ForceDecompositionResult": "type",
+        "MomentOfInertiaResult": "type",
+        "LinearMotionSample": "type",
+        "LinearMotionResult": "type",
+        "FreeFallResult": "type",
+        "ProjectilePoint": "type",
+        "ProjectileMotionResult": "type",
+        "RelativeVelocityResult": "type",
+        "CircularMotionResult": "type",
+        "NewtonSecondLawResult": "type",
+        "FrictionResult": "type",
+        "HookeSpringResult": "type",
+        "GravitationResult": "type",
+        "InclinedPlaneResult": "type",
+        "PulleySystemResult": "type",
+        "CentripetalDynamicsResult": "type",
+        "NonInertialFrameResult": "type",
+        "MechanicalWorkResult": "type",
+        "EnergyConservationResult": "type",
+        "ImpulseMomentumResult": "type",
+        "Collision1DResult": "type",
+        "Collision2DResult": "type",
+        "RecoilExplosionResult": "type",
+        "TorqueResult": "type",
+        "RigidEquilibriumResult": "type",
+        "RotationalDynamicsResult": "type",
+        "HarmonicSample": "type",
+        "HarmonicMotionResult": "type",
+        "HarmonicSuperpositionResult": "type",
+        "PendulumSystemResult": "type",
+        "DampedForcedResult": "type",
+        "MechanicalWaveResult": "type",
+        "WaveInterferenceResult": "type",
+        "StandingWaveResult": "type",
+        "AcousticsDopplerResult": "type",
+        "Bounds2D": "type",
+        "Viewport": "type",
+        "SceneStyle": "type",
+        "LinePrimitive": "type",
+        "ArrowPrimitive": "type",
+        "PolylinePrimitive": "type",
+        "CirclePrimitive": "type",
+        "RectPrimitive": "type",
+        "ArcPrimitive": "type",
+        "TextPrimitive": "type",
+        "ScenePrimitive": "type",
+        "SceneLayer": "type",
+        "LatexLabelEntry": "type",
+        "PackageId": "type",
+        "SceneViewport": "type",
+        "SceneMetadataValue": "type",
+        "SceneLayerBase": "type",
+        "SceneIR": "type",
+        "SceneBuilderOptions": "type",
+        "RenderOptions": "type",
+        "SvgRenderOptions": "type",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "Canvas2DContextLike": "type",
+        "DataTable": "type",
+        "SerializedEnvelope": "type",
+        "CanvasLike": "type"
+      },
+      "signatures": {
+        "Identifier": [
+          {
+            "signature": "string"
+          }
+        ],
+        "AngleUnit": [
+          {
+            "signature": "AngleUnit"
+          }
+        ],
+        "BaseEntity": [
+          {
+            "signature": "BaseEntity<K>"
+          }
+        ],
+        "Payload": [
+          {
+            "signature": "Readonly<{ readonly kind: K; } & T>"
+          }
+        ],
+        "MathValue": [
+          {
+            "signature": "MathValue"
+          }
+        ],
+        "BigRat": [
+          {
+            "signature": "BigRat"
+          }
+        ],
+        "GlobalSetupOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "ResolvedGlobalSetup": [
+          {
+            "signature": "ResolvedGlobalSetup"
+          }
+        ],
+        "ErrorCode": [
+          {
+            "signature": "ErrorCode"
+          }
+        ],
+        "ErrorDetails": [
+          {
+            "signature": "ErrorDetails"
+          }
+        ],
+        "ThemeId": [
+          {
+            "signature": "ThemeId"
+          }
+        ],
+        "ThemeMeta": [
+          {
+            "signature": "ThemeMeta"
+          }
+        ],
+        "ThemeSlots": [
+          {
+            "signature": "ThemeSlots"
+          }
+        ],
+        "ThemeSpec": [
+          {
+            "signature": "ThemeSpec"
+          }
+        ],
+        "Vec2": [
+          {
+            "signature": "Vec2"
+          }
+        ],
+        "Vec3": [
+          {
+            "signature": "Vec3"
+          }
+        ],
+        "ForceCategory": [
+          {
+            "signature": "ForceCategory"
+          }
+        ],
+        "ForceVectorEntity": [
+          {
+            "signature": "ForceVectorEntity"
+          }
+        ],
+        "BodyEntity": [
+          {
+            "signature": "BodyEntity"
+          }
+        ],
+        "RigidShapeKind": [
+          {
+            "signature": "RigidShapeKind"
+          }
+        ],
+        "RigidBodyEntity": [
+          {
+            "signature": "RigidBodyEntity"
+          }
+        ],
+        "SpringEntity": [
+          {
+            "signature": "SpringEntity"
+          }
+        ],
+        "InclinedPlaneEntity": [
+          {
+            "signature": "InclinedPlaneEntity"
+          }
+        ],
+        "MechanicalSystemTopology": [
+          {
+            "signature": "MechanicalSystemTopology"
+          }
+        ],
+        "MechanicalSystemEntity": [
+          {
+            "signature": "MechanicalSystemEntity"
+          }
+        ],
+        "HarmonicOscillatorEntity": [
+          {
+            "signature": "HarmonicOscillatorEntity"
+          }
+        ],
+        "MechanicalWaveEntity": [
+          {
+            "signature": "MechanicalWaveEntity"
+          }
+        ],
+        "UnitConversionResult": [
+          {
+            "signature": "UnitConversionResult"
+          }
+        ],
+        "ForceSumResult": [
+          {
+            "signature": "ForceSumResult"
+          }
+        ],
+        "ForceDecompositionResult": [
+          {
+            "signature": "ForceDecompositionResult"
+          }
+        ],
+        "MomentOfInertiaResult": [
+          {
+            "signature": "MomentOfInertiaResult"
+          }
+        ],
+        "LinearMotionSample": [
+          {
+            "signature": "LinearMotionSample"
+          }
+        ],
+        "LinearMotionResult": [
+          {
+            "signature": "LinearMotionResult"
+          }
+        ],
+        "FreeFallResult": [
+          {
+            "signature": "FreeFallResult"
+          }
+        ],
+        "ProjectilePoint": [
+          {
+            "signature": "ProjectilePoint"
+          }
+        ],
+        "ProjectileMotionResult": [
+          {
+            "signature": "ProjectileMotionResult"
+          }
+        ],
+        "RelativeVelocityResult": [
+          {
+            "signature": "RelativeVelocityResult"
+          }
+        ],
+        "CircularMotionResult": [
+          {
+            "signature": "CircularMotionResult"
+          }
+        ],
+        "NewtonSecondLawResult": [
+          {
+            "signature": "NewtonSecondLawResult"
+          }
+        ],
+        "FrictionResult": [
+          {
+            "signature": "FrictionResult"
+          }
+        ],
+        "HookeSpringResult": [
+          {
+            "signature": "HookeSpringResult"
+          }
+        ],
+        "GravitationResult": [
+          {
+            "signature": "GravitationResult"
+          }
+        ],
+        "InclinedPlaneResult": [
+          {
+            "signature": "InclinedPlaneResult"
+          }
+        ],
+        "PulleySystemResult": [
+          {
+            "signature": "PulleySystemResult"
+          }
+        ],
+        "CentripetalDynamicsResult": [
+          {
+            "signature": "CentripetalDynamicsResult"
+          }
+        ],
+        "NonInertialFrameResult": [
+          {
+            "signature": "NonInertialFrameResult"
+          }
+        ],
+        "MechanicalWorkResult": [
+          {
+            "signature": "MechanicalWorkResult"
+          }
+        ],
+        "EnergyConservationResult": [
+          {
+            "signature": "EnergyConservationResult"
+          }
+        ],
+        "ImpulseMomentumResult": [
+          {
+            "signature": "ImpulseMomentumResult"
+          }
+        ],
+        "Collision1DResult": [
+          {
+            "signature": "Collision1DResult"
+          }
+        ],
+        "Collision2DResult": [
+          {
+            "signature": "Collision2DResult"
+          }
+        ],
+        "RecoilExplosionResult": [
+          {
+            "signature": "RecoilExplosionResult"
+          }
+        ],
+        "TorqueResult": [
+          {
+            "signature": "TorqueResult"
+          }
+        ],
+        "RigidEquilibriumResult": [
+          {
+            "signature": "RigidEquilibriumResult"
+          }
+        ],
+        "RotationalDynamicsResult": [
+          {
+            "signature": "RotationalDynamicsResult"
+          }
+        ],
+        "HarmonicSample": [
+          {
+            "signature": "HarmonicSample"
+          }
+        ],
+        "HarmonicMotionResult": [
+          {
+            "signature": "HarmonicMotionResult"
+          }
+        ],
+        "HarmonicSuperpositionResult": [
+          {
+            "signature": "HarmonicSuperpositionResult"
+          }
+        ],
+        "PendulumSystemResult": [
+          {
+            "signature": "PendulumSystemResult"
+          }
+        ],
+        "DampedForcedResult": [
+          {
+            "signature": "DampedForcedResult"
+          }
+        ],
+        "MechanicalWaveResult": [
+          {
+            "signature": "MechanicalWaveResult"
+          }
+        ],
+        "WaveInterferenceResult": [
+          {
+            "signature": "WaveInterferenceResult"
+          }
+        ],
+        "StandingWaveResult": [
+          {
+            "signature": "StandingWaveResult"
+          }
+        ],
+        "AcousticsDopplerResult": [
+          {
+            "signature": "AcousticsDopplerResult"
+          }
+        ],
+        "Bounds2D": [
+          {
+            "signature": "Bounds2D"
+          }
+        ],
+        "Viewport": [
+          {
+            "signature": "Viewport"
+          }
+        ],
+        "SceneStyle": [
+          {
+            "signature": "SceneStyle"
+          }
+        ],
+        "LinePrimitive": [
+          {
+            "signature": "LinePrimitive"
+          }
+        ],
+        "ArrowPrimitive": [
+          {
+            "signature": "ArrowPrimitive"
+          }
+        ],
+        "PolylinePrimitive": [
+          {
+            "signature": "PolylinePrimitive"
+          }
+        ],
+        "CirclePrimitive": [
+          {
+            "signature": "CirclePrimitive"
+          }
+        ],
+        "RectPrimitive": [
+          {
+            "signature": "RectPrimitive"
+          }
+        ],
+        "ArcPrimitive": [
+          {
+            "signature": "ArcPrimitive"
+          }
+        ],
+        "TextPrimitive": [
+          {
+            "signature": "TextPrimitive"
+          }
+        ],
+        "ScenePrimitive": [
+          {
+            "signature": "ScenePrimitive"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "LatexLabelEntry": [
+          {
+            "signature": "LatexLabelEntry"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "PackageId"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneBuilderOptions": [
+          {
+            "signature": "SceneBuilderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "DataTable": [
+          {
+            "signature": "DataTable"
+          }
+        ],
+        "SerializedEnvelope": [
+          {
+            "signature": "SerializedEnvelope<T>"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ]
+      }
+    }
+  }
+}

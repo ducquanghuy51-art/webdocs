@@ -1,0 +1,2479 @@
+{
+  "schemaVersion": "3.0",
+  "package": "faststats",
+  "packageId": "faststats",
+  "version": "2.0.0",
+  "generatedFrom": "package.json exports + TypeScript declaration entrypoints",
+  "totalRuntimeSymbols": 129,
+  "uniqueRuntimeSymbols": 110,
+  "contractReferences": {
+    "scene": "design-003",
+    "graphicsSubpaths": [
+      "./ir",
+      "./svg",
+      "./canvas"
+    ],
+    "schemaVersion": 1
+  },
+  "subpaths": {
+    ".": {
+      "declaration": "dist/index.d.ts",
+      "symbols": [
+        "VERSION",
+        "VERSION_DATE",
+        "requireVersion",
+        "configureGlobal",
+        "getGlobalSetup",
+        "FastStatsContext",
+        "createContext",
+        "defaultContext",
+        "DEFAULT_META",
+        "EPSILON",
+        "createDataset",
+        "createEmptyDataset",
+        "createRaw",
+        "createFreq",
+        "createGrouped",
+        "createCategorical",
+        "createBivariate",
+        "createContingency",
+        "createSeries",
+        "createMultiSeries",
+        "createRV",
+        "createDistribution",
+        "transformDataset",
+        "filterDataset",
+        "sortDataset",
+        "sliceDataset",
+        "mergeDatasets",
+        "rebinDataset",
+        "trimDataset",
+        "expandToRaw",
+        "extractSlice",
+        "convolveRV",
+        "setMeta",
+        "getMeta",
+        "isValidDataset",
+        "isDatasetType",
+        "isCompatible",
+        "formatNumber",
+        "DatasetMeta",
+        "DatasetOptions",
+        "RawDataset",
+        "FreqEntry",
+        "FreqDataset",
+        "GroupedBin",
+        "GroupedDataset",
+        "CategoryEntry",
+        "CategoricalDataset",
+        "BivariatePoint",
+        "BivariateDataset",
+        "ContingencyInput",
+        "ContingencyDataset",
+        "SeriesPoint",
+        "SeriesDataset",
+        "NamedSeries",
+        "MultiSeriesDataset",
+        "RVOutcome",
+        "RVDataset",
+        "Dataset",
+        "DistributionKind",
+        "FormatNumberOptions",
+        "statSummary",
+        "statN",
+        "statMean",
+        "statMedian",
+        "statMode",
+        "statRange",
+        "statVariance",
+        "statStdDev",
+        "statSEM",
+        "statCV",
+        "statMAD",
+        "statQuantile",
+        "statIQR",
+        "statSkewness",
+        "statKurtosis",
+        "statBinAt",
+        "evalMathExpr",
+        "formatSymbolicSteps",
+        "statOutliers",
+        "statCovariance",
+        "statCorrelation",
+        "statRegression",
+        "statChiSquare",
+        "statProb",
+        "statClassicalProb",
+        "statCombinatorics",
+        "statConditionalProb",
+        "statContinuousDist",
+        "statEmpiricalProb",
+        "statExpected",
+        "statGrowth",
+        "statHypothesisTest",
+        "statInference",
+        "statJointRV",
+        "statMarkovChain",
+        "statMonteCarlo",
+        "statProbBound",
+        "statProbabilityTree",
+        "statStochastic",
+        "ComputeOptions",
+        "VarianceOptions",
+        "MADOptions",
+        "OutlierOptions",
+        "CorrelationOptions",
+        "StatSummaryResult",
+        "BinMatch",
+        "SymbolicStepsResult",
+        "OutliersResult",
+        "RegressionResult",
+        "ChiSquareResult",
+        "ProbCondition",
+        "ClassicalEventInput",
+        "ClassicalProbResult",
+        "CombinatoricsOp",
+        "CombinatoricsResult",
+        "ConditionalProbInput",
+        "ConditionalProbResult",
+        "ContinuousDistKind",
+        "ContinuousDistQuery",
+        "ContinuousDistResult",
+        "EmpiricalSimulationInput",
+        "EmpiricalProbResult",
+        "GrowthResult",
+        "HypothesisTestKind",
+        "HypothesisTestOptions",
+        "InferenceMode",
+        "InferenceResult",
+        "JointRVInput",
+        "JointRVResult",
+        "MarkovChainOptions",
+        "MarkovChainResult",
+        "MonteCarloInput",
+        "MonteCarloResult",
+        "ProbBoundInput",
+        "ProbBoundResult",
+        "ProbTreeNode",
+        "ProbTreePath",
+        "ProbabilityTreeResult",
+        "RegressionOptions",
+        "StochasticMode",
+        "StochasticResult",
+        "buildScene",
+        "createSceneBuilder",
+        "chartLayer",
+        "fitViewport",
+        "niceTicks",
+        "toViewportPoint",
+        "axesLayer",
+        "legendLayer",
+        "hitTestScene",
+        "getSceneLatexLabels",
+        "ChartKind",
+        "BuildSceneInput",
+        "SceneBuilder",
+        "encodeJson",
+        "decodeJson",
+        "exportTable",
+        "exportDelimited",
+        "exportForPlotEngine",
+        "PlotEngineExportOptions",
+        "PlotEnginePayload",
+        "FastStatsError",
+        "FASTSTATS_ERROR_CODES",
+        "isFastStatsError",
+        "isFastStatsErrorCode",
+        "Identifier",
+        "CoreEntityKind",
+        "BaseEntity",
+        "Payload",
+        "MathValue",
+        "BigRat",
+        "AbortSignalLike",
+        "ErrorCode",
+        "ErrorDetails",
+        "GlobalSetupOptions",
+        "ContextOptions",
+        "ContextSettings",
+        "ContextStore",
+        "Stroke",
+        "ThemeSlot",
+        "ThemeMeta",
+        "ThemeSlots",
+        "ThemeSpec",
+        "ThemeId",
+        "Point2D",
+        "Bounds",
+        "TickSet",
+        "ViewportOptions",
+        "Viewport",
+        "LinePrimitive",
+        "PolylinePrimitive",
+        "CirclePrimitive",
+        "RectPrimitive",
+        "TextPrimitive",
+        "ScenePrimitive",
+        "Layer",
+        "PackageId",
+        "SceneViewport",
+        "SceneMetadataValue",
+        "SceneLayerBase",
+        "SceneLayer",
+        "LegendItem",
+        "SceneOptions",
+        "SceneIR",
+        "HitTestResult",
+        "LatexLabel",
+        "RenderOptions",
+        "SvgRenderOptions",
+        "Canvas2DContextLike",
+        "CanvasLike",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "Table",
+        "TableOptions",
+        "DelimitedOptions"
+      ],
+      "symbolKinds": {
+        "VERSION": "const",
+        "VERSION_DATE": "const",
+        "requireVersion": "function",
+        "configureGlobal": "function",
+        "getGlobalSetup": "function",
+        "FastStatsContext": "class",
+        "createContext": "function",
+        "defaultContext": "const",
+        "DEFAULT_META": "const",
+        "EPSILON": "const",
+        "createDataset": "function",
+        "createEmptyDataset": "function",
+        "createRaw": "function",
+        "createFreq": "function",
+        "createGrouped": "function",
+        "createCategorical": "function",
+        "createBivariate": "function",
+        "createContingency": "function",
+        "createSeries": "function",
+        "createMultiSeries": "function",
+        "createRV": "function",
+        "createDistribution": "function",
+        "transformDataset": "function",
+        "filterDataset": "function",
+        "sortDataset": "function",
+        "sliceDataset": "function",
+        "mergeDatasets": "function",
+        "rebinDataset": "function",
+        "trimDataset": "function",
+        "expandToRaw": "function",
+        "extractSlice": "function",
+        "convolveRV": "function",
+        "setMeta": "function",
+        "getMeta": "function",
+        "isValidDataset": "function",
+        "isDatasetType": "function",
+        "isCompatible": "function",
+        "formatNumber": "function",
+        "DatasetMeta": "type",
+        "DatasetOptions": "type",
+        "RawDataset": "type",
+        "FreqEntry": "type",
+        "FreqDataset": "type",
+        "GroupedBin": "type",
+        "GroupedDataset": "type",
+        "CategoryEntry": "type",
+        "CategoricalDataset": "type",
+        "BivariatePoint": "type",
+        "BivariateDataset": "type",
+        "ContingencyInput": "type",
+        "ContingencyDataset": "type",
+        "SeriesPoint": "type",
+        "SeriesDataset": "type",
+        "NamedSeries": "type",
+        "MultiSeriesDataset": "type",
+        "RVOutcome": "type",
+        "RVDataset": "type",
+        "Dataset": "type",
+        "DistributionKind": "type",
+        "FormatNumberOptions": "type",
+        "statSummary": "function",
+        "statN": "function",
+        "statMean": "function",
+        "statMedian": "function",
+        "statMode": "function",
+        "statRange": "function",
+        "statVariance": "function",
+        "statStdDev": "function",
+        "statSEM": "function",
+        "statCV": "function",
+        "statMAD": "function",
+        "statQuantile": "function",
+        "statIQR": "function",
+        "statSkewness": "function",
+        "statKurtosis": "function",
+        "statBinAt": "function",
+        "evalMathExpr": "function",
+        "formatSymbolicSteps": "function",
+        "statOutliers": "function",
+        "statCovariance": "function",
+        "statCorrelation": "function",
+        "statRegression": "function",
+        "statChiSquare": "function",
+        "statProb": "function",
+        "statClassicalProb": "function",
+        "statCombinatorics": "function",
+        "statConditionalProb": "function",
+        "statContinuousDist": "function",
+        "statEmpiricalProb": "function",
+        "statExpected": "function",
+        "statGrowth": "function",
+        "statHypothesisTest": "function",
+        "statInference": "function",
+        "statJointRV": "function",
+        "statMarkovChain": "function",
+        "statMonteCarlo": "function",
+        "statProbBound": "function",
+        "statProbabilityTree": "function",
+        "statStochastic": "function",
+        "ComputeOptions": "type",
+        "VarianceOptions": "type",
+        "MADOptions": "type",
+        "OutlierOptions": "type",
+        "CorrelationOptions": "type",
+        "StatSummaryResult": "type",
+        "BinMatch": "type",
+        "SymbolicStepsResult": "type",
+        "OutliersResult": "type",
+        "RegressionResult": "type",
+        "ChiSquareResult": "type",
+        "ProbCondition": "type",
+        "ClassicalEventInput": "type",
+        "ClassicalProbResult": "type",
+        "CombinatoricsOp": "type",
+        "CombinatoricsResult": "type",
+        "ConditionalProbInput": "type",
+        "ConditionalProbResult": "type",
+        "ContinuousDistKind": "type",
+        "ContinuousDistQuery": "type",
+        "ContinuousDistResult": "type",
+        "EmpiricalSimulationInput": "type",
+        "EmpiricalProbResult": "type",
+        "GrowthResult": "type",
+        "HypothesisTestKind": "type",
+        "HypothesisTestOptions": "type",
+        "InferenceMode": "type",
+        "InferenceResult": "type",
+        "JointRVInput": "type",
+        "JointRVResult": "type",
+        "MarkovChainOptions": "type",
+        "MarkovChainResult": "type",
+        "MonteCarloInput": "type",
+        "MonteCarloResult": "type",
+        "ProbBoundInput": "type",
+        "ProbBoundResult": "type",
+        "ProbTreeNode": "type",
+        "ProbTreePath": "type",
+        "ProbabilityTreeResult": "type",
+        "RegressionOptions": "type",
+        "StochasticMode": "type",
+        "StochasticResult": "type",
+        "buildScene": "function",
+        "createSceneBuilder": "function",
+        "chartLayer": "function",
+        "fitViewport": "function",
+        "niceTicks": "function",
+        "toViewportPoint": "function",
+        "axesLayer": "function",
+        "legendLayer": "function",
+        "hitTestScene": "function",
+        "getSceneLatexLabels": "function",
+        "ChartKind": "type",
+        "BuildSceneInput": "type",
+        "SceneBuilder": "type",
+        "encodeJson": "function",
+        "decodeJson": "function",
+        "exportTable": "function",
+        "exportDelimited": "function",
+        "exportForPlotEngine": "function",
+        "PlotEngineExportOptions": "type",
+        "PlotEnginePayload": "type",
+        "FastStatsError": "class",
+        "FASTSTATS_ERROR_CODES": "const",
+        "isFastStatsError": "function",
+        "isFastStatsErrorCode": "function",
+        "Identifier": "type",
+        "CoreEntityKind": "type",
+        "BaseEntity": "type",
+        "Payload": "type",
+        "MathValue": "type",
+        "BigRat": "type",
+        "AbortSignalLike": "type",
+        "ErrorCode": "type",
+        "ErrorDetails": "type",
+        "GlobalSetupOptions": "type",
+        "ContextOptions": "type",
+        "ContextSettings": "type",
+        "ContextStore": "type",
+        "Stroke": "type",
+        "ThemeSlot": "type",
+        "ThemeMeta": "type",
+        "ThemeSlots": "type",
+        "ThemeSpec": "type",
+        "ThemeId": "type",
+        "Point2D": "type",
+        "Bounds": "type",
+        "TickSet": "type",
+        "ViewportOptions": "type",
+        "Viewport": "type",
+        "LinePrimitive": "type",
+        "PolylinePrimitive": "type",
+        "CirclePrimitive": "type",
+        "RectPrimitive": "type",
+        "TextPrimitive": "type",
+        "ScenePrimitive": "type",
+        "Layer": "type",
+        "PackageId": "type",
+        "SceneViewport": "type",
+        "SceneMetadataValue": "type",
+        "SceneLayerBase": "type",
+        "SceneLayer": "type",
+        "LegendItem": "type",
+        "SceneOptions": "type",
+        "SceneIR": "type",
+        "HitTestResult": "type",
+        "LatexLabel": "type",
+        "RenderOptions": "type",
+        "SvgRenderOptions": "type",
+        "Canvas2DContextLike": "type",
+        "CanvasLike": "type",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "Table": "type",
+        "TableOptions": "type",
+        "DelimitedOptions": "type"
+      },
+      "signatures": {
+        "VERSION": [
+          {
+            "signature": "\"2.0.0\""
+          }
+        ],
+        "VERSION_DATE": [
+          {
+            "signature": "\"2026-12-05\""
+          }
+        ],
+        "requireVersion": [
+          {
+            "signature": "(minVersion: string): void",
+            "returnType": "void"
+          }
+        ],
+        "configureGlobal": [
+          {
+            "signature": "(options: GlobalSetupOptions): ContextSettings",
+            "returnType": "ContextSettings"
+          }
+        ],
+        "getGlobalSetup": [
+          {
+            "signature": "(): ContextSettings",
+            "returnType": "ContextSettings"
+          }
+        ],
+        "FastStatsContext": [
+          {
+            "signature": "typeof FastStatsContext"
+          }
+        ],
+        "createContext": [
+          {
+            "signature": "<T extends BaseEntity<CoreEntityKind> = BaseEntity<CoreEntityKind>>(options?: ContextOptions): FastStatsContext<T>",
+            "returnType": "FastStatsContext<T>"
+          }
+        ],
+        "defaultContext": [
+          {
+            "signature": "FastStatsContext<BaseEntity<CoreEntityKind>>"
+          }
+        ],
+        "DEFAULT_META": [
+          {
+            "signature": "Readonly<{ title: string; unit: string; source: string; locale: \"vi\" | \"en\"; precision: number; }>"
+          }
+        ],
+        "EPSILON": [
+          {
+            "signature": "1e-12"
+          }
+        ],
+        "createDataset": [
+          {
+            "signature": "(kind: CoreEntityKind, id: Identifier, data: unknown, options?: DatasetOptions): Dataset",
+            "returnType": "Dataset"
+          }
+        ],
+        "createEmptyDataset": [
+          {
+            "signature": "(id: Identifier, kind?: CoreEntityKind, options?: DatasetOptions): Dataset",
+            "returnType": "Dataset"
+          }
+        ],
+        "createRaw": [
+          {
+            "signature": "(id: Identifier, values: readonly number[], options?: DatasetOptions): RawDataset",
+            "returnType": "RawDataset"
+          },
+          {
+            "signature": "(values: readonly number[], options?: DatasetOptions): RawDataset",
+            "returnType": "RawDataset"
+          }
+        ],
+        "createFreq": [
+          {
+            "signature": "(id: Identifier, entries: readonly FreqEntry[], options?: DatasetOptions): FreqDataset",
+            "returnType": "FreqDataset"
+          },
+          {
+            "signature": "(entries: readonly FreqEntry[], options?: DatasetOptions): FreqDataset",
+            "returnType": "FreqDataset"
+          }
+        ],
+        "createGrouped": [
+          {
+            "signature": "(id: Identifier, bins: readonly GroupedBin[], options?: DatasetOptions): GroupedDataset",
+            "returnType": "GroupedDataset"
+          },
+          {
+            "signature": "(bins: readonly GroupedBin[], options?: DatasetOptions): GroupedDataset",
+            "returnType": "GroupedDataset"
+          }
+        ],
+        "createCategorical": [
+          {
+            "signature": "(id: Identifier, categories: readonly CategoryEntry[], options?: DatasetOptions): CategoricalDataset",
+            "returnType": "CategoricalDataset"
+          },
+          {
+            "signature": "(categories: readonly CategoryEntry[], options?: DatasetOptions): CategoricalDataset",
+            "returnType": "CategoricalDataset"
+          }
+        ],
+        "createBivariate": [
+          {
+            "signature": "(id: Identifier, points: readonly BivariatePoint[], options?: DatasetOptions): BivariateDataset",
+            "returnType": "BivariateDataset"
+          },
+          {
+            "signature": "(points: readonly BivariatePoint[], options?: DatasetOptions): BivariateDataset",
+            "returnType": "BivariateDataset"
+          }
+        ],
+        "createContingency": [
+          {
+            "signature": "(id: Identifier, rowLabels: readonly string[], colLabels: readonly string[], matrix: readonly (readonly number[])[], options?: DatasetOptions): ContingencyDataset",
+            "returnType": "ContingencyDataset"
+          },
+          {
+            "signature": "(id: Identifier, input: ContingencyInput, options?: DatasetOptions): ContingencyDataset",
+            "returnType": "ContingencyDataset"
+          },
+          {
+            "signature": "(input: ContingencyInput, options?: DatasetOptions): ContingencyDataset",
+            "returnType": "ContingencyDataset"
+          }
+        ],
+        "createSeries": [
+          {
+            "signature": "(id: Identifier, points: readonly SeriesPoint[], options?: DatasetOptions): SeriesDataset",
+            "returnType": "SeriesDataset"
+          },
+          {
+            "signature": "(points: readonly SeriesPoint[], options?: DatasetOptions): SeriesDataset",
+            "returnType": "SeriesDataset"
+          }
+        ],
+        "createMultiSeries": [
+          {
+            "signature": "(id: Identifier, series: readonly NamedSeries[], options?: DatasetOptions): MultiSeriesDataset",
+            "returnType": "MultiSeriesDataset"
+          },
+          {
+            "signature": "(series: readonly NamedSeries[], options?: DatasetOptions): MultiSeriesDataset",
+            "returnType": "MultiSeriesDataset"
+          }
+        ],
+        "createRV": [
+          {
+            "signature": "(id: Identifier, outcomes: readonly RVOutcome[], options?: DatasetOptions): RVDataset",
+            "returnType": "RVDataset"
+          },
+          {
+            "signature": "(outcomes: readonly RVOutcome[], options?: DatasetOptions): RVDataset",
+            "returnType": "RVDataset"
+          }
+        ],
+        "createDistribution": [
+          {
+            "signature": "(id: Identifier, dist: DistributionKind, params: Readonly<Record<string, number>>, options?: DatasetOptions): RVDataset",
+            "returnType": "RVDataset"
+          },
+          {
+            "signature": "(dist: DistributionKind, params: Readonly<Record<string, number>>, options?: DatasetOptions): RVDataset",
+            "returnType": "RVDataset"
+          }
+        ],
+        "transformDataset": [
+          {
+            "signature": "<T extends Dataset>(ds: T, fn: (value: number, index: number) => number, options?: DatasetOptions): T",
+            "returnType": "T"
+          }
+        ],
+        "filterDataset": [
+          {
+            "signature": "<T extends Dataset>(ds: T, predicate: (item: never, index: number) => boolean, options?: DatasetOptions & { readonly renormalize?: boolean; }): T",
+            "returnType": "T"
+          }
+        ],
+        "sortDataset": [
+          {
+            "signature": "<T extends Dataset>(ds: T, order?: \"asc\" | \"desc\", options?: DatasetOptions): T",
+            "returnType": "T"
+          }
+        ],
+        "sliceDataset": [
+          {
+            "signature": "<T extends Dataset>(ds: T, start: number, end?: number, options?: DatasetOptions): T",
+            "returnType": "T"
+          }
+        ],
+        "mergeDatasets": [
+          {
+            "signature": "<T extends Dataset>(id: Identifier, a: T, b: T, options?: DatasetOptions): T",
+            "returnType": "T"
+          },
+          {
+            "signature": "<T extends Dataset>(a: T, b: T, options?: DatasetOptions): T",
+            "returnType": "T"
+          }
+        ],
+        "rebinDataset": [
+          {
+            "signature": "(ds: RawDataset | FreqDataset | GroupedDataset, binCountOrEdges: number | readonly number[], options?: DatasetOptions): GroupedDataset",
+            "returnType": "GroupedDataset"
+          }
+        ],
+        "trimDataset": [
+          {
+            "signature": "(ds: RawDataset | FreqDataset, proportion?: number, options?: DatasetOptions): RawDataset",
+            "returnType": "RawDataset"
+          }
+        ],
+        "expandToRaw": [
+          {
+            "signature": "(ds: RawDataset | FreqDataset | GroupedDataset, options?: DatasetOptions): RawDataset",
+            "returnType": "RawDataset"
+          }
+        ],
+        "extractSlice": [
+          {
+            "signature": "(ds: Dataset, selector: string | number, options?: DatasetOptions): RawDataset",
+            "returnType": "RawDataset"
+          }
+        ],
+        "convolveRV": [
+          {
+            "signature": "(id: Identifier, a: RVDataset, b: RVDataset, options?: DatasetOptions): RVDataset",
+            "returnType": "RVDataset"
+          },
+          {
+            "signature": "(a: RVDataset, b: RVDataset, options?: DatasetOptions): RVDataset",
+            "returnType": "RVDataset"
+          }
+        ],
+        "setMeta": [
+          {
+            "signature": "<T extends Dataset>(ds: T, patch: DatasetMeta): T",
+            "returnType": "T"
+          }
+        ],
+        "getMeta": [
+          {
+            "signature": "(ds: Dataset): Readonly<DatasetMeta>",
+            "returnType": "Readonly<DatasetMeta>"
+          },
+          {
+            "signature": "(ds: Dataset, key: string): string | number | boolean | bigint | object | null | undefined",
+            "returnType": "string | number | bigint | boolean | object | null | undefined"
+          }
+        ],
+        "isValidDataset": [
+          {
+            "signature": "(value: unknown): value is Dataset",
+            "returnType": "boolean"
+          }
+        ],
+        "isDatasetType": [
+          {
+            "signature": "<K extends CoreEntityKind>(value: unknown, kind: K): value is Extract<Dataset, { kind: K; }>",
+            "returnType": "boolean"
+          }
+        ],
+        "isCompatible": [
+          {
+            "signature": "(a: Dataset, b: Dataset): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "formatNumber": [
+          {
+            "signature": "(value: number, options?: FormatNumberOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "DatasetMeta": [
+          {
+            "signature": "DatasetMeta"
+          }
+        ],
+        "DatasetOptions": [
+          {
+            "signature": "DatasetOptions"
+          }
+        ],
+        "RawDataset": [
+          {
+            "signature": "RawDataset"
+          }
+        ],
+        "FreqEntry": [
+          {
+            "signature": "FreqEntry"
+          }
+        ],
+        "FreqDataset": [
+          {
+            "signature": "FreqDataset"
+          }
+        ],
+        "GroupedBin": [
+          {
+            "signature": "GroupedBin"
+          }
+        ],
+        "GroupedDataset": [
+          {
+            "signature": "GroupedDataset"
+          }
+        ],
+        "CategoryEntry": [
+          {
+            "signature": "CategoryEntry"
+          }
+        ],
+        "CategoricalDataset": [
+          {
+            "signature": "CategoricalDataset"
+          }
+        ],
+        "BivariatePoint": [
+          {
+            "signature": "BivariatePoint"
+          }
+        ],
+        "BivariateDataset": [
+          {
+            "signature": "BivariateDataset"
+          }
+        ],
+        "ContingencyInput": [
+          {
+            "signature": "ContingencyInput"
+          }
+        ],
+        "ContingencyDataset": [
+          {
+            "signature": "ContingencyDataset"
+          }
+        ],
+        "SeriesPoint": [
+          {
+            "signature": "SeriesPoint"
+          }
+        ],
+        "SeriesDataset": [
+          {
+            "signature": "SeriesDataset"
+          }
+        ],
+        "NamedSeries": [
+          {
+            "signature": "NamedSeries"
+          }
+        ],
+        "MultiSeriesDataset": [
+          {
+            "signature": "MultiSeriesDataset"
+          }
+        ],
+        "RVOutcome": [
+          {
+            "signature": "RVOutcome"
+          }
+        ],
+        "RVDataset": [
+          {
+            "signature": "RVDataset"
+          }
+        ],
+        "Dataset": [
+          {
+            "signature": "Dataset"
+          }
+        ],
+        "DistributionKind": [
+          {
+            "signature": "DistributionKind"
+          }
+        ],
+        "FormatNumberOptions": [
+          {
+            "signature": "FormatNumberOptions"
+          }
+        ],
+        "statSummary": [
+          {
+            "signature": "(ds: Dataset, options?: VarianceOptions): StatSummaryResult",
+            "returnType": "StatSummaryResult"
+          }
+        ],
+        "statN": [
+          {
+            "signature": "(ds: Dataset, options?: ComputeOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statMean": [
+          {
+            "signature": "(ds: Dataset, options?: ComputeOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statMedian": [
+          {
+            "signature": "(ds: Dataset, options?: ComputeOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statMode": [
+          {
+            "signature": "(ds: Dataset, options?: ComputeOptions): readonly number[]",
+            "returnType": "readonly number[]"
+          }
+        ],
+        "statRange": [
+          {
+            "signature": "(ds: Dataset, options?: ComputeOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statVariance": [
+          {
+            "signature": "(ds: Dataset, options?: VarianceOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statStdDev": [
+          {
+            "signature": "(ds: Dataset, options?: VarianceOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statSEM": [
+          {
+            "signature": "(ds: Dataset, options?: VarianceOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statCV": [
+          {
+            "signature": "(ds: Dataset, options?: VarianceOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statMAD": [
+          {
+            "signature": "(ds: Dataset, options?: MADOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statQuantile": [
+          {
+            "signature": "(ds: Dataset, p: number, options?: ComputeOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statIQR": [
+          {
+            "signature": "(ds: Dataset, options?: ComputeOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statSkewness": [
+          {
+            "signature": "(ds: Dataset, options?: VarianceOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statKurtosis": [
+          {
+            "signature": "(ds: Dataset, options?: VarianceOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statBinAt": [
+          {
+            "signature": "(ds: GroupedDataset, value: number, options?: ComputeOptions): BinMatch | null",
+            "returnType": "BinMatch | null"
+          }
+        ],
+        "evalMathExpr": [
+          {
+            "signature": "(expr: string, scope?: Readonly<Record<string, number>>): number",
+            "returnType": "number"
+          }
+        ],
+        "formatSymbolicSteps": [
+          {
+            "signature": "(operation: string, inputs: Readonly<Record<string, unknown>>, result: number | string): SymbolicStepsResult",
+            "returnType": "SymbolicStepsResult"
+          }
+        ],
+        "statOutliers": [
+          {
+            "signature": "(ds: Dataset, options?: OutlierOptions): OutliersResult",
+            "returnType": "OutliersResult"
+          }
+        ],
+        "statCovariance": [
+          {
+            "signature": "(dsOrX: BivariateDataset | SeriesDataset | RawDataset | readonly number[], yOrOpts?: RawDataset | readonly number[] | VarianceOptions, options?: VarianceOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statCorrelation": [
+          {
+            "signature": "(dsOrX: BivariateDataset | SeriesDataset | RawDataset | readonly number[], yOrOpts?: RawDataset | readonly number[] | CorrelationOptions, options?: CorrelationOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statRegression": [
+          {
+            "signature": "(ds: BivariateDataset | SeriesDataset, options?: ComputeOptions): RegressionResult",
+            "returnType": "RegressionResult"
+          },
+          {
+            "signature": "(xs: readonly (readonly number[])[] | readonly number[] | BivariateDataset | SeriesDataset, ysOrOpts?: readonly number[] | RegressionOptions, options?: RegressionOptions): RegressionResult | ExtendedRegressionResult",
+            "returnType": "RegressionResult | ExtendedRegressionResult"
+          }
+        ],
+        "statChiSquare": [
+          {
+            "signature": "(ds: ContingencyDataset, options?: ComputeOptions): ChiSquareResult",
+            "returnType": "ChiSquareResult"
+          }
+        ],
+        "statProb": [
+          {
+            "signature": "(rv: RVDataset, condition: ProbCondition, options?: ComputeOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statClassicalProb": [
+          {
+            "signature": "(sampleSpace: readonly (string | number)[] | RVDataset | number, event: ClassicalEventInput, options?: ComputeOptions): ClassicalProbResult",
+            "returnType": "ClassicalProbResult"
+          }
+        ],
+        "statCombinatorics": [
+          {
+            "signature": "(op: CombinatoricsOp, nOrCounts: number | readonly number[], k?: number): CombinatoricsResult",
+            "returnType": "CombinatoricsResult"
+          }
+        ],
+        "statConditionalProb": [
+          {
+            "signature": "(input: ConditionalProbInput, options?: ComputeOptions): ConditionalProbResult",
+            "returnType": "ConditionalProbResult"
+          }
+        ],
+        "statContinuousDist": [
+          {
+            "signature": "(dist: ContinuousDistKind, params?: Readonly<Record<string, number>>, query?: ContinuousDistQuery, options?: ComputeOptions): ContinuousDistResult",
+            "returnType": "ContinuousDistResult"
+          }
+        ],
+        "statEmpiricalProb": [
+          {
+            "signature": "(source: FreqDataset | CategoricalDataset | RawDataset | readonly (string | number | boolean)[] | EmpiricalSimulationInput, target: string | number | boolean | ((outcome: string | number | boolean) => boolean), options?: ComputeOptions): EmpiricalProbResult",
+            "returnType": "EmpiricalProbResult"
+          }
+        ],
+        "statExpected": [
+          {
+            "signature": "(rv: RVDataset, fn?: (x: number) => number, options?: ComputeOptions): number",
+            "returnType": "number"
+          }
+        ],
+        "statGrowth": [
+          {
+            "signature": "(ds: SeriesDataset | RawDataset, options?: ComputeOptions): GrowthResult",
+            "returnType": "GrowthResult"
+          }
+        ],
+        "statHypothesisTest": [
+          {
+            "signature": "(testKind: HypothesisTestKind, input: Readonly<Record<string, unknown>>, options?: HypothesisTestOptions): HypothesisTestOutput",
+            "returnType": "HypothesisTestOutput"
+          }
+        ],
+        "statInference": [
+          {
+            "signature": "(mode: InferenceMode, input: Readonly<Record<string, unknown>>, options?: ComputeOptions): InferenceResult",
+            "returnType": "InferenceResult"
+          }
+        ],
+        "statJointRV": [
+          {
+            "signature": "(input: JointRVInput, options?: ComputeOptions): JointRVResult",
+            "returnType": "JointRVResult"
+          }
+        ],
+        "statMarkovChain": [
+          {
+            "signature": "(transitionMatrix: readonly (readonly number[])[], options?: MarkovChainOptions): MarkovChainResult",
+            "returnType": "MarkovChainResult"
+          }
+        ],
+        "statMonteCarlo": [
+          {
+            "signature": "(input: MonteCarloInput, options?: ComputeOptions): MonteCarloResult",
+            "returnType": "MonteCarloResult"
+          }
+        ],
+        "statProbBound": [
+          {
+            "signature": "(input: ProbBoundInput, options?: ComputeOptions): ProbBoundResult",
+            "returnType": "ProbBoundResult"
+          }
+        ],
+        "statProbabilityTree": [
+          {
+            "signature": "(branches: readonly ProbTreeNode[], options?: ComputeOptions): ProbabilityTreeResult",
+            "returnType": "ProbabilityTreeResult"
+          }
+        ],
+        "statStochastic": [
+          {
+            "signature": "(mode: StochasticMode, input: Readonly<Record<string, unknown>>, options?: ComputeOptions): StochasticResult",
+            "returnType": "StochasticResult"
+          }
+        ],
+        "ComputeOptions": [
+          {
+            "signature": "ComputeOptions"
+          }
+        ],
+        "VarianceOptions": [
+          {
+            "signature": "VarianceOptions"
+          }
+        ],
+        "MADOptions": [
+          {
+            "signature": "MADOptions"
+          }
+        ],
+        "OutlierOptions": [
+          {
+            "signature": "OutlierOptions"
+          }
+        ],
+        "CorrelationOptions": [
+          {
+            "signature": "CorrelationOptions"
+          }
+        ],
+        "StatSummaryResult": [
+          {
+            "signature": "StatSummaryResult"
+          }
+        ],
+        "BinMatch": [
+          {
+            "signature": "BinMatch"
+          }
+        ],
+        "SymbolicStepsResult": [
+          {
+            "signature": "SymbolicStepsResult"
+          }
+        ],
+        "OutliersResult": [
+          {
+            "signature": "OutliersResult"
+          }
+        ],
+        "RegressionResult": [
+          {
+            "signature": "RegressionResult"
+          }
+        ],
+        "ChiSquareResult": [
+          {
+            "signature": "ChiSquareResult"
+          }
+        ],
+        "ProbCondition": [
+          {
+            "signature": "ProbCondition"
+          }
+        ],
+        "ClassicalEventInput": [
+          {
+            "signature": "ClassicalEventInput"
+          }
+        ],
+        "ClassicalProbResult": [
+          {
+            "signature": "ClassicalProbResult"
+          }
+        ],
+        "CombinatoricsOp": [
+          {
+            "signature": "CombinatoricsOp"
+          }
+        ],
+        "CombinatoricsResult": [
+          {
+            "signature": "CombinatoricsResult"
+          }
+        ],
+        "ConditionalProbInput": [
+          {
+            "signature": "ConditionalProbInput"
+          }
+        ],
+        "ConditionalProbResult": [
+          {
+            "signature": "ConditionalProbResult"
+          }
+        ],
+        "ContinuousDistKind": [
+          {
+            "signature": "ContinuousDistKind"
+          }
+        ],
+        "ContinuousDistQuery": [
+          {
+            "signature": "ContinuousDistQuery"
+          }
+        ],
+        "ContinuousDistResult": [
+          {
+            "signature": "ContinuousDistResult"
+          }
+        ],
+        "EmpiricalSimulationInput": [
+          {
+            "signature": "EmpiricalSimulationInput"
+          }
+        ],
+        "EmpiricalProbResult": [
+          {
+            "signature": "EmpiricalProbResult"
+          }
+        ],
+        "GrowthResult": [
+          {
+            "signature": "GrowthResult"
+          }
+        ],
+        "HypothesisTestKind": [
+          {
+            "signature": "HypothesisTestKind"
+          }
+        ],
+        "HypothesisTestOptions": [
+          {
+            "signature": "HypothesisTestOptions"
+          }
+        ],
+        "InferenceMode": [
+          {
+            "signature": "InferenceMode"
+          }
+        ],
+        "InferenceResult": [
+          {
+            "signature": "InferenceResult"
+          }
+        ],
+        "JointRVInput": [
+          {
+            "signature": "JointRVInput"
+          }
+        ],
+        "JointRVResult": [
+          {
+            "signature": "JointRVResult"
+          }
+        ],
+        "MarkovChainOptions": [
+          {
+            "signature": "MarkovChainOptions"
+          }
+        ],
+        "MarkovChainResult": [
+          {
+            "signature": "MarkovChainResult"
+          }
+        ],
+        "MonteCarloInput": [
+          {
+            "signature": "MonteCarloInput"
+          }
+        ],
+        "MonteCarloResult": [
+          {
+            "signature": "MonteCarloResult"
+          }
+        ],
+        "ProbBoundInput": [
+          {
+            "signature": "ProbBoundInput"
+          }
+        ],
+        "ProbBoundResult": [
+          {
+            "signature": "ProbBoundResult"
+          }
+        ],
+        "ProbTreeNode": [
+          {
+            "signature": "ProbTreeNode"
+          }
+        ],
+        "ProbTreePath": [
+          {
+            "signature": "ProbTreePath"
+          }
+        ],
+        "ProbabilityTreeResult": [
+          {
+            "signature": "ProbabilityTreeResult"
+          }
+        ],
+        "RegressionOptions": [
+          {
+            "signature": "RegressionOptions"
+          }
+        ],
+        "StochasticMode": [
+          {
+            "signature": "StochasticMode"
+          }
+        ],
+        "StochasticResult": [
+          {
+            "signature": "StochasticResult"
+          }
+        ],
+        "buildScene": [
+          {
+            "signature": "(input?: BuildSceneInput, options?: SceneOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "createSceneBuilder": [
+          {
+            "signature": "(options?: SceneOptions): SceneBuilder",
+            "returnType": "SceneBuilder"
+          }
+        ],
+        "chartLayer": [
+          {
+            "signature": "(ds: Dataset, kind: ChartKind, viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "fitViewport": [
+          {
+            "signature": "(boundsOrPoints: Bounds | readonly Point2D[], options?: ViewportOptions): Viewport",
+            "returnType": "Viewport"
+          }
+        ],
+        "niceTicks": [
+          {
+            "signature": "(span: readonly [number, number], count?: number): TickSet",
+            "returnType": "TickSet"
+          }
+        ],
+        "toViewportPoint": [
+          {
+            "signature": "(viewport: Viewport, pt: Point2D): Point2D",
+            "returnType": "Point2D"
+          }
+        ],
+        "axesLayer": [
+          {
+            "signature": "(viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "legendLayer": [
+          {
+            "signature": "(items: readonly LegendItem[], viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "hitTestScene": [
+          {
+            "signature": "(scene: SceneIR, pixelPoint: Point2D, tolerance?: number): HitTestResult",
+            "returnType": "HitTestResult"
+          }
+        ],
+        "getSceneLatexLabels": [
+          {
+            "signature": "(scene: SceneIR): readonly LatexLabel[]",
+            "returnType": "readonly LatexLabel[]"
+          }
+        ],
+        "ChartKind": [
+          {
+            "signature": "ChartKind"
+          }
+        ],
+        "BuildSceneInput": [
+          {
+            "signature": "BuildSceneInput"
+          }
+        ],
+        "SceneBuilder": [
+          {
+            "signature": "SceneBuilder"
+          }
+        ],
+        "encodeJson": [
+          {
+            "signature": "(target: unknown): string",
+            "returnType": "string"
+          }
+        ],
+        "decodeJson": [
+          {
+            "signature": "<T = unknown>(json: string): Readonly<T>",
+            "returnType": "Readonly<T>"
+          }
+        ],
+        "exportTable": [
+          {
+            "signature": "(records: readonly Record<string, string | number | boolean | null>[], options?: TableOptions): Table",
+            "returnType": "Table"
+          }
+        ],
+        "exportDelimited": [
+          {
+            "signature": "(tableOrRecords: Table | readonly Record<string, string | number | boolean | null>[], options?: DelimitedOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "exportForPlotEngine": [
+          {
+            "signature": "(ds: Dataset, kind: ChartKind, opts?: PlotEngineExportOptions): PlotEnginePayload",
+            "returnType": "PlotEnginePayload"
+          }
+        ],
+        "PlotEngineExportOptions": [
+          {
+            "signature": "PlotEngineExportOptions"
+          }
+        ],
+        "PlotEnginePayload": [
+          {
+            "signature": "PlotEnginePayload"
+          }
+        ],
+        "FastStatsError": [
+          {
+            "signature": "typeof FastStatsError"
+          }
+        ],
+        "FASTSTATS_ERROR_CODES": [
+          {
+            "signature": "Readonly<Record<ErrorCode, ErrorCode>>"
+          }
+        ],
+        "isFastStatsError": [
+          {
+            "signature": "(value: unknown): value is FastStatsError",
+            "returnType": "boolean"
+          }
+        ],
+        "isFastStatsErrorCode": [
+          {
+            "signature": "(value: unknown): value is ErrorCode",
+            "returnType": "boolean"
+          }
+        ],
+        "Identifier": [
+          {
+            "signature": "string"
+          }
+        ],
+        "CoreEntityKind": [
+          {
+            "signature": "CoreEntityKind"
+          }
+        ],
+        "BaseEntity": [
+          {
+            "signature": "BaseEntity<K>"
+          }
+        ],
+        "Payload": [
+          {
+            "signature": "Readonly<{ readonly kind: K; } & T>"
+          }
+        ],
+        "MathValue": [
+          {
+            "signature": "MathValue"
+          }
+        ],
+        "BigRat": [
+          {
+            "signature": "BigRat"
+          }
+        ],
+        "AbortSignalLike": [
+          {
+            "signature": "AbortSignalLike"
+          }
+        ],
+        "ErrorCode": [
+          {
+            "signature": "ErrorCode"
+          }
+        ],
+        "ErrorDetails": [
+          {
+            "signature": "Readonly<Record<string, unknown>>"
+          }
+        ],
+        "GlobalSetupOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "ContextOptions": [
+          {
+            "signature": "ContextOptions"
+          }
+        ],
+        "ContextSettings": [
+          {
+            "signature": "ContextSettings"
+          }
+        ],
+        "ContextStore": [
+          {
+            "signature": "ContextStore<T>"
+          }
+        ],
+        "Stroke": [
+          {
+            "signature": "Stroke"
+          }
+        ],
+        "ThemeSlot": [
+          {
+            "signature": "ThemeSlot"
+          }
+        ],
+        "ThemeMeta": [
+          {
+            "signature": "ThemeMeta"
+          }
+        ],
+        "ThemeSlots": [
+          {
+            "signature": "ThemeSlots"
+          }
+        ],
+        "ThemeSpec": [
+          {
+            "signature": "ThemeSpec"
+          }
+        ],
+        "ThemeId": [
+          {
+            "signature": "ThemeId"
+          }
+        ],
+        "Point2D": [
+          {
+            "signature": "Point2D"
+          }
+        ],
+        "Bounds": [
+          {
+            "signature": "Bounds"
+          }
+        ],
+        "TickSet": [
+          {
+            "signature": "TickSet"
+          }
+        ],
+        "ViewportOptions": [
+          {
+            "signature": "ViewportOptions"
+          }
+        ],
+        "Viewport": [
+          {
+            "signature": "Viewport"
+          }
+        ],
+        "LinePrimitive": [
+          {
+            "signature": "LinePrimitive"
+          }
+        ],
+        "PolylinePrimitive": [
+          {
+            "signature": "PolylinePrimitive"
+          }
+        ],
+        "CirclePrimitive": [
+          {
+            "signature": "CirclePrimitive"
+          }
+        ],
+        "RectPrimitive": [
+          {
+            "signature": "RectPrimitive"
+          }
+        ],
+        "TextPrimitive": [
+          {
+            "signature": "TextPrimitive"
+          }
+        ],
+        "ScenePrimitive": [
+          {
+            "signature": "ScenePrimitive"
+          }
+        ],
+        "Layer": [
+          {
+            "signature": "Layer"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "\"faststats\""
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "LegendItem": [
+          {
+            "signature": "LegendItem"
+          }
+        ],
+        "SceneOptions": [
+          {
+            "signature": "SceneOptions"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "HitTestResult": [
+          {
+            "signature": "HitTestResult"
+          }
+        ],
+        "LatexLabel": [
+          {
+            "signature": "LatexLabel"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "Table": [
+          {
+            "signature": "Table"
+          }
+        ],
+        "TableOptions": [
+          {
+            "signature": "TableOptions"
+          }
+        ],
+        "DelimitedOptions": [
+          {
+            "signature": "DelimitedOptions"
+          }
+        ]
+      }
+    },
+    "./ir": {
+      "declaration": "dist/ir/index.d.ts",
+      "symbols": [
+        "niceTicks",
+        "fitViewport",
+        "toViewportPoint",
+        "axesLayer",
+        "legendLayer",
+        "buildScene",
+        "createSceneBuilder",
+        "hitTestScene",
+        "getSceneLatexLabels",
+        "chartLayer",
+        "PackageId",
+        "SceneIR",
+        "SceneViewport",
+        "SceneLayer",
+        "SceneLayerBase",
+        "SceneMetadataValue",
+        "BuildSceneInput",
+        "SceneBuilder",
+        "ChartKind"
+      ],
+      "symbolKinds": {
+        "niceTicks": "function",
+        "fitViewport": "function",
+        "toViewportPoint": "function",
+        "axesLayer": "function",
+        "legendLayer": "function",
+        "buildScene": "function",
+        "createSceneBuilder": "function",
+        "hitTestScene": "function",
+        "getSceneLatexLabels": "function",
+        "chartLayer": "function",
+        "PackageId": "type",
+        "SceneIR": "type",
+        "SceneViewport": "type",
+        "SceneLayer": "type",
+        "SceneLayerBase": "type",
+        "SceneMetadataValue": "type",
+        "BuildSceneInput": "type",
+        "SceneBuilder": "type",
+        "ChartKind": "type"
+      },
+      "signatures": {
+        "niceTicks": [
+          {
+            "signature": "(span: readonly [number, number], count?: number): TickSet",
+            "returnType": "TickSet"
+          }
+        ],
+        "fitViewport": [
+          {
+            "signature": "(boundsOrPoints: Bounds | readonly Point2D[], options?: ViewportOptions): Viewport",
+            "returnType": "Viewport"
+          }
+        ],
+        "toViewportPoint": [
+          {
+            "signature": "(viewport: Viewport, pt: Point2D): Point2D",
+            "returnType": "Point2D"
+          }
+        ],
+        "axesLayer": [
+          {
+            "signature": "(viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "legendLayer": [
+          {
+            "signature": "(items: readonly LegendItem[], viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "buildScene": [
+          {
+            "signature": "(input?: BuildSceneInput, options?: SceneOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "createSceneBuilder": [
+          {
+            "signature": "(options?: SceneOptions): SceneBuilder",
+            "returnType": "SceneBuilder"
+          }
+        ],
+        "hitTestScene": [
+          {
+            "signature": "(scene: SceneIR, pixelPoint: Point2D, tolerance?: number): HitTestResult",
+            "returnType": "HitTestResult"
+          }
+        ],
+        "getSceneLatexLabels": [
+          {
+            "signature": "(scene: SceneIR): readonly LatexLabel[]",
+            "returnType": "readonly LatexLabel[]"
+          }
+        ],
+        "chartLayer": [
+          {
+            "signature": "(ds: Dataset, kind: ChartKind, viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "\"faststats\""
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "BuildSceneInput": [
+          {
+            "signature": "BuildSceneInput"
+          }
+        ],
+        "SceneBuilder": [
+          {
+            "signature": "SceneBuilder"
+          }
+        ],
+        "ChartKind": [
+          {
+            "signature": "ChartKind"
+          }
+        ]
+      }
+    },
+    "./svg": {
+      "declaration": "dist/drivers/svg/index.d.ts",
+      "symbols": [
+        "renderSvg",
+        "SvgRenderOptions",
+        "RenderOptions",
+        "SvgDriver"
+      ],
+      "symbolKinds": {
+        "renderSvg": "function",
+        "SvgRenderOptions": "type",
+        "RenderOptions": "type",
+        "SvgDriver": "class"
+      },
+      "signatures": {
+        "renderSvg": [
+          {
+            "signature": "(scene: SceneIR, options?: SvgRenderOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgDriver": [
+          {
+            "signature": "typeof SvgDriver"
+          }
+        ]
+      }
+    },
+    "./canvas": {
+      "declaration": "dist/drivers/canvas/index.d.ts",
+      "symbols": [
+        "renderCanvas",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "CanvasLike",
+        "Canvas2DContextLike",
+        "RenderOptions",
+        "CanvasDriver"
+      ],
+      "symbolKinds": {
+        "renderCanvas": "function",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "CanvasLike": "type",
+        "Canvas2DContextLike": "type",
+        "RenderOptions": "type",
+        "CanvasDriver": "class"
+      },
+      "signatures": {
+        "renderCanvas": [
+          {
+            "signature": "(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+            "returnType": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "CanvasDriver": [
+          {
+            "signature": "typeof CanvasDriver"
+          }
+        ]
+      }
+    },
+    "./themes": {
+      "declaration": "dist/themes/index.d.ts",
+      "symbols": [
+        "relativeLuminance",
+        "contrastRatio",
+        "resolveContrastSafeColor",
+        "getTheme",
+        "defineTheme",
+        "resolveTheme",
+        "withTheme",
+        "toThemeCssVars",
+        "THEME_IDS",
+        "THEMES"
+      ],
+      "symbolKinds": {
+        "relativeLuminance": "function",
+        "contrastRatio": "function",
+        "resolveContrastSafeColor": "function",
+        "getTheme": "function",
+        "defineTheme": "function",
+        "resolveTheme": "function",
+        "withTheme": "function",
+        "toThemeCssVars": "function",
+        "THEME_IDS": "const",
+        "THEMES": "const"
+      },
+      "signatures": {
+        "relativeLuminance": [
+          {
+            "signature": "(hex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "contrastRatio": [
+          {
+            "signature": "(fg: string, bg: string): number",
+            "returnType": "number"
+          }
+        ],
+        "resolveContrastSafeColor": [
+          {
+            "signature": "(preferred: string, fallback: string, background: string, minRatio?: number): string",
+            "returnType": "string"
+          }
+        ],
+        "getTheme": [
+          {
+            "signature": "(id: string): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "defineTheme": [
+          {
+            "signature": "(id: string, spec: ThemeSpec): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "resolveTheme": [
+          {
+            "signature": "(themeOrId?: string | ThemeSpec, overrides?: Partial<Omit<ThemeSpec, \"slots\">> & { readonly slots?: Partial<ThemeSpec[\"slots\"]>; }): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "withTheme": [
+          {
+            "signature": "<T>(themeOrId: string | ThemeSpec, fn: (active: ThemeSpec) => T): T",
+            "returnType": "T"
+          }
+        ],
+        "toThemeCssVars": [
+          {
+            "signature": "(themeOrId?: string | ThemeSpec): Readonly<Record<string, string>>",
+            "returnType": "Readonly<Record<string, string>>"
+          }
+        ],
+        "THEME_IDS": [
+          {
+            "signature": "readonly ThemeId[]"
+          }
+        ],
+        "THEMES": [
+          {
+            "signature": "Readonly<Record<ThemeId, ThemeSpec>>"
+          }
+        ]
+      }
+    },
+    "./errors": {
+      "declaration": "dist/errors/index.d.ts",
+      "symbols": [
+        "isFastStatsError",
+        "isFastStatsErrorCode",
+        "FASTSTATS_ERROR_CODES",
+        "FastStatsError"
+      ],
+      "symbolKinds": {
+        "isFastStatsError": "function",
+        "isFastStatsErrorCode": "function",
+        "FASTSTATS_ERROR_CODES": "const",
+        "FastStatsError": "class"
+      },
+      "signatures": {
+        "isFastStatsError": [
+          {
+            "signature": "(value: unknown): value is FastStatsError",
+            "returnType": "boolean"
+          }
+        ],
+        "isFastStatsErrorCode": [
+          {
+            "signature": "(value: unknown): value is ErrorCode",
+            "returnType": "boolean"
+          }
+        ],
+        "FASTSTATS_ERROR_CODES": [
+          {
+            "signature": "Readonly<Record<ErrorCode, ErrorCode>>"
+          }
+        ],
+        "FastStatsError": [
+          {
+            "signature": "typeof FastStatsError"
+          }
+        ]
+      }
+    },
+    "./serialization": {
+      "declaration": "dist/serialization/index.d.ts",
+      "symbols": [
+        "encodeJson",
+        "decodeJson",
+        "exportTable",
+        "exportDelimited",
+        "exportForPlotEngine",
+        "PlotEngineExportOptions",
+        "PlotEnginePayload"
+      ],
+      "symbolKinds": {
+        "encodeJson": "function",
+        "decodeJson": "function",
+        "exportTable": "function",
+        "exportDelimited": "function",
+        "exportForPlotEngine": "function",
+        "PlotEngineExportOptions": "type",
+        "PlotEnginePayload": "type"
+      },
+      "signatures": {
+        "encodeJson": [
+          {
+            "signature": "(target: unknown): string",
+            "returnType": "string"
+          }
+        ],
+        "decodeJson": [
+          {
+            "signature": "<T = unknown>(json: string): Readonly<T>",
+            "returnType": "Readonly<T>"
+          }
+        ],
+        "exportTable": [
+          {
+            "signature": "(records: readonly Record<string, string | number | boolean | null>[], options?: TableOptions): Table",
+            "returnType": "Table"
+          }
+        ],
+        "exportDelimited": [
+          {
+            "signature": "(tableOrRecords: Table | readonly Record<string, string | number | boolean | null>[], options?: DelimitedOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "exportForPlotEngine": [
+          {
+            "signature": "(ds: Dataset, kind: ChartKind, opts?: PlotEngineExportOptions): PlotEnginePayload",
+            "returnType": "PlotEnginePayload"
+          }
+        ],
+        "PlotEngineExportOptions": [
+          {
+            "signature": "PlotEngineExportOptions"
+          }
+        ],
+        "PlotEnginePayload": [
+          {
+            "signature": "PlotEnginePayload"
+          }
+        ]
+      }
+    },
+    "./types": {
+      "declaration": "dist/types/index.d.ts",
+      "symbols": [
+        "Identifier",
+        "CoreEntityKind",
+        "BaseEntity",
+        "Payload",
+        "MathValue",
+        "BigRat",
+        "AbortSignalLike",
+        "ErrorCode",
+        "ErrorDetails",
+        "GlobalSetupOptions",
+        "ContextOptions",
+        "ContextSettings",
+        "ContextStore",
+        "Stroke",
+        "ThemeSlot",
+        "ThemeMeta",
+        "ThemeSlots",
+        "ThemeSpec",
+        "ThemeId",
+        "Point2D",
+        "Bounds",
+        "TickSet",
+        "ViewportOptions",
+        "Viewport",
+        "LinePrimitive",
+        "PolylinePrimitive",
+        "CirclePrimitive",
+        "RectPrimitive",
+        "TextPrimitive",
+        "ScenePrimitive",
+        "Layer",
+        "PackageId",
+        "SceneViewport",
+        "SceneMetadataValue",
+        "SceneLayerBase",
+        "SceneLayer",
+        "LegendItem",
+        "SceneOptions",
+        "SceneIR",
+        "HitTestResult",
+        "LatexLabel",
+        "RenderOptions",
+        "SvgRenderOptions",
+        "Canvas2DContextLike",
+        "CanvasLike",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "Table",
+        "TableOptions",
+        "DelimitedOptions"
+      ],
+      "symbolKinds": {
+        "Identifier": "type",
+        "CoreEntityKind": "type",
+        "BaseEntity": "type",
+        "Payload": "type",
+        "MathValue": "type",
+        "BigRat": "type",
+        "AbortSignalLike": "type",
+        "ErrorCode": "type",
+        "ErrorDetails": "type",
+        "GlobalSetupOptions": "type",
+        "ContextOptions": "type",
+        "ContextSettings": "type",
+        "ContextStore": "type",
+        "Stroke": "type",
+        "ThemeSlot": "type",
+        "ThemeMeta": "type",
+        "ThemeSlots": "type",
+        "ThemeSpec": "type",
+        "ThemeId": "type",
+        "Point2D": "type",
+        "Bounds": "type",
+        "TickSet": "type",
+        "ViewportOptions": "type",
+        "Viewport": "type",
+        "LinePrimitive": "type",
+        "PolylinePrimitive": "type",
+        "CirclePrimitive": "type",
+        "RectPrimitive": "type",
+        "TextPrimitive": "type",
+        "ScenePrimitive": "type",
+        "Layer": "type",
+        "PackageId": "type",
+        "SceneViewport": "type",
+        "SceneMetadataValue": "type",
+        "SceneLayerBase": "type",
+        "SceneLayer": "type",
+        "LegendItem": "type",
+        "SceneOptions": "type",
+        "SceneIR": "type",
+        "HitTestResult": "type",
+        "LatexLabel": "type",
+        "RenderOptions": "type",
+        "SvgRenderOptions": "type",
+        "Canvas2DContextLike": "type",
+        "CanvasLike": "type",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "Table": "type",
+        "TableOptions": "type",
+        "DelimitedOptions": "type"
+      },
+      "signatures": {
+        "Identifier": [
+          {
+            "signature": "string"
+          }
+        ],
+        "CoreEntityKind": [
+          {
+            "signature": "CoreEntityKind"
+          }
+        ],
+        "BaseEntity": [
+          {
+            "signature": "BaseEntity<K>"
+          }
+        ],
+        "Payload": [
+          {
+            "signature": "Readonly<{ readonly kind: K; } & T>"
+          }
+        ],
+        "MathValue": [
+          {
+            "signature": "MathValue"
+          }
+        ],
+        "BigRat": [
+          {
+            "signature": "BigRat"
+          }
+        ],
+        "AbortSignalLike": [
+          {
+            "signature": "AbortSignalLike"
+          }
+        ],
+        "ErrorCode": [
+          {
+            "signature": "ErrorCode"
+          }
+        ],
+        "ErrorDetails": [
+          {
+            "signature": "Readonly<Record<string, unknown>>"
+          }
+        ],
+        "GlobalSetupOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "ContextOptions": [
+          {
+            "signature": "ContextOptions"
+          }
+        ],
+        "ContextSettings": [
+          {
+            "signature": "ContextSettings"
+          }
+        ],
+        "ContextStore": [
+          {
+            "signature": "ContextStore<T>"
+          }
+        ],
+        "Stroke": [
+          {
+            "signature": "Stroke"
+          }
+        ],
+        "ThemeSlot": [
+          {
+            "signature": "ThemeSlot"
+          }
+        ],
+        "ThemeMeta": [
+          {
+            "signature": "ThemeMeta"
+          }
+        ],
+        "ThemeSlots": [
+          {
+            "signature": "ThemeSlots"
+          }
+        ],
+        "ThemeSpec": [
+          {
+            "signature": "ThemeSpec"
+          }
+        ],
+        "ThemeId": [
+          {
+            "signature": "ThemeId"
+          }
+        ],
+        "Point2D": [
+          {
+            "signature": "Point2D"
+          }
+        ],
+        "Bounds": [
+          {
+            "signature": "Bounds"
+          }
+        ],
+        "TickSet": [
+          {
+            "signature": "TickSet"
+          }
+        ],
+        "ViewportOptions": [
+          {
+            "signature": "ViewportOptions"
+          }
+        ],
+        "Viewport": [
+          {
+            "signature": "Viewport"
+          }
+        ],
+        "LinePrimitive": [
+          {
+            "signature": "LinePrimitive"
+          }
+        ],
+        "PolylinePrimitive": [
+          {
+            "signature": "PolylinePrimitive"
+          }
+        ],
+        "CirclePrimitive": [
+          {
+            "signature": "CirclePrimitive"
+          }
+        ],
+        "RectPrimitive": [
+          {
+            "signature": "RectPrimitive"
+          }
+        ],
+        "TextPrimitive": [
+          {
+            "signature": "TextPrimitive"
+          }
+        ],
+        "ScenePrimitive": [
+          {
+            "signature": "ScenePrimitive"
+          }
+        ],
+        "Layer": [
+          {
+            "signature": "Layer"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "\"faststats\""
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "LegendItem": [
+          {
+            "signature": "LegendItem"
+          }
+        ],
+        "SceneOptions": [
+          {
+            "signature": "SceneOptions"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "HitTestResult": [
+          {
+            "signature": "HitTestResult"
+          }
+        ],
+        "LatexLabel": [
+          {
+            "signature": "LatexLabel"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "Table": [
+          {
+            "signature": "Table"
+          }
+        ],
+        "TableOptions": [
+          {
+            "signature": "TableOptions"
+          }
+        ],
+        "DelimitedOptions": [
+          {
+            "signature": "DelimitedOptions"
+          }
+        ]
+      }
+    }
+  }
+}

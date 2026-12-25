@@ -51,7 +51,7 @@ Khi phát triển, mở rộng hoặc tái cấu trúc các gói trong workspace
 Mọi thư viện hiện có (khi tái cấu trúc) và mọi thư viện mới được tạo trong workspace **BẮT BUỘC** tuân thủ mô hình kiến trúc thống nhất **Lựa chọn 1: Pure Functional + Thin Context Store** (chi tiết phân tích tại `docs/reviews/rev-020_2026-12-05_de-xuat-cac-lua-chon-thong-nhat-kien-truc-4-goi.md`):
 
 1. **Nguyên tắc cốt lõi:**
-   - **Pure Functional & Immutable-first:** Mọi hàm tạo, biến đổi, tính toán và render đều là pure function ở top-level, tree-shakable 100%, không phụ thuộc state ẩn toàn cục, trả về dữ liệu bất biến (`Object.freeze`).
+    - **Pure Functional & Immutable-first:** Mọi hàm tạo, biến đổi, tính toán và dựng SVG đều là pure function ở top-level, tree-shakable 100%, không phụ thuộc state ẩn toàn cục, trả về dữ liệu bất biến (`Object.freeze`). Canvas renderer là ngoại lệ side-effect có chủ đích duy nhất: chỉ vẽ lên target/context được truyền vào, không đọc/ghi state toàn cục và trả `CanvasRenderSummary` bất biến.
    - **Thin Context Store (`*Context`):** `createContext(options?)` chỉ đóng vai trò **kho lưu trữ theo `id` và quản lý scope**, với đúng bộ phương thức chuẩn: `set` / `register`, `get(id)`, `has(id)`, `delete(id)`, `clear()`, `list()`, `clone()`. **Không** đặt logic dựng đối tượng hay giải thuật tính toán lên method của `Context`.
 
 2. **Quy chuẩn cú pháp 6 tầng API:**
@@ -59,7 +59,7 @@ Mọi thư viện hiện có (khi tái cấu trúc) và mọi thư viện mới 
    - **Khởi tạo & Biến đổi:** Mọi thực thể đều tạo qua factory thuần `create<Entity>(...)` (nhận chuẩn `id` khi định danh); biến đổi bất biến qua `transform*`, `filter*`, `sort*`, `derive*`.
    - **Tính toán & Vị từ:** Dùng `compute*`, `solve*`, `analyze*`, `eval*` cho giải thuật/tính toán; chỉ dùng `get*` để đọc thuộc tính có sẵn; dùng `is*` cho hàm trả về `boolean`.
    - **Giao diện & Theme (`./themes`):** Đủ 3 nhóm chuẩn: `THEMES`, `THEME_IDS`, `getTheme` · `defineTheme`, `resolveTheme`, `withTheme` · `relativeLuminance`, `contrastRatio`, `resolveContrastSafeColor`, `toThemeCssVars`.
-   - **Render Pipeline 2 bước (`./svg`, `./canvas`):** Thống nhất chuỗi `buildScene(target, opts)` → `renderSvg(sceneOrTarget, opts)` / `renderCanvas(ctx2d, sceneOrTarget, opts)` (kèm `SvgDriver.render()`/`renderToString()` và `CanvasDriver.render()`).
+    - **Render Pipeline (`./svg`, `./canvas`):** Tuân thủ hợp đồng chuẩn tắc tại [`design-003`](docs/design/api/design-003_2026-12-21_sceneir-svg-canvas-contract.md): `buildScene(...) → SceneIR` rồi `renderSvg(scene, options?)` / `renderCanvas(scene, target, options?)`; class façade là `SvgDriver.renderToString()` và `CanvasDriver.render()`. Không duy trì biến thể signature hoặc method theo package.
    - **Lỗi chuẩn hóa (`./errors`):** Export `Fast<Pkg>Error`, `FAST<PKG>_ERROR_CODES`, và `isFast<Pkg>Error(value)`.
 
 3. **Quy chuẩn Phân loại Tài liệu & `JSAtlas` (7 Trụ cột):**
@@ -263,14 +263,16 @@ Mọi thư viện mới phải tổ chức theo cây thư mục chuẩn sau (l�
 
 ### 7.5. Kiến trúc Đồ họa 2 Tầng trên cùng một `Scene IR` & Đa Driver
 
+> **Hợp đồng đích mới:** Các mô tả cũ trong mục này về `kind: 'scene'`, `renderCanvas(ctx2d, scene)`, `SvgDriver.render()` và hỗ trợ shape linh hoạt đã được thay thế. Hợp đồng duy nhất là [`design-003`](docs/design/api/design-003_2026-12-21_sceneir-svg-canvas-contract.md): SceneIR envelope version 1, scene-first signatures, không legacy adapters/aliases/fallbacks.
+
 1. **Tầng 1 — Pure Pipeline (`Compute → IR → Driver`):**
    - **Bước 1 (Compute):** Các hàm `create*` / `compute*` / `solve*` tạo ra các `Payload` toán học thuần, hoàn toàn không biết đến pixel, SVG hay Canvas.
-   - **Bước 2 (Scene IR — `./ir`):**
-     - `buildScene(targetOrList, options?, ctx?)` chấp nhận **mọi thực thể cốt lõi** của thư viện (hoặc mảng thực thể) và trả về `SceneIR` bất biến (`{ kind: 'scene', viewport, layers, theme, title? }`).
+    - **Bước 2 (Scene IR — `./ir`):**
+      - `./ir` là module/subpath, không phải runtime object hay schema. `buildScene(...)` và mọi domain builder trả về đúng canonical SceneIR `{ kind: 'scene-ir', schemaVersion: 1, packageId, width, height, themeId, viewport, layers, title, metadata }` được định nghĩa tại design-003.
      - Cung cấp các hàm ghép tầng độc lập (`*Layer`: `axesLayer`, `gridLayer`, `curveLayer`, `pointLayer`, `labelLayer`, `legendLayer`, ...) và tiện ích tọa độ (`fitViewport`, `niceTicks`, `toViewportPoint`, `hitTest`).
-   - **Bước 3 (Drivers độc lập — `./svg`, `./canvas`, `./table`, `./exam`):**
-     - `renderSvg(sceneOrTarget, options?)` & `new SvgDriver(defaultOpts?).renderToString(scene)`: sinh chuỗi `<svg ...>...</svg>` thuần, chạy được trong SSR/Node không cần DOM.
-     - `renderCanvas(sceneOrTarget, canvasOrCtx2d, options?)` & `new CanvasDriver(defaultOpts?).render(scene, target)`: chấp nhận cả `CanvasLike` (`getContext('2d')`) lẫn `Canvas2DContextLike`, tự xử lý `dpr` và không làm rò rỉ trạng thái (`save`/`restore`).
+    - **Bước 3 (Drivers độc lập — `./svg`, `./canvas`, `./table`, `./exam`):**
+      - `renderSvg(scene, options?)` & `new SvgDriver(defaultOpts?).renderToString(scene, options?)`: sinh chuỗi SVG thuần; chạy được trong SSR/Node không cần DOM.
+      - `renderCanvas(scene, target, options?)` & `new CanvasDriver(defaultOpts?).render(scene, target, options?)`: nhận `CanvasLike` hoặc `Canvas2DContextLike`; chỉ thay đổi target được truyền vào và trả `CanvasRenderSummary` chuẩn.
      - `TableDriver` / `ExamDriver` (nếu có): chuyển đổi cùng `Payload` thành bảng Markdown/CSV/HTML hoặc câu hỏi/lời giải từng bước.
 2. **Tầng 2 — Fluent Builder tiện dụng (tùy chọn ở `./draw`):**
    - Nếu miền thư viện thường xuyên dựng hình theo nhiều bước tuần tự (như hình học, sơ đồ), cung cấp thêm `createFigure(ctx, opts)` ở subpath `./draw` chỉ đóng vai trò tích lũy lệnh rồi ủy quyền toàn bộ xuống cùng `SceneIR` + `SvgDriver`/`CanvasDriver` ở Tầng 1. **Cấm** viết lại logic vẽ SVG/Canvas riêng trong builder.
@@ -323,3 +325,9 @@ Trước khi báo cáo hoàn thành việc xây dựng hoặc tái cấu trúc m
 ## Làm việc cùng các dự án khác trong Web Docs
 
 Cả bốn dự án trong Web Docs (`mdx-book`, `fastdocs`, `js-compute-packages`, `js-interface-packages`) đều được sửa. Khi chuyển từ dự án này sang dự án khác, hỏi chủ dự án có cần chỉnh phần tích hợp ở dự án kia không (nêu cụ thể: sửa gì, ở file nào, vì sao); không tự sửa dự án kia khi chưa được đồng ý, và khi sửa thì theo `AGENTS.md` của dự án đó.
+
+---
+
+## 9. Quy tắc Thứ tự Hiển thị Phân nhóm trong `JSAtlas`
+
+- Toàn bộ cấu trúc 3 Khối (`Compute` / `Graphics & Output` / `SDK & Types`), tên nhóm đối tượng và **thứ tự hiển thị các nhóm trong `JSAtlas`** (`JSAtlas/scripts/sync-js-libraries.mjs` → `JSAtlas/src/data/libraries/*.ts`) **bắt buộc phải tuân theo đúng thứ tự sắp xếp đã quy định trong `../docs/guide/guide-006_2026-12-16_cac-phuong-an-phan-nhom-api-public-jsatlas.md`** (không tự ý sort A–Z làm xáo trộn thứ tự sư phạm/kỹ thuật của `guide-006`).

@@ -1,0 +1,12 @@
+id: fast-compute-showcase
+title: Minh họa Tính toán & Hình học (js-compute-packages)
+authors:
+  - Nhóm phát triển Web Docs
+description: |
+  Sách mẫu minh họa tích hợp 4 gói tính toán fastcalc, fastgeo, fastgraph và faststats
+  vào trình đọc mdx-books qua thẻ <FastFigure> và UnifiedSceneView.
+theme: modern
+chapters:
+  - ch-01-fast-compute
+preview:
+  - fast-figures-demo

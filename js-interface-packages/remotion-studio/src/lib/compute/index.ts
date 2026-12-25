@@ -1,0 +1,61 @@
+// Canonical Slot 5: Compute Bridges (4 standard dirs, 0 re-exports, 0 legacy)
+export {FastSceneView, type FastSceneViewProps} from './views/fast-scene-view';
+export {FastTableView, type FastTableViewProps} from './views/fast-table-view';
+export {resolveVideoUnifiedTheme, resolveVideoFastThemeId} from './theme/theme-mapper';
+export {computeScenePlaybackProgress} from './runtime/scene-helpers';
+export {
+  fromFastCalcVariation,
+  fromFastCalcAsymptotes,
+  fromFastCalcAsymptoteLines,
+  fromFastCalcSignTable,
+  fromFastCalcFeasibleRegion,
+  fromFastCalcOdeTrajectory,
+  fromFastCalcSeries,
+  fromFastCalcFourier,
+  fromFastStatsBoxGroup,
+  fromFastGeoPoints,
+  fromFastCalcSequencePoints,
+  fromFastCalcComplexList,
+  fromFastCalcIntervalOperation,
+  fromFastCalcLinearProgramProps,
+  fromFastCalcDistributionProps,
+  fromFastGraphEntity,
+  fromFastGraphShortestPath,
+  fromFastGraphMst,
+  fromFastGraphMaxFlow,
+  fromFastGraphMatrix,
+  fromFastStatsSummary,
+  fromFastStatsHistogram,
+  fromFastStatsProbabilityTree,
+  fromFastStatsContingency,
+  fromFastStatsHypothesis,
+  fromFastStatsInference,
+  fromFastStatsSymbolicSteps,
+  fromFastStatsOutliers,
+  fromFastStatsJointRV,
+  fromFastStatsContinuousDist,
+  fromFastStatsEmpiricalProb,
+  fromFastStatsCombinatorics,
+  fromFastStatsMarkov,
+  fromFastStatsMonteCarlo,
+  fromFastStatsGrowth,
+  fromFastCalcVariationToDomain,
+  fromFastStatsBoxToDomain,
+  buildFastGraphDijkstraScene,
+  buildFastStatsScene,
+  fromFastStatsRegressionToDomain,
+} from './engines/math';
+export {
+  buildFastMechanicsProjectileScene,
+  buildFastThermoCarnotScene,
+  buildFastEmWaveScene,
+  buildFastNuclearBohrScene,
+  fromFastNuclearBohrLevels,
+} from './engines/physics';
+export {
+  buildFastGeneralBohrScene,
+  buildFastInorganicComplexScene,
+  buildFastOrganicMoleculeScene,
+  buildFastAppliedCftScene,
+  fromFastGeneralBohrConfig,
+} from './engines/chemistry';

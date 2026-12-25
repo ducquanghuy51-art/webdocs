@@ -1,0 +1,63 @@
+{
+  "name": "remotion-studio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "src/lib/core",
+    "src/lib/layouts",
+    "src/lib/domains/*"
+  ],
+  "scripts": {
+    "dev": "vite --port=3100 --host=0.0.0.0",
+    "build": "vite build",
+    "build:libs": "node scripts/build-libs.mjs",
+    "preview": "vite preview",
+    "clean": "rm -rf dist dist-libs server.js",
+    "lint": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@remotion/player": "^4.0.548",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/katex": "^0.16.8",
+    "@vitejs/plugin-react": "^6.1.1",
+    "@webdocs/domain-visuals": "file:../domain-visuals",
+    "@webdocs/scene-renderer": "file:../scene-renderer",
+    "@webdocs/studio-shell": "file:../studio-shell",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "fastcalc": "file:../../js-compute-packages/fastcalc",
+    "fastappliedchemistry": "file:../../js-compute-packages/fastappliedchemistry",
+    "fastelectromagnetics": "file:../../js-compute-packages/fastelectromagnetics",
+    "fastgeneralchemistry": "file:../../js-compute-packages/fastgeneralchemistry",
+    "fastgeo": "file:../../js-compute-packages/fastgeo",
+    "fastgraph": "file:../../js-compute-packages/fastgraph",
+    "fastinorganicchemistry": "file:../../js-compute-packages/fastinorganicchemistry",
+    "fastmechanicdynamics": "file:../../js-compute-packages/fastmechanicdynamics",
+    "fastnuclearquantum": "file:../../js-compute-packages/fastnuclearquantum",
+    "fastorganicchemistry": "file:../../js-compute-packages/fastorganicchemistry",
+    "faststats": "file:../../js-compute-packages/faststats",
+    "fastthermodynamics": "file:../../js-compute-packages/fastthermodynamics",
+    "katex": "^0.19.1",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "remotion": "^4.0.548",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.28.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,62 @@
+export {
+  mapDomainToSvg,
+  computePolylineLength,
+  niceTickValues,
+  piTickValues,
+  formatPiLatex,
+  sampleCurveSegments,
+  clipLineToBox,
+  clipPolygonHalfPlane,
+  projectCavalier3D,
+  projectOrbit3D,
+  buildSpringCoilPath,
+  traceStreamline2D,
+  solveOdeRK4,
+  generatePolygonVertices,
+  sampleSpectralCurve,
+  computeHistogramBins,
+  binNumericValues,
+  computeQuartiles,
+  computeLinearRegression,
+  computeQuadraticRegression,
+  sampleArcLengthQuadraticBezier,
+  evaluateQuadraticBezierArc,
+} from './geometry';
+export type {
+  Point2D,
+  Point3D,
+  ProjectedPoint,
+  StreamlineBounds,
+  OdeSample,
+  SpectralPeakInput,
+  HistogramBinInput,
+  ComputedHistogramBin,
+  QuartileSummary,
+  LinearRegressionResult,
+  QuadraticRegressionResult,
+  QuadraticBezierArcPoint,
+  QuadraticBezierArcSampler,
+} from './geometry';
+export {
+  parseHexRgb,
+  parseRgbColor,
+  toRgba,
+  lerpRgbColor,
+  isBrightColor,
+  getRelativeLuminance,
+  getContrastRatio,
+  pickReadableTextColor,
+} from './colorUtils';
+export {useSvgId} from './useSvgId';
+export {
+  clampLayoutValue,
+  deriveLayoutOrientation,
+  computeLayoutScale,
+  computeTitleMeasurePx,
+  computeOpticalCenterOffsetPx,
+} from './layoutScale';
+export type {
+  LayoutScaleOrientation,
+  LayoutScaleInput,
+  LayoutScaleMetrics,
+} from './layoutScale';

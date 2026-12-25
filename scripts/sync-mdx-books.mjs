@@ -3,6 +3,7 @@
 //   node scripts/sync-mdx-books.mjs  (chỉ làm khi mã mdx-book mới hơn bản đã gắn)
 // Không đổi số phiên bản của mdx-book; không commit, không push.
 import { FASTDOCS, MDX_BOOK, STATE_FILE, fs, mdxBookFingerprint, mdxBooksIsStale, mdxBooksVersionInFastdocs, path, readJson, run } from "./common.mjs";
+import { spawnSync } from "node:child_process";
 
 export function syncMdxBooks({ force = false } = {}) {
   if (!force && !mdxBooksIsStale()) {
@@ -11,9 +12,9 @@ export function syncMdxBooks({ force = false } = {}) {
   }
   const fingerprint = mdxBookFingerprint();
   const version = readJson(path.join(MDX_BOOK, "package.json")).version;
-  console.log(`⟳ Gắn mdx-books ${version} (từ mdx-book) vào FastDocs...`);
-  if (run(MDX_BOOK, ["run", "pack:lib"], "mdx-book: đóng gói (npm run pack:lib)") !== 0) {
-    console.error("✖ Đóng gói mdx-book lỗi; FastDocs giữ nguyên bản cũ.");
+  console.log(`⟳ Gắn mdx-books ${version} (từ mdx-book-studio) vào FastDocs...`);
+  if (run(MDX_BOOK, ["run", "pack:lib"], "mdx-book-studio: đóng gói (npm run pack:lib)") !== 0) {
+    console.error("✖ Đóng gói mdx-book-studio lỗi; FastDocs giữ nguyên bản cũ.");
     return 1;
   }
   const tgz = `mdx-books-${version}.tgz`;
@@ -38,7 +39,17 @@ export function syncMdxBooks({ force = false } = {}) {
   }
   if (next !== raw) fs.writeFileSync(pkgFile, next);
 
-  if (run(FASTDOCS, ["install", "--no-audit", "--no-fund"], "fastdocs: cài lại (npm install)") !== 0) {
+  const targetPkgDir = path.join(FASTDOCS, "node_modules", "mdx-books");
+  if (fs.existsSync(targetPkgDir)) {
+    fs.rmSync(path.join(targetPkgDir, "dist"), { recursive: true, force: true });
+    const tarRes = spawnSync("tar", ["-xzf", path.join(vendor, tgz), "-C", targetPkgDir, "--strip-components=1"], {
+      stdio: "inherit",
+    });
+    if (tarRes.status !== 0) {
+      console.error("✖ Giải nén mdx-books sang fastdocs/node_modules/mdx-books lỗi.");
+      return 1;
+    }
+  } else if (run(FASTDOCS, ["install", `file:vendor/${tgz}`, "--no-package-lock", "--no-audit", "--no-fund"], "fastdocs: cài lại (npm install)") !== 0) {
     console.error("✖ Cài lại ở fastdocs lỗi.");
     return 1;
   }

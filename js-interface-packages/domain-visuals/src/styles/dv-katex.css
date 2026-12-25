@@ -1,0 +1,33 @@
+/* @webdocs/domain-visuals KaTeX styles inside SVG <foreignObject> */
+.dv-katex {
+  color: inherit;
+  line-height: 1.1;
+  overflow: visible;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.dv-katex .katex {
+  color: inherit;
+  font-size: 1em;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.dv-katex .katex-html {
+  display: inline-block;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+/* Visually-hidden guard so MathML is never exposed regardless of CSS import order */
+.dv-katex .katex-mathml {
+  position: absolute !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  height: 1px !important;
+  width: 1px !important;
+  overflow: hidden !important;
+}

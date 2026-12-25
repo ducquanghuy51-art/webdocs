@@ -1,0 +1,1715 @@
+{
+  "schemaVersion": "3.0",
+  "package": "fastelectromagnetics",
+  "packageId": "fastelectromagnetics",
+  "version": "2.0.0",
+  "generatedFrom": "package.json exports + TypeScript declaration entrypoints",
+  "totalRuntimeSymbols": 100,
+  "uniqueRuntimeSymbols": 100,
+  "contractReferences": {
+    "scene": "design-003",
+    "graphicsSubpaths": [
+      "./ir",
+      "./svg",
+      "./canvas"
+    ],
+    "schemaVersion": 1
+  },
+  "subpaths": {
+    ".": {
+      "declaration": "dist/index.d.ts",
+      "symbols": [
+        "VERSION",
+        "VERSION_DATE",
+        "requireVersion",
+        "configureGlobal",
+        "getGlobalSetup",
+        "createContext",
+        "defaultContext",
+        "PHYSICAL_CONSTANTS",
+        "convertUnit",
+        "formatMathValue",
+        "createPointCharge",
+        "createElectricDipole",
+        "createCapacitor",
+        "createResistor",
+        "createVoltageSource",
+        "createCurrentWire",
+        "createMagneticField",
+        "createCoilLoop",
+        "createChargedParticle",
+        "createRlcCircuit",
+        "createTransformer",
+        "createAcGenerator",
+        "createLcOscillator",
+        "createEmWave",
+        "computeCoulombForce",
+        "solveChargeEquilibrium",
+        "solveChargedPendulum",
+        "computeElectricField",
+        "findZeroElectricField",
+        "computeElectricPotential",
+        "simulateParticleInElectricField",
+        "computeParallelPlateCapacitor",
+        "combineCapacitors",
+        "solveCapacitorRedistribution",
+        "solveOhmsLawClosedCircuit",
+        "solveCircuitBranch",
+        "combineSources",
+        "solveDcNetwork",
+        "isWheatstoneBalanced",
+        "computeFaradayElectrolysis",
+        "computeWireMagneticField",
+        "superposeMagneticFields",
+        "computeAmpereForce",
+        "computeParallelWiresForce",
+        "computeMagneticTorque",
+        "computeLorentzForce",
+        "solveVelocitySelector",
+        "computeMagneticFlux",
+        "computeInducedEmf",
+        "solveSlidingRodOnRails",
+        "computeSelfInductance",
+        "solveRlcSeries",
+        "isRlcResonant",
+        "computeAcGenerator",
+        "solveTransformer",
+        "solvePowerTransmission",
+        "solveLcOscillator",
+        "classifyEmSpectrum",
+        "analyzeEmWave"
+      ],
+      "symbolKinds": {
+        "VERSION": "const",
+        "VERSION_DATE": "const",
+        "requireVersion": "function",
+        "configureGlobal": "function",
+        "getGlobalSetup": "function",
+        "createContext": "function",
+        "defaultContext": "const",
+        "PHYSICAL_CONSTANTS": "const",
+        "convertUnit": "function",
+        "formatMathValue": "function",
+        "createPointCharge": "function",
+        "createElectricDipole": "function",
+        "createCapacitor": "function",
+        "createResistor": "function",
+        "createVoltageSource": "function",
+        "createCurrentWire": "function",
+        "createMagneticField": "function",
+        "createCoilLoop": "function",
+        "createChargedParticle": "function",
+        "createRlcCircuit": "function",
+        "createTransformer": "function",
+        "createAcGenerator": "function",
+        "createLcOscillator": "function",
+        "createEmWave": "function",
+        "computeCoulombForce": "function",
+        "solveChargeEquilibrium": "function",
+        "solveChargedPendulum": "function",
+        "computeElectricField": "function",
+        "findZeroElectricField": "function",
+        "computeElectricPotential": "function",
+        "simulateParticleInElectricField": "function",
+        "computeParallelPlateCapacitor": "function",
+        "combineCapacitors": "function",
+        "solveCapacitorRedistribution": "function",
+        "solveOhmsLawClosedCircuit": "function",
+        "solveCircuitBranch": "function",
+        "combineSources": "function",
+        "solveDcNetwork": "function",
+        "isWheatstoneBalanced": "function",
+        "computeFaradayElectrolysis": "function",
+        "computeWireMagneticField": "function",
+        "superposeMagneticFields": "function",
+        "computeAmpereForce": "function",
+        "computeParallelWiresForce": "function",
+        "computeMagneticTorque": "function",
+        "computeLorentzForce": "function",
+        "solveVelocitySelector": "function",
+        "computeMagneticFlux": "function",
+        "computeInducedEmf": "function",
+        "solveSlidingRodOnRails": "function",
+        "computeSelfInductance": "function",
+        "solveRlcSeries": "function",
+        "isRlcResonant": "function",
+        "computeAcGenerator": "function",
+        "solveTransformer": "function",
+        "solvePowerTransmission": "function",
+        "solveLcOscillator": "function",
+        "classifyEmSpectrum": "function",
+        "analyzeEmWave": "function"
+      },
+      "signatures": {
+        "VERSION": [
+          {
+            "signature": "\"2.0.0\""
+          }
+        ],
+        "VERSION_DATE": [
+          {
+            "signature": "\"2026-12-12\""
+          }
+        ],
+        "requireVersion": [
+          {
+            "signature": "(minVersion: string): true",
+            "returnType": "true"
+          }
+        ],
+        "configureGlobal": [
+          {
+            "signature": "(options: GlobalSetupOptions): ResolvedGlobalSetup",
+            "returnType": "ResolvedGlobalSetup"
+          }
+        ],
+        "getGlobalSetup": [
+          {
+            "signature": "(): ResolvedGlobalSetup",
+            "returnType": "ResolvedGlobalSetup"
+          }
+        ],
+        "createContext": [
+          {
+            "signature": "(options?: ContextOptions): FastElectromagneticsContext",
+            "returnType": "FastElectromagneticsContext"
+          }
+        ],
+        "defaultContext": [
+          {
+            "signature": "FastElectromagneticsContext"
+          }
+        ],
+        "PHYSICAL_CONSTANTS": [
+          {
+            "signature": "Readonly<{ readonly k: 8987551792.3; readonly epsilon0: 8.8541878128e-12; readonly mu0: number; readonly e: 1.602176634e-19; readonly m_e: 9.1093837015e-31; readonly m_p: 1.67262192369e-27; readonly c: 299792458; readonly h: 6.62607015e-34; readonly g: 9.80665; readonly faraday: 96485.33212; }>"
+          }
+        ],
+        "convertUnit": [
+          {
+            "signature": "(value: number, from: PhysicalUnit, to: PhysicalUnit): UnitConversionResult",
+            "returnType": "UnitConversionResult"
+          }
+        ],
+        "formatMathValue": [
+          {
+            "signature": "(value: number, unit: string, precision?: number, exact?: string): MathValue",
+            "returnType": "MathValue"
+          }
+        ],
+        "createPointCharge": [
+          {
+            "signature": "(id: Identifier, q: number, position: Vector2D, options?: { readonly label?: string | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): PointCharge",
+            "returnType": "PointCharge"
+          }
+        ],
+        "createElectricDipole": [
+          {
+            "signature": "(id: Identifier, options: { readonly q: number; readonly separation: number; readonly center?: Vector2D | undefined; readonly angleRad?: number | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): ElectricDipole",
+            "returnType": "ElectricDipole"
+          }
+        ],
+        "createCapacitor": [
+          {
+            "signature": "(id: Identifier, options: { readonly capacitance?: number | undefined; readonly voltage?: number | undefined; readonly charge?: number | undefined; readonly permittivity?: number | undefined; readonly area?: number | undefined; readonly distance?: number | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): Capacitor",
+            "returnType": "Capacitor"
+          }
+        ],
+        "createResistor": [
+          {
+            "signature": "(id: Identifier, resistance: number, options?: { readonly maxPower?: number | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): Resistor",
+            "returnType": "Resistor"
+          }
+        ],
+        "createVoltageSource": [
+          {
+            "signature": "(id: Identifier, emf: number, internalResistance: number, options?: { readonly isReceiver?: boolean | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): VoltageSource",
+            "returnType": "VoltageSource"
+          }
+        ],
+        "createCurrentWire": [
+          {
+            "signature": "(id: Identifier, options: { readonly geometry: WireGeometry; readonly current: number; readonly position?: Vector2D | undefined; readonly radius?: number | undefined; readonly turns?: number | undefined; readonly length?: number | undefined; readonly direction?: Vector3D | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): CurrentWire",
+            "returnType": "CurrentWire"
+          }
+        ],
+        "createMagneticField": [
+          {
+            "signature": "(id: Identifier, vector: Vector3D, options?: { readonly uniform?: boolean | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): MagneticField",
+            "returnType": "MagneticField"
+          }
+        ],
+        "createCoilLoop": [
+          {
+            "signature": "(id: Identifier, options: { readonly turns: number; readonly area: number; readonly angleRad?: number | undefined; readonly resistance?: number | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): CoilLoop",
+            "returnType": "CoilLoop"
+          }
+        ],
+        "createChargedParticle": [
+          {
+            "signature": "(id: Identifier, options: { readonly mass: number; readonly charge: number; readonly position?: Vector3D | undefined; readonly velocity: Vector3D; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): ChargedParticle",
+            "returnType": "ChargedParticle"
+          }
+        ],
+        "createRlcCircuit": [
+          {
+            "signature": "(id: Identifier, options: { readonly resistance: number; readonly inductance: number; readonly capacitance: number; readonly voltageRms: number; readonly frequency: number; readonly initialPhaseRad?: number | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): RlcCircuit",
+            "returnType": "RlcCircuit"
+          }
+        ],
+        "createTransformer": [
+          {
+            "signature": "(id: Identifier, options: { readonly primaryTurns: number; readonly secondaryTurns: number; readonly primaryVoltage: number; readonly efficiency?: number | undefined; readonly loadResistance?: number | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): Transformer",
+            "returnType": "Transformer"
+          }
+        ],
+        "createAcGenerator": [
+          {
+            "signature": "(id: Identifier, options: { readonly phases?: 1 | 3 | undefined; readonly polePairs: number; readonly speedRps: number; readonly coilTurns: number; readonly magneticField: number; readonly coilArea: number; readonly connection?: \"star\" | \"delta\" | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): AcGenerator",
+            "returnType": "AcGenerator"
+          }
+        ],
+        "createLcOscillator": [
+          {
+            "signature": "(id: Identifier, options: { readonly inductance: number; readonly capacitance: number; readonly maxCharge: number; readonly resistance?: number | undefined; readonly initialPhaseRad?: number | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): LcOscillator",
+            "returnType": "LcOscillator"
+          }
+        ],
+        "createEmWave": [
+          {
+            "signature": "(id: Identifier, options: { readonly frequency: number; readonly electricAmplitude: number; readonly refractiveIndex?: number | undefined; readonly propagationAxis?: \"x\" | \"y\" | \"z\" | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): EmWave",
+            "returnType": "EmWave"
+          }
+        ],
+        "computeCoulombForce": [
+          {
+            "signature": "(target: PointCharge, sources: readonly PointCharge[], options?: { readonly permittivity?: number | undefined; }): CoulombForceResult",
+            "returnType": "CoulombForceResult"
+          }
+        ],
+        "solveChargeEquilibrium": [
+          {
+            "signature": "(q1: PointCharge, q2: PointCharge): ChargeEquilibriumResult",
+            "returnType": "ChargeEquilibriumResult"
+          }
+        ],
+        "solveChargedPendulum": [
+          {
+            "signature": "(options: { readonly mass: number; readonly charge: number; readonly electricField: Vector2D; readonly length: number; readonly gravity?: number | undefined; }): ChargedPendulumResult",
+            "returnType": "ChargedPendulumResult"
+          }
+        ],
+        "computeElectricField": [
+          {
+            "signature": "(charges: readonly PointCharge[], point: Vector2D, options?: { readonly permittivity?: number | undefined; }): ElectricFieldResult",
+            "returnType": "ElectricFieldResult"
+          }
+        ],
+        "findZeroElectricField": [
+          {
+            "signature": "(q1: PointCharge, q2: PointCharge): ZeroElectricFieldResult",
+            "returnType": "ZeroElectricFieldResult"
+          }
+        ],
+        "computeElectricPotential": [
+          {
+            "signature": "(options: { readonly charge: number; readonly electricField?: Vector2D | undefined; readonly pointM: Vector2D; readonly pointN: Vector2D; readonly sourceCharges?: readonly PointCharge[] | undefined; readonly permittivity?: number | undefined; }): ElectricPotentialWorkResult",
+            "returnType": "ElectricPotentialWorkResult"
+          }
+        ],
+        "simulateParticleInElectricField": [
+          {
+            "signature": "(particle: ChargedParticle, options: { readonly electricField: Vector2D; readonly plateLength: number; readonly plateSeparation?: number | undefined; readonly steps?: number | undefined; }): ParticleElectricMotionResult",
+            "returnType": "ParticleElectricMotionResult"
+          }
+        ],
+        "computeParallelPlateCapacitor": [
+          {
+            "signature": "(options: { readonly area: number; readonly distance: number; readonly permittivity?: number | undefined; readonly voltage?: number | undefined; readonly charge?: number | undefined; }): ParallelPlateCapacitorResult",
+            "returnType": "ParallelPlateCapacitorResult"
+          }
+        ],
+        "combineCapacitors": [
+          {
+            "signature": "(network: CapacitorNetworkNode, appliedVoltage?: number): CapacitorCombinationResult",
+            "returnType": "CapacitorCombinationResult"
+          }
+        ],
+        "solveCapacitorRedistribution": [
+          {
+            "signature": "(c1: Capacitor, c2: Capacitor, polarity?: \"same\" | \"opposite\"): CapacitorRedistributionResult",
+            "returnType": "CapacitorRedistributionResult"
+          }
+        ],
+        "solveOhmsLawClosedCircuit": [
+          {
+            "signature": "(source: VoltageSource, externalResistance: number, options?: { readonly durationSeconds?: number | undefined; }): ClosedCircuitResult",
+            "returnType": "ClosedCircuitResult"
+          }
+        ],
+        "solveCircuitBranch": [
+          {
+            "signature": "(options: { readonly voltageAB: number; readonly resistances: readonly number[]; readonly sources?: readonly { readonly source: VoltageSource; readonly orientation: \"aiding\" | \"opposing\"; }[] | undefined; }): CircuitBranchResult",
+            "returnType": "CircuitBranchResult"
+          }
+        ],
+        "combineSources": [
+          {
+            "signature": "(sources: readonly VoltageSource[], topology: \"series\" | \"parallel\" | \"mixed\", options?: { readonly parallelBranches?: number | undefined; readonly seriesPerBranch?: number | undefined; }): SourceCombinationResult",
+            "returnType": "SourceCombinationResult"
+          }
+        ],
+        "solveDcNetwork": [
+          {
+            "signature": "(branches: readonly DcNetworkBranchInput[], referenceNode?: string): DcNetworkResult",
+            "returnType": "DcNetworkResult"
+          }
+        ],
+        "isWheatstoneBalanced": [
+          {
+            "signature": "(r1: number, r2: number, r3: number, r4: number, tolerance?: number): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "computeFaradayElectrolysis": [
+          {
+            "signature": "(options: { readonly atomicMass: number; readonly valence: number; readonly current: number; readonly durationSeconds: number; }): ElectrolysisResult",
+            "returnType": "ElectrolysisResult"
+          }
+        ],
+        "computeWireMagneticField": [
+          {
+            "signature": "(wire: CurrentWire, point?: Vector2D, options?: { readonly relativePermeability?: number | undefined; }): WireMagneticFieldResult",
+            "returnType": "WireMagneticFieldResult"
+          }
+        ],
+        "superposeMagneticFields": [
+          {
+            "signature": "(wires: readonly CurrentWire[], point: Vector2D, options?: { readonly relativePermeability?: number | undefined; }): MagneticSuperpositionResult",
+            "returnType": "MagneticSuperpositionResult"
+          }
+        ],
+        "computeAmpereForce": [
+          {
+            "signature": "(options: { readonly current: number; readonly lengthVector: Vector3D; readonly magneticField: MagneticField | Vector3D; }): AmpereForceResult",
+            "returnType": "AmpereForceResult"
+          }
+        ],
+        "computeParallelWiresForce": [
+          {
+            "signature": "(options: { readonly current1: number; readonly current2: number; readonly distance: number; readonly length?: number | undefined; }): ParallelWiresForceResult",
+            "returnType": "ParallelWiresForceResult"
+          }
+        ],
+        "computeMagneticTorque": [
+          {
+            "signature": "(coil: CoilLoop, current: number, magneticFieldMagnitude: number): MagneticTorqueResult",
+            "returnType": "MagneticTorqueResult"
+          }
+        ],
+        "computeLorentzForce": [
+          {
+            "signature": "(particle: ChargedParticle, magneticField: MagneticField, options?: { readonly sampleCount?: number | undefined; }): LorentzMotionResult",
+            "returnType": "LorentzMotionResult"
+          }
+        ],
+        "solveVelocitySelector": [
+          {
+            "signature": "(options: { readonly electricField: number; readonly magneticField: number; readonly particle?: ChargedParticle | undefined; readonly spectrometerMagneticField?: number | undefined; }): VelocitySelectorResult",
+            "returnType": "VelocitySelectorResult"
+          }
+        ],
+        "computeMagneticFlux": [
+          {
+            "signature": "(coil: CoilLoop, magneticFieldMagnitude: number, angleOverrideRad?: number): MagneticFluxResult",
+            "returnType": "MagneticFluxResult"
+          }
+        ],
+        "computeInducedEmf": [
+          {
+            "signature": "(coil: CoilLoop, options: { readonly initialB: number; readonly finalB: number; readonly deltaTime: number; readonly initialAngleRad?: number | undefined; readonly finalAngleRad?: number | undefined; }): InducedEmfResult",
+            "returnType": "InducedEmfResult"
+          }
+        ],
+        "solveSlidingRodOnRails": [
+          {
+            "signature": "(options: { readonly magneticField: number; readonly rodLength: number; readonly velocity: number; readonly resistance: number; readonly angleRad?: number | undefined; readonly mass?: number | undefined; readonly externalForce?: number | undefined; readonly frictionCoeff?: number | undefined; readonly slopeAngleRad?: number | undefined; readonly sourceEmf?: number | undefined; }): SlidingRodResult",
+            "returnType": "SlidingRodResult"
+          }
+        ],
+        "computeSelfInductance": [
+          {
+            "signature": "(options: { readonly inductance?: number | undefined; readonly turns?: number | undefined; readonly area?: number | undefined; readonly length?: number | undefined; readonly relativePermeability?: number | undefined; readonly current: number; readonly deltaCurrent?: number | undefined; readonly deltaTime?: number | undefined; }): SelfInductanceResult",
+            "returnType": "SelfInductanceResult"
+          }
+        ],
+        "solveRlcSeries": [
+          {
+            "signature": "(circuit: RlcCircuit, options?: { readonly samples?: number | undefined; readonly periods?: number | undefined; }): RlcSeriesResult",
+            "returnType": "RlcSeriesResult"
+          }
+        ],
+        "isRlcResonant": [
+          {
+            "signature": "(circuit: RlcCircuit, tolerance?: number): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "computeAcGenerator": [
+          {
+            "signature": "(generator: AcGenerator): AcGeneratorResult",
+            "returnType": "AcGeneratorResult"
+          }
+        ],
+        "solveTransformer": [
+          {
+            "signature": "(transformer: Transformer): TransformerResult",
+            "returnType": "TransformerResult"
+          }
+        ],
+        "solvePowerTransmission": [
+          {
+            "signature": "(options: { readonly transmittedPower: number; readonly lineVoltage: number; readonly lineResistance: number; readonly powerFactor?: number | undefined; readonly targetLossReductionFactor?: number | undefined; }): PowerTransmissionResult",
+            "returnType": "PowerTransmissionResult"
+          }
+        ],
+        "solveLcOscillator": [
+          {
+            "signature": "(oscillator: LcOscillator, options?: { readonly samples?: number | undefined; readonly periods?: number | undefined; }): LcOscillatorResult",
+            "returnType": "LcOscillatorResult"
+          }
+        ],
+        "classifyEmSpectrum": [
+          {
+            "signature": "(frequencyHz: number): EmSpectrumBand",
+            "returnType": "EmSpectrumBand"
+          }
+        ],
+        "analyzeEmWave": [
+          {
+            "signature": "(wave: EmWave): EmWaveResult",
+            "returnType": "EmWaveResult"
+          }
+        ]
+      }
+    },
+    "./ir": {
+      "declaration": "dist/ir/index.d.ts",
+      "symbols": [
+        "fitViewport",
+        "toViewportPoint",
+        "niceTicks",
+        "axesLayer",
+        "legendLayer",
+        "getSceneLatexLabels",
+        "hitTestScene",
+        "createSceneBuilder",
+        "buildScene",
+        "buildElectricFieldScene",
+        "buildLorentzOrbitScene",
+        "buildRlcFresnelScene",
+        "buildEmWaveScene",
+        "buildCircuitSchematicScene",
+        "buildWaveformPlotScene",
+        "PackageId",
+        "SceneIR",
+        "SceneViewport",
+        "SceneLayer",
+        "SceneLayerBase",
+        "SceneMetadataValue",
+        "SceneBuilder"
+      ],
+      "symbolKinds": {
+        "fitViewport": "function",
+        "toViewportPoint": "function",
+        "niceTicks": "function",
+        "axesLayer": "function",
+        "legendLayer": "function",
+        "getSceneLatexLabels": "function",
+        "hitTestScene": "function",
+        "createSceneBuilder": "function",
+        "buildScene": "function",
+        "buildElectricFieldScene": "function",
+        "buildLorentzOrbitScene": "function",
+        "buildRlcFresnelScene": "function",
+        "buildEmWaveScene": "function",
+        "buildCircuitSchematicScene": "function",
+        "buildWaveformPlotScene": "function",
+        "PackageId": "type",
+        "SceneIR": "type",
+        "SceneViewport": "type",
+        "SceneLayer": "type",
+        "SceneLayerBase": "type",
+        "SceneMetadataValue": "type",
+        "SceneBuilder": "type"
+      },
+      "signatures": {
+        "fitViewport": [
+          {
+            "signature": "(bounds: Bounds, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly padding?: Partial<Padding> | undefined; }): Viewport",
+            "returnType": "Viewport"
+          }
+        ],
+        "toViewportPoint": [
+          {
+            "signature": "(worldPoint: Vector2D, viewport: Viewport): Vector2D",
+            "returnType": "Vector2D"
+          }
+        ],
+        "niceTicks": [
+          {
+            "signature": "(min: number, max: number, targetCount?: number): readonly number[]",
+            "returnType": "readonly number[]"
+          }
+        ],
+        "axesLayer": [
+          {
+            "signature": "(viewport: Viewport, themeOrId?: ThemeId | ThemeSpec, options?: { readonly grid?: boolean | undefined; readonly showAxes?: boolean | undefined; readonly xLabel?: string | undefined; readonly yLabel?: string | undefined; }): SceneLayer",
+            "returnType": "SceneLayer"
+          }
+        ],
+        "legendLayer": [
+          {
+            "signature": "(entries: readonly { readonly label: string; readonly color: string; readonly latex?: string | undefined; }[], viewport: Viewport, themeOrId?: ThemeId | ThemeSpec): SceneLayer",
+            "returnType": "SceneLayer"
+          }
+        ],
+        "getSceneLatexLabels": [
+          {
+            "signature": "(scene: SceneIR): readonly LatexLabel[]",
+            "returnType": "readonly LatexLabel[]"
+          }
+        ],
+        "hitTestScene": [
+          {
+            "signature": "(scene: SceneIR, screenPoint: Vector2D, tolerancePx?: number): HitTestResult",
+            "returnType": "HitTestResult"
+          }
+        ],
+        "createSceneBuilder": [
+          {
+            "signature": "(options?: SceneBuilderOptions): SceneBuilder",
+            "returnType": "SceneBuilder"
+          }
+        ],
+        "buildScene": [
+          {
+            "signature": "(layers: readonly SceneLayer[], options?: SceneBuilderOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildElectricFieldScene": [
+          {
+            "signature": "(charges: readonly PointCharge[], options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; readonly bounds?: Bounds | undefined; readonly gridDensity?: number | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildLorentzOrbitScene": [
+          {
+            "signature": "(particle: ChargedParticle, magneticField: MagneticField, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildRlcFresnelScene": [
+          {
+            "signature": "(rlc: RlcSeriesResult, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildEmWaveScene": [
+          {
+            "signature": "(wave: EmWaveResult, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildCircuitSchematicScene": [
+          {
+            "signature": "(topology: \"dc\" | \"rlc\" | \"lc\" | \"transformer\", labels?: Readonly<Record<string, string>>, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildWaveformPlotScene": [
+          {
+            "signature": "(series: readonly { readonly id: Identifier; readonly label: string; readonly latex?: string | undefined; readonly points: readonly Vector2D[]; readonly color?: string | undefined; readonly dash?: readonly number[] | undefined; }[], options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; readonly xLabel?: string | undefined; readonly yLabel?: string | undefined; readonly title?: string | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "\"fastelectromagnetics\""
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneBuilder": [
+          {
+            "signature": "SceneBuilder"
+          }
+        ]
+      }
+    },
+    "./svg": {
+      "declaration": "dist/drivers/svg/index.d.ts",
+      "symbols": [
+        "renderSvg",
+        "SvgRenderOptions",
+        "RenderOptions",
+        "SvgDriver"
+      ],
+      "symbolKinds": {
+        "renderSvg": "function",
+        "SvgRenderOptions": "type",
+        "RenderOptions": "type",
+        "SvgDriver": "class"
+      },
+      "signatures": {
+        "renderSvg": [
+          {
+            "signature": "(scene: SceneIR, options?: SvgRenderOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgDriver": [
+          {
+            "signature": "typeof SvgDriver"
+          }
+        ]
+      }
+    },
+    "./canvas": {
+      "declaration": "dist/drivers/canvas/index.d.ts",
+      "symbols": [
+        "renderCanvas",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "CanvasLike",
+        "Canvas2DContextLike",
+        "RenderOptions",
+        "CanvasDriver"
+      ],
+      "symbolKinds": {
+        "renderCanvas": "function",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "CanvasLike": "type",
+        "Canvas2DContextLike": "type",
+        "RenderOptions": "type",
+        "CanvasDriver": "class"
+      },
+      "signatures": {
+        "renderCanvas": [
+          {
+            "signature": "(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+            "returnType": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "CanvasDriver": [
+          {
+            "signature": "typeof CanvasDriver"
+          }
+        ]
+      }
+    },
+    "./themes": {
+      "declaration": "dist/themes/index.d.ts",
+      "symbols": [
+        "relativeLuminance",
+        "contrastRatio",
+        "isWcagAaCompliant",
+        "defineTheme",
+        "isThemeId",
+        "getTheme",
+        "resolveTheme",
+        "withTheme",
+        "resolveContrastSafeColor",
+        "toThemeCssVars",
+        "listThemes",
+        "THEME_IDS",
+        "THEMES"
+      ],
+      "symbolKinds": {
+        "relativeLuminance": "function",
+        "contrastRatio": "function",
+        "isWcagAaCompliant": "function",
+        "defineTheme": "function",
+        "isThemeId": "function",
+        "getTheme": "function",
+        "resolveTheme": "function",
+        "withTheme": "function",
+        "resolveContrastSafeColor": "function",
+        "toThemeCssVars": "function",
+        "listThemes": "function",
+        "THEME_IDS": "const",
+        "THEMES": "const"
+      },
+      "signatures": {
+        "relativeLuminance": [
+          {
+            "signature": "(hex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "contrastRatio": [
+          {
+            "signature": "(foregroundHex: string, backgroundHex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "isWcagAaCompliant": [
+          {
+            "signature": "(foregroundHex: string, backgroundHex: string, largeText?: boolean): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "defineTheme": [
+          {
+            "signature": "(id: string, spec: ThemeSpec): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "isThemeId": [
+          {
+            "signature": "(value: unknown): value is ThemeId",
+            "returnType": "boolean"
+          }
+        ],
+        "getTheme": [
+          {
+            "signature": "(id: ThemeId): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "resolveTheme": [
+          {
+            "signature": "(themeOrId?: ThemeId | ThemeSpec | string): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "withTheme": [
+          {
+            "signature": "<T>(themeOrId: ThemeId | ThemeSpec | string, fn: (active: ThemeSpec) => T): T",
+            "returnType": "T"
+          }
+        ],
+        "resolveContrastSafeColor": [
+          {
+            "signature": "(preferred: string, fallback: string, background: string, minRatio?: number): string",
+            "returnType": "string"
+          }
+        ],
+        "toThemeCssVars": [
+          {
+            "signature": "(themeOrId?: ThemeId | ThemeSpec | string): Readonly<Record<string, string>>",
+            "returnType": "Readonly<Record<string, string>>"
+          }
+        ],
+        "listThemes": [
+          {
+            "signature": "(mode?: \"light\" | \"dark\"): readonly ThemeSpec[]",
+            "returnType": "readonly ThemeSpec[]"
+          }
+        ],
+        "THEME_IDS": [
+          {
+            "signature": "readonly [\"sgk-vietnam\", \"nordic-textbook\", \"ams-classic\", \"swiss-editorial\", \"architect-sketch\", \"manuscript-parchment\", \"exam-universal\", \"blueprint-cad\", \"chalkboard-atelier\", \"cinema-dark\", \"obsidian-glass\", \"risograph-studio\"]"
+          }
+        ],
+        "THEMES": [
+          {
+            "signature": "Readonly<Record<ThemeId, ThemeSpec>>"
+          }
+        ]
+      }
+    },
+    "./errors": {
+      "declaration": "dist/errors/index.d.ts",
+      "symbols": [
+        "isFastElectromagneticsErrorCode",
+        "isFastElectromagneticsError",
+        "FASTELECTROMAGNETICS_ERROR_CODES",
+        "FastElectromagneticsError"
+      ],
+      "symbolKinds": {
+        "isFastElectromagneticsErrorCode": "function",
+        "isFastElectromagneticsError": "function",
+        "FASTELECTROMAGNETICS_ERROR_CODES": "const",
+        "FastElectromagneticsError": "class"
+      },
+      "signatures": {
+        "isFastElectromagneticsErrorCode": [
+          {
+            "signature": "(value: unknown): value is ErrorCode",
+            "returnType": "boolean"
+          }
+        ],
+        "isFastElectromagneticsError": [
+          {
+            "signature": "(value: unknown): value is FastElectromagneticsError",
+            "returnType": "boolean"
+          }
+        ],
+        "FASTELECTROMAGNETICS_ERROR_CODES": [
+          {
+            "signature": "readonly [\"INVALID_OPTION\", \"INVALID_SCENE\", \"SCHEMA_VERSION_UNSUPPORTED\", \"PACKAGE_ID_MISMATCH\", \"INVALID_CANVAS_TARGET\", \"UNSUPPORTED_LAYER\", \"RENDER_FAILED\", \"INVALID_ID\", \"MISSING_FIELD\", \"NOT_FOUND\", \"DUPLICATE_ID\", \"WRONG_KIND\", \"INVALID_INPUT\", \"PARSE_ERROR\", \"COMPUTATION_FAILED\", \"LIMIT_EXCEEDED\", \"ABORTED\", \"IO_ERROR\"]"
+          }
+        ],
+        "FastElectromagneticsError": [
+          {
+            "signature": "typeof FastElectromagneticsError"
+          }
+        ]
+      }
+    },
+    "./serialization": {
+      "declaration": "dist/serialization/index.d.ts",
+      "symbols": [
+        "encodeJson",
+        "decodeJsonEnvelope",
+        "decodeJson",
+        "toTable",
+        "toCsv"
+      ],
+      "symbolKinds": {
+        "encodeJson": "function",
+        "decodeJsonEnvelope": "function",
+        "decodeJson": "function",
+        "toTable": "function",
+        "toCsv": "function"
+      },
+      "signatures": {
+        "encodeJson": [
+          {
+            "signature": "(target: unknown): string",
+            "returnType": "string"
+          }
+        ],
+        "decodeJsonEnvelope": [
+          {
+            "signature": "<T = unknown>(json: string): SerializedEnvelope<T>",
+            "returnType": "SerializedEnvelope<T>"
+          }
+        ],
+        "decodeJson": [
+          {
+            "signature": "<T = unknown>(json: string): Readonly<T>",
+            "returnType": "Readonly<T>"
+          }
+        ],
+        "toTable": [
+          {
+            "signature": "(rows: readonly Record<string, string | number | boolean | null>[], options?: { readonly title?: string | undefined; readonly columns?: readonly TableColumn[] | undefined; }): TableData",
+            "returnType": "TableData"
+          }
+        ],
+        "toCsv": [
+          {
+            "signature": "(table: TableData): string",
+            "returnType": "string"
+          }
+        ]
+      }
+    },
+    "./types": {
+      "declaration": "dist/types/index.d.ts",
+      "symbols": [
+        "Identifier",
+        "AngleUnit",
+        "Locale",
+        "Vector2D",
+        "Vector3D",
+        "BaseEntity",
+        "Payload",
+        "MathValue",
+        "BigRat",
+        "GlobalSetupOptions",
+        "ResolvedGlobalSetup",
+        "FastElectromagneticsContext",
+        "ContextOptions",
+        "ErrorCode",
+        "ErrorDetails",
+        "PhysicalUnit",
+        "UnitConversionResult",
+        "PointCharge",
+        "ElectricDipole",
+        "Capacitor",
+        "Resistor",
+        "VoltageSource",
+        "WireGeometry",
+        "CurrentWire",
+        "MagneticField",
+        "CoilLoop",
+        "ChargedParticle",
+        "RlcCircuit",
+        "Transformer",
+        "AcGenerator",
+        "LcOscillator",
+        "EmWave",
+        "CoulombForceResult",
+        "ChargeEquilibriumResult",
+        "ChargedPendulumResult",
+        "ElectricFieldResult",
+        "ZeroElectricFieldResult",
+        "ElectricPotentialWorkResult",
+        "ParticleElectricMotionResult",
+        "ParallelPlateCapacitorResult",
+        "CapacitorNetworkNode",
+        "CapacitorCombinationResult",
+        "CapacitorRedistributionResult",
+        "ClosedCircuitResult",
+        "CircuitBranchResult",
+        "SourceCombinationResult",
+        "DcNetworkBranchInput",
+        "DcNetworkResult",
+        "ElectrolysisResult",
+        "WireMagneticFieldResult",
+        "MagneticSuperpositionResult",
+        "AmpereForceResult",
+        "ParallelWiresForceResult",
+        "MagneticTorqueResult",
+        "LorentzMotionResult",
+        "VelocitySelectorResult",
+        "MagneticFluxResult",
+        "InducedEmfResult",
+        "SlidingRodResult",
+        "SelfInductanceResult",
+        "RlcSeriesResult",
+        "AcGeneratorResult",
+        "TransformerResult",
+        "PowerTransmissionResult",
+        "LcOscillatorResult",
+        "EmSpectrumBand",
+        "EmWaveResult",
+        "ThemeId",
+        "ThemeMeta",
+        "ThemeSlots",
+        "ThemeSpec",
+        "Bounds",
+        "Padding",
+        "Viewport",
+        "PrimitiveRole",
+        "BasePrimitive",
+        "LinePrimitive",
+        "ArrowPrimitive",
+        "PolylinePrimitive",
+        "PolygonPrimitive",
+        "CirclePrimitive",
+        "ArcPrimitive",
+        "RectPrimitive",
+        "TextPrimitive",
+        "EmSymbolType",
+        "SymbolPrimitive",
+        "ScenePrimitive",
+        "SceneLayer",
+        "PackageId",
+        "SceneViewport",
+        "SceneMetadataValue",
+        "SceneLayerBase",
+        "LatexLabel",
+        "SceneIR",
+        "SceneBuilderOptions",
+        "HitTestResult",
+        "RenderOptions",
+        "SvgRenderOptions",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "Canvas2DContextLike",
+        "TableColumn",
+        "TableData",
+        "SerializedEnvelope",
+        "CanvasLike"
+      ],
+      "symbolKinds": {
+        "Identifier": "type",
+        "AngleUnit": "type",
+        "Locale": "type",
+        "Vector2D": "type",
+        "Vector3D": "type",
+        "BaseEntity": "type",
+        "Payload": "type",
+        "MathValue": "type",
+        "BigRat": "type",
+        "GlobalSetupOptions": "type",
+        "ResolvedGlobalSetup": "type",
+        "FastElectromagneticsContext": "type",
+        "ContextOptions": "type",
+        "ErrorCode": "type",
+        "ErrorDetails": "type",
+        "PhysicalUnit": "type",
+        "UnitConversionResult": "type",
+        "PointCharge": "type",
+        "ElectricDipole": "type",
+        "Capacitor": "type",
+        "Resistor": "type",
+        "VoltageSource": "type",
+        "WireGeometry": "type",
+        "CurrentWire": "type",
+        "MagneticField": "type",
+        "CoilLoop": "type",
+        "ChargedParticle": "type",
+        "RlcCircuit": "type",
+        "Transformer": "type",
+        "AcGenerator": "type",
+        "LcOscillator": "type",
+        "EmWave": "type",
+        "CoulombForceResult": "type",
+        "ChargeEquilibriumResult": "type",
+        "ChargedPendulumResult": "type",
+        "ElectricFieldResult": "type",
+        "ZeroElectricFieldResult": "type",
+        "ElectricPotentialWorkResult": "type",
+        "ParticleElectricMotionResult": "type",
+        "ParallelPlateCapacitorResult": "type",
+        "CapacitorNetworkNode": "type",
+        "CapacitorCombinationResult": "type",
+        "CapacitorRedistributionResult": "type",
+        "ClosedCircuitResult": "type",
+        "CircuitBranchResult": "type",
+        "SourceCombinationResult": "type",
+        "DcNetworkBranchInput": "type",
+        "DcNetworkResult": "type",
+        "ElectrolysisResult": "type",
+        "WireMagneticFieldResult": "type",
+        "MagneticSuperpositionResult": "type",
+        "AmpereForceResult": "type",
+        "ParallelWiresForceResult": "type",
+        "MagneticTorqueResult": "type",
+        "LorentzMotionResult": "type",
+        "VelocitySelectorResult": "type",
+        "MagneticFluxResult": "type",
+        "InducedEmfResult": "type",
+        "SlidingRodResult": "type",
+        "SelfInductanceResult": "type",
+        "RlcSeriesResult": "type",
+        "AcGeneratorResult": "type",
+        "TransformerResult": "type",
+        "PowerTransmissionResult": "type",
+        "LcOscillatorResult": "type",
+        "EmSpectrumBand": "type",
+        "EmWaveResult": "type",
+        "ThemeId": "type",
+        "ThemeMeta": "type",
+        "ThemeSlots": "type",
+        "ThemeSpec": "type",
+        "Bounds": "type",
+        "Padding": "type",
+        "Viewport": "type",
+        "PrimitiveRole": "type",
+        "BasePrimitive": "type",
+        "LinePrimitive": "type",
+        "ArrowPrimitive": "type",
+        "PolylinePrimitive": "type",
+        "PolygonPrimitive": "type",
+        "CirclePrimitive": "type",
+        "ArcPrimitive": "type",
+        "RectPrimitive": "type",
+        "TextPrimitive": "type",
+        "EmSymbolType": "type",
+        "SymbolPrimitive": "type",
+        "ScenePrimitive": "type",
+        "SceneLayer": "type",
+        "PackageId": "type",
+        "SceneViewport": "type",
+        "SceneMetadataValue": "type",
+        "SceneLayerBase": "type",
+        "LatexLabel": "type",
+        "SceneIR": "type",
+        "SceneBuilderOptions": "type",
+        "HitTestResult": "type",
+        "RenderOptions": "type",
+        "SvgRenderOptions": "type",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "Canvas2DContextLike": "type",
+        "TableColumn": "type",
+        "TableData": "type",
+        "SerializedEnvelope": "type",
+        "CanvasLike": "type"
+      },
+      "signatures": {
+        "Identifier": [
+          {
+            "signature": "string"
+          }
+        ],
+        "AngleUnit": [
+          {
+            "signature": "AngleUnit"
+          }
+        ],
+        "Locale": [
+          {
+            "signature": "Locale"
+          }
+        ],
+        "Vector2D": [
+          {
+            "signature": "Vector2D"
+          }
+        ],
+        "Vector3D": [
+          {
+            "signature": "Vector3D"
+          }
+        ],
+        "BaseEntity": [
+          {
+            "signature": "BaseEntity<K>"
+          }
+        ],
+        "Payload": [
+          {
+            "signature": "Readonly<{ readonly kind: K; } & T>"
+          }
+        ],
+        "MathValue": [
+          {
+            "signature": "MathValue"
+          }
+        ],
+        "BigRat": [
+          {
+            "signature": "BigRat"
+          }
+        ],
+        "GlobalSetupOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "ResolvedGlobalSetup": [
+          {
+            "signature": "ResolvedGlobalSetup"
+          }
+        ],
+        "FastElectromagneticsContext": [
+          {
+            "signature": "FastElectromagneticsContext"
+          }
+        ],
+        "ContextOptions": [
+          {
+            "signature": "ContextOptions"
+          }
+        ],
+        "ErrorCode": [
+          {
+            "signature": "ErrorCode"
+          }
+        ],
+        "ErrorDetails": [
+          {
+            "signature": "Readonly<Record<string, unknown>>"
+          }
+        ],
+        "PhysicalUnit": [
+          {
+            "signature": "PhysicalUnit"
+          }
+        ],
+        "UnitConversionResult": [
+          {
+            "signature": "UnitConversionResult"
+          }
+        ],
+        "PointCharge": [
+          {
+            "signature": "PointCharge"
+          }
+        ],
+        "ElectricDipole": [
+          {
+            "signature": "ElectricDipole"
+          }
+        ],
+        "Capacitor": [
+          {
+            "signature": "Capacitor"
+          }
+        ],
+        "Resistor": [
+          {
+            "signature": "Resistor"
+          }
+        ],
+        "VoltageSource": [
+          {
+            "signature": "VoltageSource"
+          }
+        ],
+        "WireGeometry": [
+          {
+            "signature": "WireGeometry"
+          }
+        ],
+        "CurrentWire": [
+          {
+            "signature": "CurrentWire"
+          }
+        ],
+        "MagneticField": [
+          {
+            "signature": "MagneticField"
+          }
+        ],
+        "CoilLoop": [
+          {
+            "signature": "CoilLoop"
+          }
+        ],
+        "ChargedParticle": [
+          {
+            "signature": "ChargedParticle"
+          }
+        ],
+        "RlcCircuit": [
+          {
+            "signature": "RlcCircuit"
+          }
+        ],
+        "Transformer": [
+          {
+            "signature": "Transformer"
+          }
+        ],
+        "AcGenerator": [
+          {
+            "signature": "AcGenerator"
+          }
+        ],
+        "LcOscillator": [
+          {
+            "signature": "LcOscillator"
+          }
+        ],
+        "EmWave": [
+          {
+            "signature": "EmWave"
+          }
+        ],
+        "CoulombForceResult": [
+          {
+            "signature": "CoulombForceResult"
+          }
+        ],
+        "ChargeEquilibriumResult": [
+          {
+            "signature": "ChargeEquilibriumResult"
+          }
+        ],
+        "ChargedPendulumResult": [
+          {
+            "signature": "ChargedPendulumResult"
+          }
+        ],
+        "ElectricFieldResult": [
+          {
+            "signature": "ElectricFieldResult"
+          }
+        ],
+        "ZeroElectricFieldResult": [
+          {
+            "signature": "ZeroElectricFieldResult"
+          }
+        ],
+        "ElectricPotentialWorkResult": [
+          {
+            "signature": "ElectricPotentialWorkResult"
+          }
+        ],
+        "ParticleElectricMotionResult": [
+          {
+            "signature": "ParticleElectricMotionResult"
+          }
+        ],
+        "ParallelPlateCapacitorResult": [
+          {
+            "signature": "ParallelPlateCapacitorResult"
+          }
+        ],
+        "CapacitorNetworkNode": [
+          {
+            "signature": "CapacitorNetworkNode"
+          }
+        ],
+        "CapacitorCombinationResult": [
+          {
+            "signature": "CapacitorCombinationResult"
+          }
+        ],
+        "CapacitorRedistributionResult": [
+          {
+            "signature": "CapacitorRedistributionResult"
+          }
+        ],
+        "ClosedCircuitResult": [
+          {
+            "signature": "ClosedCircuitResult"
+          }
+        ],
+        "CircuitBranchResult": [
+          {
+            "signature": "CircuitBranchResult"
+          }
+        ],
+        "SourceCombinationResult": [
+          {
+            "signature": "SourceCombinationResult"
+          }
+        ],
+        "DcNetworkBranchInput": [
+          {
+            "signature": "DcNetworkBranchInput"
+          }
+        ],
+        "DcNetworkResult": [
+          {
+            "signature": "DcNetworkResult"
+          }
+        ],
+        "ElectrolysisResult": [
+          {
+            "signature": "ElectrolysisResult"
+          }
+        ],
+        "WireMagneticFieldResult": [
+          {
+            "signature": "WireMagneticFieldResult"
+          }
+        ],
+        "MagneticSuperpositionResult": [
+          {
+            "signature": "MagneticSuperpositionResult"
+          }
+        ],
+        "AmpereForceResult": [
+          {
+            "signature": "AmpereForceResult"
+          }
+        ],
+        "ParallelWiresForceResult": [
+          {
+            "signature": "ParallelWiresForceResult"
+          }
+        ],
+        "MagneticTorqueResult": [
+          {
+            "signature": "MagneticTorqueResult"
+          }
+        ],
+        "LorentzMotionResult": [
+          {
+            "signature": "LorentzMotionResult"
+          }
+        ],
+        "VelocitySelectorResult": [
+          {
+            "signature": "VelocitySelectorResult"
+          }
+        ],
+        "MagneticFluxResult": [
+          {
+            "signature": "MagneticFluxResult"
+          }
+        ],
+        "InducedEmfResult": [
+          {
+            "signature": "InducedEmfResult"
+          }
+        ],
+        "SlidingRodResult": [
+          {
+            "signature": "SlidingRodResult"
+          }
+        ],
+        "SelfInductanceResult": [
+          {
+            "signature": "SelfInductanceResult"
+          }
+        ],
+        "RlcSeriesResult": [
+          {
+            "signature": "RlcSeriesResult"
+          }
+        ],
+        "AcGeneratorResult": [
+          {
+            "signature": "AcGeneratorResult"
+          }
+        ],
+        "TransformerResult": [
+          {
+            "signature": "TransformerResult"
+          }
+        ],
+        "PowerTransmissionResult": [
+          {
+            "signature": "PowerTransmissionResult"
+          }
+        ],
+        "LcOscillatorResult": [
+          {
+            "signature": "LcOscillatorResult"
+          }
+        ],
+        "EmSpectrumBand": [
+          {
+            "signature": "EmSpectrumBand"
+          }
+        ],
+        "EmWaveResult": [
+          {
+            "signature": "EmWaveResult"
+          }
+        ],
+        "ThemeId": [
+          {
+            "signature": "ThemeId"
+          }
+        ],
+        "ThemeMeta": [
+          {
+            "signature": "ThemeMeta"
+          }
+        ],
+        "ThemeSlots": [
+          {
+            "signature": "ThemeSlots"
+          }
+        ],
+        "ThemeSpec": [
+          {
+            "signature": "ThemeSpec"
+          }
+        ],
+        "Bounds": [
+          {
+            "signature": "Bounds"
+          }
+        ],
+        "Padding": [
+          {
+            "signature": "Padding"
+          }
+        ],
+        "Viewport": [
+          {
+            "signature": "Viewport"
+          }
+        ],
+        "PrimitiveRole": [
+          {
+            "signature": "PrimitiveRole"
+          }
+        ],
+        "BasePrimitive": [
+          {
+            "signature": "BasePrimitive"
+          }
+        ],
+        "LinePrimitive": [
+          {
+            "signature": "LinePrimitive"
+          }
+        ],
+        "ArrowPrimitive": [
+          {
+            "signature": "ArrowPrimitive"
+          }
+        ],
+        "PolylinePrimitive": [
+          {
+            "signature": "PolylinePrimitive"
+          }
+        ],
+        "PolygonPrimitive": [
+          {
+            "signature": "PolygonPrimitive"
+          }
+        ],
+        "CirclePrimitive": [
+          {
+            "signature": "CirclePrimitive"
+          }
+        ],
+        "ArcPrimitive": [
+          {
+            "signature": "ArcPrimitive"
+          }
+        ],
+        "RectPrimitive": [
+          {
+            "signature": "RectPrimitive"
+          }
+        ],
+        "TextPrimitive": [
+          {
+            "signature": "TextPrimitive"
+          }
+        ],
+        "EmSymbolType": [
+          {
+            "signature": "EmSymbolType"
+          }
+        ],
+        "SymbolPrimitive": [
+          {
+            "signature": "SymbolPrimitive"
+          }
+        ],
+        "ScenePrimitive": [
+          {
+            "signature": "ScenePrimitive"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "\"fastelectromagnetics\""
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "LatexLabel": [
+          {
+            "signature": "LatexLabel"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneBuilderOptions": [
+          {
+            "signature": "SceneBuilderOptions"
+          }
+        ],
+        "HitTestResult": [
+          {
+            "signature": "HitTestResult"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "TableColumn": [
+          {
+            "signature": "TableColumn"
+          }
+        ],
+        "TableData": [
+          {
+            "signature": "TableData"
+          }
+        ],
+        "SerializedEnvelope": [
+          {
+            "signature": "SerializedEnvelope<T>"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ]
+      }
+    }
+  }
+}

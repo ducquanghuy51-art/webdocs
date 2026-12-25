@@ -424,32 +424,6 @@ const layer = legendLayer([
 ], vp);
 return { id: layer.id, primitiveCount: layer.primitives.length };`,
 
-  buildScene: `import { createFunction } from 'fastcalc';
-import { buildScene } from 'fastcalc/ir';
-
-const f = createFunction('x^2 - 2', { id: 'sceneParabola' });
-const scene = buildScene([f], { title: 'Parabola', width: 480, height: 320 });
-return { kind: scene.kind, layerCount: scene.layers.length, theme: scene.theme };`,
-
-  createSceneBuilder: `import { createSceneBuilder } from 'fastcalc/ir';
-
-const scene = createSceneBuilder({ title: 'Builder Demo', width: 400, height: 300 })
-  .setViewport({ x: [-2, 2], y: [-1, 4] })
-  .addPolyline({ id: 'curve', points: [[-2, 4], [-1, 1], [0, 0], [1, 1], [2, 4]], stroke: '#2563eb' })
-  .addLegend([{ label: 'y = x^2', color: '#2563eb' }])
-  .build();
-return { kind: scene.kind, layers: scene.layers.map((l) => l.id) };`,
-
-  hitTestScene: `import { createSceneBuilder, hitTestScene, toViewportPoint } from 'fastcalc/ir';
-
-const scene = createSceneBuilder({ width: 400, height: 300 })
-  .setViewport({ x: [0, 4], y: [0, 4] })
-  .addCircle({ id: 'peakPt', center: [2, 2], radiusPx: 6, fill: '#dc2626' })
-  .build();
-const targetPx = toViewportPoint(scene.viewport, [2, 2]);
-const hit = hitTestScene(scene, targetPx, 10);
-return { hit: hit.hit, targetId: hit.targetId };`,
-
   getSceneLatexLabels: `import { createSceneBuilder, getSceneLatexLabels } from 'fastcalc/ir';
 
 const scene = createSceneBuilder({ width: 400, height: 300 })
@@ -460,49 +434,6 @@ const labels = getSceneLatexLabels(scene);
 return { count: labels.length, firstLatex: labels[0]?.latex ?? null };`,
 
   // === 6. Rendering Drivers (4) ===
-  SvgDriver: `import { createFunction } from 'fastcalc';
-import { SvgDriver } from 'fastcalc/svg';
-
-const f = createFunction('sin(x)', { id: 'svgSin' });
-const driver = new SvgDriver({ theme: 'ams-classic' });
-const svg = driver.renderToString(f, { ariaLabel: 'Sine wave' });
-return { isSvg: svg.startsWith('<svg'), length: svg.length };`,
-
-  renderSvg: `import { createFunction } from 'fastcalc';
-import { renderSvg } from 'fastcalc/svg';
-
-const f = createFunction('x^3 - x', { id: 'svgCubic' });
-const svg = renderSvg(f, { theme: 'swiss-editorial', includeBackground: true });
-return { isSvg: svg.startsWith('<svg'), length: svg.length };`,
-
-  CanvasDriver: `import { createFunction } from 'fastcalc';
-import { CanvasDriver } from 'fastcalc/canvas';
-
-const ops = [];
-const mockCtx = {
-  fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: '', textBaseline: '',
-  save() {}, restore() {}, setTransform() {}, clearRect() {}, beginPath() { ops.push('begin'); },
-  closePath() {}, moveTo() {}, lineTo() {}, arc() {}, rect() {}, clip() {}, fill() {},
-  stroke() { ops.push('stroke'); }, fillRect() {}, strokeRect() {}, fillText() {}, setLineDash() {},
-};
-const f = createFunction('cos(x)', { id: 'canvasCos' });
-const summary = new CanvasDriver().render(f, mockCtx);
-return { width: summary.width, drawCalls: summary.drawCalls, strokes: ops.length };`,
-
-  renderCanvas: `import { createFunction } from 'fastcalc';
-import { renderCanvas } from 'fastcalc/canvas';
-
-const mockCtx = {
-  fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: '', textBaseline: '',
-  save() {}, restore() {}, setTransform() {}, clearRect() {}, beginPath() {}, closePath() {},
-  moveTo() {}, lineTo() {}, arc() {}, rect() {}, clip() {}, fill() {}, stroke() {},
-  fillRect() {}, strokeRect() {}, fillText() {}, setLineDash() {},
-};
-const f = createFunction('x^2 - 1', { id: 'canvasQuad' });
-const summary = renderCanvas(f, mockCtx, { dpr: 2 });
-return { width: summary.width, height: summary.height, drawCalls: summary.drawCalls };`,
-
-  // === 7. Themes (10) ===
   THEME_IDS: `import { THEME_IDS } from 'fastcalc/themes';
 
 return { count: THEME_IDS.length, sample: THEME_IDS.slice(0, 4) };`,

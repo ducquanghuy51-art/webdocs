@@ -1,0 +1,1631 @@
+{
+  "schemaVersion": "3.0",
+  "package": "fastnuclearquantum",
+  "packageId": "fastnuclearquantum",
+  "version": "2.0.0",
+  "generatedFrom": "package.json exports + TypeScript declaration entrypoints",
+  "totalRuntimeSymbols": 90,
+  "uniqueRuntimeSymbols": 90,
+  "contractReferences": {
+    "scene": "design-003",
+    "graphicsSubpaths": [
+      "./ir",
+      "./svg",
+      "./canvas"
+    ],
+    "schemaVersion": 1
+  },
+  "subpaths": {
+    ".": {
+      "declaration": "dist/index.d.ts",
+      "symbols": [
+        "VERSION",
+        "VERSION_DATE",
+        "requireVersion",
+        "configureGlobal",
+        "getGlobalSetup",
+        "createContext",
+        "defaultContext",
+        "PHYSICS_CONSTANTS",
+        "NUCLIDE_PRESETS",
+        "METAL_WORK_FUNCTIONS",
+        "ELEMENT_SYMBOLS",
+        "BOHR_ORBIT_NAMES",
+        "convertEnergy",
+        "convertLength",
+        "convertActivity",
+        "convertTime",
+        "convertMass",
+        "classifySpectralRegion",
+        "wavelengthToVisibleColor",
+        "createPhoton",
+        "createAtomBohr",
+        "createPhotocell",
+        "createNucleus",
+        "createRadioactiveSample",
+        "createNuclearReaction",
+        "computePhotoelectricEffect",
+        "computeElectronMotionInFields",
+        "computePhotocurrent",
+        "computeBohrState",
+        "computeSpectralTransition",
+        "computeSpectralSeries",
+        "computeMaxSpectralLines",
+        "computeXRaySpectrum",
+        "computeDeBroglie",
+        "computeHeisenbergUncertainty",
+        "analyzeNuclearStructure",
+        "computeBindingEnergy",
+        "compareNuclearStability",
+        "balanceNuclearReaction",
+        "computeReactionEnergy",
+        "computeReactionKinematics",
+        "computeFissionFusionYield",
+        "computeRadioactiveDecay",
+        "computeRadiometricAge",
+        "computeDecayChain",
+        "canTriggerPhotoelectric",
+        "isReactionBalanced",
+        "isExothermicReaction",
+        "isNucleusMoreStable"
+      ],
+      "symbolKinds": {
+        "VERSION": "const",
+        "VERSION_DATE": "const",
+        "requireVersion": "function",
+        "configureGlobal": "function",
+        "getGlobalSetup": "function",
+        "createContext": "function",
+        "defaultContext": "const",
+        "PHYSICS_CONSTANTS": "const",
+        "NUCLIDE_PRESETS": "const",
+        "METAL_WORK_FUNCTIONS": "const",
+        "ELEMENT_SYMBOLS": "const",
+        "BOHR_ORBIT_NAMES": "const",
+        "convertEnergy": "function",
+        "convertLength": "function",
+        "convertActivity": "function",
+        "convertTime": "function",
+        "convertMass": "function",
+        "classifySpectralRegion": "function",
+        "wavelengthToVisibleColor": "function",
+        "createPhoton": "function",
+        "createAtomBohr": "function",
+        "createPhotocell": "function",
+        "createNucleus": "function",
+        "createRadioactiveSample": "function",
+        "createNuclearReaction": "function",
+        "computePhotoelectricEffect": "function",
+        "computeElectronMotionInFields": "function",
+        "computePhotocurrent": "function",
+        "computeBohrState": "function",
+        "computeSpectralTransition": "function",
+        "computeSpectralSeries": "function",
+        "computeMaxSpectralLines": "function",
+        "computeXRaySpectrum": "function",
+        "computeDeBroglie": "function",
+        "computeHeisenbergUncertainty": "function",
+        "analyzeNuclearStructure": "function",
+        "computeBindingEnergy": "function",
+        "compareNuclearStability": "function",
+        "balanceNuclearReaction": "function",
+        "computeReactionEnergy": "function",
+        "computeReactionKinematics": "function",
+        "computeFissionFusionYield": "function",
+        "computeRadioactiveDecay": "function",
+        "computeRadiometricAge": "function",
+        "computeDecayChain": "function",
+        "canTriggerPhotoelectric": "function",
+        "isReactionBalanced": "function",
+        "isExothermicReaction": "function",
+        "isNucleusMoreStable": "function"
+      },
+      "signatures": {
+        "VERSION": [
+          {
+            "signature": "\"2.0.0\""
+          }
+        ],
+        "VERSION_DATE": [
+          {
+            "signature": "\"2026-12-12\""
+          }
+        ],
+        "requireVersion": [
+          {
+            "signature": "(minVersion: string): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "configureGlobal": [
+          {
+            "signature": "(options: GlobalSetupOptions): ResolvedGlobalSetup",
+            "returnType": "ResolvedGlobalSetup"
+          }
+        ],
+        "getGlobalSetup": [
+          {
+            "signature": "(): ResolvedGlobalSetup",
+            "returnType": "ResolvedGlobalSetup"
+          }
+        ],
+        "createContext": [
+          {
+            "signature": "(options?: FastNuclearQuantumContextOptions): FastNuclearQuantumContext",
+            "returnType": "FastNuclearQuantumContext"
+          }
+        ],
+        "defaultContext": [
+          {
+            "signature": "FastNuclearQuantumContext"
+          }
+        ],
+        "PHYSICS_CONSTANTS": [
+          {
+            "signature": "PhysicsConstantsSpec"
+          }
+        ],
+        "NUCLIDE_PRESETS": [
+          {
+            "signature": "Readonly<Record<string, NuclidePreset>>"
+          }
+        ],
+        "METAL_WORK_FUNCTIONS": [
+          {
+            "signature": "Readonly<Record<string, MetalWorkFunctionPreset>>"
+          }
+        ],
+        "ELEMENT_SYMBOLS": [
+          {
+            "signature": "readonly string[]"
+          }
+        ],
+        "BOHR_ORBIT_NAMES": [
+          {
+            "signature": "readonly string[]"
+          }
+        ],
+        "convertEnergy": [
+          {
+            "signature": "(value: number, from: EnergyUnit, to: EnergyUnit): number",
+            "returnType": "number"
+          }
+        ],
+        "convertLength": [
+          {
+            "signature": "(value: number, from: LengthUnit, to: LengthUnit): number",
+            "returnType": "number"
+          }
+        ],
+        "convertActivity": [
+          {
+            "signature": "(value: number, from: ActivityUnit, to: ActivityUnit): number",
+            "returnType": "number"
+          }
+        ],
+        "convertTime": [
+          {
+            "signature": "(value: number, from: TimeUnit, to: TimeUnit): number",
+            "returnType": "number"
+          }
+        ],
+        "convertMass": [
+          {
+            "signature": "(value: number, from: MassUnit, to: MassUnit): number",
+            "returnType": "number"
+          }
+        ],
+        "classifySpectralRegion": [
+          {
+            "signature": "(wavelengthM: number): SpectralRegion",
+            "returnType": "SpectralRegion"
+          }
+        ],
+        "wavelengthToVisibleColor": [
+          {
+            "signature": "(wavelengthNm: number): string",
+            "returnType": "string"
+          }
+        ],
+        "createPhoton": [
+          {
+            "signature": "(id: Identifier, input: PhotonInput): PhotonEntity",
+            "returnType": "PhotonEntity"
+          }
+        ],
+        "createAtomBohr": [
+          {
+            "signature": "(id: Identifier, input: AtomBohrInput): AtomBohrEntity",
+            "returnType": "AtomBohrEntity"
+          }
+        ],
+        "createPhotocell": [
+          {
+            "signature": "(id: Identifier, input: PhotocellInput): PhotocellEntity",
+            "returnType": "PhotocellEntity"
+          }
+        ],
+        "createNucleus": [
+          {
+            "signature": "(id: Identifier, input: NucleusInput): NucleusEntity",
+            "returnType": "NucleusEntity"
+          }
+        ],
+        "createRadioactiveSample": [
+          {
+            "signature": "(id: Identifier, input: RadioactiveSampleInput): RadioactiveSampleEntity",
+            "returnType": "RadioactiveSampleEntity"
+          }
+        ],
+        "createNuclearReaction": [
+          {
+            "signature": "(id: Identifier, input: NuclearReactionInput): NuclearReactionEntity",
+            "returnType": "NuclearReactionEntity"
+          }
+        ],
+        "computePhotoelectricEffect": [
+          {
+            "signature": "(photocell: PhotocellEntity, photon: PhotonEntity): PhotoelectricResult",
+            "returnType": "Readonly<{ readonly kind: \"photoelectric-result\"; } & { readonly occurs: boolean; readonly photonEnergyEv: number; readonly workFunctionEv: number; readonly thresholdWavelengthNm: number; readonly incidentWavelengthNm: number; readonly maxKineticEnergyEv: number; readonly maxKineticEnergyJ: number; readonly maxElectronSpeedMs: number; readonly stoppingVoltageV: number; readonly summary: import(\"fastnuclearquantum/dist/types/index\").MathValue; }>"
+          }
+        ],
+        "computeElectronMotionInFields": [
+          {
+            "signature": "(initialSpeedMs: number, options: ElectronFieldOptions): ElectronFieldMotionResult",
+            "returnType": "Readonly<{ readonly kind: \"electron-field-motion\"; } & { readonly initialSpeedMs: number; readonly kineticEnergyEv: number; readonly electricBrakingDistanceM: number | null; readonly electricBrakingTimeS: number | null; readonly cyclotronRadiusM: number | null; readonly cyclotronPeriodS: number | null; readonly cyclotronFrequencyHz: number | null; readonly helicalPitchM: number | null; }>"
+          }
+        ],
+        "computePhotocurrent": [
+          {
+            "signature": "(photon: PhotonEntity, opticalPowerW: number, quantumEfficiency: number): PhotocurrentResult",
+            "returnType": "Readonly<{ readonly kind: \"photocurrent-result\"; } & { readonly opticalPowerW: number; readonly photonFluxPerS: number; readonly electronFluxPerS: number; readonly saturationCurrentA: number; readonly saturationCurrentMa: number; readonly quantumEfficiency: number; }>"
+          }
+        ],
+        "computeBohrState": [
+          {
+            "signature": "(atom: AtomBohrEntity): BohrOrbitResult",
+            "returnType": "Readonly<{ readonly kind: \"bohr-orbit-result\"; } & { readonly atomicNumberZ: number; readonly levelN: number; readonly orbitName: string; readonly radiusM: number; readonly radiusPm: number; readonly energyEv: number; readonly energyJ: number; readonly ionizationEnergyEv: number; readonly orbitalSpeedMs: number; readonly angularMomentumJs: number; }>"
+          }
+        ],
+        "computeSpectralTransition": [
+          {
+            "signature": "(atomicNumberZ: number, fromN: number, toN: number): SpectralTransitionResult",
+            "returnType": "Readonly<{ readonly kind: \"spectral-transition\"; } & { readonly atomicNumberZ: number; readonly fromN: number; readonly toN: number; readonly process: \"emission\" | \"absorption\"; readonly lowerN: number; readonly upperN: number; readonly energyEv: number; readonly energyJ: number; readonly frequencyHz: number; readonly wavelengthM: number; readonly wavelengthNm: number; readonly waveNumberPerM: number; readonly seriesName: SpectralSeriesName | \"Higher\"; readonly lineName: string; readonly region: import(\"fastnuclearquantum/dist/types/index\").SpectralRegion; readonly displayColor: string; }>"
+          }
+        ],
+        "computeSpectralSeries": [
+          {
+            "signature": "(atomicNumberZ: number, series: SpectralSeriesName, maxUpperN?: number): SpectralSeriesResult",
+            "returnType": "Readonly<{ readonly kind: \"spectral-series\"; } & { readonly atomicNumberZ: number; readonly series: SpectralSeriesName; readonly lowerN: number; readonly lines: readonly SpectralTransitionResult[]; readonly longestWavelengthNm: number; readonly shortestLimitWavelengthNm: number; }>"
+          }
+        ],
+        "computeMaxSpectralLines": [
+          {
+            "signature": "(excitedLevelN: number, atomicNumberZ?: number): MaxSpectralLinesResult",
+            "returnType": "Readonly<{ readonly kind: \"max-spectral-lines\"; } & { readonly excitedLevelN: number; readonly totalLines: number; readonly lymanCount: number; readonly balmerCount: number; readonly paschenCount: number; readonly higherCount: number; readonly transitions: readonly SpectralTransitionResult[]; }>"
+          }
+        ],
+        "computeXRaySpectrum": [
+          {
+            "signature": "(anodeVoltageV: number, xrayEfficiency?: number): XRaySpectrumResult",
+            "returnType": "Readonly<{ readonly kind: \"xray-spectrum\"; } & { readonly anodeVoltageV: number; readonly maxPhotonEnergyKeV: number; readonly maxPhotonEnergyJ: number; readonly maxFrequencyHz: number; readonly minWavelengthM: number; readonly minWavelengthNm: number; readonly minWavelengthPm: number; readonly electronImpactSpeedMs: number; readonly thermalPowerFraction: number; }>"
+          }
+        ],
+        "computeDeBroglie": [
+          {
+            "signature": "(input: DeBroglieInput): DeBroglieResult",
+            "returnType": "Readonly<{ readonly kind: \"de-broglie-result\"; } & { readonly massKg: number; readonly speedMs: number; readonly momentumKgMs: number; readonly kineticEnergyEv: number; readonly wavelengthM: number; readonly wavelengthNm: number; readonly wavelengthPm: number; }>"
+          }
+        ],
+        "computeHeisenbergUncertainty": [
+          {
+            "signature": "(input: HeisenbergInput): HeisenbergResult",
+            "returnType": "Readonly<{ readonly kind: \"heisenberg-result\"; } & { readonly mode: \"position-momentum\" | \"energy-time\"; readonly hbarHalf: number; readonly deltaXM: number | null; readonly minDeltaPKgMs: number | null; readonly minDeltaVMs: number | null; readonly deltaTS: number | null; readonly minDeltaEJ: number | null; readonly minDeltaEEv: number | null; }>"
+          }
+        ],
+        "analyzeNuclearStructure": [
+          {
+            "signature": "(nucleus: NucleusEntity): NuclearStructureResult",
+            "returnType": "Readonly<{ readonly kind: \"nuclear-structure\"; } & { readonly symbol: string; readonly atomicNumberZ: number; readonly neutronNumberN: number; readonly massNumberA: number; readonly nToZRatio: number; readonly radiusM: number; readonly radiusFm: number; readonly volumeM3: number; readonly nuclearDensityKgPerM3: number; }>"
+          }
+        ],
+        "computeBindingEnergy": [
+          {
+            "signature": "(nucleus: NucleusEntity): BindingEnergyResult",
+            "returnType": "Readonly<{ readonly kind: \"binding-energy\"; } & { readonly symbol: string; readonly atomicNumberZ: number; readonly massNumberA: number; readonly neutronNumberN: number; readonly constituentMassU: number; readonly restMassU: number; readonly massDefectU: number; readonly massDefectKg: number; readonly bindingEnergyMeV: number; readonly bindingEnergyJ: number; readonly bindingEnergyPerNucleonMeV: number; }>"
+          }
+        ],
+        "compareNuclearStability": [
+          {
+            "signature": "(nuclei: readonly NucleusEntity[]): StabilityComparisonResult",
+            "returnType": "Readonly<{ readonly kind: \"stability-comparison\"; } & { readonly ranked: readonly import(\"fastnuclearquantum/dist/types/index\").StabilityEntry[]; readonly mostStable: import(\"fastnuclearquantum/dist/types/index\").StabilityEntry; readonly leastStable: import(\"fastnuclearquantum/dist/types/index\").StabilityEntry; }>"
+          }
+        ],
+        "balanceNuclearReaction": [
+          {
+            "signature": "(reactants: readonly NucleusEntity[], knownProducts: readonly NucleusEntity[]): ReactionBalanceResult",
+            "returnType": "Readonly<{ readonly kind: \"reaction-balance\"; } & { readonly isBalanced: boolean; readonly totalReactantA: number; readonly totalReactantZ: number; readonly totalProductA: number; readonly totalProductZ: number; readonly deltaA: number; readonly deltaZ: number; readonly missingProduct: import(\"fastnuclearquantum/dist/types/index\").MissingNucleusSpec | null; }>"
+          }
+        ],
+        "computeReactionEnergy": [
+          {
+            "signature": "(input: ReactionEnergyInput): ReactionEnergyResult",
+            "returnType": "Readonly<{ readonly kind: \"reaction-energy\"; } & { readonly method: \"mass\" | \"binding-energy\" | \"kinetic-energy\"; readonly qValueMeV: number; readonly qValueJ: number; readonly classification: \"exothermic\" | \"endothermic\" | \"neutral\"; readonly energyPerMoleKJ: number; }>"
+          }
+        ],
+        "computeReactionKinematics": [
+          {
+            "signature": "(input: ReactionKinematicsInput): ReactionKinematicsResult",
+            "returnType": "Readonly<{ readonly kind: \"reaction-kinematics\"; } & { readonly kineticProjectileMeV: number; readonly qValueMeV: number; readonly totalOutgoingKineticMeV: number; readonly kineticCMeV: number; readonly kineticDMeV: number; readonly momentumProjectileMeVPerC: number; readonly momentumCMeVPerC: number; readonly momentumDMeVPerC: number; readonly angleCDeg: number; readonly angleDDeg: number; readonly openingAngleDeg: number; readonly thresholdKineticMeV: number; }>"
+          }
+        ],
+        "computeFissionFusionYield": [
+          {
+            "signature": "(input: FissionFusionYieldInput): FissionFusionYieldResult",
+            "returnType": "Readonly<{ readonly kind: \"fission-fusion-yield\"; } & { readonly nucleiCount: number; readonly totalEnergyMeV: number; readonly totalEnergyJ: number; readonly totalEnergyMWh: number; readonly usefulEnergyJ: number; readonly equivalentCoalKg: number; }>"
+          }
+        ],
+        "computeRadioactiveDecay": [
+          {
+            "signature": "(sample: RadioactiveSampleEntity, elapsedTimeS: number): RadioactiveDecayResult",
+            "returnType": "Readonly<{ readonly kind: \"radioactive-decay\"; } & { readonly isotope: string; readonly elapsedTimeS: number; readonly halfLivesElapsed: number; readonly fractionRemaining: number; readonly fractionDecayed: number; readonly remainingCountN: number; readonly decayedCountDeltaN: number; readonly remainingMassG: number; readonly decayedMassG: number; readonly activityBq: number; readonly activityCi: number; readonly daughterToParentCountRatio: number; }>"
+          }
+        ],
+        "computeRadiometricAge": [
+          {
+            "signature": "(input: RadiometricAgeInput): RadiometricAgeResult",
+            "returnType": "Readonly<{ readonly kind: \"radiometric-age\"; } & { readonly ageS: number; readonly ageDays: number; readonly ageYears: number; readonly halfLivesElapsed: number; readonly remainingFraction: number; readonly method: \"remaining-fraction\" | \"activity-ratio\" | \"daughter-parent-ratio\"; }>"
+          }
+        ],
+        "computeDecayChain": [
+          {
+            "signature": "(parent: NucleusEntity, daughter: NucleusEntity): DecayChainResult",
+            "returnType": "Readonly<{ readonly kind: \"decay-chain\"; } & { readonly parentSymbol: string; readonly daughterSymbol: string; readonly alphaCount: number; readonly betaMinusCount: number; readonly betaPlusCount: number; readonly netBetaType: \"beta-minus\" | \"beta-plus\" | \"none\"; readonly totalDecays: number; readonly equation: string; }>"
+          }
+        ],
+        "canTriggerPhotoelectric": [
+          {
+            "signature": "(photocell: PhotocellEntity, photon: PhotonEntity): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "isReactionBalanced": [
+          {
+            "signature": "(reaction: NuclearReactionEntity): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "isExothermicReaction": [
+          {
+            "signature": "(reaction: NuclearReactionEntity): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "isNucleusMoreStable": [
+          {
+            "signature": "(candidate: NucleusEntity, reference: NucleusEntity): boolean",
+            "returnType": "boolean"
+          }
+        ]
+      }
+    },
+    "./ir": {
+      "declaration": "dist/ir/index.d.ts",
+      "symbols": [
+        "fitViewport",
+        "toViewportPoint",
+        "niceTicks",
+        "axesLayer",
+        "legendLayer",
+        "createSceneBuilder",
+        "getSceneLatexLabels",
+        "hitTestScene",
+        "buildBohrEnergyScene",
+        "buildPhotoelectricScene",
+        "buildRadioactiveDecayScene",
+        "buildNuclearReactionScene",
+        "buildBindingEnergyCurveScene",
+        "buildScene",
+        "PackageId",
+        "SceneIR",
+        "SceneViewport",
+        "SceneLayer",
+        "SceneLayerBase",
+        "SceneMetadataValue",
+        "AxesLayerOptions",
+        "LegendItem",
+        "SceneBuilder",
+        "BohrSceneOptions",
+        "PhotoelectricSceneOptions",
+        "RadioactiveDecaySceneOptions",
+        "NuclearReactionSceneOptions",
+        "BindingCurveSceneOptions"
+      ],
+      "symbolKinds": {
+        "fitViewport": "function",
+        "toViewportPoint": "function",
+        "niceTicks": "function",
+        "axesLayer": "function",
+        "legendLayer": "function",
+        "createSceneBuilder": "function",
+        "getSceneLatexLabels": "function",
+        "hitTestScene": "function",
+        "buildBohrEnergyScene": "function",
+        "buildPhotoelectricScene": "function",
+        "buildRadioactiveDecayScene": "function",
+        "buildNuclearReactionScene": "function",
+        "buildBindingEnergyCurveScene": "function",
+        "buildScene": "function",
+        "PackageId": "type",
+        "SceneIR": "type",
+        "SceneViewport": "type",
+        "SceneLayer": "type",
+        "SceneLayerBase": "type",
+        "SceneMetadataValue": "type",
+        "AxesLayerOptions": "type",
+        "LegendItem": "type",
+        "SceneBuilder": "type",
+        "BohrSceneOptions": "type",
+        "PhotoelectricSceneOptions": "type",
+        "RadioactiveDecaySceneOptions": "type",
+        "NuclearReactionSceneOptions": "type",
+        "BindingCurveSceneOptions": "type"
+      },
+      "signatures": {
+        "fitViewport": [
+          {
+            "signature": "(bounds: Bounds2D, size: { readonly width: number; readonly height: number; }, padding?: Partial<Viewport[\"padding\"]>): Viewport",
+            "returnType": "Viewport"
+          }
+        ],
+        "toViewportPoint": [
+          {
+            "signature": "(point: Point2D, viewport: Viewport): Point2D",
+            "returnType": "Point2D"
+          }
+        ],
+        "niceTicks": [
+          {
+            "signature": "(min: number, max: number, count?: number): readonly number[]",
+            "returnType": "readonly number[]"
+          }
+        ],
+        "axesLayer": [
+          {
+            "signature": "(viewport: Viewport, theme?: ThemeId | ThemeSpec, options?: AxesLayerOptions): SceneLayer",
+            "returnType": "SceneLayer"
+          }
+        ],
+        "legendLayer": [
+          {
+            "signature": "(items: readonly LegendItem[], theme?: ThemeId | ThemeSpec, options?: { readonly x?: number | undefined; readonly y?: number | undefined; readonly id?: Identifier | undefined; }): SceneLayer",
+            "returnType": "SceneLayer"
+          }
+        ],
+        "createSceneBuilder": [
+          {
+            "signature": "(options?: SceneBuilderOptions): SceneBuilder",
+            "returnType": "SceneBuilder"
+          }
+        ],
+        "getSceneLatexLabels": [
+          {
+            "signature": "(scene: SceneIR): readonly LatexLabel[]",
+            "returnType": "readonly LatexLabel[]"
+          }
+        ],
+        "hitTestScene": [
+          {
+            "signature": "(scene: SceneIR, screenPoint: Point2D, tolerancePx?: number): readonly HitTestResult[]",
+            "returnType": "readonly HitTestResult[]"
+          }
+        ],
+        "buildBohrEnergyScene": [
+          {
+            "signature": "(options?: BohrSceneOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildPhotoelectricScene": [
+          {
+            "signature": "(options: PhotoelectricSceneOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildRadioactiveDecayScene": [
+          {
+            "signature": "(options: RadioactiveDecaySceneOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildNuclearReactionScene": [
+          {
+            "signature": "(options: NuclearReactionSceneOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildBindingEnergyCurveScene": [
+          {
+            "signature": "(options?: BindingCurveSceneOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildScene": [
+          {
+            "signature": "(input: readonly SceneLayer[] | RadioactiveSampleEntity | NuclearReactionEntity | PhotocellEntity, options?: SceneBuilderOptions & { readonly bounds?: Bounds2D | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "PackageId"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "AxesLayerOptions": [
+          {
+            "signature": "AxesLayerOptions"
+          }
+        ],
+        "LegendItem": [
+          {
+            "signature": "LegendItem"
+          }
+        ],
+        "SceneBuilder": [
+          {
+            "signature": "SceneBuilder"
+          }
+        ],
+        "BohrSceneOptions": [
+          {
+            "signature": "BohrSceneOptions"
+          }
+        ],
+        "PhotoelectricSceneOptions": [
+          {
+            "signature": "PhotoelectricSceneOptions"
+          }
+        ],
+        "RadioactiveDecaySceneOptions": [
+          {
+            "signature": "RadioactiveDecaySceneOptions"
+          }
+        ],
+        "NuclearReactionSceneOptions": [
+          {
+            "signature": "NuclearReactionSceneOptions"
+          }
+        ],
+        "BindingCurveSceneOptions": [
+          {
+            "signature": "BindingCurveSceneOptions"
+          }
+        ]
+      }
+    },
+    "./svg": {
+      "declaration": "dist/drivers/svg/index.d.ts",
+      "symbols": [
+        "renderSvg",
+        "SvgRenderOptions",
+        "RenderOptions",
+        "SvgDriver"
+      ],
+      "symbolKinds": {
+        "renderSvg": "function",
+        "SvgRenderOptions": "type",
+        "RenderOptions": "type",
+        "SvgDriver": "class"
+      },
+      "signatures": {
+        "renderSvg": [
+          {
+            "signature": "(scene: SceneIR, options?: SvgRenderOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgDriver": [
+          {
+            "signature": "typeof SvgDriver"
+          }
+        ]
+      }
+    },
+    "./canvas": {
+      "declaration": "dist/drivers/canvas/index.d.ts",
+      "symbols": [
+        "renderCanvas",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "CanvasLike",
+        "Canvas2DContextLike",
+        "RenderOptions",
+        "CanvasDriver"
+      ],
+      "symbolKinds": {
+        "renderCanvas": "function",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "CanvasLike": "type",
+        "Canvas2DContextLike": "type",
+        "RenderOptions": "type",
+        "CanvasDriver": "class"
+      },
+      "signatures": {
+        "renderCanvas": [
+          {
+            "signature": "(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+            "returnType": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "CanvasDriver": [
+          {
+            "signature": "typeof CanvasDriver"
+          }
+        ]
+      }
+    },
+    "./themes": {
+      "declaration": "dist/themes/index.d.ts",
+      "symbols": [
+        "relativeLuminance",
+        "contrastRatio",
+        "isWcagAA",
+        "defineTheme",
+        "isThemeId",
+        "getTheme",
+        "resolveTheme",
+        "withTheme",
+        "resolveContrastSafeColor",
+        "toThemeCssVars",
+        "THEME_IDS",
+        "THEMES"
+      ],
+      "symbolKinds": {
+        "relativeLuminance": "function",
+        "contrastRatio": "function",
+        "isWcagAA": "function",
+        "defineTheme": "function",
+        "isThemeId": "function",
+        "getTheme": "function",
+        "resolveTheme": "function",
+        "withTheme": "function",
+        "resolveContrastSafeColor": "function",
+        "toThemeCssVars": "function",
+        "THEME_IDS": "const",
+        "THEMES": "const"
+      },
+      "signatures": {
+        "relativeLuminance": [
+          {
+            "signature": "(hex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "contrastRatio": [
+          {
+            "signature": "(foregroundHex: string, backgroundHex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "isWcagAA": [
+          {
+            "signature": "(foregroundHex: string, backgroundHex: string, largeText?: boolean): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "defineTheme": [
+          {
+            "signature": "(id: string, spec: ThemeSpec): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "isThemeId": [
+          {
+            "signature": "(value: unknown): value is ThemeId",
+            "returnType": "boolean"
+          }
+        ],
+        "getTheme": [
+          {
+            "signature": "(id: ThemeId): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "resolveTheme": [
+          {
+            "signature": "(theme?: ThemeId | ThemeSpec | string): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "withTheme": [
+          {
+            "signature": "<T>(themeOrId: ThemeId | ThemeSpec | string, fn: (active: ThemeSpec) => T): T",
+            "returnType": "T"
+          }
+        ],
+        "resolveContrastSafeColor": [
+          {
+            "signature": "(preferred: string, fallback: string, background: string, minRatio?: number): string",
+            "returnType": "string"
+          }
+        ],
+        "toThemeCssVars": [
+          {
+            "signature": "(themeOrId?: ThemeId | ThemeSpec | string): Readonly<Record<string, string>>",
+            "returnType": "Readonly<Record<string, string>>"
+          }
+        ],
+        "THEME_IDS": [
+          {
+            "signature": "readonly [\"sgk-vietnam\", \"nordic-textbook\", \"ams-classic\", \"swiss-editorial\", \"architect-sketch\", \"manuscript-parchment\", \"exam-universal\", \"blueprint-cad\", \"chalkboard-atelier\", \"cinema-dark\", \"obsidian-glass\", \"risograph-studio\"]"
+          }
+        ],
+        "THEMES": [
+          {
+            "signature": "Readonly<Record<ThemeId, ThemeSpec>>"
+          }
+        ]
+      }
+    },
+    "./errors": {
+      "declaration": "dist/errors/index.d.ts",
+      "symbols": [
+        "isFastNuclearQuantumError",
+        "isFastNuclearQuantumErrorCode",
+        "FASTNUCLEARQUANTUM_ERROR_CODES",
+        "FastNuclearQuantumError"
+      ],
+      "symbolKinds": {
+        "isFastNuclearQuantumError": "function",
+        "isFastNuclearQuantumErrorCode": "function",
+        "FASTNUCLEARQUANTUM_ERROR_CODES": "const",
+        "FastNuclearQuantumError": "class"
+      },
+      "signatures": {
+        "isFastNuclearQuantumError": [
+          {
+            "signature": "(value: unknown): value is FastNuclearQuantumError",
+            "returnType": "boolean"
+          }
+        ],
+        "isFastNuclearQuantumErrorCode": [
+          {
+            "signature": "(value: unknown): value is ErrorCode",
+            "returnType": "boolean"
+          }
+        ],
+        "FASTNUCLEARQUANTUM_ERROR_CODES": [
+          {
+            "signature": "readonly [\"INVALID_OPTION\", \"INVALID_SCENE\", \"SCHEMA_VERSION_UNSUPPORTED\", \"PACKAGE_ID_MISMATCH\", \"INVALID_CANVAS_TARGET\", \"UNSUPPORTED_LAYER\", \"RENDER_FAILED\", \"INVALID_ID\", \"MISSING_FIELD\", \"NOT_FOUND\", \"DUPLICATE_ID\", \"WRONG_KIND\", \"INVALID_INPUT\", \"PARSE_ERROR\", \"COMPUTATION_FAILED\", \"LIMIT_EXCEEDED\", \"ABORTED\", \"IO_ERROR\"]"
+          }
+        ],
+        "FastNuclearQuantumError": [
+          {
+            "signature": "typeof FastNuclearQuantumError"
+          }
+        ]
+      }
+    },
+    "./serialization": {
+      "declaration": "dist/serialization/index.d.ts",
+      "symbols": [
+        "encodeJson",
+        "decodeJson",
+        "createTable",
+        "toCsv",
+        "spectralTable",
+        "decayScheduleTable",
+        "nuclideComparisonTable"
+      ],
+      "symbolKinds": {
+        "encodeJson": "function",
+        "decodeJson": "function",
+        "createTable": "function",
+        "toCsv": "function",
+        "spectralTable": "function",
+        "decayScheduleTable": "function",
+        "nuclideComparisonTable": "function"
+      },
+      "signatures": {
+        "encodeJson": [
+          {
+            "signature": "<T>(target: T, pretty?: boolean): string",
+            "returnType": "string"
+          }
+        ],
+        "decodeJson": [
+          {
+            "signature": "<T = unknown>(json: string): T",
+            "returnType": "T"
+          }
+        ],
+        "createTable": [
+          {
+            "signature": "(columns: readonly TableColumn[], rows: readonly Readonly<Record<string, string | number | boolean | null>>[], caption?: string): TableData",
+            "returnType": "TableData"
+          }
+        ],
+        "toCsv": [
+          {
+            "signature": "(table: TableData): string",
+            "returnType": "string"
+          }
+        ],
+        "spectralTable": [
+          {
+            "signature": "(seriesResult: SpectralSeriesResult): TableData",
+            "returnType": "TableData"
+          }
+        ],
+        "decayScheduleTable": [
+          {
+            "signature": "(sample: RadioactiveSampleEntity, halfLifeCount?: number): TableData",
+            "returnType": "TableData"
+          }
+        ],
+        "nuclideComparisonTable": [
+          {
+            "signature": "(nuclei: readonly NucleusEntity[]): TableData",
+            "returnType": "TableData"
+          }
+        ]
+      }
+    },
+    "./types": {
+      "declaration": "dist/types/index.d.ts",
+      "symbols": [
+        "Identifier",
+        "AngleUnit",
+        "BaseEntity",
+        "Payload",
+        "MathValue",
+        "BigRat",
+        "ErrorCode",
+        "ErrorDetails",
+        "ThemeId",
+        "ThemeMode",
+        "ThemeCategory",
+        "ThemeMeta",
+        "ThemeSlots",
+        "ThemeSpec",
+        "GlobalSetupOptions",
+        "ResolvedGlobalSetup",
+        "FastNuclearQuantumContextOptions",
+        "FastNuclearQuantumContext",
+        "EnergyUnit",
+        "LengthUnit",
+        "ActivityUnit",
+        "TimeUnit",
+        "MassUnit",
+        "SpectralRegion",
+        "SpectralSeriesName",
+        "PhysicsConstantsSpec",
+        "PhotonInput",
+        "PhotonEntity",
+        "AtomBohrInput",
+        "AtomBohrEntity",
+        "PhotocellInput",
+        "PhotocellEntity",
+        "NucleusInput",
+        "NucleusEntity",
+        "RadioactiveSampleInput",
+        "RadioactiveSampleEntity",
+        "NuclearReactionInput",
+        "NuclearReactionEntity",
+        "PhotoelectricResult",
+        "ElectronFieldOptions",
+        "ElectronFieldMotionResult",
+        "PhotocurrentResult",
+        "BohrOrbitResult",
+        "SpectralTransitionResult",
+        "SpectralSeriesResult",
+        "MaxSpectralLinesResult",
+        "XRaySpectrumResult",
+        "DeBroglieInput",
+        "DeBroglieResult",
+        "HeisenbergInput",
+        "HeisenbergResult",
+        "NuclearStructureResult",
+        "BindingEnergyResult",
+        "StabilityEntry",
+        "StabilityComparisonResult",
+        "MissingNucleusSpec",
+        "ReactionBalanceResult",
+        "ReactionEnergyInput",
+        "ReactionEnergyResult",
+        "ReactionKinematicsInput",
+        "ReactionKinematicsResult",
+        "FissionFusionYieldInput",
+        "FissionFusionYieldResult",
+        "RadioactiveDecayResult",
+        "RadiometricAgeInput",
+        "RadiometricAgeResult",
+        "DecayChainResult",
+        "Point2D",
+        "Bounds2D",
+        "Viewport",
+        "LatexLabel",
+        "PrimitiveBase",
+        "LinePrimitive",
+        "PolylinePrimitive",
+        "CirclePrimitive",
+        "RectPrimitive",
+        "PolygonPrimitive",
+        "ArrowPrimitive",
+        "ArcPrimitive",
+        "TextPrimitive",
+        "ScenePrimitive",
+        "SceneLayer",
+        "PackageId",
+        "SceneViewport",
+        "SceneMetadataValue",
+        "SceneLayerBase",
+        "SceneIR",
+        "SceneBuilderOptions",
+        "RenderOptions",
+        "SvgRenderOptions",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "Canvas2DContextLike",
+        "HitTestResult",
+        "SerializedEnvelope",
+        "TableColumn",
+        "TableData",
+        "CanvasLike"
+      ],
+      "symbolKinds": {
+        "Identifier": "type",
+        "AngleUnit": "type",
+        "BaseEntity": "type",
+        "Payload": "type",
+        "MathValue": "type",
+        "BigRat": "type",
+        "ErrorCode": "type",
+        "ErrorDetails": "type",
+        "ThemeId": "type",
+        "ThemeMode": "type",
+        "ThemeCategory": "type",
+        "ThemeMeta": "type",
+        "ThemeSlots": "type",
+        "ThemeSpec": "type",
+        "GlobalSetupOptions": "type",
+        "ResolvedGlobalSetup": "type",
+        "FastNuclearQuantumContextOptions": "type",
+        "FastNuclearQuantumContext": "type",
+        "EnergyUnit": "type",
+        "LengthUnit": "type",
+        "ActivityUnit": "type",
+        "TimeUnit": "type",
+        "MassUnit": "type",
+        "SpectralRegion": "type",
+        "SpectralSeriesName": "type",
+        "PhysicsConstantsSpec": "type",
+        "PhotonInput": "type",
+        "PhotonEntity": "type",
+        "AtomBohrInput": "type",
+        "AtomBohrEntity": "type",
+        "PhotocellInput": "type",
+        "PhotocellEntity": "type",
+        "NucleusInput": "type",
+        "NucleusEntity": "type",
+        "RadioactiveSampleInput": "type",
+        "RadioactiveSampleEntity": "type",
+        "NuclearReactionInput": "type",
+        "NuclearReactionEntity": "type",
+        "PhotoelectricResult": "type",
+        "ElectronFieldOptions": "type",
+        "ElectronFieldMotionResult": "type",
+        "PhotocurrentResult": "type",
+        "BohrOrbitResult": "type",
+        "SpectralTransitionResult": "type",
+        "SpectralSeriesResult": "type",
+        "MaxSpectralLinesResult": "type",
+        "XRaySpectrumResult": "type",
+        "DeBroglieInput": "type",
+        "DeBroglieResult": "type",
+        "HeisenbergInput": "type",
+        "HeisenbergResult": "type",
+        "NuclearStructureResult": "type",
+        "BindingEnergyResult": "type",
+        "StabilityEntry": "type",
+        "StabilityComparisonResult": "type",
+        "MissingNucleusSpec": "type",
+        "ReactionBalanceResult": "type",
+        "ReactionEnergyInput": "type",
+        "ReactionEnergyResult": "type",
+        "ReactionKinematicsInput": "type",
+        "ReactionKinematicsResult": "type",
+        "FissionFusionYieldInput": "type",
+        "FissionFusionYieldResult": "type",
+        "RadioactiveDecayResult": "type",
+        "RadiometricAgeInput": "type",
+        "RadiometricAgeResult": "type",
+        "DecayChainResult": "type",
+        "Point2D": "type",
+        "Bounds2D": "type",
+        "Viewport": "type",
+        "LatexLabel": "type",
+        "PrimitiveBase": "type",
+        "LinePrimitive": "type",
+        "PolylinePrimitive": "type",
+        "CirclePrimitive": "type",
+        "RectPrimitive": "type",
+        "PolygonPrimitive": "type",
+        "ArrowPrimitive": "type",
+        "ArcPrimitive": "type",
+        "TextPrimitive": "type",
+        "ScenePrimitive": "type",
+        "SceneLayer": "type",
+        "PackageId": "type",
+        "SceneViewport": "type",
+        "SceneMetadataValue": "type",
+        "SceneLayerBase": "type",
+        "SceneIR": "type",
+        "SceneBuilderOptions": "type",
+        "RenderOptions": "type",
+        "SvgRenderOptions": "type",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "Canvas2DContextLike": "type",
+        "HitTestResult": "type",
+        "SerializedEnvelope": "type",
+        "TableColumn": "type",
+        "TableData": "type",
+        "CanvasLike": "type"
+      },
+      "signatures": {
+        "Identifier": [
+          {
+            "signature": "string"
+          }
+        ],
+        "AngleUnit": [
+          {
+            "signature": "AngleUnit"
+          }
+        ],
+        "BaseEntity": [
+          {
+            "signature": "BaseEntity<K>"
+          }
+        ],
+        "Payload": [
+          {
+            "signature": "Readonly<{ readonly kind: K; } & T>"
+          }
+        ],
+        "MathValue": [
+          {
+            "signature": "MathValue"
+          }
+        ],
+        "BigRat": [
+          {
+            "signature": "BigRat"
+          }
+        ],
+        "ErrorCode": [
+          {
+            "signature": "ErrorCode"
+          }
+        ],
+        "ErrorDetails": [
+          {
+            "signature": "ErrorDetails"
+          }
+        ],
+        "ThemeId": [
+          {
+            "signature": "ThemeId"
+          }
+        ],
+        "ThemeMode": [
+          {
+            "signature": "ThemeMode"
+          }
+        ],
+        "ThemeCategory": [
+          {
+            "signature": "ThemeCategory"
+          }
+        ],
+        "ThemeMeta": [
+          {
+            "signature": "ThemeMeta"
+          }
+        ],
+        "ThemeSlots": [
+          {
+            "signature": "ThemeSlots"
+          }
+        ],
+        "ThemeSpec": [
+          {
+            "signature": "ThemeSpec"
+          }
+        ],
+        "GlobalSetupOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "ResolvedGlobalSetup": [
+          {
+            "signature": "ResolvedGlobalSetup"
+          }
+        ],
+        "FastNuclearQuantumContextOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "FastNuclearQuantumContext": [
+          {
+            "signature": "FastNuclearQuantumContext"
+          }
+        ],
+        "EnergyUnit": [
+          {
+            "signature": "EnergyUnit"
+          }
+        ],
+        "LengthUnit": [
+          {
+            "signature": "LengthUnit"
+          }
+        ],
+        "ActivityUnit": [
+          {
+            "signature": "ActivityUnit"
+          }
+        ],
+        "TimeUnit": [
+          {
+            "signature": "TimeUnit"
+          }
+        ],
+        "MassUnit": [
+          {
+            "signature": "MassUnit"
+          }
+        ],
+        "SpectralRegion": [
+          {
+            "signature": "SpectralRegion"
+          }
+        ],
+        "SpectralSeriesName": [
+          {
+            "signature": "SpectralSeriesName"
+          }
+        ],
+        "PhysicsConstantsSpec": [
+          {
+            "signature": "PhysicsConstantsSpec"
+          }
+        ],
+        "PhotonInput": [
+          {
+            "signature": "PhotonInput"
+          }
+        ],
+        "PhotonEntity": [
+          {
+            "signature": "PhotonEntity"
+          }
+        ],
+        "AtomBohrInput": [
+          {
+            "signature": "AtomBohrInput"
+          }
+        ],
+        "AtomBohrEntity": [
+          {
+            "signature": "AtomBohrEntity"
+          }
+        ],
+        "PhotocellInput": [
+          {
+            "signature": "PhotocellInput"
+          }
+        ],
+        "PhotocellEntity": [
+          {
+            "signature": "PhotocellEntity"
+          }
+        ],
+        "NucleusInput": [
+          {
+            "signature": "NucleusInput"
+          }
+        ],
+        "NucleusEntity": [
+          {
+            "signature": "NucleusEntity"
+          }
+        ],
+        "RadioactiveSampleInput": [
+          {
+            "signature": "RadioactiveSampleInput"
+          }
+        ],
+        "RadioactiveSampleEntity": [
+          {
+            "signature": "RadioactiveSampleEntity"
+          }
+        ],
+        "NuclearReactionInput": [
+          {
+            "signature": "NuclearReactionInput"
+          }
+        ],
+        "NuclearReactionEntity": [
+          {
+            "signature": "NuclearReactionEntity"
+          }
+        ],
+        "PhotoelectricResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"photoelectric-result\"; } & { readonly occurs: boolean; readonly photonEnergyEv: number; readonly workFunctionEv: number; readonly thresholdWavelengthNm: number; readonly incidentWavelengthNm: number; readonly maxKineticEnergyEv: number; readonly maxKineticEnergyJ: number; readonly maxElectronSpeedMs: number; readonly stoppingVoltageV: number; readonly summary: MathValue; }>"
+          }
+        ],
+        "ElectronFieldOptions": [
+          {
+            "signature": "ElectronFieldOptions"
+          }
+        ],
+        "ElectronFieldMotionResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"electron-field-motion\"; } & { readonly initialSpeedMs: number; readonly kineticEnergyEv: number; readonly electricBrakingDistanceM: number | null; readonly electricBrakingTimeS: number | null; readonly cyclotronRadiusM: number | null; readonly cyclotronPeriodS: number | null; readonly cyclotronFrequencyHz: number | null; readonly helicalPitchM: number | null; }>"
+          }
+        ],
+        "PhotocurrentResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"photocurrent-result\"; } & { readonly opticalPowerW: number; readonly photonFluxPerS: number; readonly electronFluxPerS: number; readonly saturationCurrentA: number; readonly saturationCurrentMa: number; readonly quantumEfficiency: number; }>"
+          }
+        ],
+        "BohrOrbitResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"bohr-orbit-result\"; } & { readonly atomicNumberZ: number; readonly levelN: number; readonly orbitName: string; readonly radiusM: number; readonly radiusPm: number; readonly energyEv: number; readonly energyJ: number; readonly ionizationEnergyEv: number; readonly orbitalSpeedMs: number; readonly angularMomentumJs: number; }>"
+          }
+        ],
+        "SpectralTransitionResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"spectral-transition\"; } & { readonly atomicNumberZ: number; readonly fromN: number; readonly toN: number; readonly process: \"emission\" | \"absorption\"; readonly lowerN: number; readonly upperN: number; readonly energyEv: number; readonly energyJ: number; readonly frequencyHz: number; readonly wavelengthM: number; readonly wavelengthNm: number; readonly waveNumberPerM: number; readonly seriesName: SpectralSeriesName | \"Higher\"; readonly lineName: string; readonly region: SpectralRegion; readonly displayColor: string; }>"
+          }
+        ],
+        "SpectralSeriesResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"spectral-series\"; } & { readonly atomicNumberZ: number; readonly series: SpectralSeriesName; readonly lowerN: number; readonly lines: readonly SpectralTransitionResult[]; readonly longestWavelengthNm: number; readonly shortestLimitWavelengthNm: number; }>"
+          }
+        ],
+        "MaxSpectralLinesResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"max-spectral-lines\"; } & { readonly excitedLevelN: number; readonly totalLines: number; readonly lymanCount: number; readonly balmerCount: number; readonly paschenCount: number; readonly higherCount: number; readonly transitions: readonly SpectralTransitionResult[]; }>"
+          }
+        ],
+        "XRaySpectrumResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"xray-spectrum\"; } & { readonly anodeVoltageV: number; readonly maxPhotonEnergyKeV: number; readonly maxPhotonEnergyJ: number; readonly maxFrequencyHz: number; readonly minWavelengthM: number; readonly minWavelengthNm: number; readonly minWavelengthPm: number; readonly electronImpactSpeedMs: number; readonly thermalPowerFraction: number; }>"
+          }
+        ],
+        "DeBroglieInput": [
+          {
+            "signature": "DeBroglieInput"
+          }
+        ],
+        "DeBroglieResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"de-broglie-result\"; } & { readonly massKg: number; readonly speedMs: number; readonly momentumKgMs: number; readonly kineticEnergyEv: number; readonly wavelengthM: number; readonly wavelengthNm: number; readonly wavelengthPm: number; }>"
+          }
+        ],
+        "HeisenbergInput": [
+          {
+            "signature": "HeisenbergInput"
+          }
+        ],
+        "HeisenbergResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"heisenberg-result\"; } & { readonly mode: \"position-momentum\" | \"energy-time\"; readonly hbarHalf: number; readonly deltaXM: number | null; readonly minDeltaPKgMs: number | null; readonly minDeltaVMs: number | null; readonly deltaTS: number | null; readonly minDeltaEJ: number | null; readonly minDeltaEEv: number | null; }>"
+          }
+        ],
+        "NuclearStructureResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"nuclear-structure\"; } & { readonly symbol: string; readonly atomicNumberZ: number; readonly neutronNumberN: number; readonly massNumberA: number; readonly nToZRatio: number; readonly radiusM: number; readonly radiusFm: number; readonly volumeM3: number; readonly nuclearDensityKgPerM3: number; }>"
+          }
+        ],
+        "BindingEnergyResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"binding-energy\"; } & { readonly symbol: string; readonly atomicNumberZ: number; readonly massNumberA: number; readonly neutronNumberN: number; readonly constituentMassU: number; readonly restMassU: number; readonly massDefectU: number; readonly massDefectKg: number; readonly bindingEnergyMeV: number; readonly bindingEnergyJ: number; readonly bindingEnergyPerNucleonMeV: number; }>"
+          }
+        ],
+        "StabilityEntry": [
+          {
+            "signature": "StabilityEntry"
+          }
+        ],
+        "StabilityComparisonResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"stability-comparison\"; } & { readonly ranked: readonly StabilityEntry[]; readonly mostStable: StabilityEntry; readonly leastStable: StabilityEntry; }>"
+          }
+        ],
+        "MissingNucleusSpec": [
+          {
+            "signature": "MissingNucleusSpec"
+          }
+        ],
+        "ReactionBalanceResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"reaction-balance\"; } & { readonly isBalanced: boolean; readonly totalReactantA: number; readonly totalReactantZ: number; readonly totalProductA: number; readonly totalProductZ: number; readonly deltaA: number; readonly deltaZ: number; readonly missingProduct: MissingNucleusSpec | null; }>"
+          }
+        ],
+        "ReactionEnergyInput": [
+          {
+            "signature": "ReactionEnergyInput"
+          }
+        ],
+        "ReactionEnergyResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"reaction-energy\"; } & { readonly method: \"mass\" | \"binding-energy\" | \"kinetic-energy\"; readonly qValueMeV: number; readonly qValueJ: number; readonly classification: \"exothermic\" | \"endothermic\" | \"neutral\"; readonly energyPerMoleKJ: number; }>"
+          }
+        ],
+        "ReactionKinematicsInput": [
+          {
+            "signature": "ReactionKinematicsInput"
+          }
+        ],
+        "ReactionKinematicsResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"reaction-kinematics\"; } & { readonly kineticProjectileMeV: number; readonly qValueMeV: number; readonly totalOutgoingKineticMeV: number; readonly kineticCMeV: number; readonly kineticDMeV: number; readonly momentumProjectileMeVPerC: number; readonly momentumCMeVPerC: number; readonly momentumDMeVPerC: number; readonly angleCDeg: number; readonly angleDDeg: number; readonly openingAngleDeg: number; readonly thresholdKineticMeV: number; }>"
+          }
+        ],
+        "FissionFusionYieldInput": [
+          {
+            "signature": "FissionFusionYieldInput"
+          }
+        ],
+        "FissionFusionYieldResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"fission-fusion-yield\"; } & { readonly nucleiCount: number; readonly totalEnergyMeV: number; readonly totalEnergyJ: number; readonly totalEnergyMWh: number; readonly usefulEnergyJ: number; readonly equivalentCoalKg: number; }>"
+          }
+        ],
+        "RadioactiveDecayResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"radioactive-decay\"; } & { readonly isotope: string; readonly elapsedTimeS: number; readonly halfLivesElapsed: number; readonly fractionRemaining: number; readonly fractionDecayed: number; readonly remainingCountN: number; readonly decayedCountDeltaN: number; readonly remainingMassG: number; readonly decayedMassG: number; readonly activityBq: number; readonly activityCi: number; readonly daughterToParentCountRatio: number; }>"
+          }
+        ],
+        "RadiometricAgeInput": [
+          {
+            "signature": "RadiometricAgeInput"
+          }
+        ],
+        "RadiometricAgeResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"radiometric-age\"; } & { readonly ageS: number; readonly ageDays: number; readonly ageYears: number; readonly halfLivesElapsed: number; readonly remainingFraction: number; readonly method: \"remaining-fraction\" | \"activity-ratio\" | \"daughter-parent-ratio\"; }>"
+          }
+        ],
+        "DecayChainResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"decay-chain\"; } & { readonly parentSymbol: string; readonly daughterSymbol: string; readonly alphaCount: number; readonly betaMinusCount: number; readonly betaPlusCount: number; readonly netBetaType: \"beta-minus\" | \"beta-plus\" | \"none\"; readonly totalDecays: number; readonly equation: string; }>"
+          }
+        ],
+        "Point2D": [
+          {
+            "signature": "Point2D"
+          }
+        ],
+        "Bounds2D": [
+          {
+            "signature": "Bounds2D"
+          }
+        ],
+        "Viewport": [
+          {
+            "signature": "Viewport"
+          }
+        ],
+        "LatexLabel": [
+          {
+            "signature": "LatexLabel"
+          }
+        ],
+        "PrimitiveBase": [
+          {
+            "signature": "PrimitiveBase"
+          }
+        ],
+        "LinePrimitive": [
+          {
+            "signature": "LinePrimitive"
+          }
+        ],
+        "PolylinePrimitive": [
+          {
+            "signature": "PolylinePrimitive"
+          }
+        ],
+        "CirclePrimitive": [
+          {
+            "signature": "CirclePrimitive"
+          }
+        ],
+        "RectPrimitive": [
+          {
+            "signature": "RectPrimitive"
+          }
+        ],
+        "PolygonPrimitive": [
+          {
+            "signature": "PolygonPrimitive"
+          }
+        ],
+        "ArrowPrimitive": [
+          {
+            "signature": "ArrowPrimitive"
+          }
+        ],
+        "ArcPrimitive": [
+          {
+            "signature": "ArcPrimitive"
+          }
+        ],
+        "TextPrimitive": [
+          {
+            "signature": "TextPrimitive"
+          }
+        ],
+        "ScenePrimitive": [
+          {
+            "signature": "ScenePrimitive"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "PackageId"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneBuilderOptions": [
+          {
+            "signature": "SceneBuilderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "HitTestResult": [
+          {
+            "signature": "HitTestResult"
+          }
+        ],
+        "SerializedEnvelope": [
+          {
+            "signature": "SerializedEnvelope<T>"
+          }
+        ],
+        "TableColumn": [
+          {
+            "signature": "TableColumn"
+          }
+        ],
+        "TableData": [
+          {
+            "signature": "TableData"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import "katex/dist/katex.min.css";
-import "mdx-books/themes/classic.css";
+import "mdx-books/themes/editorial.css";
 import { cookies } from "next/headers";
 
 /**

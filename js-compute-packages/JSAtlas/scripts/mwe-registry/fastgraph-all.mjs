@@ -32,16 +32,6 @@ const ctx = new FastGraphContext({ locale: 'en' });
 const g = createGraph('CycleFive', { vertices: ['C1', 'C2', 'C3', 'C4', 'C5'], edges: ['C1--C2', 'C2--C3', 'C3--C4', 'C4--C5', 'C5--C1'] }, ctx);
 return { storedIds: ctx.list(), hasCycleFive: ctx.has('CycleFive'), vertices: g.vertexCount };`,
 
-  createContext: `import { createContext, createGraph } from 'fastgraph';
-import { renderSvg } from 'fastgraph/svg';
-
-const ws = createContext({ locale: 'vi' });
-const g = createGraph('WeightedDiamond', {
-  vertices: ['N1', 'N2', 'N3', 'N4'],
-  edges: ['N1--N2/2', 'N2--N3/3', 'N3--N4/1', 'N1--N4/4', 'N1--N3/5'],
-}, ws);
-return { registered: ws.list(), edges: g.edgeCount, svgLength: renderSvg(g).length };`,
-
   defaultContext: `import { defaultContext, createGraph } from 'fastgraph';
 
 const g = createGraph('DefaultCtxStar', {
@@ -78,16 +68,6 @@ const rng = new MinstdPrng(42);
 const ints = [rng.nextIntRange(1, 10), rng.nextIntRange(1, 10), rng.nextIntRange(1, 10)];
 const unit = Number(rng.next().toFixed(4));
 return { seed: 42, ints, unit };`,
-
-  createGraph: `import { createGraph } from 'fastgraph';
-import { renderSvg } from 'fastgraph/svg';
-
-const g = createGraph('BridgeNet', {
-  directed: false,
-  vertices: ['S', 'A', 'B', 'T'],
-  edges: ['S--A/3', 'A--B/2', 'B--T/4', 'S--B/6'],
-});
-return { id: g.id, vertexCount: g.vertexCount, edgeCount: g.edgeCount, svgLen: renderSvg(g).length };`,
 
   createGraphFromPoints: `import { createGraphFromPoints } from 'fastgraph';
 
@@ -249,15 +229,6 @@ const g = createGraph('Wheel4', {
 const res = colorGraph(g, { algorithm: 'dsatur' });
 return { chromaticNumber: res.chromaticNumber, valid: res.valid, colors: res.colors };`,
 
-  dijkstra: `import { createGraph, dijkstra } from 'fastgraph';
-
-const road = createGraph('CityRoutes', {
-  vertices: ['Start', 'Mid1', 'Mid2', 'Goal'],
-  edges: ['Start--Mid1/2', 'Mid1--Goal/5', 'Start--Mid2/4', 'Mid2--Goal/1', 'Mid1--Mid2/1'],
-});
-const res = dijkstra(road, 'Start', 'Goal');
-return { distance: res.distance, path: res.path, distances: res.distances };`,
-
   floydWarshall: `import { createGraph, floydWarshall } from 'fastgraph';
 
 const net = createGraph('AllPairsNet', {
@@ -380,30 +351,6 @@ const layer = legendLayer(
 );
 return { layerId: layer.id, primitiveCount: layer.primitives.length };`,
 
-  buildScene: `import { createGraph } from 'fastgraph';
-import { buildScene } from 'fastgraph/ir';
-
-const g = createGraph('SceneC5', {
-  vertices: ['A', 'B', 'C', 'D', 'E'],
-  edges: ['A--B', 'B--C', 'C--D', 'D--E', 'E--A'],
-});
-const scene = buildScene(g, { theme: 'ams-classic', title: 'Pentagon C5', width: 600, height: 400 });
-return { kind: scene.kind, title: scene.title, layerCount: scene.layers.length };`,
-
-  createSceneBuilder: `import { createSceneBuilder } from 'fastgraph/ir';
-
-const scene = createSceneBuilder({ title: 'Custom Triangle', width: 480, height: 320 })
-  .setViewport({ x: [-2, 6], y: [-1, 5] })
-  .addPolyline([
-    [0, 0],
-    [4, 0],
-    [2, 3.5],
-    [0, 0],
-  ], { stroke: '#1d4ed8', fill: '#dbeafe' })
-  .addText([2, 3.9], 'Apex')
-  .build();
-return { kind: scene.kind, title: scene.title, layers: scene.layers.length };`,
-
   hitTestScene: `import { createGraph } from 'fastgraph';
 import { buildScene, hitTestScene } from 'fastgraph/ir';
 
@@ -425,59 +372,6 @@ const labels = getSceneLatexLabels(scene);
 return { count: labels.length, texts: labels.map((l) => l.text) };`,
 
   // === 5. Rendering Drivers: SVG & Canvas (4) ===
-  SvgDriver: `import { createGraph } from 'fastgraph';
-import { SvgDriver } from 'fastgraph/svg';
-
-const g = createGraph('SvgDriverK4', {
-  vertices: ['A', 'B', 'C', 'D'],
-  edges: ['A--B', 'B--C', 'C--D', 'D--A', 'A--C'],
-});
-const driver = new SvgDriver({ theme: 'swiss-editorial', includeBackground: true });
-const svg = driver.renderToString(g, { ariaLabel: 'K4 minus edge' });
-return { hasSvgTag: svg.startsWith('<svg'), length: svg.length };`,
-
-  renderSvg: `import { createGraph } from 'fastgraph';
-import { renderSvg } from 'fastgraph/svg';
-
-const g = createGraph('RenderSvgPath', {
-  directed: true,
-  vertices: ['X1', 'X2', 'X3'],
-  edges: ['X1->X2/5', 'X2->X3/8'],
-});
-const svg = renderSvg(g, { theme: 'blueprint-cad', className: 'fg-diagram' });
-return { hasSvg: svg.includes('</svg>'), length: svg.length };`,
-
-  CanvasDriver: `import { createGraph } from 'fastgraph';
-import { CanvasDriver } from 'fastgraph/canvas';
-
-const ops = [];
-const mockCtx = {
-  fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: '', textBaseline: '',
-  save() {}, restore() {}, setTransform() {}, clearRect() { ops.push('clear'); },
-  beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, arc() {}, rect() {}, clip() {},
-  fill() { ops.push('fill'); }, stroke() { ops.push('stroke'); }, fillRect() { ops.push('fillRect'); },
-  fillText() { ops.push('fillText'); }, setLineDash() {},
-};
-const g = createGraph('CanvasDriverTri', { vertices: ['A', 'B', 'C'], edges: ['A--B', 'B--C', 'C--A'] });
-const driver = new CanvasDriver({ theme: 'sgk-vietnam' });
-const summary = driver.render(g, mockCtx);
-return { width: summary.width, height: summary.height, drawOps: ops.length };`,
-
-  renderCanvas: `import { createGraph } from 'fastgraph';
-import { renderCanvas } from 'fastgraph/canvas';
-
-let textCount = 0;
-const mockCtx = {
-  fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: '', textBaseline: '',
-  save() {}, restore() {}, setTransform() {}, clearRect() {},
-  beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, arc() {}, rect() {}, clip() {},
-  fill() {}, stroke() {}, fillRect() {}, fillText() { textCount++; }, setLineDash() {},
-};
-const g = createGraph('CanvasGraph', { vertices: ['U', 'V', 'W'], edges: ['U--V', 'V--W'] });
-const summary = renderCanvas(g, mockCtx, { theme: 'nordic-textbook', dpr: 1 });
-return { width: summary.width, height: summary.height, textCount };`,
-
-  // === 6. Themes & Accessibility (10) ===
   THEMES: `import { THEMES } from 'fastgraph/themes';
 
 const ids = Object.keys(THEMES);

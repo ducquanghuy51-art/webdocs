@@ -1,0 +1,38 @@
+{
+  "name": "@webdocs/scene-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hợp đồng hiển thị SceneIR dùng chung cho slidekit-studio, remotion-studio và mdx-book-studio.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "fastcalc": "file:../../js-compute-packages/fastcalc"
+  },
+  "peerDependencies": {
+    "katex": "^0.16.0 || ^0.19.0",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/react": "^19.0.0",
+    "katex": "^0.19.1",
+    "react-dom": "^19.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.7.3"
+  }
+}

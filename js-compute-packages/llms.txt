@@ -1,20 +1,33 @@
-# fast*.js Mathematical & STEM Ecosystem
+# fast*.js Mathematical & STEM Ecosystem (12 Packages)
 
-> Zero-dependency, pure ESM libraries for Node.js (`>=20.11.0`) and browsers, sharing a unified `src/`, `tests/`, `docs/`, `api/`, `plans/`, and `examples/` architecture.
+> Zero-dependency, pure ESM TypeScript libraries for Node.js (`>=20.11.0`) and browsers, sharing a unified `Pure Functional + Thin Context Store` architecture, 12 error codes (`./errors`), 12 WCAG AA themes with 10 standard APIs (`./themes`), and `SceneIR` (`./ir`, `./svg`, `./canvas`, `./serialization`, `./types`).
 
 ## Libraries
 
-- **Geometry (`fastgeo.js` / `fastgeo`):** Analytic 2D/3D geometry engine and SVG/driver layer (`fastgeo.js/llms.txt`, `fastgeo.js/docs/`).
-- **Calculus (`fastcalc.js` / `fastcalc.js`):** Real-variable calculus, analysis, and renderer-neutral 2D/3D math graphics (`fastcalc.js/llms.txt`, `fastcalc.js/docs/`).
-- **Graph Theory (`fastgraph.js` / `@fastgraph/core`):** Exact-arithmetic (`BigRat`) graph algorithms, discrete geometry, THPT exam generation, and TikZ/SVG/Canvas drivers (`fastgraph.js/llms.txt`, `fastgraph.js/docs/`).
-- **Statistics (`faststat.js` / `faststats-js`):** Deterministic statistical computation engine, SceneIR, SVG/Canvas drivers, and LaTeX/TikZ codegen (`faststat.js/llms.txt`, `faststat.js/docs/`).
+### Math
+- **Geometry (`fastgeo`):** Analytic 2D/3D geometry engine, exact arithmetic, SceneIR & SVG/Canvas drivers (`fastgeo/docs/`).
+- **Calculus (`fastcalc`):** Real-variable calculus, symbolic/numeric analysis, and 2D/3D math graphics (`fastcalc/docs/`).
+- **Graph Theory (`fastgraph`):** Exact-arithmetic (`BigRat`) graph algorithms, discrete geometry, and SVG/Canvas drivers (`fastgraph/docs/`).
+- **Statistics (`faststats`):** Deterministic statistical computation engine, SceneIR, and SVG/Canvas drivers (`faststats/docs/`).
+
+### Physics
+- **Mechanics & Dynamics (`fastmechanicdynamics`):** Kinematics, dynamics, energy conservation, oscillations & mechanical waves (`fastmechanicdynamics/docs/`).
+- **Thermodynamics (`fastthermodynamics`):** Kinetic theory, ideal gas, laws I–II, thermal cycles & phase transitions (`fastthermodynamics/docs/`).
+- **Electromagnetics (`fastelectromagnetics`):** Electrostatics, DC/AC circuits, Lorentz force, induction & EM waves (`fastelectromagnetics/docs/`).
+- **Nuclear & Quantum (`fastnuclearquantum`):** Photoelectric effect, Bohr atom, X-ray, nuclear structure, binding energy & decay (`fastnuclearquantum/docs/`).
+
+### Chemistry
+- **General Chemistry (`fastgeneralchemistry`):** Atomic structure, 118-element periodic data, VSEPR, redox, thermodynamics, kinetics, pH & electrochemistry (`fastgeneralchemistry/docs/`).
+- **Inorganic Chemistry (`fastinorganicchemistry`):** Group VIIA halogens, N/S, metallurgy, Group IA/IIA, hard water, 3d transition metals & complexes (`fastinorganicchemistry/docs/`).
+- **Organic Chemistry (`fastorganicchemistry`):** Hydrocarbons, oxygenated derivatives, esters/lipids, carbohydrates, amines/peptides, polymers & IR/MS (`fastorganicchemistry/docs/`).
+- **Applied Chemistry (`fastappliedchemistry`):** Fire safety (LEL/UEL), NPK fertilizers, petroleum refining, organic mechanisms, VB/CFT & cheminformatics (`fastappliedchemistry/docs/`).
 
 ## Root Workspace Commands
 
 ```bash
-npm run verify:structure  # Validate structure, naming, metadata, exports, and markdown links
-npm run lint:all          # Run lint across all 4 projects
-npm run test:all          # Run tests across all 4 projects
-npm run build:all         # Build all 4 projects
-npm run verify:all        # Run full ecosystem verification
+npm run lint:all          # Run lint across all 12 packages
+npm run test:all          # Run tests across all 12 packages
+npm run build:all         # Build all 12 packages
+npm run atlas:verify      # Sync JSAtlas and verify all MWE examples
+npm run atlas:build       # Lint and build JSAtlas
 ```

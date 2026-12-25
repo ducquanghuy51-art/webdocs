@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { LessonView } from "mdx-books/reader";
+import { BookLessonView } from "mdx-books/reader";
 import { notFound } from "next/navigation";
 import { ReaderPaywall } from "@/components/reader/ReaderPaywall";
 import { MdxReaderShell, type MdxTocGroup } from "@/components/reader/MdxReaderShell";
@@ -87,7 +87,7 @@ export default async function ReaderLessonPage({
         next={next}
         watermark={isPaid && viewerUser ? { email: viewerUser.email, shortUserId: viewerUser.id.slice(-6) } : null}
       >
-        <LessonView
+        <BookLessonView
           lesson={result.lesson}
           lessonHref={lessonHref}
           assetUrl={assetUrl(bookSlug)}

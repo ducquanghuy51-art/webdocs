@@ -1,160 +1,134 @@
+// Kiểm chứng toàn bộ 12 catalog đã sinh: mọi API runtime phải chạy được và đúng output contract.
+// Mã thoát khác 0 khi có lỗi, có mục bị bỏ qua hoặc độ phủ dưới 100%.
+//   node scripts/verify-examples.mjs [--package=<id>] [--json=<file>]
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { FASTCALC_MWES } from './mwe-registry/fastcalc.mjs';
-import { FASTGEO_MWES } from './mwe-registry/fastgeo.mjs';
-import { FASTGRAPH_MWES } from './mwe-registry/fastgraph.mjs';
-import { FASTSTAT_MWES } from './mwe-registry/faststat.mjs';
+import { fileURLToPath } from 'node:url';
+import { checkItem, loadCatalog, publicItems } from './lib/check-catalog.mjs';
+import { readPackageDeclarations } from './lib/declarations.mjs';
+import { crossMediumRenders, previewOfResult, runExample } from './lib/run-example.mjs';
+import { assertCanvasSummary, assertSceneIr, assertSvgDocument } from '../src/runtime/outputContract.mjs';
+import { LIBRARY_EXAMPLES_MAP } from './library-examples/index.mjs';
+import { composeFullExampleCode } from './library-examples/helpers.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const workspaceRoot = path.resolve(__dirname, '../..');
+const scriptsDir = path.dirname(fileURLToPath(import.meta.url));
+const workspaceRoot = path.resolve(scriptsDir, '../..');
+const catalogDir = path.resolve(scriptsDir, '../src/data/libraries');
 
-const SPECIFIER_PATHS = {
-  fastgeo: 'fastgeo-ver-2/dist/index.js',
-  'fastgeo/ir': 'fastgeo-ver-2/dist/ir/index.js',
-  'fastgeo/svg': 'fastgeo-ver-2/dist/drivers/svg/index.js',
-  'fastgeo/canvas': 'fastgeo-ver-2/dist/drivers/canvas/index.js',
-  'fastgeo/themes': 'fastgeo-ver-2/dist/themes/index.js',
-  'fastgeo/errors': 'fastgeo-ver-2/dist/errors/index.js',
-  'fastgeo/serialization': 'fastgeo-ver-2/dist/serialization/index.js',
-  'fastgeo/types': 'fastgeo-ver-2/dist/types/index.js',
-
-  fastcalc: 'fastcalc-ver-2/dist/index.js',
-  'fastcalc/ir': 'fastcalc-ver-2/dist/ir/index.js',
-  'fastcalc/svg': 'fastcalc-ver-2/dist/drivers/svg/index.js',
-  'fastcalc/canvas': 'fastcalc-ver-2/dist/drivers/canvas/index.js',
-  'fastcalc/themes': 'fastcalc-ver-2/dist/themes/index.js',
-  'fastcalc/errors': 'fastcalc-ver-2/dist/errors/index.js',
-  'fastcalc/serialization': 'fastcalc-ver-2/dist/serialization/index.js',
-  'fastcalc/types': 'fastcalc-ver-2/dist/types/index.js',
-
-  fastgraph: 'fastgraph-ver-2/dist/index.js',
-  'fastgraph/ir': 'fastgraph-ver-2/dist/ir/index.js',
-  'fastgraph/svg': 'fastgraph-ver-2/dist/drivers/svg/index.js',
-  'fastgraph/canvas': 'fastgraph-ver-2/dist/drivers/canvas/index.js',
-  'fastgraph/themes': 'fastgraph-ver-2/dist/themes/index.js',
-  'fastgraph/errors': 'fastgraph-ver-2/dist/errors/index.js',
-  'fastgraph/serialization': 'fastgraph-ver-2/dist/serialization/index.js',
-  'fastgraph/types': 'fastgraph-ver-2/dist/types/index.js',
-
-  faststats: 'faststats-ver-2/dist/index.js',
-  'faststats/ir': 'faststats-ver-2/dist/ir/index.js',
-  'faststats/svg': 'faststats-ver-2/dist/drivers/svg/index.js',
-  'faststats/canvas': 'faststats-ver-2/dist/drivers/canvas/index.js',
-  'faststats/themes': 'faststats-ver-2/dist/themes/index.js',
-  'faststats/errors': 'faststats-ver-2/dist/errors/index.js',
-  'faststats/serialization': 'faststats-ver-2/dist/serialization/index.js',
-  'faststats/types': 'faststats-ver-2/dist/types/index.js',
-};
-
-function transformImports(rawCode) {
-  const specifiers = new Set();
-  const lines = rawCode.split(/\r?\n/);
-  const out = [];
-
-  for (const line of lines) {
-    const namedMatch = line.match(
-      /^\s*import\s+\{([^}]+)\}\s+from\s+['"]([^'"]+)['"]\s*;?\s*$/
-    );
-    if (namedMatch) {
-      const bindings = namedMatch[1].replace(/\s+as\s+/g, ': ');
-      const spec = namedMatch[2];
-      specifiers.add(spec);
-      out.push(`const { ${bindings} } = __modules[${JSON.stringify(spec)}];`);
-      continue;
-    }
-    const nsMatch = line.match(
-      /^\s*import\s+\*\s+as\s+([A-Za-z_$][A-Za-z0-9_$]*)\s+from\s+['"]([^'"]+)['"]\s*;?\s*$/
-    );
-    if (nsMatch) {
-      specifiers.add(nsMatch[2]);
-      out.push(`const ${nsMatch[1]} = __modules[${JSON.stringify(nsMatch[2])}];`);
-      continue;
-    }
-    out.push(line);
-  }
-  return { specifiers: [...specifiers], body: out.join('\n') };
-}
-
-const ALL_REGISTRIES = [
-  ['fastgeo', FASTGEO_MWES],
-  ['fastcalc', FASTCALC_MWES],
-  ['fastgraph', FASTGRAPH_MWES],
-  ['faststats', FASTSTAT_MWES],
+const PACKAGE_IDS = [
+  'fastgeo',
+  'fastcalc',
+  'fastgraph',
+  'faststats',
+  'fastmechanicdynamics',
+  'fastthermodynamics',
+  'fastelectromagnetics',
+  'fastnuclearquantum',
+  'fastgeneralchemistry',
+  'fastinorganicchemistry',
+  'fastorganicchemistry',
+  'fastappliedchemistry',
 ];
 
-const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-let passed = 0;
-let failed = 0;
+const option = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split('=')[1];
+const only = option('package');
+const report = { packages: {}, libraryExamples: { total: 0, pass: 0, fail: 0, skipped: 0 } };
+const failureLines = [];
+const emptyCount = () => ({ total: 0, pass: 0, fail: 0, skipped: 0 });
 
-for (const [libId, mwes] of ALL_REGISTRIES) {
-  for (const [name, entry] of Object.entries(mwes)) {
-    try {
-      const { specifiers, body } = transformImports(entry.exampleCode);
-      const modules = {};
-      for (const spec of specifiers) {
-        const rel = SPECIFIER_PATHS[spec];
-        if (!rel) throw new Error(`Unknown specifier: ${spec}`);
-        modules[spec] = await import(pathToFileURL(path.join(workspaceRoot, rel)).href);
-      }
-      const fn = new AsyncFunction('__modules', body);
-      const result = await fn(modules);
-      if (result === undefined) {
-        throw new Error('MWE returned undefined');
-      }
-      passed++;
-      console.log(`[PASS] ${libId}/${name}`);
-    } catch (err) {
-      failed++;
-      console.error(`[FAIL] ${libId}/${name}: ${err instanceof Error ? err.message : String(err)}`);
-    }
-  }
-}
+for (const id of PACKAGE_IDS.filter((p) => !only || p === only)) {
+  const library = loadCatalog(catalogDir, id);
+  const declarations = readPackageDeclarations(path.join(workspaceRoot, id));
+  const items = publicItems(library);
 
-console.log(`\nRegistry MWE verification summary: ${passed} passed, ${failed} failed.`);
+  const summary = {
+    types: 0,
+    byKind: {},
+    checks: { 'export-smoke': emptyCount(), execution: emptyCount(), 'contract-match': emptyCount(), 'visual-render': emptyCount() },
+    coverage: { declared: 0, catalog: 0, missing: [] },
+    scenarios: 0,
+  };
+  report.packages[id] = summary;
 
-// Also verify all non-stub generated MWEs in src/data/libraries/*.ts
-let genPassed = 0;
-let genFailed = 0;
-let stubCount = 0;
-const libDir = path.resolve(__dirname, '../src/data/libraries');
-const moduleCache = new Map();
+  const declaredRuntime = new Set(
+    [...declarations.values()].flatMap((symbols) => [...symbols].filter(([, d]) => d.kind !== 'type').map(([n]) => n))
+  );
+  const catalogNames = new Set(items.filter((i) => i.kind !== 'type').map((i) => i.name));
+  summary.coverage = {
+    declared: declaredRuntime.size,
+    catalog: [...declaredRuntime].filter((n) => catalogNames.has(n)).length,
+    missing: [...declaredRuntime].filter((n) => !catalogNames.has(n)),
+  };
+  for (const name of summary.coverage.missing) failureLines.push(`${id}/${name}: [COVERAGE] thiếu trong catalog`);
 
-async function loadSpec(spec) {
-  if (moduleCache.has(spec)) return moduleCache.get(spec);
-  const rel = SPECIFIER_PATHS[spec];
-  if (!rel) throw new Error(`Unknown specifier: ${spec}`);
-  const mod = await import(pathToFileURL(path.join(workspaceRoot, rel)).href);
-  moduleCache.set(spec, mod);
-  return mod;
-}
-
-for (const libId of ['fastgeo', 'fastcalc', 'fastgraph', 'faststats']) {
-  const src = fs.readFileSync(path.join(libDir, `${libId}.ts`), 'utf8');
-  const itemRe = /"name":\s*"([^"]+)",[\s\S]*?"kind":\s*"([^"]+)",[\s\S]*?"subpath":\s*"([^"]+)",[\s\S]*?"exampleCode":\s*"((?:[^"\\]|\\.)*)"/g;
-  let m;
-  while ((m = itemRe.exec(src)) !== null) {
-    const [, name, kind, subpath, rawCode] = m;
-    if (kind === 'type' || subpath === 'src/internal') continue;
-    const code = JSON.parse('"' + rawCode + '"');
-    if (/exported:\s*typeof|method:\s*'[^']+',\s*type:\s*typeof/.test(code)) {
-      stubCount++;
+  for (const item of items) {
+    const failures = await checkItem(item, id, declarations);
+    for (const f of failures) failureLines.push(`${id}/${f.label}: ${f.message}`);
+    if (item.kind === 'type') {
+      summary.types += 1;
       continue;
     }
-    try {
-      const { specifiers, body } = transformImports(code);
-      const modules = {};
-      for (const spec of specifiers) modules[spec] = await loadSpec(spec);
-      const fn = new AsyncFunction('__modules', body);
-      const result = await fn(modules);
-      if (result === undefined) throw new Error('Returned undefined');
-      genPassed++;
-    } catch (err) {
-      genFailed++;
-      console.error(`[FAIL] ${libId}/${name}: ${err instanceof Error ? err.message : String(err)}`);
+    summary.scenarios += item.scenarios?.length ?? 0;
+    const kind = item.outputContract?.kind ?? 'missing';
+    summary.byKind[kind] ??= emptyCount();
+    summary.byKind[kind].total += 1;
+    summary.byKind[kind][failures.length ? 'fail' : 'pass'] += 1;
+
+    const failed = new Set(failures.map((f) => f.category));
+    const visual = ['svg', 'scene-ir', 'canvas'].includes(kind) || ['svg', 'scene-ir', 'canvas'].includes(item.exampleOutput);
+    const tally = (check, ok) => {
+      summary.checks[check].total += 1;
+      summary.checks[check][ok ? 'pass' : 'fail'] += 1;
+    };
+    tally('execution', !failed.has('execution'));
+    // Chạy lỗi thì hai tầng sau chưa được chứng minh, không tính là đạt.
+    tally('contract-match', !failed.has('execution') && !failed.has('contract'));
+    if (visual) tally('visual-render', failures.length === 0);
+  }
+}
+
+for (const [libId, examples] of Object.entries(LIBRARY_EXAMPLES_MAP)) {
+  if (only && libId !== only) continue;
+  for (const example of examples) {
+    const { sections } = example;
+    const variants = {
+      full: composeFullExampleCode(sections),
+      'with-lib': [sections.importsLib, sections.computeWithLib].map((s) => s.trim()).filter(Boolean).join('\n\n'),
+      'without-lib': sections.computeWithoutLib.trim(),
+    };
+    for (const [variant, code] of Object.entries(variants)) {
+      report.libraryExamples.total += 1;
+      try {
+        const { result } = await runExample(code);
+        const preview = previewOfResult(result);
+        if (preview.scene) assertSceneIr(preview.scene, libId);
+        if (preview.svg !== undefined) assertSvgDocument(preview.svg, 'return.svg');
+        if (preview.summary) assertCanvasSummary(preview.summary);
+        report.libraryExamples.pass += 1;
+      } catch (error) {
+        report.libraryExamples.fail += 1;
+        failureLines.push(`example:${libId}/${example.id}#${variant}: ${error.message}`);
+      }
     }
   }
 }
 
-console.log(`All non-stub MWE verification: ${genPassed} passed, ${genFailed} failed (remaining typeof stubs: ${stubCount}).`);
-if (failed > 0 || genFailed > 0) process.exitCode = 1;
+report.crossMedium = Object.fromEntries(crossMediumRenders);
+for (const id of PACKAGE_IDS.filter((p) => !only || p === only)) {
+  if (!report.crossMedium[id]) failureLines.push(`${id}: [RENDER] không có scene nào được render ở cả SVG và Canvas`);
+}
+console.log(`\nScene render cả SVG và Canvas: ${Object.entries(report.crossMedium).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+
+const cell = (c) => `${c.pass}/${c.total}` + (c.fail ? ` (fail ${c.fail})` : '') + (c.skipped ? ` (skipped ${c.skipped})` : '');
+for (const [id, s] of Object.entries(report.packages)) {
+  console.log(`\n${id}: coverage ${s.coverage.catalog}/${s.coverage.declared}, ${s.types} type, ${s.scenarios} scenario`);
+  console.log('  ' + Object.entries(s.checks).map(([k, c]) => `${k} ${cell(c)}`).join(' · '));
+  console.log('  ' + Object.entries(s.byKind).sort().map(([k, c]) => `${k} ${cell(c)}`).join(' · '));
+}
+console.log(`\nLibrary examples: ${cell(report.libraryExamples)}`);
+if (failureLines.length) {
+  console.error(`\n${failureLines.length} lỗi:`);
+  for (const line of failureLines) console.error(`  - ${line}`);
+  process.exitCode = 1;
+}
+if (option('json')) fs.writeFileSync(option('json'), JSON.stringify({ ...report, failures: failureLines }, null, 2) + '\n');

@@ -1,0 +1,1556 @@
+{
+  "schemaVersion": "3.0",
+  "package": "fastappliedchemistry",
+  "packageId": "fastappliedchemistry",
+  "version": "2.0.0",
+  "generatedFrom": "package.json exports + TypeScript declaration entrypoints",
+  "totalRuntimeSymbols": 79,
+  "uniqueRuntimeSymbols": 79,
+  "contractReferences": {
+    "scene": "design-003",
+    "graphicsSubpaths": [
+      "./ir",
+      "./svg",
+      "./canvas"
+    ],
+    "schemaVersion": 1
+  },
+  "subpaths": {
+    ".": {
+      "declaration": "dist/index.d.ts",
+      "symbols": [
+        "VERSION",
+        "VERSION_DATE",
+        "requireVersion",
+        "configureGlobal",
+        "getGlobalSetup",
+        "createContext",
+        "defaultContext",
+        "createCombustibleFuel",
+        "createFertilizer",
+        "createCrudeOilFeed",
+        "createOrganicSubstrate",
+        "createCoordinationComplex",
+        "createTitrationExperiment",
+        "createMoleculeGraph",
+        "FUEL_PRESETS",
+        "FERTILIZER_PRESETS",
+        "CreateCombustibleFuelOptions",
+        "CreateFertilizerOptions",
+        "CreateCrudeOilFeedOptions",
+        "CreateOrganicSubstrateOptions",
+        "CreateCoordinationComplexOptions",
+        "CreateTitrationExperimentOptions",
+        "CreateMoleculeGraphOptions",
+        "analyzeFireTriangle",
+        "classifyFireAndExtinguisher",
+        "computeCombustionAndExplosion",
+        "computeFertilizerNutrition",
+        "formulateNpkBlend",
+        "checkFertilizerCompatibility",
+        "computeCropFertilizerPlan",
+        "simulateFractionalDistillation",
+        "computeRefiningProcess",
+        "computeOctaneAndBiofuel",
+        "analyzeBondCleavageAndStability",
+        "simulateOrganicMechanism",
+        "analyzeComplexVB",
+        "analyzeComplexCFT",
+        "computeComplexEquilibrium",
+        "parseChemicalFormula",
+        "computeMolecularMass",
+        "balanceChemicalEquation",
+        "computeTitrationCurve",
+        "analyzeLabExperiment",
+        "analyzeMolecularGraph"
+      ],
+      "symbolKinds": {
+        "VERSION": "const",
+        "VERSION_DATE": "const",
+        "requireVersion": "function",
+        "configureGlobal": "function",
+        "getGlobalSetup": "function",
+        "createContext": "function",
+        "defaultContext": "const",
+        "createCombustibleFuel": "function",
+        "createFertilizer": "function",
+        "createCrudeOilFeed": "function",
+        "createOrganicSubstrate": "function",
+        "createCoordinationComplex": "function",
+        "createTitrationExperiment": "function",
+        "createMoleculeGraph": "function",
+        "FUEL_PRESETS": "const",
+        "FERTILIZER_PRESETS": "const",
+        "CreateCombustibleFuelOptions": "type",
+        "CreateFertilizerOptions": "type",
+        "CreateCrudeOilFeedOptions": "type",
+        "CreateOrganicSubstrateOptions": "type",
+        "CreateCoordinationComplexOptions": "type",
+        "CreateTitrationExperimentOptions": "type",
+        "CreateMoleculeGraphOptions": "type",
+        "analyzeFireTriangle": "function",
+        "classifyFireAndExtinguisher": "function",
+        "computeCombustionAndExplosion": "function",
+        "computeFertilizerNutrition": "function",
+        "formulateNpkBlend": "function",
+        "checkFertilizerCompatibility": "function",
+        "computeCropFertilizerPlan": "function",
+        "simulateFractionalDistillation": "function",
+        "computeRefiningProcess": "function",
+        "computeOctaneAndBiofuel": "function",
+        "analyzeBondCleavageAndStability": "function",
+        "simulateOrganicMechanism": "function",
+        "analyzeComplexVB": "function",
+        "analyzeComplexCFT": "function",
+        "computeComplexEquilibrium": "function",
+        "parseChemicalFormula": "function",
+        "computeMolecularMass": "function",
+        "balanceChemicalEquation": "function",
+        "computeTitrationCurve": "function",
+        "analyzeLabExperiment": "function",
+        "analyzeMolecularGraph": "function"
+      },
+      "signatures": {
+        "VERSION": [
+          {
+            "signature": "\"2.0.0\""
+          }
+        ],
+        "VERSION_DATE": [
+          {
+            "signature": "\"2026-12-13\""
+          }
+        ],
+        "requireVersion": [
+          {
+            "signature": "(minVersion: string): true",
+            "returnType": "true"
+          }
+        ],
+        "configureGlobal": [
+          {
+            "signature": "(options: GlobalSetupOptions): InternalGlobalSetup",
+            "returnType": "InternalGlobalSetup"
+          }
+        ],
+        "getGlobalSetup": [
+          {
+            "signature": "(): InternalGlobalSetup",
+            "returnType": "InternalGlobalSetup"
+          }
+        ],
+        "createContext": [
+          {
+            "signature": "(options?: GlobalSetupOptions): FastAppliedChemistryContext",
+            "returnType": "FastAppliedChemistryContext"
+          }
+        ],
+        "defaultContext": [
+          {
+            "signature": "FastAppliedChemistryContext"
+          }
+        ],
+        "createCombustibleFuel": [
+          {
+            "signature": "(id: Identifier, options: CreateCombustibleFuelOptions): CombustibleFuel",
+            "returnType": "CombustibleFuel"
+          }
+        ],
+        "createFertilizer": [
+          {
+            "signature": "(id: Identifier, options: CreateFertilizerOptions): Fertilizer",
+            "returnType": "Fertilizer"
+          }
+        ],
+        "createCrudeOilFeed": [
+          {
+            "signature": "(id: Identifier, options: CreateCrudeOilFeedOptions): CrudeOilFeed",
+            "returnType": "CrudeOilFeed"
+          }
+        ],
+        "createOrganicSubstrate": [
+          {
+            "signature": "(id: Identifier, options: CreateOrganicSubstrateOptions): OrganicSubstrate",
+            "returnType": "OrganicSubstrate"
+          }
+        ],
+        "createCoordinationComplex": [
+          {
+            "signature": "(id: Identifier, options: CreateCoordinationComplexOptions): CoordinationComplex",
+            "returnType": "CoordinationComplex"
+          }
+        ],
+        "createTitrationExperiment": [
+          {
+            "signature": "(id: Identifier, options: CreateTitrationExperimentOptions): TitrationExperiment",
+            "returnType": "TitrationExperiment"
+          }
+        ],
+        "createMoleculeGraph": [
+          {
+            "signature": "(id: Identifier, options: CreateMoleculeGraphOptions): MoleculeGraph",
+            "returnType": "MoleculeGraph"
+          }
+        ],
+        "FUEL_PRESETS": [
+          {
+            "signature": "Readonly<Record<\"methane\" | \"gasoline\" | \"ethanol\" | \"hydrogen\" | \"lpg-propane\", CombustibleFuel>>"
+          }
+        ],
+        "FERTILIZER_PRESETS": [
+          {
+            "signature": "Readonly<Record<\"urea\" | \"ammonium-nitrate\" | \"ammonium-sulfate\" | \"superphosphate-single\" | \"superphosphate-double\" | \"fused-phosphate\" | \"potassium-chloride\" | \"potassium-sulfate\" | \"ammophos\" | \"nitrophoska\" | \"hydrated-lime\", Fertilizer>>"
+          }
+        ],
+        "CreateCombustibleFuelOptions": [
+          {
+            "signature": "CreateCombustibleFuelOptions"
+          }
+        ],
+        "CreateFertilizerOptions": [
+          {
+            "signature": "CreateFertilizerOptions"
+          }
+        ],
+        "CreateCrudeOilFeedOptions": [
+          {
+            "signature": "CreateCrudeOilFeedOptions"
+          }
+        ],
+        "CreateOrganicSubstrateOptions": [
+          {
+            "signature": "CreateOrganicSubstrateOptions"
+          }
+        ],
+        "CreateCoordinationComplexOptions": [
+          {
+            "signature": "CreateCoordinationComplexOptions"
+          }
+        ],
+        "CreateTitrationExperimentOptions": [
+          {
+            "signature": "CreateTitrationExperimentOptions"
+          }
+        ],
+        "CreateMoleculeGraphOptions": [
+          {
+            "signature": "CreateMoleculeGraphOptions"
+          }
+        ],
+        "analyzeFireTriangle": [
+          {
+            "signature": "(input: FireTriangleInput): FireTriangleResult",
+            "returnType": "Readonly<{ readonly kind: \"fire-triangle-analysis\"; } & { readonly fuelId: import(\"fastappliedchemistry/dist/types/index\").Identifier; readonly fuelName: string; readonly hasFuel: boolean; readonly hasOxidizer: boolean; readonly hasHeat: boolean; readonly ignitionPossible: boolean; readonly explosionRisk: boolean; readonly zone: import(\"fastappliedchemistry/dist/types/index\").ExplosionZone; readonly lelPct: number; readonly uelPct: number; readonly fuelConcentrationPct: number; readonly flashPointC: number; readonly autoIgnitionC: number; readonly oxygenPct: number; readonly safetyMarginToLelPct: number; readonly explanation: string; readonly preventionMeasures: readonly string[]; }>"
+          }
+        ],
+        "classifyFireAndExtinguisher": [
+          {
+            "signature": "(input: FireClassificationInput): FireClassificationResult",
+            "returnType": "Readonly<{ readonly kind: \"fire-classification\"; } & { readonly fireClass: import(\"fastappliedchemistry/dist/types/index\").FireClass; readonly classDescription: string; readonly recommendedAgents: readonly import(\"fastappliedchemistry/dist/types/index\").ExtinguishingAgent[]; readonly forbiddenAgents: readonly import(\"fastappliedchemistry/dist/types/index\").ExtinguishingAgent[]; readonly proposedAgentSafe: boolean | null; readonly warnings: readonly import(\"fastappliedchemistry/dist/types/index\").HazardWarning[]; }>"
+          }
+        ],
+        "computeCombustionAndExplosion": [
+          {
+            "signature": "(fuel: CombustibleFuel, options: CombustionExplosionOptions): CombustionExplosionResult",
+            "returnType": "Readonly<{ readonly kind: \"combustion-explosion\"; } & { readonly fuelName: string; readonly formula: string; readonly balancedEquation: string; readonly molesBurned: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly heatReleasedKJ: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly o2RequiredMol: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly airVolumeSTP_L: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly productGasMol: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly estimatedPeakTempK: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly estimatedPeakPressureAtm: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly overpressureBar: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly dustExplosionIndex: string; readonly rateFactors: readonly string[]; }>"
+          }
+        ],
+        "computeFertilizerNutrition": [
+          {
+            "signature": "(fertilizer: Fertilizer, overridePurityPct?: number): FertilizerNutritionResult",
+            "returnType": "Readonly<{ readonly kind: \"fertilizer-nutrition\"; } & { readonly fertilizerId: import(\"fastappliedchemistry/dist/types/index\").Identifier; readonly name: string; readonly formula: string; readonly purityPct: number; readonly nPct: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly p2o5Pct: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly k2oPct: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly totalNutritionPct: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly gradeLabel: string; readonly classification: string; }>"
+          }
+        ],
+        "formulateNpkBlend": [
+          {
+            "signature": "(input: NpkBlendInput): NpkBlendResult",
+            "returnType": "Readonly<{ readonly kind: \"npk-blend\"; } & { readonly feasible: boolean; readonly components: readonly { readonly fertilizerId: import(\"fastappliedchemistry/dist/types/index\").Identifier; readonly name: string; readonly massKg: number; readonly massFractionPct: number; }[]; readonly fillerMassKg: number; readonly totalMassKg: number; readonly achievedN_Pct: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly achievedP2O5_Pct: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly achievedK2O_Pct: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly npkRatio: string; readonly warnings: readonly string[]; }>"
+          }
+        ],
+        "checkFertilizerCompatibility": [
+          {
+            "signature": "(fertilizers: readonly Fertilizer[]): FertilizerCompatibilityResult",
+            "returnType": "Readonly<{ readonly kind: \"fertilizer-compatibility\"; } & { readonly compatible: boolean; readonly checkedCount: number; readonly issues: readonly import(\"fastappliedchemistry/dist/types/index\").FertilizerIncompatibility[]; readonly summary: string; }>"
+          }
+        ],
+        "computeCropFertilizerPlan": [
+          {
+            "signature": "(input: CropFertilizerPlanInput): CropFertilizerPlanResult",
+            "returnType": "Readonly<{ readonly kind: \"crop-fertilizer-plan\"; } & { readonly cropName: string; readonly areaHectares: number; readonly totalN_Kg: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly totalP2O5_Kg: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly totalK2O_Kg: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly recommendedDoses: readonly { readonly fertilizerName: string; readonly massKg: number; readonly kgPerHa: number; }[]; readonly nitrateLeachingRisk: \"low\" | \"moderate\" | \"high\"; readonly eutrophicationRisk: \"low\" | \"moderate\" | \"high\"; readonly environmentalNotes: readonly string[]; }>"
+          }
+        ],
+        "simulateFractionalDistillation": [
+          {
+            "signature": "(feed: CrudeOilFeed, options?: { readonly furnaceTempC?: number | undefined; }): FractionalDistillationResult",
+            "returnType": "Readonly<{ readonly kind: \"fractional-distillation\"; } & { readonly feedName: string; readonly apiGravity: number; readonly crudeGrade: \"light\" | \"medium\" | \"heavy\"; readonly sulfurClass: \"sweet\" | \"sour\"; readonly totalMassTonnes: number; readonly furnaceTempC: number; readonly fractions: readonly import(\"fastappliedchemistry/dist/types/index\").DistillationFraction[]; }>"
+          }
+        ],
+        "computeRefiningProcess": [
+          {
+            "signature": "(processType: RefiningProcessType, input: RefiningProcessInput): RefiningProcessResult",
+            "returnType": "Readonly<{ readonly kind: \"refining-process\"; } & { readonly processType: RefiningProcessType; readonly processLabel: string; readonly conditions: string; readonly representativeReaction: string; readonly feedMassTonnes: number; readonly gasolineYieldPct: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly octaneGain: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly resultingOctane: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly sulfurRemovedPct: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly h2ConsumedOrProducedKg: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly productDistribution: readonly { readonly product: string; readonly pct: number; readonly massTonnes: number; }[]; }>"
+          }
+        ],
+        "computeOctaneAndBiofuel": [
+          {
+            "signature": "(components: readonly FuelBlendComponent[], options?: OctaneBiofuelOptions): OctaneBiofuelResult",
+            "returnType": "Readonly<{ readonly kind: \"octane-biofuel\"; } & { readonly blendLabel: string; readonly isBiofuel: boolean; readonly ethanolPct: number; readonly researchOctaneNumber: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly antiKnockGrade: string; readonly co2PerLiterKg: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly totalCo2Kg: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly co2ReductionVsPureGasolinePct: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly components: readonly { readonly name: string; readonly volumePct: number; readonly octane: number; readonly co2KgPerL: number; }[]; }>"
+          }
+        ],
+        "analyzeBondCleavageAndStability": [
+          {
+            "signature": "(speciesList: readonly OrganicSpeciesSpec[]): BondCleavageStabilityResult",
+            "returnType": "Readonly<{ readonly kind: \"bond-cleavage-stability\"; } & { readonly cleavageType: import(\"fastappliedchemistry/dist/types/index\").BondCleavageType; readonly intermediateType: import(\"fastappliedchemistry/dist/types/index\").IntermediateType; readonly rankedSpecies: readonly { readonly rank: number; readonly label: string; readonly formula: string; readonly stabilityScore: number; readonly hyperconjugationCount: number; readonly factors: readonly string[]; }[]; readonly orderExpression: string; readonly electronicSummary: string; }>"
+          }
+        ],
+        "simulateOrganicMechanism": [
+          {
+            "signature": "(mechanismType: MechanismKind, input: OrganicMechanismInput): OrganicMechanismResult",
+            "returnType": "Readonly<{ readonly kind: \"organic-mechanism\"; } & { readonly mechanism: MechanismKind; readonly mechanismName: string; readonly substrateName: string; readonly reagent: string; readonly rateLaw: string; readonly stereochemistry: string; readonly selectivityRule: string; readonly majorProduct: string; readonly directingEffect?: \"ortho/para\" | \"meta\" | undefined; readonly steps: readonly import(\"fastappliedchemistry/dist/types/index\").MechanismStep[]; }>"
+          }
+        ],
+        "analyzeComplexVB": [
+          {
+            "signature": "(complex: CoordinationComplex): ComplexVBResult",
+            "returnType": "Readonly<{ readonly kind: \"complex-vb-analysis\"; } & { readonly formula: string; readonly centralMetalIon: string; readonly dElectrons: number; readonly hybridization: import(\"fastappliedchemistry/dist/types/index\").HybridizationType; readonly geometry: import(\"fastappliedchemistry/dist/types/index\").ComplexGeometry; readonly orbitalType: \"inner-orbital\" | \"outer-orbital\" | \"standard\"; readonly unpairedElectrons: number; readonly magnetism: \"paramagnetic\" | \"diamagnetic\"; readonly spinOnlyMagneticMomentBM: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly explanation: string; }>"
+          }
+        ],
+        "analyzeComplexCFT": [
+          {
+            "signature": "(complex: CoordinationComplex): ComplexCFTResult",
+            "returnType": "Readonly<{ readonly kind: \"complex-cft-analysis\"; } & { readonly formula: string; readonly geometry: \"octahedral\" | \"tetrahedral\" | \"square-planar\"; readonly spinState: \"high-spin\" | \"low-spin\" | \"unique\"; readonly dElectrons: number; readonly configuration: string; readonly lowerOrbitalsElectrons: number; readonly upperOrbitalsElectrons: number; readonly unpairedElectrons: number; readonly deltaCm1: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly deltaKJPerMol: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly cfseInDelta: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly cfseKJPerMol: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly absorbedWavelengthNm: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly absorbedColor: string; readonly observedColor: string; readonly observedHex: string; }>"
+          }
+        ],
+        "computeComplexEquilibrium": [
+          {
+            "signature": "(input: ComplexEquilibriumInput): ComplexEquilibriumResult",
+            "returnType": "Readonly<{ readonly kind: \"complex-equilibrium\"; } & { readonly complexFormula: string; readonly logBeta: number; readonly betaValue: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly freeMetalConcentrationM: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly complexConcentrationM: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly pM: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly formationPct: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly chelateStabilization: string; readonly equivalenceVolumeMl?: import(\"fastappliedchemistry/dist/types/index\").MathValue | undefined; readonly applications: readonly string[]; }>"
+          }
+        ],
+        "parseChemicalFormula": [
+          {
+            "signature": "(formula: string): Readonly<Record<string, number>>",
+            "returnType": "Readonly<Record<string, number>>"
+          }
+        ],
+        "computeMolecularMass": [
+          {
+            "signature": "(formula: string): MolecularMassResult",
+            "returnType": "Readonly<{ readonly kind: \"molecular-mass\"; } & { readonly formula: string; readonly averageMass: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly monoisotopicMass: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly atomCounts: Readonly<Record<string, number>>; readonly elementalCompositionPct: readonly { readonly element: string; readonly count: number; readonly massPct: number; }[]; }>"
+          }
+        ],
+        "balanceChemicalEquation": [
+          {
+            "signature": "(equation: string): BalancedEquationResult",
+            "returnType": "Readonly<{ readonly kind: \"balanced-equation\"; } & { readonly input: string; readonly balanced: string; readonly reactants: readonly { readonly formula: string; readonly coefficient: number; }[]; readonly products: readonly { readonly formula: string; readonly coefficient: number; }[]; readonly coefficientsRat: readonly import(\"fastappliedchemistry/dist/types/index\").BigRat[]; readonly elementsConserved: readonly string[]; readonly method: \"linear-algebra-nullspace-bigrat\"; }>"
+          }
+        ],
+        "computeTitrationCurve": [
+          {
+            "signature": "(experiment: TitrationExperiment, options?: { readonly steps?: number | undefined; }): TitrationCurveResult",
+            "returnType": "Readonly<{ readonly kind: \"titration-curve\"; } & { readonly experimentId: import(\"fastappliedchemistry/dist/types/index\").Identifier; readonly kindType: import(\"fastappliedchemistry/dist/types/index\").TitrationKind; readonly yAxisLabel: string; readonly equivalenceVolumeMl: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly equivalenceYValue: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly recommendedIndicator: string; readonly points: readonly import(\"fastappliedchemistry/dist/types/index\").TitrationPoint[]; readonly trialStats?: { readonly meanMl: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly stdDevMl: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly relativeErrorPct: import(\"fastappliedchemistry/dist/types/index\").MathValue; } | undefined; }>"
+          }
+        ],
+        "analyzeLabExperiment": [
+          {
+            "signature": "(input: LabExperimentInput): LabExperimentResult",
+            "returnType": "Readonly<{ readonly kind: \"lab-experiment\"; } & { readonly experimentKind: import(\"fastappliedchemistry/dist/types/index\").LabExperimentKind; readonly title: string; readonly primaryMetric: import(\"fastappliedchemistry/dist/types/index\").MathValue; readonly secondaryMetric?: import(\"fastappliedchemistry/dist/types/index\").MathValue | undefined; readonly procedureSteps: readonly string[]; readonly ghsPictograms: readonly string[]; readonly safetyPrecautions: readonly string[]; readonly conclusions: readonly string[]; }>"
+          }
+        ],
+        "analyzeMolecularGraph": [
+          {
+            "signature": "(smilesOrGraph: string | MoleculeGraph): MolecularGraphAnalysisResult",
+            "returnType": "Readonly<{ readonly kind: \"molecular-graph-analysis\"; } & { readonly name: string; readonly smiles: string; readonly molecularFormula: string; readonly heavyAtomCount: number; readonly bondCount: number; readonly ringCount: number; readonly degreeOfUnsaturation: number; readonly vertexDegrees: readonly number[]; readonly maxDegree: number; readonly wienerIndex: number; readonly isAromatic: boolean; }>"
+          }
+        ]
+      }
+    },
+    "./ir": {
+      "declaration": "dist/ir/index.d.ts",
+      "symbols": [
+        "fitViewport",
+        "toViewportPoint",
+        "niceTicks",
+        "axesLayer",
+        "legendLayer",
+        "getSceneLatexLabels",
+        "hitTestScene",
+        "createSceneBuilder",
+        "buildFireTriangleScene",
+        "buildDistillationColumnScene",
+        "buildMechanismScene",
+        "buildCrystalFieldScene",
+        "buildTitrationLabScene",
+        "buildEsterApparatusScene",
+        "buildScene",
+        "PackageId",
+        "SceneIR",
+        "SceneViewport",
+        "SceneLayer",
+        "SceneLayerBase",
+        "SceneMetadataValue",
+        "SceneBuilder",
+        "BuildSceneInput"
+      ],
+      "symbolKinds": {
+        "fitViewport": "function",
+        "toViewportPoint": "function",
+        "niceTicks": "function",
+        "axesLayer": "function",
+        "legendLayer": "function",
+        "getSceneLatexLabels": "function",
+        "hitTestScene": "function",
+        "createSceneBuilder": "function",
+        "buildFireTriangleScene": "function",
+        "buildDistillationColumnScene": "function",
+        "buildMechanismScene": "function",
+        "buildCrystalFieldScene": "function",
+        "buildTitrationLabScene": "function",
+        "buildEsterApparatusScene": "function",
+        "buildScene": "function",
+        "PackageId": "type",
+        "SceneIR": "type",
+        "SceneViewport": "type",
+        "SceneLayer": "type",
+        "SceneLayerBase": "type",
+        "SceneMetadataValue": "type",
+        "SceneBuilder": "type",
+        "BuildSceneInput": "type"
+      },
+      "signatures": {
+        "fitViewport": [
+          {
+            "signature": "(bounds: Bounds2D, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly padding?: Partial<Viewport2D[\"padding\"]> | undefined; }): Viewport2D",
+            "returnType": "Viewport2D"
+          }
+        ],
+        "toViewportPoint": [
+          {
+            "signature": "(point: Point2D, viewport: Viewport2D): Point2D",
+            "returnType": "Point2D"
+          }
+        ],
+        "niceTicks": [
+          {
+            "signature": "(min: number, max: number, maxTicks?: number): readonly number[]",
+            "returnType": "readonly number[]"
+          }
+        ],
+        "axesLayer": [
+          {
+            "signature": "(viewport: Viewport2D, themeId?: ThemeId, options?: { readonly id?: string | undefined; readonly label?: string | undefined; readonly grid?: boolean | undefined; readonly xLabel?: string | undefined; readonly yLabel?: string | undefined; }): SceneLayer",
+            "returnType": "SceneLayer"
+          }
+        ],
+        "legendLayer": [
+          {
+            "signature": "(entries: readonly { readonly label: string; readonly color: string; }[], options?: { readonly id?: string | undefined; readonly x?: number | undefined; readonly y?: number | undefined; readonly theme?: ThemeId | undefined; }): SceneLayer",
+            "returnType": "SceneLayer"
+          }
+        ],
+        "getSceneLatexLabels": [
+          {
+            "signature": "(scene: SceneIR): readonly SceneLatexLabel[]",
+            "returnType": "readonly SceneLatexLabel[]"
+          }
+        ],
+        "hitTestScene": [
+          {
+            "signature": "(scene: SceneIR, point: readonly [number, number], tolerancePx?: number): readonly HitTestMatch[]",
+            "returnType": "readonly HitTestMatch[]"
+          },
+          {
+            "signature": "(scene: SceneIR, x: number, y: number, tolerancePx?: number): readonly HitTestMatch[]",
+            "returnType": "readonly HitTestMatch[]"
+          }
+        ],
+        "createSceneBuilder": [
+          {
+            "signature": "(options?: SceneBuilderOptions): SceneBuilder",
+            "returnType": "SceneBuilder"
+          }
+        ],
+        "buildFireTriangleScene": [
+          {
+            "signature": "(analysis: FireTriangleResult, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildDistillationColumnScene": [
+          {
+            "signature": "(result: FractionalDistillationResult, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildMechanismScene": [
+          {
+            "signature": "(mechanism: OrganicMechanismResult, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildCrystalFieldScene": [
+          {
+            "signature": "(cft: ComplexCFTResult, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildTitrationLabScene": [
+          {
+            "signature": "(titration: TitrationCurveResult, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildEsterApparatusScene": [
+          {
+            "signature": "(options?: { readonly esterName?: string | undefined; readonly boilingTempC?: number | undefined; readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildScene": [
+          {
+            "signature": "(input: BuildSceneInput, options?: SceneBuilderOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "PackageId"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneBuilder": [
+          {
+            "signature": "SceneBuilder"
+          }
+        ],
+        "BuildSceneInput": [
+          {
+            "signature": "BuildSceneInput"
+          }
+        ]
+      }
+    },
+    "./svg": {
+      "declaration": "dist/drivers/svg/index.d.ts",
+      "symbols": [
+        "renderSvg",
+        "SvgRenderOptions",
+        "RenderOptions",
+        "SvgDriver"
+      ],
+      "symbolKinds": {
+        "renderSvg": "function",
+        "SvgRenderOptions": "type",
+        "RenderOptions": "type",
+        "SvgDriver": "class"
+      },
+      "signatures": {
+        "renderSvg": [
+          {
+            "signature": "(scene: SceneIR, options?: SvgRenderOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgDriver": [
+          {
+            "signature": "typeof SvgDriver"
+          }
+        ]
+      }
+    },
+    "./canvas": {
+      "declaration": "dist/drivers/canvas/index.d.ts",
+      "symbols": [
+        "renderCanvas",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "CanvasLike",
+        "Canvas2DContextLike",
+        "RenderOptions",
+        "CanvasDriver"
+      ],
+      "symbolKinds": {
+        "renderCanvas": "function",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "CanvasLike": "type",
+        "Canvas2DContextLike": "type",
+        "RenderOptions": "type",
+        "CanvasDriver": "class"
+      },
+      "signatures": {
+        "renderCanvas": [
+          {
+            "signature": "(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+            "returnType": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "CanvasDriver": [
+          {
+            "signature": "typeof CanvasDriver"
+          }
+        ]
+      }
+    },
+    "./themes": {
+      "declaration": "dist/themes/index.d.ts",
+      "symbols": [
+        "isThemeId",
+        "relativeLuminance",
+        "contrastRatio",
+        "isWcagAA",
+        "getTheme",
+        "defineTheme",
+        "resolveTheme",
+        "withTheme",
+        "resolveContrastSafeColor",
+        "toThemeCssVars",
+        "listThemes",
+        "THEME_IDS",
+        "THEME_SPECS",
+        "THEMES"
+      ],
+      "symbolKinds": {
+        "isThemeId": "function",
+        "relativeLuminance": "function",
+        "contrastRatio": "function",
+        "isWcagAA": "function",
+        "getTheme": "function",
+        "defineTheme": "function",
+        "resolveTheme": "function",
+        "withTheme": "function",
+        "resolveContrastSafeColor": "function",
+        "toThemeCssVars": "function",
+        "listThemes": "function",
+        "THEME_IDS": "const",
+        "THEME_SPECS": "const",
+        "THEMES": "const"
+      },
+      "signatures": {
+        "isThemeId": [
+          {
+            "signature": "(value: unknown): value is ThemeId",
+            "returnType": "boolean"
+          }
+        ],
+        "relativeLuminance": [
+          {
+            "signature": "(hex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "contrastRatio": [
+          {
+            "signature": "(foregroundHex: string, backgroundHex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "isWcagAA": [
+          {
+            "signature": "(foregroundHex: string, backgroundHex: string, largeText?: boolean): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "getTheme": [
+          {
+            "signature": "(id: ThemeId | string): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "defineTheme": [
+          {
+            "signature": "(id: string, spec: ThemeSpec): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "resolveTheme": [
+          {
+            "signature": "(idOrSpec?: ThemeId | ThemeSpec | string, overrides?: Partial<Omit<ThemeSpec, \"slots\">> & { readonly slots?: Partial<ThemeSpec[\"slots\"]>; }): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "withTheme": [
+          {
+            "signature": "<T>(themeOrId: ThemeId | ThemeSpec | string, fn: (active: ThemeSpec) => T): T",
+            "returnType": "T"
+          }
+        ],
+        "resolveContrastSafeColor": [
+          {
+            "signature": "(preferred: string, fallback: string, background: string, minRatio?: number): string",
+            "returnType": "string"
+          }
+        ],
+        "toThemeCssVars": [
+          {
+            "signature": "(themeOrId?: ThemeId | ThemeSpec | string): Readonly<Record<string, string>>",
+            "returnType": "Readonly<Record<string, string>>"
+          }
+        ],
+        "listThemes": [
+          {
+            "signature": "(mode?: \"light\" | \"dark\"): readonly ThemeSpec[]",
+            "returnType": "readonly ThemeSpec[]"
+          }
+        ],
+        "THEME_IDS": [
+          {
+            "signature": "readonly ThemeId[]"
+          }
+        ],
+        "THEME_SPECS": [
+          {
+            "signature": "Readonly<Record<ThemeId, ThemeSpec>>"
+          }
+        ],
+        "THEMES": [
+          {
+            "signature": "Readonly<Record<ThemeId, ThemeSpec>>"
+          }
+        ]
+      }
+    },
+    "./errors": {
+      "declaration": "dist/errors/index.d.ts",
+      "symbols": [
+        "isFastAppliedChemistryErrorCode",
+        "isFastAppliedChemistryError",
+        "createError",
+        "FASTAPPLIEDCHEMISTRY_ERROR_CODES",
+        "FastAppliedChemistryError"
+      ],
+      "symbolKinds": {
+        "isFastAppliedChemistryErrorCode": "function",
+        "isFastAppliedChemistryError": "function",
+        "createError": "function",
+        "FASTAPPLIEDCHEMISTRY_ERROR_CODES": "const",
+        "FastAppliedChemistryError": "class"
+      },
+      "signatures": {
+        "isFastAppliedChemistryErrorCode": [
+          {
+            "signature": "(value: unknown): value is ErrorCode",
+            "returnType": "boolean"
+          }
+        ],
+        "isFastAppliedChemistryError": [
+          {
+            "signature": "(value: unknown): value is FastAppliedChemistryError",
+            "returnType": "boolean"
+          }
+        ],
+        "createError": [
+          {
+            "signature": "(code: ErrorCode, operation: string, message: string, details?: ErrorDetails): FastAppliedChemistryError",
+            "returnType": "FastAppliedChemistryError"
+          }
+        ],
+        "FASTAPPLIEDCHEMISTRY_ERROR_CODES": [
+          {
+            "signature": "readonly ErrorCode[]"
+          }
+        ],
+        "FastAppliedChemistryError": [
+          {
+            "signature": "typeof FastAppliedChemistryError"
+          }
+        ]
+      }
+    },
+    "./serialization": {
+      "declaration": "dist/serialization/index.d.ts",
+      "symbols": [
+        "encodeJson",
+        "decodeJson",
+        "createDataTable",
+        "toCsv"
+      ],
+      "symbolKinds": {
+        "encodeJson": "function",
+        "decodeJson": "function",
+        "createDataTable": "function",
+        "toCsv": "function"
+      },
+      "signatures": {
+        "encodeJson": [
+          {
+            "signature": "(target: unknown, pretty?: boolean): string",
+            "returnType": "string"
+          }
+        ],
+        "decodeJson": [
+          {
+            "signature": "<T = unknown>(json: string): Readonly<T>",
+            "returnType": "Readonly<T>"
+          }
+        ],
+        "createDataTable": [
+          {
+            "signature": "(title: string, columns: readonly DataTableColumn[], rows: readonly Readonly<Record<string, string | number | boolean | null>>[]): DataTable",
+            "returnType": "DataTable"
+          }
+        ],
+        "toCsv": [
+          {
+            "signature": "(table: DataTable): string",
+            "returnType": "string"
+          }
+        ]
+      }
+    },
+    "./types": {
+      "declaration": "dist/types/index.d.ts",
+      "symbols": [
+        "Identifier",
+        "AngleUnit",
+        "Locale",
+        "BaseEntity",
+        "Payload",
+        "MathValue",
+        "BigRat",
+        "GlobalSetupOptions",
+        "FastAppliedChemistryContext",
+        "ErrorCode",
+        "ErrorDetails",
+        "ThemeId",
+        "ThemeMeta",
+        "ThemeSlots",
+        "ThemeSpec",
+        "FireClass",
+        "FuelState",
+        "ExtinguishingAgent",
+        "CombustibleFuel",
+        "FireTriangleInput",
+        "ExplosionZone",
+        "FireTriangleResult",
+        "FireClassificationInput",
+        "HazardWarning",
+        "FireClassificationResult",
+        "CombustionExplosionOptions",
+        "CombustionExplosionResult",
+        "FertilizerCategory",
+        "FertilizerPhNature",
+        "Fertilizer",
+        "FertilizerNutritionResult",
+        "NpkBlendInput",
+        "NpkBlendResult",
+        "FertilizerIncompatibility",
+        "FertilizerCompatibilityResult",
+        "CropFertilizerPlanInput",
+        "CropFertilizerPlanResult",
+        "CrudeOilFeed",
+        "DistillationFraction",
+        "FractionalDistillationResult",
+        "RefiningProcessType",
+        "RefiningProcessInput",
+        "RefiningProcessResult",
+        "FuelBlendComponent",
+        "OctaneBiofuelOptions",
+        "OctaneBiofuelResult",
+        "BondCleavageType",
+        "IntermediateType",
+        "CarbonDegree",
+        "OrganicSpeciesSpec",
+        "OrganicSubstrate",
+        "BondCleavageStabilityResult",
+        "MechanismKind",
+        "MechanismStep",
+        "OrganicMechanismInput",
+        "OrganicMechanismResult",
+        "LigandFieldStrength",
+        "ComplexGeometry",
+        "HybridizationType",
+        "CoordinationComplex",
+        "ComplexVBResult",
+        "ComplexCFTResult",
+        "ComplexEquilibriumInput",
+        "ComplexEquilibriumResult",
+        "TitrationKind",
+        "TitrationExperiment",
+        "TitrationPoint",
+        "TitrationCurveResult",
+        "LabExperimentKind",
+        "LabExperimentInput",
+        "LabExperimentResult",
+        "BalancedEquationResult",
+        "MolecularMassResult",
+        "MoleculeGraph",
+        "MolecularGraphAnalysisResult",
+        "Point2D",
+        "Bounds2D",
+        "Viewport2D",
+        "SceneLatexLabel",
+        "PrimitiveStyle",
+        "ScenePrimitive",
+        "SceneLayer",
+        "PackageId",
+        "SceneViewport",
+        "SceneMetadataValue",
+        "SceneLayerBase",
+        "SceneIR",
+        "SceneBuilderOptions",
+        "RenderOptions",
+        "SvgRenderOptions",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "Canvas2DContextLike",
+        "HitTestMatch",
+        "DataTableColumn",
+        "DataTable",
+        "SerializedEnvelope",
+        "CanvasLike"
+      ],
+      "symbolKinds": {
+        "Identifier": "type",
+        "AngleUnit": "type",
+        "Locale": "type",
+        "BaseEntity": "type",
+        "Payload": "type",
+        "MathValue": "type",
+        "BigRat": "type",
+        "GlobalSetupOptions": "type",
+        "FastAppliedChemistryContext": "type",
+        "ErrorCode": "type",
+        "ErrorDetails": "type",
+        "ThemeId": "type",
+        "ThemeMeta": "type",
+        "ThemeSlots": "type",
+        "ThemeSpec": "type",
+        "FireClass": "type",
+        "FuelState": "type",
+        "ExtinguishingAgent": "type",
+        "CombustibleFuel": "type",
+        "FireTriangleInput": "type",
+        "ExplosionZone": "type",
+        "FireTriangleResult": "type",
+        "FireClassificationInput": "type",
+        "HazardWarning": "type",
+        "FireClassificationResult": "type",
+        "CombustionExplosionOptions": "type",
+        "CombustionExplosionResult": "type",
+        "FertilizerCategory": "type",
+        "FertilizerPhNature": "type",
+        "Fertilizer": "type",
+        "FertilizerNutritionResult": "type",
+        "NpkBlendInput": "type",
+        "NpkBlendResult": "type",
+        "FertilizerIncompatibility": "type",
+        "FertilizerCompatibilityResult": "type",
+        "CropFertilizerPlanInput": "type",
+        "CropFertilizerPlanResult": "type",
+        "CrudeOilFeed": "type",
+        "DistillationFraction": "type",
+        "FractionalDistillationResult": "type",
+        "RefiningProcessType": "type",
+        "RefiningProcessInput": "type",
+        "RefiningProcessResult": "type",
+        "FuelBlendComponent": "type",
+        "OctaneBiofuelOptions": "type",
+        "OctaneBiofuelResult": "type",
+        "BondCleavageType": "type",
+        "IntermediateType": "type",
+        "CarbonDegree": "type",
+        "OrganicSpeciesSpec": "type",
+        "OrganicSubstrate": "type",
+        "BondCleavageStabilityResult": "type",
+        "MechanismKind": "type",
+        "MechanismStep": "type",
+        "OrganicMechanismInput": "type",
+        "OrganicMechanismResult": "type",
+        "LigandFieldStrength": "type",
+        "ComplexGeometry": "type",
+        "HybridizationType": "type",
+        "CoordinationComplex": "type",
+        "ComplexVBResult": "type",
+        "ComplexCFTResult": "type",
+        "ComplexEquilibriumInput": "type",
+        "ComplexEquilibriumResult": "type",
+        "TitrationKind": "type",
+        "TitrationExperiment": "type",
+        "TitrationPoint": "type",
+        "TitrationCurveResult": "type",
+        "LabExperimentKind": "type",
+        "LabExperimentInput": "type",
+        "LabExperimentResult": "type",
+        "BalancedEquationResult": "type",
+        "MolecularMassResult": "type",
+        "MoleculeGraph": "type",
+        "MolecularGraphAnalysisResult": "type",
+        "Point2D": "type",
+        "Bounds2D": "type",
+        "Viewport2D": "type",
+        "SceneLatexLabel": "type",
+        "PrimitiveStyle": "type",
+        "ScenePrimitive": "type",
+        "SceneLayer": "type",
+        "PackageId": "type",
+        "SceneViewport": "type",
+        "SceneMetadataValue": "type",
+        "SceneLayerBase": "type",
+        "SceneIR": "type",
+        "SceneBuilderOptions": "type",
+        "RenderOptions": "type",
+        "SvgRenderOptions": "type",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "Canvas2DContextLike": "type",
+        "HitTestMatch": "type",
+        "DataTableColumn": "type",
+        "DataTable": "type",
+        "SerializedEnvelope": "type",
+        "CanvasLike": "type"
+      },
+      "signatures": {
+        "Identifier": [
+          {
+            "signature": "string"
+          }
+        ],
+        "AngleUnit": [
+          {
+            "signature": "AngleUnit"
+          }
+        ],
+        "Locale": [
+          {
+            "signature": "Locale"
+          }
+        ],
+        "BaseEntity": [
+          {
+            "signature": "BaseEntity<K>"
+          }
+        ],
+        "Payload": [
+          {
+            "signature": "Readonly<{ readonly kind: K; } & T>"
+          }
+        ],
+        "MathValue": [
+          {
+            "signature": "MathValue"
+          }
+        ],
+        "BigRat": [
+          {
+            "signature": "BigRat"
+          }
+        ],
+        "GlobalSetupOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "FastAppliedChemistryContext": [
+          {
+            "signature": "FastAppliedChemistryContext"
+          }
+        ],
+        "ErrorCode": [
+          {
+            "signature": "ErrorCode"
+          }
+        ],
+        "ErrorDetails": [
+          {
+            "signature": "ErrorDetails"
+          }
+        ],
+        "ThemeId": [
+          {
+            "signature": "ThemeId"
+          }
+        ],
+        "ThemeMeta": [
+          {
+            "signature": "ThemeMeta"
+          }
+        ],
+        "ThemeSlots": [
+          {
+            "signature": "ThemeSlots"
+          }
+        ],
+        "ThemeSpec": [
+          {
+            "signature": "ThemeSpec"
+          }
+        ],
+        "FireClass": [
+          {
+            "signature": "FireClass"
+          }
+        ],
+        "FuelState": [
+          {
+            "signature": "FuelState"
+          }
+        ],
+        "ExtinguishingAgent": [
+          {
+            "signature": "ExtinguishingAgent"
+          }
+        ],
+        "CombustibleFuel": [
+          {
+            "signature": "CombustibleFuel"
+          }
+        ],
+        "FireTriangleInput": [
+          {
+            "signature": "FireTriangleInput"
+          }
+        ],
+        "ExplosionZone": [
+          {
+            "signature": "ExplosionZone"
+          }
+        ],
+        "FireTriangleResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"fire-triangle-analysis\"; } & { readonly fuelId: Identifier; readonly fuelName: string; readonly hasFuel: boolean; readonly hasOxidizer: boolean; readonly hasHeat: boolean; readonly ignitionPossible: boolean; readonly explosionRisk: boolean; readonly zone: ExplosionZone; readonly lelPct: number; readonly uelPct: number; readonly fuelConcentrationPct: number; readonly flashPointC: number; readonly autoIgnitionC: number; readonly oxygenPct: number; readonly safetyMarginToLelPct: number; readonly explanation: string; readonly preventionMeasures: readonly string[]; }>"
+          }
+        ],
+        "FireClassificationInput": [
+          {
+            "signature": "FireClassificationInput"
+          }
+        ],
+        "HazardWarning": [
+          {
+            "signature": "HazardWarning"
+          }
+        ],
+        "FireClassificationResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"fire-classification\"; } & { readonly fireClass: FireClass; readonly classDescription: string; readonly recommendedAgents: readonly ExtinguishingAgent[]; readonly forbiddenAgents: readonly ExtinguishingAgent[]; readonly proposedAgentSafe: boolean | null; readonly warnings: readonly HazardWarning[]; }>"
+          }
+        ],
+        "CombustionExplosionOptions": [
+          {
+            "signature": "CombustionExplosionOptions"
+          }
+        ],
+        "CombustionExplosionResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"combustion-explosion\"; } & { readonly fuelName: string; readonly formula: string; readonly balancedEquation: string; readonly molesBurned: MathValue; readonly heatReleasedKJ: MathValue; readonly o2RequiredMol: MathValue; readonly airVolumeSTP_L: MathValue; readonly productGasMol: MathValue; readonly estimatedPeakTempK: MathValue; readonly estimatedPeakPressureAtm: MathValue; readonly overpressureBar: MathValue; readonly dustExplosionIndex: string; readonly rateFactors: readonly string[]; }>"
+          }
+        ],
+        "FertilizerCategory": [
+          {
+            "signature": "FertilizerCategory"
+          }
+        ],
+        "FertilizerPhNature": [
+          {
+            "signature": "FertilizerPhNature"
+          }
+        ],
+        "Fertilizer": [
+          {
+            "signature": "Fertilizer"
+          }
+        ],
+        "FertilizerNutritionResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"fertilizer-nutrition\"; } & { readonly fertilizerId: Identifier; readonly name: string; readonly formula: string; readonly purityPct: number; readonly nPct: MathValue; readonly p2o5Pct: MathValue; readonly k2oPct: MathValue; readonly totalNutritionPct: MathValue; readonly gradeLabel: string; readonly classification: string; }>"
+          }
+        ],
+        "NpkBlendInput": [
+          {
+            "signature": "NpkBlendInput"
+          }
+        ],
+        "NpkBlendResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"npk-blend\"; } & { readonly feasible: boolean; readonly components: readonly { readonly fertilizerId: Identifier; readonly name: string; readonly massKg: number; readonly massFractionPct: number; }[]; readonly fillerMassKg: number; readonly totalMassKg: number; readonly achievedN_Pct: MathValue; readonly achievedP2O5_Pct: MathValue; readonly achievedK2O_Pct: MathValue; readonly npkRatio: string; readonly warnings: readonly string[]; }>"
+          }
+        ],
+        "FertilizerIncompatibility": [
+          {
+            "signature": "FertilizerIncompatibility"
+          }
+        ],
+        "FertilizerCompatibilityResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"fertilizer-compatibility\"; } & { readonly compatible: boolean; readonly checkedCount: number; readonly issues: readonly FertilizerIncompatibility[]; readonly summary: string; }>"
+          }
+        ],
+        "CropFertilizerPlanInput": [
+          {
+            "signature": "CropFertilizerPlanInput"
+          }
+        ],
+        "CropFertilizerPlanResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"crop-fertilizer-plan\"; } & { readonly cropName: string; readonly areaHectares: number; readonly totalN_Kg: MathValue; readonly totalP2O5_Kg: MathValue; readonly totalK2O_Kg: MathValue; readonly recommendedDoses: readonly { readonly fertilizerName: string; readonly massKg: number; readonly kgPerHa: number; }[]; readonly nitrateLeachingRisk: \"low\" | \"moderate\" | \"high\"; readonly eutrophicationRisk: \"low\" | \"moderate\" | \"high\"; readonly environmentalNotes: readonly string[]; }>"
+          }
+        ],
+        "CrudeOilFeed": [
+          {
+            "signature": "CrudeOilFeed"
+          }
+        ],
+        "DistillationFraction": [
+          {
+            "signature": "DistillationFraction"
+          }
+        ],
+        "FractionalDistillationResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"fractional-distillation\"; } & { readonly feedName: string; readonly apiGravity: number; readonly crudeGrade: \"light\" | \"medium\" | \"heavy\"; readonly sulfurClass: \"sweet\" | \"sour\"; readonly totalMassTonnes: number; readonly furnaceTempC: number; readonly fractions: readonly DistillationFraction[]; }>"
+          }
+        ],
+        "RefiningProcessType": [
+          {
+            "signature": "RefiningProcessType"
+          }
+        ],
+        "RefiningProcessInput": [
+          {
+            "signature": "RefiningProcessInput"
+          }
+        ],
+        "RefiningProcessResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"refining-process\"; } & { readonly processType: RefiningProcessType; readonly processLabel: string; readonly conditions: string; readonly representativeReaction: string; readonly feedMassTonnes: number; readonly gasolineYieldPct: MathValue; readonly octaneGain: MathValue; readonly resultingOctane: MathValue; readonly sulfurRemovedPct: MathValue; readonly h2ConsumedOrProducedKg: MathValue; readonly productDistribution: readonly { readonly product: string; readonly pct: number; readonly massTonnes: number; }[]; }>"
+          }
+        ],
+        "FuelBlendComponent": [
+          {
+            "signature": "FuelBlendComponent"
+          }
+        ],
+        "OctaneBiofuelOptions": [
+          {
+            "signature": "OctaneBiofuelOptions"
+          }
+        ],
+        "OctaneBiofuelResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"octane-biofuel\"; } & { readonly blendLabel: string; readonly isBiofuel: boolean; readonly ethanolPct: number; readonly researchOctaneNumber: MathValue; readonly antiKnockGrade: string; readonly co2PerLiterKg: MathValue; readonly totalCo2Kg: MathValue; readonly co2ReductionVsPureGasolinePct: MathValue; readonly components: readonly { readonly name: string; readonly volumePct: number; readonly octane: number; readonly co2KgPerL: number; }[]; }>"
+          }
+        ],
+        "BondCleavageType": [
+          {
+            "signature": "BondCleavageType"
+          }
+        ],
+        "IntermediateType": [
+          {
+            "signature": "IntermediateType"
+          }
+        ],
+        "CarbonDegree": [
+          {
+            "signature": "CarbonDegree"
+          }
+        ],
+        "OrganicSpeciesSpec": [
+          {
+            "signature": "OrganicSpeciesSpec"
+          }
+        ],
+        "OrganicSubstrate": [
+          {
+            "signature": "OrganicSubstrate"
+          }
+        ],
+        "BondCleavageStabilityResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"bond-cleavage-stability\"; } & { readonly cleavageType: BondCleavageType; readonly intermediateType: IntermediateType; readonly rankedSpecies: readonly { readonly rank: number; readonly label: string; readonly formula: string; readonly stabilityScore: number; readonly hyperconjugationCount: number; readonly factors: readonly string[]; }[]; readonly orderExpression: string; readonly electronicSummary: string; }>"
+          }
+        ],
+        "MechanismKind": [
+          {
+            "signature": "MechanismKind"
+          }
+        ],
+        "MechanismStep": [
+          {
+            "signature": "MechanismStep"
+          }
+        ],
+        "OrganicMechanismInput": [
+          {
+            "signature": "OrganicMechanismInput"
+          }
+        ],
+        "OrganicMechanismResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"organic-mechanism\"; } & { readonly mechanism: MechanismKind; readonly mechanismName: string; readonly substrateName: string; readonly reagent: string; readonly rateLaw: string; readonly stereochemistry: string; readonly selectivityRule: string; readonly majorProduct: string; readonly directingEffect?: \"ortho/para\" | \"meta\" | undefined; readonly steps: readonly MechanismStep[]; }>"
+          }
+        ],
+        "LigandFieldStrength": [
+          {
+            "signature": "LigandFieldStrength"
+          }
+        ],
+        "ComplexGeometry": [
+          {
+            "signature": "ComplexGeometry"
+          }
+        ],
+        "HybridizationType": [
+          {
+            "signature": "HybridizationType"
+          }
+        ],
+        "CoordinationComplex": [
+          {
+            "signature": "CoordinationComplex"
+          }
+        ],
+        "ComplexVBResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"complex-vb-analysis\"; } & { readonly formula: string; readonly centralMetalIon: string; readonly dElectrons: number; readonly hybridization: HybridizationType; readonly geometry: ComplexGeometry; readonly orbitalType: \"inner-orbital\" | \"outer-orbital\" | \"standard\"; readonly unpairedElectrons: number; readonly magnetism: \"paramagnetic\" | \"diamagnetic\"; readonly spinOnlyMagneticMomentBM: MathValue; readonly explanation: string; }>"
+          }
+        ],
+        "ComplexCFTResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"complex-cft-analysis\"; } & { readonly formula: string; readonly geometry: \"octahedral\" | \"tetrahedral\" | \"square-planar\"; readonly spinState: \"high-spin\" | \"low-spin\" | \"unique\"; readonly dElectrons: number; readonly configuration: string; readonly lowerOrbitalsElectrons: number; readonly upperOrbitalsElectrons: number; readonly unpairedElectrons: number; readonly deltaCm1: MathValue; readonly deltaKJPerMol: MathValue; readonly cfseInDelta: MathValue; readonly cfseKJPerMol: MathValue; readonly absorbedWavelengthNm: MathValue; readonly absorbedColor: string; readonly observedColor: string; readonly observedHex: string; }>"
+          }
+        ],
+        "ComplexEquilibriumInput": [
+          {
+            "signature": "ComplexEquilibriumInput"
+          }
+        ],
+        "ComplexEquilibriumResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"complex-equilibrium\"; } & { readonly complexFormula: string; readonly logBeta: number; readonly betaValue: MathValue; readonly freeMetalConcentrationM: MathValue; readonly complexConcentrationM: MathValue; readonly pM: MathValue; readonly formationPct: MathValue; readonly chelateStabilization: string; readonly equivalenceVolumeMl?: MathValue | undefined; readonly applications: readonly string[]; }>"
+          }
+        ],
+        "TitrationKind": [
+          {
+            "signature": "TitrationKind"
+          }
+        ],
+        "TitrationExperiment": [
+          {
+            "signature": "TitrationExperiment"
+          }
+        ],
+        "TitrationPoint": [
+          {
+            "signature": "TitrationPoint"
+          }
+        ],
+        "TitrationCurveResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"titration-curve\"; } & { readonly experimentId: Identifier; readonly kindType: TitrationKind; readonly yAxisLabel: string; readonly equivalenceVolumeMl: MathValue; readonly equivalenceYValue: MathValue; readonly recommendedIndicator: string; readonly points: readonly TitrationPoint[]; readonly trialStats?: { readonly meanMl: MathValue; readonly stdDevMl: MathValue; readonly relativeErrorPct: MathValue; } | undefined; }>"
+          }
+        ],
+        "LabExperimentKind": [
+          {
+            "signature": "LabExperimentKind"
+          }
+        ],
+        "LabExperimentInput": [
+          {
+            "signature": "LabExperimentInput"
+          }
+        ],
+        "LabExperimentResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"lab-experiment\"; } & { readonly experimentKind: LabExperimentKind; readonly title: string; readonly primaryMetric: MathValue; readonly secondaryMetric?: MathValue | undefined; readonly procedureSteps: readonly string[]; readonly ghsPictograms: readonly string[]; readonly safetyPrecautions: readonly string[]; readonly conclusions: readonly string[]; }>"
+          }
+        ],
+        "BalancedEquationResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"balanced-equation\"; } & { readonly input: string; readonly balanced: string; readonly reactants: readonly { readonly formula: string; readonly coefficient: number; }[]; readonly products: readonly { readonly formula: string; readonly coefficient: number; }[]; readonly coefficientsRat: readonly BigRat[]; readonly elementsConserved: readonly string[]; readonly method: \"linear-algebra-nullspace-bigrat\"; }>"
+          }
+        ],
+        "MolecularMassResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"molecular-mass\"; } & { readonly formula: string; readonly averageMass: MathValue; readonly monoisotopicMass: MathValue; readonly atomCounts: Readonly<Record<string, number>>; readonly elementalCompositionPct: readonly { readonly element: string; readonly count: number; readonly massPct: number; }[]; }>"
+          }
+        ],
+        "MoleculeGraph": [
+          {
+            "signature": "MoleculeGraph"
+          }
+        ],
+        "MolecularGraphAnalysisResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"molecular-graph-analysis\"; } & { readonly name: string; readonly smiles: string; readonly molecularFormula: string; readonly heavyAtomCount: number; readonly bondCount: number; readonly ringCount: number; readonly degreeOfUnsaturation: number; readonly vertexDegrees: readonly number[]; readonly maxDegree: number; readonly wienerIndex: number; readonly isAromatic: boolean; }>"
+          }
+        ],
+        "Point2D": [
+          {
+            "signature": "Point2D"
+          }
+        ],
+        "Bounds2D": [
+          {
+            "signature": "Bounds2D"
+          }
+        ],
+        "Viewport2D": [
+          {
+            "signature": "Viewport2D"
+          }
+        ],
+        "SceneLatexLabel": [
+          {
+            "signature": "SceneLatexLabel"
+          }
+        ],
+        "PrimitiveStyle": [
+          {
+            "signature": "PrimitiveStyle"
+          }
+        ],
+        "ScenePrimitive": [
+          {
+            "signature": "ScenePrimitive"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "PackageId"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneBuilderOptions": [
+          {
+            "signature": "SceneBuilderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "HitTestMatch": [
+          {
+            "signature": "HitTestMatch"
+          }
+        ],
+        "DataTableColumn": [
+          {
+            "signature": "DataTableColumn"
+          }
+        ],
+        "DataTable": [
+          {
+            "signature": "DataTable"
+          }
+        ],
+        "SerializedEnvelope": [
+          {
+            "signature": "SerializedEnvelope<T>"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ]
+      }
+    }
+  }
+}

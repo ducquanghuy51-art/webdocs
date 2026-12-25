@@ -1,0 +1,2835 @@
+{
+  "schemaVersion": "3.0",
+  "package": "fastgraph",
+  "packageId": "fastgraph",
+  "version": "2.0.0",
+  "generatedFrom": "package.json exports + TypeScript declaration entrypoints",
+  "totalRuntimeSymbols": 106,
+  "uniqueRuntimeSymbols": 94,
+  "contractReferences": {
+    "scene": "design-003",
+    "graphicsSubpaths": [
+      "./ir",
+      "./svg",
+      "./canvas"
+    ],
+    "schemaVersion": 1
+  },
+  "subpaths": {
+    ".": {
+      "declaration": "dist/index.d.ts",
+      "symbols": [
+        "VERSION",
+        "VERSION_DATE",
+        "requireVersion",
+        "configureGlobal",
+        "getGlobalSetup",
+        "FastGraphContext",
+        "createContext",
+        "defaultContext",
+        "RESERVED_KEYWORDS",
+        "DisjointSet",
+        "LinkCutTree",
+        "MinHeap",
+        "MinstdPrng",
+        "createGraph",
+        "createGraphFromPoints",
+        "createGraphFromPrufer",
+        "transformGraph",
+        "toPruferCode",
+        "BigRatMath",
+        "computeDeterminant",
+        "computeCyclotomic",
+        "getValue",
+        "readProp",
+        "formatProp",
+        "analyzeGraph",
+        "analyzeConnectivity",
+        "analyzeDag",
+        "analyzeExtremal",
+        "analyzeGraphClass",
+        "analyzeGraphDecomposition",
+        "analyzeGraphicMatroid",
+        "analyzeTournament",
+        "analyzeTree",
+        "analyzeTreeDecomposition",
+        "analyzeLatticePolygon",
+        "computeGraphAlgebra",
+        "computeConvexHull",
+        "computeFarey",
+        "computeMaxFlow",
+        "colorGraph",
+        "bellmanFord",
+        "dijkstra",
+        "floydWarshall",
+        "solveArborescence",
+        "solveBipartiteMatching",
+        "solveEuler",
+        "solveGeneralMatching",
+        "solveGraphCover",
+        "solveGridTiling",
+        "solveHamilton",
+        "solveMST",
+        "solveTwoSat",
+        "traverseGraph",
+        "checkDegreeSequence",
+        "checkGraphIsomorphism",
+        "checkLandauSequence",
+        "verifyResultGraph",
+        "buildScene",
+        "createSceneBuilder",
+        "encodeJson",
+        "decodeJson",
+        "exportTable",
+        "exportDelimited",
+        "renderDegreeTable",
+        "renderMatrix",
+        "renderTraceTable",
+        "renderProofBox",
+        "explainEuler",
+        "buildTrueFalseItems",
+        "Identifier",
+        "CoreEntityKind",
+        "BaseEntity",
+        "Payload",
+        "MathValue",
+        "BigRat",
+        "AbortSignalLike",
+        "ErrorCode",
+        "ErrorDetails",
+        "GlobalSetupOptions",
+        "ContextOptions",
+        "ContextSettings",
+        "ContextStore",
+        "Stroke",
+        "ThemeSlot",
+        "ThemeMeta",
+        "ThemeSlots",
+        "ThemeSpec",
+        "ThemeId",
+        "Point2D",
+        "Bounds",
+        "TickSet",
+        "ViewportOptions",
+        "Viewport",
+        "LinePrimitive",
+        "PolylinePrimitive",
+        "CirclePrimitive",
+        "RectPrimitive",
+        "TextPrimitive",
+        "ScenePrimitive",
+        "Layer",
+        "PackageId",
+        "SceneViewport",
+        "SceneMetadataValue",
+        "SceneLayerBase",
+        "SceneLayer",
+        "LegendItem",
+        "SceneOptions",
+        "SceneIR",
+        "HitTestResult",
+        "LatexLabel",
+        "RenderOptions",
+        "SvgRenderOptions",
+        "Canvas2DContextLike",
+        "CanvasLike",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "Table",
+        "TableOptions",
+        "DelimitedOptions",
+        "GraphEdgeInput",
+        "GraphEdge",
+        "GraphSpecObject",
+        "GraphSpec",
+        "GraphEntity",
+        "PointInput",
+        "PointsGraphOptions",
+        "PruferOptions",
+        "PruferCodeResult",
+        "GraphTransformOp",
+        "GraphTransformOptions",
+        "DeterminantResult",
+        "CyclotomicResult",
+        "FormatPropOptions",
+        "GraphAnalysisResult",
+        "DagAnalysisResult",
+        "ConnectivityAnalysisOptions",
+        "ConnectivityAnalysisResult",
+        "TwoSatLiteral",
+        "TwoSatClause",
+        "TwoSatOptions",
+        "TwoSatResult",
+        "TreeAnalysisOptions",
+        "TreeAnalysisResult",
+        "ExtremalOptions",
+        "ExtremalAnalysisResult",
+        "GraphClassAnalysisResult",
+        "TournamentAnalysisResult",
+        "LatticePolygonOptions",
+        "LatticePolygonAnalysisResult",
+        "GraphAlgebraOptions",
+        "GraphAlgebraResult",
+        "GraphIsomorphismOptions",
+        "GraphIsomorphismResult",
+        "ArborescenceResult",
+        "TreeDecompositionOptions",
+        "TreeDecompositionResult",
+        "GraphDecompositionOptions",
+        "GraphDecompositionResult",
+        "ConvexHullOptions",
+        "ConvexHullResult",
+        "FareySequenceResult",
+        "MaxFlowEdgeResult",
+        "MaxFlowOptions",
+        "MaxFlowResult",
+        "GeneralMatchingResult",
+        "GraphicMatroidOptions",
+        "GraphicMatroidResult",
+        "GraphColoringOptions",
+        "GraphColoringResult",
+        "DijkstraOptions",
+        "DijkstraResult",
+        "FloydWarshallResult",
+        "BellmanFordOptions",
+        "BellmanFordResult",
+        "BipartiteMatchingOptions",
+        "BipartiteMatchingResult",
+        "GraphCoverResult",
+        "EulerOptions",
+        "EulerResult",
+        "GridTilingOptions",
+        "DominoPlacement",
+        "GridTilingResult",
+        "HamiltonOptions",
+        "HamiltonResult",
+        "MstOptions",
+        "MstResult",
+        "TraversalOptions",
+        "TraversalResult",
+        "DegreeSequenceCheckResult",
+        "LandauSequenceCheckResult",
+        "GraphVerificationExpected",
+        "GraphVerificationResult",
+        "RenderTableOptions",
+        "RenderMatrixOptions",
+        "RenderTraceOptions",
+        "RenderProofBoxOptions",
+        "TrueFalseItemInput",
+        "TrueFalseItem"
+      ],
+      "symbolKinds": {
+        "VERSION": "const",
+        "VERSION_DATE": "const",
+        "requireVersion": "function",
+        "configureGlobal": "function",
+        "getGlobalSetup": "function",
+        "FastGraphContext": "class",
+        "createContext": "function",
+        "defaultContext": "const",
+        "RESERVED_KEYWORDS": "const",
+        "DisjointSet": "class",
+        "LinkCutTree": "class",
+        "MinHeap": "class",
+        "MinstdPrng": "class",
+        "createGraph": "function",
+        "createGraphFromPoints": "function",
+        "createGraphFromPrufer": "function",
+        "transformGraph": "function",
+        "toPruferCode": "function",
+        "BigRatMath": "const",
+        "computeDeterminant": "function",
+        "computeCyclotomic": "function",
+        "getValue": "function",
+        "readProp": "function",
+        "formatProp": "function",
+        "analyzeGraph": "function",
+        "analyzeConnectivity": "function",
+        "analyzeDag": "function",
+        "analyzeExtremal": "function",
+        "analyzeGraphClass": "function",
+        "analyzeGraphDecomposition": "function",
+        "analyzeGraphicMatroid": "function",
+        "analyzeTournament": "function",
+        "analyzeTree": "function",
+        "analyzeTreeDecomposition": "function",
+        "analyzeLatticePolygon": "function",
+        "computeGraphAlgebra": "function",
+        "computeConvexHull": "function",
+        "computeFarey": "function",
+        "computeMaxFlow": "function",
+        "colorGraph": "function",
+        "bellmanFord": "function",
+        "dijkstra": "function",
+        "floydWarshall": "function",
+        "solveArborescence": "function",
+        "solveBipartiteMatching": "function",
+        "solveEuler": "function",
+        "solveGeneralMatching": "function",
+        "solveGraphCover": "function",
+        "solveGridTiling": "function",
+        "solveHamilton": "function",
+        "solveMST": "function",
+        "solveTwoSat": "function",
+        "traverseGraph": "function",
+        "checkDegreeSequence": "function",
+        "checkGraphIsomorphism": "function",
+        "checkLandauSequence": "function",
+        "verifyResultGraph": "function",
+        "buildScene": "function",
+        "createSceneBuilder": "function",
+        "encodeJson": "function",
+        "decodeJson": "function",
+        "exportTable": "function",
+        "exportDelimited": "function",
+        "renderDegreeTable": "function",
+        "renderMatrix": "function",
+        "renderTraceTable": "function",
+        "renderProofBox": "function",
+        "explainEuler": "function",
+        "buildTrueFalseItems": "function",
+        "Identifier": "type",
+        "CoreEntityKind": "type",
+        "BaseEntity": "type",
+        "Payload": "type",
+        "MathValue": "type",
+        "BigRat": "type",
+        "AbortSignalLike": "type",
+        "ErrorCode": "type",
+        "ErrorDetails": "type",
+        "GlobalSetupOptions": "type",
+        "ContextOptions": "type",
+        "ContextSettings": "type",
+        "ContextStore": "type",
+        "Stroke": "type",
+        "ThemeSlot": "type",
+        "ThemeMeta": "type",
+        "ThemeSlots": "type",
+        "ThemeSpec": "type",
+        "ThemeId": "type",
+        "Point2D": "type",
+        "Bounds": "type",
+        "TickSet": "type",
+        "ViewportOptions": "type",
+        "Viewport": "type",
+        "LinePrimitive": "type",
+        "PolylinePrimitive": "type",
+        "CirclePrimitive": "type",
+        "RectPrimitive": "type",
+        "TextPrimitive": "type",
+        "ScenePrimitive": "type",
+        "Layer": "type",
+        "PackageId": "type",
+        "SceneViewport": "type",
+        "SceneMetadataValue": "type",
+        "SceneLayerBase": "type",
+        "SceneLayer": "type",
+        "LegendItem": "type",
+        "SceneOptions": "type",
+        "SceneIR": "type",
+        "HitTestResult": "type",
+        "LatexLabel": "type",
+        "RenderOptions": "type",
+        "SvgRenderOptions": "type",
+        "Canvas2DContextLike": "type",
+        "CanvasLike": "type",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "Table": "type",
+        "TableOptions": "type",
+        "DelimitedOptions": "type",
+        "GraphEdgeInput": "type",
+        "GraphEdge": "type",
+        "GraphSpecObject": "type",
+        "GraphSpec": "type",
+        "GraphEntity": "type",
+        "PointInput": "type",
+        "PointsGraphOptions": "type",
+        "PruferOptions": "type",
+        "PruferCodeResult": "type",
+        "GraphTransformOp": "type",
+        "GraphTransformOptions": "type",
+        "DeterminantResult": "type",
+        "CyclotomicResult": "type",
+        "FormatPropOptions": "type",
+        "GraphAnalysisResult": "type",
+        "DagAnalysisResult": "type",
+        "ConnectivityAnalysisOptions": "type",
+        "ConnectivityAnalysisResult": "type",
+        "TwoSatLiteral": "type",
+        "TwoSatClause": "type",
+        "TwoSatOptions": "type",
+        "TwoSatResult": "type",
+        "TreeAnalysisOptions": "type",
+        "TreeAnalysisResult": "type",
+        "ExtremalOptions": "type",
+        "ExtremalAnalysisResult": "type",
+        "GraphClassAnalysisResult": "type",
+        "TournamentAnalysisResult": "type",
+        "LatticePolygonOptions": "type",
+        "LatticePolygonAnalysisResult": "type",
+        "GraphAlgebraOptions": "type",
+        "GraphAlgebraResult": "type",
+        "GraphIsomorphismOptions": "type",
+        "GraphIsomorphismResult": "type",
+        "ArborescenceResult": "type",
+        "TreeDecompositionOptions": "type",
+        "TreeDecompositionResult": "type",
+        "GraphDecompositionOptions": "type",
+        "GraphDecompositionResult": "type",
+        "ConvexHullOptions": "type",
+        "ConvexHullResult": "type",
+        "FareySequenceResult": "type",
+        "MaxFlowEdgeResult": "type",
+        "MaxFlowOptions": "type",
+        "MaxFlowResult": "type",
+        "GeneralMatchingResult": "type",
+        "GraphicMatroidOptions": "type",
+        "GraphicMatroidResult": "type",
+        "GraphColoringOptions": "type",
+        "GraphColoringResult": "type",
+        "DijkstraOptions": "type",
+        "DijkstraResult": "type",
+        "FloydWarshallResult": "type",
+        "BellmanFordOptions": "type",
+        "BellmanFordResult": "type",
+        "BipartiteMatchingOptions": "type",
+        "BipartiteMatchingResult": "type",
+        "GraphCoverResult": "type",
+        "EulerOptions": "type",
+        "EulerResult": "type",
+        "GridTilingOptions": "type",
+        "DominoPlacement": "type",
+        "GridTilingResult": "type",
+        "HamiltonOptions": "type",
+        "HamiltonResult": "type",
+        "MstOptions": "type",
+        "MstResult": "type",
+        "TraversalOptions": "type",
+        "TraversalResult": "type",
+        "DegreeSequenceCheckResult": "type",
+        "LandauSequenceCheckResult": "type",
+        "GraphVerificationExpected": "type",
+        "GraphVerificationResult": "type",
+        "RenderTableOptions": "type",
+        "RenderMatrixOptions": "type",
+        "RenderTraceOptions": "type",
+        "RenderProofBoxOptions": "type",
+        "TrueFalseItemInput": "type",
+        "TrueFalseItem": "type"
+      },
+      "signatures": {
+        "VERSION": [
+          {
+            "signature": "\"2.0.0\""
+          }
+        ],
+        "VERSION_DATE": [
+          {
+            "signature": "\"2026-12-05\""
+          }
+        ],
+        "requireVersion": [
+          {
+            "signature": "(minVersion: string): void",
+            "returnType": "void"
+          }
+        ],
+        "configureGlobal": [
+          {
+            "signature": "(options: GlobalSetupOptions): ContextSettings",
+            "returnType": "ContextSettings"
+          }
+        ],
+        "getGlobalSetup": [
+          {
+            "signature": "(): ContextSettings",
+            "returnType": "ContextSettings"
+          }
+        ],
+        "FastGraphContext": [
+          {
+            "signature": "typeof FastGraphContext"
+          }
+        ],
+        "createContext": [
+          {
+            "signature": "<T extends BaseEntity<CoreEntityKind> = BaseEntity<CoreEntityKind>>(options?: ContextOptions): FastGraphContext<T>",
+            "returnType": "FastGraphContext<T>"
+          }
+        ],
+        "defaultContext": [
+          {
+            "signature": "FastGraphContext<BaseEntity<CoreEntityKind>>"
+          }
+        ],
+        "RESERVED_KEYWORDS": [
+          {
+            "signature": "readonly string[]"
+          }
+        ],
+        "DisjointSet": [
+          {
+            "signature": "typeof DisjointSet"
+          }
+        ],
+        "LinkCutTree": [
+          {
+            "signature": "typeof LinkCutTree"
+          }
+        ],
+        "MinHeap": [
+          {
+            "signature": "typeof MinHeap"
+          }
+        ],
+        "MinstdPrng": [
+          {
+            "signature": "typeof MinstdPrng"
+          }
+        ],
+        "createGraph": [
+          {
+            "signature": "(id: Identifier, spec: GraphSpec, ctx?: ContextStore<GraphEntity> | ContextStore<BaseEntity<CoreEntityKind>>): GraphEntity",
+            "returnType": "GraphEntity"
+          }
+        ],
+        "createGraphFromPoints": [
+          {
+            "signature": "(id: Identifier, points: readonly (Point2D | PointInput)[], options?: PointsGraphOptions, ctx?: ContextStore<GraphEntity> | ContextStore<BaseEntity<CoreEntityKind>>): GraphEntity",
+            "returnType": "GraphEntity"
+          }
+        ],
+        "createGraphFromPrufer": [
+          {
+            "signature": "(id: Identifier, code: readonly number[], options?: PruferOptions, ctx?: ContextStore<GraphEntity> | ContextStore<BaseEntity<CoreEntityKind>>): GraphEntity",
+            "returnType": "GraphEntity"
+          }
+        ],
+        "transformGraph": [
+          {
+            "signature": "(id: Identifier, graph: GraphEntity, op: GraphTransformOp, options?: GraphTransformOptions, ctx?: ContextStore<GraphEntity> | ContextStore<BaseEntity<CoreEntityKind>>): GraphEntity",
+            "returnType": "GraphEntity"
+          }
+        ],
+        "toPruferCode": [
+          {
+            "signature": "(graph: GraphEntity): PruferCodeResult",
+            "returnType": "PruferCodeResult"
+          }
+        ],
+        "BigRatMath": [
+          {
+            "signature": "Readonly<{ zero: BigRat; one: BigRat; parse: typeof ratParse; normalize: typeof ratNormalize; add: typeof ratAdd; sub: typeof ratSub; mul: typeof ratMul; div: typeof ratDiv; neg: (r: BigRat) => BigRat; abs: (r: BigRat) => BigRat; compare: typeof ratCompare; equals: (a: BigRat, b: BigRat) => boolean; toNumber: typeof ratToNumber; toString: typeof ratToString; pow: (r: BigRat, exp: number) => BigRat; gcd: (a: bigint, b: bigint) => bigint; lcm: (a: bigint, b: bigint) => bigint; }>"
+          }
+        ],
+        "computeDeterminant": [
+          {
+            "signature": "(matrix: readonly (readonly (number | string | bigint | BigRat)[])[]): DeterminantResult",
+            "returnType": "DeterminantResult"
+          }
+        ],
+        "computeCyclotomic": [
+          {
+            "signature": "(n: number): CyclotomicResult",
+            "returnType": "CyclotomicResult"
+          }
+        ],
+        "getValue": [
+          {
+            "signature": "<T = unknown>(target: unknown, path: string, defaultValue?: T): T | undefined",
+            "returnType": "T | undefined"
+          }
+        ],
+        "readProp": [
+          {
+            "signature": "<T = unknown>(obj: unknown, key: string, defaultValue?: T): T",
+            "returnType": "T"
+          }
+        ],
+        "formatProp": [
+          {
+            "signature": "(value: unknown, options?: FormatPropOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "analyzeGraph": [
+          {
+            "signature": "(graph: GraphEntity): GraphAnalysisResult",
+            "returnType": "GraphAnalysisResult"
+          }
+        ],
+        "analyzeConnectivity": [
+          {
+            "signature": "(graph: GraphEntity, options?: ConnectivityAnalysisOptions): ConnectivityAnalysisResult",
+            "returnType": "ConnectivityAnalysisResult"
+          }
+        ],
+        "analyzeDag": [
+          {
+            "signature": "(graph: GraphEntity): DagAnalysisResult",
+            "returnType": "DagAnalysisResult"
+          }
+        ],
+        "analyzeExtremal": [
+          {
+            "signature": "(graphOrN: GraphEntity | number, options?: ExtremalOptions): ExtremalAnalysisResult",
+            "returnType": "ExtremalAnalysisResult"
+          }
+        ],
+        "analyzeGraphClass": [
+          {
+            "signature": "(graph: GraphEntity): GraphClassAnalysisResult",
+            "returnType": "GraphClassAnalysisResult"
+          }
+        ],
+        "analyzeGraphDecomposition": [
+          {
+            "signature": "(graph: GraphEntity, options?: GraphDecompositionOptions): GraphDecompositionResult",
+            "returnType": "GraphDecompositionResult"
+          }
+        ],
+        "analyzeGraphicMatroid": [
+          {
+            "signature": "(graph: GraphEntity, options?: GraphicMatroidOptions): GraphicMatroidResult",
+            "returnType": "GraphicMatroidResult"
+          }
+        ],
+        "analyzeTournament": [
+          {
+            "signature": "(graph: GraphEntity): TournamentAnalysisResult",
+            "returnType": "TournamentAnalysisResult"
+          }
+        ],
+        "analyzeTree": [
+          {
+            "signature": "(graph: GraphEntity, options?: TreeAnalysisOptions): TreeAnalysisResult",
+            "returnType": "TreeAnalysisResult"
+          }
+        ],
+        "analyzeTreeDecomposition": [
+          {
+            "signature": "(graph: GraphEntity, options?: TreeDecompositionOptions): TreeDecompositionResult",
+            "returnType": "TreeDecompositionResult"
+          }
+        ],
+        "analyzeLatticePolygon": [
+          {
+            "signature": "(vertices: readonly (Point2D | PointInput)[], options?: LatticePolygonOptions): LatticePolygonAnalysisResult",
+            "returnType": "LatticePolygonAnalysisResult"
+          }
+        ],
+        "computeGraphAlgebra": [
+          {
+            "signature": "(graph: GraphEntity, options?: GraphAlgebraOptions): GraphAlgebraResult",
+            "returnType": "GraphAlgebraResult"
+          }
+        ],
+        "computeConvexHull": [
+          {
+            "signature": "(points: readonly (Point2D | PointInput)[], options?: ConvexHullOptions): ConvexHullResult",
+            "returnType": "ConvexHullResult"
+          }
+        ],
+        "computeFarey": [
+          {
+            "signature": "(n: number): FareySequenceResult",
+            "returnType": "FareySequenceResult"
+          }
+        ],
+        "computeMaxFlow": [
+          {
+            "signature": "(graph: GraphEntity, source: string, sink: string, options?: MaxFlowOptions): MaxFlowResult",
+            "returnType": "MaxFlowResult"
+          }
+        ],
+        "colorGraph": [
+          {
+            "signature": "(graph: GraphEntity, options?: GraphColoringOptions): GraphColoringResult",
+            "returnType": "GraphColoringResult"
+          }
+        ],
+        "bellmanFord": [
+          {
+            "signature": "(graph: GraphEntity, source: string, options?: BellmanFordOptions): BellmanFordResult",
+            "returnType": "BellmanFordResult"
+          }
+        ],
+        "dijkstra": [
+          {
+            "signature": "(graph: GraphEntity, source: string, targetOrOptions?: string | DijkstraOptions): DijkstraResult",
+            "returnType": "DijkstraResult"
+          }
+        ],
+        "floydWarshall": [
+          {
+            "signature": "(graph: GraphEntity): FloydWarshallResult",
+            "returnType": "FloydWarshallResult"
+          }
+        ],
+        "solveArborescence": [
+          {
+            "signature": "(graph: GraphEntity, root: string): ArborescenceResult",
+            "returnType": "ArborescenceResult"
+          }
+        ],
+        "solveBipartiteMatching": [
+          {
+            "signature": "(graph: GraphEntity, options?: BipartiteMatchingOptions): BipartiteMatchingResult",
+            "returnType": "BipartiteMatchingResult"
+          }
+        ],
+        "solveEuler": [
+          {
+            "signature": "(graph: GraphEntity, options?: EulerOptions): EulerResult",
+            "returnType": "EulerResult"
+          }
+        ],
+        "solveGeneralMatching": [
+          {
+            "signature": "(graph: GraphEntity): GeneralMatchingResult",
+            "returnType": "GeneralMatchingResult"
+          }
+        ],
+        "solveGraphCover": [
+          {
+            "signature": "(graph: GraphEntity): GraphCoverResult",
+            "returnType": "GraphCoverResult"
+          }
+        ],
+        "solveGridTiling": [
+          {
+            "signature": "(rows: number, cols: number, options?: GridTilingOptions): GridTilingResult",
+            "returnType": "GridTilingResult"
+          }
+        ],
+        "solveHamilton": [
+          {
+            "signature": "(graph: GraphEntity, options?: HamiltonOptions): HamiltonResult",
+            "returnType": "HamiltonResult"
+          }
+        ],
+        "solveMST": [
+          {
+            "signature": "(graph: GraphEntity, options?: MstOptions): MstResult",
+            "returnType": "MstResult"
+          }
+        ],
+        "solveTwoSat": [
+          {
+            "signature": "(clauses: readonly TwoSatClause[], options?: TwoSatOptions): TwoSatResult",
+            "returnType": "TwoSatResult"
+          }
+        ],
+        "traverseGraph": [
+          {
+            "signature": "(graph: GraphEntity, start: string, options?: TraversalOptions): TraversalResult",
+            "returnType": "TraversalResult"
+          }
+        ],
+        "checkDegreeSequence": [
+          {
+            "signature": "(sequence: readonly number[]): DegreeSequenceCheckResult",
+            "returnType": "DegreeSequenceCheckResult"
+          }
+        ],
+        "checkGraphIsomorphism": [
+          {
+            "signature": "(graphA: GraphEntity, graphB: GraphEntity, options?: GraphIsomorphismOptions): GraphIsomorphismResult",
+            "returnType": "GraphIsomorphismResult"
+          }
+        ],
+        "checkLandauSequence": [
+          {
+            "signature": "(scores: readonly number[]): LandauSequenceCheckResult",
+            "returnType": "LandauSequenceCheckResult"
+          }
+        ],
+        "verifyResultGraph": [
+          {
+            "signature": "(graph: GraphEntity, expected?: GraphVerificationExpected): GraphVerificationResult",
+            "returnType": "GraphVerificationResult"
+          }
+        ],
+        "buildScene": [
+          {
+            "signature": "(input?: BuildSceneInput, options?: SceneOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "createSceneBuilder": [
+          {
+            "signature": "(options?: SceneOptions): SceneBuilder",
+            "returnType": "SceneBuilder"
+          }
+        ],
+        "encodeJson": [
+          {
+            "signature": "(target: unknown): string",
+            "returnType": "string"
+          }
+        ],
+        "decodeJson": [
+          {
+            "signature": "<T = unknown>(json: string): Readonly<T>",
+            "returnType": "Readonly<T>"
+          }
+        ],
+        "exportTable": [
+          {
+            "signature": "(records: readonly Record<string, string | number | boolean | null>[], options?: TableOptions): Table",
+            "returnType": "Table"
+          }
+        ],
+        "exportDelimited": [
+          {
+            "signature": "(tableOrRecords: Table | readonly Record<string, string | number | boolean | null>[], options?: DelimitedOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "renderDegreeTable": [
+          {
+            "signature": "(graph: GraphEntity, options?: RenderTableOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "renderMatrix": [
+          {
+            "signature": "(matrix: readonly (readonly (number | string | bigint | BigRat)[])[], options?: RenderMatrixOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "renderTraceTable": [
+          {
+            "signature": "(steps: readonly Record<string, unknown>[], options?: RenderTraceOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "renderProofBox": [
+          {
+            "signature": "(title: string, lines: readonly string[], options?: RenderProofBoxOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "explainEuler": [
+          {
+            "signature": "(graph: GraphEntity): string",
+            "returnType": "string"
+          }
+        ],
+        "buildTrueFalseItems": [
+          {
+            "signature": "(items: readonly TrueFalseItemInput[]): readonly TrueFalseItem[]",
+            "returnType": "readonly TrueFalseItem[]"
+          }
+        ],
+        "Identifier": [
+          {
+            "signature": "string"
+          }
+        ],
+        "CoreEntityKind": [
+          {
+            "signature": "CoreEntityKind"
+          }
+        ],
+        "BaseEntity": [
+          {
+            "signature": "BaseEntity<K>"
+          }
+        ],
+        "Payload": [
+          {
+            "signature": "Readonly<{ readonly kind: K; } & T>"
+          }
+        ],
+        "MathValue": [
+          {
+            "signature": "MathValue"
+          }
+        ],
+        "BigRat": [
+          {
+            "signature": "BigRat"
+          }
+        ],
+        "AbortSignalLike": [
+          {
+            "signature": "AbortSignalLike"
+          }
+        ],
+        "ErrorCode": [
+          {
+            "signature": "ErrorCode"
+          }
+        ],
+        "ErrorDetails": [
+          {
+            "signature": "Readonly<Record<string, unknown>>"
+          }
+        ],
+        "GlobalSetupOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "ContextOptions": [
+          {
+            "signature": "ContextOptions"
+          }
+        ],
+        "ContextSettings": [
+          {
+            "signature": "ContextSettings"
+          }
+        ],
+        "ContextStore": [
+          {
+            "signature": "ContextStore<T>"
+          }
+        ],
+        "Stroke": [
+          {
+            "signature": "Stroke"
+          }
+        ],
+        "ThemeSlot": [
+          {
+            "signature": "ThemeSlot"
+          }
+        ],
+        "ThemeMeta": [
+          {
+            "signature": "ThemeMeta"
+          }
+        ],
+        "ThemeSlots": [
+          {
+            "signature": "ThemeSlots"
+          }
+        ],
+        "ThemeSpec": [
+          {
+            "signature": "ThemeSpec"
+          }
+        ],
+        "ThemeId": [
+          {
+            "signature": "ThemeId"
+          }
+        ],
+        "Point2D": [
+          {
+            "signature": "Point2D"
+          }
+        ],
+        "Bounds": [
+          {
+            "signature": "Bounds"
+          }
+        ],
+        "TickSet": [
+          {
+            "signature": "TickSet"
+          }
+        ],
+        "ViewportOptions": [
+          {
+            "signature": "ViewportOptions"
+          }
+        ],
+        "Viewport": [
+          {
+            "signature": "Viewport"
+          }
+        ],
+        "LinePrimitive": [
+          {
+            "signature": "LinePrimitive"
+          }
+        ],
+        "PolylinePrimitive": [
+          {
+            "signature": "PolylinePrimitive"
+          }
+        ],
+        "CirclePrimitive": [
+          {
+            "signature": "CirclePrimitive"
+          }
+        ],
+        "RectPrimitive": [
+          {
+            "signature": "RectPrimitive"
+          }
+        ],
+        "TextPrimitive": [
+          {
+            "signature": "TextPrimitive"
+          }
+        ],
+        "ScenePrimitive": [
+          {
+            "signature": "ScenePrimitive"
+          }
+        ],
+        "Layer": [
+          {
+            "signature": "Layer"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "\"fastgraph\""
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "LegendItem": [
+          {
+            "signature": "LegendItem"
+          }
+        ],
+        "SceneOptions": [
+          {
+            "signature": "SceneOptions"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "HitTestResult": [
+          {
+            "signature": "HitTestResult"
+          }
+        ],
+        "LatexLabel": [
+          {
+            "signature": "LatexLabel"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "Table": [
+          {
+            "signature": "Table"
+          }
+        ],
+        "TableOptions": [
+          {
+            "signature": "TableOptions"
+          }
+        ],
+        "DelimitedOptions": [
+          {
+            "signature": "DelimitedOptions"
+          }
+        ],
+        "GraphEdgeInput": [
+          {
+            "signature": "GraphEdgeInput"
+          }
+        ],
+        "GraphEdge": [
+          {
+            "signature": "GraphEdge"
+          }
+        ],
+        "GraphSpecObject": [
+          {
+            "signature": "GraphSpecObject"
+          }
+        ],
+        "GraphSpec": [
+          {
+            "signature": "GraphSpec"
+          }
+        ],
+        "GraphEntity": [
+          {
+            "signature": "GraphEntity"
+          }
+        ],
+        "PointInput": [
+          {
+            "signature": "PointInput"
+          }
+        ],
+        "PointsGraphOptions": [
+          {
+            "signature": "PointsGraphOptions"
+          }
+        ],
+        "PruferOptions": [
+          {
+            "signature": "PruferOptions"
+          }
+        ],
+        "PruferCodeResult": [
+          {
+            "signature": "PruferCodeResult"
+          }
+        ],
+        "GraphTransformOp": [
+          {
+            "signature": "GraphTransformOp"
+          }
+        ],
+        "GraphTransformOptions": [
+          {
+            "signature": "GraphTransformOptions"
+          }
+        ],
+        "DeterminantResult": [
+          {
+            "signature": "DeterminantResult"
+          }
+        ],
+        "CyclotomicResult": [
+          {
+            "signature": "CyclotomicResult"
+          }
+        ],
+        "FormatPropOptions": [
+          {
+            "signature": "FormatPropOptions"
+          }
+        ],
+        "GraphAnalysisResult": [
+          {
+            "signature": "GraphAnalysisResult"
+          }
+        ],
+        "DagAnalysisResult": [
+          {
+            "signature": "DagAnalysisResult"
+          }
+        ],
+        "ConnectivityAnalysisOptions": [
+          {
+            "signature": "ConnectivityAnalysisOptions"
+          }
+        ],
+        "ConnectivityAnalysisResult": [
+          {
+            "signature": "ConnectivityAnalysisResult"
+          }
+        ],
+        "TwoSatLiteral": [
+          {
+            "signature": "TwoSatLiteral"
+          }
+        ],
+        "TwoSatClause": [
+          {
+            "signature": "TwoSatClause"
+          }
+        ],
+        "TwoSatOptions": [
+          {
+            "signature": "TwoSatOptions"
+          }
+        ],
+        "TwoSatResult": [
+          {
+            "signature": "TwoSatResult"
+          }
+        ],
+        "TreeAnalysisOptions": [
+          {
+            "signature": "TreeAnalysisOptions"
+          }
+        ],
+        "TreeAnalysisResult": [
+          {
+            "signature": "TreeAnalysisResult"
+          }
+        ],
+        "ExtremalOptions": [
+          {
+            "signature": "ExtremalOptions"
+          }
+        ],
+        "ExtremalAnalysisResult": [
+          {
+            "signature": "ExtremalAnalysisResult"
+          }
+        ],
+        "GraphClassAnalysisResult": [
+          {
+            "signature": "GraphClassAnalysisResult"
+          }
+        ],
+        "TournamentAnalysisResult": [
+          {
+            "signature": "TournamentAnalysisResult"
+          }
+        ],
+        "LatticePolygonOptions": [
+          {
+            "signature": "LatticePolygonOptions"
+          }
+        ],
+        "LatticePolygonAnalysisResult": [
+          {
+            "signature": "LatticePolygonAnalysisResult"
+          }
+        ],
+        "GraphAlgebraOptions": [
+          {
+            "signature": "GraphAlgebraOptions"
+          }
+        ],
+        "GraphAlgebraResult": [
+          {
+            "signature": "GraphAlgebraResult"
+          }
+        ],
+        "GraphIsomorphismOptions": [
+          {
+            "signature": "GraphIsomorphismOptions"
+          }
+        ],
+        "GraphIsomorphismResult": [
+          {
+            "signature": "GraphIsomorphismResult"
+          }
+        ],
+        "ArborescenceResult": [
+          {
+            "signature": "ArborescenceResult"
+          }
+        ],
+        "TreeDecompositionOptions": [
+          {
+            "signature": "TreeDecompositionOptions"
+          }
+        ],
+        "TreeDecompositionResult": [
+          {
+            "signature": "TreeDecompositionResult"
+          }
+        ],
+        "GraphDecompositionOptions": [
+          {
+            "signature": "GraphDecompositionOptions"
+          }
+        ],
+        "GraphDecompositionResult": [
+          {
+            "signature": "GraphDecompositionResult"
+          }
+        ],
+        "ConvexHullOptions": [
+          {
+            "signature": "ConvexHullOptions"
+          }
+        ],
+        "ConvexHullResult": [
+          {
+            "signature": "ConvexHullResult"
+          }
+        ],
+        "FareySequenceResult": [
+          {
+            "signature": "FareySequenceResult"
+          }
+        ],
+        "MaxFlowEdgeResult": [
+          {
+            "signature": "MaxFlowEdgeResult"
+          }
+        ],
+        "MaxFlowOptions": [
+          {
+            "signature": "MaxFlowOptions"
+          }
+        ],
+        "MaxFlowResult": [
+          {
+            "signature": "MaxFlowResult"
+          }
+        ],
+        "GeneralMatchingResult": [
+          {
+            "signature": "GeneralMatchingResult"
+          }
+        ],
+        "GraphicMatroidOptions": [
+          {
+            "signature": "GraphicMatroidOptions"
+          }
+        ],
+        "GraphicMatroidResult": [
+          {
+            "signature": "GraphicMatroidResult"
+          }
+        ],
+        "GraphColoringOptions": [
+          {
+            "signature": "GraphColoringOptions"
+          }
+        ],
+        "GraphColoringResult": [
+          {
+            "signature": "GraphColoringResult"
+          }
+        ],
+        "DijkstraOptions": [
+          {
+            "signature": "DijkstraOptions"
+          }
+        ],
+        "DijkstraResult": [
+          {
+            "signature": "DijkstraResult"
+          }
+        ],
+        "FloydWarshallResult": [
+          {
+            "signature": "FloydWarshallResult"
+          }
+        ],
+        "BellmanFordOptions": [
+          {
+            "signature": "BellmanFordOptions"
+          }
+        ],
+        "BellmanFordResult": [
+          {
+            "signature": "BellmanFordResult"
+          }
+        ],
+        "BipartiteMatchingOptions": [
+          {
+            "signature": "BipartiteMatchingOptions"
+          }
+        ],
+        "BipartiteMatchingResult": [
+          {
+            "signature": "BipartiteMatchingResult"
+          }
+        ],
+        "GraphCoverResult": [
+          {
+            "signature": "GraphCoverResult"
+          }
+        ],
+        "EulerOptions": [
+          {
+            "signature": "EulerOptions"
+          }
+        ],
+        "EulerResult": [
+          {
+            "signature": "EulerResult"
+          }
+        ],
+        "GridTilingOptions": [
+          {
+            "signature": "GridTilingOptions"
+          }
+        ],
+        "DominoPlacement": [
+          {
+            "signature": "DominoPlacement"
+          }
+        ],
+        "GridTilingResult": [
+          {
+            "signature": "GridTilingResult"
+          }
+        ],
+        "HamiltonOptions": [
+          {
+            "signature": "HamiltonOptions"
+          }
+        ],
+        "HamiltonResult": [
+          {
+            "signature": "HamiltonResult"
+          }
+        ],
+        "MstOptions": [
+          {
+            "signature": "MstOptions"
+          }
+        ],
+        "MstResult": [
+          {
+            "signature": "MstResult"
+          }
+        ],
+        "TraversalOptions": [
+          {
+            "signature": "TraversalOptions"
+          }
+        ],
+        "TraversalResult": [
+          {
+            "signature": "TraversalResult"
+          }
+        ],
+        "DegreeSequenceCheckResult": [
+          {
+            "signature": "DegreeSequenceCheckResult"
+          }
+        ],
+        "LandauSequenceCheckResult": [
+          {
+            "signature": "LandauSequenceCheckResult"
+          }
+        ],
+        "GraphVerificationExpected": [
+          {
+            "signature": "GraphVerificationExpected"
+          }
+        ],
+        "GraphVerificationResult": [
+          {
+            "signature": "GraphVerificationResult"
+          }
+        ],
+        "RenderTableOptions": [
+          {
+            "signature": "RenderTableOptions"
+          }
+        ],
+        "RenderMatrixOptions": [
+          {
+            "signature": "RenderMatrixOptions"
+          }
+        ],
+        "RenderTraceOptions": [
+          {
+            "signature": "RenderTraceOptions"
+          }
+        ],
+        "RenderProofBoxOptions": [
+          {
+            "signature": "RenderProofBoxOptions"
+          }
+        ],
+        "TrueFalseItemInput": [
+          {
+            "signature": "TrueFalseItemInput"
+          }
+        ],
+        "TrueFalseItem": [
+          {
+            "signature": "TrueFalseItem"
+          }
+        ]
+      }
+    },
+    "./ir": {
+      "declaration": "dist/ir/index.d.ts",
+      "symbols": [
+        "niceTicks",
+        "fitViewport",
+        "toViewportPoint",
+        "axesLayer",
+        "legendLayer",
+        "buildScene",
+        "createSceneBuilder",
+        "hitTestScene",
+        "getSceneLatexLabels",
+        "PackageId",
+        "SceneIR",
+        "SceneViewport",
+        "SceneLayer",
+        "SceneLayerBase",
+        "SceneMetadataValue",
+        "BuildSceneInput",
+        "SceneBuilder"
+      ],
+      "symbolKinds": {
+        "niceTicks": "function",
+        "fitViewport": "function",
+        "toViewportPoint": "function",
+        "axesLayer": "function",
+        "legendLayer": "function",
+        "buildScene": "function",
+        "createSceneBuilder": "function",
+        "hitTestScene": "function",
+        "getSceneLatexLabels": "function",
+        "PackageId": "type",
+        "SceneIR": "type",
+        "SceneViewport": "type",
+        "SceneLayer": "type",
+        "SceneLayerBase": "type",
+        "SceneMetadataValue": "type",
+        "BuildSceneInput": "type",
+        "SceneBuilder": "type"
+      },
+      "signatures": {
+        "niceTicks": [
+          {
+            "signature": "(span: readonly [number, number], count?: number): TickSet",
+            "returnType": "TickSet"
+          }
+        ],
+        "fitViewport": [
+          {
+            "signature": "(boundsOrPoints: Bounds | readonly Point2D[], options?: ViewportOptions): Viewport",
+            "returnType": "Viewport"
+          }
+        ],
+        "toViewportPoint": [
+          {
+            "signature": "(viewport: Viewport, pt: Point2D): Point2D",
+            "returnType": "Point2D"
+          }
+        ],
+        "axesLayer": [
+          {
+            "signature": "(viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "legendLayer": [
+          {
+            "signature": "(items: readonly LegendItem[], viewport: Viewport, themeOrId?: string | ThemeSpec): Layer",
+            "returnType": "Layer"
+          }
+        ],
+        "buildScene": [
+          {
+            "signature": "(input?: BuildSceneInput, options?: SceneOptions): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "createSceneBuilder": [
+          {
+            "signature": "(options?: SceneOptions): SceneBuilder",
+            "returnType": "SceneBuilder"
+          }
+        ],
+        "hitTestScene": [
+          {
+            "signature": "(scene: SceneIR, pixelPoint: Point2D, tolerance?: number): HitTestResult",
+            "returnType": "HitTestResult"
+          }
+        ],
+        "getSceneLatexLabels": [
+          {
+            "signature": "(scene: SceneIR): readonly LatexLabel[]",
+            "returnType": "readonly LatexLabel[]"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "\"fastgraph\""
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "BuildSceneInput": [
+          {
+            "signature": "BuildSceneInput"
+          }
+        ],
+        "SceneBuilder": [
+          {
+            "signature": "SceneBuilder"
+          }
+        ]
+      }
+    },
+    "./svg": {
+      "declaration": "dist/drivers/svg/index.d.ts",
+      "symbols": [
+        "renderSvg",
+        "SvgRenderOptions",
+        "RenderOptions",
+        "SvgDriver"
+      ],
+      "symbolKinds": {
+        "renderSvg": "function",
+        "SvgRenderOptions": "type",
+        "RenderOptions": "type",
+        "SvgDriver": "class"
+      },
+      "signatures": {
+        "renderSvg": [
+          {
+            "signature": "(scene: SceneIR, options?: SvgRenderOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgDriver": [
+          {
+            "signature": "typeof SvgDriver"
+          }
+        ]
+      }
+    },
+    "./canvas": {
+      "declaration": "dist/drivers/canvas/index.d.ts",
+      "symbols": [
+        "renderCanvas",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "CanvasLike",
+        "Canvas2DContextLike",
+        "RenderOptions",
+        "CanvasDriver"
+      ],
+      "symbolKinds": {
+        "renderCanvas": "function",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "CanvasLike": "type",
+        "Canvas2DContextLike": "type",
+        "RenderOptions": "type",
+        "CanvasDriver": "class"
+      },
+      "signatures": {
+        "renderCanvas": [
+          {
+            "signature": "(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+            "returnType": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "CanvasDriver": [
+          {
+            "signature": "typeof CanvasDriver"
+          }
+        ]
+      }
+    },
+    "./themes": {
+      "declaration": "dist/themes/index.d.ts",
+      "symbols": [
+        "relativeLuminance",
+        "contrastRatio",
+        "resolveContrastSafeColor",
+        "getTheme",
+        "defineTheme",
+        "resolveTheme",
+        "withTheme",
+        "toThemeCssVars",
+        "THEME_IDS",
+        "THEMES"
+      ],
+      "symbolKinds": {
+        "relativeLuminance": "function",
+        "contrastRatio": "function",
+        "resolveContrastSafeColor": "function",
+        "getTheme": "function",
+        "defineTheme": "function",
+        "resolveTheme": "function",
+        "withTheme": "function",
+        "toThemeCssVars": "function",
+        "THEME_IDS": "const",
+        "THEMES": "const"
+      },
+      "signatures": {
+        "relativeLuminance": [
+          {
+            "signature": "(hex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "contrastRatio": [
+          {
+            "signature": "(fg: string, bg: string): number",
+            "returnType": "number"
+          }
+        ],
+        "resolveContrastSafeColor": [
+          {
+            "signature": "(preferred: string, fallback: string, background: string, minRatio?: number): string",
+            "returnType": "string"
+          }
+        ],
+        "getTheme": [
+          {
+            "signature": "(id: string): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "defineTheme": [
+          {
+            "signature": "(id: string, spec: ThemeSpec): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "resolveTheme": [
+          {
+            "signature": "(themeOrId?: string | ThemeSpec, overrides?: Partial<Omit<ThemeSpec, \"slots\">> & { readonly slots?: Partial<ThemeSpec[\"slots\"]>; }): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "withTheme": [
+          {
+            "signature": "<T>(themeOrId: string | ThemeSpec, fn: (active: ThemeSpec) => T): T",
+            "returnType": "T"
+          }
+        ],
+        "toThemeCssVars": [
+          {
+            "signature": "(themeOrId?: string | ThemeSpec): Readonly<Record<string, string>>",
+            "returnType": "Readonly<Record<string, string>>"
+          }
+        ],
+        "THEME_IDS": [
+          {
+            "signature": "readonly ThemeId[]"
+          }
+        ],
+        "THEMES": [
+          {
+            "signature": "Readonly<Record<ThemeId, ThemeSpec>>"
+          }
+        ]
+      }
+    },
+    "./errors": {
+      "declaration": "dist/errors/index.d.ts",
+      "symbols": [
+        "isFastGraphError",
+        "isFastGraphErrorCode",
+        "FASTGRAPH_ERROR_CODES",
+        "FastGraphError"
+      ],
+      "symbolKinds": {
+        "isFastGraphError": "function",
+        "isFastGraphErrorCode": "function",
+        "FASTGRAPH_ERROR_CODES": "const",
+        "FastGraphError": "class"
+      },
+      "signatures": {
+        "isFastGraphError": [
+          {
+            "signature": "(value: unknown): value is FastGraphError",
+            "returnType": "boolean"
+          }
+        ],
+        "isFastGraphErrorCode": [
+          {
+            "signature": "(value: unknown): value is ErrorCode",
+            "returnType": "boolean"
+          }
+        ],
+        "FASTGRAPH_ERROR_CODES": [
+          {
+            "signature": "Readonly<Record<ErrorCode, ErrorCode>>"
+          }
+        ],
+        "FastGraphError": [
+          {
+            "signature": "typeof FastGraphError"
+          }
+        ]
+      }
+    },
+    "./serialization": {
+      "declaration": "dist/serialization/index.d.ts",
+      "symbols": [
+        "encodeJson",
+        "decodeJson",
+        "exportTable",
+        "exportDelimited",
+        "renderDegreeTable",
+        "renderMatrix",
+        "renderTraceTable",
+        "renderProofBox",
+        "explainEuler",
+        "buildTrueFalseItems"
+      ],
+      "symbolKinds": {
+        "encodeJson": "function",
+        "decodeJson": "function",
+        "exportTable": "function",
+        "exportDelimited": "function",
+        "renderDegreeTable": "function",
+        "renderMatrix": "function",
+        "renderTraceTable": "function",
+        "renderProofBox": "function",
+        "explainEuler": "function",
+        "buildTrueFalseItems": "function"
+      },
+      "signatures": {
+        "encodeJson": [
+          {
+            "signature": "(target: unknown): string",
+            "returnType": "string"
+          }
+        ],
+        "decodeJson": [
+          {
+            "signature": "<T = unknown>(json: string): Readonly<T>",
+            "returnType": "Readonly<T>"
+          }
+        ],
+        "exportTable": [
+          {
+            "signature": "(records: readonly Record<string, string | number | boolean | null>[], options?: TableOptions): Table",
+            "returnType": "Table"
+          }
+        ],
+        "exportDelimited": [
+          {
+            "signature": "(tableOrRecords: Table | readonly Record<string, string | number | boolean | null>[], options?: DelimitedOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "renderDegreeTable": [
+          {
+            "signature": "(graph: GraphEntity, options?: RenderTableOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "renderMatrix": [
+          {
+            "signature": "(matrix: readonly (readonly (number | string | bigint | BigRat)[])[], options?: RenderMatrixOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "renderTraceTable": [
+          {
+            "signature": "(steps: readonly Record<string, unknown>[], options?: RenderTraceOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "renderProofBox": [
+          {
+            "signature": "(title: string, lines: readonly string[], options?: RenderProofBoxOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "explainEuler": [
+          {
+            "signature": "(graph: GraphEntity): string",
+            "returnType": "string"
+          }
+        ],
+        "buildTrueFalseItems": [
+          {
+            "signature": "(items: readonly TrueFalseItemInput[]): readonly TrueFalseItem[]",
+            "returnType": "readonly TrueFalseItem[]"
+          }
+        ]
+      }
+    },
+    "./types": {
+      "declaration": "dist/types/index.d.ts",
+      "symbols": [
+        "Identifier",
+        "CoreEntityKind",
+        "BaseEntity",
+        "Payload",
+        "MathValue",
+        "BigRat",
+        "AbortSignalLike",
+        "ErrorCode",
+        "ErrorDetails",
+        "GlobalSetupOptions",
+        "ContextOptions",
+        "ContextSettings",
+        "ContextStore",
+        "Stroke",
+        "ThemeSlot",
+        "ThemeMeta",
+        "ThemeSlots",
+        "ThemeSpec",
+        "ThemeId",
+        "Point2D",
+        "Bounds",
+        "TickSet",
+        "ViewportOptions",
+        "Viewport",
+        "LinePrimitive",
+        "PolylinePrimitive",
+        "CirclePrimitive",
+        "RectPrimitive",
+        "TextPrimitive",
+        "ScenePrimitive",
+        "Layer",
+        "PackageId",
+        "SceneViewport",
+        "SceneMetadataValue",
+        "SceneLayerBase",
+        "SceneLayer",
+        "LegendItem",
+        "SceneOptions",
+        "SceneIR",
+        "HitTestResult",
+        "LatexLabel",
+        "RenderOptions",
+        "SvgRenderOptions",
+        "Canvas2DContextLike",
+        "CanvasLike",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "Table",
+        "TableOptions",
+        "DelimitedOptions",
+        "GraphEdgeInput",
+        "GraphEdge",
+        "GraphSpecObject",
+        "GraphSpec",
+        "GraphEntity",
+        "PointInput",
+        "PointsGraphOptions",
+        "PruferOptions",
+        "PruferCodeResult",
+        "GraphTransformOp",
+        "GraphTransformOptions",
+        "DeterminantResult",
+        "CyclotomicResult",
+        "FormatPropOptions",
+        "GraphAnalysisResult",
+        "DagAnalysisResult",
+        "ConnectivityAnalysisOptions",
+        "ConnectivityAnalysisResult",
+        "TwoSatLiteral",
+        "TwoSatClause",
+        "TwoSatOptions",
+        "TwoSatResult",
+        "TreeAnalysisOptions",
+        "TreeAnalysisResult",
+        "ExtremalOptions",
+        "ExtremalAnalysisResult",
+        "GraphClassAnalysisResult",
+        "TournamentAnalysisResult",
+        "LatticePolygonOptions",
+        "LatticePolygonAnalysisResult",
+        "GraphAlgebraOptions",
+        "GraphAlgebraResult",
+        "GraphIsomorphismOptions",
+        "GraphIsomorphismResult",
+        "ArborescenceResult",
+        "TreeDecompositionOptions",
+        "TreeDecompositionResult",
+        "GraphDecompositionOptions",
+        "GraphDecompositionResult",
+        "ConvexHullOptions",
+        "ConvexHullResult",
+        "FareySequenceResult",
+        "MaxFlowEdgeResult",
+        "MaxFlowOptions",
+        "MaxFlowResult",
+        "GeneralMatchingResult",
+        "GraphicMatroidOptions",
+        "GraphicMatroidResult",
+        "GraphColoringOptions",
+        "GraphColoringResult",
+        "DijkstraOptions",
+        "DijkstraResult",
+        "FloydWarshallResult",
+        "BellmanFordOptions",
+        "BellmanFordResult",
+        "BipartiteMatchingOptions",
+        "BipartiteMatchingResult",
+        "GraphCoverResult",
+        "EulerOptions",
+        "EulerResult",
+        "GridTilingOptions",
+        "DominoPlacement",
+        "GridTilingResult",
+        "HamiltonOptions",
+        "HamiltonResult",
+        "MstOptions",
+        "MstResult",
+        "TraversalOptions",
+        "TraversalResult",
+        "DegreeSequenceCheckResult",
+        "LandauSequenceCheckResult",
+        "GraphVerificationExpected",
+        "GraphVerificationResult",
+        "RenderTableOptions",
+        "RenderMatrixOptions",
+        "RenderTraceOptions",
+        "RenderProofBoxOptions",
+        "TrueFalseItemInput",
+        "TrueFalseItem"
+      ],
+      "symbolKinds": {
+        "Identifier": "type",
+        "CoreEntityKind": "type",
+        "BaseEntity": "type",
+        "Payload": "type",
+        "MathValue": "type",
+        "BigRat": "type",
+        "AbortSignalLike": "type",
+        "ErrorCode": "type",
+        "ErrorDetails": "type",
+        "GlobalSetupOptions": "type",
+        "ContextOptions": "type",
+        "ContextSettings": "type",
+        "ContextStore": "type",
+        "Stroke": "type",
+        "ThemeSlot": "type",
+        "ThemeMeta": "type",
+        "ThemeSlots": "type",
+        "ThemeSpec": "type",
+        "ThemeId": "type",
+        "Point2D": "type",
+        "Bounds": "type",
+        "TickSet": "type",
+        "ViewportOptions": "type",
+        "Viewport": "type",
+        "LinePrimitive": "type",
+        "PolylinePrimitive": "type",
+        "CirclePrimitive": "type",
+        "RectPrimitive": "type",
+        "TextPrimitive": "type",
+        "ScenePrimitive": "type",
+        "Layer": "type",
+        "PackageId": "type",
+        "SceneViewport": "type",
+        "SceneMetadataValue": "type",
+        "SceneLayerBase": "type",
+        "SceneLayer": "type",
+        "LegendItem": "type",
+        "SceneOptions": "type",
+        "SceneIR": "type",
+        "HitTestResult": "type",
+        "LatexLabel": "type",
+        "RenderOptions": "type",
+        "SvgRenderOptions": "type",
+        "Canvas2DContextLike": "type",
+        "CanvasLike": "type",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "Table": "type",
+        "TableOptions": "type",
+        "DelimitedOptions": "type",
+        "GraphEdgeInput": "type",
+        "GraphEdge": "type",
+        "GraphSpecObject": "type",
+        "GraphSpec": "type",
+        "GraphEntity": "type",
+        "PointInput": "type",
+        "PointsGraphOptions": "type",
+        "PruferOptions": "type",
+        "PruferCodeResult": "type",
+        "GraphTransformOp": "type",
+        "GraphTransformOptions": "type",
+        "DeterminantResult": "type",
+        "CyclotomicResult": "type",
+        "FormatPropOptions": "type",
+        "GraphAnalysisResult": "type",
+        "DagAnalysisResult": "type",
+        "ConnectivityAnalysisOptions": "type",
+        "ConnectivityAnalysisResult": "type",
+        "TwoSatLiteral": "type",
+        "TwoSatClause": "type",
+        "TwoSatOptions": "type",
+        "TwoSatResult": "type",
+        "TreeAnalysisOptions": "type",
+        "TreeAnalysisResult": "type",
+        "ExtremalOptions": "type",
+        "ExtremalAnalysisResult": "type",
+        "GraphClassAnalysisResult": "type",
+        "TournamentAnalysisResult": "type",
+        "LatticePolygonOptions": "type",
+        "LatticePolygonAnalysisResult": "type",
+        "GraphAlgebraOptions": "type",
+        "GraphAlgebraResult": "type",
+        "GraphIsomorphismOptions": "type",
+        "GraphIsomorphismResult": "type",
+        "ArborescenceResult": "type",
+        "TreeDecompositionOptions": "type",
+        "TreeDecompositionResult": "type",
+        "GraphDecompositionOptions": "type",
+        "GraphDecompositionResult": "type",
+        "ConvexHullOptions": "type",
+        "ConvexHullResult": "type",
+        "FareySequenceResult": "type",
+        "MaxFlowEdgeResult": "type",
+        "MaxFlowOptions": "type",
+        "MaxFlowResult": "type",
+        "GeneralMatchingResult": "type",
+        "GraphicMatroidOptions": "type",
+        "GraphicMatroidResult": "type",
+        "GraphColoringOptions": "type",
+        "GraphColoringResult": "type",
+        "DijkstraOptions": "type",
+        "DijkstraResult": "type",
+        "FloydWarshallResult": "type",
+        "BellmanFordOptions": "type",
+        "BellmanFordResult": "type",
+        "BipartiteMatchingOptions": "type",
+        "BipartiteMatchingResult": "type",
+        "GraphCoverResult": "type",
+        "EulerOptions": "type",
+        "EulerResult": "type",
+        "GridTilingOptions": "type",
+        "DominoPlacement": "type",
+        "GridTilingResult": "type",
+        "HamiltonOptions": "type",
+        "HamiltonResult": "type",
+        "MstOptions": "type",
+        "MstResult": "type",
+        "TraversalOptions": "type",
+        "TraversalResult": "type",
+        "DegreeSequenceCheckResult": "type",
+        "LandauSequenceCheckResult": "type",
+        "GraphVerificationExpected": "type",
+        "GraphVerificationResult": "type",
+        "RenderTableOptions": "type",
+        "RenderMatrixOptions": "type",
+        "RenderTraceOptions": "type",
+        "RenderProofBoxOptions": "type",
+        "TrueFalseItemInput": "type",
+        "TrueFalseItem": "type"
+      },
+      "signatures": {
+        "Identifier": [
+          {
+            "signature": "string"
+          }
+        ],
+        "CoreEntityKind": [
+          {
+            "signature": "CoreEntityKind"
+          }
+        ],
+        "BaseEntity": [
+          {
+            "signature": "BaseEntity<K>"
+          }
+        ],
+        "Payload": [
+          {
+            "signature": "Readonly<{ readonly kind: K; } & T>"
+          }
+        ],
+        "MathValue": [
+          {
+            "signature": "MathValue"
+          }
+        ],
+        "BigRat": [
+          {
+            "signature": "BigRat"
+          }
+        ],
+        "AbortSignalLike": [
+          {
+            "signature": "AbortSignalLike"
+          }
+        ],
+        "ErrorCode": [
+          {
+            "signature": "ErrorCode"
+          }
+        ],
+        "ErrorDetails": [
+          {
+            "signature": "Readonly<Record<string, unknown>>"
+          }
+        ],
+        "GlobalSetupOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "ContextOptions": [
+          {
+            "signature": "ContextOptions"
+          }
+        ],
+        "ContextSettings": [
+          {
+            "signature": "ContextSettings"
+          }
+        ],
+        "ContextStore": [
+          {
+            "signature": "ContextStore<T>"
+          }
+        ],
+        "Stroke": [
+          {
+            "signature": "Stroke"
+          }
+        ],
+        "ThemeSlot": [
+          {
+            "signature": "ThemeSlot"
+          }
+        ],
+        "ThemeMeta": [
+          {
+            "signature": "ThemeMeta"
+          }
+        ],
+        "ThemeSlots": [
+          {
+            "signature": "ThemeSlots"
+          }
+        ],
+        "ThemeSpec": [
+          {
+            "signature": "ThemeSpec"
+          }
+        ],
+        "ThemeId": [
+          {
+            "signature": "ThemeId"
+          }
+        ],
+        "Point2D": [
+          {
+            "signature": "Point2D"
+          }
+        ],
+        "Bounds": [
+          {
+            "signature": "Bounds"
+          }
+        ],
+        "TickSet": [
+          {
+            "signature": "TickSet"
+          }
+        ],
+        "ViewportOptions": [
+          {
+            "signature": "ViewportOptions"
+          }
+        ],
+        "Viewport": [
+          {
+            "signature": "Viewport"
+          }
+        ],
+        "LinePrimitive": [
+          {
+            "signature": "LinePrimitive"
+          }
+        ],
+        "PolylinePrimitive": [
+          {
+            "signature": "PolylinePrimitive"
+          }
+        ],
+        "CirclePrimitive": [
+          {
+            "signature": "CirclePrimitive"
+          }
+        ],
+        "RectPrimitive": [
+          {
+            "signature": "RectPrimitive"
+          }
+        ],
+        "TextPrimitive": [
+          {
+            "signature": "TextPrimitive"
+          }
+        ],
+        "ScenePrimitive": [
+          {
+            "signature": "ScenePrimitive"
+          }
+        ],
+        "Layer": [
+          {
+            "signature": "Layer"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "\"fastgraph\""
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "LegendItem": [
+          {
+            "signature": "LegendItem"
+          }
+        ],
+        "SceneOptions": [
+          {
+            "signature": "SceneOptions"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "HitTestResult": [
+          {
+            "signature": "HitTestResult"
+          }
+        ],
+        "LatexLabel": [
+          {
+            "signature": "LatexLabel"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "Table": [
+          {
+            "signature": "Table"
+          }
+        ],
+        "TableOptions": [
+          {
+            "signature": "TableOptions"
+          }
+        ],
+        "DelimitedOptions": [
+          {
+            "signature": "DelimitedOptions"
+          }
+        ],
+        "GraphEdgeInput": [
+          {
+            "signature": "GraphEdgeInput"
+          }
+        ],
+        "GraphEdge": [
+          {
+            "signature": "GraphEdge"
+          }
+        ],
+        "GraphSpecObject": [
+          {
+            "signature": "GraphSpecObject"
+          }
+        ],
+        "GraphSpec": [
+          {
+            "signature": "GraphSpec"
+          }
+        ],
+        "GraphEntity": [
+          {
+            "signature": "GraphEntity"
+          }
+        ],
+        "PointInput": [
+          {
+            "signature": "PointInput"
+          }
+        ],
+        "PointsGraphOptions": [
+          {
+            "signature": "PointsGraphOptions"
+          }
+        ],
+        "PruferOptions": [
+          {
+            "signature": "PruferOptions"
+          }
+        ],
+        "PruferCodeResult": [
+          {
+            "signature": "PruferCodeResult"
+          }
+        ],
+        "GraphTransformOp": [
+          {
+            "signature": "GraphTransformOp"
+          }
+        ],
+        "GraphTransformOptions": [
+          {
+            "signature": "GraphTransformOptions"
+          }
+        ],
+        "DeterminantResult": [
+          {
+            "signature": "DeterminantResult"
+          }
+        ],
+        "CyclotomicResult": [
+          {
+            "signature": "CyclotomicResult"
+          }
+        ],
+        "FormatPropOptions": [
+          {
+            "signature": "FormatPropOptions"
+          }
+        ],
+        "GraphAnalysisResult": [
+          {
+            "signature": "GraphAnalysisResult"
+          }
+        ],
+        "DagAnalysisResult": [
+          {
+            "signature": "DagAnalysisResult"
+          }
+        ],
+        "ConnectivityAnalysisOptions": [
+          {
+            "signature": "ConnectivityAnalysisOptions"
+          }
+        ],
+        "ConnectivityAnalysisResult": [
+          {
+            "signature": "ConnectivityAnalysisResult"
+          }
+        ],
+        "TwoSatLiteral": [
+          {
+            "signature": "TwoSatLiteral"
+          }
+        ],
+        "TwoSatClause": [
+          {
+            "signature": "TwoSatClause"
+          }
+        ],
+        "TwoSatOptions": [
+          {
+            "signature": "TwoSatOptions"
+          }
+        ],
+        "TwoSatResult": [
+          {
+            "signature": "TwoSatResult"
+          }
+        ],
+        "TreeAnalysisOptions": [
+          {
+            "signature": "TreeAnalysisOptions"
+          }
+        ],
+        "TreeAnalysisResult": [
+          {
+            "signature": "TreeAnalysisResult"
+          }
+        ],
+        "ExtremalOptions": [
+          {
+            "signature": "ExtremalOptions"
+          }
+        ],
+        "ExtremalAnalysisResult": [
+          {
+            "signature": "ExtremalAnalysisResult"
+          }
+        ],
+        "GraphClassAnalysisResult": [
+          {
+            "signature": "GraphClassAnalysisResult"
+          }
+        ],
+        "TournamentAnalysisResult": [
+          {
+            "signature": "TournamentAnalysisResult"
+          }
+        ],
+        "LatticePolygonOptions": [
+          {
+            "signature": "LatticePolygonOptions"
+          }
+        ],
+        "LatticePolygonAnalysisResult": [
+          {
+            "signature": "LatticePolygonAnalysisResult"
+          }
+        ],
+        "GraphAlgebraOptions": [
+          {
+            "signature": "GraphAlgebraOptions"
+          }
+        ],
+        "GraphAlgebraResult": [
+          {
+            "signature": "GraphAlgebraResult"
+          }
+        ],
+        "GraphIsomorphismOptions": [
+          {
+            "signature": "GraphIsomorphismOptions"
+          }
+        ],
+        "GraphIsomorphismResult": [
+          {
+            "signature": "GraphIsomorphismResult"
+          }
+        ],
+        "ArborescenceResult": [
+          {
+            "signature": "ArborescenceResult"
+          }
+        ],
+        "TreeDecompositionOptions": [
+          {
+            "signature": "TreeDecompositionOptions"
+          }
+        ],
+        "TreeDecompositionResult": [
+          {
+            "signature": "TreeDecompositionResult"
+          }
+        ],
+        "GraphDecompositionOptions": [
+          {
+            "signature": "GraphDecompositionOptions"
+          }
+        ],
+        "GraphDecompositionResult": [
+          {
+            "signature": "GraphDecompositionResult"
+          }
+        ],
+        "ConvexHullOptions": [
+          {
+            "signature": "ConvexHullOptions"
+          }
+        ],
+        "ConvexHullResult": [
+          {
+            "signature": "ConvexHullResult"
+          }
+        ],
+        "FareySequenceResult": [
+          {
+            "signature": "FareySequenceResult"
+          }
+        ],
+        "MaxFlowEdgeResult": [
+          {
+            "signature": "MaxFlowEdgeResult"
+          }
+        ],
+        "MaxFlowOptions": [
+          {
+            "signature": "MaxFlowOptions"
+          }
+        ],
+        "MaxFlowResult": [
+          {
+            "signature": "MaxFlowResult"
+          }
+        ],
+        "GeneralMatchingResult": [
+          {
+            "signature": "GeneralMatchingResult"
+          }
+        ],
+        "GraphicMatroidOptions": [
+          {
+            "signature": "GraphicMatroidOptions"
+          }
+        ],
+        "GraphicMatroidResult": [
+          {
+            "signature": "GraphicMatroidResult"
+          }
+        ],
+        "GraphColoringOptions": [
+          {
+            "signature": "GraphColoringOptions"
+          }
+        ],
+        "GraphColoringResult": [
+          {
+            "signature": "GraphColoringResult"
+          }
+        ],
+        "DijkstraOptions": [
+          {
+            "signature": "DijkstraOptions"
+          }
+        ],
+        "DijkstraResult": [
+          {
+            "signature": "DijkstraResult"
+          }
+        ],
+        "FloydWarshallResult": [
+          {
+            "signature": "FloydWarshallResult"
+          }
+        ],
+        "BellmanFordOptions": [
+          {
+            "signature": "BellmanFordOptions"
+          }
+        ],
+        "BellmanFordResult": [
+          {
+            "signature": "BellmanFordResult"
+          }
+        ],
+        "BipartiteMatchingOptions": [
+          {
+            "signature": "BipartiteMatchingOptions"
+          }
+        ],
+        "BipartiteMatchingResult": [
+          {
+            "signature": "BipartiteMatchingResult"
+          }
+        ],
+        "GraphCoverResult": [
+          {
+            "signature": "GraphCoverResult"
+          }
+        ],
+        "EulerOptions": [
+          {
+            "signature": "EulerOptions"
+          }
+        ],
+        "EulerResult": [
+          {
+            "signature": "EulerResult"
+          }
+        ],
+        "GridTilingOptions": [
+          {
+            "signature": "GridTilingOptions"
+          }
+        ],
+        "DominoPlacement": [
+          {
+            "signature": "DominoPlacement"
+          }
+        ],
+        "GridTilingResult": [
+          {
+            "signature": "GridTilingResult"
+          }
+        ],
+        "HamiltonOptions": [
+          {
+            "signature": "HamiltonOptions"
+          }
+        ],
+        "HamiltonResult": [
+          {
+            "signature": "HamiltonResult"
+          }
+        ],
+        "MstOptions": [
+          {
+            "signature": "MstOptions"
+          }
+        ],
+        "MstResult": [
+          {
+            "signature": "MstResult"
+          }
+        ],
+        "TraversalOptions": [
+          {
+            "signature": "TraversalOptions"
+          }
+        ],
+        "TraversalResult": [
+          {
+            "signature": "TraversalResult"
+          }
+        ],
+        "DegreeSequenceCheckResult": [
+          {
+            "signature": "DegreeSequenceCheckResult"
+          }
+        ],
+        "LandauSequenceCheckResult": [
+          {
+            "signature": "LandauSequenceCheckResult"
+          }
+        ],
+        "GraphVerificationExpected": [
+          {
+            "signature": "GraphVerificationExpected"
+          }
+        ],
+        "GraphVerificationResult": [
+          {
+            "signature": "GraphVerificationResult"
+          }
+        ],
+        "RenderTableOptions": [
+          {
+            "signature": "RenderTableOptions"
+          }
+        ],
+        "RenderMatrixOptions": [
+          {
+            "signature": "RenderMatrixOptions"
+          }
+        ],
+        "RenderTraceOptions": [
+          {
+            "signature": "RenderTraceOptions"
+          }
+        ],
+        "RenderProofBoxOptions": [
+          {
+            "signature": "RenderProofBoxOptions"
+          }
+        ],
+        "TrueFalseItemInput": [
+          {
+            "signature": "TrueFalseItemInput"
+          }
+        ],
+        "TrueFalseItem": [
+          {
+            "signature": "TrueFalseItem"
+          }
+        ]
+      }
+    }
+  }
+}

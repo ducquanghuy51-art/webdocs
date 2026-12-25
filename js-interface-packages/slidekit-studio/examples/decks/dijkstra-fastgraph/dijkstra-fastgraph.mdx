@@ -1,0 +1,34 @@
+---
+title: "Thuật toán Dijkstra Tìm Đường đi Ngắn nhất"
+deck: "dijkstra-fastgraph"
+subject: "Tin học · Đồ thị (fastgraph)"
+transition: "directional-slide"
+---
+
+<AlgorithmTraceEditorial
+  eyebrow="Tin học · Thuật toán Đồ thị (fastgraph)"
+  sectionCode="GRAPH · DIJKSTRA"
+  title="Tìm Đường đi Ngắn nhất từ A đến E (Tổng = 10)"
+  filename="dijkstra.ts"
+  language="typescript"
+  code={`function dijkstra(graph: Graph, source: NodeId, target: NodeId) {
+  const dist = initDistances(graph, source, 0);
+  const pq = new MinPriorityQueue([[source, 0]]);
+  while (!pq.isEmpty()) {
+    const [u, d] = pq.popMin();
+    if (u === target) return { distance: d, path: reconstructPath(u) };
+    for (const [v, weight] of graph.neighbors(u)) {
+      if (d + weight < dist[v]) pq.push([v, d + weight]);
+    }
+  }
+}`}
+  targetLabel="Lộ trình tối ưu: A → C → B → D → E"
+  timeComplexity="O((V + E) log V)"
+  spaceComplexity="O(V)"
+  fastGraphDemo
+  fastGraphSource="A"
+  fastGraphTarget="E"
+  frames={[]}
+  sourceCitation="Truy vết & dựng đồ thị thời gian thực bởi fastgraph"
+  sectionTag="Đồ thị · Dijkstra (1 Slide)"
+/>

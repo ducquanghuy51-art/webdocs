@@ -164,6 +164,7 @@ export interface AppRepository {
   getComboById(id: string): Promise<ComboRecord | null>;
   getComboBySlug(slug: string): Promise<ComboRecord | null>;
   listPricingPlansForBook(bookId: string): Promise<PricingPlanRecord[]>;
+  listAllActiveBookPlans(): Promise<PricingPlanRecord[]>;
   listPricingPlansForCombo(comboId: string): Promise<PricingPlanRecord[]>;
   getPricingPlanById(id: string): Promise<PricingPlanRecord | null>;
   listOrdersByUser(userId: string): Promise<OrderRecord[]>;

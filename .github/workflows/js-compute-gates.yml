@@ -1,0 +1,35 @@
+name: js-compute gates
+
+on:
+  pull_request:
+    paths: ['js-compute-packages/**', 'js-interface-packages/**', 'fastdocs/**', '.github/workflows/js-compute-gates.yml', 'docs/guide/guide-006_2026-12-16_cac-phuong-an-phan-nhom-api-public-jsatlas.md']
+  push:
+    branches: [master]
+    paths: ['js-compute-packages/**', '.github/workflows/js-compute-gates.yml', 'docs/guide/guide-006_2026-12-16_cac-phuong-an-phan-nhom-api-public-jsatlas.md']
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: js-compute-packages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm ci --prefix JSAtlas
+      - run: npm run build:all
+      - run: npx playwright install --with-deps chromium
+        working-directory: js-compute-packages/JSAtlas
+      - run: npm run verify:gates
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: js-compute-gates
+          path: js-compute-packages/artifacts/

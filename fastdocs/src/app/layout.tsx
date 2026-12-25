@@ -26,6 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "600"],
   variable: "--font-mono",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {

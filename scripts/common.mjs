@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const MDX_BOOK = path.join(ROOT, "mdx-book");
+export const MDX_BOOK = path.join(ROOT, "js-interface-packages", "mdx-book-studio");
 export const FASTDOCS = path.join(ROOT, "fastdocs");
 export const STATE_FILE = path.join(ROOT, ".sync", "mdx-books.json");
 
@@ -17,7 +17,7 @@ export function readJson(file) {
 /** Chạy một lệnh npm trong thư mục dự án, in thẳng ra màn hình. Trả về mã thoát. */
 export function run(cwd, args, label) {
   console.log(`\n▶ ${label ?? `${path.basename(cwd)}: npm ${args.join(" ")}`}`);
-  const result = spawnSync("npm", args, { cwd, stdio: "inherit", shell: true });
+  const result = spawnSync(`npm ${args.join(" ")}`, { cwd, stdio: "inherit", shell: true });
   return result.status ?? 1;
 }
 

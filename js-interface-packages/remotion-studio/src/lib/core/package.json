@@ -1,0 +1,58 @@
+{
+  "name": "@lib/core",
+  "version": "0.1.0",
+  "description": "Core motion, layout, geometry, LaTeX, and theming primitives for Remotion video component libraries.",
+  "type": "module",
+  "main": "./index.ts",
+  "module": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": {
+      "types": "./index.ts",
+      "import": "./index.ts",
+      "default": "./index.ts"
+    },
+    "./tokens": {
+      "types": "./tokens/index.ts",
+      "import": "./tokens/index.ts",
+      "default": "./tokens/index.ts"
+    },
+    "./utils": {
+      "types": "./utils/index.ts",
+      "import": "./utils/index.ts",
+      "default": "./utils/index.ts"
+    },
+    "./runtime": {
+      "types": "./runtime/index.ts",
+      "import": "./runtime/index.ts",
+      "default": "./runtime/index.ts"
+    },
+    "./timeline": {
+      "types": "./timeline/index.ts",
+      "import": "./timeline/index.ts",
+      "default": "./timeline/index.ts"
+    },
+    "./motion": {
+      "types": "./motion/index.ts",
+      "import": "./motion/index.ts",
+      "default": "./motion/index.ts"
+    },
+    "./types": {
+      "types": "./types/index.ts",
+      "import": "./types/index.ts",
+      "default": "./types/index.ts"
+    },
+    "./katex.css": "./katex.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "peerDependencies": {
+    "katex": "^0.16.0 || ^0.19.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "remotion": "^4.0.0"
+  }
+}

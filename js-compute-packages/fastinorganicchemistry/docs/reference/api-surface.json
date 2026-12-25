@@ -1,0 +1,1760 @@
+{
+  "schemaVersion": "3.0",
+  "package": "fastinorganicchemistry",
+  "packageId": "fastinorganicchemistry",
+  "version": "2.0.0",
+  "generatedFrom": "package.json exports + TypeScript declaration entrypoints",
+  "totalRuntimeSymbols": 95,
+  "uniqueRuntimeSymbols": 95,
+  "contractReferences": {
+    "scene": "design-003",
+    "graphicsSubpaths": [
+      "./ir",
+      "./svg",
+      "./canvas"
+    ],
+    "schemaVersion": 1
+  },
+  "subpaths": {
+    ".": {
+      "declaration": "dist/index.d.ts",
+      "symbols": [
+        "VERSION",
+        "VERSION_DATE",
+        "requireVersion",
+        "configureGlobal",
+        "getGlobalSetup",
+        "createContext",
+        "defaultContext",
+        "INORGANIC_SUBSTANCES",
+        "FLAME_TEST_COLORS",
+        "STANDARD_ELECTRODE_POTENTIALS",
+        "METALS_DATABASE",
+        "HALOGEN_DATA",
+        "TRANSITION_METALS_3D",
+        "SOLUBILITY_MATRIX",
+        "createInorganicSubstance",
+        "createMetalSample",
+        "createAlloySpec",
+        "createHardWaterSample",
+        "createCoordinationComplex",
+        "lookupSubstance",
+        "checkSolubility",
+        "getFlameColor",
+        "compareReducingPower",
+        "predictRedoxSpontaneity",
+        "SubstanceLookupResult",
+        "SolubilityResult",
+        "FlameColorResult",
+        "ReducingPowerComparison",
+        "RedoxSpontaneityResult",
+        "analyzeHalogenTrends",
+        "evaluateHalogenReaction",
+        "predictHalogenDisplacement",
+        "analyzeHydrogenHalides",
+        "evaluateHalideWithConcH2SO4",
+        "identifyHalideWithAgNO3",
+        "HalogenSymbol",
+        "HalideIon",
+        "HalogenTrendsResult",
+        "HalogenReactionTarget",
+        "HalogenReactionResult",
+        "HalogenDisplacementResult",
+        "HydrogenHalidesAnalysis",
+        "HalideConcH2SO4Result",
+        "HalideAgNO3Result",
+        "analyzeNitrogenMolecule",
+        "computeHaberBoschEquilibrium",
+        "analyzeAmmoniaAndAmmonium",
+        "analyzeNitricAcidReaction",
+        "analyzeEnvironmentalImpact",
+        "analyzeSulfurRedox",
+        "analyzeSulfuricAcidReaction",
+        "identifySulfateWithBa2",
+        "NitrogenMoleculeAnalysis",
+        "HaberBoschInput",
+        "HaberBoschResult",
+        "AmmoniaAmmoniumAnalysis",
+        "Hno3Condition",
+        "NitricAcidReactionResult",
+        "EnvironmentalPhenomenon",
+        "EnvironmentalImpactAnalysis",
+        "SulfurRedoxResult",
+        "SulfuricAcidMode",
+        "SulfuricAcidReactionResult",
+        "SulfateIdentificationResult",
+        "analyzeCrystalLattice",
+        "solveMetalAcidReaction",
+        "solveMetalSaltDisplacement",
+        "solveElectronConservation",
+        "recommendMetalExtraction",
+        "analyzeAlloy",
+        "analyzeCorrosionAndProtection",
+        "CrystalLatticeAnalysis",
+        "AcidKind",
+        "MetalAcidReactionResult",
+        "MetalSaltDisplacementInput",
+        "MetalSaltDisplacementResult",
+        "ElectronConservationInput",
+        "ElectronConservationResult",
+        "MetalExtractionRecommendation",
+        "AlloyAnalysisResult",
+        "CorrosionAnalysisInput",
+        "CorrosionAnalysisResult",
+        "analyzeGroupIA_IIATrends",
+        "analyzeSolvayProcess",
+        "solveCo2IntoAlkali",
+        "solveCarbonateThermolysis",
+        "classifyHardWater",
+        "computeWaterSoftening",
+        "GroupIAIIATrendsResult",
+        "SolvayProcessResult",
+        "Co2IntoAlkaliInput",
+        "Co2IntoAlkaliResult",
+        "CarbonateSaltFormula",
+        "CarbonateThermolysisResult",
+        "HardWaterType",
+        "HardWaterClassification",
+        "WaterSofteningMethod",
+        "WaterSofteningResult",
+        "analyzeTransitionMetal",
+        "solvePermanganateTitration",
+        "analyzeCoordinationComplex",
+        "predictLigandSubstitution",
+        "TransitionMetalAnalysis",
+        "PermanganateTitrationInput",
+        "PermanganateTitrationResult",
+        "CoordinationComplexAnalysis",
+        "LigandSubstitutionPreset",
+        "LigandSubstitutionResult"
+      ],
+      "symbolKinds": {
+        "VERSION": "const",
+        "VERSION_DATE": "const",
+        "requireVersion": "function",
+        "configureGlobal": "function",
+        "getGlobalSetup": "function",
+        "createContext": "function",
+        "defaultContext": "const",
+        "INORGANIC_SUBSTANCES": "const",
+        "FLAME_TEST_COLORS": "const",
+        "STANDARD_ELECTRODE_POTENTIALS": "const",
+        "METALS_DATABASE": "const",
+        "HALOGEN_DATA": "const",
+        "TRANSITION_METALS_3D": "const",
+        "SOLUBILITY_MATRIX": "const",
+        "createInorganicSubstance": "function",
+        "createMetalSample": "function",
+        "createAlloySpec": "function",
+        "createHardWaterSample": "function",
+        "createCoordinationComplex": "function",
+        "lookupSubstance": "function",
+        "checkSolubility": "function",
+        "getFlameColor": "function",
+        "compareReducingPower": "function",
+        "predictRedoxSpontaneity": "function",
+        "SubstanceLookupResult": "type",
+        "SolubilityResult": "type",
+        "FlameColorResult": "type",
+        "ReducingPowerComparison": "type",
+        "RedoxSpontaneityResult": "type",
+        "analyzeHalogenTrends": "function",
+        "evaluateHalogenReaction": "function",
+        "predictHalogenDisplacement": "function",
+        "analyzeHydrogenHalides": "function",
+        "evaluateHalideWithConcH2SO4": "function",
+        "identifyHalideWithAgNO3": "function",
+        "HalogenSymbol": "type",
+        "HalideIon": "type",
+        "HalogenTrendsResult": "type",
+        "HalogenReactionTarget": "type",
+        "HalogenReactionResult": "type",
+        "HalogenDisplacementResult": "type",
+        "HydrogenHalidesAnalysis": "type",
+        "HalideConcH2SO4Result": "type",
+        "HalideAgNO3Result": "type",
+        "analyzeNitrogenMolecule": "function",
+        "computeHaberBoschEquilibrium": "function",
+        "analyzeAmmoniaAndAmmonium": "function",
+        "analyzeNitricAcidReaction": "function",
+        "analyzeEnvironmentalImpact": "function",
+        "analyzeSulfurRedox": "function",
+        "analyzeSulfuricAcidReaction": "function",
+        "identifySulfateWithBa2": "function",
+        "NitrogenMoleculeAnalysis": "type",
+        "HaberBoschInput": "type",
+        "HaberBoschResult": "type",
+        "AmmoniaAmmoniumAnalysis": "type",
+        "Hno3Condition": "type",
+        "NitricAcidReactionResult": "type",
+        "EnvironmentalPhenomenon": "type",
+        "EnvironmentalImpactAnalysis": "type",
+        "SulfurRedoxResult": "type",
+        "SulfuricAcidMode": "type",
+        "SulfuricAcidReactionResult": "type",
+        "SulfateIdentificationResult": "type",
+        "analyzeCrystalLattice": "function",
+        "solveMetalAcidReaction": "function",
+        "solveMetalSaltDisplacement": "function",
+        "solveElectronConservation": "function",
+        "recommendMetalExtraction": "function",
+        "analyzeAlloy": "function",
+        "analyzeCorrosionAndProtection": "function",
+        "CrystalLatticeAnalysis": "type",
+        "AcidKind": "type",
+        "MetalAcidReactionResult": "type",
+        "MetalSaltDisplacementInput": "type",
+        "MetalSaltDisplacementResult": "type",
+        "ElectronConservationInput": "type",
+        "ElectronConservationResult": "type",
+        "MetalExtractionRecommendation": "type",
+        "AlloyAnalysisResult": "type",
+        "CorrosionAnalysisInput": "type",
+        "CorrosionAnalysisResult": "type",
+        "analyzeGroupIA_IIATrends": "function",
+        "analyzeSolvayProcess": "function",
+        "solveCo2IntoAlkali": "function",
+        "solveCarbonateThermolysis": "function",
+        "classifyHardWater": "function",
+        "computeWaterSoftening": "function",
+        "GroupIAIIATrendsResult": "type",
+        "SolvayProcessResult": "type",
+        "Co2IntoAlkaliInput": "type",
+        "Co2IntoAlkaliResult": "type",
+        "CarbonateSaltFormula": "type",
+        "CarbonateThermolysisResult": "type",
+        "HardWaterType": "type",
+        "HardWaterClassification": "type",
+        "WaterSofteningMethod": "type",
+        "WaterSofteningResult": "type",
+        "analyzeTransitionMetal": "function",
+        "solvePermanganateTitration": "function",
+        "analyzeCoordinationComplex": "function",
+        "predictLigandSubstitution": "function",
+        "TransitionMetalAnalysis": "type",
+        "PermanganateTitrationInput": "type",
+        "PermanganateTitrationResult": "type",
+        "CoordinationComplexAnalysis": "type",
+        "LigandSubstitutionPreset": "type",
+        "LigandSubstitutionResult": "type"
+      },
+      "signatures": {
+        "VERSION": [
+          {
+            "signature": "\"2.0.0\""
+          }
+        ],
+        "VERSION_DATE": [
+          {
+            "signature": "\"2026-12-12\""
+          }
+        ],
+        "requireVersion": [
+          {
+            "signature": "(minVersion: string): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "configureGlobal": [
+          {
+            "signature": "(options: GlobalSetupOptions): InternalGlobalSetup",
+            "returnType": "InternalGlobalSetup"
+          }
+        ],
+        "getGlobalSetup": [
+          {
+            "signature": "(): InternalGlobalSetup",
+            "returnType": "InternalGlobalSetup"
+          }
+        ],
+        "createContext": [
+          {
+            "signature": "(options?: GlobalSetupOptions): FastInorganicChemistryContext",
+            "returnType": "FastInorganicChemistryContext"
+          }
+        ],
+        "defaultContext": [
+          {
+            "signature": "FastInorganicChemistryContext"
+          }
+        ],
+        "INORGANIC_SUBSTANCES": [
+          {
+            "signature": "readonly SubstanceReferenceRecord[]"
+          }
+        ],
+        "FLAME_TEST_COLORS": [
+          {
+            "signature": "readonly FlameColorRecord[]"
+          }
+        ],
+        "STANDARD_ELECTRODE_POTENTIALS": [
+          {
+            "signature": "readonly ElectrodePotentialRecord[]"
+          }
+        ],
+        "METALS_DATABASE": [
+          {
+            "signature": "Readonly<Record<string, MetalDatabaseEntry>>"
+          }
+        ],
+        "HALOGEN_DATA": [
+          {
+            "signature": "readonly HalogenElementRecord[]"
+          }
+        ],
+        "TRANSITION_METALS_3D": [
+          {
+            "signature": "readonly TransitionMetalRecord[]"
+          }
+        ],
+        "SOLUBILITY_MATRIX": [
+          {
+            "signature": "Readonly<Record<string, Readonly<Record<string, SolubilityClass>>>>"
+          }
+        ],
+        "createInorganicSubstance": [
+          {
+            "signature": "(id: Identifier, input: CreateInorganicSubstanceInput): InorganicSubstance",
+            "returnType": "InorganicSubstance"
+          }
+        ],
+        "createMetalSample": [
+          {
+            "signature": "(id: Identifier, input: CreateMetalSampleInput): MetalSample",
+            "returnType": "MetalSample"
+          }
+        ],
+        "createAlloySpec": [
+          {
+            "signature": "(id: Identifier, input: CreateAlloySpecInput): AlloySpec",
+            "returnType": "AlloySpec"
+          }
+        ],
+        "createHardWaterSample": [
+          {
+            "signature": "(id: Identifier, input: CreateHardWaterSampleInput): HardWaterSample",
+            "returnType": "HardWaterSample"
+          }
+        ],
+        "createCoordinationComplex": [
+          {
+            "signature": "(id: Identifier, input: CreateCoordinationComplexInput): CoordinationComplex",
+            "returnType": "CoordinationComplex"
+          }
+        ],
+        "lookupSubstance": [
+          {
+            "signature": "(formulaOrName: string): SubstanceLookupResult",
+            "returnType": "Readonly<{ readonly kind: \"SubstanceLookupResult\"; } & { readonly found: boolean; readonly substance: SubstanceReferenceRecord; }>"
+          }
+        ],
+        "checkSolubility": [
+          {
+            "signature": "(cation: string, anion: string): SolubilityResult",
+            "returnType": "Readonly<{ readonly kind: \"SolubilityResult\"; } & { readonly cation: string; readonly anion: string; readonly compoundFormula: string; readonly solubility: SolubilityClass; readonly formsPrecipitate: boolean; readonly labelVi: string; readonly colorVi: string; }>"
+          }
+        ],
+        "getFlameColor": [
+          {
+            "signature": "(elementOrIon: string): FlameColorResult",
+            "returnType": "Readonly<{ readonly kind: \"FlameColorResult\"; } & { readonly record: FlameColorRecord; }>"
+          }
+        ],
+        "compareReducingPower": [
+          {
+            "signature": "(metals: readonly string[]): ReducingPowerComparison",
+            "returnType": "Readonly<{ readonly kind: \"ReducingPowerComparison\"; } & { readonly orderedStrongestToWeakest: readonly ElectrodePotentialRecord[]; readonly strongestReducer: string; readonly strongestOxidizerIon: string; readonly summaryVi: string; }>"
+          }
+        ],
+        "predictRedoxSpontaneity": [
+          {
+            "signature": "(oxidizerMetalOrCouple: string, reducerMetalOrCouple: string): RedoxSpontaneityResult",
+            "returnType": "Readonly<{ readonly kind: \"RedoxSpontaneityResult\"; } & { readonly oxidizerCouple: ElectrodePotentialRecord; readonly reducerCouple: ElectrodePotentialRecord; readonly eCellStandardV: number; readonly spontaneous: boolean; readonly equation: string; readonly explanationVi: string; }>"
+          }
+        ],
+        "SubstanceLookupResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"SubstanceLookupResult\"; } & { readonly found: boolean; readonly substance: SubstanceReferenceRecord; }>"
+          }
+        ],
+        "SolubilityResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"SolubilityResult\"; } & { readonly cation: string; readonly anion: string; readonly compoundFormula: string; readonly solubility: SolubilityClass; readonly formsPrecipitate: boolean; readonly labelVi: string; readonly colorVi: string; }>"
+          }
+        ],
+        "FlameColorResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"FlameColorResult\"; } & { readonly record: FlameColorRecord; }>"
+          }
+        ],
+        "ReducingPowerComparison": [
+          {
+            "signature": "Readonly<{ readonly kind: \"ReducingPowerComparison\"; } & { readonly orderedStrongestToWeakest: readonly ElectrodePotentialRecord[]; readonly strongestReducer: string; readonly strongestOxidizerIon: string; readonly summaryVi: string; }>"
+          }
+        ],
+        "RedoxSpontaneityResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"RedoxSpontaneityResult\"; } & { readonly oxidizerCouple: ElectrodePotentialRecord; readonly reducerCouple: ElectrodePotentialRecord; readonly eCellStandardV: number; readonly spontaneous: boolean; readonly equation: string; readonly explanationVi: string; }>"
+          }
+        ],
+        "analyzeHalogenTrends": [
+          {
+            "signature": "(): HalogenTrendsResult",
+            "returnType": "Readonly<{ readonly kind: \"HalogenTrendsResult\"; } & { readonly elements: readonly HalogenElementRecord[]; readonly oxidizingOrder: readonly HalogenSymbol[]; readonly boilingPointTrendVi: string; readonly oxidizingTrendVi: string; readonly colorTrendVi: string; }>"
+          }
+        ],
+        "evaluateHalogenReaction": [
+          {
+            "signature": "(halogen: HalogenSymbol, target: HalogenReactionTarget): HalogenReactionResult",
+            "returnType": "Readonly<{ readonly kind: \"HalogenReactionResult\"; } & { readonly halogen: HalogenSymbol; readonly target: HalogenReactionTarget; readonly equation: string; readonly condition: string; readonly productNoteVi: string; readonly isDisproportionation: boolean; }>"
+          }
+        ],
+        "predictHalogenDisplacement": [
+          {
+            "signature": "(halogen: HalogenSymbol, halideIon: HalideIon): HalogenDisplacementResult",
+            "returnType": "Readonly<{ readonly kind: \"HalogenDisplacementResult\"; } & { readonly halogen: HalogenSymbol; readonly halideIon: HalideIon; readonly reactsInAqueous: boolean; readonly equation: string; readonly deltaEV: number; readonly observationVi: string; }>"
+          }
+        ],
+        "analyzeHydrogenHalides": [
+          {
+            "signature": "(): HydrogenHalidesAnalysis",
+            "returnType": "Readonly<{ readonly kind: \"HydrogenHalidesAnalysis\"; } & { readonly acids: readonly { readonly formula: \"HF\" | \"HCl\" | \"HBr\" | \"HI\"; readonly boilingPointC: number; readonly pKa: number; readonly bondEnergyKJmol: number; readonly acidStrengthVi: string; readonly specialPropertyVi: string; }[]; readonly boilingPointAnomalyVi: string; readonly acidStrengthTrendVi: string; readonly glassEtchingEquation: string; }>"
+          }
+        ],
+        "evaluateHalideWithConcH2SO4": [
+          {
+            "signature": "(halideIon: HalideIon): HalideConcH2SO4Result",
+            "returnType": "Readonly<{ readonly kind: \"HalideConcH2SO4Result\"; } & { readonly halideIon: HalideIon; readonly isRedox: boolean; readonly sulfurProduct: string; readonly equation: string; readonly observationVi: string; }>"
+          }
+        ],
+        "identifyHalideWithAgNO3": [
+          {
+            "signature": "(halideIon: HalideIon): HalideAgNO3Result",
+            "returnType": "Readonly<{ readonly kind: \"HalideAgNO3Result\"; } & { readonly halideIon: HalideIon; readonly precipitateFormula: string | null; readonly colorVi: string; readonly colorHex: string; readonly ionicEquation: string; readonly solubilityInNH3Vi: string; }>"
+          }
+        ],
+        "HalogenSymbol": [
+          {
+            "signature": "HalogenSymbol"
+          }
+        ],
+        "HalideIon": [
+          {
+            "signature": "HalideIon"
+          }
+        ],
+        "HalogenTrendsResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"HalogenTrendsResult\"; } & { readonly elements: readonly HalogenElementRecord[]; readonly oxidizingOrder: readonly HalogenSymbol[]; readonly boilingPointTrendVi: string; readonly oxidizingTrendVi: string; readonly colorTrendVi: string; }>"
+          }
+        ],
+        "HalogenReactionTarget": [
+          {
+            "signature": "HalogenReactionTarget"
+          }
+        ],
+        "HalogenReactionResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"HalogenReactionResult\"; } & { readonly halogen: HalogenSymbol; readonly target: HalogenReactionTarget; readonly equation: string; readonly condition: string; readonly productNoteVi: string; readonly isDisproportionation: boolean; }>"
+          }
+        ],
+        "HalogenDisplacementResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"HalogenDisplacementResult\"; } & { readonly halogen: HalogenSymbol; readonly halideIon: HalideIon; readonly reactsInAqueous: boolean; readonly equation: string; readonly deltaEV: number; readonly observationVi: string; }>"
+          }
+        ],
+        "HydrogenHalidesAnalysis": [
+          {
+            "signature": "Readonly<{ readonly kind: \"HydrogenHalidesAnalysis\"; } & { readonly acids: readonly { readonly formula: \"HF\" | \"HCl\" | \"HBr\" | \"HI\"; readonly boilingPointC: number; readonly pKa: number; readonly bondEnergyKJmol: number; readonly acidStrengthVi: string; readonly specialPropertyVi: string; }[]; readonly boilingPointAnomalyVi: string; readonly acidStrengthTrendVi: string; readonly glassEtchingEquation: string; }>"
+          }
+        ],
+        "HalideConcH2SO4Result": [
+          {
+            "signature": "Readonly<{ readonly kind: \"HalideConcH2SO4Result\"; } & { readonly halideIon: HalideIon; readonly isRedox: boolean; readonly sulfurProduct: string; readonly equation: string; readonly observationVi: string; }>"
+          }
+        ],
+        "HalideAgNO3Result": [
+          {
+            "signature": "Readonly<{ readonly kind: \"HalideAgNO3Result\"; } & { readonly halideIon: HalideIon; readonly precipitateFormula: string | null; readonly colorVi: string; readonly colorHex: string; readonly ionicEquation: string; readonly solubilityInNH3Vi: string; }>"
+          }
+        ],
+        "analyzeNitrogenMolecule": [
+          {
+            "signature": "(): NitrogenMoleculeAnalysis",
+            "returnType": "Readonly<{ readonly kind: \"NitrogenMoleculeAnalysis\"; } & { readonly formula: \"N2\"; readonly bondOrder: 3; readonly bondEnergyKJmol: 945; readonly bondLengthPm: 109.8; readonly inertnessExplanationVi: string; readonly highTempReactions: readonly { readonly equation: string; readonly roleOfN2: string; readonly condition: string; }[]; }>"
+          }
+        ],
+        "computeHaberBoschEquilibrium": [
+          {
+            "signature": "(input: HaberBoschInput): HaberBoschResult",
+            "returnType": "Readonly<{ readonly kind: \"HaberBoschResult\"; } & { readonly limitingReactant: \"N2\" | \"H2\" | \"stoichiometric\"; readonly maxNh3Moles: number; readonly actualNh3Moles: number; readonly remainingN2Moles: number; readonly remainingH2Moles: number; readonly totalMolesAfter: number; readonly enthalpyReleasedKJ: number; readonly leChatelierAdviceVi: string; }>"
+          }
+        ],
+        "analyzeAmmoniaAndAmmonium": [
+          {
+            "signature": "(): AmmoniaAmmoniumAnalysis",
+            "returnType": "Readonly<{ readonly kind: \"AmmoniaAmmoniumAnalysis\"; } & { readonly geometry: \"Ch\\u00F3p tam gi\\u00E1c (lai h\\u00F3a sp3, g\\u00F3c H-N-H \\u2248 107\\u00B0)\"; readonly basicityEquation: \"NH3 + H2O \\u21CC NH4+ + OH-\"; readonly reducingReactions: readonly string[]; readonly ammoniumTestEquation: \"NH4+ + OH- \\u2192 NH3\\u2191 + H2O (\\u0111un nh\\u1EB9, l\\u00E0m xanh gi\\u1EA5y qu\\u1EF3 \\u1EA9m)\"; readonly thermalDecompositionExamples: readonly string[]; }>"
+          }
+        ],
+        "analyzeNitricAcidReaction": [
+          {
+            "signature": "(reactant: string, condition: Hno3Condition): NitricAcidReactionResult",
+            "returnType": "Readonly<{ readonly kind: \"NitricAcidReactionResult\"; } & { readonly reactant: string; readonly condition: Hno3Condition; readonly reacts: boolean; readonly passivated: boolean; readonly majorGasProduct: string | null; readonly equation: string; readonly noteVi: string; }>"
+          }
+        ],
+        "analyzeEnvironmentalImpact": [
+          {
+            "signature": "(phenomenon: EnvironmentalPhenomenon): EnvironmentalImpactAnalysis",
+            "returnType": "Readonly<{ readonly kind: \"EnvironmentalImpactAnalysis\"; } & { readonly phenomenon: EnvironmentalPhenomenon; readonly titleVi: string; readonly primaryPollutants: readonly string[]; readonly chemicalEquations: readonly string[]; readonly thresholdIndicator: string; readonly mitigationVi: readonly string[]; }>"
+          }
+        ],
+        "analyzeSulfurRedox": [
+          {
+            "signature": "(species: \"S\" | \"SO2\"): SulfurRedoxResult",
+            "returnType": "Readonly<{ readonly kind: \"SulfurRedoxResult\"; } & { readonly species: \"S\" | \"SO2\"; readonly oxidationState: 0 | 4; readonly asOxidizer: readonly { readonly reagent: string; readonly equation: string; readonly productOxidation: number; }[]; readonly asReducer: readonly { readonly reagent: string; readonly equation: string; readonly productOxidation: number; }[]; readonly summaryVi: string; }>"
+          }
+        ],
+        "analyzeSulfuricAcidReaction": [
+          {
+            "signature": "(reactant: string, mode: SulfuricAcidMode): SulfuricAcidReactionResult",
+            "returnType": "Readonly<{ readonly kind: \"SulfuricAcidReactionResult\"; } & { readonly reactant: string; readonly mode: SulfuricAcidMode; readonly reacts: boolean; readonly equation: string; readonly noteVi: string; }>"
+          }
+        ],
+        "identifySulfateWithBa2": [
+          {
+            "signature": "(sulfateMoles: number): SulfateIdentificationResult",
+            "returnType": "Readonly<{ readonly kind: \"SulfateIdentificationResult\"; } & { readonly reagent: \"BaCl2 ho\\u1EB7c Ba(NO3)2 trong m\\u00F4i tr\\u01B0\\u1EDDng acid lo\\u00E3ng\"; readonly ionicEquation: \"Ba2+ + SO4^2- \\u2192 BaSO4\\u2193 (tr\\u1EAFng)\"; readonly precipitateMassGrams: number; readonly sulfateMoles: number; readonly distinguishesFromCarbonateVi: string; }>"
+          }
+        ],
+        "NitrogenMoleculeAnalysis": [
+          {
+            "signature": "Readonly<{ readonly kind: \"NitrogenMoleculeAnalysis\"; } & { readonly formula: \"N2\"; readonly bondOrder: 3; readonly bondEnergyKJmol: 945; readonly bondLengthPm: 109.8; readonly inertnessExplanationVi: string; readonly highTempReactions: readonly { readonly equation: string; readonly roleOfN2: string; readonly condition: string; }[]; }>"
+          }
+        ],
+        "HaberBoschInput": [
+          {
+            "signature": "HaberBoschInput"
+          }
+        ],
+        "HaberBoschResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"HaberBoschResult\"; } & { readonly limitingReactant: \"N2\" | \"H2\" | \"stoichiometric\"; readonly maxNh3Moles: number; readonly actualNh3Moles: number; readonly remainingN2Moles: number; readonly remainingH2Moles: number; readonly totalMolesAfter: number; readonly enthalpyReleasedKJ: number; readonly leChatelierAdviceVi: string; }>"
+          }
+        ],
+        "AmmoniaAmmoniumAnalysis": [
+          {
+            "signature": "Readonly<{ readonly kind: \"AmmoniaAmmoniumAnalysis\"; } & { readonly geometry: \"Ch\\u00F3p tam gi\\u00E1c (lai h\\u00F3a sp3, g\\u00F3c H-N-H \\u2248 107\\u00B0)\"; readonly basicityEquation: \"NH3 + H2O \\u21CC NH4+ + OH-\"; readonly reducingReactions: readonly string[]; readonly ammoniumTestEquation: \"NH4+ + OH- \\u2192 NH3\\u2191 + H2O (\\u0111un nh\\u1EB9, l\\u00E0m xanh gi\\u1EA5y qu\\u1EF3 \\u1EA9m)\"; readonly thermalDecompositionExamples: readonly string[]; }>"
+          }
+        ],
+        "Hno3Condition": [
+          {
+            "signature": "Hno3Condition"
+          }
+        ],
+        "NitricAcidReactionResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"NitricAcidReactionResult\"; } & { readonly reactant: string; readonly condition: Hno3Condition; readonly reacts: boolean; readonly passivated: boolean; readonly majorGasProduct: string | null; readonly equation: string; readonly noteVi: string; }>"
+          }
+        ],
+        "EnvironmentalPhenomenon": [
+          {
+            "signature": "EnvironmentalPhenomenon"
+          }
+        ],
+        "EnvironmentalImpactAnalysis": [
+          {
+            "signature": "Readonly<{ readonly kind: \"EnvironmentalImpactAnalysis\"; } & { readonly phenomenon: EnvironmentalPhenomenon; readonly titleVi: string; readonly primaryPollutants: readonly string[]; readonly chemicalEquations: readonly string[]; readonly thresholdIndicator: string; readonly mitigationVi: readonly string[]; }>"
+          }
+        ],
+        "SulfurRedoxResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"SulfurRedoxResult\"; } & { readonly species: \"S\" | \"SO2\"; readonly oxidationState: 0 | 4; readonly asOxidizer: readonly { readonly reagent: string; readonly equation: string; readonly productOxidation: number; }[]; readonly asReducer: readonly { readonly reagent: string; readonly equation: string; readonly productOxidation: number; }[]; readonly summaryVi: string; }>"
+          }
+        ],
+        "SulfuricAcidMode": [
+          {
+            "signature": "SulfuricAcidMode"
+          }
+        ],
+        "SulfuricAcidReactionResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"SulfuricAcidReactionResult\"; } & { readonly reactant: string; readonly mode: SulfuricAcidMode; readonly reacts: boolean; readonly equation: string; readonly noteVi: string; }>"
+          }
+        ],
+        "SulfateIdentificationResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"SulfateIdentificationResult\"; } & { readonly reagent: \"BaCl2 ho\\u1EB7c Ba(NO3)2 trong m\\u00F4i tr\\u01B0\\u1EDDng acid lo\\u00E3ng\"; readonly ionicEquation: \"Ba2+ + SO4^2- \\u2192 BaSO4\\u2193 (tr\\u1EAFng)\"; readonly precipitateMassGrams: number; readonly sulfateMoles: number; readonly distinguishesFromCarbonateVi: string; }>"
+          }
+        ],
+        "analyzeCrystalLattice": [
+          {
+            "signature": "(lattice: CrystalLatticeType): CrystalLatticeAnalysis",
+            "returnType": "Readonly<{ readonly kind: \"CrystalLatticeAnalysis\"; } & { readonly lattice: CrystalLatticeType; readonly nameVi: string; readonly atomsPerUnitCell: number; readonly coordinationNumber: number; readonly packingEfficiencyPercent: number; readonly voidPercent: number; readonly edgeToRadiusRelation: string; readonly exampleMetals: readonly string[]; readonly metallicBondNoteVi: string; }>"
+          }
+        ],
+        "solveMetalAcidReaction": [
+          {
+            "signature": "(sample: MetalSample, acid: AcidKind): MetalAcidReactionResult",
+            "returnType": "Readonly<{ readonly kind: \"MetalAcidReactionResult\"; } & { readonly metal: string; readonly acid: AcidKind; readonly reacts: boolean; readonly electronsTransferredMol: number; readonly gasFormula: string | null; readonly gasMoles: number; readonly gasVolumeLitersAt25C: number; readonly saltMassGrams: number; readonly equation: string; }>"
+          }
+        ],
+        "solveMetalSaltDisplacement": [
+          {
+            "signature": "(input: MetalSaltDisplacementInput): MetalSaltDisplacementResult",
+            "returnType": "Readonly<{ readonly kind: \"MetalSaltDisplacementResult\"; } & { readonly reacts: boolean; readonly reactedStripMoles: number; readonly depositedMetalMoles: number; readonly massChangeGrams: number; readonly finalStripMassGrams: number; readonly directionVi: string; readonly equation: string; }>"
+          }
+        ],
+        "solveElectronConservation": [
+          {
+            "signature": "(input: ElectronConservationInput): ElectronConservationResult",
+            "returnType": "Readonly<{ readonly kind: \"ElectronConservationResult\"; } & { readonly totalElectronsLostMol: number; readonly electronsAcceptedByOxygenMol: number; readonly netElectronsForAcidMol: number; readonly gasProduct: string; readonly gasMoles: number; readonly gasVolumeLitersAt25C: number; readonly equationSummaryVi: string; }>"
+          }
+        ],
+        "recommendMetalExtraction": [
+          {
+            "signature": "(metalSymbol: string): MetalExtractionRecommendation",
+            "returnType": "Readonly<{ readonly kind: \"MetalExtractionRecommendation\"; } & { readonly metal: string; readonly method: \"molten-electrolysis\" | \"pyrometallurgy\" | \"hydrometallurgy\" | \"aqueous-electrolysis\"; readonly methodNameVi: string; readonly oreOrFeedstock: string; readonly representativeEquation: string; readonly rationaleVi: string; }>"
+          }
+        ],
+        "analyzeAlloy": [
+          {
+            "signature": "(alloy: AlloySpec): AlloyAnalysisResult",
+            "returnType": "Readonly<{ readonly kind: \"AlloyAnalysisResult\"; } & { readonly alloyName: string; readonly classificationVi: string; readonly baseMetal: string; readonly carbonPercent: number | null; readonly keyAdvantagesVi: readonly string[]; }>"
+          }
+        ],
+        "analyzeCorrosionAndProtection": [
+          {
+            "signature": "(input: CorrosionAnalysisInput): CorrosionAnalysisResult",
+            "returnType": "Readonly<{ readonly kind: \"CorrosionAnalysisResult\"; } & { readonly corrosionType: \"chemical\" | \"electrochemical\"; readonly anodeMetal: string; readonly cathodeMaterial: string; readonly anodeHalfReaction: string; readonly cathodeHalfReaction: string; readonly sacrificialProtectionWorks: boolean | null; readonly protectionAdviceVi: string; }>"
+          }
+        ],
+        "CrystalLatticeAnalysis": [
+          {
+            "signature": "Readonly<{ readonly kind: \"CrystalLatticeAnalysis\"; } & { readonly lattice: CrystalLatticeType; readonly nameVi: string; readonly atomsPerUnitCell: number; readonly coordinationNumber: number; readonly packingEfficiencyPercent: number; readonly voidPercent: number; readonly edgeToRadiusRelation: string; readonly exampleMetals: readonly string[]; readonly metallicBondNoteVi: string; }>"
+          }
+        ],
+        "AcidKind": [
+          {
+            "signature": "AcidKind"
+          }
+        ],
+        "MetalAcidReactionResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"MetalAcidReactionResult\"; } & { readonly metal: string; readonly acid: AcidKind; readonly reacts: boolean; readonly electronsTransferredMol: number; readonly gasFormula: string | null; readonly gasMoles: number; readonly gasVolumeLitersAt25C: number; readonly saltMassGrams: number; readonly equation: string; }>"
+          }
+        ],
+        "MetalSaltDisplacementInput": [
+          {
+            "signature": "MetalSaltDisplacementInput"
+          }
+        ],
+        "MetalSaltDisplacementResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"MetalSaltDisplacementResult\"; } & { readonly reacts: boolean; readonly reactedStripMoles: number; readonly depositedMetalMoles: number; readonly massChangeGrams: number; readonly finalStripMassGrams: number; readonly directionVi: string; readonly equation: string; }>"
+          }
+        ],
+        "ElectronConservationInput": [
+          {
+            "signature": "ElectronConservationInput"
+          }
+        ],
+        "ElectronConservationResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"ElectronConservationResult\"; } & { readonly totalElectronsLostMol: number; readonly electronsAcceptedByOxygenMol: number; readonly netElectronsForAcidMol: number; readonly gasProduct: string; readonly gasMoles: number; readonly gasVolumeLitersAt25C: number; readonly equationSummaryVi: string; }>"
+          }
+        ],
+        "MetalExtractionRecommendation": [
+          {
+            "signature": "Readonly<{ readonly kind: \"MetalExtractionRecommendation\"; } & { readonly metal: string; readonly method: \"molten-electrolysis\" | \"pyrometallurgy\" | \"hydrometallurgy\" | \"aqueous-electrolysis\"; readonly methodNameVi: string; readonly oreOrFeedstock: string; readonly representativeEquation: string; readonly rationaleVi: string; }>"
+          }
+        ],
+        "AlloyAnalysisResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"AlloyAnalysisResult\"; } & { readonly alloyName: string; readonly classificationVi: string; readonly baseMetal: string; readonly carbonPercent: number | null; readonly keyAdvantagesVi: readonly string[]; }>"
+          }
+        ],
+        "CorrosionAnalysisInput": [
+          {
+            "signature": "CorrosionAnalysisInput"
+          }
+        ],
+        "CorrosionAnalysisResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"CorrosionAnalysisResult\"; } & { readonly corrosionType: \"chemical\" | \"electrochemical\"; readonly anodeMetal: string; readonly cathodeMaterial: string; readonly anodeHalfReaction: string; readonly cathodeHalfReaction: string; readonly sacrificialProtectionWorks: boolean | null; readonly protectionAdviceVi: string; }>"
+          }
+        ],
+        "analyzeGroupIA_IIATrends": [
+          {
+            "signature": "(group: \"IA\" | \"IIA\"): GroupIAIIATrendsResult",
+            "returnType": "Readonly<{ readonly kind: \"GroupIAIIATrendsResult\"; } & { readonly group: \"IA\" | \"IIA\"; readonly elements: readonly { readonly symbol: string; readonly name: string; readonly meltingPointC: number; readonly densityGcm3: number; readonly standardPotentialV: number; readonly waterReactionVi: string; readonly flameColorVi: string; }[]; readonly keyTrendsVi: string; }>"
+          }
+        ],
+        "analyzeSolvayProcess": [
+          {
+            "signature": "(targetNa2CO3MassKg: number, efficiencyPercent?: number): SolvayProcessResult",
+            "returnType": "Readonly<{ readonly kind: \"SolvayProcessResult\"; } & { readonly rawMaterials: readonly string[]; readonly steps: readonly { readonly step: number; readonly nameVi: string; readonly equation: string; }[]; readonly targetNa2CO3MassKg: number; readonly requiredNaClMassKg: number; readonly requiredCaCO3MassKg: number; readonly recycledReagents: readonly string[]; }>"
+          }
+        ],
+        "solveCo2IntoAlkali": [
+          {
+            "signature": "(input: Co2IntoAlkaliInput): Co2IntoAlkaliResult",
+            "returnType": "Readonly<{ readonly kind: \"Co2IntoAlkaliResult\"; } & { readonly co2Moles: number; readonly totalOHMoles: number; readonly alkalineEarthMoles: number; readonly ratioOHtoCO2: number; readonly carbonateMoles: number; readonly bicarbonateMoles: number; readonly precipitateFormula: \"CaCO3\" | \"BaCO3\" | null; readonly precipitateMoles: number; readonly precipitateMassGrams: number; readonly regimeVi: string; readonly vertices: readonly { readonly nCO2: number; readonly nPrecipitate: number; readonly label: string; }[]; }>"
+          }
+        ],
+        "solveCarbonateThermolysis": [
+          {
+            "signature": "(salt: CarbonateSaltFormula, massGrams: number): CarbonateThermolysisResult",
+            "returnType": "Readonly<{ readonly kind: \"CarbonateThermolysisResult\"; } & { readonly salt: CarbonateSaltFormula; readonly decomposesOnHeating: boolean; readonly equation: string; readonly solidResidueFormula: string; readonly solidResidueMassGrams: number; readonly co2ReleasedMoles: number; readonly co2VolumeLitersAt25C: number; readonly massLossGrams: number; }>"
+          }
+        ],
+        "classifyHardWater": [
+          {
+            "signature": "(sample: HardWaterSample): HardWaterClassification",
+            "returnType": "Readonly<{ readonly kind: \"HardWaterClassification\"; } & { readonly sampleId: string; readonly hardnessType: HardWaterType; readonly hardnessTypeVi: string; readonly totalHardnessMmolL: number; readonly temporaryHardnessMmolL: number; readonly permanentHardnessMmolL: number; readonly effectsVi: readonly string[]; readonly chargeBalanced: boolean; }>"
+          }
+        ],
+        "computeWaterSoftening": [
+          {
+            "signature": "(sample: HardWaterSample, method: WaterSofteningMethod): WaterSofteningResult",
+            "returnType": "Readonly<{ readonly kind: \"WaterSofteningResult\"; } & { readonly method: WaterSofteningMethod; readonly effectiveForSample: boolean; readonly reagentMolesRequired: number; readonly reagentMassGrams: number; readonly precipitateFormedMoles: number; readonly ionicEquation: string; readonly noteVi: string; }>"
+          }
+        ],
+        "GroupIAIIATrendsResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"GroupIAIIATrendsResult\"; } & { readonly group: \"IA\" | \"IIA\"; readonly elements: readonly { readonly symbol: string; readonly name: string; readonly meltingPointC: number; readonly densityGcm3: number; readonly standardPotentialV: number; readonly waterReactionVi: string; readonly flameColorVi: string; }[]; readonly keyTrendsVi: string; }>"
+          }
+        ],
+        "SolvayProcessResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"SolvayProcessResult\"; } & { readonly rawMaterials: readonly string[]; readonly steps: readonly { readonly step: number; readonly nameVi: string; readonly equation: string; }[]; readonly targetNa2CO3MassKg: number; readonly requiredNaClMassKg: number; readonly requiredCaCO3MassKg: number; readonly recycledReagents: readonly string[]; }>"
+          }
+        ],
+        "Co2IntoAlkaliInput": [
+          {
+            "signature": "Co2IntoAlkaliInput"
+          }
+        ],
+        "Co2IntoAlkaliResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"Co2IntoAlkaliResult\"; } & { readonly co2Moles: number; readonly totalOHMoles: number; readonly alkalineEarthMoles: number; readonly ratioOHtoCO2: number; readonly carbonateMoles: number; readonly bicarbonateMoles: number; readonly precipitateFormula: \"CaCO3\" | \"BaCO3\" | null; readonly precipitateMoles: number; readonly precipitateMassGrams: number; readonly regimeVi: string; readonly vertices: readonly { readonly nCO2: number; readonly nPrecipitate: number; readonly label: string; }[]; }>"
+          }
+        ],
+        "CarbonateSaltFormula": [
+          {
+            "signature": "CarbonateSaltFormula"
+          }
+        ],
+        "CarbonateThermolysisResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"CarbonateThermolysisResult\"; } & { readonly salt: CarbonateSaltFormula; readonly decomposesOnHeating: boolean; readonly equation: string; readonly solidResidueFormula: string; readonly solidResidueMassGrams: number; readonly co2ReleasedMoles: number; readonly co2VolumeLitersAt25C: number; readonly massLossGrams: number; }>"
+          }
+        ],
+        "HardWaterType": [
+          {
+            "signature": "HardWaterType"
+          }
+        ],
+        "HardWaterClassification": [
+          {
+            "signature": "Readonly<{ readonly kind: \"HardWaterClassification\"; } & { readonly sampleId: string; readonly hardnessType: HardWaterType; readonly hardnessTypeVi: string; readonly totalHardnessMmolL: number; readonly temporaryHardnessMmolL: number; readonly permanentHardnessMmolL: number; readonly effectsVi: readonly string[]; readonly chargeBalanced: boolean; }>"
+          }
+        ],
+        "WaterSofteningMethod": [
+          {
+            "signature": "WaterSofteningMethod"
+          }
+        ],
+        "WaterSofteningResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"WaterSofteningResult\"; } & { readonly method: WaterSofteningMethod; readonly effectiveForSample: boolean; readonly reagentMolesRequired: number; readonly reagentMassGrams: number; readonly precipitateFormedMoles: number; readonly ionicEquation: string; readonly noteVi: string; }>"
+          }
+        ],
+        "analyzeTransitionMetal": [
+          {
+            "signature": "(symbolOrZ: string | number): TransitionMetalAnalysis",
+            "returnType": "Readonly<{ readonly kind: \"TransitionMetalAnalysis\"; } & { readonly record: TransitionMetalRecord; readonly unpairedElectronsNeutral: number; readonly isTrueTransitionElement: boolean; readonly characteristicNoteVi: string; }>"
+          }
+        ],
+        "solvePermanganateTitration": [
+          {
+            "signature": "(input: PermanganateTitrationInput): PermanganateTitrationResult",
+            "returnType": "Readonly<{ readonly kind: \"PermanganateTitrationResult\"; } & { readonly ionicEquation: \"5Fe2+ + MnO4- + 8H+ \\u2192 5Fe3+ + Mn2+ + 4H2O\"; readonly kmno4Moles: number; readonly fe2Moles: number; readonly fe2Molarity: number; readonly feSO4MassGramsInSample: number; readonly hPlusMinimumMoles: number; readonly endpointIndicatorVi: string; }>"
+          }
+        ],
+        "analyzeCoordinationComplex": [
+          {
+            "signature": "(complex: CoordinationComplex): CoordinationComplexAnalysis",
+            "returnType": "Readonly<{ readonly kind: \"CoordinationComplexAnalysis\"; } & { readonly formula: string; readonly centralAtom: string; readonly centralOxidationState: number; readonly coordinationNumber: 2 | 4 | 6; readonly geometry: CoordinationComplex[\"geometry\"]; readonly geometryVi: string; readonly bondAnglesDeg: readonly number[]; readonly totalLigandCount: number; readonly ligandSummary: readonly string[]; readonly netCharge: number; readonly colorVi: string; }>"
+          }
+        ],
+        "predictLigandSubstitution": [
+          {
+            "signature": "(preset: LigandSubstitutionPreset): LigandSubstitutionResult",
+            "returnType": "Readonly<{ readonly kind: \"LigandSubstitutionResult\"; } & { readonly preset: LigandSubstitutionPreset; readonly reactantComplex: CoordinationComplex; readonly productComplex: CoordinationComplex; readonly incomingLigand: string; readonly equation: string; readonly colorShiftVi: string; readonly beforeHex: string; readonly afterHex: string; }>"
+          }
+        ],
+        "TransitionMetalAnalysis": [
+          {
+            "signature": "Readonly<{ readonly kind: \"TransitionMetalAnalysis\"; } & { readonly record: TransitionMetalRecord; readonly unpairedElectronsNeutral: number; readonly isTrueTransitionElement: boolean; readonly characteristicNoteVi: string; }>"
+          }
+        ],
+        "PermanganateTitrationInput": [
+          {
+            "signature": "PermanganateTitrationInput"
+          }
+        ],
+        "PermanganateTitrationResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"PermanganateTitrationResult\"; } & { readonly ionicEquation: \"5Fe2+ + MnO4- + 8H+ \\u2192 5Fe3+ + Mn2+ + 4H2O\"; readonly kmno4Moles: number; readonly fe2Moles: number; readonly fe2Molarity: number; readonly feSO4MassGramsInSample: number; readonly hPlusMinimumMoles: number; readonly endpointIndicatorVi: string; }>"
+          }
+        ],
+        "CoordinationComplexAnalysis": [
+          {
+            "signature": "Readonly<{ readonly kind: \"CoordinationComplexAnalysis\"; } & { readonly formula: string; readonly centralAtom: string; readonly centralOxidationState: number; readonly coordinationNumber: 2 | 4 | 6; readonly geometry: CoordinationComplex[\"geometry\"]; readonly geometryVi: string; readonly bondAnglesDeg: readonly number[]; readonly totalLigandCount: number; readonly ligandSummary: readonly string[]; readonly netCharge: number; readonly colorVi: string; }>"
+          }
+        ],
+        "LigandSubstitutionPreset": [
+          {
+            "signature": "LigandSubstitutionPreset"
+          }
+        ],
+        "LigandSubstitutionResult": [
+          {
+            "signature": "Readonly<{ readonly kind: \"LigandSubstitutionResult\"; } & { readonly preset: LigandSubstitutionPreset; readonly reactantComplex: CoordinationComplex; readonly productComplex: CoordinationComplex; readonly incomingLigand: string; readonly equation: string; readonly colorShiftVi: string; readonly beforeHex: string; readonly afterHex: string; }>"
+          }
+        ]
+      }
+    },
+    "./ir": {
+      "declaration": "dist/ir/index.d.ts",
+      "symbols": [
+        "fitViewport",
+        "toViewportPoint",
+        "niceTicks",
+        "axesLayer",
+        "legendLayer",
+        "createSceneBuilder",
+        "buildScene",
+        "getSceneLatexLabels",
+        "hitTestScene",
+        "buildCrystalLatticeScene",
+        "buildComplexGeometryScene",
+        "buildElectrochemicalCorrosionScene",
+        "buildMetalExtractionScene",
+        "buildCo2PrecipitateScene",
+        "buildTitrationCurveScene",
+        "buildConversionChainScene",
+        "PackageId",
+        "SceneIR",
+        "SceneViewport",
+        "SceneLayer",
+        "SceneLayerBase",
+        "SceneMetadataValue",
+        "SceneBuilder"
+      ],
+      "symbolKinds": {
+        "fitViewport": "function",
+        "toViewportPoint": "function",
+        "niceTicks": "function",
+        "axesLayer": "function",
+        "legendLayer": "function",
+        "createSceneBuilder": "function",
+        "buildScene": "function",
+        "getSceneLatexLabels": "function",
+        "hitTestScene": "function",
+        "buildCrystalLatticeScene": "function",
+        "buildComplexGeometryScene": "function",
+        "buildElectrochemicalCorrosionScene": "function",
+        "buildMetalExtractionScene": "function",
+        "buildCo2PrecipitateScene": "function",
+        "buildTitrationCurveScene": "function",
+        "buildConversionChainScene": "function",
+        "PackageId": "type",
+        "SceneIR": "type",
+        "SceneViewport": "type",
+        "SceneLayer": "type",
+        "SceneLayerBase": "type",
+        "SceneMetadataValue": "type",
+        "SceneBuilder": "type"
+      },
+      "signatures": {
+        "fitViewport": [
+          {
+            "signature": "(bounds: Bounds2D, options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly padding?: Partial<Viewport[\"padding\"]> | undefined; }): Viewport",
+            "returnType": "Viewport"
+          }
+        ],
+        "toViewportPoint": [
+          {
+            "signature": "(point: Point2D, viewport: Viewport): Point2D",
+            "returnType": "Point2D"
+          }
+        ],
+        "niceTicks": [
+          {
+            "signature": "(min: number, max: number, targetCount?: number): readonly number[]",
+            "returnType": "readonly number[]"
+          }
+        ],
+        "axesLayer": [
+          {
+            "signature": "(viewport: Viewport, themeId?: ThemeId, options?: { readonly grid?: boolean | undefined; readonly xLabel?: string | undefined; readonly yLabel?: string | undefined; readonly xLatex?: string | undefined; readonly yLatex?: string | undefined; }): SceneLayer",
+            "returnType": "SceneLayer"
+          }
+        ],
+        "legendLayer": [
+          {
+            "signature": "(entries: readonly { readonly label: string; readonly color: string; readonly latex?: string | undefined; }[], viewport: Viewport, themeId?: ThemeId): SceneLayer",
+            "returnType": "SceneLayer"
+          }
+        ],
+        "createSceneBuilder": [
+          {
+            "signature": "(options?: SceneBuilderOptions): SceneBuilder",
+            "returnType": "SceneBuilder"
+          }
+        ],
+        "buildScene": [
+          {
+            "signature": "(layers: readonly SceneLayer[], options?: { readonly width?: number | undefined; readonly height?: number | undefined; readonly theme?: ThemeId | undefined; readonly bounds?: Bounds2D | undefined; readonly padding?: Partial<Viewport[\"padding\"]> | undefined; readonly title?: string | undefined; readonly meta?: Readonly<Record<string, unknown>> | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "getSceneLatexLabels": [
+          {
+            "signature": "(scene: SceneIR): readonly LatexLabel[]",
+            "returnType": "readonly LatexLabel[]"
+          }
+        ],
+        "hitTestScene": [
+          {
+            "signature": "(scene: SceneIR, pixelPoint: Point2D, tolerancePx?: number): HitTestResult | null",
+            "returnType": "HitTestResult | null"
+          }
+        ],
+        "buildCrystalLatticeScene": [
+          {
+            "signature": "(lattice: CrystalLatticeType, options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildComplexGeometryScene": [
+          {
+            "signature": "(complex: CoordinationComplex, options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildElectrochemicalCorrosionScene": [
+          {
+            "signature": "(options?: { readonly theme?: ThemeId | undefined; readonly environment?: \"moist-air\" | \"acid-solution\" | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildMetalExtractionScene": [
+          {
+            "signature": "(method: \"pyrometallurgy\" | \"molten-electrolysis\" | \"hydrometallurgy\", metal: string, options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildCo2PrecipitateScene": [
+          {
+            "signature": "(input: Co2IntoAlkaliInput, options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildTitrationCurveScene": [
+          {
+            "signature": "(input: PermanganateTitrationInput, options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "buildConversionChainScene": [
+          {
+            "signature": "(family: \"nitrogen\" | \"sulfur\" | \"halogen\", options?: { readonly theme?: ThemeId | undefined; readonly width?: number | undefined; readonly height?: number | undefined; }): SceneIR",
+            "returnType": "SceneIR"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "PackageId"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneBuilder": [
+          {
+            "signature": "SceneBuilder"
+          }
+        ]
+      }
+    },
+    "./svg": {
+      "declaration": "dist/drivers/svg/index.d.ts",
+      "symbols": [
+        "renderSvg",
+        "SvgRenderOptions",
+        "RenderOptions",
+        "SvgDriver"
+      ],
+      "symbolKinds": {
+        "renderSvg": "function",
+        "SvgRenderOptions": "type",
+        "RenderOptions": "type",
+        "SvgDriver": "class"
+      },
+      "signatures": {
+        "renderSvg": [
+          {
+            "signature": "(scene: SceneIR, options?: SvgRenderOptions): string",
+            "returnType": "string"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgDriver": [
+          {
+            "signature": "typeof SvgDriver"
+          }
+        ]
+      }
+    },
+    "./canvas": {
+      "declaration": "dist/drivers/canvas/index.d.ts",
+      "symbols": [
+        "renderCanvas",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "CanvasLike",
+        "Canvas2DContextLike",
+        "RenderOptions",
+        "CanvasDriver"
+      ],
+      "symbolKinds": {
+        "renderCanvas": "function",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "CanvasLike": "type",
+        "Canvas2DContextLike": "type",
+        "RenderOptions": "type",
+        "CanvasDriver": "class"
+      },
+      "signatures": {
+        "renderCanvas": [
+          {
+            "signature": "(scene: SceneIR, target: CanvasLike | Canvas2DContextLike, options?: CanvasRenderOptions): CanvasRenderSummary",
+            "returnType": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "CanvasDriver": [
+          {
+            "signature": "typeof CanvasDriver"
+          }
+        ]
+      }
+    },
+    "./themes": {
+      "declaration": "dist/themes/index.d.ts",
+      "symbols": [
+        "relativeLuminance",
+        "contrastRatio",
+        "isWcagAA",
+        "getTheme",
+        "defineTheme",
+        "resolveTheme",
+        "withTheme",
+        "resolveContrastSafeColor",
+        "toThemeCssVars",
+        "listThemes",
+        "THEME_IDS",
+        "THEMES"
+      ],
+      "symbolKinds": {
+        "relativeLuminance": "function",
+        "contrastRatio": "function",
+        "isWcagAA": "function",
+        "getTheme": "function",
+        "defineTheme": "function",
+        "resolveTheme": "function",
+        "withTheme": "function",
+        "resolveContrastSafeColor": "function",
+        "toThemeCssVars": "function",
+        "listThemes": "function",
+        "THEME_IDS": "const",
+        "THEMES": "const"
+      },
+      "signatures": {
+        "relativeLuminance": [
+          {
+            "signature": "(hexColor: string): number",
+            "returnType": "number"
+          }
+        ],
+        "contrastRatio": [
+          {
+            "signature": "(foregroundHex: string, backgroundHex: string): number",
+            "returnType": "number"
+          }
+        ],
+        "isWcagAA": [
+          {
+            "signature": "(foregroundHex: string, backgroundHex: string, largeText?: boolean): boolean",
+            "returnType": "boolean"
+          }
+        ],
+        "getTheme": [
+          {
+            "signature": "(id: ThemeId | string): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "defineTheme": [
+          {
+            "signature": "(id: string, spec: ThemeSpec): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "resolveTheme": [
+          {
+            "signature": "(idOrSpec?: ThemeId | ThemeSpec | string, overrides?: Partial<Omit<ThemeSpec, \"slots\">> & { readonly slots?: Partial<ThemeSpec[\"slots\"]>; }): ThemeSpec",
+            "returnType": "ThemeSpec"
+          }
+        ],
+        "withTheme": [
+          {
+            "signature": "<T>(themeOrId: ThemeId | ThemeSpec | string, fn: (active: ThemeSpec) => T): T",
+            "returnType": "T"
+          }
+        ],
+        "resolveContrastSafeColor": [
+          {
+            "signature": "(preferred: string, fallback: string, background: string, minRatio?: number): string",
+            "returnType": "string"
+          }
+        ],
+        "toThemeCssVars": [
+          {
+            "signature": "(themeOrId?: ThemeId | ThemeSpec | string): Readonly<Record<string, string>>",
+            "returnType": "Readonly<Record<string, string>>"
+          }
+        ],
+        "listThemes": [
+          {
+            "signature": "(mode?: \"light\" | \"dark\"): readonly ThemeSpec[]",
+            "returnType": "readonly ThemeSpec[]"
+          }
+        ],
+        "THEME_IDS": [
+          {
+            "signature": "readonly ThemeId[]"
+          }
+        ],
+        "THEMES": [
+          {
+            "signature": "Readonly<Record<ThemeId, ThemeSpec>>"
+          }
+        ]
+      }
+    },
+    "./errors": {
+      "declaration": "dist/errors/index.d.ts",
+      "symbols": [
+        "isFastInorganicChemistryError",
+        "isFastInorganicChemistryErrorCode",
+        "FASTINORGANICCHEMISTRY_ERROR_CODES",
+        "FastInorganicChemistryError"
+      ],
+      "symbolKinds": {
+        "isFastInorganicChemistryError": "function",
+        "isFastInorganicChemistryErrorCode": "function",
+        "FASTINORGANICCHEMISTRY_ERROR_CODES": "const",
+        "FastInorganicChemistryError": "class"
+      },
+      "signatures": {
+        "isFastInorganicChemistryError": [
+          {
+            "signature": "(value: unknown): value is FastInorganicChemistryError",
+            "returnType": "boolean"
+          }
+        ],
+        "isFastInorganicChemistryErrorCode": [
+          {
+            "signature": "(value: unknown): value is ErrorCode",
+            "returnType": "boolean"
+          }
+        ],
+        "FASTINORGANICCHEMISTRY_ERROR_CODES": [
+          {
+            "signature": "readonly [\"INVALID_OPTION\", \"INVALID_SCENE\", \"SCHEMA_VERSION_UNSUPPORTED\", \"PACKAGE_ID_MISMATCH\", \"INVALID_CANVAS_TARGET\", \"UNSUPPORTED_LAYER\", \"RENDER_FAILED\", \"INVALID_ID\", \"MISSING_FIELD\", \"NOT_FOUND\", \"DUPLICATE_ID\", \"WRONG_KIND\", \"INVALID_INPUT\", \"PARSE_ERROR\", \"COMPUTATION_FAILED\", \"LIMIT_EXCEEDED\", \"ABORTED\", \"IO_ERROR\"]"
+          }
+        ],
+        "FastInorganicChemistryError": [
+          {
+            "signature": "typeof FastInorganicChemistryError"
+          }
+        ]
+      }
+    },
+    "./serialization": {
+      "declaration": "dist/serialization/index.d.ts",
+      "symbols": [
+        "encodeJson",
+        "decodeJson",
+        "toTable",
+        "toCsv"
+      ],
+      "symbolKinds": {
+        "encodeJson": "function",
+        "decodeJson": "function",
+        "toTable": "function",
+        "toCsv": "function"
+      },
+      "signatures": {
+        "encodeJson": [
+          {
+            "signature": "<T>(target: T): string",
+            "returnType": "string"
+          }
+        ],
+        "decodeJson": [
+          {
+            "signature": "<T = unknown>(json: string): T",
+            "returnType": "T"
+          }
+        ],
+        "toTable": [
+          {
+            "signature": "(rows: readonly Readonly<Record<string, unknown>>[], columns?: readonly DataTableColumn[], title?: string): DataTable",
+            "returnType": "DataTable"
+          }
+        ],
+        "toCsv": [
+          {
+            "signature": "(source: DataTable | readonly Readonly<Record<string, unknown>>[]): string",
+            "returnType": "string"
+          }
+        ]
+      }
+    },
+    "./types": {
+      "declaration": "dist/types/index.d.ts",
+      "symbols": [
+        "Identifier",
+        "Locale",
+        "AngleUnit",
+        "BaseEntity",
+        "Payload",
+        "MathValue",
+        "BigRat",
+        "GlobalSetupOptions",
+        "FastInorganicChemistryContext",
+        "ErrorCode",
+        "ErrorDetails",
+        "ThemeId",
+        "ThemeMode",
+        "ThemeMeta",
+        "ThemeSlots",
+        "ThemeSpec",
+        "PhysicalState",
+        "SubstanceCategory",
+        "SolubilityClass",
+        "InorganicSubstance",
+        "CrystalLatticeType",
+        "MetalSample",
+        "AlloyComponent",
+        "AlloySpec",
+        "HardWaterSample",
+        "ComplexGeometry",
+        "LigandSpec",
+        "CoordinationComplex",
+        "FlameColorRecord",
+        "ElectrodePotentialRecord",
+        "HalogenElementRecord",
+        "TransitionMetalRecord",
+        "Point2D",
+        "Bounds2D",
+        "Viewport",
+        "StrokeDash",
+        "BasePrimitive",
+        "LinePrimitive",
+        "PolylinePrimitive",
+        "PolygonPrimitive",
+        "CirclePrimitive",
+        "EllipsePrimitive",
+        "RectPrimitive",
+        "ArrowPrimitive",
+        "TextPrimitive",
+        "PathPrimitive",
+        "ScenePrimitive",
+        "SceneLayer",
+        "LatexLabel",
+        "PackageId",
+        "SceneViewport",
+        "SceneMetadataValue",
+        "SceneLayerBase",
+        "SceneIR",
+        "SceneBuilderOptions",
+        "RenderOptions",
+        "SvgRenderOptions",
+        "CanvasRenderOptions",
+        "CanvasRenderSummary",
+        "Canvas2DContextLike",
+        "HitTestResult",
+        "DataTableColumn",
+        "DataTable",
+        "SerializedEnvelope",
+        "CanvasLike"
+      ],
+      "symbolKinds": {
+        "Identifier": "type",
+        "Locale": "type",
+        "AngleUnit": "type",
+        "BaseEntity": "type",
+        "Payload": "type",
+        "MathValue": "type",
+        "BigRat": "type",
+        "GlobalSetupOptions": "type",
+        "FastInorganicChemistryContext": "type",
+        "ErrorCode": "type",
+        "ErrorDetails": "type",
+        "ThemeId": "type",
+        "ThemeMode": "type",
+        "ThemeMeta": "type",
+        "ThemeSlots": "type",
+        "ThemeSpec": "type",
+        "PhysicalState": "type",
+        "SubstanceCategory": "type",
+        "SolubilityClass": "type",
+        "InorganicSubstance": "type",
+        "CrystalLatticeType": "type",
+        "MetalSample": "type",
+        "AlloyComponent": "type",
+        "AlloySpec": "type",
+        "HardWaterSample": "type",
+        "ComplexGeometry": "type",
+        "LigandSpec": "type",
+        "CoordinationComplex": "type",
+        "FlameColorRecord": "type",
+        "ElectrodePotentialRecord": "type",
+        "HalogenElementRecord": "type",
+        "TransitionMetalRecord": "type",
+        "Point2D": "type",
+        "Bounds2D": "type",
+        "Viewport": "type",
+        "StrokeDash": "type",
+        "BasePrimitive": "type",
+        "LinePrimitive": "type",
+        "PolylinePrimitive": "type",
+        "PolygonPrimitive": "type",
+        "CirclePrimitive": "type",
+        "EllipsePrimitive": "type",
+        "RectPrimitive": "type",
+        "ArrowPrimitive": "type",
+        "TextPrimitive": "type",
+        "PathPrimitive": "type",
+        "ScenePrimitive": "type",
+        "SceneLayer": "type",
+        "LatexLabel": "type",
+        "PackageId": "type",
+        "SceneViewport": "type",
+        "SceneMetadataValue": "type",
+        "SceneLayerBase": "type",
+        "SceneIR": "type",
+        "SceneBuilderOptions": "type",
+        "RenderOptions": "type",
+        "SvgRenderOptions": "type",
+        "CanvasRenderOptions": "type",
+        "CanvasRenderSummary": "type",
+        "Canvas2DContextLike": "type",
+        "HitTestResult": "type",
+        "DataTableColumn": "type",
+        "DataTable": "type",
+        "SerializedEnvelope": "type",
+        "CanvasLike": "type"
+      },
+      "signatures": {
+        "Identifier": [
+          {
+            "signature": "string"
+          }
+        ],
+        "Locale": [
+          {
+            "signature": "Locale"
+          }
+        ],
+        "AngleUnit": [
+          {
+            "signature": "AngleUnit"
+          }
+        ],
+        "BaseEntity": [
+          {
+            "signature": "BaseEntity<K>"
+          }
+        ],
+        "Payload": [
+          {
+            "signature": "Readonly<{ readonly kind: K; } & T>"
+          }
+        ],
+        "MathValue": [
+          {
+            "signature": "MathValue"
+          }
+        ],
+        "BigRat": [
+          {
+            "signature": "BigRat"
+          }
+        ],
+        "GlobalSetupOptions": [
+          {
+            "signature": "GlobalSetupOptions"
+          }
+        ],
+        "FastInorganicChemistryContext": [
+          {
+            "signature": "FastInorganicChemistryContext"
+          }
+        ],
+        "ErrorCode": [
+          {
+            "signature": "ErrorCode"
+          }
+        ],
+        "ErrorDetails": [
+          {
+            "signature": "ErrorDetails"
+          }
+        ],
+        "ThemeId": [
+          {
+            "signature": "ThemeId"
+          }
+        ],
+        "ThemeMode": [
+          {
+            "signature": "ThemeMode"
+          }
+        ],
+        "ThemeMeta": [
+          {
+            "signature": "ThemeMeta"
+          }
+        ],
+        "ThemeSlots": [
+          {
+            "signature": "ThemeSlots"
+          }
+        ],
+        "ThemeSpec": [
+          {
+            "signature": "ThemeSpec"
+          }
+        ],
+        "PhysicalState": [
+          {
+            "signature": "PhysicalState"
+          }
+        ],
+        "SubstanceCategory": [
+          {
+            "signature": "SubstanceCategory"
+          }
+        ],
+        "SolubilityClass": [
+          {
+            "signature": "SolubilityClass"
+          }
+        ],
+        "InorganicSubstance": [
+          {
+            "signature": "InorganicSubstance"
+          }
+        ],
+        "CrystalLatticeType": [
+          {
+            "signature": "CrystalLatticeType"
+          }
+        ],
+        "MetalSample": [
+          {
+            "signature": "MetalSample"
+          }
+        ],
+        "AlloyComponent": [
+          {
+            "signature": "AlloyComponent"
+          }
+        ],
+        "AlloySpec": [
+          {
+            "signature": "AlloySpec"
+          }
+        ],
+        "HardWaterSample": [
+          {
+            "signature": "HardWaterSample"
+          }
+        ],
+        "ComplexGeometry": [
+          {
+            "signature": "ComplexGeometry"
+          }
+        ],
+        "LigandSpec": [
+          {
+            "signature": "LigandSpec"
+          }
+        ],
+        "CoordinationComplex": [
+          {
+            "signature": "CoordinationComplex"
+          }
+        ],
+        "FlameColorRecord": [
+          {
+            "signature": "FlameColorRecord"
+          }
+        ],
+        "ElectrodePotentialRecord": [
+          {
+            "signature": "ElectrodePotentialRecord"
+          }
+        ],
+        "HalogenElementRecord": [
+          {
+            "signature": "HalogenElementRecord"
+          }
+        ],
+        "TransitionMetalRecord": [
+          {
+            "signature": "TransitionMetalRecord"
+          }
+        ],
+        "Point2D": [
+          {
+            "signature": "Point2D"
+          }
+        ],
+        "Bounds2D": [
+          {
+            "signature": "Bounds2D"
+          }
+        ],
+        "Viewport": [
+          {
+            "signature": "Viewport"
+          }
+        ],
+        "StrokeDash": [
+          {
+            "signature": "StrokeDash"
+          }
+        ],
+        "BasePrimitive": [
+          {
+            "signature": "BasePrimitive"
+          }
+        ],
+        "LinePrimitive": [
+          {
+            "signature": "LinePrimitive"
+          }
+        ],
+        "PolylinePrimitive": [
+          {
+            "signature": "PolylinePrimitive"
+          }
+        ],
+        "PolygonPrimitive": [
+          {
+            "signature": "PolygonPrimitive"
+          }
+        ],
+        "CirclePrimitive": [
+          {
+            "signature": "CirclePrimitive"
+          }
+        ],
+        "EllipsePrimitive": [
+          {
+            "signature": "EllipsePrimitive"
+          }
+        ],
+        "RectPrimitive": [
+          {
+            "signature": "RectPrimitive"
+          }
+        ],
+        "ArrowPrimitive": [
+          {
+            "signature": "ArrowPrimitive"
+          }
+        ],
+        "TextPrimitive": [
+          {
+            "signature": "TextPrimitive"
+          }
+        ],
+        "PathPrimitive": [
+          {
+            "signature": "PathPrimitive"
+          }
+        ],
+        "ScenePrimitive": [
+          {
+            "signature": "ScenePrimitive"
+          }
+        ],
+        "SceneLayer": [
+          {
+            "signature": "SceneLayer"
+          }
+        ],
+        "LatexLabel": [
+          {
+            "signature": "LatexLabel"
+          }
+        ],
+        "PackageId": [
+          {
+            "signature": "PackageId"
+          }
+        ],
+        "SceneViewport": [
+          {
+            "signature": "SceneViewport"
+          }
+        ],
+        "SceneMetadataValue": [
+          {
+            "signature": "SceneMetadataValue"
+          }
+        ],
+        "SceneLayerBase": [
+          {
+            "signature": "SceneLayerBase"
+          }
+        ],
+        "SceneIR": [
+          {
+            "signature": "SceneIR"
+          }
+        ],
+        "SceneBuilderOptions": [
+          {
+            "signature": "SceneBuilderOptions"
+          }
+        ],
+        "RenderOptions": [
+          {
+            "signature": "RenderOptions"
+          }
+        ],
+        "SvgRenderOptions": [
+          {
+            "signature": "SvgRenderOptions"
+          }
+        ],
+        "CanvasRenderOptions": [
+          {
+            "signature": "CanvasRenderOptions"
+          }
+        ],
+        "CanvasRenderSummary": [
+          {
+            "signature": "CanvasRenderSummary"
+          }
+        ],
+        "Canvas2DContextLike": [
+          {
+            "signature": "Canvas2DContextLike"
+          }
+        ],
+        "HitTestResult": [
+          {
+            "signature": "HitTestResult"
+          }
+        ],
+        "DataTableColumn": [
+          {
+            "signature": "DataTableColumn"
+          }
+        ],
+        "DataTable": [
+          {
+            "signature": "DataTable"
+          }
+        ],
+        "SerializedEnvelope": [
+          {
+            "signature": "SerializedEnvelope<T>"
+          }
+        ],
+        "CanvasLike": [
+          {
+            "signature": "CanvasLike"
+          }
+        ]
+      }
+    }
+  }
+}

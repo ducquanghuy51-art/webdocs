@@ -1,0 +1,47 @@
+// Facade for Math & Statistics Compute Engines (fastcalc, fastgeo, fastgraph, faststats)
+export {
+  fromFastCalcVariation,
+  fromFastCalcAsymptotes,
+  fromFastCalcAsymptoteLines,
+  fromFastCalcSignTable,
+  fromFastCalcFeasibleRegion,
+  fromFastCalcOdeTrajectory,
+  fromFastCalcSeries,
+  fromFastCalcFourier,
+  fromFastCalcSequencePoints,
+  fromFastCalcComplexList,
+  fromFastCalcIntervalOperation,
+  fromFastCalcLinearProgramProps,
+  fromFastCalcDistributionProps,
+  fromFastCalcVariationToDomain,
+} from './math/fastcalc';
+export {fromFastGeoPoints} from './math/fastgeo';
+export {
+  fromFastGraphEntity,
+  fromFastGraphShortestPath,
+  fromFastGraphMst,
+  fromFastGraphMaxFlow,
+  fromFastGraphMatrix,
+  buildFastGraphDijkstraScene,
+} from './math/fastgraph';
+export {
+  fromFastStatsBoxGroup,
+  fromFastStatsSummary,
+  fromFastStatsHistogram,
+  fromFastStatsProbabilityTree,
+  fromFastStatsContingency,
+  fromFastStatsHypothesis,
+  fromFastStatsInference,
+  fromFastStatsSymbolicSteps,
+  fromFastStatsOutliers,
+  fromFastStatsJointRV,
+  fromFastStatsContinuousDist,
+  fromFastStatsEmpiricalProb,
+  fromFastStatsCombinatorics,
+  fromFastStatsMarkov,
+  fromFastStatsMonteCarlo,
+  fromFastStatsGrowth,
+  fromFastStatsBoxToDomain,
+  fromFastStatsRegressionToDomain,
+  buildFastStatsScene,
+} from './math/faststats';

@@ -1,5 +1,13 @@
 /// <reference lib="webworker" />
 
+import {
+  ContractError,
+  assertCanvasSummary,
+  assertSceneIr,
+  assertSvgDocument,
+  previewOfResult,
+} from './outputContract.mjs';
+
 type ModuleLoader = () => Promise<Record<string, unknown>>;
 
 const MODULE_LOADERS: Record<string, ModuleLoader> = {
@@ -34,40 +42,95 @@ const MODULE_LOADERS: Record<string, ModuleLoader> = {
   'faststats/themes': () => import('faststats/themes') as Promise<Record<string, unknown>>,
   'faststats/errors': () => import('faststats/errors') as Promise<Record<string, unknown>>,
   'faststats/serialization': () => import('faststats/serialization') as Promise<Record<string, unknown>>,
+
+  fastmechanicdynamics: () => import('fastmechanicdynamics') as Promise<Record<string, unknown>>,
+  'fastmechanicdynamics/ir': () => import('fastmechanicdynamics/ir') as Promise<Record<string, unknown>>,
+  'fastmechanicdynamics/svg': () => import('fastmechanicdynamics/svg') as Promise<Record<string, unknown>>,
+  'fastmechanicdynamics/canvas': () => import('fastmechanicdynamics/canvas') as Promise<Record<string, unknown>>,
+  'fastmechanicdynamics/themes': () => import('fastmechanicdynamics/themes') as Promise<Record<string, unknown>>,
+  'fastmechanicdynamics/errors': () => import('fastmechanicdynamics/errors') as Promise<Record<string, unknown>>,
+  'fastmechanicdynamics/serialization': () => import('fastmechanicdynamics/serialization') as Promise<Record<string, unknown>>,
+
+  fastthermodynamics: () => import('fastthermodynamics') as Promise<Record<string, unknown>>,
+  'fastthermodynamics/ir': () => import('fastthermodynamics/ir') as Promise<Record<string, unknown>>,
+  'fastthermodynamics/svg': () => import('fastthermodynamics/svg') as Promise<Record<string, unknown>>,
+  'fastthermodynamics/canvas': () => import('fastthermodynamics/canvas') as Promise<Record<string, unknown>>,
+  'fastthermodynamics/themes': () => import('fastthermodynamics/themes') as Promise<Record<string, unknown>>,
+  'fastthermodynamics/errors': () => import('fastthermodynamics/errors') as Promise<Record<string, unknown>>,
+  'fastthermodynamics/serialization': () => import('fastthermodynamics/serialization') as Promise<Record<string, unknown>>,
+
+  fastelectromagnetics: () => import('fastelectromagnetics') as Promise<Record<string, unknown>>,
+  'fastelectromagnetics/ir': () => import('fastelectromagnetics/ir') as Promise<Record<string, unknown>>,
+  'fastelectromagnetics/svg': () => import('fastelectromagnetics/svg') as Promise<Record<string, unknown>>,
+  'fastelectromagnetics/canvas': () => import('fastelectromagnetics/canvas') as Promise<Record<string, unknown>>,
+  'fastelectromagnetics/themes': () => import('fastelectromagnetics/themes') as Promise<Record<string, unknown>>,
+  'fastelectromagnetics/errors': () => import('fastelectromagnetics/errors') as Promise<Record<string, unknown>>,
+  'fastelectromagnetics/serialization': () => import('fastelectromagnetics/serialization') as Promise<Record<string, unknown>>,
+  'fastnuclearquantum': () => import('fastnuclearquantum') as Promise<Record<string, unknown>>,
+  'fastnuclearquantum/ir': () => import('fastnuclearquantum/ir') as Promise<Record<string, unknown>>,
+  'fastnuclearquantum/svg': () => import('fastnuclearquantum/svg') as Promise<Record<string, unknown>>,
+  'fastnuclearquantum/canvas': () => import('fastnuclearquantum/canvas') as Promise<Record<string, unknown>>,
+  'fastnuclearquantum/themes': () => import('fastnuclearquantum/themes') as Promise<Record<string, unknown>>,
+  'fastnuclearquantum/errors': () => import('fastnuclearquantum/errors') as Promise<Record<string, unknown>>,
+  'fastnuclearquantum/serialization': () => import('fastnuclearquantum/serialization') as Promise<Record<string, unknown>>,
+
+  fastgeneralchemistry: () => import('fastgeneralchemistry') as Promise<Record<string, unknown>>,
+  'fastgeneralchemistry/ir': () => import('fastgeneralchemistry/ir') as Promise<Record<string, unknown>>,
+  'fastgeneralchemistry/svg': () => import('fastgeneralchemistry/svg') as Promise<Record<string, unknown>>,
+  'fastgeneralchemistry/canvas': () => import('fastgeneralchemistry/canvas') as Promise<Record<string, unknown>>,
+  'fastgeneralchemistry/themes': () => import('fastgeneralchemistry/themes') as Promise<Record<string, unknown>>,
+  'fastgeneralchemistry/errors': () => import('fastgeneralchemistry/errors') as Promise<Record<string, unknown>>,
+  'fastgeneralchemistry/serialization': () => import('fastgeneralchemistry/serialization') as Promise<Record<string, unknown>>,
+
+  fastinorganicchemistry: () => import('fastinorganicchemistry') as Promise<Record<string, unknown>>,
+  'fastinorganicchemistry/ir': () => import('fastinorganicchemistry/ir') as Promise<Record<string, unknown>>,
+  'fastinorganicchemistry/svg': () => import('fastinorganicchemistry/svg') as Promise<Record<string, unknown>>,
+  'fastinorganicchemistry/canvas': () => import('fastinorganicchemistry/canvas') as Promise<Record<string, unknown>>,
+  'fastinorganicchemistry/themes': () => import('fastinorganicchemistry/themes') as Promise<Record<string, unknown>>,
+  'fastinorganicchemistry/errors': () => import('fastinorganicchemistry/errors') as Promise<Record<string, unknown>>,
+  'fastinorganicchemistry/serialization': () => import('fastinorganicchemistry/serialization') as Promise<Record<string, unknown>>,
+
+  fastorganicchemistry: () => import('fastorganicchemistry') as Promise<Record<string, unknown>>,
+  'fastorganicchemistry/ir': () => import('fastorganicchemistry/ir') as Promise<Record<string, unknown>>,
+  'fastorganicchemistry/svg': () => import('fastorganicchemistry/svg') as Promise<Record<string, unknown>>,
+  'fastorganicchemistry/canvas': () => import('fastorganicchemistry/canvas') as Promise<Record<string, unknown>>,
+  'fastorganicchemistry/themes': () => import('fastorganicchemistry/themes') as Promise<Record<string, unknown>>,
+  'fastorganicchemistry/errors': () => import('fastorganicchemistry/errors') as Promise<Record<string, unknown>>,
+  'fastorganicchemistry/serialization': () => import('fastorganicchemistry/serialization') as Promise<Record<string, unknown>>,
+
+  fastappliedchemistry: () => import('fastappliedchemistry') as Promise<Record<string, unknown>>,
+  'fastappliedchemistry/ir': () => import('fastappliedchemistry/ir') as Promise<Record<string, unknown>>,
+  'fastappliedchemistry/svg': () => import('fastappliedchemistry/svg') as Promise<Record<string, unknown>>,
+  'fastappliedchemistry/canvas': () => import('fastappliedchemistry/canvas') as Promise<Record<string, unknown>>,
+  'fastappliedchemistry/themes': () => import('fastappliedchemistry/themes') as Promise<Record<string, unknown>>,
+  'fastappliedchemistry/errors': () => import('fastappliedchemistry/errors') as Promise<Record<string, unknown>>,
+  'fastappliedchemistry/serialization': () => import('fastappliedchemistry/serialization') as Promise<Record<string, unknown>>,
 };
 
 function transformImports(rawCode: string): { specifiers: string[]; body: string } {
   const specifiers = new Set<string>();
-  const lines = rawCode.split(/\r?\n/);
-  const transformedLines: string[] = [];
 
-  for (const line of lines) {
-    const namedMatch = line.match(
-      /^\s*import\s+\{([^}]+)\}\s+from\s+['"]([^'"]+)['"]\s*;?\s*$/
-    );
-    if (namedMatch) {
-      const bindings = namedMatch[1].replace(/\s+as\s+/g, ': ');
-      const spec = namedMatch[2];
+  let body = rawCode.replace(
+    /^\s*import\s+\{([\s\S]*?)\}\s+from\s+['"]([^'"]+)['"]\s*;?/gm,
+    (_full, rawBindings: string, spec: string) => {
       specifiers.add(spec);
-      transformedLines.push(`const { ${bindings} } = __modules[${JSON.stringify(spec)}];`);
-      continue;
+      const bindings = rawBindings
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(/\s+as\s+/g, ': ');
+      return `const { ${bindings} } = __modules[${JSON.stringify(spec)}];`;
     }
+  );
 
-    const nsMatch = line.match(
-      /^\s*import\s+\*\s+as\s+([A-Za-z_$][A-Za-z0-9_$]*)\s+from\s+['"]([^'"]+)['"]\s*;?\s*$/
-    );
-    if (nsMatch) {
-      const alias = nsMatch[1];
-      const spec = nsMatch[2];
+  body = body.replace(
+    /^\s*import\s+\*\s+as\s+([A-Za-z_$][A-Za-z0-9_$]*)\s+from\s+['"]([^'"]+)['"]\s*;?/gm,
+    (_full, alias: string, spec: string) => {
       specifiers.add(spec);
-      transformedLines.push(`const ${alias} = __modules[${JSON.stringify(spec)}];`);
-      continue;
+      return `const ${alias} = __modules[${JSON.stringify(spec)}];`;
     }
+  );
 
-    transformedLines.push(line);
-  }
-
-  return { specifiers: [...specifiers], body: transformedLines.join('\n') };
+  return { specifiers: [...specifiers], body };
 }
 
 function safeJsonStringify(value: unknown): string {
@@ -148,9 +211,6 @@ function extractMetrics(value: unknown): Array<{ label: string; value: string }>
   if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
   const rec = value as Record<string, unknown>;
   const keys = Object.keys(rec);
-  if (keys.length === 1 && keys[0] === 'exported') return undefined;
-  if (keys.length === 2 && 'method' in rec && 'type' in rec) return undefined;
-
   const metrics: Array<{ label: string; value: string }> = [];
   for (const [k, v] of Object.entries(rec)) {
     if (k === 'svg' || k === 'html' || k === 'table' || k === 'markdown') continue;
@@ -163,11 +223,44 @@ function extractMetrics(value: unknown): Array<{ label: string; value: string }>
   return metrics.length > 0 ? metrics : undefined;
 }
 
-self.onmessage = async (event: MessageEvent<{ id: number; code: string }>) => {
-  const { id, code } = event.data;
+/** Kết quả chỉ chứng minh export tồn tại (chuỗi `typeof`), không phải một phép tính. */
+function isExportSmoke(value: unknown): boolean {
+  if (value === 'function') return true;
+  if (!value || typeof value !== 'object') return false;
+  const values = Object.values(value as Record<string, unknown>);
+  return values.length > 0 && values.every((v) => v === 'function');
+}
+
+async function renderScene(scene: unknown, packageId: string, themeId: string | undefined): Promise<string> {
+  const svgMod = await MODULE_LOADERS[`${packageId}/svg`]();
+  const renderSvg = svgMod.renderSvg as (s: unknown, options?: { themeId: string }) => string;
+  let svg: string;
+  try {
+    svg = renderSvg(scene, themeId ? { themeId } : undefined);
+  } catch (error) {
+    // Envelope đã hợp lệ nên renderer từ chối do nội dung layer: chỉ rõ các kind để chẩn đoán.
+    const kinds = [...new Set((scene as { layers: { kind: string }[] }).layers.map((layer) => layer.kind))];
+    throw new ContractError(
+      'UNSUPPORTED_LAYER',
+      'scene.layers',
+      `${packageId}/svg không vẽ được scene có layer [${kinds.join(', ')}]: ${error instanceof Error ? error.message : String(error)}`
+    );
+  }
+  assertSvgDocument(svg, 'renderSvg(scene)');
+  return svg;
+}
+
+self.onmessage = async (
+  event: MessageEvent<{ id: number; code: string; packageId: string; theme?: string }>
+) => {
+  const { id, code, packageId, theme } = event.data;
   const start = performance.now();
 
   try {
+    if (!MODULE_LOADERS[packageId]) {
+      throw new ContractError('UNKNOWN_PACKAGE', 'packageId', `không có package '${packageId}'`);
+    }
+
     const { specifiers, body } = transformImports(code);
     const modules: Record<string, Record<string, unknown>> = {};
 
@@ -179,38 +272,70 @@ self.onmessage = async (event: MessageEvent<{ id: number; code: string }>) => {
       modules[spec] = await loader();
     }
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor as new (
-      arg: string,
-      fnBody: string
-    ) => (mods: Record<string, Record<string, unknown>>) => Promise<unknown>;
+    const logs: unknown[][] = [];
+    const sandboxConsole = {
+      ...self.console,
+      log: (...args: unknown[]) => {
+        logs.push(args);
+      },
+      info: (...args: unknown[]) => {
+        logs.push(args);
+      },
+    };
 
-    const fn = new AsyncFunction('__modules', body);
-    const result = await fn(modules);
+    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor as new (
+      arg1: string,
+      arg2: string,
+      fnBody: string
+    ) => (mods: Record<string, Record<string, unknown>>, consoleObj: Console) => Promise<unknown>;
+
+    const fn = new AsyncFunction('__modules', 'console', body);
+    const rawResult = await fn(modules, sandboxConsole as Console);
+    const result =
+      rawResult === undefined && logs.length > 0
+        ? { logs: logs.map((entry) => (entry.length === 1 ? entry[0] : entry)) }
+        : rawResult;
     const durationMs = Math.round((performance.now() - start) * 100) / 100;
 
+    // Chỉ nhận SceneIR v1 chuẩn tắc của đúng package; shape khác là lỗi, không đoán.
+    const preview = previewOfResult(result);
     let svg: string | undefined;
+    let sceneIr: unknown;
     let table: { headers: string[]; rows: string[][] } | undefined;
 
-    if (typeof result === 'string') {
-      const trimmed = result.trim();
-      if (trimmed.startsWith('<svg')) svg = result;
-      else table = parseMarkdownTable(trimmed);
-    } else if (result && typeof result === 'object') {
-      const rec = result as Record<string, unknown>;
-      if (typeof rec.svg === 'string') svg = rec.svg;
-      if (typeof rec.table === 'string') table = parseMarkdownTable(rec.table);
-      else if (typeof rec.markdown === 'string') table = parseMarkdownTable(rec.markdown);
+    if (preview.scene !== undefined) {
+      assertSceneIr(preview.scene, packageId);
+      sceneIr = preview.scene;
     }
+    if (preview.summary !== undefined) assertCanvasSummary(preview.summary);
+    if (preview.svg !== undefined) {
+      assertSvgDocument(preview.svg, 'return.svg');
+      svg = preview.svg;
+    }
+    if (sceneIr !== undefined && (svg === undefined || theme)) {
+      svg = await renderScene(sceneIr, packageId, theme);
+    }
+
+    const text =
+      typeof result === 'string'
+        ? result
+        : ((result as { table?: unknown; markdown?: unknown } | null | undefined)?.table ??
+          (result as { markdown?: unknown } | null | undefined)?.markdown);
+    if (typeof text === 'string') table = parseMarkdownTable(text.trim());
 
     const swatchesList = extractSwatches(result);
     const swatches = swatchesList.length > 0 ? swatchesList : undefined;
     const metrics = extractMetrics(result);
+    const sceneIrJson = sceneIr ? safeJsonStringify(sceneIr) : undefined;
 
     self.postMessage({
       id,
       ok: true,
       durationMs,
+      previewKind: isExportSmoke(result) ? 'export-smoke' : preview.kind,
       svg,
+      sceneIr,
+      sceneIrJson,
       metrics,
       table,
       swatches,
@@ -218,12 +343,13 @@ self.onmessage = async (event: MessageEvent<{ id: number; code: string }>) => {
     });
   } catch (err) {
     const durationMs = Math.round((performance.now() - start) * 100) / 100;
-    const errorObj = err as { code?: string; message?: string; name?: string };
+    const errorObj = err as { code?: string; field?: string; operation?: string; message?: string; name?: string };
     self.postMessage({
       id,
       ok: false,
       durationMs,
       errorCode: errorObj?.code,
+      errorField: errorObj?.field ?? errorObj?.operation,
       errorName: errorObj?.name ?? 'Error',
       errorMessage: errorObj?.message ?? String(err),
     });

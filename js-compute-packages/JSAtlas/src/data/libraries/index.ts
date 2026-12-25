@@ -1,55 +1,42 @@
 import type { JsApiItem, JsGroup, JsLibrary, JsMajorGroup } from '../../types/atlas';
-import { fastgeoLibrary } from './fastgeo';
+import { LIBRARY_MANIFEST } from './manifest';
 
-const stubLibraries: JsLibrary[] = [
-  fastgeoLibrary,
-  {
-    id: 'fastcalc',
-    name: 'FastCalc',
-    packageName: 'fastcalc',
-    version: '2.0.0',
-    description:
-      'Giải tích hàm số thực (đạo hàm, tích phân, giới hạn, ODE, Taylor) và đồ họa toán học đa driver (SVG, Canvas).',
-    majorGroups: [],
-  },
-  {
-    id: 'fastgraph',
-    name: 'FastGraph',
-    packageName: 'fastgraph',
-    version: '2.0.0',
-    description:
-      'Lý thuyết đồ thị số học chính xác, hình học rời rạc, sinh đề thi THPT 2025+ và driver SVG/Canvas.',
-    majorGroups: [],
-  },
-  {
-    id: 'faststats',
-    name: 'FastStats',
-    packageName: 'faststats',
-    version: '2.0.0',
-    description:
-      'Engine tính toán thống kê xác định với SceneIR, driver SVG/Canvas, bộ theme WCAG và xuất dữ liệu biểu đồ.',
-    majorGroups: [],
-  },
-];
+/** Thư viện chưa tải: metadata lấy từ manifest sinh bởi sync, không chép tay. */
+const stubLibraries: JsLibrary[] = LIBRARY_MANIFEST.map((entry) => ({
+  id: entry.id,
+  name: entry.name,
+  packageName: entry.packageName,
+  version: entry.version,
+  description: entry.description,
+  majorGroups: [],
+}));
 
 export const JS_LIBRARIES: JsLibrary[] = stubLibraries;
 
-export const DEFAULT_LIBRARY_ID = fastgeoLibrary.id;
+export const DEFAULT_LIBRARY_ID = 'fastgeo';
 
-const loadedLibrariesMap = new Map<string, JsLibrary>([[fastgeoLibrary.id, fastgeoLibrary]]);
+const loadedLibrariesMap = new Map<string, JsLibrary>();
 
 const libraryLoaders: Record<string, () => Promise<JsLibrary>> = {
-  fastgeo: async () => fastgeoLibrary,
+  fastgeo: async () => (await import('./fastgeo')).fastgeoLibrary,
   fastcalc: async () => (await import('./fastcalc')).fastcalcLibrary,
   fastgraph: async () => (await import('./fastgraph')).fastgraphLibrary,
   faststats: async () => (await import('./faststats')).faststatsLibrary,
+  fastmechanicdynamics: async () => (await import('./fastmechanicdynamics')).fastmechanicdynamicsLibrary,
+  fastthermodynamics: async () => (await import('./fastthermodynamics')).fastthermodynamicsLibrary,
+  fastelectromagnetics: async () => (await import('./fastelectromagnetics')).fastelectromagneticsLibrary,
+  fastnuclearquantum: async () => (await import('./fastnuclearquantum')).fastnuclearquantumLibrary,
+  fastgeneralchemistry: async () => (await import('./fastgeneralchemistry')).fastgeneralchemistryLibrary,
+  fastinorganicchemistry: async () => (await import('./fastinorganicchemistry')).fastinorganicchemistryLibrary,
+  fastorganicchemistry: async () => (await import('./fastorganicchemistry')).fastorganicchemistryLibrary,
+  fastappliedchemistry: async () => (await import('./fastappliedchemistry')).fastappliedchemistryLibrary,
 };
 
 export function getLibraryById(libraryId: string): JsLibrary {
   return (
     loadedLibrariesMap.get(libraryId) ??
     stubLibraries.find((l) => l.id === libraryId) ??
-    fastgeoLibrary
+    stubLibraries[0]!
   );
 }
 
@@ -61,7 +48,7 @@ export async function loadLibraryById(libraryId: string): Promise<JsLibrary> {
   const existing = loadedLibrariesMap.get(libraryId);
   if (existing) return existing;
   const loader = libraryLoaders[libraryId];
-  if (!loader) return fastgeoLibrary;
+  if (!loader) throw new Error(`Không có thư viện '${libraryId}'.`);
   const loaded = await loader();
   loadedLibrariesMap.set(libraryId, loaded);
   return loaded;
@@ -71,17 +58,12 @@ export function countMajorGroupItems(majorGroup: JsMajorGroup): number {
   return majorGroup.groups.reduce((sum, g) => sum + g.items.length, 0);
 }
 
-export function countLibraryItems(library: JsLibrary): number {
-  if (typeof library.itemCount === 'number' && library.itemCount > 0) {
-    return library.itemCount;
-  }
-  return library.majorGroups.reduce((sum, mg) => sum + countMajorGroupItems(mg), 0);
+/** Định nghĩa đếm duy nhất: export public có giá trị runtime (không tính type, internal). */
+export function countRuntimeApis(library: JsLibrary): number {
+  return LIBRARY_MANIFEST.find((entry) => entry.id === library.id)?.runtimeApiCount ?? 0;
 }
 
 export function countLibraryGroups(library: JsLibrary): number {
-  if (typeof library.groupCount === 'number' && library.groupCount > 0) {
-    return library.groupCount;
-  }
   return library.majorGroups.reduce((sum, mg) => sum + mg.groups.length, 0);
 }
 
