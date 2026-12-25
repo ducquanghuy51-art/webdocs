@@ -6,8 +6,10 @@ import { useSlideStep } from '../../../core/state/StepContext';
 import { MotionBlock } from '../../../primitives/animation/MotionBlock';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
-import type { DonutSegment, PrimitiveSurface } from '../../../primitives/shared/types';
-import { describeSvgArc, formatMetricValue } from '../../../primitives/shared/utils';
+import type { DonutSegment } from '../../../primitives/shared/charts/types';
+import type { PrimitiveSurface } from '../../../primitives/shared/types';
+import { describeSvgArc } from '../../../primitives/shared/utils';
+import { formatMetricValue } from '../../../primitives/shared/charts/utils';
 
 export interface DonutGaugeRingProps {
   /** Segments to visualize (in `'gauge'` mode, the first segment drives the primary arc fill). */

@@ -5,8 +5,9 @@ import { useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SvgPathDraw } from '../../primitives/animation/SvgPathDraw';
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface, SumiInkVariant } from '../shared/types';
-import { buildSumiInkPath } from '../shared/utils';
+import type { PrimitiveSurface } from '../shared/types';
+import type { SumiInkVariant } from './types';
+import { buildSumiInkPath } from './utils';
 
 export interface SumiInkAnnotationProps {
   /** Emphasized inline keyword or short phrase. */

@@ -5,12 +5,9 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type {
-  BentoLayoutPreset,
-  BentoShowcaseItem,
-  PrimitiveSurface,
-} from '../shared/types';
-import { resolveBentoCellSpans } from '../shared/utils';
+import type { BentoLayoutPreset, BentoShowcaseItem } from './types';
+import type { PrimitiveSurface } from '../shared/types';
+import { resolveBentoCellSpans } from './utils';
 
 export interface BentoShowcaseGridProps {
   /** Structured product/architecture tiles packed into an asymmetric Bento composition. */

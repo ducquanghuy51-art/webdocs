@@ -6,12 +6,9 @@ import { useSlideStep } from '../../core/state/StepContext';
 import { SvgPathDraw } from '../../primitives/animation/SvgPathDraw';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type {
-  ArchEdgeItem,
-  ArchNodeItem,
-  PrimitiveSurface,
-} from '../shared/types';
-import { layoutArchitectureDag } from '../shared/utils';
+import type { ArchEdgeItem, ArchNodeItem } from './types';
+import type { PrimitiveSurface } from '../shared/types';
+import { layoutArchitectureDag } from './utils';
 
 export interface ArchitectureNodeCanvasProps {
   /** Layered distributed-system nodes (`layer: 0..3`). */

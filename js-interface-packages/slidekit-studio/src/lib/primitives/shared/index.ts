@@ -19,17 +19,23 @@ export {
   type ResolvedPrimitiveSurface,
   type PrimitiveSyntaxPalette,
   type PrimitiveSurfaceTokens,
+  type PrimitiveDatasetPreset,
+  type PrimitiveCategoryMeta,
+  type PrimitiveRegistryEntry,
+} from './types';
+export {
   type SyntaxTokenType,
   type SyntaxToken,
-  type DerivationEquationRow,
   type CodeDiffLineKind,
   type CodeDiffLine,
   type CodeDiffSummary,
   type TerminalLineKind,
   type TerminalLine,
-  type PrimitiveDatasetPreset,
-  type PrimitiveCategoryMeta,
-  type PrimitiveRegistryEntry,
+} from '../code/types';
+export {
+  type DerivationEquationRow,
+} from '../typography/types';
+export {
   type NiceScaleTicks,
   type LinearRegressionResult,
   type BarChartSeries,
@@ -40,6 +46,8 @@ export {
   type DataTableRow,
   type KpiMetricItem,
   type BenchmarkBarItem,
+} from './charts/types';
+export {
   type ProcessFlowStep,
   type HierarchyTreeNode,
   type PositionedTreeNode,
@@ -52,17 +60,21 @@ export {
   type TimelineMilestoneItem,
   type ConnectorAnnotationKind,
   type ConnectorAnnotationItem,
+} from '../diagrams/types';
+export {
   type MediaMaskShape,
   type DeviceFrameType,
+} from '../media/types';
+export {
   type CalloutSemanticKind,
   type FootnoteReferenceItem,
-  type MarginaliaRowItem,
   type SumiInkVariant,
+} from '../overlays/types';
+export {
+  type MarginaliaRowItem,
   type BentoLayoutPreset,
   type BentoShowcaseItem,
   type BentoCellGeometry,
-  type SpotlightRegion,
-  type SpecSheetRow,
   type ArchNodeItem,
   type ArchEdgeItem,
   type PositionedArchNode,
@@ -70,34 +82,52 @@ export {
   type ArchitectureDagLayout,
   type FormulaExpressionPart,
   type FormulaTokenTerm,
-} from './types';
+} from '../signatures/types';
+export {
+  type SpotlightRegion,
+} from '../effects/types';
+export {
+  type SpecSheetRow,
+} from '../surfaces/types';
 export {
   parseHighlightLines,
   resolveStepHighlightLines,
-  renderKatexToHtml,
-  resolveAspectRatioValue,
   tokenizeCodeLine,
   computeCodeDiffLines,
+  type LineHighlightSpec,
+} from '../code/utils';
+export {
+  renderKatexToHtml,
+  resolveAspectRatioValue,
+  polarToCartesian,
+  describeSvgArc,
+  type DiagramAspectRatio,
+  type RenderedKatexResult,
+  type ChartPoint2D,
+} from './utils';
+export {
   computeNiceTicks,
   buildLinearPath,
   buildMonotoneSplinePath,
   buildAreaPath,
-  polarToCartesian,
-  describeSvgArc,
   computeLinearRegression,
   formatMetricValue,
+} from './charts/utils';
+export {
   layoutHierarchyTree,
   computeRadialNodes,
   buildConnectorCurve,
   buildBracePath,
   computeVennLayout,
-  buildSumiInkPath,
-  resolveBentoCellSpans,
-  resolveSpotlightCallout,
-  layoutArchitectureDag,
-  type LineHighlightSpec,
-  type DiagramAspectRatio,
-  type RenderedKatexResult,
-  type ChartPoint2D,
   type VennCircleGeometry,
-} from './utils';
+} from '../diagrams/utils';
+export {
+  buildSumiInkPath,
+} from '../overlays/utils';
+export {
+  resolveBentoCellSpans,
+  layoutArchitectureDag,
+} from '../signatures/utils';
+export {
+  resolveSpotlightCallout,
+} from '../effects/utils';

@@ -5,8 +5,12 @@ import { MotionBlock } from '../../../primitives/animation/MotionBlock';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
-import type { KpiMetricItem, PrimitiveSurface } from '../../../primitives/shared/types';
-import { buildMonotoneSplinePath, formatMetricValue } from '../../../primitives/shared/utils';
+import type { KpiMetricItem } from '../../../primitives/shared/charts/types';
+import type { PrimitiveSurface } from '../../../primitives/shared/types';
+import {
+  buildMonotoneSplinePath,
+  formatMetricValue,
+} from '../../../primitives/shared/charts/utils';
 
 export interface KpiMetricTileProps {
   /** One to four KPI metric items arranged in a clean single-elevation horizontal strip. */

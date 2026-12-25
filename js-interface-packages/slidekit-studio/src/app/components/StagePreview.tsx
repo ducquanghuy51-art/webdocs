@@ -12,20 +12,18 @@ import {
   Printer,
   RotateCcw,
 } from 'lucide-react';
-import {
-  SlideStage,
-  StepProvider,
-  SlideTransitionStageRenderer,
-  getSlidesByPurpose,
-  getTransitionGroups,
-  type SlideRegistryEntry,
-  type TransitionName,
-} from '../../lib';
+import { StepProvider } from '../../lib/core/state';
+import { getTransitionGroups, type TransitionName } from '../../lib/core/transitions';
+import type { SlideRegistryEntry } from '../../lib/core/types';
+import { SlideTransitionStageRenderer } from '../../lib/slide/navigation/transitions/SlideTransitionStageRenderer';
+import { SlideStage } from '../../lib/slide/stage/view/SlideStage';
 import { CodeSnippetPanel } from './CodeSnippetPanel';
 import { getFlowStageLabel, getSubjectShortLabel } from './SlideCatalog/catalogFilters';
 
 export interface StagePreviewProps {
   entry: SlideRegistryEntry<any>;
+  /** Các biến thể cùng mục đích, dùng cho chế độ so sánh. */
+  siblingEntries: SlideRegistryEntry<any>[];
   liveProps: Record<string, any>;
   allPropsBySlideId?: Record<string, Record<string, any>>;
   onSelectSlideId?: (slideId: string) => void;
@@ -66,6 +64,7 @@ function SafeGridOverlay() {
 
 export function StagePreview({
   entry,
+  siblingEntries,
   liveProps,
   allPropsBySlideId,
   onSelectSlideId,
@@ -99,11 +98,6 @@ export function StagePreview({
   const currentInstanceKey = `${entry.id}-${replayCount}`;
   const activeInstanceKeyRef = useRef<string>(currentInstanceKey);
   activeInstanceKeyRef.current = currentInstanceKey;
-
-  const siblingEntries = useMemo(
-    () => getSlidesByPurpose(entry.purpose),
-    [entry.purpose],
-  );
 
   const scopedTotalStepsHandler = useMemo(() => {
     const key = currentInstanceKey;

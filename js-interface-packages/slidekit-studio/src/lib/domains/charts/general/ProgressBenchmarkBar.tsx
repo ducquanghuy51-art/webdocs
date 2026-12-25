@@ -5,8 +5,9 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
-import type { BenchmarkBarItem, PrimitiveSurface } from '../../../primitives/shared/types';
-import { formatMetricValue } from '../../../primitives/shared/utils';
+import type { BenchmarkBarItem } from '../../../primitives/shared/charts/types';
+import type { PrimitiveSurface } from '../../../primitives/shared/types';
+import { formatMetricValue } from '../../../primitives/shared/charts/utils';
 
 export interface ProgressBenchmarkBarProps {
   /** Ranked comparison items (e.g., models, latency benchmarks, accuracy scores). */

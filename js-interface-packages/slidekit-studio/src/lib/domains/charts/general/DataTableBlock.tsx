@@ -4,8 +4,9 @@ import { useEffect, useMemo } from 'react';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
-import type { DataTableColumn, DataTableRow, PrimitiveSurface } from '../../../primitives/shared/types';
-import { formatMetricValue } from '../../../primitives/shared/utils';
+import type { DataTableColumn, DataTableRow } from '../../../primitives/shared/charts/types';
+import type { PrimitiveSurface } from '../../../primitives/shared/types';
+import { formatMetricValue } from '../../../primitives/shared/charts/utils';
 
 export interface DataTableBlockProps {
   /** Column schema definitions with optional numeric alignment and inline micro-bars. */

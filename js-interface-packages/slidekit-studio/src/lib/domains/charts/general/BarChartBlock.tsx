@@ -5,8 +5,9 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
-import type { BarChartSeries, PrimitiveSurface } from '../../../primitives/shared/types';
-import { computeNiceTicks, formatMetricValue } from '../../../primitives/shared/utils';
+import type { BarChartSeries } from '../../../primitives/shared/charts/types';
+import type { PrimitiveSurface } from '../../../primitives/shared/types';
+import { computeNiceTicks, formatMetricValue } from '../../../primitives/shared/charts/utils';
 
 export interface BarChartBlockProps {
   /** Category labels along the primary axis. */
