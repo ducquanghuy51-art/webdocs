@@ -1,2 +1,3 @@
 export { ConfidenceIntervalPlotView } from './view.js';
-export type { ConfidenceIntervalItem, ConfidenceIntervalPlotViewProps } from './types.js';
+export { confidenceIntervalPlotProfile } from './catalog.js';
+export type { ConfidenceIntervalItem, ConfidenceIntervalPlotData, ConfidenceIntervalPlotViewProps } from './types.js';

@@ -35,8 +35,8 @@ export function BookConceptDefinitionSection(props: BookConceptDefinitionSection
       <div
         style={{
           padding: 14,
-          borderLeft: `4px solid var(--accent, ${theme.accent})`,
-          backgroundColor: `var(--code-bg, ${theme.surfaceElevated})`,
+          borderLeft: `4px solid ${theme.accent}`,
+          backgroundColor: theme.codeBackground,
           borderRadius: 6,
         }}
       >
@@ -47,7 +47,7 @@ export function BookConceptDefinitionSection(props: BookConceptDefinitionSection
         annotations={SAMPLE.notations ?? []}
         style={{
           background: theme.accentSoft,
-          borderColor: `var(--line, ${theme.border})`,
+          borderColor: theme.border,
         }}
       />
       {SAMPLE.conditions && SAMPLE.conditions.length > 0 ? (

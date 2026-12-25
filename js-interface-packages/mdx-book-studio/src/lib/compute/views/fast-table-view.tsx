@@ -3,18 +3,11 @@
 import {
   FastTableView as UnifiedFastTableView,
   type FastTableData,
-  type InterfaceThemeName,
 } from "@webdocs/scene-renderer";
 
 import type { BookThemeId } from "../../../schema/document.ts";
 import { useBookStyle } from "../../core/runtime/book-style-context.tsx";
-
-const BOOK_TO_UNIFIED_THEME: Record<BookThemeId, InterfaceThemeName> = {
-  editorial: "book-classic",
-  modern: "book-modern",
-  blueprint: "book-notebook",
-  chalkboard: "book-chalkboard",
-};
+import { useReadingMode } from "../../core/runtime/reading-mode-context.tsx";
 
 export interface FastTableViewProps {
   data: FastTableData;
@@ -30,11 +23,13 @@ export function FastTableView({
   className,
 }: FastTableViewProps) {
   const contextStyle = useBookStyle();
-  const activeStyle = bookTheme ?? contextStyle;
+  const edition = useReadingMode();
   return (
     <UnifiedFastTableView
       data={data}
-      theme={BOOK_TO_UNIFIED_THEME[activeStyle] ?? "book-classic"}
+      theme={bookTheme ?? contextStyle}
+      edition={edition}
+      medium="book"
       compact={compact}
       className={className}
     />

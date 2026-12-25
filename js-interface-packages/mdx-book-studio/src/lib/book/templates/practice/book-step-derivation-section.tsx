@@ -31,12 +31,12 @@ export function BookStepDerivationSection(props: BookStepDerivationSectionProps)
     >
       <ol style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 8 }}>
         {steps.map((s, idx) => (
-          <li key={idx} style={{ padding: "6px 10px", borderRadius: 6, backgroundColor: `var(--code-bg, ${theme.surfaceElevated})` }}>
+          <li key={idx} style={{ padding: "6px 10px", borderRadius: 6, backgroundColor: theme.codeBackground }}>
             {s}
           </li>
         ))}
       </ol>
-      <div style={{ padding: "8px 12px", borderLeft: `4px solid var(--accent, ${theme.accent})`, fontWeight: 700, color: `var(--accent, ${theme.accent})` }}>
+      <div style={{ padding: "8px 12px", borderLeft: `4px solid ${theme.accent}`, fontWeight: 700, color: theme.accent }}>
         Kết luận ∎ {props.conclusion ?? "(f ∘ g)'(x) = f'(g(x)) · g'(x)"}
       </div>
       {children}

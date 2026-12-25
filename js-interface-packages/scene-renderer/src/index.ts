@@ -2,13 +2,11 @@ export const SCENE_RENDERER_CONTRACT_VERSION = '0.1.0';
 
 export type {
   CanonicalThemeId,
-  CanonicalThemeSpec,
   FastComputeDomain,
   FastComputePackageId,
   FastComputePackageMeta,
   HitTestResult,
   InterfaceMedium,
-  InterfaceThemeName,
   LatexLabel,
   Point2D,
   SceneIR,
@@ -21,7 +19,6 @@ export type {
   ThemeSpec,
   UnifiedLatexOverlayItem,
   UnifiedSceneRendererProps,
-  UnifiedThemeResolution,
   Viewport,
 } from './types.js';
 
@@ -37,15 +34,8 @@ export {
   resolveSceneViewportMetrics,
 } from './viewport.js';
 
-export {
-  CANONICAL_THEMES,
-  INTERFACE_TO_FAST_THEME,
-  assertThemeWcagAa,
-  isCanonicalThemeId,
-  isInterfaceThemeName,
-  resolveCanonicalTheme,
-  resolveUnifiedTheme,
-} from './theme-bridge.js';
+export { computeThemeId, isCanonicalThemeId } from './theme-bridge.js';
+export { contrastRatio } from 'fastcalc/themes';
 export { CANONICAL_THEME_IDS } from './types.js';
 
 export {

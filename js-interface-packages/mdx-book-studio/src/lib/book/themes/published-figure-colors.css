@@ -1,0 +1,12 @@
+/* Định dạng đăng bán, không phải tên thay thế cho --theme-*.
+   SVG của hình được ghi thẳng vào dữ liệu sách lúc biên dịch, với màu là một trong sáu tên dưới đây
+   (compute/theme/figure-palette.ts). Sách đã bán không biên dịch lại, nên đổi hay xóa một tên thì hình trong
+   sách đó mất màu. Chỉ hình đọc các tên này; CSS và thành phần của thư viện dùng --theme-*. */
+[data-style] {
+  --text: var(--theme-text-primary);
+  --muted: var(--theme-text-secondary);
+  --line: var(--theme-border);
+  --accent: var(--theme-accent);
+  --accent-2: var(--theme-secondary);
+  --bg: var(--theme-background);
+}

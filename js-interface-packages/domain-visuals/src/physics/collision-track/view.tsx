@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { formatScientificText } from '../../geometry-utils.js';
 import { SvgFrame, fmtNum } from '../../svg-frame.js';
@@ -11,7 +11,7 @@ export const CollisionTrackView: FC<CollisionTrackViewProps> = ({
   elastic,
   showMomentumBar = false,
   theme,
-  tokens: overrides,
+  edition,
   progress,
   width = 560,
   height = 300,
@@ -20,11 +20,11 @@ export const CollisionTrackView: FC<CollisionTrackViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, overrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const padT = title ? 50 : 26;
   const phaseH = (height - padT - 74) / 2;
-  const palette = [t.primary, t.accent];
+  const palette = t.colors.series;
   const pBefore = bodies.reduce((s, b) => s + b.mass * b.velocityBefore, 0);
   const pAfter = bodies.reduce((s, b) => s + b.mass * b.velocityAfter, 0);
   const kBefore = bodies.reduce((s, b) => s + 0.5 * b.mass * b.velocityBefore ** 2, 0);
@@ -37,10 +37,10 @@ export const CollisionTrackView: FC<CollisionTrackViewProps> = ({
     const op = phase === 'before' ? Math.min(1, p * 2) : Math.max(0, p * 2 - 1);
     return (
       <g key={phase} opacity={op}>
-        <text x={20} y={cy - phaseH / 2 + 14} fill={t.muted} fontSize={12} fontWeight={700}>
+        <text x={20} y={cy - phaseH / 2 + 14} fill={t.colors.textSecondary} fontSize={12} fontWeight={700}>
           {phase === 'before' ? 'Trước va chạm' : 'Sau va chạm'}
         </text>
-        <line x1={20} y1={cy + 28} x2={width - 20} y2={cy + 28} stroke={t.grid} strokeWidth={2} />
+        <line x1={20} y1={cy + 28} x2={width - 20} y2={cy + 28} stroke={t.colors.grid} strokeWidth={2} />
         {bodies.map((b, i) => {
           const v = phase === 'before' ? b.velocityBefore : b.velocityAfter;
           const size = 28 + (b.mass / maxM) * 20;
@@ -53,14 +53,14 @@ export const CollisionTrackView: FC<CollisionTrackViewProps> = ({
           return (
             <g key={`${phase}-${i}`}>
               <rect x={cx - size / 2} y={cy + 28 - size} width={size} height={size} rx={6} fill={palette[i]} fillOpacity={0.92} />
-              <SvgMathLabel x={cx} y={vy} text={b.label} fill={t.canvas} fontSize={13} fontWeight={800} dominantBaseline="middle" latexMode={latexMode} />
+              <SvgMathLabel x={cx} y={vy} text={b.label} fill={t.colors.textOnAccent} fontSize={13} fontWeight={800} dominantBaseline="middle" latexMode={latexMode} />
               {dir !== 0 ? (
                 <g stroke={palette[i]} strokeWidth={2.5} fill="none" strokeLinecap="round" strokeLinejoin="round">
                   <line x1={vStart} y1={vy} x2={vEnd} y2={vy} />
                   <path d={`M ${vEnd - dir * 7} ${vy - 5} L ${vEnd} ${vy} L ${vEnd - dir * 7} ${vy + 5}`} />
                 </g>
               ) : null}
-              <text x={cx} y={cy + 46} textAnchor="middle" fill={t.ink} fontSize={11} fontFamily={t.fontMono}>
+              <text x={cx} y={cy + 46} textAnchor="middle" fill={t.colors.textPrimary} fontSize={11} fontFamily={t.fonts.mono}>
                 {formatScientificText(`m=${fmtNum(b.mass)} · v=${fmtNum(v)}`)}
               </text>
             </g>
@@ -71,7 +71,7 @@ export const CollisionTrackView: FC<CollisionTrackViewProps> = ({
   };
 
   return (
-    <SvgFrame tokens={t} width={width} height={height} title={title} ariaLabel="Collision track" className={className} medium={medium}>
+    <SvgFrame theme={t} width={width} height={height} title={title} ariaLabel="Collision track" className={className}>
       {renderPhase('before', 0)}
       {renderPhase('after', 1)}
       {showMomentumBar ? (() => {
@@ -81,8 +81,8 @@ export const CollisionTrackView: FC<CollisionTrackViewProps> = ({
         const w2 = (Math.abs(pAfter) / maxMom) * barMaxW * p;
         return (
           <g data-testid="collision-momentum-bar" opacity={p > 0.4 ? 1 : 0}>
-            <rect x={20} y={height - 38} width={w1} height={6} rx={3} fill={t.primary} />
-            <rect x={20} y={height - 29} width={w2} height={6} rx={3} fill={t.accent} />
+            <rect x={20} y={height - 38} width={w1} height={6} rx={3} fill={t.colors.accent} />
+            <rect x={20} y={height - 29} width={w2} height={6} rx={3} fill={t.colors.highlight} />
           </g>
         );
       })() : null}
@@ -93,13 +93,13 @@ export const CollisionTrackView: FC<CollisionTrackViewProps> = ({
           text={`\\Sigma p: ${fmtNum(pBefore)} \\to ${fmtNum(pAfter)},\\; \\Sigma K: ${fmtNum(kBefore)} \\to ${fmtNum(kAfter)}`}
           textAnchor="start"
           dominantBaseline="middle"
-          fill={t.ink}
+          fill={t.colors.textPrimary}
           fontSize={12}
           fontWeight={600}
           latexMode={latexMode}
         />
         {elastic !== undefined ? (
-          <text x={width - 20} y={height - 10} textAnchor="end" fill={t.muted} fontSize={11}>
+          <text x={width - 20} y={height - 10} textAnchor="end" fill={t.colors.textSecondary} fontSize={11}>
             {elastic ? '(đàn hồi)' : '(không đàn hồi)'}
           </text>
         ) : null}

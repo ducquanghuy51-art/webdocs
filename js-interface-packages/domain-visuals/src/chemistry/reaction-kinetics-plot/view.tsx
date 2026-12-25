@@ -1,128 +1,159 @@
-import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
-import { SvgMathLabel } from '../../math-label.js';
-import { SvgFrame, fmtNum } from '../../svg-frame.js';
-import type { ReactionKineticsPlotViewProps } from './types.js';
+import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
+import { seriesLineStyle } from '../../figure-colors.js';
+import type { Box } from '../../label-layout.js';
+import { SvgFrame, niceTicks, useSvgId } from '../../svg-frame.js';
+import { formulaRuns, quantityRuns, type TextRuns } from '../shared/chem-notation.js';
+import { ChemLabel, runsWidth } from '../shared/chem-text.js';
+import { findFreeSpot } from '../shared/free-spot.js';
+import { labelInk } from '../shared/label-ink.js';
+import { formatNumber } from '../shared/number.js';
+import { PlotAxes, axisFooter, axisGutter } from '../shared/plot-axes.js';
+import { spread, toPath, toSegments } from '../shared/smooth-curve.js';
+import { reactionKineticsPlotProfile } from './catalog.js';
+import { resolveKinetics } from './model.js';
+import type { ReactionKineticsPlotData } from './types.js';
 
-/** Đồ thị nồng độ theo thời gian của các chất trong phản ứng, kèm bậc phản ứng và thời gian bán hủy. */
-export const ReactionKineticsPlotView: FC<ReactionKineticsPlotViewProps> = ({
+/** Nồng độ các chất theo thời gian, kèm bậc phản ứng, hằng số tốc độ và chu kì bán hủy. */
+function DrawReactionKineticsPlot({
   series,
   rateConstantLabel,
   order,
   halfLife,
   timeUnit = 's',
   theme,
-  tokens: overrides,
   progress,
-  width = 560,
-  height = 300,
+  width,
+  height,
   title,
   className,
   idPrefix,
-  medium,
-  latexMode = 'none',
-}) => {
-  const t = resolveVisualTokens(theme, overrides);
-  const p = clampProgress(progress);
-  const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const arrowId = `${idPrefix ?? 'rk'}-arrow-${reactId}`;
-  const padL = 60;
-  const padR = 34;
-  const padT = title ? 54 : 32;
-  const padB = 48;
-  const all = series.flatMap((s) => s.points);
-  const maxT = Math.max(0.0001, ...all.map((pt) => pt.time));
-  const maxC = Math.max(0.0001, ...all.map((pt) => pt.concentration));
-  const toX = (v: number) => padL + (v / maxT) * (width - padL - padR);
-  const toY = (v: number) => padT + ((maxC - v) / maxC) * (height - padT - padB);
-  const palette = [t.primary, t.accent, t.secondary, t.highlight];
+  latexMode,
+  description,
+}: ReactionKineticsPlotData & DomainVisualDrawProps) {
+  const { colors, textSizes, stroke } = theme;
+  const unit = theme.medium === 'video' ? 1.5 : 1;
+  const size = textSizes.figureLabel;
+  const w = width ?? 560 * unit;
+  const h = height ?? (title ? 340 : 310) * unit;
+  const arrowId = useSvgId('kinetics-arrow', idPrefix);
 
+  const all = series.flatMap(({ points }) => points);
+  const maxTime = Math.max(...all.map(({ time }) => time));
+  const maxConcentration = Math.max(...all.map(({ concentration }) => concentration)) || 1;
+  const yTicks = niceTicks(0, maxConcentration, 5);
+  const hasInfo = order !== undefined || rateConstantLabel !== undefined;
+  const area = {
+    left: axisGutter(theme, yTicks, true) + 2,
+    right: w - 30 * unit,
+    top: (title ? 34 * unit : 8) + (hasInfo ? size * 1.5 : 0) + 18,
+    bottom: h - 6 - axisFooter(theme, true),
+  };
+  const toX = (time: number) => area.left + (time / maxTime) * (area.right - area.left);
+  const toY = (concentration: number) => area.bottom - (concentration / maxConcentration) * (area.bottom - area.top);
+
+  const { reactant, curves, halfPoint } = resolveKinetics({ series, order, halfLife });
+  const reached = maxTime * progress;
+  const lines = series.map(({ label, points }, index) => {
+    const [from, to] = [points[0].time, points[points.length - 1].time];
+    const times = [...new Set([...spread(from, to, 120), ...points.map(({ time }) => time)])].sort((a, b) => a - b);
+    const at = (time: number) => ({ x: toX(time), y: toY(curves[index](time)) });
+    const end = Math.min(to, reached);
+    return {
+      label: formulaRuns(label),
+      points,
+      style: seriesLineStyle(theme, index),
+      full: times.map(at),
+      shown: end > from ? [...times.filter((time) => time < end).map(at), at(end)] : [],
+    };
+  });
+
+  const mark = halfPoint && halfPoint.time <= maxTime ? { x: toX(halfPoint.time), y: toY(halfPoint.concentration) } : undefined;
+  const halfLifeRuns: TextRuns = [
+    { text: 't', italic: true },
+    { text: '1/2', script: 'sub' },
+    { text: ` = ${formatNumber(halfLife ?? 0)} ${timeUnit}` },
+  ];
+  const obstacles = [
+    ...lines.flatMap(({ full }) => toSegments(full)),
+    ...(mark ? ([[mark, { x: mark.x, y: area.bottom }], [mark, { x: area.left, y: mark.y }]] as const) : []),
+  ];
+  const bounds = { x: area.left + 4, y: area.top - 8, width: w - 6 - area.left, height: area.bottom - area.top + 4 };
+  const taken: Box[] = [];
+  const place = (runs: TextRuns, near: { readonly x: number; readonly y: number }) => {
+    const spot = findFreeSpot({
+      width: runsWidth(theme, runs, size) * 1.05 + 2,
+      height: size * 1.3,
+      bounds,
+      segments: obstacles,
+      boxes: taken,
+      enough: 5 * unit,
+      near,
+    });
+    if (spot) taken.push(spot.box);
+    return spot;
+  };
+  const halfLifeSpot = mark && place(halfLifeRuns, mark);
+  const labelSpots = lines.map(({ label, full }) => place(label, full[full.length - 1]));
+
+  const infoRuns: TextRuns = [
+    ...(order === undefined ? [] : [{ text: `Phản ứng bậc ${order}${rateConstantLabel ? ';  ' : ''}` }]),
+    ...(/^k(?=\s*=)/.test(rateConstantLabel ?? '') ? [{ text: 'k', italic: true }, { text: '\u00a0' }] : []),
+    ...(rateConstantLabel ? quantityRuns(rateConstantLabel.replace(/^k(?=\s*=)/, '')) : []),
+  ];
+  const highlightInk = labelInk(theme, colors.highlight);
+  const guide = { stroke: colors.highlight, strokeWidth: stroke.grid * 1.4, strokeDasharray: '5 4' };
   return (
-    <SvgFrame tokens={t} width={width} height={height} title={title} ariaLabel="Reaction kinetics plot" className={className} medium={medium}>
-      <defs>
-        <marker id={arrowId} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.axis} />
-        </marker>
-      </defs>
-      {[0, maxC / 2, maxC].map((cVal, i) => (
-        <g key={`rkc-${i}`}>
-          <line x1={padL} y1={toY(cVal)} x2={width - padR} y2={toY(cVal)} stroke={t.grid} strokeWidth={1} strokeDasharray="3 3" />
-          <text x={padL - 8} y={toY(cVal) + 4} textAnchor="end" fill={t.muted} fontSize={10.5} fontFamily={t.fontMono}>
-            {fmtNum(cVal, 2)}
-          </text>
+    <SvgFrame theme={theme} width={w} height={h} title={title} ariaLabel={description} className={className}>
+      <rect data-part="plot-area" x={area.left} y={area.top} width={area.right - area.left} height={area.bottom - area.top} fill="none" />
+      <PlotAxes
+        theme={theme}
+        area={area}
+        arrowId={arrowId}
+        xLabel={`Thời gian (${timeUnit})`}
+        yLabel="Nồng độ (mol/L)"
+        yLabelRotated
+        toX={toX}
+        toY={toY}
+        xTicks={niceTicks(0, maxTime, 6)}
+        yTicks={yTicks}
+      />
+      {hasInfo ? (
+        <ChemLabel theme={theme} part="info" x={w - 16} y={area.top - 14 - size * 0.8} runs={infoRuns} textAnchor="end" fill={colors.textPrimary} fontSize={size} />
+      ) : null}
+      {mark && reached >= halfPoint!.time ? (
+        <g>
+          <line x1={mark.x} y1={mark.y} x2={mark.x} y2={area.bottom} {...guide} />
+          <line x1={area.left} y1={mark.y} x2={mark.x} y2={mark.y} {...guide} />
+        </g>
+      ) : null}
+      {lines.map(({ points, style, shown }, index) => (
+        <g key={index}>
+          {shown.length > 1 ? (
+            <path data-part={index === reactant ? 'series-reactant' : 'series'} d={toPath(shown)} fill="none" strokeLinejoin="round" {...style} />
+          ) : null}
+          {points.length <= 24
+            ? points
+                .filter(({ time }) => progress > 0 && time <= reached)
+                .map(({ time, concentration }) => (
+                  <circle key={time} data-part="data-point" cx={toX(time)} cy={toY(concentration)} r={3.2 * unit} fill={colors.background} stroke={style.stroke} strokeWidth={stroke.axis} />
+                ))
+            : null}
         </g>
       ))}
-      {[0, maxT / 2, maxT].map((tVal, i) => (
-        <text key={`rkt-${i}`} x={toX(tVal)} y={height - padB + 15} textAnchor="middle" fill={t.muted} fontSize={10.5} fontFamily={t.fontMono}>
-          {fmtNum(tVal, 1)}
-        </text>
-      ))}
-      <line x1={padL} y1={height - padB} x2={padL} y2={padT - 10} stroke={t.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
-      <line x1={padL} y1={height - padB} x2={width - padR + 10} y2={height - padB} stroke={t.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
-      {series.map((s, si) => {
-        const count = Math.max(2, Math.round(s.points.length * p));
-        const d = s.points
-          .slice(0, count)
-          .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${toX(pt.time).toFixed(1)} ${toY(pt.concentration).toFixed(1)}`)
-          .join(' ');
-        const last = s.points[Math.min(count, s.points.length) - 1];
-        const color = palette[si % palette.length];
-        return (
-          <g key={`rk-${si}`}>
-            <path d={d} fill="none" stroke={color} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
-            {last ? (
-              <SvgMathLabel
-                x={Math.min(width - padR - 4, toX(last.time) + 4)}
-                y={toY(last.concentration) - 10}
-                text={s.label}
-                textAnchor="end"
-                dominantBaseline="middle"
-                fill={color}
-                fontSize={11.5}
-                fontWeight={700}
-                latexMode={latexMode}
-                haloColor={t.canvas}
-              />
-            ) : null}
-          </g>
-        );
+      {mark && progress > 0 && reached >= halfPoint!.time ? (
+        <circle data-part="half-life" cx={mark.x} cy={mark.y} r={5 * unit} fill={colors.highlight} stroke={colors.background} strokeWidth={1.6 * unit} />
+      ) : null}
+      {halfLifeSpot && progress > 0 && reached >= halfPoint!.time ? (
+        <ChemLabel theme={theme} part="half-life-label" x={halfLifeSpot.x} y={halfLifeSpot.y} runs={halfLifeRuns} fill={highlightInk} fontSize={size} latexMode={latexMode} haloColor={colors.halo} />
+      ) : null}
+      {lines.map(({ label, style, shown }, index) => {
+        const spot = labelSpots[index];
+        return spot && shown.length > 1 ? (
+          <ChemLabel key={index} theme={theme} part="series-label" x={spot.x} y={spot.y} runs={label} fill={labelInk(theme, style.stroke)} fontSize={size} latexMode={latexMode} haloColor={colors.halo} />
+        ) : null;
       })}
-      {typeof halfLife === 'number' && halfLife > 0 && halfLife <= maxT ? (
-        <g opacity={p > 0.6 ? 1 : 0}>
-          <line x1={toX(halfLife)} y1={padT} x2={toX(halfLife)} y2={height - padB} stroke={t.muted} strokeWidth={1.4} strokeDasharray="5 4" />
-          <SvgMathLabel
-            x={toX(halfLife) + 8}
-            y={padT + 14}
-            text={`t_{1/2} = ${fmtNum(halfLife)}\\,${timeUnit}`}
-            textAnchor="start"
-            dominantBaseline="middle"
-            fill={t.muted}
-            fontSize={11.5}
-            fontWeight={600}
-            latexMode={latexMode}
-            haloColor={t.canvas}
-          />
-        </g>
-      ) : null}
-      <text x={(padL + width - padR) / 2} y={height - 10} textAnchor="middle" fill={t.muted} fontSize={11.5}>
-        Thời gian ({timeUnit})
-      </text>
-      <text x={16} y={(padT + height - padB) / 2} transform={`rotate(-90 16 ${(padT + height - padB) / 2})`} textAnchor="middle" fill={t.muted} fontSize={11.5}>
-        [C] (mol/L)
-      </text>
-      {(rateConstantLabel || order !== undefined) ? (
-        <SvgMathLabel
-          x={width - padR}
-          y={padT - 12}
-          text={[order !== undefined ? `\\text{bậc } ${order}` : '', rateConstantLabel ?? ''].filter(Boolean).join(',\\; ')}
-          textAnchor="end"
-          dominantBaseline="middle"
-          fill={t.ink}
-          fontSize={12}
-          fontWeight={600}
-          latexMode={latexMode}
-        />
-      ) : null}
     </SvgFrame>
   );
-};
+}
+
+export const ReactionKineticsPlotView = defineDomainVisualView(reactionKineticsPlotProfile, DrawReactionKineticsPlot);

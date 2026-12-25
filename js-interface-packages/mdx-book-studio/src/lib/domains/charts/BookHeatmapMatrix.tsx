@@ -11,5 +11,5 @@ export type BookHeatmapMatrixProps = Omit<BaseHeatmapMatrixViewProps, "theme"> &
   BookDomainBaseProps;
 
 export const BookHeatmapMatrix: FC<BookHeatmapMatrixProps> = ({ bookTheme, ...rest }) => {
-  return <BaseHeatmapMatrixView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseHeatmapMatrixView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

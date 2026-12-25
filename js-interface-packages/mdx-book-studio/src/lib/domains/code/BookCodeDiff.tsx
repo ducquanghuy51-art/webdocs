@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookCodeDiffProps = Omit<BaseCodeDiffViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookCodeDiff: FC<BookCodeDiffProps> = ({ bookTheme, ...rest }) => {
-  return <BaseCodeDiffView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseCodeDiffView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

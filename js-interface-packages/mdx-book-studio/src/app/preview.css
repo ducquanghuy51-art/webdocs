@@ -62,3 +62,35 @@
   border-color: #8a2a1f;
   color: #fff8ec;
 }
+
+/* In từ trang đọc sách: chỉ in ruột sách. Khung studio, thanh công cụ và nút bấm không vào bản in; các lớp bọc
+   ruột sách trở về luồng thường để trình duyệt ngắt trang, thay vì cắt theo khung cuộn. */
+@page {
+  margin: 16mm 14mm;
+}
+
+@media print {
+  :root:has([data-print="book"]) body :not(:has([data-print="book"]), [data-print="book"], [data-print="book"] *),
+  [data-print="book"] :is([data-part="nav-shell"], [data-block="lesson-nav"], [data-block="lesson-done"]) {
+    display: none !important;
+  }
+
+  :root:has([data-print="book"]),
+  :root:has([data-print="book"]) body,
+  :root:has([data-print="book"]) body :has([data-print="book"]) {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+}

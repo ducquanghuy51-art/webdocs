@@ -1,2 +1,3 @@
 export { BarChartView } from './view.js';
-export type { BarChartItem, BarChartViewProps } from './types.js';
+export { barChartProfile } from './catalog.js';
+export type { BarChartData, BarChartItem, BarChartViewProps } from './types.js';

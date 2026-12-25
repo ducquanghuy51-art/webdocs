@@ -1,2 +1,3 @@
 export { MoleculeDiagramView } from './view.js';
-export type { MoleculeAtomNode, MoleculeBondEdge, MoleculeDiagramViewProps } from './types.js';
+export { moleculeDiagramProfile } from './catalog.js';
+export type { MoleculeAtomNode, MoleculeBondEdge, MoleculeDiagramBond, MoleculeDiagramData, MoleculeDiagramViewProps } from './types.js';

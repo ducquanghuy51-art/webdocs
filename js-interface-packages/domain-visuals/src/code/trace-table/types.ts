@@ -5,7 +5,9 @@ export interface TraceTableStep {
   readonly values: Readonly<Record<string, string | number>>;
 }
 
-export interface TraceTableViewProps extends DomainVisualBaseProps {
+export interface TraceTableData {
   readonly columns: readonly string[];
   readonly steps: readonly TraceTableStep[];
 }
+
+export interface TraceTableViewProps extends DomainVisualBaseProps, TraceTableData {}

@@ -3,7 +3,7 @@
 @import "katex/dist/katex.min.css";
 @import "./fonts.css";
 @import "./tokens.css";
-@import "../shared-vars.css";
+@import "../published-figure-colors.css";
 @import "./layout.css";
 @import "./blocks.css";
 @import "./navigation.css";
@@ -11,7 +11,7 @@
 @import "../paged.css";
 
 [data-style="editorial"] {
-  --font-size: 21px;
+  --font-size: var(--theme-size-body);
 
   /* Bố cục tính theo bề rộng của vùng đọc (xem layout.css). Vùng đo bề rộng không tự co
      theo nội dung, nên khai rõ chiếm hết chỗ được cấp. */
@@ -33,7 +33,7 @@
 }
 
 :root[data-reader-size="medium"] [data-style="editorial"] {
-  --font-size: 21px;
+  --font-size: var(--theme-size-body);
 }
 
 :root[data-reader-size="large"] [data-style="editorial"] {

@@ -1,8 +1,8 @@
 'use client';
 
 import type { CSSProperties } from 'react';
-import { resolveUnifiedTheme } from './theme-bridge.js';
-import type { InterfaceThemeName } from './types.js';
+import { DEFAULT_THEME_ID, resolveTheme } from './theme/index.js';
+import type { CanonicalThemeId, InterfaceMedium, ReadingMode } from './theme/index.js';
 
 export type FastTableAlign = 'left' | 'center' | 'right';
 export type FastTableCell = string | number | boolean | null | undefined;
@@ -16,8 +16,9 @@ export interface FastTableData {
 
 export interface FastTableViewProps {
   readonly data: FastTableData;
-  readonly theme?: InterfaceThemeName;
-  readonly dark?: boolean;
+  readonly theme?: CanonicalThemeId;
+  readonly edition?: ReadingMode;
+  readonly medium?: InterfaceMedium;
   readonly compact?: boolean;
   readonly className?: string;
   readonly style?: CSSProperties;
@@ -44,25 +45,17 @@ function formatCell(cell: FastTableCell): string {
  */
 export function FastTableView({
   data,
-  theme = 'slidekit-editorial',
-  dark,
+  theme = DEFAULT_THEME_ID,
+  edition = 'screen',
+  medium = 'slide',
   compact = false,
   className,
   style,
 }: FastTableViewProps) {
-  const resolved = resolveUnifiedTheme(theme);
-  const isDark =
-    dark ??
-    (resolved.fastThemeId === 'obsidian-glass' ||
-      resolved.fastThemeId === 'blueprint-cad' ||
-      resolved.fastThemeId === 'cinema-dark');
+  const { colors, fonts, radius, stroke, textSizes, lineHeights } = resolveTheme(theme, edition, medium);
   const alignments = inferColumnAlignments(data);
 
-  const bg = isDark ? 'rgba(15, 23, 42, 0.85)' : '#ffffff';
-  const headerBg = isDark ? 'rgba(30, 41, 59, 0.95)' : '#f8fafc';
-  const border = isDark ? 'rgba(148, 163, 184, 0.25)' : '#e2e8f0';
-  const text = isDark ? '#f1f5f9' : '#0f172a';
-  const muted = isDark ? '#94a3b8' : '#475569';
+  const rule = `${stroke.grid}px solid ${colors.border}`;
   const cellPad = compact ? '6px 10px' : '9px 14px';
 
   return (
@@ -71,10 +64,11 @@ export function FastTableView({
       className={className}
       style={{
         overflowX: 'auto',
-        borderRadius: 10,
-        border: `1px solid ${border}`,
-        background: bg,
-        color: text,
+        borderRadius: radius.md,
+        border: rule,
+        background: colors.surface,
+        color: colors.textPrimary,
+        fontFamily: fonts.body,
         ...style,
       }}
     >
@@ -82,8 +76,8 @@ export function FastTableView({
         style={{
           width: '100%',
           borderCollapse: 'collapse',
-          fontSize: compact ? 13 : 14,
-          lineHeight: 1.45,
+          fontSize: compact ? textSizes.figureLabel : textSizes.caption,
+          lineHeight: lineHeights.body,
         }}
       >
         {data.caption ? (
@@ -93,15 +87,15 @@ export function FastTableView({
               textAlign: 'left',
               padding: cellPad,
               fontWeight: 600,
-              color: muted,
-              borderBottom: `1px solid ${border}`,
+              color: colors.textSecondary,
+              borderBottom: rule,
             }}
           >
             {data.caption}
           </caption>
         ) : null}
         <thead>
-          <tr style={{ background: headerBg }}>
+          <tr style={{ background: colors.surfaceElevated }}>
             {data.headers.map((header, idx) => (
               <th
                 key={`${idx}-${header}`}
@@ -110,7 +104,7 @@ export function FastTableView({
                   textAlign: alignments[idx] ?? 'left',
                   padding: cellPad,
                   fontWeight: 600,
-                  borderBottom: `1px solid ${border}`,
+                  borderBottom: rule,
                   whiteSpace: 'nowrap',
                 }}
               >
@@ -124,7 +118,7 @@ export function FastTableView({
             <tr
               key={rIdx}
               style={{
-                borderTop: rIdx === 0 ? undefined : `1px solid ${border}`,
+                borderTop: rIdx === 0 ? undefined : rule,
               }}
             >
               {data.headers.map((_, cIdx) => (

@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookWaveInterferenceProps = Omit<BaseWaveInterferenceViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookWaveInterference: FC<BookWaveInterferenceProps> = ({ bookTheme, ...rest }) => {
-  return <BaseWaveInterferenceView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseWaveInterferenceView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

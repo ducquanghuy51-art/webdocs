@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookTitrationBenchProps = Omit<BaseTitrationBenchViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookTitrationBench: FC<BookTitrationBenchProps> = ({ bookTheme, ...rest }) => {
-  return <BaseTitrationBenchView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseTitrationBenchView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

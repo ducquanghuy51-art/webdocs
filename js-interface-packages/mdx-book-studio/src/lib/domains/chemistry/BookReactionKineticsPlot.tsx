@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookReactionKineticsPlotProps = Omit<BaseReactionKineticsPlotViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookReactionKineticsPlot: FC<BookReactionKineticsPlotProps> = ({ bookTheme, ...rest }) => {
-  return <BaseReactionKineticsPlotView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseReactionKineticsPlotView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

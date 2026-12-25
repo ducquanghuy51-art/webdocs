@@ -1,70 +1,109 @@
-import type { FC } from 'react';
-import { UNIFIED_STROKE_SCALE, clampProgress, resolveVisualTokens } from '../../theme.js';
-import { SvgFrame, fmtNum } from '../../svg-frame.js';
-import { formatScientificText } from '../../geometry-utils.js';
-import type { BarChartViewProps } from './types.js';
+import { defineDomainVisualView } from '../../domain-visual-view.js';
+import { SvgFrame } from '../../svg-frame.js';
+import {
+  CategoryAxis,
+  FRAME_PADDING,
+  LINE_HEIGHT,
+  TITLE_SPACE,
+  TextLines,
+  YAxis,
+  categoryColor,
+  frameHeight,
+  labelFloor,
+  layoutCategories,
+  niceAxis,
+  overhang,
+  scaleY,
+  textWidth,
+  yAxisSpace,
+} from '../shared/plot.js';
+import { formatVi, withUnit } from '../shared/vi-number.js';
+import { barChartProfile } from './catalog.js';
+import type { BarChartData } from './types.js';
 
-/**
- * Pure SVG vertical bar chart.
- */
-export const BarChartView: FC<BarChartViewProps> = ({
-  bars,
-  unit = '',
-  theme,
-  tokens: tokenOverrides,
-  progress,
-  width = 560,
-  height = 280,
-  title,
-  className,
-  medium,
-}) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
-  const p = clampProgress(progress);
-  const padL = 50;
-  const padR = 24;
-  const padT = title ? 48 : 28;
-  const padB = 42;
-  const plotH = height - padT - padB;
-  const plotW = width - padL - padR;
-  const maxV = Math.max(1, ...bars.map((b) => b.value));
-  const yTicks = [0, maxV / 2, maxV];
-  const slotW = plotW / Math.max(1, bars.length);
-  const palette = [t.primary, t.secondary, t.accent, t.highlight];
+/** Biểu đồ cột đứng, trục luôn chứa số 0. */
+export const BarChartView = defineDomainVisualView<BarChartData>(
+  barChartProfile,
+  ({ bars, unit, theme, progress, width = 560, height = 280, title, className, description }) => {
+    const { colors, stroke, radius } = theme;
+    const values = bars.map((bar) => bar.value);
+    const lowest = Math.min(0, ...values);
+    const highest = Math.max(0, ...values);
+    const axis = lowest === highest ? niceAxis(0, 1, 4) : niceAxis(lowest, highest, 4);
 
-  return (
-    <SvgFrame tokens={t} width={width} height={height} title={title} ariaLabel="Bar chart" className={className} medium={medium}>
-      {yTicks.map((yt, i) => {
-        const y = height - padB - (yt / maxV) * plotH;
-        return (
-          <g key={`bcyt-${i}`}>
-            <line x1={padL} y1={y} x2={width - padR} y2={y} stroke={t.grid} strokeWidth={1} strokeDasharray="3 3" />
-            <text x={padL - 8} y={y + 4} textAnchor="end" fill={t.muted} fontSize={10.5} fontFamily={t.fontMono}>
-              {fmtNum(yt, yt % 1 === 0 ? 0 : 1)}
-            </text>
-          </g>
-        );
-      })}
-      <line x1={padL} y1={padT} x2={padL} y2={height - padB} stroke={t.axis} strokeWidth={UNIFIED_STROKE_SCALE.axis} />
-      <line x1={padL} y1={height - padB} x2={width - padR} y2={height - padB} stroke={t.axis} strokeWidth={UNIFIED_STROKE_SCALE.axis} />
-      {bars.map((b, idx) => {
-        const h = (b.value / maxV) * plotH * p;
-        const barW = Math.min(54, slotW * 0.62);
-        const x = padL + idx * slotW + (slotW - barW) / 2;
-        const y = height - padB - h;
-        const fill = b.color ?? palette[idx % palette.length];
-        return (
-          <g key={`bar-${idx}`}>
-            <rect x={x} y={y} width={barW} height={Math.max(0, h)} fill={fill} rx={4} />
-            <text x={x + barW / 2} y={y - 6} textAnchor="middle" fill={t.ink} fontSize={11} fontWeight={700} fontFamily={t.fontMono}>
-              {formatScientificText(`${b.value}${unit}`)}
-            </text>
-            <text x={x + barW / 2} y={height - 18} textAnchor="middle" fill={t.muted} fontSize={11}>
-              {b.label}
-            </text>
-          </g>
-        );
-      })}
-    </SvgFrame>
-  );
-};
+    const left = FRAME_PADDING + yAxisSpace(theme, axis);
+    const right = width - FRAME_PADDING;
+    const slot = (right - left) / bars.length;
+    const centers = bars.map((_, index) => left + slot * (index + 0.5));
+    const categories = layoutCategories(theme, bars.map((bar) => bar.label), slot);
+
+    const texts = values.map((value) => withUnit(formatVi(value), unit));
+    const widest = (size: number) => Math.max(...texts.map((text) => textWidth(theme, text, size))) * 1.06;
+    const valueSize = widest(theme.textSizes.figureLabel) <= slot - 4 ? theme.textSizes.figureLabel : labelFloor(theme);
+    const uprightValues = widest(valueSize) > slot - 2;
+    const valueSpace = (uprightValues ? widest(valueSize) : valueSize * LINE_HEIGHT) + 6;
+
+    const top = (title ? TITLE_SPACE : FRAME_PADDING) + Math.max(8, overhang(axis, highest, valueSpace));
+    const underBars = lowest < 0 ? overhang(axis, lowest, valueSpace) : 0;
+    const below = categories.space + underBars + 6;
+    const svgHeight = frameHeight(height, top, below);
+    const rect = { left, right, top, bottom: svgHeight - below };
+    const toY = scaleY(axis, rect);
+    const zero = toY(0);
+    const barWidth = Math.min(54, slot * 0.62);
+
+    return (
+      <SvgFrame theme={theme} width={width} height={svgHeight} title={title} ariaLabel={description} className={className}>
+        <YAxis theme={theme} axis={axis} rect={rect} />
+        {bars.map(({ value }, index) => {
+          const end = zero + (toY(value) - zero) * progress;
+          const size = Math.abs(end - zero);
+          const x = centers[index] - barWidth / 2;
+          const labelY = value < 0 ? end + valueSpace / 2 : end - valueSpace / 2;
+          return (
+            <g key={index}>
+              {size > 0 ? (
+                <rect
+                  data-part="bar"
+                  x={x}
+                  y={Math.min(zero, end)}
+                  width={barWidth}
+                  height={size}
+                  rx={Math.min(radius.sm, size / 2, barWidth / 6)}
+                  fill={categoryColor(theme, index, bars.length)}
+                />
+              ) : null}
+              {uprightValues ? (
+                <text
+                  data-part="value"
+                  transform={`translate(${centers[index]} ${labelY}) rotate(-90)`}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fill={colors.textPrimary}
+                  fontSize={valueSize}
+                  fontWeight={600}
+                  paintOrder="stroke fill"
+                  stroke={colors.background}
+                  strokeWidth={valueSize * 0.28}
+                  strokeLinejoin="round"
+                >
+                  {texts[index]}
+                </text>
+              ) : (
+                <TextLines part="value" lines={[texts[index]]} x={centers[index]} y={labelY} size={valueSize} fill={colors.textPrimary} weight={600} halo={colors.background} />
+              )}
+            </g>
+          );
+        })}
+        <line data-part="zero-line" x1={left} y1={zero} x2={right} y2={zero} stroke={colors.axis} strokeWidth={stroke.axis} />
+        <CategoryAxis
+          theme={theme}
+          labels={categories}
+          centers={centers}
+          top={rect.bottom + underBars}
+          fill={colors.textSecondary}
+        />
+      </SvgFrame>
+    );
+  },
+);

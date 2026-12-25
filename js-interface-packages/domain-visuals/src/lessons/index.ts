@@ -8,10 +8,10 @@ import {
 import {
   normalizeVisualText,
   resolveMediumProgress,
-  resolveUnifiedVisualTheme,
+  resolveVisualTheme,
   type CanonicalThemeId,
   type InterfaceMedium,
-  type UnifiedVisualTheme,
+  type ResolvedTheme,
 } from '../theme.js';
 
 export interface UnifiedLessonVisualBlock {
@@ -49,7 +49,7 @@ export interface CompiledMediumLesson {
   readonly subject: CoreRendererDomain;
   readonly title: string;
   readonly medium: InterfaceMedium;
-  readonly theme: UnifiedVisualTheme;
+  readonly theme: ResolvedTheme;
   readonly blocks: readonly CompiledLessonBlock[];
 }
 
@@ -222,6 +222,7 @@ export const CANONICAL_UNIFIED_LESSONS: readonly UnifiedLessonSpec[] = [
             { label: 'Trung bình', value: 4.25 },
             { label: 'Độ lệch chuẩn', value: 1.2 },
           ],
+          divisor: 'n-1',
         },
       },
       {
@@ -273,10 +274,10 @@ export const CANONICAL_UNIFIED_LESSONS: readonly UnifiedLessonSpec[] = [
         videoStartFrame: 24,
         videoDurationFrames: 24,
         data: {
-          columns: ['step', 'lo', 'hi'],
+          columns: ['lo', 'hi'],
           steps: [
-            { step: 1, values: { step: 1, lo: 0, hi: 7 } },
-            { step: 2, values: { step: 2, lo: 4, hi: 7 } },
+            { step: 1, values: { lo: 0, hi: 7 } },
+            { step: 2, values: { lo: 4, hi: 7 } },
           ],
         },
       },
@@ -324,7 +325,7 @@ export function compileLessonForMedium(
   medium: InterfaceMedium,
   options: CompileMediumOptions = {},
 ): CompiledMediumLesson {
-  const theme = resolveUnifiedVisualTheme(lesson.canonicalTheme, { medium });
+  const theme = resolveVisualTheme({ theme: lesson.canonicalTheme, medium });
   const blocks: CompiledLessonBlock[] = lesson.blocks.map((block) => {
     const progress = options.forceComplete
       ? 1

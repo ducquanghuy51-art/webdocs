@@ -239,7 +239,7 @@ export const CANONICAL_TEMPLATE_SAMPLES: Readonly<Record<string, CanonicalTempla
       reactantsEnergy: 60,
       activationEnergy: 45,
       productsEnergy: 22,
-      showCatalyzed: true,
+      catalyzedActivationEnergy: 28,
     },
   },
   'chemistry-molecular': {
@@ -252,9 +252,9 @@ export const CANONICAL_TEMPLATE_SAMPLES: Readonly<Record<string, CanonicalTempla
     domainComponentId: 'MoleculeDiagramView',
     domainPayload: {
       atoms: [
-        { id: 'o1', symbol: 'O', x: -58, y: 0 },
-        { id: 'c1', symbol: 'C', x: 0, y: 0 },
-        { id: 'o2', symbol: 'O', x: 58, y: 0 },
+        { id: 'o1', element: 'O', x: -58, y: 0 },
+        { id: 'c1', element: 'C', x: 0, y: 0 },
+        { id: 'o2', element: 'O', x: 58, y: 0 },
       ],
       bonds: [
         { from: 'o1', to: 'c1', order: 2 },
@@ -271,11 +271,11 @@ export const CANONICAL_TEMPLATE_SAMPLES: Readonly<Record<string, CanonicalTempla
     formulaLatex: 'T(n) = O(\\log_2 n), \\quad m = \\lfloor (lo + hi) / 2 \\rfloor',
     domainComponentId: 'TraceTableView',
     domainPayload: {
-      columns: ['step', 'lo', 'mid', 'hi', 'arr[mid]'],
+      columns: ['lo', 'mid', 'hi', 'arr[mid]'],
       steps: [
-        { step: 1, values: { step: 1, lo: 0, mid: 3, hi: 7, 'arr[mid]': 12 } },
-        { step: 2, values: { step: 2, lo: 4, mid: 5, hi: 7, 'arr[mid]': 24 } },
-        { step: 3, values: { step: 3, lo: 5, mid: 5, hi: 5, 'arr[mid]': 24 }, highlight: true },
+        { step: 1, values: { lo: 0, mid: 3, hi: 7, 'arr[mid]': 12 } },
+        { step: 2, values: { lo: 4, mid: 5, hi: 7, 'arr[mid]': 24 } },
+        { step: 3, values: { lo: 5, mid: 5, hi: 5, 'arr[mid]': 24 } },
       ],
     },
   },

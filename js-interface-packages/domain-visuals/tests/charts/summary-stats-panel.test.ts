@@ -1,43 +1,53 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
-import { SummaryStatsPanelView } from '../../src/index.js';
-import { SummaryStatsPanelRenderer } from '../../src/renderers/index.js';
+import { SummaryStatsPanelView, summaryStatsPanelProfile } from '../../src/charts/summary-stats-panel/index.js';
+import { assertFigureContract, rejectedPaths, render } from './drawn-figure.js';
 
-const h = React.createElement;
+const DATA = [2, 4, 4, 4, 5, 5, 7, 9];
+const rejected = (input: unknown) => rejectedPaths(SummaryStatsPanelView, summaryStatsPanelProfile, input);
+const panel = (label: string, value: number, extra: object = {}) => ({ data: DATA, divisor: 'n', stats: [{ label, value }], ...extra });
 
-test('SummaryStatsPanelView render SSR an toàn ở progress 0, 0.5, 1 (Wave 3)', () => {
-  for (const progress of [0, 0.5, 1]) {
-    const html = renderToStaticMarkup(
-      h(SummaryStatsPanelView, { progress, stats: [{ label: 'n', value: 30 }, { label: 'TB', value: 4.25, unit: 'cm' }, { label: 'σ', value: 1.2 }] }),
-    );
-    assert.match(html, /<svg/, `SummaryStatsPanelView @${progress} phải render <svg>`);
-    assert.doesNotMatch(html, /NaN|Infinity|undefined/, `SummaryStatsPanelView @${progress} không được chứa NaN/Infinity/undefined`);
-  }
+test('SummaryStats: hồ sơ, mẫu, tiến trình và dữ liệu sai theo hợp đồng', () => {
+  assertFigureContract(SummaryStatsPanelView, summaryStatsPanelProfile, [
+    { stats: [{ label: 'n', value: 1 }] },
+    { divisor: 'n-1', columns: 6, stats: Array.from({ length: 12 }, (_, i) => ({ label: `Chỉ số của nhóm ${i + 1}`, value: 1234567.891, unit: 'kg' })) },
+  ]);
 });
 
-test('Phase 6: SummaryStatsPanelView renders cleanly in SvgFrame', () => {
-  const html = renderToStaticMarkup(
-    React.createElement(SummaryStatsPanelView, {
-      theme: 'editorial',
-      latexMode: 'svg-foreign-object',
-      stats: [{ label: '\\bar{x}', value: 7.45 }, { label: 's', value: 1.12 }],
-    }),
-  );
-  assert.ok(html.includes('data-design-spec="design-001-v2"'), 'SummaryStatsPanelView must use SvgFrame');
-  assert.ok(!html.includes('NaN'), 'SummaryStatsPanelView must not contain NaN');
-  assert.ok(!html.includes('undefined'), 'SummaryStatsPanelView must not contain undefined');
+test('SummaryStats: đại lượng tính lại từ số liệu, phân biệt chia n và n − 1', () => {
+  assert.deepEqual(rejected(panel('Trung bình', 5)), []);
+  assert.deepEqual(rejected(panel('Trung bình', 5.2)), ['stats[0].value']);
+  assert.deepEqual(rejected(panel('Trung vị', 4.5)), []);
+  assert.deepEqual(rejected(panel('Trung vị', 4)), ['stats[0].value']);
+  assert.deepEqual(rejected(panel('Độ lệch chuẩn', 2)), []);
+  assert.deepEqual(rejected(panel('Độ lệch chuẩn', 2.14)), ['stats[0].value']);
+  assert.deepEqual(rejected(panel('Độ lệch chuẩn', 2.14, { divisor: 'n-1' })), []);
+  assert.deepEqual(rejected(panel('Phương sai', 4.57, { divisor: 'n-1' })), []);
+  assert.deepEqual(rejected(panel('n', 9)), ['stats[0].value']);
+  assert.deepEqual(rejected({ data: DATA, stats: [{ label: 'Độ lệch chuẩn', value: 2 }] }), ['divisor']);
+  assert.deepEqual(rejected({ data: DATA, stats: [{ label: 'x̄', measure: 'mean', value: 6 }] }), ['stats[0].value']);
 });
 
-test('SummaryStatsPanelRenderer supports extended stateless options', () => {
-  const html = renderToStaticMarkup(
-    h(SummaryStatsPanelRenderer, {
-      title: 'Tổng hợp',
-      subtitle: 'n = 120 mẫu',
-      stats: [{ label: 'Trung bình', value: 7.45 }],
-      progress: 1,
-    }),
-  );
+test('SummaryStats: không có số liệu vẫn bắt được bộ số tự mâu thuẫn', () => {
+  const stats = (...pairs: [string, number][]) => ({ divisor: 'n', stats: pairs.map(([label, value]) => ({ label, value })) });
+  assert.deepEqual(rejected(stats(['Độ lệch chuẩn', 2], ['Phương sai', 9])), ['stats[1].value']);
+  assert.deepEqual(rejected(stats(['Phương sai', -1])), ['stats[0].value']);
+  assert.deepEqual(rejected(stats(['Trung bình', 11], ['Lớn nhất', 10])), ['stats[0].value']);
+  assert.deepEqual(rejected(stats(['Cỡ mẫu', 2.5])), ['stats[0].value']);
+});
+
+test('SummaryStats: số dùng dấu phẩy và ghi rõ mẫu số', () => {
+  const html = render(SummaryStatsPanelView, { divisor: 'n-1', stats: [{ label: 'Độ lệch chuẩn', value: 1.25 }] });
+  assert.match(html, />1,25</);
+  assert.match(html, />Phương sai, độ lệch chuẩn chia cho n − 1/);
+});
+
+test('SummaryStats: dòng phụ và nhãn công thức vẫn dùng được', () => {
+  const html = render(SummaryStatsPanelView, {
+    subtitle: 'n = 120 mẫu',
+    latexMode: 'svg-foreign-object',
+    stats: [{ label: '\\bar{x}', value: 7.45 }],
+  });
   assert.match(html, /n = 120 mẫu/);
+  assert.match(html, /dv-katex/);
 });

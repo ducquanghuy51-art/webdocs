@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { computeLabelPillWidth, trimEndpoint } from '../../geometry-utils.js';
 import { SvgFrame } from '../../svg-frame.js';
@@ -9,7 +9,7 @@ import type { ProbabilityTreeNode, ProbabilityTreeViewProps } from './types.js';
 export const ProbabilityTreeView: FC<ProbabilityTreeViewProps> = ({
   root = { id: 'root', label: 'Ω', children: [] },
   theme,
-  tokens: overrides,
+  edition,
   progress,
   width = 560,
   height = 360,
@@ -18,7 +18,7 @@ export const ProbabilityTreeView: FC<ProbabilityTreeViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, overrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const padL = 56;
   const padR = 84;
@@ -88,7 +88,7 @@ export const ProbabilityTreeView: FC<ProbabilityTreeViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
@@ -103,7 +103,7 @@ export const ProbabilityTreeView: FC<ProbabilityTreeViewProps> = ({
             0,
             Math.min(1, p * (maxDepth + 0.5) - (n.depth - 1)),
           );
-          const color = n.node.highlight ? t.accent : t.secondary;
+          const color = n.node.highlight ? t.colors.highlight : t.colors.secondary;
           const rPar = par.depth === 0 ? 15 : 13;
           const rNode = 13;
           const seg = trimEndpoint(par, n, rPar, rNode);
@@ -129,7 +129,7 @@ export const ProbabilityTreeView: FC<ProbabilityTreeViewProps> = ({
                     width={pillW}
                     height={20}
                     rx={5}
-                    fill={t.canvas}
+                    fill={t.colors.background}
                     stroke={color}
                     strokeWidth={1}
                   />
@@ -142,7 +142,7 @@ export const ProbabilityTreeView: FC<ProbabilityTreeViewProps> = ({
                     fontWeight={700}
                     dominantBaseline="middle"
                     latexMode={latexMode}
-                    haloColor={t.canvas}
+                    haloColor={t.colors.background}
                   />
                 </g>
               ) : null}
@@ -152,14 +152,14 @@ export const ProbabilityTreeView: FC<ProbabilityTreeViewProps> = ({
       {nodes.map((n) => {
         const isRoot = n.depth === 0;
         const isLeaf = !n.node.children || n.node.children.length === 0;
-        const color = n.node.highlight ? t.accent : isRoot ? t.primary : t.ink;
+        const color = n.node.highlight ? t.colors.highlight : isRoot ? t.colors.accent : t.colors.textPrimary;
         return (
           <g key={`node-${n.node.id}`}>
             <circle
               cx={n.x}
               cy={n.y}
               r={isRoot ? 14 : 12}
-              fill={n.node.highlight ? t.accent : t.surface}
+              fill={n.node.highlight ? t.colors.highlight : t.colors.surface}
               stroke={color}
               strokeWidth={2}
             />
@@ -169,11 +169,11 @@ export const ProbabilityTreeView: FC<ProbabilityTreeViewProps> = ({
               text={n.node.label}
               textAnchor={isLeaf ? 'start' : 'middle'}
               dominantBaseline="middle"
-              fill={isLeaf ? color : n.node.highlight ? t.canvas : color}
+              fill={isLeaf ? color : n.node.highlight ? t.colors.textOnAccent : color}
               fontSize={12}
               fontWeight={700}
               latexMode={latexMode}
-              haloColor={isLeaf ? t.canvas : undefined}
+              haloColor={isLeaf ? t.colors.background : undefined}
             />
           </g>
         );

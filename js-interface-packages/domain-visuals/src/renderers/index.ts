@@ -58,13 +58,6 @@ import {
   TraceTableRenderer,
 } from './code.js';
 
-export {
-  CoreSvgCanvas,
-  resolveRendererContext,
-  type CoreRendererContext,
-  type CoreSvgCanvasProps,
-} from './core.js';
-
 export * from './math.js';
 export * from './charts.js';
 export * from './physics.js';

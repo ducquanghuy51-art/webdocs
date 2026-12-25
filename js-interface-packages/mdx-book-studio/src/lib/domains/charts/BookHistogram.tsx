@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookHistogramProps = Omit<BaseHistogramViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookHistogram: FC<BookHistogramProps> = ({ bookTheme, ...rest }) => {
-  return <BaseHistogramView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseHistogramView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

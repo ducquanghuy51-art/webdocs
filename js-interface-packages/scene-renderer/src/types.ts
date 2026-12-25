@@ -6,6 +6,7 @@ import type {
   ThemeSpec,
   Viewport,
 } from 'fastcalc/types';
+import type { ReadingMode } from './theme/contract.js';
 
 /**
  * Lớp của SceneIR nhìn từ renderer. Mỗi gói có union primitive riêng, nên ở đây chỉ
@@ -75,29 +76,6 @@ export const CANONICAL_THEME_IDS = [
 export type CanonicalThemeId = (typeof CANONICAL_THEME_IDS)[number];
 export type InterfaceMedium = 'slide' | 'video' | 'book';
 
-export interface CanonicalThemeSpec {
-  readonly id: CanonicalThemeId;
-  readonly label: string;
-  readonly fastThemeId: ThemeId;
-  readonly mediumAliases: Readonly<Record<InterfaceMedium, InterfaceThemeName>>;
-}
-
-/**
- * Tên theme chuẩn hóa từ 3 dự án giao diện trong js-interface-packages.
- */
-export type InterfaceThemeName =
-  | 'slidekit-editorial'
-  | 'slidekit-kinetic'
-  | 'slidekit-blueprint'
-  | 'slidekit-chalkboard'
-  | 'remotion-dark'
-  | 'remotion-light'
-  | 'remotion-chalkboard'
-  | 'book-classic'
-  | 'book-modern'
-  | 'book-notebook'
-  | 'book-chalkboard';
-
 /**
  * Trạng thái phát/hiển thị theo bước rời rạc hoặc tiến trình liên tục 0..1.
  */
@@ -126,7 +104,10 @@ export interface UnifiedSceneRendererProps {
   scene: SceneIR;
   /** SVG tĩnh dự phòng cho SSR, in ấn PDF hoặc chế độ chưa hydrate */
   fallbackSvg?: string;
-  theme?: CanonicalThemeId | InterfaceThemeName | ThemeId;
+  theme?: CanonicalThemeId;
+  /** Bản màu; `sepia` và `night` chỉ dùng được ở sách. */
+  edition?: ReadingMode;
+  medium?: InterfaceMedium;
   viewport?: SceneViewportConfig;
   playback?: ScenePlaybackState;
   latexOverlay?: SceneLatexOverlayConfig;
@@ -135,17 +116,6 @@ export interface UnifiedSceneRendererProps {
   hitTestTolerancePx?: number;
   ariaLabel?: string;
   className?: string;
-}
-
-/**
- * Kết quả ánh xạ theme từ InterfaceThemeName/ThemeId sang ThemeSpec của js-compute.
- */
-export interface UnifiedThemeResolution {
-  requestedTheme: CanonicalThemeId | InterfaceThemeName | ThemeId;
-  fastThemeId: ThemeId;
-  spec: ThemeSpec;
-  contrastRatio: number;
-  passesWcagAa: boolean;
 }
 
 /**

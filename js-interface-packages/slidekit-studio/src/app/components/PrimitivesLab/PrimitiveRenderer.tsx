@@ -4,7 +4,7 @@ import {
   BeforeAfterCompare,
   BentoShowcaseGrid,
   BlueprintSpecSheet,
-  CalloutBox,
+  SlideCallout,
   CodeBlock,
   ConnectorAnnotation,
   CycleRadialDiagram,
@@ -357,7 +357,7 @@ export function PrimitiveRenderer({
         />
       );
     case 'callout-box':
-      return <CalloutBox {...(props as any)} className="w-full max-w-[760px]" />;
+      return <SlideCallout {...(props as any)} className="w-full max-w-[760px]" />;
     case 'quote-pull-block':
       return <QuotePullBlock {...(props as any)} className="w-full max-w-[780px]" />;
     case 'footnote-reference-bar':

@@ -1,115 +1,149 @@
-import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { defineDomainVisualView } from '../../domain-visual-view.js';
+import { seriesLineStyle } from '../../figure-colors.js';
 import { SvgFrame } from '../../svg-frame.js';
-import type { RadarChartViewProps } from './types.js';
+import {
+  FRAME_PADDING,
+  LINE_HEIGHT,
+  Legend,
+  Marker,
+  SAMPLE_WIDTH,
+  TITLE_SPACE,
+  TextLines,
+  layoutLegend,
+  textWidth,
+  wrapText,
+  type LegendItem,
+} from '../shared/plot.js';
+import { formatVi } from '../shared/vi-number.js';
+import { radarChartProfile } from './catalog.js';
+import { DEFAULT_MAX_VALUE } from './limits.js';
+import type { RadarChartData } from './types.js';
+
+const RINGS = [0.25, 0.5, 0.75, 1];
+const LABEL_GAP = 8;
 
 /** Biểu đồ mạng nhện đa trục so sánh nhiều chiều dữ liệu định lượng. */
-export const RadarChartView: FC<RadarChartViewProps> = ({
-  axes = ['A', 'B', 'C'],
-  series = [],
-  maxValue = 100,
-  theme,
-  tokens: overrides,
-  progress,
-  width = 500,
-  height = 380,
-  title,
-  className,
-  medium,
-}) => {
-  const t = resolveVisualTokens(theme, overrides);
-  const p = clampProgress(progress);
-  const padT = title ? 48 : 20;
-  const cx = width / 2;
-  const cy = padT + (height - padT - (series.length >= 2 ? 40 : 20)) / 2;
-  const r = Math.min(width - 130, height - padT - (series.length >= 2 ? 64 : 44)) * 0.42;
-  const n = Math.max(3, axes.length);
-  const palette = [t.primary, t.accent, t.secondary, t.highlight];
+export const RadarChartView = defineDomainVisualView<RadarChartData>(
+  radarChartProfile,
+  ({ axes, series, maxValue = DEFAULT_MAX_VALUE, theme, progress, width = 500, height = 380, title, className, description }) => {
+    const { colors, stroke, fonts } = theme;
+    const size = theme.textSizes.figureLabel;
+    const angle = (index: number) => -Math.PI / 2 + (index / axes.length) * Math.PI * 2;
 
-  const ptAt = (idx: number, ratio: number) => {
-    const ang = -Math.PI / 2 + (idx / n) * Math.PI * 2;
-    return { x: cx + Math.cos(ang) * r * ratio, y: cy + Math.sin(ang) * r * ratio, ang };
-  };
+    const legendItems = series.length > 1 ? series : [];
+    const legend = layoutLegend(theme, legendItems.map((item) => item.label), width - FRAME_PADDING * 2);
+    const top = title ? TITLE_SPACE : FRAME_PADDING;
+    const below = (legend.height > 0 ? legend.height + 8 : 0) + FRAME_PADDING / 2;
 
-  return (
-    <SvgFrame
-      tokens={t}
-      width={width}
-      height={height}
-      title={title}
-      ariaLabel="Radar chart"
-      className={className}
-      medium={medium}
-    >
-      {[0.25, 0.5, 0.75, 1].map((ring) => {
-        const d = axes
-          .map((_, i) => {
-            const pt = ptAt(i, ring);
-            return `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
-          })
-          .join(' ') + ' Z';
-        return <path key={`ring-${ring}`} d={d} fill="none" stroke={t.grid} />;
-      })}
-      {axes.map((ax, i) => {
-        const end = ptAt(i, 1);
-        const lbl = ptAt(i, 1.18);
-        const cosA = Math.cos(end.ang);
-        const anchor = cosA > 0.25 ? 'start' : cosA < -0.25 ? 'end' : 'middle';
-        return (
-          <g key={`ax-${i}`}>
-            <line x1={cx} y1={cy} x2={end.x} y2={end.y} stroke={t.grid} />
-            <text
-              x={lbl.x}
-              y={lbl.y + 4}
-              textAnchor={anchor}
-              fill={t.ink}
-              fontSize={11.5}
-              fontWeight={600}
-            >
-              {ax}
-            </text>
+    const names = axes.map((axis, index) => {
+      const lines = wrapText(theme, axis, width * 0.24, size);
+      const cos = Math.cos(angle(index));
+      return {
+        lines,
+        width: Math.max(...lines.map((line) => textWidth(theme, line, size))) * 1.05,
+        height: lines.length * size * LINE_HEIGHT,
+        side: cos > 0.25 ? 1 : cos < -0.25 ? -1 : 0,
+      };
+    });
+    /** Mép trên, mép dưới của hình so với tâm, và hình có vừa bề ngang hay không. */
+    const extent = (r: number) => {
+      let up = r;
+      let down = 0;
+      let fits = true;
+      names.forEach((name, index) => {
+        const x = Math.cos(angle(index)) * (r + LABEL_GAP);
+        const sin = Math.sin(angle(index));
+        const y = sin * (r + LABEL_GAP) + (sin * name.height) / 2;
+        up = Math.max(up, name.height / 2 - y);
+        down = Math.max(down, y + name.height / 2);
+        const from = name.side === 1 ? x : name.side === -1 ? x - name.width : x - name.width / 2;
+        if (from < FRAME_PADDING / 2 - width / 2 || from + name.width > width / 2 - FRAME_PADDING / 2) fits = false;
+      });
+      return { up, down, fits };
+    };
+    // Vành đủ rộng để bốn số của thang không chạm nhau.
+    const minRadius = Math.max(56, size * LINE_HEIGHT * RINGS.length);
+    let r = Math.min(width / 2, height / 2);
+    while (r > minRadius) {
+      const { up, down, fits } = extent(r);
+      if (fits && up + down <= height - top - below) break;
+      r -= 2;
+    }
+    const { up, down } = extent(r);
+    const svgHeight = Math.max(height, Math.ceil(top + up + down + below));
+    const cx = width / 2;
+    const cy = top + up + (svgHeight - top - below - up - down) / 2;
+    const at = (index: number, ratio: number) => ({ x: cx + Math.cos(angle(index)) * r * ratio, y: cy + Math.sin(angle(index)) * r * ratio });
+    const polygon = (ratios: readonly number[]) =>
+      `${ratios.map((ratio, i) => `${i === 0 ? 'M' : 'L'} ${at(i, ratio).x.toFixed(2)} ${at(i, ratio).y.toFixed(2)}`).join(' ')} Z`;
+
+    const items: LegendItem[] = legendItems.map((item, index) => {
+      const style = seriesLineStyle(theme, index);
+      return {
+        label: item.label,
+        sample: (x, y) => (
+          <g>
+            <line x1={x} y1={y} x2={x + SAMPLE_WIDTH} y2={y} {...style} />
+            <Marker index={index} x={x + SAMPLE_WIDTH / 2} y={y} radius={4} fill={style.stroke} outline={colors.background} />
           </g>
-        );
-      })}
-      {series.map((s, si) => {
-        const col = s.color ?? palette[si % palette.length];
-        const d =
-          axes
-            .map((_, i) => {
-              const ratio = Math.max(0, Math.min(1, (s.values[i] ?? 0) / (maxValue || 1))) * p;
-              const pt = ptAt(i, ratio);
-              return `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
+        ),
+      };
+    });
+
+    return (
+      <SvgFrame theme={theme} width={width} height={svgHeight} title={title} ariaLabel={description} className={className}>
+        {RINGS.map((ring) => (
+          <path key={ring} data-part="ring" d={polygon(axes.map(() => ring))} fill="none" stroke={ring === 1 ? colors.axis : colors.grid} strokeWidth={ring === 1 ? stroke.grid : stroke.grid * 1.2} />
+        ))}
+        {axes.map((_, index) => (
+          <line key={index} data-part="spoke" x1={cx} y1={cy} x2={at(index, 1).x} y2={at(index, 1).y} stroke={colors.grid} strokeWidth={stroke.grid} />
+        ))}
+        {progress > 0
+          ? series.map((item, s) => {
+              const style = seriesLineStyle(theme, s);
+              const ratios = item.values.map((value) => (value / maxValue) * progress);
+              return (
+                <g key={s}>
+                  <path data-part="area" d={polygon(ratios)} fill={style.stroke} fillOpacity={series.length > 3 ? 0.06 : 0.14} strokeLinejoin="round" {...style} />
+                  {ratios.map((ratio, i) => (
+                    <Marker key={i} part="vertex" index={s} x={at(i, ratio).x} y={at(i, ratio).y} radius={4} fill={style.stroke} outline={colors.background} />
+                  ))}
+                </g>
+              );
             })
-            .join(' ') + ' Z';
-        return (
-          <path
-            key={`rs-${si}`}
-            d={d}
-            fill={col}
-            fillOpacity={0.2}
-            stroke={col}
-            strokeWidth={2.4}
+          : null}
+        {RINGS.map((ring) => (
+          <TextLines
+            key={ring}
+            part="scale-tick"
+            lines={[formatVi(Number((maxValue * ring).toPrecision(4)))]}
+            x={cx + 4}
+            y={cy - r * ring}
+            size={size}
+            anchor="start"
+            fill={colors.textSecondary}
+            font={fonts.mono}
+            halo={colors.background}
           />
-        );
-      })}
-      {series.length >= 2 ? (
-        <g>
-          {series.map((s, si) => {
-            const col = s.color ?? palette[si % palette.length];
-            const spacing = Math.min(110, (width - 60) / series.length);
-            const lx = width / 2 - ((series.length - 1) * spacing) / 2 + si * spacing;
-            const ly = height - 14;
-            return (
-              <g key={`rleg-${si}`}>
-                <rect x={lx - 26} y={ly - 6} width={10} height={10} rx={2} fill={col} />
-                <text x={lx - 12} y={ly + 3} fill={t.ink} fontSize={11} fontWeight={600}>
-                  {s.label}
-                </text>
-              </g>
-            );
-          })}
-        </g>
-      ) : null}
-    </SvgFrame>
-  );
-};
+        ))}
+        {names.map((name, index) => {
+          const end = { x: cx + Math.cos(angle(index)) * (r + LABEL_GAP), y: cy + Math.sin(angle(index)) * (r + LABEL_GAP) };
+          return (
+            <TextLines
+              key={index}
+              part="axis-label"
+              lines={name.lines}
+              x={end.x}
+              y={end.y + (Math.sin(angle(index)) * name.height) / 2}
+              size={size}
+              anchor={name.side === 1 ? 'start' : name.side === -1 ? 'end' : 'middle'}
+              fill={colors.textPrimary}
+              weight={600}
+            />
+          );
+        })}
+        <Legend theme={theme} items={items} layout={legend} x={FRAME_PADDING} y={svgHeight - legend.height - 8} />
+      </SvgFrame>
+    );
+  },
+);

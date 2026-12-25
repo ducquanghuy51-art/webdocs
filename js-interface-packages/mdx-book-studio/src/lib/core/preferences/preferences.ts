@@ -2,12 +2,12 @@
 // trình duyệt, nên trang chạy ở máy chủ nạp được.
 import { BOOK_READING_MODES } from "../tokens/index.ts";
 
-/** Cỡ chữ thân bài. Giá trị thật nằm ở theme.css; hai nơi được test giữ khớp nhau. */
+/** Cỡ chữ thân bài. Số px nằm ở theme.css của từng theme; cỡ Vừa lấy từ nguồn theme. */
 export const TEXT_SIZES = [
-  { id: "small", label: "Nhỏ", px: 18 },
-  { id: "medium", label: "Vừa", px: 21 },
-  { id: "large", label: "Lớn", px: 24 },
-  { id: "x-large", label: "Rất lớn", px: 27 },
+  { id: "small", label: "Nhỏ" },
+  { id: "medium", label: "Vừa" },
+  { id: "large", label: "Lớn" },
+  { id: "x-large", label: "Rất lớn" },
 ] as const;
 
 export type TextSizeId = (typeof TEXT_SIZES)[number]["id"];

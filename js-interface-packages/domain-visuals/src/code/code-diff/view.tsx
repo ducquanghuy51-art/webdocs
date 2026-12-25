@@ -1,99 +1,104 @@
-import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
-import { tokenizeCodeLine, tokenStyle } from '../shared/code-tokens.js';
-import type { CodeDiffViewProps } from './types.js';
+import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
+import { tokenizeCode } from '../shared/code-tokens.js';
+import { CodeFrame } from '../shared/frame.js';
+import { fitMonoBlock, monoColumns } from '../shared/layout.js';
+import { SourceLine } from '../shared/source-line.js';
+import { codeDiffProfile } from './catalog.js';
+import { countLines } from './describe.js';
+import type { CodeDiffData, CodeDiffLine } from './types.js';
+
+/** Dấu, tên phần và kiểu vạch của từng loại dòng: in xám vẫn phân biệt được nhờ dấu và vạch liền hoặc đứt. */
+const LINE_STYLES = {
+  context: { sign: ' ', part: 'context', rail: 'solid', tone: undefined },
+  add: { sign: '+', part: 'added', rail: 'solid', tone: 'success' },
+  remove: { sign: '−', part: 'removed', rail: 'dashed', tone: 'danger' },
+} as const satisfies Readonly<Record<CodeDiffLine['type'], object>>;
 
 /**
  * Pure React/HTML unified diff viewer with grayscale-safe + / − markers and syntax highlighting.
  */
-export const CodeDiffView: FC<CodeDiffViewProps> = ({
+function DrawCodeDiff({
   lines,
-  theme,
-  tokens: tokenOverrides,
+  language,
+  theme: t,
   progress,
-  width = 640,
+  width,
   title,
   className,
-}) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
-  const p = clampProgress(progress);
-  const visibleCount = Math.max(1, Math.round(lines.length * p));
-  const addedCount = lines.filter((l) => l.type === 'add').length;
-  const removedCount = lines.filter((l) => l.type === 'remove').length;
+  description,
+}: CodeDiffData & DomainVisualDrawProps) {
+  // Bản cũ và bản mới tô riêng, để chú thích mở ở dòng bị xóa không nhuộm sang dòng được thêm.
+  const tokensOf = (skip: CodeDiffLine['type']) => {
+    const kept = lines.filter((line) => line.type !== skip);
+    const tokens = tokenizeCode(kept.map((line) => line.text), language);
+    return new Map(kept.map((line, index) => [line, tokens[index]]));
+  };
+  const before = tokensOf('add');
+  const after = tokensOf('remove');
+  const visibleCount = Math.max(1, Math.round(lines.length * progress));
+  const gap = t.spacing[12];
+  const fit = fitMonoBlock(
+    t,
+    t.textSizes.code,
+    Math.max(...lines.map((line) => monoColumns(line.text))),
+    (size) => t.stroke.emphasis + 0.6 * size + 2 * gap + t.spacing[16] + 2 * t.stroke.grid,
+    width,
+  );
 
   return (
-    <div
+    <CodeFrame
+      kind="diff"
+      theme={t}
+      width={fit.width}
+      description={description}
+      title={title ?? 'Diff'}
       className={className}
-      data-domain-code="diff"
-      style={{
-        width,
-        maxWidth: '100%',
-        background: t.surface,
-        border: `1px solid ${t.grid}`,
-        borderRadius: 12,
-        overflow: 'hidden',
-        fontFamily: t.fontMono,
-        fontVariantNumeric: 'tabular-nums',
-        color: t.ink,
-      }}
-    >
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '8px 14px',
-          borderBottom: `1px solid ${t.grid}`,
-          background: t.canvas,
-          fontFamily: t.fontSans,
-          fontSize: 12.5,
-        }}
-      >
-        <span style={{ fontWeight: 700, color: t.ink }}>{title ?? 'Diff'}</span>
-        <span style={{ fontFamily: t.fontMono, fontSize: 11.5, fontWeight: 700, display: 'flex', gap: 10 }}>
-          <span style={{ color: t.primary }}>+{addedCount}</span>
-          <span style={{ color: t.secondary }}>−{removedCount}</span>
+      aside={
+        <span style={{ display: 'flex', flexShrink: 0, gap, fontFamily: t.fonts.mono, fontWeight: 600 }}>
+          <span style={{ color: t.colors.tones.success.ink }}>+{countLines(lines, 'add')}</span>
+          <span style={{ color: t.colors.tones.danger.ink }}>−{countLines(lines, 'remove')}</span>
         </span>
-      </div>
-      <div style={{ padding: '8px 0', fontSize: 13, lineHeight: 1.55 }}>
+      }
+    >
+      <div data-code-body="" style={{ padding: `${t.spacing[8]}px 0`, fontFamily: t.fonts.mono, fontSize: fit.size, lineHeight: t.lineHeights.code }}>
         {lines.slice(0, visibleCount).map((line, idx) => {
-          const prefix = line.type === 'add' ? '+' : line.type === 'remove' ? '−' : ' ';
-          const bg =
-            line.type === 'add'
-              ? `${t.primary}18`
-              : line.type === 'remove'
-                ? `${t.secondary}18`
-                : 'transparent';
-          const rail =
-            line.type === 'add' ? t.primary : line.type === 'remove' ? t.secondary : 'transparent';
-          const prefixColor =
-            line.type === 'add' ? t.primary : line.type === 'remove' ? t.secondary : t.muted;
-          const toks = tokenizeCodeLine(line.text);
+          const { sign, part, rail, tone } = LINE_STYLES[line.type];
+          const colors = tone ? t.colors.tones[tone] : undefined;
           return (
             <div
-              key={`diff-${idx}`}
+              key={idx}
+              data-part={part}
               data-diff-type={line.type}
               style={{
                 display: 'flex',
-                padding: '1px 14px 1px 8px',
-                background: bg,
-                borderLeft: `3px solid ${rail}`,
+                breakInside: 'avoid',
+                paddingRight: t.spacing[16],
+                background: colors?.soft ?? 'transparent',
+                borderLeft: `${t.stroke.emphasis}px ${rail} ${colors?.ink ?? 'transparent'}`,
               }}
             >
-              <span style={{ width: 20, color: prefixColor, fontWeight: 800, userSelect: 'none', flexShrink: 0 }}>
-                {prefix}
+              <span
+                data-diff-sign={tone ? '' : undefined}
+                style={{
+                  width: '1ch',
+                  flexShrink: 0,
+                  padding: `0 ${gap}px`,
+                  boxSizing: 'content-box',
+                  color: colors?.ink,
+                  fontWeight: 600,
+                  whiteSpace: 'pre',
+                  userSelect: 'none',
+                }}
+              >
+                {sign}
               </span>
-              <span style={{ whiteSpace: 'pre-wrap' }}>
-                {toks.map((tok, ti) => (
-                  <span key={ti} data-token={tok.kind} style={tokenStyle(tok.kind, t)}>
-                    {tok.text}
-                  </span>
-                ))}
-              </span>
+              <SourceLine tokens={(line.type === 'remove' ? before : after).get(line) ?? []} theme={t} />
             </div>
           );
         })}
       </div>
-    </div>
+    </CodeFrame>
   );
-};
+}
+
+export const CodeDiffView = defineDomainVisualView(codeDiffProfile, DrawCodeDiff);

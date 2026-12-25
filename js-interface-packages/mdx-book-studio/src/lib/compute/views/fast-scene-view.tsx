@@ -6,6 +6,7 @@ import { UnifiedSceneView } from "@webdocs/scene-renderer";
 import type { FastSceneBlock } from "../../../schema/blocks.ts";
 import type { BookThemeId } from "../../../schema/document.ts";
 import { useBookStyle } from "../../core/runtime/book-style-context.tsx";
+import { useReadingMode } from "../../core/runtime/reading-mode-context.tsx";
 
 /** Hình được phóng tối đa chừng này lần cỡ gốc, khớp quy ước của Figure. */
 const FIGURE_SCALE = 1.5;
@@ -19,6 +20,7 @@ export interface FastSceneViewProps {
 export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
   const contextStyle = useBookStyle();
   const theme = bookTheme ?? contextStyle;
+  const edition = useReadingMode();
 
   const layerCount = fastScene.scene?.layers?.length ?? 0;
   const hasSteps = layerCount >= 2;
@@ -43,6 +45,8 @@ export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
           <UnifiedSceneView
             scene={fastScene.scene}
             theme={theme}
+            edition={edition}
+            medium="book"
             playback={hasSteps && !showAll ? { stepIndex, progress: 1 } : { progress: 1 }}
             latexOverlay={{ enabled: true, mode: "dom-overlay" }}
             interactive={Boolean(fastScene.interactive)}
@@ -69,6 +73,8 @@ export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
           <UnifiedSceneView
             scene={fastScene.scene}
             theme={theme}
+            edition="paper"
+            medium="book"
             playback={{ progress: 1 }}
             latexOverlay={{ enabled: true, mode: "dom-overlay" }}
             interactive={false}
@@ -97,9 +103,9 @@ export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
             justifyContent: "center",
             gap: "0.5em",
             marginTop: "0.6em",
-            fontFamily: "var(--font-ui)",
+            fontFamily: "var(--theme-font-body)",
             fontSize: "0.82em",
-            color: "var(--muted)",
+            color: "var(--theme-text-secondary)",
           }}
         >
           <button
@@ -112,9 +118,9 @@ export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
             style={{
               padding: "0.25em 0.7em",
               borderRadius: "4px",
-              border: "1px solid var(--line)",
+              border: "1px solid var(--theme-border)",
               background: "transparent",
-              color: "var(--text)",
+              color: "var(--theme-text-primary)",
               font: "inherit",
               cursor: showAll || stepIndex <= 0 ? "default" : "pointer",
               opacity: showAll || stepIndex <= 0 ? 0.5 : 1,
@@ -143,9 +149,9 @@ export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
             style={{
               padding: "0.25em 0.7em",
               borderRadius: "4px",
-              border: "1px solid var(--line)",
+              border: "1px solid var(--theme-border)",
               background: "transparent",
-              color: "var(--text)",
+              color: "var(--theme-text-primary)",
               font: "inherit",
               cursor: !showAll && stepIndex >= layerCount - 1 ? "default" : "pointer",
               opacity: !showAll && stepIndex >= layerCount - 1 ? 0.5 : 1,
@@ -168,9 +174,9 @@ export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
             style={{
               padding: "0.25em 0.7em",
               borderRadius: "4px",
-              border: "1px solid var(--line)",
-              background: showAll ? "var(--accent)" : "transparent",
-              color: showAll ? "var(--bg)" : "var(--text)",
+              border: "1px solid var(--theme-border)",
+              background: showAll ? "var(--theme-accent)" : "transparent",
+              color: showAll ? "var(--theme-background)" : "var(--theme-text-primary)",
               font: "inherit",
               cursor: "pointer",
             }}

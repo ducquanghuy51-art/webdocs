@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookThermoCycleDiagramProps = Omit<BaseThermoCycleDiagramViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookThermoCycleDiagram: FC<BookThermoCycleDiagramProps> = ({ bookTheme, ...rest }) => {
-  return <BaseThermoCycleDiagramView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseThermoCycleDiagramView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

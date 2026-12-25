@@ -38,35 +38,33 @@ export const conceptDefinitionMeta: SlidePurposeMeta = {
 };
 
 export const conceptDefinitionSchema: SlidePropField[] = [
-  { key: 'categoryLabel', label: 'Phân loại chuyên đề', type: 'text', group: 'header' },
-  { key: 'termCode', label: 'Mã định nghĩa / định lý', type: 'text', placeholder: 'Định nghĩa 2.1', group: 'header' },
+  { key: 'eyebrow', label: 'Dòng nhỏ trên tiêu đề', type: 'text', group: 'header' },
+  { key: 'sectionCode', label: 'Mã định nghĩa', type: 'text', placeholder: 'Định nghĩa 2.1', group: 'header' },
   { key: 'title', label: 'Tên khái niệm', type: 'textarea', group: 'content' },
-  { key: 'statement', label: 'Phát biểu chuẩn xác', type: 'textarea', group: 'content' },
-  {
-    key: 'formula',
-    label: 'Công thức toán học (LaTeX)',
-    type: 'textarea',
-    helperText: 'Render trực tiếp bằng KaTeX qua primitive MathBlock.',
-    group: 'content',
-  },
-  { key: 'equationNumber', label: 'Số hiệu phương trình', type: 'text', placeholder: '(2.1)', group: 'content' },
-  { key: 'notations', label: 'Bảng giải thích ký hiệu', type: 'notations', group: 'objectives' },
-  { key: 'boundaryCondition', label: 'Điều kiện biên / Lưu ý', type: 'textarea', group: 'footer' },
+  { key: 'subtitle', label: 'Phụ đề', type: 'text', group: 'content' },
+  { key: 'statement', label: 'Phát biểu', type: 'textarea', group: 'content', helperText: 'Công thức trong câu viết giữa hai dấu $.' },
+  { key: 'formulaLatex', label: 'Công thức chính (LaTeX)', type: 'textarea', group: 'content' },
+  { key: 'equationNumber', label: 'Số hiệu công thức', type: 'text', placeholder: '(2.1)', group: 'content' },
+  { key: 'notations', label: 'Giải thích ký hiệu', type: 'notations', group: 'objectives' },
+  { key: 'conditions', label: 'Điều kiện (mỗi dòng một điều kiện)', type: 'lines', group: 'footer' },
+  { key: 'source', label: 'Nguồn trích dẫn', type: 'text', group: 'footer' },
 ];
 
 export const conceptDefinitionSubjectPresets: SlideSubjectPreset<any>[] = [
   {
     id: 'math-def',
     subject: 'math',
-    label: 'Toán · Hàm Lồi',
+    label: 'Toán · Hàm lồi',
     props: {
-      categoryLabel: 'Định nghĩa Hình thức · Giải tích Lồi',
-      termCode: 'Định nghĩa 1.2',
-      title: 'Hàm Lồi trên Tập Lồi (Convex Function)',
+      eyebrow: 'Giải tích lồi',
+      sectionCode: 'Định nghĩa 1.2',
+      title: 'Hàm lồi trên tập lồi',
       statement:
-        'Hàm số f: D → ℝ xác định trên tập lồi D ⊂ ℝⁿ được gọi là hàm lồi nếu đoạn thẳng nối hai điểm bất kỳ trên đồ thị luôn nằm phía trên đồ thị.',
-      formula: 'f(\\theta x + (1-\\theta)y) \\le \\theta f(x) + (1-\\theta)f(y), \\quad \\forall \\theta \\in [0, 1]',
+        'Hàm số $f$ xác định trên tập lồi $D$ là ==hàm lồi== nếu đoạn nối hai điểm bất kỳ trên đồ thị không nằm dưới đồ thị.',
+      formulaLatex: 'f(\\theta x + (1-\\theta)y) \\le \\theta f(x) + (1-\\theta)f(y)',
       equationNumber: '(1.2)',
+      notations: [{ symbolLatex: '\\theta', meaning: 'Trọng số thuộc đoạn $[0; 1]$' }],
+      conditions: ['Đúng với mọi $x, y \\in D$ và mọi $\\theta \\in [0; 1]$.'],
     },
   },
   {
@@ -74,13 +72,14 @@ export const conceptDefinitionSubjectPresets: SlideSubjectPreset<any>[] = [
     subject: 'physics',
     label: 'Lý · Định luật II Newton',
     props: {
-      categoryLabel: 'Nguyên lý Nền tảng · Cơ học Cổ điển',
-      termCode: 'Định luật 2.1',
-      title: 'Định luật II Newton dạng Động lượng',
-      statement:
-        'Trong hệ quy chiếu quán tính, hợp lực tác dụng lên chất điểm bằng tốc độ biến thiên vectơ động lượng theo thời gian.',
-      formula: '\\vec{F}_{\\text{net}} = \\frac{d\\vec{p}}{dt} = m\\vec{a} \\quad (m = \\text{const})',
+      eyebrow: 'Cơ học cổ điển',
+      sectionCode: 'Định luật 2.1',
+      title: 'Định luật II Newton dạng động lượng',
+      statement: 'Trong hệ quy chiếu quán tính, hợp lực tác dụng lên chất điểm bằng tốc độ biến thiên động lượng của nó.',
+      formulaLatex: '\\vec{F} = \\dfrac{d\\vec{p}}{dt}',
       equationNumber: '(2.1)',
+      notations: [{ symbolLatex: '\\vec{p}', meaning: 'Động lượng $m\\vec{v}$' }],
+      conditions: ['Dạng $\\vec{F} = m\\vec{a}$ chỉ dùng khi khối lượng không đổi.'],
     },
   },
   {
@@ -88,27 +87,32 @@ export const conceptDefinitionSubjectPresets: SlideSubjectPreset<any>[] = [
     subject: 'chemistry',
     label: 'Hóa · Phương trình Arrhenius',
     props: {
-      categoryLabel: 'Động hóa học · Hằng số Tốc độ',
-      termCode: 'Định luật 4.1',
-      title: 'Phương trình Arrhenius về Ảnh hưởng của Nhiệt độ',
-      statement:
-        'Hằng số tốc độ phản ứng k tăng theo hàm mũ khi nhiệt độ tuyệt đối T tăng hoặc khi năng lượng hoạt hóa Ea giảm nhờ xúc tác.',
-      formula: 'k = A \\exp\\!\\left(-\\frac{E_a}{RT}\\right)',
+      eyebrow: 'Động hóa học',
+      sectionCode: 'Định luật 4.1',
+      title: 'Phương trình Arrhenius',
+      statement: 'Hằng số tốc độ $k$ tăng theo hàm mũ khi nhiệt độ tuyệt đối tăng hoặc năng lượng hoạt hóa giảm.',
+      formulaLatex: 'k = A\\,e^{-E_a/(RT)}',
       equationNumber: '(4.1)',
+      notations: [
+        { symbolLatex: 'A', meaning: 'Thừa số tần số' },
+        { symbolLatex: 'E_a', meaning: 'Năng lượng hoạt hóa' },
+      ],
+      conditions: ['$A$ và $E_a$ coi như không đổi trong khoảng nhiệt độ xét.'],
     },
   },
   {
     id: 'cs-def',
     subject: 'cs',
-    label: 'Tin · Ký hiệu Big-O',
+    label: 'Tin · Ký hiệu O lớn',
     props: {
-      categoryLabel: 'Phân tích Giải thuật · Tiệm cận',
-      termCode: 'Định nghĩa 3.1',
-      title: 'Cận trên Tiệm cận Big-O',
-      statement:
-        'Hàm thời gian thực thi T(n) thuộc lớp O(g(n)) nếu tồn tại hằng số dương c và ngưỡng n₀ sao cho T(n) luôn bị chặn trên bởi c·g(n).',
-      formula: 'T(n) = O(g(n)) \\iff \\exists c > 0,\\; n_0 \\ge 1:\\; 0 \\le T(n) \\le c\\,g(n)\\; (\\forall n \\ge n_0)',
+      eyebrow: 'Phân tích giải thuật',
+      sectionCode: 'Định nghĩa 3.1',
+      title: 'Cận trên tiệm cận O lớn',
+      statement: 'Hàm $T(n)$ thuộc lớp $O(g(n))$ nếu từ một ngưỡng trở đi nó luôn bị chặn trên bởi một bội của $g(n)$.',
+      formulaLatex: 'T(n) = O(g(n)) \\iff \\exists c > 0,\\ n_0:\\ T(n) \\le c\\,g(n)\\ \\forall n \\ge n_0',
       equationNumber: '(3.1)',
+      notations: [{ symbolLatex: 'n_0', meaning: 'Ngưỡng bắt đầu chặn được' }],
+      conditions: ['$T(n)$ và $g(n)$ không âm với $n$ đủ lớn.'],
     },
   },
 ];

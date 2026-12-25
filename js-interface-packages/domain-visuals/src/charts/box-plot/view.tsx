@@ -1,157 +1,215 @@
-import type { FC } from 'react';
-import { UNIFIED_STROKE_SCALE, clampProgress, resolveVisualTokens } from '../../theme.js';
-import { SvgFrame, fmtNum } from '../../svg-frame.js';
-import { formatScientificText } from '../../geometry-utils.js';
-import type { BoxPlotViewProps } from './types.js';
+import { defineDomainVisualView } from '../../domain-visual-view.js';
+import { SvgFrame } from '../../svg-frame.js';
+import {
+  CategoryAxis,
+  FRAME_PADDING,
+  LINE_HEIGHT,
+  Legend,
+  Marker,
+  SAMPLE_WIDTH,
+  TITLE_SPACE,
+  TextLines,
+  XAxis,
+  YAxis,
+  categoryColor,
+  fixedAxis,
+  frameHeight,
+  layoutCategories,
+  layoutLegend,
+  layoutRowLabels,
+  niceAxis,
+  scaleX,
+  scaleY,
+  textWidth,
+  wrapText,
+  xAxisSpace,
+  xTickTarget,
+  yAxisSpace,
+  type LegendItem,
+} from '../shared/plot.js';
+import { formatVi } from '../shared/vi-number.js';
+import { boxPlotProfile } from './catalog.js';
+import { boxPlotNote } from './describe.js';
+import { isHighlighted, plottedValues } from './model.js';
+import type { BoxPlotData } from './types.js';
 
-/**
- * Pure SVG box-and-whisker plot for descriptive statistics.
- */
-export const BoxPlotView: FC<BoxPlotViewProps> = ({
-  groups,
-  orientation = 'vertical',
-  domain,
-  showOutliers = true,
-  showMean = false,
-  referenceLine,
-  highlightGroupId,
-  theme,
-  tokens: tokenOverrides,
-  progress,
-  width = 560,
-  height = 280,
-  title,
-  className,
-  medium,
-}) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
-  const p = clampProgress(progress);
+const REFERENCE_DASH = '6 4';
+/** Ký hiệu hình thoi của số trung bình, khác hẳn vòng tròn rỗng của điểm ngoại lai. */
+const MEAN_MARKER = 3;
 
-  const isHorizontal = orientation === 'horizontal';
-  const padL = isHorizontal ? 96 : 56;
-  const padR = 28;
-  const padT = title ? 46 : 24;
-  const padB = 42;
-  const allVals = groups.flatMap((g) => [
-    g.min,
-    g.max,
-    ...(showOutliers && g.outliers ? g.outliers : []),
-    ...(showMean && typeof g.mean === 'number' ? [g.mean] : []),
-  ]);
-  if (typeof referenceLine === 'number') allVals.push(referenceLine);
-  const minV = domain ? domain[0] : allVals.length ? Math.min(...allVals) : 0;
-  const maxV = domain ? domain[1] : allVals.length ? Math.max(...allVals) : 10;
-  const span = maxV - minV || 1;
-  const toY = (v: number) => padT + ((maxV - v) / span) * (height - padT - padB);
-  const toX = (v: number) => padL + ((v - minV) / span) * (width - padL - padR);
-  const ticks = Array.from({ length: 5 }, (_, i) => minV + (span * i) / 4);
+/** Biểu đồ hộp và râu, đứng hoặc ngang. */
+export const BoxPlotView = defineDomainVisualView<BoxPlotData>(boxPlotProfile, (props) => {
+  const { groups, orientation = 'vertical', domain, showOutliers = true, showMean = false, referenceLine, highlightGroupId } = props;
+  const { theme, progress, width = 560, height = 280, title, className, description } = props;
+  const { colors, stroke, textSizes } = theme;
+  const size = textSizes.figureLabel;
+  const vertical = orientation === 'vertical';
+  const values = plottedValues(props);
+  const [low, high] = [Math.min(...values), Math.max(...values)];
 
-  const slotW = (width - padL - padR) / Math.max(1, groups.length);
-  const slotH = (height - padT - padB) / Math.max(1, groups.length);
-  const palette = [t.primary, t.secondary, t.accent, t.highlight];
+  const rows = layoutRowLabels(theme, groups.map((group) => group.label), width * 0.26);
+  const autoLeft = FRAME_PADDING + (vertical ? 0 : rows.width + 10);
+  const tickCount = vertical ? 4 : xTickTarget(theme, [low, high], width - autoLeft - FRAME_PADDING);
+  const axis = domain ? fixedAxis(domain, tickCount) : niceAxis(low, high, tickCount);
+  const left = vertical ? FRAME_PADDING + yAxisSpace(theme, axis) : autoLeft;
+  const referenceText = referenceLine === undefined ? '' : formatVi(referenceLine);
+  const referenceWidth = textWidth(theme, referenceText, size) * 1.06;
+  // Đứng: số của đường tham chiếu nằm bên phải. Ngang: nửa nhãn của vạch cuối nhô ra ngoài.
+  const right = width - FRAME_PADDING - (vertical ? (referenceText ? referenceWidth + 4 : 0) : size);
+
+  const hasOutliers = showOutliers && groups.some((group) => (group.outliers?.length ?? 0) > 0);
+  const hasMean = showMean && groups.some((group) => group.mean !== undefined);
+  const outlierRadius = Math.max(3.5, stroke.primary * 1.3);
+  const outlierPaint = { r: outlierRadius, fill: 'none', strokeWidth: stroke.axis * 1.2 };
+  const items: LegendItem[] = [
+    ...(hasOutliers
+      ? [
+          {
+            label: 'Điểm ngoại lai',
+            sample: (x: number, y: number) => <circle cx={x + SAMPLE_WIDTH / 2} cy={y} {...outlierPaint} stroke={colors.textPrimary} />,
+          },
+        ]
+      : []),
+    ...(hasMean
+      ? [
+          {
+            label: 'Số trung bình',
+            sample: (x: number, y: number) => (
+              <Marker index={MEAN_MARKER} x={x + SAMPLE_WIDTH / 2} y={y} radius={outlierRadius} fill={colors.highlight} outline={colors.background} />
+            ),
+          },
+        ]
+      : []),
+  ];
+  const legend = layoutLegend(theme, items.map((item) => item.label), width - FRAME_PADDING * 2);
+  const note = wrapText(theme, boxPlotNote(props), width - FRAME_PADDING * 2, size);
+  const noteSpace = note.length * size * LINE_HEIGHT;
+
+  const legendTop = title ? TITLE_SPACE : FRAME_PADDING;
+  const top = legendTop + (items.length > 0 ? legend.height + 6 : 0) + (!vertical && referenceText ? size * LINE_HEIGHT + 2 : 6);
+  const slot = (right - left) / groups.length;
+  const categories = layoutCategories(theme, groups.map((group) => group.label), slot);
+  const axisSpace = vertical ? categories.space + 4 : xAxisSpace(theme) + 6;
+  const below = axisSpace + noteSpace + 12;
+  const svgHeight = frameHeight(height, top, below, vertical ? 130 : Math.max(120, rows.rowHeight * groups.length));
+  const rect = { left, right, top, bottom: svgHeight - below };
+  const at = vertical ? scaleY(axis, rect) : scaleX(axis, rect);
+  const lane = vertical ? slot : (rect.bottom - rect.top) / groups.length;
+  const laneStart = vertical ? left : rect.top;
+  const boxSize = vertical ? Math.min(48, lane * 0.48) : Math.min(36, lane * 0.52);
+
+  /** Đoạn thẳng dọc theo trục số, hoặc vuông góc với nó khi hai giá trị bằng nhau. */
+  const segment = (value1: number, across1: number, value2: number, across2: number) =>
+    vertical
+      ? { x1: across1, y1: at(value1), x2: across2, y2: at(value2) }
+      : { x1: at(value1), y1: across1, x2: at(value2), y2: across2 };
+  const spot = (value: number, across: number) => (vertical ? { x: across, y: at(value) } : { x: at(value), y: across });
 
   return (
-    <SvgFrame tokens={t} width={width} height={height} title={title} ariaLabel="Box plot" className={className} medium={medium}>
-      {ticks.map((tk, i) =>
-        isHorizontal ? (
-          <g key={`bpt-${i}`}>
-            <line x1={toX(tk)} y1={padT} x2={toX(tk)} y2={height - padB} stroke={t.grid} strokeWidth={1} strokeDasharray="3 3" />
-            <text x={toX(tk)} y={height - padB + 16} textAnchor="middle" fill={t.muted} fontSize={10.5} fontFamily={t.fontMono}>
-              {formatScientificText(fmtNum(tk, 1))}
-            </text>
-          </g>
-        ) : (
-          <g key={`bpt-${i}`}>
-            <line x1={padL} y1={toY(tk)} x2={width - padR} y2={toY(tk)} stroke={t.grid} strokeWidth={1} strokeDasharray="3 3" />
-            <text x={padL - 8} y={toY(tk) + 4} textAnchor="end" fill={t.muted} fontSize={10.5} fontFamily={t.fontMono}>
-              {formatScientificText(fmtNum(tk, 1))}
-            </text>
-          </g>
-        ),
+    <SvgFrame theme={theme} width={width} height={svgHeight} title={title} ariaLabel={description} className={className}>
+      {vertical ? <YAxis theme={theme} axis={axis} rect={rect} /> : <XAxis theme={theme} axis={axis} rect={rect} />}
+      <line
+        data-part="axis"
+        x1={left}
+        y1={vertical ? rect.bottom : top}
+        x2={vertical ? right : left}
+        y2={rect.bottom}
+        stroke={colors.axis}
+        strokeWidth={stroke.axis}
+      />
+      <Legend theme={theme} items={items} layout={legend} x={FRAME_PADDING} y={legendTop} />
+      {referenceLine === undefined ? null : (
+        <>
+          <line
+            data-part="reference"
+            {...segment(referenceLine, vertical ? left : top, referenceLine, vertical ? right : rect.bottom)}
+            stroke={colors.tones.danger.ink}
+            strokeWidth={stroke.axis}
+            strokeDasharray={REFERENCE_DASH}
+          />
+          <TextLines
+            part="reference-value"
+            lines={[referenceText]}
+            {...(vertical ? { x: right + 6, y: at(referenceLine) } : { x: at(referenceLine), y: top - size * 0.75 })}
+            size={size}
+            anchor={vertical ? 'start' : 'middle'}
+            fill={colors.tones.danger.ink}
+            weight={600}
+          />
+        </>
       )}
-
-      <line x1={padL} y1={padT} x2={padL} y2={height - padB} stroke={t.axis} strokeWidth={UNIFIED_STROKE_SCALE.axis} />
-      <line x1={padL} y1={height - padB} x2={width - padR} y2={height - padB} stroke={t.axis} strokeWidth={UNIFIED_STROKE_SCALE.axis} />
-
-      {typeof referenceLine === 'number' ? (
-        isHorizontal ? (
-          <line x1={toX(referenceLine)} y1={padT} x2={toX(referenceLine)} y2={height - padB} stroke={t.highlight} strokeWidth={1.8} strokeDasharray="6 4" />
-        ) : (
-          <line x1={padL} y1={toY(referenceLine)} x2={width - padR} y2={toY(referenceLine)} stroke={t.highlight} strokeWidth={1.8} strokeDasharray="6 4" />
-        )
-      ) : null}
-
-      {groups.map((g, idx) => {
-        const isHighlighted = Boolean(highlightGroupId && (g.id === highlightGroupId || g.label === highlightGroupId));
-        const color = palette[idx % palette.length];
-        const strokeW = isHighlighted ? 3 : 2;
-        const fillOp = isHighlighted ? 0.4 : 0.25;
-
-        if (isHorizontal) {
-          const cy = padT + slotH * (idx + 0.5);
-          const xMin = toX(g.min);
-          const xQ1 = toX(g.q1);
-          const xMed = toX(g.median);
-          const xQ3 = toX(g.q3);
-          const xMax = toX(g.max);
-          const boxH = Math.min(36, slotH * 0.52);
-          return (
-            <g key={`bp-${idx}`} opacity={0.25 + 0.75 * p}>
-              <line x1={xMin} y1={cy} x2={xMax} y2={cy} stroke={t.axis} strokeWidth={1.8} />
-              <line x1={xMin} y1={cy - 8} x2={xMin} y2={cy + 8} stroke={t.axis} strokeWidth={1.8} />
-              <line x1={xMax} y1={cy - 8} x2={xMax} y2={cy + 8} stroke={t.axis} strokeWidth={1.8} />
-              <rect x={xQ1} y={cy - boxH / 2} width={Math.max(2, xQ3 - xQ1)} height={boxH} fill={color} fillOpacity={fillOp} stroke={color} strokeWidth={strokeW} rx={4} />
-              <line x1={xMed} y1={cy - boxH / 2} x2={xMed} y2={cy + boxH / 2} stroke={t.ink} strokeWidth={2.5} />
-              {showMean && typeof g.mean === 'number' ? (
-                <circle cx={toX(g.mean)} cy={cy} r={4} fill={t.accent} />
-              ) : null}
-              {showOutliers && g.outliers?.map((ov, oi) => (
-                <circle key={`out-${oi}`} cx={toX(ov)} cy={cy} r={3.5} fill="none" stroke={color} strokeWidth={1.8} />
-              ))}
-              <text x={padL - 10} y={cy + 4} textAnchor="end" fill={t.ink} fontSize={12} fontWeight={600}>
-                {g.label}
-              </text>
-            </g>
-          );
-        }
-
-        const cx = padL + slotW * (idx + 0.5);
-        const yMin = toY(g.min);
-        const yQ1 = toY(g.q1);
-        const yMed = toY(g.median);
-        const yQ3 = toY(g.q3);
-        const yMax = toY(g.max);
-        const boxW = Math.min(48, slotW * 0.48);
-
+      {groups.map((group, index) => {
+        const highlighted = isHighlighted(group, highlightGroupId);
+        const color = categoryColor(theme, index, groups.length);
+        const across = laneStart + lane * (index + 0.5);
+        const half = boxSize / 2;
+        const cap = half * 0.45;
+        const [start, end] = [at(group.q1), at(group.q3)];
+        const boxStart = Math.min(start, end);
+        const boxLength = Math.abs(end - start);
+        const whisker = { stroke: colors.axis, strokeWidth: stroke.axis };
         return (
-          <g key={`bp-${idx}`} opacity={0.25 + 0.75 * p}>
-            <line x1={cx} y1={yMax} x2={cx} y2={yMin} stroke={t.axis} strokeWidth={1.8} />
-            <line x1={cx - 10} y1={yMax} x2={cx + 10} y2={yMax} stroke={t.axis} strokeWidth={1.8} />
-            <line x1={cx - 10} y1={yMin} x2={cx + 10} y2={yMin} stroke={t.axis} strokeWidth={1.8} />
-            <rect
-              x={cx - boxW / 2}
-              y={yQ3}
-              width={boxW}
-              height={Math.max(2, yQ1 - yQ3)}
-              fill={color}
-              fillOpacity={fillOp}
-              stroke={color}
-              strokeWidth={strokeW}
-              rx={4}
-            />
-            <line x1={cx - boxW / 2} y1={yMed} x2={cx + boxW / 2} y2={yMed} stroke={t.ink} strokeWidth={2.5} />
-            {showMean && typeof g.mean === 'number' ? (
-              <circle cx={cx} cy={toY(g.mean)} r={4} fill={t.accent} />
-            ) : null}
-            {showOutliers && g.outliers?.map((ov, oi) => (
-              <circle key={`out-${oi}`} cx={cx} cy={toY(ov)} r={3.5} fill="none" stroke={color} strokeWidth={1.8} />
+          <g key={index} opacity={0.25 + 0.75 * progress}>
+            <line data-part="whisker" {...segment(group.min, across, group.max, across)} {...whisker} />
+            <line {...segment(group.min, across - cap, group.min, across + cap)} {...whisker} />
+            <line {...segment(group.max, across - cap, group.max, across + cap)} {...whisker} />
+            {/* Nền đặc dưới lớp màu nhạt để râu không lộ qua hộp. */}
+            {[
+              { fill: colors.background },
+              {
+                'data-part': 'box',
+                fill: color,
+                fillOpacity: highlighted ? 0.45 : 0.25,
+                stroke: color,
+                strokeWidth: highlighted ? stroke.emphasis : stroke.primary * 0.8,
+              },
+            ].map((paint, layer) => (
+              <rect
+                key={layer}
+                x={vertical ? across - half : boxStart}
+                y={vertical ? boxStart : across - half}
+                width={vertical ? boxSize : boxLength}
+                height={vertical ? boxLength : boxSize}
+                rx={Math.min(theme.radius.sm, boxLength / 4)}
+                {...paint}
+              />
             ))}
-            <text x={cx} y={height - 16} textAnchor="middle" fill={t.ink} fontSize={12} fontWeight={600}>
-              {g.label}
-            </text>
+            <line data-part="median" {...segment(group.median, across - half, group.median, across + half)} stroke={colors.textPrimary} strokeWidth={stroke.primary} />
+            {showMean && group.mean !== undefined ? (
+              <Marker part="mean" index={MEAN_MARKER} {...spot(group.mean, across)} radius={outlierRadius} fill={colors.highlight} outline={colors.background} />
+            ) : null}
+            {showOutliers
+              ? group.outliers?.map((value, order) => {
+                  const { x, y } = spot(value, across);
+                  return <circle key={order} data-part="outlier" cx={x} cy={y} {...outlierPaint} stroke={color} />;
+                })
+              : null}
+            {vertical ? null : (
+              <TextLines
+                part="category"
+                lines={rows.lines[index]}
+                x={left - 10}
+                y={across}
+                size={rows.size}
+                anchor="end"
+                fill={colors.textPrimary}
+                weight={highlighted ? 700 : 600}
+              />
+            )}
           </g>
         );
       })}
+      {vertical ? (
+        <CategoryAxis
+          theme={theme}
+          labels={categories}
+          centers={groups.map((_, index) => left + slot * (index + 0.5))}
+          top={rect.bottom}
+          fill={colors.textPrimary}
+          weight={600}
+        />
+      ) : null}
+      <TextLines part="note" lines={note} x={FRAME_PADDING} y={svgHeight - 8 - noteSpace / 2} size={size} anchor="start" fill={colors.textSecondary} />
     </SvgFrame>
   );
-};
+});
