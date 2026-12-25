@@ -331,6 +331,10 @@ export interface NativePrimitiveSpec {
 export const NATIVE_PRIMITIVES: Readonly<Record<InterfaceMedium, readonly NativePrimitiveSpec[]>> = {
   video: [
     { name: 'TitleCard', labelVi: 'Màn tiêu đề', reasonVi: 'Cảnh mở đầu có pha vào, giữ, ra theo khung hình.' },
+    { name: 'Heading', labelVi: 'Tiêu đề rời', reasonVi: 'Chữ lớn đặt tự do trong cảnh, vào theo khung hình.' },
+    { name: 'Kicker', labelVi: 'Dòng dẫn rời', reasonVi: 'Dòng nhỏ đặt tự do trong cảnh, vào theo khung hình.' },
+    { name: 'Body', labelVi: 'Đoạn chữ rời', reasonVi: 'Chữ thân đặt tự do trong cảnh, vào theo khung hình.' },
+    { name: 'Caption', labelVi: 'Chú thích rời', reasonVi: 'Chú thích đặt tự do trong cảnh, vào theo khung hình.' },
     { name: 'KineticText', labelVi: 'Chữ chuyển động', reasonVi: 'Chữ vào theo từng khung hình, không theo bước.' },
     { name: 'AnimatedNumber', labelVi: 'Số chạy', reasonVi: 'Giá trị được nội suy theo khung hình.' },
     { name: 'KaraokeCaption', labelVi: 'Phụ đề karaoke', reasonVi: 'Tô chữ khớp thời điểm của lời đọc.' },

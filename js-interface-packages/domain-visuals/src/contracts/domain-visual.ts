@@ -24,14 +24,13 @@ export interface DomainPropDoc {
   readonly unit?: string;
 }
 
-type IsAny<T> = 0 extends 1 & T ? true : false;
-type IsLoose<T> = IsAny<T> extends true ? true : unknown extends T ? true : false;
+/** Đúng với cả `any` lẫn `unknown`. */
+type IsLoose<T> = unknown extends T ? true : false;
 
 /** Mỗi thuộc tính đúng một mục tài liệu. Thuộc tính kiểu `any` hoặc `unknown` không khai báo được. */
-export type DomainPropDocs<TProps> =
-  IsAny<TProps> extends true
-    ? Readonly<Record<string, DomainPropDoc>>
-    : { readonly [K in keyof TProps]-?: IsLoose<TProps[K]> extends true ? never : DomainPropDoc };
+export type DomainPropDocs<TProps> = {
+  readonly [K in keyof TProps]-?: IsLoose<TProps[K]> extends true ? never : DomainPropDoc;
+};
 
 /** Một điều luôn phải đúng về khoa học. `check` chỉ được gọi với dữ liệu đã qua `validate`. */
 export interface ScienceRule<TProps> {
@@ -87,7 +86,9 @@ export interface DomainVisualProfile<TProps extends object> {
 export type DomainVisualProfilePart = keyof DomainVisualProfile<object>;
 
 /** Dùng cho danh mục chứa nhiều hình có kiểu dữ liệu khác nhau. */
-export type AnyDomainVisualProfile = DomainVisualProfile<any>;
+export type AnyDomainVisualProfile = Omit<DomainVisualProfile<any>, 'props'> & {
+  readonly props: Readonly<Record<string, DomainPropDoc>>;
+};
 
 export type DomainVisualCheck<TProps> =
   | { readonly ok: true; readonly data: TProps }
@@ -95,7 +96,7 @@ export type DomainVisualCheck<TProps> =
 
 /** Cửa vào duy nhất trước khi vẽ: kiểm cấu trúc, rồi mới kiểm quy tắc khoa học. */
 export function checkDomainVisualData<TProps extends object>(
-  profile: DomainVisualProfile<TProps>,
+  profile: Pick<DomainVisualProfile<TProps>, 'validate' | 'rules'>,
   input: unknown,
 ): DomainVisualCheck<TProps> {
   const structural = profile.validate(input);
@@ -106,9 +107,7 @@ export function checkDomainVisualData<TProps extends object>(
 }
 
 /** Kiểm hồ sơ đủ và khớp với chính nó (DOM-1). Danh sách rỗng nghĩa là đạt. */
-export function validateDomainVisualProfile<TProps extends object>(
-  profile: DomainVisualProfile<TProps>,
-): readonly ContractIssue[] {
+export function validateDomainVisualProfile(profile: AnyDomainVisualProfile): readonly ContractIssue[] {
   const issues: ContractIssue[] = [];
   const requireText = (value: string | undefined, path: string) => {
     if (!value?.trim()) issues.push({ path, message: 'Đang bỏ trống.' });
@@ -122,7 +121,7 @@ export function validateDomainVisualProfile<TProps extends object>(
   requireText(identity.topicVi, 'identity.topicVi');
   requireText(identity.purposeVi, 'identity.purposeVi');
 
-  for (const [name, doc] of Object.entries(profile.props as Record<string, DomainPropDoc>)) {
+  for (const [name, doc] of Object.entries(profile.props)) {
     requireText(doc.descriptionVi, `props.${name}.descriptionVi`);
     requireText(doc.validVi, `props.${name}.validVi`);
   }

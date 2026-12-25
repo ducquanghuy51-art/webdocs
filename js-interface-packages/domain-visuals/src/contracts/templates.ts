@@ -4,7 +4,7 @@
  * Bảng `TEMPLATE_DATA_FIELDS` là nơi duy nhất quyết định template nào nhận thuộc tính nào.
  * Kiểu props của từng template và phép kiểm khi chạy đều suy ra từ bảng này.
  *
- * Quy ước nội dung: trường chữ nhận chữ thường có thể xen công thức `$…$`;
+ * Quy ước nội dung: trường chữ nhận chữ thường, được xen công thức `$…$` và từ nhấn `==…==`;
  * trường có hậu tố `Latex` (và `latex`) chỉ chứa mã LaTeX, không có dấu `$`.
  */
 import type { ReactNode } from 'react';
@@ -501,9 +501,9 @@ export type TemplateProfileSet<M extends InterfaceMedium> = {
   readonly [Id in TemplateId]: TemplateProfile<M, Id>;
 };
 
-/** Độ dài phần chữ hiện ra; công thức `$…$` không tính vì độ dài mã không phản ánh bề rộng. */
+/** Độ dài phần chữ hiện ra; bỏ dấu nhấn `==` và công thức `$…$`, vì độ dài mã không phản ánh bề rộng. */
 function visibleLength(text: string): number {
-  return Array.from(text.replace(/\$\$?[^$]*\$\$?/g, '').normalize('NFC')).length;
+  return Array.from(text.replace(/\$\$?[^$]*\$\$?/g, '').replaceAll('==', '').normalize('NFC')).length;
 }
 
 function longestText(value: unknown): number {
