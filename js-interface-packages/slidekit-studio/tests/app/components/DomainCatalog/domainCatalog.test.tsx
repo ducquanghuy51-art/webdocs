@@ -88,9 +88,11 @@ test('SlideCoreRendererShell renders all 48 DOMAIN_CATALOG_METADATA entries clea
 test('CatalogApp renders unified StudioShellLayout cleanly with 4 pillars', () => {
   const html = renderToStaticMarkup(<CatalogApp />);
   assert.match(html, /data-studio-shell="slidekit"/);
-  assert.match(html, /Tổng quan Studio/);
+  for (const label of ['Tổng quan', 'Ví dụ', 'Mẫu dựng sẵn', 'Hình chuyên ngành', 'Khối cơ bản', 'Bố cục', 'Tính toán', 'Phòng thử nghiệm', 'Chế độ phát triển']) {
+    assert.ok(html.includes(label), label);
+  }
   assert.match(html, /Examples/);
   assert.match(html, /Templates/);
-  assert.match(html, /Components \(5 ngăn\)/);
+  assert.doesNotMatch(html, /Components \(5 ngăn\)/);
   assert.match(html, /Studio Lab/);
 });

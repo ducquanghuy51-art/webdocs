@@ -181,6 +181,5 @@
   "js-interface-packages/slidekit-studio/src/lib/slide/themes/blueprint/blueprint.ts": {"#0a1628":1,"#11223d":1,"#38bdf8":1,"#f8fafc":1},
   "js-interface-packages/slidekit-studio/src/lib/slide/themes/chalkboard/chalkboard.ts": {"#14261c":1,"#1b3326":1,"#f7f4e9":1,"#facc15":1},
   "js-interface-packages/slidekit-studio/src/lib/slide/themes/editorial/editorial.ts": {"#2a231a":1,"#8a2a1f":1,"#f7f2e6":1,"#fffdf8":1},
-  "js-interface-packages/slidekit-studio/src/lib/slide/themes/modern/modern.ts": {"#09090b":1,"#141418":1,"#38bdf8":1,"#f4f4f5":1},
-  "js-interface-packages/studio-shell/src/types.ts": {"#38bdf8":2,"#8a2a1f":1,"#facc15":1}
+  "js-interface-packages/slidekit-studio/src/lib/slide/themes/modern/modern.ts": {"#09090b":1,"#141418":1,"#38bdf8":1,"#f4f4f5":1}
 }
