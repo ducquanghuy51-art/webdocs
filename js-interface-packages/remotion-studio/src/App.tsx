@@ -1,14 +1,13 @@
 import '@webdocs/studio-shell/styles.css';
 import {DOMAIN_CATALOG_METADATA} from '@webdocs/domain-visuals/catalog';
 import {
-  StudioCatalogFilter,
   StudioLazyBoundary,
   StudioShellLayout,
-  templateEntry,
 } from '@webdocs/studio-shell';
 import {lazy} from 'react';
 import {buildVideoDomainSnippet} from './app/domains/canonical-domains';
 import {ExamplesGalleryScreen} from './app/screens/ExamplesGalleryScreen';
+import {TemplateFilters} from './app/studio/TemplateFilters';
 import {describeLocation} from './app/studio/location';
 import {SLOT_ITEMS} from './app/studio/slots';
 import {useStudioApp, type LabId} from './app/studio/useStudioApp';
@@ -59,11 +58,6 @@ export default function App() {
     isCodeOpen,
   } = app;
   const {activeTemplateId, itemTitle} = describeLocation(app);
-  const templateCounts: Record<string, number> = {};
-  for (const item of templateItems) {
-    const group = templateEntry(item.templatePurpose!)!.group.id;
-    templateCounts[group] = (templateCounts[group] ?? 0) + 1;
-  }
   const isCanonicalDomain = pillar === 'components' && componentSlot === 'domains' && !showNativeDomains;
   const activeDomainMeta = isCanonicalDomain ? activeDomain : null;
 
@@ -154,15 +148,7 @@ export default function App() {
         viewportControls={viewportControls}
         filterRibbon={
           pillar === 'templates' && screen === 'gallery' ? (
-            <StudioCatalogFilter
-              catalog="templates"
-              counts={templateCounts}
-              activeChipId={app.templateGroupFilter}
-              onSelectChip={app.setTemplateGroupFilter}
-              query={app.templateQuery}
-              onQueryChange={app.setTemplateQuery}
-              queryPlaceholder="Tìm mẫu"
-            />
+            <TemplateFilters app={app} />
           ) : null
         }
         inspectorOpen={inspectorOpen}

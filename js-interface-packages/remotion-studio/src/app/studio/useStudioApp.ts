@@ -3,7 +3,6 @@ import {DOMAIN_CATALOG_METADATA} from '@webdocs/domain-visuals/catalog';
 import {CANONICAL_TEMPLATE_PURPOSES} from '@webdocs/domain-visuals/schemas';
 import {
   CANONICAL_THEME_SWATCHES,
-  matchesQuery,
   navEntry,
   templateEntry,
   type CanonicalShellThemeId,
@@ -26,6 +25,7 @@ import {
 } from '../showcase/catalogFilters';
 import type {ShowcaseAspectId} from '../showcase/components/FocusStageView';
 import {SHOWCASE_ITEMS, type ShowcaseItem} from '../showcase/registry';
+import {filterTemplates, TEMPLATE_ITEMS} from './templateFilter';
 import {layoutGroup, matchesItem, primitiveGroup, SLOT_ITEMS, slotOf} from './slots';
 
 export type LabId = 'transitions' | 'animations' | 'player-timeline';
@@ -33,7 +33,6 @@ export type LabId = 'transitions' | 'animations' | 'player-timeline';
 export const PAGE_SIZE = 24;
 
 const EXAMPLE_ITEMS = SHOWCASE_ITEMS.filter((item) => item.libraryId === 'examples');
-const TEMPLATE_ITEMS = SHOWCASE_ITEMS.filter((item) => item.libraryId === 'templates');
 
 /** Cây Templates: mỗi mục đích của danh mục chung có một template dựng được. */
 const TEMPLATE_GROUPS: readonly TemplateTreeGroup[] = CANONICAL_TEMPLATE_PURPOSES.filter(({id}) =>
@@ -90,12 +89,15 @@ export function useStudioApp() {
 
   const templateResults = useMemo(
     () =>
-      filterShowcaseItems(TEMPLATE_ITEMS, {aspect: aspectFilter}).filter(
-        (item) =>
-          (templateGroupFilter === 'all' || templateEntry(item.templatePurpose!)?.group.id === templateGroupFilter) &&
-          matchesQuery(templateQuery, [item.name, templateEntry(item.templatePurpose!)?.labelVi]),
-      ),
-    [aspectFilter, templateGroupFilter, templateQuery],
+      filterTemplates({
+        group: templateGroupFilter,
+        query: templateQuery,
+        aspect: aspectFilter,
+        role: roleFilter,
+        packageFilter,
+        audienceView,
+      }),
+    [templateGroupFilter, templateQuery, aspectFilter, roleFilter, packageFilter, audienceView],
   );
 
   /** Bộ lọc thư viện, vai trò, gói và khổ của ngăn Core và phần hình đặc thù. */
@@ -161,7 +163,7 @@ export function useStudioApp() {
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [pillar, templateGroupFilter, templateQuery, aspectFilter]);
+  }, [pillar, templateGroupFilter, templateQuery, aspectFilter, roleFilter, packageFilter, audienceView]);
 
   const handleResetFilters = () => {
     if (componentSlot !== 'core') setLibraryFilter('all');
@@ -184,6 +186,7 @@ export function useStudioApp() {
   const handleSelectPillar = (nextPillar: StudioPillarId) => {
     setPillar(nextPillar);
     setScreen('gallery');
+    if (nextPillar === 'templates') setAudienceView('end-user');
   };
 
   const handleSelectComponentSlot = (slot: ComponentSlotId) => {

@@ -6,9 +6,12 @@ import {templateEntry} from '@webdocs/studio-shell';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {describe, expect, it} from 'vitest';
 import App from '../../src/App';
+import {TemplateFilters} from '../../src/app/studio/TemplateFilters';
 import OverviewScreen from '../../src/app/screens/OverviewScreen';
 import {renderComponentLibraryWorkbench} from '../../src/app/screens/componentLibraryWorkbench';
 import {describeLocation} from '../../src/app/studio/location';
+import {SLOT_ITEMS} from '../../src/app/studio/slots';
+import {filterTemplates, type TemplateCriteria} from '../../src/app/studio/templateFilter';
 import {useStudioApp, type StudioApp} from '../../src/app/studio/useStudioApp';
 
 /** Dựng một mảnh giao diện với trạng thái thật của app, ghi đè những trường cần thử. */
@@ -24,6 +27,15 @@ function readState(): StudioApp {
 }
 
 const attributeOf = (html: string, pattern: RegExp) => [...html.matchAll(pattern)].map((match) => match[1]);
+
+const ALL_TEMPLATES: TemplateCriteria = {
+  group: 'all',
+  query: '',
+  aspect: 'all',
+  role: 'all',
+  packageFilter: 'all',
+  audienceView: 'end-user',
+};
 
 describe('Remotion Studio trên khung chung', () => {
   it('mở bằng Ví dụ, theme Editorial, tên lấy từ danh mục chung', () => {
@@ -64,6 +76,28 @@ describe('Remotion Studio trên khung chung', () => {
     expect(html).toContain(`(${DOMAIN_CATALOG_METADATA.length})`);
     expect(html).not.toContain('(0)');
     expect(attributeOf(html, /class="ws-workbench-grid" data-count="(\d+)"/g)).toEqual([String(app.nativeDomainItems.length)]);
+  });
+
+  it('danh mục mẫu vẫn lọc được theo người dùng, vai trò, gói và khổ', () => {
+    const html = renderWith((app) => <TemplateFilters app={app} />);
+    for (const label of ['Người dùng cuối', 'Nhà phát triển', 'Lọc theo vai trò', 'Lọc theo gói tính toán', 'Lọc theo tỷ lệ khung']) {
+      expect(html).toContain(label);
+    }
+    const app = readState();
+    expect(app.templateItems.length).toBeGreaterThan(0);
+    for (const criteria of [{role: 'layout'}, {packageFilter: 'fastgeo'}] as const) {
+      expect(filterTemplates({...ALL_TEMPLATES, ...criteria}).length).toBeLessThan(app.templateItems.length);
+    }
+    expect(filterTemplates(ALL_TEMPLATES)).toHaveLength(app.templateItems.length);
+  });
+
+  it('thẻ khối cơ bản và bố cục vẫn ghi gói và kích thước', () => {
+    for (const slot of ['primitives', 'layouts'] as const) {
+      const item = SLOT_ITEMS[slot][0];
+      const html = renderWith(renderComponentLibraryWorkbench, {componentSlot: slot, slotItems: [item], activeItem: item});
+      expect(html).toContain(item.packageName);
+      expect(html).toContain(`${item.width}×${item.height}`);
+    }
   });
 
   it('chỉ dùng biến --ws-* mà khung chung có khai', () => {
