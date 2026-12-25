@@ -40,3 +40,23 @@ test('chữ đủ cỡ, không đè, không tràn', () => {
   for (const data of [profile.samples.typical, profile.samples.edge]) assertCleanFigure(PhasorDiagramView, profile, data);
   assertCleanFigure(PhasorDiagramView, profile, { phasors: rlc, phaseAngleLabel: 'φ = 36,9°' }, { title: 'Giản đồ Fresnel của đoạn mạch RLC nối tiếp' });
 });
+
+test('K2-08: luật pha áp cho trục i thường, điện áp u thường và mạch song song', () => {
+  assert.deepEqual(
+    rejectedPaths(profile, { referenceLabel: 'i', phasors: [v('u_R', 4, 0), v('u_L', 3, -90), v('u_C', 1, 90)] }),
+    ['phasors[1].angleDeg', 'phasors[2].angleDeg'],
+  );
+  const parallel = (l: number, c: number) => ({
+    referenceLabel: 'U',
+    phasors: [v('I_R', 4, 0), v('I_L', 3, l), v('I_C', 1, c)],
+  });
+  assert.deepEqual(rejectedPaths(profile, parallel(90, -90)), ['phasors[1].angleDeg', 'phasors[2].angleDeg']);
+  assert.deepEqual(rejectedPaths(profile, parallel(-90, 90)), []);
+  // Dòng tổng của mạch song song phải bằng tổng vectơ.
+  const total = { ...parallel(-90, 90), phasors: [...parallel(-90, 90).phasors, v('I', 4.47, 26.6)] };
+  assert.deepEqual(rejectedPaths(profile, total), ['phasors[3]']);
+  assert.deepEqual(rejectedPaths(profile, { ...total, phasors: [...total.phasors.slice(0, 3), v('I', 4.47, -26.57)] }), []);
+  // Trục chuẩn không phải đại lượng chung: vẫn kiểm góc giữa các đại lượng với nhau.
+  assert.deepEqual(rejectedPaths(profile, { referenceLabel: 'U', phasors: [v('U_R', 4, -30), v('U_L', 3, -120)] }), ['phasors[1].angleDeg']);
+  assert.deepEqual(rejectedPaths(profile, { referenceLabel: 'U', phasors: [v('U_R', 4, -30), v('U_L', 3, 60)] }), []);
+});

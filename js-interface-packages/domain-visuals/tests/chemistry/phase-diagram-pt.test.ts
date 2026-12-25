@@ -81,3 +81,21 @@ test('Điểm trạng thái trùng tên vùng không ghi lại lần nữa; hi�
     }
   }
 });
+
+test('K2-16: số ghi ở điểm ba, điểm tới hạn phải đúng với chất; "Nước đá" phải nằm trong vùng rắn', () => {
+  const { triplePoint, criticalPoint } = water;
+  const at = (triple?: string, critical?: string, substance = 'H₂O') => paths({ substance, triplePoint: { ...triplePoint, label: triple }, criticalPoint: { ...criticalPoint, label: critical } });
+  assert.deepEqual(at('Điểm ba (100 °C; 1 atm)'), ['triplePoint.label']);
+  assert.deepEqual(at(undefined, 'Điểm tới hạn (0 °C; 0,006 atm)'), ['criticalPoint.label']);
+  assert.deepEqual(at('Điểm ba (0,01 °C; 611 Pa)', 'Điểm tới hạn (374 °C; 221 bar)'), []);
+  assert.deepEqual(at('Điểm ba (273,16 K; 0,006 atm)', 'Điểm tới hạn (647 K; 22,1 MPa)'), []);
+  assert.deepEqual(at('Điểm ba (−56,6 °C; 5,2 bar)', 'Điểm tới hạn (31 °C; 73,8 bar)', 'CO₂'), []);
+  assert.deepEqual(at('Điểm ba (−56,6 °C; 1 atm)', undefined, 'CO₂'), ['triplePoint.label']);
+  // Chất không có trong bảng: ít nhất điểm ba phải thấp hơn điểm tới hạn.
+  assert.deepEqual(at('Điểm ba (200 °C; 1 bar)', 'Điểm tới hạn (100 °C; 50 bar)', 'X'), ['criticalPoint.label']);
+  const state = (label: string, t: number, p: number, substance = 'H₂O') => paths({ ...water, substance, state: { t, p, label } });
+  assert.deepEqual(state('Nước đá', 0.5, 0.5), ['state']);
+  assert.deepEqual(state('Nước đá', 0.15, 0.6), []);
+  assert.deepEqual(state('Hơi nước', 0.7, 0.1), []);
+  assert.deepEqual(state('Đá khô', 0.7, 0.1, 'CO₂'), ['state']);
+});

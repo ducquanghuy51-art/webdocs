@@ -3,7 +3,8 @@ import { expectKnownKeys, expectNumber, expectRecord, expectText, type ContractI
 import type { ScienceRule } from '../../contracts/domain-visual.js';
 import type { DrawnBox } from '../../contracts/science.js';
 import { formatNumber } from '../shared/number.js';
-import { PHASE_NAMES, expandsOnFreezing, phaseAt, phaseBoundaries, phaseNamed, plainFormula } from './model.js';
+import { knownSubstance, samePressure, sameTemperature, writtenCondition } from './constants.js';
+import { PHASE_NAMES, expandsOnFreezing, phaseAt, phaseBoundaries, phaseDescribed, phaseNamed, plainFormula } from './model.js';
 import type { PhaseDiagramPTData } from './types.js';
 
 export const phaseDiagramPTSchema: readonly DomainFieldSpec[] = [
@@ -64,10 +65,32 @@ export const phaseDiagramPTRules: readonly ScienceRule<PhaseDiagramPTData>[] = [
     },
   },
   {
+    id: 'special-point-values',
+    statementVi: 'Số ghi ở điểm ba và điểm tới hạn đúng với chất; điểm ba thấp hơn điểm tới hạn cả về nhiệt độ lẫn áp suất.',
+    check: ({ substance, triplePoint, criticalPoint }) => {
+      const known = knownSubstance(substance);
+      const written = { triplePoint: writtenCondition(triplePoint.label), criticalPoint: writtenCondition(criticalPoint.label) };
+      const issues: ContractIssue[] = [];
+      for (const point of ['triplePoint', 'criticalPoint'] as const) {
+        const { t, p } = written[point];
+        const real = known?.[point];
+        if (real && ((t !== undefined && !sameTemperature(t, real.t)) || (p !== undefined && !samePressure(p, real.p)))) {
+          const celsius = formatNumber(real.t - 273.15);
+          const bar = formatNumber(real.p / 1e5, 4);
+          issues.push({ path: `${point}.label`, message: `Số ghi không đúng với ${substance}: điểm này ở khoảng ${celsius} °C và ${bar} bar.` });
+        }
+      }
+      const { triplePoint: low, criticalPoint: high } = written;
+      const reversed = (['t', 'p'] as const).some((axis) => low[axis] !== undefined && high[axis] !== undefined && high[axis]! <= low[axis]!);
+      if (!known && reversed) issues.push({ path: 'criticalPoint.label', message: 'Điểm tới hạn phải có nhiệt độ và áp suất cao hơn điểm ba.' });
+      return issues;
+    },
+  },
+  {
     id: 'state-in-named-phase',
     statementVi: 'Điểm trạng thái mang tên một pha thì phải nằm trong vùng của pha đó.',
     check: (data) => {
-      const named = phaseNamed(data.state?.label);
+      const named = phaseDescribed(data.state?.label);
       if (!data.state || !named) return [];
       const actual = phaseAt(phaseBoundaries(data), { x: data.state.t, y: data.state.p });
       return actual === named

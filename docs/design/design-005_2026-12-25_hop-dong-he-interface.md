@@ -670,9 +670,9 @@ Lý do của từng khối nằm ở `NATIVE_PRIMITIVES`; tên cũng thêm tiề
 
 8. **Kiểm chữ thường trong LaTeX theo độ dài.** Ba chữ cái thường liền nhau nằm ngoài `\text{…}` bị coi là chữ, trừ chuỗi biến liên tiếp như `abc`, `xyz`. Tích biến như `mgh` bị báo; viết `m g h`.
 
-## 8. Chờ chủ dự án duyệt
+## 8. Đã được chủ dự án duyệt (25/12/2026)
 
-Các mục dưới đây chưa được áp dụng.
+8.1: `KineticText` và `TopicPillBar` giữ là khối đặc thù, lõi vẫn 18 khối. 8.2–8.4: đã áp vào hai `AGENTS.md`; nội dung dưới đây giữ làm bản ghi.
 
 ### 8.1. Khối hai studio cùng cần
 

@@ -1,20 +1,26 @@
 export const CHARTS_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknown>>> = {
   BoxPlotView: {
+    xLabel: "Lớp",
+    yLabel: "Điểm kiểm tra (thang điểm 10)",
     groups: [
       { label: "Lớp A", min: 4, q1: 6, median: 7.5, q3: 8.5, max: 10 },
       { label: "Lớp B", min: 3, q1: 5.5, median: 7, q3: 8, max: 9.5 },
     ],
   },
   HistogramView: {
+    xLabel: "Thời gian tự học (giờ/tuần)",
+    yLabel: "Tần số (học sinh)",
     bins: [{ from: 0, to: 2, count: 3 }, { from: 2, to: 4, count: 8 }, { from: 4, to: 6, count: 14 }, { from: 6, to: 8, count: 9 }],
   },
   ScatterRegressionView: {
+    xLabel: "Thời gian t (s)",
+    yLabel: "Quãng đường s (m)",
     points: [{ x: 1, y: 2.1 }, { x: 2, y: 3.9 }, { x: 3, y: 6.2 }, { x: 4, y: 8.0 }],
     slope: 2,
     intercept: 0.05,
     rSquared: 0.998,
   },
-  BarChartView: { bars: [{ label: "Q1", value: 42 }, { label: "Q2", value: 68 }, { label: "Q3", value: 55 }] },
+  BarChartView: { xLabel: "Quý", yLabel: "Doanh thu (tỷ đồng)", bars: [{ label: "Q1", value: 42 }, { label: "Q2", value: 68 }, { label: "Q3", value: 55 }] },
   LineChartView: {
     series: [{ label: "y(t)", points: [{ x: 0, y: 1 }, { x: 1, y: 2.5 }, { x: 2, y: 4.1 }, { x: 3, y: 6.2 }] }],
   },

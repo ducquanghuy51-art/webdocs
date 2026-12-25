@@ -53,7 +53,7 @@ export const radarChartProfile: DomainVisualProfile<RadarChartData> = {
         values: { descriptionVi: 'Một giá trị cho mỗi trục.', validVi: 'Từ 0 đến maxValue.', type: 'danh sách số', required: true },
       },
     },
-    maxValue: { descriptionVi: 'Giá trị ở vành ngoài cùng.', validVi: 'Số dương, mặc định 100.', type: 'số', required: false },
+    maxValue: { descriptionVi: 'Giá trị ở vành ngoài cùng.', validVi: 'Số dương; bỏ trống thì lấy số tròn gần nhất không nhỏ hơn giá trị lớn nhất, tối đa 100.', type: 'số', required: false },
   },
   validate: validateRadarChart,
   rules: radarChartScienceRules,

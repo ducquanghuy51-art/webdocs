@@ -1,12 +1,15 @@
 import type { DomainVisualBaseProps } from '../../theme.js';
 
-export type SummaryMeasure = 'count' | 'mean' | 'median' | 'stdDev' | 'variance' | 'min' | 'max';
+export type SummaryMeasure = 'count' | 'mean' | 'median' | 'stdDev' | 'variance' | 'min' | 'max' | 'other';
 
 export interface SummaryStatItem {
   readonly label: string;
   readonly value: number | string;
   readonly unit?: string;
-  /** Đại lượng mà chỉ số biểu diễn; bỏ trống thì suy từ tên quen dùng như "Trung bình", "Phương sai". */
+  /**
+   * Đại lượng mà chỉ số biểu diễn; bỏ trống thì suy từ tên quen dùng như "Trung bình", "x̄", "s".
+   * Có `data` thì mọi chỉ số là số phải nhận ra được; `other` là đại lượng không đối chiếu với số liệu.
+   */
   readonly measure?: SummaryMeasure;
 }
 

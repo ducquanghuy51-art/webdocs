@@ -17,12 +17,13 @@ export function validateProbabilityTree(input: unknown): readonly ContractIssue[
   let leaves = 0;
   const visit = (node: unknown, path: string, depth: number): void => {
     if (!expectRecord(issues, node, path)) return;
-    expectKnownKeys(issues, node, path, ['id', 'label', 'probability', 'children', 'emphasis']);
+    expectKnownKeys(issues, node, path, ['id', 'label', 'outcome', 'probability', 'children', 'emphasis']);
     if (expectText(issues, node.id, `${path}.id`)) {
       if (ids.has(node.id)) issues.push({ path: `${path}.id`, message: `Mã nút "${node.id}" bị trùng.` });
       ids.add(node.id);
     }
     expectText(issues, node.label, `${path}.label`);
+    if (node.outcome !== undefined) expectText(issues, node.outcome, `${path}.outcome`);
     if (node.probability !== undefined) expectText(issues, node.probability, `${path}.probability`);
     if (node.emphasis !== undefined && typeof node.emphasis !== 'boolean') issues.push({ path: `${path}.emphasis`, message: 'Chỉ nhận true hoặc false.' });
     if (node.children !== undefined && expectList(issues, node.children, `${path}.children`, { min: 0, max: 8 }) && node.children.length > 0) {
@@ -48,7 +49,22 @@ function distance(x: number, y: number, { x1, y1, x2, y2 }: DrawnSegment): numbe
   return Math.hypot(x - x1 - t * (x2 - x1), y - y1 - t * (y2 - y1));
 }
 
+/** Nhãn chỉ nêu một xác suất (`0,4`, `40%`, `P(A∩B)=0,42`) thì không cho biết nhánh là biến cố nào. */
+const NOT_AN_EVENT = /^\s*(?:P\s*\(.*=.*|\d+(?:[.,/]\d+)\s*%?|\d+\s*%)\s*$/;
+
 export const probabilityTreeRules: readonly ScienceRule<ProbabilityTreeData>[] = [
+  {
+    id: 'every-branch-names-its-event',
+    statementVi: 'Mỗi nhánh ghi tên biến cố; xác suất đồng thời ở lá ghi riêng ở outcome.',
+    check: ({ root }) =>
+      branchings(root).flatMap(([children, path]) =>
+        children.flatMap((child, i) =>
+          NOT_AN_EVENT.test(child.label)
+            ? [{ path: `${path}.children[${i}].label`, message: `"${child.label}" không phải tên biến cố; hãy ghi tên ở label, xác suất đồng thời ở outcome.` }]
+            : [],
+        ),
+      ),
+  },
   {
     id: 'probability-between-zero-and-one',
     statementVi: 'Mỗi xác suất là một số từ 0 đến 1.',
@@ -87,12 +103,12 @@ export const probabilityTreeRules: readonly ScienceRule<ProbabilityTreeData>[] =
     statementVi: 'Xác suất đồng thời ghi ở lá bằng tích các xác suất trên đường đi.',
     check: ({ root }) =>
       leavesOf(root).flatMap(({ node, path, joint }) => {
-        const claimed = claimedJoint(node.label);
+        const claimed = node.outcome === undefined ? undefined : claimedJoint(node.outcome);
         if (!claimed || joint === undefined) return [];
         const value = claimed.expression.evaluate({});
         return Math.abs(value - joint) <= claimed.slack
           ? []
-          : [{ path: `${path}.label`, message: `Tích trên đường đi là ${probabilityText(joint)}, nhãn đang ghi ${probabilityText(value)}.` }];
+          : [{ path: `${path}.outcome`, message: `Tích trên đường đi là ${probabilityText(joint)}, kết cục đang ghi ${probabilityText(value)}.` }];
       }),
   },
   {

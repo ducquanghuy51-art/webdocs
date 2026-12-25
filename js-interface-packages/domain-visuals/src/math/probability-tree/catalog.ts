@@ -15,8 +15,8 @@ const TYPICAL: ProbabilityTreeData = {
         label: 'A',
         probability: '0.6',
         children: [
-          { id: 'AB', label: 'P(A∩B)=0.42', probability: '0.7', emphasis: true },
-          { id: 'ABc', label: '0.18', probability: '0.3' },
+          { id: 'AB', label: 'B', outcome: 'P(A∩B)=0.42', probability: '0.7', emphasis: true },
+          { id: 'ABc', label: 'B̄', outcome: 'P(A∩B̄)=0.18', probability: '0.3' },
         ],
       },
       {
@@ -24,14 +24,14 @@ const TYPICAL: ProbabilityTreeData = {
         label: 'Ā',
         probability: '0.4',
         children: [
-          { id: 'AcB', label: '0.08', probability: '0.2' },
-          { id: 'AcBc', label: '0.32', probability: '0.8' },
+          { id: 'AcB', label: 'B', outcome: 'P(Ā∩B)=0.08', probability: '0.2' },
+          { id: 'AcBc', label: 'B̄', outcome: 'P(Ā∩B̄)=0.32', probability: '0.8' },
         ],
       },
     ],
   },
 };
-const PARTS = ['node', 'node-label', 'branch', 'probability'];
+const PARTS = ['node', 'node-label', 'outcome', 'branch', 'probability'];
 
 export const probabilityTreeProfile: DomainVisualProfile<ProbabilityTreeData> = {
   identity: {
@@ -49,7 +49,8 @@ export const probabilityTreeProfile: DomainVisualProfile<ProbabilityTreeData> = 
       required: true,
       fields: {
         id: { descriptionVi: 'Mã riêng của nút.', validVi: 'Không trùng trong cây.', type: 'chữ', required: true },
-        label: { descriptionVi: 'Tên biến cố, hoặc xác suất đồng thời ở lá.', validVi: 'Ví dụ "A", "Đạt chuẩn", "P(A∩B)=0.42".', type: 'công thức', required: true },
+        label: { descriptionVi: 'Tên biến cố của nhánh đi vào nút.', validVi: 'Ví dụ "A", "B̄", "Đạt chuẩn"; không ghi chỉ một xác suất.', type: 'công thức', required: true },
+        outcome: { descriptionVi: 'Kết cục ghi sau tên biến cố ở lá.', validVi: 'Ví dụ "P(A∩B)=0.42"; con số được đối chiếu với tích trên đường đi.', type: 'công thức', required: false },
         probability: { descriptionVi: 'Xác suất có điều kiện của nhánh đi vào nút.', validVi: '"0.6", "1/3", "60%" hoặc theo tham số "p"; các nhánh cùng gốc cộng lại bằng 1.', type: 'chữ', required: false },
         children: { descriptionVi: 'Các nút con.', validVi: 'Tối đa 8 nhánh.', type: 'danh sách nút', required: false, fields: 'recursive' },
         emphasis: { descriptionVi: 'Nhấn mạnh nút và nhánh đi vào.', validVi: 'true hoặc false.', type: 'đúng/sai', required: false },
@@ -78,7 +79,7 @@ export const probabilityTreeProfile: DomainVisualProfile<ProbabilityTreeData> = 
       expectedPaths: ['root.children'],
     },
   },
-  reveal: { 0: ['node', 'node-label'], 25: PARTS, 75: PARTS, 100: PARTS },
+  reveal: { 0: ['node', 'node-label', 'outcome'], 25: PARTS, 75: PARTS, 100: PARTS },
   describe: describeProbabilityTree,
   usage: figureUsage('ProbabilityTreeView', TYPICAL, 'Cây xác suất hai giai đoạn với biến cố A và B'),
 };

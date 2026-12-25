@@ -12,6 +12,7 @@ export interface BookPhysicsExperimentLabSectionProps extends BookSectionTemplat
 const SAMPLE = CANONICAL_TEMPLATE_SAMPLES["physics-experiment-lab"];
 const PAYLOAD = (SAMPLE.domainPayload ?? {}) as {
   amplitude?: number;
+  unit?: string;
   period?: number;
   massLabel?: string;
   springConstantLabel?: string;
@@ -45,6 +46,7 @@ export function BookPhysicsExperimentLabSection(props: BookPhysicsExperimentLabS
       <div style={{ display: "flex", justifyContent: "center" }}>
         <BookSpringOscillator
           amplitude={PAYLOAD.amplitude ?? 0.12}
+          unit={PAYLOAD.unit ?? "m"}
           period={PAYLOAD.period ?? 2}
           massLabel={PAYLOAD.massLabel ?? "m = 0.5 kg"}
           springConstantLabel={PAYLOAD.springConstantLabel ?? "k = 5 N/m"}

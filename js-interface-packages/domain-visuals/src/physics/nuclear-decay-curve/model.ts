@@ -16,5 +16,13 @@ export const settingsOf = ({ halfLife, initialAmount = 100, unit = '%', timeUnit
   maxHalfLives,
 });
 
-/** Bốn chữ số có nghĩa là đủ đọc trên trục. */
-export const readable = (value: number) => formatNumberVi(Number(value.toPrecision(4)), 8);
+const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+
+/** Bốn chữ số có nghĩa là đủ đọc trên trục; số quá lớn hoặc quá nhỏ viết dạng a·10ⁿ. */
+export function readable(value: number): string {
+  const rounded = Number(value.toPrecision(4));
+  if (rounded === 0 || (Math.abs(rounded) >= 1e-3 && Math.abs(rounded) < 1e6)) return formatNumberVi(rounded, 8);
+  const [mantissa, exponent] = rounded.toExponential().split('e');
+  const power = [...String(Math.abs(Number(exponent)))].map((digit) => SUPERSCRIPT[Number(digit)]).join('');
+  return `${formatNumberVi(Number(mantissa), 3)}·10${Number(exponent) < 0 ? '⁻' : ''}${power}`;
+}

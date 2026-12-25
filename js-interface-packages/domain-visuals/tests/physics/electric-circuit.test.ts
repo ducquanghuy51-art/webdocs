@@ -108,3 +108,25 @@ test('ElectricCircuitRenderer không sinh số hỏng ở mọi tiến trình', 
     assert.doesNotMatch(html, /NaN|Infinity|undefined/);
   }
 });
+
+test('K2-09: không vẽ dòng ổn định qua tụ; kiểm dòng xoay chiều; cuộn thuần cảm không có dòng một chiều', () => {
+  const capacitor = { id: 'c', kind: 'capacitor', label: 'C', value: '10 µF' } as const;
+  const dcCapacitor = { elements: [source, r1, capacitor] };
+  assert.doesNotMatch(markup(ElectricCircuitView, dcCapacitor), /data-part="current/);
+  assert.deepEqual(checkDrawnFigure(electricCircuitProfile, dcCapacitor, readFigure(markup(ElectricCircuitView, dcCapacitor))), []);
+  assert.deepEqual(rejected({ ...dcCapacitor, currentLabel: 'I' }), ['currentLabel']);
+  assert.match(markup(ElectricCircuitView, { ...dcCapacitor, currentLabel: 'i' }), /data-part="current"/);
+
+  const u = { id: 's', kind: 'ac-source', label: 'u', value: '220 V' } as const;
+  const resistor = { id: 'r', kind: 'resistor', label: 'R', value: '100 Ω' } as const;
+  assert.deepEqual(rejected({ elements: [u, resistor], currentLabel: 'I = 500 A' }), ['currentLabel']);
+  assert.deepEqual(rejected({ elements: [u, resistor], currentLabel: 'I = 2,2 A' }), []);
+  assert.deepEqual(rejected({ elements: [u, resistor], currentLabel: 'I_0 = 3,11 A' }), []);
+  // Có L hoặc C thì Z ≥ R nên I không vượt U : R.
+  assert.deepEqual(rejected({ elements: [u, resistor, capacitor], currentLabel: 'I = 500 A' }), ['currentLabel']);
+  assert.deepEqual(rejected({ elements: [u, resistor, capacitor], currentLabel: 'I = 0,6 A' }), []);
+
+  const coil = { id: 'l', kind: 'inductor', label: 'L', value: '1 H' } as const;
+  assert.deepEqual(rejected({ elements: [source, coil], currentLabel: 'I = 3 A' }), ['currentLabel']);
+  assert.doesNotMatch(markup(ElectricCircuitView, { elements: [source, coil] }), /data-part="current/);
+});

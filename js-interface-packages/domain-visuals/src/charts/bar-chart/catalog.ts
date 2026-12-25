@@ -1,11 +1,13 @@
 import type { DomainVisualProfile } from '../../contracts/domain-visual.js';
-import { chartCatalogItem, chartUsage } from '../shared/profile-parts.js';
+import { axisNameProps, chartCatalogItem, chartUsage } from '../shared/profile-parts.js';
 import { describeBarChart } from './describe.js';
 import { MAX_BARS } from './limits.js';
 import { barChartScienceRules, validateBarChart } from './schema.js';
 import type { BarChartData } from './types.js';
 
 const TYPICAL: BarChartData = {
+  xLabel: 'Tổ',
+  yLabel: 'Số sách quyên góp (quyển)',
   bars: [
     { label: 'Tổ 1', value: 42 },
     { label: 'Tổ 2', value: 68 },
@@ -15,6 +17,8 @@ const TYPICAL: BarChartData = {
 
 /** Có giá trị âm, giá trị 0 và tên hạng mục dài. */
 const EDGE: BarChartData = {
+  xLabel: 'Ngành kinh tế',
+  yLabel: 'Tốc độ tăng trưởng (%)',
   unit: '%',
   bars: [
     { label: 'Nông, lâm nghiệp và thủy sản', value: 3.8 },
@@ -36,6 +40,7 @@ export const barChartProfile: DomainVisualProfile<BarChartData> = {
     purposeVi: 'So sánh giá trị giữa các hạng mục bằng chiều cao cột, thấy ngay hạng mục cao nhất và thấp nhất.',
   },
   props: {
+    ...axisNameProps,
     bars: {
       descriptionVi: 'Các cột, vẽ từ trái sang phải theo thứ tự đã nhập.',
       validVi: `Từ 1 đến ${MAX_BARS} cột.`,
@@ -70,10 +75,10 @@ export const barChartProfile: DomainVisualProfile<BarChartData> = {
     },
   },
   reveal: {
-    0: ['axis', 'tick', 'zero-line', 'category', 'value'],
-    25: ['axis', 'tick', 'zero-line', 'category', 'value', 'bar'],
-    75: ['axis', 'tick', 'zero-line', 'category', 'value', 'bar'],
-    100: ['axis', 'tick', 'zero-line', 'category', 'value', 'bar'],
+    0: ['axis', 'tick', 'axis-title', 'zero-line', 'category', 'value'],
+    25: ['axis', 'tick', 'axis-title', 'zero-line', 'category', 'value', 'bar'],
+    75: ['axis', 'tick', 'axis-title', 'zero-line', 'category', 'value', 'bar'],
+    100: ['axis', 'tick', 'axis-title', 'zero-line', 'category', 'value', 'bar'],
   },
   describe: describeBarChart,
   usage: chartUsage('BarChartView', TYPICAL, 'Biểu đồ cột so sánh số sách quyên góp của ba tổ'),

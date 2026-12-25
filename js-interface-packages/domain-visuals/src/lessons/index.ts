@@ -125,6 +125,7 @@ export const CANONICAL_UNIFIED_LESSONS: readonly UnifiedLessonSpec[] = [
         videoDurationFrames: 30,
         data: {
           amplitude: 0.1,
+          unit: 'm',
           period: 2,
           massLabel: 'm',
           springConstantLabel: 'k',

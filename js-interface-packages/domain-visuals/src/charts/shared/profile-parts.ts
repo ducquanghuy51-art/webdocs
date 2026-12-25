@@ -46,3 +46,22 @@ export function chartCatalogItem(profile: AnyDomainVisualProfile): DomainCatalog
     })),
   };
 }
+
+const axisName = (descriptionVi: string) => ({
+  descriptionVi,
+  validVi: 'Chữ, gồm tên đại lượng và đơn vị đo nếu có, ví dụ "Chiều cao (cm)".',
+  type: 'chữ',
+  required: false as const,
+});
+
+/** Tên hai trục, cùng một tên thuộc tính ở mọi biểu đồ có hai trục: theo đúng vị trí trên hình. */
+export const axisNameProps = {
+  xLabel: axisName('Tên đại lượng ở trục ngang.'),
+  yLabel: axisName('Tên đại lượng ở trục đứng.'),
+};
+
+/** Câu nêu tên trục cho mô tả trợ năng. */
+export function axisNamesText(xLabel?: string, yLabel?: string): string {
+  const parts = [xLabel && `trục ngang là ${xLabel}`, yLabel && `trục đứng là ${yLabel}`].filter(Boolean).join(', ');
+  return parts ? ` Trên hình, ${parts}.` : '';
+}

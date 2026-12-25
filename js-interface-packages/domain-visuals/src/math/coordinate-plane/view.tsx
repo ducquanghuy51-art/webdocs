@@ -7,7 +7,7 @@ import { MathTextLabel } from '../shared/math-text-label.js';
 import { formatNumberVi } from '../shared/math-text.js';
 import { coordinatePlaneProfile } from './catalog.js';
 import { DOT, layoutCoordinatePlane } from './layout.js';
-import { branchesOf, pointsOf } from './model.js';
+import { branchesOf, holesOf, pointsOf } from './model.js';
 import type { CoordinateCurveItem, CoordinatePlaneData, CoordinatePlaneViewProps } from './types.js';
 
 /** Phần đường đã vẽ tới; điểm cuối trượt đều giữa hai điểm mẫu. */
@@ -66,6 +66,14 @@ const Draw: FC<CoordinatePlaneData & DomainVisualDrawProps> = (props) => {
             return d ? <path key={index} data-part="curve" d={d} fill="none" strokeLinejoin="round" {...seriesLineStyle(theme, index)} /> : null;
           })
         : null}
+      {curves.map((curve, index) =>
+        holesOf(curve, props)
+          .filter(({ x }) => progress > 0 && x <= props.xMin + (props.xMax - props.xMin) * progress)
+          .map((hole) => {
+            const { x, y } = project(hole);
+            return <circle key={`${index}-${hole.x}`} data-part="hole" cx={x} cy={y} r={DOT} fill={colors.surface} stroke={colors.series[index]} strokeWidth={stroke.primary} />;
+          }),
+      )}
       {progress > 0.7
         ? layout.curveLabels.map((placed, index) =>
             placed ? (

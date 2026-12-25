@@ -30,3 +30,6 @@ export function readHistogram({ bins }: HistogramData): HistogramModel {
     cumulative: bins.map((bin) => (running += bin.count) / total),
   };
 }
+
+/** Đại lượng đếm được khi người soạn không đặt tên trục: số không nguyên chỉ có thể là tần suất. */
+export const countName = (bins: HistogramData['bins']) => (bins.every((bin) => Number.isInteger(bin.count)) ? 'Tần số' : 'Tần suất');

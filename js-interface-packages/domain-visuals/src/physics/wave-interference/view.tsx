@@ -34,7 +34,8 @@ function WaveInterferenceDrawing({
   const left = 20;
   const right = width - 20;
 
-  const phase = `Δφ = ${phaseText(waves.phaseShift)}`;
+  // Khác bước sóng thì Δφ đổi theo vị trí: số ghi ra chỉ là giá trị tại x = 0.
+  const phase = `Δφ${wavelength1 === wavelength2 ? '' : '_0'} = ${phaseText(waves.phaseShift)}`;
   const kind = interferenceText(data);
   const top = title ? 44 : 6;
   // Kiểu giao thoa và Δφ chung một dòng nếu đủ chỗ.

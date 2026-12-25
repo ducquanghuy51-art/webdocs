@@ -52,7 +52,7 @@ export const numberLineProfile: DomainVisualProfile<NumberLineData> = {
         end: { descriptionVi: 'Đầu phải.', validVi: 'Số lớn hơn start; bỏ trống là +∞.', type: 'số', required: false },
         startInclusive: { descriptionVi: 'Lấy đầu trái (chấm đặc).', validVi: 'true hoặc false; mặc định false.', type: 'đúng/sai', required: false },
         endInclusive: { descriptionVi: 'Lấy đầu phải (chấm đặc).', validVi: 'true hoặc false; mặc định false.', type: 'đúng/sai', required: false },
-        label: { descriptionVi: 'Tên khoảng.', validVi: 'Ví dụ "[-2; 3)" hoặc "S".', type: 'công thức', required: false },
+        label: { descriptionVi: 'Tên khoảng.', validVi: 'Ví dụ "[-2; 3)", "-2 ≤ x < 3" hoặc "S"; ngoặc và bất đẳng thức bằng số được đối chiếu với chấm đặc, rỗng.', type: 'công thức', required: false },
       },
     },
     points: {

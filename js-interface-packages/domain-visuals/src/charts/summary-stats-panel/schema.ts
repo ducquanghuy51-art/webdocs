@@ -57,7 +57,16 @@ const checkValues = (panel: SummaryStatsPanelData): readonly ContractIssue[] => 
   const found = new Map<string, number>();
   stats.forEach((item, index) => {
     const measure = measureOf(item);
-    if (!measure) return;
+    if (measure === 'other') return;
+    if (!measure) {
+      if (data && typeof item.value === 'number') {
+        issues.push({
+          path: `stats[${index}].measure`,
+          message: `Không nhận ra "${item.label}" là đại lượng nào: ghi measure, hoặc measure "other" nếu nó không tính từ số liệu.`,
+        });
+      }
+      return;
+    }
     const path = `stats[${index}].value`;
     const { value } = item;
     if (typeof value !== 'number') {

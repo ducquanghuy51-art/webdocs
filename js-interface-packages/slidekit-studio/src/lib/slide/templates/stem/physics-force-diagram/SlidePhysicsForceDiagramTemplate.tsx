@@ -39,9 +39,9 @@ export const slidePhysicsForceDiagramSampleProps: Required<
   inclineAngleDeg: 30,
   bodyLabel: 'm = 5.0 kg',
   vectors: [
-    { id: 'n', symbol: 'N', label: 'Phản lực', angleDeg: 120, magnitude: 0.96, valueLabel: '42.4', unit: 'N', colorRole: 'accent' },
+    { id: 'n', symbol: 'N', label: 'Phản lực', angleDeg: 120, magnitude: 0.97, valueLabel: '42.4', unit: 'N', colorRole: 'accent' },
     { id: 'p', symbol: 'P', label: 'Trọng lực', angleDeg: 270, magnitude: 1.12, valueLabel: '49.0', unit: 'N', colorRole: 'negative' },
-    { id: 'fms', symbol: 'F_ms', label: 'Ma sát trượt', angleDeg: 30, magnitude: 0.56, valueLabel: '8.5', unit: 'N', colorRole: 'warning' },
+    { id: 'fms', symbol: 'F_ms', label: 'Ma sát trượt', angleDeg: 30, magnitude: 0.194, valueLabel: '8.5', unit: 'N', colorRole: 'warning' },
     { id: 'a', symbol: 'a', label: 'Gia tốc', angleDeg: 210, magnitude: 0.72, valueLabel: '3.20', unit: 'm/s²', colorRole: 'positive' },
   ],
   equationTitle: 'Phương trình Định luật II Newton theo hai trục',
@@ -82,6 +82,17 @@ const ROLE_COLORS: Record<string, string> = {
   warning: '#B45309',
   neutral: '#334155',
 };
+
+const ROLE_TONES = {
+  accent: 'info',
+  positive: 'success',
+  negative: 'danger',
+  warning: 'warning',
+  neutral: 'neutral',
+} as const;
+
+/** `F_ms` là F chỉ số dưới "ms". */
+const toSymbolLatex = (symbol: string) => symbol.replace(/_([A-Za-z]{2,})$/, '_{\\text{$1}}');
 
 export function SlidePhysicsForceDiagramTemplate(props: SlidePhysicsForceDiagramTemplateProps) {
   const theme = useSlideTheme(props.theme);
@@ -156,10 +167,15 @@ export function SlidePhysicsForceDiagramTemplate(props: SlidePhysicsForceDiagram
               <SlideForceVector
                 theme={activeId}
                 bodyLabel={merged.bodyLabel}
+                inclineAngleDeg={incline}
                 vectors={merged.vectors.map((v) => ({
-                  label: v.symbol,
+                  label: v.label,
+                  symbolLatex: toSymbolLatex(v.symbol),
                   angleDeg: v.angleDeg,
                   magnitude: v.magnitude,
+                  valueLabel: v.valueLabel,
+                  unit: v.unit,
+                  tone: ROLE_TONES[v.colorRole ?? 'accent'],
                 }))}
               />
             ) : (

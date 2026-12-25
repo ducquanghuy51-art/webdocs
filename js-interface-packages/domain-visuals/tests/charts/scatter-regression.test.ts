@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ScatterRegressionView, scatterRegressionProfile } from '../../src/charts/scatter-regression/index.js';
 import { checkDrawnFigure } from '../../src/contracts/index.js';
-import { assertFigureContract, measure, rejectedPaths, render } from './drawn-figure.js';
+import { assertAxisNames, assertFigureContract, measure, rejectedPaths, render } from './drawn-figure.js';
 
 const points = [{ x: 1, y: 2.1 }, { x: 2, y: 4 }, { x: 3, y: 5.8 }];
 const square = [{ x: 0, y: 0 }, { x: 0, y: 10 }, { x: 10, y: 0 }, { x: 10, y: 10 }];
@@ -81,4 +81,25 @@ test('ScatterRegression: phép kiểm hình bắt được đường vẽ lệch
   const drawing = measure(render(ScatterRegressionView, data));
   const segments = drawing.segments.map((line) => (line.part === 'regression-line' ? { ...line, y2: line.y2 + 8 } : line));
   assert.ok(checkDrawnFigure(scatterRegressionProfile, data, { ...drawing, segments }).length > 0);
+});
+
+test('ScatterRegression: yêu cầu phương trình, R² hay phần dư thì tự khớp đường khi bỏ trống slope (K1-12)', () => {
+  const data = { points, showEquation: true, showR2: true, showResiduals: true };
+  assert.deepEqual(rejectedPaths(ScatterRegressionView, scatterRegressionProfile, data), []);
+  const html = render(ScatterRegressionView, data);
+  assert.match(html, /data-part="regression-line"/);
+  assert.match(html, /ŷ = 1,85x \+ 0,27/);
+  assert.match(html, /R² = 0,999|R² &gt; 0,999/);
+  assert.equal(measure(html).segments.filter((item) => item.part === 'residual').length, 3);
+  assert.deepEqual(checkDrawnFigure(scatterRegressionProfile, data, measure(html)), []);
+  for (const flag of ['showEquation', 'showR2', 'showResiduals']) {
+    assert.match(render(ScatterRegressionView, { points, [flag]: true }), /data-part="regression-line"/, flag);
+    const upright = { points: [{ x: 2, y: 1 }, { x: 2, y: 5 }], [flag]: true };
+    assert.deepEqual(rejectedPaths(ScatterRegressionView, scatterRegressionProfile, upright), ['points'], flag);
+  }
+  assert.doesNotMatch(render(ScatterRegressionView, { points }), /data-part="regression-line"/);
+});
+
+test('ScatterRegression: tên và đơn vị hai trục (K1-07)', () => {
+  assertAxisNames(ScatterRegressionView, scatterRegressionProfile);
 });

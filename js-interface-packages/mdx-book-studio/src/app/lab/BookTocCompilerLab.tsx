@@ -56,7 +56,7 @@ export function BookTocCompilerLab({ entries }: BookTocCompilerLabProps) {
 
   return (
     <StudioCompilerWorkbench
-      title="MDX-Book Compiler"
+      title="Biên dịch MDX"
       statusText={
         activeTab === "toc"
           ? `${entries.length} sách mẫu · READY`

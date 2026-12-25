@@ -19,7 +19,7 @@ export function DomainPropsPanel({
         onChange={(e) => onChangeJson(e.target.value)}
         style={{
           width: "100%",
-          fontFamily: "var(--ws-mono, monospace)",
+          fontFamily: "var(--ws-font-mono)",
           fontSize: 11,
           padding: 8,
           borderRadius: 8,

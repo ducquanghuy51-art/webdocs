@@ -139,3 +139,15 @@ test('Mô tả trợ năng nêu đỉnh, cạnh, trọng số và phần nhấn 
     'Đồ thị gồm 3 đỉnh S, M, T. Các cạnh S–M (2), M–T (3), S–T (9). Nhấn mạnh S, M, T, S–M, M–T.',
   );
 });
+
+test('rev-120 K1-21: trọng số của cung vòng không nằm giữa các cung khác', () => {
+  const svg = render(edge);
+  const index = edge.edges.findIndex((item) => item.from === 'A' && item.to === 'C');
+  const arcs = edgesOf(svg);
+  const spots = nodesOf(svg);
+  const lineY = spots[0].y;
+  // v1→v3 vòng qua v2 về phía không có cung nào khác.
+  assert.ok(Math.min(...arcs[index].map((spot) => spot.y)) < lineY - 20, 'cung phải vòng lên trên');
+  const weight = readFigure(svg).boxes.find((box) => box.part === 'edge-weight' && box.text === '12')!;
+  assert.ok(weight.y + weight.height < lineY, `${weight.y}`);
+});

@@ -2,7 +2,7 @@ import type { DomainFieldSpec } from '../../schemas/index.js';
 import { expectKnownKeys, expectNumber, expectRecord, expectText, type ContractIssue, type IssueList } from '../../contracts/checks.js';
 import type { ScienceRule } from '../../contracts/domain-visual.js';
 import { formatNumber, parenthesizeNegative } from '../shared/number.js';
-import { cellPotential, standardPotential } from './model.js';
+import { cellPotential, standardCouple, standardPotential } from './model.js';
 import type { ElectrochemicalCellData } from './types.js';
 
 export const electrochemicalCellSchema: readonly DomainFieldSpec[] = [
@@ -32,8 +32,6 @@ export function validateElectrochemicalCell(input: unknown): readonly ContractIs
   return issues;
 }
 
-/** Các bảng thế điện cực chuẩn lệch nhau tới vài phần trăm vôn. */
-const TABLE_TOLERANCE = 0.06;
 const ROUNDING = 0.011;
 /** Hai điện cực có E° gần nhau hơn mức này có thể đổi cực khi nồng độ khác 1 M. */
 const CLEAR_GAP = 0.2;
@@ -78,14 +76,14 @@ export const electrochemicalCellRules: readonly ScienceRule<ElectrochemicalCellD
   },
   {
     id: 'potentials-match-metals',
-    statementVi: 'Thế điện cực chuẩn khớp với kim loại ghi trên nhãn.',
+    statementVi: 'Thế điện cực chuẩn khớp với điện cực ghi trên nhãn.',
     check: (data) =>
       (['anode', 'cathode'] as const).flatMap((side) => {
-        const known = standardPotential(data[`${side}Label`]);
+        const known = standardCouple(data[`${side}Label`]);
         const written = data[`${side}PotentialV`];
-        return known === undefined || written === undefined || Math.abs(known - written) <= TABLE_TOLERANCE
+        return known === undefined || written === undefined || Math.abs(known.volts - written) <= known.tolerance
           ? []
-          : [{ path: `${side}PotentialV`, message: `E° của điện cực "${data[`${side}Label`]}" là ${volts(known)}, đang ghi ${volts(written)}.` }];
+          : [{ path: `${side}PotentialV`, message: `E° của điện cực "${data[`${side}Label`]}" là ${volts(known.volts)}, đang ghi ${volts(written)}.` }];
       }),
   },
   {

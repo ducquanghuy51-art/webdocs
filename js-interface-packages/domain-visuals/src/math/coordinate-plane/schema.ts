@@ -12,6 +12,8 @@ import type { ScienceRule } from '../../contracts/domain-visual.js';
 import { checkPlotSeries, type DrawnBox, type PlotSeries } from '../../contracts/science.js';
 import type { DomainFieldSpec } from '../../schemas/index.js';
 import { formatNumberVi, parseMathValue, toPlainMath } from '../shared/math-text.js';
+import { pointLabelError } from '../shared/point-label.js';
+import { equationOfLabel, type LabelEquation } from './labels.js';
 import { functionOf, isInside, pointsOf } from './model.js';
 import type { CoordinatePlaneData } from './types.js';
 
@@ -84,18 +86,41 @@ const checkVisible: ScienceRule<CoordinatePlaneData>['check'] = (data) => [
   ),
 ];
 
-/** Nhãn dạng `y = …` phải là phương trình của chính đường đã vẽ, kể cả ở giữa hai điểm liền nhau. */
+/** Điểm (x; y) có nằm trên đường mà phương trình ở nhãn mô tả, trong phạm vi 1% khung nhìn. */
+function satisfiesLabel(equation: LabelEquation, { xMin, xMax, yMin, yMax }: CoordinatePlaneData) {
+  const [width, height] = [xMax - xMin, yMax - yMin];
+  const step = 1e-6;
+  return ({ x, y }: { readonly x: number; readonly y: number }): boolean => {
+    if (equation.kind === 'function') {
+      return equation.sides.every((valueAt) => {
+        // Ở chỗ khuyết, chính công thức ở nhãn cũng không xác định: so với giới hạn hai phía.
+        const near = width * step;
+        const value = Number.isFinite(valueAt(x)) ? valueAt(x) : (valueAt(x - near) + valueAt(x + near)) / 2;
+        return Math.abs(value - y) <= height * 0.01;
+      });
+    }
+    return equation.residuals.every((residual) => {
+      const value = residual(x, y);
+      // Khoảng cách xấp xỉ tới đường |F| / |∇F|, đo theo tỉ lệ của khung.
+      const slope = Math.hypot(
+        ((residual(x + width * step, y) - residual(x - width * step, y)) / (2 * step)),
+        ((residual(x, y + height * step) - residual(x, y - height * step)) / (2 * step)),
+      );
+      return Math.abs(value) <= Math.max(slope * 0.01, 1e-9);
+    });
+  };
+}
+
+/** Nhãn viết phương trình thì phải là phương trình của chính đường đã vẽ, kể cả ở giữa hai điểm liền nhau. */
 const checkEquations: ScienceRule<CoordinatePlaneData>['check'] = (data) =>
   data.curves.flatMap((curve, index): readonly ContractIssue[] => {
     const { label } = curve;
-    if (!label || !/^\s*(?:y|[a-zA-Z]\(x\))\s*=/.test(label)) return [];
-    const valueAt = functionOf(label);
-    if (!valueAt) return [];
+    const equation = label ? equationOfLabel(label) : undefined;
+    if (!label || !equation) return [];
     const points = pointsOf(curve, data).filter((point) => isInside(point, data));
-    const tolerance = (data.yMax - data.yMin) * 0.01;
-    const differs = ({ x, y }: { readonly x: number; readonly y: number }) => !(Math.abs(valueAt(x) - y) <= tolerance);
+    const onLine = satisfiesLabel(equation, data);
     const text = toPlainMath(label);
-    const wrong = points.find(differs);
+    const wrong = points.find((point) => !onLine(point));
     if (wrong) {
       return [
         {
@@ -106,7 +131,7 @@ const checkEquations: ScienceRule<CoordinatePlaneData>['check'] = (data) =>
     }
     const bent =
       curve.kind === 'data' &&
-      points.slice(1).some((point, i) => differs({ x: (point.x + points[i].x) / 2, y: (point.y + points[i].y) / 2 }));
+      points.slice(1).some((point, i) => !onLine({ x: (point.x + points[i].x) / 2, y: (point.y + points[i].y) / 2 }));
     return bent
       ? [{ path: `curves[${index}].kind`, message: `Nối thẳng các điểm này không ra đồ thị "${text}". Đặt kind là "curve" và lấy đủ mẫu, hoặc khai expression.` }]
       : [];
@@ -115,15 +140,8 @@ const checkEquations: ScienceRule<CoordinatePlaneData>['check'] = (data) =>
 /** Nhãn dạng `A(1; 2)` phải ghi đúng tọa độ của điểm. */
 const checkPointLabels: ScienceRule<CoordinatePlaneData>['check'] = ({ points = [] }) =>
   points.flatMap(({ x, y, label }, index) => {
-    const match = label && /\(([^();]+)([;,])([^();]+)\)\s*$/.exec(toPlainMath(label));
-    if (!match) return [];
-    const path = `points[${index}].label`;
-    if (match[2] === ',') return [{ path, message: 'Hai tọa độ ngăn bằng dấu chấm phẩy, ví dụ "A(1; 2)".' }];
-    const wrong = [[match[1], x] as const, [match[3], y] as const].some(([text, value]) => {
-      const written = parseMathValue(text);
-      return written !== undefined && Math.abs(written - value) > 5e-3 * Math.max(1, Math.abs(value));
-    });
-    return wrong ? [{ path, message: `Nhãn ghi "${toPlainMath(label!)}" nhưng điểm ở (${formatNumberVi(x)}; ${formatNumberVi(y)}).` }] : [];
+    const message = label === undefined ? undefined : pointLabelError(label, x, y);
+    return message ? [{ path: `points[${index}].label`, message }] : [];
   });
 
 /** Số trên hai trục cách đều theo giá trị; vạch 0 trùng với trục. */

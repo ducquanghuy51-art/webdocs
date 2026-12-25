@@ -61,6 +61,6 @@ Trang mẫu này kiểm chứng tám loại hình vẽ được biên dịch t�
 
 <DomainFigure id="fig-domain-bohr" domain="chemistry" component="BohrAtomView" data='{"symbol":"Mg","atomicNumber":12,"shells":[2,8,2],"condensedNotation":"[Ne] 3s²","title":"Cấu hình electron Mg (Z = 12)"}' alt="Sơ đồ nguyên tử Bohr của Magie (Z = 12)" caption="Sơ đồ lớp vỏ Bohr dùng chung từ @webdocs/domain-visuals/chemistry." />
 
-<DomainFigure id="fig-domain-boxplot" domain="charts" component="BoxPlotView" data='{"groups":[{"label":"Lớp A","min":4,"q1":6,"median":7.5,"q3":8.5,"max":10},{"label":"Lớp B","min":3,"q1":5.5,"median":7,"q3":8,"max":9.5}],"title":"Phân bố điểm kiểm tra"}' alt="Biểu đồ hộp so sánh phân bố điểm giữa Lớp A và Lớp B" caption="Biểu đồ hộp dùng chung từ @webdocs/domain-visuals/charts." />
+<DomainFigure id="fig-domain-boxplot" domain="charts" component="BoxPlotView" data='{"xLabel":"Lớp","yLabel":"Điểm kiểm tra (thang điểm 10)","groups":[{"label":"Lớp A","min":4,"q1":6,"median":7.5,"q3":8.5,"max":10},{"label":"Lớp B","min":3,"q1":5.5,"median":7,"q3":8,"max":9.5}],"title":"Phân bố điểm kiểm tra"}' alt="Biểu đồ hộp so sánh phân bố điểm giữa Lớp A và Lớp B" caption="Biểu đồ hộp dùng chung từ @webdocs/domain-visuals/charts." />
 
 <DomainFigure id="fig-domain-bohr-live" domain="chemistry" component="BohrAtomView" engine="fastgeneralchemistry" src="./bohr-mg-domain.fig.ts" alt="Sơ đồ lớp vỏ Bohr của Magie (Z = 12) tính toán trực tiếp ở build-time" caption="Tính toán cấu hình electron bằng fastgeneralchemistry ở build-time và hiển thị qua BohrAtomView." />

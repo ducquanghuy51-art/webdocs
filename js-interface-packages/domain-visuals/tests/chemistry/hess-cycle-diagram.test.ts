@@ -76,3 +76,15 @@ test('Số có dấu phẩy, không lộ mã LaTeX; hiện dần đúng hồ sơ
     }
   }
 });
+
+test('K2-14: mọi trạng thái phải cùng số nguyên tử mỗi nguyên tố và cùng điện tích', () => {
+  const steps = [{ from: 0, to: 1, label: 'ΔH₁' }, { from: 0, to: 2, label: 'ΔH₂' }, { from: 2, to: 1, label: 'ΔH₃' }];
+  const rejected = (list: readonly string[]) => paths({ states: list, steps });
+  assert.deepEqual(rejected(['C(s) + O₂(g)', 'CO₂(g)', 'CO(g) + O₂(g)']), ['states[2]']);
+  assert.deepEqual(rejected(['Na⁺(g) + Cl⁻(g)', 'NaCl(s)', 'Na(g) + Cl(g) + e⁻']), ['states[2]']);
+  assert.deepEqual(rejected(['C (than chì) + O₂(g)', 'CO₂(g)', 'CO(g) + 1/2O₂(g)']), []);
+  assert.deepEqual(rejected(['CuSO₄·5H₂O(s)', 'CuSO₄(s) + 5H₂O(l)', 'Cu²⁺(aq) + SO₄²⁻(aq) + 5 H₂O(l)']), []);
+  assert.deepEqual(rejected(['Na(s) + 0,5Cl₂(g)', 'NaCl(s)', 'Na⁺(g) + e⁻ + Cl(g)']), []);
+  // Tên chữ thì không đoán thành phần.
+  assert.deepEqual(rejected(['Chất đầu', 'Sản phẩm', 'Trung gian']), []);
+});

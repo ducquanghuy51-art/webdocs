@@ -6,6 +6,10 @@ export interface ScatterPoint {
 }
 
 export interface ScatterRegressionData {
+  /** Tên đại lượng ở trục ngang, kèm đơn vị. */
+  readonly xLabel?: string;
+  /** Tên đại lượng ở trục đứng, kèm đơn vị. */
+  readonly yLabel?: string;
   readonly points: readonly ScatterPoint[];
   /** Hệ số góc của đường bình phương tối thiểu; phải khớp với `points`. */
   readonly slope?: number;

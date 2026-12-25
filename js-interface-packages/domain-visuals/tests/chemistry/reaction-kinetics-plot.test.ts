@@ -82,3 +82,21 @@ test('Nhiều chất khác nhau cả kiểu nét; hiện dần đúng hồ sơ; 
   assert.doesNotMatch(text, /\\|_\{|NaN|undefined/);
   assert.match(draw({ ...typical, latexMode: 'svg-foreign-object' }), /dv-katex/);
 });
+
+test('K2-12: k được đối chiếu cả khi không khai t½, khi ghi dạng lũy thừa, và đơn vị phải đúng bậc', () => {
+  const series = [{ label: '[A]', points: [0, 3, 6].map((time) => ({ time, concentration: 2 ** (-time / 3) })) }];
+  const first = { order: 1, series };
+  assert.deepEqual(paths({ ...first, rateConstantLabel: 'k = 5 s⁻¹' }), ['rateConstantLabel']);
+  assert.deepEqual(paths({ ...first, halfLife: 3, rateConstantLabel: 'k = 5·10⁻³ s⁻¹' }), ['rateConstantLabel']);
+  assert.deepEqual(paths({ ...first, halfLife: 3, rateConstantLabel: 'k = 0,231 L·mol⁻¹·s⁻¹' }), ['rateConstantLabel']);
+  assert.deepEqual(paths({ ...first, halfLife: 3, rateConstantLabel: 'k = 0,231 mol/L·s' }), ['rateConstantLabel']);
+  assert.deepEqual(paths({ ...first, halfLife: 3, rateConstantLabel: 'k = 0,231 phút⁻¹' }), ['rateConstantLabel']);
+  for (const rateConstantLabel of ['k = 0,231 s⁻¹', 'k = 0,231 /s', 'k = 2,31·10⁻¹ s⁻¹', 'k = 2,31×10^-1 1/s', 'k = 13,9 phút⁻¹', 'k = 0,231']) {
+    assert.deepEqual(paths({ ...first, rateConstantLabel }), [], rateConstantLabel);
+  }
+  const zero = { order: 0, halfLife: 5, series: [{ label: '[A]', points: [0, 5, 10].map((time) => ({ time, concentration: 1 - time / 10 })) }] };
+  for (const rateConstantLabel of ['k = 0,1 mol·L⁻¹·s⁻¹', 'k = 0,1 M/s', 'k = 0,1 M·s⁻¹']) assert.deepEqual(paths({ ...zero, rateConstantLabel }), [], rateConstantLabel);
+  assert.deepEqual(paths({ ...zero, rateConstantLabel: 'k = 0,1 s⁻¹' }), ['rateConstantLabel']);
+  const second = { order: 2, series: [{ label: '[A]', points: [0, 10, 20].map((time) => ({ time, concentration: 1 / (1 + time / 10) })) }] };
+  for (const rateConstantLabel of ['k = 0,1 L·mol⁻¹·s⁻¹', 'k = 0,1 M⁻¹·s⁻¹', 'k = 0,1 L/(mol·s)']) assert.deepEqual(paths({ ...second, rateConstantLabel }), [], rateConstantLabel);
+});

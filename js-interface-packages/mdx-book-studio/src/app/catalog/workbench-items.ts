@@ -1,9 +1,11 @@
 import type { DomainCatalogItem } from "@webdocs/domain-visuals/catalog";
-import type { ComponentSlotId, StudioWorkbenchItem } from "@webdocs/studio-shell";
+import { FILTER_CATALOGS, matchesQuery, navEntry, type ComponentSlotId, type StudioWorkbenchItem } from "@webdocs/studio-shell";
 import { COMPUTE_CATALOG } from "./compute";
 import { CORE_CATALOG } from "./core";
 import { LAYOUT_CATALOG } from "./layouts";
-import { PRIMITIVE_CATALOG, getBookPrimitiveSyncTier } from "./primitives";
+import { PRIMITIVE_CATALOG, corePrimitive } from "./primitives";
+
+export const primitiveGroup = (id: string): string => corePrimitive(id)?.group ?? "native";
 
 /** Danh sách mục của ngăn Components đang chọn, sau khi lọc. */
 export function buildWorkbenchItems({
@@ -23,56 +25,45 @@ export function buildWorkbenchItems({
       name: `Book${item.baseName}`,
       title: item.titleVi,
       description: item.descriptionVi,
+      group: item.domain,
       categoryLabel: item.domainLabelVi,
       badges: item.computePackages,
-      syncTier: "synced-100",
-      syncNote: `Đồng bộ 1-1 với Slide${item.baseName} & Video${item.baseName} qua @webdocs/domain-visuals.`,
     }));
   }
   if (componentSlot === "primitives") {
-    const q = primQuery.trim().toLowerCase();
-    return PRIMITIVE_CATALOG.filter((item) => {
-      if (primFilter !== "all" && item.category !== primFilter) return false;
-      if (!q) return true;
-      return (
-        item.id.toLowerCase().includes(q) ||
-        item.titleVi.toLowerCase().includes(q) ||
-        item.descriptionVi.toLowerCase().includes(q)
-      );
-    }).map((item) => {
-      const syncTier = getBookPrimitiveSyncTier(item.category, item.id);
+    return PRIMITIVE_CATALOG.map((item) => {
+      const group = primitiveGroup(item.id);
       return {
         id: item.id,
         name: item.id,
-        title: item.titleVi,
+        title: corePrimitive(item.id)?.labelVi ?? item.titleVi,
         description: item.descriptionVi,
-        categoryLabel: item.category,
-        syncTier,
-        syncNote:
-          syncTier === "synced-100"
-            ? "Thành phần học thuật lõi đồng bộ trên cả 3 studio."
-            : "Thành phần đặc thù trình bày đọc sách & in A4 của MDX-Book.",
+        group,
+        categoryLabel: FILTER_CATALOGS.primitives.find((entry) => entry.id === group)!.labelVi,
       };
-    });
+    }).filter(
+      (item) =>
+        (primFilter === "all" || item.group === primFilter) &&
+        matchesQuery(primQuery, [item.name, item.title, item.description]),
+    );
   }
-  const isCore = componentSlot === "core";
-  const specList: ReadonlyArray<{ readonly id: string; readonly titleVi?: string; readonly desc: string }> =
-    componentSlot === "layouts"
-      ? LAYOUT_CATALOG
-      : componentSlot === "compute"
-        ? COMPUTE_CATALOG
-        : CORE_CATALOG;
-  const slotLabel =
-    componentSlot === "layouts" ? "Layouts" : componentSlot === "compute" ? "Compute" : "Core";
-  return specList.map((s) => ({
-    id: s.id,
-    name: s.id,
-    title: s.titleVi ?? s.id,
-    description: s.desc,
-    categoryLabel: slotLabel,
-    syncTier: isCore ? "core-infra" : "synced-100",
-    syncNote: isCore
-      ? "Hạ tầng runtime, theme & vỏ điều phối nội bộ MDX-Book."
-      : "Đồng bộ chuẩn cấu trúc trên cả 3 studio.",
+  if (componentSlot === "layouts") {
+    return LAYOUT_CATALOG.map((item) => ({
+      id: item.id,
+      name: item.id,
+      title: item.titleVi,
+      description: item.desc,
+      group: item.group,
+      categoryLabel: navEntry("layouts").labelVi,
+    }));
+  }
+  const specs: ReadonlyArray<{ readonly id: string; readonly titleVi?: string; readonly desc: string }> =
+    componentSlot === "compute" ? COMPUTE_CATALOG : CORE_CATALOG;
+  return specs.map((spec) => ({
+    id: spec.id,
+    name: spec.id,
+    title: spec.titleVi ?? spec.id,
+    description: spec.desc,
+    categoryLabel: navEntry(componentSlot === "compute" ? "compute" : "core").labelVi,
   }));
 }

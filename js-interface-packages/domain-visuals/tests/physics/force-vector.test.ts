@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { checkDrawnFigure } from '../../src/contracts/index.js';
 import { ForceVectorView, forceVectorProfile, type ForceVectorData } from '../../src/index.js';
 import { ForceVectorRenderer } from '../../src/renderers/index.js';
-import { angleBetween, resultantOf, standardInclineForces, vectorLabel } from '../../src/physics/force-vector/model.js';
-import { assertCleanFigure, assertProfileHolds, markup, readFigure, rejectedPaths } from './read-figure.js';
+import { CANONICAL_TEMPLATE_SAMPLES } from '../../src/templates/index.js';
+import { angleBetween, resultantOf, slidingInclineData, standardInclineForces, vectorLabel } from '../../src/physics/force-vector/model.js';
+import { THEMES, assertCleanFigure, assertProfileHolds, markup, readFigure, rejectedPaths } from './read-figure.js';
 
 const { typical, edge } = forceVectorProfile.samples;
 const rejected = (input: unknown) => rejectedPaths(forceVectorProfile, input);
@@ -121,6 +122,39 @@ test('ForceVectorRenderer không sinh số hỏng ở mọi tiến trình', () =
       const html = markup(ForceVectorRenderer, { ...data, progress });
       assert.match(html, /<svg/);
       assert.doesNotMatch(html, /NaN|Infinity|undefined/);
+    }
+  }
+});
+
+test('K2-18: trên mặt nghiêng, thành phần lực vuông góc với mặt phải cân bằng', () => {
+  const force = (label: string, angleDeg: number, magnitude: number) => ({ label, angleDeg, magnitude });
+  assert.deepEqual(
+    rejected({ inclineAngleDeg: 30, vectors: [force('Trọng lực', 270, 10), force('Phản lực', 120, 20), force('Lực ma sát', 210, 30)] }),
+    ['vectors'],
+  );
+});
+
+test('K2-03, K2-25: mẫu template sơ đồ lực đúng hợp đồng, đúng mặt nghiêng 30° của tiêu đề', () => {
+  const { domainPayload } = CANONICAL_TEMPLATE_SAMPLES['physics-force-diagram'];
+  assert.deepEqual(rejected(domainPayload), []);
+  const data = domainPayload as ForceVectorData;
+  assert.equal(data.inclineAngleDeg, 30);
+  assert.deepEqual(data.vectors!.map(({ valueLabel }) => valueLabel), ['42,4', '49,0', '8,5', '3,2']);
+  // Đúng khổ và phương tiện mà ba studio dựng mẫu này.
+  for (const [medium, width, height] of [['video', 460, 260], ['book', 360, 250], ['slide', 460, 320]] as const) {
+    for (const theme of THEMES) {
+      const drawing = readFigure(markup(ForceVectorView, { ...data, theme, medium, width, height, latexMode: 'svg-foreign-object' }));
+      assert.deepEqual(checkDrawnFigure(forceVectorProfile, data, drawing), [], `${theme}/${medium}`);
+    }
+  }
+});
+
+test('Mặt nghiêng dốc tới 75° vẫn nằm trọn trong khung ở khổ ba studio dựng', () => {
+  for (const angle of [45, 60, 75]) {
+    const data = slidingInclineData(angle);
+    for (const [medium, width, height] of [['video', 460, 260], ['book', 360, 250], ['slide', 460, 320]] as const) {
+      const drawing = readFigure(markup(ForceVectorView, { ...data, medium, width, height, latexMode: 'svg-foreign-object' }));
+      assert.deepEqual(checkDrawnFigure(forceVectorProfile, data, drawing), [], `${angle}°/${medium}`);
     }
   }
 });

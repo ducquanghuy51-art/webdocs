@@ -77,7 +77,7 @@ export const energyLevelProfile: DomainVisualProfile<EnergyLevelData> = {
         toIndex: { descriptionVi: 'Vị trí của mức cuối trong `levels`.', validVi: 'Số nguyên, đếm từ 0, khác mức đầu.', type: 'số nguyên', required: true },
         label: {
           descriptionVi: 'Nhãn của photon.',
-          validVi: 'Ví dụ "hf", "10,2 eV" hoặc "656 nm". Có số thì phải khớp hiệu hai mức, lệch không quá 1%.',
+          validVi: 'Ví dụ "hf", "10,2 eV", "656 nm" hoặc "2,47·10¹⁵ Hz". Có số thì phải khớp hiệu hai mức, lệch không quá 1%.',
           type: 'chữ',
           required: false,
         },

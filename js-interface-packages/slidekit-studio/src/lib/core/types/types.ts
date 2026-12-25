@@ -217,7 +217,7 @@ export interface PhysicsForceVector {
   label: string;
   /** Direction angle in standard mathematical degrees (0 = right, 90 = up, 180 = left, 270 = down). */
   angleDeg: number;
-  /** Relative length in [0.35, 1.25] normalized to the vector canvas radius. */
+  /** Độ dài tương đối, tỉ lệ với số ghi trong `valueLabel`; hình SVG dựng sẵn kẹp tối thiểu 0,35. */
   magnitude: number;
   valueLabel: string;
   unit: string;

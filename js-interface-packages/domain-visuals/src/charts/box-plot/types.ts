@@ -17,6 +17,10 @@ export interface BoxPlotGroup {
 }
 
 export interface BoxPlotData {
+  /** Tên đại lượng ở trục ngang, kèm đơn vị. */
+  readonly xLabel?: string;
+  /** Tên đại lượng ở trục đứng, kèm đơn vị. */
+  readonly yLabel?: string;
   readonly groups: readonly BoxPlotGroup[];
   readonly orientation?: 'vertical' | 'horizontal';
   readonly domain?: readonly [number, number];

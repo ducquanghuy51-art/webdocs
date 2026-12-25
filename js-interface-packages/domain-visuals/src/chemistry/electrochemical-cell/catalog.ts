@@ -29,7 +29,7 @@ export const electrochemicalCellProfile: DomainVisualProfile<ElectrochemicalCell
     cathodeLabel: { type: 'chữ', required: true, descriptionVi: 'Cực dương (catot), nơi xảy ra sự khử.', validVi: 'điện cực có E° lớn hơn, ví dụ "Cu²⁺ | Cu"' },
     electrolyteLeft: { type: 'chữ', required: false, descriptionVi: 'Dung dịch ở ngăn cực âm.', validVi: 'ngắn, ví dụ "ZnSO₄ 1 M"' },
     electrolyteRight: { type: 'chữ', required: false, descriptionVi: 'Dung dịch ở ngăn cực dương.', validVi: 'ngắn, ví dụ "CuSO₄ 1 M"' },
-    anodePotentialV: { type: 'số', required: false, unit: 'V', descriptionVi: 'Thế điện cực chuẩn của cực âm.', validVi: 'khớp với kim loại; ghi cùng cathodePotentialV' },
+    anodePotentialV: { type: 'số', required: false, unit: 'V', descriptionVi: 'Thế điện cực chuẩn của cực âm.', validVi: 'khớp với điện cực; ghi cùng cathodePotentialV' },
     cathodePotentialV: { type: 'số', required: false, unit: 'V', descriptionVi: 'Thế điện cực chuẩn của cực dương.', validVi: 'lớn hơn của cực âm; ghi cùng anodePotentialV' },
     cellPotentialV: {
       type: 'số',
@@ -54,8 +54,8 @@ export const electrochemicalCellProfile: DomainVisualProfile<ElectrochemicalCell
       electrolyteLeft: 'HCl 1 M',
       electrolyteRight: 'K₂Cr₂O₇, H₂SO₄',
       anodePotentialV: 0,
-      cathodePotentialV: 1.36,
-      cellPotentialV: 1.36,
+      cathodePotentialV: 1.33,
+      cellPotentialV: 1.33,
       saltBridgeLabel: 'Cầu muối KNO₃ bão hòa',
     },
     // Đặt nhầm hai cực: đồng không thể là cực âm khi đi với kẽm.

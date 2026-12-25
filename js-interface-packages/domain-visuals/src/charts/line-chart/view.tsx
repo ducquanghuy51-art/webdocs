@@ -64,7 +64,7 @@ export const LineChartView = defineDomainVisualView<LineChartData>(
     const legend = layoutLegend(theme, direct ? [] : series.map((item) => item.label), right - left);
     const legendTop = title ? TITLE_SPACE : FRAME_PADDING;
     const top = legendTop + (direct ? size * 0.5 : legend.height + 8);
-    const below = xAxisSpace(theme, xLabel) + 8;
+    const below = xAxisSpace(theme, xLabel, right - left) + 8;
     const svgHeight = frameHeight(height, top, below, direct ? 120 : 160);
     const rect = { left, right, top, bottom: svgHeight - below };
 

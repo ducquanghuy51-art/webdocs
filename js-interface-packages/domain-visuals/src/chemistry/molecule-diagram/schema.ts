@@ -93,6 +93,18 @@ function bondCapacity(symbol: string, charge: number): number {
   return MAX_BONDS[symbol] + (symbol === 'B' || symbol === 'H' ? -charge : charge);
 }
 
+/** Độ âm điện theo thang Pauling. */
+const ELECTRONEGATIVITY: Readonly<Record<string, number>> = {
+  H: 2.2, Li: 0.98, Be: 1.57, B: 2.04, C: 2.55, N: 3.04, O: 3.44, F: 3.98, Na: 0.93, Mg: 1.31, Al: 1.61, Si: 1.9, P: 2.19, S: 2.58, Cl: 3.16,
+  K: 0.82, Ca: 1.0, Fe: 1.83, Cu: 1.9, Zn: 1.65, Br: 2.96, I: 2.66,
+};
+
+/** Liên kết cộng hóa trị của một đỉnh: nét đứt là liên kết yếu nên không kể. */
+const covalentBonds = (atom: MoleculeAtomNode, bonds: MoleculeDiagramData['bonds']) =>
+  bonds
+    .filter((bond) => !bond.dashed && (bond.from === atom.id || bond.to === atom.id))
+    .map((bond) => ({ partner: bond.from === atom.id ? bond.to : bond.from, order: bond.order ?? 1 }));
+
 const centerOf = (box: DrawnBox) => ({ x: box.x + box.width / 2, y: box.y + box.height / 2 });
 
 export const moleculeDiagramRules: readonly ScienceRule<MoleculeDiagramData>[] = [
@@ -151,6 +163,42 @@ export const moleculeDiagramRules: readonly ScienceRule<MoleculeDiagramData>[] =
       if (signs.size !== 1) return [];
       return [{ path: `atoms[${atoms.findIndex(({ polarity }) => polarity)}].polarity`, message: `Có ${signs.has('delta+') ? 'δ+' : 'δ−'} mà không có nguyên tử mang điện trái dấu.` }];
     },
+  },
+  {
+    id: 'polarity-follows-electronegativity',
+    statementVi: 'Nguyên tử mang δ− phải âm điện hơn nguyên tử liên kết với nó, nguyên tử mang δ+ thì ngược lại.',
+    check: ({ atoms, bonds }) =>
+      atoms.flatMap((atom, index) => {
+        const center = centerAtom(atom.element);
+        const own = center && ELECTRONEGATIVITY[center.symbol];
+        if (!atom.polarity || !own) return [];
+        const partners = covalentBonds(atom, bonds).map(({ partner }) => {
+          const other = centerAtom(atoms.find(({ id }) => id === partner)?.element ?? '');
+          return other && ELECTRONEGATIVITY[other.symbol];
+        });
+        if (center.hydrogens > 0) partners.push(ELECTRONEGATIVITY.H);
+        // Còn hàng xóm chưa rõ (R, Me…) thì không kết luận.
+        if (partners.length === 0 || partners.some((value) => value === undefined)) return [];
+        const sign = atom.polarity === 'delta+' ? 1 : -1;
+        if (partners.some((value) => sign * (value! - own) > 0)) return [];
+        return [{ path: `atoms[${index}].polarity`, message: `${atom.element} ("${atom.id}") không thể mang ${sign > 0 ? 'δ+' : 'δ−'}: không liên kết với nguyên tử nào ${sign > 0 ? 'âm điện hơn' : 'kém âm điện hơn'}.` }];
+      }),
+  },
+  {
+    id: 'sp-centres-are-linear',
+    statementVi: 'C (và N⁺) có hai liên kết đôi, hoặc một liên kết ba và một liên kết đơn, thì ba nguyên tử thẳng hàng.',
+    check: ({ atoms, bonds }) =>
+      atoms.flatMap((atom, index) => {
+        const center = centerAtom(atom.element);
+        if (!center || center.hydrogens > 0 || !(center.symbol === 'C' ? !atom.charge : center.symbol === 'N' && chargeValue(atom) === 1)) return [];
+        const joined = covalentBonds(atom, bonds);
+        if (joined.length !== 2 || joined[0].order + joined[1].order !== 4) return [];
+        const [a, b] = joined.map(({ partner }) => atoms.find(({ id }) => id === partner));
+        if (!a || !b) return [];
+        const turn = Math.atan2(a.y - atom.y, a.x - atom.x) - Math.atan2(b.y - atom.y, b.x - atom.x);
+        const angle = (Math.acos(Math.max(-1, Math.min(1, Math.cos(turn)))) * 180) / Math.PI;
+        return angle >= 175 ? [] : [{ path: `atoms[${index}]`, message: `Góc liên kết tại "${atom.id}" là ${Math.round(angle)}°, đúng ra là 180° (lai hóa sp).` }];
+      }),
   },
   {
     id: 'atoms-do-not-overlap',

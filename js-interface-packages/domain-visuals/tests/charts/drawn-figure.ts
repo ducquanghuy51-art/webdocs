@@ -120,3 +120,41 @@ export function rejectedPaths<T extends object>(
   assert.match(html, checked.ok ? /^<svg/ : /role="alert"/);
   return checked.ok ? [] : checked.issues.map((issue) => issue.path);
 }
+
+/**
+ * Bốn biểu đồ có hai trục nhận `xLabel`, `yLabel`: tên trục được vẽ, nằm trong khung, không đè chữ khác,
+ * có trong mô tả trợ năng; mẫu của hồ sơ luôn ghi đủ.
+ */
+export function assertAxisNames<T extends { xLabel?: string; yLabel?: string }>(
+  View: FC<T & DomainVisualBaseProps>,
+  profile: DomainVisualProfile<T>,
+): void {
+  const { typical, edge } = profile.samples;
+  for (const data of [typical, edge]) assert.ok(data.xLabel && data.yLabel, `${profile.identity.id}: mẫu thiếu tên trục`);
+  const long = {
+    xLabel: 'Thời gian tự học trung bình mỗi ngày của học sinh khối mười hai (phút)',
+    yLabel: 'Số học sinh tham gia khảo sát của toàn trường (người)',
+  };
+  const samples = [typical, edge, { ...typical, ...long }, { ...edge, ...long }, ...('groups' in typical ? [{ ...edge, ...long, orientation: 'horizontal' }] : [])];
+  for (const data of samples as T[]) {
+    const description = profile.describe(data);
+    assert.ok(description.includes(data.xLabel!) && description.includes(data.yLabel!), description);
+    for (const { medium, edition } of MEDIA) {
+      const { width, height, boxes } = measure(render(View, { ...data, medium, edition } as T & DomainVisualBaseProps));
+      const titles = boxes.filter((box) => box.part === 'axis-title');
+      const drawn = titles.map((box) => box.text).join(' ');
+      for (const name of [data.xLabel!, data.yLabel!]) {
+        for (const word of name.split(' ')) assert.ok(drawn.includes(word), `${medium}: thiếu "${word}" trong "${drawn}"`);
+      }
+      const texts = boxes.filter((box) => box.text !== undefined);
+      for (const title of titles) {
+        assert.ok(title.x >= -1 && title.y >= -1 && title.x + title.width <= width + 1 && title.y + title.height <= height + 1, `${medium}: "${title.text}" tràn khung`);
+        for (const other of texts) {
+          if (other === title) continue;
+          const apart = other.x >= title.x + title.width - 1 || other.x + other.width <= title.x + 1 || other.y >= title.y + title.height - 1 || other.y + other.height <= title.y + 1;
+          assert.ok(apart, `${medium}: "${title.text}" đè "${other.text}"`);
+        }
+      }
+    }
+  }
+}

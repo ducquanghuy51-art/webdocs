@@ -63,3 +63,20 @@ test('HypothesisTestStage: phép kiểm hình bắt được miền tô không b
   const boxes = drawing.boxes.map((box) => (box.part === 'rejection-region' && ++seen === 2 ? { ...box, x: box.x + 4, width: box.width - 4 } : box));
   assert.ok(checkDrawnFigure(hypothesisTestStageProfile, data, { ...drawing, boxes }).some((item) => item.path === 'rejection-region'));
 });
+
+test('HypothesisTestStage: tails phải cùng phía với đối thuyết H₁ (K1-01)', () => {
+  const rejected = (input: object) =>
+    rejectedPaths(HypothesisTestStageView, hypothesisTestStageProfile, { h0: 'μ = 5', statisticValue: -1.8, ...input });
+  // Bỏ trống tails là hai phía, trái với H₁ một phía.
+  for (const h1 of ['μ < 5', '\\mu < 5', '\\mu \\lt 5', 'p＜0,5', '5 > μ']) assert.deepEqual(rejected({ h1 }), ['tails'], h1);
+  assert.deepEqual(rejected({ h1: 'μ > 0', tails: 'left-tailed', statisticValue: -3 }), ['tails']);
+  assert.deepEqual(rejected({ h1: 'μ ≠ 5', tails: 'right-tailed' }), ['tails']);
+  assert.deepEqual(rejected({ h1: '\\mu \\neq 5', tails: 'left-tailed' }), ['tails']);
+  // Đối thuyết không được chứa dấu bằng.
+  for (const h1 of ['μ ≤ 5', '\\mu \\geq 5', 'μ = 5']) assert.deepEqual(rejected({ h1 }), ['h1'], h1);
+  for (const [h1, tails] of [['μ < 5', 'left-tailed'], ['\\mu > 5', 'right-tailed'], ['p != 0,5', 'two-tailed'], ['μ ≠ 5', undefined], ['μ < 5 hoặc μ > 5', undefined]] as const) {
+    assert.deepEqual(rejected({ h1, ...(tails ? { tails } : {}) }), [], h1);
+  }
+  // Câu chữ không có dấu so sánh thì không suy được phía.
+  assert.deepEqual(rejected({ h1: 'thời gian chờ đã giảm', tails: 'left-tailed' }), []);
+});

@@ -54,6 +54,42 @@ export function mismatchOf({ from, to, kind, exponent }: Leg): string | undefine
   return undefined;
 }
 
+/** Chu trình có tên: các quá trình theo thứ tự vòng, đi chiều nào cũng được. */
+const NAMED_CYCLES: Readonly<Record<string, readonly ThermoProcessKind[]>> = {
+  Carnot: ['isothermal', 'adiabatic', 'isothermal', 'adiabatic'],
+  Otto: ['adiabatic', 'isochoric', 'adiabatic', 'isochoric'],
+  Diesel: ['adiabatic', 'isobaric', 'adiabatic', 'isochoric'],
+  Stirling: ['isothermal', 'isochoric', 'isothermal', 'isochoric'],
+  Ericsson: ['isothermal', 'isobaric', 'isothermal', 'isobaric'],
+  Brayton: ['adiabatic', 'isobaric', 'adiabatic', 'isobaric'],
+};
+
+/** Vì sao tên chu trình không hợp với các quá trình; `undefined` nghĩa là hợp hoặc tên không chuẩn. */
+export function misnamedCycle(data: ThermoCycleDiagramData): string | undefined {
+  const name = Object.keys(NAMED_CYCLES).find((key) => new RegExp(`(?<!\\p{L})${key}(?!\\p{L})`, 'iu').test(data.cycleLabel ?? ''));
+  if (!name) return undefined;
+  const expected = NAMED_CYCLES[name];
+  const kinds = legsOf(data).map(({ kind }) => kind);
+  const matches = [kinds, [...kinds].reverse()].some(
+    (order) => order.length === expected.length && order.some((_, start) => expected.every((kind, i) => order[(start + i) % order.length] === kind)),
+  );
+  return matches ? undefined : `Chu trình ${name} gồm các quá trình ${expected.map((kind) => PROCESS_NAMES[kind]).join(', ')}.`;
+}
+
+/**
+ * Cùng một khối khí chỉ có một γ: quá trình đoạn nhiệt đầu tiên định γ, các quá trình sau phải khớp.
+ * Trả về vị trí các quá trình lệch.
+ */
+export function otherGammaLegs(data: ThermoCycleDiagramData): readonly { readonly index: number; readonly gamma: number }[] {
+  const adiabats = legsOf(data).flatMap((leg, index) => (leg.kind === 'adiabatic' ? [{ leg, index }] : []));
+  if (adiabats.length < 2) return [];
+  const gamma = adiabats[0].leg.exponent!;
+  return adiabats
+    .slice(1)
+    .filter(({ leg }) => Math.abs(pressureAt({ ...leg, exponent: gamma }, leg.to.volume) - leg.to.pressure) > 2 * SAME * leg.to.pressure)
+    .map(({ index }) => ({ index, gamma }));
+}
+
 /** Áp suất tại thể tích `volume` trên quá trình (không dùng cho quá trình đẳng tích). */
 export const pressureAt = ({ from, to, exponent }: Leg, volume: number) =>
   exponent === undefined

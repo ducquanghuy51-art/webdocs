@@ -2,6 +2,7 @@ import type { DomainFieldSpec } from '../../schemas/index.js';
 import { expectKnownKeys, expectList, expectNumber, expectOneOf, expectRecord, expectText, type ContractIssue, type IssueList } from '../../contracts/checks.js';
 import type { ScienceRule } from '../../contracts/domain-visual.js';
 import type { DrawnBox } from '../../contracts/science.js';
+import { comparableComposition, imbalance } from '../shared/composition.js';
 import { formatNumber } from '../shared/number.js';
 import { enthalpyDigits, enthalpyTerms, findRoute, routeEnthalpy } from './model.js';
 import type { HessCycleDiagramData } from './types.js';
@@ -71,6 +72,20 @@ export const hessCycleDiagramRules: readonly ScienceRule<HessCycleDiagramData>[]
             message: `Đi đường khác giữa hai trạng thái này được ${enthalpyTerms(route, digits)} = ${formatNumber(total, digits, true)} ${enthalpyUnit}, đang ghi ${formatNumber(step.enthalpy, digits, true)} ${enthalpyUnit}.`,
           },
         ];
+      });
+    },
+  },
+  {
+    id: 'states-conserve-atoms',
+    statementVi: 'Mọi trạng thái của chu trình có cùng số nguyên tử mỗi nguyên tố và cùng điện tích.',
+    check: ({ states }) => {
+      const known = states.flatMap((state, index) => {
+        const composition = comparableComposition(state);
+        return composition ? [{ index, composition }] : [];
+      });
+      return known.slice(1).flatMap(({ index, composition }) => {
+        const off = imbalance(known[0].composition, composition);
+        return off ? [{ path: `states[${index}]`, message: `Không cân bằng với "${states[known[0].index]}": ${off}.` }] : [];
       });
     },
   },

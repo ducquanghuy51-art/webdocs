@@ -7,30 +7,28 @@ import { positionText } from './describe.js';
 import type { PeriodicTableHighlightData } from './types.js';
 
 /** Hàng 8 và 9 là hai họ f; cột của chúng bắt đầu dưới nhóm 3. */
-function cellOf(atomicNumber: number, showFSeries: boolean): { row: number; column: number } | undefined {
+function cellOf(atomicNumber: number): { row: number; column: number } {
   const { group, period, inFSeries } = elementPosition(atomicNumber);
-  const order = atomicNumber - (period === 6 ? 57 : 89);
   if (!inFSeries) return { row: period - 1, column: group - 1 };
-  if (showFSeries) return { row: period + 1, column: 2 + order };
-  return order === 0 ? { row: period - 1, column: 2 } : undefined;
+  return { row: period + 1, column: 2 + atomicNumber - (period === 6 ? 57 : 89) };
 }
 
-/** Bảng 18 nhóm × 7 chu kỳ. Hai hàng họ f chỉ hiện khi có nguyên tố thuộc họ đó được đánh dấu. */
+const ROWS = 9.35;
+
+/** Bảng 18 nhóm × 7 chu kỳ, họ lanthanide và actinide xếp ở hai hàng riêng bên dưới. */
 function DrawPeriodicTableHighlight({ highlighted, theme, progress, width, height, title, className, description }: PeriodicTableHighlightData & DomainVisualDrawProps) {
   const { colors, textSizes, stroke } = theme;
   const unit = theme.medium === 'video' ? 1.5 : 1;
   const smallest = MEDIUM_TUNING_LIMITS[theme.medium].minTextPx.figureLabel;
   const marked = new Map(highlighted.map((item) => [item.atomicNumber, item]));
-  const showFSeries = highlighted.some(({ atomicNumber }) => elementPosition(atomicNumber).inFSeries);
 
   const left = 32 * unit;
   const top = (title ? 40 : 10) + smallest * 1.6;
   const w = width ?? 640 * unit;
-  const rows = showFSeries ? 9.35 : 7;
-  const footer = showFSeries ? 12 * unit : 14 * unit + smallest * 1.4;
-  const h = height ?? top + rows * 36 * unit + footer;
+  const footer = 14 * unit + smallest * 1.4;
+  const h = height ?? top + ROWS * 36 * unit + footer;
   const cellWidth = (w - left - 16 * unit) / 18;
-  const cellHeight = (h - top - footer) / rows;
+  const cellHeight = (h - top - footer) / ROWS;
   const cellX = (column: number) => left + column * cellWidth;
   const cellY = (row: number) => top + (row + (row > 6 ? 0.35 : 0)) * cellHeight;
 
@@ -67,12 +65,10 @@ function DrawPeriodicTableHighlight({ highlighted, theme, progress, width, heigh
 
       {ELEMENT_SYMBOLS.map((symbol, index) => {
         const atomicNumber = index + 1;
-        const cell = cellOf(atomicNumber, showFSeries);
-        if (!cell) return null;
+        const cell = cellOf(atomicNumber);
         const item = marked.get(atomicNumber);
         const x = cellX(cell.column);
         const y = cellY(cell.row);
-        const startsFSeries = !showFSeries && (atomicNumber === 57 || atomicNumber === 89);
         return (
           <g key={symbol} opacity={item ? 0.35 + 0.65 * progress : undefined}>
             <rect
@@ -100,7 +96,7 @@ function DrawPeriodicTableHighlight({ highlighted, theme, progress, width, heigh
               fontSize={symbolSize}
               fontWeight={item ? 700 : 400}
             >
-              {startsFSeries ? `${symbol}*` : symbol}
+              {symbol}
             </text>
           </g>
         );
@@ -129,24 +125,21 @@ function DrawPeriodicTableHighlight({ highlighted, theme, progress, width, heigh
         ))}
       </g>
 
-      {showFSeries ? (
-        <g data-part="f-series-note">
-          {['57–71', '89–103'].map((range, index) => (
-            <g key={range}>
-              <text x={cellX(2) + cellWidth / 2} y={cellY(5 + index) + cellHeight / 2} textAnchor="middle" dominantBaseline="central" fill={colors.textSecondary} fontSize={symbolSize}>
-                {'*'.repeat(index + 1)}
-              </text>
-              <text x={cellX(2) - 8 * unit} y={cellY(7 + index) + cellHeight / 2} textAnchor="end" dominantBaseline="central" fill={colors.textSecondary} fontSize={smallest}>
-                {`${'*'.repeat(index + 1)} ${range}`}
-              </text>
-            </g>
-          ))}
-        </g>
-      ) : (
-        <text data-part="f-series-note" x={left} y={h - smallest * 0.9} fill={colors.textSecondary} fontSize={smallest}>
-          * Khối f xếp riêng: họ lanthanide (Z = 57–71), họ actinide (Z = 89–103)
+      <g data-part="f-series-note">
+        {['57–71', '89–103'].map((range, index) => (
+          <g key={range}>
+            <text x={cellX(2) + cellWidth / 2} y={cellY(5 + index) + cellHeight / 2} textAnchor="middle" dominantBaseline="central" fill={colors.textSecondary} fontSize={symbolSize}>
+              {'*'.repeat(index + 1)}
+            </text>
+            <text x={cellX(2) - 8 * unit} y={cellY(7 + index) + cellHeight / 2} textAnchor="end" dominantBaseline="central" fill={colors.textSecondary} fontSize={smallest}>
+              {`${'*'.repeat(index + 1)} ${range}`}
+            </text>
+          </g>
+        ))}
+        <text x={left} y={h - smallest * 0.6} fill={colors.textSecondary} fontSize={smallest}>
+          Khối f xếp riêng: * họ lanthanide, ** họ actinide
         </text>
-      )}
+      </g>
     </SvgFrame>
   );
 }

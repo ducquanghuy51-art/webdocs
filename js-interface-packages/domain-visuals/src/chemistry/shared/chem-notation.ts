@@ -45,9 +45,24 @@ function parseRuns(marked: string): TextRuns {
     });
 }
 
-/** `CH3`, `CH₃` → C H₃; `SO4` → S O₄. */
+/** Nguyên tố mà chữ số đứng trước dấu điện tích là độ lớn điện tích (`Cu2+`), không phải số nguyên tử (`I3-`, `NH4+`). */
+const MONATOMIC_IONS = /^(?:\d*)(?:Li|Na|K|Be|Mg|Ca|Sr|Ba|Al|Ti|V|Cr|Mn|Fe|Co|Ni|Cu|Zn|Ag|Cd|Sn|Pt|Au|Hg|Pb|O|S)$/;
+
+/** Điện tích gõ bằng ký tự thường (`Cu2+`, `SO4^2-`, `Cl-`) → chỉ số trên thật, để không bị đọc thành chỉ số dưới. */
+export function markCharges(text: string): string {
+  const raised = (chars: string) => [...chars].map((char) => SUPERSCRIPTS[[...PLAIN].indexOf(char === '-' ? '−' : char)]).join('');
+  return text
+    .replace(/\^\{?(\d?[+\-−])\}?/g, (_, charge: string) => raised(charge))
+    .replace(/([A-Za-z0-9)\]]+)([+\-−])(?=$|[\s|,;)\]‡])/g, (_, body: string, sign: string) => {
+      const [, head, digit] = body.match(/^(.*?)(\d?)$/)!;
+      const isCharge = digit !== '' && (/\d$/.test(head) || (digit !== '1' && MONATOMIC_IONS.test(head)));
+      return isCharge ? head + raised(digit + sign) : body + raised(sign);
+    });
+}
+
+/** `CH3`, `CH₃` → C H₃; `SO4` → S O₄; `Cu2+` → Cu²⁺. */
 export const formulaRuns = (formula: string): TextRuns =>
-  parseRuns(markScripts(formula).replace(/([A-Za-z)\]])(\d+)/g, '$1_{$2}'));
+  parseRuns(markScripts(markCharges(formula)).replace(/([A-Za-z)\]])(\d+)/g, '$1_{$2}'));
 
 /** `[Ne] 3s2`, `3s²`, `3s^2` → 3s². */
 export const electronConfigRuns = (notation: string): TextRuns =>

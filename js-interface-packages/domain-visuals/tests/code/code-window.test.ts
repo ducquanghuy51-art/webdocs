@@ -66,3 +66,9 @@ test('CodeWindowView: cỡ chữ theo phương tiện, dòng dài co tới sàn 
   assert.equal(size(long), 14);
   assert.match(long, /text-indent:-\d+ch/);
 });
+
+test('K2-24: không khai language thì không gắn nhãn ngôn ngữ nào', () => {
+  const html = renderToStaticMarkup(React.createElement(CodeWindowView, { code: 'x = 1' }));
+  assert.doesNotMatch(html, />ts</i);
+  assert.match(html, /aria-label="Đoạn mã gồm 1 dòng\."/);
+});

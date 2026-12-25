@@ -1,4 +1,5 @@
-import { formatVi } from '../shared/vi-number.js';
+import { axisNamesText } from '../shared/profile-parts.js';
+import { formatVi, joinVi } from '../shared/vi-number.js';
 import type { BoxPlotData } from './types.js';
 
 /** Câu ghi dưới hình, cho biết râu và ký hiệu có nghĩa gì. */
@@ -18,8 +19,14 @@ export function describeBoxPlot(data: BoxPlotData): string {
     ].join('');
     return `${label}: trung vị ${formatVi(median)}, hộp từ ${formatVi(q1)} đến ${formatVi(q3)}, râu từ ${formatVi(min)} đến ${formatVi(max)}${extra}`;
   });
-  const highest = groups.reduce((best, group) => (group.median > best.median ? group : best));
-  const compare = groups.length > 1 ? ` Trung vị lớn nhất thuộc về ${highest.label}.` : '';
+  const highest = Math.max(...groups.map((group) => group.median));
+  const leaders = groups.filter((group) => group.median === highest).map((group) => group.label);
+  const compare =
+    groups.length < 2
+      ? ''
+      : leaders.length === groups.length
+        ? ' Trung vị các nhóm bằng nhau.'
+        : ` Trung vị lớn nhất thuộc về ${joinVi(leaders)}.`;
   const reference = referenceLine === undefined ? '' : ` Đường tham chiếu ở ${formatVi(referenceLine)}.`;
-  return `Biểu đồ hộp có ${groups.length} nhóm. ${items.join('. ')}.${compare}${reference} ${boxPlotNote(data)}`;
+  return `Biểu đồ hộp có ${groups.length} nhóm. ${items.join('. ')}.${compare}${reference} ${boxPlotNote(data)}${axisNamesText(data.xLabel, data.yLabel)}`;
 }

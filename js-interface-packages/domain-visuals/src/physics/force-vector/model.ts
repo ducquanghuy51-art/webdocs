@@ -47,6 +47,37 @@ export function standardInclineForces(angleDeg: number): readonly ForceVectorIte
   ];
 }
 
+/**
+ * Vật trượt xuống mặt nghiêng: N = P cos α, F = μN, a = g(sin α − μ cos α).
+ * Khi tan α ≤ μ vật nằm yên: ma sát nghỉ F = P sin α, không có gia tốc.
+ */
+export function slidingInclineData(angleDeg: number, massKg = 5, mu = 0.2, g = 9.8): ForceVectorData {
+  const weight = massKg * g;
+  const normal = weight * Math.cos(radians(angleDeg));
+  const along = weight * Math.sin(radians(angleDeg));
+  const slides = along > mu * normal;
+  const friction = slides ? mu * normal : along;
+  const item = (label: string, symbolLatex: string, turn: number, magnitude: number, unit: string, tone: ForceVectorItem['tone']) => ({
+    label,
+    symbolLatex,
+    angleDeg: turn,
+    magnitude: Number(magnitude.toFixed(2)),
+    valueLabel: magnitude.toFixed(1).replace('.', ','),
+    unit,
+    tone,
+  });
+  return {
+    bodyLabel: `m = ${massKg.toFixed(1).replace('.', ',')} kg`,
+    inclineAngleDeg: angleDeg,
+    vectors: [
+      item('Phản lực', 'N', 90 + angleDeg, normal, 'N', 'info'),
+      item('Trọng lực', 'P', 270, weight, 'N', 'danger'),
+      item(slides ? 'Lực ma sát trượt' : 'Lực ma sát nghỉ', 'F_{\\text{ms}}', angleDeg, friction, 'N', 'warning'),
+      ...(slides ? [item('Gia tốc', 'a', 180 + angleDeg, (along - friction) / massKg, 'm/s²', 'success')] : []),
+    ],
+  };
+}
+
 export function vectorsOf({ vectors, inclineAngleDeg }: ForceVectorData): readonly ForceVectorItem[] {
   return vectors ?? (inclineAngleDeg === undefined ? [] : standardInclineForces(inclineAngleDeg));
 }

@@ -24,7 +24,7 @@ const NAMES = { min: 'đầu râu dưới', q1: 'Q₁', median: 'trung vị', q3
 export function validateBoxPlot(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];
   if (!expectRecord(issues, input, 'data')) return issues;
-  expectKnownKeys(issues, input, '', [
+  expectKnownKeys(issues, input, '', ['xLabel', 'yLabel', 
     'groups',
     'orientation',
     'domain',
@@ -33,6 +33,7 @@ export function validateBoxPlot(input: unknown): readonly ContractIssue[] {
     'referenceLine',
     'highlightGroupId',
   ]);
+  for (const name of ['xLabel', 'yLabel'] as const) optionalText(issues, input[name], name);
   if (input.orientation !== undefined) expectOneOf(issues, input.orientation, 'orientation', ['vertical', 'horizontal']);
   optionalDomain(issues, input.domain, 'domain');
   optionalBoolean(issues, input.showOutliers, 'showOutliers');

@@ -60,6 +60,35 @@ const checkOrder: ScienceRule<ConfidenceIntervalPlotData>['check'] = ({ interval
         ]),
   ]);
 
+/** Các độ tin cậy (phần trăm) mà đầu cột tự nêu: "95%", "CI 95", "tin cậy 0,95", "α = 5%". */
+function claimedLevels(label: string): readonly number[] {
+  const levels: number[] = [];
+  const read = (digits: string, percent: boolean) => {
+    const value = Number(digits.replace(',', '.'));
+    return percent || value > 1 ? value : value * 100;
+  };
+  const rest = label
+    .replace(/\{,\}/g, ',')
+    .replace(/\\%/g, '%')
+    .replace(/(?:α|\\alpha)\s*=\s*(\d+(?:[.,]\d+)?)\s*(%?)/g, (_, digits: string, percent: string) => {
+      levels.push(100 - read(digits, percent === '%'));
+      return '';
+    });
+  for (const [, digits] of rest.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:%|phần trăm)/g)) levels.push(read(digits, true));
+  for (const [, digits] of rest.matchAll(/(?:KTC|CI|tin cậy)\s*[:=]?\s*(\d+(?:[.,]\d+)?)(?![\d.,]*\s*(?:%|phần trăm))/gi)) {
+    levels.push(read(digits, false));
+  }
+  return levels;
+}
+
+const checkLabel: ScienceRule<ConfidenceIntervalPlotData>['check'] = ({ confidenceLabel, confidenceLevel }) => {
+  if (confidenceLabel === undefined || confidenceLevel === undefined) return [];
+  const claimed = claimedLevels(confidenceLabel);
+  return claimed.length === 0 || claimed.some((level) => Math.abs(level - confidenceLevel * 100) < 1e-6)
+    ? []
+    : [{ path: 'confidenceLabel', message: `"${confidenceLabel}" trái với độ tin cậy ${formatVi(confidenceLevel * 100)}% của các khoảng.` }];
+};
+
 /** Sai lệch do làm tròn không được vượt phần này của bề rộng khoảng. */
 const MAX_ROUNDING_SHARE = 0.05;
 
@@ -119,6 +148,7 @@ export const confidenceIntervalPlotScienceRules: readonly ScienceRule<Confidence
     statementVi: 'Khi có sai số chuẩn, hai cận bằng ước lượng ± giá trị tới hạn × sai số chuẩn ở độ tin cậy đã ghi.',
     check: checkRecomputed,
   },
+  { id: 'header-level', statementVi: 'Đầu cột không nêu độ tin cậy khác confidenceLevel.', check: checkLabel },
   { id: 'domain', statementVi: 'Miền trục chứa mọi giá trị được vẽ.', check: checkDomain },
   { id: 'positions', statementVi: 'Mọi giá trị nằm đúng chỗ trên một trục chia đều.', checkDrawing: checkPositions },
 ];
