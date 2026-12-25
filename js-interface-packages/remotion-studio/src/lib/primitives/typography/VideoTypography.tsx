@@ -1,10 +1,13 @@
 import React from 'react';
 import type {CSSProperties, ReactNode} from 'react';
-import {MIN_TEXT_PX, useMotionProgress, useVideoTheme, type MotionTimingProps} from '@lib/core';
+import type {Tone} from '@webdocs/scene-renderer/theme';
+import {useMotionProgress, type MotionTimingProps} from '@lib/core';
+import {useBlockType} from './blockFrame';
 
 export interface VideoTextProps extends MotionTimingProps {
   children: ReactNode;
-  color?: string;
+  /** Sắc thái chữ; bỏ trống thì dùng màu chữ của theme. */
+  tone?: Tone;
   align?: CSSProperties['textAlign'];
   /** Enable subtle fade-up entrance (default `false` to preserve static layout behavior). */
   animate?: boolean;
@@ -37,28 +40,28 @@ const useOptionalTextReveal = (
  */
 export const VideoHeading: React.FC<VideoTextProps> = ({
   children,
-  color,
+  tone,
   align = 'left',
   animate = false,
   delayFrames = 0,
   durationFrames = 20,
   style,
 }) => {
-  const theme = useVideoTheme();
+  const {theme, type} = useBlockType();
   const motionStyle = useOptionalTextReveal(animate, delayFrames, durationFrames);
 
   return (
     <h2
       style={{
         margin: 0,
-        fontSize: 44,
+        fontSize: type.title,
         lineHeight: theme.lineHeights.heading,
         letterSpacing: theme.letterSpacing.heading,
         textWrap: 'balance',
         maxWidth: `${theme.measureCh}ch`,
         fontWeight: theme.fonts.displayWeight,
         fontFamily: theme.fonts.display,
-        color: color ?? theme.colors.textPrimary,
+        color: tone ? theme.colors.tones[tone].ink : theme.colors.textPrimary,
         textAlign: align,
         ...motionStyle,
         ...style,
@@ -74,25 +77,25 @@ export const VideoHeading: React.FC<VideoTextProps> = ({
  */
 export const VideoKicker: React.FC<VideoTextProps> = ({
   children,
-  color,
+  tone,
   align = 'left',
   animate = false,
   delayFrames = 0,
   durationFrames = 18,
   style,
 }) => {
-  const theme = useVideoTheme();
+  const {theme, type} = useBlockType();
   const motionStyle = useOptionalTextReveal(animate, delayFrames, durationFrames);
 
   return (
     <div
       style={{
-        fontSize: Math.max(MIN_TEXT_PX.caption, 18),
+        fontSize: type.label,
         fontWeight: 600,
         letterSpacing: '0.08em',
         textTransform: 'uppercase',
         fontFamily: theme.fonts.body,
-        color: color ?? theme.colors.accent,
+        color: tone ? theme.colors.tones[tone].ink : theme.colors.accent,
         textAlign: align,
         ...motionStyle,
         ...style,
@@ -108,28 +111,28 @@ export const VideoKicker: React.FC<VideoTextProps> = ({
  */
 export const VideoBody: React.FC<VideoTextProps> = ({
   children,
-  color,
+  tone,
   align = 'left',
   animate = false,
   delayFrames = 0,
   durationFrames = 20,
   style,
 }) => {
-  const theme = useVideoTheme();
+  const {theme, type} = useBlockType();
   const motionStyle = useOptionalTextReveal(animate, delayFrames, durationFrames);
 
   return (
     <p
       style={{
         margin: 0,
-        fontSize: Math.max(MIN_TEXT_PX.body, 28),
+        fontSize: type.body,
         lineHeight: theme.lineHeights.body,
         letterSpacing: theme.letterSpacing.body,
         textWrap: 'pretty',
         maxWidth: `${theme.measureCh}ch`,
         fontWeight: 400,
         fontFamily: theme.fonts.body,
-        color: color ?? theme.colors.textSecondary,
+        color: tone ? theme.colors.tones[tone].ink : theme.colors.textSecondary,
         textAlign: align,
         ...motionStyle,
         ...style,
@@ -145,26 +148,26 @@ export const VideoBody: React.FC<VideoTextProps> = ({
  */
 export const VideoCaption: React.FC<VideoTextProps> = ({
   children,
-  color,
+  tone,
   align = 'left',
   animate = false,
   delayFrames = 0,
   durationFrames = 18,
   style,
 }) => {
-  const theme = useVideoTheme();
+  const {theme, type} = useBlockType();
   const motionStyle = useOptionalTextReveal(animate, delayFrames, durationFrames);
 
   return (
     <p
       style={{
         margin: 0,
-        fontSize: Math.max(MIN_TEXT_PX.caption, 22),
+        fontSize: type.caption,
         lineHeight: 1.4,
         textWrap: 'pretty',
         maxWidth: `${theme.measureCh}ch`,
         fontFamily: theme.fonts.body,
-        color: color ?? theme.colors.textSecondary,
+        color: tone ? theme.colors.tones[tone].ink : theme.colors.textSecondary,
         textAlign: align,
         ...motionStyle,
         ...style,

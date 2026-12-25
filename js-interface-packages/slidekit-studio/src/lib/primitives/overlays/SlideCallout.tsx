@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import type { CalloutProps, PrimitiveMediumPropsMap } from '@webdocs/domain-visuals/contracts';
 import { TONE_ICON_PATHS, type Tone } from '@webdocs/scene-renderer/theme';
 import { SlideRichMathText } from '../typography/SlideRichMathText';
-import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
+import { SlideMorphElement } from '../../core/motion/SlideMorphElement';
 import { useSlideStep } from '../../core/state/StepContext';
 import { useSlideTheme } from '../../core/tokens';
 

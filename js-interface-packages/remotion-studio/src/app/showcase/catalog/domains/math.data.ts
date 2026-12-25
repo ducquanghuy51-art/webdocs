@@ -1022,7 +1022,7 @@ export const Example = () => (
   height: 1080,
   loadDemo: () => demos().then((m) => m.GeoArcDemo),
   usageCode: `<GeoArc center={[0,
-  0]} radius={2.5} startAngleDeg={25} endAngleDeg={145} showMidpoint arrowEnd label="\\\\widehat{AB}" />`,
+  0]} radius={2.5} startAngleDeg={25} endAngleDeg={145} showMidpoint arrowEnd label="\\widehat{AB}" />`,
   props: [
       {name: 'center',
   type: 'GeoPointInput',
@@ -1139,7 +1139,7 @@ export const Example = () => (
   width: 1920,
   height: 1080,
   loadDemo: () => demos().then((m) => m.TheoremAssertionBadgeDemo),
-  usageCode: `<GeoTheoremBadge passed={true} labelLatex="\\\\text{4 điểm đồng viên}" detailLatex="\\\\widehat{BAC} = \\\\widehat{BDC}" />`,
+  usageCode: `<GeoTheoremBadge passed={true} labelLatex="\\text{4 điểm đồng viên}" detailLatex="\\widehat{BAC} = \\widehat{BDC}" />`,
   props: [
       {name: 'passed',
   type: 'boolean',
@@ -1375,7 +1375,7 @@ export const Example = () => (
   0,
   0]} to={[1.8,
   1.5,
-  1.7]} showProjections label="\\\\vec{u}" />\n</Space3DCanvas>`,
+  1.7]} showProjections label="\\vec{u}" />\n</Space3DCanvas>`,
   props: [
       {name: 'from',
   type: 'SpacePointInput',
@@ -2789,7 +2789,7 @@ export const Example = () => (
     stepMode="power"
     multiplier={3}
     startValue={1}
-    centerLabel="\\\\mathrm{ord}_7(3) = 6"
+    centerLabel="\\mathrm{ord}_7(3) = 6"
     highlightResidues={[1]}
   />
 );`,

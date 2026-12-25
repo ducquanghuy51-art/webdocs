@@ -6,7 +6,7 @@ import type { CanonicalThemeId } from '@webdocs/scene-renderer';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
-import { EditorialTheoremCard, FootnoteReferenceBar, MathBlock } from '../../../../primitives';
+import { SlideTheoremCard, FootnoteReferenceBar, SlideMathBlock } from '../../../../primitives';
 import { FastSceneView, computeFastGeoFigure } from '../../../../compute';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
@@ -149,12 +149,13 @@ export function SlideTheoremProofTemplate(props: SlideTheoremProofTemplateProps)
             transition={{ duration: instant ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="col-span-8"
           >
-            <EditorialTheoremCard
+            <SlideTheoremCard
+              style={{ fontSize: 'var(--theme-size-label)' }}
               kind={merged.theoremKind}
               number={merged.theoremNumber}
               title={merged.theoremTitle}
               statement={merged.statement}
-              formula={merged.formula}
+              latex={merged.formula}
               proofSteps={merged.proofSteps}
               showQed
               stepSync
@@ -223,8 +224,8 @@ export function SlideTheoremProofTemplate(props: SlideTheoremProofTemplateProps)
                   </p>
                   {note.latex && (
                     <div className="mt-1">
-                      <MathBlock
-                        formula={note.latex}
+                      <SlideMathBlock
+                        latex={note.latex}
                         displayMode={false}
                         className="text-[12.5px]"
                       />

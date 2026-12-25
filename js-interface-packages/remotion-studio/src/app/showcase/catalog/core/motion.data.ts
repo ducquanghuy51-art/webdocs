@@ -229,7 +229,7 @@ import {VideoStageLayout} from '@lib/video';
 export const Example = () => (
   <VideoStageLayout>
     <BlurFocusReveal fromBlurPx={14} fromScale={0.94} durationFrames={26} totalFrames={105} exit="auto">
-      <Latex latex="\\\\int_a^b f'(x)\\\\,dx = f(b) - f(a)" displayMode fontSize={54} />
+      <Latex latex="\\int_a^b f'(x)\\,dx = f(b) - f(a)" displayMode fontSize={54} />
     </BlurFocusReveal>
   </VideoStageLayout>
 );`,
@@ -460,14 +460,14 @@ export const Example = () => (
     supportsMultiAspect: true,
     loadDemo: () => demos().then((m) => m.MotionChoreographyDemo),
     usageCode: `import {BlurFocusReveal, MotionBeat, MotionChoreography} from '@lib/core';
-import {KineticText} from '@lib/primitives';
+import {VideoKineticText} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout padding={72}>
     <MotionChoreography defaultOverlapRatio={0.3} gap={24}>
       <MotionBeat durationSec={0.8}>
-        <KineticText text="Định lý Cơ bản của Giải tích" preset="mask-up" />
+        <VideoKineticText text="Định lý Cơ bản của Giải tích" preset="mask-up" />
       </MotionBeat>
       <MotionBeat durationSec={0.9}>
         <BlurFocusReveal>

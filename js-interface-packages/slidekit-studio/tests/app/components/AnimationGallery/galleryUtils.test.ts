@@ -174,7 +174,7 @@ test('buildAnimationExportSnippets selects specialized helpers for SVG, Motion P
   assert.ok(orbitLoop.specializedHelper.includes('mode="orbit"'));
 
   const codeSpotlight = buildAnimationExportSnippets(getAnimationPreset('code-line-spotlight'), {}, 'on-step');
-  assert.equal(codeSpotlight.specializedHelperLabel, '<CodeBlock />');
+  assert.equal(codeSpotlight.specializedHelperLabel, '<SlideCodeBlock />');
   assert.ok(codeSpotlight.specializedHelper.includes('stepHighlightMap'));
 
   const origami = buildAnimationExportSnippets(getAnimationPreset('origami-card-unfold'), {}, 'after-previous');

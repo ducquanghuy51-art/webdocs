@@ -220,7 +220,7 @@ export const MOTION_PATH_ANIMATION_PRESETS: Record<
     name: 'Algorithm Line Tracer',
     tagline: 'Thanh trượt sáng lướt mượt qua từng khối dòng mã đồng bộ StepContext',
     description:
-      'Con trỏ đèn rọi mã nguồn trượt mượt theo spring dọc thanh lề trái và làm nổi bật vùng thực thi hiện tại trong CodeBlock & CodeWalkthrough.',
+      'Con trỏ đèn rọi mã nguồn trượt mượt theo spring dọc thanh lề trái và làm nổi bật vùng thực thi hiện tại trong SlideCodeBlock & CodeWalkthrough.',
     durationLabel: '420ms · Tracer',
     phase: 'motion-path',
     origin: 'signature',

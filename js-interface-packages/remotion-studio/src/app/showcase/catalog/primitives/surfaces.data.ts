@@ -9,29 +9,31 @@ export const PRIMITIVES_SURFACES_ITEMS: readonly RawShowcaseItem[] = [
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/core',
-    name: 'GlassSurface',
-    filePath: 'src/lib/primitives/surfaces/GlassSurface.tsx',
-    summary: 'Composable Apple Liquid Glass material container with 5 elevation shadow levels, 45deg specular rim bevel, contrast-safe fast fallback, and optional frost noise + shimmer.',
+    name: 'VideoSurfaceCard',
+    filePath: 'src/lib/primitives/surfaces/VideoSurfaceCard.tsx',
+    summary: 'Composable Apple Liquid Glass material container with 5 elevation shadow levels, tone and variant, 45deg specular rim bevel, contrast-safe fast fallback, and optional frost noise + shimmer.',
     durationInFrames: 120,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.GlassSurfaceDemo),
-    usageCode: `import {GlassSurface} from '@lib/primitives';
+    loadDemo: () => demos().then((m) => m.VideoSurfaceCardDemo),
+    usageCode: `import {VideoSurfaceCard} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout>
-    <GlassSurface elevation="lg" rimLight sheen padding={32} borderRadius={20}>
+    <VideoSurfaceCard elevation="lg" rimLight sheen padding={32} radius="lg">
       <div>Liquid Glass Card</div>
-    </GlassSurface>
+    </VideoSurfaceCard>
   </VideoStageLayout>
 );`,
     props: [
-      {name: 'elevation', type: "'flat' | 'sm' | 'md' | 'lg' | 'floating'", defaultValue: "'md'", description: 'Maps directly to theme.effects.elevationShadows.'},
-      {name: 'rimLight', type: 'boolean', defaultValue: 'true', description: 'Renders 45deg top-left highlight and bottom-right shadow bevel.'},
-      {name: 'sheen', type: 'boolean', defaultValue: 'false', description: 'Overlays a synchronized ShimmerSheen specular pass.'},
-      {name: 'frostNoiseOpacity', type: 'number', defaultValue: '0', description: 'Micro frost texture rendered strictly at quality="high".'},
+      {name: 'children', type: 'ReactNode', defaultValue: 'bắt buộc', description: 'Nội dung thẻ.'},
+      {name: 'title / tone', type: 'string / Tone', defaultValue: '—', description: 'Tiêu đề và sắc thái.'},
+      {name: 'variant / material', type: '\'surface\' | \'elevated\' | \'outline\' / \'solid\' | \'glass\'', defaultValue: '\'surface\' / \'glass\'', description: 'Nền và chất liệu.'},
+      {name: 'elevation / radius / padding', type: '\'flat\'…\'floating\' / \'sm\' | \'md\' | \'lg\' / number', defaultValue: '\'md\' / \'lg\' / 24', description: 'Độ nổi, bo góc, lề trong.'},
+      {name: 'rimLight / sheen / frostNoiseOpacity', type: 'boolean / boolean / number', defaultValue: 'true / false / 0', description: 'Mép sáng, ánh lướt, hạt kính.'},
+      {name: 'delayFrames / durationFrames / animate', type: 'number / number / boolean', defaultValue: '0 / 18 / true', description: 'Nhịp vào khung; animate={false} để đứng yên.'},
     ],
   },
   {
@@ -40,22 +42,22 @@ export const Example = () => (
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/core',
-    name: 'ShimmerSheen',
-    filePath: 'src/lib/primitives/surfaces/ShimmerSheen.tsx',
+    name: 'VideoShimmerSheen',
+    filePath: 'src/lib/primitives/surfaces/VideoShimmerSheen.tsx',
     summary: 'Tier-1 GPU diagonal specular highlight sweep with periodic loop/pauseRatio or single-shot impulse mode and automatic reducedMotion suppression.',
     durationInFrames: 120,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.ShimmerSheenDemo),
-    usageCode: `import {GlassSurface, ShimmerSheen} from '@lib/primitives';
+    loadDemo: () => demos().then((m) => m.VideoShimmerSheenDemo),
+    usageCode: `import {VideoSurfaceCard, VideoShimmerSheen} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout>
-    <ShimmerSheen mode="loop" periodSec={2.5} pauseRatio={0.4} borderRadius={20}>
-      <GlassSurface elevation="lg" padding={36}>Keynote Highlight</GlassSurface>
-    </ShimmerSheen>
+    <VideoShimmerSheen mode="loop" periodSec={2.5} pauseRatio={0.4} radius="lg">
+      <VideoSurfaceCard elevation="lg" padding={36}>Keynote Highlight</VideoSurfaceCard>
+    </VideoShimmerSheen>
   </VideoStageLayout>
 );`,
     props: [
@@ -71,29 +73,29 @@ export const Example = () => (
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/core',
-    name: 'TiltCard3D',
-    filePath: 'src/lib/primitives/surfaces/TiltCard3D.tsx',
-    summary: '2.5D perspective container v2 built on GlassSurface with Fresnel-modulated specular sheen, theme elevationShadows, and optional ShimmerSheen.',
+    name: 'VideoTiltCard3D',
+    filePath: 'src/lib/primitives/surfaces/VideoTiltCard3D.tsx',
+    summary: '2.5D perspective container v2 built on VideoSurfaceCard with Fresnel-modulated specular sheen, theme elevationShadows, and optional VideoShimmerSheen.',
     durationInFrames: 120,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.TiltCard3DDemo),
-    usageCode: `import {TiltCard3D} from '@lib/primitives';
+    loadDemo: () => demos().then((m) => m.VideoTiltCard3DDemo),
+    usageCode: `import {VideoTiltCard3D} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout>
-    <TiltCard3D mode="float" elevation="floating" rimLight shimmer padding={36}>
+    <VideoTiltCard3D mode="float" elevation="floating" rimLight shimmer padding={36}>
       <div>2.5D Fresnel Liquid Glass Card</div>
-    </TiltCard3D>
+    </VideoTiltCard3D>
   </VideoStageLayout>
 );`,
     props: [
       {name: 'mode', type: "'float' | 'entrance'", defaultValue: "'float'", description: 'Continuous gentle breathing tilt or spring entrance settle.'},
       {name: 'elevation', type: "'flat' | 'sm' | 'md' | 'lg' | 'floating'", defaultValue: "'lg'", description: 'Theme elevation shadow level.'},
       {name: 'rimLight', type: 'boolean', defaultValue: 'true', description: 'Applies Fresnel-modulated 45deg Liquid Glass rim bevel.'},
-      {name: 'shimmer', type: 'boolean', defaultValue: 'false', description: 'Adds an animated ShimmerSheen sweep across the face.'},
+      {name: 'shimmer', type: 'boolean', defaultValue: 'false', description: 'Adds an animated VideoShimmerSheen sweep across the face.'},
     ],
   },
 ];

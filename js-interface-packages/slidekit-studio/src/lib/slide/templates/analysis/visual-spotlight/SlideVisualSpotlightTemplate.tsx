@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import type { VisualAnnotation } from '../../../../core/types';
-import { DiagramFrame } from '../../../../primitives/surfaces/DiagramFrame';
+import { SlideDiagramFrame } from '../../../../primitives/surfaces/SlideDiagramFrame';
 import {
   FastSceneView,
   computeFastCalcIntegralVisual,
@@ -158,7 +158,7 @@ export function SlideVisualSpotlightTemplate(props: SlideVisualSpotlightTemplate
             transition={{ duration: dur(0.48), ease: EASE }}
             className="col-span-8"
           >
-            <DiagramFrame
+            <SlideDiagramFrame
               aspectRatio="16/9"
               figureNumber={merged.figureNumber}
               caption={merged.caption}
@@ -191,7 +191,7 @@ export function SlideVisualSpotlightTemplate(props: SlideVisualSpotlightTemplate
                     }}
                   />
                 ))}
-            </DiagramFrame>
+            </SlideDiagramFrame>
           </motion.div>
 
           <aside

@@ -57,6 +57,6 @@ test('bố cục đúng 5 nhóm, tên và thứ tự theo danh mục chung', () 
   );
 });
 
-test('36 khối trong danh mục chia đủ 5 loại của thư viện', () => {
-  assert.deepEqual(getPrimitiveCategoryCounts(), { core: 7, data: 7, diagrams: 7, media: 6, signature: 9 });
+test('39 khối trong danh mục chia đủ 5 loại của thư viện', () => {
+  assert.deepEqual(getPrimitiveCategoryCounts(), { core: 10, data: 7, diagrams: 7, media: 6, signature: 9 });
 });

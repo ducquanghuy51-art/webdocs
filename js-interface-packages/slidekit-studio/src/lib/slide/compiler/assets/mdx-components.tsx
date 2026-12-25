@@ -10,7 +10,7 @@ import {
   MotionBlock,
   SvgPathDraw,
 } from '../../../primitives/animation';
-import { ArchitectureNodeCanvas, BeforeAfterCompare, BentoShowcaseGrid, BlueprintSpecSheet, SlideCallout, CodeBlock, ConnectorAnnotation, CycleRadialDiagram, DeviceMockupFrame, DiagramFrame, EditorialTheoremCard, EquationDerivation, FocusSpotlightLens, FootnoteReferenceBar, HierarchyTreeGraph, LiquidGlassPanel, LiveFormulaInspector, MarginaliaLayout, MathBlock, MatrixQuadrant2x2, MediaMaskFrame, ProcessChevronFlow, QuotePullBlock, StepItem, SumiInkAnnotation, TimelineRail, VennOverlapDiagram } from '../../../primitives';
+import { ArchitectureNodeCanvas, SlideRichMathText, SlideScientificNumber, SlideAnnotatedEquation, SlideBeforeAfterCompare, BentoShowcaseGrid, SlideSpecSheet, SlideCallout, SlideCodeBlock, ConnectorAnnotation, CycleRadialDiagram, SlideDeviceMockupFrame, SlideDiagramFrame, SlideTheoremCard, SlideEquationDerivation, FocusSpotlightLens, FootnoteReferenceBar, HierarchyTreeGraph, SlideSurfaceCard, LiveFormulaInspector, MarginaliaLayout, SlideMathBlock, MatrixQuadrant2x2, SlideMediaFrame, ProcessChevronFlow, QuotePullBlock, StepItem, SumiInkAnnotation, TimelineRail, VennOverlapDiagram } from '../../../primitives';
 import { BarChartBlock, DataTableBlock, DiffCodeBlock, DonutGaugeRing, KpiMetricTile, LineAreaChart, ProgressBenchmarkBar, ScatterPlotMatrix, TerminalBlock } from '../../../domains';
 import {
   LessonIntroBlueprint,
@@ -245,13 +245,16 @@ export const slideMdxComponents: MdxComponentMap = {
   SlideReactionKineticsPlot,
 
   // Style-neutral & surface-adaptive slide primitives (All 5 groups: 36 components)
-  MathBlock,
-  EquationDerivation,
-  CodeBlock,
+  SlideMathBlock,
+  SlideRichMathText,
+  SlideScientificNumber,
+  SlideAnnotatedEquation,
+  SlideEquationDerivation,
+  SlideCodeBlock,
   DiffCodeBlock,
   TerminalBlock,
   StepItem,
-  DiagramFrame,
+  SlideDiagramFrame,
   BarChartBlock,
   LineAreaChart,
   DonutGaugeRing,
@@ -266,19 +269,19 @@ export const slideMdxComponents: MdxComponentMap = {
   VennOverlapDiagram,
   TimelineRail,
   ConnectorAnnotation,
-  MediaMaskFrame,
-  DeviceMockupFrame,
-  BeforeAfterCompare,
+  SlideMediaFrame,
+  SlideDeviceMockupFrame,
+  SlideBeforeAfterCompare,
   SlideCallout,
   QuotePullBlock,
   FootnoteReferenceBar,
-  EditorialTheoremCard,
+  SlideTheoremCard,
   MarginaliaLayout,
   SumiInkAnnotation,
-  LiquidGlassPanel,
+  SlideSurfaceCard,
   BentoShowcaseGrid,
   FocusSpotlightLens,
-  BlueprintSpecSheet,
+  SlideSpecSheet,
   ArchitectureNodeCanvas,
   LiveFormulaInspector,
 

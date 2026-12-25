@@ -1,9 +1,10 @@
 export interface SpecSheetRow {
   id: string;
-  code?: string;
-  parameter: string;
+  /** Mã ngắn in trước tên thông số. */
+  badge?: string;
+  title: string;
   value: string;
   tolerance?: string;
   unit?: string;
-  highlight?: boolean;
+  emphasis?: boolean;
 }

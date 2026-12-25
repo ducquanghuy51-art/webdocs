@@ -4,7 +4,7 @@ import { useEffect, useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { MotionBlock } from '../../../primitives/animation/MotionBlock';
-import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
+import { SlideMorphElement } from '../../../core/motion/SlideMorphElement';
 import { useSlideTheme } from '../../../core/tokens';
 import type { DonutSegment } from '../../../primitives/shared/charts/types';
 import { describeSvgArc } from '../../../primitives/shared/utils';

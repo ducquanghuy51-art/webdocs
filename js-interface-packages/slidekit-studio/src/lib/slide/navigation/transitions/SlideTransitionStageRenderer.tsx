@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
-import { SlideMorphProvider } from './SlideMorphElement';
+import { SlideMorphProvider } from '../../../core/motion/SlideMorphElement';
 import {
   buildDynamicStageVariants,
   buildResolvedTransitionContext,

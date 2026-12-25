@@ -7,7 +7,7 @@ import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
 import type { AlgorithmTraceFrame } from '../../../../core/types';
-import { CodeBlock, FootnoteReferenceBar } from '../../../../primitives';
+import { SlideCodeBlock, FootnoteReferenceBar } from '../../../../primitives';
 import { FastSceneView, computeFastGraphTrace } from '../../../../compute';
 import { SlideTraceTable, type SlideTraceTableProps } from '../../../../domains/code';
 import { resolveAlgorithmTraceFrame } from '../../shared/stem-geometry';
@@ -190,9 +190,10 @@ export function SlideAlgorithmTraceTemplate(props: SlideAlgorithmTraceTemplatePr
 
         <div className="grid grid-cols-12 gap-7 items-stretch flex-1 py-4">
           <div className="col-span-6 flex flex-col justify-between gap-3">
-            <CodeBlock
+            <SlideCodeBlock
+              style={{ fontSize: 'calc(var(--theme-size-code) - 4px)' }}
               code={merged.code}
-              filename={merged.filename}
+              title={merged.filename}
               language={merged.language}
               highlightLines={resolved.frame.codeLines}
               printMode={printMode}

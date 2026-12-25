@@ -139,7 +139,7 @@ export const Example = () => (
   fy: 2.8,
   label: '\\\\vec{F}_2'},
   ]}
-      resultantLabel="\\\\vec{F}_{hl}"
+      resultantLabel="\\vec{F}_{hl}"
       mode="parallelogram"
     />
   </PhysicsStage>

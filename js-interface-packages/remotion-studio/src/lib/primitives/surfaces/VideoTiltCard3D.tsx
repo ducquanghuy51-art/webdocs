@@ -13,12 +13,13 @@ import {
   useMotionProgress,
 } from '@lib/core';
 import {computeFresnelSheenParams} from '../effects/opticsMath';
-import {GlassElevation, GlassSurface} from './GlassSurface';
-import {ShimmerSheenMode} from './ShimmerSheen';
+import type {RadiusName} from '@webdocs/domain-visuals/contracts';
+import {VideoSurfaceCard, type VideoSurfaceElevation} from './VideoSurfaceCard';
+import type {VideoShimmerSheenMode} from './VideoShimmerSheen';
 
 export type TiltCardMode = 'float' | 'entrance';
 
-export interface TiltCard3DProps extends BaseEffectProps {
+export interface VideoTiltCard3DProps extends BaseEffectProps {
   children: React.ReactNode;
   mode?: TiltCardMode;
   perspective?: number;
@@ -34,20 +35,20 @@ export interface TiltCard3DProps extends BaseEffectProps {
   showSheen?: boolean;
   glass?: boolean;
   /** Depth elevation preset mapped to theme.effects.elevationShadows. */
-  elevation?: GlassElevation;
+  elevation?: VideoSurfaceElevation;
   /** Enables 45deg Liquid Glass edge rim light modulated by Fresnel tilt intensity. */
   rimLight?: boolean;
   /** Enables optional ShimmerSheen light pass across the card face. */
   shimmer?: boolean;
   /** ShimmerSheen mode when shimmer=true. */
-  shimmerMode?: ShimmerSheenMode;
+  shimmerMode?: VideoShimmerSheenMode;
   /** Frost noise opacity when glass=true at quality='high'. */
   frostNoiseOpacity?: number;
-  borderRadius?: number;
+  radius?: RadiusName;
   padding?: number;
 }
 
-export const TiltCard3D: React.FC<TiltCard3DProps> = ({
+export const VideoTiltCard3D: React.FC<VideoTiltCard3DProps> = ({
   children,
   mode = 'float',
   perspective = 1200,
@@ -67,7 +68,7 @@ export const TiltCard3D: React.FC<TiltCard3DProps> = ({
   shimmer = false,
   shimmerMode = 'impulse',
   frostNoiseOpacity = 0,
-  borderRadius = 20,
+  radius = 'lg',
   padding = 0,
   delayFrames,
   delaySec,
@@ -80,6 +81,7 @@ export const TiltCard3D: React.FC<TiltCard3DProps> = ({
   style,
 }) => {
   const theme = useVideoTheme();
+  const borderRadius = theme.radius[radius];
   const capabilities = useRenderCapabilities();
   const frame = useSafeFrame();
   const {fps, isStatic, hasExplicitFrame} = useSafeVideoConfig();
@@ -186,27 +188,25 @@ export const TiltCard3D: React.FC<TiltCard3DProps> = ({
       }}
     >
       {glass ? (
-        <GlassSurface
+        <VideoSurfaceCard
+          animate={false}
           elevation={elevation}
-          borderRadius={borderRadius}
+          radius={radius}
           padding={0}
           rimLight={rimLight}
           rimIntensity={modulatedRimIntensity}
           frostNoiseOpacity={frostNoiseOpacity}
           sheen={shimmer}
           sheenMode={shimmerMode}
-          delayFrames={delayFrames}
-          delaySec={delaySec}
+          delayFrames={resolvedDelay}
           durationFrames={durationFrames}
-          durationSec={durationSec}
           intensity={intensity}
           quality={resolvedQuality}
-          staticBehavior={resolvedStaticBehavior}
           style={transformStyle}
         >
           {sheenOverlay}
           <div style={{position: 'relative', zIndex: 1, padding}}>{children}</div>
-        </GlassSurface>
+        </VideoSurfaceCard>
       ) : (
         <div
           style={{

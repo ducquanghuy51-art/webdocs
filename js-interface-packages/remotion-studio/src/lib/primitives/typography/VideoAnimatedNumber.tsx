@@ -8,16 +8,18 @@ import {
   useMotionProgress,
 } from '@lib/core';
 import type {MotionTimingProps} from '@lib/core';
+import {useBlockType} from './blockFrame';
+import type {TextSizeName} from '@webdocs/domain-visuals/contracts';
 
-export type AnimatedNumberMode = 'interpolate' | 'odometer';
+export type VideoAnimatedNumberMode = 'interpolate' | 'odometer';
 
-export interface AnimatedNumberProps extends MotionTimingProps {
+export interface VideoAnimatedNumberProps extends MotionTimingProps {
   /** Starting numeric value (default `0`). */
   from?: number;
   /** Target numeric value. */
   to: number;
   /** Display mode: smooth numeric interpolation or mechanical vertical digit drums (default `'interpolate'`). */
-  mode?: AnimatedNumberMode;
+  mode?: VideoAnimatedNumberMode;
   /** Fixed decimal places (default `0`). */
   decimals?: number;
   /** Optional string prefix (e.g. `'$'`, `'+'`). */
@@ -30,8 +32,8 @@ export interface AnimatedNumberProps extends MotionTimingProps {
   formatValue?: (value: number) => string;
   /** When provided, renders the formatted value through `<Latex />` in scientific typography. */
   formatLatex?: (value: number) => string;
-  /** Optional LaTeX font size when `formatLatex` is used. */
-  latexFontSize?: number | 'inherit';
+  /** Bậc cỡ chữ khi có `formatLatex`; bỏ trống thì theo chữ xung quanh. */
+  textSize?: TextSizeName;
   easing?: EasingPreset;
   springPreset?: SpringPresetName;
   bounce?: number;
@@ -68,7 +70,7 @@ const formatNumericPlain = (
   return safeVal.toFixed(safeDecimals);
 };
 
-export const AnimatedNumber: React.FC<AnimatedNumberProps> = ({
+export const VideoAnimatedNumber: React.FC<VideoAnimatedNumberProps> = ({
   from = 0,
   to,
   mode = 'interpolate',
@@ -78,7 +80,7 @@ export const AnimatedNumber: React.FC<AnimatedNumberProps> = ({
   locale,
   formatValue,
   formatLatex,
-  latexFontSize,
+  textSize,
   delayFrames,
   delaySec,
   durationFrames,
@@ -91,6 +93,7 @@ export const AnimatedNumber: React.FC<AnimatedNumberProps> = ({
   style,
 }) => {
   const capabilities = useRenderCapabilities();
+  const {type} = useBlockType();
   const safeFrom = Number.isFinite(from) ? from : 0;
   const safeTo = Number.isFinite(to) ? to : 0;
   const safeDecimals = Number.isFinite(decimals) ? Math.max(0, Math.min(8, Math.round(decimals))) : 0;
@@ -144,8 +147,8 @@ export const AnimatedNumber: React.FC<AnimatedNumberProps> = ({
       <span style={baseStyle}>
         <Latex
           latex={latexStr}
-          fontSize={latexFontSize}
-          color={typeof style?.color === 'string' ? style.color : undefined}
+          fontSize={textSize ? type[textSize] : 'inherit'}
+          color="inherit"
         />
       </span>
     );
@@ -264,9 +267,9 @@ export const AnimatedNumber: React.FC<AnimatedNumberProps> = ({
                   transform: `translate3d(0.00px, ${(-wrappedStep * cellHeightEm).toFixed(4)}em, 0)`,
                 }}
               >
-                {DIGITS.map((d) => (
+                {DIGITS.map((d, digitIndex) => (
                   <span
-                    key={d}
+                    key={digitIndex}
                     style={{
                       display: 'block',
                       height: `${cellHeightEm}em`,

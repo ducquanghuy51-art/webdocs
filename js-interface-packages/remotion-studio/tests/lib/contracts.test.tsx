@@ -88,7 +88,7 @@ import {
   waitForCoreFonts,
 } from '@lib/core';
 import {
-  AnimatedNumber,
+  VideoAnimatedNumber,
   AtmosphericVignette,
   AuroraMeshBackdrop,
   CompositeBackdrop,
@@ -109,13 +109,13 @@ import {
   computeQuietZoneAttenuation,
   DepthParallaxStack,
   DotGridBackdrop,
-  EquationSweep,
+  VideoEquationSweep,
   evaluateCameraShake,
   evaluateToroidalHarmonicField,
   FilmGrainOverlay,
-  GlassSurface,
+  VideoSurfaceCard,
   HighlighterSweep,
-  KineticText,
+  VideoKineticText,
   Latex,
   LeaderCallout,
   LeaderCalloutGroup,
@@ -128,12 +128,12 @@ import {
   sampleContourIsolines,
   sampleHarmonicRibbonPath,
   segmentKineticText,
-  ShimmerSheen,
+  VideoShimmerSheen,
   SpotlightMask,
   SvgLatex,
   SvgLeaderCallout,
   SvgPulseWave,
-  TiltCard3D,
+  VideoTiltCard3D,
   traceAmbientFlowStreams,
 } from '@lib/primitives';
 import {
@@ -2619,16 +2619,16 @@ describe('Core P2 Generative Backdrops, Depth & Temporal Echo Contracts', () => 
     expect(highHtml).toContain('feTurbulence');
   });
 
-  it('renders TiltCard3D in float and entrance modes with glass surface and specular sheen', () => {
+  it('renders VideoTiltCard3D in float and entrance modes with glass surface and specular sheen', () => {
     const html = renderToStaticMarkup(
       <StaticFrameProvider frame={20} fps={30}>
         <VideoThemeProvider theme={VIDEO_THEMES.modern}>
-          <TiltCard3D mode="entrance" glass showSheen>
+          <VideoTiltCard3D mode="entrance" glass showSheen>
             <span>Card Entrance</span>
-          </TiltCard3D>
-          <TiltCard3D mode="float" maxRotateX={6} maxRotateY={8}>
+          </VideoTiltCard3D>
+          <VideoTiltCard3D mode="float" maxRotateX={6} maxRotateY={8}>
             <span>Card Float</span>
-          </TiltCard3D>
+          </VideoTiltCard3D>
         </VideoThemeProvider>
       </StaticFrameProvider>
     );
@@ -3139,9 +3139,9 @@ describe('Phase F1: Dual-Unit Timing, Remotion Bridge Isolation, RenderCapabilit
               <MotionBlurTrail ghostCount={6}>
                 <span>trail-content</span>
               </MotionBlurTrail>
-              <TiltCard3D mode="float" maxRotateX={12} maxRotateY={15}>
+              <VideoTiltCard3D mode="float" maxRotateX={12} maxRotateY={15}>
                 <span>tilt-content</span>
-              </TiltCard3D>
+              </VideoTiltCard3D>
               <FilmGrainOverlay animated />
               <DotGridBackdrop variant="radar" />
             </RenderCapabilitiesProvider>
@@ -3164,7 +3164,7 @@ describe('Phase F1: Dual-Unit Timing, Remotion Bridge Isolation, RenderCapabilit
     expect(html).toContain('clip-path:inset(0% 0.00% 0% 0%)');
     // MotionBlurTrail suppresses ghost duplicates (trail-content rendered only once)
     expect(html.match(/trail-content/g)?.length).toBe(1);
-    // TiltCard3D removes kinetic tilt wobble under reducedMotion
+    // VideoTiltCard3D removes kinetic tilt wobble under reducedMotion
     expect(html).toContain('rotateX(0.00deg) rotateY(0.00deg)');
     // FilmGrainOverlay returns null when inherited quality === 'fast'
     expect(html).not.toContain('feTurbulence');
@@ -3876,7 +3876,7 @@ describe('Phase M2: Expressive DOM, 3D Flip & SVG-Native Motion Primitives', () 
   });
 });
 
-describe('Phase M3: KineticText, AnimatedNumber, MorphContainer & MotionChoreography', () => {
+describe('Phase M3: VideoKineticText, VideoAnimatedNumber, MorphContainer & MotionChoreography', () => {
   it('segments Vietnamese grapheme clusters identically on NFC and NFD input with WCAG aria-label', () => {
     const sampleNfc = 'Đạo hàm & Tích phân xác định — Tiếp tuyến ế ệ ư ờ';
     const sampleNfd = sampleNfc.normalize('NFD');
@@ -3900,13 +3900,13 @@ describe('Phase M3: KineticText, AnimatedNumber, MorphContainer & MotionChoreogr
     const html = renderToStaticMarkup(
       <VideoThemeProvider theme={VIDEO_THEMES.modern}>
         <StaticFrameProvider frame={18} fps={30}>
-          <KineticText
+          <VideoKineticText
             text={sampleNfd}
             splitBy="grapheme"
             preset="mask-up"
             totalRevealFrames={24}
           />
-          <KineticText
+          <VideoKineticText
             text="I = 8/3"
             splitBy="grapheme"
             preset="typewriter"
@@ -3920,11 +3920,11 @@ describe('Phase M3: KineticText, AnimatedNumber, MorphContainer & MotionChoreogr
     expect(html).toContain('aria-hidden="true"');
   });
 
-  it('guards AnimatedNumber against NaN, enforces tabular-nums, and settles at `to` when static without explicit frame', () => {
+  it('guards VideoAnimatedNumber against NaN, enforces tabular-nums, and settles at `to` when static without explicit frame', () => {
     const nanSafeHtml = renderToStaticMarkup(
       <VideoThemeProvider theme={VIDEO_THEMES.modern}>
         <StaticFrameProvider frame={10} fps={30}>
-          <AnimatedNumber from={Number.NaN} to={Number.POSITIVE_INFINITY} decimals={2} />
+          <VideoAnimatedNumber from={Number.NaN} to={Number.POSITIVE_INFINITY} decimals={2} />
         </StaticFrameProvider>
       </VideoThemeProvider>
     );
@@ -3934,9 +3934,9 @@ describe('Phase M3: KineticText, AnimatedNumber, MorphContainer & MotionChoreogr
     const staticUnpinnedHtml = renderToStaticMarkup(
       <VideoThemeProvider theme={VIDEO_THEMES.modern}>
         <StaticFrameProvider>
-          <AnimatedNumber from={0} to={42.75} decimals={2} suffix="%" />
-          <AnimatedNumber from={0} to={2847} mode="odometer" />
-          <AnimatedNumber from={0} to={8} formatLatex={(v) => `x = ${v.toFixed(1)}`} />
+          <VideoAnimatedNumber from={0} to={42.75} decimals={2} suffix="%" />
+          <VideoAnimatedNumber from={0} to={2847} mode="odometer" />
+          <VideoAnimatedNumber from={0} to={8} formatLatex={(v) => `x = ${v.toFixed(1)}`} />
         </StaticFrameProvider>
       </VideoThemeProvider>
     );
@@ -3949,7 +3949,7 @@ describe('Phase M3: KineticText, AnimatedNumber, MorphContainer & MotionChoreogr
       <VideoThemeProvider theme={VIDEO_THEMES.modern}>
         <RenderCapabilitiesProvider reducedMotion>
           <StaticFrameProvider frame={15} fps={30}>
-            <AnimatedNumber from={0} to={512} mode="odometer" durationFrames={30} />
+            <VideoAnimatedNumber from={0} to={512} mode="odometer" durationFrames={30} />
           </StaticFrameProvider>
         </RenderCapabilitiesProvider>
       </VideoThemeProvider>
@@ -4058,7 +4058,7 @@ describe('Phase M3: KineticText, AnimatedNumber, MorphContainer & MotionChoreogr
   });
 });
 
-describe('Phase E1: Optical Tokens, OpticsMath, Upgraded Attention & LeaderCallout / EquationSweep', () => {
+describe('Phase E1: Optical Tokens, OpticsMath, Upgraded Attention & LeaderCallout / VideoEquationSweep', () => {
   it('defines WCAG-compliant glass surface and elevationShadows across all 4 themes', () => {
     for (const theme of Object.values(VIDEO_THEMES)) {
       expect(theme.effects.elevationShadows.sm).toBeTruthy();
@@ -4201,7 +4201,7 @@ describe('Phase E1: Optical Tokens, OpticsMath, Upgraded Attention & LeaderCallo
     expect(exitedHtml).not.toContain('stroke-opacity="1"');
   });
 
-  it('renders pure-SVG SvgLeaderCallout without <div> wrapper, de-overlaps LeaderCalloutGroup, and renders EquationSweep safely', () => {
+  it('renders pure-SVG SvgLeaderCallout without <div> wrapper, de-overlaps LeaderCalloutGroup, and renders VideoEquationSweep safely', () => {
     const svgFrame0 = renderToStaticMarkup(
       <VideoThemeProvider theme={VIDEO_THEMES.modern}>
         <StaticFrameProvider frame={0} fps={30}>
@@ -4255,8 +4255,8 @@ describe('Phase E1: Optical Tokens, OpticsMath, Upgraded Attention & LeaderCallo
             ]}
           />
           <LeaderCallout anchorX={200} anchorY={200} title="Đơn lẻ" routing="straight" />
-          <EquationSweep latex="\\int_0^1 x\\,dx = \\frac{1}{2}" displayMode mode="reveal" durationFrames={30} />
-          <EquationSweep latex="E = mc^2" mode="sweep-highlight" durationFrames={30} />
+          <VideoEquationSweep latex="\\int_0^1 x\\,dx = \\frac{1}{2}" displayMode mode="reveal" durationFrames={30} />
+          <VideoEquationSweep latex="E = mc^2" mode="sweep-highlight" durationFrames={30} />
         </StaticFrameProvider>
       </VideoThemeProvider>
     );
@@ -4267,8 +4267,8 @@ describe('Phase E1: Optical Tokens, OpticsMath, Upgraded Attention & LeaderCallo
   });
 });
 
-describe('Phase E2: Liquid Glass, ShimmerSheen, TiltCard3D v2, DepthParallaxStack & AtmosphericVignette', () => {
-  it('implements E2 GlassSurface contrast-safe fast fallback across all 4 themes and quality-gates frostNoiseOpacity', () => {
+describe('Phase E2: Liquid Glass, VideoShimmerSheen, VideoTiltCard3D v2, DepthParallaxStack & AtmosphericVignette', () => {
+  it('implements E2 VideoSurfaceCard contrast-safe fast fallback across all 4 themes and quality-gates frostNoiseOpacity', () => {
     const themes = Object.values(VIDEO_THEMES);
     for (const t of themes) {
       expect(getContrastRatio(t.colors.textPrimary, t.colors.surface)).toBeGreaterThanOrEqual(4.5);
@@ -4277,9 +4277,9 @@ describe('Phase E2: Liquid Glass, ShimmerSheen, TiltCard3D v2, DepthParallaxStac
     const balancedHtml = renderToStaticMarkup(
       <VideoThemeProvider theme={VIDEO_THEMES.editorial}>
         <StaticFrameProvider frame={20} fps={30}>
-          <GlassSurface elevation="lg" rimLight frostNoiseOpacity={0.08} quality="balanced">
+          <VideoSurfaceCard elevation="lg" rimLight frostNoiseOpacity={0.08} quality="balanced">
             <span>Balanced Glass</span>
-          </GlassSurface>
+          </VideoSurfaceCard>
         </StaticFrameProvider>
       </VideoThemeProvider>
     );
@@ -4290,9 +4290,9 @@ describe('Phase E2: Liquid Glass, ShimmerSheen, TiltCard3D v2, DepthParallaxStac
     const fastHtml = renderToStaticMarkup(
       <VideoThemeProvider theme={VIDEO_THEMES.modern}>
         <StaticFrameProvider frame={20} fps={30}>
-          <GlassSurface elevation="md" rimLight frostNoiseOpacity={0.08} quality="fast">
+          <VideoSurfaceCard elevation="md" rimLight frostNoiseOpacity={0.08} quality="fast">
             <span>Fast Glass</span>
-          </GlassSurface>
+          </VideoSurfaceCard>
         </StaticFrameProvider>
       </VideoThemeProvider>
     );
@@ -4303,25 +4303,25 @@ describe('Phase E2: Liquid Glass, ShimmerSheen, TiltCard3D v2, DepthParallaxStac
     const highHtml = renderToStaticMarkup(
       <VideoThemeProvider theme={VIDEO_THEMES.modern}>
         <StaticFrameProvider frame={20} fps={30}>
-          <GlassSurface elevation="floating" frostNoiseOpacity={0.06} quality="high">
+          <VideoSurfaceCard elevation="floating" frostNoiseOpacity={0.06} quality="high">
             <span>High Frost Glass</span>
-          </GlassSurface>
+          </VideoSurfaceCard>
         </StaticFrameProvider>
       </VideoThemeProvider>
     );
     expect(highHtml).toContain('feTurbulence');
   });
 
-  it('renders E2 ShimmerSheen (loop & impulse) and TiltCard3D v2 with theme elevationShadows and reducedMotion guard', () => {
+  it('renders E2 VideoShimmerSheen (loop & impulse) and VideoTiltCard3D v2 with theme elevationShadows and reducedMotion guard', () => {
     const activeShimmer = renderToStaticMarkup(
       <VideoThemeProvider theme={VIDEO_THEMES.modern}>
         <StaticFrameProvider frame={24} fps={30}>
-          <ShimmerSheen mode="loop" periodFrames={90} pauseRatio={0.4}>
+          <VideoShimmerSheen mode="loop" periodFrames={90} pauseRatio={0.4}>
             <span>Sheen Active</span>
-          </ShimmerSheen>
-          <ShimmerSheen mode="impulse" delayFrames={10} durationFrames={30}>
+          </VideoShimmerSheen>
+          <VideoShimmerSheen mode="impulse" delayFrames={10} durationFrames={30}>
             <span>Impulse Active</span>
-          </ShimmerSheen>
+          </VideoShimmerSheen>
         </StaticFrameProvider>
       </VideoThemeProvider>
     );
@@ -4332,12 +4332,12 @@ describe('Phase E2: Liquid Glass, ShimmerSheen, TiltCard3D v2, DepthParallaxStac
       <VideoThemeProvider theme={VIDEO_THEMES.modern}>
         <RenderCapabilitiesProvider reducedMotion>
           <StaticFrameProvider frame={24} fps={30}>
-            <ShimmerSheen mode="loop" periodFrames={90} pauseRatio={0.4}>
+            <VideoShimmerSheen mode="loop" periodFrames={90} pauseRatio={0.4}>
               <span>Sheen Suppressed</span>
-            </ShimmerSheen>
-            <TiltCard3D mode="float" elevation="floating" shimmer>
+            </VideoShimmerSheen>
+            <VideoTiltCard3D mode="float" elevation="floating" shimmer>
               <span>Tilt v2 Reduced</span>
-            </TiltCard3D>
+            </VideoTiltCard3D>
           </StaticFrameProvider>
         </RenderCapabilitiesProvider>
       </VideoThemeProvider>

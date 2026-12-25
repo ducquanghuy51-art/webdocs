@@ -1,140 +1,94 @@
 import React from 'react';
-import type { DerivationStepSpec } from '@webdocs/domain-visuals/typography';
-import {
-  toRgba,
-  useMotionProgress,
-  useVideoTheme,
-  type MotionTimingProps,
-} from '@lib/core';
-import { Latex } from './Latex';
+import type {CorePrimitiveProps} from '@webdocs/domain-visuals/contracts';
+import {Latex} from './Latex';
+import {VideoRichMathText} from './VideoRichMathText';
+import {BlockFigure, revealStyle, useBlockProgress, useBlockType} from './blockFrame';
 
-export type VideoDerivationStep = DerivationStepSpec;
+export type VideoEquationDerivationProps = CorePrimitiveProps<'video', 'EquationDerivation'>;
+export type VideoDerivationStep = VideoEquationDerivationProps['steps'][number];
 
-export interface VideoEquationDerivationProps extends MotionTimingProps {
-  steps: readonly VideoDerivationStep[];
-  title?: string;
-  staggerFrames?: number;
-  fontSize?: number;
-  style?: React.CSSProperties;
+/** Tách tại `&` đầu tiên để các bước thẳng dấu bằng; `\&` và môi trường `\begin` giữ nguyên. */
+export function splitAtAlignment(latex: string): [string, string] | null {
+  const match = latex.includes('\\begin') ? null : /(?<!\\)&/.exec(latex);
+  return match ? [latex.slice(0, match.index), `{}${latex.slice(match.index + 1)}`] : null;
 }
 
-/**
- * Stepped algebraic equation derivation primitive for Remotion (`VideoEquationDerivation`).
- */
-export const VideoEquationDerivation: React.FC<VideoEquationDerivationProps> = ({
-  steps,
-  title,
-  delayFrames = 0,
-  durationFrames = 18,
-  staggerFrames = 12,
-  fontSize = 28,
-  style,
-}) => {
-  const theme = useVideoTheme();
-
-  return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 12,
-        padding: '18px 22px',
-        borderRadius: 14,
-        backgroundColor: theme.colors.surface,
-        border: `1px solid ${toRgba(theme.colors.border, 0.7)}`,
-        ...style,
-      }}
-    >
-      {title ? (
-        <div
-          style={{
-            fontFamily: theme.fonts.display,
-            fontSize: Math.round(fontSize * 0.78),
-            fontWeight: theme.fonts.displayWeight,
-            color: theme.colors.textSecondary,
-            marginBottom: 4,
-          }}
-        >
-          {title.normalize('NFC')}
-        </div>
-      ) : null}
-      {steps.map((step, index) => (
-        <DerivationRow
-          key={index}
-          index={index}
-          step={step}
-          fontSize={fontSize}
-          delayFrames={delayFrames + index * staggerFrames}
-          durationFrames={durationFrames}
-        />
-      ))}
-    </div>
-  );
-};
-
-const DerivationRow: React.FC<{
-  index: number;
+const Row: React.FC<{
   step: VideoDerivationStep;
+  index: number;
   fontSize: number;
   delayFrames: number;
   durationFrames: number;
-}> = ({ index, step, fontSize, delayFrames, durationFrames }) => {
-  const theme = useVideoTheme();
-  const { progress } = useMotionProgress({
-    delayFrames,
-    durationFrames,
-    easing: 'editorialOut',
-  });
+  animate: boolean;
+}> = ({step, index, fontSize, delayFrames, durationFrames, animate}) => {
+  const {theme, type, space} = useBlockType();
+  const progress = useBlockProgress({delayFrames, durationFrames, animate});
+  const cell: React.CSSProperties = {
+    display: 'flex',
+    alignItems: 'center',
+    padding: `${space(8)}px ${space(8)}px`,
+    background: step.emphasis ? theme.colors.accentSoft : undefined,
+    ...revealStyle(progress),
+  };
+  const sides = splitAtAlignment(step.latex);
+  const formula = (latex: string) => <Latex latex={latex} fontSize={fontSize} inlineScale={1} />;
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 18,
-        padding: '10px 14px',
-        borderRadius: 10,
-        opacity: progress,
-        transform: `translateY(${((1 - progress) * 10).toFixed(2)}px)`,
-        backgroundColor: step.highlight
-          ? toRgba(theme.colors.accent, 0.14)
-          : 'transparent',
-        borderLeft: `3px solid ${
-          step.highlight ? theme.colors.accent : 'transparent'
-        }`,
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-        <span
-          style={{
-            fontFamily: theme.fonts.mono,
-            fontSize: Math.round(fontSize * 0.68),
-            fontWeight: 600,
-            color: theme.colors.textSecondary,
-            minWidth: 34,
-          }}
-        >
-          ({index + 1})
-        </span>
-        <Latex
-          latex={step.latex}
-          displayMode={false}
-          fontSize={fontSize}
-          color={theme.colors.textPrimary}
-        />
+    <>
+      <div style={{...cell, fontSize: type.caption, color: theme.colors.textSecondary}}>({index + 1})</div>
+      {sides ? (
+        <>
+          <div style={{...cell, justifyContent: 'flex-end', paddingRight: 0}}>{formula(sides[0])}</div>
+          <div style={{...cell, paddingLeft: 0}}>{formula(sides[1])}</div>
+        </>
+      ) : (
+        <div style={{...cell, gridColumn: 'span 2'}}>{formula(step.latex)}</div>
+      )}
+      <div style={{...cell, paddingLeft: space(32), color: theme.colors.textSecondary}}>
+        {step.detail ? (
+          <VideoRichMathText
+            content={step.detail}
+            textSize="caption"
+            animation="none"
+            style={{color: theme.colors.textSecondary}}
+          />
+        ) : null}
       </div>
-      {step.reason ? (
-        <span
-          style={{
-            fontFamily: theme.fonts.body,
-            fontSize: Math.round(fontSize * 0.68),
-            color: theme.colors.textSecondary,
-          }}
-        >
-          {step.reason.normalize('NFC')}
-        </span>
-      ) : null}
-    </div>
+    </>
+  );
+};
+
+/** Chuỗi bước biến đổi, hiện lần lượt; bước có `emphasis` được nhấn nền. */
+export const VideoEquationDerivation: React.FC<VideoEquationDerivationProps> = ({
+  steps,
+  title,
+  caption,
+  textSize = 'subtitle',
+  staggerFrames = 12,
+  animate = true,
+  delayFrames = 0,
+  durationFrames = 18,
+  className,
+  style,
+}) => {
+  const {type} = useBlockType();
+  const progress = useBlockProgress({delayFrames, durationFrames, animate});
+
+  return (
+    <BlockFigure title={title} caption={caption} progress={progress} className={className} style={style}>
+      <div style={{display: 'grid', gridTemplateColumns: 'auto auto auto 1fr', rowGap: 4}}>
+        {steps.map((step, index) => (
+          <Row
+            key={index}
+            step={step}
+            index={index}
+            fontSize={type[textSize]}
+            delayFrames={delayFrames + index * staggerFrames}
+            durationFrames={durationFrames}
+            animate={animate}
+          />
+        ))}
+      </div>
+    </BlockFigure>
   );
 };
