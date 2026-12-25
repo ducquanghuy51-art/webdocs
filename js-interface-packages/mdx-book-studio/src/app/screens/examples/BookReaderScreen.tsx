@@ -6,6 +6,7 @@ import { BookLessonDone } from "../../../lib/book/navigation/progress/book-progr
 import { BookPage } from "../../../lib/book/stage/shell/book-page";
 import { BookToc } from "../../../lib/book/stage/shell/book-toc";
 import { BookLessonNav } from "../../../lib/book/stage/view/book-lesson-nav";
+import { BookLockedLesson } from "../../../lib/book/stage/view/book-locked-lesson";
 import { BookLessonView } from "../../../lib/book/stage/view/book-lesson-view";
 import { ProgressProvider } from "../../../lib/core/progress/progress-context";
 import { browserProgressStore } from "../../../lib/core/progress/progress-store";
@@ -18,13 +19,12 @@ export type ReaderRoute = Extract<RouteState, { kind: "book" | "lesson" }>;
 
 /** Mở một cuốn (mục lục) hoặc một bài. */
 export function BookReaderScreen({ studio, route }: { studio: StudioState; route: ReaderRoute }) {
-  const { activeBook, activeLesson, designChoice, paperTheme, resolvedCanonicalTheme, setDesignChoice, viewport } = studio;
+  const { activeBook, activeLesson, lockedPage, designChoice, paperTheme, resolvedCanonicalTheme, setDesignChoice, viewport } = studio;
   const bookPath = encodeURIComponent(route.book);
   const lessonHref = (id: string) => `#/books/${bookPath}/${encodeURIComponent(id)}`;
   const { assetUrl, mediaUrl, simulationUrl } = createBookAssetUrls(bookPath);
-  const previewLoader: PreviewLoader = async (target) => {
-    const res = await fetch(`/api/preview?book=${bookPath}&target=${encodeURIComponent(target)}`);
-    if (!res.ok) return null;
+  const previewLoader: PreviewLoader = async (lessonId, targetId) => {
+    const res = await fetch(`/api/preview?book=${bookPath}&lesson=${encodeURIComponent(lessonId)}&target=${encodeURIComponent(targetId)}`);
     return res.json();
   };
 
@@ -114,13 +114,16 @@ export function BookReaderScreen({ studio, route }: { studio: StudioState; route
                   <BookPage book={activeBook} lessonHref={lessonHref} assetUrl={assetUrl} />
                 </>
               ) : null}
-              {route.kind === "lesson" && (!activeBook || !activeLesson) ? (
+              {route.kind === "lesson" && lockedPage ? (
+                <BookLockedLesson page={lockedPage} bookHref={`#/books/${bookPath}`} />
+              ) : null}
+              {route.kind === "lesson" && !lockedPage && (!activeBook || !activeLesson) ? (
                 <div style={{ padding: 24, color: "var(--ws-ink-3)", fontSize: 13 }}>
                   Đang tải bài học <strong>{route.lesson}</strong>...
                 </div>
               ) : null}
               {route.kind === "lesson" && activeBook && activeLesson ? (
-                <BookPreviewProvider load={previewLoader}>
+                <BookPreviewProvider load={previewLoader} assetUrl={assetUrl}>
                   <BookReaderToolbar>
                     <BookToc
                       book={activeBook}

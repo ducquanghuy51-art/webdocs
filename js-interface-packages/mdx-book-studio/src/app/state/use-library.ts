@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { BookDocument, LessonDocument } from "../../schema/document";
+import type { LockedLessonPage } from "../../lib/book/stage/view/book-locked-lesson";
 import type { RouteState } from "./studio-route";
 
 export interface LibrarySummaryItem {
@@ -15,6 +16,8 @@ export function useLibrary(route: RouteState) {
   const [entries, setEntries] = useState<LibrarySummaryItem[]>([]);
   const [activeBook, setActiveBook] = useState<BookDocument | undefined>(undefined);
   const [activeLesson, setActiveLesson] = useState<LessonDocument | undefined>(undefined);
+  /** Có giá trị khi máy chủ báo bài thuộc phần khóa; chỉ gồm tên bài và chương. */
+  const [lockedPage, setLockedPage] = useState<LockedLessonPage | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -29,6 +32,7 @@ export function useLibrary(route: RouteState) {
   }, []);
 
   useEffect(() => {
+    setLockedPage(undefined);
     if (route.kind === "home" || route.kind === "templates" || route.kind === "catalog") {
       setActiveBook(undefined);
       setActiveLesson(undefined);
@@ -42,13 +46,14 @@ export function useLibrary(route: RouteState) {
     }
     if (typeof fetch !== "function") return;
     fetch(`/api/lesson?book=${encodeURIComponent(route.book)}&lesson=${encodeURIComponent(route.lesson)}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((data: { book?: BookDocument; lesson?: LessonDocument }) => {
+      .then((r) => (r.ok || r.status === 403 ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((data: { book?: BookDocument; lesson?: LessonDocument; page?: LockedLessonPage }) => {
+        setLockedPage(data.page);
         setActiveBook(data.book);
         setActiveLesson(data.lesson);
       })
       .catch((err) => setError(err instanceof Error ? err.message : "Không tải được bài học"));
   }, [route, entries]);
 
-  return { entries, activeBook, activeLesson, error };
+  return { entries, activeBook, activeLesson, lockedPage, error };
 }

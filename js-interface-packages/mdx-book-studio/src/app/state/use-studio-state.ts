@@ -62,7 +62,7 @@ export function useStudioState() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  const { entries, activeBook, activeLesson, error } = useLibrary(route);
+  const { entries, activeBook, activeLesson, lockedPage, error } = useLibrary(route);
 
   const resolvedCanonicalTheme: CanonicalThemeId =
     designChoice === "book" ? "editorial" : designChoice;
@@ -115,6 +115,7 @@ export function useStudioState() {
     entries,
     activeBook,
     activeLesson,
+    lockedPage,
     error,
     componentSlot,
     setComponentSlot,
