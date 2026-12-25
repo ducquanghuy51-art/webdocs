@@ -1,79 +1,75 @@
-import type { CSSProperties, ReactNode } from 'react';
+'use client';
 
-export interface ComparisonSlideColumn {
-  key?: string;
-  title?: ReactNode;
-  subtitle?: ReactNode;
-  content: ReactNode;
+import { Fragment, type CSSProperties, type ReactNode } from 'react';
+import type { ComparisonLayoutProps, ComparisonSide } from '@webdocs/domain-visuals/contracts';
+import { useSlideTheme } from '../../core/tokens';
+
+export interface ComparisonSlideLayoutProps extends ComparisonLayoutProps {
+  readonly align?: CSSProperties['alignItems'];
+  /** Ký hiệu đặt giữa hai cột kề nhau. */
+  readonly connector?: ReactNode;
 }
 
-export interface ComparisonSlideLayoutProps {
-  columns: readonly ComparisonSlideColumn[];
-  connector?: ReactNode;
-  gap?: number | string;
-  align?: CSSProperties['alignItems'];
-  className?: string;
-  style?: CSSProperties;
-}
-
-/**
- * Pure multi-column comparison container for side-by-side slide contrast.
- */
+/** Các phương án cạnh nhau, kết luận nằm dưới. */
 export function ComparisonSlideLayout({
-  columns,
+  left,
+  right,
+  others = [],
+  verdict,
   connector,
   gap = 24,
   align = 'stretch',
   className,
   style,
 }: ComparisonSlideLayoutProps) {
-  const count = Math.max(1, columns.length);
+  const { spacing } = useSlideTheme();
+  const sides: readonly ComparisonSide[] = [left, right, ...others];
+  const columns = sides.map(() => 'minmax(0, 1fr)').join(connector ? ' auto ' : ' ');
   return (
     <div
       className={className}
-      style={{
-        display: 'grid',
-        gridTemplateColumns: connector
-          ? columns.map((_, idx) => (idx < count - 1 ? 'minmax(0, 1fr) auto' : 'minmax(0, 1fr)')).join(' ')
-          : `repeat(${count}, minmax(0, 1fr))`,
-        gap,
-        alignItems: align,
-        width: '100%',
-        height: '100%',
-        ...style,
-      }}
+      data-layout="comparison"
+      style={{ display: 'flex', flexDirection: 'column', gap: spacing[gap], width: '100%', height: '100%', ...style }}
     >
-      {columns.flatMap((col, idx) => {
-        const card = (
-          <div
-            key={col.key ?? idx}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 12,
-              minWidth: 0,
-              minHeight: 0,
-            }}
-          >
-            {(col.title || col.subtitle) && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                {col.title ? <div>{col.title}</div> : null}
-                {col.subtitle ? <div>{col.subtitle}</div> : null}
-              </div>
-            )}
-            <div style={{ flex: 1, minHeight: 0 }}>{col.content}</div>
-          </div>
-        );
-        if (connector && idx < count - 1) {
-          return [
-            card,
-            <div key={`conn-${idx}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              {connector}
-            </div>,
-          ];
-        }
-        return [card];
-      })}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: columns,
+          gap: spacing[gap],
+          alignItems: align,
+          alignContent: 'safe center',
+          flex: 1,
+          minHeight: 0,
+        }}
+      >
+        {sides.map((side, index) => (
+          <Fragment key={index}>
+            {connector && index > 0 ? <div style={{ alignSelf: 'center' }}>{connector}</div> : null}
+            <ComparisonColumn side={side} />
+          </Fragment>
+        ))}
+      </div>
+      {verdict ? <div style={{ flexShrink: 0 }}>{verdict}</div> : null}
+    </div>
+  );
+}
+
+function ComparisonColumn({ side }: { readonly side: ComparisonSide }) {
+  const theme = useSlideTheme();
+  const { spacing } = theme;
+  return (
+    <div data-tone={side.tone} style={{ display: 'flex', flexDirection: 'column', gap: spacing[12], minWidth: 0, minHeight: 0 }}>
+      {side.title || side.subtitle || side.badge ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: spacing[4] }}>
+          {side.badge ? <div>{side.badge}</div> : null}
+          {side.title ? (
+            <div style={side.tone ? { color: theme.colors.tones[side.tone].ink } : undefined}>{side.title}</div>
+          ) : null}
+          {side.subtitle ? <div>{side.subtitle}</div> : null}
+        </div>
+      ) : null}
+      <div style={{ flex: 1, minHeight: 0 }}>{side.content}</div>
+      {side.summary ? <div>{side.summary}</div> : null}
     </div>
   );
 }

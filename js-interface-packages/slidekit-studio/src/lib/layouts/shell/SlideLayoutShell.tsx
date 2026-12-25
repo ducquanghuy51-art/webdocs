@@ -1,54 +1,45 @@
-import type { CSSProperties, ReactNode } from 'react';
+'use client';
 
-export interface SlideLayoutShellProps {
-  kicker?: ReactNode;
-  title?: ReactNode;
-  subtitle?: ReactNode;
-  footer?: ReactNode;
-  padding?: number | string;
-  gap?: number | string;
-  className?: string;
-  style?: CSSProperties;
-  children: ReactNode;
+import type { CSSProperties } from 'react';
+import type { ShellLayoutProps } from '@webdocs/domain-visuals/contracts';
+import { useSlideTheme } from '../../core/tokens';
+
+export interface SlideLayoutShellProps extends ShellLayoutProps {
+  /** Lề quanh khung; bỏ trống thì lấy từ thang khoảng cách của theme. */
+  readonly padding?: number | string;
 }
 
-/**
- * Pure presentation shell for slide layouts without subject-specific coupling.
- */
-export function SlideLayoutShell({
-  kicker,
-  title,
-  subtitle,
-  footer,
-  padding = 48,
-  gap = 24,
-  className,
-  style,
-  children,
-}: SlideLayoutShellProps) {
+/** Khung ngoài: lề an toàn, phần đầu, nội dung canh giữa theo chiều dọc, phần chân. */
+export function SlideLayoutShell({ header, children, footer, gap = 24, padding, className, style }: SlideLayoutShellProps) {
+  const { spacing } = useSlideTheme();
   return (
-    <section
+    <div
       className={className}
+      data-layout="shell"
       style={{
         display: 'flex',
         flexDirection: 'column',
         width: '100%',
         height: '100%',
-        padding,
-        gap,
         boxSizing: 'border-box',
+        padding: padding ?? `${spacing[48]}px ${spacing[64]}px ${spacing[32]}px`,
+        gap: spacing[gap],
         ...style,
       }}
     >
-      {(kicker || title || subtitle) && (
-        <header style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          {kicker ? <div>{kicker}</div> : null}
-          {title ? <div>{title}</div> : null}
-          {subtitle ? <div>{subtitle}</div> : null}
-        </header>
-      )}
-      <div style={{ flex: 1, minHeight: 0 }}>{children}</div>
-      {footer ? <footer>{footer}</footer> : null}
-    </section>
+      {header ? <header style={{ flexShrink: 0, minWidth: 0 }}>{header}</header> : null}
+      <div style={BODY}>{children}</div>
+      {footer ? <footer style={{ flexShrink: 0, minWidth: 0 }}>{footer}</footer> : null}
+    </div>
   );
 }
+
+/** `safe`: nội dung cao hơn vùng thì bám mép trên, không tràn ngược lên phần đầu. */
+const BODY: CSSProperties = {
+  flex: 1,
+  minHeight: 0,
+  minWidth: 0,
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'safe center',
+};

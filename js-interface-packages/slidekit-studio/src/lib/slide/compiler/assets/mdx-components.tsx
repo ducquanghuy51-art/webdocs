@@ -10,7 +10,7 @@ import {
   MotionBlock,
   SvgPathDraw,
 } from '../../../primitives/animation';
-import { ArchitectureNodeCanvas, BeforeAfterCompare, BentoShowcaseGrid, BlueprintSpecSheet, CalloutBox, CodeBlock, ConnectorAnnotation, CycleRadialDiagram, DeviceMockupFrame, DiagramFrame, EditorialTheoremCard, EquationDerivation, FocusSpotlightLens, FootnoteReferenceBar, HierarchyTreeGraph, LiquidGlassPanel, LiveFormulaInspector, MarginaliaLayout, MathBlock, MatrixQuadrant2x2, MediaMaskFrame, ProcessChevronFlow, QuotePullBlock, StepItem, SumiInkAnnotation, TimelineRail, VennOverlapDiagram } from '../../../primitives';
+import { ArchitectureNodeCanvas, BeforeAfterCompare, BentoShowcaseGrid, BlueprintSpecSheet, SlideCallout, CodeBlock, ConnectorAnnotation, CycleRadialDiagram, DeviceMockupFrame, DiagramFrame, EditorialTheoremCard, EquationDerivation, FocusSpotlightLens, FootnoteReferenceBar, HierarchyTreeGraph, LiquidGlassPanel, LiveFormulaInspector, MarginaliaLayout, MathBlock, MatrixQuadrant2x2, MediaMaskFrame, ProcessChevronFlow, QuotePullBlock, StepItem, SumiInkAnnotation, TimelineRail, VennOverlapDiagram } from '../../../primitives';
 import { BarChartBlock, DataTableBlock, DiffCodeBlock, DonutGaugeRing, KpiMetricTile, LineAreaChart, ProgressBenchmarkBar, ScatterPlotMatrix, TerminalBlock } from '../../../domains';
 import {
   LessonIntroBlueprint,
@@ -31,6 +31,7 @@ import {
   ConceptDefinitionBlueprint,
   ConceptDefinitionEditorial,
   ConceptDefinitionKinetic,
+  SlideConceptDefinitionTemplate,
 } from '../../templates/theory/concept-definition';
 import {
   IntuitionAnalogyBlueprint,
@@ -268,7 +269,7 @@ export const slideMdxComponents: MdxComponentMap = {
   MediaMaskFrame,
   DeviceMockupFrame,
   BeforeAfterCompare,
-  CalloutBox,
+  SlideCallout,
   QuotePullBlock,
   FootnoteReferenceBar,
   EditorialTheoremCard,
@@ -297,6 +298,7 @@ export const slideMdxComponents: MdxComponentMap = {
   ConceptDefinitionEditorial,
   ConceptDefinitionKinetic,
   ConceptDefinitionBlueprint,
+  SlideConceptDefinitionTemplate,
 
   IntuitionAnalogyEditorial,
   IntuitionAnalogyKinetic,

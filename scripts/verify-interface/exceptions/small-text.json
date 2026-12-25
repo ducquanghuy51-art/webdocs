@@ -76,7 +76,6 @@
   "js-interface-packages/slidekit-studio/src/lib/primitives/media/BeforeAfterCompare.tsx": {"10.5px, ít nhất 12px":2,"10px, ít nhất 12px":1,"11.5px, ít nhất 12px":1,"11px, ít nhất 12px":1},
   "js-interface-packages/slidekit-studio/src/lib/primitives/media/DeviceMockupFrame.tsx": {"10.5px, ít nhất 12px":1,"10px, ít nhất 12px":4},
   "js-interface-packages/slidekit-studio/src/lib/primitives/media/MediaMaskFrame.tsx": {"10.5px, ít nhất 12px":1,"11.5px, ít nhất 12px":1},
-  "js-interface-packages/slidekit-studio/src/lib/primitives/overlays/CalloutBox.tsx": {"10.5px, ít nhất 12px":1},
   "js-interface-packages/slidekit-studio/src/lib/primitives/overlays/FootnoteReferenceBar.tsx": {"10.5px, ít nhất 12px":1,"11px, ít nhất 12px":1},
   "js-interface-packages/slidekit-studio/src/lib/primitives/overlays/QuotePullBlock.tsx": {"11px, ít nhất 12px":1},
   "js-interface-packages/slidekit-studio/src/lib/primitives/signatures/ArchitectureNodeCanvas.tsx": {"10.5px, ít nhất 12px":1,"11.2px, ít nhất 12px":1,"11px, ít nhất 12px":1,"8.8px, ít nhất 12px":1,"9.5px, ít nhất 12px":1,"9px, ít nhất 12px":1},
@@ -107,7 +106,6 @@
   "js-interface-packages/slidekit-studio/src/lib/slide/templates/stem/function-analysis/SlideFunctionAnalysisTemplate.tsx": {"11px, ít nhất 12px":5},
   "js-interface-packages/slidekit-studio/src/lib/slide/templates/stem/physics-experiment-lab/SlidePhysicsExperimentLabTemplate.tsx": {"10.5px, ít nhất 12px":2,"11px, ít nhất 12px":1},
   "js-interface-packages/slidekit-studio/src/lib/slide/templates/stem/physics-force-diagram/SlidePhysicsForceDiagramTemplate.tsx": {"11.5px, ít nhất 12px":1,"11px, ít nhất 12px":6},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/concept-definition/SlideConceptDefinitionTemplate.tsx": {"11.5px, ít nhất 12px":1},
   "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/intuition-analogy/SlideIntuitionAnalogyTemplate.tsx": {"11.5px, ít nhất 12px":2},
   "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/theorem-proof/SlideTheoremProofTemplate.tsx": {"10.5px, ít nhất 12px":1,"11px, ít nhất 12px":2}
 }
