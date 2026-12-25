@@ -35,7 +35,7 @@ const TangentSlopeScene: React.FC = () => {
   return (
     <SplitFrame
       ratio={[1.25, 1]}
-      left={
+      primary={
         <Fade inFrames={10}>
           <CalcCoordinatePlane
             targets={[{fn: data.f, fromX: -2.8, toX: 2.8}]}
@@ -77,7 +77,7 @@ const TangentSlopeScene: React.FC = () => {
           </CalcCoordinatePlane>
         </Fade>
       }
-      right={
+      secondary={
         <div style={{display: 'flex', flexDirection: 'column', gap: 18, paddingRight: 24}}>
           <Latex latex="y = x^3 - 3x \parallel d: y = 9x - 1" mathStyle="display" fontSize={30} color={theme.colors.textPrimary} />
           <div style={{padding: '14px 18px', borderRadius: 14, border: `1px solid ${theme.colors.border}`, background: theme.colors.surface}}>

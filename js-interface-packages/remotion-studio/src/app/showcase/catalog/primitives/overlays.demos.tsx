@@ -1,5 +1,5 @@
 import React from 'react';
-import {useVideoTheme} from '@lib/core';
+import {useSafeVideoConfig} from '@lib/core';
 import {
   TitleCard,
   Latex,
@@ -7,9 +7,10 @@ import {
   FloatingNotice,
   SpeechBubble,
   TopicPillBar,
-  CalloutBox,
+  VideoCallout,
+  type VideoCalloutProps,
 } from '@lib/primitives';
-import {VideoStageLayout} from '@lib/video';
+import {VideoSafeAreaBox, VideoStageLayout} from '@lib/video';
 
 export const TitleCardDemo: React.FC = () => (
   <VideoStageLayout safeArea="broadcast-title">
@@ -50,7 +51,7 @@ export const FloatingNoticeDemo: React.FC = () => (
   <VideoStageLayout padding={84}>
     <div style={{position: 'relative', width: '100%', height: '100%'}}>
       <FloatingNotice
-        tone="tip"
+        tone="success"
         title="Mẹo giải nhanh"
         message="Ưu tiên đạo hàm tử số trước khi quy đồng."
         position="top-right"
@@ -87,23 +88,44 @@ export const TopicPillBarDemo: React.FC = () => (
   </VideoStageLayout>
 );
 
-export const CalloutBoxDemo: React.FC = () => {
-  const theme = useVideoTheme();
+const CALLOUTS: readonly Pick<VideoCalloutProps, 'tone' | 'title' | 'children'>[] = [
+  {
+    tone: 'info',
+    title: 'Định nghĩa',
+    children:
+      'Hàm số $f$ đồng biến trên $K$ nếu với mọi $x_1, x_2 \\in K$ mà $x_1 < x_2$ thì $f(x_1) < f(x_2)$.',
+  },
+  {tone: 'neutral', children: '$K$ là một khoảng, một đoạn hoặc một nửa khoảng.'},
+  {
+    tone: 'success',
+    title: 'Cần nhớ',
+    children: "Nếu $f'(x) > 0$ với mọi $x \\in K$ thì $f$ đồng biến trên $K$.",
+  },
+  {
+    tone: 'warning',
+    title: 'Lưu ý',
+    children: "Nếu $f'(x) \\ge 0$ và chỉ bằng 0 tại hữu hạn điểm của $K$ thì $f$ vẫn đồng biến trên $K$.",
+  },
+  {
+    tone: 'danger',
+    title: 'Sai lầm thường gặp',
+    children:
+      'Hàm số $y = \\frac{1}{x}$ nghịch biến trên từng khoảng xác định, không phải trên cả tập xác định.',
+  },
+];
+
+export const VideoCalloutDemo: React.FC = () => {
+  const {width, height} = useSafeVideoConfig();
+  const unit = Math.min(width, height) / 1080;
   return (
-    <VideoStageLayout padding={140}>
-      <CalloutBox label="Key Definition" delayFrames={8} width={960}>
-        <div style={{display: 'flex',
-  alignItems: 'center',
-  gap: 10,
-  flexWrap: 'wrap'}}>
-          <span>The definite integral</span>
-          <Latex latex="\int_a^b f(x)\,
-  dx" fontSize={32} color={theme.colors.accent} />
-          <span>measures the signed area bounded by the curve on</span>
-          <Latex latex="[a, b]" fontSize={32} color={theme.colors.accent} />
-          <span>.</span>
+    <VideoStageLayout safeArea={height / width > 1.5 ? 'social-vertical' : 'broadcast-title'}>
+      <VideoSafeAreaBox justify="center">
+        <div style={{display: 'grid', gap: Math.round(36 * unit), width: '100%', maxWidth: 1240}}>
+          {CALLOUTS.map((props, index) => (
+            <VideoCallout key={props.tone} {...props} delayFrames={index * 12} />
+          ))}
         </div>
-      </CalloutBox>
+      </VideoSafeAreaBox>
     </VideoStageLayout>
   );
 };

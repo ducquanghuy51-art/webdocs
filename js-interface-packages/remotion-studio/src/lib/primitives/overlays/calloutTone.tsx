@@ -1,144 +1,67 @@
 import React from 'react';
-import {toRgba, type VideoTheme} from '@lib/core';
+import type {Tone} from '@webdocs/scene-renderer/theme';
 
-export type CalloutTone =
-  | 'info'
-  | 'tip'
-  | 'warning'
-  | 'danger'
-  | 'success'
-  | 'theorem';
-
-export interface ResolvedCalloutTone {
-  accent: string;
-  background: string;
-  border: string;
-  defaultLabel: string;
-}
-
-/**
- * Resolves semantic accent, surface tint, and border colors from the active VideoTheme.
- */
-export function resolveCalloutToneStyle(
-  theme: VideoTheme,
-  tone: CalloutTone
-): ResolvedCalloutTone {
-  const palette = theme.colors.series;
-  switch (tone) {
-    case 'tip': {
-      const accent = palette[1] ?? theme.colors.accent;
-      return {
-        accent,
-        background: toRgba(accent, 0.1),
-        border: toRgba(accent, 0.35),
-        defaultLabel: 'Mẹo nhanh',
-      };
-    }
-    case 'warning':
-      return {
-        accent: theme.colors.tones.warning.ink,
-        background: toRgba(theme.colors.tones.warning.ink, 0.11),
-        border: toRgba(theme.colors.tones.warning.ink, 0.38),
-        defaultLabel: 'Lưu ý',
-      };
-    case 'danger':
-      return {
-        accent: theme.colors.tones.danger.ink,
-        background: toRgba(theme.colors.tones.danger.ink, 0.11),
-        border: toRgba(theme.colors.tones.danger.ink, 0.38),
-        defaultLabel: 'Cảnh báo',
-      };
-    case 'success':
-      return {
-        accent: theme.colors.tones.success.ink,
-        background: toRgba(theme.colors.tones.success.ink, 0.11),
-        border: toRgba(theme.colors.tones.success.ink, 0.38),
-        defaultLabel: 'Kết luận',
-      };
-    case 'theorem': {
-      const accent = palette[2] ?? theme.colors.accent;
-      return {
-        accent,
-        background: toRgba(accent, 0.1),
-        border: toRgba(accent, 0.38),
-        defaultLabel: 'Định lý',
-      };
-    }
-    case 'info':
-    default:
-      return {
-        accent: theme.colors.accent,
-        background: toRgba(theme.colors.accent, 0.1),
-        border: toRgba(theme.colors.accent, 0.35),
-        defaultLabel: 'Ghi chú',
-      };
-  }
-}
-
-/**
- * Lightweight inline SVG icon matching each semantic CalloutTone.
- */
-export const CalloutToneIcon: React.FC<{
-  tone: CalloutTone;
-  color: string;
-  size?: number;
-}> = ({tone, color, size = 20}) => {
-  const common = {
-    width: size,
-    height: size,
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: color,
-    strokeWidth: 2.2,
-    strokeLinecap: 'round' as const,
-    strokeLinejoin: 'round' as const,
-    style: {flexShrink: 0},
-  };
-
-  if (tone === 'success') {
-    return (
-      <svg {...common}>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M8.5 12.5l2.5 2.5 4.5-5" />
-      </svg>
-    );
-  }
-  if (tone === 'warning') {
-    return (
-      <svg {...common}>
-        <path d="M12 3L2.8 19.5h18.4L12 3z" />
-        <path d="M12 9.5v4.5" />
-        <circle cx="12" cy="16.8" r="0.7" fill={color} />
-      </svg>
-    );
-  }
-  if (tone === 'danger') {
-    return (
-      <svg {...common}>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M9.5 9.5l5 5M14.5 9.5l-5 5" />
-      </svg>
-    );
-  }
-  if (tone === 'tip') {
-    return (
-      <svg {...common}>
-        <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.2 1.3 1.3 2.1h4.4c.1-.8.6-1.6 1.3-2.1A6 6 0 0 0 12 3z" />
-      </svg>
-    );
-  }
-  if (tone === 'theorem') {
-    return (
-      <svg {...common}>
-        <path d="M12 3l2.2 4.6L19 9l-3.5 3.4.8 4.9L12 15l-4.3 2.3.8-4.9L5 9l4.8-1.4L12 3z" />
-      </svg>
-    );
-  }
-  return (
-    <svg {...common}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 11v5" />
-      <circle cx="12" cy="8" r="0.7" fill={color} />
-    </svg>
-  );
+/** Tên của từng sắc thái, dùng khi hộp không có tiêu đề lẫn biểu tượng. */
+export const CALLOUT_TONE_LABELS: Readonly<Record<Tone, string>> = {
+  neutral: 'Ghi chú',
+  info: 'Thông tin',
+  success: 'Kết luận',
+  warning: 'Lưu ý',
+  danger: 'Cảnh báo',
 };
+
+// Mỗi sắc thái có viền ngoài khác nhau, để nhận ra khi không phân biệt được màu.
+const OUTLINES: Readonly<Record<Tone, React.ReactNode>> = {
+  neutral: (
+    <>
+      <path d="M5 3.5h9.5L19 8v12.5H5z" />
+      <path d="M8.5 11.5h7M8.5 15.5h5" />
+    </>
+  ),
+  info: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5.5M12 7.6v.1" />
+    </>
+  ),
+  success: <path d="M3.5 12.8l5.7 5.7L20.5 6" />,
+  warning: (
+    <>
+      <path d="M12 3L2.5 20h19z" />
+      <path d="M12 9.5v5M12 17.2v.1" />
+    </>
+  ),
+  danger: (
+    <>
+      <path d="M8 2.8h8L21.2 8v8L16 21.2H8L2.8 16V8z" />
+      <path d="M9 9l6 6M15 9l-6 6" />
+    </>
+  ),
+};
+
+export interface CalloutToneIconProps {
+  tone: Tone;
+  color: string;
+  size: number | string;
+  /** Tên đọc cho trình đọc màn hình. Bỏ trống khi bên cạnh đã có chữ. */
+  label?: string;
+}
+
+/** Biểu tượng nét của từng sắc thái. */
+export const CalloutToneIcon: React.FC<CalloutToneIconProps> = ({tone, color, size, label}) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth={2.2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    data-callout-icon={tone}
+    role={label ? 'img' : undefined}
+    aria-label={label}
+    aria-hidden={label ? undefined : true}
+    style={{width: size, height: size, flexShrink: 0, display: 'block'}}
+  >
+    {OUTLINES[tone]}
+  </svg>
+);

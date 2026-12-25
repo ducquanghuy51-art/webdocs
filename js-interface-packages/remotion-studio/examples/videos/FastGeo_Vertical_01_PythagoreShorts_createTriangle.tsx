@@ -68,8 +68,8 @@ const VerticalPythagoreScene: React.FC = () => {
     <SplitFrame
       direction="column"
       portraitRatio={[1.15, 1]}
-      gap={24}
-      left={
+      gap={16}
+      primary={
         <Fade inFrames={10}>
           <GeometryCanvas
             entities={model.bounds}
@@ -85,7 +85,7 @@ const VerticalPythagoreScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      right={
+      secondary={
         <AlgStepDerivation steps={steps} fontSize={28} alignRelations={false} focusMode="active-bright" />
       }
     />

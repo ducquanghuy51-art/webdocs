@@ -1,6 +1,2 @@
 export {BentoGridFrame} from './BentoGridFrame';
-export type {
-  BentoCardSurface,
-  BentoGridFrameProps,
-  BentoItem,
-} from './BentoGridFrame';
+export type {BentoGridFrameProps} from './BentoGridFrame';
