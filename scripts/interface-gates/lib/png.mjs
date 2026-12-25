@@ -48,6 +48,22 @@ export function decodePng(buffer) {
   return { width, height, pixel: (x, y) => [lines[at(x, y)], lines[at(x, y) + 1], lines[at(x, y) + 2]] };
 }
 
+/** Màu trung bình của từng ô 8 px: đủ thấy một nét mảnh đổi màu, bỏ qua sai số ±1 của bộ vẽ. */
+export function blockMeans(image, size = 8) {
+  const columns = Math.ceil(image.width / size);
+  const sums = new Float32Array(columns * Math.ceil(image.height / size) * 3);
+  for (let y = 0; y < image.height; y += 1) {
+    for (let x = 0; x < image.width; x += 1) {
+      const cell = (Math.floor(y / size) * columns + Math.floor(x / size)) * 3;
+      const rgb = image.pixel(x, y);
+      for (let c = 0; c < 3; c += 1) sums[cell + c] += rgb[c] / (size * size);
+    }
+  }
+  return sums;
+}
+
+export const sameBlocks = (a, b) => a.length === b.length && a.every((value, i) => Math.abs(value - b[i]) <= 1);
+
 const linear = (value) => (value / 255 <= 0.03928 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4);
 const luminance = ([r, g, b]) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
 

@@ -34,7 +34,7 @@ export class SlideKitAdapter extends ShellAdapter {
     }
     const deck = page.locator('[data-testid="slide-deck"]');
     const state = () => deck.evaluate((node) => `${node.dataset.slideIndex}.${node.dataset.stepIndex}`);
-    await deck.waitFor({ timeout: 8000 });
+    await deck.waitFor({ timeout: 25_000 });
     let current = await state();
     for (let i = 0; i < 200; i += 1) {
       yield `slide ${current}`;

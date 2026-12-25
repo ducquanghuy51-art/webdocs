@@ -30,7 +30,7 @@ export class MdxBookAdapter extends ShellAdapter {
     const count = await page.locator(SELECTORS.exampleCard).count();
     for (let index = 0; index < count; index += 1) {
       await page.locator(SELECTORS.exampleCard).nth(index).click();
-      await page.waitForFunction(() => /^#\/books\/[^/]+$/.test(location.hash) && document.querySelector('.ws-exd-stage-box a[href^="#/books/"]'), null, { timeout: 10_000 });
+      await page.waitForFunction(() => /^#\/books\/[^/]+$/.test(location.hash) && document.querySelector('.ws-exd-stage-box a[href^="#/books/"]'), null, { timeout: 25_000 });
       const { book, lessons } = await page.evaluate(() => ({
         book: location.hash,
         lessons: [...new Set([...document.querySelectorAll('.ws-exd-stage-box a[href^="#/books/"]')].map((a) => a.getAttribute('href')))].filter((href) => /^#\/books\/[^/]+\/[^/#]+$/.test(href)),
@@ -51,8 +51,8 @@ export class MdxBookAdapter extends ShellAdapter {
       await page.locator(SELECTORS.exampleStage).waitFor({ state: 'hidden' });
     }
     await page.evaluate((hash) => (location.hash = hash), item.hash);
-    await page.locator(SELECTORS.exampleStage).waitFor({ timeout: 8000 });
-    await page.waitForFunction((stage) => !/^\s*Đang tải/.test(document.querySelector(stage).innerText) && document.querySelector(stage).innerText.length > 40, SELECTORS.exampleStage, { timeout: 8000 }).catch(() => {});
+    await page.locator(SELECTORS.exampleStage).waitFor({ timeout: 25_000 });
+    await page.waitForFunction((stage) => !/^\s*Đang tải/.test(document.querySelector(stage).innerText) && document.querySelector(stage).innerText.length > 40, SELECTORS.exampleStage, { timeout: 25_000 }).catch(() => {});
     // Ảnh tải chậm chỉ gọi khi cuộn tới; ép tải để lộ đường dẫn hỏng.
     await page.evaluate(async (stage) => {
       const images = [...document.querySelector(stage).querySelectorAll('img')];

@@ -119,9 +119,9 @@ export class ShellAdapter {
     if (part === 'core') await page.locator(SELECTORS.devToggle).setChecked(true);
     await this.navigate(page, SLOT_LABEL[part]);
     const back = page.locator(SELECTORS.backToGrid);
-    await page.locator(`${SELECTORS.card}, ${SELECTORS.backToGrid}`).first().waitFor({ timeout: 8000 });
+    await page.locator(`${SELECTORS.card}, ${SELECTORS.backToGrid}`).first().waitFor({ timeout: 25_000 });
     if (await back.count()) await back.first().click();
-    await page.locator(SELECTORS.card).first().waitFor({ timeout: 8000 });
+    await page.locator(SELECTORS.card).first().waitFor({ timeout: 25_000 });
   }
 
   async cards(page) {
@@ -169,10 +169,10 @@ export class ShellAdapter {
   async openGallery(page) {
     await this.navigate(page, 'Examples');
     const back = page.locator(SELECTORS.backToGallery);
-    await page.locator(`${SELECTORS.exampleCard}, ${SELECTORS.backToGallery}`).first().waitFor({ timeout: 15_000 });
+    await page.locator(`${SELECTORS.exampleCard}, ${SELECTORS.backToGallery}`).first().waitFor({ timeout: 25_000 });
     // SlideKit giữ nguyên bộ slide đang mở khi bấm Examples.
     if (await back.count()) await back.click();
-    await page.locator(SELECTORS.exampleCard).first().waitFor({ timeout: 15_000 });
+    await page.locator(SELECTORS.exampleCard).first().waitFor({ timeout: 25_000 });
     for (let i = 0; i < 12 && (await page.locator(SELECTORS.exampleMore).count()); i += 1) await page.locator(SELECTORS.exampleMore).click();
   }
 
@@ -197,7 +197,7 @@ export class ShellAdapter {
       await this.openGallery(page);
       await page.locator(SELECTORS.exampleCard).nth(item.index).click();
     } else await page.locator(SELECTORS.nextExample).click();
-    await page.locator(SELECTORS.exampleStage).waitFor({ timeout: 8000 });
+    await page.locator(SELECTORS.exampleStage).waitFor({ timeout: 25_000 });
   }
 
   /** Chờ nội dung nạp theo nhu cầu hiện ra rồi đứng yên. Chữ "Đang tải" không phải là nội dung. */

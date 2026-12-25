@@ -1,7 +1,6 @@
-import { createHash } from 'node:crypto';
 import { SELECTORS } from '../adapters/shell.mjs';
 import { newPage, runPool } from '../lib/browser.mjs';
-import { blend, contrast, decodePng, dominantColor, fromHex, toHex } from '../lib/png.mjs';
+import { blend, blockMeans, sameBlocks, contrast, decodePng, dominantColor, fromHex, toHex } from '../lib/png.mjs';
 import { selected, selectsPart } from '../lib/select.mjs';
 import { MIN_CONTRAST, PALETTE, THEMES } from '../lib/standards.mjs';
 import { auditItems, walkApp } from '../lib/walk.mjs';
@@ -58,7 +57,7 @@ export async function runTheme(run) {
     measured[`${part}@${theme}`] = (measured[`${part}@${theme}`] ?? 0) + 1;
 
     const byItem = signatures.get(item) ?? {};
-    byItem[theme] = createHash('sha1').update(shot).update(JSON.stringify(inks.map((ink) => ink.rgb))).digest('hex');
+    byItem[theme] = { blocks: blockMeans(image), inks: JSON.stringify(inks.map((ink) => ink.rgb)) };
     signatures.set(item, byItem);
 
     if (part !== 'primitive') role(part, 'background', theme, dominantColor(image, edgeOf(await figureBox(root, part, image)), 4000) ?? [0, 0, 0]);
@@ -109,7 +108,7 @@ export async function runTheme(run) {
 
   for (const [item, byTheme] of signatures) {
     for (const [i, theme] of THEMES.entries()) {
-      const twin = THEMES.slice(0, i).find((other) => byTheme[other] && byTheme[other] === byTheme[theme]);
+      const twin = THEMES.slice(0, i).find((other) => byTheme[other] && byTheme[theme] && byTheme[other].inks === byTheme[theme].inks && sameBlocks(byTheme[other].blocks, byTheme[theme].blocks));
       if (twin) findings.push({ studio, item, check: 'same-image', at: theme, detail: `ảnh và màu chữ trùng hệt theme ${twin}` });
     }
   }

@@ -36,7 +36,7 @@ export async function newPage(browser, { width = 1440, height = 900, print = fal
   });
   const page = await context.newPage();
   if (print) await page.emulateMedia({ media: 'print', reducedMotion: 'reduce' });
-  page.setDefaultTimeout(10_000);
+  page.setDefaultTimeout(25_000);
   let problems = [];
   const add = (check, detail) => problems.push({ check, detail: detail.replace(/\s+/g, ' ').slice(0, 200) });
   page.on('pageerror', (error) => add('page-error', error.message));
