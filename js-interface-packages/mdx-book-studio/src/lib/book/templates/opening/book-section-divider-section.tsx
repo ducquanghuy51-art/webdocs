@@ -1,5 +1,5 @@
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookSectionDividerSectionProps extends BookSectionTemplateBaseProps {
@@ -12,14 +12,12 @@ export function BookSectionDividerSection(props: BookSectionDividerSectionProps)
   const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
   const num = props.sectionNumber ?? "02";
   return (
-    <BookSectionScaffold
-      purpose="section-divider"
-      groupTag="OPENING · 03"
-      defaultEyebrow={`Phần ${num}`}
-      defaultTitle="Bất biến Vòng lặp & Bảo toàn Trạng thái"
-      title={title}
+    <BookTemplateFrame
+      id="section-divider"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? `Phần ${num}`}
+      title={title ?? "Bất biến Vòng lặp & Bảo toàn Trạng thái"}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -41,6 +39,6 @@ export function BookSectionDividerSection(props: BookSectionDividerSectionProps)
         </p>
       </div>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

@@ -21,7 +21,7 @@ import {
 import {
   SvgLatex,
   ParticleField,
-  CalloutBox,
+  VideoCallout,
   Latex,
   TiltCard3D,
   PulseWave,
@@ -320,9 +320,9 @@ export const VideoThemeProviderDemo: React.FC = () => (
   }}
           >
             <VideoStepBadge step={i + 1} label={card.label} description={card.desc} size={52} />
-            <CalloutBox label={`radius.md: ${card.preset.radius.md}px · stroke.emphasis: ${card.preset.stroke.emphasis}px`}>
+            <VideoCallout title={`radius.md: ${card.preset.radius.md}px · stroke.emphasis: ${card.preset.stroke.emphasis}px`}>
               <Latex latex={card.latex} fontSize={30} />
-            </CalloutBox>
+            </VideoCallout>
           </div>
         </VideoThemeProvider>
       ))}

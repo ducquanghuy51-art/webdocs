@@ -1,2 +1,3 @@
 export { CollisionTrackView } from './view.js';
-export type { CollisionBody, CollisionTrackViewProps } from './types.js';
+export { collisionTrackProfile } from './catalog.js';
+export type { CollisionBody, CollisionTrackData, CollisionTrackViewProps } from './types.js';

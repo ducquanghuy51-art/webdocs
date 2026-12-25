@@ -95,7 +95,7 @@ const HsgCarnotScene: React.FC = () => {
   return (
     <SplitFrame
       ratio={[1.2, 1]}
-      left={
+      primary={
         <Fade inFrames={12}>
           <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa định lý Carnot bằng fastgeo">
             <GeoPolygon triangle={model.triABC} stroke={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={4} durationFrames={22} />
@@ -114,7 +114,7 @@ const HsgCarnotScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      right={
+      secondary={
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={21} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>

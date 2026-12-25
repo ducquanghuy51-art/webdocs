@@ -8,6 +8,7 @@ import type {
   VideoSceneTemplateBaseProps,
   VideoTemplateRegistryEntry,
 } from './shared/video-template-helpers';
+import { withSample } from './shared/withSample';
 import {
   VideoLessonIntroScene,
   VideoAgendaRoadmapScene,
@@ -15,6 +16,7 @@ import {
   VideoNarrativeHookScene,
 } from './opening';
 import {
+  conceptDefinitionProfile,
   VideoConceptDefinitionScene,
   VideoIntuitionAnalogyScene,
   VideoKeyTakeawayQuoteScene,
@@ -69,7 +71,7 @@ const SCENE_COMPONENT_BY_PURPOSE: Record<
   },
   'concept-definition': {
     componentName: 'VideoConceptDefinitionScene',
-    component: VideoConceptDefinitionScene,
+    component: withSample(VideoConceptDefinitionScene, conceptDefinitionProfile),
   },
   'intuition-analogy': {
     componentName: 'VideoIntuitionAnalogyScene',

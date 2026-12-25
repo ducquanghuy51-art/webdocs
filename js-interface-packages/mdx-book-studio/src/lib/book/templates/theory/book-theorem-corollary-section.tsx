@@ -1,7 +1,7 @@
 import { CANONICAL_TEMPLATE_SAMPLES } from "@webdocs/domain-visuals/templates";
 import { BookRichMathText } from "../../../primitives/typography/index.ts";
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookTheoremCorollarySectionProps extends BookSectionTemplateBaseProps {
@@ -18,15 +18,12 @@ export function BookTheoremCorollarySection(props: BookTheoremCorollarySectionPr
   const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
   const conditions = props.conditions ?? SAMPLE.conditions ?? [];
   return (
-    <BookSectionScaffold
-      purpose="theorem-corollary-edge"
-      groupTag={SAMPLE.groupTag}
-      archetype="theorem"
-      defaultEyebrow={SAMPLE.defaultEyebrow}
-      defaultTitle={SAMPLE.defaultTitle}
-      title={title}
+    <BookTemplateFrame
+      id="theorem-corollary-edge"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? SAMPLE.defaultEyebrow}
+      title={title ?? SAMPLE.defaultTitle}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -64,6 +61,6 @@ export function BookTheoremCorollarySection(props: BookTheoremCorollarySectionPr
         </div>
       ) : null}
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

@@ -2,7 +2,7 @@ import { CANONICAL_TEMPLATE_SAMPLES } from "@webdocs/domain-visuals/templates";
 import { BookMoleculeDiagram } from "../../../domains/index.ts";
 import { BookRichMathText } from "../../../primitives/typography/index.ts";
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookChemistryMolecularSectionProps extends BookSectionTemplateBaseProps {
@@ -16,15 +16,12 @@ export function BookChemistryMolecularSection(props: BookChemistryMolecularSecti
   const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
   const formula = props.formula ?? SAMPLE.formulaLatex ?? "";
   return (
-    <BookSectionScaffold
-      purpose="chemistry-molecular"
-      groupTag={SAMPLE.groupTag}
-      archetype="split"
-      defaultEyebrow={SAMPLE.defaultEyebrow}
-      defaultTitle={SAMPLE.defaultTitle}
-      title={title}
+    <BookTemplateFrame
+      id="chemistry-molecular"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? SAMPLE.defaultEyebrow}
+      title={title ?? SAMPLE.defaultTitle}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -57,6 +54,6 @@ export function BookChemistryMolecularSection(props: BookChemistryMolecularSecti
         />
       </div>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

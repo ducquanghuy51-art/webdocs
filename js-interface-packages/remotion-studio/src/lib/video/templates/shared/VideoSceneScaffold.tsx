@@ -249,10 +249,15 @@ export const VideoSceneScaffold: React.FC<VideoSceneScaffoldProps> = ({
       header={headerNode}
       footer={footerNode}
       gap={shellGap}
-      style={{
-        opacity,
-        ...style,
-      }}
+      style={
+        {
+          opacity,
+          // Lề của sân khấu tính vào bề rộng khung, nếu không nội dung bị cắt ở mép phải.
+          boxSizing: 'border-box',
+          '--remotion-ui-font': theme.fonts.body,
+          ...style,
+        } as React.CSSProperties
+      }
     >
       <div
         data-video-scene-purpose={purpose}

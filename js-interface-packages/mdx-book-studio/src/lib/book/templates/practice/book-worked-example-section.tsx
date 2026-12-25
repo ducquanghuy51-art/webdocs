@@ -1,5 +1,5 @@
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookWorkedExampleSectionProps extends BookSectionTemplateBaseProps {
@@ -11,14 +11,12 @@ export function BookWorkedExampleSection(props: BookWorkedExampleSectionProps) {
   const theme = useBookTheme();
   const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
   return (
-    <BookSectionScaffold
-      purpose="worked-example"
-      groupTag="PRACTICE · 03"
-      defaultEyebrow="Ví dụ Minh họa"
-      defaultTitle="Đánh giá Độ tin cậy Xét nghiệm bằng Định lý Bayes"
-      title={title}
+    <BookTemplateFrame
+      id="worked-example"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? "Ví dụ Minh họa"}
+      title={title ?? "Đánh giá Độ tin cậy Xét nghiệm bằng Định lý Bayes"}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -36,6 +34,6 @@ export function BookWorkedExampleSection(props: BookWorkedExampleSectionProps) {
         </p>
       </details>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

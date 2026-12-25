@@ -4,3 +4,4 @@ export { BookKeyTakeawayQuoteSection, type BookKeyTakeawayQuoteSectionProps } fr
 export { BookTheoremProofSection, type BookTheoremProofSectionProps } from "./book-theorem-proof-section.tsx";
 export { BookTheoremCorollarySection, type BookTheoremCorollarySectionProps } from "./book-theorem-corollary-section.tsx";
 export { BookPropertyAxiomsSection, type BookPropertyAxiomsSectionProps, type BookPropertyAxiomItem } from "./book-property-axioms-section.tsx";
+export { bookConceptDefinitionProfile } from "./book-concept-definition-profile.ts";

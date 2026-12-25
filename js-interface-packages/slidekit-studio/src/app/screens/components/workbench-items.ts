@@ -1,23 +1,29 @@
 import type { DomainCatalogItem } from '@webdocs/domain-visuals/catalog';
-import { COMPUTE_VISUAL_CONTRACT } from '@webdocs/domain-visuals/schemas';
-import type { ComponentSlotId, StudioSyncTier, StudioWorkbenchItem } from '@webdocs/studio-shell';
+import { CORE_PRIMITIVES, LAYOUT_GROUPS, LAYOUT_GROUP_IDS } from '@webdocs/domain-visuals/contracts';
+import { FILTER_CATALOGS, matchesQuery, type ComponentSlotId, type StudioWorkbenchItem } from '@webdocs/studio-shell';
 import { PRIMITIVE_REGISTRY } from '../../../lib/primitives/shared/registry';
-import { SLIDE_CORE_SPECS, SLIDE_LAYOUT_SPECS } from './workbench-specs';
+import type { PrimitiveRegistryEntry } from '../../../lib/primitives/shared/types';
+import { SLIDE_COMPUTE_SPECS, SLIDE_CORE_SPECS, SLIDE_LAYOUT_SPECS } from './workbench-specs';
 
-const SYNCED_SLIDE_PRIMITIVE_IDS = new Set([
-  'equation-derivation',
-  'code-block',
-  'callout-box',
-  'before-after-compare',
-  'footnote-reference-bar',
-  'quote-pull-block',
-]);
+type CoreSpec = (typeof CORE_PRIMITIVES)[keyof typeof CORE_PRIMITIVES];
 
-function getSlidePrimitiveSyncTier(category: string, id: string): StudioSyncTier {
-  if (category === 'diagrams' || SYNCED_SLIDE_PRIMITIVE_IDS.has(id)) {
-    return 'synced-100';
-  }
-  return 'studio-native';
+/** Khối trùng tên gốc với hợp đồng là khối lõi; còn lại là đặc thù của SlideKit. */
+function coreSpec(componentName: string): CoreSpec | undefined {
+  return (CORE_PRIMITIVES as Readonly<Record<string, CoreSpec>>)[componentName.replace(/^Slide/, '')];
+}
+
+export function primitiveGroup(componentName: string): string {
+  return coreSpec(componentName)?.group ?? 'native';
+}
+
+/** Gợi ý khối nên dùng thay, cho những khối trùng việc với hình chuyên ngành hoặc bố cục. */
+function primitiveNote({ componentName, category }: PrimitiveRegistryEntry<any>): string | undefined {
+  if (category === 'data') return 'Với dữ liệu thống kê, ưu tiên các hình Slide*Chart ở Hình chuyên ngành, nhóm Thống kê.';
+  if (componentName === 'DiffCodeBlock' || componentName === 'TerminalBlock')
+    return 'Xem thêm SlideCodeWindow và SlideCodeDiff ở Hình chuyên ngành, nhóm Lập trình.';
+  if (componentName === 'BentoShowcaseGrid') return 'Cho bố cục chuẩn, ưu tiên GridSlideLayout ở Bố cục.';
+  if (componentName === 'MarginaliaLayout') return 'Cho bố cục chuẩn, ưu tiên FocusSlideLayout ở Bố cục.';
+  return undefined;
 }
 
 export interface WorkbenchItemFilters {
@@ -27,7 +33,7 @@ export interface WorkbenchItemFilters {
   readonly query: string;
 }
 
-/** Danh sách thẻ của một ngăn Components, chỉ dùng metadata. */
+/** Danh sách thẻ của một ngăn thành phần, chỉ dùng metadata. */
 export function buildWorkbenchItems({
   componentSlot,
   domainItems,
@@ -40,106 +46,53 @@ export function buildWorkbenchItems({
       name: `Slide${d.baseName}`,
       title: d.titleVi,
       description: d.descriptionVi,
+      group: d.domain,
       categoryLabel: d.domainLabelVi,
       badges: d.computePackages,
-      syncTier: 'synced-100',
-      syncNote: `Đồng bộ 1-1 với Video${d.baseName} & Book${d.baseName} qua @webdocs/domain-visuals.`,
     }));
   }
   if (componentSlot === 'primitives') {
-    const formatCat = (cat: string) => cat.charAt(0).toUpperCase() + cat.slice(1);
-    const q = query.trim().toLowerCase();
-    return PRIMITIVE_REGISTRY.filter((p) => {
-      if (primitiveFilter !== 'all' && p.category !== primitiveFilter) return false;
-      if (!q) return true;
-      return (
-        p.componentName.toLowerCase().includes(q) ||
-        p.title.toLowerCase().includes(q) ||
-        p.summary.toLowerCase().includes(q)
-      );
-    }).map((p) => {
-      const syncTier = getSlidePrimitiveSyncTier(p.category, p.id);
-      const isChoreo = /step|magic|signature|motion|transition/i.test(`${p.category} ${p.id} ${p.componentName}`);
-      const isLayoutVariant =
-        p.componentName === 'BentoShowcaseGrid' || p.componentName === 'MarginaliaLayout';
-      const isCompound =
-        p.componentName === 'ArchitectureNodeCanvas' || p.componentName === 'LiveFormulaInspector';
-      const isChartCompat = p.category === 'data';
-      const isCodeCompat =
-        p.componentName === 'DiffCodeBlock' || p.componentName === 'TerminalBlock';
-      const categoryLabel = isLayoutVariant
-        ? 'Layout Variant'
-        : isCompound
-          ? 'Compound'
-          : formatCat(p.category);
-      const syncNote = isLayoutVariant
-        ? `Biến thể trình chiếu mở rộng — ưu tiên dùng ${p.componentName === 'BentoShowcaseGrid' ? 'GridSlideLayout' : 'FocusSlideLayout'} ở ngăn Layouts cho bố cục chuẩn.`
-        : isCompound
-          ? 'Thành phần tổ hợp đặc thù trình chiếu SlideKit (Compound Signature).'
-          : isChartCompat
-            ? 'Bản biểu đồ trình chiếu đặc thù SlideKit — với dữ liệu thống kê chuẩn đa studio, ưu tiên dùng Slide*Chart ở ngăn Domains → Charts.'
-            : isCodeCompat
-              ? 'Khối mã nguồn mở rộng của SlideKit — bản đồng bộ đa studio là SlideCodeWindow / SlideCodeDiff ở ngăn Domains → Code.'
-              : p.componentName === 'MathBlock'
-                ? 'Bản công thức trình chiếu SlideKit (có đánh số phương trình) — bản chuẩn đa studio là SlideRichMathText.'
-                : p.componentName === 'EquationDerivation'
-                  ? 'Chuỗi biến đổi bước SlideKit (đồng bộ StepContext) — bản chuẩn đa studio là SlideEquationDerivation.'
-                  : syncTier === 'synced-100'
-                    ? 'Thành phần học thuật lõi đồng bộ trên cả 3 studio.'
-                    : isChoreo
-                      ? 'Thành phần đặc thù trình chiếu SlideKit (Step / Magic Move / Signature).'
-                      : 'Thành phần nguyên tử mở rộng đặc thù của SlideKit.';
+    return PRIMITIVE_REGISTRY.map((entry) => {
+      const group = primitiveGroup(entry.componentName);
       return {
-        id: p.id,
-        name: p.componentName,
-        title: p.title,
-        description: p.summary,
-        categoryLabel,
-        syncTier,
-        syncNote,
+        id: entry.id,
+        name: entry.componentName,
+        title: coreSpec(entry.componentName)?.labelVi ?? entry.title,
+        description: entry.summary,
+        group,
+        categoryLabel: FILTER_CATALOGS.primitives.find((item) => item.id === group)!.labelVi,
+        syncNote: primitiveNote(entry),
       };
-    });
+    }).filter(
+      (item) =>
+        (primitiveFilter === 'all' || item.group === primitiveFilter) &&
+        matchesQuery(query, [item.name, item.title, item.description]),
+    );
   }
   if (componentSlot === 'layouts') {
-    return SLIDE_LAYOUT_SPECS.map((l) => ({
-      id: l.id,
-      name: l.id,
-      title: l.titleVi,
-      description: l.desc,
-      categoryLabel: 'Layouts',
-      syncTier: 'synced-100',
-      syncNote: '5 khung bố cục chuẩn đồng bộ trên cả 3 studio.',
+    return LAYOUT_GROUP_IDS.map((group) => ({
+      id: SLIDE_LAYOUT_SPECS[group].id,
+      name: SLIDE_LAYOUT_SPECS[group].id,
+      title: LAYOUT_GROUPS[group].labelVi,
+      description: SLIDE_LAYOUT_SPECS[group].desc,
+      group,
+      categoryLabel: 'Bố cục',
     }));
   }
   if (componentSlot === 'compute') {
-    return [
-      {
-        id: 'FastSceneView',
-        name: 'FastSceneView',
-        title: 'FastSceneView (js-compute)',
-        description: `Render SceneIR từ 12 gói js-compute (Hợp đồng v${COMPUTE_VISUAL_CONTRACT.version}).`,
-        categoryLabel: 'Compute',
-        syncTier: 'synced-100',
-        syncNote: 'Cầu nối chuẩn @webdocs/scene-renderer trên cả 3 studio.',
-      },
-      {
-        id: 'FastTableView',
-        name: 'FastTableView',
-        title: 'FastTableView (faststats)',
-        description: 'Render bảng số liệu từ faststats / js-compute theo chuẩn slide.',
-        categoryLabel: 'Compute',
-        syncTier: 'synced-100',
-        syncNote: 'Cầu nối bảng số liệu chuẩn trên cả 3 studio.',
-      },
-    ];
+    return SLIDE_COMPUTE_SPECS.map((spec) => ({
+      id: spec.id,
+      name: spec.id,
+      title: spec.title,
+      description: spec.desc,
+      categoryLabel: 'Tính toán',
+    }));
   }
-  return SLIDE_CORE_SPECS.map((c) => ({
-    id: c.id,
-    name: c.id,
-    title: c.id,
-    description: c.desc,
-    categoryLabel: 'Core',
-    syncTier: 'core-infra',
-    syncNote: 'Hạ tầng runtime & tokens nội bộ SlideKit.',
+  return SLIDE_CORE_SPECS.map((spec) => ({
+    id: spec.id,
+    name: spec.id,
+    title: spec.id,
+    description: spec.desc,
+    categoryLabel: 'Lõi vận hành',
   }));
 }

@@ -40,7 +40,7 @@ export const DefiniteIntegral: React.FC = () => {
       <Sequence from={60} durationInFrames={120}>
         <SplitFrame
           ratio={[1.35, 1]}
-          left={
+          primary={
             <Fade inFrames={12}>
               <CalcCoordinatePlane
                 xDomain={[-0.3, 2.4]}
@@ -68,7 +68,7 @@ export const DefiniteIntegral: React.FC = () => {
               </CalcCoordinatePlane>
             </Fade>
           }
-          right={
+          secondary={
             <AlgFormulaReveal
               caption={
                 <>

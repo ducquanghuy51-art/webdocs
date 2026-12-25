@@ -156,7 +156,7 @@ import {
   SplitFrame,
 } from '@lib/general';
 import {
-  CalloutBox,
+  VideoCallout,
   TitleCard,
   type TitleCardVariant,
 } from '@lib/primitives';
@@ -305,7 +305,7 @@ const renderFullShowcaseTree = () => (
       </Fade>
 
       <SplitFrame
-        left={
+        primary={
           <BarChart
             data={[
               {label: 'Q1', value: 42},
@@ -313,7 +313,7 @@ const renderFullShowcaseTree = () => (
             ]}
           />
         }
-        right={
+        secondary={
           <LineChart
             series={[
               {
@@ -431,9 +431,9 @@ const renderFullShowcaseTree = () => (
 
       <VideoLowerThird heading="Section 1" subheading="Overview" />
       <VideoStepBadge step={1} label="Setup" description="Verify step badge" />
-      <CalloutBox label="Note">
+      <VideoCallout title="Note">
         <Latex latex="\int_0^2 x^2\,dx = \frac{8}{3}" />
-      </CalloutBox>
+      </VideoCallout>
 
       <CalcCoordinatePlane xDomain={[-1, 3]} yDomain={[-1, 5]}>
         <CalcHalfPlaneRegion a={1} b={1} c={3} operator="<=" shadeTarget="excluded" />
@@ -1090,7 +1090,7 @@ describe('P0 Vietnamese THPT & HSG Math Contracts', () => {
           <Latex latex="a + b" fontSize="inherit" />
           <Latex latex="\int x\,dx" displayMode fontSize={50} />
           <TitleCard title="ỨNG DỤNG ĐẠO HÀM" />
-          <CalloutBox label="Lưu ý">Nội dung</CalloutBox>
+          <VideoCallout title="Lưu ý">Nội dung</VideoCallout>
           <ChemEnergyProfile
             reactantEnergy={30}
             activationPeak={80}
@@ -1109,8 +1109,8 @@ describe('P0 Vietnamese THPT & HSG Math Contracts', () => {
     // TitleCard uses textSizes.display=120 and lineHeight=1.18
     expect(html).toContain('font-size:120px');
     expect(html).toContain('line-height:1.18');
-    // CalloutBox body uses textSizes.body * 1.071 ~= 43px
-    expect(html).toContain('font-size:43px');
+    // VideoCallout dùng đúng textSizes.body
+    expect(html).toContain('font-size:40px');
     // ChemEnergyProfile renders localized Vietnamese text labels via SVG text without KaTeX wrapping
     expect(html).toContain('Năng lượng thế');
     expect(html).toContain('Chất tham gia');
@@ -3212,7 +3212,7 @@ describe('Phase F2: Multi-Aspect StageContext, Safe Zones, Layout Tokens, Preset
         <VideoStageLayout safeArea="broadcast-title" showSafeGuides>
           <StageProbe mode="landscape" />
           <VideoSafeAreaBox>
-            <SplitFrame left={<span>L</span>} right={<span>R</span>} />
+            <SplitFrame primary={<span>L</span>} secondary={<span>R</span>} />
           </VideoSafeAreaBox>
         </VideoStageLayout>
       </StaticFrameProvider>
@@ -3223,7 +3223,7 @@ describe('Phase F2: Multi-Aspect StageContext, Safe Zones, Layout Tokens, Preset
         <VideoStageLayout safeArea="social-vertical" showSafeGuides>
           <StageProbe mode="portrait" />
           <VideoSafeAreaBox>
-            <SplitFrame left={<span>L</span>} right={<span>R</span>} />
+            <SplitFrame primary={<span>L</span>} secondary={<span>R</span>} />
           </VideoSafeAreaBox>
         </VideoStageLayout>
       </StaticFrameProvider>
@@ -3257,7 +3257,7 @@ describe('Phase F2: Multi-Aspect StageContext, Safe Zones, Layout Tokens, Preset
       <StaticFrameProvider frame={60} width={1080} height={1080} fps={30}>
         <VideoStageLayout safeArea="broadcast-action">
           <SquareProbe />
-          <SplitFrame direction="column" respectSafeArea left={<span>A</span>} right={<span>B</span>} />
+          <SplitFrame direction="column" respectSafeArea primary={<span>A</span>} secondary={<span>B</span>} />
         </VideoStageLayout>
       </StaticFrameProvider>
     );
@@ -3300,9 +3300,12 @@ describe('Phase F2: Multi-Aspect StageContext, Safe Zones, Layout Tokens, Preset
     const calloutHtml = renderToStaticMarkup(
       <StaticFrameProvider frame={60} fps={30}>
         <VideoThemeProvider theme="editorial">
-          <CalloutBox label="Proof">
+          <VideoCallout title="Proof">
+            <span>Layout token stroke</span>
+          </VideoCallout>
+          <VideoCallout title="Proof" variant="subtle">
             <span>Layout token radius</span>
-          </CalloutBox>
+          </VideoCallout>
           <SpotlightMask targets={[{atFrame: 0, x: 400, y: 300, width: 220, height: 120}]} />
           <HighlighterSweep variant="underline">
             <span>Layout token stroke</span>
@@ -5054,9 +5057,9 @@ describe('Phase L1: layoutMath, TitleCard v2 & SplitFrame v2', () => {
     });
     expect(intrinsicPortrait.isHorizontal).toBe(false);
     expect(intrinsicPortrait.verticalSizing).toBe('intrinsic');
-    expect(intrinsicPortrait.leftFlex).toBe('0 0 auto');
-    expect(intrinsicPortrait.rightFlex).toBe('0 0 auto');
-    expect(intrinsicPortrait.paneOrder).toEqual(['right', 'left']);
+    expect(intrinsicPortrait.primaryFlex).toBe('0 0 auto');
+    expect(intrinsicPortrait.secondaryFlex).toBe('0 0 auto');
+    expect(intrinsicPortrait.paneOrder).toEqual(['secondary', 'primary']);
 
     const weightedPortrait = computeSplitLayoutMetrics({
       width: 1080,
@@ -5065,8 +5068,8 @@ describe('Phase L1: layoutMath, TitleCard v2 & SplitFrame v2', () => {
       portraitRatio: [1.5, 1],
     });
     expect(weightedPortrait.verticalSizing).toBe('weighted');
-    expect(weightedPortrait.leftFlex).toBe(1.5);
-    expect(weightedPortrait.rightFlex).toBe(1);
+    expect(weightedPortrait.primaryFlex).toBe(1.5);
+    expect(weightedPortrait.secondaryFlex).toBe(1);
 
     const bentoPortrait = resolveBentoGridLayout({
       itemCount: 3,
@@ -5155,10 +5158,10 @@ describe('Phase L1: layoutMath, TitleCard v2 & SplitFrame v2', () => {
               footer={<div data-test="ftr">Slide Footer</div>}
               divider="gradient"
               paneSurface="glass"
-              animatePanes
+              animate
               swapOnPortrait
-              left={<div data-test="left-pane">Left Visual</div>}
-              right={<div data-test="right-pane">Right Text</div>}
+              primary={<div data-test="left-pane">Left Visual</div>}
+              secondary={<div data-test="right-pane">Right Text</div>}
             />
           </VideoStageLayout>
         </StaticFrameProvider>
@@ -5166,7 +5169,7 @@ describe('Phase L1: layoutMath, TitleCard v2 & SplitFrame v2', () => {
     );
 
     expect(landscapeHtml).toContain('data-split-direction="row"');
-    expect(landscapeHtml).toContain('data-split-order="left,right"');
+    expect(landscapeHtml).toContain('data-split-order="primary,secondary"');
     expect(landscapeHtml).toContain('data-split-divider="gradient"');
     expect(landscapeHtml).toContain('data-glass-surface="md"');
     expect(landscapeHtml).toContain('Slide Header');
@@ -5181,10 +5184,10 @@ describe('Phase L1: layoutMath, TitleCard v2 & SplitFrame v2', () => {
                 divider="hairline"
                 paneSurface="card"
                 swapOnPortrait
-                animatePanes
+                animate
                 respectSafeArea
-                left={<div data-test="left-pane">Visual</div>}
-                right={<div data-test="right-pane">Formula</div>}
+                primary={<div data-test="left-pane">Visual</div>}
+                secondary={<div data-test="right-pane">Formula</div>}
               />
             </VideoStageLayout>
           </StaticFrameProvider>
@@ -5194,7 +5197,7 @@ describe('Phase L1: layoutMath, TitleCard v2 & SplitFrame v2', () => {
 
     expect(portraitSwappedHtml).toContain('data-split-direction="column"');
     expect(portraitSwappedHtml).toContain('data-split-vertical-sizing="intrinsic"');
-    expect(portraitSwappedHtml).toContain('data-split-order="right,left"');
+    expect(portraitSwappedHtml).toContain('data-split-order="secondary,primary"');
     expect(portraitSwappedHtml).toContain('data-split-divider="hairline"');
     expect(portraitSwappedHtml.indexOf('data-test="right-pane"')).toBeLessThan(
       portraitSwappedHtml.indexOf('data-test="left-pane"')
@@ -5212,16 +5215,13 @@ describe('Phase L2: VideoFrame & BentoGridFrame', () => {
           <StaticFrameProvider frame={30} fps={30} width={1920} height={1080}>
             <VideoStageLayout safeArea="broadcast-action">
               <VideoFrame
-                kicker="PHẦN 3 · VẬT LÝ"
-                title="Dao động điều hòa"
-                subtitle="Phương trình li độ theo thời gian"
+                header="Dao động điều hòa"
                 step={3}
                 slideNumber={3}
                 totalSlides={6}
                 showProgressBar
                 backdropPreset="topographic-zen"
-                footerLeft="Vật lý 11"
-                footerRight="30 fps"
+                footer="Vật lý 11"
               >
                 <div data-slide-child="ok">Body Content</div>
               </VideoFrame>
@@ -5248,20 +5248,17 @@ describe('Phase L2: VideoFrame & BentoGridFrame', () => {
         rowSpan: 2,
         eyebrow: 'CHÍNH',
         title: 'Khối chính',
-        surface: 'glass' as const,
         content: <span>Main visual</span>,
         footer: 'Footer note',
       },
       {
         id: 'side-1',
         title: 'Thẻ phụ 1',
-        surface: 'card' as const,
         content: <span>Card 1</span>,
       },
       {
         id: 'side-2',
         title: 'Thẻ phụ 2',
-        surface: 'outline' as const,
         content: <span>Card 2</span>,
       },
     ];
@@ -5270,7 +5267,7 @@ describe('Phase L2: VideoFrame & BentoGridFrame', () => {
       <VideoThemeProvider theme={VIDEO_THEMES.modern}>
         <StaticFrameProvider frame={30} fps={30} width={1920} height={1080}>
           <VideoStageLayout>
-            <BentoGridFrame columns={3} items={sampleItems} />
+            <BentoGridFrame columns={3} items={sampleItems} itemSurface={{'hero-cell': 'glass', 'side-2': 'outline'}} />
           </VideoStageLayout>
         </StaticFrameProvider>
       </VideoThemeProvider>
@@ -5284,7 +5281,7 @@ describe('Phase L2: VideoFrame & BentoGridFrame', () => {
       <VideoThemeProvider theme={VIDEO_THEMES.editorial}>
         <StaticFrameProvider frame={30} fps={30} width={1080} height={1080}>
           <VideoStageLayout>
-            <BentoGridFrame columns={3} items={sampleItems} />
+            <BentoGridFrame columns={3} items={sampleItems} itemSurface={{'hero-cell': 'glass', 'side-2': 'outline'}} />
           </VideoStageLayout>
         </StaticFrameProvider>
       </VideoThemeProvider>
@@ -5297,7 +5294,7 @@ describe('Phase L2: VideoFrame & BentoGridFrame', () => {
         <RenderCapabilitiesProvider reducedMotion>
           <StaticFrameProvider frame={0} fps={30} width={1080} height={1920}>
             <VideoStageLayout safeArea="social-vertical">
-              <BentoGridFrame columns={3} items={sampleItems} respectSafeArea />
+              <BentoGridFrame columns={3} items={sampleItems} itemSurface={{'hero-cell': 'glass', 'side-2': 'outline'}} respectSafeArea />
             </VideoStageLayout>
           </StaticFrameProvider>
         </RenderCapabilitiesProvider>
@@ -5314,26 +5311,23 @@ describe('Phase L3: ComparisonFrame, FocusInsetFrame & Full Layout Frames Matrix
   it('renders ComparisonFrame across 2-3 semantic columns and flips arrow connector from horizontal (→) on 16:9 to vertical (↓) on 9:16', () => {
     const columns = [
       {
-        id: 'col-a',
         badge: 'CÁCH CŨ',
         title: 'Phương pháp Cổ điển',
-        tone: 'negative' as const,
+        tone: 'danger' as const,
         content: <span>O(n^2)</span>,
         summary: 'Chậm với dữ liệu lớn',
       },
       {
-        id: 'col-b',
         badge: 'TỐI ƯU',
         title: 'Chia để trị',
-        tone: 'positive' as const,
+        tone: 'success' as const,
         content: <span>O(n log n)</span>,
         summary: 'Nhanh gấp nhiều lần',
       },
       {
-        id: 'col-c',
         badge: 'ĐẶC BIỆT',
         title: 'Tuyến tính',
-        tone: 'accent' as const,
+        tone: 'info' as const,
         content: <span>O(n)</span>,
       },
     ];
@@ -5342,7 +5336,13 @@ describe('Phase L3: ComparisonFrame, FocusInsetFrame & Full Layout Frames Matrix
       <VideoThemeProvider theme={VIDEO_THEMES.modern}>
         <StaticFrameProvider frame={36} fps={30} width={1920} height={1080}>
           <VideoStageLayout>
-            <ComparisonFrame columns={columns} connector="arrow" surface="glass" />
+            <ComparisonFrame
+              left={columns[0]}
+              right={columns[1]}
+              others={columns.slice(2)}
+              connector="arrow"
+              columnSurface="glass"
+            />
           </VideoStageLayout>
         </StaticFrameProvider>
       </VideoThemeProvider>
@@ -5361,9 +5361,10 @@ describe('Phase L3: ComparisonFrame, FocusInsetFrame & Full Layout Frames Matrix
           <StaticFrameProvider frame={0} fps={30} width={1080} height={1920}>
             <VideoStageLayout safeArea="social-vertical">
               <ComparisonFrame
-                columns={columns.slice(0, 2)}
+                left={columns[0]}
+                right={columns[1]}
                 connector="arrow"
-                surface="card"
+                columnSurface="card"
                 respectSafeArea
               />
             </VideoStageLayout>
@@ -5384,10 +5385,10 @@ describe('Phase L3: ComparisonFrame, FocusInsetFrame & Full Layout Frames Matrix
           <VideoStageLayout safeArea="broadcast-action">
             <FocusInsetFrame
               mode="marginalia"
-              marginaliaSide="left"
-              insetTitle="Ghi chú Tufte"
-              primary={<div data-test="primary-stage">Primary Graph</div>}
-              inset={<div data-test="rail-note">Marginalia Note</div>}
+              side="left"
+              asideTitle="Ghi chú Tufte"
+              focus={<div data-test="primary-stage">Primary Graph</div>}
+              aside={<div data-test="rail-note">Marginalia Note</div>}
             />
           </VideoStageLayout>
         </StaticFrameProvider>
@@ -5396,7 +5397,7 @@ describe('Phase L3: ComparisonFrame, FocusInsetFrame & Full Layout Frames Matrix
 
     expect(marginaliaLandscape).toContain('data-focus-mode="marginalia"');
     expect(marginaliaLandscape).toContain('data-focus-direction="row"');
-    expect(marginaliaLandscape).toContain('data-focus-marginalia-side="left"');
+    expect(marginaliaLandscape).toContain('data-focus-side="left"');
     expect(marginaliaLandscape.indexOf('data-test="rail-note"')).toBeLessThan(
       marginaliaLandscape.indexOf('data-test="primary-stage"')
     );
@@ -5407,9 +5408,9 @@ describe('Phase L3: ComparisonFrame, FocusInsetFrame & Full Layout Frames Matrix
           <VideoStageLayout safeArea="social-vertical">
             <FocusInsetFrame
               mode="marginalia"
-              marginaliaSide="left"
-              primary={<div data-test="primary-stage">Primary Graph</div>}
-              inset={<div data-test="rail-note">Marginalia Note</div>}
+              side="left"
+              focus={<div data-test="primary-stage">Primary Graph</div>}
+              aside={<div data-test="rail-note">Marginalia Note</div>}
             />
           </VideoStageLayout>
         </StaticFrameProvider>
@@ -5428,10 +5429,10 @@ describe('Phase L3: ComparisonFrame, FocusInsetFrame & Full Layout Frames Matrix
               mode="pip"
               pipCorner="bottom-right"
               pipMarginPx={28}
-              insetSurface="glass"
-              insetTitle="Live Formula"
-              primary={<div>Full Bleed Simulation</div>}
-              inset={<Latex latex="E = mc^2" fontSize={28} />}
+              asideSurface="glass"
+              asideTitle="Live Formula"
+              focus={<div>Full Bleed Simulation</div>}
+              aside={<Latex latex="E = mc^2" fontSize={28} />}
             />
           </VideoStageLayout>
         </StaticFrameProvider>
@@ -5458,8 +5459,8 @@ describe('Phase L3: ComparisonFrame, FocusInsetFrame & Full Layout Frames Matrix
             <StaticFrameProvider frame={18} fps={30} width={1920} height={1080}>
               <VideoStageLayout safeArea="broadcast-action">
                 <TitleCard variant="chapter" chapterNumber={1} title="Layout Matrix" />
-                <SplitFrame divider="gradient" paneSurface="subtle" left={<span>L</span>} right={<span>R</span>} />
-                <VideoFrame kicker="TEST" title="Slide" slideNumber={1} totalSlides={4}>
+                <SplitFrame divider="gradient" paneSurface="subtle" primary={<span>L</span>} secondary={<span>R</span>} />
+                <VideoFrame header="Slide" slideNumber={1} totalSlides={4}>
                   <BentoGridFrame
                     columns={2}
                     items={[
@@ -5469,15 +5470,13 @@ describe('Phase L3: ComparisonFrame, FocusInsetFrame & Full Layout Frames Matrix
                   />
                 </VideoFrame>
                 <ComparisonFrame
-                  columns={[
-                    {id: 'x', title: 'X', tone: 'positive', content: <span>1</span>},
-                    {id: 'y', title: 'Y', tone: 'warning', content: <span>2</span>},
-                  ]}
+                  left={{title: 'X', tone: 'success', content: <span>1</span>}}
+                  right={{title: 'Y', tone: 'warning', content: <span>2</span>}}
                 />
                 <FocusInsetFrame
                   mode="pip"
-                  primary={<span>Primary</span>}
-                  inset={<span>Inset</span>}
+                  focus={<span>Primary</span>}
+                  aside={<span>Inset</span>}
                 />
               </VideoStageLayout>
             </StaticFrameProvider>

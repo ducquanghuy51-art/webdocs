@@ -120,7 +120,7 @@ describe('Component đọc đúng tên của nguồn chung', () => {
       TitleCard: <TitleCard title="Đạo hàm" />,
       SectionHeader: <SectionHeader title="Đạo hàm" />,
       VideoHeading: <VideoHeading>Đạo hàm</VideoHeading>,
-      VideoFrame: <VideoFrame title="Đạo hàm">nội dung</VideoFrame>,
+      VideoFrame: <VideoFrame header="Đạo hàm">nội dung</VideoFrame>,
       VideoSceneScaffold: (
         <VideoSceneScaffold purpose="concept-definition" title="Đạo hàm" defaultTitle="" defaultEyebrow="" groupTag="">
           nội dung

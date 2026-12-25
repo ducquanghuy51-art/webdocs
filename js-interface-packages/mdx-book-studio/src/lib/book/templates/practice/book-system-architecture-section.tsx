@@ -1,5 +1,5 @@
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookSystemArchitectureSectionProps extends BookSectionTemplateBaseProps {
@@ -16,14 +16,12 @@ export function BookSystemArchitectureSection(props: BookSystemArchitectureSecti
     "Back-End: Graph-Coloring Register Allocator (98.4% hit)",
   ];
   return (
-    <BookSectionScaffold
-      purpose="system-architecture"
-      groupTag="PRACTICE · 06"
-      defaultEyebrow="Kiến trúc Hệ thống"
-      defaultTitle="Luồng Biên dịch Đa tầng từ Mã nguồn đến Mã Máy"
-      title={title}
+    <BookTemplateFrame
+      id="system-architecture"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? "Kiến trúc Hệ thống"}
+      title={title ?? "Luồng Biên dịch Đa tầng từ Mã nguồn đến Mã Máy"}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -46,6 +44,6 @@ export function BookSystemArchitectureSection(props: BookSystemArchitectureSecti
         ))}
       </div>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

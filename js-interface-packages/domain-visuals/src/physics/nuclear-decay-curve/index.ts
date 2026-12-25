@@ -1,2 +1,3 @@
 export { NuclearDecayCurveView } from './view.js';
-export type { NuclearDecayCurveViewProps } from './types.js';
+export { nuclearDecayCurveProfile } from './catalog.js';
+export type { NuclearDecayCurveData, NuclearDecayCurveViewProps } from './types.js';
