@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
-import { inkFromColor, inkOnFill } from '../../figure-colors.js';
+import { inkOnFill } from '../../figure-colors.js';
 import { ArrowMarker, SvgFrame, useSvgId } from '../../svg-frame.js';
 import { MathTextLabel } from '../shared/math-text-label.js';
 import { graphCanvasProfile } from './catalog.js';
@@ -43,7 +43,7 @@ const Draw: FC<GraphCanvasData & DomainVisualDrawProps> = (props) => {
                 x={placed.x}
                 y={placed.y}
                 text={weightText(edge.weight!)}
-                fill={edge.emphasis ? inkFromColor(theme, colors.highlight) : colors.textPrimary}
+                fill={colors.textPrimary}
                 haloColor={colors.background}
               />
             ) : null}

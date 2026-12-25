@@ -71,7 +71,7 @@ function layoutAt({ data, hasTitle, latex, width, height }: LayoutInput, labelSi
     }),
   ];
   const taken: Box[] = spots.map(({ x, y }) => ({ x: x - DOT, y: y - DOT, width: DOT * 2, height: DOT * 2 }));
-  const bounds: Box = { x: 6, y: hasTitle ? 36 : 6, width: width - 12, height: height - (hasTitle ? 42 : 12) };
+  const bounds: Box = { x: 6, y: hasTitle ? 44 : 6, width: width - 12, height: height - (hasTitle ? 50 : 12) };
   let clear = true;
   const place = (text: string, spot: Point2D, gap: number, preferredDeg: number) => {
     const box = measureMath(text, labelSize, latex);

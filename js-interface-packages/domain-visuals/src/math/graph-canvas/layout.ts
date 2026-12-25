@@ -47,7 +47,7 @@ function layoutAt({ data, hasTitle, latex, width, height }: LayoutInput, labelSi
   const { nodes, edges } = data;
   const nameWidth = Math.max(...nodes.map(({ id, label }) => measureMath(label ?? id, labelSize, latex).width));
   const radius = Math.max(SMALLEST_RADIUS, labelSize * 0.95, nameWidth / 2 + 5);
-  const top = hasTitle ? 40 : 8;
+  const top = hasTitle ? 44 : 8;
   const inset = radius * 0.6;
   const fit = fitBoundsToViewport(
     nodes,
@@ -78,7 +78,7 @@ function layoutAt({ data, hasTitle, latex, width, height }: LayoutInput, labelSi
 
   const segments: readonly Segment[] = arcs.flatMap(({ samples }) => samples.slice(1).map((spot, i): Segment => [samples[i], spot]));
   const taken: Box[] = spots.map(({ x, y }) => ({ x: x - radius - 1, y: y - radius - 1, width: radius * 2 + 2, height: radius * 2 + 2 }));
-  const bounds: Box = { x: 4, y: hasTitle ? 36 : 4, width: width - 8, height: height - (hasTitle ? 40 : 8) };
+  const bounds: Box = { x: 4, y: hasTitle ? 44 : 4, width: width - 8, height: height - (hasTitle ? 48 : 8) };
   const weights = edges.map(({ weight }, index): PlacedLabel | undefined => {
     if (weight === undefined) return undefined;
     const { along, normal, bend } = arcs[index];
