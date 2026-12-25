@@ -26,8 +26,8 @@ export function BookSectionHeader({
       style={{
         display: "flex",
         flexDirection: "column",
-        gap: "var(--book-space-2, 8px)",
-        maxWidth: "var(--book-measure-max, 65ch)",
+        gap: "var(--theme-space-8)",
+        maxWidth: "var(--theme-measure)",
         ...style,
       }}
     >
@@ -37,7 +37,7 @@ export function BookSectionHeader({
           style={{
             display: "inline-flex",
             alignItems: "center",
-            gap: "var(--book-space-2, 8px)",
+            gap: "var(--theme-space-8)",
           }}
         >
           {stepBadge ? (
@@ -46,8 +46,8 @@ export function BookSectionHeader({
               style={{
                 padding: "2px 10px",
                 borderRadius: 999,
-                background: "var(--book-accent-soft, rgba(29, 78, 216, 0.12))",
-                color: "var(--book-text, inherit)",
+                background: "var(--theme-accent-soft)",
+                color: "var(--theme-text-primary)",
                 fontVariantNumeric: "tabular-nums",
                 fontWeight: 700,
                 fontSize: "0.85em",
@@ -60,7 +60,7 @@ export function BookSectionHeader({
             <span
               data-part="kicker"
               style={{
-                color: "var(--book-accent, #1d4ed8)",
+                color: "var(--theme-accent)",
                 fontWeight: 700,
                 fontSize: "0.85em",
                 letterSpacing: "0.06em",
@@ -76,7 +76,7 @@ export function BookSectionHeader({
         data-part="title"
         style={{
           margin: 0,
-          color: "var(--book-text, inherit)",
+          color: "var(--theme-text-primary)",
           lineHeight: 1.28,
           letterSpacing: "-0.01em",
           textWrap: "balance",
@@ -91,7 +91,7 @@ export function BookSectionHeader({
             width: "4rem",
             height: 3,
             borderRadius: 999,
-            background: "var(--book-accent, #1d4ed8)",
+            background: "var(--theme-accent)",
           }}
         />
       ) : null}
@@ -100,7 +100,7 @@ export function BookSectionHeader({
           data-part="subtitle"
           style={{
             margin: 0,
-            color: "var(--book-muted, inherit)",
+            color: "var(--theme-text-secondary)",
             lineHeight: 1.6,
             textWrap: "pretty",
           }}

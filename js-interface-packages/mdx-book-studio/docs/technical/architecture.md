@@ -104,7 +104,7 @@ mdx-book/
       code-view.tsx     [M1]  hiện đoạn mã
       themes/<tên>/     editorial, modern, blueprint, chalkboard: theme.css, layout.css, blocks.css, navigation.css, book.css viết tay;
                         tokens.css, fonts.css sinh từ `@webdocs/scene-renderer/theme` bằng `npm run themes:css` (xem theme.md)
-      themes/shared-vars.css  tên biến ngắn (`--text`, `--accent`...) trỏ vào `--theme-*`
+      themes/published-figure-colors.css  sáu tên màu mà SVG trong sách đã đăng dùng
       themes/book-theme.tsx [M7] BookTheme: vùng giao diện theo `theme` của cuốn
     server/             [M3]  publish.ts (so mã, đăng, liệt kê, quay lại, kiểm bản đăng; mọi hàm async), store.ts (giao diện nơi lưu + bản thư mục máy), supabase-store.ts (bản Supabase, fetch), open-store.ts (đọc `supabase://`, biến môi trường, file cấu hình), reader-gate.ts (cổng đọc: ép quyền đọc ở mọi lối ra, gồm tìm kiếm; xem reader-gate.md), core/search.ts (tìm kiếm: chuẩn hóa tiếng Việt, chỉ mục, xếp hạng; xem search.md), reader/search.tsx (SearchForm, SearchResults, searchResultHref), reader/simulation-view.tsx (khung mô phỏng `sandbox`), reader/audio-view.tsx, reader/video-view.tsx và video-player.tsx (khung video chỉ dựng khi bấm), compiler/read-audio.ts (kiểm âm thanh theo nội dung), compiler/read-simulation.ts (đọc và kiểm file mô phỏng tự đủ), compiler/bundle-simulation.ts (gom `*.sim.ts` thành HTML bằng esbuild trong tiến trình riêng; mã người soạn không chạy lúc build), prune.ts (dọn bản cũ), source-info.ts (đọc git), index.ts; sau này: quyền đọc, tìm kiếm
     core/published.ts   [M3]  kiểu manifest, con trỏ current.json, hàm danh mục/quyền đọc/số liệu dùng chung

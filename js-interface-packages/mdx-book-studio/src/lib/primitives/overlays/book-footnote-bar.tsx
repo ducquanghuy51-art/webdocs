@@ -22,14 +22,14 @@ export function BookFootnoteBar({
       className={className}
       data-block="book-footnote-bar"
       style={{
-        marginTop: "var(--book-space-5, 24px)",
-        paddingTop: "var(--book-space-3, 12px)",
-        borderTop: "1px solid var(--book-border, rgba(28, 25, 23, 0.18))",
+        marginTop: "var(--theme-space-24)",
+        paddingTop: "var(--theme-space-12)",
+        borderTop: "1px solid var(--theme-border)",
         display: "flex",
         flexDirection: "column",
-        gap: "var(--book-space-2, 8px)",
+        gap: "var(--theme-space-8)",
         fontSize: "0.88em",
-        color: "var(--book-muted, inherit)",
+        color: "var(--theme-text-secondary)",
         ...style,
       }}
     >
@@ -40,7 +40,7 @@ export function BookFootnoteBar({
           style={{
             display: "flex",
             alignItems: "baseline",
-            gap: "var(--book-space-2, 8px)",
+            gap: "var(--theme-space-8)",
             lineHeight: 1.5,
           }}
         >
@@ -49,7 +49,7 @@ export function BookFootnoteBar({
             style={{
               fontWeight: 700,
               fontVariantNumeric: "tabular-nums",
-              color: "var(--book-accent, #1d4ed8)",
+              color: "var(--theme-accent)",
             }}
           >
             [{item.marker}]

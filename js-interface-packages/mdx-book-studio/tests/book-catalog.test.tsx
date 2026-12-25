@@ -81,7 +81,7 @@ describe("Ngăn book/ đối xứng: 4 theme, 26 Book*Section & cấu trúc 5 ti
       expect(html).toContain('data-block="book-section"');
       expect(html).toContain('data-part="section-body"');
       expect(html).toContain('break-inside:avoid');
-      expect(html).toContain('var(--surface,');
+      expect(html).toContain('background-color:var(--theme-surface)');
       expect(html).toContain(spec.labelVi.replace(/&/g, "&amp;"));
     }
   });

@@ -34,11 +34,11 @@ export function BookIntuitionAnalogySection(props: BookIntuitionAnalogySectionPr
           style={{
             padding: 14,
             borderRadius: 8,
-            backgroundColor: `var(--code-bg, ${theme.surfaceElevated})`,
-            border: `1px solid var(--line, ${theme.border})`,
+            backgroundColor: theme.codeBackground,
+            border: `1px solid ${theme.border}`,
           }}
         >
-          <strong style={{ color: `var(--accent, ${theme.accent})`, display: "block", marginBottom: 6 }}>
+          <strong style={{ color: theme.accent, display: "block", marginBottom: 6 }}>
             01 · Trực giác
           </strong>
           <BookRichMathText content={props.analogy ?? SAMPLE.statement ?? ""} />
@@ -49,7 +49,7 @@ export function BookIntuitionAnalogySection(props: BookIntuitionAnalogySectionPr
           annotations={SAMPLE.notations ?? []}
           style={{
             background: theme.accentSoft,
-            borderColor: `var(--line, ${theme.border})`,
+            borderColor: theme.border,
           }}
         />
       </div>

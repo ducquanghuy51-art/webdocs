@@ -36,8 +36,8 @@ export function BookAgendaRoadmapSection(props: BookAgendaRoadmapSectionProps) {
             style={{
               padding: "8px 12px",
               borderRadius: 8,
-              backgroundColor: `var(--code-bg, ${theme.surfaceElevated})`,
-              border: `1px solid var(--line, ${theme.border})`,
+              backgroundColor: theme.codeBackground,
+              border: `1px solid ${theme.border}`,
             }}
           >
             {step}
