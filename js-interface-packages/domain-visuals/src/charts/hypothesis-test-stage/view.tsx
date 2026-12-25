@@ -1,5 +1,4 @@
 import { defineDomainVisualView } from '../../domain-visual-view.js';
-import { inkFromColor } from '../../figure-colors.js';
 import { SvgMathLabel, estimateMathBox } from '../../math-label.js';
 import { SvgFrame } from '../../svg-frame.js';
 import { relativeDensity } from '../shared/distribution.js';
@@ -150,7 +149,7 @@ export const HypothesisTestStageView = defineDomainVisualView<HypothesisTestStag
             x={criticalLabels[index].x}
             y={rect.bottom + 6 + size * 0.7}
             size={size}
-            fill={inkFromColor(theme, regionColor)}
+            fill={colors.tones.warning.ink}
             weight={700}
             font={fonts.mono}
           />
@@ -190,7 +189,7 @@ export const HypothesisTestStageView = defineDomainVisualView<HypothesisTestStag
           y={svgHeight - 10 - (conclusion.length * line) / 2}
           size={size}
           anchor="start"
-          fill={test.rejected ? inkFromColor(theme, regionColor) : colors.textPrimary}
+          fill={test.rejected ? colors.tones.warning.ink : colors.textPrimary}
           weight={700}
         />
       ) : null}
