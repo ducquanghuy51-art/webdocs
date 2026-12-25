@@ -31,6 +31,9 @@ function ForceVectorDrawing({
     y: from.y + (to.y - from.y) * p,
   });
   const label = { theme, latexMode };
+  /** Màu chuỗi đủ tương phản cho chữ thì dùng luôn, không thì dùng màu chữ chính. */
+  const seriesInk = (index: number) =>
+    inkFromColor(theme, colors.series[index]) === colors.series[index] ? colors.series[index] : colors.textPrimary;
   /** Viền chữ trùng màu nền phía sau nhãn. */
   const haloAt = ({ x, y }: { x: number; y: number }) => {
     if (!wedge || x < wedge.foot.x || x > wedge.corner.x || y > wedge.corner.y) return colors.background;
@@ -160,7 +163,7 @@ function ForceVectorDrawing({
               x={spot.x + (grow(layout.arrows[index].from, to).x - to.x)}
               y={spot.y + (grow(layout.arrows[index].from, to).y - to.y)}
               text={text}
-              fill={vector.tone ? colors.tones[vector.tone].ink : inkFromColor(theme, colors.series[index])}
+              fill={vector.tone ? colors.tones[vector.tone].ink : seriesInk(index)}
               part={isForce(vector) ? 'force-label' : 'motion-label'}
               haloColor={haloAt(spot)}
             />
