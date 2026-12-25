@@ -181,17 +181,23 @@ export const FocusInsetFrame: React.FC<FocusInsetFrameProps> = ({
   if (asideNode) {
     const asideRegion = [
       asideSurface === 'none' ? (
-        <div
+        <LayoutReveal
           key="rule"
-          aria-hidden="true"
-          data-focus-rule="true"
-          style={{
-            flexShrink: 0,
-            alignSelf: 'stretch',
-            [isStacked ? 'height' : 'width']: Math.max(1, theme.stroke.axis),
-            background: theme.colors.border,
-          }}
-        />
+          frame={frame}
+          delayFrames={delayFrames + 8}
+          durationFrames={durationFrames}
+          style={{flexShrink: 0, alignSelf: 'stretch'}}
+        >
+          <div
+            aria-hidden="true"
+            data-focus-rule="true"
+            style={{
+              width: isStacked ? '100%' : Math.max(1, theme.stroke.axis),
+              height: isStacked ? Math.max(1, theme.stroke.axis) : '100%',
+              background: theme.colors.border,
+            }}
+          />
+        </LayoutReveal>
       ) : null,
       <div
         key="aside"

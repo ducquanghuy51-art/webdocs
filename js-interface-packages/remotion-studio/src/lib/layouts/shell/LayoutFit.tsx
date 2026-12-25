@@ -1,19 +1,25 @@
-import React, {useLayoutEffect, useRef} from 'react';
-import {MIN_TEXT_PX} from '@lib/core';
+import React, {useInsertionEffect, useLayoutEffect, useRef} from 'react';
+import {MIN_TEXT_PX, useSafeFrame} from '@lib/core';
 import type {LayoutFrame} from './useLayoutFrame';
+import {useRemeasureOnFonts} from './useRemeasureOnFonts';
 
 export interface LayoutFitProps {
-  frame: LayoutFrame;
+  frame: Pick<LayoutFrame, 'type'>;
   gap?: number;
+  /** Cỡ chữ nhỏ nhất đang dùng trong cột. Mặc định là cỡ chú thích. */
+  smallestText?: number;
   children: React.ReactNode;
   style?: React.CSSProperties;
 }
 
 /** Thu nhỏ tới mức này thì chữ chú thích hoặc chữ thân bài chạm cỡ nhỏ nhất cho phép. */
-export function smallestFit({type, unit}: Pick<LayoutFrame, 'type' | 'unit'>): number {
+export function smallestFit(
+  {type}: Pick<LayoutFrame, 'type'>,
+  smallestText: number = type.caption,
+): number {
   return Math.min(
     1,
-    Math.max((MIN_TEXT_PX.body * unit) / type.body, (MIN_TEXT_PX.caption * unit) / type.caption),
+    Math.max(MIN_TEXT_PX.body / type.body, MIN_TEXT_PX.caption / smallestText),
   );
 }
 
@@ -21,12 +27,18 @@ export function smallestFit({type, unit}: Pick<LayoutFrame, 'type' | 'unit'>): n
  * Xếp các vùng thành một cột ở giữa khung. Nội dung cao hơn khung thì thu cả cột lại vừa đủ,
  * nhưng không bao giờ để chữ nhỏ hơn cỡ cho phép.
  */
-export const LayoutFit: React.FC<LayoutFitProps> = ({frame, gap, children, style}) => {
+export const LayoutFit: React.FC<LayoutFitProps> = ({frame, gap, smallestText, children, style}) => {
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
-  const least = smallestFit(frame);
+  const least = smallestFit(frame, smallestText);
 
-  // Đo lại ở mỗi khung hình: kết quả chỉ phụ thuộc nội dung, nên khung nào cũng ra cùng một cỡ.
+  // Đo lại ở mỗi khung hình, luôn bắt đầu từ cỡ gốc. Bước này chạy trước phép đo của mọi khối
+  // bên trong, nên kết quả chỉ phụ thuộc nội dung và khung nào cũng ra cùng một cỡ.
+  useSafeFrame();
+  useRemeasureOnFonts();
+  useInsertionEffect(() => {
+    inner.current?.style.setProperty('zoom', '1');
+  });
   useLayoutEffect(() => {
     const box = outer.current;
     const column = inner.current;

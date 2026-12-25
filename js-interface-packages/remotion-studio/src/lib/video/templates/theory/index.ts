@@ -1,7 +1,8 @@
+export {conceptDefinitionProfile} from './concept-definition/profile';
 export {
   VideoConceptDefinitionScene,
   type VideoConceptDefinitionSceneProps,
-} from './VideoConceptDefinitionScene';
+} from './concept-definition/VideoConceptDefinitionScene';
 export {
   VideoIntuitionAnalogyScene,
   type VideoIntuitionAnalogySceneProps,
