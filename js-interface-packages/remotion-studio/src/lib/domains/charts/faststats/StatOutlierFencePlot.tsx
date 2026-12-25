@@ -26,7 +26,7 @@ export interface StatOutlierFencePlotProps extends MotionTimingProps {
 }
 
 /**
- * Biểu đồ phát hiện ngoại lai theo rào Tukey `[Q1 - 1.5*IQR, Q3 + 1.5*IQR]` (`statOutliers` của `faststats`).
+ * Biểu đồ phát hiện ngoại lai theo rào Tukey `[Q1 - 1.5*IQR, Q3 + 1.5*IQR]`, tứ phân vị theo sách giáo khoa.
  */
 export const StatOutlierFencePlot: React.FC<StatOutlierFencePlotProps> = ({
   title = 'Phát hiện Ngoại lai (Tukey IQR Fences)',

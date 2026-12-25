@@ -20,6 +20,8 @@ export interface ReactionKineticsPlotData {
   readonly order?: ReactionOrder;
   /** Chu kì bán hủy: thời gian để nồng độ đầu của chất đó giảm còn một nửa. */
   readonly halfLife?: number;
+  /** Hệ số tỉ lượng a của chất phản ứng đó; tốc độ phản ứng là v = −(1/a)Δ[A]/Δt = k[A]ⁿ. Mặc định 1. */
+  readonly reactantCoefficient?: number;
   readonly timeUnit?: string;
 }
 

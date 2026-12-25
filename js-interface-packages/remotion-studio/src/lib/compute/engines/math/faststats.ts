@@ -7,7 +7,7 @@ import type {
   StatSummaryMetricItem,
 } from '@lib/charts';
 import {
-  statOutliers,
+  statMean,
   statSummary,
   statRegression,
   type BivariateDataset,
@@ -21,17 +21,15 @@ import {
   type JointRVResult,
   type MarkovChainResult,
   type MonteCarloResult,
-  type OutliersResult,
   type ProbBoundResult,
   type RawDataset,
-  type StatSummaryResult,
   type SymbolicStepsResult,
 } from 'faststats';
 import {buildScene as buildFastStatsIrScene, type BuildSceneInput} from 'faststats/ir';
 import type {SceneIR} from '@webdocs/scene-renderer';
 import {
   adaptStatsRegressionToScatterProps,
-  adaptStatsSummaryToBoxGroup,
+  adaptDatasetToBoxGroup,
 } from '@webdocs/domain-visuals/adapters';
 import type {
   BoxPlotGroup as DomainBoxPlotGroup,
@@ -43,66 +41,37 @@ import type {
 // ============================================================================
 
 /**
- * Năm số và điểm ngoại lai để vẽ biểu đồ hộp. Đầu râu là giá trị dữ liệu xa nhất còn
- * trong hàng rào Tukey (không phải chính hàng rào) và không lùi vào trong hộp khi
- * tứ phân vị nội suy nằm ngoài mọi giá trị còn lại.
+ * Convert a `faststats` `RawDataset` into a `@lib/charts` `BoxPlotGroup`
+ * Năm số và điểm ngoại lai theo sách giáo khoa (adaptDatasetToBoxGroup); số trung bình lấy từ `statMean`.
  */
-function boxNumbers(dataset: RawDataset) {
-  const { q1, median, q3 } = statSummary(dataset);
-  const { inliers, outliers } = statOutliers(dataset);
+export function fromFastStatsBoxGroup(id: string, label: string, ds: RawDataset): BoxPlotGroup {
+  const { min, q1, median, q3, max, outliers = [] } = adaptDatasetToBoxGroup(label, ds);
   return {
-    min: Math.min(q1, ...inliers),
-    q1,
-    median,
-    q3,
-    max: Math.max(q3, ...inliers),
-    outliers: [...outliers],
+    id,
+    label,
+    stats: { min, q1, median, q3, max, outliers: [...outliers], mean: statMean(ds) },
   };
 }
 
 /**
- * Convert a `faststats` `RawDataset` into a `@lib/charts` `BoxPlotGroup`
- * using `statSummary` and `statOutliers` (no duplicated math in UI).
+ * Chỉ số mô tả của một mẫu số liệu cho `<StatSummaryPanel />`: `statSummary` của `faststats`, riêng khoảng
+ * tứ phân vị tính lại theo trung vị của hai nửa như sách giáo khoa.
  */
-export function fromFastStatsBoxGroup(id: string, label: string, ds: RawDataset): BoxPlotGroup {
-  return {
-    id,
-    label,
-    stats: { ...boxNumbers(ds), mean: statSummary(ds).mean },
-  };
-}
-
-/** Convert `faststats` `statSummary` output into `<StatSummaryPanel />` metrics. */
-export function fromFastStatsSummary(
-  summary:
-    | StatSummaryResult
-    | {
-        mean: number;
-        median: number;
-        variance: number;
-        stdDev: number;
-        iqr?: number;
-        n?: number;
-        skewness?: number | null;
-        kurtosis?: number | null;
-      },
-): StatSummaryMetricItem[] {
+export function fromFastStatsSummary(dataset: RawDataset): StatSummaryMetricItem[] {
+  const summary = statSummary(dataset);
+  const { q1, q3 } = adaptDatasetToBoxGroup(dataset.id, dataset);
   const items: StatSummaryMetricItem[] = [
     {label: 'Trung bình', symbolLatex: '\\bar{x}', value: summary.mean.toFixed(2), tone: 'accent'},
     {label: 'Trung vị', symbolLatex: 'M_e', value: summary.median.toFixed(2), tone: 'success'},
     {label: 'Độ lệch chuẩn', symbolLatex: 's', value: summary.stdDev.toFixed(2), tone: 'warning'},
     {label: 'Phương sai', symbolLatex: 's^2', value: summary.variance.toFixed(2)},
   ];
-  if (summary.iqr !== undefined) {
-    items.push({label: 'IQR', symbolLatex: '\\text{IQR}', value: summary.iqr.toFixed(2)});
-  }
-  if (summary.n !== undefined) {
-    items.push({label: 'Cỡ mẫu', symbolLatex: 'n', value: String(summary.n)});
-  }
-  if (summary.skewness !== undefined && summary.skewness !== null) {
+  items.push({label: 'IQR', symbolLatex: '\\text{IQR}', value: (q3 - q1).toFixed(2)});
+  items.push({label: 'Cỡ mẫu', symbolLatex: 'n', value: String(summary.n)});
+  if (summary.skewness !== null) {
     items.push({label: 'Độ lệch', symbolLatex: '\\gamma_1', value: summary.skewness.toFixed(2)});
   }
-  if (summary.kurtosis !== undefined && summary.kurtosis !== null) {
+  if (summary.kurtosis !== null) {
     items.push({label: 'Độ nhọn', symbolLatex: '\\gamma_2', value: summary.kurtosis.toFixed(2)});
   }
   return items;
@@ -194,11 +163,11 @@ export function fromFastStatsSymbolicSteps(res: SymbolicStepsResult): {
   };
 }
 
-/** Convert `faststats` `RawDataset` + `statOutliers` into `<StatOutlierFencePlot />` props. */
-export function fromFastStatsOutliers(
-  ds: RawDataset,
-  outliersRes?: OutliersResult,
-): {
+/**
+ * Số liệu gốc thành props của `<StatOutlierFencePlot />`: tứ phân vị theo sách giáo khoa, hàng rào 1,5 IQR.
+ * Không dùng `statOutliers` vì nó dựng hàng rào trên phân vị nội suy.
+ */
+export function fromFastStatsOutliers(ds: RawDataset): {
   values: number[];
   q1: number;
   median: number;
@@ -208,17 +177,17 @@ export function fromFastStatsOutliers(
   outliers: number[];
   inliers: number[];
 } {
-  const s = statSummary(ds);
-  const out = outliersRes ?? statOutliers(ds);
+  const { q1, median, q3, outliers = [] } = adaptDatasetToBoxGroup(ds.id, ds);
+  const reach = 1.5 * (q3 - q1);
   return {
     values: [...ds.values],
-    q1: s.q1,
-    median: s.median,
-    q3: s.q3,
-    lowerFence: out.lowerFence,
-    upperFence: out.upperFence,
-    outliers: [...out.outliers],
-    inliers: [...out.inliers],
+    q1,
+    median,
+    q3,
+    lowerFence: q1 - reach,
+    upperFence: q3 + reach,
+    outliers: [...outliers],
+    inliers: ds.values.filter((value) => !outliers.includes(value)),
   };
 }
 
@@ -406,7 +375,7 @@ export function fromFastStatsBoxToDomain(
   label: string,
   dataset: RawDataset,
 ): DomainBoxPlotGroup {
-  return adaptStatsSummaryToBoxGroup(label, boxNumbers(dataset));
+  return adaptDatasetToBoxGroup(label, dataset);
 }
 
 /** Convert faststats BivariateDataset into @webdocs/domain-visuals ScatterRegressionViewProps. */
