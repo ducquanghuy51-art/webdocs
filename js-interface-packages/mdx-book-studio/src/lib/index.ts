@@ -84,7 +84,6 @@ export type { AssetUrl, LessonHref, LinkComponent, MediaUrl, SimulationUrl } fro
 export { FastSceneView, type FastSceneViewProps } from "./compute/views/fast-scene-view.tsx";
 export { FastTableView, type FastTableViewProps } from "./compute/views/fast-table-view.tsx";
 export {
-  BOOK_TO_DOMAIN_THEME,
   DomainFigureView,
   type DomainFigureViewProps,
   MathDomain,
