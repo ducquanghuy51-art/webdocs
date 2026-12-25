@@ -82,11 +82,63 @@ test('Hình đã vẽ: thang đều, dải tô khớp đầu mút, chữ không 
   assert.deepEqual(checkDrawnFigure(numberLineProfile, typical, { ...drawing, segments }).map(({ path }) => path), ['interval[0]']);
 });
 
-test('Đầu lấy là chấm đặc, đầu không lấy là chấm rỗng che trục; phía vô cực không có chấm', () => {
-  const dots = (svg: string) => Array.from(svg.matchAll(/<circle cx="[\d.]+" cy="[\d.]+" r="6" fill="([^"]+)" stroke="([^"]+)"/g), ([, fill, stroke]) => fill === stroke);
-  assert.deepEqual(dots(render(typical)), [true, false]);
-  assert.deepEqual(dots(render({ ...edge, points: [] })), [true, true, true, false]);
-  assert.doesNotMatch(render(typical), /fill="none"|fill="transparent"/);
+/** Ngoặc đã vẽ: loại ngoặc và hoành độ của lưng ngoặc (chỗ đứng của đầu mút), tính từ chính đường nét. */
+const bracketsOf = (svg: string) =>
+  Array.from(svg.matchAll(/<path data-bracket="(.)" d="M ([\d.]+) [\d.]+ ([HQ]) ([\d.]+)/g), ([, mark, from, command, to]) => ({
+    mark,
+    // `[`, `]`: nét đứng ở hoành độ của H. `(`, `)`: đỉnh cung Bézier ở giữa hai hoành độ đầu và điều khiển.
+    x: command === 'H' ? Number(to) : (Number(from) + Number(to)) / 2,
+    opensRight: Number(from) > Number(to),
+  }));
+/** Đoạn gạch bỏ đã vẽ, lấy từ tọa độ các nét gạch. */
+const hatchesOf = (svg: string) =>
+  Array.from(svg.matchAll(/<path data-part="excluded" d="([^"]+)"/g), ([, d]) => {
+    const xs = Array.from(d.matchAll(/[ML] ([\d.]+) /g), ([, x]) => Number(x));
+    return { from: Math.min(...xs), to: Math.max(...xs), strokes: xs.length / 2 };
+  });
+const scaleOf = (svg: string, { min, max }: NumberLineData) => {
+  const axis = readFigure(svg).segments.find((line) => line.part === 'scale')!;
+  return (x: number) => min + ((x - axis.x1) / (axis.x2 - axis.x1)) * (max - min);
+};
+
+test('Đầu lấy là ngoặc vuông, đầu không lấy là ngoặc tròn, quay vào tập; không còn chấm ở đầu khoảng', () => {
+  const marks = (data: NumberLineData) => {
+    const svg = render(data);
+    const value = scaleOf(svg, data);
+    return bracketsOf(svg).map(({ mark, x, opensRight }) => {
+      assert.equal(opensRight, mark === '[' || mark === '(', `${mark} quay sai phía`);
+      return `${mark}${Math.round(value(x) * 100) / 100}`;
+    });
+  };
+  assert.deepEqual(marks(typical), ['[-2', ')3']);
+  assert.deepEqual(marks({ ...edge, points: [] }), [']-1.41', '[1', ']1.41', '(3']);
+  // Điểm không lấy là cặp ngoặc tròn quay lưng vào nhau, không tô.
+  assert.deepEqual(marks({ min: -3, max: 3, points: [{ value: 1, hollow: true }] }).map((mark) => mark.slice(0, 1)), [')', '(']);
+  assert.doesNotMatch(render(typical), /<circle/);
+  assert.equal((render({ min: 0, max: 2, points: [{ value: 1 }] }).match(/<circle data-part="point"/g) ?? []).length, 1);
+});
+
+test('Phần không thuộc tập bị gạch chéo, phần thuộc tập để trống, mỗi tầng một trục', () => {
+  const spans = (data: NumberLineData) => {
+    const svg = render(data);
+    const value = scaleOf(svg, data);
+    return hatchesOf(svg).map(({ from, to, strokes }) => {
+      assert.ok(strokes >= 2);
+      return [value(from), value(to)];
+    });
+  };
+  const near = (found: readonly number[][], wanted: readonly (readonly [number, number])[]) => {
+    assert.equal(found.length, wanted.length, JSON.stringify(found));
+    found.forEach(([from, to], i) => assert.ok(Math.abs(from - wanted[i][0]) < 0.3 && Math.abs(to - wanted[i][1]) < 0.3, JSON.stringify(found)));
+  };
+  near(spans(typical), [[-5.4, -2], [3, 5.2]]);
+  near(spans(edge), [[-Math.SQRT2, 1], [Math.SQRT2, 3]]);
+  // Hai khoảng chồng nhau: mỗi tầng gạch phần ngoài khoảng của chính tầng đó.
+  near(spans(CROWDED), [[-3.3, -2], [1.5, 3.1], [-3.3, -1], [3, 3.1]]);
+  assert.deepEqual(hatchesOf(render({ min: -4, max: 4 })), []);
+  assert.deepEqual(hatchesOf(render({ min: 0, max: 4, intervals: [{ end: 2, endInclusive: true }, { start: 2 }] })), []);
+  assert.match(numberLineProfile.describe(typical), /gạch chéo/);
+  assert.doesNotMatch(numberLineProfile.describe({ min: 0, max: 1 }), /gạch/);
 });
 
 test('Hai khoảng chồng nhau nằm ở hai tầng; hai khoảng chung đầu mút cùng tầng', () => {
@@ -120,11 +172,11 @@ test('Tập xác định từ fastcalc: phía vô cực để trống đầu mú
 test('Mô tả trợ năng nêu khoảng và điểm', () => {
   assert.equal(
     numberLineProfile.describe(edge),
-    'Trục số từ −4 đến 5. Tô (−∞; −√2] và [1; √2] và (3; +∞). Đánh dấu điểm x = 0 (không lấy).',
+    'Trục số từ −4 đến 5. Tô (−∞; −√2] và [1; √2] và (3; +∞); phần còn lại gạch chéo. Đánh dấu điểm x = −3.',
   );
 });
 
-test('rev-120 K1-08: nhãn bất đẳng thức phải khớp dấu chấm đặc, rỗng', () => {
+test('rev-120 K1-08: nhãn bất đẳng thức phải khớp ngoặc vuông, tròn', () => {
   const one = (interval: object) => ({ min: -5, max: 5, intervals: [interval] });
   const closed = { start: -2, end: 3, startInclusive: true, endInclusive: true };
   const wrong = [
@@ -149,4 +201,13 @@ test('rev-120 K1-08: nhãn bất đẳng thức phải khớp dấu chấm đặ
     one({ ...closed, label: 'Tập A' }),
   ];
   for (const data of right) assert.deepEqual(pathsOf(data), [], JSON.stringify(data.intervals[0]));
+});
+
+test('Hai đầu không lấy trùng chỗ tách thành ")(" đọc được, không chồng thành dấu X', () => {
+  const data = { min: -4, max: 4, intervals: [{ end: 0 }, { start: 0 }] };
+  for (const points of [[], [{ value: 0, hollow: true }]]) {
+    const found = bracketsOf(render({ ...data, points }));
+    const zero = readFigure(render(data)).segments.find((line) => line.part === 'interval')!.x2;
+    for (const { mark, x } of found) assert.ok(Math.abs(x - zero - (mark === ')' ? -2.5 : 2.5)) < 1e-6, `${mark} ở ${x - zero}`);
+  }
 });

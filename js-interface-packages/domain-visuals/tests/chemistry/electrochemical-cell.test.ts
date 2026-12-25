@@ -74,14 +74,15 @@ test('Chữ tiếng Việt, số có dấu phẩy, không lộ mã LaTeX; hiện
   }
 });
 
-test('K2-02: cặp phi kim có E° trong bảng; dicromat ghi 1,36 V (của Cl₂/Cl⁻) bị báo', () => {
+test('K2-02: cặp phi kim có E° trong bảng; dicromat nhận cả 1,33 V và 1,36 V, mẫu giữ 1,33 V', () => {
   const dichromate = 'Cr₂O₇²⁻, Cr³⁺, H⁺ | Pt';
   assert.equal(standardPotential(dichromate), 1.33);
   assert.equal(standardPotential('Pt, H₂ (1 bar) | H⁺ 1 M'), 0);
   assert.equal(standardPotential('Pt | Cl₂, Cl⁻'), 1.36);
   assert.equal(standardPotential('MnO4-, Mn2+, H+ | Pt'), 1.51);
   const hydrogen = { anodeLabel: 'Pt, H₂ (1 bar) | H⁺ 1 M', cathodeLabel: dichromate, anodePotentialV: 0 };
-  assert.deepEqual(paths({ ...hydrogen, cathodePotentialV: 1.36 }), ['cathodePotentialV']);
+  assert.deepEqual(paths({ ...hydrogen, cathodePotentialV: 1.36 }), []);
+  for (const cathodePotentialV of [1.23, 1.45]) assert.deepEqual(paths({ ...hydrogen, cathodePotentialV }), ['cathodePotentialV']);
   assert.deepEqual(paths({ ...hydrogen, cathodePotentialV: 1.33 }), []);
   const { edge } = electrochemicalCellProfile.samples;
   assert.equal(edge.cathodePotentialV, 1.33);

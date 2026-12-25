@@ -19,10 +19,10 @@ const EDGE: NumberLineData = {
     { start: 1, end: Math.SQRT2, startInclusive: true, endInclusive: true, label: '[1; \\sqrt{2}]' },
     { start: 3, label: '(3; +∞)' },
   ],
-  points: [{ value: 0, label: 'x = 0', hollow: true }],
+  points: [{ value: -3, label: 'x = -3' }],
 };
 
-const ALWAYS = ['axis', 'scale', 'tick-label', 'endpoint', 'interval-label'];
+const ALWAYS = ['axis', 'scale', 'excluded', 'tick-label', 'endpoint', 'interval-label'];
 const ALL = [...ALWAYS, 'interval', 'point', 'point-label'];
 
 export const numberLineProfile: DomainVisualProfile<NumberLineData> = {
@@ -31,7 +31,7 @@ export const numberLineProfile: DomainVisualProfile<NumberLineData> = {
     nameVi: 'Trục số và khoảng nghiệm',
     subject: 'math',
     topicVi: 'Tập hợp số, khoảng, đoạn và tập nghiệm bất phương trình',
-    purposeVi: 'Thấy tập nghiệm nằm ở đâu trên trục số và đầu mút nào được lấy.',
+    purposeVi: 'Thấy tập nghiệm nằm ở đâu trên trục số và đầu mút nào được lấy; phần không thuộc tập bị gạch chéo như sách giáo khoa.',
   },
   props: {
     min: { descriptionVi: 'Số nhỏ nhất trên trục.', validVi: 'Số nhỏ hơn max.', type: 'số', required: true },
@@ -50,9 +50,9 @@ export const numberLineProfile: DomainVisualProfile<NumberLineData> = {
       fields: {
         start: { descriptionVi: 'Đầu trái.', validVi: 'Số trong [min; max]; bỏ trống là −∞.', type: 'số', required: false },
         end: { descriptionVi: 'Đầu phải.', validVi: 'Số lớn hơn start; bỏ trống là +∞.', type: 'số', required: false },
-        startInclusive: { descriptionVi: 'Lấy đầu trái (chấm đặc).', validVi: 'true hoặc false; mặc định false.', type: 'đúng/sai', required: false },
-        endInclusive: { descriptionVi: 'Lấy đầu phải (chấm đặc).', validVi: 'true hoặc false; mặc định false.', type: 'đúng/sai', required: false },
-        label: { descriptionVi: 'Tên khoảng.', validVi: 'Ví dụ "[-2; 3)", "-2 ≤ x < 3" hoặc "S"; ngoặc và bất đẳng thức bằng số được đối chiếu với chấm đặc, rỗng.', type: 'công thức', required: false },
+        startInclusive: { descriptionVi: 'Lấy đầu trái (ngoặc vuông; không lấy thì ngoặc tròn).', validVi: 'true hoặc false; mặc định false.', type: 'đúng/sai', required: false },
+        endInclusive: { descriptionVi: 'Lấy đầu phải (ngoặc vuông; không lấy thì ngoặc tròn).', validVi: 'true hoặc false; mặc định false.', type: 'đúng/sai', required: false },
+        label: { descriptionVi: 'Tên khoảng.', validVi: 'Ví dụ "[-2; 3)", "-2 ≤ x < 3" hoặc "S"; ngoặc và bất đẳng thức bằng số được đối chiếu với đầu lấy, không lấy.', type: 'công thức', required: false },
       },
     },
     points: {
@@ -63,7 +63,7 @@ export const numberLineProfile: DomainVisualProfile<NumberLineData> = {
       fields: {
         value: { descriptionVi: 'Vị trí trên trục.', validVi: 'Số trong [min; max].', type: 'số', required: true },
         label: { descriptionVi: 'Tên điểm.', validVi: 'Ví dụ "x_0" hoặc "\\sqrt{2}".', type: 'công thức', required: false },
-        hollow: { descriptionVi: 'Điểm không lấy (chấm rỗng).', validVi: 'true hoặc false; mặc định false.', type: 'đúng/sai', required: false },
+        hollow: { descriptionVi: 'Điểm không lấy (hai ngoặc tròn quay lưng vào nhau); điểm lấy là chấm đặc.', validVi: 'true hoặc false; mặc định false.', type: 'đúng/sai', required: false },
       },
     },
   },
@@ -74,7 +74,7 @@ export const numberLineProfile: DomainVisualProfile<NumberLineData> = {
     typical: TYPICAL,
     edge: EDGE,
     invalid: {
-      // Khoảng được tô mở ở đầu trái nhưng nhãn ghi ngoặc vuông.
+      // Khoảng được tô mở ở đầu trái (ngoặc tròn) nhưng nhãn ghi ngoặc vuông.
       input: { ...TYPICAL, intervals: [{ start: -2, end: 3, label: '[-2; 3)' }] },
       expectedPaths: ['intervals[0].label'],
     },

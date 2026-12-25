@@ -26,8 +26,9 @@ const STANDARD_POTENTIALS: Readonly<Record<string, readonly [charge: number, vol
 const ANIONS: Readonly<Record<string, number>> = { SO4: 2, Cl: 1, NO3: 1, ClO4: 1, CH3COO: 1 };
 
 /** Điện cực không phải cặp ion–kim loại: dạng oxi hóa, dạng khử, E° và độ lệch cho phép giữa các bảng. */
-const COUPLES: readonly (readonly [oxidised: string, reduced: string, volts: number, tolerance: number])[] = [
-  ['Cr2O7^{2−}', 'Cr^{3+}', 1.33, 0.02],
+const COUPLES: readonly (readonly [oxidised: string, reduced: string, volts: number, tolerance: number, otherTabulated?: number])[] = [
+  // Các bảng ghi 1,33 V hoặc 1,36 V cho cặp này; nhận cả hai (chủ dự án duyệt).
+  ['Cr2O7^{2−}', 'Cr^{3+}', 1.33, 0.02, 1.36],
   ['MnO4^{−}', 'Mn^{2+}', 1.51, 0.02],
   ['Fe^{3+}', 'Fe^{2+}', 0.77, 0.02],
   ['Sn^{4+}', 'Sn^{2+}', 0.15, 0.02],
@@ -69,13 +70,15 @@ function isSaltOf(species: string, metal: string, charge: number): boolean {
 export interface StandardCouple {
   readonly volts: number;
   readonly tolerance: number;
+  /** Giá trị khác mà bảng tra thông dụng ghi cho cùng cặp. */
+  readonly otherTabulated?: number;
 }
 
 /** E° của điện cực ghi trong nhãn; `undefined` khi không nhận ra chắc chắn. */
 export function standardCouple(label: string): StandardCouple | undefined {
   const species = speciesOf(label);
   const couple = COUPLES.find(([oxidised, reduced]) => species.includes(oxidised) && species.includes(reduced));
-  if (couple) return { volts: couple[2], tolerance: couple[3] };
+  if (couple) return { volts: couple[2], tolerance: couple[3], otherTabulated: couple[4] };
   const metal = species.find((name) => Object.hasOwn(STANDARD_POTENTIALS, name));
   if (!metal) return undefined;
   const [charge, volts] = STANDARD_POTENTIALS[metal];
