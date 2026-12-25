@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
-import type { VisualThemeTokens } from '../../theme.js';
+import { resolveSyntaxColor } from '@webdocs/scene-renderer/theme';
+import type { ResolvedTheme } from '../../theme.js';
 
 export type CodeTokenKind =
   | 'comment'
@@ -67,23 +68,13 @@ export function tokenizeCodeLine(line: string): readonly CodeToken[] {
   return tokens;
 }
 
-export function tokenStyle(kind: CodeTokenKind, t: VisualThemeTokens): CSSProperties {
-  switch (kind) {
-    case 'comment':
-      return { color: t.muted, fontStyle: 'italic' };
-    case 'string':
-      return { color: t.accent };
-    case 'keyword':
-      return { color: t.primary, fontWeight: 700 };
-    case 'number':
-      return { color: t.highlight, fontWeight: 600 };
-    case 'function':
-      return { color: t.secondary, fontWeight: 600 };
-    case 'type':
-      return { color: t.secondary };
-    case 'operator':
-      return { color: t.muted };
-    default:
-      return { color: t.ink };
-  }
+const TOKEN_EMPHASIS: Partial<Readonly<Record<CodeTokenKind, CSSProperties>>> = {
+  comment: { fontStyle: 'italic' },
+  keyword: { fontWeight: 600 },
+  number: { fontWeight: 600 },
+  function: { fontWeight: 600 },
+};
+
+export function tokenStyle(kind: CodeTokenKind, theme: ResolvedTheme): CSSProperties {
+  return { color: resolveSyntaxColor(theme.colors, kind), ...TOKEN_EMPHASIS[kind] };
 }

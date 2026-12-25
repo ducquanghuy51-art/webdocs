@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { SvgFrame } from '../../svg-frame.js';
 import type { PhasorDiagramViewProps } from './types.js';
@@ -10,7 +10,7 @@ export const PhasorDiagramView: FC<PhasorDiagramViewProps> = ({
   referenceLabel = 'I',
   phaseAngleLabel,
   theme,
-  tokens: overrides,
+  edition,
   progress,
   width = 480,
   height = 360,
@@ -19,14 +19,14 @@ export const PhasorDiagramView: FC<PhasorDiagramViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, overrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const padT = title ? 52 : 24;
   const cx = width * 0.46;
   const cy = padT + (height - padT - 24) * 0.54;
   const maxR = Math.min(width * 0.36, (height - padT - 48) * 0.44);
   const maxMag = Math.max(1, ...phasors.map((v) => Math.abs(v.magnitude)));
-  const palette = [t.primary, t.secondary, t.accent, t.highlight];
+  const palette = t.colors.series;
 
   const refPhasor =
     phasors.find((v) => Math.abs(v.angleDeg) > 1 && Math.abs(v.angleDeg) < 179) ??
@@ -41,20 +41,19 @@ export const PhasorDiagramView: FC<PhasorDiagramViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Phasor diagram"
       className={className}
-      medium={medium}
     >
       <circle
         cx={cx}
         cy={cy}
         r={maxR}
         fill="none"
-        stroke={t.grid}
+        stroke={t.colors.grid}
         strokeDasharray="4 4"
       />
       <line
@@ -62,7 +61,7 @@ export const PhasorDiagramView: FC<PhasorDiagramViewProps> = ({
         y1={cy}
         x2={cx + maxR + 36}
         y2={cy}
-        stroke={t.muted}
+        stroke={t.colors.textSecondary}
         strokeWidth={1.4}
       />
       <line
@@ -70,19 +69,19 @@ export const PhasorDiagramView: FC<PhasorDiagramViewProps> = ({
         y1={cy + maxR + 20}
         x2={cx}
         y2={cy - maxR - 24}
-        stroke={t.grid}
+        stroke={t.colors.grid}
         strokeWidth={1.2}
       />
       <SvgMathLabel
         x={cx + maxR + 46}
         y={cy}
         text={referenceLabel}
-        fill={t.muted}
+        fill={t.colors.textSecondary}
         fontSize={13}
         fontWeight={700}
         dominantBaseline="middle"
         latexMode={latexMode}
-        haloColor={t.canvas}
+        haloColor={t.colors.background}
       />
       {phasors.map((v, i) => {
         const rad = (-v.angleDeg * Math.PI) / 180;
@@ -122,7 +121,7 @@ export const PhasorDiagramView: FC<PhasorDiagramViewProps> = ({
               fontWeight={700}
               dominantBaseline="middle"
               latexMode={latexMode}
-              haloColor={t.canvas}
+              haloColor={t.colors.background}
             />
           </g>
         );
@@ -132,19 +131,19 @@ export const PhasorDiagramView: FC<PhasorDiagramViewProps> = ({
           <path
             d={`M ${cx + arcR} ${cy} A ${arcR} ${arcR} 0 0 ${arcSweep} ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)}`}
             fill="none"
-            stroke={t.accent}
+            stroke={t.colors.highlight}
             strokeWidth={1.8}
           />
           <SvgMathLabel
             x={cx + Math.cos(arcMidRad) * (arcR + 18)}
             y={cy + Math.sin(arcMidRad) * (arcR + 18)}
             text={phaseAngleLabel}
-            fill={t.accent}
+            fill={t.colors.highlight}
             fontSize={12}
             fontWeight={700}
             dominantBaseline="middle"
             latexMode={latexMode}
-            haloColor={t.canvas}
+            haloColor={t.colors.background}
           />
         </g>
       ) : null}

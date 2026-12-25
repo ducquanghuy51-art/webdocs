@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { SvgFrame } from '../../svg-frame.js';
 import type { SignTableViewProps } from './types.js';
@@ -12,7 +12,7 @@ export const SignTableView: FC<SignTableViewProps> = ({
   rows,
   variableLabel = 'x',
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 700,
   height = 240,
@@ -21,7 +21,7 @@ export const SignTableView: FC<SignTableViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
 
   const longestLabel = Math.max(
@@ -41,28 +41,27 @@ export const SignTableView: FC<SignTableViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Sign table"
       className={className}
-      medium={medium}
     >
       <rect
         x={padX}
         y={padY}
         width={width - padX * 2}
         height={rowH * totalRows}
-        fill={t.surface}
-        stroke={t.axis}
+        fill={t.colors.surface}
+        stroke={t.colors.axis}
         strokeWidth={1.5}
         rx={8}
       />
 
-      <line x1={padX + labelColW} y1={padY} x2={padX + labelColW} y2={padY + rowH * totalRows} stroke={t.axis} strokeWidth={1.5} />
+      <line x1={padX + labelColW} y1={padY} x2={padX + labelColW} y2={padY + rowH * totalRows} stroke={t.colors.axis} strokeWidth={1.5} />
 
-      <SvgMathLabel x={padX + labelColW / 2} y={padY + rowH / 2} text={variableLabel} fill={t.ink} fontSize={14} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} boxWidth={labelColW - 12} />
+      <SvgMathLabel x={padX + labelColW / 2} y={padY + rowH / 2} text={variableLabel} fill={t.colors.textPrimary} fontSize={14} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} boxWidth={labelColW - 12} />
 
       {xValues.map((xv, i) => (
         <SvgMathLabel
@@ -70,7 +69,7 @@ export const SignTableView: FC<SignTableViewProps> = ({
           x={xPos(i)}
           y={padY + rowH / 2}
           text={xv}
-          fill={t.ink}
+          fill={t.colors.textPrimary}
           fontSize={13}
           fontWeight={600}
           dominantBaseline="middle"
@@ -84,11 +83,11 @@ export const SignTableView: FC<SignTableViewProps> = ({
         const visibleRatio = Math.min(1, Math.max(0, p * rows.length - rIdx));
         return (
           <g key={`st-r-${rIdx}`} opacity={0.25 + 0.75 * visibleRatio}>
-            <line x1={padX} y1={yTop} x2={width - padX} y2={yTop} stroke={t.axis} strokeWidth={1.2} />
-            <SvgMathLabel x={padX + labelColW / 2} y={yMid} text={row.label} fill={t.ink} fontSize={13} fontWeight={600} dominantBaseline="middle" latexMode={latexMode} boxWidth={labelColW - 12} />
+            <line x1={padX} y1={yTop} x2={width - padX} y2={yTop} stroke={t.colors.axis} strokeWidth={1.2} />
+            <SvgMathLabel x={padX + labelColW / 2} y={yMid} text={row.label} fill={t.colors.textPrimary} fontSize={13} fontWeight={600} dominantBaseline="middle" latexMode={latexMode} boxWidth={labelColW - 12} />
             {row.signs.map((sign, sIdx) => {
               const mx = (xPos(sIdx) + xPos(sIdx + 1)) / 2;
-              const color = sign === '+' ? t.primary : sign === '-' ? t.secondary : t.muted;
+              const color = sign === '+' ? t.colors.accent : sign === '-' ? t.colors.secondary : t.colors.textSecondary;
               return (
                 <text key={`st-s-${rIdx}-${sIdx}`} x={mx} y={yMid + 5} textAnchor="middle" fill={color} fontSize={16} fontWeight={700}>
                   {sign === '-' ? '−' : sign}
@@ -100,7 +99,7 @@ export const SignTableView: FC<SignTableViewProps> = ({
               const bx = xPos(bIdx + 1);
               if (b === '||') {
                 return (
-                  <g key={`st-b-${rIdx}-${bIdx}`} stroke={t.axis} strokeWidth={1.4}>
+                  <g key={`st-b-${rIdx}-${bIdx}`} stroke={t.colors.axis} strokeWidth={1.4}>
                     <line x1={bx - 2} y1={yTop} x2={bx - 2} y2={yTop + rowH} />
                     <line x1={bx + 2} y1={yTop} x2={bx + 2} y2={yTop + rowH} />
                   </g>
@@ -112,7 +111,7 @@ export const SignTableView: FC<SignTableViewProps> = ({
                   x={bx}
                   y={yMid + 5}
                   textAnchor="middle"
-                  fill={t.muted}
+                  fill={t.colors.textSecondary}
                   fontSize={13}
                   fontWeight={700}
                 >

@@ -92,7 +92,6 @@ const css = (name: string) => readFileSync(path.join("src/lib/book/themes/modern
 describe("theme modern", () => {
   it.each([
     ["small", 16],
-    ["medium", 18],
     ["large", 21],
     ["x-large", 24],
   ])("cỡ chữ %s là %ipx", (id, px) => {

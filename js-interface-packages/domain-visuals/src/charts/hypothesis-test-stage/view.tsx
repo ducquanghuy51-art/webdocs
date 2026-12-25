@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgFrame, fmtNum } from '../../svg-frame.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { formatScientificText } from '../../geometry-utils.js';
@@ -16,7 +16,7 @@ export const HypothesisTestStageView: FC<HypothesisTestStageViewProps> = ({
   alpha = 0.05,
   tails = 'two',
   theme,
-  tokens: overrides,
+  edition,
   progress,
   width = 560,
   height = 320,
@@ -25,7 +25,7 @@ export const HypothesisTestStageView: FC<HypothesisTestStageViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, overrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const padL = 30;
   const padR = 30;
@@ -62,30 +62,30 @@ export const HypothesisTestStageView: FC<HypothesisTestStageViewProps> = ({
   const sx = toX(Math.max(-xr, Math.min(xr, statisticValue)));
 
   return (
-    <SvgFrame tokens={t} width={width} height={height} title={title} ariaLabel="Hypothesis test" className={className} medium={medium}>
+    <SvgFrame theme={t} width={width} height={height} title={title} ariaLabel="Hypothesis test" className={className}>
       {h0 ? (
-        <SvgMathLabel x={padL} y={padT - 34} text={`H_0:\\; ${h0}`} textAnchor="start" dominantBaseline="middle" fill={t.ink} fontSize={12.5} fontWeight={600} latexMode={latexMode} />
+        <SvgMathLabel x={padL} y={padT - 34} text={`H_0:\\; ${h0}`} textAnchor="start" dominantBaseline="middle" fill={t.colors.textPrimary} fontSize={12.5} fontWeight={600} latexMode={latexMode} />
       ) : null}
       {h1 ? (
-        <SvgMathLabel x={padL} y={padT - 14} text={`H_1:\\; ${h1}`} textAnchor="start" dominantBaseline="middle" fill={t.muted} fontSize={12} fontWeight={600} latexMode={latexMode} />
+        <SvgMathLabel x={padL} y={padT - 14} text={`H_1:\\; ${h1}`} textAnchor="start" dominantBaseline="middle" fill={t.colors.textSecondary} fontSize={12} fontWeight={600} latexMode={latexMode} />
       ) : null}
       {regions.map((d, i) => (
-        <path key={`rej-${i}`} d={d} fill={t.accent} fillOpacity={0.35 * p} />
+        <path key={`rej-${i}`} d={d} fill={t.colors.highlight} fillOpacity={0.35 * p} />
       ))}
-      <path d={curve} fill="none" stroke={t.primary} strokeWidth={2.6} />
-      <line x1={padL} y1={baseY} x2={width - padR} y2={baseY} stroke={t.axis} strokeWidth={1.8} />
-      <line x1={sx} y1={baseY} x2={sx} y2={toY(statisticValue) - 6} stroke={t.highlight} strokeWidth={2.6} opacity={p > 0.3 ? 1 : 0} />
+      <path d={curve} fill="none" stroke={t.colors.accent} strokeWidth={2.6} />
+      <line x1={padL} y1={baseY} x2={width - padR} y2={baseY} stroke={t.colors.axis} strokeWidth={1.8} />
+      <line x1={sx} y1={baseY} x2={sx} y2={toY(statisticValue) - 6} stroke={t.colors.tones.danger.ink} strokeWidth={2.6} opacity={p > 0.3 ? 1 : 0} />
       <SvgMathLabel
         x={sx}
         y={baseY + 18}
         text={`${statisticLabel} = ${fmtNum(statisticValue)}`}
-        fill={t.highlight}
+        fill={t.colors.tones.danger.ink}
         fontSize={12}
         fontWeight={700}
         dominantBaseline="middle"
         latexMode={latexMode}
       />
-      <text x={width - padR} y={baseY + 42} textAnchor="end" fill={reject ? t.accent : t.secondary} fontSize={12.5} fontWeight={700} opacity={p > 0.7 ? 1 : 0}>
+      <text x={width - padR} y={baseY + 42} textAnchor="end" fill={reject ? t.colors.highlight : t.colors.secondary} fontSize={12.5} fontWeight={700} opacity={p > 0.7 ? 1 : 0}>
         {reject ? 'Bác bỏ H₀' : 'Không bác bỏ H₀'}
         {typeof pValue === 'number' ? formatScientificText(` · p = ${fmtNum(pValue, 4)} ${pValue < alpha ? '<' : '≥'} α = ${fmtNum(alpha, 3)}`) : ''}
       </text>

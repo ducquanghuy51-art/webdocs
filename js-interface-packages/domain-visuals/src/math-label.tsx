@@ -136,6 +136,14 @@ export function estimateMathBox(tex: string, fontSize = 13): EstimatedMathBox {
   return { width, height };
 }
 
+/** Viền đặc quanh chữ KaTeX, dày bằng viền của nhãn SVG thường: bóng tám hướng, không mờ. */
+function katexHalo(color: string, radius: number): string {
+  return Array.from({ length: 8 }, (_, i) => {
+    const angle = (i * Math.PI) / 4;
+    return `${(Math.cos(angle) * radius).toFixed(2)}px ${(Math.sin(angle) * radius).toFixed(2)}px 0 ${color}`;
+  }).join(', ');
+}
+
 export interface SvgMathLabelProps {
   readonly x: number;
   readonly y: number;
@@ -211,7 +219,7 @@ export const SvgMathLabel: FC<SvgMathLabelProps> = ({
             whiteSpace: 'nowrap',
             overflow: 'visible',
             ...(haloColor
-              ? { textShadow: `0 0 3px ${haloColor}, 0 0 6px ${haloColor}` }
+              ? { textShadow: katexHalo(haloColor, haloWidth / 2) }
               : {}),
           }}
           dangerouslySetInnerHTML={{ __html: html }}

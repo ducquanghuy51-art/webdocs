@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookHypothesisTestStageProps = Omit<BaseHypothesisTestStageViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookHypothesisTestStage: FC<BookHypothesisTestStageProps> = ({ bookTheme, ...rest }) => {
-  return <BaseHypothesisTestStageView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseHypothesisTestStageView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

@@ -11,5 +11,5 @@ export type BookVennProbabilityProps = Omit<BaseVennProbabilityViewProps, "theme
   BookDomainBaseProps;
 
 export const BookVennProbability: FC<BookVennProbabilityProps> = ({ bookTheme, ...rest }) => {
-  return <BaseVennProbabilityView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseVennProbabilityView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

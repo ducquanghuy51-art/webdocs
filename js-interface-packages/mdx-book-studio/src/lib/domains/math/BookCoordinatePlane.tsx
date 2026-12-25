@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookCoordinatePlaneProps = Omit<BaseCoordinatePlaneViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookCoordinatePlane: FC<BookCoordinatePlaneProps> = ({ bookTheme, ...rest }) => {
-  return <BaseCoordinatePlaneView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseCoordinatePlaneView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

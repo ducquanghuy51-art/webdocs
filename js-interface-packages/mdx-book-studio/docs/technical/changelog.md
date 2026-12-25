@@ -7,6 +7,10 @@ Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay 
 - **Phá vỡ:** bỏ `BOOK_TO_DOMAIN_THEME`; hình chuyên ngành nhận thẳng tên theme của sách.
 - **Phá vỡ:** `BookThemeProvider` không còn đặt biến `--book-*` trong `style`; nhận `mode` là kiểu đọc. `resolveBookTheme` trả về tham chiếu biến CSS, không còn mã màu.
 - **Đổi hiển thị:** `modern`, `blueprint`, `chalkboard` mở nền tối; `BookTheme` không khai `theme` thì dùng `screen`. Bản in luôn là bản giấy. `paper` của `editorial` đổi nền từ ngà sang trắng ấm; nền ngà nay là `screen`.
+- **Phá vỡ:** bỏ hẳn các biến CSS `--book-*` và biến ngắn (`--surface`, `--code-bg`…). Cách chuyển: dùng `--theme-*`. Chỉ giữ sáu tên `--text`, `--muted`, `--line`, `--accent`, `--accent-2`, `--bg` vì hình SVG trong sách đã đăng gọi chúng (`themes/published-figure-colors.css`).
+- **Phá vỡ:** `BOOK_THEME_TOKENS` bỏ `textMuted` (dùng `textSecondary`), thêm `codeBackground`; `TEXT_SIZES` không còn `px`, cỡ chữ thân bài khai ở `tuning.ts` của scene-renderer.
+- **Đổi hiển thị:** khung mẫu của `chalkboard` và lưới của `blueprint` lấy màu của theme, không còn bảng màu riêng.
+- App studio: in trang sách chỉ ra ruột sách, đủ các trang.
 - Màu, phông sinh từ `@webdocs/scene-renderer/theme` (`npm run themes:css`).
 - Không đổi: `FORMAT_VERSION` 11, dữ liệu sách, quyền đọc, khóa lưu lựa chọn của người đọc.
 

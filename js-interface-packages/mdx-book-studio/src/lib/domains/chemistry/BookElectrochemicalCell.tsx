@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookElectrochemicalCellProps = Omit<BaseElectrochemicalCellViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookElectrochemicalCell: FC<BookElectrochemicalCellProps> = ({ bookTheme, ...rest }) => {
-  return <BaseElectrochemicalCellView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseElectrochemicalCellView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import type { TraceTableViewProps } from './types.js';
 
 /**
@@ -9,13 +9,14 @@ export const TraceTableView: FC<TraceTableViewProps> = ({
   columns,
   steps,
   theme,
-  tokens: tokenOverrides,
+  edition,
+  medium,
   progress,
   width = 640,
   title,
   className,
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const visibleCount = Math.max(1, Math.round(steps.length * p));
   const visibleSteps = steps.slice(0, visibleCount);
@@ -27,19 +28,19 @@ export const TraceTableView: FC<TraceTableViewProps> = ({
       style={{
         width,
         maxWidth: '100%',
-        background: t.surface,
-        border: `1px solid ${t.grid}`,
+        background: t.colors.surface,
+        border: `1px solid ${t.colors.grid}`,
         borderRadius: 12,
         overflow: 'hidden',
-        fontFamily: t.fontSans,
-        color: t.ink,
+        fontFamily: t.fonts.body,
+        color: t.colors.textPrimary,
       }}
     >
       {title ? (
         <div
           style={{
             padding: '10px 14px',
-            background: t.canvas,
+            background: t.colors.background,
             fontSize: 13.5,
             fontWeight: 700,
           }}
@@ -52,18 +53,18 @@ export const TraceTableView: FC<TraceTableViewProps> = ({
           width: '100%',
           borderCollapse: 'collapse',
           fontSize: 13,
-          borderTop: `2px solid ${t.axis}`,
-          borderBottom: `2px solid ${t.axis}`,
+          borderTop: `2px solid ${t.colors.axis}`,
+          borderBottom: `2px solid ${t.colors.axis}`,
           fontVariantNumeric: 'tabular-nums',
         }}
       >
         <thead>
-          <tr style={{ background: t.canvas, borderBottom: `1.5px solid ${t.axis}` }}>
-            <th style={{ padding: '8px 12px', textAlign: 'left', color: t.muted, fontWeight: 700 }}>
+          <tr style={{ background: t.colors.background, borderBottom: `1.5px solid ${t.colors.axis}` }}>
+            <th style={{ padding: '8px 12px', textAlign: 'left', color: t.colors.textSecondary, fontWeight: 700 }}>
               Bước
             </th>
             {columns.map((col) => (
-              <th key={col} style={{ padding: '8px 12px', textAlign: 'left', color: t.ink, fontFamily: t.fontMono, fontWeight: 700 }}>
+              <th key={col} style={{ padding: '8px 12px', textAlign: 'left', color: t.colors.textPrimary, fontFamily: t.fonts.mono, fontWeight: 700 }}>
                 {col}
               </th>
             ))}
@@ -78,15 +79,15 @@ export const TraceTableView: FC<TraceTableViewProps> = ({
                 key={`tr-${idx}`}
                 data-active-step={isActive ? 'true' : undefined}
                 style={{
-                  borderBottom: idx < visibleSteps.length - 1 ? `1px solid ${t.grid}` : 'none',
-                  background: isActive ? `${t.primary}12` : 'transparent',
+                  borderBottom: idx < visibleSteps.length - 1 ? `1px solid ${t.colors.grid}` : 'none',
+                  background: isActive ? `${t.colors.accent}12` : 'transparent',
                 }}
               >
                 <td
                   style={{
                     padding: '7px 12px',
-                    fontFamily: t.fontMono,
-                    color: isActive ? t.primary : t.muted,
+                    fontFamily: t.fonts.mono,
+                    color: isActive ? t.colors.accent : t.colors.textSecondary,
                     fontWeight: 700,
                   }}
                 >
@@ -102,10 +103,10 @@ export const TraceTableView: FC<TraceTableViewProps> = ({
                       data-changed={changed ? 'true' : undefined}
                       style={{
                         padding: '7px 12px',
-                        fontFamily: t.fontMono,
+                        fontFamily: t.fonts.mono,
                         fontWeight: changed ? 700 : 400,
-                        color: changed ? t.accent : t.ink,
-                        background: changed ? `${t.accent}18` : 'transparent',
+                        color: changed ? t.colors.highlight : t.colors.textPrimary,
+                        background: changed ? `${t.colors.highlight}18` : 'transparent',
                       }}
                     >
                       {val}

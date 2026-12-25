@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookContingencyTableProps = Omit<BaseContingencyTableViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookContingencyTable: FC<BookContingencyTableProps> = ({ bookTheme, ...rest }) => {
-  return <BaseContingencyTableView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseContingencyTableView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookSpringOscillatorProps = Omit<BaseSpringOscillatorViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookSpringOscillator: FC<BookSpringOscillatorProps> = ({ bookTheme, ...rest }) => {
-  return <BaseSpringOscillatorView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseSpringOscillatorView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

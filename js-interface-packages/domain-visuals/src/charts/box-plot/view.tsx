@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { UNIFIED_STROKE_SCALE, clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgFrame, fmtNum } from '../../svg-frame.js';
 import { formatScientificText } from '../../geometry-utils.js';
 import type { BoxPlotViewProps } from './types.js';
@@ -16,7 +16,7 @@ export const BoxPlotView: FC<BoxPlotViewProps> = ({
   referenceLine,
   highlightGroupId,
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 560,
   height = 280,
@@ -24,7 +24,7 @@ export const BoxPlotView: FC<BoxPlotViewProps> = ({
   className,
   medium,
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
 
   const isHorizontal = orientation === 'horizontal';
@@ -48,36 +48,36 @@ export const BoxPlotView: FC<BoxPlotViewProps> = ({
 
   const slotW = (width - padL - padR) / Math.max(1, groups.length);
   const slotH = (height - padT - padB) / Math.max(1, groups.length);
-  const palette = [t.primary, t.secondary, t.accent, t.highlight];
+  const palette = t.colors.series;
 
   return (
-    <SvgFrame tokens={t} width={width} height={height} title={title} ariaLabel="Box plot" className={className} medium={medium}>
+    <SvgFrame theme={t} width={width} height={height} title={title} ariaLabel="Box plot" className={className}>
       {ticks.map((tk, i) =>
         isHorizontal ? (
           <g key={`bpt-${i}`}>
-            <line x1={toX(tk)} y1={padT} x2={toX(tk)} y2={height - padB} stroke={t.grid} strokeWidth={1} strokeDasharray="3 3" />
-            <text x={toX(tk)} y={height - padB + 16} textAnchor="middle" fill={t.muted} fontSize={10.5} fontFamily={t.fontMono}>
+            <line x1={toX(tk)} y1={padT} x2={toX(tk)} y2={height - padB} stroke={t.colors.grid} strokeWidth={1} strokeDasharray="3 3" />
+            <text x={toX(tk)} y={height - padB + 16} textAnchor="middle" fill={t.colors.textSecondary} fontSize={10.5} fontFamily={t.fonts.mono}>
               {formatScientificText(fmtNum(tk, 1))}
             </text>
           </g>
         ) : (
           <g key={`bpt-${i}`}>
-            <line x1={padL} y1={toY(tk)} x2={width - padR} y2={toY(tk)} stroke={t.grid} strokeWidth={1} strokeDasharray="3 3" />
-            <text x={padL - 8} y={toY(tk) + 4} textAnchor="end" fill={t.muted} fontSize={10.5} fontFamily={t.fontMono}>
+            <line x1={padL} y1={toY(tk)} x2={width - padR} y2={toY(tk)} stroke={t.colors.grid} strokeWidth={1} strokeDasharray="3 3" />
+            <text x={padL - 8} y={toY(tk) + 4} textAnchor="end" fill={t.colors.textSecondary} fontSize={10.5} fontFamily={t.fonts.mono}>
               {formatScientificText(fmtNum(tk, 1))}
             </text>
           </g>
         ),
       )}
 
-      <line x1={padL} y1={padT} x2={padL} y2={height - padB} stroke={t.axis} strokeWidth={UNIFIED_STROKE_SCALE.axis} />
-      <line x1={padL} y1={height - padB} x2={width - padR} y2={height - padB} stroke={t.axis} strokeWidth={UNIFIED_STROKE_SCALE.axis} />
+      <line x1={padL} y1={padT} x2={padL} y2={height - padB} stroke={t.colors.axis} strokeWidth={t.stroke.axis} />
+      <line x1={padL} y1={height - padB} x2={width - padR} y2={height - padB} stroke={t.colors.axis} strokeWidth={t.stroke.axis} />
 
       {typeof referenceLine === 'number' ? (
         isHorizontal ? (
-          <line x1={toX(referenceLine)} y1={padT} x2={toX(referenceLine)} y2={height - padB} stroke={t.highlight} strokeWidth={1.8} strokeDasharray="6 4" />
+          <line x1={toX(referenceLine)} y1={padT} x2={toX(referenceLine)} y2={height - padB} stroke={t.colors.tones.danger.ink} strokeWidth={1.8} strokeDasharray="6 4" />
         ) : (
-          <line x1={padL} y1={toY(referenceLine)} x2={width - padR} y2={toY(referenceLine)} stroke={t.highlight} strokeWidth={1.8} strokeDasharray="6 4" />
+          <line x1={padL} y1={toY(referenceLine)} x2={width - padR} y2={toY(referenceLine)} stroke={t.colors.tones.danger.ink} strokeWidth={1.8} strokeDasharray="6 4" />
         )
       ) : null}
 
@@ -97,18 +97,18 @@ export const BoxPlotView: FC<BoxPlotViewProps> = ({
           const boxH = Math.min(36, slotH * 0.52);
           return (
             <g key={`bp-${idx}`} opacity={0.25 + 0.75 * p}>
-              <line x1={xMin} y1={cy} x2={xMax} y2={cy} stroke={t.axis} strokeWidth={1.8} />
-              <line x1={xMin} y1={cy - 8} x2={xMin} y2={cy + 8} stroke={t.axis} strokeWidth={1.8} />
-              <line x1={xMax} y1={cy - 8} x2={xMax} y2={cy + 8} stroke={t.axis} strokeWidth={1.8} />
+              <line x1={xMin} y1={cy} x2={xMax} y2={cy} stroke={t.colors.axis} strokeWidth={1.8} />
+              <line x1={xMin} y1={cy - 8} x2={xMin} y2={cy + 8} stroke={t.colors.axis} strokeWidth={1.8} />
+              <line x1={xMax} y1={cy - 8} x2={xMax} y2={cy + 8} stroke={t.colors.axis} strokeWidth={1.8} />
               <rect x={xQ1} y={cy - boxH / 2} width={Math.max(2, xQ3 - xQ1)} height={boxH} fill={color} fillOpacity={fillOp} stroke={color} strokeWidth={strokeW} rx={4} />
-              <line x1={xMed} y1={cy - boxH / 2} x2={xMed} y2={cy + boxH / 2} stroke={t.ink} strokeWidth={2.5} />
+              <line x1={xMed} y1={cy - boxH / 2} x2={xMed} y2={cy + boxH / 2} stroke={t.colors.textPrimary} strokeWidth={2.5} />
               {showMean && typeof g.mean === 'number' ? (
-                <circle cx={toX(g.mean)} cy={cy} r={4} fill={t.accent} />
+                <circle cx={toX(g.mean)} cy={cy} r={4} fill={t.colors.highlight} />
               ) : null}
               {showOutliers && g.outliers?.map((ov, oi) => (
                 <circle key={`out-${oi}`} cx={toX(ov)} cy={cy} r={3.5} fill="none" stroke={color} strokeWidth={1.8} />
               ))}
-              <text x={padL - 10} y={cy + 4} textAnchor="end" fill={t.ink} fontSize={12} fontWeight={600}>
+              <text x={padL - 10} y={cy + 4} textAnchor="end" fill={t.colors.textPrimary} fontSize={12} fontWeight={600}>
                 {g.label}
               </text>
             </g>
@@ -125,9 +125,9 @@ export const BoxPlotView: FC<BoxPlotViewProps> = ({
 
         return (
           <g key={`bp-${idx}`} opacity={0.25 + 0.75 * p}>
-            <line x1={cx} y1={yMax} x2={cx} y2={yMin} stroke={t.axis} strokeWidth={1.8} />
-            <line x1={cx - 10} y1={yMax} x2={cx + 10} y2={yMax} stroke={t.axis} strokeWidth={1.8} />
-            <line x1={cx - 10} y1={yMin} x2={cx + 10} y2={yMin} stroke={t.axis} strokeWidth={1.8} />
+            <line x1={cx} y1={yMax} x2={cx} y2={yMin} stroke={t.colors.axis} strokeWidth={1.8} />
+            <line x1={cx - 10} y1={yMax} x2={cx + 10} y2={yMax} stroke={t.colors.axis} strokeWidth={1.8} />
+            <line x1={cx - 10} y1={yMin} x2={cx + 10} y2={yMin} stroke={t.colors.axis} strokeWidth={1.8} />
             <rect
               x={cx - boxW / 2}
               y={yQ3}
@@ -139,14 +139,14 @@ export const BoxPlotView: FC<BoxPlotViewProps> = ({
               strokeWidth={strokeW}
               rx={4}
             />
-            <line x1={cx - boxW / 2} y1={yMed} x2={cx + boxW / 2} y2={yMed} stroke={t.ink} strokeWidth={2.5} />
+            <line x1={cx - boxW / 2} y1={yMed} x2={cx + boxW / 2} y2={yMed} stroke={t.colors.textPrimary} strokeWidth={2.5} />
             {showMean && typeof g.mean === 'number' ? (
-              <circle cx={cx} cy={toY(g.mean)} r={4} fill={t.accent} />
+              <circle cx={cx} cy={toY(g.mean)} r={4} fill={t.colors.highlight} />
             ) : null}
             {showOutliers && g.outliers?.map((ov, oi) => (
               <circle key={`out-${oi}`} cx={cx} cy={toY(ov)} r={3.5} fill="none" stroke={color} strokeWidth={1.8} />
             ))}
-            <text x={cx} y={height - 16} textAnchor="middle" fill={t.ink} fontSize={12} fontWeight={600}>
+            <text x={cx} y={height - 16} textAnchor="middle" fill={t.colors.textPrimary} fontSize={12} fontWeight={600}>
               {g.label}
             </text>
           </g>

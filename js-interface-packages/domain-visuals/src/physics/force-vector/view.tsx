@@ -1,5 +1,5 @@
 import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { SvgFrame } from '../../svg-frame.js';
 import type { ForceVectorViewProps } from './types.js';
@@ -12,7 +12,7 @@ export const ForceVectorView: FC<ForceVectorViewProps> = ({
   bodyLabel = 'm',
   showResultant = true,
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 460,
   height = 320,
@@ -22,7 +22,7 @@ export const ForceVectorView: FC<ForceVectorViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const arrowId = `${idPrefix ?? 'fv'}-arrow-${reactId}`;
@@ -46,7 +46,7 @@ export const ForceVectorView: FC<ForceVectorViewProps> = ({
     ...vectors.map((v) => Math.abs(v.magnitude)),
   );
   const maxRadius = Math.min(width - 96, height - (title ? 108 : 84)) * 0.44;
-  const palette = [t.primary, t.secondary, t.accent, t.highlight];
+  const palette = t.colors.series;
 
   // Point on the rectangular body boundary along direction (ux, uySvg)
   const boundaryStart = (ux: number, uySvg: number, gap = 2) => {
@@ -87,13 +87,12 @@ export const ForceVectorView: FC<ForceVectorViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Force vector diagram"
       className={className}
-      medium={medium}
     >
       <defs>
         <marker
@@ -109,12 +108,12 @@ export const ForceVectorView: FC<ForceVectorViewProps> = ({
         </marker>
       </defs>
 
-      <line x1={32} y1={cy} x2={width - 32} y2={cy} stroke={t.grid} strokeDasharray="4 4" strokeWidth={1} />
-      <line x1={cx} y1={title ? 46 : 24} x2={cx} y2={height - 24} stroke={t.grid} strokeDasharray="4 4" strokeWidth={1} />
+      <line x1={32} y1={cy} x2={width - 32} y2={cy} stroke={t.colors.grid} strokeDasharray="4 4" strokeWidth={1} />
+      <line x1={cx} y1={title ? 46 : 24} x2={cx} y2={height - 24} stroke={t.colors.grid} strokeDasharray="4 4" strokeWidth={1} />
 
       {/* Parallelogram construction lines for 2 vectors */}
       {showResultant && vecEndpoints.length === 2 && resMag > 1e-4 && p > 0.25 ? (
-        <g stroke={t.muted} strokeWidth={1.2} strokeDasharray="4 4" opacity={0.75 * p}>
+        <g stroke={t.colors.textSecondary} strokeWidth={1.2} strokeDasharray="4 4" opacity={0.75 * p}>
           <line
             x1={vecEndpoints[0].ex}
             y1={vecEndpoints[0].ey}
@@ -137,15 +136,15 @@ export const ForceVectorView: FC<ForceVectorViewProps> = ({
         width={halfW * 2}
         height={halfH * 2}
         rx={7}
-        fill={t.surface}
-        stroke={t.axis}
+        fill={t.colors.surface}
+        stroke={t.colors.axis}
         strokeWidth={2}
       />
       <SvgMathLabel
         x={cx}
         y={cy}
         text={bodyLabel}
-        fill={t.ink}
+        fill={t.colors.textPrimary}
         fontSize={14}
         fontWeight={700}
         dominantBaseline="middle"
@@ -177,7 +176,7 @@ export const ForceVectorView: FC<ForceVectorViewProps> = ({
                 fontWeight={700}
                 dominantBaseline="middle"
                 latexMode={latexMode}
-                haloColor={t.canvas}
+                haloColor={t.colors.background}
               />
             ) : null}
           </g>
@@ -199,7 +198,7 @@ export const ForceVectorView: FC<ForceVectorViewProps> = ({
                 ? cy + vecEndpoints[0].dy + vecEndpoints[1].dy
                 : resEnd.y
             }
-            stroke={t.highlight}
+            stroke={t.colors.tones.danger.ink}
             strokeWidth={2.6}
             strokeDasharray="6 4"
             markerEnd={`url(#${arrowId})`}
@@ -218,12 +217,12 @@ export const ForceVectorView: FC<ForceVectorViewProps> = ({
               resDir.uySvg * 20
             }
             text={'\\vec{R}'}
-            fill={t.highlight}
+            fill={t.colors.tones.danger.ink}
             fontSize={13}
             fontWeight={700}
             dominantBaseline="middle"
             latexMode={latexMode}
-            haloColor={t.canvas}
+            haloColor={t.colors.background}
           />
         </g>
       ) : null}

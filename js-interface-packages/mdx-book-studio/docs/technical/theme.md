@@ -20,7 +20,7 @@ Web quyết định vùng áp theme lớn đến đâu; muốn nền phủ cả 
 - **Màu, phông, góc bo, nét chỉ có một nguồn:** `@webdocs/scene-renderer/theme`. `npm run themes:css` sinh `tokens.css` (biến `--theme-*`) và `fonts.css` cho từng theme; test `tests/theme-source.test.ts` báo lỗi khi file đã lưu khác nguồn. Không sửa tay hai file này.
 - CSS viết tay ở `src/lib/book/themes/<tên>/`: `theme.css` (nền, cỡ chữ, tiêu đề), `layout.css` (bố cục), `blocks.css` (khối), `navigation.css` (đi lại, tùy chọn đọc, xem nhanh), `book.css` (trang sách, ảnh, trang phụ). Các file này không được chứa mã màu.
 - Kiểu dáng bám vào `data-style="<tên>"`, `data-theme="<kiểu đọc>"`, và `data-block`, `data-part` do trình đọc đặt.
-- `shared-vars.css` cho các tên ngắn (`--text`, `--accent`...) trỏ vào `--theme-*`. Sáu tên đầu là hợp đồng dữ liệu: SVG trong sách đã đăng ghi sẵn chúng.
+- `published-figure-colors.css` khai sáu tên `--text`, `--muted`, `--line`, `--accent`, `--accent-2`, `--bg`. Đây là một phần của định dạng đăng: SVG của hình trong sách đã bán ghi sẵn chúng. Chỉ hình được đọc sáu tên này.
 
 ## 3. Bốn kiểu đọc
 
@@ -42,7 +42,7 @@ Lựa chọn của người đọc lưu trong trình duyệt và thắng mặc �
 | Ký hiệu trong công thức | Phông KaTeX (cỡ 1,08 lần chữ thân bài) |
 | Chữ trong `\text{...}` | Phông thân bài |
 
-- Chữ thân bài 21px, giãn dòng 1,65. Chỉ nạp độ đậm 400 và 600; tắt giả lập kiểu chữ (`font-synthesis: none`).
+- Chữ thân bài 21px (khai ở `BOOK_TUNING` của `@webdocs/scene-renderer/theme`, ba theme kia 18px), giãn dòng 1,65. Chỉ nạp độ đậm 400 và 600; tắt giả lập kiểu chữ (`font-synthesis: none`).
 - Tiêu đề đậm 600.
 - Đoạn thân bài canh đều, đoạn nối tiếp thụt đầu dòng; màn hình hẹp hơn 600px canh trái.
 - Phông đi kèm gói, giấy phép OFL-1.1.

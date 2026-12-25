@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookPhaseDiagramPTProps = Omit<BasePhaseDiagramPTViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookPhaseDiagramPT: FC<BookPhaseDiagramPTProps> = ({ bookTheme, ...rest }) => {
-  return <BasePhaseDiagramPTView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BasePhaseDiagramPTView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

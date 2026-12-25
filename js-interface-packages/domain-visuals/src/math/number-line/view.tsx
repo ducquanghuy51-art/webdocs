@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { formatScientificText } from '../../geometry-utils.js';
 import { SvgFrame } from '../../svg-frame.js';
@@ -15,7 +15,7 @@ export const NumberLineView: FC<NumberLineViewProps> = ({
   intervals = [],
   points = [],
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 680,
   height = 140,
@@ -24,7 +24,7 @@ export const NumberLineView: FC<NumberLineViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
 
   const padX = 42;
@@ -37,26 +37,25 @@ export const NumberLineView: FC<NumberLineViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Number line"
       className={className}
-      medium={medium}
     >
-      <line x1={padX - 14} y1={lineY} x2={width - padX + 14} y2={lineY} stroke={t.axis} strokeWidth={2} />
+      <line x1={padX - 14} y1={lineY} x2={width - padX + 14} y2={lineY} stroke={t.colors.axis} strokeWidth={2} />
       <polygon
         points={`${width - padX + 18},${lineY} ${width - padX + 10},${lineY - 5} ${width - padX + 10},${lineY + 5}`}
-        fill={t.axis}
+        fill={t.colors.axis}
       />
 
       {resolvedTicks.map((tick, idx) => {
         const cx = toX(tick);
         return (
           <g key={`tick-${idx}`}>
-            <line x1={cx} y1={lineY - 6} x2={cx} y2={lineY + 6} stroke={t.axis} strokeWidth={1.5} />
-            <text x={cx} y={lineY + 24} textAnchor="middle" fill={t.muted} fontSize={12}>
+            <line x1={cx} y1={lineY - 6} x2={cx} y2={lineY + 6} stroke={t.colors.axis} strokeWidth={1.5} />
+            <text x={cx} y={lineY + 24} textAnchor="middle" fill={t.colors.textSecondary} fontSize={12}>
               {formatScientificText(String(tick))}
             </text>
           </g>
@@ -69,13 +68,13 @@ export const NumberLineView: FC<NumberLineViewProps> = ({
         const curX2 = x1 + (x2 - x1) * p;
         return (
           <g key={`iv-${idx}`}>
-            <line x1={x1} y1={lineY} x2={curX2} y2={lineY} stroke={t.primary} strokeWidth={6} strokeLinecap="round" />
+            <line x1={x1} y1={lineY} x2={curX2} y2={lineY} stroke={t.colors.accent} strokeWidth={6} strokeLinecap="round" />
             <circle
               cx={x1}
               cy={lineY}
               r={6}
-              fill={iv.startInclusive ? t.primary : t.canvas}
-              stroke={t.primary}
+              fill={iv.startInclusive ? t.colors.accent : t.colors.background}
+              stroke={t.colors.accent}
               strokeWidth={2.5}
             />
             {p > 0.2 ? (
@@ -83,8 +82,8 @@ export const NumberLineView: FC<NumberLineViewProps> = ({
                 cx={curX2}
                 cy={lineY}
                 r={6}
-                fill={iv.endInclusive ? t.primary : t.canvas}
-                stroke={t.primary}
+                fill={iv.endInclusive ? t.colors.accent : t.colors.background}
+                stroke={t.colors.accent}
                 strokeWidth={2.5}
               />
             ) : null}
@@ -93,12 +92,12 @@ export const NumberLineView: FC<NumberLineViewProps> = ({
                 x={(x1 + curX2) / 2}
                 y={lineY - 22}
                 text={iv.label}
-                fill={t.primary}
+                fill={t.colors.accent}
                 fontSize={12.5}
                 fontWeight={700}
                 dominantBaseline="middle"
                 latexMode={latexMode}
-                haloColor={t.canvas}
+                haloColor={t.colors.background}
               />
             ) : null}
           </g>
@@ -113,8 +112,8 @@ export const NumberLineView: FC<NumberLineViewProps> = ({
               cx={cx}
               cy={lineY}
               r={6.5}
-              fill={pt.hollow ? t.canvas : t.accent}
-              stroke={t.accent}
+              fill={pt.hollow ? t.colors.background : t.colors.highlight}
+              stroke={t.colors.highlight}
               strokeWidth={2.5}
             />
             {pt.label ? (
@@ -122,12 +121,12 @@ export const NumberLineView: FC<NumberLineViewProps> = ({
                 x={cx}
                 y={lineY - 22}
                 text={pt.label}
-                fill={t.accent}
+                fill={t.colors.highlight}
                 fontSize={12.5}
                 fontWeight={700}
                 dominantBaseline="middle"
                 latexMode={latexMode}
-                haloColor={t.canvas}
+                haloColor={t.colors.background}
               />
             ) : null}
           </g>

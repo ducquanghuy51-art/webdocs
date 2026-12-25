@@ -1,5 +1,5 @@
 import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { computeLabelPillWidth, trimEndpoint } from '../../geometry-utils.js';
 import { SvgFrame } from '../../svg-frame.js';
@@ -12,7 +12,7 @@ export const GraphCanvasView: FC<GraphCanvasViewProps> = ({
   nodes,
   edges,
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 520,
   height = 300,
@@ -22,7 +22,7 @@ export const GraphCanvasView: FC<GraphCanvasViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const arrowId = `${idPrefix ?? 'gc'}-arrow-${reactId}`;
@@ -30,13 +30,12 @@ export const GraphCanvasView: FC<GraphCanvasViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Graph canvas"
       className={className}
-      medium={medium}
     >
       <defs>
         <marker id={arrowId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -47,7 +46,7 @@ export const GraphCanvasView: FC<GraphCanvasViewProps> = ({
         const a = byId.get(edge.from);
         const b = byId.get(edge.to);
         if (!a || !b) return null;
-        const stroke = edge.highlight ? t.accent : t.axis;
+        const stroke = edge.highlight ? t.colors.highlight : t.colors.axis;
         const seg = trimEndpoint(a, b, 19, edge.directed ? 21 : 19);
         const dx = b.x - a.x;
         const dy = b.y - a.y;
@@ -78,20 +77,20 @@ export const GraphCanvasView: FC<GraphCanvasViewProps> = ({
                   width={pillW}
                   height={20}
                   rx={6}
-                  fill={t.canvas}
-                  stroke={edge.highlight ? t.accent : t.grid}
+                  fill={t.colors.background}
+                  stroke={edge.highlight ? t.colors.highlight : t.colors.grid}
                   strokeWidth={1}
                 />
                 <SvgMathLabel
                   x={mx}
                   y={my}
                   text={weightStr}
-                  fill={edge.highlight ? t.accent : t.muted}
+                  fill={edge.highlight ? t.colors.highlight : t.colors.textSecondary}
                   fontSize={11.5}
                   fontWeight={700}
                   dominantBaseline="middle"
                   latexMode={latexMode}
-                  haloColor={t.canvas}
+                  haloColor={t.colors.background}
                 />
               </g>
             ) : null}
@@ -104,15 +103,15 @@ export const GraphCanvasView: FC<GraphCanvasViewProps> = ({
             cx={node.x}
             cy={node.y}
             r={18}
-            fill={node.highlight ? t.primary : t.surface}
-            stroke={node.highlight ? t.primary : t.axis}
+            fill={node.highlight ? t.colors.accent : t.colors.surface}
+            stroke={node.highlight ? t.colors.accent : t.colors.axis}
             strokeWidth={2}
           />
           <SvgMathLabel
             x={node.x}
             y={node.y}
             text={node.label ?? node.id}
-            fill={node.highlight ? t.canvas : t.ink}
+            fill={node.highlight ? t.colors.textOnAccent : t.colors.textPrimary}
             fontSize={13}
             fontWeight={700}
             dominantBaseline="middle"

@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookScatterRegressionProps = Omit<BaseScatterRegressionViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookScatterRegression: FC<BookScatterRegressionProps> = ({ bookTheme, ...rest }) => {
-  return <BaseScatterRegressionView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseScatterRegressionView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

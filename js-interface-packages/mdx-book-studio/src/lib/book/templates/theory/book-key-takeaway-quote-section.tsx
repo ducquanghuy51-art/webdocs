@@ -34,7 +34,7 @@ export function BookKeyTakeawayQuoteSection(props: BookKeyTakeawayQuoteSectionPr
         style={{
           margin: 0,
           paddingLeft: 16,
-          borderLeft: `4px solid var(--accent, ${theme.accent})`,
+          borderLeft: `4px solid ${theme.accent}`,
           fontStyle: "italic",
           fontSize: 18,
         }}
@@ -47,13 +47,13 @@ export function BookKeyTakeawayQuoteSection(props: BookKeyTakeawayQuoteSectionPr
             padding: "8px 14px",
             borderRadius: 8,
             backgroundColor: theme.accentSoft,
-            border: `1px solid var(--line, ${theme.border})`,
+            border: `1px solid ${theme.border}`,
           }}
         >
           <BookRichMathText content={`$$${SAMPLE.formulaLatex}$$`} align="center" />
         </div>
       ) : null}
-      <div style={{ fontSize: 14, color: `var(--muted, ${theme.textMuted})` }}>
+      <div style={{ fontSize: 14, color: theme.textSecondary }}>
         — <strong>{props.author ?? SAMPLE.author}</strong>
         {props.source ? ` (${props.source})` : null}
       </div>

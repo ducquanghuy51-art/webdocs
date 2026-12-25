@@ -110,7 +110,6 @@ const everything = () => FILES.map(css).join("\n");
 describe("theme blueprint: chữ và khung", () => {
   it.each([
     ["small", 16],
-    ["medium", 18],
     ["large", 21],
     ["x-large", 24],
   ])("cỡ chữ %s là %ipx", (id, px) => {

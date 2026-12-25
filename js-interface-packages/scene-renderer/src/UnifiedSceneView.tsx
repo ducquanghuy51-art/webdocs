@@ -5,7 +5,7 @@ import { hitTestUnifiedScene } from './hit-test.js';
 import { extractLatexOverlays } from './latex-overlay.js';
 import { computePrimitiveReveal, resolveScenePlayback } from './playback.js';
 import { normalizePrimitive } from './primitive.js';
-import { resolveUnifiedTheme } from './theme-bridge.js';
+import { DEFAULT_THEME_ID, resolveTheme } from './theme/index.js';
 import type { UnifiedSceneRendererProps } from './types.js';
 import {
   normalizeViewportPadding,
@@ -44,7 +44,9 @@ const LATEX_ORIGIN = { start: 'left center', middle: 'center', end: 'right cente
 export function UnifiedSceneView({
   scene,
   fallbackSvg,
-  theme = 'slidekit-editorial',
+  theme = DEFAULT_THEME_ID,
+  edition = 'screen',
+  medium = 'slide',
   viewport,
   playback,
   latexOverlay,
@@ -55,7 +57,7 @@ export function UnifiedSceneView({
 }: UnifiedSceneRendererProps) {
   const [hovered, setHovered] = useState<HitTestResult | null>(null);
 
-  const themeRes = useMemo(() => resolveUnifiedTheme(theme), [theme]);
+  const { colors, fonts, radius, stroke, textSizes } = resolveTheme(theme, edition, medium);
   const metrics = useMemo(
     () => resolveSceneViewportMetrics(scene, viewport),
     [scene, viewport],
@@ -122,7 +124,7 @@ export function UnifiedSceneView({
         width: '100%',
         maxWidth: viewport?.maxWidth,
         aspectRatio: `${metrics.width} / ${metrics.height}`,
-        color: themeRes.spec.slots.ink,
+        color: colors.textPrimary,
       }}
     >
       <svg
@@ -168,7 +170,7 @@ export function UnifiedSceneView({
                         y1={p1[1]}
                         x2={p2[0]}
                         y2={p2[1]}
-                        stroke={prim.stroke ?? themeRes.spec.slots.ink}
+                        stroke={prim.stroke ?? colors.textPrimary}
                         strokeWidth={(prim.width ?? 1.8) + (isHovered ? 1.4 : 0)}
                         strokeDasharray={prim.dash?.join(' ')}
                         strokeLinecap="round"
@@ -187,7 +189,7 @@ export function UnifiedSceneView({
                           key={primKey}
                           points={pts}
                           fill={prim.fill ?? 'none'}
-                          stroke={prim.stroke ?? themeRes.spec.slots.primary}
+                          stroke={prim.stroke ?? colors.accent}
                           strokeWidth={(prim.width ?? 2) + (isHovered ? 1.5 : 0)}
                           strokeDasharray={prim.dash?.join(' ')}
                           opacity={effectiveOpacity}
@@ -199,7 +201,7 @@ export function UnifiedSceneView({
                         key={primKey}
                         points={pts}
                         fill={prim.fill ?? 'none'}
-                        stroke={prim.stroke ?? themeRes.spec.slots.primary}
+                        stroke={prim.stroke ?? colors.accent}
                         strokeWidth={(prim.width ?? 2) + (isHovered ? 1.5 : 0)}
                         strokeDasharray={prim.dash?.join(' ')}
                         strokeLinecap="round"
@@ -224,7 +226,7 @@ export function UnifiedSceneView({
                         cy={center[1]}
                         r={baseR + (isHovered ? 2 : 0)}
                         fill={prim.fill ?? 'none'}
-                        stroke={prim.stroke ?? themeRes.spec.slots.accent}
+                        stroke={prim.stroke ?? colors.highlight}
                         strokeWidth={(prim.width ?? 1.8) + (isHovered ? 1 : 0)}
                         opacity={effectiveOpacity}
                       />
@@ -240,7 +242,7 @@ export function UnifiedSceneView({
                           width={prim.width}
                           height={prim.height}
                           fill={prim.fill ?? 'none'}
-                          stroke={prim.stroke ?? themeRes.spec.slots.primary}
+                          stroke={prim.stroke ?? colors.accent}
                           strokeWidth={(prim.strokeWidth ?? 1) + (isHovered ? 1 : 0)}
                           opacity={effectiveOpacity}
                         />
@@ -256,7 +258,7 @@ export function UnifiedSceneView({
                         width={Math.abs(bottomRight[0] - topLeft[0])}
                         height={Math.abs(bottomRight[1] - topLeft[1])}
                         fill={prim.fill ?? 'none'}
-                        stroke={prim.stroke ?? themeRes.spec.slots.primary}
+                        stroke={prim.stroke ?? colors.accent}
                         strokeWidth={(prim.strokeWidth ?? 1) + (isHovered ? 1 : 0)}
                         opacity={effectiveOpacity}
                       />
@@ -281,7 +283,7 @@ export function UnifiedSceneView({
                         key={primKey}
                         x={pos[0]}
                         y={pos[1]}
-                        fill={prim.fill ?? themeRes.spec.slots.ink}
+                        fill={prim.fill ?? colors.textPrimary}
                         fontSize={prim.fontSize ?? 12}
                         textAnchor={prim.align ?? 'start'}
                         fontWeight={textStyle.fontWeight === 'semibold' ? 600 : textStyle.fontWeight === 'medium' ? 500 : textStyle.fontWeight}
@@ -322,7 +324,7 @@ export function UnifiedSceneView({
                         key={primKey}
                         points={pts}
                         fill={rawPoly.fill ?? 'none'}
-                        stroke={rawPoly.stroke ?? themeRes.spec.slots.primary}
+                        stroke={rawPoly.stroke ?? colors.accent}
                         strokeWidth={(rawPoly.strokeWidth ?? rawPoly.width ?? 1.8) + (isHovered ? 1.4 : 0)}
                         strokeDasharray={rawPoly.dash?.join(' ')}
                         opacity={effectiveOpacity}
@@ -359,7 +361,7 @@ export function UnifiedSceneView({
                     const hy1 = p2[1] - headLen * Math.sin(angle - spread);
                     const hx2 = p2[0] - headLen * Math.cos(angle + spread);
                     const hy2 = p2[1] - headLen * Math.sin(angle + spread);
-                    const color = rawArrow.stroke ?? rawArrow.fill ?? themeRes.spec.slots.primary;
+                    const color = rawArrow.stroke ?? rawArrow.fill ?? colors.accent;
                     const sw = (rawArrow.strokeWidth ?? rawArrow.width ?? 2) + (isHovered ? 1.4 : 0);
                     return (
                       <g key={primKey} opacity={effectiveOpacity}>
@@ -421,7 +423,7 @@ export function UnifiedSceneView({
                         key={primKey}
                         d={`M ${sx.toFixed(2)} ${sy.toFixed(2)} A ${rPx.toFixed(2)} ${rPx.toFixed(2)} 0 ${largeArc} ${sweep} ${ex.toFixed(2)} ${ey.toFixed(2)}`}
                         fill={rawArc.fill ?? 'none'}
-                        stroke={rawArc.stroke ?? themeRes.spec.slots.accent}
+                        stroke={rawArc.stroke ?? colors.highlight}
                         strokeWidth={(rawArc.strokeWidth ?? rawArc.width ?? 1.8) + (isHovered ? 1.2 : 0)}
                         strokeDasharray={rawArc.dash?.join(' ')}
                         opacity={effectiveOpacity}
@@ -449,7 +451,7 @@ export function UnifiedSceneView({
                           cy={pos[1]}
                           r={r}
                           fill={rawSym.fill ?? 'none'}
-                          stroke={rawSym.stroke ?? themeRes.spec.slots.primary}
+                          stroke={rawSym.stroke ?? colors.accent}
                           strokeWidth={1.6}
                         />
                         {rawSym.symbol && (
@@ -459,7 +461,7 @@ export function UnifiedSceneView({
                             fontSize={Math.max(9, r * 1.1)}
                             textAnchor="middle"
                             dominantBaseline="central"
-                            fill={rawSym.stroke ?? themeRes.spec.slots.ink}
+                            fill={rawSym.stroke ?? colors.textPrimary}
                           >
                             {rawSym.symbol.slice(0, 2)}
                           </text>
@@ -492,7 +494,7 @@ export function UnifiedSceneView({
                         rx={rx + (isHovered ? 1.5 : 0)}
                         ry={ry + (isHovered ? 1.5 : 0)}
                         fill={rawEll.fill ?? 'none'}
-                        stroke={rawEll.stroke ?? themeRes.spec.slots.primary}
+                        stroke={rawEll.stroke ?? colors.accent}
                         strokeWidth={(rawEll.strokeWidth ?? rawEll.width ?? 1.8) + (isHovered ? 1.2 : 0)}
                         strokeDasharray={rawEll.dash?.join(' ')}
                         opacity={effectiveOpacity}
@@ -514,7 +516,7 @@ export function UnifiedSceneView({
                         key={primKey}
                         d={rawPath.d}
                         fill={rawPath.fill ?? 'none'}
-                        stroke={rawPath.stroke ?? themeRes.spec.slots.primary}
+                        stroke={rawPath.stroke ?? colors.accent}
                         strokeWidth={(rawPath.strokeWidth ?? rawPath.width ?? 1.8) + (isHovered ? 1.2 : 0)}
                         strokeDasharray={rawPath.dash?.join(' ')}
                         strokeLinecap="round"
@@ -547,7 +549,7 @@ export function UnifiedSceneView({
                     const hy1 = p2[1] - headLen * Math.sin(angle - spread);
                     const hx2 = p2[0] - headLen * Math.cos(angle + spread);
                     const hy2 = p2[1] - headLen * Math.sin(angle + spread);
-                    const color = rawCurved.stroke ?? rawCurved.fill ?? themeRes.spec.slots.primary;
+                    const color = rawCurved.stroke ?? rawCurved.fill ?? colors.accent;
                     const sw = (rawCurved.strokeWidth ?? rawCurved.width ?? 2) + (isHovered ? 1.2 : 0);
                     return (
                       <g key={primKey} opacity={effectiveOpacity}>
@@ -589,7 +591,7 @@ export function UnifiedSceneView({
                   whiteSpace: 'nowrap',
                   justifyContent: item.align === 'start' ? 'flex-start' : item.align === 'end' ? 'flex-end' : 'center',
                   fontSize: `${13 * overlayScale}px`,
-                  color: themeRes.spec.slots.ink,
+                  color: colors.textPrimary,
                 }}
                 dangerouslySetInnerHTML={{ __html: renderKatexHtml(item.latex) }}
               />
@@ -610,7 +612,7 @@ export function UnifiedSceneView({
               pointerEvents: 'none',
               whiteSpace: 'nowrap',
               fontSize: '13px',
-              color: themeRes.spec.slots.ink,
+              color: colors.textPrimary,
             }}
             dangerouslySetInnerHTML={{ __html: renderKatexHtml(item.latex) }}
           />
@@ -624,12 +626,12 @@ export function UnifiedSceneView({
             right: '8px',
             bottom: '8px',
             padding: '4px 8px',
-            borderRadius: '6px',
-            fontSize: '11px',
-            fontFamily: 'monospace',
-            backgroundColor: themeRes.spec.slots.canvas,
-            color: themeRes.spec.slots.ink,
-            border: `1px solid ${themeRes.spec.slots.axis}`,
+            borderRadius: radius.md,
+            fontSize: textSizes.figureLabel,
+            fontFamily: fonts.mono,
+            backgroundColor: colors.surfaceElevated,
+            color: colors.textPrimary,
+            border: `${stroke.grid}px solid ${colors.border}`,
             pointerEvents: 'none',
           }}
         >

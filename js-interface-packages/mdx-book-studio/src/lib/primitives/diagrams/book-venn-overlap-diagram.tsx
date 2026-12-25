@@ -53,15 +53,15 @@ export function BookVennOverlapDiagram({
               cx={pt.x}
               cy={pt.y}
               r={82}
-              fill="var(--book-accent-soft, rgba(29, 78, 216, 0.12))"
-              stroke="var(--book-accent, #1d4ed8)"
+              fill="var(--theme-accent-soft)"
+              stroke="var(--theme-accent)"
               strokeWidth={1.75}
             />
             <text
               x={pt.x + (idx === 0 ? -32 : idx === 1 ? 32 : 0)}
               y={pt.y + (idx === 2 ? 42 : -40)}
               textAnchor="middle"
-              fill="var(--book-text, #1c1917)"
+              fill="var(--theme-text-primary)"
               fontSize={15}
               fontWeight={700}
             >
@@ -71,7 +71,7 @@ export function BookVennOverlapDiagram({
         );
       })}
       {intersectionLabel ? (
-        <text x={240} y={145} textAnchor="middle" fill="var(--book-text, #1c1917)" fontSize={14} fontWeight={700}>
+        <text x={240} y={145} textAnchor="middle" fill="var(--theme-text-primary)" fontSize={14} fontWeight={700}>
           {intersectionLabel.normalize("NFC")}
         </text>
       ) : null}

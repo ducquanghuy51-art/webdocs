@@ -36,11 +36,11 @@ export function BookProcessFrameworkSection(props: BookProcessFrameworkSectionPr
             style={{
               padding: "10px 12px",
               borderRadius: 8,
-              backgroundColor: `var(--code-bg, ${theme.surfaceElevated})`,
-              borderTop: `3px solid var(--accent, ${theme.accent})`,
+              backgroundColor: theme.codeBackground,
+              borderTop: `3px solid ${theme.accent}`,
             }}
           >
-            <div style={{ fontSize: 11, fontFamily: `var(--font-code, ${theme.fontMono})`, color: `var(--accent, ${theme.accent})` }}>
+            <div style={{ fontSize: 11, fontFamily: theme.fontMono, color: theme.accent }}>
               GĐ 0{idx + 1}
             </div>
             <div style={{ fontWeight: 600, marginTop: 4 }}>{st}</div>

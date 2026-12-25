@@ -21,11 +21,11 @@ export function BookQuotePullBlock({
       data-block="book-quote-pull-block"
       style={{
         margin: 0,
-        padding: "var(--book-space-4, 16px) var(--book-space-5, 24px)",
-        borderLeft: "4px solid var(--book-accent, #1d4ed8)",
-        background: "var(--book-surface-elevated, #f3efe6)",
+        padding: "var(--theme-space-16) var(--theme-space-24)",
+        borderLeft: "4px solid var(--theme-accent)",
+        background: "var(--theme-surface-elevated)",
         borderRadius: "0 0.5rem 0.5rem 0",
-        maxWidth: "var(--book-measure-max, 65ch)",
+        maxWidth: "var(--theme-measure)",
         ...style,
       }}
     >
@@ -33,7 +33,7 @@ export function BookQuotePullBlock({
         data-part="quote"
         style={{
           margin: 0,
-          color: "var(--book-text, inherit)",
+          color: "var(--theme-text-primary)",
           fontSize: "1.1em",
           lineHeight: 1.6,
           textWrap: "pretty",
@@ -45,8 +45,8 @@ export function BookQuotePullBlock({
         <footer
           data-part="attribution"
           style={{
-            marginTop: "var(--book-space-2, 8px)",
-            color: "var(--book-muted, inherit)",
+            marginTop: "var(--theme-space-8)",
+            color: "var(--theme-text-secondary)",
             fontSize: "0.9em",
           }}
         >

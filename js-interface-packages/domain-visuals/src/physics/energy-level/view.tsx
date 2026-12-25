@@ -1,5 +1,5 @@
 import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { formatScientificText } from '../../geometry-utils.js';
 import { SvgFrame } from '../../svg-frame.js';
@@ -12,7 +12,7 @@ export const EnergyLevelView: FC<EnergyLevelViewProps> = ({
   levels,
   transitions = [],
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 480,
   height = 320,
@@ -22,7 +22,7 @@ export const EnergyLevelView: FC<EnergyLevelViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const arrowId = `${idPrefix ?? 'el'}-arrow-${reactId}`;
@@ -41,13 +41,12 @@ export const EnergyLevelView: FC<EnergyLevelViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Energy level diagram"
       className={className}
-      medium={medium}
     >
       <defs>
         <marker id={arrowId} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -59,20 +58,20 @@ export const EnergyLevelView: FC<EnergyLevelViewProps> = ({
         const y = toY(lvl.energyEv);
         return (
           <g key={`lvl-${idx}`}>
-            <line x1={lineLeft} y1={y} x2={lineRight} y2={y} stroke={t.primary} strokeWidth={2.4} strokeLinecap="round" />
+            <line x1={lineLeft} y1={y} x2={lineRight} y2={y} stroke={t.colors.accent} strokeWidth={2.4} strokeLinecap="round" />
             <SvgMathLabel
               x={lineLeft - 12}
               y={y}
               text={lvl.label}
               textAnchor="end"
               dominantBaseline="middle"
-              fill={t.ink}
+              fill={t.colors.textPrimary}
               fontSize={12.5}
               fontWeight={700}
               latexMode={latexMode}
-              haloColor={t.canvas}
+              haloColor={t.colors.background}
             />
-            <text x={lineRight + 12} y={y + 4} textAnchor="start" fill={t.muted} fontSize={12} fontFamily={t.fontMono}>
+            <text x={lineRight + 12} y={y + 4} textAnchor="start" fill={t.colors.textSecondary} fontSize={12} fontFamily={t.fonts.mono}>
               {formatScientificText(`${lvl.energyEv} eV`)}
             </text>
           </g>
@@ -90,7 +89,7 @@ export const EnergyLevelView: FC<EnergyLevelViewProps> = ({
         const y1 = y1Raw + (goingDown ? 3 : -3);
         const y2 = y2Raw + (goingDown ? -3 : 3);
         const curY2 = y1 + (y2 - y1) * p;
-        const color = goingDown ? t.accent : t.secondary;
+        const color = goingDown ? t.colors.highlight : t.colors.secondary;
         return (
           <g key={`tr-${idx}`}>
             <line x1={x} y1={y1} x2={x} y2={curY2} stroke={color} strokeWidth={2.2} markerEnd={`url(#${arrowId})`} />
@@ -105,7 +104,7 @@ export const EnergyLevelView: FC<EnergyLevelViewProps> = ({
                 fontSize={11.5}
                 fontWeight={700}
                 latexMode={latexMode}
-                haloColor={t.canvas}
+                haloColor={t.colors.background}
               />
             ) : null}
           </g>
