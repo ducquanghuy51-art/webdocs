@@ -1,6 +1,6 @@
-import { formatFastErrorMessage } from './error-box';
-import type { FastTableData } from './fast-table-view';
-import type { FastComputePackageId, SceneIR } from './types';
+import { formatFastErrorMessage } from './error-box.js';
+import type { FastTableData } from './fast-table-view.js';
+import type { FastComputePackageId, SceneIR } from './types.js';
 
 export interface ComputeResultEnvelope<TMetrics = Record<string, unknown>> {
   readonly engine: FastComputePackageId;

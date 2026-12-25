@@ -1,6 +1,6 @@
 import type { ScenePrimitive } from 'fastcalc/types';
-import type { SceneIR } from './types';
-import { projectScenePoint } from './viewport';
+import type { SceneIR } from './types.js';
+import { projectScenePoint } from './viewport.js';
 
 type Raw = Record<string, unknown>;
 type Style = { color?: string; width?: number; dash?: readonly number[]; opacity?: number };

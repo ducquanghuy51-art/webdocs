@@ -1,4 +1,4 @@
-import type { Point2D, SceneIR, SceneViewportConfig, SceneViewportMetrics } from './types';
+import type { Point2D, SceneIR, SceneViewportConfig, SceneViewportMetrics } from './types.js';
 
 export interface NormalizedPadding {
   top: number;

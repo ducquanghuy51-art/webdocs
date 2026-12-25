@@ -1,7 +1,7 @@
 import type { ScenePrimitive } from 'fastcalc/types';
-import { normalizePrimitive } from './primitive';
-import type { Point2D, SceneIR, SceneViewportMetrics, UnifiedLatexOverlayItem } from './types';
-import { normalizeViewportPadding, projectScenePoint } from './viewport';
+import { normalizePrimitive } from './primitive.js';
+import type { Point2D, SceneIR, SceneViewportMetrics, UnifiedLatexOverlayItem } from './types.js';
+import { normalizeViewportPadding, projectScenePoint } from './viewport.js';
 
 /**
  * Trích xuất các nhãn KaTeX từ SceneIR đã cắt bước và quy đổi tọa độ pixel / phần trăm

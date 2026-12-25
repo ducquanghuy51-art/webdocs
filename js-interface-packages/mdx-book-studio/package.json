@@ -67,6 +67,7 @@
     "book:versions": "tsx src/lib/book/compiler/cli/cli.ts versions",
     "book:rollback": "tsx src/lib/book/compiler/cli/cli.ts rollback",
     "perf": "tsx tests/perf/perf.ts",
+    "verify:app": "node scripts/verify-app.mjs",
     "verify:geometry": "node scripts/verify-book-geometry.mjs",
     "check": "npm run typecheck && npm test && npm run build"
   },
@@ -78,7 +79,6 @@
     "@fontsource/source-code-pro": "5.3.1",
     "@webdocs/domain-visuals": "file:../domain-visuals",
     "@webdocs/scene-renderer": "file:../scene-renderer",
-    "@webdocs/studio-shell": "file:../studio-shell",
     "katex": "0.19.1",
     "remark-frontmatter": "5.0.0",
     "remark-gfm": "4.0.1",
@@ -99,14 +99,15 @@
     }
   },
   "devDependencies": {
+    "3dmol": "3.0.0",
     "@fontsource/stix-two-math": "5.3.0",
     "@types/node": "22.20.7",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "3dmol": "3.0.0",
+    "@webdocs/studio-shell": "file:../studio-shell",
     "esbuild": "0.28.2",
-    "fastcalc": "file:../../js-compute-packages/fastcalc",
     "fastappliedchemistry": "file:../../js-compute-packages/fastappliedchemistry",
+    "fastcalc": "file:../../js-compute-packages/fastcalc",
     "fastelectromagnetics": "file:../../js-compute-packages/fastelectromagnetics",
     "fastgeneralchemistry": "file:../../js-compute-packages/fastgeneralchemistry",
     "fastgeo": "file:../../js-compute-packages/fastgeo",
