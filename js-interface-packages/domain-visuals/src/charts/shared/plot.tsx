@@ -329,9 +329,10 @@ export interface CategoryAxisProps {
   readonly top: number;
   readonly fill: string;
   readonly weight?: number;
+  readonly part?: string;
 }
 
-export function CategoryAxis({ labels, centers, top, fill, weight }: CategoryAxisProps) {
+export function CategoryAxis({ labels, centers, top, fill, weight, part = 'category' }: CategoryAxisProps) {
   const { size, vertical } = labels;
   return labels.lines.map((lines, index) =>
     vertical ? (
@@ -340,7 +341,7 @@ export function CategoryAxis({ labels, centers, top, fill, weight }: CategoryAxi
         return (
           <text
             key={`${index}-${row}`}
-            data-part="category"
+            data-part={part}
             transform={`translate(${x} ${top + 8}) rotate(-90)`}
             textAnchor="end"
             dominantBaseline="central"
@@ -355,7 +356,7 @@ export function CategoryAxis({ labels, centers, top, fill, weight }: CategoryAxi
     ) : (
       <TextLines
         key={index}
-        part="category"
+        part={part}
         lines={lines}
         x={centers[index]}
         y={top + 8 + (lines.length * size * LINE_HEIGHT) / 2}

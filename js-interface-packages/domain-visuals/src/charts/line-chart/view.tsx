@@ -18,11 +18,11 @@ import {
   scaleX,
   scaleY,
   textWidth,
+  tickText,
   xAxisSpace,
   xTickTarget,
   yAxisSpace,
 } from '../shared/plot.js';
-import { formatVi } from '../shared/vi-number.js';
 import { lineChartProfile } from './catalog.js';
 import { marksEveryPoint } from './limits.js';
 import type { LineChartData } from './types.js';
@@ -56,8 +56,10 @@ export const LineChartView = defineDomainVisualView<LineChartData>(
     // Tên ghi ngay cuối đường dễ đọc hơn chú giải; chỉ dùng khi ít chuỗi và tên đủ ngắn.
     const direct = series.length < 3 && labelRoom <= width * 0.3;
     const left = FRAME_PADDING + yAxisSpace(theme, yAxis, yLabel);
+    const tickCount = xTickTarget(theme, [minX, maxX], width - left - (direct ? labelRoom : 0));
+    const xAxis = maxX > minX ? fixedAxis([minX, maxX], tickCount) : niceAxis(minX, maxX, tickCount);
     // Nửa nhãn của vạch cuối nhô ra ngoài đầu trục.
-    const lastTickRoom = Math.max(0, textWidth(theme, formatVi(Number(maxX.toPrecision(4))), size, 'mono') / 2 - 8);
+    const lastTickRoom = Math.max(0, textWidth(theme, tickText(xAxis, xAxis.ticks[xAxis.ticks.length - 1]), size, 'mono') / 2 - 8);
     const right = width - FRAME_PADDING - (direct ? labelRoom : lastTickRoom);
     const legend = layoutLegend(theme, direct ? [] : series.map((item) => item.label), right - left);
     const legendTop = title ? TITLE_SPACE : FRAME_PADDING;
@@ -66,8 +68,6 @@ export const LineChartView = defineDomainVisualView<LineChartData>(
     const svgHeight = frameHeight(height, top, below, direct ? 120 : 160);
     const rect = { left, right, top, bottom: svgHeight - below };
 
-    const tickCount = xTickTarget(theme, [minX, maxX], right - left);
-    const xAxis = maxX > minX ? fixedAxis([minX, maxX], tickCount) : niceAxis(minX, maxX, tickCount);
     const toX = scaleX(xAxis, rect);
     const toY = scaleY(yAxis, rect);
     const visible = series.map((item) => item.points.slice(0, Math.max(1, Math.round(item.points.length * progress))));
