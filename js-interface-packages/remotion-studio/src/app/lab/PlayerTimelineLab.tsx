@@ -6,11 +6,7 @@ import {
   parseCanonicalCompilerMdx,
   type CanonicalCompilerTheme,
 } from '@webdocs/domain-visuals/templates';
-import {
-  StaticFrameProvider,
-  VideoThemeProvider,
-} from '@lib/core';
-import { VIDEO_THEMES } from '../../lib/video/themes';
+import { StaticFrameProvider, VideoThemeProvider } from '@lib/core';
 import { VideoStageLayout } from '../../lib/video/stage/shell/VideoStageLayout';
 import { VideoLessonIntroScene } from '../../lib/video/templates/opening/VideoLessonIntroScene';
 import { Player } from '@remotion/player';
@@ -56,7 +52,7 @@ export function PlayerTimelineLab({
     const fm = parsed.frontmatter;
     const objectives = [...parsed.objectives];
     const Comp = () => (
-      <VideoThemeProvider theme={VIDEO_THEMES[fm.theme]}>
+      <VideoThemeProvider theme={fm.theme}>
         <VideoStageLayout>
           <VideoLessonIntroScene
             lessonNumber={fm.lessonNumber}

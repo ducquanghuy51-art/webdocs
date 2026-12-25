@@ -2,9 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { Player } from '@remotion/player';
 import { MonitorPlay, Square } from 'lucide-react';
 import type { DomainCatalogItem } from '@webdocs/domain-visuals/catalog';
-import { StaticFrameProvider, VideoThemeProvider } from '@lib/core';
+import { StaticFrameProvider, VIDEO_THEMES, VideoThemeProvider } from '@lib/core';
 import { VideoCoreRendererShell } from '../../lib/domains/shared/VideoCoreRendererShell';
-import { VIDEO_THEMES } from '../../lib/video/themes';
 import type { ShowcaseAspectId, ShowcaseThemeId } from '../showcase/components/FocusStageView';
 
 const ASPECT_DIM: Record<ShowcaseAspectId, { w: number; h: number }> = {

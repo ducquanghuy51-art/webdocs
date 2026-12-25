@@ -3,17 +3,15 @@ import path from 'node:path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { StaticFrameProvider } from '@lib/core';
+import { StaticFrameProvider, VIDEO_THEMES, VideoThemeProvider } from '@lib/core';
 import { CANONICAL_TEMPLATE_PURPOSES } from '@webdocs/domain-visuals/schemas';
 import {
   CANONICAL_THEME_IDS,
-  VIDEO_THEMES,
   VIDEO_TEMPLATE_REGISTRY,
   VideoChapterIndex,
   VideoCompilerError,
   VideoProgressTrack,
   VideoSequenceFlow,
-  VideoThemeProvider,
   VideoTimelineControls,
   compileVideoScript,
   getVideoTemplateByPurpose,

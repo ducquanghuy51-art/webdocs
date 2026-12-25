@@ -104,13 +104,13 @@ describe('Phông của theme', () => {
   const faces = Object.values(THEME_SOURCES).flatMap((source) => source.fonts.faces);
 
   it('fonts.css nạp đúng các kiểu chữ mà nguồn khai báo', () => {
-    const imports = [...read('src/lib/core/fonts.css').matchAll(/@import '([^']+)'/g)].map((m) => m[1]);
+    const imports = [...read('src/lib/core/tokens/fonts.css').matchAll(/@import '([^']+)'/g)].map((m) => m[1]);
     expect(imports.sort()).toEqual([...new Set(faces.map((face) => face.css))].sort());
   });
 
   it('app và đường xuất video nạp cùng tệp phông, không gọi Google Fonts', () => {
     for (const entry of ['src/main.tsx', 'src/index.ts']) {
-      expect(read(entry)).toContain("import '@lib/core/fonts.css';");
+      expect(read(entry)).toContain("import '@lib/core/tokens/fonts.css';");
     }
     for (const file of ['index.html', ...listFiles('src')]) {
       expect(read(file), file).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);

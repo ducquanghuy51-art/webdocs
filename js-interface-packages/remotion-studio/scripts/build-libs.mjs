@@ -114,7 +114,7 @@ async function buildLibrary(libName) {
     logLevel: 'silent',
   });
 
-  for (const cssFile of ['katex.css', 'fonts.css']) {
+  for (const cssFile of ['katex.css', 'tokens/fonts.css']) {
     const cssSrc = path.join(pkgDir, cssFile);
     if (fs.existsSync(cssSrc)) {
       fs.copyFileSync(cssSrc, path.join(distDir, cssFile));

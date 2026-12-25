@@ -43,7 +43,7 @@
       "default": "./types/index.ts"
     },
     "./katex.css": "./katex.css",
-    "./fonts.css": "./fonts.css"
+    "./tokens/fonts.css": "./tokens/fonts.css"
   },
   "files": [
     "dist"

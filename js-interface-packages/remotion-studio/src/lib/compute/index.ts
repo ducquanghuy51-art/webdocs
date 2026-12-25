@@ -1,7 +1,7 @@
 // Canonical Slot 5: Compute Bridges (4 standard dirs, 0 re-exports, 0 legacy)
 export {FastSceneView, type FastSceneViewProps} from './views/fast-scene-view';
 export {FastTableView, type FastTableViewProps} from './views/fast-table-view';
-export {resolveVideoUnifiedTheme, resolveVideoFastThemeId} from './theme/theme-mapper';
+export {videoViewTheme} from './theme/theme-mapper';
 export {computeScenePlaybackProgress} from './runtime/scene-helpers';
 export {
   fromFastCalcVariation,

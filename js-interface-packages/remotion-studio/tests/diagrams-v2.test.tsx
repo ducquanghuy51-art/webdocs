@@ -9,7 +9,7 @@ import {
   TimelineRail,
   VennOverlapDiagram,
 } from '../src/lib/primitives';
-import { VideoThemeProvider } from '../src/lib/video';
+import { VideoThemeProvider } from '../src/lib/core';
 
 describe('plan-052 7 primitives/diagrams in remotion-studio', () => {
   it('renders all 7 diagram primitives cleanly via SSR', () => {

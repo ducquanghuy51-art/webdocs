@@ -66,12 +66,7 @@ export {
 } from './compiler';
 export {
   CANONICAL_THEME_IDS,
-  VIDEO_THEMES,
-  VideoThemeProvider,
-  useVideoTheme,
   type CanonicalThemeId,
-  type VideoTheme,
-  type VideoThemeProviderProps,
 } from './themes';
 export {
   VideoSceneScaffold,

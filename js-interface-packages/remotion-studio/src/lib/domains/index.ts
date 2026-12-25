@@ -1,6 +1,5 @@
 // Canonical Slot 4: Domain-Specific Components (48 Video* + native extensions)
 export {
-  resolveVideoDomainTheme,
   useDomainVisualProgress,
   type RemotionDomainVisualProps,
 } from './shared/theme';

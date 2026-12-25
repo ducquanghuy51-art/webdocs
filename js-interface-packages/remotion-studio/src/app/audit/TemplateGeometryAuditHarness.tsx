@@ -1,7 +1,6 @@
 import React from 'react';
-import { StaticFrameProvider } from '@lib/core';
+import { StaticFrameProvider, VideoThemeProvider } from '@lib/core';
 import {
-  VideoThemeProvider,
   VIDEO_TEMPLATE_REGISTRY,
   type CanonicalThemeId,
 } from '@lib/video';

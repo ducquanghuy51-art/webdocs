@@ -51,7 +51,6 @@ export const StatDiscretePMFChart: React.FC<StatDiscretePMFChartProps> = ({
         ? 1
         : 0;
 
-  const resolvedTheme = theme.mode === 'light' ? 'remotion-light' : 'remotion-dark';
   const points = outcomes.map((o) => ({
     k: o.label ?? o.x,
     probability: o.p,
@@ -70,7 +69,7 @@ export const StatDiscretePMFChart: React.FC<StatDiscretePMFChartProps> = ({
         title={title}
         width={width}
         height={height}
-        theme={resolvedTheme}
+        theme={theme.id}
         medium="video"
         progress={progress}
       />

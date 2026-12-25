@@ -1,4 +1,4 @@
-import '@lib/core/fonts.css';
+import '@lib/core/tokens/fonts.css';
 import '@lib/core/katex.css';
 import '@webdocs/domain-visuals/styles/dv-katex.css';
 import {holdRenderForThemeFonts} from '@lib/core';

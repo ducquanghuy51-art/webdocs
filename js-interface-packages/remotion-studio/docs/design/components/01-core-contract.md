@@ -64,7 +64,7 @@ import {VIDEO_THEMES, VideoThemeProvider, useVideoTheme} from '@lib/core';
 
 ### Phông
 
-- `@lib/core/fonts.css` khai báo mọi kiểu chữ của bốn theme từ gói `@fontsource` trong kho. `src/main.tsx` và `src/index.ts` cùng nạp tệp này, không gọi Google Fonts.
+- `@lib/core/tokens/fonts.css` khai báo mọi kiểu chữ của bốn theme từ gói `@fontsource` trong kho. `src/main.tsx` và `src/index.ts` cùng nạp tệp này, không gọi Google Fonts.
 - `holdRenderForThemeFonts()` trong `src/index.ts` giữ việc xuất hình tới khi phông nạp xong; thiếu phông thì dừng và báo tên phông.
 - Trong `\text{...}`, biến `--remotion-ui-font` do `<Latex>` gắn giúp KaTeX dùng đúng phông thân bài. Công thức trong dòng dùng `inlineScale = 0.85`, chỉnh được qua prop.
 

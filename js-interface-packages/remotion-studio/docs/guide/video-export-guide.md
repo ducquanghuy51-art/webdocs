@@ -91,7 +91,7 @@ Cổng gộp mã, xuất một khung hình của ba composition đại diện (t
 ## 7. Phông chữ
 
 - **Công thức:** phông KaTeX nằm trong kho và được gộp cùng video.
-- **Chữ thường:** phông của bốn theme nằm trong kho (gói `@fontsource`), khai báo ở `src/lib/core/fonts.css`. Ứng dụng trình diễn và đường xuất video cùng nạp tệp này, nên không cần mạng và không cần cài phông vào máy.
+- **Chữ thường:** phông của bốn theme nằm trong kho (gói `@fontsource`), khai báo ở `src/lib/core/tokens/fonts.css`. Ứng dụng trình diễn và đường xuất video cùng nạp tệp này, nên không cần mạng và không cần cài phông vào máy.
 - **Chờ phông:** `src/index.ts` gọi `holdRenderForThemeFonts()`. Thiếu phông thì lệnh xuất dừng và báo tên phông, không xuất bằng phông thay thế.
 
 ## 8. Lỗi thường gặp
@@ -102,7 +102,7 @@ Cổng gộp mã, xuất một khung hình của ba composition đại diện (t
 | `export '...' was not found in '@webdocs/...'` hoặc không tìm thấy `dist` | Gói dùng chung chưa được xây dựng, hoặc import trong gói thiếu đuôi `.js`. Xây dựng lại gói, sửa ở mã nguồn của gói |
 | Công thức hiện hai lần | `src/index.ts` thiếu `@lib/core/katex.css` |
 | Nhãn công thức trong hình chuyên ngành sai cỡ | `src/index.ts` thiếu `@webdocs/domain-visuals/styles/dv-katex.css` |
-| `Không nạp được phông: …` | Theme cần một kiểu chữ chưa có trong `src/lib/core/fonts.css` hoặc gói `@fontsource` chưa được cài |
+| `Không nạp được phông: …` | Theme cần một kiểu chữ chưa có trong `src/lib/core/tokens/fonts.css` hoặc gói `@fontsource` chưa được cài |
 | Không tải được trình duyệt | Đặt `REMOTION_BROWSER_EXECUTABLE` như mục 1 |
 
 ## 9. Giấy phép Remotion
