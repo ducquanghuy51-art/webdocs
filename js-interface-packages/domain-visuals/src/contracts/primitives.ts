@@ -18,8 +18,8 @@ export interface CaptionedPrimitiveProps extends PrimitiveBaseProps {
 /** Mục con dùng chung của các sơ đồ. */
 export interface PrimitiveItem {
   readonly id?: string;
-  /** Nhãn ngắn đi kèm: số thứ tự, mã, giai đoạn. */
-  readonly marker?: string;
+  /** Nhãn ngắn in cạnh mục: số thứ tự, mã, giai đoạn. */
+  readonly badge?: string;
   readonly title: string;
   readonly detail?: string;
   readonly emphasis?: boolean;
@@ -52,6 +52,7 @@ export interface ScientificNumberProps extends CaptionedPrimitiveProps {
 }
 
 export interface EquationAnnotationItem {
+  /** Đúng một ký hiệu có trong `latex` của khối, không phải cả công thức. */
   readonly symbolLatex: string;
   readonly meaning: string;
   readonly unit?: string;
@@ -369,7 +370,9 @@ export interface PrimitiveNativePropsMap {
     };
     readonly AnnotatedEquation: SizedText & {
       /** Thay `annotations` của lõi: thêm chỗ đặt và thời điểm hiện của từng chú thích. */
-      readonly annotations: readonly (EquationAnnotationItem & {
+      readonly annotations: readonly (Omit<EquationAnnotationItem, 'symbolLatex'> & {
+        /** Bỏ trống khi chú thích đặt theo `offsetPercent` mà không nối với ký hiệu nào. */
+        readonly symbolLatex?: string;
         readonly offsetPercent?: number;
         readonly position?: 'top' | 'bottom';
         readonly delayFrames?: number;

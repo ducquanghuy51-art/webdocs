@@ -65,7 +65,7 @@ function setup() {
 
 function check() {
   const checks = [
-    ['.', ['verify:interface-symmetry']],
+    ['.', ['interface:check', 'interface:test']],
     ['js-compute-packages', ['lint:all', 'test:all', 'build:all', 'verify:sceneir', 'api:verify', 'guide:verify-order']],
     ['js-compute-packages/JSAtlas', ['lint', 'build', 'verify:examples']],
     ['js-interface-packages/scene-renderer', ['lint', 'build', 'test']],
