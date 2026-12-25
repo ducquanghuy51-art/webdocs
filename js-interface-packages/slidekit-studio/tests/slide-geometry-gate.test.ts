@@ -29,5 +29,6 @@ test('all 4 SlideKit audit themes pass WCAG AA contrast and slide scaleFloor', (
       const ratio = contrastRatio(ink, colors.background);
       assert.ok(ratio >= 4.5, `${theme}: ${ink} contrast=${ratio}`);
     }
-      }
+  }
+  assert.equal(MEDIUM_TUNING_LIMITS.slide.minTextPx.figureLabel, SLIDE_MIN_FONT_PX);
 });
