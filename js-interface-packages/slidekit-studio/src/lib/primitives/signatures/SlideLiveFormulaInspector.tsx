@@ -273,6 +273,7 @@ export function SlideLiveFormulaInspector({
                 {term.label}
               </div>
               <p
+                data-text-role="caption"
                 style={{ color: theme.colors.textSecondary }}
                 className="text-[14px] leading-[1.36]"
               >

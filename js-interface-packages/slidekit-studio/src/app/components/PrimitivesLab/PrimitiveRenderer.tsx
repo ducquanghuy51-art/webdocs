@@ -218,9 +218,9 @@ export function PrimitiveRenderer({
               >
                 <div>
                   <div style={{ color: theme.colors.textPrimary }} className="text-[14px] font-semibold">{row.title}</div>
-                  <div style={{ color: theme.colors.textSecondary }} className="text-[12px] mt-0.5">{row.desc}</div>
+                  <div style={{ color: theme.colors.textSecondary }} className="text-[14px] mt-0.5">{row.desc}</div>
                 </div>
-                <span style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[11px] font-semibold tabular-nums shrink-0">
+                <span style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[14px] font-semibold tabular-nums shrink-0">
                   Step {row.step}
                 </span>
               </div>
@@ -234,17 +234,17 @@ export function PrimitiveRenderer({
           <svg viewBox="0 0 640 300" className="w-full h-full block" aria-hidden="true">
             <rect x="44" y="108" width="136" height="68" rx="8" fill={theme.colors.surface} stroke={theme.colors.borderStrong} strokeWidth="1.5" />
             <text x="112" y="138" textAnchor="middle" fill={theme.colors.textPrimary} fontSize="14" fontWeight="600">MDX Source</text>
-            <text x="112" y="158" textAnchor="middle" fill={theme.colors.textSecondary} fontSize="11" fontFamily={theme.fonts.mono}>Frontmatter + JSX</text>
+            <text x="112" y="158" textAnchor="middle" fill={theme.colors.textSecondary} fontSize="14" fontFamily={theme.fonts.mono}>Frontmatter + JSX</text>
             <path d="M180 142 H250" stroke={theme.colors.accent} strokeWidth="2" />
             <polygon points="246,136 256,142 246,148" fill={theme.colors.accent} />
             <rect x="256" y="100" width="144" height="84" rx="8" fill={theme.colors.accentSoft} stroke={theme.colors.accent} strokeWidth="1.8" />
             <text x="328" y="136" textAnchor="middle" fill={theme.colors.textPrimary} fontSize="14" fontWeight="700">SlideStage Engine</text>
-            <text x="328" y="158" textAnchor="middle" fill={theme.colors.accent} fontSize="11" fontFamily={theme.fonts.mono}>1280×720 Vector</text>
+            <text x="328" y="158" textAnchor="middle" fill={theme.colors.accent} fontSize="14" fontFamily={theme.fonts.mono}>1280×720 Vector</text>
             <path d="M400 142 H464" stroke={theme.colors.accent} strokeWidth="2" />
             <polygon points="460,136 470,142 460,148" fill={theme.colors.accent} />
             <rect x="470" y="108" width="128" height="68" rx="8" fill={theme.colors.surface} stroke={theme.colors.borderStrong} strokeWidth="1.5" />
             <text x="534" y="138" textAnchor="middle" fill={theme.colors.textPrimary} fontSize="14" fontWeight="600">{PRIMITIVE_REGISTRY.length} Primitives</text>
-            <text x="534" y="158" textAnchor="middle" fill={theme.colors.textSecondary} fontSize="11" fontFamily={theme.fonts.mono}>Print &amp; Motion</text>
+            <text x="534" y="158" textAnchor="middle" fill={theme.colors.textSecondary} fontSize="14" fontFamily={theme.fonts.mono}>Print &amp; Motion</text>
           </svg>
         </SlideDiagramFrame>
       );
@@ -377,7 +377,7 @@ export function PrimitiveRenderer({
       );
     case 'motion-path-track':
       return (
-        <div style={{ color: theme.colors.accent }} className="text-[32px]">
+        <div style={{ color: theme.colors.accent }} className="h-[240px] w-[360px] flex items-center justify-center text-[32px]">
           <SlideMotionPathTrack {...(props as any)} printMode={printMode}>
             {props.children as string}
           </SlideMotionPathTrack>
@@ -390,10 +390,10 @@ export function PrimitiveRenderer({
             <div style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.display }} className="text-[18px] font-semibold">
               Bối cảnh trích dẫn học thuật trên sân khấu 1280×720
             </div>
-            <p style={{ color: theme.colors.textSecondary }} className="text-[13.5px] leading-relaxed">
+            <p style={{ color: theme.colors.textSecondary }} className="text-[18px] leading-relaxed">
               Dải <code className="font-mono">SlideFootnoteReferenceBar</code> neo cố định ở đáy slide, đánh số tham chiếu{' '}
-              <sup style={{ color: theme.colors.accent }} className="font-mono font-bold">[1]</sup> và{' '}
-              <sup style={{ color: theme.colors.accent }} className="font-mono font-bold">[2]</sup> chuẩn xuất bản IEEE/Nature.
+              <sup data-text-role="caption" style={{ color: theme.colors.accent }} className="font-mono font-bold text-[14px]">[1]</sup> và{' '}
+              <sup data-text-role="caption" style={{ color: theme.colors.accent }} className="font-mono font-bold text-[14px]">[2]</sup> chuẩn xuất bản IEEE/Nature.
             </p>
           </div>
           <SlideFootnoteReferenceBar {...(props as any)} />
@@ -407,7 +407,7 @@ export function PrimitiveRenderer({
       const variant = (props.variant as SumiInkVariant) ?? 'underline';
       return (
         <div style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: `${theme.radius.md}px` }} className="w-full max-w-[780px] border p-8 space-y-5">
-          <div style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[11px] uppercase tracking-[0.08em]">
+          <div style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[14px] uppercase tracking-[0.08em]">
             SlideSumiInkAnnotation · Variant: {variant}
           </div>
           <p style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.display }} className="text-[24px] leading-[1.65]">
@@ -417,7 +417,7 @@ export function PrimitiveRenderer({
             </SlideSumiInkAnnotation>{' '}
             được đánh dấu bằng nét bút hữu cơ sẽ giữ trọn ánh nhìn của người học mà không cần hộp nền nặng nề.
           </p>
-          <div className="flex flex-wrap items-center gap-6 pt-2 text-[14px]" style={{ color: theme.colors.textSecondary }}>
+          <div className="flex flex-wrap items-center gap-6 pt-2 text-[14px]" style={{ color: theme.colors.textPrimary }}>
             <SlideSumiInkAnnotation variant="underline" printMode={printMode}>Underline</SlideSumiInkAnnotation>
             <SlideSumiInkAnnotation variant="circle" printMode={printMode}>Circle</SlideSumiInkAnnotation>
             <SlideSumiInkAnnotation variant="bracket" printMode={printMode}>Bracket</SlideSumiInkAnnotation>
@@ -459,22 +459,22 @@ export function PrimitiveRenderer({
         { id: 'r3', x: 4, y: 54, width: 92, height: 38, label: '3. SwiGLU FFN & RMSNorm', detail: 'Biến đổi phi tuyến có cổng kết hợp chuẩn hóa thặng dư ổn định gradient.', labelSide: 'top' },
       ];
       return (
-        <SlideFocusSpotlightLens title="SlideFocusSpotlightLens" regions={regions} stepSync={stepSync} printMode={printMode} className="w-full max-w-[820px] h-[380px]">
+        <SlideFocusSpotlightLens title="SlideFocusSpotlightLens" regions={regions} stepSync={stepSync} printMode={printMode} className="w-full max-w-[820px] h-[460px]">
           <div style={{ backgroundColor: theme.colors.background }} className="w-full h-full p-6 grid grid-cols-2 grid-rows-2 gap-4">
             <div style={{ backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }} className="border rounded-lg p-4 flex flex-col justify-center">
-              <div style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[11px] font-semibold">STAGE 01</div>
+              <div style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[14px] font-semibold">STAGE 01</div>
               <div style={{ color: theme.colors.textPrimary }} className="text-[15px] font-semibold mt-1">Token Embedding + RoPE</div>
             </div>
             <div style={{ backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }} className="border rounded-lg p-4 flex flex-col justify-center">
-              <div style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[11px] font-semibold">STAGE 02</div>
+              <div style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[14px] font-semibold">STAGE 02</div>
               <div style={{ color: theme.colors.textPrimary }} className="text-[15px] font-semibold mt-1">Multi-Head Self-Attention</div>
             </div>
             <div style={{ backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }} className="col-span-2 border rounded-lg p-4 flex items-center justify-between">
               <div>
-                <div style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[11px] font-semibold">STAGE 03</div>
+                <div style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[14px] font-semibold">STAGE 03</div>
                 <div style={{ color: theme.colors.textPrimary }} className="text-[15px] font-semibold mt-1">SwiGLU Feed-Forward &amp; RMSNorm Residual</div>
               </div>
-              <span style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[12px] tabular-nums">d_model = 4096</span>
+              <span style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[14px] tabular-nums">d_model = 4096</span>
             </div>
           </div>
         </SlideFocusSpotlightLens>

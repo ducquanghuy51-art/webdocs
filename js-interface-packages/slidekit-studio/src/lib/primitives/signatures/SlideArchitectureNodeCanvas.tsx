@@ -108,7 +108,7 @@ export function SlideArchitectureNodeCanvas({
               </h3>
             )}
             {subtitle && (
-              <p style={{ color: theme.colors.textSecondary }} className="text-[14px] truncate">
+              <p data-text-role="caption" style={{ color: theme.colors.textSecondary }} className="text-[14px] truncate">
                 {subtitle}
               </p>
             )}

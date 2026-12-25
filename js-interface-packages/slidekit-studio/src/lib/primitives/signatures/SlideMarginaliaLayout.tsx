@@ -122,10 +122,11 @@ export function SlideMarginaliaLayout({
               <div className="space-y-1.5 min-w-0">
                 <p
                   style={{ color: theme.colors.textPrimary }}
-                  className="text-[14px] leading-[1.5]"
+                  className="text-[18px] leading-[1.5]"
                 >
                   {row.body}
                   <sup
+                    data-text-role="caption"
                     style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
                     className="ml-1 text-[14px] font-bold tabular-nums"
                   >
@@ -169,6 +170,7 @@ export function SlideMarginaliaLayout({
                   )}
                 </div>
                 <p
+                  data-text-role="caption"
                   style={{ color: theme.colors.textSecondary }}
                   className="text-[14px] leading-[1.48]"
                 >

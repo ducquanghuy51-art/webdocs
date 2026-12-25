@@ -34,7 +34,7 @@ export function SlideFootnoteReferenceBar({
       }}
       className={`w-full pt-2.5 border-t flex items-baseline justify-between gap-4 shrink-0 ${className}`}
     >
-      <ol className="flex flex-wrap items-baseline gap-x-4 gap-y-1 min-w-0">
+      <ol data-text-role="caption" className="flex flex-wrap items-baseline gap-x-4 gap-y-1 min-w-0">
         {references.map((ref, idx) => (
           <li key={ref.id} className="flex items-baseline gap-1.5 text-[14px] leading-snug">
             <span

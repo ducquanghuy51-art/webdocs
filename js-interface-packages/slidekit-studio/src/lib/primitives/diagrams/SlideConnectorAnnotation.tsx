@@ -48,7 +48,7 @@ export function SlideConnectorAnnotation({
 
   return (
     <SlideMorph morphId={morphId}>
-      <div data-primitive="slide-connector-annotation" className={`relative w-full ${className}`} style={{ fontFamily: theme.fonts.body, ...style }}>
+      <div data-primitive="slide-connector-annotation" className={`relative w-full ${className}`} style={{ fontFamily: theme.fonts.body, aspectRatio: `${width} / ${height}`, ...style }}>
         {children}
         <svg
           viewBox={`0 0 ${width} ${height}`}
