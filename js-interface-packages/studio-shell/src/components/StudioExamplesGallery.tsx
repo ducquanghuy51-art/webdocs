@@ -1,8 +1,17 @@
 import { useMemo, useState, type FC } from 'react';
-import type { StudioExamplesGalleryProps } from '../types.js';
+import { navEntry } from '../catalog.js';
+import { matchesQuery } from '../search-text.js';
+import { CANONICAL_THEME_SWATCHES, type StudioExampleCardItem, type StudioExamplesGalleryProps } from '../types.js';
+import { StudioFilterRibbon } from './StudioFilterRibbon.js';
+import { StudioStateView } from './StudioStates.js';
+
+const themeLabel = (badge: string | undefined) =>
+  CANONICAL_THEME_SWATCHES.find((theme) => theme.id === badge?.toLowerCase())?.label ?? badge;
+
+const metaLine = (item: StudioExampleCardItem) =>
+  [item.mediumLabel, item.metaLabel, themeLabel(item.themeBadge)].filter(Boolean).join(' · ');
 
 export const StudioExamplesGallery: FC<StudioExamplesGalleryProps> = ({
-  title = 'Examples',
   subtitle,
   items,
   categories,
@@ -12,139 +21,74 @@ export const StudioExamplesGallery: FC<StudioExamplesGalleryProps> = ({
   onSearchChange,
   maxVisible,
   onLoadMore,
-  emptyText = 'Không có mục nào khớp bộ lọc hiện tại.',
+  emptyText = 'Không có ví dụ nào khớp. Đổi từ khóa hoặc chọn “Tất cả”.',
 }) => {
   const [internalSearch, setInternalSearch] = useState('');
   const [internalCategory, setInternalCategory] = useState('all');
-
   const query = searchQuery ?? internalSearch;
-  const setQuery = onSearchChange ?? setInternalSearch;
-  const currentCategory = activeCategory ?? internalCategory;
-  const setCategory = onSelectCategory ?? setInternalCategory;
+  const category = activeCategory ?? internalCategory;
 
-  const derivedCategories = useMemo(() => {
-    if (categories && categories.length > 0) return categories;
-    const set = new Set<string>();
+  const chips = useMemo(() => {
+    const counts = new Map<string, number>((categories ?? []).map((name) => [name, 0]));
     for (const item of items) {
-      if (item.category) set.add(item.category);
+      if (item.category) counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
     }
-    return [...set];
+    return [
+      { id: 'all', label: 'Tất cả', count: items.length },
+      ...[...counts].map(([name, count]) => ({ id: name, label: name, count })),
+    ];
   }, [categories, items]);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return items.filter((item) => {
-      if (currentCategory !== 'all' && item.category !== currentCategory) return false;
-      if (!q) return true;
-      return (
-        item.title.toLowerCase().includes(q) ||
-        (item.description ?? '').toLowerCase().includes(q) ||
-        (item.tags ?? []).some((t) => t.toLowerCase().includes(q))
-      );
-    });
-  }, [items, query, currentCategory]);
-
-  const visibleItems = maxVisible ? filtered.slice(0, maxVisible) : filtered;
-  const remaining = Math.max(0, filtered.length - visibleItems.length);
+  const filtered = items.filter(
+    (item) =>
+      (category === 'all' || item.category === category) &&
+      matchesQuery(query, [item.title, item.description, ...(item.tags ?? [])]),
+  );
+  const visible = maxVisible ? filtered.slice(0, maxVisible) : filtered;
+  const remaining = filtered.length - visible.length;
 
   return (
-    <div className="ws-ex-wrap" data-studio-examples-gallery="">
-      <div className="ws-ex-head">
-        <div className="ws-ex-title-block">
-          <h1 className="ws-ex-title">
-            {title} <span className="ws-ex-count ws-mono">{filtered.length}</span>
-          </h1>
-          {subtitle ? <p className="ws-ex-subtitle">{subtitle}</p> : null}
-        </div>
-        <div className="ws-ex-controls">
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm trong Examples..."
-            aria-label="Tìm trong Examples"
-            className="ws-ex-search"
-          />
-        </div>
+    <div className="ws-workbench" data-studio-examples-gallery="">
+      <div className="ws-filter-strip" data-studio-region="filter">
+        <StudioFilterRibbon
+          chips={chips}
+          activeChipId={category}
+          onSelectChip={onSelectCategory ?? setInternalCategory}
+          query={query}
+          onQueryChange={onSearchChange ?? setInternalSearch}
+          queryPlaceholder="Tìm ví dụ"
+        />
       </div>
 
-      {derivedCategories.length > 0 ? (
-        <div className="ws-ex-chips" role="tablist" aria-label="Lọc danh mục Examples">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={currentCategory === 'all'}
-            onClick={() => setCategory('all')}
-            className={`ws-btn ws-chip ${currentCategory === 'all' ? 'ws-active' : ''}`}
-          >
-            Tất cả
-          </button>
-          {derivedCategories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              role="tab"
-              aria-selected={currentCategory === cat}
-              onClick={() => setCategory(cat)}
-              className={`ws-btn ws-chip ${currentCategory === cat ? 'ws-active' : ''}`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      ) : null}
+      <div className="ws-page-head">
+        <h1>{navEntry('examples').labelVi}</h1>
+        {subtitle ? <p>{subtitle}</p> : null}
+      </div>
 
-      {visibleItems.length === 0 ? (
-        <div className="ws-ex-empty">{emptyText}</div>
+      {visible.length === 0 ? (
+        <StudioStateView kind="empty" title={items.length === 0 ? 'Chưa có ví dụ nào' : emptyText} />
       ) : (
-        <div className="ws-ex-grid">
-          {visibleItems.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={item.onSelect}
-              className="ws-ex-card"
-            >
-              <div className="ws-ex-card-top">
-                <div className="ws-ex-card-badges">
-                  <span className="ws-ex-badge-medium">{item.mediumLabel}</span>
-                  {item.themeBadge ? (
-                    <span className="ws-ex-badge-theme ws-mono">{item.themeBadge}</span>
-                  ) : null}
-                </div>
-                {item.metaLabel ? (
-                  <span className="ws-ex-meta ws-mono">{item.metaLabel}</span>
-                ) : null}
-              </div>
-
-              <div className="ws-ex-card-body">
-                <div className="ws-ex-card-title">{item.title}</div>
-                {item.description ? (
-                  <div className="ws-ex-card-desc">{item.description}</div>
-                ) : null}
-              </div>
-
-              <div className="ws-ex-card-foot">
-                <div className="ws-ex-tags">
-                  {(item.tags ?? []).slice(0, 3).map((tag) => (
-                    <span key={tag} className="ws-workbench-tag ws-mono">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <span className="ws-ex-action">{item.actionLabel ?? 'Mở xem →'}</span>
-              </div>
-            </button>
+        <ul className="ws-ex-grid" data-count={filtered.length}>
+          {visible.map((item) => (
+            <li key={item.id} className="ws-ex-card" data-item-id={item.id} data-item-group={item.category}>
+              <span className="ws-item-meta">{metaLine(item)}</span>
+              <button type="button" onClick={item.onSelect} className="ws-btn ws-card-open">
+                {item.title}
+              </button>
+              {item.description ? <span className="ws-card-desc">{item.description}</span> : null}
+              {item.problem ? <span className="ws-card-problem">{item.problem}</span> : null}
+              {item.tags && item.tags.length > 0 ? (
+                <span className="ws-card-tags ws-mono">{item.tags.slice(0, 3).join('  ')}</span>
+              ) : null}
+            </li>
           ))}
-        </div>
+        </ul>
       )}
 
       {remaining > 0 && onLoadMore ? (
-        <div className="ws-ex-more-wrap">
-          <button type="button" onClick={onLoadMore} className="ws-btn ws-btn-outline">
-            Xem thêm (còn {remaining} mục)
-          </button>
-        </div>
+        <button type="button" onClick={onLoadMore} data-studio-control="more" className="ws-btn ws-btn-outline ws-more">
+          Xem thêm (còn {remaining})
+        </button>
       ) : null}
     </div>
   );
