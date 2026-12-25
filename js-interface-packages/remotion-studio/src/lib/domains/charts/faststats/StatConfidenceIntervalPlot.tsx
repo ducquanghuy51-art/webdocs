@@ -50,7 +50,6 @@ export const StatConfidenceIntervalPlot: React.FC<StatConfidenceIntervalPlotProp
         ? 1
         : 0;
 
-  const resolvedTheme = theme.mode === 'light' ? 'remotion-light' : 'remotion-dark';
 
   return (
     <div style={{display: 'inline-block', maxWidth: '100%', ...style}}>
@@ -61,7 +60,7 @@ export const StatConfidenceIntervalPlot: React.FC<StatConfidenceIntervalPlotProp
         domain={domain}
         width={width}
         height={height}
-        theme={resolvedTheme}
+        theme={theme.id}
         medium="video"
         progress={progress}
       />

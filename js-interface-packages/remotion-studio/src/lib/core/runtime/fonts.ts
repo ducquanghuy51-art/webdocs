@@ -1,8 +1,8 @@
 import {useEffect, useState} from 'react';
-import {continueRender, delayRender} from 'remotion';
+import {cancelRender, continueRender, delayRender} from 'remotion';
 import {useVideoTheme} from './ThemeContext';
 import {useSafeVideoConfig} from '../timeline/TimelineContext';
-import {DEFAULT_THEME, VideoTheme} from '../tokens/tokens';
+import {DEFAULT_THEME, VIDEO_THEMES, type VideoTheme} from '../tokens';
 
 export interface CoreFontSpec {
   family: string;
@@ -13,13 +13,16 @@ export interface CoreFontSpec {
 
 export interface FontFaceSetLike {
   ready: Promise<unknown>;
-  load: (font: string, text?: string) => Promise<unknown>;
-  check: (font: string, text?: string) => boolean;
+  /**
+   * Không có họ phông nào khớp thì trả về danh sách rỗng, không báo lỗi. Có họ phông nhưng thiếu
+   * độ đậm thì trả về độ đậm gần nhất, nên phải đọc `weight` và `style` của kết quả.
+   */
+  load: (font: string, text?: string) => Promise<ArrayLike<Pick<FontFace, 'weight' | 'style'>>>;
 }
 
 export interface WaitForCoreFontsOptions {
-  /** Active VideoTheme whose UI and monospace font stacks should be loaded. */
-  theme?: VideoTheme;
+  /** Theme, or several themes, whose real font faces should be loaded. */
+  theme?: VideoTheme | readonly VideoTheme[];
   /** Additional font families or full specs to verify alongside theme + KaTeX fonts. */
   extraFonts?: Array<string | CoreFontSpec>;
   /** Whether to verify KaTeX math font faces (`KaTeX_Main`, `KaTeX_Math`, `KaTeX_Size1`, `KaTeX_Size2`). Default: true. */
@@ -38,7 +41,7 @@ export interface CoreFontsReadinessResult {
   timedOut: boolean;
 }
 
-const VIETNAMESE_SAMPLE = 'ÁÂĂĐÊÔƠƯáâăđêôơư0123456789';
+const VIETNAMESE_SAMPLE = 'Đạo hàm ở mỗi điểm 0123456789';
 const MATH_SAMPLE = '∫∑π∞x²+y²=z²';
 
 export const DEFAULT_KATEX_FONT_SPECS: readonly CoreFontSpec[] = [
@@ -49,76 +52,20 @@ export const DEFAULT_KATEX_FONT_SPECS: readonly CoreFontSpec[] = [
   {family: 'KaTeX_Size2', weight: 400, style: 'normal', sampleText: '∫∑'},
 ];
 
-const GENERIC_FONT_FAMILIES = new Set([
-  'serif',
-  'sans-serif',
-  'monospace',
-  'cursive',
-  'fantasy',
-  'system-ui',
-  'ui-sans-serif',
-  'ui-serif',
-  'ui-monospace',
-  '-apple-system',
-  'blinkmacsystemfont',
-  'segoe ui',
-]);
-
-/**
- * Extracts the primary named font family from a CSS font stack string.
- */
-export function extractPrimaryFontFamily(fontStack: string): string | null {
-  const parts = fontStack.split(',');
-  for (const raw of parts) {
-    const cleaned = raw.trim().replace(/^['"]|['"]$/g, '').trim();
-    if (!cleaned) {
-      continue;
-    }
-    if (!GENERIC_FONT_FAMILIES.has(cleaned.toLowerCase())) {
-      return cleaned;
-    }
-  }
-  return null;
-}
-
-/**
- * Builds the canonical list of font specs (UI + Mono + KaTeX) required to render
- * Vietnamese text and LaTeX math cleanly without FOUT in headless Chromium / Lambda.
- */
+/** Kiểu chữ có thật của theme (theo `faces` của nguồn), kèm phông KaTeX nếu cần. */
 export function getThemeFontSpecs(
   theme: VideoTheme = DEFAULT_THEME,
   includeKatex = true
 ): CoreFontSpec[] {
-  const specs: CoreFontSpec[] = [];
-  const uiFamily = extractPrimaryFontFamily(theme.typography.fontFamily);
-  const monoFamily = extractPrimaryFontFamily(theme.typography.monoFamily);
-
-  if (uiFamily) {
-    for (const weight of [400, 500, 600, 700]) {
-      specs.push({
-        family: uiFamily,
-        weight,
-        style: 'normal',
-        sampleText: VIETNAMESE_SAMPLE,
-      });
-    }
-  }
-
-  if (monoFamily && monoFamily !== uiFamily) {
-    for (const weight of [400, 600]) {
-      specs.push({
-        family: monoFamily,
-        weight,
-        style: 'normal',
-        sampleText: 'const x = 42;',
-      });
-    }
-  }
-
+  const specs: CoreFontSpec[] = theme.typography.fontFaces.map(({family, weight, style}) => ({
+    family,
+    weight,
+    style,
+    sampleText: VIETNAMESE_SAMPLE,
+  }));
   if (includeKatex) {
     specs.push(...DEFAULT_KATEX_FONT_SPECS);
   }
-
   return specs;
 }
 
@@ -129,6 +76,17 @@ function formatCssFontDescriptor(spec: CoreFontSpec): string {
     ? `"${spec.family}"`
     : spec.family;
   return `${style} ${weight} 16px ${quotedFamily}`;
+}
+
+const CSS_WEIGHT_NAMES: Readonly<Record<string, string>> = {normal: '400', bold: '700'};
+const normalizeWeight = (weight: string | number) => CSS_WEIGHT_NAMES[weight] ?? String(weight);
+
+/** Kiểu chữ nạp được có đúng độ đậm và dáng đã hỏi không, hay chỉ là kiểu gần nhất. */
+function isRequestedFace(face: Pick<FontFace, 'weight' | 'style'>, spec: CoreFontSpec): boolean {
+  return (
+    normalizeWeight(face.weight) === normalizeWeight(spec.weight ?? 400) &&
+    face.style === (spec.style ?? 'normal')
+  );
 }
 
 /**
@@ -169,14 +127,27 @@ export async function waitForCoreFonts(
       : entry
   );
 
-  const specs = [...getThemeFontSpecs(theme, includeKatex), ...normalizedExtras];
+  const themes = 'id' in theme ? [theme] : theme;
+  const requested = [
+    ...themes.flatMap((entry) => getThemeFontSpecs(entry, false)),
+    ...(includeKatex ? DEFAULT_KATEX_FONT_SPECS : []),
+    ...normalizedExtras,
+  ];
+  // Bốn theme dùng chung nhiều kiểu chữ, mỗi kiểu chỉ cần nạp một lần.
+  const specs = [
+    ...new Map(requested.map((spec) => [formatCssFontDescriptor(spec), spec])).values(),
+  ];
+  const loadedSpecs = new Set<CoreFontSpec>();
   let timedOut = false;
 
   const loadWork = (async () => {
     await Promise.allSettled(
-      specs.map((spec) =>
-        fontSet.load(formatCssFontDescriptor(spec), spec.sampleText)
-      )
+      specs.map(async (spec) => {
+        const faces = await fontSet.load(formatCssFontDescriptor(spec), spec.sampleText);
+        if (Array.from(faces).some((face) => isRequestedFace(face, spec))) {
+          loadedSpecs.add(spec);
+        }
+      })
     );
     await fontSet.ready;
   })();
@@ -197,35 +168,39 @@ export async function waitForCoreFonts(
     await loadWork;
   }
 
-  const loadedSet = new Set<string>();
-  const missingSet = new Set<string>();
-
-  for (const spec of specs) {
-    const descriptor = formatCssFontDescriptor(spec);
-    let isLoaded = false;
-    try {
-      isLoaded = fontSet.check(descriptor, spec.sampleText);
-    } catch {
-      isLoaded = false;
-    }
-    if (isLoaded) {
-      loadedSet.add(spec.family);
-    } else {
-      missingSet.add(spec.family);
-    }
-  }
-
-  for (const family of loadedSet) {
-    missingSet.delete(family);
-  }
+  // Thiếu một độ đậm cũng là thiếu: trình duyệt sẽ tự làm đậm giả hoặc lấy phông khác.
+  const missing = [
+    ...new Set(specs.filter((spec) => !loadedSpecs.has(spec)).map((spec) => spec.family)),
+  ];
+  const loaded = [...new Set(specs.map((spec) => spec.family))].filter(
+    (family) => !missing.includes(family)
+  );
 
   return {
-    ready: !timedOut && missingSet.size === 0,
+    ready: !timedOut && missing.length === 0,
     environment: 'browser',
-    loaded: Array.from(loadedSet),
-    missing: Array.from(missingSet),
+    loaded,
+    missing,
     timedOut,
   };
+}
+
+/**
+ * Giữ việc xuất hình cho tới khi phông của cả bốn theme và KaTeX nạp xong. Gọi một lần ở tệp
+ * đăng ký composition. Thiếu phông thì dừng hẳn: không xuất video bằng phông thay thế.
+ */
+export function holdRenderForThemeFonts(): void {
+  const handle = delayRender('Chờ phông của bốn theme');
+  waitForCoreFonts({theme: Object.values(VIDEO_THEMES), timeoutMs: 20_000})
+    .then(({ready, missing, timedOut}) => {
+      if (!ready) {
+        throw new Error(
+          `${timedOut ? 'Quá thời gian chờ phông' : 'Không nạp được phông'}: ${missing.join(', ')}.`
+        );
+      }
+      continueRender(handle);
+    })
+    .catch((error: unknown) => cancelRender(error));
 }
 
 export interface UseWaitForCoreFontsOptions extends WaitForCoreFontsOptions {

@@ -1,4 +1,4 @@
-import {LIGHT_THEME} from '@lib/core';
+import {VIDEO_THEMES} from '@lib/core';
 
 export interface CodeToken {
   text: string;
@@ -32,7 +32,7 @@ export interface SyntaxPalette {
 export const getSyntaxPalette = (mode: 'dark' | 'light' = 'dark'): SyntaxPalette =>
   mode === 'light'
     ? {
-        plain: LIGHT_THEME.colors.textPrimary,
+        plain: VIDEO_THEMES.editorial.colors.textPrimary,
         string: '#15803d',
         number: '#b45309',
         keyword: '#0369a1',

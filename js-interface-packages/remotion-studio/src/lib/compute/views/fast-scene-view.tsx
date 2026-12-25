@@ -2,7 +2,7 @@ import React from 'react';
 import {UnifiedSceneView} from '@webdocs/scene-renderer';
 import {useRenderCapabilities, useSafeFrame, useVideoTheme} from '@lib/core';
 import type {SceneIR} from '@webdocs/scene-renderer';
-import {resolveVideoUnifiedTheme} from '../theme/theme-mapper';
+import {videoViewTheme} from '../theme/theme-mapper';
 import {computeScenePlaybackProgress} from '../runtime/scene-helpers';
 
 export interface FastSceneViewProps {
@@ -32,7 +32,6 @@ export const FastSceneView: React.FC<FastSceneViewProps> = ({
 }) => {
   const theme = useVideoTheme();
   const resolvedBg = background ?? theme.colors.background;
-  const unifiedTheme = resolveVideoUnifiedTheme(theme.mode);
   const frame = useSafeFrame();
   const {reducedMotion} = useRenderCapabilities();
   const autoProgress = reducedMotion ? 1 : computeScenePlaybackProgress(frame, delayFrames, durationFrames);
@@ -51,7 +50,7 @@ export const FastSceneView: React.FC<FastSceneViewProps> = ({
     >
       <UnifiedSceneView
         scene={scene}
-        theme={unifiedTheme}
+        {...videoViewTheme(theme)}
         playback={{stepIndex, progress}}
         latexOverlay={{enabled: true, mode: latexOverlayMode}}
         interactive={false}

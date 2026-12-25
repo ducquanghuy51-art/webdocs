@@ -23,6 +23,9 @@
       "@lib/core/katex.css": [
         "./src/lib/core/katex.css"
       ],
+      "@lib/core/tokens/fonts.css": [
+        "./src/lib/core/tokens/fonts.css"
+      ],
       "@lib/core/tokens": [
         "./src/lib/core/tokens/index.ts"
       ],

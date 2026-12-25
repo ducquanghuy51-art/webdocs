@@ -47,7 +47,6 @@ export const StatSummaryPanel: React.FC<StatSummaryPanelProps> = ({
     extrapolateRight: 'clamp',
   });
 
-  const resolvedTheme = theme.mode === 'light' ? 'remotion-light' : 'remotion-dark';
   const stats = metrics.map((m) => ({
     label: m.label,
     value: m.value,
@@ -61,7 +60,7 @@ export const StatSummaryPanel: React.FC<StatSummaryPanelProps> = ({
         subtitle={subtitle}
         stats={stats}
         columns={columns}
-        theme={resolvedTheme}
+        theme={theme.id}
         medium="video"
         progress={progress}
       />

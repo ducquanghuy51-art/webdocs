@@ -49,7 +49,6 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
 
   const padX = Math.round((isPortrait ? 72 : 112) * s);
   const padY = Math.round((isPortrait ? 84 : 76) * s);
-  const serifFont = '"Playfair Display", "EB Garamond", "Times New Roman", serif';
   const sansFont = theme.typography.fontFamily || 'Inter, system-ui, sans-serif';
   const monoFont = theme.typography.monoFamily || 'ui-monospace, SFMono-Regular, monospace';
 
@@ -125,9 +124,9 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: Math.round(22 * s) }}>
             <span
               style={{
-                fontFamily: serifFont,
+                fontFamily: theme.typography.displayFamily,
                 fontSize: Math.round((isPortrait ? 116 : 124) * s),
-                fontWeight: 700,
+                fontWeight: theme.typography.displayWeight,
                 lineHeight: 0.88,
                 color: theme.colors.accent,
                 fontVariantNumeric: 'tabular-nums',
@@ -162,9 +161,9 @@ export const VideoLessonIntroScene: React.FC<VideoLessonIntroSceneProps> = ({
           <h1
             style={{
               margin: 0,
-              fontFamily: serifFont,
+              fontFamily: theme.typography.displayFamily,
               fontSize: Math.round((isPortrait ? 72 : 82) * s),
-              fontWeight: 700,
+              fontWeight: theme.typography.displayWeight,
               lineHeight: 1.12,
               letterSpacing: 0,
               color: theme.colors.textPrimary,
