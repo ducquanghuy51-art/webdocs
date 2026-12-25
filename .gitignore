@@ -31,3 +31,6 @@ npm-debug.log*
 
 # Bằng chứng do npm run verify:gates sinh ra.
 js-compute-packages/artifacts/
+
+# Báo cáo và cache của bộ đo ba studio (scripts/interface-gates).
+.interface-gates/
