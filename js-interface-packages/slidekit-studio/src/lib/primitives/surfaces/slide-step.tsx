@@ -4,7 +4,7 @@ import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { PrimitiveMediumPropsMap } from '@webdocs/domain-visuals/contracts';
 import { useSlideStep } from '../../core/state/StepContext';
-import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
+import { SlideMorphElement } from '../../core/motion/SlideMorphElement';
 
 /** Bốn thuộc tính về nhịp mà mọi khối lõi trên slide đều nhận. */
 export type SlideStepProps = PrimitiveMediumPropsMap['slide'];

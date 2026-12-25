@@ -42,10 +42,7 @@ export {
   resolveEffectiveTransitionPreset,
   resolveTransitionMotion,
 } from './core/transitions';
-export {
-  buildMorphLayoutId,
-  useMorphContext,
-} from './slide/navigation/transitions';
+
 export type {
   EasingCurveMeta,
   EffectiveTransitionResolution,
@@ -55,9 +52,6 @@ export type {
   TransitionShadingSpec,
 } from './core/transitions';
 export type {
-  MorphContextValue,
-  SlideMorphElementProps,
-  SlideMorphProviderProps,
   SlideSplitPanelTransitionProps,
   SlideTransitionStageRendererProps,
 } from './slide/navigation/transitions';
@@ -1071,8 +1065,6 @@ export {
   type SlideStepProgressProps,
   SlideOverviewSearch,
   type SlideOverviewSearchProps,
-  SlideMorphElement,
-  SlideMorphProvider,
   SlideSplitPanelTransition,
   SlideTransitionStageRenderer,
   isIncomingRevealSplitKind,
@@ -1172,3 +1164,16 @@ export {
   SlideCoreRendererShell,
   type SlideCoreRendererShellProps,
 } from './domains';
+export {
+  buildMorphLayoutId,
+  useMorphContext,
+} from './core/motion/SlideMorphElement';
+export type {
+  MorphContextValue,
+  SlideMorphElementProps,
+  SlideMorphProviderProps,
+} from './core/motion/SlideMorphElement';
+export {
+  SlideMorphElement,
+  SlideMorphProvider,
+} from './core/motion/SlideMorphElement';
