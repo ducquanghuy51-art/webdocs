@@ -39,3 +39,8 @@ function plain(value: number): string {
 function wholeDigits(value: number): number {
   return Math.min(21, Math.max(1, Math.floor(Math.log10(Math.abs(value) || 1)) + 1));
 }
+
+/** "A", "A và B", "A, B và C". */
+export function joinVi(items: readonly string[]): string {
+  return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} và ${items[items.length - 1]}`;
+}

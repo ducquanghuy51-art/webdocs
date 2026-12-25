@@ -3,6 +3,7 @@ import { SvgFrame } from '../../svg-frame.js';
 import {
   CategoryAxis,
   FRAME_PADDING,
+  HorizontalTitle,
   LINE_HEIGHT,
   Legend,
   SAMPLE_WIDTH,
@@ -10,19 +11,21 @@ import {
   TextLines,
   YAxis,
   frameHeight,
+  horizontalTitleSpace,
   layoutCategories,
   layoutLegend,
   niceAxis,
   overhang,
   scaleY,
   textWidth,
+  verticalTitleFit,
   yAxisSpace,
   type LegendItem,
   type NumberAxis,
 } from '../shared/plot.js';
 import { formatVi } from '../shared/vi-number.js';
 import { histogramProfile } from './catalog.js';
-import { readHistogram, widthOf } from './model.js';
+import { countName, readHistogram, widthOf } from './model.js';
 import type { HistogramData } from './types.js';
 
 const PERCENT_AXIS: NumberAxis = { min: 0, max: 100, ticks: [0, 25, 50, 75, 100], digits: 0 };
@@ -33,20 +36,24 @@ const toPath = (points: readonly (readonly [number, number])[]) =>
 
 /** Biểu đồ tần số ghép nhóm: cột liền nhau, diện tích tỉ lệ với tần số. */
 export const HistogramView = defineDomainVisualView<HistogramData>(histogramProfile, (props) => {
-  const { bins, showPolygon, showOgive, highlightBins = [], theme, progress, width = 560, height = 280, title, className, description } = props;
+  const { bins, xLabel, yLabel, showPolygon, showOgive, highlightBins = [], theme, progress, width = 560, height = 280, title, className, description } = props;
   const { colors, stroke, fonts, textSizes } = theme;
   const size = textSizes.figureLabel;
   const { equalWidths, heights, cumulative } = readHistogram(props);
   const highest = Math.max(...heights);
   const axis = niceAxis(0, highest, 4);
-  const axisTitle = equalWidths ? undefined : 'Tần số / độ rộng lớp';
+  const counted = yLabel ?? countName(bins);
+  const axisTitle = equalWidths ? counted : `${counted} / độ rộng lớp`;
+  const titleFit = verticalTitleFit(theme, axisTitle, height);
+  const percentTitle = 'Tần suất tích lũy';
+  const titleSpan = Math.max(titleFit.span, showOgive ? verticalTitleFit(theme, percentTitle, height).span : 0);
 
-  const left = FRAME_PADDING + yAxisSpace(theme, axis, axisTitle);
+  const left = FRAME_PADDING + yAxisSpace(theme, axis, axisTitle, '', titleFit.length);
   const start = bins[0].from;
   const end = bins[bins.length - 1].to;
   const edges = [start, ...bins.map((bin) => bin.to)].map((value) => formatVi(value));
   const edgeRoom = textWidth(theme, edges[edges.length - 1], size, 'mono') / 2;
-  const right = width - FRAME_PADDING - (showOgive ? yAxisSpace(theme, PERCENT_AXIS, 'Tần suất tích lũy', '%') : Math.max(0, edgeRoom - 8));
+  const right = width - FRAME_PADDING - (showOgive ? yAxisSpace(theme, PERCENT_AXIS, percentTitle, '%', titleFit.length) : Math.max(0, edgeRoom - 8));
   const toX = (value: number) => left + ((value - start) / (end - start)) * (right - left);
 
   const paint = { fill: 'none', strokeLinejoin: 'round' as const, strokeLinecap: stroke.cap };
@@ -65,8 +72,9 @@ export const HistogramView = defineDomainVisualView<HistogramData>(histogramProf
 
   const named = bins.every((bin) => bin.label !== undefined);
   const names = named ? layoutCategories(theme, bins.map((bin) => bin.label!), Math.min(...bins.map((bin) => toX(bin.to) - toX(bin.from)))) : undefined;
-  const below = names ? names.space + 6 : size * 1.4 + 14;
-  const svgHeight = frameHeight(height, top, below);
+  const labelSpace = names ? names.space + 6 : size * 1.4 + 14;
+  const below = labelSpace + horizontalTitleSpace(theme, xLabel, right - left);
+  const svgHeight = frameHeight(height, top, below, Math.max(120, titleSpan));
   const rect = { left, right, top, bottom: svgHeight - below };
   const toY = scaleY(axis, rect);
   const toPercent = scaleY(PERCENT_AXIS, rect);
@@ -92,7 +100,8 @@ export const HistogramView = defineDomainVisualView<HistogramData>(histogramProf
 
   return (
     <SvgFrame theme={theme} width={width} height={svgHeight} title={title} ariaLabel={description} className={className}>
-      <YAxis theme={theme} axis={axis} rect={rect} title={axisTitle} />
+      <YAxis theme={theme} axis={axis} rect={rect} title={axisTitle} titleLength={titleFit.length} />
+      {xLabel ? <HorizontalTitle theme={theme} title={xLabel} left={left} right={right} top={rect.bottom + labelSpace - 4} /> : null}
       <Legend theme={theme} items={items} layout={legend} x={left} y={legendTop} />
       {progress > 0
         ? bins.map((bin, index) => {
@@ -153,7 +162,7 @@ export const HistogramView = defineDomainVisualView<HistogramData>(histogramProf
       ) : null}
       {showOgive ? (
         <>
-          <YAxis theme={theme} axis={PERCENT_AXIS} rect={rect} side="right" suffix="%" title="Tần suất tích lũy" />
+          <YAxis theme={theme} axis={PERCENT_AXIS} rect={rect} side="right" suffix="%" title={percentTitle} titleLength={titleFit.length} />
           <path d={ogivePath} {...ogiveLine} {...casing} />
           <path data-part="ogive" d={ogivePath} {...ogiveLine} />
         </>

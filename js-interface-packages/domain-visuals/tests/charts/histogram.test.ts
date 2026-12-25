@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { HistogramView, histogramProfile } from '../../src/charts/histogram/index.js';
 import { checkDrawnFigure } from '../../src/contracts/index.js';
-import { assertFigureContract, measure, partsIn, rejectedPaths, render } from './drawn-figure.js';
+import { assertAxisNames, assertFigureContract, measure, partsIn, rejectedPaths, render } from './drawn-figure.js';
 
 const bins = (edges: number[], counts: number[]) => counts.map((count, index) => ({ from: edges[index], to: edges[index + 1], count }));
 const boxesOf = (html: string, part: string) => measure(html).boxes.filter((box) => box.part === part);
@@ -62,4 +62,14 @@ test('Histogram: phép kiểm hình bắt được cột cao theo tần số tha
   const drawing = measure(render(HistogramView, data));
   const boxes = drawing.boxes.map((box, i, all) => (box.part === 'bin' && box.width > 200 ? { ...box, height: box.height * 2 } : all[i]));
   assert.ok(checkDrawnFigure(histogramProfile, data, { ...drawing, boxes }).some((item) => item.path === 'bins[2].count'));
+});
+
+test('Histogram: ghi tên và đơn vị hai trục, mặc định ghi "Tần số" (K1-07)', () => {
+  const titles = (props: object) => boxesOf(render(HistogramView, { bins: bins([0, 2, 4], [3, 5]), ...props }), 'axis-title').map((box) => box.text).join(' ');
+  assert.match(titles({}), /Tần số/);
+  assert.match(titles({ xLabel: 'Thời gian (giờ)', yLabel: 'Số học sinh' }), /Số học sinh.*Thời gian \(giờ\)/);
+  const uneven = boxesOf(render(HistogramView, { bins: bins([0, 10, 15], [3, 5]), yLabel: 'Số người' }), 'axis-title').map((box) => box.text).join(' ');
+  assert.match(uneven, /Số người \/ độ rộng lớp/);
+  assert.deepEqual(rejectedPaths(HistogramView, histogramProfile, { bins: bins([0, 1], [1]), xLabel: 3 }), ['xLabel']);
+  assertAxisNames(HistogramView, histogramProfile);
 });

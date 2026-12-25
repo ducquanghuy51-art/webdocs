@@ -1,11 +1,13 @@
 import type { DomainVisualProfile } from '../../contracts/domain-visual.js';
-import { chartCatalogItem, chartUsage } from '../shared/profile-parts.js';
+import { axisNameProps, chartCatalogItem, chartUsage } from '../shared/profile-parts.js';
 import { describeBoxPlot } from './describe.js';
 import { MAX_GROUPS } from './model.js';
 import { boxPlotScienceRules, validateBoxPlot } from './schema.js';
 import type { BoxPlotData } from './types.js';
 
 const TYPICAL: BoxPlotData = {
+  xLabel: 'Lớp',
+  yLabel: 'Điểm kiểm tra (thang điểm 10)',
   groups: [
     { label: 'Lớp A', min: 4, q1: 6, median: 7.5, q3: 8.5, max: 10 },
     { label: 'Lớp B', min: 3, q1: 5.5, median: 7, q3: 8, max: 9.5 },
@@ -14,6 +16,8 @@ const TYPICAL: BoxPlotData = {
 
 /** Đủ mọi thành phần: điểm ngoại lai hai phía, số trung bình, đường tham chiếu, nhóm được nhấn, số âm. */
 const EDGE: BoxPlotData = {
+  xLabel: 'Trạm khí tượng',
+  yLabel: 'Nhiệt độ (°C)',
   groups: [
     { id: 'north', label: 'Trạm Mẫu Sơn', min: -2, q1: 4, median: 9, q3: 13, max: 21, mean: 8.4, outliers: [-10.5] },
     { id: 'coast', label: 'Trạm Bạch Long Vĩ', min: 14, q1: 19, median: 24, q3: 27, max: 31, mean: 23.1 },
@@ -41,6 +45,7 @@ export const boxPlotProfile: DomainVisualProfile<BoxPlotData> = {
     purposeVi: 'So sánh trung vị, khoảng tứ phân vị và điểm ngoại lai giữa các nhóm số liệu.',
   },
   props: {
+    ...axisNameProps,
     groups: {
       descriptionVi: 'Các nhóm số liệu, mỗi nhóm một hộp.',
       validVi: `Từ 1 đến ${MAX_GROUPS} nhóm.`,
@@ -105,10 +110,10 @@ export const boxPlotProfile: DomainVisualProfile<BoxPlotData> = {
     },
   },
   reveal: {
-    0: ['axis', 'tick', 'category', 'whisker', 'box', 'median', 'note'],
-    25: ['axis', 'tick', 'category', 'whisker', 'box', 'median', 'note'],
-    75: ['axis', 'tick', 'category', 'whisker', 'box', 'median', 'note'],
-    100: ['axis', 'tick', 'category', 'whisker', 'box', 'median', 'note'],
+    0: ['axis', 'tick', 'axis-title', 'category', 'whisker', 'box', 'median', 'note'],
+    25: ['axis', 'tick', 'axis-title', 'category', 'whisker', 'box', 'median', 'note'],
+    75: ['axis', 'tick', 'axis-title', 'category', 'whisker', 'box', 'median', 'note'],
+    100: ['axis', 'tick', 'axis-title', 'category', 'whisker', 'box', 'median', 'note'],
   },
   describe: describeBoxPlot,
   usage: chartUsage('BoxPlotView', TYPICAL, 'Biểu đồ hộp so sánh điểm kiểm tra của hai lớp'),

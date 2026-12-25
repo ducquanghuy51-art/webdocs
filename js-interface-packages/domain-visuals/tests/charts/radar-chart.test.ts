@@ -40,3 +40,14 @@ test('Radar: phép kiểm hình bắt được đỉnh vẽ lệch', () => {
   const boxes = drawing.boxes.map((box) => (box.part === 'vertex' && ++seen === 2 ? { ...box, x: box.x + 8 } : box));
   assert.deepEqual(checkDrawnFigure(radarChartProfile, DATA, { ...drawing, boxes }).map((i) => i.path), ['series[0].values[1]']);
 });
+
+test('Radar: bỏ trống maxValue thì thang theo số liệu, đa giác không co thành chấm (K1-18)', () => {
+  const ticks = (values: number[]) =>
+    measure(render(RadarChartView, { axes: ['A', 'B', 'C'], series: [{ label: 'X', values }] }))
+      .boxes.filter((box) => box.part === 'scale-tick')
+      .map((box) => box.text);
+  assert.deepEqual(ticks([0.4, 3.7, 2]), ['1', '2', '3', '4']);
+  assert.deepEqual(ticks([88, 92, 74]), ['25', '50', '75', '100']);
+  assert.deepEqual(ticks([0, 0, 0]), ['0,25', '0,5', '0,75', '1']);
+  assert.deepEqual(rejectedPaths(RadarChartView, radarChartProfile, { axes: ['A', 'B', 'C'], series: [{ label: 'X', values: [1, 2, 320] }] }), ['series[0].values[2]']);
+});

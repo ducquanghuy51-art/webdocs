@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BarChartView, barChartProfile } from '../../src/charts/bar-chart/index.js';
 import { checkDrawnFigure } from '../../src/contracts/index.js';
-import { assertFigureContract, measure, rejectedPaths, render } from './drawn-figure.js';
+import { assertAxisNames, assertFigureContract, measure, rejectedPaths, render } from './drawn-figure.js';
 
 const bars = (...values: number[]) => values.map((value, index) => ({ label: `C${index + 1}`, value }));
 const drawnBars = (values: number[]) =>
@@ -52,4 +52,8 @@ test('BarChart: phép kiểm hình bắt được cột vẽ sai chiều cao', (
   const drawing = measure(render(BarChartView, data));
   const boxes = drawing.boxes.map((box) => (box.part === 'bar' && box.height < 100 ? { ...box, y: box.y - 9, height: box.height + 9 } : box));
   assert.deepEqual(checkDrawnFigure(barChartProfile, data, { ...drawing, boxes }).map((item) => item.path), ['bars[0].value']);
+});
+
+test('BarChart: tên và đơn vị hai trục (K1-07)', () => {
+  assertAxisNames(BarChartView, barChartProfile);
 });

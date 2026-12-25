@@ -3,17 +3,20 @@ import { SvgFrame } from '../../svg-frame.js';
 import {
   CategoryAxis,
   FRAME_PADDING,
+  HorizontalTitle,
   LINE_HEIGHT,
   Legend,
   Marker,
   SAMPLE_WIDTH,
   TITLE_SPACE,
   TextLines,
+  VerticalTitle,
   XAxis,
   YAxis,
   categoryColor,
   fixedAxis,
   frameHeight,
+  horizontalTitleSpace,
   layoutCategories,
   layoutLegend,
   layoutRowLabels,
@@ -21,6 +24,8 @@ import {
   scaleX,
   scaleY,
   textWidth,
+  verticalTitleFit,
+  verticalTitleSpace,
   wrapText,
   xAxisSpace,
   xTickTarget,
@@ -39,7 +44,7 @@ const MEAN_MARKER = 3;
 
 /** Biểu đồ hộp và râu, đứng hoặc ngang. */
 export const BoxPlotView = defineDomainVisualView<BoxPlotData>(boxPlotProfile, (props) => {
-  const { groups, orientation = 'vertical', domain, showOutliers = true, showMean = false, referenceLine, highlightGroupId } = props;
+  const { groups, xLabel, yLabel, orientation = 'vertical', domain, showOutliers = true, showMean = false, referenceLine, highlightGroupId } = props;
   const { theme, progress, width = 560, height = 280, title, className, description } = props;
   const { colors, stroke, textSizes } = theme;
   const size = textSizes.figureLabel;
@@ -48,10 +53,13 @@ export const BoxPlotView = defineDomainVisualView<BoxPlotData>(boxPlotProfile, (
   const [low, high] = [Math.min(...values), Math.max(...values)];
 
   const rows = layoutRowLabels(theme, groups.map((group) => group.label), width * 0.26);
-  const autoLeft = FRAME_PADDING + (vertical ? 0 : rows.width + 10);
+  const titleFit = verticalTitleFit(theme, yLabel, height);
+  // Nằm ngang: tên trục đứng đứng bên trái tên các hàng.
+  const rowTitle = vertical ? 0 : verticalTitleSpace(theme, yLabel, titleFit.length);
+  const autoLeft = FRAME_PADDING + (vertical ? 0 : rowTitle + rows.width + 10);
   const tickCount = vertical ? 4 : xTickTarget(theme, [low, high], width - autoLeft - FRAME_PADDING);
   const axis = domain ? fixedAxis(domain, tickCount) : niceAxis(low, high, tickCount);
-  const left = vertical ? FRAME_PADDING + yAxisSpace(theme, axis) : autoLeft;
+  const left = vertical ? FRAME_PADDING + yAxisSpace(theme, axis, yLabel, '', titleFit.length) : autoLeft;
   const referenceText = referenceLine === undefined ? '' : formatVi(referenceLine);
   const referenceWidth = textWidth(theme, referenceText, size) * 1.06;
   // Đứng: số của đường tham chiếu nằm bên phải. Ngang: nửa nhãn của vạch cuối nhô ra ngoài.
@@ -89,9 +97,11 @@ export const BoxPlotView = defineDomainVisualView<BoxPlotData>(boxPlotProfile, (
   const top = legendTop + (items.length > 0 ? legend.height + 6 : 0) + (!vertical && referenceText ? size * LINE_HEIGHT + 2 : 6);
   const slot = (right - left) / groups.length;
   const categories = layoutCategories(theme, groups.map((group) => group.label), slot);
-  const axisSpace = vertical ? categories.space + 4 : xAxisSpace(theme) + 6;
+  const axisSpace = vertical
+    ? categories.space + 4 + horizontalTitleSpace(theme, xLabel, right - left)
+    : xAxisSpace(theme, xLabel, right - left) + 6;
   const below = axisSpace + noteSpace + 12;
-  const svgHeight = frameHeight(height, top, below, vertical ? 130 : Math.max(120, rows.rowHeight * groups.length));
+  const svgHeight = frameHeight(height, top, below, Math.max(titleFit.span, vertical ? 130 : Math.max(120, rows.rowHeight * groups.length)));
   const rect = { left, right, top, bottom: svgHeight - below };
   const at = vertical ? scaleY(axis, rect) : scaleX(axis, rect);
   const lane = vertical ? slot : (rect.bottom - rect.top) / groups.length;
@@ -107,7 +117,15 @@ export const BoxPlotView = defineDomainVisualView<BoxPlotData>(boxPlotProfile, (
 
   return (
     <SvgFrame theme={theme} width={width} height={svgHeight} title={title} ariaLabel={description} className={className}>
-      {vertical ? <YAxis theme={theme} axis={axis} rect={rect} /> : <XAxis theme={theme} axis={axis} rect={rect} />}
+      {vertical ? (
+        <YAxis theme={theme} axis={axis} rect={rect} title={yLabel} titleLength={titleFit.length} />
+      ) : (
+        <XAxis theme={theme} axis={axis} rect={rect} title={xLabel} />
+      )}
+      {vertical && xLabel ? <HorizontalTitle theme={theme} title={xLabel} left={left} right={right} top={rect.bottom + categories.space + 4} /> : null}
+      {!vertical && yLabel ? (
+        <VerticalTitle theme={theme} title={yLabel} length={titleFit.length} x={FRAME_PADDING + size * 0.6} y={(rect.top + rect.bottom) / 2} />
+      ) : null}
       <line
         data-part="axis"
         x1={left}

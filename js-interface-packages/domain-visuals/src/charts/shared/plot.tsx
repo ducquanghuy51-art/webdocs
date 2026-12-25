@@ -136,17 +136,96 @@ export const scaleX = (axis: NumberAxis, { left, right }: PlotRect) => (value: n
 export const scaleY = (axis: NumberAxis, { top, bottom }: PlotRect) => (value: number) =>
   bottom - ((value - axis.min) / (axis.max - axis.min)) * (bottom - top);
 
-/** Bề rộng cột số của trục đứng, tính cả khoảng hở và tên trục. */
-export function yAxisSpace(theme: ResolvedTheme, axis: NumberAxis, title?: string, suffix = ''): number {
+// ── Tên trục ─────────────────────────────────────────────────────────────
+
+const titleLines = (theme: ResolvedTheme, title: string | undefined, length?: number): readonly string[] =>
+  !title ? [] : length === undefined ? [title] : wrapText(theme, title, length, theme.textSizes.figureLabel);
+
+/**
+ * Tên trục đứng cho một khung cao `height`: `length` là bề dài để ngắt dòng,
+ * `span` là bề cao vùng vẽ tối thiểu để tên không lấn ra ngoài trục.
+ */
+export function verticalTitleFit(theme: ResolvedTheme, title: string | undefined, height: number) {
   const size = theme.textSizes.figureLabel;
-  const numbers = Math.max(...axis.ticks.map((tick) => textWidth(theme, tickText(axis, tick, suffix), size, 'mono')));
-  return numbers + 8 + (title ? size * 1.5 : 0) + 6;
+  const length = Math.max(MIN_PLOT_HEIGHT, height - 100);
+  const span = Math.max(0, ...titleLines(theme, title, length).map((line) => textWidth(theme, line, size) * 1.05));
+  return { length, span };
 }
 
-/** Bề cao hàng số của trục ngang, tính cả tên trục. */
-export function xAxisSpace(theme: ResolvedTheme, title?: string): number {
+/** Bề ngang tên trục đứng chiếm, tính cả khoảng hở. */
+export function verticalTitleSpace(theme: ResolvedTheme, title?: string, length?: number): number {
   const size = theme.textSizes.figureLabel;
-  return size * (title ? 3 : 1.6) + 6;
+  const rows = titleLines(theme, title, length).length;
+  return rows === 0 ? 0 : size * (0.25 + rows * LINE_HEIGHT);
+}
+
+export interface VerticalTitleProps {
+  readonly theme: ResolvedTheme;
+  readonly title: string;
+  readonly length?: number;
+  /** Tâm của dòng đầu; các dòng sau xếp sang phải. */
+  readonly x: number;
+  readonly y: number;
+}
+
+/** Tên trục viết dọc, đọc từ dưới lên. */
+export function VerticalTitle({ theme, title, length, x, y }: VerticalTitleProps) {
+  const size = theme.textSizes.figureLabel;
+  return titleLines(theme, title, length).map((line, index) => {
+    const at = x + index * size * LINE_HEIGHT;
+    return (
+      <text
+        key={index}
+        data-part="axis-title"
+        x={at}
+        y={y}
+        transform={`rotate(-90 ${at} ${y})`}
+        textAnchor="middle"
+        dominantBaseline="central"
+        fill={theme.colors.textSecondary}
+        fontSize={size}
+      >
+        {line}
+      </text>
+    );
+  });
+}
+
+/** Bề cao tên trục ngang đặt dưới tên hạng mục. */
+export function horizontalTitleSpace(theme: ResolvedTheme, title: string | undefined, width: number): number {
+  const size = theme.textSizes.figureLabel;
+  const rows = titleLines(theme, title, width).length;
+  return rows === 0 ? 0 : rows * size * LINE_HEIGHT + 4;
+}
+
+export interface HorizontalTitleProps {
+  readonly theme: ResolvedTheme;
+  readonly title: string;
+  readonly left: number;
+  readonly right: number;
+  readonly top: number;
+}
+
+/** Tên trục ngang, căn giữa vùng vẽ. */
+export function HorizontalTitle({ theme, title, left, right, top }: HorizontalTitleProps) {
+  const size = theme.textSizes.figureLabel;
+  const lines = titleLines(theme, title, right - left);
+  return (
+    <TextLines part="axis-title" lines={lines} x={(left + right) / 2} y={top + (lines.length * size * LINE_HEIGHT) / 2} size={size} fill={theme.colors.textSecondary} />
+  );
+}
+
+/** Bề rộng cột số của trục đứng, tính cả khoảng hở và tên trục. */
+export function yAxisSpace(theme: ResolvedTheme, axis: NumberAxis, title?: string, suffix = '', titleLength?: number): number {
+  const size = theme.textSizes.figureLabel;
+  const numbers = Math.max(...axis.ticks.map((tick) => textWidth(theme, tickText(axis, tick, suffix), size, 'mono')));
+  return numbers + 8 + verticalTitleSpace(theme, title, titleLength) + 6;
+}
+
+/** Bề cao hàng số của trục ngang, tính cả tên trục; `width` là bề ngang để ngắt dòng tên trục. */
+export function xAxisSpace(theme: ResolvedTheme, title?: string, width?: number): number {
+  const size = theme.textSizes.figureLabel;
+  return size * (title ? 3 : 1.6) + 6 + Math.max(0, titleLines(theme, title, width).length - 1) * size * LINE_HEIGHT;
 }
 
 /** Số vạch vừa bề ngang sao cho nhãn không chạm nhau. */
@@ -177,19 +256,23 @@ interface AxisProps {
 export interface YAxisProps extends AxisProps {
   readonly side?: 'left' | 'right';
   readonly suffix?: string;
+  /** Bề dài để ngắt dòng tên trục; bỏ trống thì viết một dòng. */
+  readonly titleLength?: number;
 }
 
 /** Trục đứng: lưới ngang (chỉ ở trục trái), số và tên trục. */
-export function YAxis({ theme, axis, rect, title, side = 'left', suffix }: YAxisProps) {
+export function YAxis({ theme, axis, rect, title, side = 'left', suffix, titleLength }: YAxisProps) {
   const { colors, stroke, fonts } = theme;
   const size = theme.textSizes.figureLabel;
   const toY = scaleY(axis, rect);
   const left = side === 'left';
   const x = left ? rect.left : rect.right;
   const middle = (rect.top + rect.bottom) / 2;
+  const space = yAxisSpace(theme, axis, title, suffix, titleLength);
+  // Bên phải, dòng cuối nằm sát mép ngoài.
   const titleX = left
-    ? rect.left - yAxisSpace(theme, axis, title, suffix) + size * 0.7 + 2
-    : rect.right + yAxisSpace(theme, axis, title, suffix) - size * 0.7 - 2;
+    ? rect.left - space + size * 0.7 + 2
+    : rect.right + space - size * 0.7 - 2 - (titleLines(theme, title, titleLength).length - 1) * size * LINE_HEIGHT;
   return (
     <g>
       {axis.ticks.map((tick) => (
@@ -212,20 +295,7 @@ export function YAxis({ theme, axis, rect, title, side = 'left', suffix }: YAxis
         </g>
       ))}
       <line data-part="axis" x1={x} y1={rect.top} x2={x} y2={rect.bottom} stroke={colors.axis} strokeWidth={stroke.axis} />
-      {title ? (
-        <text
-          data-part="axis-title"
-          x={titleX}
-          y={middle}
-          transform={`rotate(-90 ${titleX} ${middle})`}
-          textAnchor="middle"
-          dominantBaseline="central"
-          fill={colors.textSecondary}
-          fontSize={size}
-        >
-          {title}
-        </text>
-      ) : null}
+      {title ? <VerticalTitle theme={theme} title={title} length={titleLength} x={titleX} y={middle} /> : null}
     </g>
   );
 }
@@ -270,13 +340,12 @@ export function XAxis({ theme, axis, rect, title, grid = true, skipTick }: XAxis
       })}
       <line data-part="axis" x1={rect.left} y1={rect.bottom} x2={rect.right} y2={rect.bottom} stroke={colors.axis} strokeWidth={stroke.axis} />
       {title ? (
-        <TextLines
-          part="axis-title"
-          lines={[title]}
-          x={(rect.left + rect.right) / 2}
-          y={rect.bottom + 6 + size * 2.1}
-          size={size}
-          fill={colors.textSecondary}
+        <HorizontalTitle
+          theme={theme}
+          title={title}
+          left={rect.left}
+          right={rect.right}
+          top={rect.bottom + 6 + size * (2.1 - LINE_HEIGHT / 2)}
         />
       ) : null}
     </g>

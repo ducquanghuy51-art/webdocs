@@ -48,3 +48,13 @@ test('ConfidenceIntervalPlot: phép kiểm hình bắt được ước lượng 
   const boxes = drawing.boxes.map((box) => (box.part === 'estimate' ? { ...box, x: box.x + 6 } : box));
   assert.deepEqual(checkDrawnFigure(confidenceIntervalPlotProfile, data, { ...drawing, boxes }).map((item) => item.path), ['intervals[0].estimate']);
 });
+
+test('ConfidenceIntervalPlot: đầu cột không được trái độ tin cậy (K1-11)', () => {
+  const rejected = (confidenceLabel: string, confidenceLevel = 0.99) =>
+    rejectedPaths(ConfidenceIntervalPlotView, confidenceIntervalPlotProfile, { intervals: [ITEM], confidenceLevel, confidenceLabel });
+  for (const label of ['KTC 95%', 'Khoảng tin cậy 95 %', 'KTC 95\\%', 'CI 95', 'Độ tin cậy 0,95', 'α = 5%']) {
+    assert.deepEqual(rejected(label), ['confidenceLabel'], label);
+  }
+  for (const label of ['KTC 99%', 'Độ tin cậy 0,99', 'α = 1%', 'KTC của trung bình']) assert.deepEqual(rejected(label), [], label);
+  assert.deepEqual(rejected('KTC 97,5%', 0.975), []);
+});

@@ -14,13 +14,14 @@ import {
   scaleX,
   scaleY,
   textWidth,
+  verticalTitleFit,
   xAxisSpace,
   xTickTarget,
   yAxisSpace,
   type PlotRect,
 } from '../shared/plot.js';
 import { scatterRegressionProfile } from './catalog.js';
-import { equationText, fitLine, rSquaredText } from './model.js';
+import { equationText, fitLine, rSquaredText, wantsLine } from './model.js';
 import type { ScatterRegressionData } from './types.js';
 
 const RESIDUAL_DASH = '3 3';
@@ -46,29 +47,30 @@ function findFreeCorner(rect: PlotRect, width: number, height: number, marks: re
   return free && { left: x[free[0]], top: y[free[1]], end: free[0] === 'right' };
 }
 
-/** Biểu đồ phân tán, kèm đường hồi quy tuyến tính khi có `slope` và `intercept`. */
+/** Biểu đồ phân tán, kèm đường hồi quy tuyến tính khi `wantsLine`. */
 export const ScatterRegressionView = defineDomainVisualView<ScatterRegressionData>(scatterRegressionProfile, (props) => {
-  const { points, slope, rSquared, showEquation = false, showR2 = true, showResiduals = false } = props;
+  const { points, xLabel, yLabel, rSquared, showEquation = false, showR2 = true, showResiduals = false } = props;
   const { theme, progress, width = 560, height = 300, title, className, latexMode = 'none', description } = props;
   const { colors, stroke, textSizes } = theme;
   const size = textSizes.figureLabel;
   // Vẽ theo hệ số tính lại, để hệ số đã làm tròn không làm lệch đường.
   const regression = fitLine(points);
-  const fit = slope === undefined ? undefined : regression;
+  const fit = wantsLine(props) ? regression : undefined;
   const predict = (x: number) => (fit ? fit.slope * x + fit.intercept : 0);
 
   const xs = points.map((point) => point.x);
   const [minX, maxX] = [Math.min(...xs), Math.max(...xs)];
   const ys = [...points.map((point) => point.y), ...(fit ? [predict(minX), predict(maxX)] : [])];
   const yAxis = niceAxis(Math.min(...ys), Math.max(...ys), 4);
-  const left = FRAME_PADDING + yAxisSpace(theme, yAxis);
+  const titleFit = verticalTitleFit(theme, yLabel, height);
+  const left = FRAME_PADDING + yAxisSpace(theme, yAxis, yLabel, '', titleFit.length);
   const right = width - FRAME_PADDING - size;
   const xAxis = niceAxis(minX, maxX, xTickTarget(theme, [minX, maxX], right - left, 5));
 
   const math = latexMode === 'svg-foreign-object';
   const labels = [
     ...(showEquation && fit ? [{ part: 'equation', text: `ŷ = ${equationText(fit)}`, fill: inkFromColor(theme, colors.highlight) }] : []),
-    ...(showR2 && rSquared !== undefined && regression?.rSquared !== undefined
+    ...(showR2 && (rSquared !== undefined || props.showR2 === true) && regression?.rSquared !== undefined
       ? [{ part: 'r-squared', text: `R² ${rSquaredText(regression.rSquared)}`, fill: colors.textSecondary }]
       : []),
   ];
@@ -80,9 +82,9 @@ export const ScatterRegressionView = defineDomainVisualView<ScatterRegressionDat
   const labelHeight = labels.length * rowHeight;
 
   const top = title ? TITLE_SPACE : FRAME_PADDING;
-  const below = xAxisSpace(theme) + 6;
+  const below = xAxisSpace(theme, xLabel, right - left) + 6;
   const layout = (above: number) => {
-    const svgHeight = frameHeight(height, top + above, below);
+    const svgHeight = frameHeight(height, top + above, below, Math.max(120, titleFit.span));
     const rect: PlotRect = { left, right, top: top + above, bottom: svgHeight - below };
     return { svgHeight, rect, toX: scaleX(xAxis, rect), toY: scaleY(yAxis, rect) };
   };
@@ -100,8 +102,8 @@ export const ScatterRegressionView = defineDomainVisualView<ScatterRegressionDat
 
   return (
     <SvgFrame theme={theme} width={width} height={svgHeight} title={title} ariaLabel={description} className={className}>
-      <XAxis theme={theme} axis={xAxis} rect={rect} />
-      <YAxis theme={theme} axis={yAxis} rect={rect} />
+      <XAxis theme={theme} axis={xAxis} rect={rect} title={xLabel} />
+      <YAxis theme={theme} axis={yAxis} rect={rect} title={yLabel} titleLength={titleFit.length} />
       {showResiduals && fit && progress > 0.1
         ? points.map((point, index) => (
             <line
