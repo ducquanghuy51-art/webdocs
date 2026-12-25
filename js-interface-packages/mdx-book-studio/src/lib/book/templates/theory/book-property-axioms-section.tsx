@@ -45,12 +45,12 @@ export function BookPropertyAxiomsSection(props: BookPropertyAxiomsSectionProps)
               style={{
                 padding: 12,
                 borderRadius: 8,
-                border: `1px solid var(--line, ${theme.border})`,
-                backgroundColor: `var(--code-bg, ${theme.surfaceElevated})`,
+                border: `1px solid ${theme.border}`,
+                backgroundColor: theme.codeBackground,
               }}
             >
               <div style={{ fontWeight: 700, marginBottom: 4 }}>{idx + 1}. {item.name}</div>
-              <div style={{ color: `var(--accent, ${theme.accent})`, marginBottom: 4 }}>
+              <div style={{ color: theme.accent, marginBottom: 4 }}>
                 <BookRichMathText content={`$${item.formula}$`} />
               </div>
               {item.note ? <div style={{ fontSize: "0.9em", opacity: 0.85 }}>{item.note}</div> : null}
@@ -63,7 +63,7 @@ export function BookPropertyAxiomsSection(props: BookPropertyAxiomsSectionProps)
           annotations={SAMPLE.notations ?? []}
           style={{
             background: theme.accentSoft,
-            borderColor: `var(--line, ${theme.border})`,
+            borderColor: theme.border,
           }}
         />
       )}

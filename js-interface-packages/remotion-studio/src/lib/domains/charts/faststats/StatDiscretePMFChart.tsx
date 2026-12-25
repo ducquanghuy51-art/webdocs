@@ -21,7 +21,6 @@ export interface StatDiscretePMFChartProps extends MotionTimingProps {
   highlightIndices?: number[];
   width?: number;
   height?: number;
-  color?: string;
   style?: React.CSSProperties;
 }
 
@@ -32,7 +31,6 @@ export const StatDiscretePMFChart: React.FC<StatDiscretePMFChartProps> = ({
   highlightIndices = [],
   width = 880,
   height = 500,
-  color,
   delayFrames = 0,
   durationFrames = 36,
   style,
@@ -65,7 +63,6 @@ export const StatDiscretePMFChart: React.FC<StatDiscretePMFChartProps> = ({
         points={points}
         highlightKs={highlightKs}
         expectedValue={expectedValue}
-        accentColor={color ?? theme.colors.accent}
         title={title}
         width={width}
         height={height}

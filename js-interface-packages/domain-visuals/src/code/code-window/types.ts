@@ -1,7 +1,9 @@
 import type { DomainVisualBaseProps } from '../../theme.js';
 
-export interface CodeWindowViewProps extends DomainVisualBaseProps {
+export interface CodeWindowData {
   readonly code: string;
   readonly language?: string;
   readonly highlightLines?: readonly number[];
 }
+
+export interface CodeWindowViewProps extends DomainVisualBaseProps, CodeWindowData {}

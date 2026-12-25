@@ -1,2 +1,3 @@
 export { DiscretePMFChartView } from './view.js';
-export type { PmfPoint, DiscretePMFChartViewProps } from './types.js';
+export { discretePMFChartProfile } from './catalog.js';
+export type { PmfPoint, DiscretePMFChartData, DiscretePMFChartViewProps } from './types.js';

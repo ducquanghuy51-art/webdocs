@@ -51,7 +51,7 @@ export function BookTheoremCorollarySection(props: BookTheoremCorollarySectionPr
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12 }}>
           {props.corollaries.map((c, idx) => (
             <div key={idx} style={{ padding: 12, borderRadius: 8, border: `1px solid ${theme.border}` }}>
-              <div style={{ fontWeight: 700, color: `var(--accent, ${theme.accent})`, marginBottom: 4 }}>{c.title}</div>
+              <div style={{ fontWeight: 700, color: theme.accent, marginBottom: 4 }}>{c.title}</div>
               <BookRichMathText content={c.statement} />
             </div>
           ))}

@@ -1,6 +1,5 @@
 {
   "js-interface-packages/mdx-book-studio/src/app/lab/ReaderPrintA4Lab.tsx": {"tự khai bảng màu":3},
   "js-interface-packages/mdx-book-studio/src/app/reference/original-co-dien.css": {"chép bảng màu editorial bản giấy":1,"chép bảng màu editorial bản màn hình":1},
-  "js-interface-packages/mdx-book-studio/src/lib/book/compiler/assets/bundle-simulation.ts": {"tự khai bảng màu":1},
-  "js-interface-packages/mdx-book-studio/src/lib/book/templates/shared/book-section-scaffold.tsx": {"chép bảng màu chalkboard bản màn hình":1}
+  "js-interface-packages/mdx-book-studio/src/lib/book/compiler/assets/bundle-simulation.ts": {"tự khai bảng màu":1}
 }

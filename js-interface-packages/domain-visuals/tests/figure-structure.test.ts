@@ -34,7 +34,9 @@ test('Mỗi hình có một thư mục riêng gồm component, kiểu, danh mụ
       assert.ok(catalogEntry, `${id} chưa có trong DOMAIN_CATALOG_METADATA`);
       assert.equal(catalogEntry, catalogItem, `${id}: danh mục tổng phải gom từ ${label}/catalog.ts`);
       assert.equal(catalogEntry.domain, domain, `${id}: sai môn`);
-      const schema = Object.values(await load(domain, dir, 'schema.ts'))[0];
+      // `schema.ts` còn có phép kiểm và quy tắc của hồ sơ (design-005, mục 2).
+      const schema = Object.entries(await load(domain, dir, 'schema.ts')).find(([name]) => name.endsWith('Schema'))?.[1];
+      assert.ok(schema, `${label}/schema.ts chưa xuất *Schema`);
       assert.equal(DOMAIN_VISUAL_SCHEMAS[id], schema, `${id}: schema tổng phải gom từ ${label}/schema.ts`);
       found.push(id);
     }

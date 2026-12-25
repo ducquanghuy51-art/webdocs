@@ -29,7 +29,7 @@ export function BookClosingQaSection(props: BookClosingQaSectionProps) {
       footer={footer}
       style={style}
     >
-      <p style={{ margin: 0, fontWeight: 600, color: `var(--accent, ${theme.accent})` }}>
+      <p style={{ margin: 0, fontWeight: 600, color: theme.accent }}>
         {props.promptText ?? "Một mô hình toán học tốt giúp ta nhìn xuyên qua chi tiết để thấy đại lượng bất biến."}
       </p>
       <ol style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 6 }}>

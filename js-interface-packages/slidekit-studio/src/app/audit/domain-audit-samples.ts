@@ -13,20 +13,21 @@ export const DOMAIN_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
     xValues: ['-∞', '1', '3', '+∞'],
     rows: [
       { label: 'x - 1', signs: ['-', '0', '+', '+', '+'] },
-      { label: 'f(x)', signs: ['+', '0', '-', '0', '+'] },
+      { label: 'x - 3', signs: ['-', '-', '-', '0', '+'] },
+      { label: 'f(x)', signs: ['+', '0', '-', '0', '+'], role: 'result' },
     ],
   },
   NumberLineView: {
     min: -5,
     max: 5,
-    intervals: [{ start: -2, end: 3, startInclusive: true, endInclusive: false, label: '[-2, 3)' }],
+    intervals: [{ start: -2, end: 3, startInclusive: true, endInclusive: false, label: '[-2; 3)' }],
   },
   CoordinatePlaneView: {
     xMin: -3,
     xMax: 3,
     yMin: -1,
     yMax: 5,
-    curves: [{ label: 'y = x²', points: [{ x: -2, y: 4 }, { x: 0, y: 0 }, { x: 2, y: 4 }] }],
+    curves: [{ kind: 'curve', label: 'y = x²', expression: 'x^2' }],
   },
   GeometryCanvasView: {
     points: [
@@ -72,17 +73,17 @@ export const DOMAIN_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
   },
   HistogramView: {
     bins: [
-      { label: '0-2', count: 3 },
-      { label: '2-4', count: 8 },
-      { label: '4-6', count: 14 },
-      { label: '6-8', count: 9 },
+      { from: 0, to: 2, count: 3 },
+      { from: 2, to: 4, count: 8 },
+      { from: 4, to: 6, count: 14 },
+      { from: 6, to: 8, count: 9 },
     ],
   },
   ScatterRegressionView: {
     points: [{ x: 1, y: 2.1 }, { x: 2, y: 3.9 }, { x: 3, y: 6.2 }, { x: 4, y: 8.0 }],
-    slope: 1.98,
-    intercept: 0.1,
-    rSquared: 0.996,
+    slope: 2,
+    intercept: 0.05,
+    rSquared: 0.998,
   },
   BarChartView: {
     bars: [
@@ -124,6 +125,7 @@ export const DOMAIN_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
     ],
   },
   SummaryStatsPanelView: {
+    divisor: 'n-1',
     stats: [
       { label: 'n', value: 30 },
       { label: 'Trung bình', value: 4.25 },
@@ -190,26 +192,20 @@ export const DOMAIN_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
   MoleculeDiagramView: {
     atoms: [
       { id: 'O', element: 'O', x: 240, y: 110 },
-      { id: 'H1', element: 'H', x: 170, y: 170 },
-      { id: 'H2', element: 'H', x: 310, y: 170 },
+      { id: 'H1', element: 'H', x: 157, y: 174.25 },
+      { id: 'H2', element: 'H', x: 323, y: 174.25 },
     ],
     bonds: [{ from: 'O', to: 'H1', order: 1 }, { from: 'O', to: 'H2', order: 1 }],
   },
   TitrationBenchView: {
-    points: [
-      { volumeMl: 0, ph: 1.0 },
-      { volumeMl: 12.5, ph: 2.2 },
-      { volumeMl: 25.0, ph: 7.0 },
-      { volumeMl: 35.0, ph: 12.0 },
-    ],
-    equivalencePoint: { volumeMl: 25.0, ph: 7.0 },
+    setup: { kind: 'strong-acid-strong-base', analyteVolumeMl: 25, analyteConcentrationM: 0.1, titrantConcentrationM: 0.1 },
   },
-  ElectrochemicalCellView: { anodeLabel: 'Zn | Zn²⁺', cathodeLabel: 'Cu²⁺ | Cu', cellPotentialV: 1.1 },
+  ElectrochemicalCellView: { anodeLabel: 'Zn | Zn²⁺', cathodeLabel: 'Cu²⁺ | Cu', anodePotentialV: -0.76, cathodePotentialV: 0.34 },
   PhaseDiagramPTView: {
     substance: 'H₂O',
     triplePoint: { t: 0.35, p: 0.2 },
     criticalPoint: { t: 0.85, p: 0.75 },
-    state: { t: 0.6, p: 0.5, label: 'Lỏng' },
+    state: { t: 0.6, p: 0.5, label: 'A' },
   },
   ReactionKineticsPlotView: {
     order: 1,
@@ -231,10 +227,10 @@ export const DOMAIN_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
     ],
   },
   TraceTableView: {
-    columns: ['step', 'lo', 'hi'],
+    columns: ['lo', 'hi'],
     steps: [
-      { step: 1, values: { step: 1, lo: 0, hi: 7 } },
-      { step: 2, values: { step: 2, lo: 4, hi: 7 } },
+      { step: 1, values: { lo: 0, hi: 7 } },
+      { step: 2, values: { lo: 4, hi: 7 } },
     ],
   },
 };

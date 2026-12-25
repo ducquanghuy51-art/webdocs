@@ -24,10 +24,10 @@ export const BookEquationDerivation: React.FC<BookEquationDerivationProps> = ({
       style={{
         display: "flex",
         flexDirection: "column",
-        gap: "var(--book-space-2, 8px)",
-        padding: "var(--book-space-4, 16px)",
-        background: "var(--book-surface, #ffffff)",
-        border: "1px solid var(--book-border, rgba(28, 25, 23, 0.18))",
+        gap: "var(--theme-space-8)",
+        padding: "var(--theme-space-16)",
+        background: "var(--theme-surface)",
+        border: "1px solid var(--theme-border)",
         borderRadius: "0.5rem",
         ...style,
       }}
@@ -37,8 +37,8 @@ export const BookEquationDerivation: React.FC<BookEquationDerivationProps> = ({
           data-part="title"
           style={{
             fontWeight: 700,
-            color: "var(--book-text, inherit)",
-            marginBottom: "var(--book-space-1, 4px)",
+            color: "var(--theme-text-primary)",
+            marginBottom: "var(--theme-space-4)",
           }}
         >
           {title.normalize("NFC")}
@@ -59,14 +59,14 @@ export const BookEquationDerivation: React.FC<BookEquationDerivationProps> = ({
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              gap: "var(--book-space-3, 12px)",
+              gap: "var(--theme-space-12)",
               padding: "0.45rem 0.65rem",
               borderRadius: "0.35rem",
               background: step.highlight
-                ? "var(--book-accent-soft, rgba(16, 185, 129, 0.1))"
+                ? "var(--theme-accent-soft)"
                 : "transparent",
               borderLeft: step.highlight
-                ? "3px solid var(--book-accent, #047857)"
+                ? "3px solid var(--theme-accent)"
                 : "3px solid transparent",
             }}
           >
@@ -75,7 +75,7 @@ export const BookEquationDerivation: React.FC<BookEquationDerivationProps> = ({
                 style={{
                   fontWeight: 700,
                   fontSize: "0.82em",
-                  color: "var(--book-muted, inherit)",
+                  color: "var(--theme-text-secondary)",
                   minWidth: "1.5rem",
                 }}
               >
@@ -87,7 +87,7 @@ export const BookEquationDerivation: React.FC<BookEquationDerivationProps> = ({
               <span
                 style={{
                   fontSize: "0.88em",
-                  color: "var(--book-muted, inherit)",
+                  color: "var(--theme-text-secondary)",
                 }}
               >
                 {step.reason.normalize("NFC")}
