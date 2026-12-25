@@ -1,5 +1,5 @@
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookProcessFrameworkSectionProps extends BookSectionTemplateBaseProps {
@@ -16,14 +16,12 @@ export function BookProcessFrameworkSection(props: BookProcessFrameworkSectionPr
     "Kiểm định & Tổng quát",
   ];
   return (
-    <BookSectionScaffold
-      purpose="process-framework"
-      groupTag="ANALYSIS · 06"
-      defaultEyebrow="Khung Phương pháp"
-      defaultTitle="Chu trình Khảo sát Khoa học 4 Giai đoạn"
-      title={title}
+    <BookTemplateFrame
+      id="process-framework"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? "Khung Phương pháp"}
+      title={title ?? "Chu trình Khảo sát Khoa học 4 Giai đoạn"}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -48,6 +46,6 @@ export function BookProcessFrameworkSection(props: BookProcessFrameworkSectionPr
         ))}
       </div>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

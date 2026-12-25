@@ -1,50 +1,23 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { SplitLayoutProps } from "@webdocs/domain-visuals/contracts";
+import type { CSSProperties } from "react";
 
-export type SplitBlockRatio = "50-50" | "60-40" | "40-60" | "65-35";
+import { LayoutStyles, space } from "../layout-base.tsx";
 
-const RATIO_TO_TEMPLATE: Record<SplitBlockRatio, string> = {
-  "50-50": "1fr 1fr",
-  "60-40": "1.5fr 1fr",
-  "40-60": "1fr 1.5fr",
-  "65-35": "1.85fr 1fr",
-};
-
-export interface SplitBlockLayoutProps {
-  left: ReactNode;
-  right: ReactNode;
-  ratio?: SplitBlockRatio;
-  gap?: number | string;
+export interface SplitBlockLayoutProps extends SplitLayoutProps {
+  /** Đoạn chữ và hình cao thấp khác nhau. */
   align?: CSSProperties["alignItems"];
-  className?: string;
-  style?: CSSProperties;
 }
 
-/**
- * Pure two-column proportional block layout for pairing book prose with figures.
- */
-export function SplitBlockLayout({
-  left,
-  right,
-  ratio = "50-50",
-  gap = "1.5rem",
-  align = "start",
-  className,
-  style,
-}: SplitBlockLayoutProps) {
+/** Hai vùng cạnh nhau; hẹp dưới 30em thì xếp dọc, `primary` ở trên. */
+export function SplitBlockLayout({ primary, secondary, ratio = [1, 1], gap = 24, align = "start", className, style }: SplitBlockLayoutProps) {
+  const template = `minmax(0, ${ratio[0]}fr) minmax(0, ${ratio[1]}fr)`;
   return (
-    <div
-      className={className}
-      style={{
-        display: "grid",
-        gridTemplateColumns: RATIO_TO_TEMPLATE[ratio],
-        gap,
-        alignItems: align,
-        width: "100%",
-        ...style,
-      }}
-    >
-      <div style={{ minWidth: 0 }}>{left}</div>
-      <div style={{ minWidth: 0 }}>{right}</div>
+    <div data-layout="split" className={className} style={style}>
+      <LayoutStyles />
+      <div data-part="tracks" style={{ "--bk-template": template, gap: space(gap), alignItems: align } as CSSProperties}>
+        <div data-part="cell">{primary}</div>
+        <div data-part="cell">{secondary}</div>
+      </div>
     </div>
   );
 }

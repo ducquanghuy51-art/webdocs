@@ -1,5 +1,5 @@
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookStepDerivationSectionProps extends BookSectionTemplateBaseProps {
@@ -16,14 +16,12 @@ export function BookStepDerivationSection(props: BookStepDerivationSectionProps)
     "Chuyển qua giới hạn khi h → 0 (Δu → 0): f'(g(x)) · g'(x)",
   ];
   return (
-    <BookSectionScaffold
-      purpose="step-derivation"
-      groupTag="PRACTICE · 01"
-      defaultEyebrow="Biến đổi Từng bước"
-      defaultTitle="Đạo hàm của Hàm hợp qua Giới hạn Sai phân"
-      title={title}
+    <BookTemplateFrame
+      id="step-derivation"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? "Biến đổi Từng bước"}
+      title={title ?? "Đạo hàm của Hàm hợp qua Giới hạn Sai phân"}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -40,6 +38,6 @@ export function BookStepDerivationSection(props: BookStepDerivationSectionProps)
         Kết luận ∎ {props.conclusion ?? "(f ∘ g)'(x) = f'(g(x)) · g'(x)"}
       </div>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

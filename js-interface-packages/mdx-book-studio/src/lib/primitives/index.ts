@@ -22,7 +22,6 @@ export {
 export {
   BookCallout,
   type BookCalloutProps,
-  type BookCalloutTone,
   BookSectionHeader,
   type BookSectionHeaderProps,
   BookFootnoteBar,

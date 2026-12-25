@@ -1,98 +1,70 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { FocusLayoutProps } from "@webdocs/domain-visuals/contracts";
+import type { CSSProperties } from "react";
+
+import { LayoutStyles, space } from "../layout-base.tsx";
 
 export type FocusBlockMode = "marginalia" | "inset";
 export type FocusBlockSide = "left" | "right";
+export type FocusBlockRatio = "70-30" | "75-25" | "65-35";
 
-export interface FocusBlockLayoutProps {
-  primary: ReactNode;
-  secondary?: ReactNode;
+export interface FocusBlockLayoutProps extends FocusLayoutProps {
+  /** `marginalia`: phần bên ở lề. `inset`: phần bên nằm trong dòng chảy, chữ của tâm điểm bao quanh. */
   mode?: FocusBlockMode;
   side?: FocusBlockSide;
-  ratio?: "70-30" | "75-25" | "65-35";
-  gap?: number | string;
-  className?: string;
-  style?: CSSProperties;
+  /** Phần chia của tâm điểm và phần bên. */
+  ratio?: FocusBlockRatio;
 }
 
-const FOCUS_RATIO_TEMPLATE: Record<NonNullable<FocusBlockLayoutProps["ratio"]>, [string, string]> = {
-  "70-30": ["2.33fr", "1fr"],
-  "75-25": ["3fr", "1fr"],
-  "65-35": ["1.85fr", "1fr"],
-};
-
-/**
- * Pure focal container pairing a dominant reading block or figure with a marginalia or inset note.
- */
+/** Một tâm điểm, phần còn lại lùi ra bên. Hẹp dưới 40em thì phần bên xuống dưới tâm điểm. */
 export function FocusBlockLayout({
-  primary,
-  secondary,
+  focus,
+  aside,
   mode = "marginalia",
   side = "right",
   ratio = "70-30",
-  gap = "1.25rem",
+  gap = 32,
   className,
   style,
 }: FocusBlockLayoutProps) {
-  if (!secondary) {
+  if (!aside) {
     return (
-      <div className={className} style={{ width: "100%", minWidth: 0, ...style }}>
-        {primary}
+      <div data-layout="focus" className={className} style={style}>
+        <LayoutStyles />
+        <div data-part="focus">{focus}</div>
       </div>
     );
   }
-
-  if (mode === "inset") {
-    return (
-      <div
-        className={className}
-        style={{
-          position: "relative",
-          width: "100%",
-          minWidth: 0,
-          ...style,
-        }}
-      >
-        <div style={{ width: "100%" }}>{primary}</div>
-        <div
-          style={{
-            position: "absolute",
-            bottom: "1rem",
-            ...(side === "left" ? { left: "1rem" } : { right: "1rem" }),
-            maxWidth: "32%",
-          }}
-        >
-          {secondary}
-        </div>
-      </div>
-    );
-  }
-
-  const [mainTrack, sideTrack] = FOCUS_RATIO_TEMPLATE[ratio];
-  const gridTemplateColumns = side === "left" ? `${sideTrack} ${mainTrack}` : `${mainTrack} ${sideTrack}`;
-
+  const [main, sub] = ratio.split("-").map(Number);
+  const tracks = [`minmax(0, ${main}fr)`, `minmax(0, ${sub}fr)`];
+  const body = (
+    <div key="focus" data-part="focus" style={{ minWidth: 0 }}>
+      {focus}
+    </div>
+  );
+  const margin = (
+    <div key="aside" data-part="aside" style={{ minWidth: 0 }}>
+      {aside}
+    </div>
+  );
+  // Trong dòng chảy thì phần bên phải đứng trước để chữ bao quanh được.
+  const asideFirst = mode === "inset" || side === "left";
   return (
-    <div
-      className={className}
-      style={{
-        display: "grid",
-        gridTemplateColumns,
-        gap,
-        alignItems: "start",
-        width: "100%",
-        ...style,
-      }}
-    >
-      {side === "left" ? (
-        <>
-          <div style={{ minWidth: 0 }}>{secondary}</div>
-          <div style={{ minWidth: 0 }}>{primary}</div>
-        </>
-      ) : (
-        <>
-          <div style={{ minWidth: 0 }}>{primary}</div>
-          <div style={{ minWidth: 0 }}>{secondary}</div>
-        </>
-      )}
+    <div data-layout="focus" data-mode={mode} data-side={side} className={className} style={style}>
+      <LayoutStyles />
+      <div
+        data-part="tracks"
+        style={
+          {
+            "--bk-template": (side === "left" ? [...tracks].reverse() : tracks).join(" "),
+            "--bk-side": side,
+            "--bk-inset-width": `${sub}%`,
+            "--bk-gap": space(gap),
+            gap: space(gap),
+          } as CSSProperties
+        }
+      >
+        {asideFirst ? [margin, body] : [body, margin]}
+      </div>
     </div>
   );
 }

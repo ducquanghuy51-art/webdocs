@@ -1,5 +1,5 @@
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookTimelineEvolutionSectionProps extends BookSectionTemplateBaseProps {
@@ -16,14 +16,12 @@ export function BookTimelineEvolutionSection(props: BookTimelineEvolutionSection
     "1994 · Thuật toán Lượng tử Shor",
   ];
   return (
-    <BookSectionScaffold
-      purpose="timeline-evolution"
-      groupTag="ANALYSIS · 04"
-      defaultEyebrow="Dòng thời gian"
-      defaultTitle="Bốn Cột mốc Định hình Khoa học Tính toán"
-      title={title}
+    <BookTemplateFrame
+      id="timeline-evolution"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? "Dòng thời gian"}
+      title={title ?? "Bốn Cột mốc Định hình Khoa học Tính toán"}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -38,6 +36,6 @@ export function BookTimelineEvolutionSection(props: BookTimelineEvolutionSection
         ))}
       </ul>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

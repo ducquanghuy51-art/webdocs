@@ -3,8 +3,13 @@ export {
   BookExerciseReveal,
   type RevealItem,
   BookSolutionsTabs,
-  BookSectionScaffold,
-  type BookSectionScaffoldProps,
+  BookTemplateFrame,
+  type BookTemplateFrameProps,
+  BookTemplateSection,
+  BookTemplateIssues,
+  type BookTemplateSectionProps,
+  BookText,
+  BookDisplayFormula,
   type BookSectionTemplateBaseProps,
   type BookTemplateRegistryEntry,
 } from "./shared/index.ts";
@@ -25,6 +30,7 @@ export {
 } from "./opening/index.ts";
 export {
   BookConceptDefinitionSection,
+  bookConceptDefinitionProfile,
   BookIntuitionAnalogySection,
   BookKeyTakeawayQuoteSection,
   BookTheoremProofSection,

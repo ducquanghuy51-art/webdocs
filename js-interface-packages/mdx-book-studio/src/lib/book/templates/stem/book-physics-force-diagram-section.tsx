@@ -2,7 +2,7 @@ import { CANONICAL_TEMPLATE_SAMPLES } from "@webdocs/domain-visuals/templates";
 import { BookForceVector } from "../../../domains/index.ts";
 import { BookRichMathText } from "../../../primitives/typography/index.ts";
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookPhysicsForceDiagramSectionProps extends BookSectionTemplateBaseProps {
@@ -24,15 +24,12 @@ export function BookPhysicsForceDiagramSection(props: BookPhysicsForceDiagramSec
     "Ma sát trượt $\\vec{F}_{ms}$ ngược chiều chuyển động",
   ];
   return (
-    <BookSectionScaffold
-      purpose="physics-force-diagram"
-      groupTag={SAMPLE.groupTag}
-      archetype="split"
-      defaultEyebrow={SAMPLE.defaultEyebrow}
-      defaultTitle={SAMPLE.defaultTitle}
-      title={title}
+    <BookTemplateFrame
+      id="physics-force-diagram"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? SAMPLE.defaultEyebrow}
+      title={title ?? SAMPLE.defaultTitle}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -71,6 +68,6 @@ export function BookPhysicsForceDiagramSection(props: BookPhysicsForceDiagramSec
         </div>
       </div>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

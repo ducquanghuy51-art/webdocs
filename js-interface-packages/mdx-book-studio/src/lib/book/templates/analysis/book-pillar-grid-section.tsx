@@ -1,5 +1,5 @@
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookPillarGridSectionProps extends BookSectionTemplateBaseProps {
@@ -15,14 +15,12 @@ export function BookPillarGridSection(props: BookPillarGridSectionProps) {
     "03 · Kết thúc: P ∧ ¬B suy ra đúng kết quả bài toán yêu cầu.",
   ];
   return (
-    <BookSectionScaffold
-      purpose="pillar-grid"
-      groupTag="ANALYSIS · 02"
-      defaultEyebrow="Hệ thống Trụ cột"
-      defaultTitle="Ba Điều kiện Chứng minh Tính đúng đắn Vòng lặp"
-      title={title}
+    <BookTemplateFrame
+      id="pillar-grid"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? "Hệ thống Trụ cột"}
+      title={title ?? "Ba Điều kiện Chứng minh Tính đúng đắn Vòng lặp"}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -47,6 +45,6 @@ export function BookPillarGridSection(props: BookPillarGridSectionProps) {
         ))}
       </div>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

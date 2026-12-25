@@ -1,7 +1,7 @@
 import { CANONICAL_TEMPLATE_SAMPLES } from "@webdocs/domain-visuals/templates";
 import { BookRichMathText } from "../../../primitives/typography/index.ts";
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookKeyTakeawayQuoteSectionProps extends BookSectionTemplateBaseProps {
@@ -16,15 +16,12 @@ export function BookKeyTakeawayQuoteSection(props: BookKeyTakeawayQuoteSectionPr
   const theme = useBookTheme();
   const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
   return (
-    <BookSectionScaffold
-      purpose="key-takeaway-quote"
-      groupTag={SAMPLE.groupTag}
-      archetype="theorem"
-      defaultEyebrow={SAMPLE.defaultEyebrow}
-      defaultTitle={SAMPLE.defaultTitle}
-      title={title}
+    <BookTemplateFrame
+      id="key-takeaway-quote"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? SAMPLE.defaultEyebrow}
+      title={title ?? SAMPLE.defaultTitle}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -58,6 +55,6 @@ export function BookKeyTakeawayQuoteSection(props: BookKeyTakeawayQuoteSectionPr
         {props.source ? ` (${props.source})` : null}
       </div>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }
