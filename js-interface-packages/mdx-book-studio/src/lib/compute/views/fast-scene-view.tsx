@@ -97,9 +97,9 @@ export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
             justifyContent: "center",
             gap: "0.5em",
             marginTop: "0.6em",
-            fontFamily: "var(--font-ui)",
+            fontFamily: "var(--theme-font-body)",
             fontSize: "0.82em",
-            color: "var(--muted)",
+            color: "var(--theme-text-secondary)",
           }}
         >
           <button
@@ -112,9 +112,9 @@ export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
             style={{
               padding: "0.25em 0.7em",
               borderRadius: "4px",
-              border: "1px solid var(--line)",
+              border: "1px solid var(--theme-border)",
               background: "transparent",
-              color: "var(--text)",
+              color: "var(--theme-text-primary)",
               font: "inherit",
               cursor: showAll || stepIndex <= 0 ? "default" : "pointer",
               opacity: showAll || stepIndex <= 0 ? 0.5 : 1,
@@ -143,9 +143,9 @@ export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
             style={{
               padding: "0.25em 0.7em",
               borderRadius: "4px",
-              border: "1px solid var(--line)",
+              border: "1px solid var(--theme-border)",
               background: "transparent",
-              color: "var(--text)",
+              color: "var(--theme-text-primary)",
               font: "inherit",
               cursor: !showAll && stepIndex >= layerCount - 1 ? "default" : "pointer",
               opacity: !showAll && stepIndex >= layerCount - 1 ? 0.5 : 1,
@@ -168,9 +168,9 @@ export function FastSceneView({ fastScene, bookTheme }: FastSceneViewProps) {
             style={{
               padding: "0.25em 0.7em",
               borderRadius: "4px",
-              border: "1px solid var(--line)",
-              background: showAll ? "var(--accent)" : "transparent",
-              color: showAll ? "var(--bg)" : "var(--text)",
+              border: "1px solid var(--theme-border)",
+              background: showAll ? "var(--theme-accent)" : "transparent",
+              color: showAll ? "var(--theme-background)" : "var(--theme-text-primary)",
               font: "inherit",
               cursor: "pointer",
             }}

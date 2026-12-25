@@ -33,14 +33,14 @@ export function BookNarrativeHookSection(props: BookNarrativeHookSectionProps) {
           style={{
             padding: 14,
             borderRadius: 8,
-            backgroundColor: `var(--code-bg, ${theme.surfaceElevated})`,
-            border: `1px solid var(--line, ${theme.border})`,
+            backgroundColor: theme.codeBackground,
+            border: `1px solid ${theme.border}`,
           }}
         >
-          <div style={{ fontSize: 26, fontWeight: 800, color: `var(--accent, ${theme.accent})` }}>
+          <div style={{ fontSize: 26, fontWeight: 800, color: theme.accent }}>
             {props.statValue ?? "+33%"}
           </div>
-          <div style={{ fontSize: 13, color: `var(--muted, ${theme.textMuted})` }}>
+          <div style={{ fontSize: 13, color: theme.textSecondary }}>
             {props.statNote ?? "Độ trễ cân bằng Nash trong Nghịch lý Braess"}
           </div>
         </div>

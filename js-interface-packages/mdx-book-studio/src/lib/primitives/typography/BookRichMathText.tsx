@@ -33,7 +33,7 @@ export const BookRichMathText: React.FC<BookRichMathTextProps> = ({
       style={{
         textAlign: align,
         lineHeight: 1.75,
-        color: "var(--book-text, inherit)",
+        color: "var(--theme-text-primary)",
         ...style,
       }}
     >
@@ -49,8 +49,8 @@ export const BookRichMathText: React.FC<BookRichMathTextProps> = ({
             <mark
               key={index}
               style={{
-                background: "var(--book-accent-soft, rgba(16, 185, 129, 0.14))",
-                color: "var(--book-accent, #047857)",
+                background: "var(--theme-accent-soft)",
+                color: "var(--theme-accent)",
                 padding: "0.08em 0.3em",
                 borderRadius: "0.25rem",
               }}

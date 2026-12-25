@@ -39,8 +39,8 @@ export function BookCodeWalkthroughSection(props: BookCodeWalkthroughSectionProp
           margin: 0,
           padding: 14,
           borderRadius: 8,
-          backgroundColor: `var(--code-bg, ${theme.surfaceElevated})`,
-          fontFamily: `var(--font-code, ${theme.fontMono})`,
+          backgroundColor: theme.codeBackground,
+          fontFamily: theme.fontMono,
           fontSize: 13,
           overflowX: "auto",
         }}

@@ -100,7 +100,7 @@ export function BookReaderScreen({ studio, route }: { studio: StudioState; route
       >
         <ProgressProvider store={browserProgressStore}>
           <TrialArea book={activeBook}>
-            <main style={{ minHeight: 240, padding: "4px 6px" }}>
+            <main data-print="book" style={{ minHeight: 240, padding: "4px 6px" }}>
               {route.kind === "book" && !activeBook ? (
                 <div style={{ padding: 24, color: "var(--ws-ink-3)", fontSize: 13 }}>
                   Đang tải mục lục sách <strong>{route.book}</strong>...

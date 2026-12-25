@@ -77,7 +77,7 @@ export function BookGeometryAuditView({
         data-audit-studio="mdx-book"
         data-audit-scope={scope}
         data-audit-mode={mode}
-        data-theme={themeId}
+        data-style={themeId}
         style={{
           maxWidth: mode === "print" ? 794 : 920,
           margin: "0 auto",

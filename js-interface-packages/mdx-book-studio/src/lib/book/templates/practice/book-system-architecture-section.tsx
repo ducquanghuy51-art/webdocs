@@ -36,11 +36,11 @@ export function BookSystemArchitectureSection(props: BookSystemArchitectureSecti
             style={{
               padding: "10px 14px",
               borderRadius: 6,
-              backgroundColor: idx % 2 === 1 ? theme.accentSoft : `var(--code-bg, ${theme.surfaceElevated})`,
-              border: `1px solid var(--line, ${theme.border})`,
+              backgroundColor: idx % 2 === 1 ? theme.accentSoft : theme.codeBackground,
+              border: `1px solid ${theme.border}`,
             }}
           >
-            <strong style={{ color: `var(--accent, ${theme.accent})`, marginRight: 8 }}>L{idx + 1}</strong>
+            <strong style={{ color: theme.accent, marginRight: 8 }}>L{idx + 1}</strong>
             {layer}
           </div>
         ))}

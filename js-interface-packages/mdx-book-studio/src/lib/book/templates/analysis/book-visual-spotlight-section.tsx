@@ -24,7 +24,7 @@ export function BookVisualSpotlightSection(props: BookVisualSpotlightSectionProp
       style={style}
     >
       <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: 16, alignItems: "center" }}>
-        <svg viewBox="0 0 320 155" style={{ width: "100%", height: "auto", backgroundColor: `var(--code-bg, ${theme.surfaceElevated})`, borderRadius: 8, padding: 8 }}>
+        <svg viewBox="0 0 320 155" style={{ width: "100%", height: "auto", backgroundColor: theme.codeBackground, borderRadius: 8, padding: 8 }}>
           <line x1="25" y1="125" x2="295" y2="125" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
           <line x1="40" y1="125" x2="235" y2="125" stroke={theme.accent} strokeWidth="3.5" />
           <line x1="40" y1="125" x2="235" y2="35" stroke="currentColor" strokeWidth="2.5" />
@@ -33,7 +33,7 @@ export function BookVisualSpotlightSection(props: BookVisualSpotlightSectionProp
           <text x="125" y="68" fill="currentColor" fontSize="11" fontFamily="monospace">u</text>
           <text x="242" y="85" fill="currentColor" fontSize="11" fontFamily="monospace">e ⊥ v</text>
         </svg>
-        <p style={{ margin: 0, color: `var(--muted, ${theme.textSecondary})` }}>
+        <p style={{ margin: 0, color: theme.textSecondary }}>
           {props.focusNote ?? "Hình chiếu vuông góc của vector u xuống không gian con sinh bởi v tối thiểu hóa chuẩn Euclid của sai số e = u − proj_v(u)."}
         </p>
       </div>

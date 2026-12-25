@@ -26,17 +26,17 @@ export function BookHierarchyTreeGraph({
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: "var(--book-space-4, 16px)",
+        gap: "var(--theme-space-16)",
         ...style,
       }}
     >
       <div
         data-part="root"
         style={{
-          padding: "var(--book-space-2, 8px) var(--book-space-5, 24px)",
+          padding: "var(--theme-space-8) var(--theme-space-24)",
           borderRadius: "0.5rem",
-          background: "var(--book-surface-elevated, #f3efe6)",
-          border: "2px solid var(--book-accent, #1d4ed8)",
+          background: "var(--theme-surface-elevated)",
+          border: "2px solid var(--theme-accent)",
           fontWeight: 700,
         }}
       >
@@ -48,7 +48,7 @@ export function BookHierarchyTreeGraph({
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
-            gap: "var(--book-space-3, 12px)",
+            gap: "var(--theme-space-12)",
             width: "100%",
           }}
         >
@@ -56,15 +56,15 @@ export function BookHierarchyTreeGraph({
             <div
               key={child.id}
               style={{
-                padding: "var(--book-space-3, 12px) var(--book-space-4, 16px)",
+                padding: "var(--theme-space-12) var(--theme-space-16)",
                 borderRadius: "0.5rem",
-                background: "var(--book-surface, #ffffff)",
-                border: "1px solid var(--book-border, rgba(28, 25, 23, 0.18))",
+                background: "var(--theme-surface)",
+                border: "1px solid var(--theme-border)",
               }}
             >
               <div style={{ fontWeight: 700 }}>{child.label.normalize("NFC")}</div>
               {child.children && child.children.length > 0 ? (
-                <ul style={{ margin: "6px 0 0", paddingLeft: "1.1rem", color: "var(--book-muted, inherit)" }}>
+                <ul style={{ margin: "6px 0 0", paddingLeft: "1.1rem", color: "var(--theme-text-secondary)" }}>
                   {child.children.map((leaf) => (
                     <li key={leaf.id}>{leaf.label.normalize("NFC")}</li>
                   ))}

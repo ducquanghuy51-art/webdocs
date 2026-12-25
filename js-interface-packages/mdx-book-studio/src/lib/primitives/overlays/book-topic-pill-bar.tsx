@@ -29,11 +29,11 @@ export function BookTopicPillBar({
         display: "inline-flex",
         alignItems: "center",
         flexWrap: "wrap",
-        gap: "var(--book-space-2, 8px)",
-        padding: "var(--book-space-2, 8px) var(--book-space-4, 16px)",
+        gap: "var(--theme-space-8)",
+        padding: "var(--theme-space-8) var(--theme-space-16)",
         borderRadius: 999,
-        background: "var(--book-surface-elevated, #f3efe6)",
-        border: "1px solid var(--book-border, rgba(28, 25, 23, 0.18))",
+        background: "var(--theme-surface-elevated)",
+        border: "1px solid var(--theme-border)",
         fontSize: "0.88em",
         ...style,
       }}
@@ -44,18 +44,18 @@ export function BookTopicPillBar({
             data-part="pill"
             style={{
               fontWeight: item.highlighted ? 700 : 500,
-              color: item.highlighted ? "var(--book-text, inherit)" : "var(--book-muted, inherit)",
+              color: item.highlighted ? "var(--theme-text-primary)" : "var(--theme-text-secondary)",
               padding: item.highlighted ? "2px 10px" : 0,
               borderRadius: 999,
               background: item.highlighted
-                ? "var(--book-accent-soft, rgba(29, 78, 216, 0.12))"
+                ? "var(--theme-accent-soft)"
                 : "transparent",
             }}
           >
             {item.label.normalize("NFC")}
           </span>
           {idx < items.length - 1 ? (
-            <span style={{ color: "var(--book-muted, inherit)" }}>{separator}</span>
+            <span style={{ color: "var(--theme-text-secondary)" }}>{separator}</span>
           ) : null}
         </React.Fragment>
       ))}
@@ -63,11 +63,11 @@ export function BookTopicPillBar({
         <span
           data-part="meta-badge"
           style={{
-            marginLeft: "var(--book-space-1, 4px)",
+            marginLeft: "var(--theme-space-4)",
             padding: "2px 10px",
             borderRadius: 999,
-            background: "var(--book-surface, #ffffff)",
-            color: "var(--book-text, inherit)",
+            background: "var(--theme-surface)",
+            color: "var(--theme-text-primary)",
             fontWeight: 600,
             fontSize: "0.9em",
           }}

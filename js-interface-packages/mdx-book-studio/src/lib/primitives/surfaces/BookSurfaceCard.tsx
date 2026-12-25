@@ -13,20 +13,20 @@ export interface BookSurfaceCardProps {
 
 const VARIANT_STYLES: Record<BookSurfaceVariant, CSSProperties> = {
   paper: {
-    background: "var(--book-surface, #ffffff)",
-    border: "1px solid var(--book-border, #e2e8f0)",
+    background: "var(--theme-surface)",
+    border: "1px solid var(--theme-border)",
   },
   muted: {
-    background: "var(--book-surface-muted, #f8fafc)",
-    border: "1px solid var(--book-border, #e2e8f0)",
+    background: "var(--theme-code-background)",
+    border: "1px solid var(--theme-border)",
   },
   bordered: {
     background: "transparent",
-    border: "1.5px solid var(--book-border-strong, #cbd5e1)",
+    border: "1.5px solid var(--theme-border-strong)",
   },
   accent: {
-    background: "var(--book-accent-soft, #eff6ff)",
-    border: "1px solid var(--book-accent-border, #bfdbfe)",
+    background: "var(--theme-accent-soft)",
+    border: "1px solid var(--theme-accent)",
   },
 };
 

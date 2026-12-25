@@ -29,10 +29,10 @@ export function BookTimelineEvolutionSection(props: BookTimelineEvolutionSection
       footer={footer}
       style={style}
     >
-      <ul style={{ margin: 0, paddingLeft: 18, borderLeft: `2px solid var(--accent, ${theme.accent})`, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
+      <ul style={{ margin: 0, paddingLeft: 18, borderLeft: `2px solid ${theme.accent}`, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
         {milestones.map((m, idx) => (
           <li key={idx} style={{ paddingLeft: 8 }}>
-            <strong style={{ color: `var(--accent, ${theme.accent})` }}>● </strong>
+            <strong style={{ color: theme.accent }}>● </strong>
             {m}
           </li>
         ))}
