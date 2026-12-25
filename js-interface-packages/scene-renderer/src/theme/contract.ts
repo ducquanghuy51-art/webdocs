@@ -176,8 +176,25 @@ export interface TextRhythm<T> {
 /** Kiểu đọc phụ của sách. Chỉ ghi vai trò đổi so với bản gốc `base`. */
 export interface ReadingVariant {
   readonly base: ThemeEditionId;
+  /** Ghi riêng vì có thể khác bản gốc: Editorial có màn hình sáng nhưng đêm phải tối. */
+  readonly mode: 'light' | 'dark';
   readonly colors: Partial<ThemeColors>;
 }
+
+/**
+ * Một kiểu chữ mà theme cần có sẵn trong kho, không tải từ mạng.
+ * `document.fonts.load` nhận được từ `family`, `weight`, `style`; `css` là tệp khai `@font-face` để studio import.
+ */
+export interface ThemeFontFace {
+  readonly family: string;
+  readonly weight: number;
+  readonly style: 'normal' | 'italic';
+  readonly css: `@fontsource/${string}.css`;
+}
+
+/** Hai bản của theme và hai kiểu đọc phụ; sepia và đêm chỉ có ở sách. */
+export const READING_MODES = [...THEME_EDITIONS, 'sepia', 'night'] as const;
+export type ReadingMode = (typeof READING_MODES)[number];
 
 export interface ThemeSource {
   readonly id: CanonicalThemeId;
@@ -185,7 +202,15 @@ export interface ThemeSource {
   /** Tinh thần của theme trong một câu. */
   readonly spiritVi: string;
   /** Danh sách phông CSS đầy đủ, có phông dự phòng đủ dấu tiếng Việt. */
-  readonly fonts: { readonly display: string; readonly body: string; readonly mono: string };
+  readonly fonts: {
+    readonly display: string;
+    /** Độ đậm có thật của phông tiêu đề, để trình duyệt không tự làm đậm giả. */
+    readonly displayWeight: number;
+    readonly body: string;
+    readonly mono: string;
+    /** Đủ mọi kiểu chữ của ba danh sách trên; studio chỉ dùng độ đậm có ở đây. */
+    readonly faces: readonly ThemeFontFace[];
+  };
   readonly letterSpacing: TextRhythm<string>;
   /** Bo góc, đơn vị px. */
   readonly radius: { readonly sm: number; readonly md: number; readonly lg: number };
@@ -196,7 +221,7 @@ export interface ThemeSource {
     readonly primary: number;
     readonly emphasis: number;
     readonly cap: 'round' | 'butt';
-    readonly borderStyle: 'solid' | 'dashed' | 'double';
+    readonly borderStyle: 'solid' | 'dashed';
   };
   readonly texture: 'none' | 'paper' | 'grid' | 'chalk';
   /** Phông, góc và nét nằm ngoài hai bản, nên bản giấy luôn giữ bản sắc của bản màn hình. */
@@ -233,10 +258,11 @@ const BACKDROPS = ['background', 'surface', 'surfaceElevated', 'codeBackground']
 export const MIN_TEXT_CONTRAST = 4.5;
 export const MIN_GRAPHIC_CONTRAST = 3;
 const TEXT_ROLES = ['textPrimary', 'textSecondary', 'accent', 'secondary'] as const;
+const SOFT_ROLES = ['accentSoft', 'highlightSoft'] as const;
 const GRAPHIC_ROLES = ['highlight', 'borderStrong', 'axis'] as const;
 
 /** Trộn màu nhạt có độ trong suốt lên nền đặc để đo tương phản đúng như mắt thấy. */
-function blendOver(layer: string, back: string): string {
+export function blendOver(layer: string, back: string): string {
   if (!layer.startsWith('rgba(')) return layer;
   const [red, green, blue, alpha] = layer.slice(5, -1).split(',').map(Number);
   const mixed = [red, green, blue].map((channel, index) => {
@@ -270,12 +296,18 @@ export function validateThemeColors(colors: ThemeColors, path = 'colors'): reado
     for (const back of BACKDROPS) checkContrast(ink, colors[back], min, at, back);
   };
 
-  /** Chữ đặt trên nền nhạt, nền nhạt đặt trên nền hoặc thẻ. */
-  const checkOnSoft = (ink: string, soft: string, at: string, softName: string) => {
+  /** Mọi màu chữ đặt trên một nền nhạt, nền nhạt đặt trên từng lớp nền. */
+  const inks = [
+    ...TEXT_ROLES.map((role) => [role, colors[role]] as const),
+    ...TONES.map((tone) => [`tones.${tone}.ink`, colors.tones[tone].ink] as const),
+  ];
+  const checkOnSoft = (soft: string, at: string) => {
     if (!LAYER_PATTERN.test(soft)) return;
-    for (const back of ['background', 'surface'] as const) {
+    for (const back of BACKDROPS) {
       if (!HEX_PATTERN.test(colors[back])) continue;
-      checkContrast(ink, blendOver(soft, colors[back]), MIN_TEXT_CONTRAST, at, `${softName} trên ${back}`);
+      for (const [name, ink] of inks) {
+        checkContrast(ink, blendOver(soft, colors[back]), MIN_TEXT_CONTRAST, at, `${name} khi đặt trên ${back}`);
+      }
     }
   };
 
@@ -286,8 +318,7 @@ export function validateThemeColors(colors: ThemeColors, path = 'colors'): reado
   for (const role of TEXT_ROLES) checkOnBackdrops(colors[role], MIN_TEXT_CONTRAST, `${path}.${role}`);
   for (const role of GRAPHIC_ROLES) checkOnBackdrops(colors[role], MIN_GRAPHIC_CONTRAST, `${path}.${role}`);
   checkContrast(colors.textOnAccent, colors.accent, MIN_TEXT_CONTRAST, `${path}.textOnAccent`, 'accent');
-  checkOnSoft(colors.accent, colors.accentSoft, `${path}.accentSoft`, 'accentSoft');
-  checkOnSoft(colors.textPrimary, colors.highlightSoft, `${path}.highlightSoft`, 'highlightSoft');
+  for (const role of SOFT_ROLES) checkOnSoft(colors[role], `${path}.${role}`);
 
   colors.series.forEach((color, index) => {
     const at = `${path}.series[${index}]`;
@@ -301,7 +332,7 @@ export function validateThemeColors(colors: ThemeColors, path = 'colors'): reado
     checkFormat(colors.tones[tone].soft, `${at}.soft`, true);
     checkFormat(colors.tones[tone].border, `${at}.border`, true);
     checkOnBackdrops(colors.tones[tone].ink, MIN_TEXT_CONTRAST, `${at}.ink`);
-    checkOnSoft(colors.tones[tone].ink, colors.tones[tone].soft, `${at}.soft`, 'nền nhạt');
+    checkOnSoft(colors.tones[tone].soft, `${at}.soft`);
   }
   return issues;
 }
@@ -335,7 +366,7 @@ export interface TextSizes {
 
 export type EffectLevel = 'none' | 'subtle' | 'restrained';
 export type MotionDriver = 'frame' | 'step' | 'interaction';
-export type ReadingMode = 'theme' | 'paper' | 'sepia' | 'night';
+
 
 /** Toàn bộ những gì một studio được chỉnh. Không có màu, phông hay tên theme. */
 export interface TuningValues {
@@ -346,13 +377,13 @@ export interface TuningValues {
   readonly measureCh: number;
   /** Hệ số nhân độ dày nét chuẩn của theme. */
   readonly strokeMultiplier: number;
-  /** Hệ số nhân khoảng cách: nhỏ hơn 1 là dày hơn. */
+  /** Hệ số nhân khoảng cách: nhỏ hơn 1 là dày hơn. Kết quả được đưa về bậc gần nhất của `SPACING_STEPS`. */
   readonly density: number;
   readonly shadow: EffectLevel;
   readonly glow: EffectLevel;
   readonly grain: EffectLevel;
   readonly motion: { readonly driver: MotionDriver; readonly tempo: number };
-  /** Chỉ MDX-Book. */
+  /** Các bản người đọc được chọn. Chỉ MDX-Book được khai báo. */
   readonly readingModes: readonly ReadingMode[];
 }
 export type TuningKey = keyof TuningValues;
