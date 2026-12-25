@@ -130,7 +130,11 @@ export const VideoFrame: React.FC<VideoFrameProps> = ({
                   {stepLabel}
                 </span>
               ) : null}
-              {header ? <LayoutHeader frame={frame}>{header}</LayoutHeader> : null}
+              {header ? (
+                <div style={{flex: '1 1 0%', minWidth: 0}}>
+                  <LayoutHeader frame={frame}>{header}</LayoutHeader>
+                </div>
+              ) : null}
             </LayoutReveal>
           ) : null}
           <div

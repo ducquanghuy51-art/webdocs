@@ -24,7 +24,7 @@ function useDemoStage() {
     isWide,
     type,
     /** Công thức trong một ô: vừa bề rộng ô ở khổ hẹp. */
-    formulaSize: isWide ? type.title : isPortrait ? type.subtitle : type.body,
+    formulaSize: isWide ? type.title : isPortrait ? type.subtitle : Math.round(type.body * 0.95),
     safeArea: isPortrait && height / width > 1.5 ? 'social-vertical' : 'broadcast-action',
   } as const;
 }
@@ -85,10 +85,10 @@ export const VideoFrameDemo: React.FC = () => {
         <Latex
           latex="\int_a^b f(x)\,dx = F(b) - F(a)"
           mathStyle="display"
-          fontSize={isWide ? type.display : type.title}
+          fontSize={isWide ? type.display : Math.round(type.title * 0.76)}
         />
-        <p style={{margin: 0, textAlign: 'center'}}>
-          F là một nguyên hàm của hàm số f liên tục trên đoạn [a; b].
+        <p style={{margin: 0, textAlign: 'center', textWrap: 'balance'}}>
+          {'F là một nguyên hàm của hàm số f liên tục trên đoạn\u00a0[a;\u00a0b].'}
         </p>
       </VideoFrame>
     </VideoStageLayout>
