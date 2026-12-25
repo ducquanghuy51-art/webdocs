@@ -143,6 +143,52 @@ test('Màu chuỗi tách nhau, kể cả với người mù màu đỏ–lục, 
   assert.deepEqual(failures, []);
 });
 
+/** Vai trò mà hình thường vẽ cạnh nhau: hai nhánh, thêm và xóa, đường và điểm nhấn. */
+const figureRoles = ({ accent, secondary, highlight, tones }: ThemeColors) =>
+  Object.entries({
+    accent,
+    secondary,
+    highlight,
+    danger: tones.danger.ink,
+    success: tones.success.ink,
+    warning: tones.warning.ink,
+  });
+
+/**
+ * Cặp chưa đạt ngưỡng đỏ–lục. Với người mù màu đỏ–lục, gạch, lục và nâu chỉ còn khác nhau ở độ sáng, mà trên nền
+ * sáng độ sáng đã bị tương phản 4,5 chặn trên. Hai màu này phải kèm dấu, kiểu nét hoặc nhãn khi đứng cạnh nhau.
+ */
+const RED_GREEN_EXCEPTIONS = [
+  'editorial.screen: accent và success',
+  'editorial.paper: accent và success',
+  'editorial.sepia: accent và success',
+  'editorial.sepia: secondary và danger',
+  'editorial.sepia: highlight và success',
+  'chalkboard.sepia: secondary và danger',
+  'chalkboard.sepia: success và warning',
+];
+
+test('Vai trò vẽ cạnh nhau trong hình tách nhau như màu chuỗi, kể cả với người mù màu đỏ–lục', () => {
+  const failures: string[] = [];
+  const redGreenFailures: string[] = [];
+  for (const { name, colors } of cases) {
+    for (const [[a, first], [b, second]] of pairs(figureRoles(colors))) {
+      const normal = deltaE(first, second);
+      if (normal < MIN_SERIES_DELTA) failures.push(`${name}: ${a} và ${b} cách ${normal.toFixed(1)}`);
+      if (deltaRedGreen(first, second) < MIN_SERIES_DELTA_RED_GREEN) redGreenFailures.push(`${name}: ${a} và ${b}`);
+    }
+  }
+  assert.deepEqual(failures, []);
+  assert.deepEqual(redGreenFailures, RED_GREEN_EXCEPTIONS);
+});
+
+test('Editorial: màu chuỗi đủ đậm cho nhãn nhỏ trên thẻ', () => {
+  for (const edition of ['screen', 'paper'] as const) {
+    const { series, surface } = THEME_SOURCES.editorial.editions[edition].colors;
+    for (const color of series) assert.ok(contrastRatio(color, surface) >= 4.5, `${edition}: ${color}`);
+  }
+});
+
 test('Bốn sắc thái có màu tách nhau, kể cả với người mù màu đỏ–lục', () => {
   const failures: string[] = [];
   for (const { name, colors } of cases) {
@@ -157,12 +203,12 @@ test('Bốn sắc thái có màu tách nhau, kể cả với người mù màu �
   assert.deepEqual(failures, []);
 });
 
-test('Bản màn hình đúng bảng 4.3 của guide-008', () => {
+test('Bản màn hình đúng bảng 4.3 của guide-008, với màu phụ và nổi bật đã chỉnh cho tách nhau', () => {
   const table = {
-    editorial: '#f7f2e6 #fffdf8 #f2ead8 #2a231a #635648 #8a2a1f #1e4d3b',
-    modern: '#09090b #141418 #1e1e24 #f4f4f5 #a1a1aa #38bdf8 #a78bfa #f59e0b',
-    blueprint: '#0a1628 #11223d #172e52 #f8fafc #94a3b8 #38bdf8 #60a5fa #fbbf24',
-    chalkboard: '#14261c #1b3326 #234231 #f7f4e9 #a6bfb0 #facc15 #86efac #fda4af',
+    editorial: '#f7f2e6 #fffdf8 #f2ead8 #2a231a #635648 #8a2a1f #22605b',
+    modern: '#09090b #141418 #1e1e24 #f4f4f5 #a1a1aa #38bdf8 #9e84ff #f59e0b',
+    blueprint: '#0a1628 #11223d #172e52 #f8fafc #94a3b8 #38bdf8 #c7cfff #fcb700',
+    chalkboard: '#14261c #1b3326 #234231 #f7f4e9 #a6bfb0 #facc15 #68fa8b #ff77d1',
   };
   for (const id of CANONICAL_THEME_IDS) {
     const c = THEME_SOURCES[id].editions.screen.colors;
