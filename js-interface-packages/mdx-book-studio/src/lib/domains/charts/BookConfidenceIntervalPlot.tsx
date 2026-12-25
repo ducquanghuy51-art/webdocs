@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookConfidenceIntervalPlotProps = Omit<BaseConfidenceIntervalPlotViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookConfidenceIntervalPlot: FC<BookConfidenceIntervalPlotProps> = ({ bookTheme, ...rest }) => {
-  return <BaseConfidenceIntervalPlotView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseConfidenceIntervalPlotView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

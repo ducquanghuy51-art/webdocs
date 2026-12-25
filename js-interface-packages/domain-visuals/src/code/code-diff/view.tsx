@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { tokenizeCodeLine, tokenStyle } from '../shared/code-tokens.js';
 import type { CodeDiffViewProps } from './types.js';
 
@@ -9,13 +9,14 @@ import type { CodeDiffViewProps } from './types.js';
 export const CodeDiffView: FC<CodeDiffViewProps> = ({
   lines,
   theme,
-  tokens: tokenOverrides,
+  edition,
+  medium,
   progress,
   width = 640,
   title,
   className,
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const visibleCount = Math.max(1, Math.round(lines.length * p));
   const addedCount = lines.filter((l) => l.type === 'add').length;
@@ -28,13 +29,13 @@ export const CodeDiffView: FC<CodeDiffViewProps> = ({
       style={{
         width,
         maxWidth: '100%',
-        background: t.surface,
-        border: `1px solid ${t.grid}`,
+        background: t.colors.surface,
+        border: `1px solid ${t.colors.grid}`,
         borderRadius: 12,
         overflow: 'hidden',
-        fontFamily: t.fontMono,
+        fontFamily: t.fonts.mono,
         fontVariantNumeric: 'tabular-nums',
-        color: t.ink,
+        color: t.colors.textPrimary,
       }}
     >
       <div
@@ -43,16 +44,16 @@ export const CodeDiffView: FC<CodeDiffViewProps> = ({
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '8px 14px',
-          borderBottom: `1px solid ${t.grid}`,
-          background: t.canvas,
-          fontFamily: t.fontSans,
+          borderBottom: `1px solid ${t.colors.grid}`,
+          background: t.colors.background,
+          fontFamily: t.fonts.body,
           fontSize: 12.5,
         }}
       >
-        <span style={{ fontWeight: 700, color: t.ink }}>{title ?? 'Diff'}</span>
-        <span style={{ fontFamily: t.fontMono, fontSize: 11.5, fontWeight: 700, display: 'flex', gap: 10 }}>
-          <span style={{ color: t.primary }}>+{addedCount}</span>
-          <span style={{ color: t.secondary }}>−{removedCount}</span>
+        <span style={{ fontWeight: 700, color: t.colors.textPrimary }}>{title ?? 'Diff'}</span>
+        <span style={{ fontFamily: t.fonts.mono, fontSize: 11.5, fontWeight: 700, display: 'flex', gap: 10 }}>
+          <span style={{ color: t.colors.accent }}>+{addedCount}</span>
+          <span style={{ color: t.colors.secondary }}>−{removedCount}</span>
         </span>
       </div>
       <div style={{ padding: '8px 0', fontSize: 13, lineHeight: 1.55 }}>
@@ -60,14 +61,14 @@ export const CodeDiffView: FC<CodeDiffViewProps> = ({
           const prefix = line.type === 'add' ? '+' : line.type === 'remove' ? '−' : ' ';
           const bg =
             line.type === 'add'
-              ? `${t.primary}18`
+              ? `${t.colors.accent}18`
               : line.type === 'remove'
-                ? `${t.secondary}18`
+                ? `${t.colors.secondary}18`
                 : 'transparent';
           const rail =
-            line.type === 'add' ? t.primary : line.type === 'remove' ? t.secondary : 'transparent';
+            line.type === 'add' ? t.colors.accent : line.type === 'remove' ? t.colors.secondary : 'transparent';
           const prefixColor =
-            line.type === 'add' ? t.primary : line.type === 'remove' ? t.secondary : t.muted;
+            line.type === 'add' ? t.colors.accent : line.type === 'remove' ? t.colors.secondary : t.colors.textSecondary;
           const toks = tokenizeCodeLine(line.text);
           return (
             <div

@@ -1,5 +1,5 @@
 import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgFrame, fmtNum } from '../../svg-frame.js';
 import { formatScientificText } from '../../geometry-utils.js';
 import type { HeatmapMatrixViewProps } from './types.js';
@@ -12,7 +12,7 @@ export const HeatmapMatrixView: FC<HeatmapMatrixViewProps> = ({
   min,
   max,
   theme,
-  tokens: overrides,
+  edition,
   progress,
   width = 560,
   height = 360,
@@ -21,7 +21,7 @@ export const HeatmapMatrixView: FC<HeatmapMatrixViewProps> = ({
   idPrefix,
   medium,
 }) => {
-  const t = resolveVisualTokens(theme, overrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const gradId = `${idPrefix ?? 'hm'}-grad-${reactId}`;
@@ -43,18 +43,17 @@ export const HeatmapMatrixView: FC<HeatmapMatrixViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Heatmap matrix"
       className={className}
-      medium={medium}
     >
       <defs>
         <linearGradient id={gradId} x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0%" stopColor={t.primary} stopOpacity="0.12" />
-          <stop offset="100%" stopColor={t.primary} stopOpacity="0.90" />
+          <stop offset="0%" stopColor={t.colors.accent} stopOpacity="0.12" />
+          <stop offset="100%" stopColor={t.colors.accent} stopOpacity="0.90" />
         </linearGradient>
       </defs>
       {columnLabels.map((col, ci) => (
@@ -63,7 +62,7 @@ export const HeatmapMatrixView: FC<HeatmapMatrixViewProps> = ({
           x={padL + (ci + 0.5) * cellW}
           y={padT - 10}
           textAnchor="middle"
-          fill={t.muted}
+          fill={t.colors.textSecondary}
           fontSize={11.5}
           fontWeight={700}
         >
@@ -76,7 +75,7 @@ export const HeatmapMatrixView: FC<HeatmapMatrixViewProps> = ({
             x={padL - 10}
             y={padT + (ri + 0.5) * cellH + 4}
             textAnchor="end"
-            fill={t.muted}
+            fill={t.colors.textSecondary}
             fontSize={11.5}
             fontWeight={700}
           >
@@ -91,11 +90,11 @@ export const HeatmapMatrixView: FC<HeatmapMatrixViewProps> = ({
             const textColor =
               t.mode === 'dark'
                 ? norm > 0.65
-                  ? t.canvas
-                  : t.ink
+                  ? t.colors.textOnAccent
+                  : t.colors.textPrimary
                 : norm > 0.52
-                  ? t.canvas
-                  : t.ink;
+                  ? t.colors.textOnAccent
+                  : t.colors.textPrimary;
             return (
               <g key={`hm-cell-${ri}-${ci}`}>
                 <rect
@@ -104,9 +103,9 @@ export const HeatmapMatrixView: FC<HeatmapMatrixViewProps> = ({
                   width={Math.max(4, cellW - 4)}
                   height={Math.max(4, cellH - 4)}
                   rx={6}
-                  fill={t.primary}
+                  fill={t.colors.accent}
                   fillOpacity={opacity}
-                  stroke={t.grid}
+                  stroke={t.colors.grid}
                 />
                 <text
                   x={padL + (ci + 0.5) * cellW}
@@ -115,7 +114,7 @@ export const HeatmapMatrixView: FC<HeatmapMatrixViewProps> = ({
                   fill={textColor}
                   fontSize={12}
                   fontWeight={700}
-                  fontFamily={t.fontMono}
+                  fontFamily={t.fonts.mono}
                 >
                   {formatScientificText(fmtNum(val, 2))}
                 </text>
@@ -126,11 +125,11 @@ export const HeatmapMatrixView: FC<HeatmapMatrixViewProps> = ({
       ))}
       {/* Colorbar */}
       <g>
-        <rect x={barX} y={padT + 2} width={barW} height={Math.max(20, barH - 4)} rx={4} fill={`url(#${gradId})`} stroke={t.grid} strokeWidth={0.8} />
-        <text x={barX + barW + 6} y={padT + 10} fill={t.muted} fontSize={10} fontFamily={t.fontMono}>
+        <rect x={barX} y={padT + 2} width={barW} height={Math.max(20, barH - 4)} rx={4} fill={`url(#${gradId})`} stroke={t.colors.grid} strokeWidth={0.8} />
+        <text x={barX + barW + 6} y={padT + 10} fill={t.colors.textSecondary} fontSize={10} fontFamily={t.fonts.mono}>
           {formatScientificText(fmtNum(hi, 1))}
         </text>
-        <text x={barX + barW + 6} y={height - padB - 4} fill={t.muted} fontSize={10} fontFamily={t.fontMono}>
+        <text x={barX + barW + 6} y={height - padB - 4} fill={t.colors.textSecondary} fontSize={10} fontFamily={t.fonts.mono}>
           {formatScientificText(fmtNum(lo, 1))}
         </text>
       </g>

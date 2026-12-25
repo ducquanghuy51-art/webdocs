@@ -1,5 +1,5 @@
 import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { formatScientificText, trimEndpoint } from '../../geometry-utils.js';
 import { SvgFrame, fmtNum } from '../../svg-frame.js';
@@ -14,7 +14,7 @@ export const RayOpticsBenchView: FC<RayOpticsBenchViewProps> = ({
   objectHeight,
   lensKind = 'converging',
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 560,
   height = 280,
@@ -24,7 +24,7 @@ export const RayOpticsBenchView: FC<RayOpticsBenchViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const arrowId = `${idPrefix ?? 'ro'}-arrow-${reactId}`;
@@ -83,13 +83,12 @@ export const RayOpticsBenchView: FC<RayOpticsBenchViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Ray optics bench"
       className={className}
-      medium={medium}
     >
       <defs>
         <marker
@@ -106,22 +105,22 @@ export const RayOpticsBenchView: FC<RayOpticsBenchViewProps> = ({
       </defs>
 
       {/* Principal optical axis */}
-      <line x1={22} y1={cy} x2={width - 22} y2={cy} stroke={t.axis} strokeWidth={1.5} markerEnd={`url(#${arrowId})`} />
+      <line x1={22} y1={cy} x2={width - 22} y2={cy} stroke={t.colors.axis} strokeWidth={1.5} markerEnd={`url(#${arrowId})`} />
 
       {/* Lens vertical body & optical arrowheads */}
       {lensKind === 'converging' ? (
         <path
           d={`M ${cx} ${cy - lensHalfH} Q ${cx + 12} ${cy} ${cx} ${cy + lensHalfH} Q ${cx - 12} ${cy} ${cx} ${cy - lensHalfH} Z`}
-          fill={t.primary}
+          fill={t.colors.accent}
           fillOpacity={0.08}
           stroke="none"
         />
       ) : null}
-      <line x1={cx} y1={cy - lensHalfH} x2={cx} y2={cy + lensHalfH} stroke={t.primary} strokeWidth={2.8} />
+      <line x1={cx} y1={cy - lensHalfH} x2={cx} y2={cy + lensHalfH} stroke={t.colors.accent} strokeWidth={2.8} />
       <polyline
         points={`${cx - 8},${cy - lensHalfH + 10 * dir} ${cx},${cy - lensHalfH} ${cx + 8},${cy - lensHalfH + 10 * dir}`}
         fill="none"
-        stroke={t.primary}
+        stroke={t.colors.accent}
         strokeWidth={2.5}
         strokeLinejoin="round"
         strokeLinecap="round"
@@ -129,7 +128,7 @@ export const RayOpticsBenchView: FC<RayOpticsBenchViewProps> = ({
       <polyline
         points={`${cx - 8},${cy + lensHalfH - 10 * dir} ${cx},${cy + lensHalfH} ${cx + 8},${cy + lensHalfH - 10 * dir}`}
         fill="none"
-        stroke={t.primary}
+        stroke={t.colors.accent}
         strokeWidth={2.5}
         strokeLinejoin="round"
         strokeLinecap="round"
@@ -141,32 +140,32 @@ export const RayOpticsBenchView: FC<RayOpticsBenchViewProps> = ({
         { x: fRightX, label: "F'" },
       ].map((fp) => (
         <g key={fp.label}>
-          <line x1={fp.x} y1={cy - 4} x2={fp.x} y2={cy + 4} stroke={t.axis} strokeWidth={1.8} />
-          <circle cx={fp.x} cy={cy} r={3.2} fill={t.primary} />
+          <line x1={fp.x} y1={cy - 4} x2={fp.x} y2={cy + 4} stroke={t.colors.axis} strokeWidth={1.8} />
+          <circle cx={fp.x} cy={cy} r={3.2} fill={t.colors.accent} />
           <SvgMathLabel
             x={fp.x}
             y={cy + 18}
             text={fp.label}
-            fill={t.ink}
+            fill={t.colors.textPrimary}
             fontSize={12}
             fontWeight={700}
             dominantBaseline="middle"
             latexMode={latexMode}
-            haloColor={t.canvas}
+            haloColor={t.colors.background}
           />
         </g>
       ))}
-      <circle cx={cx} cy={cy} r={3} fill={t.axis} />
+      <circle cx={cx} cy={cy} r={3} fill={t.colors.axis} />
       <SvgMathLabel
         x={cx - 10}
         y={cy + 16}
         text="O"
-        fill={t.muted}
+        fill={t.colors.textSecondary}
         fontSize={11.5}
         fontWeight={700}
         dominantBaseline="middle"
         latexMode={latexMode}
-        haloColor={t.canvas}
+        haloColor={t.colors.background}
       />
 
       {/* Object AB */}
@@ -175,20 +174,20 @@ export const RayOpticsBenchView: FC<RayOpticsBenchViewProps> = ({
         y1={cy}
         x2={objX}
         y2={objTopY}
-        stroke={t.secondary}
+        stroke={t.colors.secondary}
         strokeWidth={2.8}
         markerEnd={`url(#${arrowId})`}
       />
-      <SvgMathLabel x={objX} y={cy + (objectHeight >= 0 ? 18 : -18)} text="A" fill={t.secondary} fontSize={12} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} haloColor={t.canvas} />
-      <SvgMathLabel x={objX} y={objTopY + (objectHeight >= 0 ? -15 : 15)} text="B" fill={t.secondary} fontSize={12} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} haloColor={t.canvas} />
+      <SvgMathLabel x={objX} y={cy + (objectHeight >= 0 ? 18 : -18)} text="A" fill={t.colors.secondary} fontSize={12} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} haloColor={t.colors.background} />
+      <SvgMathLabel x={objX} y={objTopY + (objectHeight >= 0 ? -15 : 15)} text="B" fill={t.colors.secondary} fontSize={12} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} haloColor={t.colors.background} />
 
       {/* Principal rays with propagation arrows */}
       <g opacity={p}>
-        {midRay(objX, objTopY, cx, objTopY, t.accent, 'ray1-in')}
+        {midRay(objX, objTopY, cx, objTopY, t.colors.highlight, 'ray1-in')}
         {!isAtFocus && !isVirtual ? (
           <>
-            {midRay(cx, objTopY, imgX, imgTopY, t.accent, 'ray1-out')}
-            {midRay(objX, objTopY, imgX, imgTopY, t.highlight, 'ray2-center')}
+            {midRay(cx, objTopY, imgX, imgTopY, t.colors.highlight, 'ray1-out')}
+            {midRay(objX, objTopY, imgX, imgTopY, t.colors.tones.danger.ink, 'ray2-center')}
           </>
         ) : (
           <>
@@ -198,14 +197,14 @@ export const RayOpticsBenchView: FC<RayOpticsBenchViewProps> = ({
               y1={objTopY}
               x2={rayHitRightX}
               y2={objTopY + ((objTopY - cy) / Math.max(1, absF * scale)) * (rayHitRightX - cx) * (lensKind === 'converging' ? -1 : 1)}
-              stroke={t.accent}
+              stroke={t.colors.highlight}
               strokeWidth={1.8}
               markerEnd={`url(#${arrowId})`}
             />
             {!isAtFocus ? (
               <>
-                <line x1={cx} y1={objTopY} x2={imgX} y2={imgTopY} stroke={t.accent} strokeWidth={1.4} strokeDasharray="4 4" />
-                <line x1={objX} y1={objTopY} x2={imgX} y2={imgTopY} stroke={t.highlight} strokeWidth={1.4} strokeDasharray="4 4" />
+                <line x1={cx} y1={objTopY} x2={imgX} y2={imgTopY} stroke={t.colors.highlight} strokeWidth={1.4} strokeDasharray="4 4" />
+                <line x1={objX} y1={objTopY} x2={imgX} y2={imgTopY} stroke={t.colors.tones.danger.ink} strokeWidth={1.4} strokeDasharray="4 4" />
               </>
             ) : null}
           </>
@@ -220,13 +219,13 @@ export const RayOpticsBenchView: FC<RayOpticsBenchViewProps> = ({
             y1={cy}
             x2={imgX}
             y2={imgTopY}
-            stroke={t.primary}
+            stroke={t.colors.accent}
             strokeWidth={2.8}
             strokeDasharray={isVirtual ? '5 4' : undefined}
             markerEnd={`url(#${arrowId})`}
           />
-          <SvgMathLabel x={imgX} y={cy + (imgH >= 0 ? 18 : -18)} text="A'" fill={t.primary} fontSize={12} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} haloColor={t.canvas} />
-          <SvgMathLabel x={imgX} y={imgTopY + (imgH >= 0 ? -15 : 15)} text="B'" fill={t.primary} fontSize={12} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} haloColor={t.canvas} />
+          <SvgMathLabel x={imgX} y={cy + (imgH >= 0 ? 18 : -18)} text="A'" fill={t.colors.accent} fontSize={12} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} haloColor={t.colors.background} />
+          <SvgMathLabel x={imgX} y={imgTopY + (imgH >= 0 ? -15 : 15)} text="B'" fill={t.colors.accent} fontSize={12} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} haloColor={t.colors.background} />
         </g>
       ) : null}
 
@@ -235,9 +234,9 @@ export const RayOpticsBenchView: FC<RayOpticsBenchViewProps> = ({
         x={width - 18}
         y={height - 12}
         textAnchor="end"
-        fill={t.muted}
+        fill={t.colors.textSecondary}
         fontSize={11}
-        fontFamily={t.fontMono}
+        fontFamily={t.fonts.mono}
       >
         {formatScientificText(`f = ${fmtNum(f, 0)} · d = ${fmtNum(safeD, 0)} · d' = ${isAtFocus ? '∞' : fmtNum(di, 1)}`)}
       </text>

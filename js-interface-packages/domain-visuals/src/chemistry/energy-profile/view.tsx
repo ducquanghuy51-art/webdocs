@@ -1,5 +1,5 @@
 import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { SvgFrame } from '../../svg-frame.js';
 import type { EnergyProfileViewProps } from './types.js';
@@ -15,7 +15,7 @@ export const EnergyProfileView: FC<EnergyProfileViewProps> = ({
   productsLabel = 'Sản phẩm',
   deltaHLabel,
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 520,
   height = 300,
@@ -25,7 +25,7 @@ export const EnergyProfileView: FC<EnergyProfileViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const arrowId = `${idPrefix ?? 'ep'}-arrow-${reactId}`;
@@ -58,13 +58,12 @@ export const EnergyProfileView: FC<EnergyProfileViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Reaction energy profile"
       className={className}
-      medium={medium}
     >
       <defs>
         <marker
@@ -81,19 +80,19 @@ export const EnergyProfileView: FC<EnergyProfileViewProps> = ({
       </defs>
 
       {/* Axes with arrowheads */}
-      <line x1={padL} y1={height - padB} x2={padL} y2={padT - 10} stroke={t.axis} strokeWidth={2} markerEnd={`url(#${arrowId})`} />
-      <line x1={padL} y1={height - padB} x2={width - padR + 8} y2={height - padB} stroke={t.axis} strokeWidth={2} markerEnd={`url(#${arrowId})`} />
-      <SvgMathLabel x={padL - 22} y={padT + 2} text="E" fill={t.muted} fontSize={13} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} />
+      <line x1={padL} y1={height - padB} x2={padL} y2={padT - 10} stroke={t.colors.axis} strokeWidth={2} markerEnd={`url(#${arrowId})`} />
+      <line x1={padL} y1={height - padB} x2={width - padR + 8} y2={height - padB} stroke={t.colors.axis} strokeWidth={2} markerEnd={`url(#${arrowId})`} />
+      <SvgMathLabel x={padL - 22} y={padT + 2} text="E" fill={t.colors.textSecondary} fontSize={13} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} />
 
       {/* Horizontal dashed reference guides */}
-      <line x1={x1} y1={yR} x2={x3} y2={yR} stroke={t.muted} strokeWidth={1.2} strokeDasharray="4 4" opacity={0.7} />
-      <line x1={xPeak - 36} y1={yPeak} x2={xPeak + 36} y2={yPeak} stroke={t.accent} strokeWidth={1.2} strokeDasharray="4 4" opacity={0.75 * p} />
+      <line x1={x1} y1={yR} x2={x3} y2={yR} stroke={t.colors.textSecondary} strokeWidth={1.2} strokeDasharray="4 4" opacity={0.7} />
+      <line x1={xPeak - 36} y1={yPeak} x2={xPeak + 36} y2={yPeak} stroke={t.colors.highlight} strokeWidth={1.2} strokeDasharray="4 4" opacity={0.75 * p} />
 
       {/* Reaction coordinate curve */}
       <path
         d={pathD}
         fill="none"
-        stroke={t.primary}
+        stroke={t.colors.accent}
         strokeWidth={3}
         strokeLinecap="round"
         pathLength={100}
@@ -104,8 +103,8 @@ export const EnergyProfileView: FC<EnergyProfileViewProps> = ({
       {/* Transition state apex dot */}
       {p > 0.45 ? (
         <g>
-          <circle cx={xPeak} cy={yPeak} r={4} fill={t.accent} stroke={t.canvas} strokeWidth={1.5} />
-          <SvgMathLabel x={xPeak} y={yPeak - 16} text={'\\ddagger'} fill={t.accent} fontSize={14} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} haloColor={t.canvas} />
+          <circle cx={xPeak} cy={yPeak} r={4} fill={t.colors.highlight} stroke={t.colors.background} strokeWidth={1.5} />
+          <SvgMathLabel x={xPeak} y={yPeak - 16} text={'\\ddagger'} fill={t.colors.highlight} fontSize={14} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} haloColor={t.colors.background} />
         </g>
       ) : null}
 
@@ -117,7 +116,7 @@ export const EnergyProfileView: FC<EnergyProfileViewProps> = ({
             y1={yR - 3}
             x2={xPeak}
             y2={yPeak + 5}
-            stroke={t.accent}
+            stroke={t.colors.highlight}
             strokeWidth={1.8}
             markerStart={`url(#${arrowId})`}
             markerEnd={`url(#${arrowId})`}
@@ -128,11 +127,11 @@ export const EnergyProfileView: FC<EnergyProfileViewProps> = ({
             text={`E_a = ${activationEnergy}`}
             textAnchor="start"
             dominantBaseline="middle"
-            fill={t.accent}
+            fill={t.colors.highlight}
             fontSize={12.5}
             fontWeight={700}
             latexMode={latexMode}
-            haloColor={t.canvas}
+            haloColor={t.colors.background}
           />
         </g>
       ) : null}
@@ -145,7 +144,7 @@ export const EnergyProfileView: FC<EnergyProfileViewProps> = ({
             y1={yR + (yP > yR ? 3 : -3)}
             x2={dhArrowX}
             y2={yP + (yP > yR ? -3 : 3)}
-            stroke={t.secondary}
+            stroke={t.colors.secondary}
             strokeWidth={2}
             markerEnd={`url(#${arrowId})`}
           />
@@ -155,20 +154,20 @@ export const EnergyProfileView: FC<EnergyProfileViewProps> = ({
             text={resolvedDeltaH}
             textAnchor="start"
             dominantBaseline="middle"
-            fill={t.secondary}
+            fill={t.colors.secondary}
             fontSize={12}
             fontWeight={700}
             latexMode={latexMode}
-            haloColor={t.canvas}
+            haloColor={t.colors.background}
           />
         </g>
       ) : null}
 
       {/* Reactants & Products labels */}
-      <SvgMathLabel x={(x0 + x1) / 2} y={yR - 14} text={reactantsLabel} fill={t.ink} fontSize={12} fontWeight={600} dominantBaseline="middle" latexMode={latexMode === 'svg-foreign-object' && /[\\^_{}]/.test(reactantsLabel) ? latexMode : 'none'} haloColor={t.canvas} />
-      <SvgMathLabel x={(x2 + x3) / 2} y={yP + 16} text={productsLabel} fill={t.ink} fontSize={12} fontWeight={600} dominantBaseline="middle" latexMode={latexMode === 'svg-foreign-object' && /[\\^_{}]/.test(productsLabel) ? latexMode : 'none'} haloColor={t.canvas} />
+      <SvgMathLabel x={(x0 + x1) / 2} y={yR - 14} text={reactantsLabel} fill={t.colors.textPrimary} fontSize={12} fontWeight={600} dominantBaseline="middle" latexMode={latexMode === 'svg-foreign-object' && /[\\^_{}]/.test(reactantsLabel) ? latexMode : 'none'} haloColor={t.colors.background} />
+      <SvgMathLabel x={(x2 + x3) / 2} y={yP + 16} text={productsLabel} fill={t.colors.textPrimary} fontSize={12} fontWeight={600} dominantBaseline="middle" latexMode={latexMode === 'svg-foreign-object' && /[\\^_{}]/.test(productsLabel) ? latexMode : 'none'} haloColor={t.colors.background} />
 
-      <text x={(padL + width - padR) / 2} y={height - 14} textAnchor="middle" fill={t.muted} fontSize={12}>
+      <text x={(padL + width - padR) / 2} y={height - 14} textAnchor="middle" fill={t.colors.textSecondary} fontSize={12}>
         Tiến trình phản ứng
       </text>
     </SvgFrame>

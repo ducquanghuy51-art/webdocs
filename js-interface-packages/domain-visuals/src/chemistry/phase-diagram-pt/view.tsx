@@ -1,5 +1,5 @@
 import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { SvgFrame } from '../../svg-frame.js';
 import type { PhaseDiagramPTViewProps } from './types.js';
@@ -12,7 +12,7 @@ export const PhaseDiagramPTView: FC<PhaseDiagramPTViewProps> = ({
   substance,
   state,
   theme,
-  tokens: overrides,
+  edition,
   progress,
   width = 520,
   height = 360,
@@ -22,7 +22,7 @@ export const PhaseDiagramPTView: FC<PhaseDiagramPTViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, overrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const prog = clampProgress(progress);
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const arrowId = `${idPrefix ?? 'pd'}-arrow-${reactId}`;
@@ -52,51 +52,51 @@ export const PhaseDiagramPTView: FC<PhaseDiagramPTViewProps> = ({
   );
 
   return (
-    <SvgFrame tokens={t} width={width} height={height} title={title} ariaLabel="P–T phase diagram" className={className} medium={medium}>
+    <SvgFrame theme={t} width={width} height={height} title={title} ariaLabel="P–T phase diagram" className={className}>
       <defs>
         <marker id={arrowId} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.axis} />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.colors.axis} />
         </marker>
       </defs>
-      <path d={solidFill} fill={t.primary} fillOpacity={0.09} opacity={reveal(0.5)} />
-      <path d={liquidFill} fill={t.accent} fillOpacity={0.09} opacity={reveal(0.8)} />
-      <path d={gasFill} fill={t.secondary} fillOpacity={0.09} opacity={reveal(0.8)} />
+      <path d={solidFill} fill={t.colors.accent} fillOpacity={0.09} opacity={reveal(0.5)} />
+      <path d={liquidFill} fill={t.colors.highlight} fillOpacity={0.09} opacity={reveal(0.8)} />
+      <path d={gasFill} fill={t.colors.secondary} fillOpacity={0.09} opacity={reveal(0.8)} />
 
       {/* Dashed axis guides for TP & CP */}
-      <line x1={toX(tp.t)} y1={toY(tp.p)} x2={toX(tp.t)} y2={height - padB} stroke={t.muted} strokeWidth={1.1} strokeDasharray="4 3" opacity={reveal(1.5)} />
-      <line x1={padL} y1={toY(tp.p)} x2={toX(tp.t)} y2={toY(tp.p)} stroke={t.muted} strokeWidth={1.1} strokeDasharray="4 3" opacity={reveal(1.5)} />
-      <line x1={toX(cp.t)} y1={toY(cp.p)} x2={toX(cp.t)} y2={height - padB} stroke={t.highlight} strokeWidth={1.1} strokeDasharray="4 3" opacity={0.6 * reveal(1.5)} />
-      <line x1={padL} y1={toY(cp.p)} x2={toX(cp.t)} y2={toY(cp.p)} stroke={t.highlight} strokeWidth={1.1} strokeDasharray="4 3" opacity={0.6 * reveal(1.5)} />
+      <line x1={toX(tp.t)} y1={toY(tp.p)} x2={toX(tp.t)} y2={height - padB} stroke={t.colors.textSecondary} strokeWidth={1.1} strokeDasharray="4 3" opacity={reveal(1.5)} />
+      <line x1={padL} y1={toY(tp.p)} x2={toX(tp.t)} y2={toY(tp.p)} stroke={t.colors.textSecondary} strokeWidth={1.1} strokeDasharray="4 3" opacity={reveal(1.5)} />
+      <line x1={toX(cp.t)} y1={toY(cp.p)} x2={toX(cp.t)} y2={height - padB} stroke={t.colors.tones.danger.ink} strokeWidth={1.1} strokeDasharray="4 3" opacity={0.6 * reveal(1.5)} />
+      <line x1={padL} y1={toY(cp.p)} x2={toX(cp.t)} y2={toY(cp.p)} stroke={t.colors.tones.danger.ink} strokeWidth={1.1} strokeDasharray="4 3" opacity={0.6 * reveal(1.5)} />
 
-      <line x1={padL} y1={height - padB} x2={padL} y2={padT - 10} stroke={t.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
-      <line x1={padL} y1={height - padB} x2={width - padR + 10} y2={height - padB} stroke={t.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
-      <text x={(padL + width - padR) / 2} y={height - 12} textAnchor="middle" fill={t.muted} fontSize={12}>
+      <line x1={padL} y1={height - padB} x2={padL} y2={padT - 10} stroke={t.colors.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
+      <line x1={padL} y1={height - padB} x2={width - padR + 10} y2={height - padB} stroke={t.colors.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
+      <text x={(padL + width - padR) / 2} y={height - 12} textAnchor="middle" fill={t.colors.textSecondary} fontSize={12}>
         Nhiệt độ T
       </text>
-      <text x={18} y={(padT + height - padB) / 2} transform={`rotate(-90 18 ${(padT + height - padB) / 2})`} textAnchor="middle" fill={t.muted} fontSize={12}>
+      <text x={18} y={(padT + height - padB) / 2} transform={`rotate(-90 18 ${(padT + height - padB) / 2})`} textAnchor="middle" fill={t.colors.textSecondary} fontSize={12}>
         Áp suất P
       </text>
-      <path d={sublimation} fill="none" stroke={t.secondary} strokeWidth={2.6} strokeLinecap="round" opacity={reveal(0)} />
-      <path d={melting} fill="none" stroke={t.primary} strokeWidth={2.6} strokeLinecap="round" opacity={reveal(0.5)} />
-      <path d={vapor} fill="none" stroke={t.accent} strokeWidth={2.6} strokeLinecap="round" opacity={reveal(1)} />
-      {L(tp.t * 0.35, Math.max(0.55, tp.p + 0.3), 'Rắn', t.primary)}
-      {L((tp.t + 1) / 2 + 0.08, Math.max(0.65, cp.p + 0.12), 'Lỏng', t.accent)}
-      {L(Math.min(0.9, (tp.t + cp.t) / 2 + 0.18), Math.max(0.12, tp.p * 0.55), 'Khí', t.secondary)}
-      <circle cx={toX(tp.t)} cy={toY(tp.p)} r={5.5} fill={t.ink} stroke={t.canvas} strokeWidth={1.5} opacity={reveal(1.5)} />
-      <SvgMathLabel x={toX(tp.t) + 10} y={toY(tp.p) + 16} text={tp.label ?? 'TP'} textAnchor="start" dominantBaseline="middle" fill={t.ink} fontSize={11.5} fontWeight={700} latexMode={latexMode} haloColor={t.canvas} />
-      <circle cx={toX(cp.t)} cy={toY(cp.p)} r={5.5} fill={t.highlight} stroke={t.canvas} strokeWidth={1.5} opacity={reveal(1.5)} />
-      <SvgMathLabel x={toX(cp.t) - 8} y={toY(cp.p) - 14} text={cp.label ?? 'CP'} textAnchor="end" dominantBaseline="middle" fill={t.highlight} fontSize={11.5} fontWeight={700} latexMode={latexMode} haloColor={t.canvas} />
+      <path d={sublimation} fill="none" stroke={t.colors.secondary} strokeWidth={2.6} strokeLinecap="round" opacity={reveal(0)} />
+      <path d={melting} fill="none" stroke={t.colors.accent} strokeWidth={2.6} strokeLinecap="round" opacity={reveal(0.5)} />
+      <path d={vapor} fill="none" stroke={t.colors.highlight} strokeWidth={2.6} strokeLinecap="round" opacity={reveal(1)} />
+      {L(tp.t * 0.35, Math.max(0.55, tp.p + 0.3), 'Rắn', t.colors.accent)}
+      {L((tp.t + 1) / 2 + 0.08, Math.max(0.65, cp.p + 0.12), 'Lỏng', t.colors.highlight)}
+      {L(Math.min(0.9, (tp.t + cp.t) / 2 + 0.18), Math.max(0.12, tp.p * 0.55), 'Khí', t.colors.secondary)}
+      <circle cx={toX(tp.t)} cy={toY(tp.p)} r={5.5} fill={t.colors.textPrimary} stroke={t.colors.background} strokeWidth={1.5} opacity={reveal(1.5)} />
+      <SvgMathLabel x={toX(tp.t) + 10} y={toY(tp.p) + 16} text={tp.label ?? 'TP'} textAnchor="start" dominantBaseline="middle" fill={t.colors.textPrimary} fontSize={11.5} fontWeight={700} latexMode={latexMode} haloColor={t.colors.background} />
+      <circle cx={toX(cp.t)} cy={toY(cp.p)} r={5.5} fill={t.colors.tones.danger.ink} stroke={t.colors.background} strokeWidth={1.5} opacity={reveal(1.5)} />
+      <SvgMathLabel x={toX(cp.t) - 8} y={toY(cp.p) - 14} text={cp.label ?? 'CP'} textAnchor="end" dominantBaseline="middle" fill={t.colors.tones.danger.ink} fontSize={11.5} fontWeight={700} latexMode={latexMode} haloColor={t.colors.background} />
       {state ? (
         <g opacity={reveal(2)}>
-          <circle cx={toX(state.t)} cy={toY(state.p)} r={7} fill="none" stroke={t.accent} strokeWidth={2.4} />
-          <circle cx={toX(state.t)} cy={toY(state.p)} r={2.6} fill={t.accent} />
+          <circle cx={toX(state.t)} cy={toY(state.p)} r={7} fill="none" stroke={t.colors.highlight} strokeWidth={2.4} />
+          <circle cx={toX(state.t)} cy={toY(state.p)} r={2.6} fill={t.colors.highlight} />
           {state.label ? (
-            <SvgMathLabel x={toX(state.t) + 12} y={toY(state.p)} text={state.label} textAnchor="start" dominantBaseline="middle" fill={t.accent} fontSize={12} fontWeight={700} latexMode={latexMode} haloColor={t.canvas} />
+            <SvgMathLabel x={toX(state.t) + 12} y={toY(state.p)} text={state.label} textAnchor="start" dominantBaseline="middle" fill={t.colors.highlight} fontSize={12} fontWeight={700} latexMode={latexMode} haloColor={t.colors.background} />
           ) : null}
         </g>
       ) : null}
       {substance ? (
-        <SvgMathLabel x={width - padR} y={padT - 12} text={substance} textAnchor="end" dominantBaseline="middle" fill={t.muted} fontSize={12.5} fontWeight={700} latexMode={latexMode} haloColor={t.canvas} />
+        <SvgMathLabel x={width - padR} y={padT - 12} text={substance} textAnchor="end" dominantBaseline="middle" fill={t.colors.textSecondary} fontSize={12.5} fontWeight={700} latexMode={latexMode} haloColor={t.colors.background} />
       ) : null}
     </SvgFrame>
   );

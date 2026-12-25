@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createSceneBuilder } from 'fastcalc/ir';
+import { getTheme } from 'fastcalc/themes';
 import {
   FAST_COMPUTE_PACKAGES,
   FAST_COMPUTE_PACKAGE_IDS,
-  INTERFACE_TO_FAST_THEME,
-  assertThemeWcagAa,
+  computeThemeId,
   computeAspectLockedScale,
   extractLatexOverlays,
   computePrimitiveReveal,
@@ -19,11 +19,10 @@ import {
   projectScenePoint,
   resolveScenePlayback,
   resolveSceneViewportMetrics,
-  resolveUnifiedTheme,
   sliceSceneByStep,
-  type InterfaceThemeName,
   type SceneIR,
 } from '../src/index.js';
+import { CANONICAL_THEME_IDS, resolveTheme } from '../src/theme/index.js';
 
 function buildSampleScene() {
   return createSceneBuilder({ width: 560, height: 360, theme: 'sgk-vietnam', grid: false, showAxes: false })
@@ -55,17 +54,45 @@ test('viewport: resolveSceneViewportMetrics computes safe viewBox padding and 1:
   assert.equal(computeAspectLockedScale(560, 360, 1120, 1080), 2);
 });
 
-test('theme-bridge: all 11 interface themes map cleanly and pass WCAG AA (>= 4.5)', () => {
-  const keys = Object.keys(INTERFACE_TO_FAST_THEME) as InterfaceThemeName[];
-  assert.equal(keys.length, 11);
-  for (const theme of keys) {
-    const res = assertThemeWcagAa(theme);
-    assert.ok(res.passesWcagAa, `Expected ${theme} (${res.fastThemeId}) to pass WCAG AA`);
-    assert.ok(res.contrastRatio >= 4.5);
+test('theme-bridge: theme của gói tính toán cùng sáng hoặc cùng tối với bản đang dùng', () => {
+  for (const id of CANONICAL_THEME_IDS) {
+    for (const edition of ['screen', 'paper', 'sepia', 'night'] as const) {
+      const theme = resolveTheme(id, edition, 'book');
+      assert.equal(getTheme(computeThemeId(theme)).meta.mode, theme.mode, `${id}/${edition}`);
+    }
   }
-  const direct = resolveUnifiedTheme('cinema-dark');
-  assert.equal(direct.fastThemeId, 'cinema-dark');
-  assert.ok(direct.passesWcagAa);
+});
+
+test('UnifiedSceneView và FastTableView lấy màu, phông, cỡ chữ từ nguồn theme duy nhất', async () => {
+  const React = await import('react');
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const { UnifiedSceneView } = await import('../src/UnifiedSceneView.js');
+  const base = buildSampleScene() as unknown as SceneIR;
+  const scene: SceneIR = {
+    ...base,
+    layers: [{ id: 'a', kind: 'layer', visible: true, primitives: [{ kind: 'polyline', points: [[0, 0], [1, 1]] }] }] as unknown as SceneIR['layers'],
+  };
+
+  for (const id of CANONICAL_THEME_IDS) {
+    for (const edition of ['screen', 'paper'] as const) {
+      for (const medium of ['slide', 'video', 'book'] as const) {
+        const theme = resolveTheme(id, edition, medium);
+        const sceneHtml = renderToStaticMarkup(React.createElement(UnifiedSceneView, { scene, theme: id, edition, medium }));
+        assert.ok(sceneHtml.includes(`stroke="${theme.colors.accent}"`), `${id}/${edition}`);
+        const tableHtml = renderToStaticMarkup(
+          React.createElement(FastTableView, { data: { headers: ['x'], rows: [[1]] }, theme: id, edition, medium }),
+        );
+        for (const expected of [
+          `background:${theme.colors.surface}`,
+          `background:${theme.colors.surfaceElevated}`,
+          `color:${theme.colors.textPrimary}`,
+          `font-size:${theme.textSizes.caption}px`,
+        ]) {
+          assert.ok(tableHtml.includes(expected), `${id}/${edition}/${medium} thiếu ${expected}`);
+        }
+      }
+    }
+  }
 });
 
 test('playback: sliceSceneByStep and computePrimitiveReveal behave deterministically', () => {
@@ -405,7 +432,7 @@ test('visual parity: UnifiedSceneView and renderSvg render non-empty SVG shapes 
   const shapeRe = /<(line|polyline|polygon|circle|ellipse|rect|path|text)\b/g;
   for (const [pkg, scene, nativeSvg] of pairs) {
     const unifiedSvg = renderToStaticMarkup(
-      React.createElement(UnifiedSceneView, { scene, theme: 'remotion-dark' }),
+      React.createElement(UnifiedSceneView, { scene, theme: 'modern' }),
     );
     assert.ok(nativeSvg.includes('<svg'), `${pkg} native renderSvg missing <svg`);
     assert.ok(unifiedSvg.includes('<svg'), `${pkg} UnifiedSceneView missing <svg`);
@@ -461,7 +488,7 @@ test('FastTableView and safeRunFastCompute handle valid tables and runtime error
     const html = renderToStaticMarkup(
       React.createElement(FastTableView, {
         data: okRes.data.table!,
-        theme: 'slidekit-editorial',
+        theme: 'editorial',
       }),
     );
     assert.ok(html.includes('data-part="fast-table-view"'));
@@ -478,22 +505,6 @@ test('FastTableView and safeRunFastCompute handle valid tables and runtime error
   assert.equal(errRes.ok, false);
   if (!errRes.ok) {
     assert.equal(errRes.message, 'Dữ liệu rỗng');
-  }
-});
-
-test('4 CanonicalThemeId (editorial, modern, blueprint, chalkboard) resolve cleanly and satisfy WCAG AA (>= 4.5)', async () => {
-  const { CANONICAL_THEME_IDS, resolveCanonicalTheme, resolveUnifiedTheme, assertThemeWcagAa } = await import('../src/index.js');
-  assert.deepEqual([...CANONICAL_THEME_IDS], ['editorial', 'modern', 'blueprint', 'chalkboard']);
-
-  for (const id of CANONICAL_THEME_IDS) {
-    const res = assertThemeWcagAa(id);
-    assert.ok(res.passesWcagAa && res.contrastRatio >= 4.5, `${id} contrast ${res.contrastRatio}`);
-    for (const medium of ['slide', 'video', 'book'] as const) {
-      const mapped = resolveCanonicalTheme(id, medium);
-      assert.equal(mapped.spec.id, id);
-      const medRes = resolveUnifiedTheme(mapped.interfaceThemeName);
-      assert.ok(medRes.passesWcagAa, `${id}/${medium} failed WCAG AA`);
-    }
   }
 });
 

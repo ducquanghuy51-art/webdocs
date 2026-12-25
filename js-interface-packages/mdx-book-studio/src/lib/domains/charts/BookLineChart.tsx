@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookLineChartProps = Omit<BaseLineChartViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookLineChart: FC<BookLineChartProps> = ({ bookTheme, ...rest }) => {
-  return <BaseLineChartView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseLineChartView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

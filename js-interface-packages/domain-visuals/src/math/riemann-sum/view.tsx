@@ -1,5 +1,5 @@
 import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { formatScientificText } from '../../geometry-utils.js';
 import { SvgFrame, fmtNum } from '../../svg-frame.js';
@@ -14,7 +14,7 @@ export const RiemannSumView: FC<RiemannSumViewProps> = ({
   rule = 'left',
   exactValue,
   theme,
-  tokens: overrides,
+  edition,
   progress,
   width = 560,
   height = 320,
@@ -24,7 +24,7 @@ export const RiemannSumView: FC<RiemannSumViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, overrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const arrowId = `${idPrefix ?? 'rs'}-arrow-${reactId}`;
@@ -57,23 +57,23 @@ export const RiemannSumView: FC<RiemannSumViewProps> = ({
   const zeroY = toY(0);
 
   return (
-    <SvgFrame tokens={t} width={width} height={height} title={title} ariaLabel="Riemann sum" className={className} medium={medium}>
+    <SvgFrame theme={t} width={width} height={height} title={title} ariaLabel="Riemann sum" className={className}>
       <defs>
         <marker id={arrowId} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.axis} />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.colors.axis} />
         </marker>
       </defs>
       {/* Horizontal gridlines + y ticks */}
       {[minY, (minY + maxY) / 2, maxY].map((yv, idx) => (
         <g key={`rs-y-${idx}`}>
-          <line x1={padL} y1={toY(yv)} x2={width - padR} y2={toY(yv)} stroke={t.grid} strokeWidth={1} strokeDasharray="3 3" />
-          <text x={padL - 8} y={toY(yv) + 4} textAnchor="end" fill={t.muted} fontSize={11}>
+          <line x1={padL} y1={toY(yv)} x2={width - padR} y2={toY(yv)} stroke={t.colors.grid} strokeWidth={1} strokeDasharray="3 3" />
+          <text x={padL - 8} y={toY(yv) + 4} textAnchor="end" fill={t.colors.textSecondary} fontSize={11}>
             {formatScientificText(fmtNum(yv, 1))}
           </text>
         </g>
       ))}
-      <line x1={padL} y1={zeroY} x2={width - padR + 8} y2={zeroY} stroke={t.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
-      <line x1={padL} y1={height - padB} x2={padL} y2={padT - 8} stroke={t.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
+      <line x1={padL} y1={zeroY} x2={width - padR + 8} y2={zeroY} stroke={t.colors.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
+      <line x1={padL} y1={height - padB} x2={padL} y2={padT - 8} stroke={t.colors.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
       {rects.slice(0, visible).map((r, i) => {
         const yTop = toY(Math.max(0, r.y));
         const yBot = toY(Math.min(0, r.y));
@@ -84,18 +84,18 @@ export const RiemannSumView: FC<RiemannSumViewProps> = ({
             y={yTop}
             width={Math.max(1, toX(r.x0 + dx) - toX(r.x0))}
             height={Math.max(0, yBot - yTop)}
-            fill={r.y >= 0 ? t.primary : t.accent}
+            fill={r.y >= 0 ? t.colors.accent : t.colors.highlight}
             fillOpacity={0.28}
-            stroke={r.y >= 0 ? t.primary : t.accent}
+            stroke={r.y >= 0 ? t.colors.accent : t.colors.highlight}
             strokeWidth={count > 40 ? 0.5 : 1.4}
           />
         );
       })}
-      <path d={curve} fill="none" stroke={t.ink} strokeWidth={2.6} strokeLinecap="round" />
-      <text x={toX(a)} y={height - padB + 18} textAnchor="middle" fill={t.muted} fontSize={11.5} fontFamily={t.fontMono}>
+      <path d={curve} fill="none" stroke={t.colors.textPrimary} strokeWidth={2.6} strokeLinecap="round" />
+      <text x={toX(a)} y={height - padB + 18} textAnchor="middle" fill={t.colors.textSecondary} fontSize={11.5} fontFamily={t.fonts.mono}>
         {fmtNum(a)}
       </text>
-      <text x={toX(b)} y={height - padB + 18} textAnchor="middle" fill={t.muted} fontSize={11.5} fontFamily={t.fontMono}>
+      <text x={toX(b)} y={height - padB + 18} textAnchor="middle" fill={t.colors.textSecondary} fontSize={11.5} fontFamily={t.fonts.mono}>
         {fmtNum(b)}
       </text>
       <SvgMathLabel
@@ -108,7 +108,7 @@ export const RiemannSumView: FC<RiemannSumViewProps> = ({
         }
         textAnchor="end"
         dominantBaseline="middle"
-        fill={t.ink}
+        fill={t.colors.textPrimary}
         fontSize={12.5}
         fontWeight={700}
         latexMode={latexMode}

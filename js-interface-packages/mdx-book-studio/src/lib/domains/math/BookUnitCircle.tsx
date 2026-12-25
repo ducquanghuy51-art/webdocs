@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookUnitCircleProps = Omit<BaseUnitCircleViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookUnitCircle: FC<BookUnitCircleProps> = ({ bookTheme, ...rest }) => {
-  return <BaseUnitCircleView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseUnitCircleView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

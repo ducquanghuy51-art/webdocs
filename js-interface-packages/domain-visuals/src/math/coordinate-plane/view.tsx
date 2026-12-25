@@ -1,5 +1,5 @@
 import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { formatScientificText } from '../../geometry-utils.js';
 import { SvgFrame, fmtNum } from '../../svg-frame.js';
@@ -16,7 +16,7 @@ export const CoordinatePlaneView: FC<CoordinatePlaneViewProps> = ({
   curves,
   points = [],
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 560,
   height = 340,
@@ -26,7 +26,7 @@ export const CoordinatePlaneView: FC<CoordinatePlaneViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const arrowId = `${idPrefix ?? 'cp'}-arrow-${reactId}`;
@@ -40,48 +40,47 @@ export const CoordinatePlaneView: FC<CoordinatePlaneViewProps> = ({
   const toY = (y: number) => padT + ((yMax - y) / spanY) * (height - padT - padB);
   const axisY = yMin <= 0 && yMax >= 0 ? toY(0) : height - padB;
   const axisX = xMin <= 0 && xMax >= 0 ? toX(0) : padL;
-  const palette = [t.primary, t.secondary, t.accent, t.highlight];
+  const palette = t.colors.series;
   const xTicks = Array.from({ length: 5 }, (_, i) => Number((xMin + (spanX * i) / 4).toFixed(2)));
   const yTicks = Array.from({ length: 5 }, (_, i) => Number((yMin + (spanY * i) / 4).toFixed(2)));
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Coordinate plane"
       className={className}
-      medium={medium}
     >
       <defs>
         <marker id={arrowId} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.axis} />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.colors.axis} />
         </marker>
       </defs>
-      <rect x={padL} y={padT} width={width - padL - padR} height={height - padT - padB} fill={t.surface} stroke={t.grid} />
+      <rect x={padL} y={padT} width={width - padL - padR} height={height - padT - padB} fill={t.colors.surface} stroke={t.colors.grid} />
       {xTicks.map((tx, idx) => (
         <g key={`cpx-${idx}`}>
-          <line x1={toX(tx)} y1={padT} x2={toX(tx)} y2={height - padB} stroke={t.grid} strokeWidth={1} />
-          <text x={toX(tx)} y={height - padB + 16} textAnchor="middle" fill={t.muted} fontSize={11}>
+          <line x1={toX(tx)} y1={padT} x2={toX(tx)} y2={height - padB} stroke={t.colors.grid} strokeWidth={1} />
+          <text x={toX(tx)} y={height - padB + 16} textAnchor="middle" fill={t.colors.textSecondary} fontSize={11}>
             {formatScientificText(fmtNum(tx, 1))}
           </text>
         </g>
       ))}
       {yTicks.map((ty, idx) => (
         <g key={`cpy-${idx}`}>
-          <line x1={padL} y1={toY(ty)} x2={width - padR} y2={toY(ty)} stroke={t.grid} strokeWidth={1} />
-          <text x={padL - 8} y={toY(ty) + 4} textAnchor="end" fill={t.muted} fontSize={11}>
+          <line x1={padL} y1={toY(ty)} x2={width - padR} y2={toY(ty)} stroke={t.colors.grid} strokeWidth={1} />
+          <text x={padL - 8} y={toY(ty) + 4} textAnchor="end" fill={t.colors.textSecondary} fontSize={11}>
             {formatScientificText(fmtNum(ty, 1))}
           </text>
         </g>
       ))}
-      <line x1={padL} y1={axisY} x2={width - padR + 8} y2={axisY} stroke={t.axis} strokeWidth={1.7} markerEnd={`url(#${arrowId})`} />
-      <line x1={axisX} y1={height - padB} x2={axisX} y2={padT - 8} stroke={t.axis} strokeWidth={1.7} markerEnd={`url(#${arrowId})`} />
-      <SvgMathLabel x={width - padR + 16} y={axisY} text="x" fill={t.axis} fontSize={12.5} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} />
-      <SvgMathLabel x={axisX} y={padT - 16} text="y" fill={t.axis} fontSize={12.5} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} />
+      <line x1={padL} y1={axisY} x2={width - padR + 8} y2={axisY} stroke={t.colors.axis} strokeWidth={1.7} markerEnd={`url(#${arrowId})`} />
+      <line x1={axisX} y1={height - padB} x2={axisX} y2={padT - 8} stroke={t.colors.axis} strokeWidth={1.7} markerEnd={`url(#${arrowId})`} />
+      <SvgMathLabel x={width - padR + 16} y={axisY} text="x" fill={t.colors.axis} fontSize={12.5} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} />
+      <SvgMathLabel x={axisX} y={padT - 16} text="y" fill={t.colors.axis} fontSize={12.5} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} />
       {xMin <= 0 && xMax >= 0 && yMin <= 0 && yMax >= 0 ? (
-        <SvgMathLabel x={axisX - 10} y={axisY + 13} text="O" fill={t.muted} fontSize={11.5} fontWeight={600} dominantBaseline="middle" latexMode={latexMode} haloColor={t.surface} />
+        <SvgMathLabel x={axisX - 10} y={axisY + 13} text="O" fill={t.colors.textSecondary} fontSize={11.5} fontWeight={600} dominantBaseline="middle" latexMode={latexMode} haloColor={t.colors.surface} />
       ) : null}
       {curves.map((curve, idx) => {
         const count = Math.max(1, Math.round(curve.points.length * p));
@@ -105,7 +104,7 @@ export const CoordinatePlaneView: FC<CoordinatePlaneViewProps> = ({
                 textAnchor="end"
                 dominantBaseline="middle"
                 latexMode={latexMode}
-                haloColor={t.surface}
+                haloColor={t.colors.surface}
               />
             ) : null}
           </g>
@@ -113,19 +112,19 @@ export const CoordinatePlaneView: FC<CoordinatePlaneViewProps> = ({
       })}
       {points.map((pt, idx) => (
         <g key={`cpt-${idx}`} opacity={p > 0.1 ? 1 : 0}>
-          <circle cx={toX(pt.x)} cy={toY(pt.y)} r={4.5} fill={t.accent} stroke={t.canvas} strokeWidth={1.6} />
+          <circle cx={toX(pt.x)} cy={toY(pt.y)} r={4.5} fill={t.colors.highlight} stroke={t.colors.background} strokeWidth={1.6} />
           {pt.label ? (
             <SvgMathLabel
               x={toX(pt.x) + 8}
               y={toY(pt.y) - 10}
               text={pt.label}
-              fill={t.ink}
+              fill={t.colors.textPrimary}
               fontSize={11.5}
               fontWeight={600}
               textAnchor="start"
               dominantBaseline="middle"
               latexMode={latexMode}
-              haloColor={t.surface}
+              haloColor={t.colors.surface}
             />
           ) : null}
         </g>

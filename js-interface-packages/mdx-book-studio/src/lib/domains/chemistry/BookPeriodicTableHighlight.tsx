@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookPeriodicTableHighlightProps = Omit<BasePeriodicTableHighlightViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookPeriodicTableHighlight: FC<BookPeriodicTableHighlightProps> = ({ bookTheme, ...rest }) => {
-  return <BasePeriodicTableHighlightView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BasePeriodicTableHighlightView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

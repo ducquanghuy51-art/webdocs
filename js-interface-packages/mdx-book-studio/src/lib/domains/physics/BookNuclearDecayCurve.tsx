@@ -11,5 +11,5 @@ export type BookNuclearDecayCurveProps = Omit<BaseNuclearDecayCurveViewProps, "t
   BookDomainBaseProps;
 
 export const BookNuclearDecayCurve: FC<BookNuclearDecayCurveProps> = ({ bookTheme, ...rest }) => {
-  return <BaseNuclearDecayCurveView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseNuclearDecayCurveView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

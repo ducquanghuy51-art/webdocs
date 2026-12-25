@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { SvgFrame } from '../../svg-frame.js';
 import { trimEndpoint } from '../../geometry-utils.js';
@@ -12,7 +12,7 @@ export const MoleculeDiagramView: FC<MoleculeDiagramViewProps> = ({
   atoms,
   bonds,
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 480,
   height = 280,
@@ -21,19 +21,18 @@ export const MoleculeDiagramView: FC<MoleculeDiagramViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const byId = new Map(atoms.map((a) => [a.id, a]));
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Molecule diagram"
       className={className}
-      medium={medium}
     >
       {bonds.map((bond, idx) => {
         const a = byId.get(bond.from);
@@ -56,7 +55,7 @@ export const MoleculeDiagramView: FC<MoleculeDiagramViewProps> = ({
                 y1={seg.start.y + ny * off}
                 x2={seg.end.x + nx * off}
                 y2={seg.end.y + ny * off}
-                stroke={t.axis}
+                stroke={t.colors.axis}
                 strokeWidth={2.2}
                 strokeLinecap="round"
               />
@@ -70,15 +69,15 @@ export const MoleculeDiagramView: FC<MoleculeDiagramViewProps> = ({
             cx={atom.x}
             cy={atom.y}
             r={18}
-            fill={atom.highlight ? t.accent : t.surface}
-            stroke={atom.highlight ? t.accent : t.primary}
+            fill={atom.highlight ? t.colors.highlight : t.colors.surface}
+            stroke={atom.highlight ? t.colors.highlight : t.colors.accent}
             strokeWidth={2}
           />
           <SvgMathLabel
             x={atom.x}
             y={atom.y}
             text={atom.element}
-            fill={atom.highlight ? t.canvas : t.ink}
+            fill={atom.highlight ? t.colors.textOnAccent : t.colors.textPrimary}
             fontSize={13.5}
             fontWeight={700}
             dominantBaseline="middle"
@@ -89,13 +88,13 @@ export const MoleculeDiagramView: FC<MoleculeDiagramViewProps> = ({
               x={atom.x + 15}
               y={atom.y - 14}
               text={`{}^{${atom.charge}}`}
-              fill={t.primary}
+              fill={t.colors.accent}
               fontSize={11}
               fontWeight={700}
               textAnchor="start"
               dominantBaseline="middle"
               latexMode={latexMode}
-              haloColor={t.canvas}
+              haloColor={t.colors.background}
             />
           ) : null}
         </g>

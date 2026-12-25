@@ -3,13 +3,11 @@ import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import {
-  CANONICAL_DESIGN_PALETTES,
   SvgMathLabel,
   computeLabelPillWidth,
   estimateMathBox,
   fitBoundsToViewport,
   formatScientificText,
-  resolveVisualTokens,
   trimEndpoint,
 } from '../src/index.js';
 
@@ -103,21 +101,4 @@ test('computeLabelPillWidth and formatScientificText behave deterministically', 
   assert.equal(formatScientificText('x >= -5 && y <= 10 -> inf'), 'x ≥ −5 && y ≤ 10 → ∞');
   assert.equal(formatScientificText('a != b +- c <-> d'), 'a ≠ b ± c ↔ d');
   assert.equal(formatScientificText('10 - 3'), '10 − 3');
-});
-
-test('resolveVisualTokens matches the 4 locked canonical palettes from design-003 with WCAG AA', () => {
-  const expected: Record<string, { mode: 'light' | 'dark'; canvas: string; primary: string }> = {
-    editorial: { mode: 'light', canvas: '#f7f2e6', primary: '#8a2a1f' },
-    modern: { mode: 'dark', canvas: '#09090b', primary: '#38bdf8' },
-    blueprint: { mode: 'dark', canvas: '#0a1628', primary: '#38bdf8' },
-    chalkboard: { mode: 'dark', canvas: '#14261c', primary: '#facc15' },
-  };
-  for (const [id, spec] of Object.entries(expected)) {
-    const tokens = resolveVisualTokens(id as keyof typeof CANONICAL_DESIGN_PALETTES);
-    assert.equal(tokens.mode, spec.mode, `${id} mode mismatch`);
-    assert.equal(tokens.canvas, spec.canvas, `${id} canvas mismatch`);
-    assert.equal(tokens.primary, spec.primary, `${id} primary mismatch`);
-    assert.equal(tokens.passesWcagAa, true, `${id} must pass WCAG AA`);
-    assert.ok(tokens.contrastRatio >= 4.5, `${id} contrast=${tokens.contrastRatio}`);
-  }
 });

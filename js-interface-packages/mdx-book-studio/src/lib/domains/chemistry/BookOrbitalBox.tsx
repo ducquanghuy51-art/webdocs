@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookOrbitalBoxProps = Omit<BaseOrbitalBoxViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookOrbitalBox: FC<BookOrbitalBoxProps> = ({ bookTheme, ...rest }) => {
-  return <BaseOrbitalBoxView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseOrbitalBoxView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

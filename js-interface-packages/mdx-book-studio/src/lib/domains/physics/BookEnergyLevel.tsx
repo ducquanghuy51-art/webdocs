@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookEnergyLevelProps = Omit<BaseEnergyLevelViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookEnergyLevel: FC<BookEnergyLevelProps> = ({ bookTheme, ...rest }) => {
-  return <BaseEnergyLevelView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseEnergyLevelView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

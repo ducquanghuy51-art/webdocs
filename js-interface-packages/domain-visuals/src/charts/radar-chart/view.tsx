@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgFrame } from '../../svg-frame.js';
 import type { RadarChartViewProps } from './types.js';
 
@@ -9,7 +9,7 @@ export const RadarChartView: FC<RadarChartViewProps> = ({
   series = [],
   maxValue = 100,
   theme,
-  tokens: overrides,
+  edition,
   progress,
   width = 500,
   height = 380,
@@ -17,14 +17,14 @@ export const RadarChartView: FC<RadarChartViewProps> = ({
   className,
   medium,
 }) => {
-  const t = resolveVisualTokens(theme, overrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const padT = title ? 48 : 20;
   const cx = width / 2;
   const cy = padT + (height - padT - (series.length >= 2 ? 40 : 20)) / 2;
   const r = Math.min(width - 130, height - padT - (series.length >= 2 ? 64 : 44)) * 0.42;
   const n = Math.max(3, axes.length);
-  const palette = [t.primary, t.accent, t.secondary, t.highlight];
+  const palette = t.colors.series;
 
   const ptAt = (idx: number, ratio: number) => {
     const ang = -Math.PI / 2 + (idx / n) * Math.PI * 2;
@@ -33,13 +33,12 @@ export const RadarChartView: FC<RadarChartViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Radar chart"
       className={className}
-      medium={medium}
     >
       {[0.25, 0.5, 0.75, 1].map((ring) => {
         const d = axes
@@ -48,7 +47,7 @@ export const RadarChartView: FC<RadarChartViewProps> = ({
             return `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
           })
           .join(' ') + ' Z';
-        return <path key={`ring-${ring}`} d={d} fill="none" stroke={t.grid} />;
+        return <path key={`ring-${ring}`} d={d} fill="none" stroke={t.colors.grid} />;
       })}
       {axes.map((ax, i) => {
         const end = ptAt(i, 1);
@@ -57,12 +56,12 @@ export const RadarChartView: FC<RadarChartViewProps> = ({
         const anchor = cosA > 0.25 ? 'start' : cosA < -0.25 ? 'end' : 'middle';
         return (
           <g key={`ax-${i}`}>
-            <line x1={cx} y1={cy} x2={end.x} y2={end.y} stroke={t.grid} />
+            <line x1={cx} y1={cy} x2={end.x} y2={end.y} stroke={t.colors.grid} />
             <text
               x={lbl.x}
               y={lbl.y + 4}
               textAnchor={anchor}
-              fill={t.ink}
+              fill={t.colors.textPrimary}
               fontSize={11.5}
               fontWeight={600}
             >
@@ -102,7 +101,7 @@ export const RadarChartView: FC<RadarChartViewProps> = ({
             return (
               <g key={`rleg-${si}`}>
                 <rect x={lx - 26} y={ly - 6} width={10} height={10} rx={2} fill={col} />
-                <text x={lx - 12} y={ly + 3} fill={t.ink} fontSize={11} fontWeight={600}>
+                <text x={lx - 12} y={ly + 3} fill={t.colors.textPrimary} fontSize={11} fontWeight={600}>
                   {s.label}
                 </text>
               </g>

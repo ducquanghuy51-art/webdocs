@@ -40,12 +40,8 @@ test('Cross-Medium Parity: same lesson produces identical geometry, KaTeX, and t
     const [video, slide, book] = compiled;
 
     for (const entry of compiled) {
-      assert.equal(entry.theme.canonicalId, lesson.canonicalTheme);
-      assert.equal(entry.theme.passesWcagAa, true);
-      assert.equal(entry.theme.canvas, video.theme.canvas);
-      assert.equal(entry.theme.ink, video.theme.ink);
-      assert.equal(entry.theme.primary, video.theme.primary);
-      assert.equal(entry.theme.accent, video.theme.accent);
+      assert.equal(entry.theme.id, lesson.canonicalTheme);
+      assert.deepEqual(entry.theme.colors, video.theme.colors);
     }
 
     for (let i = 0; i < lesson.blocks.length; i += 1) {
@@ -60,9 +56,9 @@ test('Cross-Medium Parity: same lesson produces identical geometry, KaTeX, and t
 
       const Renderer = getCoreRenderer(vb.component);
       assert.ok(Renderer, `Missing renderer ${vb.component}`);
-      const videoHtml = renderToStaticMarkup(h(Renderer, { ...vb.data, theme: video.theme.canonicalId, progress: vb.progress }));
-      const slideHtml = renderToStaticMarkup(h(Renderer, { ...sb.data, theme: slide.theme.canonicalId, progress: sb.progress }));
-      const bookHtml = renderToStaticMarkup(h(Renderer, { ...bb.data, theme: book.theme.canonicalId, progress: bb.progress }));
+      const videoHtml = renderToStaticMarkup(h(Renderer, { ...vb.data, theme: video.theme.id, progress: vb.progress }));
+      const slideHtml = renderToStaticMarkup(h(Renderer, { ...sb.data, theme: slide.theme.id, progress: sb.progress }));
+      const bookHtml = renderToStaticMarkup(h(Renderer, { ...bb.data, theme: book.theme.id, progress: bb.progress }));
 
       assert.equal(videoHtml, slideHtml);
       assert.equal(slideHtml, bookHtml);

@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookNumberLineProps = Omit<BaseNumberLineViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookNumberLine: FC<BookNumberLineProps> = ({ bookTheme, ...rest }) => {
-  return <BaseNumberLineView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseNumberLineView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

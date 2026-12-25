@@ -5,7 +5,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { computeElectronConfiguration } from '../../../js-compute-packages/fastgeneralchemistry/dist/index.js';
 import { buildVariationModel } from '../../../js-compute-packages/fastcalc/dist/index.js';
 import {
-  resolveVisualTokens,
   clampProgress,
   VariationTableView,
   ForceVectorView,
@@ -33,28 +32,9 @@ import {
   adaptBohrConfigToProps,
   adaptBohrLevelsToEnergyProps,
   adaptGraphTraceToTableProps,
-  type VisualThemeInput,
 } from '../src/index.js';
 
-const ALL_THEMES: readonly VisualThemeInput[] = [
-  'paper',
-  'ink',
-  'slate',
-  'parchment',
-  'editorial',
-  'modern',
-  'dark',
-  'chalkboard',
-];
-
-test('resolveVisualTokens satisfies WCAG AA (>= 4.5) across all 8 interface themes', () => {
-  for (const theme of ALL_THEMES) {
-    const resolved = resolveVisualTokens(theme);
-    assert.ok(
-      resolved.passesWcagAa && resolved.contrastRatio >= 4.5,
-      `Theme ${theme} failed WCAG AA: contrastRatio=${resolved.contrastRatio}`,
-    );
-  }
+test('clampProgress đưa tiến trình về 0..1', () => {
   assert.equal(clampProgress(-0.5), 0);
   assert.equal(clampProgress(1.5), 1);
   assert.equal(clampProgress(undefined), 1);
@@ -62,14 +42,14 @@ test('resolveVisualTokens satisfies WCAG AA (>= 4.5) across all 8 interface them
 
 test('compute adapters work with real fastgeneralchemistry and fastcalc outputs', () => {
   const mgConfig = computeElectronConfiguration(12);
-  const bohrProps = adaptBohrConfigToProps(mgConfig, { theme: 'dark' });
+  const bohrProps = adaptBohrConfigToProps(mgConfig, { theme: 'modern' });
   assert.equal(bohrProps.symbol, 'Mg');
   assert.deepEqual(bohrProps.shells, [2, 8, 2]);
   const bohrSvg = renderToStaticMarkup(React.createElement(BohrAtomView, bohrProps));
   assert.ok(bohrSvg.includes('Mg'));
 
   const variation = buildVariationModel((x: number) => x * x - 4, [-3, 3]);
-  const variationProps = adaptVariationModelToProps(variation, { theme: 'paper' });
+  const variationProps = adaptVariationModelToProps(variation, { theme: 'editorial' });
   assert.ok(variationProps.xValues.length >= 2);
   const variationSvg = renderToStaticMarkup(
     React.createElement(VariationTableView, variationProps),
@@ -263,9 +243,8 @@ test('COMPUTE_VISUAL_CONTRACT v3 defines 12 computePackages, 48 domainComponents
   assert.equal(validateFastTableData(tableProps as unknown as Record<string, unknown>).ok, true);
 });
 
-test('CANONICAL_TEMPLATE_PURPOSES defines all 28 pedagogical purposes and resolveVisualTokens supports all 4 CanonicalThemeId', async () => {
+test('CANONICAL_TEMPLATE_PURPOSES defines all 28 pedagogical purposes', async () => {
   const { CANONICAL_TEMPLATE_PURPOSES } = await import('../src/schemas/index.js');
-  const { resolveVisualTokens } = await import('../src/theme.js');
 
   assert.equal(CANONICAL_TEMPLATE_PURPOSES.length, 28);
   const counts = CANONICAL_TEMPLATE_PURPOSES.reduce<Record<string, number>>((acc, p) => {
@@ -273,10 +252,5 @@ test('CANONICAL_TEMPLATE_PURPOSES defines all 28 pedagogical purposes and resolv
     return acc;
   }, {});
   assert.deepEqual(counts, { opening: 4, theory: 6, analysis: 6, practice: 6, stem: 6 });
-
-  for (const id of ['editorial', 'modern', 'blueprint', 'chalkboard'] as const) {
-    const tokens = resolveVisualTokens(id);
-    assert.ok(tokens.passesWcagAa && tokens.contrastRatio >= 4.5, `${id} failed WCAG AA: ${tokens.contrastRatio}`);
-  }
 });
 

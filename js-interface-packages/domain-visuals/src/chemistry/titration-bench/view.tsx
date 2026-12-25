@@ -1,5 +1,5 @@
 import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { SvgFrame, fmtNum } from '../../svg-frame.js';
 import type { TitrationBenchViewProps } from './types.js';
@@ -11,7 +11,7 @@ export const TitrationBenchView: FC<TitrationBenchViewProps> = ({
   points,
   equivalencePoint,
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 520,
   height = 280,
@@ -21,7 +21,7 @@ export const TitrationBenchView: FC<TitrationBenchViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const arrowId = `${idPrefix ?? 'tb'}-arrow-${reactId}`;
@@ -40,17 +40,16 @@ export const TitrationBenchView: FC<TitrationBenchViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Titration curve"
       className={className}
-      medium={medium}
     >
       <defs>
         <marker id={arrowId} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.axis} />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.colors.axis} />
         </marker>
       </defs>
       {[0, 7, 14].map((ph) => (
@@ -60,29 +59,29 @@ export const TitrationBenchView: FC<TitrationBenchViewProps> = ({
             y1={toY(ph)}
             x2={width - padR}
             y2={toY(ph)}
-            stroke={ph === 7 ? t.muted : t.grid}
+            stroke={ph === 7 ? t.colors.textSecondary : t.colors.grid}
             strokeWidth={ph === 7 ? 1.2 : 1}
             strokeDasharray={ph === 7 ? '4 4' : '2 3'}
           />
-          <text x={padL - 8} y={toY(ph) + 4} textAnchor="end" fill={t.muted} fontSize={11} fontFamily={t.fontMono}>
+          <text x={padL - 8} y={toY(ph) + 4} textAnchor="end" fill={t.colors.textSecondary} fontSize={11} fontFamily={t.fonts.mono}>
             {ph}
           </text>
         </g>
       ))}
-      <line x1={padL} y1={height - padB} x2={padL} y2={padT - 10} stroke={t.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
-      <line x1={padL} y1={height - padB} x2={width - padR + 10} y2={height - padB} stroke={t.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
-      <text x={padL - 8} y={padT - 14} textAnchor="end" fill={t.axis} fontSize={11.5} fontWeight={700}>pH</text>
-      <text x={(padL + width - padR) / 2} y={height - 12} textAnchor="middle" fill={t.muted} fontSize={11.5}>V (mL)</text>
-      {d ? <path d={d} fill="none" stroke={t.primary} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" /> : null}
+      <line x1={padL} y1={height - padB} x2={padL} y2={padT - 10} stroke={t.colors.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
+      <line x1={padL} y1={height - padB} x2={width - padR + 10} y2={height - padB} stroke={t.colors.axis} strokeWidth={1.8} markerEnd={`url(#${arrowId})`} />
+      <text x={padL - 8} y={padT - 14} textAnchor="end" fill={t.colors.axis} fontSize={11.5} fontWeight={700}>pH</text>
+      <text x={(padL + width - padR) / 2} y={height - 12} textAnchor="middle" fill={t.colors.textSecondary} fontSize={11.5}>V (mL)</text>
+      {d ? <path d={d} fill="none" stroke={t.colors.accent} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" /> : null}
       {equivalencePoint && p > 0.3 ? (() => {
         const ex = toX(equivalencePoint.volumeMl);
         const ey = toY(equivalencePoint.ph);
         return (
           <g>
-            <line x1={ex} y1={ey} x2={ex} y2={height - padB} stroke={t.accent} strokeWidth={1.2} strokeDasharray="4 3" />
-            <line x1={padL} y1={ey} x2={ex} y2={ey} stroke={t.accent} strokeWidth={1.2} strokeDasharray="4 3" />
-            <circle cx={ex} cy={ey} r={5.5} fill={t.accent} stroke={t.canvas} strokeWidth={1.6} />
-            <text x={ex} y={height - padB + 15} textAnchor="middle" fill={t.accent} fontSize={10.5} fontWeight={700} fontFamily={t.fontMono}>
+            <line x1={ex} y1={ey} x2={ex} y2={height - padB} stroke={t.colors.highlight} strokeWidth={1.2} strokeDasharray="4 3" />
+            <line x1={padL} y1={ey} x2={ex} y2={ey} stroke={t.colors.highlight} strokeWidth={1.2} strokeDasharray="4 3" />
+            <circle cx={ex} cy={ey} r={5.5} fill={t.colors.highlight} stroke={t.colors.background} strokeWidth={1.6} />
+            <text x={ex} y={height - padB + 15} textAnchor="middle" fill={t.colors.highlight} fontSize={10.5} fontWeight={700} fontFamily={t.fonts.mono}>
               {fmtNum(equivalencePoint.volumeMl, 1)}
             </text>
             <SvgMathLabel
@@ -91,11 +90,11 @@ export const TitrationBenchView: FC<TitrationBenchViewProps> = ({
               text={equivalencePoint.label ?? `\\mathrm{EP}:\\;\\mathrm{pH}=${equivalencePoint.ph}`}
               textAnchor="start"
               dominantBaseline="middle"
-              fill={t.accent}
+              fill={t.colors.highlight}
               fontSize={11.5}
               fontWeight={700}
               latexMode={latexMode}
-              haloColor={t.canvas}
+              haloColor={t.colors.background}
             />
           </g>
         );

@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { SvgFrame } from '../../svg-frame.js';
 import { formatElectronConfigLatex } from '../shared/electron-config-latex.js';
@@ -14,7 +14,7 @@ export const BohrAtomView: FC<BohrAtomViewProps> = ({
   shells,
   condensedNotation,
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 360,
   height = 360,
@@ -23,7 +23,7 @@ export const BohrAtomView: FC<BohrAtomViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
 
   const topPad = title ? 40 : 14;
@@ -37,19 +37,18 @@ export const BohrAtomView: FC<BohrAtomViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel={`Bohr atom ${symbol}`}
       className={className}
-      medium={medium}
     >
-      <circle cx={cx} cy={cy} r={24} fill={t.primary} />
-      <text x={cx} y={cy - 2} textAnchor="middle" dominantBaseline="middle" fill={t.canvas} fontSize={15} fontWeight={700}>
+      <circle cx={cx} cy={cy} r={24} fill={t.colors.accent} />
+      <text x={cx} y={cy - 2} textAnchor="middle" dominantBaseline="middle" fill={t.colors.textOnAccent} fontSize={15} fontWeight={700}>
         {symbol}
       </text>
-      <text x={cx} y={cy + 13} textAnchor="middle" fill={t.canvas} fontSize={9.5} fontWeight={600}>
+      <text x={cx} y={cy + 13} textAnchor="middle" fill={t.colors.textOnAccent} fontSize={9.5} fontWeight={600}>
         Z={atomicNumber}
       </text>
 
@@ -58,7 +57,7 @@ export const BohrAtomView: FC<BohrAtomViewProps> = ({
         const visibleElectrons = Math.round(electrons * p);
         return (
           <g key={`shell-${sIdx}`}>
-            <circle cx={cx} cy={cy} r={r} fill="none" stroke={t.grid} strokeWidth={1.6} />
+            <circle cx={cx} cy={cy} r={r} fill="none" stroke={t.colors.grid} strokeWidth={1.6} />
             {Array.from({ length: visibleElectrons }, (_, eIdx) => {
               const angle = (2 * Math.PI * eIdx) / Math.max(1, electrons) - Math.PI / 2;
               const ex = cx + Math.cos(angle) * r;
@@ -69,8 +68,8 @@ export const BohrAtomView: FC<BohrAtomViewProps> = ({
                   cx={ex}
                   cy={ey}
                   r={4.5}
-                  fill={t.accent}
-                  stroke={t.canvas}
+                  fill={t.colors.highlight}
+                  stroke={t.colors.background}
                   strokeWidth={1.2}
                 />
               );
@@ -84,7 +83,7 @@ export const BohrAtomView: FC<BohrAtomViewProps> = ({
           x={cx}
           y={height - 16}
           text={formatElectronConfigLatex(condensedNotation)}
-          fill={t.muted}
+          fill={t.colors.textSecondary}
           fontSize={12.5}
           fontWeight={600}
           dominantBaseline="middle"
