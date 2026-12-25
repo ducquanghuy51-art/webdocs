@@ -91,7 +91,7 @@ const ThptOxyzScene: React.FC = () => {
   return (
     <SplitFrame
       ratio={[1.2, 1]}
-      left={
+      primary={
         <Fade inFrames={12}>
           <GeometryCanvas
             entities={model.bounds}
@@ -115,7 +115,7 @@ const ThptOxyzScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      right={
+      secondary={
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={22} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>

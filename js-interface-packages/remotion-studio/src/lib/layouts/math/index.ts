@@ -3,6 +3,7 @@ export {
   computeLayoutScale,
   computeOpticalCenterOffsetPx,
   computeSplitLayoutMetrics,
+  computeStageType,
   computeTitleMeasurePx,
   deriveLayoutOrientation,
   resolveBentoGridLayout,
@@ -16,5 +17,7 @@ export type {
   ResolvedBentoItemSpan,
   SplitLayoutInput,
   SplitLayoutMetrics,
+  SplitPaneOrder,
   SplitVerticalSizing,
+  StageType,
 } from './layoutMath';

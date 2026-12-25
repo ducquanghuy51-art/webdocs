@@ -1,7 +1,7 @@
 import { CANONICAL_TEMPLATE_SAMPLES } from "@webdocs/domain-visuals/templates";
 import { BookAnnotatedEquation, BookRichMathText } from "../../../primitives/typography/index.ts";
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookPropertyAxiomItem {
@@ -22,15 +22,12 @@ export function BookPropertyAxiomsSection(props: BookPropertyAxiomsSectionProps)
   const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
   const items = props.items;
   return (
-    <BookSectionScaffold
-      purpose="property-axioms"
-      groupTag={SAMPLE.groupTag}
-      archetype="theorem"
-      defaultEyebrow={SAMPLE.defaultEyebrow}
-      defaultTitle={props.systemName ?? SAMPLE.defaultTitle}
-      title={title}
+    <BookTemplateFrame
+      id="property-axioms"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? SAMPLE.defaultEyebrow}
+      title={title ?? props.systemName ?? SAMPLE.defaultTitle}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -68,6 +65,6 @@ export function BookPropertyAxiomsSection(props: BookPropertyAxiomsSectionProps)
         />
       )}
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

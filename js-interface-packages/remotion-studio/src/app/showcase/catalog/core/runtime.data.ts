@@ -107,13 +107,13 @@ export const Example = () => (
     usageCode: `import {VideoThemeProvider} from '@lib/core';
 import {VideoStageLayout} from '@lib/video';
 import {
-  CalloutBox,
+  VideoCallout,
 } from '@lib/primitives';
 
 export const Example = () => (
   <VideoThemeProvider theme="editorial">
     <VideoStageLayout padding={80}>
-      <CalloutBox label="Editorial Paper">Uses ivory background and crisp layout tokens.</CalloutBox>
+      <VideoCallout title="Editorial Paper">Uses ivory background and crisp layout tokens.</VideoCallout>
     </VideoStageLayout>
   </VideoThemeProvider>
 );`,

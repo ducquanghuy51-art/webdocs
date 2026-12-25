@@ -6,398 +6,565 @@ export const LAYOUTS_FRAMES_ITEMS: readonly RawShowcaseItem[] = [
   {
     id: 'general-split-frame',
     order: 570,
-  libraryId: 'general',
-  libraryLabel: 'General Presentation',
-  packageName: '@lib/general',
-  name: 'SplitFrame',
-  filePath: 'src/lib/layouts/split/SplitFrame.tsx',
-  summary: 'Adaptive two-pane frame v2 with header/footer slots, hairline/gradient dividers, pane surfaces (none/subtle/card/glass), portraitRatio, swapOnPortrait, and intrinsic vertical stacking.',
-  durationInFrames: 60,
-  fps: 30,
-  width: 1920,
-  height: 1080,
-  supportsMultiAspect: true,
-  loadDemo: () => demos().then((m) => m.SplitFrameDemo),
-  usageCode: `import {
-  VideoStageLayout,
-} from '@lib/video';
-import {
-  SplitFrame,
-} from '@lib/general';
-import {
-  VideoStepBadge,
-} from '@lib/video';
+    libraryId: 'general',
+    libraryLabel: 'General Presentation',
+    packageName: '@lib/general',
+    name: 'SplitFrame',
+    filePath: 'src/lib/layouts/split/SplitFrame.tsx',
+    summary: 'Hai vùng cạnh nhau, có phần đầu và phần chân. Khổ dọc tự xếp chồng.',
+    durationInFrames: 90,
+    fps: 30,
+    width: 1920,
+    height: 1080,
+    supportsMultiAspect: true,
+    loadDemo: () => demos().then((m) => m.SplitFrameDemo),
+    usageCode: `import {SplitFrame} from '@lib/general';
+import {Latex} from '@lib/primitives';
+import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
-  <VideoStageLayout safeArea="social-vertical">
+  <VideoStageLayout safeArea="broadcast-action">
     <SplitFrame
-      ratio={[1.2,
-  1]}
-      divider="gradient"
-      paneSurface="glass"
-      verticalAlign="stretch"
-      animatePanes
-      respectSafeArea
-      header={<VideoStepBadge step={1} label="Trực quan & Công thức" />}
-      left={<VisualContent />}
-      right={<FormulaContent />}
+      header="Diện tích dưới đường cong"
+      ratio={[1.3, 1]}
+      divider="hairline"
+      primary={<Latex latex="\\int_0^2 x^2\\,dx = \\frac{8}{3}" fontSize={96} />}
+      secondary={<p>Tích phân đo phần diện tích giữa đồ thị và trục hoành.</p>}
     />
   </VideoStageLayout>
 );`,
-  props: [
-      {name: 'left',
-  type: 'ReactNode',
-  defaultValue: 'required',
-  description: 'Primary visual or graph pane.'},
-  {name: 'right',
-  type: 'ReactNode',
-  defaultValue: 'required',
-  description: 'Explanation or formula pane.'},
-  {name: 'header / footer',
-  type: 'ReactNode',
-  defaultValue: 'undefined',
-  description: 'Shared header and footer strips spanning both panes.'},
-  {name: 'ratio',
-  type: '[number, number]',
-  defaultValue: '[1.3, 1]',
-  description: 'Horizontal flex ratio between left and right panes.'},
-  {name: 'portraitRatio',
-  type: '[number, number]',
-  defaultValue: 'undefined (intrinsic)',
-  description: 'Optional height ratio when stacked on 9:16 portrait.'},
-  {name: 'swapOnPortrait',
-  type: 'boolean',
-  defaultValue: 'false',
-  description: 'Swaps pane order vertically on portrait stages.'},
-  {name: 'divider',
-  type: "'none' | 'hairline' | 'gradient'",
-  defaultValue: "'none'",
-  description: 'Divider rendered between the two panes.'},
-  {name: 'paneSurface',
-  type: "'none' | 'subtle' | 'card' | 'glass'",
-  defaultValue: "'none'",
-  description: 'Container surface wrapping each pane.'},
-  {name: 'verticalAlign',
-  type: "'center' | 'start' | 'stretch'",
-  defaultValue: "'center'",
-  description: 'Cross-axis alignment across row panes.'},
-  {name: 'animatePanes',
-  type: 'boolean',
-  defaultValue: 'false',
-  description: 'Staggers MaskedRise + Fade across panes.'},
-  {name: 'direction',
-  type: "'row' | 'column'",
-  defaultValue: 'auto (stage.orientation)',
-  description: 'Optional explicit stack direction override.'},
-  {name: 'respectSafeArea',
-  type: 'boolean',
-  defaultValue: 'false',
-  description: 'Adds StageContext safeInsets around outer padding.'},
-  {name: 'gap / padding',
-  type: 'number',
-  defaultValue: '64 / 80 (36 / 42 portrait)',
-  description: 'Pane spacing and outer padding in pixels.'},
-  ],
+    props: [
+      {
+        name: 'primary / secondary',
+        type: 'ReactNode',
+        defaultValue: 'bắt buộc',
+        description: 'Vùng chính và vùng phụ.',
+      },
+      {
+        name: 'ratio',
+        type: '[number, number]',
+        defaultValue: '[1.3, 1]',
+        description: 'Phần chia bề rộng của hai vùng.',
+      },
+      {
+        name: 'gap',
+        type: '4 | 8 | 12 | 16 | 24 | 32 | 48 | 64',
+        defaultValue: '48 (khổ dọc: 32)',
+        description: 'Khoảng cách giữa hai vùng, theo thang chung.',
+      },
+      {
+        name: 'header / footer',
+        type: 'ReactNode',
+        defaultValue: 'không có',
+        description: 'Phần đầu và phần chân chung cho hai vùng.',
+      },
+      {
+        name: 'portraitRatio',
+        type: '[number, number]',
+        defaultValue: 'theo nội dung',
+        description: 'Phần chia chiều cao khi xếp chồng.',
+      },
+      {
+        name: 'direction',
+        type: "'row' | 'column'",
+        defaultValue: 'theo khổ hình',
+        description: 'Ép hướng xếp.',
+      },
+      {
+        name: 'swapOnPortrait',
+        type: 'boolean',
+        defaultValue: 'false',
+        description: 'Khi xếp chồng, đưa vùng phụ lên trước.',
+      },
+      {
+        name: 'divider',
+        type: "'none' | 'hairline' | 'gradient'",
+        defaultValue: "'none'",
+        description: 'Vạch ngăn giữa hai vùng.',
+      },
+      {
+        name: 'paneSurface',
+        type: "'none' | 'subtle' | 'card' | 'glass' | 'outline'",
+        defaultValue: "'none'",
+        description: 'Bề mặt tách mỗi vùng khỏi nền.',
+      },
+      {
+        name: 'verticalAlign',
+        type: "'center' | 'start' | 'stretch'",
+        defaultValue: "'center'",
+        description: 'Căn dọc hai vùng khi đặt cạnh nhau.',
+      },
+      {
+        name: 'primaryAlign / secondaryAlign',
+        type: "'center' | 'start' | 'end'",
+        defaultValue: "'center' / 'start'",
+        description: 'Căn ngang trong từng vùng.',
+      },
+      {
+        name: 'animate / staggerFrames',
+        type: 'boolean / number',
+        defaultValue: 'false / 6',
+        description: 'Cho hai vùng vào lệch nhau.',
+      },
+      {
+        name: 'density',
+        type: "'spacious' | 'standard' | 'dense'",
+        defaultValue: "'standard'",
+        description: 'Nhân thêm lên khoảng cách của theme.',
+      },
+      {
+        name: 'padding',
+        type: 'number',
+        defaultValue: 'theo thang của theme',
+        description: 'Lề ngoài tính bằng px, cộng vào vùng an toàn.',
+      },
+      {
+        name: 'respectSafeArea',
+        type: 'boolean',
+        defaultValue: 'theo VideoStageLayout',
+        description: 'Tránh vùng bị giao diện mạng xã hội che.',
+      },
+      {
+        name: 'delayFrames / durationFrames',
+        type: 'number',
+        defaultValue: '0 / 18',
+        description: 'Thời điểm và độ dài chuyển động vào.',
+      },
+    ],
   },
   {
     id: 'general-slide-frame',
     order: 580,
-  libraryId: 'general',
-  libraryLabel: 'General Presentation',
-  packageName: '@lib/general',
-  name: 'VideoFrame',
-  filePath: 'src/lib/layouts/shell/VideoFrame.tsx',
-  summary: 'Master presentation slide container integrating CompositeBackdrop, structured header (step badge, kicker, title, slide counter), flexible body, and bottom progress bar.',
-  durationInFrames: 90,
-  fps: 30,
-  width: 1920,
-  height: 1080,
-  supportsMultiAspect: true,
-  loadDemo: () => demos().then((m) => m.SlideFrameDemo),
-  usageCode: `import {
-  Latex,
-} from '@lib/primitives';
-import {
-  VideoSafeAreaBox,
-  VideoStageLayout,
-} from '@lib/video';
-import {
-  VideoFrame,
-} from '@lib/general';
+    libraryId: 'general',
+    libraryLabel: 'General Presentation',
+    packageName: '@lib/general',
+    name: 'VideoFrame',
+    filePath: 'src/lib/layouts/shell/VideoFrame.tsx',
+    summary: 'Khung ngoài của một cảnh: phần đầu, nội dung, phần chân, số cảnh và thanh tiến độ.',
+    durationInFrames: 90,
+    fps: 30,
+    width: 1920,
+    height: 1080,
+    supportsMultiAspect: true,
+    loadDemo: () => demos().then((m) => m.VideoFrameDemo),
+    usageCode: `import {VideoFrame} from '@lib/general';
+import {Latex} from '@lib/primitives';
+import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout safeArea="broadcast-action">
     <VideoFrame
-      kicker="PHẦN 2 · GIẢI TÍCH"
-      title="Định lý Cơ bản của Giải tích"
-      step={2}
+      header="Định lý cơ bản của giải tích"
+      footer="Toán 12"
       slideNumber={2}
       totalSlides={6}
-      showProgressBar
-      backdropPreset="topographic-zen"
-      footerLeft="Toán 12 · Tích phân"
+      contentAlign="center"
     >
-      <Latex latex="\\int_a^b f(x)\\,
-  dx = F(b) - F(a)" fontSize={48} />
+      <Latex latex="\\int_a^b f(x)\\,dx = F(b) - F(a)" fontSize={96} />
     </VideoFrame>
   </VideoStageLayout>
 );`,
-  props: [
-      {name: 'kicker / title / subtitle',
-  type: 'ReactNode',
-  defaultValue: 'undefined',
-  description: 'Header eyebrow, main heading, and secondary description.'},
-  {name: 'step',
-  type: 'string | number',
-  defaultValue: 'undefined',
-  description: 'Optional step number badge anchored left of the header.'},
-  {name: 'slideNumber / totalSlides',
-  type: 'number',
-  defaultValue: 'undefined',
-  description: 'Displays formatted counter pill and computes bottom progress bar.'},
-  {name: 'showProgressBar',
-  type: 'boolean',
-  defaultValue: 'auto (when slideNumber & totalSlides set)',
-  description: 'Shows bottom completion progress bar.'},
-  {name: 'backdropPreset',
-  type: 'BackdropStagePreset',
-  defaultValue: 'undefined',
-  description: 'Optional CompositeBackdrop preset rendered beneath the slide.'},
-  {name: 'contentAlign',
-  type: "'center' | 'start' | 'stretch'",
-  defaultValue: "'stretch'",
-  description: 'Alignment of the flex body zone.'},
-  {name: 'footerLeft / footerRight',
-  type: 'ReactNode',
-  defaultValue: 'undefined',
-  description: 'Footer metadata slots above the progress bar.'},
-  {name: 'respectSafeArea',
-  type: 'boolean',
-  defaultValue: 'true',
-  description: 'Wraps layout inside VideoSafeAreaBox honoring StageContext safeInsets.'},
-  ],
+    props: [
+      {
+        name: 'header / footer',
+        type: 'ReactNode',
+        defaultValue: 'không có',
+        description: 'Phần đầu và phần chân. Chữ thuần ở phần đầu nhận kiểu tiêu đề của theme.',
+      },
+      {
+        name: 'children',
+        type: 'ReactNode',
+        defaultValue: 'bắt buộc',
+        description: 'Nội dung của cảnh.',
+      },
+      {
+        name: 'gap',
+        type: '4 | 8 | 12 | 16 | 24 | 32 | 48 | 64',
+        defaultValue: '32',
+        description: 'Khoảng cách giữa ba phần, theo thang chung.',
+      },
+      {
+        name: 'step',
+        type: 'string | number',
+        defaultValue: 'không có',
+        description: 'Số bước, đặt trước phần đầu.',
+      },
+      {
+        name: 'slideNumber / totalSlides',
+        type: 'number',
+        defaultValue: 'không có',
+        description: 'Số thứ tự cảnh ở phần chân.',
+      },
+      {
+        name: 'showProgressBar',
+        type: 'boolean',
+        defaultValue: 'hiện khi có số cảnh',
+        description: 'Thanh tiến độ ở đáy.',
+      },
+      {
+        name: 'backdropPreset / backdropQuietCenter',
+        type: 'BackdropStagePreset / BackdropQuietLevel',
+        defaultValue: "không có / 'subtle'",
+        description: 'Nền chuyển động và mức làm dịu ở giữa.',
+      },
+      {
+        name: 'contentAlign',
+        type: "'center' | 'start' | 'stretch'",
+        defaultValue: "'stretch'",
+        description: 'Căn nội dung trong phần còn lại của khung.',
+      },
+      {
+        name: 'animate',
+        type: 'boolean',
+        defaultValue: 'true',
+        description: 'Cho phần đầu hiện dần.',
+      },
+      {
+        name: 'density',
+        type: "'spacious' | 'standard' | 'dense'",
+        defaultValue: "'standard'",
+        description: 'Nhân thêm lên khoảng cách của theme.',
+      },
+      {
+        name: 'padding',
+        type: 'number',
+        defaultValue: 'theo thang của theme',
+        description: 'Lề ngoài tính bằng px, cộng vào vùng an toàn.',
+      },
+      {
+        name: 'respectSafeArea',
+        type: 'boolean',
+        defaultValue: 'theo VideoStageLayout',
+        description: 'Tránh vùng bị giao diện mạng xã hội che.',
+      },
+      {
+        name: 'delayFrames / durationFrames',
+        type: 'number',
+        defaultValue: '0 / 18',
+        description: 'Thời điểm và độ dài chuyển động vào.',
+      },
+    ],
   },
   {
     id: 'general-bento-grid-frame',
     order: 590,
-  libraryId: 'general',
-  libraryLabel: 'General Presentation',
-  packageName: '@lib/general',
-  name: 'BentoGridFrame',
-  filePath: 'src/lib/layouts/grid/BentoGridFrame.tsx',
-  summary: 'Asymmetric modular Bento grid supporting colSpan/rowSpan, card/glass/muted/outline surfaces, automatic 3→2→1 portrait reflow, and bounded staggered ScalePop reveal.',
-  durationInFrames: 90,
-  fps: 30,
-  width: 1920,
-  height: 1080,
-  supportsMultiAspect: true,
-  loadDemo: () => demos().then((m) => m.BentoGridFrameDemo),
-  usageCode: `import {
-  Latex,
-} from '@lib/primitives';
-import {
-  VideoStageLayout,
-} from '@lib/video';
-import {
-  BentoGridFrame,
-} from '@lib/general';
+    libraryId: 'general',
+    libraryLabel: 'General Presentation',
+    packageName: '@lib/general',
+    name: 'BentoGridFrame',
+    filePath: 'src/lib/layouts/grid/BentoGridFrame.tsx',
+    summary: 'Lưới nhiều ô, các hàng cao bằng nhau. Khổ vuông còn tối đa hai cột, khổ dọc còn một cột.',
+    durationInFrames: 90,
+    fps: 30,
+    width: 1920,
+    height: 1080,
+    supportsMultiAspect: true,
+    loadDemo: () => demos().then((m) => m.BentoGridFrameDemo),
+    usageCode: `import {BentoGridFrame} from '@lib/general';
+import {Latex} from '@lib/primitives';
+import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
-  <VideoStageLayout safeArea="broadcast-action" padding={48}>
+  <VideoStageLayout safeArea="broadcast-action">
     <BentoGridFrame
-      columns={3}
-      defaultSurface="glass"
+      header="Hai nguyên hàm cần nhớ"
+      columns={2}
       items={[
-        {
-          id: 'main',
-  colSpan: 2,
-  eyebrow: 'ĐỊNH LÝ',
-  title: 'Tổng Riemann',
-  content: <Latex latex="\\int_a^b f(x)\\,
-  dx" fontSize={40} />,
-  },
-  {
-          id: 'rule',
-  eyebrow: 'LŨY THỪA',
-  title: 'Hàm đa thức',
-  surface: 'card',
-  content: <Latex latex="\\int x^n\\,
-  dx = \\frac{x^{n+1}}{n+1}+C" fontSize={28} />,
-  },
-  ]}
+        {id: 'exp', title: 'Hàm mũ', content: <Latex latex="\\int e^x\\,dx = e^x + C" fontSize={56} />},
+        {id: 'sin', title: 'Hàm sin', content: <Latex latex="\\int \\sin x\\,dx = -\\cos x + C" fontSize={56} />},
+      ]}
     />
   </VideoStageLayout>
 );`,
-  props: [
-      {name: 'items',
-  type: 'BentoItem[]',
-  defaultValue: 'required',
-  description: 'Array of Bento cells with id, colSpan, rowSpan, surface, eyebrow, badge, title, content, and footer.'},
-  {name: 'columns',
-  type: 'number',
-  defaultValue: '3',
-  description: 'Landscape grid columns (1..4); clamps to <= 2 on square stages.'},
-  {name: 'portraitColumns',
-  type: '1 | 2',
-  defaultValue: '1',
-  description: 'Grid columns when automatically reflowed onto 9:16 portrait stages.'},
-  {name: 'defaultSurface',
-  type: "'card' | 'glass' | 'muted' | 'outline'",
-  defaultValue: "'card'",
-  description: 'Default surface style for items without explicit surface.'},
-  {name: 'animateItems',
-  type: 'boolean',
-  defaultValue: 'true',
-  description: 'Staggers ScalePop entrance cleanly within maxStaggerWindowFrames.'},
-  {name: 'staggerFrames / maxStaggerWindowFrames',
-  type: 'number',
-  defaultValue: '5 / 24',
-  description: 'Per-card stagger and bounded total stagger window in frames.'},
-  {name: 'respectSafeArea',
-  type: 'boolean',
-  defaultValue: 'false',
-  description: 'Adds StageContext safeInsets when rendered standalone outside VideoFrame.'},
-  ],
+    props: [
+      {
+        name: 'items',
+        type: 'GridLayoutItem[]',
+        defaultValue: 'bắt buộc',
+        description: 'Các ô: id, eyebrow, title, badge, content, footer, colSpan, rowSpan.',
+      },
+      {
+        name: 'columns / portraitColumns',
+        type: 'number / 1 | 2',
+        defaultValue: '3 / 1',
+        description: 'Số cột ở khổ ngang và khổ dọc.',
+      },
+      {
+        name: 'gap',
+        type: '4 | 8 | 12 | 16 | 24 | 32 | 48 | 64',
+        defaultValue: '24',
+        description: 'Khoảng cách giữa các ô, theo thang chung.',
+      },
+      {
+        name: 'header',
+        type: 'ReactNode',
+        defaultValue: 'không có',
+        description: 'Phần đầu phía trên lưới.',
+      },
+      {
+        name: 'itemSurface',
+        type: "'none' | 'subtle' | 'card' | 'glass' | 'outline' hoặc bảng theo id",
+        defaultValue: "'card'",
+        description: 'Bề mặt chung cho mọi ô, hoặc riêng từng ô.',
+      },
+      {
+        name: 'staggerFrames / maxStaggerWindowFrames',
+        type: 'number',
+        defaultValue: '4 / 24',
+        description: 'Độ lệch giữa các ô và giới hạn tổng độ lệch.',
+      },
+      {
+        name: 'animate',
+        type: 'boolean',
+        defaultValue: 'true',
+        description: 'Cho các ô hiện lần lượt.',
+      },
+      {
+        name: 'density',
+        type: "'spacious' | 'standard' | 'dense'",
+        defaultValue: "'standard'",
+        description: 'Nhân thêm lên khoảng cách của theme.',
+      },
+      {
+        name: 'padding',
+        type: 'number',
+        defaultValue: 'theo thang của theme',
+        description: 'Lề ngoài tính bằng px, cộng vào vùng an toàn.',
+      },
+      {
+        name: 'respectSafeArea',
+        type: 'boolean',
+        defaultValue: 'theo VideoStageLayout',
+        description: 'Tránh vùng bị giao diện mạng xã hội che.',
+      },
+      {
+        name: 'delayFrames / durationFrames',
+        type: 'number',
+        defaultValue: '0 / 18',
+        description: 'Thời điểm và độ dài chuyển động vào.',
+      },
+    ],
   },
   {
     id: 'general-comparison-frame',
     order: 600,
-  libraryId: 'general',
-  libraryLabel: 'General Presentation',
-  packageName: '@lib/general',
-  name: 'ComparisonFrame',
-  filePath: 'src/lib/layouts/comparison/ComparisonFrame.tsx',
-  summary: '2–3 column semantic contrast frame with themed badges (neutral/accent/positive/negative/warning), center connector (VS / arrow / neq) that flips vertically on 9:16, and staggered reveal.',
-  durationInFrames: 90,
-  fps: 30,
-  width: 1920,
-  height: 1080,
-  supportsMultiAspect: true,
-  loadDemo: () => demos().then((m) => m.ComparisonFrameDemo),
-  usageCode: `import {
-  Latex,
-} from '@lib/primitives';
-import {
-  VideoStageLayout,
-} from '@lib/video';
-import {
-  ComparisonFrame,
-} from '@lib/general';
+    libraryId: 'general',
+    libraryLabel: 'General Presentation',
+    packageName: '@lib/general',
+    name: 'ComparisonFrame',
+    filePath: 'src/lib/layouts/comparison/ComparisonFrame.tsx',
+    summary: 'Đặt hai hay nhiều phương án cạnh nhau rồi kết luận. Khổ dọc xếp chồng.',
+    durationInFrames: 90,
+    fps: 30,
+    width: 1920,
+    height: 1080,
+    supportsMultiAspect: true,
+    loadDemo: () => demos().then((m) => m.ComparisonFrameDemo),
+    usageCode: `import {ComparisonFrame} from '@lib/general';
+import {Latex} from '@lib/primitives';
+import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
-  <VideoStageLayout safeArea="broadcast-action" padding={48}>
+  <VideoStageLayout safeArea="broadcast-action">
     <ComparisonFrame
-      connector="vs"
-      surface="glass"
-      columns={[
-        {
-          id: 'a',
-  badge: 'CÁCH 1',
-  title: 'Xấp xỉ Riemann',
-  tone: 'warning',
-  content: <Latex latex="\\sum f(x_i^*)\\Delta x" fontSize={32} />,
-  },
-  {
-          id: 'b',
-  badge: 'CÁCH 2',
-  title: 'Newton – Leibniz',
-  tone: 'positive',
-  content: <Latex latex="F(b) - F(a)" fontSize={32} />,
-  },
-  ]}
+      left={{
+        badge: 'Gần đúng',
+        tone: 'warning',
+        title: 'Chia thành hình chữ nhật',
+        content: <Latex latex="\\sum f(x_i)\\,\\Delta x" fontSize={64} />,
+      }}
+      right={{
+        badge: 'Chính xác',
+        tone: 'success',
+        title: 'Dùng nguyên hàm',
+        content: <Latex latex="F(b) - F(a)" fontSize={64} />,
+      }}
+      verdict="Khi tìm được nguyên hàm, hãy dùng cách thứ hai."
     />
   </VideoStageLayout>
 );`,
-  props: [
-      {name: 'columns',
-  type: 'ComparisonColumn[]',
-  defaultValue: 'required',
-  description: '2–3 comparison columns with id, badge, title, tone, content, and summary.'},
-  {name: 'connector',
-  type: "'vs' | 'arrow' | 'neq' | 'line' | 'none'",
-  defaultValue: "'vs'",
-  description: 'Center motif bridging columns (rotates vertically on 9:16).'},
-  {name: 'surface',
-  type: "'card' | 'glass' | 'subtle'",
-  defaultValue: "'card'",
-  description: 'Container surface across columns.'},
-  {name: 'header / footer',
-  type: 'ReactNode',
-  defaultValue: 'undefined',
-  description: 'Shared header and footer strips above/below columns.'},
-  {name: 'animateColumns',
-  type: 'boolean',
-  defaultValue: 'true',
-  description: 'Staggers MaskedRise + Fade and connector ScalePop.'},
-  {name: 'respectSafeArea',
-  type: 'boolean',
-  defaultValue: 'false',
-  description: 'Adds StageContext safeInsets when rendered standalone.'},
-  ],
+    props: [
+      {
+        name: 'left / right',
+        type: 'ComparisonSide',
+        defaultValue: 'bắt buộc',
+        description: 'Hai phương án: badge, tone, title, subtitle, content, summary.',
+      },
+      {
+        name: 'others',
+        type: 'ComparisonSide[]',
+        defaultValue: '[]',
+        description: 'Phương án thứ ba trở đi, đặt sau right.',
+      },
+      {
+        name: 'verdict',
+        type: 'ReactNode',
+        defaultValue: 'không có',
+        description: 'Kết luận dưới các phương án.',
+      },
+      {
+        name: 'gap',
+        type: '4 | 8 | 12 | 16 | 24 | 32 | 48 | 64',
+        defaultValue: '24',
+        description: 'Khoảng cách giữa các phương án, theo thang chung.',
+      },
+      {
+        name: 'header',
+        type: 'ReactNode',
+        defaultValue: 'không có',
+        description: 'Phần đầu phía trên.',
+      },
+      {
+        name: 'connector',
+        type: "'vs' | 'arrow' | 'neq' | 'line' | 'none'",
+        defaultValue: "'vs'",
+        description: 'Ký hiệu giữa hai phương án kề nhau.',
+      },
+      {
+        name: 'columnSurface',
+        type: "'none' | 'subtle' | 'card' | 'glass' | 'outline'",
+        defaultValue: "'card'",
+        description: 'Bề mặt của mỗi phương án.',
+      },
+      {
+        name: 'animate / staggerFrames',
+        type: 'boolean / number',
+        defaultValue: 'true / 8',
+        description: 'Cho các phương án hiện lần lượt.',
+      },
+      {
+        name: 'density',
+        type: "'spacious' | 'standard' | 'dense'",
+        defaultValue: "'standard'",
+        description: 'Nhân thêm lên khoảng cách của theme.',
+      },
+      {
+        name: 'padding',
+        type: 'number',
+        defaultValue: 'theo thang của theme',
+        description: 'Lề ngoài tính bằng px, cộng vào vùng an toàn.',
+      },
+      {
+        name: 'respectSafeArea',
+        type: 'boolean',
+        defaultValue: 'theo VideoStageLayout',
+        description: 'Tránh vùng bị giao diện mạng xã hội che.',
+      },
+      {
+        name: 'delayFrames / durationFrames',
+        type: 'number',
+        defaultValue: '0 / 18',
+        description: 'Thời điểm và độ dài chuyển động vào.',
+      },
+    ],
   },
   {
     id: 'general-focus-inset-frame',
     order: 610,
-  libraryId: 'general',
-  libraryLabel: 'General Presentation',
-  packageName: '@lib/general',
-  name: 'FocusInsetFrame',
-  filePath: 'src/lib/layouts/focus/FocusInsetFrame.tsx',
-  summary: 'Dual-mode focus layout: Tufte 70/30 marginalia rail (stacks cleanly on 9:16) OR full-bleed 100% primary stage with safe-inset-aware corner PiP GlassSurface overlay.',
-  durationInFrames: 90,
-  fps: 30,
-  width: 1920,
-  height: 1080,
-  supportsMultiAspect: true,
-  loadDemo: () => demos().then((m) => m.FocusInsetFrameDemo),
-  usageCode: `import {
-  Latex,
-} from '@lib/primitives';
-import {
-  VideoStageLayout,
-} from '@lib/video';
-import {
-  FocusInsetFrame,
-} from '@lib/general';
+    libraryId: 'general',
+    libraryLabel: 'General Presentation',
+    packageName: '@lib/general',
+    name: 'FocusInsetFrame',
+    filePath: 'src/lib/layouts/focus/FocusInsetFrame.tsx',
+    summary: 'Một tâm điểm lớn, phần bên lùi lại ở lề hoặc nổi trong góc hình.',
+    durationInFrames: 90,
+    fps: 30,
+    width: 1920,
+    height: 1080,
+    supportsMultiAspect: true,
+    loadDemo: () => demos().then((m) => m.FocusInsetFrameDemo),
+    usageCode: `import {FocusInsetFrame} from '@lib/general';
+import {Latex} from '@lib/primitives';
+import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
-  <VideoStageLayout safeArea="social-vertical">
+  <VideoStageLayout safeArea="broadcast-action">
     <FocusInsetFrame
-      mode="pip"
-      pipCorner="bottom-right"
-      insetSurface="glass"
-      insetTitle="Công thức"
-      primary={<MainDiagram />}
-      inset={<Latex latex="\\int_0^2 x^2\\,
-  dx = \\frac{8}{3}" fontSize={28} />}
+      focus={<Latex latex="E = mc^2" mathStyle="display" fontSize={160} />}
+      asideTitle="Ký hiệu"
+      aside={<p>c là tốc độ ánh sáng trong chân không.</p>}
     />
   </VideoStageLayout>
 );`,
-  props: [
-      {name: 'primary / inset',
-  type: 'ReactNode',
-  defaultValue: 'required',
-  description: 'Primary full-stage visual and secondary rail / PiP inset content.'},
-  {name: 'mode',
-  type: "'marginalia' | 'pip'",
-  defaultValue: "'marginalia'",
-  description: '70/30 Tufte rail or 100% primary + floating corner PiP overlay.'},
-  {name: 'marginaliaSide / marginaliaRatio',
-  type: "'left' | 'right' / number",
-  defaultValue: "'right' / 0.30",
-  description: 'Side and width fraction (0.22..0.42) in marginalia mode.'},
-  {name: 'pipCorner / pipWidthPct / pipMarginPx',
-  type: 'corner / number / number',
-  defaultValue: "'bottom-right' / auto / 28",
-  description: 'Corner anchor, width %, and margin added to StageContext safeInsets in pip mode.'},
-  {name: 'insetSurface',
-  type: "'glass' | 'card' | 'subtle'",
-  defaultValue: "'glass' (pip) / 'card' (marginalia)",
-  description: 'Visual container surface for the inset slot.'},
-  {name: 'respectSafeArea',
-  type: 'boolean',
-  defaultValue: 'true',
-  description: 'Keeps PiP and marginalia clear of StageContext safeInsets (e.g. social-vertical bottom 28%).'},
-  ],
+    props: [
+      {
+        name: 'focus',
+        type: 'ReactNode',
+        defaultValue: 'bắt buộc',
+        description: 'Tâm điểm của cảnh.',
+      },
+      {
+        name: 'aside / asideTitle',
+        type: 'ReactNode',
+        defaultValue: 'không có',
+        description: 'Phần bên và tên của nó.',
+      },
+      {
+        name: 'gap',
+        type: '4 | 8 | 12 | 16 | 24 | 32 | 48 | 64',
+        defaultValue: '48',
+        description: 'Khoảng cách giữa hai phần, theo thang chung.',
+      },
+      {
+        name: 'header',
+        type: 'ReactNode',
+        defaultValue: 'không có',
+        description: 'Phần đầu phía trên.',
+      },
+      {
+        name: 'mode',
+        type: "'marginalia' | 'pip'",
+        defaultValue: "'marginalia'",
+        description: 'Phần bên nằm ở lề hoặc nổi trong góc.',
+      },
+      {
+        name: 'side / ratio',
+        type: "'left' | 'right' / number",
+        defaultValue: "'right' / 0.34",
+        description: 'Vị trí và phần bề rộng của phần bên ở lề.',
+      },
+      {
+        name: 'pipCorner / pipWidthPct / pipMarginPx',
+        type: 'góc / number / number',
+        defaultValue: "'bottom-right' / theo khổ hình / 28",
+        description: 'Vị trí và bề rộng của khung hình nhỏ.',
+      },
+      {
+        name: 'asideSurface',
+        type: "'none' | 'subtle' | 'card' | 'glass' | 'outline'",
+        defaultValue: "'none' (pip: 'glass')",
+        description: 'Bề mặt của phần bên.',
+      },
+      {
+        name: 'animate',
+        type: 'boolean',
+        defaultValue: 'true',
+        description: 'Cho phần bên hiện dần.',
+      },
+      {
+        name: 'density',
+        type: "'spacious' | 'standard' | 'dense'",
+        defaultValue: "'standard'",
+        description: 'Nhân thêm lên khoảng cách của theme.',
+      },
+      {
+        name: 'padding',
+        type: 'number',
+        defaultValue: 'theo thang của theme',
+        description: 'Lề ngoài tính bằng px, cộng vào vùng an toàn.',
+      },
+      {
+        name: 'respectSafeArea',
+        type: 'boolean',
+        defaultValue: 'theo VideoStageLayout',
+        description: 'Tránh vùng bị giao diện mạng xã hội che.',
+      },
+      {
+        name: 'delayFrames / durationFrames',
+        type: 'number',
+        defaultValue: '0 / 18',
+        description: 'Thời điểm và độ dài chuyển động vào.',
+      },
+    ],
   },
 ];

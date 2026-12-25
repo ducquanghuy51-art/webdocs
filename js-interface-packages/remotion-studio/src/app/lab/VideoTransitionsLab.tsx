@@ -237,7 +237,7 @@ export function VideoTransitionsLab() {
   }, [playing, durationInFrames, fps, playbackRate]);
 
   const currentFrame = Math.round(progress * durationInFrames);
-  const jsxSnippet = `import { VideoTransitionTrack } from '@lib/video';\nimport { useCurrentFrame } from 'remotion';\n\nconst frame = useCurrentFrame();\nconst progress = Math.max(0, Math.min(1, frame / ${durationInFrames}));\n\n<VideoTransitionTrack\n  kind="${activePresetA.id}"\n  easing="${easing}"\n  progress={progress}\n>\n  <VideoConceptDefinitionScene />\n</VideoTransitionTrack>`;
+  const jsxSnippet = `import { VideoTransitionTrack } from '@lib/video';\nimport { useCurrentFrame } from 'remotion';\n\nconst frame = useCurrentFrame();\nconst progress = Math.max(0, Math.min(1, frame / ${durationInFrames}));\n\n<VideoTransitionTrack\n  kind="${activePresetA.id}"\n  easing="${easing}"\n  progress={progress}\n>\n  <VideoConceptDefinitionScene title="Số nguyên tố" statement="Số tự nhiên lớn hơn 1, chỉ có hai ước là 1 và chính nó." />\n</VideoTransitionTrack>`;
 
   const handleCopy = async () => {
     try {

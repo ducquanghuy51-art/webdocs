@@ -7,6 +7,7 @@ import {
 } from '@lib/core';
 import {
   Latex,
+  SectionHeader,
 } from '@lib/primitives';
 import {
   VideoStageLayout,
@@ -32,7 +33,7 @@ const SignQuadraticScene: React.FC = () => {
   }, []);
 
   return (
-    <VideoFrame title="Bảng xét dấu Tam thức bậc hai" subtitle="solveEquation + buildSignTable → <CalcSignTable />">
+    <VideoFrame header={<SectionHeader title="Bảng xét dấu Tam thức bậc hai" subtitle="solveEquation + buildSignTable → <CalcSignTable />" />}>
       <div style={{display: 'flex', flexDirection: 'column', gap: 28, alignItems: 'center', width: '100%'}}>
         <Fade inFrames={12}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center'}}>

@@ -1,5 +1,5 @@
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookNarrativeHookSectionProps extends BookSectionTemplateBaseProps {
@@ -12,14 +12,12 @@ export function BookNarrativeHookSection(props: BookNarrativeHookSectionProps) {
   const theme = useBookTheme();
   const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
   return (
-    <BookSectionScaffold
-      purpose="narrative-hook"
-      groupTag="OPENING · 04"
-      defaultEyebrow="Nghịch lý Mở đầu"
-      defaultTitle="Câu hỏi Dẫn dắt Phản trực giác"
-      title={title}
+    <BookTemplateFrame
+      id="narrative-hook"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? "Nghịch lý Mở đầu"}
+      title={title ?? "Câu hỏi Dẫn dắt Phản trực giác"}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -46,6 +44,6 @@ export function BookNarrativeHookSection(props: BookNarrativeHookSectionProps) {
         </div>
       </div>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

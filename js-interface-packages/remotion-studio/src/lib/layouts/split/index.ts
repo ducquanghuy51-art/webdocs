@@ -3,7 +3,5 @@ export type {
   SplitDividerVariant,
   SplitFrameProps,
   SplitPaneAlign,
-  SplitPaneSurface,
-  SplitRatioPreset,
   SplitVerticalAlign,
 } from './SplitFrame';

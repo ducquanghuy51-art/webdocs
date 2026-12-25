@@ -73,7 +73,7 @@ const HsgTrapezoidLemmaScene: React.FC = () => {
   return (
     <SplitFrame
       ratio={[1.2, 1]}
-      left={
+      primary={
         <Fade inFrames={12}>
           <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa bổ đề hình thang bằng fastgeo">
             <GeoSegment from={model.A} to={model.B} color={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={4} durationFrames={20} />
@@ -95,7 +95,7 @@ const HsgTrapezoidLemmaScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      right={
+      secondary={
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>

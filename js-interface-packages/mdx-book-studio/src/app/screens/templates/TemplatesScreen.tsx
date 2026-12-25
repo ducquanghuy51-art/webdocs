@@ -32,8 +32,12 @@ export function TemplatesScreen({ studio }: { studio: StudioState }) {
               themeId={resolvedCanonicalTheme}
               componentName={selectedEntry.componentName}
               groupTag={CANONICAL_TEMPLATE_GROUP_TAGS[selectedEntry.purpose] ?? "TEMPLATE"}
-              mdxSnippet={`import { ${selectedEntry.componentName} } from "mdx-books/book";\n\n<${selectedEntry.componentName} />`}
-              jsxSnippet={`<${selectedEntry.componentName} />`}
+              mdxSnippet={
+                selectedEntry.profile
+                  ? "Trình biên dịch sách không nhận thẻ template. Dùng ví dụ JSX."
+                  : `import { ${selectedEntry.componentName} } from "mdx-books/book";\n\n<${selectedEntry.componentName} />`
+              }
+              jsxSnippet={selectedEntry.profile?.docs.jsx ?? `<${selectedEntry.componentName} />`}
               stageFooter={
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: 12, color: "var(--ws-ink-3)", gap: 8 }}>
                   <span>Khung đọc: <strong className="ws-mono">{viewport.toUpperCase()}</strong> · Theme: <strong>{resolvedCanonicalTheme}</strong></span>

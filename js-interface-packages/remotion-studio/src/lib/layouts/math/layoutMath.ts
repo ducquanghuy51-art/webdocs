@@ -1,4 +1,11 @@
-import type {StageOrientation, StageSafeInsets} from '@lib/video';
+import type {ResolvedTheme} from '@webdocs/scene-renderer/theme';
+import type {
+  StageContextValue,
+  StageOrientation,
+  StageSafeInsets,
+} from '../../video/stage/shell/VideoStageLayout';
+
+export type {StageContextValue, StageSafeInsets};
 
 export interface LayoutScaleInput {
   width: number;
@@ -25,8 +32,8 @@ export interface SplitLayoutInput {
   height: number;
   orientation: StageOrientation;
   safeInsets?: StageSafeInsets;
-  ratio?: [number, number];
-  portraitRatio?: [number, number];
+  ratio?: readonly [number, number];
+  portraitRatio?: readonly [number, number];
   direction?: 'row' | 'column';
   swapOnPortrait?: boolean;
   respectSafeArea?: boolean;
@@ -37,13 +44,17 @@ export interface SplitLayoutInput {
 
 export type SplitVerticalSizing = 'intrinsic' | 'weighted';
 
+export type SplitPaneOrder =
+  | readonly ['primary', 'secondary']
+  | readonly ['secondary', 'primary'];
+
 export interface SplitLayoutMetrics {
   isHorizontal: boolean;
   effectiveRatio: [number, number];
   verticalSizing: SplitVerticalSizing;
-  leftFlex: number | string;
-  rightFlex: number | string;
-  paneOrder: readonly ['left', 'right'] | readonly ['right', 'left'];
+  primaryFlex: number | string;
+  secondaryFlex: number | string;
+  paneOrder: SplitPaneOrder;
   gap: number;
   padding: StageSafeInsets;
   usableWidth: number;
@@ -138,6 +149,36 @@ export function computeLayoutScale(
   };
 }
 
+type TextSizeName = keyof ResolvedTheme['textSizes'];
+
+export type StageType = Readonly<Record<TextSizeName, number>> & {
+  /** Một đơn vị px ở khổ 1080. */
+  readonly unit: number;
+};
+
+/**
+ * Cỡ chữ theo khổ hình. Bảng cỡ của theme đo ở cạnh ngắn 1080; khổ vuông và dọc được xem trên
+ * điện thoại nên chữ lớn dần, tới 1,25 lần ở 9:16.
+ */
+export function computeStageType(
+  width: number,
+  height: number,
+  sizes: ResolvedTheme['textSizes'],
+): StageType {
+  const safeW = Math.max(1, width);
+  const safeH = Math.max(1, height);
+  const unit = Math.min(safeW, safeH) / 1080;
+  const tall = safeH / safeW;
+  const boost =
+    tall <= 1
+      ? 1 + 0.1 * clampLayoutValue((tall - 9 / 16) / (7 / 16), 0, 1)
+      : 1.1 + 0.15 * clampLayoutValue((tall - 1) / (16 / 9 - 1), 0, 1);
+  const scaled = Object.fromEntries(
+    Object.entries(sizes).map(([name, size]) => [name, Math.round(size * unit * boost)]),
+  ) as Record<TextSizeName, number>;
+  return {...scaled, unit};
+}
+
 export function computeTitleMeasurePx(
   usableWidth: number,
   orientation: StageOrientation = 'landscape'
@@ -166,7 +207,7 @@ export function computeOpticalCenterOffsetPx(
 }
 
 function sanitizeRatio(
-  ratio: [number, number] | undefined,
+  ratio: readonly [number, number] | undefined,
   fallback: [number, number] = [1.3, 1]
 ): [number, number] {
   if (!ratio) return fallback;
@@ -212,19 +253,19 @@ export function computeSplitLayoutMetrics(
   const usableWidth = Math.max(1, safeW - padding.left - padding.right);
   const usableHeight = Math.max(1, safeH - padding.top - padding.bottom);
 
-  const leftFlex: number | string = isHorizontal
+  const primaryFlex: number | string = isHorizontal
     ? effectiveRatio[0]
     : verticalSizing === 'weighted'
       ? effectiveRatio[0]
       : '0 0 auto';
-  const rightFlex: number | string = isHorizontal
+  const secondaryFlex: number | string = isHorizontal
     ? effectiveRatio[1]
     : verticalSizing === 'weighted'
       ? effectiveRatio[1]
       : '0 0 auto';
 
-  const paneOrder: readonly ['left', 'right'] | readonly ['right', 'left'] =
-    !isHorizontal && input.swapOnPortrait ? ['right', 'left'] : ['left', 'right'];
+  const paneOrder: SplitPaneOrder =
+    !isHorizontal && input.swapOnPortrait ? ['secondary', 'primary'] : ['primary', 'secondary'];
 
   let paneWidths: [number, number];
   if (isHorizontal) {
@@ -241,8 +282,8 @@ export function computeSplitLayoutMetrics(
     isHorizontal,
     effectiveRatio,
     verticalSizing,
-    leftFlex,
-    rightFlex,
+    primaryFlex,
+    secondaryFlex,
     paneOrder,
     gap: resolvedGap,
     padding,

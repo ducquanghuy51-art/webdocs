@@ -74,7 +74,8 @@ describe("Ngăn book/ đối xứng: 4 theme, 26 Book*Section & cấu trúc 5 ti
         createElement(
           BookThemeProvider,
           { theme: "chalkboard" },
-          createElement(entry!.component, { title: spec.labelVi }),
+          // Template đã có hồ sơ từ chối dữ liệu thiếu, nên nạp mẫu điển hình của nó.
+          createElement(entry!.component, { ...entry!.profile?.samples.typical, title: spec.labelVi }),
         ),
       );
       expect(html).toContain(`data-book-section-purpose="${spec.id}"`);

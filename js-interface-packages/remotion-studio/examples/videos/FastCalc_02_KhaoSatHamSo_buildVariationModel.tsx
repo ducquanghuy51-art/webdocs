@@ -42,7 +42,7 @@ const RationalSurveyScene: React.FC = () => {
   return (
     <SplitFrame
       ratio={[1.1, 1.1]}
-      left={
+      primary={
         <Fade inFrames={12}>
           <CalcCoordinatePlane
             targets={[{fn: data.f, fromX: -3, toX: 5, asymptotes: data.asym}]}
@@ -66,7 +66,7 @@ const RationalSurveyScene: React.FC = () => {
           </CalcCoordinatePlane>
         </Fade>
       }
-      right={
+      secondary={
         <div style={{display: 'flex', flexDirection: 'column', gap: 22, paddingRight: 20}}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 6}}>
             <div style={{color: theme.colors.textSecondary, fontSize: 20}}>Hàm phân thức hữu tỉ · fastcalc</div>

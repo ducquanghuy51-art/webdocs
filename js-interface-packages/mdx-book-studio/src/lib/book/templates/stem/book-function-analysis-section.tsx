@@ -2,7 +2,7 @@ import { CANONICAL_TEMPLATE_SAMPLES } from "@webdocs/domain-visuals/templates";
 import { BookVariationTable } from "../../../domains/index.ts";
 import { BookRichMathText } from "../../../primitives/typography/index.ts";
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookFunctionAnalysisSectionProps extends BookSectionTemplateBaseProps {
@@ -21,15 +21,12 @@ export function BookFunctionAnalysisSection(props: BookFunctionAnalysisSectionPr
   const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
   const formula = props.expression ?? SAMPLE.formulaLatex ?? "";
   return (
-    <BookSectionScaffold
-      purpose="function-analysis"
-      groupTag={SAMPLE.groupTag}
-      archetype="split"
-      defaultEyebrow={SAMPLE.defaultEyebrow}
-      defaultTitle={SAMPLE.defaultTitle}
-      title={title}
+    <BookTemplateFrame
+      id="function-analysis"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? SAMPLE.defaultEyebrow}
+      title={title ?? SAMPLE.defaultTitle}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -56,6 +53,6 @@ export function BookFunctionAnalysisSection(props: BookFunctionAnalysisSectionPr
         />
       </div>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

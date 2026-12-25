@@ -47,7 +47,6 @@ export function ExampleDetailScreen({
     <div style={{ height: 'calc(100vh - 114px)', minHeight: 460 }}>
       <StudioExampleDetailView
         title={activeDeck.title}
-        backLabel="← Quay lại Gallery"
         onBack={onBack}
         badges={activeDeck.packagesUsed}
         metaText={`${activeDeck.slideCount} slide`}

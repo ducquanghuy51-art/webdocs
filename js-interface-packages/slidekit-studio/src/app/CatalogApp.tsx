@@ -1,11 +1,13 @@
 import '@webdocs/studio-shell/styles.css';
-import { lazy, useMemo, useState } from 'react';
+import { lazy, useState } from 'react';
 import { DOMAIN_CATALOG_METADATA } from '@webdocs/domain-visuals/catalog';
 import {
   CANONICAL_THEME_SWATCHES,
+  StudioOverview,
   StudioShellLayout,
+  navEntry,
+  templateEntry,
   type CanonicalShellThemeId,
-  type ComponentSlotId,
   type StudioInspectorTab,
   type StudioPillarId,
   type StudioSearchItem,
@@ -15,13 +17,13 @@ import { buildPrintUrl, parsePrintParam } from '../lib/core/state';
 import type { TransitionName } from '../lib/core/transitions';
 import { PRIMITIVE_REGISTRY } from '../lib/primitives/shared/registry';
 import { SLIDE_PURPOSES } from '../lib/slide/templates/purposes';
-import { getFlowStageLabel } from './components/SlideCatalog/catalogFilters';
 import { LIVE_DECK_INDEX } from './data/live-deck-index';
 import { ComponentsScreen } from './screens/components/ComponentsScreen';
 import { useComponentWorkbench } from './screens/components/useComponentWorkbench';
+import { buildWorkbenchItems } from './screens/components/workbench-items';
+import { SLIDE_CORE_SPECS } from './screens/components/workbench-specs';
 import { ExamplesGalleryScreen } from './screens/examples/ExamplesGalleryScreen';
 import { LabScreen, type LabId } from './screens/lab/LabScreen';
-import { OverviewScreen } from './screens/overview/OverviewScreen';
 import { TemplatesScreen } from './screens/templates/TemplatesScreen';
 import { SLIDE_INDEX, getSlideIndexItem } from './screens/templates/slide-index';
 import type { SlidePropsById } from './screens/templates/slide-props';
@@ -37,15 +39,31 @@ const PrintDeckScreen = lazy(() =>
   import('./screens/examples/PrintDeckScreen').then((m) => ({ default: m.PrintDeckScreen })),
 );
 
-function inferCanonicalThemeFromSlideId(slideId: string): CanonicalShellThemeId {
-  if (slideId.includes('blueprint')) return 'blueprint';
-  if (slideId.includes('chalkboard')) return 'chalkboard';
-  if (slideId.includes('modern')) return 'modern';
-  return 'editorial';
+/** Số mục của một ngăn, đếm từ chính danh sách mà ngăn đó hiển thị. */
+const countSlot = (componentSlot: 'primitives' | 'layouts' | 'compute') =>
+  buildWorkbenchItems({ componentSlot, domainItems: [], primitiveFilter: 'all', query: '' }).length;
+
+const SECTION_COUNTS = {
+  examples: LIVE_DECK_INDEX.length,
+  domains: DOMAIN_CATALOG_METADATA.length,
+  primitives: countSlot('primitives'),
+  layouts: countSlot('layouts'),
+  compute: countSlot('compute'),
+};
+
+/** Bản dựng của một mục đích ở một theme: blueprint có bản riêng, các theme còn lại dùng bản đầu. */
+function slideIdFor(purpose: string, themeId: CanonicalShellThemeId): string | undefined {
+  const styles = SLIDE_PURPOSES.find((group) => group.purpose === purpose)?.styles;
+  return (themeId === 'blueprint' ? styles?.find((style) => style.id.includes(themeId)) : undefined)?.id ?? styles?.[0]?.id;
 }
 
+const TEMPLATE_GROUPS: readonly TemplateTreeGroup[] = SLIDE_PURPOSES.map(({ purpose }) => ({
+  purpose,
+  styles: CANONICAL_THEME_SWATCHES.map(({ id }) => ({ id: `${purpose}::${id}`, themeId: id })),
+}));
+
 export function CatalogApp() {
-  const [pillar, setPillar] = useState<StudioPillarId>('templates');
+  const [pillar, setPillar] = useState<StudioPillarId>('examples');
   const [slideId, setSlideId] = useState<string>(SLIDE_INDEX[0].id);
   const [activeThemeId, setActiveThemeId] = useState<CanonicalShellThemeId>('editorial');
   const [labId, setLabId] = useState<LabId>('transitions');
@@ -124,109 +142,60 @@ export function CatalogApp() {
     setPropsBySlideId(({ [editedSlideId]: _removed, ...rest }) => rest);
   };
 
-  const templateGroups: TemplateTreeGroup[] = useMemo(
-    () =>
-      SLIDE_PURPOSES.map((purposeGroup) => ({
-        purpose: purposeGroup.purpose,
-        label: purposeGroup.label,
-        badge: getFlowStageLabel(purposeGroup.flowStage),
-        styles: CANONICAL_THEME_SWATCHES.map((sw) => {
-          const matchedStyle =
-            purposeGroup.styles.find((s) => inferCanonicalThemeFromSlideId(s.id) === sw.id) ??
-            purposeGroup.styles[purposeGroup.styles.length - 1] ??
-            purposeGroup.styles[0];
-          return {
-            id: `${matchedStyle?.id ?? purposeGroup.purpose}::${sw.id}`,
-            themeId: sw.id,
-            label: sw.label,
-            swatchHex: sw.swatchHex,
-            tone: sw.tone,
-          };
-        }),
-      })),
-    [],
-  );
-
-  const handleSelectTheme = (nextTheme: CanonicalShellThemeId | 'book') => {
-    if (nextTheme === 'book') return;
-    setActiveThemeId(nextTheme);
-    const currentPurposeGroup = SLIDE_PURPOSES.find((g) =>
-      g.styles.some((s) => s.id === activeSlide.id),
-    );
-    const matchingStyle =
-      currentPurposeGroup?.styles.find(
-        (s) => inferCanonicalThemeFromSlideId(s.id) === nextTheme,
-      ) ?? currentPurposeGroup?.styles[0];
-    if (matchingStyle) {
-      setSlideId(matchingStyle.id);
-    }
+  const openTemplate = (purpose: string, themeId: CanonicalShellThemeId) => {
+    const nextSlideId = slideIdFor(purpose, themeId);
+    if (nextSlideId) setSlideId(nextSlideId);
+    setActiveThemeId(themeId);
   };
 
-  const searchItems: StudioSearchItem[] = useMemo(
-    () => [
-      ...LIVE_DECK_INDEX.map((d) => ({
-        id: `deck:${d.id}`,
-        title: d.title,
-        category: 'Examples (Live Deck)',
-        onSelect: () => {
-          setActiveDeckId(d.id);
-          setDeckActiveSlide(0);
-          setPillar('examples');
-        },
-      })),
-      ...SLIDE_PURPOSES.map((p) => ({
-        id: `tpl:${p.purpose}`,
-        title: `${p.label} — ${p.viLabel}`,
-        category: 'Template',
-        onSelect: () => {
-          if (p.styles[0]) setSlideId(p.styles[0].id);
-          setPillar('templates');
-        },
-      })),
-      ...DOMAIN_CATALOG_METADATA.map((item) => ({
-        id: `dom:${item.id}`,
-        title: `Slide${item.baseName} — ${item.titleVi}`,
-        category: `Components (${item.domain})`,
-        onSelect: () => {
-          setPillar('components');
-          setComponentSlot('domains');
-          setWbSelectedId(item.id);
-          setWbViewMode('stage');
-        },
-      })),
-    ],
-    [],
-  );
+  const openComponent = (slot: 'domains' | 'primitives' | 'layouts', itemId: string) => {
+    setPillar('components');
+    setComponentSlot(slot);
+    setWbSelectedId(itemId);
+    setWbViewMode('stage');
+  };
 
-  const breadcrumb = useMemo(() => {
-    const base = ['SlideKit Studio'];
-    if (pillar === 'overview') return [...base, 'Tổng quan Studio'];
-    if (pillar === 'examples') {
-      return examplesViewMode === 'gallery'
-        ? [...base, 'Examples']
-        : [...base, 'Examples', activeDeck?.title ?? ''];
-    }
-    if (pillar === 'templates') return [...base, 'Templates', activeSlide.purposeLabel];
-    if (pillar === 'components') {
-      const slotMap: Record<ComponentSlotId, string> = {
-        domains: 'Domains',
-        primitives: 'Primitives',
-        layouts: 'Layouts',
-        compute: 'Compute',
-        core: 'Core',
-      };
-      const slotLabel = slotMap[componentSlot] ?? componentSlot;
-      return wbViewMode === 'stage' && activeWbItem
-        ? [...base, 'Components', slotLabel, activeWbItem.name]
-        : [...base, 'Components', slotLabel];
-    }
-    const labLabelMap: Record<LabId, string> = {
-      transitions: 'Transitions Gallery',
-      animations: 'Animation Gallery',
-      'mdx-compiler': 'SlideKit Compiler',
-    };
-    return [...base, 'Studio Lab', labLabelMap[labId]];
-  }, [pillar, examplesViewMode, activeDeck, activeSlide, componentSlot, wbViewMode, activeWbItem, labId]);
+  const searchItems: StudioSearchItem[] = [
+    ...LIVE_DECK_INDEX.map((d) => ({
+      id: `deck:${d.id}`,
+      title: d.title,
+      category: navEntry('examples').labelVi,
+      onSelect: () => {
+        handleSelectDeck(d.id);
+        setExamplesViewMode('detail');
+        setPillar('examples');
+      },
+    })),
+    ...SLIDE_PURPOSES.map(({ purpose, label }) => ({
+      id: `tpl:${purpose}`,
+      title: templateEntry(purpose)?.labelVi ?? label,
+      category: navEntry('templates').labelVi,
+      onSelect: () => {
+        openTemplate(purpose, activeThemeId);
+        setPillar('templates');
+      },
+    })),
+    ...(['domains', 'primitives', 'layouts'] as const).flatMap((slot) =>
+      buildWorkbenchItems({
+        componentSlot: slot,
+        domainItems: DOMAIN_CATALOG_METADATA,
+        primitiveFilter: 'all',
+        query: '',
+      }).map((item) => ({
+        id: `${slot}:${item.id}`,
+        title: `${item.title} — ${item.name}`,
+        category: navEntry(slot).labelVi,
+        onSelect: () => openComponent(slot, item.id),
+      })),
+    ),
+  ];
+
+  const itemTitle =
+    pillar === 'examples' && examplesViewMode === 'detail'
+      ? activeDeck?.title
+      : pillar === 'components' && wbViewMode === 'stage'
+        ? activeWbItem?.title
+        : undefined;
 
   const viewportControls = (
     <div className="ws-seg-group" role="group" aria-label="Tỷ lệ khung Slide">
@@ -265,34 +234,25 @@ export function CatalogApp() {
       onSelectPillar={setPillar}
       examplesCount={LIVE_DECK_INDEX.length}
       templatesCount={SLIDE_PURPOSES.length}
-      templateGroups={templateGroups}
-      activeTemplateId={`${activeSlide.id}::${activeThemeId}`}
-      onSelectTemplate={(idWithTheme, thId) => {
-        const [rawId] = idWithTheme.split('::');
-        setSlideId(rawId);
-        if (
-          thId === 'editorial' ||
-          thId === 'modern' ||
-          thId === 'blueprint' ||
-          thId === 'chalkboard'
-        ) {
-          setActiveThemeId(thId);
-        }
+      templateGroups={TEMPLATE_GROUPS}
+      activeTemplateId={`${activeSlide.purpose}::${activeThemeId}`}
+      onSelectTemplate={(idWithTheme, themeId) => {
+        openTemplate(idWithTheme.split('::')[0], themeId as CanonicalShellThemeId);
         setPillar('templates');
       }}
       componentSlots={[
-        { id: 'domains', label: 'Domains (Chuyên ngành)', count: DOMAIN_CATALOG_METADATA.length },
-        { id: 'primitives', label: 'Primitives (Nguyên tử)', count: PRIMITIVE_REGISTRY.length },
-        { id: 'layouts', label: 'Layouts (Khung bố cục)', count: 5 },
-        { id: 'compute', label: 'Compute (js-compute)', count: 2 },
-        { id: 'core', label: 'Core (Dev Runtime)', count: 4 },
+        { id: 'domains', count: SECTION_COUNTS.domains },
+        { id: 'primitives', count: SECTION_COUNTS.primitives },
+        { id: 'layouts', count: SECTION_COUNTS.layouts },
+        { id: 'compute', count: SECTION_COUNTS.compute },
+        { id: 'core', count: SLIDE_CORE_SPECS.length },
       ]}
       activeComponentSlot={componentSlot}
       onSelectComponentSlot={setComponentSlot}
       labItems={[
-        { id: 'transitions', label: 'Transitions Gallery' },
-        { id: 'animations', label: 'Animation Gallery' },
-        { id: 'mdx-compiler', label: 'SlideKit Compiler' },
+        { id: 'transitions', label: 'Chuyển trang' },
+        { id: 'animations', label: 'Hiệu ứng' },
+        { id: 'mdx-compiler', label: 'Biên dịch MDX' },
       ]}
       activeLabId={labId}
       onSelectLab={(id) => setLabId(id as LabId)}
@@ -301,8 +261,10 @@ export function CatalogApp() {
       shellDark={shellDark}
       onToggleShellDark={() => setShellDark((v) => !v)}
       activeThemeId={activeThemeId}
-      onSelectTheme={handleSelectTheme}
-      breadcrumb={breadcrumb}
+      onSelectTheme={(themeId) => {
+        if (themeId !== 'book') openTemplate(activeSlide.purpose, themeId);
+      }}
+      itemTitle={itemTitle}
       viewportControls={viewportControls}
       inspectorOpen={inspectorOpen}
       onToggleInspector={toggleInspector}
@@ -363,21 +325,31 @@ export function CatalogApp() {
           ),
       }}
       searchItems={searchItems}
-      statusLeft={`SlideKit Studio · ${LIVE_DECK_INDEX.length} Live Decks · ${SLIDE_PURPOSES.length} Templates · Theme: ${activeThemeId}`}
     >
       {pillar === 'overview' && (
-        <OverviewScreen
-          onOpenPillar={setPillar}
-          onOpenComponentSlot={(slot: ComponentSlotId) => {
+        <StudioOverview
+          studio="slidekit"
+          counts={SECTION_COUNTS}
+          templateIds={SLIDE_PURPOSES.map((group) => group.purpose)}
+          onOpenSection={(id) => {
+            if (id === 'examples') {
+              setExamplesViewMode('gallery');
+              setPillar('examples');
+              return;
+            }
             setPillar('components');
-            setComponentSlot(slot);
+            setComponentSlot(id);
+            setWbViewMode('grid');
+          }}
+          onOpenTemplate={(purpose) => {
+            openTemplate(purpose, activeThemeId);
+            setPillar('templates');
           }}
         />
       )}
 
       {pillar === 'examples' && examplesViewMode === 'gallery' && (
         <ExamplesGalleryScreen
-          activeThemeId={activeThemeId}
           onOpenDeck={(deckId) => {
             handleSelectDeck(deckId);
             setExamplesViewMode('detail');
@@ -414,12 +386,7 @@ export function CatalogApp() {
       )}
 
       {pillar === 'components' && (
-        <ComponentsScreen
-          workbench={workbench}
-          activeThemeId={activeThemeId}
-          inspectorOpen={inspectorOpen}
-          onToggleInspector={toggleInspector}
-        />
+        <ComponentsScreen workbench={workbench} activeThemeId={activeThemeId} />
       )}
 
       {pillar === 'lab' && <LabScreen labId={labId} />}

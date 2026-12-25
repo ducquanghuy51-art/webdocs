@@ -1,5 +1,5 @@
 import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookSectionScaffold } from "../shared/book-section-scaffold.tsx";
+import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
 import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
 
 export interface BookSummaryChecklistSectionProps extends BookSectionTemplateBaseProps {
@@ -16,14 +16,12 @@ export function BookSummaryChecklistSection(props: BookSummaryChecklistSectionPr
     "Ưu tiên quy ước nửa khoảng [left, right) để tránh lỗi biên ±1",
   ];
   return (
-    <BookSectionScaffold
-      purpose="summary-checklist"
-      groupTag="PRACTICE · 04"
-      defaultEyebrow="Tổng kết Chương"
-      defaultTitle="Những Điểm Cốt lõi Cần Ghi nhớ"
-      title={title}
+    <BookTemplateFrame
+      id="summary-checklist"
+      anchorId={props.anchorId}
+      eyebrow={eyebrow ?? "Tổng kết Chương"}
+      title={title ?? "Những Điểm Cốt lõi Cần Ghi nhớ"}
       subtitle={subtitle}
-      eyebrow={eyebrow}
       highlights={highlights}
       caption={caption}
       footer={footer}
@@ -47,6 +45,6 @@ export function BookSummaryChecklistSection(props: BookSummaryChecklistSectionPr
         ))}
       </ul>
       {children}
-    </BookSectionScaffold>
+    </BookTemplateFrame>
   );
 }

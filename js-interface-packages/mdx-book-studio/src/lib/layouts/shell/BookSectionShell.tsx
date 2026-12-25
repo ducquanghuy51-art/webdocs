@@ -1,50 +1,23 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ShellLayoutProps } from "@webdocs/domain-visuals/contracts";
 
-export interface BookSectionShellProps {
-  kicker?: ReactNode;
-  title?: ReactNode;
-  subtitle?: ReactNode;
-  footer?: ReactNode;
-  gap?: number | string;
-  className?: string;
-  style?: CSSProperties;
-  children: ReactNode;
-}
+import { LayoutStyles, space } from "./layout-base.tsx";
 
-/**
- * Pure vertical section shell for organizing book chapters and standalone reading blocks.
- */
-export function BookSectionShell({
-  kicker,
-  title,
-  subtitle,
-  footer,
-  gap = "1.25rem",
-  className,
-  style,
-  children,
-}: BookSectionShellProps) {
+export type BookSectionShellProps = ShellLayoutProps;
+
+/** Khung dọc của một mục sách: phần đầu, nội dung, phần chân. Vùng không có nội dung thì không chiếm chỗ. */
+export function BookSectionShell({ header, children, footer, gap = 24, className, style }: BookSectionShellProps) {
   return (
-    <section
+    <div
+      data-layout="shell"
       className={className}
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap,
-        width: "100%",
-        boxSizing: "border-box",
-        ...style,
-      }}
+      style={{ display: "flex", flexDirection: "column", gap: space(gap), width: "100%", minWidth: 0, ...style }}
     >
-      {(kicker || title || subtitle) && (
-        <header style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
-          {kicker ? <div>{kicker}</div> : null}
-          {title ? <div>{title}</div> : null}
-          {subtitle ? <div>{subtitle}</div> : null}
-        </header>
-      )}
-      <div style={{ minWidth: 0 }}>{children}</div>
-      {footer ? <footer>{footer}</footer> : null}
-    </section>
+      <LayoutStyles />
+      {header ? <header data-part="section-header">{header}</header> : null}
+      <div data-part="section-body" style={{ minWidth: 0 }}>
+        {children}
+      </div>
+      {footer ? <footer data-part="section-footer">{footer}</footer> : null}
+    </div>
   );
 }

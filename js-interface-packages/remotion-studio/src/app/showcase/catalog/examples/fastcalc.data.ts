@@ -511,7 +511,7 @@ export const DefiniteIntegral = () => (
       <SplitFrame
         ratio={[1.35,
   1]}
-        left={
+        primary={
           <Fade inFrames={12}>
             <CalcCoordinatePlane xDomain={[-0.3,
   2.4]} yDomain={[-0.3,
@@ -521,7 +521,7 @@ export const DefiniteIntegral = () => (
             </CalcCoordinatePlane>
           </Fade>
         }
-        right={
+        secondary={
           <AlgFormulaReveal
             caption={<>Area under <Latex latex="f(x) = x^2" fontSize={32} /> on <Latex latex="[0,
   2]" fontSize={32} /></>}
