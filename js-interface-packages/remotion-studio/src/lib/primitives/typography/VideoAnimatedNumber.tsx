@@ -267,9 +267,9 @@ export const VideoAnimatedNumber: React.FC<VideoAnimatedNumberProps> = ({
                   transform: `translate3d(0.00px, ${(-wrappedStep * cellHeightEm).toFixed(4)}em, 0)`,
                 }}
               >
-                {DIGITS.map((d) => (
+                {DIGITS.map((d, digitIndex) => (
                   <span
-                    key={d}
+                    key={digitIndex}
                     style={{
                       display: 'block',
                       height: `${cellHeightEm}em`,
