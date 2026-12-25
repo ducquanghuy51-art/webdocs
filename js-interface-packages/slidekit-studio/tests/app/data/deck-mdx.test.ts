@@ -12,7 +12,6 @@ import {
   getLiveDeckMdxData,
   type LiveDeckExample,
 } from '../../../src/app/data/live-decks';
-import { STEM_DEMO_DECKS, getStemDeckById } from '../../../src/app/data/stem-decks';
 import { computeIntegralGaussDeckData } from '../../../examples/decks/tich-phan-gauss/tich-phan-gauss.compute';
 import { computeDijkstraDeckData } from '../../../examples/decks/dijkstra-fastgraph/dijkstra-fastgraph.compute';
 import { computeImo2025P2DeckData } from '../../../examples/decks/imo-2025-p2/imo-2025-p2.compute';
@@ -59,11 +58,9 @@ test('buildMdxDeckDocument formats YAML frontmatter and --- separators cleanly',
   assert.ok(doc.includes('<SlideA />\n\n---\n\n<SlideB />'));
 });
 
-test('LIVE_DECK_EXAMPLES and STEM_DEMO_DECKS remain empty base arrays', () => {
+test('LIVE_DECK_EXAMPLES remains an empty base array', () => {
   assert.equal(LIVE_DECK_EXAMPLES.length, 0);
-  assert.equal(STEM_DEMO_DECKS.length, 0);
   assert.equal(getLiveDeckById('tich-phan'), undefined);
-  assert.equal(getStemDeckById('tich-phan'), undefined);
   assert.equal(LIVE_DECK_SUBJECT_LABELS.math, 'Toán');
 });
 

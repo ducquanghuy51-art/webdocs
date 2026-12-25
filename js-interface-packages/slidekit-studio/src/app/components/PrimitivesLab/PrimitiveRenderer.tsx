@@ -41,7 +41,9 @@ import {
   type SpotlightRegion,
   type SumiInkVariant,
 } from '../../../lib';
-import type { StudioDatasetPresetId } from './labUtils';
+
+/** Bộ dữ liệu mẫu mà khối xem trước dùng. */
+export type StudioDatasetPresetId = 'ml-eval' | 'systems' | 'math';
 
 export interface PrimitiveRendererProps {
   entry: PrimitiveRegistryEntry<any>;
