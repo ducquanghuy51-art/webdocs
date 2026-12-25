@@ -13,7 +13,7 @@ import {
   type DrawnFigure,
   type DrawnSegment,
 } from '../../src/contracts/index.js';
-import { estimateTextWidth, type DomainVisualBaseProps } from '../../src/index.js';
+import { estimateTextWidth, inkFromColor, type DomainVisualBaseProps } from '../../src/index.js';
 
 export const MEDIA = [
   { medium: 'slide', edition: 'screen' },
@@ -93,8 +93,9 @@ export function assertFigureContract<T extends object>(
         assert.doesNotMatch(html, /NaN|Infinity|undefined/, where);
         assert.deepEqual(checkDrawnFigure(profile, data, measure(html)), [], where);
         for (const [, size] of html.matchAll(/font-size="([\d.]+)"/g)) assert.ok(Number(size) >= TEXT_FLOOR[medium], `${where}: chữ ${size}px`);
-        const { colors } = resolveTheme(theme, edition, medium);
-        const known = JSON.stringify(colors).toLowerCase();
+        const resolved = resolveTheme(theme, edition, medium);
+        const inks = resolved.colors.series.map((color) => inkFromColor(resolved, color));
+        const known = JSON.stringify([resolved.colors, inks]).toLowerCase();
         for (const [color] of html.matchAll(/#[0-9a-f]{6}\b/gi)) assert.ok(known.includes(color.toLowerCase()), `${where}: màu lạ ${color}`);
       }
     }
