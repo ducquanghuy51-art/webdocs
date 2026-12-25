@@ -46,7 +46,7 @@ export const heatmapMatrixProfile: DomainVisualProfile<HeatmapMatrixData> = {
     typical: TYPICAL,
     edge: EDGE,
     invalid: {
-      input: { rowLabels: ['A', 'B'], columnLabels: ['X', 'Y'], values: [[1, 2], [3]], color: 'red' },
+      input: { rowLabels: ['A', 'B'], columnLabels: ['X', 'Y'], values: [[1, 2], [3]], color: 'accent' },
       expectedPaths: ['color', 'values[1]'],
     },
   },

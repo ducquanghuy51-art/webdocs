@@ -62,7 +62,7 @@ export const radarChartProfile: DomainVisualProfile<RadarChartData> = {
     typical: TYPICAL,
     edge: EDGE,
     invalid: {
-      input: { axes: ['A', 'B', 'C'], series: [{ label: 'X', values: [1, -2], color: 'red' }] },
+      input: { axes: ['A', 'B', 'C'], series: [{ label: 'X', values: [1, -2], color: 'accent' }] },
       expectedPaths: ['series[0].color', 'series[0].values'],
     },
   },

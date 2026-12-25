@@ -76,7 +76,7 @@ export const summaryStatsPanelProfile: DomainVisualProfile<SummaryStatsPanelData
     typical: TYPICAL,
     edge: EDGE,
     invalid: {
-      input: { data: [1, 2, 3], stats: [{ label: 'Trung bình', value: 99, color: 'red' }], divisor: 'n-2' },
+      input: { data: [1, 2, 3], stats: [{ label: 'Trung bình', value: 99, color: 'accent' }], divisor: 'n-2' },
       expectedPaths: ['divisor', 'stats[0].color'],
     },
   },

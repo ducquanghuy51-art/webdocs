@@ -63,7 +63,7 @@ export const pieDonutChartProfile: DomainVisualProfile<PieDonutChartData> = {
     typical: TYPICAL,
     edge: EDGE,
     invalid: {
-      input: { slices: [{ label: 'A', value: -5, color: 'red' }, { label: 'B', value: 10 }] },
+      input: { slices: [{ label: 'A', value: -5, color: 'accent' }, { label: 'B', value: 10 }] },
       expectedPaths: ['slices[0].color', 'slices[0].value'],
     },
   },

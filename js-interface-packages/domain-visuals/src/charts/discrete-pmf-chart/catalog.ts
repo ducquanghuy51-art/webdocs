@@ -60,7 +60,7 @@ export const discretePMFChartProfile: DomainVisualProfile<DiscretePMFChartData> 
     typical: TYPICAL,
     edge: EDGE,
     invalid: {
-      input: { points: [{ k: 0, probability: -0.2 }, { k: 1, probability: 0.5, color: 'red' }], highlightKs: [7] },
+      input: { points: [{ k: 0, probability: -0.2 }, { k: 1, probability: 0.5, color: 'accent' }], highlightKs: [7] },
       expectedPaths: ['points[0].probability', 'points[1].color', 'highlightKs[0]'],
     },
   },
