@@ -39,7 +39,7 @@ import { codeWindowSchema } from '../code/code-window/schema.js';
 import { codeDiffSchema } from '../code/code-diff/schema.js';
 import { traceTableSchema } from '../code/trace-table/schema.js';
 import { PROBABILITY_TREE_FIELDS } from '../math/probability-tree/schema.js';
-import { vennProbabilitySchema } from '../math/venn-probability/schema.js';
+import { VENN_PROBABILITY_FIELDS } from '../math/venn-probability/schema.js';
 import { phasorDiagramSchema } from '../physics/phasor-diagram/schema.js';
 import { nuclearDecayCurveSchema } from '../physics/nuclear-decay-curve/schema.js';
 import { hessCycleDiagramSchema } from '../chemistry/hess-cycle-diagram/schema.js';
@@ -111,7 +111,7 @@ export const DOMAIN_VISUAL_SCHEMAS: Readonly<Record<string, readonly DomainField
   TraceTableView: traceTableSchema,
   // Wave 4 — Math (+2), Physics (+2), Chemistry (+1), Charts (+3)
   ProbabilityTreeView: PROBABILITY_TREE_FIELDS,
-  VennProbabilityView: vennProbabilitySchema,
+  VennProbabilityView: VENN_PROBABILITY_FIELDS,
   PhasorDiagramView: phasorDiagramSchema,
   NuclearDecayCurveView: nuclearDecayCurveSchema,
   HessCycleDiagramView: hessCycleDiagramSchema,
