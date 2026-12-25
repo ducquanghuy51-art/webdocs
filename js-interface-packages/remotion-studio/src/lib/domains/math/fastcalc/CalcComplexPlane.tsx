@@ -143,7 +143,7 @@ export const CalcComplexPlane: React.FC<CalcComplexPlaneProps> = ({
             cy={oy}
             r={pxPerUnit}
             fill="none"
-            stroke={toRgba(theme.colors.textMuted, 0.5)}
+            stroke={toRgba(theme.colors.textSecondary, 0.5)}
             strokeWidth={1.6}
             strokeDasharray="6 5"
           />
@@ -274,7 +274,7 @@ export const CalcComplexVector: React.FC<CalcComplexVectorProps> = ({
 
       {showProjections && progress > 0.6 && (
         <g
-          stroke={theme.colors.textMuted}
+          stroke={theme.colors.textSecondary}
           strokeWidth={1.5}
           strokeDasharray="4 4"
           opacity={Math.min(0.85, (progress - 0.6) * 2.5)}
@@ -288,7 +288,7 @@ export const CalcComplexVector: React.FC<CalcComplexVectorProps> = ({
         <path
           d={`M ${sx1 + arcR} ${sy1} A ${arcR} ${arcR} 0 ${largeArc} ${sweepFlag} ${arcEndX.toFixed(2)} ${arcEndY.toFixed(2)}`}
           fill="none"
-          stroke={theme.colors.warning}
+          stroke={theme.colors.tones.warning.ink}
           strokeWidth={2}
           opacity={Math.min(1, (progress - 0.4) * 2)}
         />

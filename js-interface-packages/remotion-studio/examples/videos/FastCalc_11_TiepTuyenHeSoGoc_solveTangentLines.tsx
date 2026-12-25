@@ -49,7 +49,7 @@ const TangentSlopeScene: React.FC = () => {
               fn={(x) => 9 * x - 1}
               fromX={-2.5}
               toX={2.5}
-              stroke={theme.colors.textMuted}
+              stroke={theme.colors.textSecondary}
               strokeWidth={2.4}
               dashed
               delayFrames={16}
@@ -62,14 +62,14 @@ const TangentSlopeScene: React.FC = () => {
                   derivativeFn={data.deriv}
                   x0={t.contactPoint[0]}
                   span={2.5}
-                  color={idx === 0 ? theme.colors.warning : theme.colors.success}
+                  color={idx === 0 ? theme.colors.tones.warning.ink : theme.colors.tones.success.ink}
                   delayFrames={36 + idx * 14}
                   durationFrames={30}
                 />
                 <CalcPointMarker
                   at={t.contactPoint}
                   label={`M_${idx + 1}(${Number(t.contactPoint[0].toFixed(2))}, ${Number(t.contactPoint[1].toFixed(2))})`}
-                  color={idx === 0 ? theme.colors.warning : theme.colors.success}
+                  color={idx === 0 ? theme.colors.tones.warning.ink : theme.colors.tones.success.ink}
                   delayFrames={32 + idx * 14}
                 />
               </React.Fragment>
@@ -81,7 +81,7 @@ const TangentSlopeScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 18, paddingRight: 24}}>
           <Latex latex="y = x^3 - 3x \parallel d: y = 9x - 1" mathStyle="display" fontSize={30} color={theme.colors.textPrimary} />
           <div style={{padding: '14px 18px', borderRadius: 14, border: `1px solid ${theme.colors.border}`, background: theme.colors.surface}}>
-            <div style={{color: theme.colors.textMuted, fontSize: 18, marginBottom: 8}}>Giải phương trình tiếp điểm · fastcalc</div>
+            <div style={{color: theme.colors.textSecondary, fontSize: 18, marginBottom: 8}}>Giải phương trình tiếp điểm · fastcalc</div>
             <Latex latex="y'(x_0) = 3x_0^2 - 3 = 9 \iff x_0 = \pm 2" mathStyle="display" fontSize={24} color={theme.colors.accent} />
           </div>
           {data.res.tangents.map((t, idx) => (
@@ -98,7 +98,7 @@ const TangentSlopeScene: React.FC = () => {
                 latex={t.latex}
                 mathStyle="display"
                 fontSize={28}
-                color={idx === 0 ? theme.colors.warning : theme.colors.success}
+                color={idx === 0 ? theme.colors.tones.warning.ink : theme.colors.tones.success.ink}
               />
             </div>
           ))}

@@ -162,7 +162,7 @@ export const CalcNumberLine: React.FC<CalcNumberLineProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -179,7 +179,7 @@ export const CalcNumberLine: React.FC<CalcNumberLineProps> = ({
             y1={0}
             x2={0}
             y2={12}
-            stroke={theme.colors.danger}
+            stroke={theme.colors.tones.danger.ink}
             strokeWidth={2.5}
             strokeOpacity={0.65}
           />
@@ -213,7 +213,7 @@ export const CalcNumberLine: React.FC<CalcNumberLineProps> = ({
           x={axisRight + 22}
           y={axisY}
           fontSize={24}
-          color={theme.colors.textMuted}
+          color={theme.colors.textSecondary}
           anchor="start"
           opacity={baseProgress}
           boxWidth={64}
@@ -314,7 +314,7 @@ export const CalcNumberLine: React.FC<CalcNumberLineProps> = ({
                 x={(spanStart + spanEnd) / 2}
                 y={axisY - 40}
                 fontSize={22}
-                color={isExclude ? theme.colors.danger : color}
+                color={isExclude ? theme.colors.tones.danger.ink : color}
                 opacity={p}
                 boxWidth={160}
                 boxHeight={40}

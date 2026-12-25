@@ -1,4 +1,4 @@
-import {VIDEO_THEMES} from '../tokens';
+import {VIDEO_THEMES, type VideoTheme} from '../tokens';
 
 const clampByte = (value: number): number =>
   Math.max(0, Math.min(255, Math.round(value)));
@@ -146,3 +146,10 @@ export const pickReadableTextColor = (
   const darkContrast = getContrastRatio(darkText, bg);
   return darkContrast >= lightContrast ? darkText : lightText;
 };
+
+/** Ba màu nhấn của theme, dùng cho phông nền nhiều màu. */
+export const getAccentPalette = ({accent, secondary, highlight}: VideoTheme['colors']): string[] => [
+  accent,
+  secondary,
+  highlight,
+];

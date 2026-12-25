@@ -81,7 +81,7 @@ export const PieDonutChart: React.FC<PieDonutChartProps> = ({
         alignItems: 'center',
         gap: isBottomLegend ? 32 : 64,
         maxWidth: '100%',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -126,7 +126,7 @@ export const PieDonutChart: React.FC<PieDonutChartProps> = ({
             y={cy + 10}
             fill={theme.colors.textPrimary}
             fontSize={32}
-            fontWeight={700}
+            fontWeight={600}
             textAnchor="middle"
             style={{fontVariantNumeric: 'tabular-nums'}}
           >
@@ -159,7 +159,7 @@ export const PieDonutChart: React.FC<PieDonutChartProps> = ({
               <span
                 style={{
                   fontSize: 26,
-                  fontWeight: 500,
+                  fontWeight: 400,
                   color: theme.colors.textPrimary,
                   minWidth: 160,
                 }}
@@ -169,8 +169,8 @@ export const PieDonutChart: React.FC<PieDonutChartProps> = ({
               <span
                 style={{
                   fontSize: 26,
-                  fontWeight: 700,
-                  color: theme.colors.textMuted,
+                  fontWeight: 600,
+                  color: theme.colors.textSecondary,
                   fontVariantNumeric: 'tabular-nums',
                 }}
               >

@@ -41,8 +41,8 @@ const VerticalHookSlot: React.FC<{ hookBanner: React.ReactNode }> = ({
           backgroundColor: toRgba(theme.colors.surfaceElevated, 0.85),
           border: `1px solid ${toRgba(theme.colors.accent, 0.4)}`,
           color: theme.colors.textPrimary,
-          fontFamily: theme.typography.fontFamily,
-          fontSize: theme.typography.labelSize,
+          fontFamily: theme.fonts.body,
+          fontSize: theme.textSizes.label,
           fontWeight: 600,
           textAlign: 'center',
         }}

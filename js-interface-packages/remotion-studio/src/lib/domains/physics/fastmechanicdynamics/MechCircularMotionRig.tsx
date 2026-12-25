@@ -123,7 +123,7 @@ export const MechCircularMotionRig: React.FC<MechCircularMotionRigProps> = ({
         y1={cy}
         x2={sx1}
         y2={sy1}
-        stroke={theme.colors.textMuted}
+        stroke={theme.colors.textSecondary}
         strokeOpacity={0.5}
         strokeWidth={1.8}
         strokeDasharray="4 4"
@@ -149,37 +149,37 @@ export const MechCircularMotionRig: React.FC<MechCircularMotionRigProps> = ({
       {showVectors && (
         <g>
           {/* Centripetal acceleration a_ht */}
-          {renderCircArrow(mx, my, mx + rx * acLen, my + ry * acLen, theme.colors.danger)}
+          {renderCircArrow(mx, my, mx + rx * acLen, my + ry * acLen, theme.colors.tones.danger.ink)}
           <SvgLatex
             latex="\vec{a}_{ht}"
             x={mx + rx * (acLen + 24)}
             y={my + ry * (acLen + 24)}
             fontSize={21}
-            color={theme.colors.danger}
+            color={theme.colors.tones.danger.ink}
             halo={halo}
           />
 
           {/* Tangential velocity v */}
-          {renderCircArrow(mx, my, mx + tx * vLen, my + ty * vLen, theme.colors.success)}
+          {renderCircArrow(mx, my, mx + tx * vLen, my + ty * vLen, theme.colors.tones.success.ink)}
           <SvgLatex
             latex="\vec{v}"
             x={mx + tx * (vLen + 20)}
             y={my + ty * (vLen + 20)}
             fontSize={22}
-            color={theme.colors.success}
+            color={theme.colors.tones.success.ink}
             halo={halo}
           />
 
           {/* Optional tangential acceleration a_t */}
           {atLen > 8 && (
             <>
-              {renderCircArrow(mx, my, mx + tx * atSign * atLen, my + ty * atSign * atLen, theme.colors.warning)}
+              {renderCircArrow(mx, my, mx + tx * atSign * atLen, my + ty * atSign * atLen, theme.colors.tones.warning.ink)}
               <SvgLatex
                 latex="\vec{a}_t"
                 x={mx + tx * atSign * (atLen + 22) - rx * 18}
                 y={my + ty * atSign * (atLen + 22) - ry * 18}
                 fontSize={20}
-                color={theme.colors.warning}
+                color={theme.colors.tones.warning.ink}
                 halo={halo}
               />
             </>
@@ -189,7 +189,7 @@ export const MechCircularMotionRig: React.FC<MechCircularMotionRigProps> = ({
 
       {/* Center O and moving body */}
       <circle cx={cx} cy={cy} r={5.5} fill={theme.colors.textPrimary} />
-      <SvgLatex latex="O" x={cx - 18} y={cy + 20} fontSize={20} color={theme.colors.textMuted} halo={halo} />
+      <SvgLatex latex="O" x={cx - 18} y={cy + 20} fontSize={20} color={theme.colors.textSecondary} halo={halo} />
 
       <circle
         cx={mx}
@@ -221,7 +221,7 @@ export const MechCircularMotionRig: React.FC<MechCircularMotionRigProps> = ({
       height={height}
       viewBox={`0 0 ${width} ${height}`}
       aria-label={ariaLabel}
-      style={{display: 'block', maxWidth: '100%', height: 'auto', fontFamily: theme.typography.fontFamily, ...style}}
+      style={{display: 'block', maxWidth: '100%', height: 'auto', fontFamily: theme.fonts.body, ...style}}
     >
       {innerContent}
     </svg>

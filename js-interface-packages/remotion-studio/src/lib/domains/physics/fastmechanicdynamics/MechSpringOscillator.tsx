@@ -125,7 +125,7 @@ export const MechSpringOscillator: React.FC<MechSpringOscillatorProps> = ({
             y1={naturalCenterY - ny * massSize * 0.75}
             x2={naturalCenterX + nx * massSize * 0.75}
             y2={naturalCenterY + ny * massSize * 0.75}
-            stroke={theme.colors.warning}
+            stroke={theme.colors.tones.warning.ink}
             strokeWidth={2}
             strokeDasharray="4 4"
           />
@@ -134,7 +134,7 @@ export const MechSpringOscillator: React.FC<MechSpringOscillatorProps> = ({
             x={naturalCenterX + nx * (massSize * 0.92)}
             y={naturalCenterY + ny * (massSize * 0.92)}
             fontSize={19}
-            color={theme.colors.warning}
+            color={theme.colors.tones.warning.ink}
             halo
           />
         </g>
@@ -146,7 +146,7 @@ export const MechSpringOscillator: React.FC<MechSpringOscillatorProps> = ({
         y1={eqCenterY - ny * massSize}
         x2={eqCenterX + nx * massSize}
         y2={eqCenterY + ny * massSize}
-        stroke={theme.colors.textMuted}
+        stroke={theme.colors.textSecondary}
         strokeWidth={2}
         strokeDasharray="6 6"
       />
@@ -155,7 +155,7 @@ export const MechSpringOscillator: React.FC<MechSpringOscillatorProps> = ({
         x={eqCenterX + nx * (massSize + 18)}
         y={eqCenterY + ny * (massSize + 18)}
         fontSize={20}
-        color={theme.colors.textMuted}
+        color={theme.colors.textSecondary}
         halo
       />
 
@@ -208,7 +208,7 @@ export const MechSpringOscillator: React.FC<MechSpringOscillatorProps> = ({
             massCenterX,
             massCenterY,
             -displacement * pixelsPerMeter * 0.9,
-            theme.colors.danger,
+            theme.colors.tones.danger.ink,
             '\\vec{F}_{kv}',
             -massSize * 0.72
           )}
@@ -216,7 +216,7 @@ export const MechSpringOscillator: React.FC<MechSpringOscillatorProps> = ({
             massCenterX,
             massCenterY,
             (velScalar / Math.max(0.1, omega)) * pixelsPerMeter * 0.75,
-            theme.colors.success,
+            theme.colors.tones.success.ink,
             '\\vec{v}',
             massSize * 0.72
           )}

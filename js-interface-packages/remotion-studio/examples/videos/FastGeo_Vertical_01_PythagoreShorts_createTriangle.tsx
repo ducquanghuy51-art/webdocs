@@ -29,7 +29,7 @@ export const VERTICAL_PYTHAGORE_SHORTS_DURATION_FRAMES = 180;
 
 const VerticalPythagoreScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const A = createPoint('A', 0, 0);

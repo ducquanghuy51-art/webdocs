@@ -69,7 +69,7 @@ src/libs/code/
   - `rows: Array<{type: 'unchanged' | 'removed' | 'added'; text: string; oldLineNumber?: number; newLineNumber?: number}>`
   - `layout?: 'unified' | 'split'` (gộp 1 cột có số dòng kép `old | new`, hoặc đối chiếu song song 2 cột trái–phải)
   - `highlightWordDiff?: boolean` (tô nhấn phần token thay đổi bên trong dòng)
-  - Dùng màu nền dẫn xuất từ `theme.colors.danger` / `theme.colors.success`.
+  - Dùng màu nền dẫn xuất từ `theme.colors.tones.danger.ink` / `theme.colors.tones.success.ink`.
 
 ### 6. `TerminalConsole`
 - **Props**:

@@ -32,7 +32,7 @@ export const THPT_CONICS_DURATION_FRAMES = 240;
 
 const ThptConicSectionsScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
   const frame = useSafeFrame();
 
   const tParam = interpolate(frame, [65, 160], [0.45, 2.3], {
@@ -125,9 +125,9 @@ const ThptConicSectionsScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={25} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học THPT · 2.2 Ba đường Conic (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>
+              <strong style={{color: theme.colors.tones.success.ink}}>
                 MF₁ + MF₂ = {model.sumF.toFixed(2)} = 2a ({(2 * model.a).toFixed(2)}) · e = {model.eVal.toFixed(3)}
               </strong>
             </div>

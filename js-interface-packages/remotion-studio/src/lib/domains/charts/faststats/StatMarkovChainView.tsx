@@ -67,10 +67,10 @@ export const StatMarkovChainView: React.FC<StatMarkovChainViewProps> = ({
         flexDirection: 'column',
         gap: 18,
         padding: 22,
-        borderRadius: theme.layout.radiusLg,
+        borderRadius: theme.radius.lg,
         backgroundColor: toRgba(theme.colors.surfaceElevated, 0.92),
         border: `1.5px solid ${toRgba(theme.colors.border, 0.85)}`,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         color: theme.colors.textPrimary,
         ...style,
       }}
@@ -83,16 +83,16 @@ export const StatMarkovChainView: React.FC<StatMarkovChainViewProps> = ({
           gap: 12,
         }}
       >
-        <span style={{fontSize: 20, fontWeight: 700}}>{title}</span>
+        <span style={{fontFamily: theme.fonts.display, fontSize: 20, fontWeight: theme.fonts.displayWeight}}>{title}</span>
         <span
           style={{
             padding: '4px 12px',
             borderRadius: 999,
             backgroundColor: toRgba(theme.colors.accent, 0.16),
             border: `1px solid ${toRgba(theme.colors.accent, 0.45)}`,
-            fontFamily: theme.typography.monoFamily,
+            fontFamily: theme.fonts.mono,
             fontSize: 14,
-            fontWeight: 700,
+            fontWeight: 600,
             color: theme.colors.accent,
           }}
         >
@@ -105,7 +105,7 @@ export const StatMarkovChainView: React.FC<StatMarkovChainViewProps> = ({
         {states.map((st, idx) => {
           const prob = dist[idx] ?? 0;
           const tone =
-            theme.colors.seriesPalette[idx % theme.colors.seriesPalette.length];
+            theme.colors.series[idx % theme.colors.series.length];
           return (
             <div
               key={st}
@@ -145,9 +145,9 @@ export const StatMarkovChainView: React.FC<StatMarkovChainViewProps> = ({
               <span
                 style={{
                   textAlign: 'right',
-                  fontFamily: theme.typography.monoFamily,
+                  fontFamily: theme.fonts.mono,
                   fontSize: 15,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: tone,
                 }}
               >

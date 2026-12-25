@@ -24,7 +24,7 @@ export const OLY_HARMONIC_RANGE_DURATION_FRAMES = 220;
 
 const OlyHarmonicRangeScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     // Hàng điểm điều hòa (A, B; C, D) = -1: A(-2, 0), B(2, 0), C(1, 0), D(4, 0) -> CA/CB = 3/1, DA/DB = 6/2 = 3
@@ -82,7 +82,7 @@ const OlyHarmonicRangeScene: React.FC = () => {
 
             <GeoPoint at={model.O} label="O" color={palette[2]} radius={6} delayFrames={12} />
             <GeoPoint at={model.A} label="A" color={palette[0]} radius={6} delayFrames={8} />
-            <GeoPoint at={model.I} label="I" color={theme.colors.warning} radius={5} delayFrames={40} />
+            <GeoPoint at={model.I} label="I" color={theme.colors.tones.warning.ink} radius={5} delayFrames={40} />
             <GeoPoint at={model.C} label="C" color={palette[1]} radius={6} delayFrames={10} />
             <GeoPoint at={model.B} label="B" color={palette[0]} radius={6} delayFrames={12} />
             <GeoPoint at={model.D} label="D" color={palette[1]} radius={6} delayFrames={14} />
@@ -93,9 +93,9 @@ const OlyHarmonicRangeScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học Olympiad · 4.1 Hàng điểm &amp; Chùm điều hòa (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>CA/CB = DA/DB = {model.ratio1.toFixed(2)} · IA² = IC·ID = {model.iaSq.toFixed(2)}</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>CA/CB = DA/DB = {model.ratio1.toFixed(2)} · IA² = IC·ID = {model.iaSq.toFixed(2)}</strong>
             </div>
           </Fade>
         </div>

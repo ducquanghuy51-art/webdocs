@@ -95,7 +95,7 @@ const VariationRationalScene: React.FC = () => {
             />
           </div>
         </Fade>
-        <div style={{color: theme.colors.textMuted, fontSize: 18}}>
+        <div style={{color: theme.colors.textSecondary, fontSize: 18}}>
           <Latex latex={`\\text{Số cột từ buildVariationModel((x^2+1)/(x-1)): } ${rat21.nodes.length}`} fontSize={20} color={theme.colors.accent} />
         </div>
       </div>

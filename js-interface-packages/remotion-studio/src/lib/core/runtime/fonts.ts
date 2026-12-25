@@ -57,7 +57,7 @@ export function getThemeFontSpecs(
   theme: VideoTheme = DEFAULT_THEME,
   includeKatex = true
 ): CoreFontSpec[] {
-  const specs: CoreFontSpec[] = theme.typography.fontFaces.map(({family, weight, style}) => ({
+  const specs: CoreFontSpec[] = theme.fonts.faces.map(({family, weight, style}) => ({
     family,
     weight,
     style,

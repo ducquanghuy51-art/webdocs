@@ -53,7 +53,7 @@ export const VideoProcessFrameworkScene: React.FC<VideoProcessFrameworkSceneProp
               key={idx}
               style={{
                 padding: '16px 18px',
-                borderRadius: theme.layout.radiusMd,
+                borderRadius: theme.radius.md,
                 backgroundColor: theme.colors.surfaceElevated,
                 border: `1px solid ${theme.colors.border}`,
                 display: 'flex',
@@ -63,10 +63,10 @@ export const VideoProcessFrameworkScene: React.FC<VideoProcessFrameworkSceneProp
                 transform: `translateY(${reveal.translateY}px)`,
               }}
             >
-              <span style={{ fontFamily: theme.typography.monoFamily, fontVariantNumeric: 'tabular-nums', fontSize: theme.typography.captionSize, fontWeight: 800, color: theme.colors.accent }}>
+              <span style={{ fontFamily: theme.fonts.mono, fontVariantNumeric: 'tabular-nums', fontSize: theme.textSizes.caption, fontWeight: 600, color: theme.colors.accent }}>
                 Giai đoạn {idx + 1}
               </span>
-              <span style={{ fontSize: theme.typography.bodySize, fontWeight: 700, color: theme.colors.textPrimary }}>
+              <span style={{ fontSize: theme.textSizes.body, fontWeight: 600, color: theme.colors.textPrimary }}>
                 {stage}
               </span>
             </div>
@@ -74,7 +74,7 @@ export const VideoProcessFrameworkScene: React.FC<VideoProcessFrameworkSceneProp
         })}
       </div>
       {overflowCount > 0 ? (
-        <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textMuted }}>
+        <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
           +{overflowCount} giai đoạn khác
         </div>
       ) : null}

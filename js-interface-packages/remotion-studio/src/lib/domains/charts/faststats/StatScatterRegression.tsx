@@ -200,9 +200,9 @@ export const StatScatterRegression: React.FC<StatScatterRegressionProps> = ({
   const resolvedSeries: ScatterSeries[] = useMemo(() => {
     const palette = [
       theme.colors.accent,
-      theme.colors.warning,
-      theme.colors.success,
-      theme.colors.seriesPalette[1] ?? theme.colors.danger,
+      theme.colors.tones.warning.ink,
+      theme.colors.tones.success.ink,
+      theme.colors.series[1] ?? theme.colors.tones.danger.ink,
     ];
     if (series && series.length > 0) {
       return series.map((s, idx) => ({
@@ -346,17 +346,18 @@ export const StatScatterRegression: React.FC<StatScatterRegressionProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
       {title && (
         <text
+          fontFamily={theme.fonts.display}
           x={width / 2}
           y={34}
           fill={theme.colors.textPrimary}
           fontSize={26}
-          fontWeight={700}
+          fontWeight={theme.fonts.displayWeight}
           textAnchor="middle"
         >
           {title}
@@ -394,7 +395,7 @@ export const StatScatterRegression: React.FC<StatScatterRegressionProps> = ({
             <text
               x={padLeft - 12}
               y={y + 6}
-              fill={theme.colors.textMuted}
+              fill={theme.colors.textSecondary}
               fontSize={18}
               textAnchor="end"
               style={{fontVariantNumeric: 'tabular-nums'}}
@@ -421,7 +422,7 @@ export const StatScatterRegression: React.FC<StatScatterRegressionProps> = ({
             <text
               x={x}
               y={padTop + plotH + 28}
-              fill={theme.colors.textMuted}
+              fill={theme.colors.textSecondary}
               fontSize={18}
               textAnchor="middle"
               style={{fontVariantNumeric: 'tabular-nums'}}
@@ -473,7 +474,7 @@ export const StatScatterRegression: React.FC<StatScatterRegressionProps> = ({
                   y1={py}
                   x2={px}
                   y2={pyHat}
-                  stroke={theme.colors.danger}
+                  stroke={theme.colors.tones.danger.ink}
                   strokeWidth={1.8}
                   strokeDasharray="4 3"
                   opacity={regProgress * 0.8}

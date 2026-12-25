@@ -158,7 +158,7 @@ export const CodeStepPlayer: React.FC<CodeStepPlayerProps> = ({
         display: 'flex',
         flexDirection: 'column',
         gap: 18,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         boxSizing: 'border-box',
         ...style,
       }}
@@ -174,7 +174,7 @@ export const CodeStepPlayer: React.FC<CodeStepPlayerProps> = ({
             gap: 16,
             padding: '10px 18px',
             borderRadius: 12,
-            backgroundColor: theme.colors.surfaceCodeHeader,
+            backgroundColor: theme.colors.surfaceElevated,
             border: `1px solid ${theme.colors.border}`,
           }}
         >
@@ -185,9 +185,9 @@ export const CodeStepPlayer: React.FC<CodeStepPlayerProps> = ({
                 borderRadius: 6,
                 backgroundColor: activeStepColor,
                 color: theme.colors.textOnAccent,
-                fontFamily: theme.typography.monoFamily,
+                fontFamily: theme.fonts.mono,
                 fontSize: 14,
-                fontWeight: 700,
+                fontWeight: 600,
               }}
             >
               Step {activeIdx + 1}/{sortedSteps.length}

@@ -122,8 +122,8 @@ export const CodeNotebookCell: React.FC<CodeNotebookCellProps> = ({
         ? outputText
         : outputText.split('\n');
 
-  const cellBg = theme.colors.surfaceCode;
-  const headerBg = theme.colors.surfaceCodeHeader;
+  const cellBg = theme.colors.codeBackground;
+  const headerBg = theme.colors.surfaceElevated;
   const outBg = toRgba(theme.colors.surface, theme.mode === 'light' ? 0.92 : 0.72);
 
   return (
@@ -137,7 +137,7 @@ export const CodeNotebookCell: React.FC<CodeNotebookCellProps> = ({
         border: `1px solid ${theme.colors.border}`,
         borderLeft: `4px solid ${resolvedAccent}`,
         borderRadius: 12,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         boxSizing: 'border-box',
         overflow: 'hidden',
         ...style,
@@ -159,9 +159,9 @@ export const CodeNotebookCell: React.FC<CodeNotebookCellProps> = ({
         <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 10}}>
           <span
             style={{
-              fontFamily: theme.typography.monoFamily,
+              fontFamily: theme.fonts.mono,
               fontSize: 14,
-              fontWeight: 700,
+              fontWeight: 600,
               color: resolvedAccent,
             }}
           >
@@ -184,7 +184,7 @@ export const CodeNotebookCell: React.FC<CodeNotebookCellProps> = ({
                 gap: 6,
                 fontSize: 14,
                 fontWeight: 600,
-                color: outputCompleted ? theme.colors.success : theme.colors.textMuted,
+                color: outputCompleted ? theme.colors.tones.success.ink : theme.colors.textSecondary,
               }}
             >
               <svg width={14} height={14} viewBox="0 0 16 16" aria-hidden="true">
@@ -192,7 +192,7 @@ export const CodeNotebookCell: React.FC<CodeNotebookCellProps> = ({
                   <polyline
                     points="3.5 8.5 6.5 11.5 12.5 4.5"
                     fill="none"
-                    stroke={theme.colors.success}
+                    stroke={theme.colors.tones.success.ink}
                     strokeWidth={2.2}
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -207,8 +207,8 @@ export const CodeNotebookCell: React.FC<CodeNotebookCellProps> = ({
           <span
             style={{
               fontSize: 14,
-              fontFamily: theme.typography.monoFamily,
-              color: theme.colors.textMuted,
+              fontFamily: theme.fonts.mono,
+              color: theme.colors.textSecondary,
               textTransform: 'uppercase',
             }}
           >
@@ -221,7 +221,7 @@ export const CodeNotebookCell: React.FC<CodeNotebookCellProps> = ({
       <div
         style={{
           padding: '16px 20px',
-          fontFamily: theme.typography.monoFamily,
+          fontFamily: theme.fonts.mono,
           fontSize,
           lineHeight: `${lineHeight}px`,
         }}
@@ -244,7 +244,7 @@ export const CodeNotebookCell: React.FC<CodeNotebookCellProps> = ({
             }
           }
 
-          const fullTokens = resolvedTokenizer(line, theme.mode);
+          const fullTokens = resolvedTokenizer(line, theme.colors);
           const tokens =
             codeRevealMode === 'typewriter'
               ? sliceTokensToLength(fullTokens, displayLen)
@@ -283,7 +283,7 @@ export const CodeNotebookCell: React.FC<CodeNotebookCellProps> = ({
                     minWidth: 34,
                     marginRight: 18,
                     textAlign: 'right',
-                    color: theme.colors.textMuted,
+                    color: theme.colors.textSecondary,
                     fontVariantNumeric: 'tabular-nums',
                     userSelect: 'none',
                   }}
@@ -343,10 +343,10 @@ export const CodeNotebookCell: React.FC<CodeNotebookCellProps> = ({
               >
                 <span
                   style={{
-                    fontFamily: theme.typography.monoFamily,
+                    fontFamily: theme.fonts.mono,
                     fontSize: 14,
-                    fontWeight: 700,
-                    color: theme.colors.warning,
+                    fontWeight: 600,
+                    color: theme.colors.tones.warning.ink,
                   }}
                 >
                   Out [{executionCount}]:
@@ -356,14 +356,14 @@ export const CodeNotebookCell: React.FC<CodeNotebookCellProps> = ({
               {outputLines.length > 0 && (
                 <div
                   style={{
-                    fontFamily: theme.typography.monoFamily,
+                    fontFamily: theme.fonts.mono,
                     fontSize: Math.max(16, fontSize - 2),
                     lineHeight: `${Math.max(28, lineHeight - 6)}px`,
                     color: theme.colors.textPrimary,
                     whiteSpace: 'pre',
                     padding: '10px 14px',
                     borderRadius: 8,
-                    backgroundColor: theme.colors.surfaceCode,
+                    backgroundColor: theme.colors.codeBackground,
                     border: `1px solid ${theme.colors.borderSubtle}`,
                   }}
                 >
@@ -388,7 +388,7 @@ export const CodeNotebookCell: React.FC<CodeNotebookCellProps> = ({
                   style={{
                     padding: '14px 18px',
                     borderRadius: 8,
-                    backgroundColor: theme.colors.surfaceCode,
+                    backgroundColor: theme.colors.codeBackground,
                     border: `1px solid ${theme.colors.borderSubtle}`,
                     display: 'flex',
                     alignItems: 'center',
@@ -410,26 +410,26 @@ export const CodeNotebookCell: React.FC<CodeNotebookCellProps> = ({
                     borderRadius: 8,
                     border: `1px solid ${theme.colors.borderSubtle}`,
                     overflow: 'hidden',
-                    backgroundColor: theme.colors.surfaceCode,
+                    backgroundColor: theme.colors.codeBackground,
                   }}
                 >
                   <table
                     style={{
                       width: '100%',
                       borderCollapse: 'collapse',
-                      fontFamily: theme.typography.monoFamily,
+                      fontFamily: theme.fonts.mono,
                       fontSize: Math.max(14, fontSize - 4),
                     }}
                   >
                     <thead>
-                      <tr style={{backgroundColor: theme.colors.surfaceCodeHeader}}>
+                      <tr style={{backgroundColor: theme.colors.surfaceElevated}}>
                         {outputTable.columns.map((col, cIdx) => (
                           <th
                             key={`th-${cIdx}`}
                             style={{
                               padding: '9px 14px',
                               textAlign: 'left',
-                              fontWeight: 700,
+                              fontWeight: 600,
                               color: theme.colors.textSecondary,
                               borderBottom: `1px solid ${theme.colors.border}`,
                             }}

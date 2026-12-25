@@ -288,7 +288,7 @@ export const ChemLabApparatus: React.FC<ChemLabApparatusProps> = ({
           y1={cy - 86}
           x2={cx - 22}
           y2={cy - 86}
-          stroke={theme.colors.textMuted}
+          stroke={theme.colors.textSecondary}
           strokeWidth={5}
         />
 
@@ -334,7 +334,7 @@ export const ChemLabApparatus: React.FC<ChemLabApparatusProps> = ({
           width={36}
           height={18}
           rx={4}
-          fill={theme.colors.warning}
+          fill={theme.colors.tones.warning.ink}
           fillOpacity={0.75}
           stroke={theme.colors.border}
           strokeWidth={1.4}
@@ -362,11 +362,11 @@ export const ChemLabApparatus: React.FC<ChemLabApparatusProps> = ({
               stroke={theme.colors.border}
               strokeWidth={1.6}
             />
-            <rect x={-6} y={20} width={12} height={14} rx={2} fill={theme.colors.textMuted} />
+            <rect x={-6} y={20} width={12} height={14} rx={2} fill={theme.colors.textSecondary} />
             <g transform={`scale(1, ${flameFlicker.toFixed(3)})`}>
               <path
                 d="M 0 22 C -14 14, -12 -6, 0 -22 C 12 -6, 14 14, 0 22 Z"
-                fill={theme.colors.warning}
+                fill={theme.colors.tones.warning.ink}
                 fillOpacity={0.9}
               />
               <path
@@ -505,7 +505,7 @@ export const ChemLabApparatus: React.FC<ChemLabApparatusProps> = ({
               cx={endPort.x + 18}
               cy={endPort.y + 16 + dropPhase * 62}
               r={4.2}
-              fill={theme.colors.warning}
+              fill={theme.colors.tones.warning.ink}
             />
             <path
               d={`M ${endPort.x - 4} ${endPort.y + 62} L ${endPort.x - 4} ${endPort.y + 92} L ${endPort.x - 44} ${endPort.y + 168} Q ${endPort.x - 48} ${endPort.y + 180} ${endPort.x - 32} ${endPort.y + 180} L ${endPort.x + 68} ${endPort.y + 180} Q ${endPort.x + 84} ${endPort.y + 180} ${endPort.x + 80} ${endPort.y + 168} L ${endPort.x + 40} ${endPort.y + 92} L ${endPort.x + 40} ${endPort.y + 62}`}
@@ -516,7 +516,7 @@ export const ChemLabApparatus: React.FC<ChemLabApparatusProps> = ({
             />
             <polygon
               points={`${endPort.x - 28},${endPort.y + 140} ${endPort.x + 64},${endPort.y + 140} ${endPort.x + 76},${endPort.y + 174} ${endPort.x - 40},${endPort.y + 174}`}
-              fill={theme.colors.warning}
+              fill={theme.colors.tones.warning.ink}
               fillOpacity={0.42}
             />
             <SvgLatex
@@ -524,7 +524,7 @@ export const ChemLabApparatus: React.FC<ChemLabApparatusProps> = ({
               x={endPort.x + 18}
               y={endPort.y + 204}
               fontSize={17}
-              color={theme.colors.warning}
+              color={theme.colors.tones.warning.ink}
               halo={halo}
             />
           </g>
@@ -537,7 +537,7 @@ export const ChemLabApparatus: React.FC<ChemLabApparatusProps> = ({
     const cx = mod.x;
     const cy = mod.y;
     const clipId = `sf-clip-${safeId}-${mod.id}`;
-    const upperCol = mod.upperLiquidColor ?? theme.colors.warning;
+    const upperCol = mod.upperLiquidColor ?? theme.colors.tones.warning.ink;
     const lowerCol = mod.liquidColor ?? theme.colors.accent;
     const dropPhase = (t * 1.8) % 1;
 
@@ -577,7 +577,7 @@ export const ChemLabApparatus: React.FC<ChemLabApparatusProps> = ({
           y1={cy + 8}
           x2={cx - 56}
           y2={cy + 8}
-          stroke={theme.colors.textMuted}
+          stroke={theme.colors.textSecondary}
           strokeWidth={6}
         />
 
@@ -635,7 +635,7 @@ export const ChemLabApparatus: React.FC<ChemLabApparatusProps> = ({
           width={48}
           height={11}
           rx={3}
-          fill={mod.stopcockOpen ? theme.colors.success : theme.colors.danger}
+          fill={mod.stopcockOpen ? theme.colors.tones.success.ink : theme.colors.tones.danger.ink}
         />
 
         {/* Dripping liquid into Erlenmeyer flask */}
@@ -716,7 +716,7 @@ export const ChemLabApparatus: React.FC<ChemLabApparatusProps> = ({
     const p1: Point2D = {x: midX, y: Math.min(p0.y, p3.y) - 48};
     const p2: Point2D = {x: midX, y: Math.min(p0.y, p3.y) - 18};
     const d = `M ${p0.x.toFixed(1)} ${p0.y.toFixed(1)} C ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}, ${p3.x.toFixed(1)} ${p3.y.toFixed(1)}`;
-    const beadColor = mod.gasColor ?? theme.colors.warning;
+    const beadColor = mod.gasColor ?? theme.colors.tones.warning.ink;
 
     return (
       <g key={mod.id}>
@@ -756,7 +756,7 @@ export const ChemLabApparatus: React.FC<ChemLabApparatusProps> = ({
     const cx = mod.x;
     const cy = mod.y;
     const method = mod.collectionMethod ?? 'water-displacement';
-    const gasCol = mod.gasColor ?? theme.colors.success;
+    const gasCol = mod.gasColor ?? theme.colors.tones.success.ink;
 
     if (method === 'water-displacement') {
       return (
@@ -849,7 +849,7 @@ export const ChemLabApparatus: React.FC<ChemLabApparatusProps> = ({
           y={cy + 6}
           textAnchor="middle"
           fontSize={16}
-          fontWeight={700}
+          fontWeight={600}
           fill={gasCol}
         >
           {isInverted ? 'Khí nhẹ ↑' : 'Khí nặng ↓'}
@@ -878,7 +878,7 @@ export const ChemLabApparatus: React.FC<ChemLabApparatusProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >

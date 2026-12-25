@@ -39,7 +39,7 @@ export interface MotionTimingProps {
 // Ví dụ tách static vs dynamic style
 const baseTextStyle: React.CSSProperties = {
   fontSize: 72,
-  fontWeight: 700,
+  fontWeight: 600,
   color: '#f8fafc',
   margin: 0,
 };
@@ -50,7 +50,7 @@ const baseTextStyle: React.CSSProperties = {
 
 ## 4. Theme & Token Contract (`@lib/core/tokens`)
 
-Bốn theme (`editorial`, `modern`, `blueprint`, `chalkboard`) chỉ được khai báo ở `@webdocs/scene-renderer/theme`. `core/tokens/videoThemes.ts` lấy bản màn hình đã tinh chỉnh cho video và đưa về các trường của `VideoTheme`; không có mã màu, tên phông hay số đo nào được viết lại ở studio này. Muốn đổi bản sắc thì sửa nguồn, muốn đổi cỡ chữ, nét, mật độ, bóng, hạt thì sửa `VIDEO_TUNING` kèm lý do.
+Bốn theme (`editorial`, `modern`, `blueprint`, `chalkboard`) chỉ được khai báo ở `@webdocs/scene-renderer/theme`. `core/tokens/videoThemes.ts` lấy bản màn hình đã tinh chỉnh cho video, giữ nguyên tên vai trò và nhóm số đo, chỉ thêm `motion` (hằng số lò xo) và `effects` (lớp sáng tối); không có mã màu, tên phông hay số đo nào được viết lại ở studio này. Muốn đổi bản sắc thì sửa nguồn, muốn đổi cỡ chữ, nét, mật độ, bóng, hạt thì sửa `VIDEO_TUNING` kèm lý do.
 
 ```tsx
 import {VIDEO_THEMES, VideoThemeProvider, useVideoTheme} from '@lib/core';
@@ -60,7 +60,7 @@ import {VIDEO_THEMES, VideoThemeProvider, useVideoTheme} from '@lib/core';
 
 - `<VideoThemeProvider>` nhận mã theme hoặc theme lấy từ `useVideoTheme()`. Không có ghi đè từng phần; mã lạ là lỗi.
 - Component đứng ngoài provider dùng theme mặc định của hệ (`DEFAULT_THEME_ID`).
-- Tiêu đề dùng `typography.displayFamily` cùng `typography.displayWeight`; thân bài dùng `fontFamily`. Chỉ dùng độ đậm có trong `typography.fontFaces`.
+- Tiêu đề dùng `fonts.display` cùng `fonts.displayWeight`; thân bài dùng `fonts.body`. Chỉ dùng độ đậm có trong `fonts.faces`.
 
 ### Phông
 
@@ -83,7 +83,7 @@ import {VIDEO_THEMES, VideoThemeProvider, useVideoTheme} from '@lib/core';
 
 ## 7. Scientific Math Backend, Headless Font Guard & Sub-Timeline Contract (`Giai đoạn F3`)
 
-- **Tô màu hạng tử đồng bộ Theme (`colorizeLatex` & `colorMap`)**: Helper `colorizeLatex(latex, tokenColors, theme)` và prop `colorMap` trên `<Latex>` / `<SvgLatex>` cho phép tô màu từng biến số/hạng tử bằng `\textcolor{...}{...}` hoàn toàn an toàn với KaTeX `trust: false`, nhận trực tiếp mã màu hoặc chỉ số `seriesPalette` (`0`, `1`, `'series:2'`, `'accent'`, `'success'`, `'warning'`, `'danger'`).
+- **Tô màu hạng tử đồng bộ Theme (`colorizeLatex` & `colorMap`)**: Helper `colorizeLatex(latex, tokenColors, theme)` và prop `colorMap` trên `<Latex>` / `<SvgLatex>` cho phép tô màu từng biến số/hạng tử bằng `\textcolor{...}{...}` hoàn toàn an toàn với KaTeX `trust: false`, nhận trực tiếp mã màu hoặc chỉ số `series` (`0`, `1`, `'series:2'`, `'accent'`, `'success'`, `'warning'`, `'danger'`).
 - **Tiếp cận cho Công thức (`spokenLabel` & `aria-label`)**: Cả `<Latex>` (`role="math"`) lẫn `<SvgLatex>` (`role="img"`) đều hỗ trợ `spokenLabel?: string` và tự gắn `aria-label={spokenLabel ?? latex}` cho trình đọc màn hình.
 - **Kiến trúc Đa Backend Toán học (`MathRenderBackend` & `<MathBackendProvider>`)**: Mặc định dùng `KATEX_DOM_BACKEND`, đồng thời cho phép ứng dụng tiêu thụ cắm plugin backend SVG thuần (`supportsPureSvg: true`, ví dụ MathJax SVG hoặc Typst WASM) để `<SvgLatex>` dựng vector thuần không chứa `<foreignObject>`.
 - **Chống FOUT Headless (`waitForCoreFonts()` & `useWaitForCoreFonts()`)**: Xác nhận tải đủ font KaTeX + font tiếng Việt theo `VideoTheme` trước khi chụp frame 0 (tự kết nối `delayRender`/`continueRender` trong Remotion và an toàn tuyệt đối khi chạy SSR/Node).
@@ -121,7 +121,7 @@ import {VIDEO_THEMES, VideoThemeProvider, useVideoTheme} from '@lib/core';
 
 ## 11. Optical Effect Tokens, Callout Labels & Upgraded Attention (`Giai đoạn E1`)
 
-- **`VideoTheme.effects v2`**: Bổ sung `glassFallbackBg`, `glassRimTopLeft`, `glassRimBottomRight`, `elevationShadows` (`sm`, `md`, `lg`, `floating`), `calloutLineColor`, `calloutHaloColor`, `vignetteColor` và `prismColors` đồng bộ cho cả 4 theme (`DARK`, `LIGHT`, `ACADEMIC_PAPER`, `HIGH_CONTRAST`) kèm deep-merge qua `<VideoThemeProvider>`.
+- **`VideoTheme.effects`**: Chỉ giữ lớp sáng tối riêng của video: `elevationShadows` (`sm`, `md`, `lg`, `floating`), `spotlightBackdrop`, `sheenColor`, `glassBlurPx`, `glassRimBottomRight`, `glowStrength`, `grainOpacity`, `vignetteColor`. Màu của nhãn dẫn, vòng rọi, bút dạ và mặt kính đọc thẳng `colors.axis`, `halo`, `accent`, `highlightSoft`, `surfaceOverlay`, `surface`.
 - **Thuần toán quang học & dẫn tuyến (`opticsMath.ts`)**: Cung cấp `computeElbowCalloutPath()` (`elbow-45`, `orthogonal`, `straight`), `resolveAutoCalloutLabelPoint()`, `relaxVerticalCalloutPositions()` chống đè nhãn 1D xác định, `computeParallaxLayerTransform()`, `computeDofBlurPx()`, `computeFresnelSheenParams()`, `computeCameraViewportTransform()` và `evaluateCameraShake()`.
 - **`LeaderCallout`, `SvgLeaderCallout` & `LeaderCalloutGroup`**: Hệ thống nhãn dẫn tuyến sư phạm 3 nhịp (anchor marker $\to$ dây dẫn kèm *halo* tách nền $\to$ nhãn `<Latex />`), tự động tránh đè dọc khi nhóm nhiều chú thích trên cùng đồ thị.
 - **`EquationSweep`**: Quét sáng & bộc lộ từng vế công thức KaTeX (`reveal`, `sweep-highlight`, `dual-wave`) qua `clipPath` và dải tia sáng an toàn tuyệt đối với `trust: false`.
@@ -129,7 +129,7 @@ import {VIDEO_THEMES, VideoThemeProvider, useVideoTheme} from '@lib/core';
 
 ## 12. Liquid Glass, Specular Shimmer, 2.5D Parallax & Atmospheric Vignette (`Giai đoạn E2`)
 
-- **`GlassSurface`**: Vật liệu Liquid Glass tái sử dụng với 5 bậc chiều sâu `elevation` (`flat | sm | md | lg | floating`) ánh xạ thẳng tới `theme.effects.elevationShadows`, viền sáng cạnh $45^\circ$ (`glassRimTopLeft` / `glassRimBottomRight`), hạt thủy tinh chỉ kích hoạt khi `quality === 'high'` (`frostNoiseOpacity`), và cơ chế hạ cấp **contrast-safe** sang `theme.effects.glassFallbackBg` (không `backdropFilter`) ở `quality === 'fast'` đảm bảo WCAG $\ge 4.5:1$ trên cả 4 theme.
+- **`GlassSurface`**: Vật liệu Liquid Glass tái sử dụng với 5 bậc chiều sâu `elevation` (`flat | sm | md | lg | floating`) ánh xạ thẳng tới `theme.effects.elevationShadows`, viền sáng cạnh $45^\circ$ (`colors.border` / `effects.glassRimBottomRight`), hạt thủy tinh chỉ kích hoạt khi `quality === 'high'` (`frostNoiseOpacity`), và cơ chế hạ cấp **contrast-safe** sang `theme.colors.surface` (không `backdropFilter`) ở `quality === 'fast'` đảm bảo WCAG $\ge 4.5:1$ trên cả 4 theme.
 - **`ShimmerSheen`**: Tia quét specular GPU Tier-1 (`transform: translate3d` + `linear-gradient`) hỗ trợ chế độ `loop` (kèm `pauseRatio`) và `impulse`, tự động tắt vệt lướt khi `reducedMotion === true`.
 - **`TiltCard3D v2`**: Tái sử dụng `GlassSurface` + `theme.effects.elevationShadows` (không còn hardcode shadow) kết hợp `computeFresnelSheenParams()` điều chế điểm chói specular và viền Fresnel theo góc nghiêng 3D, bổ sung `elevation`, `rimLight`, `shimmer` và `frostNoiseOpacity`.
 - **`DepthParallaxStack` & `ParallaxLayer`**: Hệ phân tầng thị sai 2.5D bảo toàn kích thước gốc (`preserveSize`) ở trạng thái nghỉ, tính dịch chuyển $\frac{f}{f-z}$ theo `cameraOffset`/`driftPx` (và tự nối `CameraContext` khi `linkCamera={true}`), áp dụng DoF blur theo `focusZ` (giới hạn $\le 3\text{px}$ ở `balanced`, `0` ở `fast`) và khóa offset về `0` khi `reducedMotion === true`.
@@ -138,7 +138,7 @@ import {VIDEO_THEMES, VideoThemeProvider, useVideoTheme} from '@lib/core';
 ## 13. Virtual Camera Rig, Prism Chromatic Reveal & Active-Gated Trail (`Giai đoạn E3`)
 
 - **`CameraRig`**: Dàn máy quay ảo xác định cho toàn cảnh STEM hỗ trợ `keyframes` (`atFrame`/`atSec`, `unit="px" | "percent"`, `zoom`, `rotationDeg`, `tiltXDeg`/`tiltYDeg`, `easing`) với công thức biến đổi `transformOrigin: '0 0'` đưa điểm tâm `(x, y)` về chính giữa viewport sai số $< 0.5\text{px}$ trên mọi tỷ lệ (`16:9`, `9:16`, `1:1`), hỗ trợ `shakes` tắt dần hàm mũ xác định theo `SeedProvider` + vector hướng, tự kết nối ngược qua `CameraContextProvider` vào `DepthParallaxStack (linkCamera={true})`, và tắt $100\%$ rung/xoay/nghiêng dưới `reducedMotion === true`.
-- **`PrismSplitReveal`**: Hiệu ứng tán sắc sắc độ Tier-1 GPU (`translate3d` + `mixBlendMode`) hội tụ từ hai kênh `theme.effects.prismColors` về điểm nét $0\text{px}$ (ngắt node ghost khi đã settled và hạ cấp sang cross-fade phẳng khi `reducedMotion === true`).
+- **`PrismSplitReveal`**: Hiệu ứng tán sắc sắc độ Tier-1 GPU (`translate3d` + `mixBlendMode`) hội tụ từ hai kênh `colors.accent` và `colors.highlight` về điểm nét $0\text{px}$ (ngắt node ghost khi đã settled và hạ cấp sang cross-fade phẳng khi `reducedMotion === true`).
 - **`MotionBlurTrail v2`**: Bổ sung `stepSec`, cửa sổ hoạt động `activeStartFrame`/`activeStartSec` và `activeEndFrame`/`activeEndSec` (ngắt nhân bản ghost về `0` khi hết chuyển động) cùng `tintMode: 'neutral' | 'chromatic' | 'accent'`.
 
 ## 14. Pure Backdrop Math Kernel & Upgraded Generative Backdrops v2 (`Giai đoạn B1`)

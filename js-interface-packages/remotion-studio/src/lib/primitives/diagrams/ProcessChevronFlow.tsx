@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  MIN_TEXT_PX,
   toRgba,
   useMotionProgress,
   useVideoTheme,
@@ -37,9 +38,9 @@ export const ProcessChevronFlow: React.FC<ProcessChevronFlowProps> = ({
         display: 'flex',
         flexDirection: 'row',
         alignItems: 'stretch',
-        gap: theme.layout.spacing.s3,
+        gap: theme.spacing[12],
         width: '100%',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -80,7 +81,7 @@ const ChevronCard: React.FC<{
         minWidth: 0,
         display: 'flex',
         alignItems: 'center',
-        gap: theme.layout.spacing.s2,
+        gap: theme.spacing[8],
         opacity: progress,
         transform: `translateX(${((1 - progress) * -10).toFixed(2)}px)`,
       }}
@@ -89,21 +90,21 @@ const ChevronCard: React.FC<{
         style={{
           flex: 1,
           minWidth: 0,
-          padding: theme.layout.spacing.s4,
-          borderRadius: theme.layout.radiusMd,
+          padding: theme.spacing[16],
+          borderRadius: theme.radius.md,
           backgroundColor: step.active
             ? toRgba(accent, 0.14)
             : theme.colors.surfaceElevated,
           border: `1px solid ${step.active ? accent : theme.colors.border}`,
           display: 'flex',
           flexDirection: 'column',
-          gap: theme.layout.spacing.s2,
+          gap: theme.spacing[8],
         }}
       >
         <span
           style={{
-            fontSize: Math.max(theme.typography.scaleFloors.minCaptionPx, 18),
-            fontWeight: 700,
+            fontSize: Math.max(MIN_TEXT_PX.caption, 18),
+            fontWeight: 600,
             fontVariantNumeric: 'tabular-nums',
             color: accent,
           }}
@@ -112,10 +113,10 @@ const ChevronCard: React.FC<{
         </span>
         <div
           style={{
-            fontSize: Math.max(theme.typography.scaleFloors.minBodyPx, 24),
-            fontWeight: 700,
+            fontSize: Math.max(MIN_TEXT_PX.body, 24),
+            fontWeight: 600,
             color: theme.colors.textPrimary,
-            lineHeight: theme.typography.lineHeights.heading,
+            lineHeight: theme.lineHeights.heading,
           }}
         >
           {step.label.normalize('NFC')}
@@ -123,9 +124,9 @@ const ChevronCard: React.FC<{
         {step.detail ? (
           <div
             style={{
-              fontSize: Math.max(theme.typography.scaleFloors.minCaptionPx, 18),
+              fontSize: Math.max(MIN_TEXT_PX.caption, 18),
               color: theme.colors.textSecondary,
-              lineHeight: theme.typography.lineHeights.body,
+              lineHeight: theme.lineHeights.body,
             }}
           >
             {step.detail.normalize('NFC')}
@@ -137,8 +138,8 @@ const ChevronCard: React.FC<{
           aria-hidden="true"
           style={{
             fontSize: 24,
-            fontWeight: 700,
-            color: theme.colors.textMuted,
+            fontWeight: 600,
+            color: theme.colors.textSecondary,
             flexShrink: 0,
           }}
         >

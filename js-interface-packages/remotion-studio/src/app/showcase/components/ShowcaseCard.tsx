@@ -190,11 +190,11 @@ export function ShowcaseCard({
       {/* Body */}
       <div className="p-4 flex-1 flex flex-col justify-between gap-3">
         <div>
-          <h3 className="text-[15px] font-bold text-slate-900 leading-snug group-hover:text-indigo-700 transition-colors">
+          <h3 className="text-[15px] font-semibold text-slate-900 leading-snug group-hover:text-indigo-700 transition-colors">
             {item.name}
           </h3>
           <p className="mt-1 text-xs text-slate-500 line-clamp-2 leading-relaxed">
-            <span className="font-medium text-slate-700">
+            <span className="font-normal text-slate-700">
               {item.subgroupLabel}
             </span>{' '}
             · {item.summary}

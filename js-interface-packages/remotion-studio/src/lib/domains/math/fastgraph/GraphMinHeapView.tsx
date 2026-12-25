@@ -56,10 +56,10 @@ export const GraphMinHeapView: React.FC<GraphMinHeapViewProps> = ({
         flexDirection: 'column',
         gap: 10,
         padding: 16,
-        borderRadius: theme.layout.radiusMd,
+        borderRadius: theme.radius.md,
         backgroundColor: toRgba(theme.colors.surfaceElevated, 0.92),
         border: `1.5px solid ${toRgba(theme.colors.border, 0.85)}`,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         color: theme.colors.textPrimary,
         opacity: progress,
         ...style,
@@ -73,11 +73,11 @@ export const GraphMinHeapView: React.FC<GraphMinHeapViewProps> = ({
           gap: 12,
         }}
       >
-        <span style={{fontSize: 16, fontWeight: 700}}>{title}</span>
+        <span style={{fontFamily: theme.fonts.display, fontSize: 16, fontWeight: theme.fonts.displayWeight}}>{title}</span>
         <span
           style={{
             fontSize: 14,
-            fontFamily: theme.typography.monoFamily,
+            fontFamily: theme.fonts.mono,
             color: theme.colors.accent,
             textTransform: 'uppercase',
           }}
@@ -88,16 +88,16 @@ export const GraphMinHeapView: React.FC<GraphMinHeapViewProps> = ({
 
       <div style={{display: 'flex', flexWrap: 'wrap', gap: 8}}>
         {items.length === 0 ? (
-          <span style={{fontSize: 14, color: theme.colors.textMuted}}>
+          <span style={{fontSize: 14, color: theme.colors.textSecondary}}>
             (Rỗng)
           </span>
         ) : (
           items.map((item) => {
             const tone =
               item.state === 'active'
-                ? theme.colors.warning
+                ? theme.colors.tones.warning.ink
                 : item.state === 'popped'
-                  ? theme.colors.textMuted
+                  ? theme.colors.textSecondary
                   : theme.colors.accent;
             return (
               <div
@@ -113,12 +113,12 @@ export const GraphMinHeapView: React.FC<GraphMinHeapViewProps> = ({
                   opacity: item.state === 'popped' ? 0.5 : 1,
                 }}
               >
-                <span style={{fontSize: 16, fontWeight: 700}}>{item.label}</span>
+                <span style={{fontSize: 16, fontWeight: 600}}>{item.label}</span>
                 {item.priority !== undefined && (
                   <span
                     style={{
                       fontSize: 14,
-                      fontFamily: theme.typography.monoFamily,
+                      fontFamily: theme.fonts.mono,
                       color: tone,
                     }}
                   >

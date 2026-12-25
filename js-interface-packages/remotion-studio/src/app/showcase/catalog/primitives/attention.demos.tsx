@@ -47,7 +47,7 @@ export const SpotlightMaskDemo: React.FC = () => {
   }}
           >
             <div style={{fontSize: 28,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
               {card.title}
             </div>
@@ -158,8 +158,8 @@ export const HighlighterSweepDemo: React.FC = () => {
   alignItems: 'center',
   gap: 18}}>
           <span>Double Underline:</span>
-          <HighlighterSweep variant="double-underline" delayFrames={30} durationFrames={22} color={theme.colors.success}>
-            <Latex latex="E = mc^2" fontSize={38} color={theme.colors.success} />
+          <HighlighterSweep variant="double-underline" delayFrames={30} durationFrames={22} color={theme.colors.tones.success.ink}>
+            <Latex latex="E = mc^2" fontSize={38} color={theme.colors.tones.success.ink} />
           </HighlighterSweep>
         </div>
 
@@ -179,10 +179,10 @@ export const HighlighterSweepDemo: React.FC = () => {
   alignItems: 'center',
   gap: 20}}>
           <span>Circle &amp; Wave:</span>
-          <HighlighterSweep variant="circle" delayFrames={60} durationFrames={22} padding={10} color={theme.colors.warning}>
+          <HighlighterSweep variant="circle" delayFrames={60} durationFrames={22} padding={10} color={theme.colors.tones.warning.ink}>
             <Latex latex="\Delta > 0" fontSize={36} />
           </HighlighterSweep>
-          <HighlighterSweep variant="underline-wave" delayFrames={70} durationFrames={20} padding={8} color={theme.colors.danger}>
+          <HighlighterSweep variant="underline-wave" delayFrames={70} durationFrames={20} padding={8} color={theme.colors.tones.danger.ink}>
             <span>Lưu ý dấu</span>
           </HighlighterSweep>
         </div>
@@ -206,7 +206,7 @@ export const PulseWaveDemo: React.FC = () => {
   backgroundColor: theme.colors.surface,
   border: `2px solid ${theme.colors.accent}`,
   fontSize: 28,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary,
   }}
           >
@@ -222,7 +222,7 @@ export const PulseWaveDemo: React.FC = () => {
           minRadius={16}
           borderRadius={16}
           rings={3}
-          color={theme.colors.success}
+          color={theme.colors.tones.success.ink}
         >
           <div
             style={{
@@ -230,9 +230,9 @@ export const PulseWaveDemo: React.FC = () => {
   height: 86,
   borderRadius: 16,
   backgroundColor: theme.colors.surface,
-  border: `2px solid ${theme.colors.success}`,
+  border: `2px solid ${theme.colors.tones.success.ink}`,
   fontSize: 26,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary,
   display: 'flex',
   alignItems: 'center',
@@ -258,7 +258,7 @@ export const PulseWaveDemo: React.FC = () => {
           <path
             d="M 60 240 Q 210 40 360 220"
             fill="none"
-            stroke={theme.colors.success}
+            stroke={theme.colors.tones.success.ink}
             strokeWidth={4}
           />
           <SvgPulseWave
@@ -268,7 +268,7 @@ export const PulseWaveDemo: React.FC = () => {
             rings={3}
             minRadius={10}
             maxRadius={58}
-            color={theme.colors.warning}
+            color={theme.colors.tones.warning.ink}
             mode="loop"
             periodFrames={48}
           />
@@ -279,7 +279,7 @@ export const PulseWaveDemo: React.FC = () => {
             fill={theme.colors.textPrimary}
             fontSize={20}
             fontWeight={600}
-            fontFamily={theme.typography.fontFamily}
+            fontFamily={theme.fonts.body}
           >
             SvgPulseWave (Crosshair)
           </text>
@@ -328,7 +328,7 @@ export const LeaderCalloutDemo: React.FC = () => {
             latex="f'(x_0) = 0"
             badgeWidth={195}
             badgeHeight={54}
-            color={theme.colors.warning}
+            color={theme.colors.tones.warning.ink}
             delayFrames={6}
             durationFrames={26}
           />
@@ -351,7 +351,7 @@ export const LeaderCalloutDemo: React.FC = () => {
   marker: 'dot',
   title: 'Điểm uốn đồ thị',
   latex: "f''(x_1) = 0",
-  color: theme.colors.success,
+  color: theme.colors.tones.success.ink,
   badgeVariant: 'glass',
   },
   {

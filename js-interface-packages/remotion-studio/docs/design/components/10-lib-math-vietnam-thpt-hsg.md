@@ -104,7 +104,7 @@ src/libs/math/
 2. **Nâng cấp `SvgLatex` và giải quyết lỗi Tiếng Việt trong KaTeX (`src/libs/core/Latex.tsx` & `katex.css`)**:
    - Như đã phân tích tại `docs/reviews/typography-review.md`, KaTeX mặc định không chứa glyph tiếng Việt có dấu trong `KaTeX_Main`, dẫn đến lỗi nhảy font `Times New Roman` khi viết `\text{Tiếng Việt}`.
    - **Quy tắc bắt buộc cho `@lib/math` mới**:
-     - Tách riêng phần **công thức toán** (render qua `<Latex>` / `<SvgLatex>`) và phần **chú thích tiếng Việt** (render bằng `theme.typography.fontFamily` thông qua HTML/SVG `<text>`, ví dụ cột giải thích trong `StepDerivation` hoặc nhãn `"Không xác định"`).
+     - Tách riêng phần **công thức toán** (render qua `<Latex>` / `<SvgLatex>`) và phần **chú thích tiếng Việt** (render bằng `theme.fonts.body` thông qua HTML/SVG `<text>`, ví dụ cột giải thích trong `StepDerivation` hoặc nhãn `"Không xác định"`).
      - Bổ sung rule trong `@lib/core/katex.css` cho `.katex .text` sử dụng font dự phòng hỗ trợ tiếng Việt tốt hơn trong trường hợp buộc phải chèn chữ Việt ngắn trong biểu thức (như `\text{ với } x > 0`).
    - Nâng cấp `SvgLatex` thêm:
      - `vAnchor?: 'top' | 'center' | 'bottom'` (hiện tại cố định `center`).
@@ -318,7 +318,7 @@ export interface StepDerivationProps {
   width?: number;
 }
 ```
-- **Điểm đắt giá cho Tiếng Việt**: Cột `note` bên phải render bằng Flexbox + `theme.typography.fontFamily` (có thể kết hợp inline `<Latex>` nếu có `noteMath`), tránh triệt để lỗi rơi font `Times New Roman` của KaTeX `\text{...}` mà vẫn đặt chú thích thẳng hàng từng bước biến đổi (ví dụ: *"Áp dụng BĐT Cô-si cho 2 số dương"*, *"Nhân liên hợp"*, *"Thỏa mãn điều kiện"*).
+- **Điểm đắt giá cho Tiếng Việt**: Cột `note` bên phải render bằng Flexbox + `theme.fonts.body` (có thể kết hợp inline `<Latex>` nếu có `noteMath`), tránh triệt để lỗi rơi font `Times New Roman` của KaTeX `\text{...}` mà vẫn đặt chú thích thẳng hàng từng bước biến đổi (ví dụ: *"Áp dụng BĐT Cô-si cho 2 số dương"*, *"Nhân liên hợp"*, *"Thỏa mãn điều kiện"*).
 
 #### C.2. `NumberLine` (Trục số & Tập hợp — Ưu tiên P0)
 ```ts
@@ -569,6 +569,6 @@ export interface CobwebPlotProps {
 
 ### Quy chuẩn bắt buộc khi hiện thực hóa từng component
 1. **Contract `@lib/core`**: Chỉ dùng `useSafeFrame()`, `useSafeVideoConfig()`, `useVideoTheme()`, `React.useId()` cho mọi `<clipPath>`/`<pattern>`/`<mask>`, không dùng `Math.random()` hay CSS animation.
-2. **Tách riêng văn bản Tiếng Việt & LaTeX**: Nhãn giải thích tiếng Việt trong `StepDerivation`, `VariationTable`, `ProbabilityTree` dùng font UI (`theme.typography.fontFamily`); công thức/ký hiệu toán dùng `<Latex>`/`<SvgLatex>` với `trust: false`.
+2. **Tách riêng văn bản Tiếng Việt & LaTeX**: Nhãn giải thích tiếng Việt trong `StepDerivation`, `VariationTable`, `ProbabilityTree` dùng font UI (`theme.fonts.body`); công thức/ký hiệu toán dùng `<Latex>`/`<SvgLatex>` với `trust: false`.
 3. **Hỗ trợ cả Light & Dark Theme**: Toàn bộ màu bảng, nét vẽ, gạch chéo và `halo` phải đọc từ `useVideoTheme()` để giáo viên dễ dàng chọn nền bảng đen (Dark) hoặc nền sách trắng (Light).
 4. **Cập nhật liên tục Showcase & Contract Tests**: Mỗi component mới sau khi viết tại `src/libs/math/` phải đăng ký ngay vào `src/showcase/registry.tsx` (chạy được cả chế độ Player lẫn Static) và bổ sung kiểm thử trong `src/libs/__tests__/contracts.test.tsx`.

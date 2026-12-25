@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  MIN_TEXT_PX,
   VIDEO_THEMES,
   getContrastRatio,
   resolveModularFontSize,
@@ -25,30 +26,30 @@ describe('design-001 v2.0 tokens, elevation, typography & choreography', () => {
   });
 
   it('applies the video spacing density from the shared tuning, then the frame density', () => {
-    expect(VIDEO_THEMES.modern.layout.spacing).toEqual({
-      s1: 4,
-      s2: 12,
-      s3: 16,
-      s4: 24,
-      s5: 32,
-      s6: 48,
-      s7: 64,
-      s8: 64,
+    expect(VIDEO_THEMES.modern.spacing).toEqual({
+      4: 4,
+      8: 12,
+      12: 16,
+      16: 24,
+      24: 32,
+      32: 48,
+      48: 64,
+      64: 64,
     });
-    expect(resolveSpacing(VIDEO_THEMES.modern, 's5', 'standard', 1)).toBe(32);
-    expect(resolveSpacing(VIDEO_THEMES.modern, 's5', 'spacious', 1)).toBe(40);
-    expect(resolveSpacing(VIDEO_THEMES.modern, 's5', 'dense', 1)).toBe(26);
-    expect(resolveSpacing(VIDEO_THEMES.modern, 's8', 'standard', 0.75)).toBe(48);
+    expect(resolveSpacing(VIDEO_THEMES.modern, 24, 'standard', 1)).toBe(32);
+    expect(resolveSpacing(VIDEO_THEMES.modern, 24, 'spacious', 1)).toBe(40);
+    expect(resolveSpacing(VIDEO_THEMES.modern, 24, 'dense', 1)).toBe(26);
+    expect(resolveSpacing(VIDEO_THEMES.modern, 64, 'standard', 0.75)).toBe(48);
   });
 
-  it('enforces video scaleFloors, measureMaxCh and Vietnamese lineHeights', () => {
+  it('enforces video MIN_TEXT_PX, measureCh and Vietnamese lineHeights', () => {
     for (const [, theme] of allThemes) {
-      expect(theme.typography.scaleFloors.minBodyPx).toBeGreaterThanOrEqual(24);
-      expect(theme.typography.scaleFloors.minCaptionPx).toBeGreaterThanOrEqual(18);
-      expect(theme.typography.scaleFloors.minSvgLabelPx).toBeGreaterThanOrEqual(16);
-      expect(theme.typography.measureMaxCh).toBeGreaterThanOrEqual(45);
-      expect(theme.typography.measureMaxCh).toBeLessThanOrEqual(75);
-      expect(theme.typography.lineHeights.body).toBeGreaterThanOrEqual(1.48);
+      expect(MIN_TEXT_PX.body).toBeGreaterThanOrEqual(24);
+      expect(MIN_TEXT_PX.caption).toBeGreaterThanOrEqual(18);
+      expect(MIN_TEXT_PX.figureLabel).toBeGreaterThanOrEqual(16);
+      expect(theme.measureCh).toBeGreaterThanOrEqual(45);
+      expect(theme.measureCh).toBeLessThanOrEqual(75);
+      expect(theme.lineHeights.body).toBeGreaterThanOrEqual(1.48);
     }
   });
 

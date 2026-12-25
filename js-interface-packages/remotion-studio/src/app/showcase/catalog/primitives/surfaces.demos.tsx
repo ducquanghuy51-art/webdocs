@@ -28,7 +28,7 @@ export const GlassSurfaceDemo: React.FC = () => {
   }}
       >
         <div style={{fontSize: 40,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
           GlassSurface — Liquid Glass Elevations &amp; 45° Rim Bevel
         </div>
@@ -56,7 +56,7 @@ export const GlassSurfaceDemo: React.FC = () => {
                 <div
                   style={{
                     fontSize: 20,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.accent,
   letterSpacing: '0.04em',
   textTransform: 'uppercase',
@@ -112,12 +112,12 @@ export const ShimmerSheenDemo: React.FC = () => {
   flexDirection: 'column',
   gap: 16}}>
               <div style={{fontSize: 24,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.accent}}>
                 mode=&quot;loop&quot; · pauseRatio=0.35
               </div>
               <div style={{fontSize: 34,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
                 Keynote Specular Pass
               </div>
@@ -132,12 +132,12 @@ export const ShimmerSheenDemo: React.FC = () => {
   flexDirection: 'column',
   gap: 16}}>
               <div style={{fontSize: 24,
-  fontWeight: 700,
-  color: theme.colors.success}}>
+  fontWeight: 600,
+  color: theme.colors.tones.success.ink}}>
                 mode=&quot;impulse&quot; · delayFrames=18
               </div>
               <div style={{fontSize: 34,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
                 Single Keyframe Glint
               </div>
@@ -175,7 +175,7 @@ export const TiltCard3DDemo: React.FC = () => {
   flexDirection: 'column',
   gap: 14}}>
             <div style={{fontSize: 32,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
               Entrance Tilt + Rim Light
             </div>
@@ -202,7 +202,7 @@ export const TiltCard3DDemo: React.FC = () => {
   flexDirection: 'column',
   gap: 14}}>
             <div style={{fontSize: 32,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.accent}}>
               Ambient Float + Fresnel
             </div>

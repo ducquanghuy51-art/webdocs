@@ -141,15 +141,15 @@ export const MechKeplerOrbit: React.FC<MechKeplerOrbitProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
       <defs>
         <radialGradient id={sunGlowId} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={theme.colors.warning} stopOpacity={0.95} />
-          <stop offset="55%" stopColor={theme.colors.warning} stopOpacity={0.35} />
-          <stop offset="100%" stopColor={theme.colors.warning} stopOpacity={0} />
+          <stop offset="0%" stopColor={theme.colors.tones.warning.ink} stopOpacity={0.95} />
+          <stop offset="55%" stopColor={theme.colors.tones.warning.ink} stopOpacity={0.35} />
+          <stop offset="100%" stopColor={theme.colors.tones.warning.ink} stopOpacity={0} />
         </radialGradient>
       </defs>
 
@@ -178,9 +178,9 @@ export const MechKeplerOrbit: React.FC<MechKeplerOrbitProps> = ({
         <g>
           <path
             d={periPath}
-            fill={theme.colors.success}
+            fill={theme.colors.tones.success.ink}
             fillOpacity={0.22}
-            stroke={theme.colors.success}
+            stroke={theme.colors.tones.success.ink}
             strokeOpacity={0.65}
             strokeWidth={1.8}
           />
@@ -197,7 +197,7 @@ export const MechKeplerOrbit: React.FC<MechKeplerOrbitProps> = ({
             x={periMid[0]}
             y={periMid[1] - 14}
             fontSize={20}
-            color={theme.colors.success}
+            color={theme.colors.tones.success.ink}
             halo={halo}
           />
           <SvgLatex
@@ -228,7 +228,7 @@ export const MechKeplerOrbit: React.FC<MechKeplerOrbitProps> = ({
         y1={sunY}
         x2={px}
         y2={py}
-        stroke={theme.colors.warning}
+        stroke={theme.colors.tones.warning.ink}
         strokeWidth={2.2}
         strokeDasharray="5 5"
       />
@@ -236,13 +236,13 @@ export const MechKeplerOrbit: React.FC<MechKeplerOrbitProps> = ({
       {/* Second focus F2 */}
       {showSecondFocus && (
         <g>
-          <circle cx={f2X} cy={f2Y} r={4.5} fill={theme.colors.textMuted} />
+          <circle cx={f2X} cy={f2Y} r={4.5} fill={theme.colors.textSecondary} />
           <SvgLatex
             latex="F_2"
             x={f2X}
             y={f2Y + 24}
             fontSize={19}
-            color={theme.colors.textMuted}
+            color={theme.colors.textSecondary}
             halo={halo}
           />
         </g>
@@ -254,7 +254,7 @@ export const MechKeplerOrbit: React.FC<MechKeplerOrbitProps> = ({
         cx={sunX}
         cy={sunY}
         r={14}
-        fill={theme.colors.warning}
+        fill={theme.colors.tones.warning.ink}
         stroke={theme.colors.background}
         strokeWidth={2}
       />
@@ -263,7 +263,7 @@ export const MechKeplerOrbit: React.FC<MechKeplerOrbitProps> = ({
         x={sunX}
         y={sunY + 32}
         fontSize={21}
-        color={theme.colors.warning}
+        color={theme.colors.tones.warning.ink}
         halo={halo}
       />
 
@@ -275,20 +275,20 @@ export const MechKeplerOrbit: React.FC<MechKeplerOrbitProps> = ({
             y1={py}
             x2={vTipX}
             y2={vTipY}
-            stroke={theme.colors.danger}
+            stroke={theme.colors.tones.danger.ink}
             strokeWidth={3.2}
             strokeLinecap="round"
           />
           <polygon
             points={`${vTipX},${vTipY} ${vTipX - headSize * Math.cos(vAngle - Math.PI / 6)},${vTipY - headSize * Math.sin(vAngle - Math.PI / 6)} ${vTipX - headSize * Math.cos(vAngle + Math.PI / 6)},${vTipY - headSize * Math.sin(vAngle + Math.PI / 6)}`}
-            fill={theme.colors.danger}
+            fill={theme.colors.tones.danger.ink}
           />
           <SvgLatex
             latex="\vec{v}"
             x={vTipX + 20 * Math.cos(vAngle)}
             y={vTipY + 20 * Math.sin(vAngle)}
             fontSize={21}
-            color={theme.colors.danger}
+            color={theme.colors.tones.danger.ink}
             halo={halo}
           />
         </g>

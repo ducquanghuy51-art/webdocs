@@ -1,7 +1,8 @@
 import React from 'react';
 import {useSafeFrame, useSafeVideoConfig, useRenderCapabilities,
   toRgba,
-  useVideoTheme} from '@lib/core';
+  useVideoTheme,
+  type VideoTheme} from '@lib/core';
 import {interpolate, spring} from 'remotion';
 
 export type FileTreeStatus = 'added' | 'modified' | 'deleted' | 'active';
@@ -47,19 +48,16 @@ interface FlattenedTreeItem {
 }
 
 
-const getFileColor = (
-  filename: string,
-  colors: {accent: string; warning: string; success: string; danger: string; textMuted: string}
-): string => {
+const getFileColor = (filename: string, colors: VideoTheme['colors']): string => {
   const lower = filename.toLowerCase();
   if (lower.endsWith('.py')) return colors.accent;
-  if (lower.endsWith('.html') || lower.endsWith('.htm')) return colors.danger;
+  if (lower.endsWith('.html') || lower.endsWith('.htm')) return colors.tones.danger.ink;
   if (lower.endsWith('.css') || lower.endsWith('.scss')) return colors.accent;
-  if (lower.endsWith('.js') || lower.endsWith('.jsx') || lower.endsWith('.json')) return colors.warning;
+  if (lower.endsWith('.js') || lower.endsWith('.jsx') || lower.endsWith('.json')) return colors.tones.warning.ink;
   if (lower.endsWith('.ts') || lower.endsWith('.tsx')) return colors.accent;
-  if (lower.endsWith('.sql')) return colors.success;
+  if (lower.endsWith('.sql')) return colors.tones.success.ink;
   if (lower.endsWith('.cpp') || lower.endsWith('.hpp') || lower.endsWith('.h')) return colors.accent;
-  return colors.textMuted;
+  return colors.textSecondary;
 };
 
 const flattenNodes = (
@@ -188,22 +186,22 @@ export const CodeFileTreeExplorer: React.FC<CodeFileTreeExplorerProps> = ({
     if (status === 'added') {
       return {
         label: badge ?? 'A',
-        color: theme.colors.success,
-        bg: toRgba(theme.colors.success, 0.18),
+        color: theme.colors.tones.success.ink,
+        bg: toRgba(theme.colors.tones.success.ink, 0.18),
       };
     }
     if (status === 'modified') {
       return {
         label: badge ?? 'M',
-        color: theme.colors.warning,
-        bg: toRgba(theme.colors.warning, 0.18),
+        color: theme.colors.tones.warning.ink,
+        bg: toRgba(theme.colors.tones.warning.ink, 0.18),
       };
     }
     if (status === 'deleted') {
       return {
         label: badge ?? 'D',
-        color: theme.colors.danger,
-        bg: toRgba(theme.colors.danger, 0.18),
+        color: theme.colors.tones.danger.ink,
+        bg: toRgba(theme.colors.tones.danger.ink, 0.18),
       };
     }
     return {
@@ -220,10 +218,10 @@ export const CodeFileTreeExplorer: React.FC<CodeFileTreeExplorerProps> = ({
       style={{
         width,
         maxWidth: '100%',
-        backgroundColor: theme.colors.surfaceCode,
+        backgroundColor: theme.colors.codeBackground,
         border: `1px solid ${theme.colors.border}`,
         borderRadius: 14,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         boxSizing: 'border-box',
         overflow: 'hidden',
         ...style,
@@ -233,7 +231,7 @@ export const CodeFileTreeExplorer: React.FC<CodeFileTreeExplorerProps> = ({
       <div
         style={{
           padding: '12px 18px',
-          backgroundColor: theme.colors.surfaceCodeHeader,
+          backgroundColor: theme.colors.surfaceElevated,
           borderBottom: `1px solid ${theme.colors.borderSubtle}`,
           display: 'flex',
           flexDirection: 'row',
@@ -254,7 +252,7 @@ export const CodeFileTreeExplorer: React.FC<CodeFileTreeExplorerProps> = ({
           <span
             style={{
               fontSize: 14,
-              fontWeight: 700,
+              fontWeight: 600,
               letterSpacing: '0.07em',
               color: theme.colors.textSecondary,
             }}
@@ -265,8 +263,8 @@ export const CodeFileTreeExplorer: React.FC<CodeFileTreeExplorerProps> = ({
         <span
           style={{
             fontSize: 14,
-            fontFamily: theme.typography.monoFamily,
-            color: theme.colors.textMuted,
+            fontFamily: theme.fonts.mono,
+            color: theme.colors.textSecondary,
           }}
         >
           {items.length} items
@@ -368,7 +366,7 @@ export const CodeFileTreeExplorer: React.FC<CodeFileTreeExplorerProps> = ({
                         <polyline
                           points="4 6 8 10 12 6"
                           fill="none"
-                          stroke={theme.colors.textMuted}
+                          stroke={theme.colors.textSecondary}
                           strokeWidth={2}
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -377,7 +375,7 @@ export const CodeFileTreeExplorer: React.FC<CodeFileTreeExplorerProps> = ({
                         <polyline
                           points="6 4 10 8 6 12"
                           fill="none"
-                          stroke={theme.colors.textMuted}
+                          stroke={theme.colors.textSecondary}
                           strokeWidth={2}
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -387,8 +385,8 @@ export const CodeFileTreeExplorer: React.FC<CodeFileTreeExplorerProps> = ({
                     <svg width={18} height={18} viewBox="0 0 24 24" aria-hidden="true">
                       <path
                         d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"
-                        fill={toRgba(theme.colors.warning, 0.22)}
-                        stroke={theme.colors.warning}
+                        fill={toRgba(theme.colors.tones.warning.ink, 0.22)}
+                        stroke={theme.colors.tones.warning.ink}
                         strokeWidth={1.8}
                       />
                     </svg>
@@ -417,13 +415,13 @@ export const CodeFileTreeExplorer: React.FC<CodeFileTreeExplorerProps> = ({
 
                 <span
                   style={{
-                    fontFamily: theme.typography.monoFamily,
+                    fontFamily: theme.fonts.mono,
                     fontSize,
-                    fontWeight: node.kind === 'folder' || isActive ? 700 : 500,
+                    fontWeight: node.kind === 'folder' || isActive ? 600 : 400,
                     color: isActive
                       ? theme.colors.textPrimary
                       : isDeleted
-                        ? theme.colors.danger
+                        ? theme.colors.tones.danger.ink
                         : theme.colors.textSecondary,
                     textDecoration: isDeleted ? 'line-through' : 'none',
                     overflow: 'hidden',
@@ -438,7 +436,7 @@ export const CodeFileTreeExplorer: React.FC<CodeFileTreeExplorerProps> = ({
                   <span
                     style={{
                       fontSize: Math.max(13, fontSize - 4),
-                      color: theme.colors.textMuted,
+                      color: theme.colors.textSecondary,
                       whiteSpace: 'nowrap',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
@@ -454,8 +452,8 @@ export const CodeFileTreeExplorer: React.FC<CodeFileTreeExplorerProps> = ({
                   <span
                     style={{
                       fontSize: 14,
-                      fontWeight: 700,
-                      fontFamily: theme.typography.monoFamily,
+                      fontWeight: 600,
+                      fontFamily: theme.fonts.mono,
                       color: statusMeta.color,
                       backgroundColor: statusMeta.bg,
                       padding: '1px 7px',

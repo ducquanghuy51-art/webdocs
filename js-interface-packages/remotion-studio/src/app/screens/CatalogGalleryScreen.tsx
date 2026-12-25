@@ -11,7 +11,7 @@ export default function CatalogGalleryScreen({app}: {app: StudioApp}) {
     <div className="max-w-7xl w-full mx-auto space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">
             {showcaseMode === 'examples'
               ? 'Danh mục Examples & Bài giảng'
               : 'Danh mục Components (@lib/*)'}
@@ -33,7 +33,7 @@ export default function CatalogGalleryScreen({app}: {app: StudioApp}) {
           <button
             type="button"
             onClick={() => setGalleryGrouping('flat')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-normal transition-colors ${
               galleryGrouping === 'flat'
                 ? 'bg-slate-900 text-white'
                 : 'text-slate-600 hover:text-slate-900'
@@ -45,7 +45,7 @@ export default function CatalogGalleryScreen({app}: {app: StudioApp}) {
           <button
             type="button"
             onClick={() => setGalleryGrouping('grouped')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-normal transition-colors ${
               galleryGrouping === 'grouped'
                 ? 'bg-slate-900 text-white'
                 : 'text-slate-600 hover:text-slate-900'
@@ -57,7 +57,7 @@ export default function CatalogGalleryScreen({app}: {app: StudioApp}) {
           <button
             type="button"
             onClick={() => setGalleryGrouping('list')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-normal transition-colors ${
               galleryGrouping === 'list'
                 ? 'bg-slate-900 text-white'
                 : 'text-slate-600 hover:text-slate-900'
@@ -71,7 +71,7 @@ export default function CatalogGalleryScreen({app}: {app: StudioApp}) {
 
       {filteredItems.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center space-y-3">
-          <p className="text-sm font-medium text-slate-700">
+          <p className="text-sm font-normal text-slate-700">
             Không tìm thấy mục nào khớp với bộ lọc hiện tại.
           </p>
           <button
@@ -118,7 +118,7 @@ export default function CatalogGalleryScreen({app}: {app: StudioApp}) {
           {groupedSections.map((section) => (
             <section key={section.id} className="space-y-4">
               <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="text-base font-semibold text-slate-900">
                   {section.label}
                 </h2>
                 <span className="font-mono text-xs text-slate-500">

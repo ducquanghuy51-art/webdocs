@@ -16,26 +16,13 @@ export type LatexColorMap = Record<string, LatexColorValue>;
 const SAFE_COLOR_PATTERN =
   /^(#[0-9a-fA-F]{3,8}|[a-zA-Z]{3,24}|rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\))$/;
 
-const SEMANTIC_THEME_COLOR_KEYS = new Set([
-  'accent',
-  'success',
-  'warning',
-  'danger',
-  'textPrimary',
-  'textSecondary',
-  'textMuted',
-]);
-
 function resolveLatexTokenColor(
   value: LatexColorValue,
   theme: VideoTheme
 ): string | null {
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   if (typeof value === 'number' && Number.isInteger(value) && value >= 0) {
-    if (palette.length === 0) {
-      return theme.colors.accent;
-    }
     return palette[value % palette.length];
   }
 
@@ -46,23 +33,21 @@ function resolveLatexTokenColor(
   const trimmed = value.trim();
   if (trimmed.startsWith('series:')) {
     const idx = Number.parseInt(trimmed.slice('series:'.length), 10);
-    if (Number.isInteger(idx) && idx >= 0 && palette.length > 0) {
+    if (Number.isInteger(idx) && idx >= 0) {
       return palette[idx % palette.length];
     }
     return theme.colors.accent;
   }
 
-  if (SEMANTIC_THEME_COLOR_KEYS.has(trimmed)) {
-    return theme.colors[
-      trimmed as
-        | 'accent'
-        | 'success'
-        | 'warning'
-        | 'danger'
-        | 'textPrimary'
-        | 'textSecondary'
-        | 'textMuted'
-    ];
+  switch (trimmed) {
+    case 'accent':
+    case 'textPrimary':
+    case 'textSecondary':
+      return theme.colors[trimmed];
+    case 'success':
+    case 'warning':
+    case 'danger':
+      return theme.colors.tones[trimmed].ink;
   }
 
   return SAFE_COLOR_PATTERN.test(trimmed) ? trimmed : null;
@@ -75,7 +60,7 @@ function escapeRegExp(literal: string): string {
 /**
  * Safely wraps matched LaTeX tokens in `\\textcolor{<color>}{<token>}` compatible
  * with KaTeX `trust: false`. Supports direct colors, semantic theme color keys
- * (`'accent'`, `'success'`, `'warning'`, `'danger'`), and `seriesPalette` indices (`0`, `1`, `'series:2'`).
+ * (`'accent'`, `'success'`, `'warning'`, `'danger'`), and `series` indices (`0`, `1`, `'series:2'`).
  */
 export function colorizeLatex(
   latex: string,
@@ -171,7 +156,7 @@ export const Latex: React.FC<LatexProps> = ({
   const contextBackend = useMathBackend();
   const activeBackend = backend ?? contextBackend;
   const resolvedColor = color ?? theme.colors.textPrimary;
-  const resolvedBaseSize = fontSize ?? theme.typography.bodySize;
+  const resolvedBaseSize = fontSize ?? theme.textSizes.body;
   const resolvedInlineScale =
     displayMode || mathStyle === 'display' ? (inlineScale ?? 1) : (inlineScale ?? 0.85);
   const computedFontSize: number | string =
@@ -206,7 +191,7 @@ export const Latex: React.FC<LatexProps> = ({
     color: resolvedColor,
     lineHeight: 1.2,
     display: displayMode ? 'block' : 'inline-block',
-    '--remotion-ui-font': theme.typography.fontFamily,
+    '--remotion-ui-font': theme.fonts.body,
     ...style,
   } as React.CSSProperties;
 
@@ -446,7 +431,7 @@ export const SvgLatex: React.FC<SvgLatexProps> = ({
   const theme = useVideoTheme();
   const contextBackend = useMathBackend();
   const activeBackend = backend ?? contextBackend;
-  const resolvedFontSize = fontSize ?? Math.round(theme.typography.bodySize * 0.86);
+  const resolvedFontSize = fontSize ?? Math.round(theme.textSizes.body * 0.86);
   const filterId = useSvgId('latex-halo');
   const resolvedColor = color ?? theme.colors.textPrimary;
   const haloColor = typeof halo === 'string' ? halo : theme.colors.background;

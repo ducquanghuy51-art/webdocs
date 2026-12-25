@@ -33,7 +33,7 @@ function projectIso(p: PointEntity): PointEntity {
 
 const ThptThreePlanesScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     // Hình chóp S.ABC có mặt cắt MNP hoặc 3 mặt phẳng (SAB), (SBC), (SCA) cắt nhau tại SA, SB, SC đồng quy ở S
@@ -86,7 +86,7 @@ const ThptThreePlanesScene: React.FC = () => {
             height={720}
             ariaLabel="Minh họa định lý ba mặt phẳng đôi một cắt nhau"
           >
-            <GeoSegment from={model.pA} to={model.pC} color={theme.colors.textMuted} dashed strokeWidth={1.8} delayFrames={6} durationFrames={20} />
+            <GeoSegment from={model.pA} to={model.pC} color={theme.colors.textSecondary} dashed strokeWidth={1.8} delayFrames={6} durationFrames={20} />
             <GeoSegment from={model.pA} to={model.pB} color={theme.colors.textPrimary} strokeWidth={2.4} delayFrames={8} durationFrames={20} />
             <GeoSegment from={model.pB} to={model.pC} color={theme.colors.textPrimary} strokeWidth={2.4} delayFrames={10} durationFrames={20} />
 
@@ -94,7 +94,7 @@ const ThptThreePlanesScene: React.FC = () => {
             <GeoSegment from={model.pS} to={model.pB} color={palette[1]} strokeWidth={2.8} delayFrames={24} durationFrames={22} />
             <GeoSegment from={model.pS} to={model.pC} color={palette[2]} strokeWidth={2.8} delayFrames={28} durationFrames={22} />
 
-            <GeoPoint at={model.pS} label="S" color={theme.colors.warning} radius={7} delayFrames={24} />
+            <GeoPoint at={model.pS} label="S" color={theme.colors.tones.warning.ink} radius={7} delayFrames={24} />
             <GeoPoint at={model.pA} label="A" color={palette[0]} radius={5} delayFrames={10} />
             <GeoPoint at={model.pB} label="B" color={palette[1]} radius={5} delayFrames={12} />
             <GeoPoint at={model.pC} label="C" color={palette[2]} radius={5} delayFrames={14} />
@@ -105,9 +105,9 @@ const ThptThreePlanesScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={22} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học THPT · 2.3 Định lý ba mặt phẳng đôi một cắt nhau (3D fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>
+              <strong style={{color: theme.colors.tones.success.ink}}>
                 SA, SB, SC đồng quy tại S (d(S, SA) = {model.distS.toFixed(2)})
               </strong>
             </div>

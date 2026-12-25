@@ -166,9 +166,9 @@ export const GraphNode: React.FC<GraphNodeProps> = ({
   const tone =
     color ??
     (state === 'active'
-      ? theme.colors.warning
+      ? theme.colors.tones.warning.ink
       : state === 'visited'
-        ? theme.colors.success
+        ? theme.colors.tones.success.ink
         : state === 'queued'
           ? theme.colors.accent
           : theme.colors.textSecondary);
@@ -272,12 +272,12 @@ export const GraphEdge: React.FC<GraphEdgeProps> = ({
 
   const tone =
     state === 'active'
-      ? theme.colors.warning
+      ? theme.colors.tones.warning.ink
       : state === 'selected'
-        ? theme.colors.success
+        ? theme.colors.tones.success.ink
         : state === 'rejected'
-          ? theme.colors.danger
-          : theme.colors.textMuted;
+          ? theme.colors.tones.danger.ink
+          : theme.colors.textSecondary;
 
   const opacity = state === 'dimmed' ? 0.25 : state === 'rejected' ? 0.45 : 1;
   const strokeW = state === 'active' || state === 'selected' ? 3.4 : 2;

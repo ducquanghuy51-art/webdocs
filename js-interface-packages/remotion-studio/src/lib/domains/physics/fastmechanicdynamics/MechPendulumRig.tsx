@@ -109,7 +109,7 @@ export const MechPendulumRig: React.FC<MechPendulumRigProps> = ({
         y1={py}
         x2={px}
         y2={py + lenPx + bobRadius + 14}
-        stroke={theme.colors.textMuted}
+        stroke={theme.colors.textSecondary}
         strokeWidth={2}
         strokeDasharray="6 6"
       />
@@ -119,7 +119,7 @@ export const MechPendulumRig: React.FC<MechPendulumRigProps> = ({
         <path
           d={`M ${activePivotX} ${activePivotY + arcRadius} A ${arcRadius} ${arcRadius} 0 0 ${sweepFlag} ${arcEndX.toFixed(2)} ${arcEndY.toFixed(2)}`}
           fill="none"
-          stroke={theme.colors.warning}
+          stroke={theme.colors.tones.warning.ink}
           strokeWidth={2.5}
         />
       )}
@@ -144,7 +144,7 @@ export const MechPendulumRig: React.FC<MechPendulumRigProps> = ({
             cx={px}
             cy={py + pegDistanceBelowPivot * pixelsPerMeter}
             r={6.5}
-            fill={theme.colors.warning}
+            fill={theme.colors.tones.warning.ink}
             stroke={theme.colors.background}
             strokeWidth={2}
           />
@@ -153,7 +153,7 @@ export const MechPendulumRig: React.FC<MechPendulumRigProps> = ({
             x={px + 18}
             y={py + pegDistanceBelowPivot * pixelsPerMeter}
             fontSize={19}
-            color={theme.colors.warning}
+            color={theme.colors.tones.warning.ink}
             halo
           />
         </g>
@@ -167,20 +167,20 @@ export const MechPendulumRig: React.FC<MechPendulumRigProps> = ({
       {showForces && (
         <g>
           {/* Gravity P downward */}
-          <line x1={bobX} y1={bobY} x2={bobX} y2={bobY + gPx} stroke={theme.colors.danger} strokeWidth={3.2} strokeLinecap="round" />
+          <line x1={bobX} y1={bobY} x2={bobX} y2={bobY + gPx} stroke={theme.colors.tones.danger.ink} strokeWidth={3.2} strokeLinecap="round" />
           <polygon
             points={`${bobX},${bobY + gPx} ${bobX - 6},${bobY + gPx - 11} ${bobX + 6},${bobY + gPx - 11}`}
-            fill={theme.colors.danger}
+            fill={theme.colors.tones.danger.ink}
           />
-          <SvgLatex latex="\vec{P}" x={bobX + 20} y={bobY + gPx - 6} fontSize={22} color={theme.colors.danger} halo />
+          <SvgLatex latex="\vec{P}" x={bobX + 20} y={bobY + gPx - 6} fontSize={22} color={theme.colors.tones.danger.ink} halo />
 
           {/* Tension T along rod */}
-          <line x1={bobX} y1={bobY} x2={tx} y2={ty} stroke={theme.colors.success} strokeWidth={3.2} strokeLinecap="round" />
+          <line x1={bobX} y1={bobY} x2={tx} y2={ty} stroke={theme.colors.tones.success.ink} strokeWidth={3.2} strokeLinecap="round" />
           <polygon
             points={`${tx},${ty} ${tx - 11 * Math.cos(tAngle - Math.PI / 6)},${ty - 11 * Math.sin(tAngle - Math.PI / 6)} ${tx - 11 * Math.cos(tAngle + Math.PI / 6)},${ty - 11 * Math.sin(tAngle + Math.PI / 6)}`}
-            fill={theme.colors.success}
+            fill={theme.colors.tones.success.ink}
           />
-          <SvgLatex latex="\vec{T}" x={tx - 22} y={ty} fontSize={22} color={theme.colors.success} halo />
+          <SvgLatex latex="\vec{T}" x={tx - 22} y={ty} fontSize={22} color={theme.colors.tones.success.ink} halo />
         </g>
       )}
 
@@ -190,7 +190,7 @@ export const MechPendulumRig: React.FC<MechPendulumRigProps> = ({
           x={activePivotX + (theta >= 0 ? 34 : -34)}
           y={activePivotY + arcRadius + 24}
           fontSize={22}
-          color={theme.colors.warning}
+          color={theme.colors.tones.warning.ink}
           anchor="center"
           halo
         />

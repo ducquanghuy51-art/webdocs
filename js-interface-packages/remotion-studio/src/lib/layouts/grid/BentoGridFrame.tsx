@@ -121,11 +121,11 @@ export const BentoGridFrame: React.FC<BentoGridFrameProps> = ({
   });
 
   const resolvedGap =
-    gap ?? resolveSpacing(theme, stage.isPortrait ? 's4' : 's5', density, uiScale);
-  const cardPad = Math.round(theme.layout.panelPadding * (stage.isPortrait ? 0.85 : 0.95));
-  const eyebrowSize = Math.max(13, Math.round(theme.typography.captionSize * uiScale * 0.88));
-  const cardTitleSize = Math.max(20, Math.round(theme.typography.subtitleSize * typeScale * 0.72));
-  const footerSize = Math.max(14, Math.round(theme.typography.captionSize * uiScale));
+    gap ?? resolveSpacing(theme, stage.isPortrait ? 16 : 24, density, uiScale);
+  const cardPad = Math.round(theme.spacing[24] * (stage.isPortrait ? 0.85 : 0.95));
+  const eyebrowSize = Math.max(13, Math.round(theme.textSizes.caption * uiScale * 0.88));
+  const cardTitleSize = Math.max(20, Math.round(theme.textSizes.subtitle * typeScale * 0.72));
+  const footerSize = Math.max(14, Math.round(theme.textSizes.caption * uiScale));
 
   const safeInsets = effectiveRespectSafeArea
     ? stage.safeInsets
@@ -136,7 +136,7 @@ export const BentoGridFrame: React.FC<BentoGridFrameProps> = ({
       ? Math.min(maxStaggerWindowFrames, (items.length - 1) * Math.max(0, staggerFrames))
       : 0;
 
-  const isAcademicInkTheme = theme.mode === 'light' && theme.layout.radiusLg <= 10;
+  const isAcademicInkTheme = theme.mode === 'light' && theme.radius.lg <= 10;
 
   return (
     <div
@@ -154,7 +154,7 @@ export const BentoGridFrame: React.FC<BentoGridFrameProps> = ({
         paddingRight: padding + safeInsets.right,
         paddingBottom: padding + safeInsets.bottom,
         paddingLeft: padding + safeInsets.left,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         boxSizing: 'border-box',
         ...style,
       }}
@@ -221,7 +221,7 @@ export const BentoGridFrame: React.FC<BentoGridFrameProps> = ({
                         <span
                           style={{
                             fontSize: eyebrowSize,
-                            fontWeight: 700,
+                            fontWeight: 600,
                             letterSpacing: '0.1em',
                             textTransform: 'uppercase',
                             color: itemAccent,
@@ -239,8 +239,9 @@ export const BentoGridFrame: React.FC<BentoGridFrameProps> = ({
                   {item.title && (
                     <div
                       style={{
+                        fontFamily: theme.fonts.display,
                         fontSize: cardTitleSize,
-                        fontWeight: 700,
+                        fontWeight: theme.fonts.displayWeight,
                         color: theme.colors.textPrimary,
                         lineHeight: 1.22,
                       }}
@@ -270,7 +271,7 @@ export const BentoGridFrame: React.FC<BentoGridFrameProps> = ({
                     paddingTop: Math.round(10 * uiScale),
                     borderTop: `1px solid ${theme.colors.borderSubtle}`,
                     fontSize: footerSize,
-                    color: theme.colors.textMuted,
+                    color: theme.colors.textSecondary,
                     lineHeight: 1.35,
                   }}
                 >
@@ -286,7 +287,7 @@ export const BentoGridFrame: React.FC<BentoGridFrameProps> = ({
               <GlassSurface
                 elevation="md"
                 rimLight
-                borderRadius={theme.layout.radiusLg}
+                borderRadius={theme.radius.lg}
                 padding={cardPad}
                 borderColor={
                   item.accentColor ? toRgba(item.accentColor, 0.32) : undefined
@@ -323,9 +324,9 @@ export const BentoGridFrame: React.FC<BentoGridFrameProps> = ({
                 style={{
                   width: '100%',
                   height: '100%',
-                  borderRadius: theme.layout.radiusLg,
+                  borderRadius: theme.radius.lg,
                   backgroundColor: bgColor,
-                  border: `${surface === 'outline' ? Math.max(1.5, theme.layout.strokeThin) : 1}px solid ${borderColor}`,
+                  border: `${surface === 'outline' ? Math.max(1.5, theme.stroke.axis) : 1}px solid ${borderColor}`,
                   boxShadow:
                     surface === 'card' && !isAcademicInkTheme
                       ? theme.effects.elevationShadows.sm

@@ -45,7 +45,7 @@ export const CodeAnnotation: React.FC<CodeAnnotationProps> = ({
   const codeCtx = useCodeContext();
   const resolvedLineHeight = lineHeight ?? codeCtx?.lineHeight ?? 40;
   const resolvedPaddingTop = paddingTop ?? codeCtx?.paddingTop ?? 24;
-  const resolvedAccent = accentColor ?? theme.colors.warning;
+  const resolvedAccent = accentColor ?? theme.colors.tones.warning.ink;
 
   const frame = useSafeFrame();
   const arrowProgress = interpolate(frame - delayFrames, [0, 18], [0, 1], {
@@ -97,7 +97,7 @@ export const CodeAnnotation: React.FC<CodeAnnotationProps> = ({
           alignItems: 'flex-start',
           gap: 4,
           pointerEvents: 'none',
-          fontFamily: theme.typography.fontFamily,
+          fontFamily: theme.fonts.body,
           zIndex: 4,
           ...style,
         }}
@@ -153,7 +153,7 @@ export const CodeAnnotation: React.FC<CodeAnnotationProps> = ({
         alignItems: 'center',
         gap: 14,
         pointerEvents: 'none',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         zIndex: 4,
         ...style,
       }}

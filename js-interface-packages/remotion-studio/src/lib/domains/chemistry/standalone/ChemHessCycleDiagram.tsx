@@ -249,7 +249,7 @@ export const ChemHessCycleDiagram: React.FC<ChemHessCycleDiagramProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -278,7 +278,7 @@ export const ChemHessCycleDiagram: React.FC<ChemHessCycleDiagramProps> = ({
       {/* Route Legend Pills (top-right inside stage) */}
       <g transform={`translate(${width - 314}, 78)`}>
         <line x1={0} y1={10} x2={28} y2={10} stroke={theme.colors.accent} strokeWidth={3.6} />
-        <text x={36} y={14} fontSize={14} fontWeight={700} fill={theme.colors.accent}>
+        <text x={36} y={14} fontSize={14} fontWeight={600} fill={theme.colors.accent}>
           Đường trực tiếp
         </text>
         <line
@@ -286,11 +286,11 @@ export const ChemHessCycleDiagram: React.FC<ChemHessCycleDiagramProps> = ({
           y1={10}
           x2={172}
           y2={10}
-          stroke={theme.colors.warning}
+          stroke={theme.colors.tones.warning.ink}
           strokeWidth={3.6}
           strokeDasharray="6 4"
         />
-        <text x={180} y={14} fontSize={14} fontWeight={700} fill={theme.colors.warning}>
+        <text x={180} y={14} fontSize={14} fontWeight={600} fill={theme.colors.tones.warning.ink}>
           Đường gián tiếp
         </text>
       </g>
@@ -333,7 +333,7 @@ export const ChemHessCycleDiagram: React.FC<ChemHessCycleDiagramProps> = ({
         const angleDeg =
           (Math.atan2(pEnd.y - pStart.y, pEnd.x - pStart.x) * 180) / Math.PI;
         const color =
-          step.color ?? (isDirect ? theme.colors.accent : theme.colors.warning);
+          step.color ?? (isDirect ? theme.colors.accent : theme.colors.tones.warning.ink);
         const midX = 0.5 * (pStart.x + pEnd.x);
         const midY = 0.5 * (pStart.y + pEnd.y);
         const dx = pEnd.x - pStart.x;
@@ -383,7 +383,7 @@ export const ChemHessCycleDiagram: React.FC<ChemHessCycleDiagramProps> = ({
           st.role === 'initial'
             ? theme.colors.accent
             : st.role === 'final'
-              ? theme.colors.success
+              ? theme.colors.tones.success.ink
               : theme.colors.border;
 
         return (
@@ -423,7 +423,7 @@ export const ChemHessCycleDiagram: React.FC<ChemHessCycleDiagramProps> = ({
           height={54}
           rx={12}
           fill={theme.colors.surfaceOverlay}
-          stroke={theme.colors.success}
+          stroke={theme.colors.tones.success.ink}
           strokeWidth={2}
         />
         <SvgLatex
@@ -431,7 +431,7 @@ export const ChemHessCycleDiagram: React.FC<ChemHessCycleDiagramProps> = ({
           x={(width - 192) / 2}
           y={27}
           fontSize={21}
-          color={theme.colors.success}
+          color={theme.colors.tones.success.ink}
           boxWidth={width - 220}
         />
       </g>

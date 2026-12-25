@@ -124,7 +124,7 @@ export const OpticsRayBench: React.FC<OpticsRayBenchProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -146,7 +146,7 @@ export const OpticsRayBench: React.FC<OpticsRayBenchProps> = ({
         x={width - 34}
         y={oy + 24}
         fontSize={21}
-        color={theme.colors.textMuted}
+        color={theme.colors.textSecondary}
       />
 
       {/* Thin lens schematic line with outward (converging) or inward (diverging) arrowheads */}
@@ -196,7 +196,7 @@ export const OpticsRayBench: React.FC<OpticsRayBenchProps> = ({
 
       {/* Optical center O and Focal points F, F' */}
       <circle cx={ox} cy={oy} r={4.5} fill={theme.colors.textPrimary} />
-      <SvgLatex latex="O" x={ox + 14} y={oy + 22} fontSize={20} color={theme.colors.textMuted} halo={halo} />
+      <SvgLatex latex="O" x={ox + 14} y={oy + 22} fontSize={20} color={theme.colors.textSecondary} halo={halo} />
 
       <circle cx={toX(fLeftX)} cy={oy} r={4.5} fill={theme.colors.accent} />
       <circle cx={toX(fRightX)} cy={oy} r={4.5} fill={theme.colors.accent} />
@@ -230,19 +230,19 @@ export const OpticsRayBench: React.FC<OpticsRayBenchProps> = ({
             y1={toY(objB.y)}
             x2={ox}
             y2={toY(h)}
-            stroke={theme.colors.warning}
+            stroke={theme.colors.tones.warning.ink}
             strokeWidth={2.5}
           />
-          {renderMidArrow(toX(objB.x), toY(objB.y), ox, toY(h), theme.colors.warning)}
+          {renderMidArrow(toX(objB.x), toY(objB.y), ox, toY(h), theme.colors.tones.warning.ink)}
           <line
             x1={ox}
             y1={toY(ray1Exit.y1)}
             x2={toX(ray1Exit.x2)}
             y2={toY(ray1Exit.y2)}
-            stroke={theme.colors.warning}
+            stroke={theme.colors.tones.warning.ink}
             strokeWidth={2.5}
           />
-          {renderMidArrow(ox, toY(ray1Exit.y1), toX(maxDomainX * 0.6), toY(h + (lensType === 'converging' ? (-h / fMag) * maxDomainX * 0.6 : (h / fMag) * maxDomainX * 0.6)), theme.colors.warning)}
+          {renderMidArrow(ox, toY(ray1Exit.y1), toX(maxDomainX * 0.6), toY(h + (lensType === 'converging' ? (-h / fMag) * maxDomainX * 0.6 : (h / fMag) * maxDomainX * 0.6)), theme.colors.tones.warning.ink)}
 
           {/* Ray 2: Through optical center O undeviated */}
           <line
@@ -250,10 +250,10 @@ export const OpticsRayBench: React.FC<OpticsRayBenchProps> = ({
             y1={toY(objB.y)}
             x2={toX(ray2Exit.x2)}
             y2={toY(ray2Exit.y2)}
-            stroke={theme.colors.success}
+            stroke={theme.colors.tones.success.ink}
             strokeWidth={2.5}
           />
-          {renderMidArrow(toX(objB.x), toY(objB.y), ox, oy, theme.colors.success)}
+          {renderMidArrow(toX(objB.x), toY(objB.y), ox, oy, theme.colors.tones.success.ink)}
 
           {/* Ray 3: Through F (converging) or aimed at F (diverging) -> exits parallel */}
           {Math.abs(clampedRay3HitY) <= lensHalfH / pixelsPerUnit && !isAtFocus && (
@@ -263,7 +263,7 @@ export const OpticsRayBench: React.FC<OpticsRayBenchProps> = ({
                 y1={toY(objB.y)}
                 x2={ox}
                 y2={toY(clampedRay3HitY)}
-                stroke={theme.colors.seriesPalette[1] ?? theme.colors.accent}
+                stroke={theme.colors.series[1] ?? theme.colors.accent}
                 strokeWidth={2.3}
               />
               <line
@@ -271,7 +271,7 @@ export const OpticsRayBench: React.FC<OpticsRayBenchProps> = ({
                 y1={toY(clampedRay3HitY)}
                 x2={toX(maxDomainX)}
                 y2={toY(clampedRay3HitY)}
-                stroke={theme.colors.seriesPalette[1] ?? theme.colors.accent}
+                stroke={theme.colors.series[1] ?? theme.colors.accent}
                 strokeWidth={2.3}
               />
             </>
@@ -285,7 +285,7 @@ export const OpticsRayBench: React.FC<OpticsRayBenchProps> = ({
                 y1={toY(h)}
                 x2={toX(dPrime)}
                 y2={toY(hPrime)}
-                stroke={theme.colors.warning}
+                stroke={theme.colors.tones.warning.ink}
                 strokeWidth={2}
                 strokeDasharray="6 5"
               />
@@ -294,7 +294,7 @@ export const OpticsRayBench: React.FC<OpticsRayBenchProps> = ({
                 y1={oy}
                 x2={toX(dPrime)}
                 y2={toY(hPrime)}
-                stroke={theme.colors.success}
+                stroke={theme.colors.tones.success.ink}
                 strokeWidth={2}
                 strokeDasharray="6 5"
               />
@@ -304,7 +304,7 @@ export const OpticsRayBench: React.FC<OpticsRayBenchProps> = ({
                   y1={toY(clampedRay3HitY)}
                   x2={toX(dPrime)}
                   y2={toY(hPrime)}
-                  stroke={theme.colors.seriesPalette[1] ?? theme.colors.accent}
+                  stroke={theme.colors.series[1] ?? theme.colors.accent}
                   strokeWidth={2}
                   strokeDasharray="6 5"
                 />
@@ -355,7 +355,7 @@ export const OpticsRayBench: React.FC<OpticsRayBenchProps> = ({
             y1={oy}
             x2={toX(dPrime)}
             y2={toY(hPrime)}
-            stroke={theme.colors.danger}
+            stroke={theme.colors.tones.danger.ink}
             strokeWidth={4.5}
             strokeDasharray={isVirtualImage ? '7 5' : undefined}
             strokeLinecap="round"
@@ -363,12 +363,12 @@ export const OpticsRayBench: React.FC<OpticsRayBenchProps> = ({
           {hPrime >= 0 ? (
             <polygon
               points={`${toX(dPrime)},${toY(hPrime) - 6} ${toX(dPrime) - 7},${toY(hPrime) + 9} ${toX(dPrime) + 7},${toY(hPrime) + 9}`}
-              fill={theme.colors.danger}
+              fill={theme.colors.tones.danger.ink}
             />
           ) : (
             <polygon
               points={`${toX(dPrime)},${toY(hPrime) + 6} ${toX(dPrime) - 7},${toY(hPrime) - 9} ${toX(dPrime) + 7},${toY(hPrime) - 9}`}
-              fill={theme.colors.danger}
+              fill={theme.colors.tones.danger.ink}
             />
           )}
           <SvgLatex
@@ -376,7 +376,7 @@ export const OpticsRayBench: React.FC<OpticsRayBenchProps> = ({
             x={toX(dPrime)}
             y={oy + (hPrime >= 0 ? 24 : -22)}
             fontSize={21}
-            color={theme.colors.danger}
+            color={theme.colors.tones.danger.ink}
             halo={halo}
           />
           <SvgLatex
@@ -384,7 +384,7 @@ export const OpticsRayBench: React.FC<OpticsRayBenchProps> = ({
             x={toX(dPrime)}
             y={toY(hPrime) + (hPrime >= 0 ? -24 : 26)}
             fontSize={21}
-            color={theme.colors.danger}
+            color={theme.colors.tones.danger.ink}
             halo={halo}
           />
         </g>

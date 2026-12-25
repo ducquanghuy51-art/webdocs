@@ -95,19 +95,19 @@ export const SpaceOxyzAxes: React.FC<SpaceOxyzAxesProps> = ({
       {renderArrowHead(O.x, O.y, Z.x, Z.y, resolvedColor)}
 
       <SvgLatex latex="O" x={O.x - 16} y={O.y + 18} fontSize={22} color={resolvedColor} halo />
-      <SvgLatex latex="x" x={X.x - 12} y={X.y + 18} fontSize={24} color={theme.colors.textMuted} opacity={progress} halo />
-      <SvgLatex latex="y" x={Y.x + 16} y={Y.y + 4} fontSize={24} color={theme.colors.textMuted} opacity={progress} halo />
-      <SvgLatex latex="z" x={Z.x} y={Z.y - 22} fontSize={24} color={theme.colors.textMuted} opacity={progress} halo />
+      <SvgLatex latex="x" x={X.x - 12} y={X.y + 18} fontSize={24} color={theme.colors.textSecondary} opacity={progress} halo />
+      <SvgLatex latex="y" x={Y.x + 16} y={Y.y + 4} fontSize={24} color={theme.colors.textSecondary} opacity={progress} halo />
+      <SvgLatex latex="z" x={Z.x} y={Z.y - 22} fontSize={24} color={theme.colors.textSecondary} opacity={progress} halo />
 
       {showUnitVectors && progress > 0.45 && (
         <g opacity={interpolate(progress, [0.45, 1], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}>
-          <line x1={O.x} y1={O.y} x2={ui.x} y2={ui.y} stroke={theme.colors.danger} strokeWidth={4} />
-          {renderArrowHead(O.x, O.y, ui.x, ui.y, theme.colors.danger, 10)}
-          <SvgLatex latex="\vec{i}" x={ui.x - 14} y={ui.y - 12} fontSize={20} color={theme.colors.danger} halo />
+          <line x1={O.x} y1={O.y} x2={ui.x} y2={ui.y} stroke={theme.colors.tones.danger.ink} strokeWidth={4} />
+          {renderArrowHead(O.x, O.y, ui.x, ui.y, theme.colors.tones.danger.ink, 10)}
+          <SvgLatex latex="\vec{i}" x={ui.x - 14} y={ui.y - 12} fontSize={20} color={theme.colors.tones.danger.ink} halo />
 
-          <line x1={O.x} y1={O.y} x2={uj.x} y2={uj.y} stroke={theme.colors.success} strokeWidth={4} />
-          {renderArrowHead(O.x, O.y, uj.x, uj.y, theme.colors.success, 10)}
-          <SvgLatex latex="\vec{j}" x={uj.x} y={uj.y + 20} fontSize={20} color={theme.colors.success} halo />
+          <line x1={O.x} y1={O.y} x2={uj.x} y2={uj.y} stroke={theme.colors.tones.success.ink} strokeWidth={4} />
+          {renderArrowHead(O.x, O.y, uj.x, uj.y, theme.colors.tones.success.ink, 10)}
+          <SvgLatex latex="\vec{j}" x={uj.x} y={uj.y + 20} fontSize={20} color={theme.colors.tones.success.ink} halo />
 
           <line x1={O.x} y1={O.y} x2={uk.x} y2={uk.y} stroke={theme.colors.accent} strokeWidth={4} />
           {renderArrowHead(O.x, O.y, uk.x, uk.y, theme.colors.accent, 10)}
