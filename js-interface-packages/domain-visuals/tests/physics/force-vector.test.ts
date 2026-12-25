@@ -4,7 +4,7 @@ import { checkDrawnFigure } from '../../src/contracts/index.js';
 import { ForceVectorView, forceVectorProfile, type ForceVectorData } from '../../src/index.js';
 import { ForceVectorRenderer } from '../../src/renderers/index.js';
 import { CANONICAL_TEMPLATE_SAMPLES } from '../../src/templates/index.js';
-import { angleBetween, resultantOf, standardInclineForces, vectorLabel } from '../../src/physics/force-vector/model.js';
+import { angleBetween, resultantOf, slidingInclineData, standardInclineForces, vectorLabel } from '../../src/physics/force-vector/model.js';
 import { THEMES, assertCleanFigure, assertProfileHolds, markup, readFigure, rejectedPaths } from './read-figure.js';
 
 const { typical, edge } = forceVectorProfile.samples;
@@ -145,6 +145,16 @@ test('K2-03, K2-25: mẫu template sơ đồ lực đúng hợp đồng, đúng 
     for (const theme of THEMES) {
       const drawing = readFigure(markup(ForceVectorView, { ...data, theme, medium, width, height, latexMode: 'svg-foreign-object' }));
       assert.deepEqual(checkDrawnFigure(forceVectorProfile, data, drawing), [], `${theme}/${medium}`);
+    }
+  }
+});
+
+test('Mặt nghiêng dốc tới 75° vẫn nằm trọn trong khung ở khổ ba studio dựng', () => {
+  for (const angle of [45, 60, 75]) {
+    const data = slidingInclineData(angle);
+    for (const [medium, width, height] of [['video', 460, 260], ['book', 360, 250], ['slide', 460, 320]] as const) {
+      const drawing = readFigure(markup(ForceVectorView, { ...data, medium, width, height, latexMode: 'svg-foreign-object' }));
+      assert.deepEqual(checkDrawnFigure(forceVectorProfile, data, drawing), [], `${angle}°/${medium}`);
     }
   }
 });

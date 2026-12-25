@@ -157,7 +157,9 @@ export function layoutForceVector(
       const toGround = (lowest + belowTip - contact.y) / -slope.y;
       const downhill = Math.max(halfWidth * 2.2, Math.min(toGround, size * 2.1));
       const foot = along(contact, slope, -downhill);
-      const top = along(contact, slope, Math.max(halfWidth * 1.7, size * 0.95, (LABEL_GAP * 2 + weightLabel) / slope.x));
+      // Dốc càng đứng thì đoạn mặt cần để chứa nhãn càng dài; chặn lại để đỉnh dốc không vượt khung.
+      const roomForLabel = Math.min((LABEL_GAP * 2 + weightLabel) / slope.x, (height * 0.6) / slope.y);
+      const top = along(contact, slope, Math.max(halfWidth * 1.7, size * 0.95, roomForLabel));
       wedge = { foot, top, corner: { x: top.x, y: foot.y } };
     }
     return { rays, sum, wedge };

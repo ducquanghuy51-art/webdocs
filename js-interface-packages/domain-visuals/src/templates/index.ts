@@ -217,6 +217,7 @@ export const CANONICAL_TEMPLATE_SAMPLES: Readonly<Record<string, CanonicalTempla
     domainComponentId: 'SpringOscillatorView',
     domainPayload: {
       amplitude: 0.12,
+      unit: 'm',
       period: 2,
       massLabel: 'm = 0.5 kg',
       springConstantLabel: 'k = 5 N/m',
