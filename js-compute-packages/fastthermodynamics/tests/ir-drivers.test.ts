@@ -10,7 +10,9 @@ import {
   legendLayer,
   hitTestScene,
   getSceneLatexLabels,
+  buildPVDiagramScene,
 } from '../src/ir/index.js';
+import { createCarnotCycle } from '../src/index.js';
 import { renderSvg } from '../src/drivers/svg/index.js';
 import { renderCanvas } from '../src/drivers/canvas/index.js';
 
@@ -74,4 +76,22 @@ test('fastthermodynamics IR helpers, SceneIR builder, SvgDriver & CanvasDriver',
   const { ctx, calls } = createMockCanvasCtx();
   renderCanvas(scene, ctx);
   assert.ok(calls.length > 0);
+});
+
+test('isotherm labels stay clear of state points on a Carnot p-V diagram', () => {
+  const carnot = createCarnotCycle('labels', { Th: 600, Tc: 300, V1: 0.005, V2: 0.01 });
+  for (const [width, height] of [[520, 300], [520, 320], [600, 380], [480, 280], [820, 520]] as const) {
+    const scene = buildPVDiagramScene(carnot, { width, height });
+    const primitives = scene.layers.flatMap((layer) => (layer.kind === 'primitives' ? layer.primitives : []));
+    const isoLabels = primitives.flatMap((p) => (p.kind === 'text' && p.id.startsWith('isotherm_lbl_') ? [p.at] : []));
+    const stateLabels = primitives.flatMap((p) => (p.kind === 'text' && p.id.startsWith('state_lbl_') ? [p.at] : []));
+    assert.equal(isoLabels.length, 2);
+    for (const [x, y] of isoLabels) {
+      for (const [sx, sy] of stateLabels) {
+        const overlaps = x > sx && x - 76 < sx + 22 && Math.abs(y - sy) < 14;
+        assert.ok(!overlaps, `${width}x${height}: isotherm label (${x}, ${y}) covers state label (${sx}, ${sy})`);
+      }
+    }
+    assert.ok(Math.abs(isoLabels[0]![1] - isoLabels[1]![1]) >= 14, `${width}x${height}: isotherm labels touch`);
+  }
 });

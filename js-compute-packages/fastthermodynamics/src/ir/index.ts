@@ -659,11 +659,13 @@ export function buildStateDiagramScene(
   if (plane === 'pV' && (options?.showIsotherms ?? true)) {
     const uniqueTemps = Array.from(new Set(states.map((s) => Math.round(s.T))))
       .sort((a, b) => b - a)
-      .slice(0, 3);
+      .slice(0, 3)
+      // Coldest first: labels then stack upwards, keeping the hotter one on top.
+      .reverse();
     const isoPrims: Primitive[] = [];
     const nRef = states[0]!.n;
     const stateScreenPts = states.map((s) => toViewportPoint([s.V * 1000, s.p / 1000], vp));
-    const placedLabelYs: number[] = [];
+    let previousLabelY = Number.POSITIVE_INFINITY;
     const plotTop = vp.padding.top + 14;
     const plotBottom = vp.height - vp.padding.bottom - 10;
 
@@ -688,22 +690,15 @@ export function buildStateDiagramScene(
         const anchorPt = isoPts[isoPts.length - 1]!;
         const [sx, rawSy] = toViewportPoint(anchorPt, vp);
         const labelX = Math.min(vp.width - vp.padding.right - 4, sx);
-        let labelY = Math.max(plotTop, Math.min(plotBottom, rawSy - 6));
+        let labelY = Math.max(plotTop, Math.min(plotBottom, rawSy - 6, previousLabelY - 15));
 
-        // Avoid collisions with state dots/labels near the right side
-        for (const [stX, stY] of stateScreenPts) {
-          if (Math.abs(labelX - stX) < 56 && Math.abs(labelY - stY) < 16) {
-            labelY = stY - 18;
-          }
-        }
-        // Guarantee vertical separation between isotherm labels
-        for (const prevY of placedLabelYs) {
-          if (Math.abs(labelY - prevY) < 15) {
-            labelY = prevY + 15;
-          }
-        }
-        labelY = Math.max(plotTop, Math.min(plotBottom, labelY));
-        placedLabelYs.push(labelY);
+        // Approximate boxes: the KaTeX label is ~76×14px and ends at labelX; a state takes
+        // its dot plus the "(n)" text up and to the right of it.
+        const coversState = (y: number): boolean => stateScreenPts.some(([stX, stY]) =>
+          labelX > stX - 6 && labelX - 76 < stX + 30 && y + 7 > stY - 17 && y - 7 < stY + 6);
+        while (labelY > plotTop && coversState(labelY)) labelY -= 2;
+        labelY = Math.max(plotTop, labelY);
+        previousLabelY = labelY;
 
         isoPrims.push({
           kind: 'text',

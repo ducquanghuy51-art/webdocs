@@ -10,7 +10,9 @@ import {
   legendLayer,
   hitTestScene,
   getSceneLatexLabels,
+  buildCrystalFieldScene,
 } from '../src/ir/index.js';
+import { analyzeComplexCFT, createCoordinationComplex } from '../src/index.js';
 import { renderSvg } from '../src/drivers/svg/index.js';
 import { renderCanvas } from '../src/drivers/canvas/index.js';
 
@@ -75,4 +77,23 @@ test('fastappliedchemistry IR helpers, SceneIR builder, SvgDriver & CanvasDriver
   const { ctx, calls } = createMockCanvasCtx();
   renderCanvas(scene, ctx);
   assert.ok(calls.length > 0);
+});
+
+test('crystal field gap formula stays short enough to clear the summary card', () => {
+  const complex = createCoordinationComplex('fe_cn_6', {
+    formula: '[Fe(CN)6]4-',
+    centralMetal: 'Fe',
+    oxidationState: 2,
+    dElectrons: 6,
+    ligand: 'CN-',
+    ligandFieldStrength: 'strong',
+    coordinationNumber: 6,
+    deltaSplittingCm1: 33000,
+    pairingEnergyCm1: 17600,
+  });
+  const scene = buildCrystalFieldScene(analyzeComplexCFT(complex));
+  const primitives = scene.layers.flatMap((layer) => (layer.kind === 'primitives' ? layer.primitives : []));
+  const formula = primitives.find((p) => p.id === 'delta_txt');
+  assert.ok(formula?.kind === 'text');
+  assert.equal(formula.latex, '\\Delta_o');
 });

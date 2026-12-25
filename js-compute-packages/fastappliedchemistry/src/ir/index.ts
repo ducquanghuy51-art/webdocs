@@ -1362,7 +1362,8 @@ export function buildCrystalFieldScene(
         fill: s.ink,
         fontSize: 11,
         fontWeight: 700,
-        latex: isTet ? `\\Delta_t = ${cft.deltaCm1.value}\\,\\mathrm{cm^{-1}}` : `\\Delta_o = ${cft.deltaCm1.value}\\,\\mathrm{cm^{-1}}`,
+        // The value has its own line below; repeating it here ran into the summary card.
+        latex: isTet ? '\\Delta_t' : '\\Delta_o',
       },
       {
         kind: 'text',
