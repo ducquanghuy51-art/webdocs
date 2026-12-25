@@ -81,7 +81,7 @@ Khôi phục phần đang hỏng, chốt hợp đồng và **tách các tệp m�
 | ✅ N8 | `mdx-book-studio/src/app` | Tách `BookStudioApp` theo màn hình | – | F-18 |
 | ✅ N9 | `fastdocs` lockfile, `scripts/sync-mdx-books.mjs` | Cài đặt sạch chạy được; đồng bộ gói và lockfile cùng lúc | – | F-06 |
 
-**Tiến độ (25/12/2026):** ✅ là gói đã được điều phối kiểm lại và ghép. Mẫu vàng (G1–G3) đã ghép, **chờ chủ dự án duyệt**; chưa bắt đầu giai đoạn sau. Đã sửa và ghép các phát hiện của rev-119 và rev-120 (chưa kiểm độc lập lại nên DOM-2 chưa đánh dấu đạt; K1-17 sửa một phần, K1-24 và câu hỏi t½ chờ chủ dự án). Đang làm: N2. Ngoài 69 gói đã làm thêm hai việc chuyển hết sang tên màu chuẩn (Remotion, sách). Chờ chủ dự án: màu đổi so với bảng 4.3 của guide-008 (T5), câu thay thế cho hai AGENTS.md (mục 8 design-005).
+**Tiến độ (25/12/2026):** ✅ là gói đã được điều phối kiểm lại và ghép. Mẫu vàng (G1–G3) đã ghép, **đã được duyệt** (xem cuối tài liệu). Đã sửa và ghép các phát hiện của rev-119 và rev-120 (chưa kiểm độc lập lại nên DOM-2 chưa đánh dấu đạt; K1-17 sửa một phần, K1-24 và câu hỏi t½ chờ chủ dự án). Đang làm: N2. Ngoài 69 gói đã làm thêm hai việc chuyển hết sang tên màu chuẩn (Remotion, sách). Chờ chủ dự án: màu đổi so với bảng 4.3 của guide-008 (T5), câu thay thế cho hai AGENTS.md (mục 8 design-005).
 - `interface:check` xanh, nghĩa là **không có lỗi mới**. Danh sách lỗi cũ còn 3.818 chỗ (ban đầu 5.801); chỉ được ngắn đi và phải rỗng trước Giai đoạn 8.
 - Năm demo Remotion hỏng sẵn, gồm `charts-continuous-dist-explorer` mới phát hiện (D3/P1).
 - Bộ hình học của MDX-Book nay chạy thật: 1.096/1.128 đạt. 32 mục hỏng thuộc `worked-example`, `closing-qa` (dòng quá dài; B4) và `BohrAtomView`, `PeriodicTableHighlightView` (chữ quá nhỏ; D7).
@@ -296,3 +296,20 @@ Bốn quyết định D1–D4 của guide-008 đã được duyệt ngày 25/12/
 | Tốn hạn mức sử dụng | 8 agent dùng hạn mức nhanh hơn nhiều so với làm tuần tự; có thể hạ xuống 4 (18 lượt) mà không đổi kế hoạch |
 
 Không mở pull request, không merge vào `master` khi chủ dự án chưa yêu cầu.
+
+## Quyết định của chủ dự án khi duyệt mẫu vàng (25/12/2026)
+
+Chủ dự án đồng ý cả mười đề xuất.
+
+1. Duyệt ba mẫu vàng; sửa kèm: màu cảnh báo Editorial, một bộ biểu tượng hộp ghi chú chung cho ba studio, chữ công thức trong bảng biến thiên trên slide.
+2. Giữ màu mới của T5, riêng màu cảnh báo của Editorial chuyển sang hổ phách đậm; cập nhật bảng 4.3 của `guide-008`.
+3. Áp câu thay thế vào `AGENTS.md` của Remotion và SlideKit (đã làm).
+4. `KineticText`, `TopicPillBar` là khối đặc thù.
+5. Template chuyên ngành đang vẽ hình cố định chuyển sang nhận dữ liệu (làm ở R5, S5, B5).
+6. Tứ phân vị tính theo trung vị của hai nửa, như sách giáo khoa.
+7. Phản ứng bậc 2 (2NO₂): chu kì bán rã 10 phút theo định nghĩa tốc độ của sách giáo khoa.
+8. Trục số dùng ngoặc `[ ]`, `( )`.
+9. Biểu đồ tròn ba phần bằng nhau ghi 33,3% cả ba (được đổi test).
+10. Cặp dicromat: mẫu giữ 1,33 V, phép kiểm nhận cả 1,33 V và 1,36 V.
+
+Giai đoạn sau mẫu vàng được bắt đầu.
