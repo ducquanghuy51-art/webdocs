@@ -1,6 +1,6 @@
 # Kế hoạch `plan-084`: API inventory, thứ tự guide-006, verification và performance JSAtlas
 
-- **Trạng thái:** ✅ Hoàn thành GĐ0–GĐ6 (2026-12-24); bằng chứng ở [rev-113](../reviews/rev-113_2026-12-24_nghiem-thu-plan-081-gd5.md) Hậu kiểm 25/12/2026: R110-08 còn thiếu ở 3 nhóm FastElectromagnetics ([rev-117](../reviews/rev-117_2026-12-25_hau-kiem-toan-dien-plan-081-gd8.md)).
+- **Trạng thái:** ✅ Hoàn thành GĐ0–GĐ6 (2026-12-24); bằng chứng ở [rev-113](../reviews/rev-113_2026-12-24_nghiem-thu-plan-081-gd5.md) Hậu kiểm 25/12/2026: R110-08 đã đóng ([rev-117](../reviews/rev-117_2026-12-25_hau-kiem-toan-dien-plan-081-gd8.md)).
 - **Ngày tạo:** 2026-12-21
 - **Phạm vi:** scripts/CI, package API manifests, JSAtlas sync/order, test toolchain, bundle and route budgets; runtime output/UI implementation thuộc plan-082/083
 - **Tiền nhiệm (Trước đó):** [rev-110 — Kiểm toán chuẩn hóa 12 package](../reviews/rev-110_2026-12-21_kiem-toan-chuan-hoa-toan-bo-12-goi-jsatlas.md) · [plan-081 — Chương trình tổng](plan-081_2026-12-21_chuong-trinh-chuan-hoa-triet-de-jsatlas-12-goi.md)

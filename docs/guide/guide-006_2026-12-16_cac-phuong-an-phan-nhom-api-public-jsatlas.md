@@ -257,10 +257,10 @@ Bỏ `capLookup` đè chéo (để `createPointCharge` về đúng *Tĩnh điệ
 
 | STT | Nhóm Đối tượng (`Compute`) | Số lệnh | Tiêu biểu |
 | :---: | :--- | :---: | :--- |
-| 1 | **Tĩnh điện học** | 14 | `createPointCharge`, `computeCoulombForce`, `computeElectricField`, `computeElectricPotential`, `createCapacitor`, `combineCapacitors`, `solveCapacitorRedistribution`... |
+| 1 | **Tĩnh điện học** | 14 | `createPointCharge`, `createElectricDipole`, `createCapacitor`, `createChargedParticle`, `computeCoulombForce`, `solveChargeEquilibrium`, `solveChargedPendulum`, `computeElectricField`, `findZeroElectricField`, `computeElectricPotential`, `simulateParticleInElectricField`, `computeParallelPlateCapacitor`, `combineCapacitors`, `solveCapacitorRedistribution` |
 | 2 | **Mạch điện Một chiều (DC)** | 8 | `createResistor`, `createVoltageSource`, `solveOhmsLawClosedCircuit`, `solveDcNetwork`, `solveCircuitBranch`, `combineSources`, `isWheatstoneBalanced`, `computeFaradayElectrolysis` |
-| 3 | **Từ trường & Lực Lorentz** | 14 | `createMagneticField`, `createCoilLoop`, `createCurrentWire`, `computeAmpereForce`, `computeLorentzForce`, `computeMagneticFlux`, `computeInducedEmf`, `computeSelfInductance`... |
-| 4 | **Dòng điện Xoay chiều & Sóng ĐT** | 13 | `createRlcCircuit`, `solveRlcSeries`, `isRlcResonant`, `createAcGenerator`, `computeAcGenerator`, `createTransformer`, `solveTransformer`, `createLcOscillator`, `solveLcOscillator`, `createEmWave`, `analyzeEmWave`... |
+| 3 | **Từ trường & Lực Lorentz** | 14 | `createCurrentWire`, `createMagneticField`, `createCoilLoop`, `computeWireMagneticField`, `superposeMagneticFields`, `computeAmpereForce`, `computeParallelWiresForce`, `computeMagneticTorque`, `computeLorentzForce`, `solveVelocitySelector`, `computeMagneticFlux`, `computeInducedEmf`, `solveSlidingRodOnRails`, `computeSelfInductance` |
+| 4 | **Dòng điện Xoay chiều & Sóng ĐT** | 13 | `createRlcCircuit`, `createTransformer`, `createAcGenerator`, `createLcOscillator`, `createEmWave`, `solveRlcSeries`, `isRlcResonant`, `computeAcGenerator`, `solveTransformer`, `solvePowerTransmission`, `solveLcOscillator`, `classifyEmSpectrum`, `analyzeEmWave` |
 | 5 | **Quy đổi Đơn vị & Thang đo** | 1 | `convertUnit` |
 
 ---
