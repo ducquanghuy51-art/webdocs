@@ -5,16 +5,21 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const withFastdocs = process.argv.includes("--with-fastdocs");
 const withBrowserGate = process.argv.includes("--with-browser-gate");
-const requireBrowser = process.argv.includes("--require-browser");
 const npmBin = process.platform === "win32" ? "npm.cmd" : "npm";
 const npxBin = process.platform === "win32" ? "npx.cmd" : "npx";
 
 const steps = [
   {
-    label: "1. Doi xung kien truc 3 studio & 40/40 domain visuals (verify-interface-symmetry)",
+    label: "1a. Cong tinh cua ba studio (interface:check)",
     cwd: ROOT,
     cmd: "node",
     args: ["scripts/verify-interface-symmetry.mjs"],
+  },
+  {
+    label: "1b. Test cua cong tinh (interface:test)",
+    cwd: ROOT,
+    cmd: npmBin,
+    args: ["run", "interface:test"],
   },
   {
     label: "2a. @webdocs/domain-visuals: lint",
@@ -83,23 +88,16 @@ const steps = [
     args: ["tsc", "--noEmit"],
   },
   {
-    label: "5b. mdx-book-studio: vitest run (4 bo test Wave 2-3 & Unified Lesson)",
+    label: "5b. mdx-book-studio: npm test",
     cwd: path.join(ROOT, "js-interface-packages/mdx-book-studio"),
-    cmd: npxBin,
-    args: [
-      "vitest",
-      "run",
-      "tests/book-primitives-v2.test.tsx",
-      "tests/book-diagrams-v2.test.tsx",
-      "tests/book-domain-wave3.test.tsx",
-      "tests/unified-lesson-book.test.tsx",
-      "tests/book-component-showcase.test.tsx",
-    ],
+    cmd: npmBin,
+    args: ["test"],
   },
 ];
 
 if (withBrowserGate) {
-  const browserArgs = requireBrowser ? ["run", "verify:geometry", "--", "--require-browser"] : ["run", "verify:geometry"];
+  // Khong co trinh duyet thi hai cong nay chi doc ma tinh; luon bat buoc trinh duyet de khong dat gia.
+  const browserArgs = ["run", "verify:geometry", "--", "--require-browser"];
   steps.push(
     {
       label: "6a. slidekit-studio: Geometry & Contrast Gate",
@@ -112,12 +110,6 @@ if (withBrowserGate) {
       cwd: path.join(ROOT, "js-interface-packages/mdx-book-studio"),
       cmd: npmBin,
       args: browserArgs,
-    },
-    {
-      label: "6c. remotion-studio: Video Catalog & Template Geometry Contracts",
-      cwd: path.join(ROOT, "js-interface-packages/remotion-studio"),
-      cmd: npxBin,
-      args: ["vitest", "run", "tests/lib/video/videoCatalog.test.tsx", "tests/templates-v2.test.ts"],
     },
   );
 }
