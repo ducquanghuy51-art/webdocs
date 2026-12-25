@@ -1,2 +1,3 @@
 export { WaveInterferenceView } from './view.js';
-export type { WaveInterferenceViewProps } from './types.js';
+export { waveInterferenceProfile } from './catalog.js';
+export type { WaveInterferenceData, WaveInterferenceViewProps } from './types.js';

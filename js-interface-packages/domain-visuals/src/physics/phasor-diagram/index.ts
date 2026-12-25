@@ -1,2 +1,3 @@
 export { PhasorDiagramView } from './view.js';
-export type { PhasorVectorSpec, PhasorDiagramViewProps } from './types.js';
+export { phasorDiagramProfile } from './catalog.js';
+export type { PhasorDiagramData, PhasorDiagramViewProps, PhasorVectorSpec } from './types.js';
