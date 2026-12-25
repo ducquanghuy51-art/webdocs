@@ -27,7 +27,7 @@ import { discretePMFChartSchema } from '../charts/discrete-pmf-chart/schema.js';
 import { summaryStatsPanelSchema } from '../charts/summary-stats-panel/schema.js';
 import { contingencyTableSchema } from '../charts/contingency-table/schema.js';
 import { UNIT_CIRCLE_FIELDS } from '../math/unit-circle/schema.js';
-import { riemannSumSchema } from '../math/riemann-sum/schema.js';
+import { RIEMANN_SUM_FIELDS } from '../math/riemann-sum/schema.js';
 import { stepDerivationBoardSchema } from '../math/step-derivation-board/schema.js';
 import { vectorField2DSchema } from '../math/vector-field-2d/schema.js';
 import { waveInterferenceSchema } from '../physics/wave-interference/schema.js';
@@ -95,7 +95,7 @@ export const DOMAIN_VISUAL_SCHEMAS: Readonly<Record<string, readonly DomainField
   ContingencyTableView: contingencyTableSchema,
   // Wave 3 — Math (+4)
   UnitCircleView: UNIT_CIRCLE_FIELDS,
-  RiemannSumView: riemannSumSchema,
+  RiemannSumView: RIEMANN_SUM_FIELDS,
   StepDerivationBoardView: stepDerivationBoardSchema,
   VectorField2DView: vectorField2DSchema,
   // Wave 3 — Physics (+3)
