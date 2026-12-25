@@ -57,7 +57,6 @@ export {
   type DeviceFrameType,
 } from '../media/types';
 export {
-  type CalloutSemanticKind,
   type FootnoteReferenceItem,
   type SumiInkVariant,
 } from '../overlays/types';

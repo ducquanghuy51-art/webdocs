@@ -1,3 +1,4 @@
+import type { NotationItem } from '@webdocs/domain-visuals/contracts';
 import { Plus, RotateCcw, Trash2 } from 'lucide-react';
 import type {
   AgendaItem,
@@ -6,7 +7,6 @@ import type {
   CodeWalkthroughStep,
   ComparisonRow,
   DerivationStep,
-  NotationItem,
   ObjectiveItem,
   PillarItem,
   SlideRegistryEntry,
@@ -263,8 +263,7 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                       updateField('notations', [
                         ...notations,
                         {
-                          id: `not-${Date.now()}`,
-                          symbol: 'x_i',
+                          symbolLatex: 'x_i',
                           meaning: 'Giải thích ý nghĩa tham số trong biểu thức.',
                         },
                       ]);
@@ -280,7 +279,7 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                 <div className="space-y-2.5">
                   {notations.map((item, idx) => (
                     <div
-                      key={item.id || idx}
+                      key={idx}
                       className="p-3 rounded-lg bg-zinc-50 border border-zinc-200 space-y-2"
                     >
                       <div className="flex items-center justify-between">
@@ -304,10 +303,10 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                         <input
                           id={`not-sym-${idx}`}
                           type="text"
-                          value={item.symbol}
+                          value={item.symbolLatex}
                           onChange={(e) =>
                             updateArrayItem('notations', notations, idx, {
-                              symbol: e.target.value,
+                              symbolLatex: e.target.value,
                             })
                           }
                           placeholder="LaTeX ký hiệu..."
@@ -1343,13 +1342,18 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                 {field.label}
               </label>
 
-              {field.type === 'textarea' ? (
+              {field.type === 'textarea' || field.type === 'lines' ? (
                 <textarea
                   id={inputId}
                   rows={field.key === 'code' ? 7 : field.key === 'title' ? 2 : 3}
-                  value={stringVal}
+                  value={field.type === 'lines' ? (values[field.key] ?? []).join('\n') : stringVal}
                   placeholder={field.placeholder}
-                  onChange={(e) => updateField(field.key, e.target.value)}
+                  onChange={(e) =>
+                    updateField(
+                      field.key,
+                      field.type !== 'lines' ? e.target.value : e.target.value ? e.target.value.split('\n') : [],
+                    )
+                  }
                   className={`w-full px-3 py-2 text-zinc-900 bg-zinc-50/70 border border-zinc-200 rounded-lg focus:bg-white focus:outline-none focus:border-zinc-900 transition-colors resize-none leading-relaxed ${
                     field.key === 'code' ? 'font-mono text-[11.5px]' : 'text-[13px]'
                   }`}

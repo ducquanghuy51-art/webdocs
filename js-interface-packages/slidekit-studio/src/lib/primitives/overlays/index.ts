@@ -1,7 +1,7 @@
 export {
-  CalloutBox,
-  type CalloutBoxProps,
-} from './CalloutBox';
+  SlideCallout,
+  type SlideCalloutProps,
+} from './SlideCallout';
 export {
   QuotePullBlock,
   type QuotePullBlockProps,
