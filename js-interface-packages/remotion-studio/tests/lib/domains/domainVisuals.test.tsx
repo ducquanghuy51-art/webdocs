@@ -118,7 +118,7 @@ describe('@webdocs/domain-visuals integration in remotion-studio', () => {
       ],
       [
         'VideoHistogram',
-        <VideoHistogram bins={[{label: '0-5', count: 4}]} progress={0.5} />,
+        <VideoHistogram bins={[{from: 0, to: 5, count: 4}]} progress={0.5} />,
       ],
       [
         'VideoScatterRegression',

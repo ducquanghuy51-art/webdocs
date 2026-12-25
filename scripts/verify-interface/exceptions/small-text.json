@@ -1,12 +1,7 @@
 {
-  "js-interface-packages/domain-visuals/src/charts/bar-chart/view.tsx": {"10.5px, ít nhất 11px":1},
-  "js-interface-packages/domain-visuals/src/charts/box-plot/view.tsx": {"10.5px, ít nhất 11px":2},
   "js-interface-packages/domain-visuals/src/charts/contingency-table/view.tsx": {"10.5px, ít nhất 11px":1},
   "js-interface-packages/domain-visuals/src/charts/discrete-pmf-chart/view.tsx": {"10.5px, ít nhất 11px":2},
   "js-interface-packages/domain-visuals/src/charts/heatmap-matrix/view.tsx": {"10px, ít nhất 11px":2},
-  "js-interface-packages/domain-visuals/src/charts/histogram/view.tsx": {"10.5px, ít nhất 11px":1},
-  "js-interface-packages/domain-visuals/src/charts/line-chart/view.tsx": {"10.5px, ít nhất 11px":2},
-  "js-interface-packages/domain-visuals/src/charts/scatter-regression/view.tsx": {"10.5px, ít nhất 11px":2},
   "js-interface-packages/domain-visuals/src/code/code-window/view.tsx": {"10.5px, ít nhất 11px":1},
   "js-interface-packages/mdx-book-studio/src/lib/book/templates/analysis/book-data-story-chart-section.tsx": {"10px, ít nhất 11px":2},
   "js-interface-packages/remotion-studio/src/lib/domains/charts/faststats/StatBoxPlot.tsx": {"15px, ít nhất 16px":5},

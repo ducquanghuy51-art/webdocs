@@ -1,59 +1,50 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
-import { ConfidenceIntervalPlotView } from '../../src/index.js';
-import { ConfidenceIntervalPlotRenderer } from '../../src/renderers/index.js';
+import { ConfidenceIntervalPlotView, confidenceIntervalPlotProfile } from '../../src/charts/confidence-interval-plot/index.js';
+import { checkDrawnFigure } from '../../src/contracts/index.js';
+import { assertFigureContract, measure, rejectedPaths, render } from './drawn-figure.js';
 
-const h = React.createElement;
+const ITEM = { label: 'A', estimate: 0.1, lower: -0.05, upper: 0.25 };
 
-test('ConfidenceIntervalPlotView render SSR an toàn ở progress 0, 0.5, 1 (Wave 3)', () => {
-  for (const progress of [0, 0.5, 1]) {
-    const html = renderToStaticMarkup(
-      h(ConfidenceIntervalPlotView, { progress, referenceValue: 0, intervals: [{ label: 'A', estimate: 1, lower: 0.4, upper: 1.6 }, { label: 'B', estimate: -0.2, lower: -0.9, upper: 0.5 }] }),
-    );
-    assert.match(html, /<svg/, `ConfidenceIntervalPlotView @${progress} phải render <svg>`);
-    assert.doesNotMatch(html, /NaN|Infinity|undefined/, `ConfidenceIntervalPlotView @${progress} không được chứa NaN/Infinity/undefined`);
-  }
+test('ConfidenceIntervalPlot: hồ sơ, mẫu, tiến trình và dữ liệu sai theo hợp đồng', () => {
+  assertFigureContract(ConfidenceIntervalPlotView, confidenceIntervalPlotProfile, [
+    { intervals: [ITEM] },
+    {
+      referenceValue: 12,
+      confidenceLabel: 'Khoảng tin cậy 90% theo Student',
+      intervals: Array.from({ length: 20 }, (_, index) => ({ label: `Trường THPT số ${index + 1}`, estimate: 6 + index, lower: 4.25 + index, upper: 7.75 + index })),
+    },
+  ]);
 });
 
-test('ConfidenceIntervalPlotRenderer renders cleanly at progress 0, 0.5, 1', () => {
-  for (const progress of [0, 0.5, 1]) {
-    const html = renderToStaticMarkup(
-      h(ConfidenceIntervalPlotRenderer, {
-        progress,
-        intervals: [{ label: 'Mẫu 1', estimate: 5, lower: 3, upper: 7 }],
-      }),
-    );
-    assert.match(html, /<(svg|div|table)/, `ConfidenceIntervalPlotRenderer@${progress} must render valid markup`);
-    assert.doesNotMatch(html, /NaN|Infinity|undefined/, `ConfidenceIntervalPlotRenderer@${progress} must not contain NaN/Infinity/undefined`);
-  }
+test('ConfidenceIntervalPlot: cột số thẳng hàng, dấu phẩy; độ tin cậy chỉ ghi khi biết', () => {
+  const texts = (props: object, part: string) =>
+    measure(render(ConfidenceIntervalPlotView, { intervals: [ITEM, { label: 'B', estimate: 1, lower: 0.5, upper: 1.5 }], ...props }))
+      .boxes.filter((box) => box.part === part)
+      .map((box) => box.text);
+  assert.deepEqual(texts({}, 'value'), ['0,10 [−0,05; 0,25]', '1,00 [0,50; 1,50]']);
+  assert.deepEqual(texts({}, 'header'), ['Khoảng tin cậy']);
+  assert.deepEqual(texts({ confidenceLevel: 0.99 }, 'header'), ['KTC 99%']);
 });
 
-test('Phase 6: ConfidenceIntervalPlotView renders cleanly in SvgFrame', () => {
-  const html = renderToStaticMarkup(
-    React.createElement(ConfidenceIntervalPlotView, {
-      theme: 'editorial',
-      latexMode: 'svg-foreign-object',
-      intervals: [{ label: 'Nhóm A', estimate: 2.1, lower: 1.4, upper: 2.8 }],
-      referenceValue: 0,
-    }),
-  );
-  assert.ok(html.includes('data-design-spec="design-001-v2"'), 'ConfidenceIntervalPlotView must use SvgFrame');
-  assert.ok(!html.includes('NaN'), 'ConfidenceIntervalPlotView must not contain NaN');
-  assert.ok(!html.includes('undefined'), 'ConfidenceIntervalPlotView must not contain undefined');
+test('ConfidenceIntervalPlot: dữ liệu sai được nêu đúng trường', () => {
+  const rejected = (item: object, props: object = {}) =>
+    rejectedPaths(ConfidenceIntervalPlotView, confidenceIntervalPlotProfile, { intervals: [{ ...ITEM, ...item }], ...props });
+  assert.deepEqual(rejected({ lower: 0.2 }), ['intervals[0].lower']);
+  assert.deepEqual(rejected({ upper: 0 }), ['intervals[0].upper']);
+  assert.deepEqual(rejected({ standardError: 0.0765 }), ['confidenceLevel']);
+  assert.deepEqual(rejected({}, { domain: [0, 1] }), ['domain']);
+  assert.deepEqual(rejected({}, { confidenceLevel: 95 }), ['confidenceLevel']);
+  // Khoảng tính theo z trong khi mẫu nhỏ phải dùng t: 2,262 thay vì 1,960.
+  const small = { estimate: 10, lower: 8.04, upper: 11.96, standardError: 1 };
+  assert.deepEqual(rejected(small, { confidenceLevel: 0.95 }), []);
+  assert.deepEqual(rejected({ ...small, degreesOfFreedom: 9 }, { confidenceLevel: 0.95 }), ['intervals[0].lower', 'intervals[0].upper']);
+  assert.deepEqual(rejected({ ...small, lower: 7.738, upper: 12.262, degreesOfFreedom: 9 }, { confidenceLevel: 0.95 }), []);
 });
 
-test('ConfidenceIntervalPlotRenderer supports extended stateless options', () => {
-  const html = renderToStaticMarkup(
-    h(ConfidenceIntervalPlotRenderer, {
-      title: 'Khoảng tin cậy',
-      intervals: [{ label: 'Mẫu A', estimate: 5, lower: 3, upper: 7 }],
-      referenceValue: 4,
-      domain: [0, 10],
-      progress: 1,
-    }),
-  );
-  assert.match(html, /Mẫu A/);
-  assert.match(html, /Khoảng tin cậy/);
+test('ConfidenceIntervalPlot: phép kiểm hình bắt được ước lượng vẽ lệch', () => {
+  const data = { intervals: [ITEM] };
+  const drawing = measure(render(ConfidenceIntervalPlotView, data));
+  const boxes = drawing.boxes.map((box) => (box.part === 'estimate' ? { ...box, x: box.x + 6 } : box));
+  assert.deepEqual(checkDrawnFigure(confidenceIntervalPlotProfile, data, { ...drawing, boxes }).map((item) => item.path), ['intervals[0].estimate']);
 });
