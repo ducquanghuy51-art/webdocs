@@ -83,3 +83,45 @@ test('Phức chất: phối tử mang điện tách riêng điện tích, liên 
   assert.deepEqual(props.atoms.filter(({ charge }) => charge).map(({ element, charge }) => [element, charge]), [['Cl', '-'], ['Cl', '-']]);
   assert.match(drawFigure(MoleculeDiagramView, props).svg, /<svg/);
 });
+
+const water = (o?: 'delta+' | 'delta-', h?: 'delta+' | 'delta-') => ({
+  atoms: [
+    { id: 'o', element: 'O', x: 0, y: 0, polarity: o },
+    { id: 'h1', element: 'H', x: -80, y: 60, polarity: h },
+    { id: 'h2', element: 'H', x: 80, y: 60 },
+  ],
+  bonds: [{ from: 'o', to: 'h1' }, { from: 'o', to: 'h2' }],
+});
+
+test('K2-15: δ+ đặt trên nguyên tử âm điện hơn bị báo', () => {
+  assert.deepEqual(rejectedPaths(moleculeDiagramProfile, water('delta+', 'delta-')), ['atoms[0].polarity', 'atoms[1].polarity']);
+  assert.deepEqual(rejectedPaths(moleculeDiagramProfile, water('delta-', 'delta+')), []);
+});
+
+test('K2-15: CO₂, HCN, ethyne vẽ gấp khúc bị báo', () => {
+  const atoms = (left: string, center: string, right: string, y: number) => [
+    { id: 'a', element: left, x: -80, y },
+    { id: 'c', element: center, x: 0, y: 0 },
+    { id: 'b', element: right, x: 80, y },
+  ];
+  const bonds = (first: 1 | 2 | 3, second: 1 | 2 | 3) => [{ from: 'c', to: 'a', order: first }, { from: 'c', to: 'b', order: second }];
+  assert.deepEqual(rejectedPaths(moleculeDiagramProfile, { atoms: atoms('O', 'C', 'O', 60), bonds: bonds(2, 2) }), ['atoms[1]']);
+  assert.deepEqual(rejectedPaths(moleculeDiagramProfile, { atoms: atoms('H', 'C', 'N', 40), bonds: bonds(1, 3) }), ['atoms[1]']);
+  assert.deepEqual(rejectedPaths(moleculeDiagramProfile, { atoms: atoms('O', 'C', 'O', 0), bonds: bonds(2, 2) }), []);
+  assert.deepEqual(rejectedPaths(moleculeDiagramProfile, { atoms: atoms('O', 'S', 'O', 60), bonds: bonds(2, 2) }), []);
+});
+
+test('K2-15: trong mẫu biên ethanol, góc C–O–H đo trên tọa độ gần 109°', () => {
+  const { atoms } = moleculeDiagramProfile.samples.edge;
+  const at = (id: string) => atoms.find((atom) => atom.id === id)!;
+  const angle = (a: string, center: string, b: string) => {
+    const [p, c, q] = [at(a), at(center), at(b)];
+    const u = [p.x - c.x, p.y - c.y];
+    const v = [q.x - c.x, q.y - c.y];
+    return (Math.acos((u[0] * v[0] + u[1] * v[1]) / Math.hypot(u[0], u[1]) / Math.hypot(v[0], v[1])) * 180) / Math.PI;
+  };
+  assert.ok(Math.abs(angle('c2', 'o1', 'h3') - 109) < 3, `C–O–H = ${angle('c2', 'o1', 'h3')}`);
+  assert.ok(Math.abs(angle('c1', 'c2', 'o1') - 109.5) < 3, `C–C–O = ${angle('c1', 'c2', 'o1')}`);
+  assert.ok(angle('o1', 'h3', 'o2') > 170, 'liên kết hydrogen O–H···O gần thẳng');
+  assert.ok(Math.abs(angle('h4', 'o2', 'h5') - 104.5) < 2);
+});

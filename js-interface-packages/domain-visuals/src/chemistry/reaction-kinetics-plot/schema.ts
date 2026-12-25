@@ -12,6 +12,7 @@ import type { ScienceRule } from '../../contracts/domain-visual.js';
 import { formatNumber } from '../shared/number.js';
 import { monotoneCurve } from '../shared/smooth-curve.js';
 import { DATA_TOLERANCE, findReactant, fitHalfLife, rateConstant, remainingFraction } from './model.js';
+import { parseRateConstant, rateUnit, secondsPer } from './rate-constant.js';
 import type { ReactionKineticsPlotData } from './types.js';
 
 const MAX_SERIES = 6;
@@ -130,17 +131,30 @@ export const reactionKineticsPlotRules: readonly ScienceRule<ReactionKineticsPlo
     id: 'rate-constant-matches-half-life',
     statementVi: 'Hằng số tốc độ khớp chu kì bán hủy: k = [A]₀/2t½ (bậc 0), k = ln2/t½ (bậc 1), k = 1/([A]₀t½) (bậc 2).',
     check: ({ series, order, halfLife, rateConstantLabel, timeUnit = 's' }) => {
-      const written = rateConstantLabel?.normalize('NFC').match(/^k\s*=\s*(\d+(?:[.,]\d+)?)\s*(.*)$/);
-      // Chỉ so khi nhãn ghi số thường và cùng đơn vị thời gian với hình.
-      if (!written || /^[×·x*]/.test(written[2]) || order === undefined || halfLife === undefined) return [];
-      if (written[2] && !new RegExp(`(^|[^\\p{L}])${timeUnit.replace(/[^\p{L}]/gu, '')}(?!\\p{L})`, 'u').test(written[2])) return [];
-      const initial = series[findReactant(series)]?.points[0].concentration;
-      if (!initial) return [];
-      const expected = rateConstant(order, initial, halfLife);
-      const value = Number(written[1].replace(',', '.'));
+      const written = rateConstantLabel === undefined ? undefined : parseRateConstant(rateConstantLabel.normalize('NFC'));
+      if (!written || order === undefined) return [];
+      const fail = (message: string) => [{ path: 'rateConstantLabel', message }];
+      const { dimension } = written;
+      const wanted = 1 - order;
+      if (written.unit && !(dimension && dimension.time === -1 && Math.abs(dimension.mol - wanted) < 1e-9 && Math.abs(dimension.litre + wanted) < 1e-9)) {
+        return fail(`Phản ứng bậc ${order} thì k có đơn vị ${rateUnit(order, timeUnit)}, đang ghi "${written.unit}".`);
+      }
+      const reactant = findReactant(series);
+      if (reactant < 0) return [];
+      const { points } = series[reactant];
+      // Không khai t½ thì đối chiếu với tốc độ suy ra từ chính số liệu.
+      const period = halfLife ?? fitHalfLife(order, points);
+      const initial = points[0].concentration;
+      if (!period || !initial) return [];
+      // Nhãn ghi đơn vị thời gian khác của hình thì đổi về đơn vị của hình.
+      const figureSeconds = secondsPer(timeUnit);
+      const value = dimension && figureSeconds ? (written.value * figureSeconds) / dimension.seconds : written.value;
+      const expected = rateConstant(order, initial, period);
       return Math.abs(value - expected) <= expected * DATA_TOLERANCE
         ? []
-        : [{ path: 'rateConstantLabel', message: `Từ chu kì bán hủy tính được k = ${Number(expected.toPrecision(3)).toString().replace('.', ',')}, đang ghi ${written[1]}.` }];
+        : fail(
+            `Từ ${halfLife === undefined ? 'số liệu' : 'chu kì bán hủy'} tính được k = ${Number(expected.toPrecision(3)).toString().replace('.', ',')} ${rateUnit(order, timeUnit)}, đang ghi "${rateConstantLabel}".`,
+          );
     },
   },
 ];

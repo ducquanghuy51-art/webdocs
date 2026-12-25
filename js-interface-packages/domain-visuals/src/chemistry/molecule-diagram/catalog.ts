@@ -72,15 +72,15 @@ export const moleculeDiagramProfile: DomainVisualProfile<MoleculeDiagramData> = 
     // Ethanol nối với nước bằng liên kết hydrogen: đủ nét nêm, nét đứt, nhãn và phân cực; tọa độ vượt khung nên phải thu nhỏ.
     edge: {
       atoms: [
-        { id: 'c1', element: 'CH3', x: 0, y: 150 },
-        { id: 'c2', element: 'C', x: 130, y: 90 },
-        { id: 'h1', element: 'H', x: 75, y: -15 },
-        { id: 'h2', element: 'H', x: 185, y: -15 },
-        { id: 'o1', element: 'O', x: 260, y: 150, polarity: 'delta-', emphasis: true },
-        { id: 'h3', element: 'H', x: 360, y: 150, polarity: 'delta+' },
-        { id: 'o2', element: 'O', x: 530, y: 150, polarity: 'delta-', emphasis: true },
-        { id: 'h4', element: 'H', x: 591.2, y: 70.9, polarity: 'delta+' },
-        { id: 'h5', element: 'H', x: 591.2, y: 229.1, polarity: 'delta+' },
+        { id: 'c1', element: 'CH3', x: 59.4, y: 236.5 },
+        { id: 'c2', element: 'C', x: 213.4, y: 235.2 },
+        { id: 'h1', element: 'H', x: 296.9, y: 305.3 },
+        { id: 'h2', element: 'H', x: 194.5, y: 342.5 },
+        { id: 'o1', element: 'O', x: 260, y: 100, polarity: 'delta-', emphasis: true },
+        { id: 'h3', element: 'H', x: 356, y: 100, polarity: 'delta+' },
+        { id: 'o2', element: 'O', x: 536, y: 100, polarity: 'delta-', emphasis: true },
+        { id: 'h4', element: 'H', x: 594.8, y: 24.1, polarity: 'delta+' },
+        { id: 'h5', element: 'H', x: 594.8, y: 175.9, polarity: 'delta+' },
       ],
       bonds: [
         { from: 'c1', to: 'c2', label: '154 pm' },

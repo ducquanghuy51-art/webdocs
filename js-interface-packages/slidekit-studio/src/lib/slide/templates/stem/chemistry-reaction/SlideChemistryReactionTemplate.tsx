@@ -46,7 +46,7 @@ export const slideChemistryReactionSampleProps: Required<
   energy: {
     reactantsLabel: 'HO⁻ + CH₃Br',
     reactantsEnergy: 75,
-    transitionLabel: '[HO···CH₃···Br]‡',
+    transitionLabel: '[HO···CH₃···Br]⁻‡',
     activationEnergy: 158,
     catalyzedActivationEnergy: 122,
     productsLabel: 'CH₃OH + Br⁻',

@@ -22,8 +22,9 @@ test('Suất điện động bằng E° cực dương trừ E° cực âm, khớ
   assert.equal(cellPotential({ ...zinc, anodePotentialV: -0.76, cathodePotentialV: 0.34 }), 1.1);
   assert.equal(standardPotential('Zn | Zn²⁺'), -0.76);
   assert.equal(standardPotential('Ag⁺ (1 M) | Ag(r)'), 0.8);
-  // Không đoán khi điện cực không phải cặp ion–kim loại có trong bảng.
-  for (const label of ['Fe²⁺, Fe³⁺ | Pt', 'Cu⁺ | Cu', 'H₂', 'constructor']) assert.equal(standardPotential(label), undefined, label);
+  // Không đoán khi điện cực không có trong bảng.
+  assert.equal(standardPotential('Fe²⁺, Fe³⁺ | Pt'), 0.77);
+  for (const label of ['Cu⁺ | Cu', 'H₂', 'constructor']) assert.equal(standardPotential(label), undefined, label);
   assert.deepEqual(paths({ ...zinc, anodePotentialV: -0.76, cathodePotentialV: 0.34, cellPotentialV: 1.1 }), []);
 });
 
@@ -71,4 +72,38 @@ test('Chữ tiếng Việt, số có dấu phẩy, không lộ mã LaTeX; hiện
       assert.equal(parts.has(part), electrochemicalCellProfile.reveal[milestone].includes(part), `${part} ở mốc ${milestone}`);
     }
   }
+});
+
+test('K2-02: cặp phi kim có E° trong bảng; dicromat ghi 1,36 V (của Cl₂/Cl⁻) bị báo', () => {
+  const dichromate = 'Cr₂O₇²⁻, Cr³⁺, H⁺ | Pt';
+  assert.equal(standardPotential(dichromate), 1.33);
+  assert.equal(standardPotential('Pt, H₂ (1 bar) | H⁺ 1 M'), 0);
+  assert.equal(standardPotential('Pt | Cl₂, Cl⁻'), 1.36);
+  assert.equal(standardPotential('MnO4-, Mn2+, H+ | Pt'), 1.51);
+  const hydrogen = { anodeLabel: 'Pt, H₂ (1 bar) | H⁺ 1 M', cathodeLabel: dichromate, anodePotentialV: 0 };
+  assert.deepEqual(paths({ ...hydrogen, cathodePotentialV: 1.36 }), ['cathodePotentialV']);
+  assert.deepEqual(paths({ ...hydrogen, cathodePotentialV: 1.33 }), []);
+  const { edge } = electrochemicalCellProfile.samples;
+  assert.equal(edge.cathodePotentialV, 1.33);
+  assert.match(visibleText(draw(edge)), /1,33 − 0,00 = 1,33 V/);
+});
+
+test('K2-06: pin lắp ngược bị chặn dù gõ "Cu2+" hay ghi dung dịch muối; "2+" không thành chỉ số dưới', () => {
+  for (const [anodeLabel, cathodeLabel] of [
+    ['Cu | Cu2+', 'Zn2+ | Zn'],
+    ['Cu | Cu^2+', 'Zn^{2+} | Zn'],
+    ['Cu | CuSO₄', 'ZnSO₄ | Zn'],
+    ['Cu | CuSO4 1 M', 'Zn(NO3)2 | Zn'],
+    ['Ag | AgNO₃', 'FeCl₂ | Fe'],
+  ]) {
+    assert.deepEqual(paths({ anodeLabel, cathodeLabel, cellPotentialV: 1.1 }), ['anodeLabel'], anodeLabel);
+  }
+  assert.deepEqual(paths({ anodeLabel: 'Zn | Zn2+', cathodeLabel: 'CuSO4 | Cu', cellPotentialV: 1.1 }), []);
+  // Muối sắt(III) không phải cặp Fe²⁺/Fe nên không đoán.
+  assert.equal(standardPotential('Fe | FeCl₃'), undefined);
+  for (const latexMode of ['none', 'svg-foreign-object'] as const) {
+    const svg = draw({ anodeLabel: 'Zn | Zn2+', cathodeLabel: 'Cu2+ | Cu', electrolyteLeft: 'ZnSO4 1 M', latexMode });
+    assert.doesNotMatch(svg, /(Cu|Zn)(₂|_\{2\})\+|(Cu|Zn)<\/tspan><tspan[^>]*dy="[^-][^>]*>2</, latexMode);
+  }
+  assert.match(draw({ ...zinc, anodeLabel: 'Zn | Zn2+' }), />Zn \| Zn<\/tspan><tspan[^>]*dy="-[^>]*>2\+</);
 });

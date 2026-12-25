@@ -1,6 +1,7 @@
 import type { DomainFieldSpec } from '../../schemas/index.js';
 import { expectKnownKeys, expectNumber, expectRecord, expectText, type ContractIssue, type IssueList } from '../../contracts/checks.js';
 import type { ScienceRule } from '../../contracts/domain-visual.js';
+import { comparableComposition, imbalance } from '../shared/composition.js';
 import type { EnergyProfileData } from './types.js';
 
 export const energyProfileSchema: readonly DomainFieldSpec[] = [
@@ -43,17 +44,22 @@ export function validateEnergyProfile(input: unknown): readonly ContractIssue[] 
   return issues;
 }
 
-/** Số đứng sau dấu bằng trong nhãn: `ΔH = −53,5 kJ/mol` → −53.5. */
+/** Số người soạn ghi trong nhãn: sau dấu `=`, `≈`, `:`, hoặc đứng ngay trước đơn vị năng lượng. */
 function statedValue(label: string): number | undefined {
-  const match = label
+  const plain = label
     .replace(/\\approx/g, '≈')
     .replace(/\{,\}/g, ',')
-    .replace(/\\[,;:! ]/g, ' ')
-    .match(/[=≈]\s*([+\-−–]?)\s*(\d+(?:[.,]\d+)?)/);
+    .replace(/\\(?:text|mathrm)\{([^{}]*)\}/g, '$1')
+    .replace(/\\[,;:! ]/g, ' ');
+  const number = String.raw`([+\-−–]?)\s*(\d+(?:[.,]\d+)?)`;
+  const match = plain.match(new RegExp(String.raw`[=≈:]\s*${number}`)) ?? plain.match(new RegExp(String.raw`${number}\s*(?:kcal|kJ|MJ|eV|J)(?![A-Za-z])`));
   if (!match) return undefined;
   const value = Number(match[2].replace(',', '.'));
   return /[-−–]/.test(match[1]) ? -value : value;
 }
+
+/** Đơn vị năng lượng viết trong chuỗi, không kể phần "/mol". */
+const energyUnit = (text: string | undefined): string | undefined => text?.match(/(?:^|[^A-Za-z])(kcal|kJ|MJ|eV|J)(?![A-Za-z])/)?.[1];
 
 const differs = (stated: number, actual: number) => Math.abs(stated - actual) > Math.max(Math.abs(actual) * 0.01, 1e-9);
 const round = (value: number) => Number(value.toFixed(6));
@@ -81,16 +87,42 @@ export const energyProfileRules: readonly ScienceRule<EnergyProfileData>[] = [
     },
   },
   {
+    id: 'species-conserved',
+    statementVi: 'Chất đầu, trạng thái chuyển tiếp và sản phẩm có cùng số nguyên tử mỗi nguyên tố và cùng điện tích.',
+    check: ({ reactantsLabel, transitionLabel, productsLabel }) => {
+      // Nhãn đỉnh chỉ là công thức khi viết trong ngoặc vuông, ví dụ "[HO···CH₃···Br]⁻‡".
+      const written = { reactantsLabel, transitionLabel: transitionLabel?.startsWith('[') ? transitionLabel : undefined, productsLabel };
+      const known = Object.entries(written).flatMap(([path, label]) => {
+        const composition = comparableComposition(label);
+        return composition ? [{ path, composition }] : [];
+      });
+      return known.slice(1).flatMap(({ path, composition }) => {
+        const off = imbalance(known[0].composition, composition);
+        return off ? [{ path, message: `Không bảo toàn so với ${known[0].path}: ${off}.` }] : [];
+      });
+    },
+  },
+  {
     id: 'labels-match-data',
-    statementVi: 'Con số và dấu trong nhãn Ea, ΔH phải bằng giá trị tính từ các mức năng lượng.',
-    check: ({ reactantsEnergy, activationEnergy, productsEnergy, activationLabel, deltaHLabel }) => {
+    statementVi: 'Con số, dấu, đơn vị và chữ "tỏa nhiệt", "thu nhiệt" trong nhãn Ea, ΔH phải khớp các mức năng lượng.',
+    check: ({ reactantsEnergy, activationEnergy, productsEnergy, activationLabel, deltaHLabel, unit }) => {
       const issues: ContractIssue[] = [];
       const deltaH = round(productsEnergy - reactantsEnergy);
       const statedEa = activationLabel === undefined ? undefined : statedValue(activationLabel);
       if (statedEa !== undefined && differs(statedEa, activationEnergy)) {
         issues.push({ path: 'activationLabel', message: `Nhãn ghi ${statedEa} nhưng activationEnergy là ${activationEnergy}. Ea tính từ mức chất đầu, không phải mức của đỉnh.` });
       }
+      const expectedUnit = energyUnit(unit);
+      for (const [path, label] of Object.entries({ activationLabel, deltaHLabel })) {
+        const written = energyUnit(label);
+        if (expectedUnit && written && written !== expectedUnit) issues.push({ path, message: `Nhãn ghi đơn vị ${written} nhưng hình dùng ${unit}.` });
+      }
       if (deltaHLabel === undefined) return issues;
+      const words = deltaHLabel.normalize('NFC');
+      const claimed = /thu nhiệt/i.test(words) ? 'thu nhiệt' : /(?:tỏa|toả) nhiệt/i.test(words) ? 'tỏa nhiệt' : undefined;
+      if (claimed && (claimed === 'thu nhiệt' ? deltaH <= 0 : deltaH >= 0)) {
+        issues.push({ path: 'deltaHLabel', message: `Nhãn ghi "${claimed}" nhưng productsEnergy − reactantsEnergy = ${deltaH}.` });
+      }
       const statedDeltaH = statedValue(deltaHLabel);
       if (statedDeltaH !== undefined && differs(statedDeltaH, deltaH)) {
         issues.push({ path: 'deltaHLabel', message: `Nhãn ghi ${statedDeltaH} nhưng productsEnergy − reactantsEnergy = ${deltaH}.` });

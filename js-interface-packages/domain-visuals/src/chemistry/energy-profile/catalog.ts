@@ -12,7 +12,7 @@ const typical: EnergyProfileData = {
   unit: 'kJ/mol',
   reactantsLabel: 'HO⁻ + CH₃Br',
   productsLabel: 'CH₃OH + Br⁻',
-  transitionLabel: '[HO···CH₃···Br]‡',
+  transitionLabel: '[HO···CH₃···Br]⁻‡',
 };
 
 const FRAME = ['axis', 'axis-label', 'level-label', 'reactants-level', 'products-level'];

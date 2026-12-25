@@ -29,7 +29,7 @@ export const codeWindowProfile: DomainVisualProfile<CodeWindowData> = {
     language: {
       type: 'chữ',
       required: false,
-      descriptionVi: 'Tên ngôn ngữ in ở góc khung, đồng thời quyết định cú pháp chú thích. Bỏ trống là ts.',
+      descriptionVi: 'Tên ngôn ngữ in ở góc khung, đồng thời quyết định cú pháp chú thích. Bỏ trống thì không gắn nhãn ngôn ngữ.',
       validVi: 'ví dụ "ts", "python", "sql", "c"',
     },
     highlightLines: {

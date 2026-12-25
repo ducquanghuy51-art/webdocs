@@ -12,7 +12,7 @@ import type { CodeWindowData } from './types.js';
  */
 function DrawCodeWindow({
   code,
-  language = 'ts',
+  language,
   highlightLines = [],
   theme: t,
   progress,
@@ -44,21 +44,23 @@ function DrawCodeWindow({
       title={title ?? 'Code'}
       className={className}
       aside={
-        <span
-          style={{
-            flexShrink: 0,
-            padding: `1px ${t.spacing[8]}px`,
-            borderRadius: t.radius.sm,
-            border: `${t.stroke.grid}px solid ${t.colors.border}`,
-            fontFamily: t.fonts.mono,
-            fontSize: t.textSizes.figureLabel,
-            fontWeight: 600,
-            textTransform: 'uppercase',
-            color: t.colors.textSecondary,
-          }}
-        >
-          {language}
-        </span>
+        language === undefined ? undefined : (
+          <span
+            style={{
+              flexShrink: 0,
+              padding: `1px ${t.spacing[8]}px`,
+              borderRadius: t.radius.sm,
+              border: `${t.stroke.grid}px solid ${t.colors.border}`,
+              fontFamily: t.fonts.mono,
+              fontSize: t.textSizes.figureLabel,
+              fontWeight: 600,
+              textTransform: 'uppercase',
+              color: t.colors.textSecondary,
+            }}
+          >
+            {language}
+          </span>
+        )
       }
     >
       <div data-code-body="" style={{ padding: `${t.spacing[8]}px 0`, fontFamily: t.fonts.mono, fontSize: fit.size, lineHeight: t.lineHeights.code }}>

@@ -31,6 +31,11 @@ const CODE_KEYWORDS = new Set([
 
 const HASH_LANGUAGES = new Set(['py', 'python', 'sh', 'bash', 'shell', 'rb', 'ruby', 'r', 'yaml', 'yml', 'toml']);
 
+/** Ngôn ngữ có biểu thức chính quy viết giữa hai dấu `/`; không ghi ngôn ngữ cũng nhận. */
+const SLASH_REGEX_LANGUAGES = new Set(['js', 'jsx', 'ts', 'tsx', 'javascript', 'typescript', 'mjs', 'cjs']);
+/** Chỉ là biểu thức chính quy khi đứng ở chỗ chờ một giá trị; sau tên, số hay `)` thì `/` là phép chia. */
+const REGEX_LITERAL = String.raw`(?<=(?:^|=>|[=(,:;\[{!&|?+\-*%~^]|\b(?:return|typeof|case|in|of|yield|await|delete|void|throw))\s*)(?<!(?:\+\+|--)\s*)\/(?![\/*])(?:\\.|\[(?:\\.|[^\]\\])*\]|[^/\\[])+\/[dgimsuvy]*`;
+
 const BLOCK_COMMENT = String.raw`\/\*[\s\S]*?(?:\*\/|$)`;
 
 /** Mẫu tách mẩu theo ngôn ngữ: dấu chú thích và chuỗi nhiều dòng khác nhau. Không ghi ngôn ngữ thì nhận cả `//` và `#`. */
@@ -45,6 +50,7 @@ function tokenPattern(language: string | undefined): RegExp {
   return new RegExp(
     [
       ...comments,
+      ...(name === undefined || SLASH_REGEX_LANGUAGES.has(name) ? [REGEX_LITERAL] : []),
       String.raw`"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)`,
       String.raw`"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'`,
       // Chuỗi mẫu có thể kéo sang dòng sau.
@@ -74,7 +80,7 @@ function openSpanOf(text: string, kind: CodeTokenKind): OpenSpan | undefined {
 
 function kindOf(text: string, next: string): CodeTokenKind {
   if (/^(?:\/\/|#[^\p{L}\p{N}_]|#$|#\p{L}|\/\*|--[\s\S])/u.test(text) && text.length > 1) return 'comment';
-  if (/^["'`]/.test(text)) return 'string';
+  if (/^["'`]/.test(text) || /^\/.*[^=+\-*/%<>!&|^~?:].*\/[dgimsuvy]*$/.test(text)) return 'string';
   if (/^\d/.test(text)) return 'number';
   if (/^[\p{L}_$]/u.test(text)) {
     if (CODE_KEYWORDS.has(text)) return 'keyword';
