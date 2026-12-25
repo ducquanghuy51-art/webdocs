@@ -3,6 +3,8 @@ import {DOMAIN_CATALOG_METADATA} from '@webdocs/domain-visuals/catalog';
 import {CANONICAL_TEMPLATE_PURPOSES} from '@webdocs/domain-visuals/schemas';
 import {
   CANONICAL_THEME_SWATCHES,
+  navEntry,
+  templateEntry,
   type CanonicalShellThemeId,
   type ComponentSlotId,
   type StudioInspectorTab,
@@ -12,25 +14,33 @@ import {
   type TemplateTreeGroup,
 } from '@webdocs/studio-shell';
 import {useEffect, useMemo, useState} from 'react';
+import {filterCanonicalDomains} from '../domains/canonical-domains';
 import {
   filterShowcaseItems,
-  groupComponentsByLibrary,
-  groupExamplesByTrack,
   type AspectFilter,
   type AudienceViewMode,
-  type BackendFilter,
-  type ExampleTrackId,
   type LibraryFilter,
   type PackageFilter,
   type RoleFilter,
-  type ShowcaseMode,
 } from '../showcase/catalogFilters';
 import type {ShowcaseAspectId} from '../showcase/components/FocusStageView';
 import {SHOWCASE_ITEMS, type ShowcaseItem} from '../showcase/registry';
+import {filterTemplates, TEMPLATE_ITEMS} from './templateFilter';
+import {layoutGroup, matchesItem, primitiveGroup, SLOT_ITEMS, slotOf} from './slots';
 
 export type LabId = 'transitions' | 'animations' | 'player-timeline';
 
 export const PAGE_SIZE = 24;
+
+const EXAMPLE_ITEMS = SHOWCASE_ITEMS.filter((item) => item.libraryId === 'examples');
+
+/** Cây Templates: mỗi mục đích của danh mục chung có một template dựng được. */
+const TEMPLATE_GROUPS: readonly TemplateTreeGroup[] = CANONICAL_TEMPLATE_PURPOSES.filter(({id}) =>
+  TEMPLATE_ITEMS.some((item) => item.templatePurpose === id),
+).map(({id}) => ({
+  purpose: id,
+  styles: CANONICAL_THEME_SWATCHES.map((theme) => ({id: `${id}::${theme.id}`, themeId: theme.id})),
+}));
 
 /** Trạng thái dùng chung của khung Studio và mọi màn hình trong `src/app/screens/`. */
 export function useStudioApp() {
@@ -38,13 +48,10 @@ export function useStudioApp() {
   const [labId, setLabId] = useState<LabId>('transitions');
   const [componentSlot, setComponentSlot] = useState<ComponentSlotId>('domains');
   const [screen, setScreen] = useState<'gallery' | 'detail'>('gallery');
-  const [showcaseMode, setShowcaseMode] = useState<ShowcaseMode>('examples');
-  const [selectedId, setSelectedId] = useState<string>(
-    'example-probability-statistics',
-  );
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const [exampleTrack, setExampleTrack] = useState<ExampleTrackId>('all');
+  const [selectedId, setSelectedId] = useState<string>(EXAMPLE_ITEMS[0].id);
   const [libraryFilter, setLibraryFilter] = useState<LibraryFilter>('all');
+  const [templateGroupFilter, setTemplateGroupFilter] = useState<string>('all');
+  const [templateQuery, setTemplateQuery] = useState<string>('');
   const [primSubgroupFilter, setPrimSubgroupFilter] = useState<string>('all');
   const [primQuery, setPrimQuery] = useState<string>('');
   const [layoutGroupFilter, setLayoutGroupFilter] = useState<string>('all');
@@ -60,7 +67,6 @@ export function useStudioApp() {
   const [packageFilter, setPackageFilter] = useState<PackageFilter>('all');
   const [mathSubgroupFilter, setMathSubgroupFilter] = useState<string>('all');
   const [aspectFilter, setAspectFilter] = useState<AspectFilter>('all');
-  const [backendFilter, setBackendFilter] = useState<BackendFilter>('all');
   const [galleryGrouping, setGalleryGrouping] = useState<
     'flat' | 'grouped' | 'list'
   >('flat');
@@ -69,7 +75,7 @@ export function useStudioApp() {
   const [shellDark, setShellDark] = useState<boolean>(false);
   const [devMode, setDevMode] = useState<boolean>(false);
   const [canonicalTheme, setCanonicalTheme] =
-    useState<CanonicalShellThemeId>('blueprint');
+    useState<CanonicalShellThemeId>('editorial');
   const [inspectorOpen, setInspectorOpen] = useState<boolean>(false);
   const [inspectorTab, setInspectorTab] = useState<StudioInspectorTab>('usage');
 
@@ -81,147 +87,92 @@ export function useStudioApp() {
 
   const [isCodeOpen, setIsCodeOpen] = useState<boolean>(false);
 
-  const activeItem: ShowcaseItem = useMemo(
+  const templateResults = useMemo(
     () =>
-      SHOWCASE_ITEMS.find((item) => item.id === selectedId) ?? SHOWCASE_ITEMS[0],
-    [selectedId],
-  );
-
-  const templateItems = useMemo(
-    () => SHOWCASE_ITEMS.filter((item) => item.libraryId === 'templates'),
-    [],
-  );
-
-  const templateGroups: TemplateTreeGroup[] = useMemo(
-    () =>
-      CANONICAL_TEMPLATE_PURPOSES.map((p) => {
-        const matched =
-          templateItems.find(
-            (it) =>
-              it.id.toLowerCase().includes(p.id) ||
-              it.name.toLowerCase().includes(p.pascalName.toLowerCase()),
-          ) ?? templateItems[0];
-        const targetId = matched?.id ?? p.id;
-        return {
-          purpose: targetId,
-          label: `${p.labelVi} (${p.pascalName})`,
-          badge: p.group,
-          styles: CANONICAL_THEME_SWATCHES.map((sw) => ({
-            id: `${targetId}:${sw.id}`,
-            themeId: sw.id,
-            label: sw.label,
-            swatchHex: sw.swatchHex,
-            tone: sw.tone,
-          })),
-        };
+      filterTemplates({
+        group: templateGroupFilter,
+        query: templateQuery,
+        aspect: aspectFilter,
+        role: roleFilter,
+        packageFilter,
+        audienceView,
       }),
-    [templateItems],
+    [templateGroupFilter, templateQuery, aspectFilter, roleFilter, packageFilter, audienceView],
   );
 
-  const modeCounts = useMemo(() => {
-    const examples = SHOWCASE_ITEMS.filter(
-      (item) => item.libraryId === 'examples',
-    ).length;
-    const componentItems = SHOWCASE_ITEMS.filter(
-      (item) => item.libraryId !== 'examples',
-    );
-    return {
-      examples,
-      components: componentItems.length,
-      synced: componentItems.filter(
-        (item) => item.compatibilityTier === 'canonical-cross-studio',
-      ).length,
-      native: componentItems.filter(
-        (item) => item.compatibilityTier === 'native-remotion',
-      ).length,
-      infra: componentItems.filter(
-        (item) => item.compatibilityTier === 'backend-infra',
-      ).length,
-    };
-  }, []);
-
-  const filteredItems = useMemo(
+  /** Bộ lọc thư viện, vai trò, gói và khổ của ngăn Core và phần hình đặc thù. */
+  const libraryResults = useMemo(
     () =>
       filterShowcaseItems(SHOWCASE_ITEMS, {
-        mode: showcaseMode,
-        audienceView: showcaseMode === 'components' ? audienceView : undefined,
-        role: showcaseMode === 'components' ? roleFilter : undefined,
-        compatiblePackage:
-          showcaseMode === 'components' ? packageFilter : undefined,
-        query: searchQuery,
-        exampleTrack: showcaseMode === 'examples' ? exampleTrack : undefined,
-        libraryId: showcaseMode === 'components' ? libraryFilter : undefined,
-        subgroupId:
-          showcaseMode === 'components' &&
-          (libraryFilter === 'math' || libraryFilter === 'charts')
-            ? mathSubgroupFilter
-            : undefined,
+        mode: 'components',
+        audienceView,
+        role: roleFilter,
+        compatiblePackage: packageFilter,
+        libraryId: libraryFilter,
+        subgroupId: libraryFilter === 'math' || libraryFilter === 'charts' ? mathSubgroupFilter : undefined,
         aspect: aspectFilter,
-        backend: showcaseMode === 'examples' ? backendFilter : undefined,
       }),
-    [
-      showcaseMode,
-      audienceView,
-      roleFilter,
-      packageFilter,
-      searchQuery,
-      exampleTrack,
-      libraryFilter,
-      mathSubgroupFilter,
-      aspectFilter,
-      backendFilter,
-    ],
+    [audienceView, roleFilter, packageFilter, libraryFilter, mathSubgroupFilter, aspectFilter],
   );
+  const nativeDomainItems = SLOT_ITEMS.domains;
 
-  const groupedSections = useMemo(() => {
-    if (showcaseMode === 'examples') {
-      return groupExamplesByTrack(filteredItems).map((g) => ({
-        id: g.track,
-        label: g.label,
-        items: g.items,
-      }));
+  const slotItems: readonly ShowcaseItem[] = useMemo(() => {
+    if (componentSlot === 'primitives') {
+      return SLOT_ITEMS.primitives.filter(
+        (item) =>
+          (primSubgroupFilter === 'all' || primitiveGroup(item.name) === primSubgroupFilter) &&
+          matchesItem(primQuery, item),
+      );
     }
-    return groupComponentsByLibrary(filteredItems).map((g) => ({
-      id: g.libraryId,
-      label: g.label,
-      items: g.items,
-    }));
-  }, [filteredItems, showcaseMode]);
+    if (componentSlot === 'layouts') {
+      return SLOT_ITEMS.layouts.filter(
+        (item) =>
+          (layoutGroupFilter === 'all' || layoutGroup(item.name) === layoutGroupFilter) &&
+          matchesItem(layoutQuery, item),
+      );
+    }
+    if (componentSlot === 'compute') return SLOT_ITEMS.compute;
+    return libraryResults.filter((item) => SLOT_ITEMS[componentSlot].includes(item));
+  }, [componentSlot, primSubgroupFilter, primQuery, layoutGroupFilter, layoutQuery, libraryResults]);
+
+  const filteredItems: readonly ShowcaseItem[] = useMemo(() => {
+    if (pillar === 'templates') return templateResults;
+    if (pillar === 'components') return slotItems;
+    return filterShowcaseItems(EXAMPLE_ITEMS, {aspect: aspectFilter});
+  }, [pillar, templateResults, slotItems, aspectFilter]);
+
+  // Trong ngăn Components, mục đang mở luôn thuộc ngăn đang xem.
+  const activeItem: ShowcaseItem =
+    pillar === 'components'
+      ? (slotItems.find((item) => item.id === selectedId) ?? slotItems[0] ?? SLOT_ITEMS[componentSlot][0])
+      : (SHOWCASE_ITEMS.find((item) => item.id === selectedId) ?? EXAMPLE_ITEMS[0]);
+
+  const filteredDomains = useMemo(
+    () => filterCanonicalDomains(domainSubjectFilter, domainComputePkg, domainQuery),
+    [domainSubjectFilter, domainComputePkg, domainQuery],
+  );
+  const activeDomain =
+    filteredDomains.find((item) => item.id === selectedCanonicalDomainId) ?? filteredDomains[0] ?? DOMAIN_CATALOG_METADATA[0];
 
   const hasActiveFilters =
-    searchQuery.trim().length > 0 ||
     aspectFilter !== 'all' ||
-    (showcaseMode === 'examples'
-      ? exampleTrack !== 'all' || backendFilter !== 'all'
-      : libraryFilter !== 'all' ||
-        mathSubgroupFilter !== 'all' ||
-        roleFilter !== 'all' ||
-        packageFilter !== 'all');
+    mathSubgroupFilter !== 'all' ||
+    roleFilter !== 'all' ||
+    packageFilter !== 'all' ||
+    (componentSlot === 'domains' && libraryFilter !== 'all');
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [
-    showcaseMode,
-    audienceView,
-    roleFilter,
-    packageFilter,
-    searchQuery,
-    exampleTrack,
-    libraryFilter,
-    mathSubgroupFilter,
-    aspectFilter,
-    backendFilter,
-  ]);
+  }, [pillar, templateGroupFilter, templateQuery, aspectFilter, roleFilter, packageFilter, audienceView]);
 
   const handleResetFilters = () => {
-    setSearchQuery('');
-    setExampleTrack('all');
-    setLibraryFilter('all');
+    if (componentSlot !== 'core') setLibraryFilter('all');
+    setTemplateGroupFilter('all');
+    setTemplateQuery('');
     setRoleFilter('all');
     setPackageFilter('all');
     setMathSubgroupFilter('all');
     setAspectFilter('all');
-    setBackendFilter('all');
   };
 
   const handleSelectItem = (item: ShowcaseItem) => {
@@ -234,56 +185,37 @@ export function useStudioApp() {
 
   const handleSelectPillar = (nextPillar: StudioPillarId) => {
     setPillar(nextPillar);
-    if (nextPillar === 'examples') {
-      setShowcaseMode('examples');
-      setScreen('gallery');
-    } else if (nextPillar === 'templates') {
-      setShowcaseMode('components');
-      setAudienceView('end-user');
-      setLibraryFilter('templates');
-      setScreen('gallery');
-    } else if (nextPillar === 'components') {
-      setShowcaseMode('components');
-      setScreen('gallery');
-    } else if (nextPillar === 'lab') {
-      setScreen('gallery');
-    }
+    setScreen('gallery');
+    if (nextPillar === 'templates') setAudienceView('end-user');
   };
 
   const handleSelectComponentSlot = (slot: ComponentSlotId) => {
     setPillar('components');
     setComponentSlot(slot);
-    setShowcaseMode('components');
     setScreen('gallery');
     setWbViewMode('grid');
-    if (slot === 'domains') {
-      setDomainSubjectFilter('all');
-      setDomainQuery('');
-      setShowNativeDomains(false);
-      setAudienceView('end-user');
-      setLibraryFilter('all');
-      setSearchQuery('');
-    } else if (slot === 'primitives') {
-      setPrimSubgroupFilter('all');
-      setPrimQuery('');
-      setAudienceView('developer');
-      setLibraryFilter('primitives');
-      setSearchQuery('');
-    } else if (slot === 'layouts') {
-      setLayoutGroupFilter('all');
-      setLayoutQuery('');
-      setAudienceView('end-user');
-      setLibraryFilter('general');
-      setSearchQuery('');
-    } else if (slot === 'compute') {
-      setAudienceView('end-user');
-      setLibraryFilter('all');
-      setSearchQuery('');
-    } else if (slot === 'core') {
-      setAudienceView('developer');
-      setLibraryFilter('core');
-      setSearchQuery('');
-    }
+    setShowNativeDomains(false);
+    setDomainSubjectFilter('all');
+    setDomainQuery('');
+    setPrimSubgroupFilter('all');
+    setPrimQuery('');
+    setLayoutGroupFilter('all');
+    setLayoutQuery('');
+    setRoleFilter('all');
+    setPackageFilter('all');
+    setMathSubgroupFilter('all');
+    setAudienceView(slot === 'primitives' || slot === 'core' ? 'developer' : 'end-user');
+    setLibraryFilter(slot === 'core' ? 'core' : 'all');
+  };
+
+  /** Mở một mục thư viện từ tìm nhanh: vào đúng ngăn chứa nó. */
+  const openComponent = (item: ShowcaseItem) => {
+    const slot = slotOf(item);
+    if (!slot) return;
+    handleSelectComponentSlot(slot);
+    setShowNativeDomains(slot === 'domains');
+    setWbViewMode('stage');
+    handleSelectItem(item);
   };
 
   useEffect(() => {
@@ -309,44 +241,43 @@ export function useStudioApp() {
     }
   };
 
-  const searchItems: StudioSearchItem[] = useMemo(
-    () => [
-      ...DOMAIN_CATALOG_METADATA.map((item) => ({
-        id: `canonical-${item.id}`,
-        title: `Video${item.baseName} — ${item.titleVi}`,
-        category: `Components (${item.domainLabelVi})`,
-        onSelect: () => {
-          setPillar('components');
-          setComponentSlot('domains');
-          setShowNativeDomains(false);
-          setSelectedCanonicalDomainId(item.id);
-          setWbViewMode('stage');
-          setScreen('detail');
-        },
-      })),
-      ...SHOWCASE_ITEMS.map((item) => ({
-        id: item.id,
-        title: item.name,
-        category:
-          item.libraryId === 'examples'
-            ? 'Example'
-            : item.libraryId === 'templates'
-              ? 'Template'
-              : item.libraryLabel,
-        onSelect: () => {
-          setPillar(
-            item.libraryId === 'examples'
-              ? 'examples'
-              : item.libraryId === 'templates'
-                ? 'templates'
-                : 'components',
-          );
-          handleSelectItem(item);
-        },
-      })),
-    ],
-    [],
-  );
+  const searchItems: StudioSearchItem[] = [
+    ...DOMAIN_CATALOG_METADATA.map((item) => ({
+      id: `canonical-${item.id}`,
+      title: `Video${item.baseName} — ${item.titleVi}`,
+      category: navEntry('domains').labelVi,
+      onSelect: () => {
+        handleSelectComponentSlot('domains');
+        setSelectedCanonicalDomainId(item.id);
+        setWbViewMode('stage');
+        setScreen('detail');
+      },
+    })),
+    ...EXAMPLE_ITEMS.map((item) => ({
+      id: item.id,
+      title: item.name,
+      category: navEntry('examples').labelVi,
+      onSelect: () => {
+        setPillar('examples');
+        handleSelectItem(item);
+      },
+    })),
+    ...TEMPLATE_ITEMS.map((item) => ({
+      id: item.id,
+      title: `${templateEntry(item.templatePurpose!)?.labelVi} — ${item.name}`,
+      category: navEntry('templates').labelVi,
+      onSelect: () => {
+        setPillar('templates');
+        handleSelectItem(item);
+      },
+    })),
+    ...SHOWCASE_ITEMS.flatMap((item) => {
+      const slot = slotOf(item);
+      return slot
+        ? [{id: item.id, title: item.name, category: navEntry(slot).labelVi, onSelect: () => openComponent(item)}]
+        : [];
+    }),
+  ];
 
   const activeIndex = filteredItems.findIndex(
     (item) => item.id === activeItem.id,
@@ -366,14 +297,12 @@ export function useStudioApp() {
     setComponentSlot,
     screen,
     setScreen,
-    showcaseMode,
-    setShowcaseMode,
-    selectedId,
-    searchQuery,
-    exampleTrack,
-    setExampleTrack,
     libraryFilter,
     setLibraryFilter,
+    templateGroupFilter,
+    setTemplateGroupFilter,
+    templateQuery,
+    setTemplateQuery,
     primSubgroupFilter,
     setPrimSubgroupFilter,
     primQuery,
@@ -388,7 +317,8 @@ export function useStudioApp() {
     setDomainComputePkg,
     domainQuery,
     setDomainQuery,
-    selectedCanonicalDomainId,
+    filteredDomains,
+    activeDomain,
     setSelectedCanonicalDomainId,
     showNativeDomains,
     setShowNativeDomains,
@@ -404,8 +334,6 @@ export function useStudioApp() {
     setMathSubgroupFilter,
     aspectFilter,
     setAspectFilter,
-    backendFilter,
-    setBackendFilter,
     galleryGrouping,
     setGalleryGrouping,
     visibleCount,
@@ -415,7 +343,6 @@ export function useStudioApp() {
     devMode,
     setDevMode,
     canonicalTheme,
-    setCanonicalTheme,
     inspectorOpen,
     setInspectorOpen,
     inspectorTab,
@@ -433,11 +360,9 @@ export function useStudioApp() {
     isCodeOpen,
     setIsCodeOpen,
     activeItem,
-    templateItems,
-    templateGroups,
-    modeCounts,
+    slotItems,
+    nativeDomainItems,
     filteredItems,
-    groupedSections,
     hasActiveFilters,
     handleResetFilters,
     handleSelectItem,
@@ -451,6 +376,9 @@ export function useStudioApp() {
     hasNext,
     visibleFlatItems,
     remainingCount,
+    templateItems: TEMPLATE_ITEMS,
+    templateGroups: TEMPLATE_GROUPS,
+    examplesCount: EXAMPLE_ITEMS.length,
   };
 }
 

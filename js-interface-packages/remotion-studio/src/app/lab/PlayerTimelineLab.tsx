@@ -103,7 +103,7 @@ export function PlayerTimelineLab({
 
   return (
     <StudioCompilerWorkbench
-      title="Remotion Compiler"
+      title="Biên dịch MDX"
       statusText={
         activeModeTab === 'spec'
           ? `${spec.w}×${spec.h} · ${fps}fps`
