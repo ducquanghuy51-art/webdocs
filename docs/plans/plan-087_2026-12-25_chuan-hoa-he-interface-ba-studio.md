@@ -81,7 +81,7 @@ Khôi phục phần đang hỏng, chốt hợp đồng và **tách các tệp m�
 | ✅ N8 | `mdx-book-studio/src/app` | Tách `BookStudioApp` theo màn hình | – | F-18 |
 | ✅ N9 | `fastdocs` lockfile, `scripts/sync-mdx-books.mjs` | Cài đặt sạch chạy được; đồng bộ gói và lockfile cùng lúc | – | F-06 |
 
-**Tiến độ (25/12/2026):** ✅ là gói đã được điều phối kiểm lại và ghép. Đang làm: N2, T2, T3, T4, T5, A1. Hợp đồng N1 chờ người phản biện kiểm lại lần cuối.
+**Tiến độ (25/12/2026):** ✅ là gói đã được điều phối kiểm lại và ghép. Đang làm: N2, T2, T3, T4, T5, A1, D1, D7. **Hợp đồng N1 đã khóa**: người phản biện độc lập nêu 9 điểm rồi 5 điểm nhỏ, tất cả đã sửa kèm test.
 - `interface:check` xanh, nghĩa là **không có lỗi mới**. Danh sách lỗi cũ còn 5.756 chỗ (màu viết cứng 4.106); chỉ được ngắn đi và phải rỗng trước Giai đoạn 8.
 - Năm demo Remotion hỏng sẵn, gồm `charts-continuous-dist-explorer` mới phát hiện (D3/P1).
 - Bộ hình học của MDX-Book nay chạy thật: 1.096/1.128 đạt. 32 mục hỏng thuộc `worked-example`, `closing-qa` (dòng quá dài; B4) và `BohrAtomView`, `PeriodicTableHighlightView` (chữ quá nhỏ; D7).
