@@ -12,4 +12,10 @@ describe("biểu tượng hộp ghi chú", () => {
       expect([...html.matchAll(/<path d="([^"]+)"/g)].map((match) => match[1])).toEqual(TONE_ICON_PATHS[tone]);
     }
   });
+
+  it("hộp có tiêu đề riêng: tên sắc thái nằm ở biểu tượng, không chồng một lớp chữ ẩn lên tiêu đề", () => {
+    const html = renderToStaticMarkup(<BookCallout tone="info" title="Định lý">Nội dung</BookCallout>);
+    expect(html).toMatch(/<svg role="img" aria-label="Thông tin"/);
+    expect(html).not.toContain(">Thông tin<");
+  });
 });

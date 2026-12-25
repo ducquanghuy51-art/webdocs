@@ -12,16 +12,6 @@ const TONE_MARKS: Record<Tone, { label: string; ink: string; soft: string }> = {
   danger: { label: "Nguy hiểm", ink: "var(--theme-tone-danger-ink)", soft: "var(--theme-tone-danger-soft)" },
 };
 
-/** Lớp chỉ cho trình đọc màn hình: tên sắc thái vẫn được đọc khi hộp đã có tiêu đề riêng. */
-const SCREEN_READER_ONLY = {
-  position: "absolute",
-  width: 1,
-  height: 1,
-  overflow: "hidden",
-  clipPath: "inset(50%)",
-  whiteSpace: "nowrap",
-} as const;
-
 /** Hộp ghi chú của sách. Tên gọi riêng ("Định lý", "Trực giác") ghi ở `title`. */
 export function BookCallout({ title, tone = "neutral", className, style, children }: BookCalloutProps) {
   const { label, ink, soft } = TONE_MARKS[tone];
@@ -32,7 +22,6 @@ export function BookCallout({ title, tone = "neutral", className, style, childre
       data-tone={tone}
       className={className}
       style={{
-        position: "relative",
         display: "grid",
         gridTemplateColumns: "auto minmax(0, 1fr)",
         columnGap: "var(--theme-space-12)",
@@ -48,7 +37,8 @@ export function BookCallout({ title, tone = "neutral", className, style, childre
       }}
     >
       <svg
-        aria-hidden="true"
+        // Hộp có tiêu đề riêng thì biểu tượng mang tên sắc thái cho trình đọc màn hình.
+        {...(title ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
         viewBox="0 0 24 24"
         width="1.15em"
         height="1.15em"
@@ -64,10 +54,7 @@ export function BookCallout({ title, tone = "neutral", className, style, childre
         ))}
       </svg>
       <div style={{ minWidth: 0, fontWeight: 700, color: ink }}>
-        <span data-part="callout-label" style={title ? SCREEN_READER_ONLY : undefined}>
-          {label}
-        </span>
-        {title ? <span data-part="callout-heading">{title}</span> : null}
+        {title ? <span data-part="callout-heading">{title}</span> : <span data-part="callout-label">{label}</span>}
       </div>
       <div data-part="callout-body" style={{ gridColumn: 2, minWidth: 0, overflowWrap: "break-word" }}>
         {children}
