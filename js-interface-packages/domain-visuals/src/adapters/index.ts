@@ -249,6 +249,7 @@ import type {
   ForceVectorItem,
   ForceVectorViewProps,
   ThermoCycleDiagramViewProps,
+  ThermoProcessKind,
   ThermoStatePoint,
 } from '../physics/index.js';
 import type {
@@ -351,11 +352,14 @@ export interface ThermoCycleLike {
     readonly volume?: number;
     readonly pressure?: number;
   }[];
+  /** Quá trình thứ i đi từ trạng thái thứ i sang trạng thái kế tiếp. */
+  readonly processes?: readonly { readonly processType: ThermoProcessKind }[];
   readonly label?: string;
 }
 
 /**
  * Adapt fastthermodynamics Carnot/Otto cycle into ThermoCycleDiagramViewProps.
+ * Trạng thái thiếu số liệu thành `NaN` để hình báo lỗi thay vì vẽ số bịa.
  */
 export function adaptThermoCycleToProps(
   cycle: ThermoCycleLike,
@@ -363,13 +367,16 @@ export function adaptThermoCycleToProps(
 ): ThermoCycleDiagramViewProps {
   const states: ThermoStatePoint[] = (cycle.states ?? []).map((st, idx) => ({
     label: st.label ?? `${idx + 1}`,
-    volume: st.volume ?? st.V ?? idx + 1,
-    pressure: st.pressure ?? st.p ?? 1,
+    volume: st.volume ?? st.V ?? Number.NaN,
+    pressure: st.pressure ?? st.p ?? Number.NaN,
+    nextProcess: cycle.processes?.[idx]?.processType,
   }));
 
   return {
     states,
     cycleLabel: cycle.label,
+    // Gói tính toán trả về đơn vị SI.
+    ...(cycle.processes ? { pressureUnit: 'Pa', volumeUnit: 'm³' } : {}),
     ...overrides,
   };
 }

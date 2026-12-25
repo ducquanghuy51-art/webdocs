@@ -212,8 +212,9 @@ describe("Kiểm tra schema từng component của <DomainFigure>", () => {
       adapter: "thermo-cycle",
       payload: {
         states: [
-          { label: "A", p: 2e5, v: 0.005 },
-          { label: "B", p: 1e5, v: 0.01 },
+          { label: "A", p: 2e5, V: 0.005 },
+          { label: "B", p: 1e5, V: 0.01 },
+          { label: "C", p: 1e5, V: 0.005 },
         ],
       },
       alt: "Chu trình nhiệt động",
@@ -259,7 +260,7 @@ describe("Kiểm tra schema từng component của <DomainFigure>", () => {
       ["BookElectricCircuit", <BookElectricCircuit key="8" elements={[{ id: "v", kind: "source", label: "E", value: "12V" }, { id: "r", kind: "resistor", label: "R", value: "6Ω" }]} />],
       ["BookEnergyLevel", <BookEnergyLevel key="9" levels={[{ label: "n=1", energyEv: -13.6 }]} />],
       ["BookRayOpticsBench", <BookRayOpticsBench key="10" focalLength={30} objectDistance={60} objectHeight={20} />],
-      ["BookThermoCycleDiagram", <BookThermoCycleDiagram key="11" states={[{ label: "1", volume: 2, pressure: 4 }]} />],
+      ["BookThermoCycleDiagram", <BookThermoCycleDiagram key="11" states={[{ label: "1", volume: 2, pressure: 4 }, { label: "2", volume: 6, pressure: 4 }, { label: "3", volume: 6, pressure: 1 }]} />],
       ["BookBohrAtom", <BookBohrAtom key="12" symbol="Mg" atomicNumber={12} shells={[2, 8, 2]} />],
       ["BookOrbitalBox", <BookOrbitalBox key="13" orbitals={[{ subshell: "1s", boxes: ["both"] }]} />],
       ["BookEnergyProfile", <BookEnergyProfile key="14" reactantsEnergy={40} activationEnergy={55} productsEnergy={15} />],

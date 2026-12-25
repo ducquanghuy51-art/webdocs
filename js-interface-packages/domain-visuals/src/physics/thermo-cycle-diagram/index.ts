@@ -1,2 +1,3 @@
 export { ThermoCycleDiagramView } from './view.js';
-export type { ThermoStatePoint, ThermoCycleDiagramViewProps } from './types.js';
+export { thermoCycleDiagramProfile } from './catalog.js';
+export type { ThermoCycleDiagramData, ThermoCycleDiagramViewProps, ThermoProcessKind, ThermoStatePoint } from './types.js';

@@ -103,6 +103,13 @@ export function parseQuantity(input: string): readonly TextRun[] {
       afterNumber = true;
       continue;
     }
+    // Tên trục `V (L)`: chữ trong ngoặc sau ký hiệu là đơn vị, in đứng.
+    const axisUnit = runs[runs.length - 1]?.italic ? /^ \(\p{L}+\)/u.exec(rest) : null;
+    if (axisUnit) {
+      push({ text: axisUnit[0] });
+      at += axisUnit[0].length;
+      continue;
+    }
     const unit = afterNumber ? UNIT.exec(rest) : null;
     afterNumber = false;
     if (unit) {

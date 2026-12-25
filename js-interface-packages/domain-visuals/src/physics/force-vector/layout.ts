@@ -1,6 +1,7 @@
 import type { Point2D } from '../../geometry-utils.js';
 import { placeLabels, type Box, type LabelRequest, type PlacedLabel, type Segment } from '../../label-layout.js';
 import type { ResolvedTheme } from '../../theme.js';
+import { breakAround } from '../shared/broken-line.js';
 import { measureLabel } from '../shared/quantity-label.js';
 import { formatNumberVi } from '../shared/quantity-text.js';
 import { isForce, resultantOf, showsResultant, vectorLabel, vectorsOf } from './model.js';
@@ -75,25 +76,6 @@ const crosses = (box: Box, segments: readonly Segment[]) =>
       return x > box.x - 2 && x < box.x + box.width + 2 && y > box.y - 1 && y < box.y + box.height + 1;
     }),
   );
-
-/** Đoạn thẳng song song với trục `axis`, đứt ở những chỗ đi qua nhãn. */
-function breakAround(axis: 'x' | 'y', at: number, start: number, end: number, boxes: readonly Box[]): Segment[] {
-  const spans = boxes
-    .map(({ x, y, width, height }) => (axis === 'x' ? [y, height, x, width] : [x, width, y, height]))
-    .filter(([across, thickness]) => at > across - 2 && at < across + thickness + 2)
-    .map(([, , from, length]) => [from - 6, from + length + 6] as const)
-    .sort(([a], [b]) => a - b);
-  const pieces: Segment[] = [];
-  let cursor = start;
-  for (const [from, to] of [...spans, [end, end] as const]) {
-    if (from > cursor + 4) {
-      const stop = Math.min(from, end);
-      pieces.push(axis === 'x' ? [{ x: cursor, y: at }, { x: stop, y: at }] : [{ x: at, y: cursor }, { x: at, y: stop }]);
-    }
-    cursor = Math.max(cursor, to);
-  }
-  return pieces;
-}
 
 /** Hướng nằm giữa khoảng trống rộng nhất quanh vật (độ, theo chiều toán học). */
 function widestGap(angles: readonly number[]): number {
