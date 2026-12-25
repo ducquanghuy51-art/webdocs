@@ -6,7 +6,7 @@ import {PAGE_SIZE} from '../studio/useStudioApp';
 import type {StudioApp} from '../studio/useStudioApp';
 
 export default function CatalogGalleryScreen({app}: {app: StudioApp}) {
-  const {galleryGrouping, setGalleryGrouping, setVisibleCount, activeItem, filteredItems, handleResetFilters, handleSelectItem, visibleFlatItems, remainingCount} = app;
+  const {galleryGrouping, setGalleryGrouping, setVisibleCount, activeItem, filteredItems, handleResetFilters, handleSelectItem, visibleFlatItems, remainingCount, canonicalTheme} = app;
 
   const groupedSections = FILTER_CATALOGS.templates.flatMap((group) => {
     const items = filteredItems.filter((item) => templateEntry(item.templatePurpose!)?.group.id === group.id);
@@ -93,6 +93,7 @@ export default function CatalogGalleryScreen({app}: {app: StudioApp}) {
               <ShowcaseCard
                 key={item.id}
                 item={item}
+                themeId={canonicalTheme}
                 isSelected={item.id === activeItem.id}
                 onSelect={handleSelectItem}
               />
@@ -134,6 +135,7 @@ export default function CatalogGalleryScreen({app}: {app: StudioApp}) {
                   <ShowcaseCard
                     key={item.id}
                     item={item}
+                    themeId={canonicalTheme}
                     isSelected={item.id === activeItem.id}
                     onSelect={handleSelectItem}
                   />
