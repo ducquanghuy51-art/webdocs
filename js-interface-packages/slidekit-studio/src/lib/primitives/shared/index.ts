@@ -24,9 +24,6 @@ export {
   type TerminalLine,
 } from '../code/types';
 export {
-  type DerivationEquationRow,
-} from '../typography/types';
-export {
   type NiceScaleTicks,
   type LinearRegressionResult,
   type BarChartSeries,

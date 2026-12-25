@@ -16,23 +16,23 @@ import {
 } from '@lib/core';
 import type {MotionTimingProps} from '@lib/core';
 
-export type KineticTextPreset =
+export type VideoKineticTextPreset =
   | 'mask-up'
   | 'blur-fade'
   | 'spring-pop'
   | 'wave-rise'
   | 'typewriter';
 
-export type KineticTextSplitBy = 'word' | 'grapheme' | 'line';
-export type KineticTextOrder = 'forward' | 'reverse' | 'center-out';
+export type VideoKineticTextSplitBy = 'word' | 'grapheme' | 'line';
+export type VideoKineticTextOrder = 'forward' | 'reverse' | 'center-out';
 
-export interface KineticTextProps extends MotionTimingProps {
+export interface VideoKineticTextProps extends MotionTimingProps {
   /** Text to animate (automatically normalized to Unicode NFC to preserve Vietnamese diacritics). */
   text: string;
   /** Tokenization granularity: `'word'`, `'grapheme'`, or `'line'` (default `'word'`). */
-  splitBy?: KineticTextSplitBy;
+  splitBy?: VideoKineticTextSplitBy;
   /** Animation preset (default `'mask-up'`). */
-  preset?: KineticTextPreset;
+  preset?: VideoKineticTextPreset;
   /** Per-token stagger in frames (default `4` for word, `2` for grapheme, `8` for line). */
   staggerFrames?: number;
   /** Per-token stagger in seconds (FPS-independent). */
@@ -44,7 +44,7 @@ export interface KineticTextProps extends MotionTimingProps {
   /** Overlap ratio in `[0.01, 1]` used with `totalReveal*` (default `0.18`). */
   lagRatio?: number;
   /** Reveal cascade order (default `'forward'`). */
-  order?: KineticTextOrder;
+  order?: VideoKineticTextOrder;
   /** Safe padding inside mask-up clip windows to protect tall Vietnamese diacritics & descenders (default `'0.16em'`). */
   overflowPadding?: string | number;
   /** Optical blur radius in px for `'blur-fade'` preset (default `10`). */
@@ -85,7 +85,7 @@ const segmentGraphemes = (nfcText: string): string[] => {
 
 export const segmentKineticText = (
   rawText: string,
-  splitBy: KineticTextSplitBy = 'word'
+  splitBy: VideoKineticTextSplitBy = 'word'
 ): {normalized: string; segments: TextSegment[]; animatedCount: number} => {
   const normalized = rawText.normalize('NFC');
   const rawChunks: Array<{text: string; isWhitespace: boolean}> = [];
@@ -131,7 +131,7 @@ const formatPaddingCss = (value: string | number | undefined): string => {
   return value;
 };
 
-export const KineticText: React.FC<KineticTextProps> = ({
+export const VideoKineticText: React.FC<VideoKineticTextProps> = ({
   text,
   splitBy = 'word',
   preset = 'mask-up',

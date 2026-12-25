@@ -444,8 +444,8 @@ export const Example = () => (
 export const Example = () => (
   <StatScatterRegression
     title="Khảo sát T² theo chiều dài ℓ"
-    xLabelLatex="\\\\ell\\\\;(\\\\text{m})"
-    yLabelLatex="T^2\\\\;(\\\\text{s}^2)"
+    xLabelLatex="\\ell\\;(\\text{m})"
+    yLabelLatex="T^2\\;(\\text{s}^2)"
     regression="linear"
     showConfidenceBand
     points={[
@@ -1251,7 +1251,7 @@ export const Example = () => (
     packageName: '@lib/charts',
     name: 'StatOutlierFencePlot',
     filePath: 'src/lib/domains/charts/faststats/StatOutlierFencePlot.tsx',
-    summary: 'Biểu đồ phát hiện ngoại lai theo rào Tukey IQR (statOutliers của faststats).',
+    summary: 'Biểu đồ phát hiện ngoại lai theo rào Tukey IQR, tứ phân vị theo sách giáo khoa.',
     durationInFrames: 90,
     fps: 30,
     width: 1280,

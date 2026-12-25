@@ -160,7 +160,7 @@ export function buildTransitionExportSnippets(
       '',
       '<!-- Gắn cùng morphId trên các khối muốn biến hình mượt giữa 2 slide -->',
       '<SlideMorphElement morphId="hero-formula">',
-      '  <MathBlock formula="T(n) = 2T(n/2) + cn" displayMode />',
+      '  <SlideMathBlock latex="T(n) = 2T(n/2) + cn" displayMode />',
       '</SlideMorphElement>',
     );
   }

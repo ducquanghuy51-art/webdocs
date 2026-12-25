@@ -21,10 +21,10 @@ import {
 import {
   Latex,
   SvgLatex,
-  KineticText,
-  AnimatedNumber,
+  VideoKineticText,
+  VideoAnimatedNumber,
   AuroraMeshBackdrop,
-  GlassSurface,
+  VideoSurfaceCard,
 } from '@lib/primitives';
 import {
   VideoStageLayout,
@@ -948,7 +948,7 @@ export const MotionChoreographyDemo: React.FC = () => {
   height: '100%'}}>
         <MotionChoreography defaultOverlapRatio={0.3} gap={isCompact ? 24 : 32}>
           <MotionBeat durationFrames={26}>
-            <KineticText
+            <VideoKineticText
               text="Định lý Cơ bản của Giải tích"
               preset="mask-up"
               splitBy="word"
@@ -981,7 +981,7 @@ export const MotionChoreographyDemo: React.FC = () => {
   gap: 16}}>
                   <span style={{fontSize: 24,
   color: theme.colors.textSecondary}}>Giá trị số:</span>
-                  <AnimatedNumber
+                  <VideoAnimatedNumber
                     from={0}
                     to={2.667}
                     decimals={3}
@@ -1063,9 +1063,9 @@ export const PrismSplitRevealDemo: React.FC = () => {
           </div>
         </PrismSplitReveal>
         <PrismSplitReveal delayFrames={14} spreadPx={24} durationFrames={28}>
-          <GlassSurface elevation="lg" padding={36} borderRadius={22}>
-            <Latex latex="n(\\lambda) = A + \\frac{B}{\\lambda^2}" fontSize={44} />
-          </GlassSurface>
+          <VideoSurfaceCard elevation="lg" padding={36} radius="lg">
+            <Latex latex="n(\lambda) = A + \frac{B}{\lambda^2}" fontSize={44} />
+          </VideoSurfaceCard>
         </PrismSplitReveal>
       </div>
     </VideoStageLayout>

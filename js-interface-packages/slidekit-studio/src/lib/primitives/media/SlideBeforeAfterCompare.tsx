@@ -1,82 +1,42 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { useSlideStep } from '../../core/state/StepContext';
-import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
+import { useRef, useState } from 'react';
+import type { CorePrimitiveProps } from '@webdocs/domain-visuals/contracts';
 import { useSlideTheme } from '../../core/tokens';
+import { SlideMorph, useSlideReveal } from '../surfaces/slide-step';
 
-export interface BeforeAfterCompareProps {
-  /** Content rendered in the "Before" (left) state. */
-  before: ReactNode;
-  /** Content rendered in the "After" (right) state. */
-  after: ReactNode;
-  /** Label shown on the left side. Defaults to `'Trước'`. */
-  beforeLabel?: string;
-  /** Label shown on the right side. Defaults to `'Sau'`. */
-  afterLabel?: string;
-  /** Initial split percentage `[0, 100]`. Defaults to `50`. */
-  initialPosition?: number;
-  /** Optional title above the comparison lens. */
-  title?: string;
-  /** Optional subtitle above the comparison lens. */
-  subtitle?: string;
-  /** Connects wipe position (`22% -> 50% -> 78%`) to `StepContext`. Defaults to `false`. */
-  stepSync?: boolean;
-  /** Explicit 1-based step override. */
-  activeStep?: number;
-  /** Optional Magic Move identifier for `SlideMorphElement`. */
-  morphId?: string;
-  /** Forces static 50/50 split for PDF/print export. */
-  printMode?: boolean;
-  className?: string;
-}
+export type SlideBeforeAfterCompareProps = CorePrimitiveProps<'slide', 'BeforeAfterCompare'>;
 
 const STEP_SPLIT_POSITIONS = [22, 50, 78];
 
-/**
- * Apple Keynote-inspired Wipe Comparison Lens supporting both interactive pointer/keyboard
- * divider scrubbing and StepContext-synced reveal choreography.
- */
-export function BeforeAfterCompare({
+/** Vạch kéo so sánh trước và sau, bằng chuột, bàn phím hoặc theo ba bước của slide; in ra ở giữa. */
+export function SlideBeforeAfterCompare({
   before,
   after,
   beforeLabel = 'Trước',
   afterLabel = 'Sau',
   initialPosition = 50,
   title,
-  subtitle,
+  caption,
   stepSync = false,
-  activeStep: activeStepProp,
+  activeStep,
   morphId,
-  printMode: printModeProp,
+  printMode,
   className = '',
-}: BeforeAfterCompareProps) {
-  const { currentStep, registerStep, isWithinDeck, printMode: contextPrintMode } = useSlideStep();
-  const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
+  style,
+}: SlideBeforeAfterCompareProps) {
+  const reveal = useSlideReveal(3, { stepSync, activeStep, printMode });
+  const effectivePrintMode = reveal.printing;
   const theme = useSlideTheme();
 
   const containerRef = useRef<HTMLDivElement>(null);
   const [dragPosition, setDragPosition] = useState<number>(initialPosition);
   const [isDragging, setIsDragging] = useState<boolean>(false);
 
-  useEffect(() => {
-    if (!stepSync || !isWithinDeck) return;
-    registerStep(1);
-    registerStep(2);
-    registerStep(3);
-  }, [stepSync, isWithinDeck, registerStep]);
-
-  const effectiveStep =
-    typeof activeStepProp === 'number'
-      ? activeStepProp
-      : stepSync && !effectivePrintMode
-        ? currentStep
-        : 0;
-
   const resolvedPosition = effectivePrintMode
     ? 50
-    : stepSync && effectiveStep > 0
-      ? STEP_SPLIT_POSITIONS[Math.min(effectiveStep - 1, STEP_SPLIT_POSITIONS.length - 1)]
+    : reveal.controlled && reveal.step > 0
+      ? STEP_SPLIT_POSITIONS[Math.min(reveal.step, STEP_SPLIT_POSITIONS.length) - 1]
       : dragPosition;
 
   const updateFromClientX = (clientX: number) => {
@@ -91,36 +51,31 @@ export function BeforeAfterCompare({
   const card = (
     <div
       data-testid="before-after-compare"
-      data-primitive="before-after-compare"
+      data-primitive="slide-before-after-compare"
       style={{
         backgroundColor: theme.colors.surface,
         borderColor: theme.colors.border,
         color: theme.colors.textPrimary,
         borderRadius: `${theme.radius.md}px`,
         fontFamily: theme.fonts.body,
+        ...style,
       }}
       className={`w-full border px-4 py-3.5 flex flex-col gap-2.5 ${className}`}
     >
-      {(title || subtitle) && (
+      {title && (
         <div className="flex items-baseline justify-between gap-3 shrink-0">
           <div className="min-w-0">
-            {title && (
-              <div
-                style={{ color: theme.colors.textPrimary }}
-                className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
-              >
-                {title}
-              </div>
-            )}
-            {subtitle && (
-              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
-                {subtitle}
-              </div>
-            )}
+            <div style={{ fontSize: theme.textSizes.label }} className="font-semibold truncate">
+              {title}
+            </div>
           </div>
           <span
-            style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
-            className="text-[11px] tabular-nums shrink-0"
+            style={{
+              color: theme.colors.textSecondary,
+              fontFamily: theme.fonts.mono,
+              fontSize: theme.textSizes.figureLabel,
+            }}
+            className="tabular-nums shrink-0"
           >
             {Math.round(resolvedPosition)}% / {Math.round(100 - resolvedPosition)}%
           </span>
@@ -169,9 +124,9 @@ export function BeforeAfterCompare({
             backgroundColor: theme.colors.surface,
             borderColor: theme.colors.border,
             color: theme.colors.textPrimary,
-            fontFamily: theme.fonts.mono,
+            fontSize: theme.textSizes.figureLabel,
           }}
-          className="pointer-events-none absolute top-2.5 left-2.5 px-2 py-0.5 text-[10.5px] font-semibold border rounded-[4px]"
+          className="pointer-events-none absolute top-2.5 left-2.5 px-2 py-0.5 font-semibold border rounded-[4px]"
         >
           {beforeLabel}
         </span>
@@ -180,9 +135,9 @@ export function BeforeAfterCompare({
             backgroundColor: theme.colors.surface,
             borderColor: theme.colors.accent,
             color: theme.colors.accent,
-            fontFamily: theme.fonts.mono,
+            fontSize: theme.textSizes.figureLabel,
           }}
-          className="pointer-events-none absolute top-2.5 right-2.5 px-2 py-0.5 text-[10.5px] font-semibold border rounded-[4px]"
+          className="pointer-events-none absolute top-2.5 right-2.5 px-2 py-0.5 font-semibold border rounded-[4px]"
         >
           {afterLabel}
         </span>
@@ -222,8 +177,9 @@ export function BeforeAfterCompare({
               backgroundColor: theme.colors.surface,
               borderColor: theme.colors.accent,
               color: theme.colors.accent,
+              fontSize: theme.textSizes.figureLabel,
             }}
-            className="absolute w-7 h-7 rounded-full border-2 flex items-center justify-center text-[10px] font-bold shadow-sm"
+            className="absolute w-7 h-7 rounded-full border-2 flex items-center justify-center font-bold"
           >
             ↔
           </span>
@@ -232,13 +188,14 @@ export function BeforeAfterCompare({
     </div>
   );
 
-  if (morphId) {
-    return (
-      <SlideMorphElement morphId={morphId} className="w-full">
-        {card}
-      </SlideMorphElement>
-    );
-  }
-
-  return card;
+  return (
+    <SlideMorph morphId={morphId}>
+      {card}
+      {caption ? (
+        <div style={{ color: theme.colors.textSecondary, fontSize: theme.textSizes.caption, marginTop: theme.spacing[8] }}>
+          {caption}
+        </div>
+      ) : null}
+    </SlideMorph>
+  );
 }

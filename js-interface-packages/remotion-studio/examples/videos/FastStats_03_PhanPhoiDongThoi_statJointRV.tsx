@@ -13,7 +13,6 @@ import {
   createRaw,
   statEmpiricalProb,
   statJointRV,
-  statOutliers,
   statProbBound,
 } from 'faststats';
 import {
@@ -38,8 +37,7 @@ export const FastStatsJointRVVideo: React.FC = () => {
     });
 
     const raw = createRaw([12, 14, 15, 15, 16, 17, 18, 19, 20, 34]);
-    const outRes = statOutliers(raw);
-    const oProps = fromFastStatsOutliers(raw, outRes);
+    const oProps = fromFastStatsOutliers(raw);
 
     const emp = statEmpiricalProb([1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1], 1);
     const bound = statProbBound({inequality: 'markov', mean: 0.5, threshold: 0.8});
@@ -67,7 +65,7 @@ export const FastStatsJointRVVideo: React.FC = () => {
       <Sequence from={0} durationInFrames={70}>
         <TitleCard
           title="Phân phối Đồng thời & Ngoại lai"
-          subtitle="Tích hợp statJointRV · statOutliers · statEmpiricalProb (faststats)"
+          subtitle="Tích hợp statJointRV · hàng rào Tukey · statEmpiricalProb"
           fadeInFrames={16}
           outFrames={12}
           totalFrames={70}

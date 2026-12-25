@@ -1,11 +1,11 @@
 'use client';
 
 import type { CSSProperties, ReactNode } from 'react';
-import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { useSlideTheme } from '../../core/tokens';
 import { resolveAspectRatioValue, type DiagramAspectRatio } from '../shared/utils';
+import { SlideMorph } from './slide-step';
 
-export interface DiagramFrameProps {
+export interface SlideDiagramFrameProps {
   /** Interactive SVG, Canvas, or chart element rendered inside the aspect-locked frame. */
   children: ReactNode;
   /** Locks frame proportions (`'16/9'`, `'4/3'`, `'3/2'`, `'1/1'`, `'auto'`, or custom ratio). */
@@ -38,7 +38,7 @@ export interface DiagramFrameProps {
  * Style-neutral aspect-ratio-locked frame for hosting SVG diagrams, Canvas visuals,
  * and interactive geometry charts inside fixed 1280×720 slides without layout shift.
  */
-export function DiagramFrame({
+export function SlideDiagramFrame({
   children,
   aspectRatio = '16/9',
   figureNumber,
@@ -52,7 +52,7 @@ export function DiagramFrame({
   className = '',
   viewportClassName = '',
   captionClassName = '',
-}: DiagramFrameProps) {
+}: SlideDiagramFrameProps) {
   const aspectRatioCss = resolveAspectRatioValue(aspectRatio);
   const theme = useSlideTheme();
   const clampedStep = Math.max(12, Math.min(64, Math.round(gridStepPx)));
@@ -75,7 +75,7 @@ export function DiagramFrame({
     <figure
       aria-label={ariaLabel ?? caption}
       data-testid="diagram-frame"
-      data-primitive="diagram-frame"
+      data-primitive="slide-diagram-frame"
       data-aspect-ratio={String(aspectRatio)}
       data-show-grid={showGrid ? 'true' : 'false'}
       className={`w-full flex flex-col ${className}`}
@@ -89,14 +89,14 @@ export function DiagramFrame({
 
       {(figureNumber || caption || meta || source) && (
         <figcaption
-          style={{ color: theme.colors.textSecondary }}
-          className={`mt-2.5 flex items-baseline justify-between gap-4 text-[13px] leading-[1.45] ${captionClassName}`}
+          style={{ color: theme.colors.textSecondary, fontSize: theme.textSizes.caption }}
+          className={`mt-2.5 flex items-baseline justify-between gap-4 leading-[1.45] ${captionClassName}`}
         >
           <div className="flex items-baseline gap-2 min-w-0">
             {figureNumber && (
               <span
                 style={{ color: theme.colors.textPrimary }}
-                className="font-mono text-[12px] font-semibold tabular-nums shrink-0"
+                className="font-semibold tabular-nums shrink-0"
               >
                 {figureNumber}
               </span>
@@ -105,11 +105,11 @@ export function DiagramFrame({
           </div>
           {(meta || source) && (
             <div
-              style={{ color: theme.colors.textSecondary }}
-              className="shrink-0 flex items-baseline gap-2 text-[12px]"
+              style={{ fontSize: theme.textSizes.figureLabel }}
+              className="shrink-0 flex items-baseline gap-2"
             >
               {meta}
-              {source && <span className="font-mono text-[11.5px]">{source}</span>}
+              {source && <span>{source}</span>}
             </div>
           )}
         </figcaption>
@@ -117,13 +117,5 @@ export function DiagramFrame({
     </figure>
   );
 
-  if (morphId) {
-    return (
-      <SlideMorphElement morphId={morphId} className="w-full">
-        {figure}
-      </SlideMorphElement>
-    );
-  }
-
-  return figure;
+  return <SlideMorph morphId={morphId}>{figure}</SlideMorph>;
 }

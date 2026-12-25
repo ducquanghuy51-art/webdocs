@@ -100,3 +100,31 @@ test('K2-12: k được đối chiếu cả khi không khai t½, khi ghi dạng 
   const second = { order: 2, series: [{ label: '[A]', points: [0, 10, 20].map((time) => ({ time, concentration: 1 / (1 + time / 10) })) }] };
   for (const rateConstantLabel of ['k = 0,1 L·mol⁻¹·s⁻¹', 'k = 0,1 M⁻¹·s⁻¹', 'k = 0,1 L/(mol·s)']) assert.deepEqual(paths({ ...second, rateConstantLabel }), [], rateConstantLabel);
 });
+
+test('Phản ứng 2NO₂: v = −(1/2)Δ[NO₂]/Δt = k[NO₂]² nên t½ = 1/(2k[A]₀) = 10 phút', () => {
+  const { edge } = reactionKineticsPlotProfile.samples;
+  assert.equal(edge.halfLife, 10);
+  assert.equal(edge.reactantCoefficient, 2);
+  assert.equal(1 / (2 * 0.25 * edge.series[0].points[0].concentration), 10);
+  // Số liệu của mẫu theo nghiệm của d[NO₂]/dt = −2k[NO₂]², và ba chất bảo toàn N, O theo tỉ lệ 2 : 2 : 1.
+  const [no2, no, o2] = edge.series.map(({ points }) => points);
+  no2.forEach(({ time, concentration }, i) => {
+    assert.ok(Math.abs(concentration - 0.2 / (1 + 2 * 0.25 * 0.2 * time)) < 1e-9);
+    assert.ok(Math.abs(no[i].concentration - (0.2 - concentration)) < 1e-9);
+    assert.ok(Math.abs(o2[i].concentration - (0.2 - concentration) / 2) < 1e-9);
+  });
+  assert.deepEqual(paths(edge), []);
+  assert.deepEqual(paths({ ...edge, reactantCoefficient: undefined }), ['rateConstantLabel']);
+  assert.deepEqual(paths({ ...edge, rateConstantLabel: 'k = 0,5 L·mol⁻¹·phút⁻¹' }), ['rateConstantLabel']);
+  assert.deepEqual(paths({ ...edge, reactantCoefficient: 0 }), ['reactantCoefficient']);
+  const drawing = readDrawing(draw(edge));
+  assert.deepEqual(checkDrawnFigure(reactionKineticsPlotProfile, edge, drawing), []);
+  const area = drawing.boxes.find(({ part }) => part === 'plot-area')!;
+  const mark = partCenter(drawing, 'half-life');
+  assert.ok(Math.abs(((mark.x - area.x) / area.width) * edge.series[0].points.at(-1)!.time - 10) < 1e-6);
+  assert.match(reactionKineticsPlotProfile.describe(edge), /v = −\(1\/2\)Δ\[NO₂\]\/Δt/);
+  // Bậc 0 và 1 cũng chia hệ số: k = [A]₀/(2a·t½), k = ln2/(a·t½).
+  const series = [{ label: '[A]', points: [0, 3, 6].map((time) => ({ time, concentration: 2 ** (-time / 3) })) }];
+  assert.deepEqual(paths({ series, order: 1, halfLife: 3, reactantCoefficient: 2, rateConstantLabel: 'k = 0,1155 s⁻¹' }), []);
+  assert.deepEqual(paths({ series, order: 1, halfLife: 3, reactantCoefficient: 2, rateConstantLabel: 'k = 0,231 s⁻¹' }), ['rateConstantLabel']);
+});

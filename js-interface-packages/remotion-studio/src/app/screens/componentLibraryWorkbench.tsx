@@ -80,7 +80,7 @@ export function renderComponentLibraryWorkbench(app: StudioApp) {
         // Nhóm "Đặc thù" của bộ lọc đã tách khối ngoài lõi; không thêm dải "Phạm vi" và nhãn phụ.
         syncTier: undefined,
         syncNote:
-          item.name === 'EquationSweep'
+          item.name === 'VideoEquationSweep'
             ? 'Biến thể quét hiệu ứng video; bản dùng chung ba studio là VideoEquationDerivation.'
             : item.name === 'TitleCard'
               ? 'Thẻ mở đầu video; mẫu đầy đủ ở Mẫu dựng sẵn, mục Mở đầu bài học.'

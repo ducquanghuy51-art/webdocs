@@ -4,7 +4,7 @@ import type { TemplateProps } from '@webdocs/domain-visuals/contracts';
 import { useSlideTheme } from '../../../../core/tokens';
 import { SplitSlideLayout } from '../../../../layouts/split';
 import { SlideCallout } from '../../../../primitives/overlays/SlideCallout';
-import { MathBlock } from '../../../../primitives/typography/MathBlock';
+import { SlideMathBlock } from '../../../../primitives/typography/SlideMathBlock';
 import { SlideRichMathText } from '../../../../primitives/typography/SlideRichMathText';
 import { defineSlideTemplate } from '../../shared/define-slide-template';
 import { FitMath } from '../../shared/FitMath';
@@ -55,15 +55,14 @@ function ConceptDefinitionBody({
         {notations.map((item) => (
           <div key={item.symbolLatex} style={sideBySide ? { display: 'contents' } : { minWidth: 0 }}>
             <dt style={{ fontSize: textSizes.body }}>
-              <MathBlock formula={item.symbolLatex} displayMode={false} />
+              <SlideMathBlock latex={item.symbolLatex} displayMode={false} />
             </dt>
             <dd style={{ margin: sideBySide ? 0 : `${spacing[4]}px 0 0`, minWidth: 0 }}>
               <SlideRichMathText
                 content={item.meaning}
-                fontSize={textSizes.caption}
-                lineHeight={1.4}
+                                lineHeight={1.4}
                 align={sideBySide ? 'left' : 'center'}
-                style={{ color: colors.textSecondary }}
+                style={{ color: colors.textSecondary, fontSize: textSizes.caption }}
               />
             </dd>
           </div>
@@ -76,7 +75,7 @@ function ConceptDefinitionBody({
       <TemplateStep order={hasFormulaStep ? 2 : 1}>
         <SlideCallout title={headings?.conditions ?? 'Điều kiện'} style={dense ? { paddingBlock: spacing[8] } : undefined}>
           {conditions.map((condition) => (
-            <SlideRichMathText key={condition} content={condition} fontSize={textSizes.caption} lineHeight={1.4} />
+            <SlideRichMathText key={condition} content={condition} style={{ fontSize: textSizes.caption }} lineHeight={1.4} />
           ))}
         </SlideCallout>
       </TemplateStep>
@@ -87,7 +86,7 @@ function ConceptDefinitionBody({
       <div style={formulaLatex ? undefined : { ...hero, padding: `${spacing[48]}px ${spacing[48]}px` }}>
         <SlideRichMathText
           content={statement}
-          fontSize={formulaLatex ? textSizes.body : heroStatement}
+          style={{ fontSize: formulaLatex ? textSizes.body : heroStatement }}
           lineHeight={dense ? 1.35 : theme.lineHeights.body}
         />
       </div>

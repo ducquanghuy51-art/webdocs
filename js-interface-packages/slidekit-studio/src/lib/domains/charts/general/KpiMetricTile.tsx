@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import { MotionBlock } from '../../../primitives/animation/MotionBlock';
-import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
+import { SlideMorphElement } from '../../../core/motion/SlideMorphElement';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { useSlideTheme } from '../../../core/tokens';
 import type { KpiMetricItem } from '../../../primitives/shared/charts/types';

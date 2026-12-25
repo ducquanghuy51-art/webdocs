@@ -64,7 +64,7 @@ export const ANIMATION_SUBJECT_OPTIONS: AnimationSubjectMeta[] = [
     id: 'math',
     label: 'KaTeX Math & KPI',
     shortLabel: 'KaTeX Math',
-    description: 'Công thức toán học thật render bằng MathBlock kèm chỉ số KPI Odometer.',
+    description: 'Công thức toán học thật render bằng SlideMathBlock kèm chỉ số KPI Odometer.',
   },
   {
     id: 'cards',
@@ -76,7 +76,7 @@ export const ANIMATION_SUBJECT_OPTIONS: AnimationSubjectMeta[] = [
     id: 'svg-code',
     label: 'SVG Diagram & Code',
     shortLabel: 'SVG & Code',
-    description: 'Sơ đồ hình học SVG Line Draw, quỹ đạo Motion Path & CodeBlock Line Tracer.',
+    description: 'Sơ đồ hình học SVG Line Draw, quỹ đạo Motion Path & SlideCodeBlock Line Tracer.',
   },
   {
     id: 'full-slide',
@@ -138,7 +138,7 @@ export const DEFAULT_BUILD_ORDER_TRACKS: BuildOrderDemoTrack[] = [
   {
     id: 'track-formula',
     label: '02. Công thức KaTeX',
-    roleLabel: 'MathBlock',
+    roleLabel: 'SlideMathBlock',
     animation: 'math-term-unfold',
     trigger: 'after-previous',
     delayMs: 80,
@@ -371,7 +371,7 @@ function formatObjectLiteralProp(
 
 /**
  * Generates copy-ready JSX `<MotionBlock />`, `<StepItem />`, specialized helper
- * (`<KineticText />`, `<SvgPathDraw />`, `<MotionPathTrack />`, `<CodeBlock />`, or `<AnimationSequence />`),
+ * (`<KineticText />`, `<SvgPathDraw />`, `<MotionPathTrack />`, `<SlideCodeBlock />`, or `<AnimationSequence />`),
  * and MDX + JSON preset configuration from the active animation and tuning state.
  */
 export function buildAnimationExportSnippets(
@@ -393,7 +393,7 @@ export function buildAnimationExportSnippets(
     preset.id === 'number-counter-roll'
       ? '  99.8%'
       : preset.id === 'math-term-unfold'
-        ? '  <MathBlock formula="T(n) = 2T(n/2) + \\Theta(n \\log n)" displayMode />'
+        ? '  <SlideMathBlock latex="T(n) = 2T(n/2) + \\Theta(n \\log n)" displayMode />'
         : KINETIC_PRESET_IDS.has(preset.id)
           ? '  Kiến trúc Chuyển động Học thuật Chuẩn 1280×720'
           : '  <div className="p-6 rounded-xl border border-zinc-200 bg-white">\n    Nội dung khối trình chiếu\n  </div>';
@@ -404,7 +404,7 @@ export function buildAnimationExportSnippets(
   const stepTriggerLine = trigger !== 'on-step' ? `\n  trigger="${trigger}"` : '';
   const stepItemJsx = `import { StepItem } from '@/lib';\n\n<StepItem\n  order={1}\n  animation="${preset.id}"${stepTriggerLine}${stepConfigPropBlock}\n>\n  <p className="text-[20px] leading-relaxed">\n    Ý chính mở ra đồng bộ theo phím → trong SlideDeck.\n  </p>\n</StepItem>`;
 
-  // 3. Specialized Helper (<KineticText />, <SvgPathDraw />, <MotionPathTrack />, <CodeBlock />, or <AnimationSequence />)
+  // 3. Specialized Helper (<KineticText />, <SvgPathDraw />, <MotionPathTrack />, <SlideCodeBlock />, or <AnimationSequence />)
   let specializedHelper = '';
   let specializedHelperLabel = '<AnimationSequence />';
   let specializedHelperFilename = 'BuildOrderSlide.tsx';
@@ -416,7 +416,7 @@ export function buildAnimationExportSnippets(
   } else if (preset.id === 'line-draw-stroke') {
     specializedHelperLabel = '<SvgPathDraw />';
     specializedHelperFilename = 'KeynoteLineDraw.tsx';
-    specializedHelper = `import { DiagramFrame, SvgPathDraw } from '@/lib';\n\n<DiagramFrame aspectRatio="16/9" figureNumber="Fig. 1.1" caption="Đường cong đạo hàm">\n  <svg viewBox="0 0 480 220" className="w-full h-full">\n    <SvgPathDraw\n      d="M 32 184 Q 170 28 448 64"\n      stroke="${config.accentColor ?? DEFAULT_ANIMATION_ACCENT}"\n      strokeWidth={3}\n      showPenTip={true}\n      trigger="${trigger}"${orderLine}${configPropBlock}\n    />\n  </svg>\n</DiagramFrame>`;
+    specializedHelper = `import { SlideDiagramFrame, SvgPathDraw } from '@/lib';\n\n<SlideDiagramFrame aspectRatio="16/9" figureNumber="Fig. 1.1" caption="Đường cong đạo hàm">\n  <svg viewBox="0 0 480 220" className="w-full h-full">\n    <SvgPathDraw\n      d="M 32 184 Q 170 28 448 64"\n      stroke="${config.accentColor ?? DEFAULT_ANIMATION_ACCENT}"\n      strokeWidth={3}\n      showPenTip={true}\n      trigger="${trigger}"${orderLine}${configPropBlock}\n    />\n  </svg>\n</SlideDiagramFrame>`;
   } else if (MOTION_PATH_TRACK_MAP[preset.id]) {
     const trackMode = MOTION_PATH_TRACK_MAP[preset.id]!;
     specializedHelperLabel = '<MotionPathTrack />';
@@ -429,9 +429,9 @@ export function buildAnimationExportSnippets(
           : '\n  from={{ x: -110, y: 24 }}\n  to={{ x: 0, y: 0 }}\n  curvaturePx={56}\n  showGuidePath={true}';
     specializedHelper = `import { MotionPathTrack } from '@/lib';\n\n<MotionPathTrack\n  mode="${trackMode}"${modeProps}\n  trigger="${trigger}"${orderLine}${configPropBlock}\n>\n  <div className="px-4 py-2 rounded-lg bg-zinc-900 text-white font-mono text-sm">\n    Node A → B\n  </div>\n</MotionPathTrack>`;
   } else if (preset.id === 'code-line-spotlight') {
-    specializedHelperLabel = '<CodeBlock />';
+    specializedHelperLabel = '<SlideCodeBlock />';
     specializedHelperFilename = 'CodeSpotlight.tsx';
-    specializedHelper = `import { CodeBlock } from '@/lib';\n\n<CodeBlock\n  filename="quicksort.ts"\n  language="typescript"\n  enableSpotlight={true}\n  spotlightAccentColor="${config.accentColor ?? DEFAULT_ANIMATION_ACCENT}"\n  stepHighlightMap={{\n    1: '1-2',\n    2: '4-6',\n    3: '8',\n  }}\n  code={sourceCode}\n/>`;
+    specializedHelper = `import { SlideCodeBlock } from '@/lib';\n\n<SlideCodeBlock\n  title="quicksort.ts"\n  language="typescript"\n  enableSpotlight={true}\n  stepHighlightMap={{\n    1: '1-2',\n    2: '4-6',\n    3: '8',\n  }}\n  code={sourceCode}\n/>`;
   } else {
     specializedHelperLabel = '<AnimationSequence />';
     specializedHelperFilename = 'BuildOrderChoreography.tsx';

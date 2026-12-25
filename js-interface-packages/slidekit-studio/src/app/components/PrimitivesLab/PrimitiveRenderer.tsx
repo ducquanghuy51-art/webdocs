@@ -1,31 +1,35 @@
 import {
   ArchitectureNodeCanvas,
   BarChartBlock,
-  BeforeAfterCompare,
+  SlideBeforeAfterCompare,
   BentoShowcaseGrid,
-  BlueprintSpecSheet,
+  SlideSpecSheet,
   SlideCallout,
-  CodeBlock,
+  PRIMITIVE_REGISTRY,
+  SlideRichMathText,
+  SlideScientificNumber,
+  SlideAnnotatedEquation,
+  SlideCodeBlock,
   ConnectorAnnotation,
   CycleRadialDiagram,
   DataTableBlock,
-  DeviceMockupFrame,
-  DiagramFrame,
+  SlideDeviceMockupFrame,
+  SlideDiagramFrame,
   DiffCodeBlock,
   DonutGaugeRing,
-  EditorialTheoremCard,
-  EquationDerivation,
+  SlideTheoremCard,
+  SlideEquationDerivation,
   FocusSpotlightLens,
   FootnoteReferenceBar,
   HierarchyTreeGraph,
   KpiMetricTile,
   LineAreaChart,
-  LiquidGlassPanel,
+  SlideSurfaceCard,
   LiveFormulaInspector,
   MarginaliaLayout,
-  MathBlock,
+  SlideMathBlock,
   MatrixQuadrant2x2,
-  MediaMaskFrame,
+  SlideMediaFrame,
   ProcessChevronFlow,
   ProgressBenchmarkBar,
   QuotePullBlock,
@@ -60,9 +64,9 @@ function getDatasetOverrides(id: string, dataset: StudioDatasetPresetId): Record
     switch (id) {
       case 'math-block':
         return {
-          label: 'Định luật Amdahl (Tăng tốc song song)',
+          title: 'Định luật Amdahl (Tăng tốc song song)',
           equationNumber: '(2.1)',
-          formula: String.raw`S_{\text{latency}}(s) = \frac{1}{(1 - p) + \frac{p}{s}}`,
+          latex: String.raw`S_{\text{latency}}(s) = \frac{1}{(1 - p) + \frac{p}{s}}`,
         };
       case 'bar-chart-block':
         return {
@@ -113,9 +117,9 @@ function getDatasetOverrides(id: string, dataset: StudioDatasetPresetId): Record
   switch (id) {
     case 'math-block':
       return {
-        label: 'Tích phân Gauss & Chuẩn hóa Chuẩn tắc',
+        title: 'Tích phân Gauss & Chuẩn hóa Chuẩn tắc',
         equationNumber: '(1.1)',
-        formula: String.raw`\int_{-\infty}^{+\infty} e^{-x^2}\,dx = \sqrt{\pi}`,
+        latex: String.raw`\int_{-\infty}^{+\infty} e^{-x^2}\,dx = \sqrt{\pi}`,
       };
     case 'bar-chart-block':
       return {
@@ -173,23 +177,21 @@ export function PrimitiveRenderer({
 
   switch (entry.id) {
     case 'math-block':
-      return <MathBlock {...(props as any)} className="w-full max-w-[780px]" />;
+      return <SlideMathBlock {...(props as any)} className="w-full max-w-[780px]" />;
+    case 'rich-math-text':
+      return <SlideRichMathText {...(props as any)} className="w-full max-w-[760px]" />;
+    case 'scientific-number':
+      return <SlideScientificNumber {...(props as any)} />;
+    case 'annotated-equation':
+      return <SlideAnnotatedEquation {...(props as any)} className="w-full max-w-[780px]" />;
     case 'equation-derivation':
-      return <EquationDerivation {...(props as any)} className="w-full max-w-[920px]" />;
+      return <SlideEquationDerivation {...(props as any)} className="w-full max-w-[920px]" />;
     case 'code-block':
       return (
-        <CodeBlock
+        <SlideCodeBlock
           {...(props as any)}
           className="w-full max-w-[820px]"
-          stepHighlights={
-            stepSync
-              ? [
-                  { step: 1, lines: '1-2' },
-                  { step: 2, lines: '3-5' },
-                  { step: 3, lines: '6-8' },
-                ]
-              : undefined
-          }
+          stepHighlightMap={stepSync ? { 1: '1-2', 2: '3-5', 3: '6-8' } : undefined}
         />
       );
     case 'diff-code-block':
@@ -223,7 +225,7 @@ export function PrimitiveRenderer({
       );
     case 'diagram-frame':
       return (
-        <DiagramFrame {...(props as any)} className="w-full max-w-[760px]">
+        <SlideDiagramFrame {...(props as any)} className="w-full max-w-[760px]">
           <svg viewBox="0 0 640 300" className="w-full h-full block" aria-hidden="true">
             <rect x="44" y="108" width="136" height="68" rx="8" fill={theme.colors.surface} stroke={theme.colors.borderStrong} strokeWidth="1.5" />
             <text x="112" y="138" textAnchor="middle" fill={theme.colors.textPrimary} fontSize="14" fontWeight="600">MDX Source</text>
@@ -236,10 +238,10 @@ export function PrimitiveRenderer({
             <path d="M400 142 H464" stroke={theme.colors.accent} strokeWidth="2" />
             <polygon points="460,136 470,142 460,148" fill={theme.colors.accent} />
             <rect x="470" y="108" width="128" height="68" rx="8" fill={theme.colors.surface} stroke={theme.colors.borderStrong} strokeWidth="1.5" />
-            <text x="534" y="138" textAnchor="middle" fill={theme.colors.textPrimary} fontSize="14" fontWeight="600">36 Primitives</text>
+            <text x="534" y="138" textAnchor="middle" fill={theme.colors.textPrimary} fontSize="14" fontWeight="600">{PRIMITIVE_REGISTRY.length} Primitives</text>
             <text x="534" y="158" textAnchor="middle" fill={theme.colors.textSecondary} fontSize="11" fontFamily={theme.fonts.mono}>Print &amp; Motion</text>
           </svg>
-        </DiagramFrame>
+        </SlideDiagramFrame>
       );
     case 'bar-chart-block':
       return <BarChartBlock {...(props as any)} className="w-full max-w-[820px]" />;
@@ -299,9 +301,9 @@ export function PrimitiveRenderer({
           />
         </div>
       );
-    case 'media-mask-frame':
+    case 'media-frame':
       return (
-        <MediaMaskFrame {...(props as any)} className="w-full max-w-[540px]">
+        <SlideMediaFrame {...(props as any)} className="w-full max-w-[540px]">
           <svg viewBox="0 0 480 270" className="w-full h-full block" aria-hidden="true">
             <rect width="480" height="270" fill={theme.colors.surfaceElevated} />
             <circle cx="145" cy="135" r="78" fill="none" stroke={theme.colors.accent} strokeOpacity="0.45" strokeWidth="1.6" />
@@ -310,41 +312,41 @@ export function PrimitiveRenderer({
             <circle cx="335" cy="135" r="118" fill="none" stroke={theme.colors.series[1]} strokeOpacity="0.22" strokeWidth="1.2" />
             <path d="M 24 180 Q 120 75, 240 135 T 456 96" fill="none" stroke={theme.colors.accent} strokeWidth="2.8" />
           </svg>
-        </MediaMaskFrame>
+        </SlideMediaFrame>
       );
     case 'device-mockup-frame':
       return (
-        <DeviceMockupFrame {...(props as any)} className="w-full max-w-[640px] h-[360px]">
+        <SlideDeviceMockupFrame {...(props as any)} className="w-full max-w-[640px] h-[360px]">
           <div className="p-5 flex-1 flex flex-col justify-between gap-4">
             <div className="flex items-center justify-between">
-              <span style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[11px] font-semibold uppercase tracking-[0.06em]">
+              <span style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono, fontSize: theme.textSizes.figureLabel }} className="font-semibold uppercase tracking-[0.06em]">
                 SlideKit Presentation Engine
               </span>
-              <span style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[11px] tabular-nums">
+              <span style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono, fontSize: theme.textSizes.figureLabel }} className="tabular-nums">
                 1280×720 · 60 fps
               </span>
             </div>
             <div className="grid grid-cols-3 gap-3 flex-1 items-stretch">
-              {[{ label: 'Primitives', val: '36' }, { label: 'Animations', val: '42' }, { label: 'Transitions', val: '32' }].map((m) => (
+              {[{ label: 'Primitives', val: String(PRIMITIVE_REGISTRY.length) }, { label: 'Animations', val: '42' }, { label: 'Transitions', val: '32' }].map((m) => (
                 <div key={m.label} style={{ backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }} className="border rounded-lg p-3.5 flex flex-col justify-between">
-                  <span style={{ color: theme.colors.textSecondary }} className="text-[11px]">{m.label}</span>
+                  <span style={{ color: theme.colors.textSecondary, fontSize: theme.textSizes.figureLabel }} className="">{m.label}</span>
                   <span style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.mono }} className="text-[26px] font-bold tabular-nums leading-none">{m.val}</span>
                 </div>
               ))}
             </div>
           </div>
-        </DeviceMockupFrame>
+        </SlideDeviceMockupFrame>
       );
     case 'before-after-compare':
       return (
-        <BeforeAfterCompare
+        <SlideBeforeAfterCompare
           {...(props as any)}
           className="w-full max-w-[700px] h-[340px]"
           before={
             <div style={{ backgroundColor: theme.colors.surfaceElevated }} className="w-full h-full px-8 pt-12 pb-6 flex flex-col justify-center">
               <div className="max-w-[44%]">
                 <div style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[38px] font-bold tabular-nums leading-none">84.2 ms</div>
-                <div style={{ color: theme.colors.textSecondary }} className="text-[13px] mt-2">FP32 chuẩn · 14.6 GB VRAM · Chưa lượng tử hóa</div>
+                <div style={{ color: theme.colors.textSecondary, fontSize: theme.textSizes.figureLabel }} className="mt-2">FP32 chuẩn · 14.6 GB VRAM · Chưa lượng tử hóa</div>
               </div>
             </div>
           }
@@ -352,7 +354,7 @@ export function PrimitiveRenderer({
             <div style={{ backgroundColor: theme.colors.accentSoft }} className="w-full h-full px-8 pt-12 pb-6 flex flex-col justify-center items-end text-right">
               <div className="max-w-[44%]">
                 <div style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[38px] font-bold tabular-nums leading-none">19.4 ms</div>
-                <div style={{ color: theme.colors.textPrimary }} className="text-[13px] font-medium mt-2">INT8 KV-Cache · 4.1 GB VRAM · Nhanh hơn 4.3×</div>
+                <div style={{ color: theme.colors.textPrimary, fontSize: theme.textSizes.figureLabel }} className="font-medium mt-2">INT8 KV-Cache · 4.1 GB VRAM · Nhanh hơn 4.3×</div>
               </div>
             </div>
           }
@@ -378,8 +380,8 @@ export function PrimitiveRenderer({
           <FootnoteReferenceBar {...(props as any)} />
         </div>
       );
-    case 'editorial-theorem-card':
-      return <EditorialTheoremCard {...(props as any)} className="w-full max-w-[820px]" />;
+    case 'theorem-card':
+      return <SlideTheoremCard {...(props as any)} className="w-full max-w-[820px]" />;
     case 'marginalia-layout':
       return <MarginaliaLayout {...(props as any)} className="w-full max-w-[920px]" />;
     case 'sumi-ink-annotation': {
@@ -405,26 +407,13 @@ export function PrimitiveRenderer({
         </div>
       );
     }
-    case 'liquid-glass-panel':
+    case 'surface-card':
       return (
-        <LiquidGlassPanel {...(props as any)} className="w-full max-w-[720px]">
-          <div className="space-y-3 py-2">
-            <div style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.display }} className="text-[20px] font-semibold tracking-[-0.015em]">
-              Độ sâu kính quang học chuẩn Apple VisionOS &amp; Keynote
-            </div>
-            <p style={{ color: theme.colors.textSecondary }} className="text-[13.5px] leading-relaxed">
-              Kết hợp viền phản quang 1px trên đỉnh, lớp mờ quang học tiết chế và dải quét shimmer nhẹ; tự động hạ về bề mặt tương phản cao an toàn khi bật Print Mode hoặc Reduced Motion.
-            </p>
-            <div className="grid grid-cols-3 gap-3 pt-2">
-              {[{ k: 'Specular Rim', v: '1px Top' }, { k: 'Backdrop Blur', v: '14px' }, { k: 'Print Fallback', v: 'WCAG AA' }].map((stat) => (
-                <div key={stat.k} style={{ backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }} className="border rounded-md px-3 py-2">
-                  <div style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }} className="text-[10px] uppercase">{stat.k}</div>
-                  <div style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }} className="text-[13px] font-semibold mt-0.5">{stat.v}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </LiquidGlassPanel>
+        <SlideSurfaceCard {...(props as any)} className="w-full max-w-[720px]">
+          <p style={{ margin: 0, fontSize: theme.textSizes.body, lineHeight: 1.5 }}>
+            Thẻ nội dung giữ độ tương phản của chữ trên cả bốn theme; khi in, ánh lướt và độ mờ được bỏ.
+          </p>
+        </SlideSurfaceCard>
       );
     case 'bento-showcase-grid': {
       const preset = (props.preset as string) ?? 'hero-left';
@@ -472,8 +461,8 @@ export function PrimitiveRenderer({
         </FocusSpotlightLens>
       );
     }
-    case 'blueprint-spec-sheet':
-      return <BlueprintSpecSheet {...(props as any)} className="w-full max-w-[780px]" />;
+    case 'spec-sheet':
+      return <SlideSpecSheet {...(props as any)} className="w-full max-w-[780px]" />;
     case 'architecture-node-canvas':
       return <ArchitectureNodeCanvas {...(props as any)} className="w-full max-w-[920px]" />;
     case 'live-formula-inspector':

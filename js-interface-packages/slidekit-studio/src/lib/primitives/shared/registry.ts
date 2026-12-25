@@ -1,4 +1,10 @@
-import { mathBlockEntry, equationDerivationEntry } from '../typography/registry';
+import {
+  mathBlockEntry,
+  richMathTextEntry,
+  scientificNumberEntry,
+  annotatedEquationEntry,
+  equationDerivationEntry,
+} from '../typography/registry';
 import { codeBlockEntry, diffCodeBlockEntry, terminalBlockEntry } from '../code/registry';
 import {
   mediaMaskFrameEntry,
@@ -48,6 +54,9 @@ import type { PrimitiveCategory, PrimitiveRegistryEntry } from './types';
 /** Thứ tự ở đây là thứ tự hiển thị trong danh mục. Dữ liệu của từng khối nằm ở `registry.ts` cạnh nhóm. */
 export const PRIMITIVE_REGISTRY: PrimitiveRegistryEntry<any>[] = [
   mathBlockEntry,
+  richMathTextEntry,
+  scientificNumberEntry,
+  annotatedEquationEntry,
   equationDerivationEntry,
   codeBlockEntry,
   diffCodeBlockEntry,

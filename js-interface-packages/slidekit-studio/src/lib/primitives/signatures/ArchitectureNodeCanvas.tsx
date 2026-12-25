@@ -4,7 +4,7 @@ import { useEffect, useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SvgPathDraw } from '../../primitives/animation/SvgPathDraw';
-import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
+import { SlideMorphElement } from '../../core/motion/SlideMorphElement';
 import { useSlideTheme } from '../../core/tokens';
 import type { ArchEdgeItem, ArchNodeItem } from './types';
 import { layoutArchitectureDag } from './utils';
