@@ -11,6 +11,7 @@ import {
   ROLE_LABELS,
 } from '../classification';
 import type {ShowcaseItem} from '../registry';
+import {useDemoComponent} from '../useDemoComponent';
 
 interface ThumbnailBoundaryProps {
   fallback: React.ReactNode;
@@ -42,6 +43,7 @@ class ThumbnailErrorBoundary extends Component<
 function LazyThumbnail({item}: {item: ShowcaseItem}) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState<boolean>(false);
+  const demo = useDemoComponent(item, isVisible);
 
   useEffect(() => {
     const el = hostRef.current;
@@ -85,8 +87,14 @@ function LazyThumbnail({item}: {item: ShowcaseItem}) {
       ref={hostRef}
       className="w-full h-full flex items-center justify-center overflow-hidden bg-slate-950 select-none pointer-events-none"
     >
-      {!isVisible ? (
-        <div className="w-24 h-2 rounded-full bg-slate-800 animate-pulse" />
+      {demo.status === 'loading' ? (
+        <div
+          aria-busy={isVisible}
+          title="Đang tải ảnh xem trước"
+          className="w-24 h-2 rounded-full bg-slate-800 animate-pulse"
+        />
+      ) : demo.status === 'error' ? (
+        fallback
       ) : (
         <ThumbnailErrorBoundary fallback={fallback}>
           <VideoThemeProvider theme={DARK_THEME}>
@@ -113,7 +121,7 @@ function LazyThumbnail({item}: {item: ShowcaseItem}) {
                       transformOrigin: 'top left',
                     }}
                   >
-                    <item.demoComponent />
+                    <demo.Component />
                   </div>
                 </div>
               ) : (
@@ -131,7 +139,7 @@ function LazyThumbnail({item}: {item: ShowcaseItem}) {
                       transformOrigin: 'top left',
                     }}
                   >
-                    <item.demoComponent />
+                    <demo.Component />
                   </div>
                 </div>
               )}
