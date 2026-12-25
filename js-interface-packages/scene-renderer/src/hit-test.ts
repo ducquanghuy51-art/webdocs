@@ -1,7 +1,7 @@
 import type { ScenePrimitive } from 'fastcalc/types';
-import { normalizePrimitive } from './primitive';
-import type { HitTestResult, Point2D, SceneIR } from './types';
-import { projectScenePoint } from './viewport';
+import { normalizePrimitive } from './primitive.js';
+import type { HitTestResult, Point2D, SceneIR } from './types.js';
+import { projectScenePoint } from './viewport.js';
 
 type AnyPoint = Point2D | { x: number; y: number } | undefined | null;
 
