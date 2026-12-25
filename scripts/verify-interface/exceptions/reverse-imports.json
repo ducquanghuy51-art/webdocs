@@ -41,5 +41,6 @@
   "js-interface-packages/slidekit-studio/src/lib/primitives/signatures/ArchitectureNodeCanvas.tsx": {"primitives → slide":1},
   "js-interface-packages/slidekit-studio/src/lib/primitives/signatures/BentoShowcaseGrid.tsx": {"primitives → slide":1},
   "js-interface-packages/slidekit-studio/src/lib/primitives/signatures/LiveFormulaInspector.tsx": {"primitives → slide":1},
-  "js-interface-packages/slidekit-studio/src/lib/primitives/signatures/MarginaliaLayout.tsx": {"primitives → slide":1}
+  "js-interface-packages/slidekit-studio/src/lib/primitives/signatures/MarginaliaLayout.tsx": {"primitives → slide":1},
+  "js-interface-packages/slidekit-studio/src/lib/primitives/surfaces/slide-step.tsx": {"primitives → slide":1}
 }
