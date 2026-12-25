@@ -32,7 +32,7 @@ export const CHARTS_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
     points: [{ k: 0, probability: 0.1 }, { k: 1, probability: 0.3 }, { k: 2, probability: 0.4 }, { k: 3, probability: 0.2 }],
   },
   SummaryStatsPanelView: {
-    stats: [{ label: "n", value: 30 }, { label: "Trung bình", value: 4.25 }, { label: "Độ lệch chuẩn", value: 1.2 }],
+    divisor: "n-1", stats: [{ label: "n", value: 30 }, { label: "Trung bình", value: 4.25 }, { label: "Độ lệch chuẩn", value: 1.2 }],
   },
   ContingencyTableView: { rowLabels: ["Nam", "Nữ"], columnLabels: ["Đạt", "Chưa đạt"], counts: [[30, 10], [25, 15]] },
 };

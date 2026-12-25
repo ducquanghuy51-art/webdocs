@@ -222,6 +222,7 @@ export const CANONICAL_UNIFIED_LESSONS: readonly UnifiedLessonSpec[] = [
             { label: 'Trung bình', value: 4.25 },
             { label: 'Độ lệch chuẩn', value: 1.2 },
           ],
+          divisor: 'n-1',
         },
       },
       {

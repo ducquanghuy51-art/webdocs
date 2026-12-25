@@ -651,6 +651,8 @@ export interface StatsDescriptiveLike {
   readonly variance?: number;
   readonly min?: number;
   readonly max?: number;
+  /** Mẫu số của phương sai; bỏ trống là n − 1, mặc định của `statSummary` cho mẫu số liệu. */
+  readonly divisor?: 'n' | 'n-1';
 }
 
 /**
@@ -673,7 +675,8 @@ export function adaptStatsDescriptiveToPanelProps(
   for (const [label, value] of defs) {
     if (typeof value === 'number') stats.push({ label, value });
   }
-  return { stats, ...overrides };
+  const spread = summary.stdDev !== undefined || summary.variance !== undefined;
+  return { stats, ...(spread ? { divisor: summary.divisor ?? 'n-1' } : {}), ...overrides };
 }
 
 export interface StatsContingencyLike {
