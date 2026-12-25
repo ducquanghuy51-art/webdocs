@@ -4,6 +4,8 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { EnergyProfileView } from '../../src/index.js';
 import { EnergyProfileRenderer } from '../../src/renderers/index.js';
+import { energyProfileProfile } from '../../src/chemistry/energy-profile/index.js';
+import { assertProfileHolds, drawFigure, rejectedPaths } from './drawn-figure.js';
 
 const h = React.createElement;
 
@@ -61,4 +63,51 @@ test('latexMode="svg-foreign-object" renders KaTeX markup in EnergyProfileView',
     }),
   );
   assert.ok(html.includes('class="katex"'));
+});
+
+test('EnergyProfile đạt hồ sơ, cỡ chữ và các mốc tiến trình', () => assertProfileHolds(EnergyProfileView, energyProfileProfile));
+
+test('Đỉnh nằm đúng mức chất đầu cộng Ea, kể cả khi thu nhiệt và khi có xúc tác', () => {
+  for (const data of [
+    { reactantsEnergy: 75, activationEnergy: 83, productsEnergy: 22, catalyzedActivationEnergy: 47 },
+    { reactantsEnergy: 20, activationEnergy: 90, productsEnergy: 70, catalyzedActivationEnergy: 60 },
+    { reactantsEnergy: -10, activationEnergy: 40, productsEnergy: -10, catalyzedActivationEnergy: 5 },
+  ]) {
+    const { svg, segments } = drawFigure(EnergyProfileView, data);
+    const level = (part: string) => segments.find((segment) => segment.part === part)!.y1;
+    const reactants = level('reactants-level');
+    const scale = (reactants - level('peak-level')) / data.activationEnergy;
+    assert.ok(Math.abs((reactants - level('products-level')) / scale - (data.productsEnergy - data.reactantsEnergy)) < 1e-6);
+    assert.ok(Math.abs((reactants - level('catalyzed-peak-level')) / scale - data.catalyzedActivationEnergy) < 1e-6);
+    // Đường cong thật sự đi qua các mức đã gióng, không chỉ đường gióng đúng.
+    const curve = svg.match(/data-part="curve" d="([^"]+)"/)![1].match(/-?[\d.]+/g)!.map(Number);
+    const ys = curve.filter((_, index) => index % 2 === 1);
+    assert.equal(ys[0], reactants);
+    assert.equal(Math.min(...ys), level('peak-level'));
+    assert.equal(ys.at(-1), level('products-level'));
+  }
+});
+
+test('Mũi tên Ea đo từ chất đầu tới đỉnh, mũi tên ΔH đo từ chất đầu tới sản phẩm', () => {
+  const { segments } = drawFigure(EnergyProfileView, { reactantsEnergy: 20, activationEnergy: 90, productsEnergy: 70 });
+  const find = (part: string) => segments.find((segment) => segment.part === part)!;
+  const near = (a: number, b: number) => assert.ok(Math.abs(a - b) <= 2, `${a} ≠ ${b}`);
+  near(find('activation-arrow').y1, find('reactants-level').y1);
+  near(find('activation-arrow').y2, find('peak-level').y1);
+  near(find('enthalpy-arrow').y1, find('reactants-level').y1);
+  near(find('enthalpy-arrow').y2, find('products-level').y1);
+});
+
+test('EnergyProfile từ chối Ea, xúc tác và nhãn mâu thuẫn', () => {
+  const base = { reactantsEnergy: 20, activationEnergy: 90, productsEnergy: 70 };
+  const paths = (change: object) => rejectedPaths(energyProfileProfile, { ...base, ...change });
+  assert.deepEqual(paths({}), []);
+  assert.deepEqual(paths({ activationEnergy: 45 }), ['activationEnergy'], 'đỉnh thấp hơn sản phẩm');
+  assert.deepEqual(paths({ activationEnergy: -5 }), ['activationEnergy']);
+  assert.deepEqual(paths({ catalyzedActivationEnergy: 95 }), ['catalyzedActivationEnergy']);
+  assert.deepEqual(paths({ catalyzedActivationEnergy: 45 }), ['catalyzedActivationEnergy']);
+  assert.deepEqual(paths({ deltaHLabel: 'ΔH < 0' }), ['deltaHLabel']);
+  assert.deepEqual(paths({ deltaHLabel: '\\Delta H = -50\\text{ kJ}' }), ['deltaHLabel']);
+  assert.deepEqual(paths({ deltaHLabel: 'ΔH = +50 kJ', activationLabel: 'Ea = 90 kJ' }), []);
+  assert.deepEqual(paths({ activationEnergy: Number.NaN }), ['activationEnergy']);
 });

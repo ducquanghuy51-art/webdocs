@@ -12,8 +12,8 @@ export const CHEMISTRY_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unk
   MoleculeDiagramView: {
     atoms: [
       { id: "O", element: "O", x: 240, y: 110 },
-      { id: "H1", element: "H", x: 170, y: 170 },
-      { id: "H2", element: "H", x: 310, y: 170 },
+      { id: "H1", element: "H", x: 157, y: 174.25 },
+      { id: "H2", element: "H", x: 323, y: 174.25 },
     ],
     bonds: [{ from: "O", to: "H1", order: 1 }, { from: "O", to: "H2", order: 1 }],
   },
