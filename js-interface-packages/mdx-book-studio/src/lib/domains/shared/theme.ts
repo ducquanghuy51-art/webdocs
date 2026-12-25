@@ -10,5 +10,11 @@ export interface BookDomainBaseProps {
 
 export function useResolvedBookDomainTheme(bookTheme?: BookThemeId) {
   const ctx = useBookStyle();
-  return { theme: bookTheme ?? ctx, edition: useReadingMode() };
+  // Kèm cỡ chữ của sách và công thức KaTeX để vỏ hình nào cũng truyền đủ.
+  return {
+    theme: bookTheme ?? ctx,
+    edition: useReadingMode(),
+    medium: "book",
+    latexMode: "svg-foreign-object",
+  } as const;
 }

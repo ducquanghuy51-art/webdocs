@@ -20,6 +20,16 @@ export interface SlideDomainBaseProps {
   readonly step?: number;
 }
 
+/** Mọi thứ vỏ hình của slide phải truyền cho hình miền: theme, tiến trình, cỡ chữ của slide và công thức KaTeX. */
+export function useSlideDomainContext(theme?: CanonicalThemeId, animateOnStep?: boolean, step?: number) {
+  return {
+    theme: useSlideDomainTheme(theme),
+    progress: useSlideDomainProgress(animateOnStep, step),
+    medium: 'slide',
+    latexMode: 'svg-foreign-object',
+  } as const;
+}
+
 /**
  * Compute deterministic progress (0..1) from SlideDeck StepContext, respecting reduced motion & printMode.
  */

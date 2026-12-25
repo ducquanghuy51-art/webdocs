@@ -27,11 +27,5 @@ export const VideoRadarChart: React.FC<VideoRadarChartProps> = ({
     progress,
     theme,
   });
-  return (
-    <BaseRadarChartView
-      {...rest}
-      progress={ctx.progress}
-      theme={ctx.theme}
-    />
-  );
+  return <BaseRadarChartView {...ctx} {...rest} />;
 };

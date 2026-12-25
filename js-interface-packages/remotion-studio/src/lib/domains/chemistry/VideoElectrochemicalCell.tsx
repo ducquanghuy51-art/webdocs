@@ -16,5 +16,5 @@ export const VideoElectrochemicalCell: React.FC<VideoElectrochemicalCellProps> =
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseElectrochemicalCellView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseElectrochemicalCellView {...ctx} {...rest} />;
 };

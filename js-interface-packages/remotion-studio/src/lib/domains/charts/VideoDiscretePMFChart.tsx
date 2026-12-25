@@ -16,5 +16,5 @@ export const VideoDiscretePMFChart: React.FC<VideoDiscretePMFChartProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseDiscretePMFChartView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseDiscretePMFChartView {...ctx} {...rest} />;
 };

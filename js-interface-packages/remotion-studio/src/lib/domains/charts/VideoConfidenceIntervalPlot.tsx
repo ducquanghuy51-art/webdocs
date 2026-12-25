@@ -16,5 +16,5 @@ export const VideoConfidenceIntervalPlot: React.FC<VideoConfidenceIntervalPlotPr
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseConfidenceIntervalPlotView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseConfidenceIntervalPlotView {...ctx} {...rest} />;
 };

@@ -16,5 +16,5 @@ export const VideoCoordinatePlane: React.FC<VideoCoordinatePlaneProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseCoordinatePlaneView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseCoordinatePlaneView {...ctx} {...rest} />;
 };

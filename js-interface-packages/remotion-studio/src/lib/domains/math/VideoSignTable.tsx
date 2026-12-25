@@ -16,5 +16,5 @@ export const VideoSignTable: React.FC<VideoSignTableProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseSignTableView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseSignTableView {...ctx} {...rest} />;
 };

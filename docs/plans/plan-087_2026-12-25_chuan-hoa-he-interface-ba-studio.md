@@ -315,3 +315,5 @@ Chủ dự án đồng ý cả mười đề xuất.
 Giai đoạn sau mẫu vàng được bắt đầu.
 
 **Bổ sung (25/12/2026): tứ phân vị trong `faststats`.** Chủ dự án đồng ý sửa `js-compute-packages/faststats`; đã sửa và ghép (`statSummary`, `statIQR`, `statOutliers`, biểu đồ hộp của `faststats/ir`). `statQuantile` (phân vị bất kì) giữ nội suy. Việc còn lại: bỏ đoạn tự tính thay thế trong `remotion-studio/src/lib/compute/engines/math/faststats.ts` (làm ở E1); hai bản cùng định nghĩa ở `remotion-studio` và `domain-visuals` chưa gộp về `faststats`.
+
+**Sửa sau duyệt mẫu vàng (đã ghép 25/12/2026):** bộ biểu tượng hộp ghi chú chung cho ba studio; chữ công thức trong hình đặc thù; SlideCallout xem thử đã tô nền theme; `guide-008` mục 4.3 chép đúng nguồn. **Chưa làm:** màu cảnh báo Editorial (hổ phách đậm không đạt đồng thời tương phản 4,5 và khoảng cách màu giữa các vai trò mà test đòi) — chờ chủ dự án chọn. Lỗi đã biết từ bộ đo, giao E1: 6 template Remotion không mở ở bản dev do vòng import; `PeriodicTableHighlightView` bị cắt trong app.

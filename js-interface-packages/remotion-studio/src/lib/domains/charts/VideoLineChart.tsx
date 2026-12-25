@@ -16,5 +16,5 @@ export const VideoLineChart: React.FC<VideoLineChartProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseLineChartView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseLineChartView {...ctx} {...rest} />;
 };

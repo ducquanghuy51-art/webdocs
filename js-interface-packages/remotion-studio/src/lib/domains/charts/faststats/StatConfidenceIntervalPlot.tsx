@@ -62,6 +62,7 @@ export const StatConfidenceIntervalPlot: React.FC<StatConfidenceIntervalPlotProp
         height={height}
         theme={theme.id}
         medium="video"
+        latexMode="svg-foreign-object"
         progress={progress}
       />
     </div>

@@ -16,5 +16,5 @@ export const VideoRiemannSum: React.FC<VideoRiemannSumProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseRiemannSumView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseRiemannSumView {...ctx} {...rest} />;
 };

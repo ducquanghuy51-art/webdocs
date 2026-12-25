@@ -114,6 +114,8 @@ Từ cùng **1 nguồn renderer** `@webdocs/domain-visuals/renderers`, 3 studio 
 
 ## Phần III — Quy tắc Đặc thù cho Từng Style (4 Canonical Themes — Đã Chốt `plan-075`)
 
+> Bảng dưới đã cũ ở một số màu. Giá trị đang dùng nằm ở `js-interface-packages/scene-renderer/src/theme/sources/` (bản chép: guide-008, mục 4.3).
+
 | Token / Quy tắc | `editorial` (**Light**) | `modern` (**Dark**) | `blueprint` (**Dark**) | `chalkboard` (**Dark**) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Cảm hứng thị giác** | Sách giáo khoa AMS / Cambridge / Giáo trình in giấy ngà | 3Blue1Brown / Keynotes công nghệ cao trên nền obsidian | Bản vẽ kỹ thuật CAD / STEM chính xác | Bảng phấn xanh rêu phòng học kinh điển |

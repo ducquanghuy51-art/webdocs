@@ -16,5 +16,5 @@ export const VideoElectricCircuit: React.FC<VideoElectricCircuitProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseElectricCircuitView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseElectricCircuitView {...ctx} {...rest} />;
 };

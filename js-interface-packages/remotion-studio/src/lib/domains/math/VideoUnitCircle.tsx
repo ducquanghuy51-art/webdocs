@@ -16,5 +16,5 @@ export const VideoUnitCircle: React.FC<VideoUnitCircleProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseUnitCircleView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseUnitCircleView {...ctx} {...rest} />;
 };

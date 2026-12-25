@@ -6,8 +6,7 @@ import {
   type ConfidenceIntervalPlotViewProps as BaseConfidenceIntervalPlotViewProps,
 } from '@webdocs/domain-visuals/charts';
 import {
-  useSlideDomainTheme,
-  useSlideDomainProgress,
+  useSlideDomainContext,
   type SlideDomainBaseProps,
 } from '../shared/theme';
 
@@ -19,13 +18,6 @@ export const SlideConfidenceIntervalPlot: React.FC<SlideConfidenceIntervalPlotPr
   step,
   ...rest
 }) => {
-  const progress = useSlideDomainProgress(animateOnStep, step);
-  const visualTheme = useSlideDomainTheme(theme);
-  return (
-    <BaseConfidenceIntervalPlotView
-      theme={visualTheme}
-      progress={progress}
-      {...rest}
-    />
-  );
+  const context = useSlideDomainContext(theme, animateOnStep, step);
+  return <BaseConfidenceIntervalPlotView {...context} {...rest} />;
 };
