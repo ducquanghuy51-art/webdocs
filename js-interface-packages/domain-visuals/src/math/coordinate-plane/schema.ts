@@ -91,7 +91,14 @@ function satisfiesLabel(equation: LabelEquation, { xMin, xMax, yMin, yMax }: Coo
   const [width, height] = [xMax - xMin, yMax - yMin];
   const step = 1e-6;
   return ({ x, y }: { readonly x: number; readonly y: number }): boolean => {
-    if (equation.kind === 'function') return equation.sides.every((valueAt) => Math.abs(valueAt(x) - y) <= height * 0.01);
+    if (equation.kind === 'function') {
+      return equation.sides.every((valueAt) => {
+        // Ở chỗ khuyết, chính công thức ở nhãn cũng không xác định: so với giới hạn hai phía.
+        const near = width * step;
+        const value = Number.isFinite(valueAt(x)) ? valueAt(x) : (valueAt(x - near) + valueAt(x + near)) / 2;
+        return Math.abs(value - y) <= height * 0.01;
+      });
+    }
     return equation.residuals.every((residual) => {
       const value = residual(x, y);
       // Khoảng cách xấp xỉ tới đường |F| / |∇F|, đo theo tỉ lệ của khung.

@@ -140,3 +140,15 @@ test('rev-120 K1-16: hệ phương trình cases cao đủ chỗ, không đè lý
   assert.ok(box.height >= size * 4.3, `${box.height} / ${size}`);
   assert.ok(box.y + box.height <= reasonY - size * 0.7, `${box.y + box.height} > ${reasonY}`);
 });
+
+test('Bài giải có tách trường hợp, đặt ẩn phụ, tính Δ không bị báo sai nhầm; chuỗi số trong một bước được tính lại', () => {
+  const right: readonly (readonly string[])[] = [
+    ['|x - 1| = 2', 'x - 1 = 2', 'x - 1 = -2', 'x = 3', 'x = -1'],
+    ['2x^2 - 3x - 5 = 0', '\\Delta = (-3)^2 - 4 \\cdot 2 \\cdot (-5) = 49', 'x_1 = \\frac{5}{2}, x_2 = -1'],
+    ['x^4 - 5x^2 + 4 = 0', 't^2 - 5t + 4 = 0', 't = 1 \\text{ hoặc } t = 4', 'x = \\pm 1 \\text{ hoặc } x = \\pm 2'],
+    ['3(x - 1) \\ge 2x + 1', '3x - 3 \\ge 2x + 1', 'x \\ge 4'],
+    ['x(x-1)(x-2) = 0', 'x = 0', 'x = 1', 'x = 2'],
+  ];
+  for (const list of right) assert.deepEqual(pathsOf(steps(...list)), [], list.join(' | '));
+  assert.deepEqual(pathsOf(steps('x^2 = 1', '\\Delta = 25 - 24 = 2')), ['steps[1].expression']);
+});

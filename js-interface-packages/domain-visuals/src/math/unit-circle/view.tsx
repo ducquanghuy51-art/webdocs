@@ -134,7 +134,12 @@ function DrawUnitCircle({
       : []),
   ];
   const placed = placeLabels(
-    marks.map((mark) => ({ at: mark.at, ...measureMath(mark.text, size, latexMode === 'svg-foreign-object'), preferredDeg: mark.preferred, gap: 'gap' in mark ? mark.gap : undefined })),
+    marks.map((mark) => {
+      const box = measureMath(mark.text, size, latexMode === 'svg-foreign-object');
+      // KaTeX chừa khoảng quanh ngoặc và dấu nên nhãn tọa độ rộng hơn phần ước lượng.
+      const width = mark.part === 'point' && latexMode === 'svg-foreign-object' ? box.width * 1.18 : box.width;
+      return { at: mark.at, width, height: box.height, preferredDeg: mark.preferred, gap: 'gap' in mark ? mark.gap : undefined };
+    }),
     { x: 4, y: plotTop, width: w - 8, height: plotBottom - plotTop },
     {
       boxes: cardinals.map(({ text, x, y }) => {

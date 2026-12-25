@@ -201,6 +201,8 @@ export function reviewDerivation(steps: readonly DerivationBoardStep[]): Derivat
         base.truth(x) === true &&
         group.every((claim) => claim.truth(x) === false) &&
         !later.some(({ claim }) => claim?.variable === base.variable && claim.truth(x) === true) &&
+        // Nghiệm đã được kết luận ở trên thì không mất.
+        !reads.some(({ claim }) => claim?.solved && claim.variable === base.variable && claim.truth(x) === true) &&
         (first?.variable !== base.variable || first.truth(x) !== false),
     );
     if (lost !== undefined) fail(groupStep, `Bước này làm mất nghiệm ${shown(base.variable, lost)}.`);
@@ -208,16 +210,13 @@ export function reviewDerivation(steps: readonly DerivationBoardStep[]): Derivat
 
   reads.forEach(({ step, reason, statement, claim }, index) => {
     if (statement.kind === 'relation') {
-      const names = variablesOf(statement);
-      if (names.length === 0) {
-        const values = statement.sides.map((side) => side.evaluate({}));
-        if (values.every(Number.isFinite)) {
-          checked.add(step);
-          if (!statement.operators.every((operator, i) => holds(values[i], operator, values[i + 1]))) {
-            fail(step, `Hệ thức "${steps[step].expression}" không đúng.`);
-          }
-        }
-      }
+      // Các vế chỉ gồm số phải thỏa dấu giữa chúng: `3 < 5`, `Δ = 25 − 24 = 1`.
+      const values = statement.sides.map((side) => (side.variables.length === 0 ? side.evaluate({}) : Number.NaN));
+      statement.operators.forEach((operator, i) => {
+        if (!Number.isFinite(values[i]) || !Number.isFinite(values[i + 1])) return;
+        checked.add(step);
+        if (!holds(values[i], operator, values[i + 1])) fail(step, `Hệ thức "${steps[step].expression}" không đúng.`);
+      });
       const identity = identityClaim(statement, reason);
       if (identity !== undefined) checked.add(step);
       if (identity === false) fail(step, `Hai vế của "${steps[step].expression}" không bằng nhau.`);
@@ -280,7 +279,13 @@ export function reviewDerivation(steps: readonly DerivationBoardStep[]): Derivat
       );
     if (otherCase && witness([base, claim], (x) => claim.truth(x) === true && base.truth(x) === false) !== undefined) {
       closeGroup(key, index);
-      bases.set(key, { claim, group: [], groupStep: step, groupReason: '' });
+      // Gốc của các kết luận tiếp theo là hợp của những trường hợp đã xét.
+      const cases: Claim = {
+        ...claim,
+        truth: (x) => claim.truth(x) === true || base.truth(x) === true,
+        points: () => [...claim.points(), ...base.points()],
+      };
+      bases.set(key, { claim: cases, group: [], groupStep: step, groupReason: '' });
       return;
     }
     const gained = witness([base, claim], (x) => claim.truth(x) === true && base.truth(x) === false);

@@ -207,3 +207,8 @@ test('rev-120 K1-20: mẫu biên không đặt tên đường thẳng cho đư�
   for (const curve of bent) assert.doesNotMatch(curve.label ?? '', /^(d|Δ)$/);
   assert.equal(bent[0].label, 'y = |x|');
 });
+
+test('Nhãn ghi đúng công thức có chỗ khuyết được chấp nhận', () => {
+  const label = 'y = (x^2-1)/(x-1)';
+  assert.deepEqual(pathsOf({ ...typical, curves: [{ kind: 'curve', expression: '(x^2-1)/(x-1)', label }] }), []);
+});
