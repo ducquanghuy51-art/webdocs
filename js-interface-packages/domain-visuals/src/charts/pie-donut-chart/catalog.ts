@@ -58,7 +58,7 @@ export const pieDonutChartProfile: DomainVisualProfile<PieDonutChartData> = {
   },
   validate: validatePieDonutChart,
   rules: pieDonutChartScienceRules,
-  compute: { packages: ['faststats'], noteVi: 'Giá trị do người soạn nhập hoặc lấy từ bảng tần số; hình tính phần trăm.' },
+  compute: { packages: ['faststats'], noteVi: 'Giá trị do người soạn nhập hoặc lấy từ bảng tần số; hình tính phần trăm, các lát bằng nhau hết thì ghi cùng một số.' },
   samples: {
     typical: TYPICAL,
     edge: EDGE,

@@ -35,7 +35,7 @@ import {
   adaptStatsDescriptiveToPanelProps,
   adaptStatsPmfToProps,
   adaptStatsRegressionToScatterProps,
-  adaptStatsSummaryToBoxGroup,
+  adaptDatasetToBoxGroup,
   adaptThermoCycleToProps,
   adaptVariationModelToProps,
 } from "@webdocs/domain-visuals/adapters";
@@ -449,9 +449,9 @@ export function runFastDomainFigure(request: FastDomainFigureRequest): DomainFig
       adapted = adaptDomainToNumberLineProps(request.payload as Parameters<typeof adaptDomainToNumberLineProps>[0]);
       break;
     case "stats-boxplot": {
-      const group = adaptStatsSummaryToBoxGroup(
+      const group = adaptDatasetToBoxGroup(
         request.label ?? "Dữ liệu",
-        request.payload as Parameters<typeof adaptStatsSummaryToBoxGroup>[1],
+        request.payload as Parameters<typeof adaptDatasetToBoxGroup>[1],
       );
       adapted = { groups: [group] };
       break;

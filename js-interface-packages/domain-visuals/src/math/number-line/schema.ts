@@ -186,7 +186,7 @@ const checkScale: ScienceRule<NumberLineData>['checkDrawing'] = ({ segments, box
 };
 
 export const numberLineRules: readonly ScienceRule<NumberLineData>[] = [
-  { id: 'interval-label', statementVi: 'Nhãn của khoảng, viết bằng ngoặc hay bất đẳng thức, ghi đúng hai đầu mút và đúng chấm đặc, rỗng.', check: checkIntervalLabels },
+  { id: 'interval-label', statementVi: 'Nhãn của khoảng, viết bằng ngoặc hay bất đẳng thức, ghi đúng hai đầu mút và đúng ngoặc vuông, tròn.', check: checkIntervalLabels },
   { id: 'point-label', statementVi: 'Nhãn số của điểm bằng giá trị của điểm.', check: checkPointLabels },
   {
     id: 'linear-scale',

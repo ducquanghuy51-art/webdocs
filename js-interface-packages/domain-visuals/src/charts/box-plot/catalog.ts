@@ -55,9 +55,9 @@ export const boxPlotProfile: DomainVisualProfile<BoxPlotData> = {
         id: { descriptionVi: 'Mã để nhấn nhóm này.', validVi: 'Chữ, bỏ trống thì dùng tên nhóm.', type: 'chữ', required: false },
         label: { descriptionVi: 'Tên nhóm.', validVi: 'Chữ, không trùng nhau.', type: 'chữ', required: true },
         min: value('Đầu râu dưới: giá trị nhỏ nhất không phải ngoại lai.', 'Không lớn hơn Q₁.'),
-        q1: value('Tứ phân vị thứ nhất.', 'Không lớn hơn trung vị.'),
+        q1: value('Tứ phân vị thứ nhất: trung vị của nửa dưới mẫu (cỡ mẫu lẻ thì không kể trung vị).', 'Không lớn hơn trung vị.'),
         median: value('Trung vị.', 'Từ Q₁ đến Q₃.'),
-        q3: value('Tứ phân vị thứ ba.', 'Không nhỏ hơn trung vị.'),
+        q3: value('Tứ phân vị thứ ba: trung vị của nửa trên mẫu (cỡ mẫu lẻ thì không kể trung vị).', 'Không nhỏ hơn trung vị.'),
         max: value('Đầu râu trên: giá trị lớn nhất không phải ngoại lai.', 'Không nhỏ hơn Q₃.'),
         mean: {
           descriptionVi: 'Số trung bình, vẽ khi bật showMean.',
@@ -94,7 +94,7 @@ export const boxPlotProfile: DomainVisualProfile<BoxPlotData> = {
   rules: boxPlotScienceRules,
   compute: {
     packages: ['faststats'],
-    noteVi: 'Năm số đặc trưng và số trung bình lấy từ `statSummary`, điểm ngoại lai lấy từ `statOutliers` của faststats, hoặc do người soạn nhập.',
+    noteVi: 'Số liệu gốc (ví dụ của faststats) đi qua adaptDatasetToBoxGroup: tứ phân vị là trung vị của hai nửa mẫu như sách giáo khoa, không dùng phân vị nội suy của statSummary; hoặc người soạn nhập năm số.',
   },
   samples: {
     typical: TYPICAL,

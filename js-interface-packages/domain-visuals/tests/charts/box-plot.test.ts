@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { adaptDatasetToBoxGroup } from '../../src/adapters/index.js';
 import { BoxPlotView, boxPlotProfile } from '../../src/charts/box-plot/index.js';
 import { checkDrawnFigure } from '../../src/contracts/index.js';
 import { assertAxisNames, assertFigureContract, measure, rejectedPaths, render } from './drawn-figure.js';
@@ -60,4 +61,13 @@ test('BoxPlot: phép kiểm hình bắt được trung vị vẽ lệch', () => 
 
 test('BoxPlot: tên và đơn vị hai trục (K1-07)', () => {
   assertAxisNames(BoxPlotView, boxPlotProfile);
+});
+
+test('Tứ phân vị là trung vị của hai nửa mẫu, như sách giáo khoa', () => {
+  const group = (values: number[]) => adaptDatasetToBoxGroup('S', { values });
+  // Cỡ mẫu lẻ: bỏ trung vị khỏi hai nửa; nội suy sẽ cho 2,5 và 5,5.
+  assert.deepEqual(group([7, 1, 6, 2, 5, 3, 4]), { label: 'S', min: 1, q1: 2, median: 4, q3: 6, max: 7 });
+  // Cỡ mẫu chẵn: nội suy sẽ cho 4,75 và 8,25.
+  assert.deepEqual(group([2, 4, 5, 6, 7, 8, 9, 25]), { label: 'S', min: 2, q1: 4.5, median: 6.5, q3: 8.5, max: 9, outliers: [25] });
+  assert.deepEqual(group([3]), { label: 'S', min: 3, q1: 3, median: 3, q3: 3, max: 3 });
 });
