@@ -7,7 +7,7 @@ import {
   isValidDataset,
   rebinDataset,
 } from '../core/factories.js';
-import { statOutliers, statQuantile } from '../compute/index.js';
+import { datasetQuartiles, statOutliers, statQuantile } from '../compute/index.js';
 import type {
   BaseEntity,
   Bounds,
@@ -730,9 +730,8 @@ export function chartLayer(
       if (ds.kind !== 'raw' && ds.kind !== 'freq' && ds.kind !== 'grouped' && ds.kind !== 'series') {
         throw new FastStatsError(FASTSTATS_ERROR_CODES.WRONG_KIND, 'chartLayer', `boxplot does not support "${ds.kind}".`);
       }
-      const q1 = statQuantile(ds, 0.25);
+      const { q1, q3 } = datasetQuartiles(ds, 'chartLayer');
       const med = statQuantile(ds, 0.5);
-      const q3 = statQuantile(ds, 0.75);
       const out = statOutliers(ds, { method: 'iqr' });
       const inliers = out.inliers.length > 0 ? out.inliers : [statQuantile(ds, 0), statQuantile(ds, 1)];
       let wLow = Infinity;
