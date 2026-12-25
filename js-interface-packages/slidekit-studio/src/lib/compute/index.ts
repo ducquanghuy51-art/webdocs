@@ -1,11 +1,9 @@
 export {
-  SLIDE_TO_FAST_THEME_ID,
   resolveFastThemeId,
   getSlideFastThemeSpec,
   checkSlideFastThemeContrast,
   type FastThemeId,
   type FastThemeSpec,
-  type SlideComputeStyleId,
 } from './theme/theme-mapper';
 
 export {
@@ -18,7 +16,6 @@ export {
 } from './views/fast-table-view';
 
 export {
-  COMPUTE_STYLE_TO_SURFACE,
   extractInteractiveSceneMetadata,
   convertFastTableToBlockData,
   parseFastStatsCsv,

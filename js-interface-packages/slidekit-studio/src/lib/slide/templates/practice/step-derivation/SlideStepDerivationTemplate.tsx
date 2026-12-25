@@ -3,8 +3,8 @@
 import { useMemo, type CSSProperties } from 'react';
 import { FastComputeErrorBox, type CanonicalThemeId } from '@webdocs/scene-renderer';
 import { motion, useReducedMotion } from 'motion/react';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import type { DerivationStep } from '../../../../core/types';
 import { MathBlock, StepItem } from '../../../../primitives';
 import { computeFastCalcPlot } from '../../../../compute';
@@ -70,17 +70,15 @@ export function buildSlideStepDerivationJsx(props: SlideStepDerivationTemplatePr
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function SlideStepDerivationTemplate(props: SlideStepDerivationTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReducedMotion = useReducedMotion();
 
   const merged = { ...slideStepDerivationSampleProps, ...props };
   const visibleSteps = merged.steps.slice(0, 4);
-  const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
   const isChalkboard = activeId === 'chalkboard';
-  const surfaceKind = activeId === 'editorial' ? 'editorial' : activeId === 'blueprint' ? 'blueprint' : 'kinetic';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   const fastCalcCheck = useMemo(() => {
     if (!props.fastCalcExpression) return null;
@@ -93,150 +91,152 @@ export function SlideStepDerivationTemplate(props: SlideStepDerivationTemplatePr
   }, [props.fastCalcExpression]);
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={`Slide biến đổi từng bước: ${merged.title}`}
-      style={{ ...cssVars, backgroundColor: 'var(--slide-bg)', color: 'var(--slide-text)' }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[44px] pb-[38px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <div
-        className="absolute top-0 left-0 right-0 h-[4px]"
-        style={{ backgroundColor: 'var(--slide-accent)' }}
-        aria-hidden="true"
-      />
-
-      <motion.header
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: EASE }}
-        className="flex items-end justify-between gap-8 pb-[18px] border-b"
-        style={{ borderColor: 'var(--slide-border)' }}
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={`Slide biến đổi từng bước: ${merged.title}`}
+        style={{ ...cssVars, backgroundColor: 'var(--theme-background)', color: 'var(--theme-text-primary)', fontFamily: 'var(--theme-font-body)' }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[44px] pb-[38px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
       >
-        <div className="min-w-0 flex-1">
-          <p
-            className="text-[12px] font-semibold uppercase tracking-[0.14em]"
-            style={{ color: 'var(--slide-accent)' }}
-          >
-            {merged.kicker}
-          </p>
-          <h1
-            className={`mt-1.5 ${isEditorial ? 'font-serif' : 'font-sans'} text-[34px] leading-[1.15] font-semibold tracking-[-0.02em]`}
-            style={{ color: 'var(--slide-text)' }}
-          >
-            {merged.title}
-          </h1>
-          <p className="mt-1.5 text-[14.5px] leading-[1.45] max-w-[660px]" style={{ color: 'var(--slide-muted)' }}>
-            {merged.problemPrompt}
-          </p>
-        </div>
-
         <div
-          className={`shrink-0 max-w-[460px] border border-l-[3px] rounded-r-md px-5 py-3 ${
-            isChalkboard ? 'border-dashed' : ''
-          }`}
-          style={{
-            backgroundColor: 'var(--slide-surface)',
-            borderColor: 'var(--slide-border)',
-            borderLeftColor: 'var(--slide-accent)',
-          }}
-        >
-          <span
-            className="block font-mono text-[10.5px] uppercase tracking-[0.14em] mb-1"
-            style={{ color: 'var(--slide-muted)' }}
-          >
-            Biểu thức xuất phát
-          </span>
-          <div className="text-[17px]" style={{ color: 'var(--slide-text)' }}>
-            <MathBlock formula={merged.initialFormula} displayMode={false} surface={surfaceKind} />
-          </div>
-          {fastCalcCheck && (
-            <div className="mt-1.5 text-[11px] font-mono" style={{ color: 'var(--slide-accent)' }}>
-              {fastCalcCheck.error ? (
-                <FastComputeErrorBox error={fastCalcCheck.error} />
-              ) : (
-                <span>
-                  fastcalc · miền: {fastCalcCheck.out!.domainSummary}
-                  {fastCalcCheck.out!.integralValue !== null
-                    ? ` · ∫₀¹ ≈ ${fastCalcCheck.out!.integralValue.toFixed(3)}`
-                    : ''}
-                </span>
-              )}
-            </div>
-          )}
-        </div>
-      </motion.header>
+          className="absolute top-0 left-0 right-0 h-[4px]"
+          style={{ backgroundColor: 'var(--theme-accent)' }}
+          aria-hidden="true"
+        />
 
-      <div className="flex-1 min-h-0 flex flex-col justify-center py-4 gap-3.5">
-        {visibleSteps.map((step, index) => (
-          <StepItem key={step.id || index} order={index + 1} mode="highlight" inactiveOpacity={0.26} className="w-full">
-            <div
-              className="grid grid-cols-12 items-center gap-5 border rounded-md px-5 py-3.5"
-              style={{ backgroundColor: 'var(--slide-surface)', borderColor: 'var(--slide-border)' }}
+        <motion.header
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: EASE }}
+          className="flex items-end justify-between gap-8 pb-[18px] border-b"
+          style={{ borderColor: 'var(--theme-border)' }}
+        >
+          <div className="min-w-0 flex-1">
+            <p
+              className="text-[12px] font-semibold uppercase tracking-[0.14em]"
+              style={{ color: 'var(--theme-accent)' }}
             >
-              <div className="col-span-3 flex items-start gap-3">
-                <span
-                  className="font-mono text-[13px] font-semibold tabular-nums pt-0.5 shrink-0"
-                  style={{ color: 'var(--slide-accent)' }}
-                >
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <span
-                    className="block text-[10.5px] font-mono uppercase tracking-[0.12em]"
-                    style={{ color: 'var(--slide-muted)' }}
-                  >
-                    Bước {index + 1}
+              {merged.kicker}
+            </p>
+            <h1
+              className="mt-1.5 font-display text-[34px] leading-[1.15] font-semibold tracking-[-0.02em]"
+              style={{ color: 'var(--theme-text-primary)' }}
+            >
+              {merged.title}
+            </h1>
+            <p className="mt-1.5 text-[14.5px] leading-[1.45] max-w-[660px]" style={{ color: 'var(--theme-text-secondary)' }}>
+              {merged.problemPrompt}
+            </p>
+          </div>
+
+          <div
+            className={`shrink-0 max-w-[460px] border border-l-[3px] rounded-r-md px-5 py-3 ${
+              isChalkboard ? 'border-dashed' : ''
+            }`}
+            style={{
+              backgroundColor: 'var(--theme-surface)',
+              borderColor: 'var(--theme-border)',
+              borderLeftColor: 'var(--theme-accent)',
+            }}
+          >
+            <span
+              className="block font-mono text-[10.5px] uppercase tracking-[0.14em] mb-1"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
+              Biểu thức xuất phát
+            </span>
+            <div className="text-[17px]" style={{ color: 'var(--theme-text-primary)' }}>
+              <MathBlock formula={merged.initialFormula} displayMode={false} />
+            </div>
+            {fastCalcCheck && (
+              <div className="mt-1.5 text-[11px] font-mono" style={{ color: 'var(--theme-accent)' }}>
+                {fastCalcCheck.error ? (
+                  <FastComputeErrorBox error={fastCalcCheck.error} />
+                ) : (
+                  <span>
+                    fastcalc · miền: {fastCalcCheck.out!.domainSummary}
+                    {fastCalcCheck.out!.integralValue !== null
+                      ? ` · ∫₀¹ ≈ ${fastCalcCheck.out!.integralValue.toFixed(3)}`
+                      : ''}
                   </span>
-                  <h2 className="text-[15px] font-semibold leading-[1.3]" style={{ color: 'var(--slide-text)' }}>
-                    {step.label}
-                  </h2>
+                )}
+              </div>
+            )}
+          </div>
+        </motion.header>
+
+        <div className="flex-1 min-h-0 flex flex-col justify-center py-4 gap-3.5">
+          {visibleSteps.map((step, index) => (
+            <StepItem key={step.id || index} order={index + 1} mode="highlight" inactiveOpacity={0.26} className="w-full">
+              <div
+                className="grid grid-cols-12 items-center gap-5 border rounded-md px-5 py-3.5"
+                style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
+              >
+                <div className="col-span-3 flex items-start gap-3">
+                  <span
+                    className="font-mono text-[13px] font-semibold tabular-nums pt-0.5 shrink-0"
+                    style={{ color: 'var(--theme-accent)' }}
+                  >
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <span
+                      className="block text-[10.5px] font-mono uppercase tracking-[0.12em]"
+                      style={{ color: 'var(--theme-text-secondary)' }}
+                    >
+                      Bước {index + 1}
+                    </span>
+                    <h2 className="text-[15px] font-semibold leading-[1.3]" style={{ color: 'var(--theme-text-primary)' }}>
+                      {step.label}
+                    </h2>
+                  </div>
+                </div>
+
+                <div
+                  className="col-span-5 border-x px-5 py-1 flex items-center justify-center text-[18px] overflow-hidden"
+                  style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-primary)' }}
+                >
+                  <MathBlock formula={step.formula} displayMode={false} />
+                </div>
+
+                <div className="col-span-4 text-[13.5px] leading-[1.48]" style={{ color: 'var(--theme-text-secondary)' }}>
+                  {step.note}
                 </div>
               </div>
-
-              <div
-                className="col-span-5 border-x px-5 py-1 flex items-center justify-center text-[18px] overflow-hidden"
-                style={{ borderColor: 'var(--slide-border)', color: 'var(--slide-text)' }}
-              >
-                <MathBlock formula={step.formula} displayMode={false} surface={surfaceKind} />
-              </div>
-
-              <div className="col-span-4 text-[13.5px] leading-[1.48]" style={{ color: 'var(--slide-muted)' }}>
-                {step.note}
-              </div>
-            </div>
-          </StepItem>
-        ))}
-      </div>
-
-      <motion.footer
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay: 0.14, ease: EASE }}
-        className="pt-3 border-t flex items-center justify-between gap-6"
-        style={{ borderColor: 'var(--slide-border)' }}
-      >
-        <div
-          className="flex items-center gap-4 border px-5 py-2.5 rounded-md"
-          style={{ backgroundColor: 'var(--slide-surface)', borderColor: 'var(--slide-border)' }}
-        >
-          <span
-            className="font-serif italic text-[14px] font-semibold shrink-0"
-            style={{ color: 'var(--slide-accent)' }}
-          >
-            Kết luận ∎
-          </span>
-          <span className="h-4 w-px" style={{ backgroundColor: 'var(--slide-border)' }} aria-hidden="true" />
-          <div className="text-[19px]" style={{ color: 'var(--slide-text)' }}>
-            <MathBlock formula={merged.conclusion} displayMode={false} surface={surfaceKind} />
-          </div>
+            </StepItem>
+          ))}
         </div>
 
-        <span className="text-[12.5px] font-medium shrink-0" style={{ color: 'var(--slide-muted)' }}>
-          {merged.referenceNote}
-        </span>
-      </motion.footer>
-    </section>
+        <motion.footer
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.14, ease: EASE }}
+          className="pt-3 border-t flex items-center justify-between gap-6"
+          style={{ borderColor: 'var(--theme-border)' }}
+        >
+          <div
+            className="flex items-center gap-4 border px-5 py-2.5 rounded-md"
+            style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
+          >
+            <span
+              className="font-display italic text-[14px] font-semibold shrink-0"
+              style={{ color: 'var(--theme-accent)' }}
+            >
+              Kết luận ∎
+            </span>
+            <span className="h-4 w-px" style={{ backgroundColor: 'var(--theme-border)' }} aria-hidden="true" />
+            <div className="text-[19px]" style={{ color: 'var(--theme-text-primary)' }}>
+              <MathBlock formula={merged.conclusion} displayMode={false} />
+            </div>
+          </div>
+
+          <span className="text-[12.5px] font-medium shrink-0" style={{ color: 'var(--theme-text-secondary)' }}>
+            {merged.referenceNote}
+          </span>
+        </motion.footer>
+      </section>
+    </SlideThemeProvider>
   );
 }

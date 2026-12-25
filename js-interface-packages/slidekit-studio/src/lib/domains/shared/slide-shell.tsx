@@ -1,15 +1,14 @@
 'use client';
 
 import {getCoreRenderer} from '@webdocs/domain-visuals/renderers';
-import type {DomainLatexMode, VisualThemeInput} from '@webdocs/domain-visuals/theme';
-import type {SlideComputeStyleId} from '../../compute/theme/theme-mapper';
-import {resolveSlideDomainTheme, useSlideDomainProgress} from './theme';
+import type {DomainLatexMode} from '@webdocs/domain-visuals/theme';
+import type {CanonicalThemeId} from '@webdocs/scene-renderer/theme';
+import {useSlideDomainTheme, useSlideDomainProgress} from './theme';
 
 export interface SlideCoreRendererShellProps {
   readonly component: string;
   readonly data: Record<string, unknown>;
-  readonly slideStyle?: SlideComputeStyleId;
-  readonly theme?: VisualThemeInput;
+  readonly theme?: CanonicalThemeId;
   readonly animateOnStep?: boolean;
   readonly step?: number;
   readonly latexMode?: DomainLatexMode;
@@ -23,7 +22,6 @@ export interface SlideCoreRendererShellProps {
 export function SlideCoreRendererShell({
   component,
   data,
-  slideStyle,
   theme,
   animateOnStep = false,
   step = 1,
@@ -31,7 +29,7 @@ export function SlideCoreRendererShell({
   className,
 }: SlideCoreRendererShellProps) {
   const progress = useSlideDomainProgress(animateOnStep, step);
-  const resolvedTheme = theme ?? resolveSlideDomainTheme(slideStyle);
+  const resolvedTheme = useSlideDomainTheme(theme);
   const resolvedLatexMode = (data.latexMode as DomainLatexMode | undefined) ?? latexMode;
   const Renderer = getCoreRenderer(component);
 

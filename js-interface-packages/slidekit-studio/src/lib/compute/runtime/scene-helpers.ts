@@ -19,14 +19,7 @@ import { sliceSceneByStep, type SceneIR } from '@webdocs/scene-renderer';
 import { getSceneLatexLabels } from 'fastcalc/ir';
 import type { LatexLabel } from 'fastcalc/types';
 import type { Table as FastTable } from 'faststats/types';
-import type { DataTableColumn, DataTableRow, PrimitiveSurface } from '../../primitives';
-import type { SlideComputeStyleId } from '../theme/theme-mapper';
-
-export const COMPUTE_STYLE_TO_SURFACE: Record<SlideComputeStyleId, PrimitiveSurface> = {
-  'academic-editorial': 'editorial',
-  'obsidian-kinetic': 'kinetic',
-  'blueprint-studio': 'blueprint',
-};
+import type { DataTableColumn, DataTableRow } from '../../primitives';
 
 export function extractInteractiveSceneMetadata(
   scene: SceneIR,

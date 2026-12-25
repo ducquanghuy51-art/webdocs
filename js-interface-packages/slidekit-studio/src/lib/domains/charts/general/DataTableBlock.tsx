@@ -3,9 +3,8 @@
 import { useEffect, useMemo } from 'react';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
+import { useSlideTheme } from '../../../core/tokens';
 import type { DataTableColumn, DataTableRow } from '../../../primitives/shared/charts/types';
-import type { PrimitiveSurface } from '../../../primitives/shared/types';
 import { formatMetricValue } from '../../../primitives/shared/charts/utils';
 
 export interface DataTableBlockProps {
@@ -23,8 +22,6 @@ export interface DataTableBlockProps {
   stepSync?: boolean;
   /** Optional explicit 1-based step override. */
   activeStep?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Compact row height variant for dense slides. Defaults to `false`. */
   compact?: boolean;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
@@ -47,7 +44,6 @@ export function DataTableBlock({
   highlightRows,
   stepSync = false,
   activeStep: activeStepProp,
-  surface = 'editorial',
   compact = false,
   morphId,
   printMode: printModeProp,
@@ -55,7 +51,7 @@ export function DataTableBlock({
 }: DataTableBlockProps) {
   const { currentStep, registerStep, isWithinDeck, printMode: contextPrintMode } = useSlideStep();
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   useEffect(() => {
     if (!stepSync || !isWithinDeck || rows.length <= 0) return;
@@ -88,42 +84,41 @@ export function DataTableBlock({
     <div
       data-testid="data-table-block"
       data-primitive="data-table-block"
-      data-surface={tokens.surface}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border overflow-hidden ${className}`}
     >
       {(title || subtitle) && (
         <div
           style={{
-            backgroundColor: tokens.panelElevatedBg,
-            borderColor: tokens.border,
+            backgroundColor: theme.colors.surfaceElevated,
+            borderColor: theme.colors.border,
           }}
           className="px-4 py-2.5 border-b flex items-baseline justify-between gap-3"
         >
           <div className="min-w-0 flex items-baseline gap-2.5">
             {title && (
               <span
-                style={{ color: tokens.inkPrimary }}
+                style={{ color: theme.colors.textPrimary }}
                 className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </span>
             )}
             {subtitle && (
-              <span style={{ color: tokens.inkMuted }} className="text-[11.5px] truncate">
+              <span style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
                 {subtitle}
               </span>
             )}
           </div>
           {stepSync && (
             <span
-              style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+              style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
               className="text-[11px] tabular-nums shrink-0"
             >
               {effectivePrintMode ? `${rows.length} dòng` : `Dòng ${effectiveStep}/${rows.length}`}
@@ -135,7 +130,7 @@ export function DataTableBlock({
       <div className="w-full overflow-x-auto">
         <table className="w-full border-collapse text-left">
           <thead>
-            <tr style={{ borderBottom: `1px solid ${tokens.borderStrong}` }}>
+            <tr style={{ borderBottom: `1px solid ${theme.colors.borderStrong}` }}>
               {columns.map((col) => {
                 const align = col.align ?? (col.numeric ? 'right' : 'left');
                 return (
@@ -144,9 +139,9 @@ export function DataTableBlock({
                     scope="col"
                     style={{
                       width: col.width,
-                      color: tokens.inkMuted,
+                      color: theme.colors.textSecondary,
                       textAlign: align,
-                      fontFamily: col.numeric ? tokens.fontMono : tokens.fontBody,
+                      fontFamily: col.numeric ? theme.fonts.mono : theme.fonts.body,
                     }}
                     className={`${
                       compact ? 'px-3.5 py-2' : 'px-4 py-2.5'
@@ -164,9 +159,9 @@ export function DataTableBlock({
               const isHighlighted = activeRowSet.has(rowIdx);
               const isEmphasis = Boolean(row.emphasis);
               const rowBg = isHighlighted
-                ? tokens.accentSoft
+                ? theme.colors.accentSoft
                 : isEmphasis
-                  ? tokens.panelElevatedBg
+                  ? theme.colors.surfaceElevated
                   : 'transparent';
               const rowOpacity = hasRowFocus && !isHighlighted ? 0.44 : 1;
 
@@ -178,7 +173,7 @@ export function DataTableBlock({
                   style={{
                     backgroundColor: rowBg,
                     borderBottom:
-                      rowIdx < rows.length - 1 ? `1px solid ${tokens.border}` : undefined,
+                      rowIdx < rows.length - 1 ? `1px solid ${theme.colors.border}` : undefined,
                     opacity: rowOpacity,
                     transition: 'opacity 180ms ease, background-color 180ms ease',
                   }}
@@ -201,11 +196,11 @@ export function DataTableBlock({
                         key={col.key}
                         style={{
                           textAlign: align,
-                          fontFamily: col.numeric ? tokens.fontMono : tokens.fontBody,
+                          fontFamily: col.numeric ? theme.fonts.mono : theme.fonts.body,
                           color:
                             isHighlighted || isEmphasis || colIdx === 0
-                              ? tokens.inkPrimary
-                              : tokens.inkSecondary,
+                              ? theme.colors.textPrimary
+                              : theme.colors.textSecondary,
                           fontWeight: isHighlighted || isEmphasis || colIdx === 0 ? 600 : 400,
                         }}
                         className={`relative ${
@@ -217,7 +212,7 @@ export function DataTableBlock({
                             <span>{formatted}</span>
                             <div
                               aria-hidden="true"
-                              style={{ backgroundColor: tokens.panelElevatedBg }}
+                              style={{ backgroundColor: theme.colors.surfaceElevated }}
                               className="w-full h-[4px] rounded-full overflow-hidden"
                             >
                               <div
@@ -225,8 +220,8 @@ export function DataTableBlock({
                                   width: `${Math.round(barRatio * 100)}%`,
                                   backgroundColor:
                                     isHighlighted || isEmphasis
-                                      ? tokens.accent
-                                      : tokens.seriesPalette[1],
+                                      ? theme.colors.accent
+                                      : theme.colors.series[1],
                                   opacity: isHighlighted || isEmphasis ? 1 : 0.65,
                                 }}
                                 className="h-full rounded-full"

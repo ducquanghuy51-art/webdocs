@@ -3,9 +3,9 @@
 import { useEffect, useMemo } from 'react';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
+import { resolveSyntaxColor, type ThemeColors } from '@webdocs/scene-renderer/theme';
+import { useSlideTheme } from '../../../core/tokens';
 import type { CodeDiffLine } from '../../../primitives/code/types';
-import type { PrimitiveSurface, PrimitiveSyntaxPalette } from '../../../primitives/shared/types';
 import { computeCodeDiffLines, tokenizeCodeLine } from '../../../primitives/code/utils';
 
 export type DiffCodeMode = 'unified' | 'split';
@@ -29,8 +29,6 @@ export interface DiffCodeBlockProps {
   afterLabel?: string;
   /** Starting 1-based line number. Defaults to `1`. */
   startLine?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'kinetic'`. */
-  surface?: PrimitiveSurface;
   /** Enables pure-TS syntax token coloring inside diff rows. Defaults to `true`. */
   syntaxHighlight?: boolean;
   /** Shows clean unboxed `+added / -removed` counts in header. Defaults to `true`. */
@@ -50,16 +48,16 @@ export interface DiffCodeBlockProps {
 function renderSyntaxTokens(
   text: string,
   language: string | undefined,
-  palette: PrimitiveSyntaxPalette | null,
+  colors: ThemeColors | null,
 ) {
-  if (!palette) return text || ' ';
+  if (!colors) return text || ' ';
   const tokens = tokenizeCodeLine(text, language);
   if (tokens.length === 0) return ' ';
   return tokens.map((tok, idx) => (
     <span
       key={idx}
       style={{
-        color: palette[tok.type] ?? palette.plain,
+        color: resolveSyntaxColor(colors, tok.type),
         fontStyle: tok.type === 'comment' ? 'italic' : undefined,
         fontWeight: tok.type === 'keyword' ? 600 : undefined,
       }}
@@ -124,7 +122,6 @@ export function DiffCodeBlock({
   beforeLabel = 'Trước',
   afterLabel = 'Sau',
   startLine = 1,
-  surface = 'kinetic',
   syntaxHighlight = true,
   showStats = true,
   stepSync = false,
@@ -135,8 +132,8 @@ export function DiffCodeBlock({
 }: DiffCodeBlockProps) {
   const { currentStep, registerStep, isWithinDeck, printMode: contextPrintMode } = useSlideStep();
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
-  const tokens = getEffectivePrimitiveTokens(surface, 'kinetic');
-  const syntaxPalette = syntaxHighlight ? tokens.syntax : null;
+  const theme = useSlideTheme();
+  const syntaxColors = syntaxHighlight ? theme.colors : null;
 
   useEffect(() => {
     if (!stepSync || !isWithinDeck) return;
@@ -183,36 +180,35 @@ export function DiffCodeBlock({
     <div
       data-testid="diff-code-block"
       data-primitive="diff-code-block"
-      data-surface={tokens.surface}
       data-diff-mode={mode}
       data-added-count={diffSummary.addedCount}
       data-removed-count={diffSummary.removedCount}
       style={{
-        backgroundColor: tokens.codeBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontMono,
+        backgroundColor: theme.colors.codeBackground,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.mono,
       }}
       className={`w-full border overflow-hidden ${className}`}
     >
       {(filename || language || showStats) && (
         <div
           style={{
-            backgroundColor: tokens.codeHeaderBg,
-            borderColor: tokens.border,
-            color: tokens.inkSecondary,
+            backgroundColor: theme.colors.surfaceElevated,
+            borderColor: theme.colors.border,
+            color: theme.colors.textSecondary,
           }}
           className="px-4 py-2 border-b flex items-center justify-between gap-4 text-[12px]"
         >
           <div className="flex items-center gap-2.5 min-w-0">
             {filename && (
-              <span style={{ color: tokens.inkPrimary }} className="font-medium truncate">
+              <span style={{ color: theme.colors.textPrimary }} className="font-medium truncate">
                 {filename}
               </span>
             )}
             {language && (
-              <span style={{ color: tokens.inkMuted }} className="text-[11px] shrink-0">
+              <span style={{ color: theme.colors.textSecondary }} className="text-[11px] shrink-0">
                 {language}
               </span>
             )}
@@ -220,10 +216,10 @@ export function DiffCodeBlock({
 
           {showStats && (
             <div className="flex items-center gap-3 text-[11.5px] tabular-nums shrink-0">
-              <span style={{ color: tokens.positive }} className="font-semibold">
+              <span style={{ color: theme.colors.tones.success.ink }} className="font-semibold">
                 +{diffSummary.addedCount}
               </span>
-              <span style={{ color: tokens.negative }} className="font-semibold">
+              <span style={{ color: theme.colors.tones.danger.ink }} className="font-semibold">
                 -{diffSummary.removedCount}
               </span>
             </div>
@@ -237,17 +233,17 @@ export function DiffCodeBlock({
             {diffSummary.lines.map((row, idx) => {
               const bg =
                 row.kind === 'added'
-                  ? tokens.positiveSoft
+                  ? theme.colors.tones.success.soft
                   : row.kind === 'removed'
-                    ? tokens.negativeSoft
+                    ? theme.colors.tones.danger.soft
                     : 'transparent';
               const marker = row.kind === 'added' ? '+' : row.kind === 'removed' ? '-' : ' ';
               const markerColor =
                 row.kind === 'added'
-                  ? tokens.positive
+                  ? theme.colors.tones.success.ink
                   : row.kind === 'removed'
-                    ? tokens.negative
-                    : tokens.inkMuted;
+                    ? theme.colors.tones.danger.ink
+                    : theme.colors.textSecondary;
 
               return (
                 <div
@@ -261,15 +257,15 @@ export function DiffCodeBlock({
                 >
                   <span
                     aria-hidden="true"
-                    style={{ color: tokens.inkMuted }}
-                    className="w-[3ch] pr-2 text-right tabular-nums select-none shrink-0 opacity-65"
+                    style={{ color: theme.colors.textSecondary }}
+                    className="w-[3ch] pr-2 text-right tabular-nums select-none shrink-0"
                   >
                     {row.oldLineNumber ?? ''}
                   </span>
                   <span
                     aria-hidden="true"
-                    style={{ color: tokens.inkMuted }}
-                    className="w-[3ch] pr-2.5 text-right tabular-nums select-none shrink-0 opacity-65"
+                    style={{ color: theme.colors.textSecondary }}
+                    className="w-[3ch] pr-2.5 text-right tabular-nums select-none shrink-0"
                   >
                     {row.newLineNumber ?? ''}
                   </span>
@@ -287,7 +283,7 @@ export function DiffCodeBlock({
                     {marker}
                   </span>
                   <span className="whitespace-pre flex-1">
-                    {renderSyntaxTokens(row.text, language, syntaxPalette)}
+                    {renderSyntaxTokens(row.text, language, syntaxColors)}
                   </span>
                 </div>
               );
@@ -295,14 +291,14 @@ export function DiffCodeBlock({
           </code>
         </pre>
       ) : (
-        <div className="grid grid-cols-2 divide-x text-[12.5px] leading-[1.62]" style={{ borderColor: tokens.border }}>
+        <div className="grid grid-cols-2 divide-x text-[12.5px] leading-[1.62]" style={{ borderColor: theme.colors.border }}>
           {/* Before column */}
           <div className="min-w-0">
             <div
               style={{
-                backgroundColor: tokens.panelElevatedBg,
-                borderColor: tokens.border,
-                color: tokens.inkMuted,
+                backgroundColor: theme.colors.surfaceElevated,
+                borderColor: theme.colors.border,
+                color: theme.colors.textSecondary,
               }}
               className="px-3.5 py-1.5 border-b text-[11px] font-medium"
             >
@@ -318,27 +314,27 @@ export function DiffCodeBlock({
                       key={idx}
                       data-diff-kind={row?.kind ?? 'empty'}
                       style={{
-                        backgroundColor: isRemoved ? tokens.negativeSoft : 'transparent',
+                        backgroundColor: isRemoved ? theme.colors.tones.danger.soft : 'transparent',
                         opacity: row ? getRowOpacity(row.kind) : 0.35,
                       }}
                       className="flex items-start px-3 transition-opacity duration-200"
                     >
                       <span
                         aria-hidden="true"
-                        style={{ color: tokens.inkMuted }}
-                        className="w-[3ch] pr-2 text-right tabular-nums select-none shrink-0 opacity-65"
+                        style={{ color: theme.colors.textSecondary }}
+                        className="w-[3ch] pr-2 text-right tabular-nums select-none shrink-0"
                       >
                         {row?.oldLineNumber ?? ''}
                       </span>
                       <span
                         aria-hidden="true"
-                        style={{ color: isRemoved ? tokens.negative : tokens.inkMuted }}
+                        style={{ color: isRemoved ? theme.colors.tones.danger.ink : theme.colors.textSecondary }}
                         className="w-[2ch] font-bold select-none shrink-0"
                       >
                         {isRemoved ? '-' : ' '}
                       </span>
                       <span className="whitespace-pre flex-1">
-                        {row ? renderSyntaxTokens(row.text, language, syntaxPalette) : ' '}
+                        {row ? renderSyntaxTokens(row.text, language, syntaxColors) : ' '}
                       </span>
                     </div>
                   );
@@ -348,12 +344,12 @@ export function DiffCodeBlock({
           </div>
 
           {/* After column */}
-          <div className="min-w-0" style={{ borderColor: tokens.border }}>
+          <div className="min-w-0" style={{ borderColor: theme.colors.border }}>
             <div
               style={{
-                backgroundColor: tokens.panelElevatedBg,
-                borderColor: tokens.border,
-                color: tokens.inkMuted,
+                backgroundColor: theme.colors.surfaceElevated,
+                borderColor: theme.colors.border,
+                color: theme.colors.textSecondary,
               }}
               className="px-3.5 py-1.5 border-b text-[11px] font-medium"
             >
@@ -369,27 +365,27 @@ export function DiffCodeBlock({
                       key={idx}
                       data-diff-kind={row?.kind ?? 'empty'}
                       style={{
-                        backgroundColor: isAdded ? tokens.positiveSoft : 'transparent',
+                        backgroundColor: isAdded ? theme.colors.tones.success.soft : 'transparent',
                         opacity: row ? getRowOpacity(row.kind) : 0.35,
                       }}
                       className="flex items-start px-3 transition-opacity duration-200"
                     >
                       <span
                         aria-hidden="true"
-                        style={{ color: tokens.inkMuted }}
-                        className="w-[3ch] pr-2 text-right tabular-nums select-none shrink-0 opacity-65"
+                        style={{ color: theme.colors.textSecondary }}
+                        className="w-[3ch] pr-2 text-right tabular-nums select-none shrink-0"
                       >
                         {row?.newLineNumber ?? ''}
                       </span>
                       <span
                         aria-hidden="true"
-                        style={{ color: isAdded ? tokens.positive : tokens.inkMuted }}
+                        style={{ color: isAdded ? theme.colors.tones.success.ink : theme.colors.textSecondary }}
                         className="w-[2ch] font-bold select-none shrink-0"
                       >
                         {isAdded ? '+' : ' '}
                       </span>
                       <span className="whitespace-pre flex-1">
-                        {row ? renderSyntaxTokens(row.text, language, syntaxPalette) : ' '}
+                        {row ? renderSyntaxTokens(row.text, language, syntaxColors) : ' '}
                       </span>
                     </div>
                   );

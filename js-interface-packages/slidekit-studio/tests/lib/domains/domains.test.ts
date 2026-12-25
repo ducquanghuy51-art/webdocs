@@ -6,7 +6,6 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { resolveVisualTokens } from '@webdocs/domain-visuals/theme';
 import {
-  resolveSlideDomainTheme,
   SlideVariationTable,
   SlideSignTable,
   SlideNumberLine,
@@ -34,21 +33,14 @@ import {
   SlideBarChart,
   SlideLineChart,
 } from '../../../src/lib/domains/index';
-import type { SlideComputeStyleId } from '../../../src/lib/compute/theme/theme-mapper';
+import { CANONICAL_THEME_IDS } from '../../../src/lib/core/tokens';
 
-const STYLES: readonly SlideComputeStyleId[] = [
-  'academic-editorial',
-  'obsidian-kinetic',
-  'blueprint-studio',
-];
-
-test('resolveSlideDomainTheme maps all 3 slide styles to WCAG AA compliant visual tokens', () => {
-  for (const style of STYLES) {
-    const themeInput = resolveSlideDomainTheme(style);
-    const tokens = resolveVisualTokens(themeInput);
+test('all 4 slide themes give WCAG AA compliant visual tokens', () => {
+  for (const theme of CANONICAL_THEME_IDS) {
+    const tokens = resolveVisualTokens(theme);
     assert.ok(
       tokens.passesWcagAa && tokens.contrastRatio >= 4.5,
-      `Slide style ${style} (${themeInput}) failed WCAG AA: ${tokens.contrastRatio}`,
+      `Theme ${theme} failed WCAG AA: ${tokens.contrastRatio}`,
     );
   }
 });

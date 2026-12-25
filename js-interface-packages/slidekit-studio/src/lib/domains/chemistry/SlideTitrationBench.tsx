@@ -6,7 +6,7 @@ import {
   type TitrationBenchViewProps as BaseTitrationBenchViewProps,
 } from '@webdocs/domain-visuals/chemistry';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideTitrationBenchProps = Omit<BaseTitrationBenchViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideTitrationBench: React.FC<SlideTitrationBenchProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseTitrationBenchView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

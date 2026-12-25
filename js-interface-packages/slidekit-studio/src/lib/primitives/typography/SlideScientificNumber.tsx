@@ -6,8 +6,7 @@ import {
   buildScientificLatex,
   type ScientificNumberMode,
 } from '@webdocs/domain-visuals/typography';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface } from '../shared/types';
+import { useSlideTheme } from '../../core/tokens';
 import { renderKatexToHtml } from '../shared/utils';
 
 export type SlideScientificNumberProps = {
@@ -19,7 +18,6 @@ export type SlideScientificNumberProps = {
   rangeEnd?: number;
   unit?: string;
   label?: string;
-  surface?: PrimitiveSurface;
   className?: string;
   style?: React.CSSProperties;
 };
@@ -36,11 +34,10 @@ export const SlideScientificNumber: React.FC<SlideScientificNumberProps> = ({
   rangeEnd,
   unit,
   label,
-  surface = 'inherit',
   className,
   style,
 }) => {
-  const tokensCss = getEffectivePrimitiveTokens(surface);
+  const theme = useSlideTheme();
   const latex = useMemo(
     () =>
       buildScientificLatex({
@@ -64,17 +61,17 @@ export const SlideScientificNumber: React.FC<SlideScientificNumberProps> = ({
         alignItems: 'baseline',
         gap: '0.4em',
         fontVariantNumeric: 'tabular-nums',
-        color: tokensCss.inkPrimary,
+        color: theme.colors.textPrimary,
         ...style,
       }}
     >
       {label ? (
-        <span style={{ color: tokensCss.inkMuted, fontWeight: 500 }}>
+        <span style={{ color: theme.colors.textSecondary, fontWeight: 500 }}>
           {label.normalize('NFC')}:
         </span>
       ) : null}
       <span
-        dangerouslySetInnerHTML={{ __html: renderKatexToHtml(latex, false) }}
+        dangerouslySetInnerHTML={{ __html: renderKatexToHtml(latex, false).html }}
       />
     </span>
   );

@@ -6,7 +6,7 @@ import {
   type ProbabilityTreeViewProps as BaseProbabilityTreeViewProps,
 } from '@webdocs/domain-visuals/math';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -15,15 +15,16 @@ export type SlideProbabilityTreeProps = Omit<BaseProbabilityTreeViewProps, 'them
   SlideDomainBaseProps;
 
 export const SlideProbabilityTree: React.FC<SlideProbabilityTreeProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseProbabilityTreeView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

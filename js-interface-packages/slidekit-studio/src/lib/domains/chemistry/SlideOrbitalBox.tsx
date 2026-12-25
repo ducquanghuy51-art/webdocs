@@ -6,7 +6,7 @@ import {
   type OrbitalBoxViewProps as BaseOrbitalBoxViewProps,
 } from '@webdocs/domain-visuals/chemistry';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideOrbitalBoxProps = Omit<BaseOrbitalBoxViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideOrbitalBox: React.FC<SlideOrbitalBoxProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseOrbitalBoxView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

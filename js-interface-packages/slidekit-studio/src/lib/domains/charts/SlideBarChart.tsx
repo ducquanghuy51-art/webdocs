@@ -6,7 +6,7 @@ import {
   type BarChartViewProps as BaseBarChartViewProps,
 } from '@webdocs/domain-visuals/charts';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideBarChartProps = Omit<BaseBarChartViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideBarChart: React.FC<SlideBarChartProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseBarChartView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

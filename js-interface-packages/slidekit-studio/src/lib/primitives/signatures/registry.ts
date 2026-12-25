@@ -14,7 +14,6 @@ export const marginaliaLayoutEntry: PrimitiveRegistryEntry<any> = {
   title: 'Tufte Marginalia Layout',
   category: 'signature',
   origin: 'signature',
-  recommendedSurfaces: ['editorial', 'blueprint'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -23,7 +22,6 @@ export const marginaliaLayoutEntry: PrimitiveRegistryEntry<any> = {
   defaultProps: {
     title: 'Nguyên tắc Tối đa hóa Tỷ lệ Dữ liệu–Mực',
     marginHeader: 'Chú giải lề',
-    surface: 'editorial',
     stepSync: true,
     rows: [
       {
@@ -44,9 +42,7 @@ export const marginaliaLayoutEntry: PrimitiveRegistryEntry<any> = {
     ],
   } satisfies MarginaliaLayoutProps,
   buildJsxSnippet: (props: MarginaliaLayoutProps) =>
-    `<MarginaliaLayout\n  title="${escapeJsxString(props.title ?? '')}"\n  surface="${
-      props.surface ?? 'editorial'
-    }"\n  rows={${JSON.stringify(props.rows, null, 2)}}\n/>`,
+    `<MarginaliaLayout\n  title="${escapeJsxString(props.title ?? '')}"\n  rows={${JSON.stringify(props.rows, null, 2)}}\n/>`,
   buildMdxSnippet: (props: MarginaliaLayoutProps) =>
     `<MarginaliaLayout title="${escapeJsxString(props.title ?? '')}" rows={${JSON.stringify(
       props.rows,
@@ -59,7 +55,6 @@ export const bentoShowcaseGridEntry: PrimitiveRegistryEntry<any> = {
   title: 'Keynote Bento Showcase',
   category: 'signature',
   origin: 'signature',
-  recommendedSurfaces: ['kinetic', 'editorial', 'blueprint'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -67,7 +62,6 @@ export const bentoShowcaseGridEntry: PrimitiveRegistryEntry<any> = {
   tags: ['bento', 'grid', 'keynote', 'kinetic', 'showcase', 'signature'],
   defaultProps: {
     preset: 'hero-left',
-    surface: 'kinetic',
     stepSync: true,
     items: [
       {
@@ -95,9 +89,7 @@ export const bentoShowcaseGridEntry: PrimitiveRegistryEntry<any> = {
     ],
   } satisfies BentoShowcaseGridProps,
   buildJsxSnippet: (props: BentoShowcaseGridProps) =>
-    `<BentoShowcaseGrid\n  preset="${props.preset ?? 'hero-left'}"\n  surface="${
-      props.surface ?? 'kinetic'
-    }"\n  items={${JSON.stringify(props.items, null, 2)}}\n/>`,
+    `<BentoShowcaseGrid\n  preset="${props.preset ?? 'hero-left'}"\n  items={${JSON.stringify(props.items, null, 2)}}\n/>`,
   buildMdxSnippet: (props: BentoShowcaseGridProps) =>
     `<BentoShowcaseGrid preset="${props.preset ?? 'hero-left'}" items={${JSON.stringify(
       props.items,
@@ -110,7 +102,6 @@ export const architectureNodeCanvasEntry: PrimitiveRegistryEntry<any> = {
   title: 'Precision System DAG Canvas',
   category: 'signature',
   origin: 'signature',
-  recommendedSurfaces: ['blueprint', 'kinetic', 'editorial'],
   supportsStepSync: true,
   supportsMotionLineDraw: true,
   supportsMagicMove: true,
@@ -120,7 +111,6 @@ export const architectureNodeCanvasEntry: PrimitiveRegistryEntry<any> = {
     title: 'Kiến trúc Xử lý Suy luận Phân tán',
     subtitle: 'Tự động định tuyến bus vuông góc & xung tín hiệu thời gian thực',
     layerLabels: ['Client', 'Edge', 'Compute', 'Storage'],
-    surface: 'blueprint',
     stepSync: true,
     nodes: [
       { id: 'web', label: 'Slide Studio', subtitle: 'React 19', layer: 0 },
@@ -138,9 +128,7 @@ export const architectureNodeCanvasEntry: PrimitiveRegistryEntry<any> = {
     ],
   } satisfies ArchitectureNodeCanvasProps,
   buildJsxSnippet: (props: ArchitectureNodeCanvasProps) =>
-    `<ArchitectureNodeCanvas\n  title="${escapeJsxString(props.title ?? '')}"\n  surface="${
-      props.surface ?? 'blueprint'
-    }"\n  nodes={${JSON.stringify(props.nodes, null, 2)}}\n  edges={${JSON.stringify(
+    `<ArchitectureNodeCanvas\n  title="${escapeJsxString(props.title ?? '')}"\n  nodes={${JSON.stringify(props.nodes, null, 2)}}\n  edges={${JSON.stringify(
       props.edges,
       null,
       2,
@@ -157,7 +145,6 @@ export const liveFormulaInspectorEntry: PrimitiveRegistryEntry<any> = {
   title: 'Interactive Formula Dissector',
   category: 'signature',
   origin: 'signature',
-  recommendedSurfaces: ['editorial', 'kinetic', 'blueprint'],
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
@@ -166,7 +153,6 @@ export const liveFormulaInspectorEntry: PrimitiveRegistryEntry<any> = {
   defaultProps: {
     title: 'Cơ chế Scaled Dot-Product Attention',
     equationTag: 'Vaswani et al., Eq. (1)',
-    surface: 'editorial',
     stepSync: true,
     parts: [
       { latex: String.raw`\text{Attention}(Q,K,V) = ` },
@@ -208,7 +194,7 @@ export const liveFormulaInspectorEntry: PrimitiveRegistryEntry<any> = {
   buildJsxSnippet: (props: LiveFormulaInspectorProps) =>
     `<LiveFormulaInspector\n  title="${escapeJsxString(props.title ?? '')}"\n  equationTag="${escapeJsxString(
       props.equationTag ?? '',
-    )}"\n  surface="${props.surface ?? 'editorial'}"\n  parts={${JSON.stringify(
+    )}"\n  parts={${JSON.stringify(
       props.parts,
       null,
       2,

@@ -5,8 +5,8 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { computeContiguousLineRanges } from '../../core/animation/paths';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { PRIMITIVE_SURFACE_TOKENS, resolvePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface, PrimitiveSyntaxPalette } from '../shared/types';
+import { resolveSyntaxColor } from '@webdocs/scene-renderer/theme';
+import { useSlideTheme } from '../../core/tokens';
 import { resolveStepHighlightLines, tokenizeCodeLine, type LineHighlightSpec } from './utils';
 
 export interface CodeBlockProps {
@@ -23,17 +23,13 @@ export interface CodeBlockProps {
    * Automatically registers the maximum step order with StepContext when inside SlideDeck.
    */
   stepHighlightMap?: Record<number, LineHighlightSpec>;
-  /** Enables pure-TS syntax token highlighting. Defaults to `true` when `surface` is set, or explicit `true`. */
+  /** Enables pure-TS syntax token highlighting. Defaults to `true`. */
   syntaxHighlight?: boolean;
-  /** Syntax color scheme when `surface="inherit"` and `syntaxHighlight={true}`. Defaults to `'dark'`. */
-  syntaxTheme?: 'dark' | 'light';
-  /** Optional surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'inherit'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move shared-element identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Enables the smooth spring-gliding `code-line-spotlight` bar across active line ranges. Defaults to `true`. */
   enableSpotlight?: boolean;
-  /** Accent color for the gliding spotlight rail. Defaults to surface accent or `'#38BDF8'`. */
+  /** Accent color for the gliding spotlight rail. Defaults to the theme accent. */
   spotlightAccentColor?: string;
   /** Shows tabular 1-based line numbers. Defaults to `true`. */
   showLineNumbers?: boolean;
@@ -51,13 +47,6 @@ export interface CodeBlockProps {
   highlightLineClassName?: string;
 }
 
-function getTokenColor(
-  type: ReturnType<typeof tokenizeCodeLine>[number]['type'],
-  palette: PrimitiveSyntaxPalette,
-): string {
-  return palette[type] ?? palette.plain;
-}
-
 /**
  * Style-neutral source code primitive with pure-TS syntax highlighting, tabular line numbers,
  * line-range highlighting, smooth spring-gliding `code-line-spotlight`, and StepContext sync.
@@ -68,9 +57,7 @@ export function CodeBlock({
   filename,
   highlightLines,
   stepHighlightMap,
-  syntaxHighlight,
-  syntaxTheme = 'dark',
-  surface = 'inherit',
+  syntaxHighlight = true,
   morphId,
   enableSpotlight = true,
   spotlightAccentColor,
@@ -86,17 +73,9 @@ export function CodeBlock({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
 
-  const tokens = resolvePrimitiveTokens(surface);
-  const enableSyntax = syntaxHighlight ?? Boolean(tokens);
-  const syntaxPalette = useMemo<PrimitiveSyntaxPalette | null>(() => {
-    if (!enableSyntax) return null;
-    if (tokens) return tokens.syntax;
-    return syntaxTheme === 'light'
-      ? PRIMITIVE_SURFACE_TOKENS.editorial.syntax
-      : PRIMITIVE_SURFACE_TOKENS.kinetic.syntax;
-  }, [enableSyntax, syntaxTheme, tokens]);
+  const theme = useSlideTheme();
 
-  const resolvedAccent = spotlightAccentColor ?? tokens?.accent ?? '#38BDF8';
+  const resolvedAccent = spotlightAccentColor ?? theme.colors.accent;
 
   const maxStepInMap = useMemo(() => {
     if (!stepHighlightMap) return 0;
@@ -118,9 +97,9 @@ export function CodeBlock({
   const lines = useMemo(() => code.replace(/\r\n?/g, '\n').split('\n'), [code]);
 
   const tokenizedLines = useMemo(() => {
-    if (!syntaxPalette) return null;
+    if (!syntaxHighlight) return null;
     return lines.map((lineText) => tokenizeCodeLine(lineText, language));
-  }, [lines, language, syntaxPalette]);
+  }, [lines, language, syntaxHighlight]);
 
   const activeLines = useMemo(
     () =>
@@ -146,45 +125,38 @@ export function CodeBlock({
   const hasHighlights = activeLines.size > 0;
   const lineNumberWidth = String(startLine + lines.length - 1).length;
 
-  const containerStyle = tokens
-    ? {
-        backgroundColor: tokens.codeBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontMono,
-      }
-    : undefined;
+  const containerStyle = {
+    backgroundColor: theme.colors.codeBackground,
+    borderColor: theme.colors.border,
+    color: theme.colors.textPrimary,
+    borderRadius: `${theme.radius.md}px`,
+    fontFamily: theme.fonts.mono,
+  };
 
-  const headerStyle = tokens
-    ? {
-        backgroundColor: tokens.codeHeaderBg,
-        borderColor: tokens.border,
-        color: tokens.inkSecondary,
-      }
-    : undefined;
+  const headerStyle = {
+    backgroundColor: theme.colors.surfaceElevated,
+    borderColor: theme.colors.border,
+    color: theme.colors.textSecondary,
+  };
 
   const content = (
     <div
       data-testid="code-block"
       data-primitive="code-block"
-      data-surface={surface}
-      data-syntax-highlight={enableSyntax ? 'true' : 'false'}
+      data-syntax-highlight={syntaxHighlight ? 'true' : 'false'}
       data-highlighted-count={activeLines.size}
       data-spotlight-enabled={showSpotlightBar ? 'true' : 'false'}
       style={containerStyle}
-      className={`w-full overflow-hidden font-mono text-[13.5px] ${tokens ? 'border' : ''} ${className}`}
+      className={`w-full overflow-hidden font-mono text-[13.5px] border ${className}`}
     >
       {(filename || language) && (
         <div
           style={headerStyle}
-          className={`flex items-center justify-between px-4 py-2 text-[12px] border-b ${
-            tokens ? '' : 'border-current/10'
-          } ${headerClassName}`}
+          className={`flex items-center justify-between px-4 py-2 text-[12px] border-b ${headerClassName}`}
         >
           <span className="font-medium truncate">{filename ?? ''}</span>
           {language && (
-            <span className="opacity-65 tracking-[0.04em] text-[11px] shrink-0">
+            <span className="tracking-[0.04em] text-[11px] shrink-0">
               {language}
             </span>
           )}
@@ -240,46 +212,41 @@ export function CodeBlock({
                 key={lineNumber}
                 data-line-number={lineNumber}
                 data-highlighted={isHighlighted ? 'true' : 'false'}
-                className={`relative z-10 flex items-start px-4 transition-opacity duration-200 ${
+                className={`relative z-10 flex items-start px-4 ${
                   isHighlighted && !isInPrimaryBand
-                    ? highlightLineClassName || (tokens ? '' : 'bg-sky-500/15')
+                    ? highlightLineClassName
                     : isHighlighted && highlightLineClassName
                       ? highlightLineClassName
                       : ''
-                } ${isDimmed ? 'opacity-40' : 'opacity-100'}`}
-                style={
-                  isHighlighted && !isInPrimaryBand && tokens && !highlightLineClassName
-                    ? { backgroundColor: tokens.accentSoft }
-                    : undefined
-                }
+                }`}
+                style={{
+                  // Dòng ngoài vùng chú ý về một màu chữ phụ, không hạ độ mờ để vẫn đọc được.
+                  color: isDimmed ? theme.colors.textSecondary : undefined,
+                  backgroundColor:
+                    isHighlighted && !isInPrimaryBand && !highlightLineClassName
+                      ? theme.colors.accentSoft
+                      : undefined,
+                }}
               >
                 {showLineNumbers && (
                   <span
                     aria-hidden="true"
                     style={{
                       minWidth: `${Math.max(2, lineNumberWidth) + 1}ch`,
-                      color: tokens ? (isHighlighted ? tokens.inkPrimary : tokens.inkMuted) : undefined,
+                      color: isHighlighted ? theme.colors.textPrimary : theme.colors.textSecondary,
                     }}
-                    className={`select-none pr-4 text-right tabular-nums shrink-0 ${
-                      tokens
-                        ? isHighlighted
-                          ? 'font-semibold'
-                          : 'opacity-75'
-                        : isHighlighted
-                          ? 'opacity-95 font-semibold'
-                          : 'opacity-40'
-                    }`}
+                    className={`select-none pr-4 text-right tabular-nums shrink-0 ${isHighlighted ? 'font-semibold' : ''}`}
                   >
                     {lineNumber}
                   </span>
                 )}
                 <span className="whitespace-pre flex-1">
-                  {rowTokens && syntaxPalette && rowTokens.length > 0
+                  {rowTokens && syntaxHighlight && rowTokens.length > 0
                     ? rowTokens.map((tok, tokIdx) => (
                         <span
                           key={tokIdx}
                           style={{
-                            color: getTokenColor(tok.type, syntaxPalette),
+                            color: isDimmed ? undefined : resolveSyntaxColor(theme.colors, tok.type),
                             fontStyle: tok.type === 'comment' ? 'italic' : undefined,
                             fontWeight: tok.type === 'keyword' ? 600 : undefined,
                           }}

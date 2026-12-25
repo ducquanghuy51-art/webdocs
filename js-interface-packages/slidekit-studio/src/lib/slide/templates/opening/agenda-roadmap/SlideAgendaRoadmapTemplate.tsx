@@ -3,8 +3,8 @@
 import type { CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import type { AgendaItem } from '../../../../core/types';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
@@ -74,8 +74,8 @@ export function buildSlideAgendaRoadmapJsx(props: SlideAgendaRoadmapTemplateProp
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function SlideAgendaRoadmapTemplate(props: SlideAgendaRoadmapTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReducedMotion = useReducedMotion();
 
   const kicker = props.kicker ?? slideAgendaRoadmapSampleProps.kicker;
@@ -88,116 +88,119 @@ export function SlideAgendaRoadmapTemplate(props: SlideAgendaRoadmapTemplateProp
 
   const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={`Slide lộ trình bài học: ${title}`}
-      style={{
-        ...cssVars,
-        backgroundColor: 'var(--slide-bg)',
-        color: 'var(--slide-text)',
-      }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[48px] pb-[38px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <div
-        className="absolute top-0 left-0 right-0 h-[3px]"
-        style={{ backgroundColor: 'var(--slide-accent)' }}
-        aria-hidden="true"
-      />
-
-      <div className="flex-1 min-h-0 grid grid-cols-12 gap-12 items-center">
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.32, ease: EASE }}
-          className="col-span-5 flex flex-col justify-between h-full py-2"
-        >
-          <div>
-            <p className="text-[12.5px] font-medium" style={{ color: 'var(--slide-accent)' }}>
-              {kicker}
-            </p>
-            <h1
-              className={`mt-3 ${isEditorial ? 'font-serif' : 'font-sans'} text-[44px] leading-[1.12] font-semibold tracking-[-0.02em] [text-wrap:balance]`}
-              style={{ color: 'var(--slide-text)' }}
-            >
-              {title}
-            </h1>
-            <p className="mt-5 text-[16.5px] leading-[1.6]" style={{ color: 'var(--slide-muted)' }}>
-              {subtitle}
-            </p>
-          </div>
-
-          <div className="pt-6 border-t space-y-1.5" style={{ borderColor: 'var(--slide-border)' }}>
-            <span
-              className="block font-mono text-[13px] font-semibold tabular-nums"
-              style={{ color: 'var(--slide-text)' }}
-            >
-              {totalDuration}
-            </span>
-            <span className="block text-[13px]" style={{ color: 'var(--slide-muted)' }}>
-              {visible.length} chặng nội dung tuần tự
-            </span>
-          </div>
-        </motion.div>
-
-        <div
-          className="col-span-7 flex flex-col divide-y border-y"
-          style={{ borderColor: 'var(--slide-border)' }}
-        >
-          {visible.map((item, idx) => (
-            <motion.article
-              key={item.id || idx}
-              initial={prefersReducedMotion ? false : { opacity: 0, x: 10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{
-                duration: 0.28,
-                delay: prefersReducedMotion ? 0 : 0.05 + idx * 0.05,
-                ease: EASE,
-              }}
-              className="py-5 flex items-start gap-6"
-              style={{ borderColor: 'var(--slide-border)' }}
-            >
-              <span
-                className={`${isEditorial ? 'font-serif' : 'font-mono'} text-[32px] leading-none font-semibold tabular-nums w-12 shrink-0 pt-0.5`}
-                style={{ color: 'var(--slide-accent)' }}
-              >
-                {item.index}
-              </span>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h2
-                    className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[21px] leading-[1.26] font-semibold`}
-                    style={{ color: 'var(--slide-text)' }}
-                  >
-                    {item.title}
-                  </h2>
-                  <span
-                    className="font-mono text-[13px] font-medium tabular-nums shrink-0"
-                    style={{ color: 'var(--slide-muted)' }}
-                  >
-                    {item.duration}
-                  </span>
-                </div>
-                <p className="mt-1.5 text-[14.5px] leading-[1.52]" style={{ color: 'var(--slide-muted)' }}>
-                  {item.description}
-                </p>
-              </div>
-            </motion.article>
-          ))}
-        </div>
-      </div>
-
-      <footer
-        className="pt-3 border-t flex items-center justify-between text-[12.5px]"
-        style={{ borderColor: 'var(--slide-border)', color: 'var(--slide-muted)' }}
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={`Slide lộ trình bài học: ${title}`}
+        style={{
+          ...cssVars,
+          backgroundColor: 'var(--theme-background)',
+          color: 'var(--theme-text-primary)',
+          fontFamily: 'var(--theme-font-body)',
+        }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[48px] pb-[38px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
       >
-        <span>{footerNote}</span>
-        <span className="font-mono uppercase">{activeId} · Agenda Roadmap</span>
-      </footer>
-    </section>
+        <div
+          className="absolute top-0 left-0 right-0 h-[3px]"
+          style={{ backgroundColor: 'var(--theme-accent)' }}
+          aria-hidden="true"
+        />
+
+        <div className="flex-1 min-h-0 grid grid-cols-12 gap-12 items-center">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32, ease: EASE }}
+            className="col-span-5 flex flex-col justify-between h-full py-2"
+          >
+            <div>
+              <p className="text-[12.5px] font-medium" style={{ color: 'var(--theme-accent)' }}>
+                {kicker}
+              </p>
+              <h1
+                className="mt-3 font-display text-[44px] leading-[1.12] font-semibold tracking-[-0.02em] [text-wrap:balance]"
+                style={{ color: 'var(--theme-text-primary)' }}
+              >
+                {title}
+              </h1>
+              <p className="mt-5 text-[16.5px] leading-[1.6]" style={{ color: 'var(--theme-text-secondary)' }}>
+                {subtitle}
+              </p>
+            </div>
+
+            <div className="pt-6 border-t space-y-1.5" style={{ borderColor: 'var(--theme-border)' }}>
+              <span
+                className="block font-mono text-[13px] font-semibold tabular-nums"
+                style={{ color: 'var(--theme-text-primary)' }}
+              >
+                {totalDuration}
+              </span>
+              <span className="block text-[13px]" style={{ color: 'var(--theme-text-secondary)' }}>
+                {visible.length} chặng nội dung tuần tự
+              </span>
+            </div>
+          </motion.div>
+
+          <div
+            className="col-span-7 flex flex-col divide-y border-y"
+            style={{ borderColor: 'var(--theme-border)' }}
+          >
+            {visible.map((item, idx) => (
+              <motion.article
+                key={item.id || idx}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: 0.28,
+                  delay: prefersReducedMotion ? 0 : 0.05 + idx * 0.05,
+                  ease: EASE,
+                }}
+                className="py-5 flex items-start gap-6"
+                style={{ borderColor: 'var(--theme-border)' }}
+              >
+                <span
+                  className={`${isEditorial ? 'font-display' : 'font-mono'} text-[32px] leading-none font-semibold tabular-nums w-12 shrink-0 pt-0.5`}
+                  style={{ color: 'var(--theme-accent)' }}
+                >
+                  {item.index}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h2
+                      className="font-display text-[21px] leading-[1.26] font-semibold"
+                      style={{ color: 'var(--theme-text-primary)' }}
+                    >
+                      {item.title}
+                    </h2>
+                    <span
+                      className="font-mono text-[13px] font-medium tabular-nums shrink-0"
+                      style={{ color: 'var(--theme-text-secondary)' }}
+                    >
+                      {item.duration}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-[14.5px] leading-[1.52]" style={{ color: 'var(--theme-text-secondary)' }}>
+                    {item.description}
+                  </p>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+
+        <footer
+          className="pt-3 border-t flex items-center justify-between text-[12.5px]"
+          style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-secondary)' }}
+        >
+          <span>{footerNote}</span>
+          <span className="font-mono uppercase">{activeId} · Agenda Roadmap</span>
+        </footer>
+      </section>
+    </SlideThemeProvider>
   );
 }

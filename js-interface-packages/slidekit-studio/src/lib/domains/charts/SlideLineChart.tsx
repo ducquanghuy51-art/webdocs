@@ -6,7 +6,7 @@ import {
   type LineChartViewProps as BaseLineChartViewProps,
 } from '@webdocs/domain-visuals/charts';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideLineChartProps = Omit<BaseLineChartViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideLineChart: React.FC<SlideLineChartProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseLineChartView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

@@ -3,8 +3,8 @@
 import { useMemo, type CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
 import type { PhysicsForceVector, PhysicsQuantityItem } from '../../../../core/types';
 import { EquationDerivation, FootnoteReferenceBar, type DerivationEquationRow } from '../../../../primitives';
@@ -84,8 +84,8 @@ const ROLE_COLORS: Record<string, string> = {
 };
 
 export function SlidePhysicsForceDiagramTemplate(props: SlidePhysicsForceDiagramTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReduced = Boolean(useReducedMotion());
   const { printMode } = useSlideStep();
   const instant = prefersReduced || printMode;
@@ -98,166 +98,164 @@ export function SlidePhysicsForceDiagramTemplate(props: SlidePhysicsForceDiagram
     [merged.vectors],
   );
   const incline = merged.inclineAngleDeg ?? 30;
-  const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
-  const surfaceKind = activeId === 'editorial' ? 'editorial' : activeId === 'blueprint' ? 'blueprint' : 'kinetic';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={merged.title}
-      style={{ ...cssVars, backgroundColor: 'var(--slide-bg)', color: 'var(--slide-text)' }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[40px] pb-[34px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <header className="flex flex-col gap-1.5 border-b pb-3.5" style={{ borderColor: 'var(--slide-border)' }}>
-        <div className="flex items-baseline justify-between">
-          <span
-            className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em]"
-            style={{ color: 'var(--slide-accent)' }}
-          >
-            {merged.eyebrow}
-          </span>
-          <span
-            className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
-            style={{ color: 'var(--slide-muted)' }}
-          >
-            {merged.sectionCode}
-          </span>
-        </div>
-        <h1
-          className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[32px] leading-[1.16] tracking-[-0.02em] font-semibold`}
-          style={{ color: 'var(--slide-text)', textWrap: 'balance' }}
-        >
-          {merged.title}
-        </h1>
-      </header>
-
-      <div className="grid grid-cols-12 gap-7 items-center flex-1 py-4">
-        <motion.div
-          initial={instant ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: instant ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="col-span-6 border p-5 flex flex-col gap-3"
-          style={{ backgroundColor: 'var(--slide-surface)', borderColor: 'var(--slide-border)' }}
-        >
-          <div
-            className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em]"
-            style={{ color: 'var(--slide-muted)' }}
-          >
-            <span>FREE-BODY DIAGRAM</span>
-            <span className="font-semibold" style={{ color: 'var(--slide-accent)' }}>
-              SI UNITS
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={merged.title}
+        style={{ ...cssVars, backgroundColor: 'var(--theme-background)', color: 'var(--theme-text-primary)', fontFamily: 'var(--theme-font-body)' }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[40px] pb-[34px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
+      >
+        <header className="flex flex-col gap-1.5 border-b pb-3.5" style={{ borderColor: 'var(--theme-border)' }}>
+          <div className="flex items-baseline justify-between">
+            <span
+              className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em]"
+              style={{ color: 'var(--theme-accent)' }}
+            >
+              {merged.eyebrow}
+            </span>
+            <span
+              className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
+              {merged.sectionCode}
             </span>
           </div>
-
-          {props.useDomainVisual ? (
-            <SlideForceVector
-              slideStyle={ctxTheme.legacyStyle}
-              bodyLabel={merged.bodyLabel}
-              vectors={merged.vectors.map((v) => ({
-                label: v.symbol,
-                angleDeg: v.angleDeg,
-                magnitude: v.magnitude,
-              }))}
-            />
-          ) : (
-            <svg viewBox="0 0 500 340" className="w-full h-auto overflow-visible" role="img" aria-label={merged.diagramLabel}>
-              <polygon points="55,295 445,295 445,70" fill="var(--slide-bg)" stroke="var(--slide-border)" strokeWidth="1.5" />
-              <line x1="55" y1="295" x2="445" y2="70" stroke="var(--slide-muted)" strokeWidth="2.2" />
-              <text x="122" y="283" fill="var(--slide-muted)" fontSize="12" fontFamily="JetBrains Mono, monospace" fontWeight="600">
-                α = {incline}°
-              </text>
-              <g transform={`translate(${originX}, ${originY}) rotate(${-incline})`}>
-                <rect x="-36" y="-24" width="72" height="48" fill="var(--slide-surface)" stroke="var(--slide-text)" strokeWidth="2" />
-                <text x="0" y="4" textAnchor="middle" fill="var(--slide-text)" fontSize="11.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-                  {merged.bodyLabel}
-                </text>
-              </g>
-              <circle cx={originX} cy={originY} r="4" fill="var(--slide-text)" />
-              {arrows.map((arrow) => {
-                const stroke = ROLE_COLORS[arrow.colorRole] ?? '#1E40AF';
-                return (
-                  <g key={arrow.id}>
-                    <line x1={arrow.x1} y1={arrow.y1} x2={arrow.x2} y2={arrow.y2} stroke={stroke} strokeWidth="2.8" strokeLinecap="round" />
-                    <polygon points={arrow.arrowHeadPoints} fill={stroke} />
-                    <text
-                      x={arrow.labelX}
-                      y={arrow.labelY}
-                      textAnchor={arrow.textAnchor}
-                      fill={stroke}
-                      fontSize="12.5"
-                      fontWeight="700"
-                      fontFamily="JetBrains Mono, monospace"
-                    >
-                      {arrow.symbol}
-                      <tspan fill="var(--slide-muted)" fontWeight="500" fontSize="11">
-                        {' '}
-                        = {arrow.valueLabel} {arrow.unit}
-                      </tspan>
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
-          )}
-
-          <p
-            className="font-sans text-[12px] border-t pt-2"
-            style={{ borderColor: 'var(--slide-border)', color: 'var(--slide-muted)' }}
+          <h1
+            className="font-display text-[32px] leading-[1.16] tracking-[-0.02em] font-semibold"
+            style={{ color: 'var(--theme-text-primary)', textWrap: 'balance' }}
           >
-            {merged.diagramLabel}
-          </p>
-        </motion.div>
+            {merged.title}
+          </h1>
+        </header>
 
-        <motion.div
-          initial={instant ? false : { opacity: 0, x: 14 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: instant ? 0 : 0.52, delay: instant ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="col-span-6 flex flex-col gap-4"
-        >
-          <EquationDerivation
-            title={merged.equationTitle}
-            steps={merged.equations}
-            surface={surfaceKind}
-            stepSync
-            printMode={printMode}
-          />
+        <div className="grid grid-cols-12 gap-7 items-center flex-1 py-4">
+          <motion.div
+            initial={instant ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: instant ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="col-span-6 border p-5 flex flex-col gap-3"
+            style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
+          >
+            <div
+              className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em]"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
+              <span>FREE-BODY DIAGRAM</span>
+              <span className="font-semibold" style={{ color: 'var(--theme-accent)' }}>
+                SI UNITS
+              </span>
+            </div>
 
-          <div className="grid grid-cols-4 gap-2.5">
-            {merged.quantities.map((q) => (
-              <div
-                key={q.id}
-                className="border px-3 py-2.5 flex flex-col gap-0.5"
-                style={{ backgroundColor: 'var(--slide-surface)', borderColor: 'var(--slide-border)' }}
-              >
-                <div className="font-mono text-[11px] font-semibold" style={{ color: 'var(--slide-accent)' }}>
-                  {q.symbol}
-                </div>
-                <div className="flex items-baseline gap-1">
-                  <span className="font-mono text-[18px] font-bold tabular-nums" style={{ color: 'var(--slide-text)' }}>
-                    {q.value}
-                  </span>
-                  <span className="font-mono text-[11px]" style={{ color: 'var(--slide-muted)' }}>
-                    {q.unit}
-                  </span>
-                </div>
-                <div className="font-sans text-[11px] truncate" style={{ color: 'var(--slide-muted)' }}>
-                  {q.name}
-                </div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
+            {props.useDomainVisual ? (
+              <SlideForceVector
+                theme={activeId}
+                bodyLabel={merged.bodyLabel}
+                vectors={merged.vectors.map((v) => ({
+                  label: v.symbol,
+                  angleDeg: v.angleDeg,
+                  magnitude: v.magnitude,
+                }))}
+              />
+            ) : (
+              <svg viewBox="0 0 500 340" className="w-full h-auto overflow-visible" role="img" aria-label={merged.diagramLabel}>
+                <polygon points="55,295 445,295 445,70" fill="var(--theme-background)" stroke="var(--theme-border)" strokeWidth="1.5" />
+                <line x1="55" y1="295" x2="445" y2="70" stroke="var(--theme-text-secondary)" strokeWidth="2.2" />
+                <text x="122" y="283" fill="var(--theme-text-secondary)" fontSize="12" fontFamily="var(--theme-font-mono)" fontWeight="600">
+                  α = {incline}°
+                </text>
+                <g transform={`translate(${originX}, ${originY}) rotate(${-incline})`}>
+                  <rect x="-36" y="-24" width="72" height="48" fill="var(--theme-surface)" stroke="var(--theme-text-primary)" strokeWidth="2" />
+                  <text x="0" y="4" textAnchor="middle" fill="var(--theme-text-primary)" fontSize="11.5" fontFamily="var(--theme-font-mono)" fontWeight="700">
+                    {merged.bodyLabel}
+                  </text>
+                </g>
+                <circle cx={originX} cy={originY} r="4" fill="var(--theme-text-primary)" />
+                {arrows.map((arrow) => {
+                  const stroke = ROLE_COLORS[arrow.colorRole] ?? '#1E40AF';
+                  return (
+                    <g key={arrow.id}>
+                      <line x1={arrow.x1} y1={arrow.y1} x2={arrow.x2} y2={arrow.y2} stroke={stroke} strokeWidth="2.8" strokeLinecap="round" />
+                      <polygon points={arrow.arrowHeadPoints} fill={stroke} />
+                      <text
+                        x={arrow.labelX}
+                        y={arrow.labelY}
+                        textAnchor={arrow.textAnchor}
+                        fill={stroke}
+                        fontSize="12.5"
+                        fontWeight="700"
+                        fontFamily="var(--theme-font-mono)"
+                      >
+                        {arrow.symbol}
+                        <tspan fill="var(--theme-text-secondary)" fontWeight="500" fontSize="11">
+                          {' '}
+                          = {arrow.valueLabel} {arrow.unit}
+                        </tspan>
+                      </text>
+                    </g>
+                  );
+                })}
+              </svg>
+            )}
 
-      <FootnoteReferenceBar
-        surface={surfaceKind}
-        sectionTag={merged.sectionTag}
-        references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
-      />
-    </section>
+            <p
+              className="font-sans text-[12px] border-t pt-2"
+              style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-secondary)' }}
+            >
+              {merged.diagramLabel}
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={instant ? false : { opacity: 0, x: 14 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: instant ? 0 : 0.52, delay: instant ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="col-span-6 flex flex-col gap-4"
+          >
+            <EquationDerivation
+              title={merged.equationTitle}
+              steps={merged.equations}
+              stepSync
+              printMode={printMode}
+            />
+
+            <div className="grid grid-cols-4 gap-2.5">
+              {merged.quantities.map((q) => (
+                <div
+                  key={q.id}
+                  className="border px-3 py-2.5 flex flex-col gap-0.5"
+                  style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
+                >
+                  <div className="font-mono text-[11px] font-semibold" style={{ color: 'var(--theme-accent)' }}>
+                    {q.symbol}
+                  </div>
+                  <div className="flex items-baseline gap-1">
+                    <span className="font-mono text-[18px] font-bold tabular-nums" style={{ color: 'var(--theme-text-primary)' }}>
+                      {q.value}
+                    </span>
+                    <span className="font-mono text-[11px]" style={{ color: 'var(--theme-text-secondary)' }}>
+                      {q.unit}
+                    </span>
+                  </div>
+                  <div className="font-sans text-[11px] truncate" style={{ color: 'var(--theme-text-secondary)' }}>
+                    {q.name}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+
+        <FootnoteReferenceBar
+          sectionTag={merged.sectionTag}
+          references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
+        />
+      </section>
+    </SlideThemeProvider>
   );
 }

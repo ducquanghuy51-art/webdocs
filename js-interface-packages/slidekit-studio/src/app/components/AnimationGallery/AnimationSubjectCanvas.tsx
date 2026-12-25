@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import {
+  SlideThemeProvider,
   AnimationSequence,
   CodeBlock,
   DEFAULT_ANIMATION_ACCENT,
@@ -93,7 +94,7 @@ function getBackdropTokens(
 
   if (backdrop === 'blueprint-studio') {
     return {
-      rootClass: 'blueprint-grid text-slate-900',
+      rootClass: 'blueprint-grid bg-[#f4f6f9] text-slate-900',
       cardClass: 'bg-white/95 border border-slate-300 text-slate-900',
       subtleCardClass: 'bg-white/80 border border-slate-300/80 text-slate-700',
       headingClass: 'font-sans tracking-[-0.025em] text-slate-950',
@@ -128,7 +129,15 @@ function getBackdropTokens(
  * Supports all 5 Subject Sandboxes + the 4-track Keynote Build Order choreography slide
  * across all 3 SlideKit visual themes.
  */
-export function AnimationSubjectCanvas({
+export function AnimationSubjectCanvas(props: AnimationSubjectCanvasProps) {
+  return (
+    <SlideThemeProvider theme={props.backdrop === 'obsidian-kinetic' ? 'modern' : 'editorial'}>
+      <AnimationSubject {...props} />
+    </SlideThemeProvider>
+  );
+}
+
+function AnimationSubject({
   animation,
   subject,
   backdrop,
@@ -699,7 +708,7 @@ export function AnimationSubjectCanvas({
                         textAnchor="middle"
                         fill="currentColor"
                         fontSize="14"
-                        fontFamily="JetBrains Mono"
+                        className="font-mono"
                       >
                         Input X
                       </text>
@@ -726,7 +735,7 @@ export function AnimationSubjectCanvas({
                         fill="currentColor"
                         fontSize="14"
                         fontWeight="600"
-                        fontFamily="JetBrains Mono"
+                        className="font-mono"
                       >
                         Transform
                       </text>
@@ -749,7 +758,7 @@ export function AnimationSubjectCanvas({
                         textAnchor="middle"
                         fill="currentColor"
                         fontSize="14"
-                        fontFamily="JetBrains Mono"
+                        className="font-mono"
                       >
                         f(X)
                       </text>

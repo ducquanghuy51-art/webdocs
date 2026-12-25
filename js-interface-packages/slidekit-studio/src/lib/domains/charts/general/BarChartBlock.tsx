@@ -4,9 +4,8 @@ import { useEffect, useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
+import { useSlideTheme } from '../../../core/tokens';
 import type { BarChartSeries } from '../../../primitives/shared/charts/types';
-import type { PrimitiveSurface } from '../../../primitives/shared/types';
 import { computeNiceTicks, formatMetricValue } from '../../../primitives/shared/charts/utils';
 
 export interface BarChartBlockProps {
@@ -30,8 +29,6 @@ export interface BarChartBlockProps {
   highlightCategoryIndex?: number;
   /** Optional dashed reference baseline line. */
   baseline?: { value: number; label?: string };
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Connects series/category focus progression to `StepContext`. Defaults to `false`. */
   stepSync?: boolean;
   /** Optional explicit 1-based step override. */
@@ -58,7 +55,6 @@ export function BarChartBlock({
   showValues = true,
   highlightCategoryIndex,
   baseline,
-  surface = 'editorial',
   stepSync = false,
   activeStep: activeStepProp,
   morphId,
@@ -69,7 +65,7 @@ export function BarChartBlock({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   const isMultiSeries = series.length > 1;
   const stepCount = isMultiSeries ? series.length : categories.length;
@@ -118,7 +114,7 @@ export function BarChartBlock({
   const plotH = viewH - pad.top - pad.bottom;
 
   const getSeriesColor = (sIdx: number) =>
-    series[sIdx]?.color ?? tokens.seriesPalette[sIdx % tokens.seriesPalette.length];
+    series[sIdx]?.color ?? theme.colors.series[sIdx % theme.colors.series.length];
 
   const isHighlightedBar = (catIdx: number, sIdx: number): boolean => {
     if (effectivePrintMode) return true;
@@ -139,15 +135,14 @@ export function BarChartBlock({
     <div
       data-testid="bar-chart-block"
       data-primitive="bar-chart-block"
-      data-surface={tokens.surface}
       data-orientation={orientation}
       data-variant={variant}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border px-4 py-3.5 flex flex-col gap-2 ${className}`}
     >
@@ -156,14 +151,14 @@ export function BarChartBlock({
           <div className="min-w-0">
             {title && (
               <div
-                style={{ color: tokens.inkPrimary }}
+                style={{ color: theme.colors.textPrimary }}
                 className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </div>
             )}
             {subtitle && (
-              <div style={{ color: tokens.inkMuted }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
                 {subtitle}
               </div>
             )}
@@ -176,7 +171,7 @@ export function BarChartBlock({
                 return (
                   <span
                     key={s.id}
-                    style={{ color: tokens.inkSecondary, opacity: active ? 1 : 0.4 }}
+                    style={{ color: theme.colors.textSecondary, opacity: active ? 1 : 0.4 }}
                     className="inline-flex items-center gap-1.5 whitespace-nowrap"
                   >
                     <span
@@ -211,16 +206,16 @@ export function BarChartBlock({
                   y1={pad.top}
                   x2={x}
                   y2={pad.top + plotH}
-                  stroke={tick === 0 ? tokens.borderStrong : tokens.gridLine}
+                  stroke={tick === 0 ? theme.colors.borderStrong : theme.colors.grid}
                   strokeWidth={tick === 0 ? 1.2 : 1}
                 />
                 <text
                   x={x}
                   y={pad.top + plotH + 16}
                   textAnchor="middle"
-                  fill={tokens.inkMuted}
+                  fill={theme.colors.textSecondary}
                   fontSize="10.5"
-                  fontFamily="JetBrains Mono, monospace"
+                  fontFamily={theme.fonts.mono}
                 >
                   {formatMetricValue(tick, unit)}
                 </text>
@@ -236,16 +231,16 @@ export function BarChartBlock({
                 y1={y}
                 x2={pad.left + plotW}
                 y2={y}
-                stroke={tick === 0 ? tokens.borderStrong : tokens.gridLine}
+                stroke={tick === 0 ? theme.colors.borderStrong : theme.colors.grid}
                 strokeWidth={tick === 0 ? 1.2 : 1}
               />
               <text
                 x={pad.left - 8}
                 y={y + 3.5}
                 textAnchor="end"
-                fill={tokens.inkMuted}
+                fill={theme.colors.textSecondary}
                 fontSize="10.5"
-                fontFamily="JetBrains Mono, monospace"
+                fontFamily={theme.fonts.mono}
               >
                 {formatMetricValue(tick, '')}
               </text>
@@ -265,7 +260,7 @@ export function BarChartBlock({
                   y1={pad.top}
                   x2={x}
                   y2={pad.top + plotH}
-                  stroke={tokens.warning}
+                  stroke={theme.colors.tones.warning.ink}
                   strokeWidth="1.3"
                   strokeDasharray="4 3"
                 />
@@ -273,13 +268,13 @@ export function BarChartBlock({
                   <text
                     x={x + 5}
                     y={pad.top + 9}
-                    fill={tokens.warning}
-                    stroke={tokens.panelBg}
+                    fill={theme.colors.tones.warning.ink}
+                    stroke={theme.colors.surface}
                     strokeWidth="3.5"
                     paintOrder="stroke"
                     fontSize="10"
                     fontWeight="600"
-                    fontFamily="JetBrains Mono, monospace"
+                    fontFamily={theme.fonts.mono}
                   >
                     {baseline.label}
                   </text>
@@ -295,7 +290,7 @@ export function BarChartBlock({
                 y1={y}
                 x2={pad.left + plotW}
                 y2={y}
-                stroke={tokens.warning}
+                stroke={theme.colors.tones.warning.ink}
                 strokeWidth="1.3"
                 strokeDasharray="4 3"
               />
@@ -304,13 +299,13 @@ export function BarChartBlock({
                   x={pad.left + 6}
                   y={y - 5}
                   textAnchor="start"
-                  fill={tokens.warning}
-                  stroke={tokens.panelBg}
+                  fill={theme.colors.tones.warning.ink}
+                  stroke={theme.colors.surface}
                   strokeWidth="3.5"
                   paintOrder="stroke"
                   fontSize="10"
                   fontWeight="600"
-                  fontFamily="JetBrains Mono, monospace"
+                  fontFamily={theme.fonts.mono}
                 >
                   {baseline.label}
                 </text>
@@ -372,10 +367,10 @@ export function BarChartBlock({
                       x={centerX}
                       y={pad.top + plotH - ((totalVal - scale.min) / span) * plotH - 6}
                       textAnchor="middle"
-                      fill={tokens.inkSecondary}
+                      fill={theme.colors.textSecondary}
                       fontSize="10.5"
                       fontWeight="600"
-                      fontFamily="JetBrains Mono, monospace"
+                      fontFamily={theme.fonts.mono}
                     >
                       {formatMetricValue(totalVal, unit)}
                     </text>
@@ -385,7 +380,7 @@ export function BarChartBlock({
                     x={centerX}
                     y={pad.top + plotH + 18}
                     textAnchor="middle"
-                    fill={tokens.inkSecondary}
+                    fill={theme.colors.textSecondary}
                     fontSize="11"
                   >
                     {catLabel}
@@ -437,11 +432,11 @@ export function BarChartBlock({
                           x={x + barW / 2}
                           y={y - 6}
                           textAnchor="middle"
-                          fill={focused ? tokens.inkPrimary : tokens.inkMuted}
+                          fill={focused ? theme.colors.textPrimary : theme.colors.textSecondary}
                           opacity={hasFocusFilter && !focused ? 0.35 : 1}
                           fontSize={isMultiSeries ? '9.5' : '10.5'}
                           fontWeight="600"
-                          fontFamily="JetBrains Mono, monospace"
+                          fontFamily={theme.fonts.mono}
                         >
                           {formatMetricValue(val, unit)}
                         </text>
@@ -453,7 +448,7 @@ export function BarChartBlock({
                   x={centerX}
                   y={pad.top + plotH + 18}
                   textAnchor="middle"
-                  fill={tokens.inkSecondary}
+                  fill={theme.colors.textSecondary}
                   fontSize="11"
                 >
                   {catLabel}
@@ -479,7 +474,7 @@ export function BarChartBlock({
                 x={pad.left - 10}
                 y={centerY + 4}
                 textAnchor="end"
-                fill={tokens.inkSecondary}
+                fill={theme.colors.textSecondary}
                 fontSize="11"
               >
                 {catLabel}
@@ -513,11 +508,11 @@ export function BarChartBlock({
                       <text
                         x={pad.left + w + 6}
                         y={y + barH / 2 + 3.5}
-                        fill={focused ? tokens.inkPrimary : tokens.inkMuted}
+                        fill={focused ? theme.colors.textPrimary : theme.colors.textSecondary}
                         opacity={hasFocusFilter && !focused ? 0.35 : 1}
                         fontSize="10"
                         fontWeight="600"
-                        fontFamily="JetBrains Mono, monospace"
+                        fontFamily={theme.fonts.mono}
                       >
                         {formatMetricValue(val, unit)}
                       </text>

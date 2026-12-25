@@ -4,9 +4,8 @@ import { useEffect, useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
+import { useSlideTheme } from '../../core/tokens';
 import type { MarginaliaRowItem } from './types';
-import type { PrimitiveSurface } from '../shared/types';
 import { renderKatexToHtml } from '../shared/utils';
 
 export interface MarginaliaLayoutProps {
@@ -20,8 +19,6 @@ export interface MarginaliaLayoutProps {
   stepSync?: boolean;
   /** Explicit 1-based step override. */
   activeStep?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Forces full static render for PDF/print export. */
@@ -39,7 +36,6 @@ export function MarginaliaLayout({
   marginHeader = 'Ghi chú lề',
   stepSync = false,
   activeStep: activeStepProp,
-  surface = 'editorial',
   morphId,
   printMode: printModeProp,
   className = '',
@@ -48,7 +44,7 @@ export function MarginaliaLayout({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   useEffect(() => {
     if (!stepSync || !isWithinDeck) return;
@@ -73,29 +69,28 @@ export function MarginaliaLayout({
     <div
       data-testid="marginalia-layout"
       data-primitive="marginalia-layout"
-      data-surface={tokens.surface}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border px-4 py-3 flex flex-col gap-2.5 overflow-hidden ${className}`}
     >
       {/* Column Header Strip */}
       <div
-        style={{ borderColor: tokens.border }}
+        style={{ borderColor: theme.colors.border }}
         className="grid grid-cols-[minmax(0,68%)_minmax(0,32%)] gap-5 pb-2 border-b items-baseline"
       >
         <div
-          style={{ color: tokens.inkPrimary, fontFamily: tokens.fontDisplay }}
+          style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.display }}
           className="text-[14px] font-semibold tracking-[-0.01em] truncate"
         >
           {title ?? 'Bố cục Biên tập & Chú giải Bên lề'}
         </div>
         <div
-          style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+          style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
           className="text-[10.5px] tracking-[0.08em] uppercase pl-3.5"
         >
           {marginHeader}
@@ -107,7 +102,6 @@ export function MarginaliaLayout({
         {rows.map((row, idx) => {
           const stepNum = idx + 1;
           const isFocused = !hasStepControl || stepNum === effectiveStep;
-          const isReached = !hasStepControl || stepNum <= effectiveStep;
           const markerLabel = row.marker ?? String(stepNum);
           const renderedMath = renderedEquations[idx];
 
@@ -116,7 +110,7 @@ export function MarginaliaLayout({
               key={row.id}
               data-marginalia-row={row.id}
               initial={disableMotion ? false : { opacity: 0, y: 5 }}
-              animate={{ opacity: isFocused ? 1 : isReached ? 0.72 : 0.42, y: 0 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: disableMotion ? 0 : 0.3,
                 delay: disableMotion ? 0 : idx * 0.05,
@@ -127,12 +121,12 @@ export function MarginaliaLayout({
               {/* Main 68% Prose Column */}
               <div className="space-y-1.5 min-w-0">
                 <p
-                  style={{ color: tokens.inkPrimary }}
+                  style={{ color: theme.colors.textPrimary }}
                   className="text-[12px] leading-[1.5]"
                 >
                   {row.body}
                   <sup
-                    style={{ color: tokens.accent, fontFamily: tokens.fontMono }}
+                    style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
                     className="ml-1 text-[10px] font-bold tabular-nums"
                   >
                     [{markerLabel}]
@@ -141,8 +135,8 @@ export function MarginaliaLayout({
                 {renderedMath && (
                   <div
                     style={{
-                      backgroundColor: tokens.panelElevatedBg,
-                      borderColor: tokens.border,
+                      backgroundColor: theme.colors.surfaceElevated,
+                      borderColor: theme.colors.border,
                       borderRadius: '4px',
                     }}
                     className="inline-block border px-2.5 py-1 text-[12.5px]"
@@ -154,20 +148,20 @@ export function MarginaliaLayout({
               {/* Right 32% Aligned Margin Note */}
               <aside
                 style={{
-                  borderColor: isFocused && hasStepControl ? tokens.accent : tokens.border,
+                  borderColor: isFocused && hasStepControl ? theme.colors.accent : theme.colors.border,
                 }}
                 className="border-l pl-3.5 min-w-0 space-y-0.5 transition-colors duration-200"
               >
                 <div className="flex items-baseline gap-1.5">
                   <span
-                    style={{ color: tokens.accent, fontFamily: tokens.fontMono }}
+                    style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
                     className="text-[10px] font-bold tabular-nums shrink-0"
                   >
                     [{markerLabel}]
                   </span>
                   {row.noteTitle && (
                     <span
-                      style={{ color: tokens.inkPrimary }}
+                      style={{ color: theme.colors.textPrimary }}
                       className="text-[11px] font-semibold truncate"
                     >
                       {row.noteTitle}
@@ -175,7 +169,7 @@ export function MarginaliaLayout({
                   )}
                 </div>
                 <p
-                  style={{ color: tokens.inkMuted }}
+                  style={{ color: theme.colors.textSecondary }}
                   className="text-[11px] leading-[1.48]"
                 >
                   {row.note}

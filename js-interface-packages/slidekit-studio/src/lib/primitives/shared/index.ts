@@ -1,10 +1,5 @@
 export {
-  resolvePrimitiveTokens,
-  getEffectivePrimitiveTokens,
-  buildPrimitiveSurfaceCssVars,
   PRIMITIVE_CATEGORY_META,
-  PRIMITIVE_SURFACE_TOKENS,
-  PRIMITIVE_SURFACE_LIST,
 } from './tokens';
 export {
   getPrimitiveById,
@@ -15,10 +10,6 @@ export {
 export {
   type PrimitiveCategory,
   type PrimitiveOrigin,
-  type PrimitiveSurface,
-  type ResolvedPrimitiveSurface,
-  type PrimitiveSyntaxPalette,
-  type PrimitiveSurfaceTokens,
   type PrimitiveDatasetPreset,
   type PrimitiveCategoryMeta,
   type PrimitiveRegistryEntry,

@@ -6,7 +6,7 @@ import {
   type SummaryStatsPanelViewProps as BaseSummaryStatsPanelViewProps,
 } from '@webdocs/domain-visuals/charts';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideSummaryStatsPanelProps = Omit<BaseSummaryStatsPanelViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideSummaryStatsPanel: React.FC<SlideSummaryStatsPanelProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseSummaryStatsPanelView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

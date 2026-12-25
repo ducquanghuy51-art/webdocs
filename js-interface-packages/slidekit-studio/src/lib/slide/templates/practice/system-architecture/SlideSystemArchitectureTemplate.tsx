@@ -3,8 +3,8 @@
 import type { CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
 import { ArchitectureNodeCanvas, BlueprintSpecSheet, FootnoteReferenceBar, type ArchEdgeItem, type ArchNodeItem, type SpecSheetRow, type TerminalLine } from '../../../../primitives';
 import { TerminalBlock } from '../../../../domains';
@@ -77,96 +77,92 @@ export function buildSlideSystemArchitectureJsx(props: SlideSystemArchitectureTe
 }
 
 export function SlideSystemArchitectureTemplate(props: SlideSystemArchitectureTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReduced = Boolean(useReducedMotion());
   const { printMode } = useSlideStep();
   const instant = prefersReduced || printMode;
 
   const merged = { ...slideSystemArchitectureSampleProps, ...props };
-  const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
-  const surfaceKind = activeId === 'editorial' ? 'editorial' : activeId === 'blueprint' ? 'blueprint' : 'kinetic';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={merged.title}
-      style={{ ...cssVars, backgroundColor: 'var(--slide-bg)', color: 'var(--slide-text)' }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[28px] pb-[24px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <header className="flex flex-col gap-0.5 border-b pb-2.5 shrink-0" style={{ borderColor: 'var(--slide-border)' }}>
-        <div className="flex items-baseline justify-between">
-          <span
-            className="font-sans text-[11.5px] font-semibold uppercase tracking-[0.18em]"
-            style={{ color: 'var(--slide-accent)' }}
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={merged.title}
+        style={{ ...cssVars, backgroundColor: 'var(--theme-background)', color: 'var(--theme-text-primary)', fontFamily: 'var(--theme-font-body)' }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[28px] pb-[24px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
+      >
+        <header className="flex flex-col gap-0.5 border-b pb-2.5 shrink-0" style={{ borderColor: 'var(--theme-border)' }}>
+          <div className="flex items-baseline justify-between">
+            <span
+              className="font-sans text-[11.5px] font-semibold uppercase tracking-[0.18em]"
+              style={{ color: 'var(--theme-accent)' }}
+            >
+              {merged.eyebrow}
+            </span>
+            <span
+              className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
+              {merged.sectionCode}
+            </span>
+          </div>
+          <h1
+            className="font-display text-[27px] leading-[1.15] tracking-[-0.02em] font-semibold"
+            style={{ color: 'var(--theme-text-primary)', textWrap: 'balance' }}
           >
-            {merged.eyebrow}
-          </span>
-          <span
-            className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
-            style={{ color: 'var(--slide-muted)' }}
+            {merged.title}
+          </h1>
+        </header>
+
+        <div className="flex flex-col gap-3 flex-1 justify-center py-2 min-h-0">
+          <motion.div
+            initial={instant ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: instant ? 0 : 0.48, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-[780px] mx-auto"
           >
-            {merged.sectionCode}
-          </span>
-        </div>
-        <h1
-          className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[27px] leading-[1.15] tracking-[-0.02em] font-semibold`}
-          style={{ color: 'var(--slide-text)', textWrap: 'balance' }}
-        >
-          {merged.title}
-        </h1>
-      </header>
-
-      <div className="flex flex-col gap-3 flex-1 justify-center py-2 min-h-0">
-        <motion.div
-          initial={instant ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: instant ? 0 : 0.48, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full max-w-[780px] mx-auto"
-        >
-          <ArchitectureNodeCanvas
-            title={merged.canvasTitle}
-            layerLabels={merged.layerLabels}
-            nodes={merged.nodes}
-            edges={merged.edges}
-            stepSync
-            surface={surfaceKind}
-            printMode={printMode}
-          />
-        </motion.div>
-
-        <div className="grid grid-cols-12 gap-5 items-stretch">
-          <div className="col-span-6">
-            <BlueprintSpecSheet
-              title={merged.specTitle}
-              drawingCode={merged.sectionCode}
-              revision="IR-V2"
-              dimensionLabel="4 STAGES"
-              rows={merged.specRows}
-              surface={surfaceKind}
+            <ArchitectureNodeCanvas
+              title={merged.canvasTitle}
+              layerLabels={merged.layerLabels}
+              nodes={merged.nodes}
+              edges={merged.edges}
+              stepSync
               printMode={printMode}
             />
-          </div>
-          <div className="col-span-6">
-            <TerminalBlock
-              title={merged.terminalTitle}
-              entries={merged.terminalEntries}
-              surface={surfaceKind}
-              printMode={printMode}
-            />
+          </motion.div>
+
+          <div className="grid grid-cols-12 gap-5 items-stretch">
+            <div className="col-span-6">
+              <BlueprintSpecSheet
+                title={merged.specTitle}
+                drawingCode={merged.sectionCode}
+                revision="IR-V2"
+                dimensionLabel="4 STAGES"
+                rows={merged.specRows}
+                printMode={printMode}
+              />
+            </div>
+            <div className="col-span-6">
+              <TerminalBlock
+                title={merged.terminalTitle}
+                entries={merged.terminalEntries}
+                printMode={printMode}
+              />
+            </div>
           </div>
         </div>
-      </div>
 
-      <FootnoteReferenceBar
-        surface={surfaceKind}
-        sectionTag={merged.sectionTag}
-        references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
-      />
-    </section>
+        <FootnoteReferenceBar
+          sectionTag={merged.sectionTag}
+          references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
+        />
+      </section>
+    </SlideThemeProvider>
   );
 }

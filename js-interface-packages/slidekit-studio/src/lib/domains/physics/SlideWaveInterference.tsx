@@ -6,7 +6,7 @@ import {
   type WaveInterferenceViewProps as BaseWaveInterferenceViewProps,
 } from '@webdocs/domain-visuals/physics';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideWaveInterferenceProps = Omit<BaseWaveInterferenceViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideWaveInterference: React.FC<SlideWaveInterferenceProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseWaveInterferenceView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

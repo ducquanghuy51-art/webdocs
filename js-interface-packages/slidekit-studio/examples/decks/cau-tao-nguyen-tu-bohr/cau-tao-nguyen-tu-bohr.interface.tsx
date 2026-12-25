@@ -18,7 +18,7 @@ export function createCauTaoNguyenTuBohrSlides(): ReactNode[] {
       diagramPreset: 'vector-projection',
       visual: createElement(FastSceneView, {
         scene: data.scene as never,
-        style: 'academic-editorial',
+        theme: 'editorial',
       }),
       annotations: [
         {

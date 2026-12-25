@@ -12,7 +12,8 @@ import {
 } from '@webdocs/scene-renderer';
 import { useSlideStep } from '../../core/state/StepContext';
 import { extractInteractiveSceneMetadata } from '../runtime/scene-helpers';
-import type { SlideComputeStyleId } from '../theme/theme-mapper';
+import type { CanonicalThemeId } from '@webdocs/scene-renderer/theme';
+import { useSlideTheme } from '../../core/tokens';
 
 export interface FastSceneViewProps {
   /** SceneIR object produced by any `js-compute-packages` IR builder. */
@@ -25,8 +26,8 @@ export interface FastSceneViewProps {
   renderer?: 'svg' | 'canvas';
   /** 2D canvas draw callback when `renderer="canvas"`. */
   draw?: (ctx: CanvasRenderingContext2D, size: { width: number; height: number }) => void;
-  style?: SlideComputeStyleId;
-  theme?: InterfaceThemeName | ThemeId;
+  /** Mặc định theo theme của slide. */
+  theme?: CanonicalThemeId | InterfaceThemeName | ThemeId;
   playback?: ScenePlaybackState;
   visibleLayerCount?: number;
   stepIndex?: number;
@@ -35,17 +36,10 @@ export interface FastSceneViewProps {
   interactiveHitTest?: boolean;
   interactive?: boolean;
   hitTestTolerancePx?: number;
-  dark?: boolean;
   ariaLabel?: string;
   className?: string;
 }
 
-
-const SLIDE_STYLE_TO_UNIFIED_THEME: Record<SlideComputeStyleId, InterfaceThemeName> = {
-  'academic-editorial': 'slidekit-editorial',
-  'obsidian-kinetic': 'slidekit-kinetic',
-  'blueprint-studio': 'slidekit-blueprint',
-};
 
 function FastCanvasSurface({
   draw,
@@ -121,7 +115,6 @@ export function FastSceneView({
   render,
   renderer,
   draw,
-  style = 'academic-editorial',
   theme,
   playback,
   visibleLayerCount,
@@ -131,12 +124,13 @@ export function FastSceneView({
   interactiveHitTest,
   interactive,
   hitTestTolerancePx = 14,
-  dark = false,
   ariaLabel,
   className = '',
 }: FastSceneViewProps) {
   const prefersReduced = Boolean(useReducedMotion());
   const { printMode } = useSlideStep();
+  const slideTheme = useSlideTheme();
+  const dark = slideTheme.mode === 'dark';
 
   if (renderer === 'canvas' || (draw && !scene && !svg && !render)) {
     if (!draw) {
@@ -152,9 +146,7 @@ export function FastSceneView({
       : typeof visibleLayerCount === 'number'
         ? Math.max(0, visibleLayerCount - 1)
         : undefined;
-  const resolvedTheme =
-    theme ??
-    (dark ? 'slidekit-kinetic' : (SLIDE_STYLE_TO_UNIFIED_THEME[style] ?? 'slidekit-editorial'));
+  const resolvedTheme = theme ?? slideTheme.id;
 
   if (scene) {
     return (

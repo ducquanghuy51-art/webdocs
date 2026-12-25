@@ -3,8 +3,8 @@
 import { useMemo, type CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import type { CodeWalkthroughStep } from '../../../../core/types';
 import { CodeBlock, StepItem } from '../../../../primitives';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
@@ -79,15 +79,14 @@ export function buildSlideCodeWalkthroughJsx(props: SlideCodeWalkthroughTemplate
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function SlideCodeWalkthroughTemplate(props: SlideCodeWalkthroughTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReducedMotion = useReducedMotion();
 
   const merged = { ...slideCodeWalkthroughSampleProps, ...props };
   const visibleSteps = merged.steps.slice(0, 4);
-  const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   const stepHighlightMap = useMemo(() => {
     const map: Record<number, string> = {};
@@ -98,89 +97,88 @@ export function SlideCodeWalkthroughTemplate(props: SlideCodeWalkthroughTemplate
   }, [visibleSteps]);
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={`Slide phân tích mã nguồn: ${merged.title}`}
-      style={{ ...cssVars, backgroundColor: 'var(--slide-bg)', color: 'var(--slide-text)' }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[44px] pb-[36px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <div
-        className="absolute top-0 left-0 right-0 h-[3px]"
-        style={{ backgroundColor: 'var(--slide-accent)' }}
-        aria-hidden="true"
-      />
-
-      <motion.header
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.34, ease: EASE }}
-        className="pb-4 border-b flex items-end justify-between gap-6"
-        style={{ borderColor: 'var(--slide-border)' }}
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={`Slide phân tích mã nguồn: ${merged.title}`}
+        style={{ ...cssVars, backgroundColor: 'var(--theme-background)', color: 'var(--theme-text-primary)', fontFamily: 'var(--theme-font-body)' }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[44px] pb-[36px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
       >
-        <div className="min-w-0">
-          <p className="text-[12.5px] font-medium" style={{ color: 'var(--slide-accent)' }}>
-            {merged.kicker}
-          </p>
-          <h1
-            className={`mt-1 ${isEditorial ? 'font-serif' : 'font-sans'} text-[34px] leading-[1.16] font-semibold tracking-[-0.02em] [text-wrap:balance]`}
-            style={{ color: 'var(--slide-text)' }}
-          >
-            {merged.title}
-          </h1>
-        </div>
-        <span className="font-mono text-[12px] shrink-0 tabular-nums" style={{ color: 'var(--slide-muted)' }}>
-          {merged.filename} · {visibleSteps.length} điểm chú ý
-        </span>
-      </motion.header>
+        <div
+          className="absolute top-0 left-0 right-0 h-[3px]"
+          style={{ backgroundColor: 'var(--theme-accent)' }}
+          aria-hidden="true"
+        />
 
-      <div className="flex-1 min-h-0 grid grid-cols-12 gap-7 items-center py-5">
-        <div className="col-span-7">
-          <CodeBlock
-            code={merged.code}
-            filename={merged.filename}
-            language={merged.language}
-            stepHighlightMap={stepHighlightMap}
-            className="rounded-lg bg-[#161922] text-[#E4E4E7] border border-[#27272A]"
-            headerClassName="bg-[#1E222E] text-[#CBD5E1]"
-            highlightLineClassName="bg-[#1E40AF]/45 text-white"
-          />
+        <motion.header
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.34, ease: EASE }}
+          className="pb-4 border-b flex items-end justify-between gap-6"
+          style={{ borderColor: 'var(--theme-border)' }}
+        >
+          <div className="min-w-0">
+            <p className="text-[12.5px] font-medium" style={{ color: 'var(--theme-accent)' }}>
+              {merged.kicker}
+            </p>
+            <h1
+              className="mt-1 font-display text-[34px] leading-[1.16] font-semibold tracking-[-0.02em] [text-wrap:balance]"
+              style={{ color: 'var(--theme-text-primary)' }}
+            >
+              {merged.title}
+            </h1>
+          </div>
+          <span className="font-mono text-[12px] shrink-0 tabular-nums" style={{ color: 'var(--theme-text-secondary)' }}>
+            {merged.filename} · {visibleSteps.length} điểm chú ý
+          </span>
+        </motion.header>
+
+        <div className="flex-1 min-h-0 grid grid-cols-12 gap-7 items-center py-5">
+          <div className="col-span-7">
+            <CodeBlock
+              code={merged.code}
+              filename={merged.filename}
+              language={merged.language}
+              stepHighlightMap={stepHighlightMap}
+            />
+          </div>
+
+          <div className="col-span-5 flex flex-col gap-3.5">
+            {visibleSteps.map((step, idx) => (
+              <StepItem key={step.id || idx} order={idx + 1} mode="highlight" inactiveOpacity={0.28}>
+                <article
+                  className="border rounded-lg px-5 py-3.5"
+                  style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
+                >
+                  <div className="flex items-center justify-between gap-2 text-[12px] font-mono tabular-nums">
+                    <span className="font-semibold" style={{ color: 'var(--theme-accent)' }}>
+                      {String(idx + 1).padStart(2, '0')}. {step.title}
+                    </span>
+                    <span className="shrink-0" style={{ color: 'var(--theme-text-secondary)' }}>
+                      Dòng {step.lines}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-[14px] leading-[1.52]" style={{ color: 'var(--theme-text-secondary)' }}>
+                    {step.explanation}
+                  </p>
+                </article>
+              </StepItem>
+            ))}
+          </div>
         </div>
 
-        <div className="col-span-5 flex flex-col gap-3.5">
-          {visibleSteps.map((step, idx) => (
-            <StepItem key={step.id || idx} order={idx + 1} mode="highlight" inactiveOpacity={0.28}>
-              <article
-                className="border rounded-lg px-5 py-3.5"
-                style={{ backgroundColor: 'var(--slide-surface)', borderColor: 'var(--slide-border)' }}
-              >
-                <div className="flex items-center justify-between gap-2 text-[12px] font-mono tabular-nums">
-                  <span className="font-semibold" style={{ color: 'var(--slide-accent)' }}>
-                    {String(idx + 1).padStart(2, '0')}. {step.title}
-                  </span>
-                  <span className="shrink-0" style={{ color: 'var(--slide-muted)' }}>
-                    Dòng {step.lines}
-                  </span>
-                </div>
-                <p className="mt-1.5 text-[14px] leading-[1.52]" style={{ color: 'var(--slide-muted)' }}>
-                  {step.explanation}
-                </p>
-              </article>
-            </StepItem>
-          ))}
-        </div>
-      </div>
-
-      <footer
-        className="pt-3 border-t flex items-center justify-between text-[12.5px]"
-        style={{ borderColor: 'var(--slide-border)', color: 'var(--slide-muted)' }}
-      >
-        <span className="font-mono tabular-nums" style={{ color: 'var(--slide-text)' }}>
-          {merged.complexityNote}
-        </span>
-        <span className="font-mono uppercase">{activeId} · Code Walkthrough</span>
-      </footer>
-    </section>
+        <footer
+          className="pt-3 border-t flex items-center justify-between text-[12.5px]"
+          style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-secondary)' }}
+        >
+          <span className="font-mono tabular-nums" style={{ color: 'var(--theme-text-primary)' }}>
+            {merged.complexityNote}
+          </span>
+          <span className="font-mono uppercase">{activeId} · Code Walkthrough</span>
+        </footer>
+      </section>
+    </SlideThemeProvider>
   );
 }

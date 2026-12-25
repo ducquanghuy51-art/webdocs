@@ -1,6 +1,6 @@
 import type { CanonicalShellThemeId } from '@webdocs/studio-shell';
 import { PRIMITIVE_REGISTRY } from '../../../lib/primitives/shared/registry';
-import { SlideThemeProvider } from '../../../lib/slide/themes';
+import { SlideThemeProvider } from '../../../lib/core/tokens';
 import { PrimitiveRenderer } from '../../components/PrimitivesLab/PrimitiveRenderer';
 
 export interface PrimitiveStageProps {
@@ -16,13 +16,6 @@ export function PrimitiveStage({ itemId, activeThemeId }: PrimitiveStageProps) {
         <div className="p-4">
           <PrimitiveRenderer
             entry={prim}
-            surface={
-              activeThemeId === 'modern'
-                ? 'kinetic'
-                : activeThemeId === 'chalkboard' || activeThemeId === 'blueprint'
-                  ? 'blueprint'
-                  : 'editorial'
-            }
             datasetPreset="ml-eval"
             propOverrides={{}}
             stepSync={false}

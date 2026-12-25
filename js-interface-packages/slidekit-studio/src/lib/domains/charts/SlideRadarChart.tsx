@@ -6,7 +6,7 @@ import {
   type RadarChartViewProps as BaseRadarChartViewProps,
 } from '@webdocs/domain-visuals/charts';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -15,15 +15,16 @@ export type SlideRadarChartProps = Omit<BaseRadarChartViewProps, 'theme' | 'prog
   SlideDomainBaseProps;
 
 export const SlideRadarChart: React.FC<SlideRadarChartProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseRadarChartView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

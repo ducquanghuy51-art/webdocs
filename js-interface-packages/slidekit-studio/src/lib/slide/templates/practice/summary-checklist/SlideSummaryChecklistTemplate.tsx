@@ -4,8 +4,8 @@ import type { CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Check } from 'lucide-react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import type { ChecklistItem } from '../../../../core/types';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
@@ -69,130 +69,131 @@ export function buildSlideSummaryChecklistJsx(props: SlideSummaryChecklistTempla
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function SlideSummaryChecklistTemplate(props: SlideSummaryChecklistTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReducedMotion = useReducedMotion();
 
   const merged = { ...slideSummaryChecklistSampleProps, ...props };
   const visible = merged.items.slice(0, 4);
-  const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={`Slide tổng kết: ${merged.title}`}
-      style={{ ...cssVars, backgroundColor: 'var(--slide-bg)', color: 'var(--slide-text)' }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[46px] pb-[38px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <div
-        className="absolute top-0 left-0 right-0 h-[3px]"
-        style={{ backgroundColor: 'var(--slide-accent)' }}
-        aria-hidden="true"
-      />
-
-      <motion.header
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.32, ease: EASE }}
-        className="pb-4 border-b"
-        style={{ borderColor: 'var(--slide-border)' }}
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={`Slide tổng kết: ${merged.title}`}
+        style={{ ...cssVars, backgroundColor: 'var(--theme-background)', color: 'var(--theme-text-primary)', fontFamily: 'var(--theme-font-body)' }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[46px] pb-[38px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
       >
-        <p className="text-[12.5px] font-medium" style={{ color: 'var(--slide-accent)' }}>
-          {merged.kicker}
-        </p>
-        <h1
-          className={`mt-1 ${isEditorial ? 'font-serif' : 'font-sans'} text-[36px] leading-[1.15] font-semibold tracking-[-0.02em]`}
-          style={{ color: 'var(--slide-text)' }}
-        >
-          {merged.title}
-        </h1>
-      </motion.header>
+        <div
+          className="absolute top-0 left-0 right-0 h-[3px]"
+          style={{ backgroundColor: 'var(--theme-accent)' }}
+          aria-hidden="true"
+        />
 
-      <div className="flex-1 min-h-0 grid grid-cols-12 gap-8 py-6 items-stretch">
-        <div className="col-span-7 flex flex-col justify-between gap-3">
-          {visible.map((item, idx) => (
-            <motion.article
-              key={item.id || idx}
-              initial={prefersReducedMotion ? false : { opacity: 0, x: -8 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{
-                duration: 0.28,
-                delay: prefersReducedMotion ? 0 : 0.04 + idx * 0.05,
-                ease: EASE,
-              }}
-              className="flex items-start gap-4 border rounded-lg px-5 py-3.5"
-              style={{ backgroundColor: 'var(--slide-surface)', borderColor: 'var(--slide-border)' }}
-            >
-              <span
-                aria-hidden="true"
-                className="w-6 h-6 rounded-md border flex items-center justify-center shrink-0 mt-0.5"
-                style={{ borderColor: 'var(--slide-accent)', color: 'var(--slide-accent)' }}
+        <motion.header
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.32, ease: EASE }}
+          className="pb-4 border-b"
+          style={{ borderColor: 'var(--theme-border)' }}
+        >
+          <p className="text-[12.5px] font-medium" style={{ color: 'var(--theme-accent)' }}>
+            {merged.kicker}
+          </p>
+          <h1
+            className="mt-1 font-display text-[36px] leading-[1.15] font-semibold tracking-[-0.02em]"
+            style={{ color: 'var(--theme-text-primary)' }}
+          >
+            {merged.title}
+          </h1>
+        </motion.header>
+
+        <div className="flex-1 min-h-0 grid grid-cols-12 gap-8 py-6 items-stretch">
+          <div className="col-span-7 flex flex-col justify-between gap-3">
+            {visible.map((item, idx) => (
+              <motion.article
+                key={item.id || idx}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: 0.28,
+                  delay: prefersReducedMotion ? 0 : 0.04 + idx * 0.05,
+                  ease: EASE,
+                }}
+                className="flex items-start gap-4 border rounded-lg px-5 py-3.5"
+                style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
               >
-                <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
+                <span
+                  aria-hidden="true"
+                  className="w-6 h-6 rounded-md border flex items-center justify-center shrink-0 mt-0.5"
+                  style={{ borderColor: 'var(--theme-accent)', color: 'var(--theme-accent)' }}
+                >
+                  <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
+                </span>
+                <div className="min-w-0">
+                  <h2 className="text-[16px] font-semibold leading-[1.3]" style={{ color: 'var(--theme-text-primary)' }}>
+                    {item.title}
+                  </h2>
+                  <p className="mt-1 text-[14px] leading-[1.48]" style={{ color: 'var(--theme-text-secondary)' }}>
+                    {item.detail}
+                  </p>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+
+          <aside
+            className="col-span-5 border rounded-lg p-7 flex flex-col justify-between"
+            style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
+          >
+            <div>
+              <span className="font-mono text-[11.5px] font-semibold" style={{ color: 'var(--theme-accent)' }}>
+                Hành động sau buổi học
               </span>
-              <div className="min-w-0">
-                <h2 className="text-[16px] font-semibold leading-[1.3]" style={{ color: 'var(--slide-text)' }}>
-                  {item.title}
-                </h2>
-                <p className="mt-1 text-[14px] leading-[1.48]" style={{ color: 'var(--slide-muted)' }}>
-                  {item.detail}
-                </p>
+              <h2
+                className="mt-2 font-display text-[24px] leading-[1.24] font-semibold"
+                style={{ color: 'var(--theme-text-primary)' }}
+              >
+                {merged.actionTitle}
+              </h2>
+              <p className="mt-4 text-[15px] leading-[1.62]" style={{ color: 'var(--theme-text-secondary)' }}>
+                {merged.homeworkTask}
+              </p>
+            </div>
+
+            <div className="pt-5 border-t space-y-3 text-[13.5px]" style={{ borderColor: 'var(--theme-border)' }}>
+              <div>
+                <span className="block font-mono text-[11px]" style={{ color: 'var(--theme-text-secondary)' }}>
+                  Buổi học tiếp theo
+                </span>
+                <span className="mt-0.5 block font-semibold" style={{ color: 'var(--theme-text-primary)' }}>
+                  {merged.nextSession}
+                </span>
               </div>
-            </motion.article>
-          ))}
+              <div>
+                <span className="block font-mono text-[11px]" style={{ color: 'var(--theme-text-secondary)' }}>
+                  Tài liệu tham khảo
+                </span>
+                <span className="mt-0.5 block font-medium" style={{ color: 'var(--theme-accent)' }}>
+                  {merged.readingReference}
+                </span>
+              </div>
+            </div>
+          </aside>
         </div>
 
-        <aside
-          className="col-span-5 border rounded-lg p-7 flex flex-col justify-between"
-          style={{ backgroundColor: 'var(--slide-surface)', borderColor: 'var(--slide-border)' }}
+        <footer
+          className="pt-3 border-t flex items-center justify-between text-[12.5px]"
+          style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-secondary)' }}
         >
-          <div>
-            <span className="font-mono text-[11.5px] font-semibold" style={{ color: 'var(--slide-accent)' }}>
-              Hành động sau buổi học
-            </span>
-            <h2
-              className={`mt-2 ${isEditorial ? 'font-serif' : 'font-sans'} text-[24px] leading-[1.24] font-semibold`}
-              style={{ color: 'var(--slide-text)' }}
-            >
-              {merged.actionTitle}
-            </h2>
-            <p className="mt-4 text-[15px] leading-[1.62]" style={{ color: 'var(--slide-muted)' }}>
-              {merged.homeworkTask}
-            </p>
-          </div>
-
-          <div className="pt-5 border-t space-y-3 text-[13.5px]" style={{ borderColor: 'var(--slide-border)' }}>
-            <div>
-              <span className="block font-mono text-[11px]" style={{ color: 'var(--slide-muted)' }}>
-                Buổi học tiếp theo
-              </span>
-              <span className="mt-0.5 block font-semibold" style={{ color: 'var(--slide-text)' }}>
-                {merged.nextSession}
-              </span>
-            </div>
-            <div>
-              <span className="block font-mono text-[11px]" style={{ color: 'var(--slide-muted)' }}>
-                Tài liệu tham khảo
-              </span>
-              <span className="mt-0.5 block font-medium" style={{ color: 'var(--slide-accent)' }}>
-                {merged.readingReference}
-              </span>
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      <footer
-        className="pt-3 border-t flex items-center justify-between text-[12.5px]"
-        style={{ borderColor: 'var(--slide-border)', color: 'var(--slide-muted)' }}
-      >
-        <span className="font-mono uppercase">{activeId} · Summary Checklist</span>
-        <span className="font-mono tabular-nums">{visible.length} điểm chốt</span>
-      </footer>
-    </section>
+          <span className="font-mono uppercase">{activeId} · Summary Checklist</span>
+          <span className="font-mono tabular-nums">{visible.length} điểm chốt</span>
+        </footer>
+      </section>
+    </SlideThemeProvider>
   );
 }

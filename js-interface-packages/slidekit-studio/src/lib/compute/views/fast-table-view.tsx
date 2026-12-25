@@ -4,19 +4,21 @@ import { useMemo } from 'react';
 import {
   FastTableView as UnifiedFastTableView,
   type FastTableData,
-  type InterfaceThemeName,
 } from '@webdocs/scene-renderer';
 import type { Table as FastTable } from 'faststats/types';
 import { DataTableBlock } from '../../domains';
-import { COMPUTE_STYLE_TO_SURFACE, convertFastTableToBlockData } from '../runtime/scene-helpers';
-import type { SlideComputeStyleId } from '../theme/theme-mapper';
+import { convertFastTableToBlockData } from '../runtime/scene-helpers';
+import { CANONICAL_THEMES } from '@webdocs/scene-renderer';
+import type { CanonicalThemeId } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../core/tokens';
 
 export interface FastTableViewProps {
   /** Legacy `faststats/serialization` Table input for slide DataTableBlock rendering. */
   table?: FastTable;
   /** Canonical `@webdocs/scene-renderer` FastTableData input. */
   data?: FastTableData;
-  style?: SlideComputeStyleId;
+  /** Mặc định theo theme của slide. */
+  theme?: CanonicalThemeId;
   title?: string;
   subtitle?: string;
   compact?: boolean;
@@ -26,12 +28,6 @@ export interface FastTableViewProps {
 }
 
 
-const SLIDE_STYLE_TO_UNIFIED_THEME: Record<SlideComputeStyleId, InterfaceThemeName> = {
-  'academic-editorial': 'slidekit-editorial',
-  'obsidian-kinetic': 'slidekit-kinetic',
-  'blueprint-studio': 'slidekit-blueprint',
-};
-
 /**
  * Unified `FastTableView` for `slidekit-studio`, supporting both canonical `FastTableData`
  * and `faststats/serialization` `Table` inputs.
@@ -39,7 +35,7 @@ const SLIDE_STYLE_TO_UNIFIED_THEME: Record<SlideComputeStyleId, InterfaceThemeNa
 export function FastTableView({
   table,
   data,
-  style = 'academic-editorial',
+  theme,
   title,
   subtitle,
   compact = false,
@@ -47,11 +43,13 @@ export function FastTableView({
   highlightRows,
   className = '',
 }: FastTableViewProps) {
+  const activeId = useSlideTheme(theme).id;
+
   if (data) {
     return (
       <UnifiedFastTableView
         data={data}
-        theme={SLIDE_STYLE_TO_UNIFIED_THEME[style] ?? 'slidekit-editorial'}
+        theme={CANONICAL_THEMES[activeId].mediumAliases.slide}
         compact={compact}
         className={className}
       />
@@ -62,19 +60,19 @@ export function FastTableView({
     () => (table ? convertFastTableToBlockData(table) : { columns: [], rows: [] }),
     [table],
   );
-  const surface = COMPUTE_STYLE_TO_SURFACE[style] ?? 'editorial';
 
   return (
-    <DataTableBlock
-      columns={columns}
-      rows={rows}
-      title={title}
-      subtitle={subtitle}
-      compact={compact}
-      stepSync={stepSync}
-      highlightRows={highlightRows}
-      surface={surface}
-      className={className}
-    />
+    <SlideThemeProvider theme={activeId}>
+      <DataTableBlock
+        columns={columns}
+        rows={rows}
+        title={title}
+        subtitle={subtitle}
+        compact={compact}
+        stepSync={stepSync}
+        highlightRows={highlightRows}
+        className={className}
+      />
+    </SlideThemeProvider>
   );
 }
