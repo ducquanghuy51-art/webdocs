@@ -2,11 +2,13 @@ import {describe, expect, it} from 'vitest';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {
+  DEFAULT_THEME,
   VideoThemeProvider,
   StaticFrameProvider,
 } from '../../../src/lib/core/index';
 import {
-  CalloutBox,
+  CALLOUT_TONE_LABELS,
+  VideoCallout,
   SectionHeader,
   FloatingNotice,
   SpeechBubble,
@@ -26,9 +28,9 @@ describe('primitives/overlays atomic primitives', () => {
   it('renders all upgraded and atomic overlay primitives without throwing', () => {
     const html = wrap(
       <div>
-        <CalloutBox tone="tip" variant="subtle">
+        <VideoCallout tone="success" variant="subtle">
           Mẹo giải nhanh
-        </CalloutBox>
+        </VideoCallout>
         <SectionHeader stepBadge="01" kicker="Kicker" title="Tiêu đề mục" />
         <FloatingNotice message="Thông báo nổi" delayFrames={0} holdFrames={60} />
         <SpeechBubble speaker="GV" tail="bottom">
@@ -50,5 +52,31 @@ describe('primitives/overlays atomic primitives', () => {
     expect(before).not.toContain('Hidden');
     expect(during).toContain('Visible');
     expect(after).not.toContain('Gone');
+  });
+
+  it('VideoCallout: mỗi sắc thái một biểu tượng, một tên và màu riêng của theme', () => {
+    const tones = ['neutral', 'info', 'success', 'warning', 'danger'] as const;
+    const icons = tones.map((tone) => {
+      const html = wrap(<VideoCallout tone={tone}>Nội dung</VideoCallout>);
+      expect(html).toContain(`aria-label="${CALLOUT_TONE_LABELS[tone]}"`);
+      expect(html).toContain(DEFAULT_THEME.colors.tones[tone].ink);
+      return /<svg.*?>(.*?)<\/svg>/s.exec(html)![1];
+    });
+    expect(new Set(icons).size).toBe(tones.length);
+    expect(new Set(tones.map((tone) => CALLOUT_TONE_LABELS[tone])).size).toBe(tones.length);
+  });
+
+  it('VideoCallout: không có biểu tượng thì viết tên sắc thái, có tiêu đề thì dùng tiêu đề', () => {
+    expect(wrap(<VideoCallout tone="danger" showIcon={false}>Nội dung</VideoCallout>)).toContain('Cảnh báo');
+    const titled = wrap(<VideoCallout tone="danger" showIcon={false} title="Sai ở đâu">Nội dung</VideoCallout>);
+    expect(titled).toContain('Sai ở đâu');
+    expect(titled).not.toContain('Cảnh báo');
+  });
+
+  it('VideoCallout: chữ có công thức được dựng, và hộp đứng yên sau khi vào cảnh', () => {
+    const at = (frame: number) => wrap(<VideoCallout delayFrames={10}>{'Có $x^2$'}</VideoCallout>, frame);
+    expect(at(60)).toContain('class="katex"');
+    expect(at(0)).toContain('opacity:0');
+    expect(at(28)).toBe(at(60));
   });
 });

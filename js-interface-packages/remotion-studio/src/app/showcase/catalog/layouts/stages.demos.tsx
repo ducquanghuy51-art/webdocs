@@ -6,7 +6,7 @@ import {
 } from '@lib/core';
 import {
   AuroraMeshBackdrop,
-  CalloutBox,
+  VideoCallout,
   DotGridBackdrop,
   Latex,
   TitleCard,
@@ -96,9 +96,9 @@ export const SafeAreaBoxDemo: React.FC = () => {
               <VideoStageLayout safeArea="broadcast-title" showSafeGuides>
                 <AuroraMeshBackdrop intensity={0.7} />
                 <VideoSafeAreaBox>
-                  <CalloutBox label="16:9 Broadcast Title Safe">
+                  <VideoCallout title="16:9 Broadcast Title Safe">
                     Full-bleed backdrop stays edge-to-edge while VideoSafeAreaBox pads foreground copy cleanly inside TV/Player safe margins.
-                  </CalloutBox>
+                  </VideoCallout>
                 </VideoSafeAreaBox>
               </VideoStageLayout>
             </StaticFrameProvider>
@@ -139,10 +139,10 @@ export const SafeAreaBoxDemo: React.FC = () => {
                       />
                     }
                     secondary={
-                      <CalloutBox label="Vertical Safe">
+                      <VideoCallout title="Vertical Safe">
                         <Latex latex="\int_a^b f(x)\,
   dx = F(b) - F(a)" fontSize={36} />
-                      </CalloutBox>
+                      </VideoCallout>
                     }
                   />
                 </VideoSafeAreaBox>

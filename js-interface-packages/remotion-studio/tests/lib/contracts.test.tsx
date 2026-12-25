@@ -156,7 +156,7 @@ import {
   SplitFrame,
 } from '@lib/general';
 import {
-  CalloutBox,
+  VideoCallout,
   TitleCard,
   type TitleCardVariant,
 } from '@lib/primitives';
@@ -431,9 +431,9 @@ const renderFullShowcaseTree = () => (
 
       <VideoLowerThird heading="Section 1" subheading="Overview" />
       <VideoStepBadge step={1} label="Setup" description="Verify step badge" />
-      <CalloutBox label="Note">
+      <VideoCallout title="Note">
         <Latex latex="\int_0^2 x^2\,dx = \frac{8}{3}" />
-      </CalloutBox>
+      </VideoCallout>
 
       <CalcCoordinatePlane xDomain={[-1, 3]} yDomain={[-1, 5]}>
         <CalcHalfPlaneRegion a={1} b={1} c={3} operator="<=" shadeTarget="excluded" />
@@ -1090,7 +1090,7 @@ describe('P0 Vietnamese THPT & HSG Math Contracts', () => {
           <Latex latex="a + b" fontSize="inherit" />
           <Latex latex="\int x\,dx" displayMode fontSize={50} />
           <TitleCard title="ỨNG DỤNG ĐẠO HÀM" />
-          <CalloutBox label="Lưu ý">Nội dung</CalloutBox>
+          <VideoCallout title="Lưu ý">Nội dung</VideoCallout>
           <ChemEnergyProfile
             reactantEnergy={30}
             activationPeak={80}
@@ -1109,8 +1109,8 @@ describe('P0 Vietnamese THPT & HSG Math Contracts', () => {
     // TitleCard uses textSizes.display=120 and lineHeight=1.18
     expect(html).toContain('font-size:120px');
     expect(html).toContain('line-height:1.18');
-    // CalloutBox body uses textSizes.body * 1.071 ~= 43px
-    expect(html).toContain('font-size:43px');
+    // VideoCallout dùng đúng textSizes.body
+    expect(html).toContain('font-size:40px');
     // ChemEnergyProfile renders localized Vietnamese text labels via SVG text without KaTeX wrapping
     expect(html).toContain('Năng lượng thế');
     expect(html).toContain('Chất tham gia');
@@ -3300,9 +3300,12 @@ describe('Phase F2: Multi-Aspect StageContext, Safe Zones, Layout Tokens, Preset
     const calloutHtml = renderToStaticMarkup(
       <StaticFrameProvider frame={60} fps={30}>
         <VideoThemeProvider theme="editorial">
-          <CalloutBox label="Proof">
+          <VideoCallout title="Proof">
+            <span>Layout token stroke</span>
+          </VideoCallout>
+          <VideoCallout title="Proof" variant="subtle">
             <span>Layout token radius</span>
-          </CalloutBox>
+          </VideoCallout>
           <SpotlightMask targets={[{atFrame: 0, x: 400, y: 300, width: 220, height: 120}]} />
           <HighlighterSweep variant="underline">
             <span>Layout token stroke</span>

@@ -19,7 +19,7 @@ import {
   SplitFrame,
 } from '@lib/general';
 import {
-  CalloutBox,
+  VideoCallout,
   TitleCard,
 } from '@lib/primitives';
 import {
@@ -322,7 +322,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                   fontSize={32}
                   boxed
                 />
-                <CalloutBox label="Xác suất có điều kiện" delayFrames={62}>
+                <VideoCallout title="Xác suất có điều kiện" delayFrames={62}>
                   <div style={{display: 'flex', flexDirection: 'column', gap: 10}}>
                     <span>Khi biết biến cố B đã xảy ra, không gian mẫu thu hẹp về B:</span>
                     <div>
@@ -341,7 +341,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                       </HighlighterSweep>
                     </div>
                   </div>
-                </CalloutBox>
+                </VideoCallout>
               </div>
             }
           />
@@ -401,9 +401,9 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                     },
                   ]}
                 />
-                <CalloutBox
-                  label="Trực giác quan trọng"
-                  accentColor={theme.colors.tones.warning.ink}
+                <VideoCallout
+                  title="Trực giác quan trọng"
+                  tone="warning"
                   delayFrames={108}
                 >
                   Dù xét nghiệm chính xác 95%, tỷ lệ bệnh nền thấp (
@@ -411,7 +411,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                     <Latex latex="2\%" fontSize={24} />
                   </HighlighterSweep>
                   ) khiến phần lớn ca dương tính vẫn là dương tính giả.
-                </CalloutBox>
+                </VideoCallout>
               </div>
             }
           />
@@ -480,7 +480,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                     delayFrames={36}
                   />
                 </StaggerGroup>
-                <CalloutBox label="Đặc trưng trung tâm" delayFrames={64}>
+                <VideoCallout title="Đặc trưng trung tâm" delayFrames={64}>
                   <div style={{display: 'flex', flexDirection: 'column', gap: 8}}>
                     <span>
                       Nhóm mốt tập trung ở khoảng <Latex latex="[7, 8)" fontSize={26} color={theme.colors.accent} /> với 29% tổng số bài thi.
@@ -489,7 +489,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                       Trung vị ước lượng đạt <Latex latex="M_e \approx 7.21" fontSize={26} color={theme.colors.accent} />, lệch trái nhẹ.
                     </span>
                   </div>
-                </CalloutBox>
+                </VideoCallout>
               </div>
             }
           />
@@ -535,9 +535,9 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                   fontSize={44}
                   boxed
                 />
-                <CalloutBox
-                  label="Quy tắc ngoại lai Tukey"
-                  accentColor={theme.colors.tones.success.ink}
+                <VideoCallout
+                  title="Quy tắc ngoại lai Tukey"
+                  tone="success"
                   delayFrames={58}
                 >
                   <div style={{display: 'flex', flexDirection: 'column', gap: 8}}>
@@ -548,7 +548,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                       color={theme.colors.tones.success.ink}
                     />
                   </div>
-                </CalloutBox>
+                </VideoCallout>
               </div>
             }
           />
@@ -627,7 +627,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                   fontSize={44}
                   boxed
                 />
-                <CalloutBox label="Quy tắc thực nghiệm 68 – 95 – 99.7" delayFrames={72}>
+                <VideoCallout title="Quy tắc thực nghiệm 68 – 95 – 99.7" delayFrames={72}>
                   <div style={{display: 'flex', flexDirection: 'column', gap: 10}}>
                     <Latex
                       latex="P(|Z| \le 1) \approx 68.3\%, \quad P(|Z| \le 2) \approx 95.4\%"
@@ -640,7 +640,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                       color={theme.colors.textSecondary}
                     />
                   </div>
-                </CalloutBox>
+                </VideoCallout>
               </div>
             }
           />
@@ -689,13 +689,13 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                   fontSize={36}
                   boxed
                 />
-                <CalloutBox
-                  label="Kết luận"
-                  accentColor={theme.colors.tones.success.ink}
+                <VideoCallout
+                  title="Kết luận"
+                  tone="success"
                   delayFrames={72}
                 >
                   Xác suất định lượng sự bất định qua <Latex latex="P(A\mid B)" fontSize={24} /> và phân phối; thống kê biến dữ liệu thực nghiệm thành mô hình dự báo đáng tin cậy.
-                </CalloutBox>
+                </VideoCallout>
               </div>
             }
           />
