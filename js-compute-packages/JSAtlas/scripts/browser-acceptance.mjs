@@ -34,6 +34,12 @@ const manifest = JSON.parse(
 const server = await preview({ root, preview: { port: 0, host: '127.0.0.1' }, logLevel: 'silent' });
 const base = server.resolvedUrls.local[0];
 const browser = await chromium.launch();
+const auditPage = async (page, route, scheme, width) => {
+  await page.addScriptTag({ path: axeSource });
+  const result = await page.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] }));
+  report.accessibility.push({ route, scheme, width, violations: result.violations.map((v) => v.id) });
+  check(result.violations.length === 0, `axe ${scheme} ${width} ${route}: ${result.violations.map((v) => v.id).join(', ')}`);
+};
 const report = { browser: browser.version(), routes: [], counts: [], states: [], interactions: [], accessibility: [], performance: [], failures: [] };
 const check = (ok, label) => {
   if (!ok) report.failures.push(label);
@@ -66,6 +72,7 @@ try {
       report.routes.push(row);
       try {
         await open(pkg, name);
+        await auditPage(page, `#/${pkg}/${name}`, 'light', 1440);
         row.status = (await status().innerText()).replace(/\s+/g, ' ');
         check(row.status.startsWith('Hoàn tất'), `${pkg}/${name}: ${row.status}`);
         // Nhãn import phải đúng đường dẫn mà snippet dùng (R110-06).
@@ -192,10 +199,7 @@ try {
           await toggle.click();
           await audit.waitForTimeout(400);
         }
-        await audit.addScriptTag({ path: axeSource });
-        const result = await audit.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] }));
-        report.accessibility.push({ route: route || '/', scheme, width, violations: result.violations.map((v) => v.id) });
-        check(result.violations.length === 0, `axe ${scheme} ${width} ${route || '/'}: ${result.violations.map((v) => v.id).join(', ')}`);
+        await auditPage(audit, route || '/', scheme, width);
       }
       await audit.close();
     }

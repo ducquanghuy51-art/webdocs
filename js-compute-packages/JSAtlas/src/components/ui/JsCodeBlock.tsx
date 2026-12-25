@@ -16,7 +16,7 @@ interface JsCodeBlockProps {
 const TOKEN_CLASSES: Record<string, string> = {
   keyword: 'text-purple-600 dark:text-purple-400 font-medium',
   string: 'text-emerald-700 dark:text-emerald-400',
-  number: 'text-amber-600 dark:text-amber-400',
+  number: 'text-amber-700 dark:text-amber-400',
   comment: 'text-neutral-500 dark:text-neutral-400 italic',
   identifier: 'text-neutral-800 dark:text-neutral-200',
   plain: 'text-neutral-700 dark:text-neutral-300',

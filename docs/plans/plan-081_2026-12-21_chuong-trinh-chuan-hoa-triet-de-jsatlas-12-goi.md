@@ -1,6 +1,6 @@
 # Kế hoạch `plan-081`: Chương trình chuẩn hóa triệt để JSAtlas và 12 package
 
-- **Trạng thái:** 🟡 GĐ0–GĐ7 hoàn tất ở phạm vi dùng trong kho (25/12/2026, không phát hành); CI đã đạt; GĐ8 chưa bắt đầu. Rà soát ở [rev-116](../reviews/rev-116_2026-12-25_ra-soat-plan-081-gd0-gd7.md).
+- **Trạng thái:** 🟡 GĐ0–GĐ8 đã thực hiện; còn mở **R110-08** (thứ tự 3 nhóm FastElectromagnetics). Hậu kiểm ở [rev-117](../reviews/rev-117_2026-12-25_hau-kiem-toan-dien-plan-081-gd8.md).
 - **Ngày tạo:** 2026-12-21
 - **Phạm vi:** JSAtlas và 12 package trong `js-compute-packages`; downstream integrations được kiểm kê/điều phối trước breaking release, thay đổi code dự án khác cần kế hoạch và sự đồng thuận riêng
 - **Tiền nhiệm (Trước đó):** [rev-110 — Kiểm toán chuẩn hóa toàn bộ 12 package JSAtlas](../reviews/rev-110_2026-12-21_kiem-toan-chuan-hoa-toan-bo-12-goi-jsatlas.md) · [plan-080 — GĐ1 hợp đồng SceneIR/SVG/Canvas](plan-080_2026-12-21_chuan-hoa-hop-dong-sceneir-va-renderer-12-goi.md)
@@ -138,11 +138,11 @@ These are **consumer identities**, not edits to those projects. The user confirm
 - [x] Không ship compatibility adapter/alias/fallback; old SceneIR input bị reject rõ với error code mới. *Cổng `sceneir` đạt 25/12/2026: dạng cũ bị từ chối ở cả SVG và Canvas (`INVALID_SCENE`).*
 - **Nghiệm thu:** Downstream consumer inventory đủ 100%, release artifacts và migration notes thống nhất, không có public legacy path. *Đạt phần kiểm kê (4 dự án, 165 file import) và không có đường cũ; phần release artifacts và migration notes không áp dụng.*
 
-### Giai đoạn 8 — Hậu kiểm toàn diện — ⬜ Chưa bắt đầu
+### Giai đoạn 8 — Hậu kiểm toàn diện — 🟡 Đã hậu kiểm, còn R110-08
 
-- [ ] Tạo rev hậu kiểm mới với scorecard cho đủ 12 package, catalog, examples/output kinds, order, manifests, test infra, performance và browser/accessibility.
-- [ ] Đánh dấu trạng thái child plans, plan-081 và `docs/plans/README.md`; ghi giới hạn đo nếu còn.
-- **Nghiệm thu:** Rev hậu kiểm chứng minh toàn bộ R110 rows đóng bằng evidence; trạng thái “hoàn thành” không dựa trên cam kết tương lai.
+- [x] Tạo rev hậu kiểm mới với scorecard cho đủ 12 package, catalog, examples/output kinds, order, manifests, test infra, performance và browser/accessibility.
+- [x] Đánh dấu trạng thái child plans, plan-081 và `docs/plans/README.md`; ghi giới hạn đo nếu còn.
+- **Nghiệm thu:** Rev hậu kiểm chứng minh toàn bộ R110 rows đóng bằng evidence; trạng thái “hoàn thành” không dựa trên cam kết tương lai. *Chưa đạt 25/12/2026: 10/11 dòng đóng, R110-08 đạt một phần ([rev-117](../reviews/rev-117_2026-12-25_hau-kiem-toan-dien-plan-081-gd8.md)).*
 
 ## 5. Rủi ro và kiểm soát
 

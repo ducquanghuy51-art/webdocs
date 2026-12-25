@@ -34,7 +34,7 @@ const isDrawable = (item: JsApiItem) =>
 
 function getItemBadge(item: JsApiItem): { label: string; cls: string } | null {
   if (item.kind === 'type') {
-    return { label: 'TYPE', cls: 'bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400' };
+    return { label: 'TYPE', cls: 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400' };
   }
   if (item.outputContract?.kind === 'svg') {
     return { label: 'SVG', cls: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300' };

@@ -275,7 +275,7 @@ export function ApiDetail({
                       <span
                         className={`px-1.5 py-0.2 rounded text-[10px] font-mono uppercase ${
                           active
-                            ? 'bg-white/20 text-white'
+                            ? 'bg-blue-800 text-white'
                             : SCENARIO_KIND_BADGE[sc.kind] ?? 'bg-neutral-100 text-neutral-600'
                         }`}
                       >

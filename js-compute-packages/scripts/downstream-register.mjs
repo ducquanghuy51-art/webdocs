@@ -15,7 +15,7 @@ const registerPath = path.join(workspace, 'release/downstream-register.json');
 const packages = fs.readdirSync(workspace).filter((name) => name.startsWith('fast')).sort();
 const specifier = new RegExp(`(?:\\bfrom|\\bimport\\s*\\(|\\bimport)\\s*\\\\?["']((?:${packages.join('|')})(?:/[a-z-]+)?)\\\\?["']`, 'g');
 const RENDER_KEYS = new Set(['themeId', 'background', 'scale', 'title', 'description', 'clear']);
-const SKIP = new Set(['node_modules', 'dist', 'dist-test', 'build', 'coverage', '.git', '.next', 'out', '.pack', '_cache']);
+const SKIP = new Set(['node_modules', 'dist', 'dist-libs', 'dist-test', 'build', 'coverage', '.git', '.next', 'out', '.pack', '_cache']);
 
 function* walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
