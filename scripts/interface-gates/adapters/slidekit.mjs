@@ -23,9 +23,6 @@ export class SlideKitAdapter extends ShellAdapter {
   exampleChunk = 1;
   canvas = '[data-testid="slide-stage-canvas"]';
 
-  // Mục đích có nhãn riêng của SlideKit; bỏ khi app đọc danh mục chung (gói A3).
-  templateAliases = {};
-
   /** Bộ slide: đi hết từng bước của từng slide. */
   async *moments(page, part) {
     if (part !== 'example') {

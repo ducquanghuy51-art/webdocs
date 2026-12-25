@@ -5,13 +5,13 @@ import { selected } from '../lib/select.mjs';
 import { CORE_PRIMITIVES, LAYOUT_GROUP_COUNT, MAX_SHELL_DIFF, TEMPLATE_GROUPS } from '../lib/standards.mjs';
 
 const SCREENS = {
-  overview: (page, adapter) => adapter.navigate(page, 'Tổng quan'),
+  overview: (page, adapter) => adapter.navigate(page, 'overview'),
   examples: (page, adapter) => adapter.openGallery(page),
   template: (page, adapter) => adapter.openTemplate(page, 4),
   domains: (page, adapter) => adapter.openSlot(page, 'domain'),
   'domain-stage': async (page, adapter) => {
     await adapter.openSlot(page, 'domain');
-    await page.locator(SELECTORS.card).first().click();
+    await adapter.openCard(page, 0);
   },
   primitives: (page, adapter) => adapter.openSlot(page, 'primitive'),
   layouts: (page, adapter) => adapter.openSlot(page, 'layout'),
@@ -115,10 +115,10 @@ export async function runShell({ studios, browser, catalog, only }) {
       ['layout', null],
       ['compute', null],
     ]) {
-      const [nav] = await adapter.labels(page, part);
+      const shown = await adapter.shownCount(page, part);
       const items = await adapter.list(page, part);
       measured.labels += items.length;
-      if (Number(nav?.count) !== items.length) report(`${part}:*`, 'count', `thanh bên ghi ${nav?.count}, mở ra ${items.length}`);
+      if (shown !== items.length) report(`${part}:*`, 'count', `thanh bên ghi ${shown}, mở ra ${items.length}`);
       if (part === 'layout' && items.length !== LAYOUT_GROUP_COUNT) report('layout:*', 'groups', `${items.length} mục, chuẩn là ${LAYOUT_GROUP_COUNT} nhóm`);
       if (part === 'domain') {
         const wrong = items.findIndex((item, i) => item.id !== expected[i]);
@@ -131,10 +131,10 @@ export async function runShell({ studios, browser, catalog, only }) {
         if (present.some((at, i) => i && at < present[i - 1])) report('primitive:*', 'order', 'primitives lõi không theo thứ tự chung');
       }
     }
-    const [gallery] = await adapter.labels(page, 'example').then((all) => all.filter((row) => row.label === 'Examples'));
+    const gallery = await adapter.shownCount(page, 'example');
     await adapter.openGallery(page);
     const cards = await page.locator(SELECTORS.exampleCard).count();
-    if (Number(gallery?.count) !== cards) report('example:*', 'count', `thanh bên ghi ${gallery?.count}, mở ra ${cards}`);
+    if (gallery !== cards) report('example:*', 'count', `thanh bên ghi ${gallery}, mở ra ${cards}`);
   }
 }
 

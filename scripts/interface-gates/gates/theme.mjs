@@ -2,7 +2,7 @@ import { SELECTORS } from '../adapters/shell.mjs';
 import { newPage, runPool } from '../lib/browser.mjs';
 import { blend, blockMeans, sameBlocks, contrast, decodePng, dominantColor, fromHex, toHex } from '../lib/png.mjs';
 import { selected, selectsPart } from '../lib/select.mjs';
-import { MIN_CONTRAST, PALETTE, THEMES } from '../lib/standards.mjs';
+import { MIN_CONTRAST, THEMES } from '../lib/standards.mjs';
 import { auditItems, walkApp } from '../lib/walk.mjs';
 
 const near = (rgb, hex) => rgb.every((value, i) => Math.abs(value - fromHex(hex)[i]) <= 3);
@@ -28,6 +28,7 @@ const letters = (text) => /[\p{L}\p{N}]/u.test(text);
  */
 export async function runTheme(run) {
   const { adapter, browser, url, jobs, only } = run;
+  const { palette } = run.catalog;
   const studio = adapter.id;
   const findings = [];
   const measured = {};
@@ -35,7 +36,7 @@ export async function runTheme(run) {
   const roles = new Map();
 
   function role(part, name, theme, rgb, alternatives = []) {
-    const wanted = [name, ...alternatives].map((key) => PALETTE[theme][key]);
+    const wanted = [name, ...alternatives].map((key) => palette[theme][key]);
     const key = `${part}|${name}|${theme}`;
     const entry = roles.get(key) ?? { part, name, theme, total: 0, wrong: new Map() };
     entry.total += 1;
@@ -61,11 +62,11 @@ export async function runTheme(run) {
     signatures.set(item, byItem);
 
     if (part !== 'primitive') role(part, 'background', theme, dominantColor(image, edgeOf(await figureBox(root, part, image)), 4000) ?? [0, 0, 0]);
-    const declared = inks.filter((ink) => ink.role in PALETTE[theme]);
+    const declared = inks.filter((ink) => ink.role in palette[theme]);
     for (const ink of declared) role(part, ink.role, theme, ink.rgb);
     const title = inks.filter((ink) => !ink.katex && ink.opacity > 0.95 && letters(ink.text)).sort((a, b) => b.size - a.size)[0];
     // Tiêu đề được dùng màu chữ chính hoặc một màu nhấn; ngoài các màu đó là sai vai trò.
-    if (part === 'template' && title && !declared.length) role(part, 'ink', theme, title.rgb, ['accent', 'accent2', 'highlight']);
+    if (part === 'template' && title && !declared.length) role(part, 'textPrimary', theme, title.rgb, ['accent', 'secondary', 'highlight']);
 
     const worst = {};
     for (const ink of inks) {
@@ -116,9 +117,9 @@ export async function runTheme(run) {
     if (!wrong.size) continue;
     const [[hex, count]] = [...wrong].sort((a, b) => b[1] - a[1]);
     const missed = [...wrong.values()].reduce((a, b) => a + b, 0);
-    findings.push({ studio, item: `${part}:*`, check: `role-${name}`, at: theme, detail: `${missed}/${total} mục khác ${PALETTE[theme][name]}, nhiều nhất ${hex} (${count})` });
+    findings.push({ studio, item: `${part}:*`, check: `role-${name}`, at: theme, detail: `${missed}/${total} mục khác ${palette[theme][name]}, nhiều nhất ${hex} (${count})` });
   }
   const seenRoles = [...new Set([...roles.values()].map((entry) => entry.name))];
-  const unmeasured = Object.keys(PALETTE.editorial).filter((name) => !seenRoles.includes(name));
+  const unmeasured = Object.keys(palette.editorial).filter((name) => !seenRoles.includes(name));
   return { measured, findings, contexts: THEMES, note: unmeasured.length ? `Chưa đo được vai trò ${unmeasured.join(', ')}: cần data-theme-role trên phần tử` : '' };
 }

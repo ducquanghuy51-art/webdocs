@@ -45,6 +45,11 @@ export class RemotionAdapter extends ShellAdapter {
     }
   }
 
+  /** App còn đưa mã riêng có tiền tố thay cho mã trong danh mục (gói A2). */
+  async templates(page) {
+    return (await super.templates(page)).map((row) => ({ ...row, id: row.id.replace(/^video-template-/, '') }));
+  }
+
   async freeze(page) {
     for await (const moment of this.moments(page)) void moment;
   }

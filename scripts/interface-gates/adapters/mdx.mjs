@@ -29,14 +29,14 @@ export class MdxBookAdapter extends ShellAdapter {
     const items = [];
     const count = await page.locator(SELECTORS.exampleCard).count();
     for (let index = 0; index < count; index += 1) {
-      await page.locator(SELECTORS.exampleCard).nth(index).click();
+      await this.openExampleCard(page, index);
       await page.waitForFunction(() => /^#\/books\/[^/]+$/.test(location.hash) && document.querySelector('.ws-exd-stage-box a[href^="#/books/"]'), null, { timeout: 25_000 });
       const { book, lessons } = await page.evaluate(() => ({
         book: location.hash,
         lessons: [...new Set([...document.querySelectorAll('.ws-exd-stage-box a[href^="#/books/"]')].map((a) => a.getAttribute('href')))].filter((href) => /^#\/books\/[^/]+\/[^/#]+$/.test(href)),
       }));
-      for (const hash of [book, ...lessons]) items.push({ hash, id: decodeURIComponent(hash.replace('#/books/', '')), label: hash });
-      await this.navigate(page, 'Examples');
+      for (const hash of [book, ...lessons]) items.push({ hash, id: decodeURIComponent(hash.replace('#/books/', '')) });
+      await this.navigate(page, 'example');
       await page.evaluate(() => (location.hash = '#/'));
       await page.locator(SELECTORS.exampleCard).first().waitFor();
     }

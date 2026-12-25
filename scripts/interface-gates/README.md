@@ -33,17 +33,15 @@ node scripts/interface-gates/run.mjs <cổng> [--studio remotion|slidekit|mdx] [
 
 ## Khi giao diện đổi
 
-Mọi bộ chọn DOM nằm ở `adapters/`: `shell.mjs` cho phần khung dùng chung, mỗi studio một tệp cho phần riêng. Các cổng không chứa bộ chọn nào của studio. Ngưỡng nằm ở `lib/standards.mjs`, chép từ guide-008.
+Mọi bộ chọn DOM nằm ở `adapters/`: `shell.mjs` cho phần khung dùng chung, mỗi studio một tệp cho phần riêng. Các cổng không chứa bộ chọn nào của studio. Ngưỡng nằm ở `lib/standards.mjs`, theo guide-008; bảng màu đọc từ `scene-renderer/src/theme`.
 
-Bộ đo ưu tiên các thuộc tính sau; chưa có thì tạm dò theo lớp CSS và chữ hiển thị:
+Khung app của `studio-shell` đã ghi `data-studio-region`, `data-studio-control`, `data-studio-state`, `data-item-id`, `data-count` và `data-ws-varies`; đổi tên các thuộc tính này thì sửa `adapters/shell.mjs`. Các thuộc tính sau chưa có trong app, thêm vào thì bộ đo tự dùng:
 
 | Thuộc tính | Đặt ở | Để làm gì |
 | --- | --- | --- |
-| `data-ws-item="<id chung>"` | Mỗi dòng template ở thanh bên (phần tử bọc nhóm) và mỗi thẻ ở lưới | Nhận ra mục mà không phụ thuộc tên hiển thị |
 | `data-ws-content` | Phần tử chứa nội dung của studio, ở kích thước thiết kế, không gồm nút điều khiển | Đo đúng nội dung |
-| `data-ws-state="error"` | Khung báo lỗi của app, của hình và của ErrorBoundary | Thấy lỗi mà không dò câu chữ |
-| `data-ws-varies="studio\|viewport\|stage-controls\|lab\|content"` | Chỗ được phép khác giữa ba app | Vùng che khi so ảnh |
-| `data-theme-role="background\|surface\|raised\|ink\|muted\|accent\|accent2\|highlight"` | Phần tử mang chữ hoặc màu của vai trò đó | THM-3 đủ mọi vai trò |
+| `data-ws-varies="content"` | Nội dung riêng của studio nằm trong khung chung | Vùng che khi so ảnh |
+| `data-theme-role="background\|surface\|textPrimary\|…"` (tên vai trò trong `scene-renderer/src/theme/contract.ts`) | Phần tử mang chữ hoặc màu của vai trò đó | THM-3 đủ mọi vai trò |
 | `data-ws-offscreen` | Dải chữ cố ý chạy khuất sau khung, như bánh số của AnimatedNumber | Không tính là chữ bị cắt hay đè |
 | `data-text-role="body\|caption\|label"` | Khối chữ | Áp đúng ngưỡng cỡ chữ |
 

@@ -69,7 +69,7 @@
   const texts = (root) => textRuns(root).map(({ text, rect }) => ({ text, x: rect.left, y: rect.top + rect.height / 2 }));
 
   /** Màn hình còn đang nạp nội dung không. */
-  const loading = () => Boolean(document.querySelector('[data-ws-state="loading"]')) || textRuns(document.body).some((run) => /^Đang (tải|mở|dựng)/.test(run.text) && !run.element.closest(CODE));
+  const loading = () => Boolean(document.querySelector('[data-studio-state="loading"]')) || textRuns(document.body).some((run) => /^Đang (tải|mở|dựng)/.test(run.text) && !run.element.closest(CODE));
 
   /** Nội dung có hiện, có sạch không. */
   function content(root) {
@@ -81,7 +81,7 @@
     const plain = runs.filter((run) => !run.katex && !run.element.closest(CODE));
     const formulas = [...root.querySelectorAll('.katex annotation')].map((node) => node.textContent);
     const katexBroken = [...root.querySelectorAll('.katex-error,[data-latex-error],.katex [style*="cc0000"]')].filter((node) => inked(node.getBoundingClientRect()));
-    const alert = root.querySelector('[data-ws-state="error"],[role="alert"]');
+    const alert = root.querySelector('[data-studio-state="error"],[data-studio-state="not-found"],[role="alert"]');
     const first = (list) => (list === undefined ? null : clip(list));
     return {
       characters: runs.reduce((total, run) => total + run.text.length, 0),

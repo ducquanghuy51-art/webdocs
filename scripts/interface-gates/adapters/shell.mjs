@@ -1,64 +1,64 @@
 // Mọi hiểu biết về DOM của khung app dùng chung (studio-shell). Khung đổi thì chỉ sửa ở đây.
-// Ưu tiên thuộc tính data-ws-*; bộ chọn theo lớp CSS là phần tạm, xem README.
+// Khung tự ghi data-studio-*, data-item-* và data-ws-varies; chỉ dùng lớp CSS ở chỗ chưa có thuộc tính.
 
 export const PARTS = ['overview', 'template', 'domain', 'primitive', 'layout', 'compute', 'core', 'lab', 'example'];
-const SLOT_LABEL = { domain: 'Domains', primitive: 'Primitives', layout: 'Layouts', compute: 'Compute', core: 'Core' };
+/** Mã của ngăn trên thanh bên (danh mục tên chung của studio-shell). */
+const NAV_ID = { overview: 'overview', template: 'templates', domain: 'domains', primitive: 'primitives', layout: 'layouts', compute: 'compute', core: 'core', example: 'examples' };
 
 export const SELECTORS = {
   ready: '[data-studio-shell] .ws-sidebar',
-  navItem: '.ws-sidebar-desktop .ws-nav-item',
-  templateGroup: '.ws-sidebar-desktop button[aria-expanded]',
-  templateStyle: 'xpath=following-sibling::*[1]//button',
-  devToggle: '.ws-sidebar-desktop .ws-dev-toggle input',
-  themeButton: '.ws-topbar [aria-label="4 Phong cách chuẩn"] button',
-  shellDark: '.ws-topbar [aria-label="Đổi nền Sáng/Tối vỏ Studio"]',
+  navItem: '.ws-sidebar-desktop [data-item-group="nav"]',
+  templateRow: '.ws-sidebar-desktop .ws-nav-nested:not([data-item-group="lab"])',
+  labRow: '.ws-sidebar-desktop [data-item-group="lab"]',
+  devToggle: '.ws-sidebar-desktop [data-studio-control="dev-mode"] input',
+  themeButton: '[data-studio-control="theme"] button',
+  shellDark: '[data-studio-control="shell-dark"]',
   card: '.ws-workbench-card',
   cardName: '.ws-workbench-card-name',
-  backToGrid: '.ws-workbench-toolbar .ws-btn-outline:has-text("Danh sách")',
-  nextCard: '[aria-label="Điều hướng Component"] button >> nth=1',
+  cardOpen: '.ws-card-open',
+  backToGrid: '[data-studio-workbench="stage"] [data-studio-control="back"]',
+  nextCard: '[data-studio-workbench="stage"] [data-studio-control="next"]',
   exampleCard: '.ws-ex-card',
-  exampleMore: 'button:has-text("Xem thêm (còn")',
-  backToGallery: 'button:has-text("Quay lại Gallery")',
-  nextExample: '[aria-label="Ví dụ kế tiếp"]',
-  exampleTitle: '.ws-exd-title',
+  exampleMore: '[data-studio-examples-gallery] [data-studio-control="more"]',
+  backToGallery: '[data-studio-example-detail] [data-studio-control="back"]',
+  nextExample: '[data-studio-example-detail] [data-studio-control="next"]',
   stage: '.ws-workbench-stage',
   domainFigure: 'svg[data-design-spec], [data-core-component], [data-component]',
   exampleStage: '.ws-exd-stage-box',
-  scroll: '.ws-stage-scroll',
+  scroll: '[data-studio-region="stage"]',
   sidebarScroll: '.ws-sidebar-desktop .ws-sidebar-nav',
   grid: '.ws-workbench-grid',
 };
 
 /** Các vùng của khung app, so vị trí và kiểu dáng giữa ba studio (APP-1). */
 export const REGIONS = {
-  sidebar: '.ws-sidebar-desktop .ws-sidebar',
-  switcher: '.ws-sidebar-desktop .ws-sidebar-head > :nth-child(2)',
-  search: '.ws-sidebar-desktop .ws-search-trigger',
-  navItem: '.ws-sidebar-desktop .ws-nav-item',
-  navLabel: '.ws-sidebar-desktop .ws-nav-section-label',
-  topbar: '.ws-topbar',
-  breadcrumb: '.ws-topbar .ws-breadcrumb',
-  breadcrumbText: '.ws-topbar .ws-breadcrumb',
-  themes: '.ws-topbar [aria-label="4 Phong cách chuẩn"]',
-  filter: '.ws-workbench-filter',
-  chip: '.ws-workbench-filter .ws-chip, .ws-ex-chips .ws-chip',
-  stageScroll: '.ws-stage-scroll',
-  card: '.ws-workbench-card',
-  toolbar: '.ws-workbench-toolbar',
+  sidebar: '.ws-sidebar-desktop [data-studio-region="sidebar"]',
+  switcher: '.ws-sidebar-desktop .ws-switcher',
+  search: '.ws-sidebar-desktop [data-studio-control="search"]',
+  navItem: '.ws-sidebar-desktop [data-item-group="nav"]:not([aria-current])',
+  topbar: '[data-studio-region="topbar"]',
+  breadcrumb: '.ws-breadcrumb',
+  breadcrumbText: '.ws-breadcrumb ol',
+  themes: '[data-studio-control="theme"]',
+  filter: '[data-studio-region="filter"]',
+  chip: '[data-studio-region="filter"] .ws-chip:not(.ws-active)',
+  stageScroll: '[data-studio-region="stage"]',
+  card: '.ws-workbench-card:nth-child(2)',
+  stageHead: '.ws-stage-head',
+  stageTitle: '.ws-stage-title',
   stage: '.ws-workbench-stage',
-  statusbar: '.ws-statusbar',
+  inspector: '[data-studio-region="inspector"]',
+  statusbar: '[data-studio-region="statusbar"]',
 };
 
-/** Vùng được phép khác khi so ảnh, kèm lý do. Bốn dòng đầu là bốn chỗ của guide-008 mục 3.2. */
+/** Vùng được phép khác khi so ảnh, kèm lý do. Bốn dòng đầu là bốn chỗ của guide-008 mục 3.2, khung tự đánh dấu. */
 export const MASKS = [
-  ['biểu tượng và tên studio', '.ws-brand-mark, .ws-sidebar-desktop .ws-sidebar-head > :nth-child(2), .ws-breadcrumb .ws-bc-seg:first-child, [data-ws-varies="studio"]'],
-  ['khổ xem', '.ws-topbar [aria-label="Tỷ lệ khung hình Video"], .ws-topbar [aria-label="Tỷ lệ khung Slide"], .ws-topbar [aria-label="Khung đọc sách"], [data-ws-varies="viewport"]'],
-  ['thanh điều khiển dưới sân khấu', '.ws-tpl-footer, .ws-exd-stage-footer, [data-ws-varies="stage-controls"]'],
-  ['Studio Lab', '.ws-sidebar-desktop nav > div:has(.ws-nav-section-label:has-text("Studio Lab")), [data-ws-varies="lab"]'],
-  ['nội dung của studio, không thuộc khung app', '.ws-workbench-stage, .ws-ex-grid, .ws-ex-chips, .ws-ex-title-block, .ws-workbench-grid[data-gate-own], .ws-workbench-name, .ws-workbench-card-name, .ws-workbench-sync-note, [data-ws-varies="content"]'],
+  ['biểu tượng và tên studio', '[data-ws-varies="studio"]'],
+  ['khổ xem', '[data-ws-varies="viewport"]'],
+  ['thanh điều khiển dưới sân khấu', '[data-ws-varies="stage-controls"]'],
+  ['Studio Lab', '[data-ws-varies="lab"]'],
+  ['nội dung của studio, không thuộc khung app', '.ws-workbench-stage, .ws-ex-grid, .ws-workbench-grid[data-gate-own], .ws-card-preview, .ws-workbench-card-name, .ws-stage-sub .ws-mono, [data-ws-varies="content"]'],
 ];
-
-const compact = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 export class ShellAdapter {
   /** @param {{templates: object[], domains: object[]}} catalog */
@@ -81,93 +81,81 @@ export class ShellAdapter {
     await page.evaluate(() => document.fonts.ready.then(() => true));
   }
 
-  async navigate(page, label) {
-    await page.locator(SELECTORS.navItem, { hasText: label }).last().click();
-  }
-
-  templateId(label) {
-    const key = compact(label);
-    const pascal = label.match(/\(([A-Za-z0-9]+)\)\s*$/)?.[1];
-    const found =
-      this.catalog.templates.find((t) => t.label === label || t.id === label) ??
-      this.catalog.templates.find((t) => t.pascalName === pascal || compact(t.pascalName) === key) ??
-      // SlideKit thêm "&" và hậu tố vào tên; phần đầu vẫn đủ phân biệt.
-      this.catalog.templates.find((t) => key.length > 6 && (key.startsWith(compact(t.pascalName)) || compact(t.pascalName).startsWith(key)));
-    return found?.id ?? this.templateAliases?.[label] ?? label;
+  async navigate(page, part) {
+    await page.locator(`${SELECTORS.navItem}[data-item-id="${NAV_ID[part]}"]`).click();
   }
 
   /** 28 dòng template ở thanh bên, đúng thứ tự hiển thị. */
   async templates(page) {
-    const rows = await page.locator(SELECTORS.templateGroup).evaluateAll((buttons) =>
+    const rows = await page.locator(SELECTORS.templateRow).evaluateAll((buttons) =>
       buttons.map((button) => ({
-        id: button.closest('[data-ws-item]')?.dataset.wsItem ?? null,
-        label: button.querySelector('.ws-nav-item-left > span:last-child')?.textContent.trim() ?? button.textContent.trim(),
-        badge: button.querySelector('.ws-nav-count')?.textContent.trim() ?? '',
+        id: button.dataset.itemId,
+        label: button.querySelector('.ws-nav-label')?.textContent.trim() ?? '',
+        badge: document.querySelector(`[aria-controls="${CSS.escape(button.closest('ul').id)}"] .ws-nav-label`)?.textContent.trim() ?? '',
       })),
     );
-    return rows.map((row, index) => ({ ...row, index, id: row.id ?? this.templateId(row.label) }));
+    return rows.map((row, index) => ({ ...row, index }));
   }
 
-  async openTemplate(page, index, theme = 0) {
-    const group = page.locator(SELECTORS.templateGroup).nth(index);
-    if ((await group.getAttribute('aria-expanded')) === 'false') await group.click();
-    await group.locator(SELECTORS.templateStyle).nth(theme).click();
+  async openTemplate(page, index) {
+    const row = page.locator(SELECTORS.templateRow).nth(index);
+    if (!(await row.isVisible())) {
+      const tree = await row.evaluate((node) => node.closest('ul').id);
+      await page.locator(`[aria-controls="${tree}"]`).click();
+    }
+    await row.click();
   }
 
-  /** Mở một ngăn Components ở dạng lưới. */
+  /** Mở một ngăn thành phần ở dạng lưới. */
   async openSlot(page, part) {
     if (part === 'core') await page.locator(SELECTORS.devToggle).setChecked(true);
-    await this.navigate(page, SLOT_LABEL[part]);
+    await this.navigate(page, part);
     const back = page.locator(SELECTORS.backToGrid);
-    await page.locator(`${SELECTORS.card}, ${SELECTORS.backToGrid}`).first().waitFor({ timeout: 25_000 });
-    if (await back.count()) await back.first().click();
-    await page.locator(SELECTORS.card).first().waitFor({ timeout: 25_000 });
+    await page.locator(`${SELECTORS.card}, ${SELECTORS.backToGrid}`).first().waitFor();
+    if (await back.count()) await back.click();
+    await page.locator(SELECTORS.card).first().waitFor();
+  }
+
+  async openCard(page, index) {
+    await page.locator(SELECTORS.card).nth(index).locator(SELECTORS.cardOpen).click();
+  }
+
+  async openExampleCard(page, index) {
+    await page.locator(SELECTORS.exampleCard).nth(index).locator(SELECTORS.cardOpen).click();
   }
 
   async cards(page) {
-    const names = await page.locator(SELECTORS.card).evaluateAll((nodes, nameSelector) =>
-      nodes.map((node) => node.dataset.wsItem ?? node.querySelector(nameSelector)?.textContent.trim() ?? ''), SELECTORS.cardName);
-    return names;
+    return page.locator(SELECTORS.card).evaluateAll((nodes, nameSelector) => nodes.map((node) => node.querySelector(nameSelector)?.textContent.trim() ?? node.dataset.itemId), SELECTORS.cardName);
   }
 
   /** Tên thẻ hình chuyên ngành → id trong danh mục. */
   domainId(name) {
-    return this.catalog.domains.find((d) => name === d.id || name.endsWith(d.baseName) && name.length - d.baseName.length <= 5)?.id ?? name;
+    return this.catalog.domains.find((d) => name === d.id || (name.endsWith(d.baseName) && name.length - d.baseName.length <= 5))?.id ?? name;
   }
 
-  async labels(page, part) {
-    return page.locator(SELECTORS.navItem).evaluateAll((nodes, match) =>
-      nodes
-        .filter((node) => !node.hasAttribute('aria-expanded'))
-        .map((node) => ({ label: node.querySelector('.ws-nav-item-left')?.textContent.trim() ?? '', count: node.querySelector('.ws-nav-count')?.textContent.trim() ?? '' }))
-        .filter((node) => !match || node.label.startsWith(match)), SLOT_LABEL[part] ?? null);
+  /** Số mục ghi trên thanh bên của một phần. */
+  async shownCount(page, part) {
+    return Number(await page.locator(`${SELECTORS.navItem}[data-item-id="${NAV_ID[part]}"]`).getAttribute('data-count'));
   }
 
   /** Danh sách mục của một phần, để chia việc cho các trang chạy song song. */
   async list(page, part) {
-    if (part === 'overview') return [{ id: 'overview', label: 'Tổng quan' }];
+    if (part === 'overview') return [{ id: 'overview' }];
     if (part === 'template') return this.templates(page);
-    if (part === 'lab') {
-      const labels = await page.locator(SELECTORS.navItem).evaluateAll((nodes) => {
-        const heading = [...document.querySelectorAll('.ws-sidebar-desktop .ws-nav-section-label')].find((n) => n.textContent.includes('Studio Lab'));
-        return nodes.filter((node) => heading?.parentElement.contains(node)).map((node) => node.querySelector('.ws-nav-item-left').textContent.trim());
-      });
-      return labels.map((label) => ({ id: label, label }));
-    }
+    if (part === 'lab') return page.locator(SELECTORS.labRow).evaluateAll((nodes) => nodes.map((node, index) => ({ id: node.dataset.itemId, index })));
     if (part === 'example') return this.examples(page);
     await this.openSlot(page, part);
-    const names = await this.cards(page);
-    return names.map((name, index) => ({ index, label: name, id: part === 'domain' ? this.domainId(name) : name }));
+    return (await this.cards(page)).map((name, index) => ({ index, id: part === 'domain' ? this.domainId(name) : name }));
   }
 
   async examples(page) {
     await this.openGallery(page);
-    const titles = await page.locator(`${SELECTORS.exampleCard} .ws-ex-card-title`).allInnerTexts();
-    return titles.map((title, index) => ({ index, id: title.trim(), label: title.trim() }));
+    const titles = await page.locator(`${SELECTORS.exampleCard} ${SELECTORS.cardOpen}`).allInnerTexts();
+    return titles.map((title, index) => ({ index, id: title.trim() }));
   }
 
   async openGallery(page) {
-    await this.navigate(page, 'Examples');
+    await this.navigate(page, 'example');
     const back = page.locator(SELECTORS.backToGallery);
     await page.locator(`${SELECTORS.exampleCard}, ${SELECTORS.backToGallery}`).first().waitFor({ timeout: 25_000 });
     // SlideKit giữ nguyên bộ slide đang mở khi bấm Examples.
@@ -179,13 +167,13 @@ export class ShellAdapter {
   /** Mở lần lượt các mục liền nhau của một phần; gọi visit sau khi mỗi mục đứng yên. */
   async walk(page, part, items, visit) {
     for (const [step, item] of items.entries()) {
-      if (part === 'overview') await this.navigate(page, 'Tổng quan');
+      if (part === 'overview') await this.navigate(page, 'overview');
       else if (part === 'template') await this.openTemplate(page, item.index);
-      else if (part === 'lab') await this.navigate(page, item.label);
+      else if (part === 'lab') await page.locator(SELECTORS.labRow).nth(item.index).click();
       else if (part === 'example') await this.openExample(page, item, step === 0);
       else if (step === 0) {
         await this.openSlot(page, part);
-        await page.locator(SELECTORS.card).nth(item.index).click();
+        await this.openCard(page, item.index);
       } else await page.locator(SELECTORS.nextCard).click();
       await this.settle(page, part);
       await visit(item);
@@ -195,7 +183,7 @@ export class ShellAdapter {
   async openExample(page, item, first) {
     if (first) {
       await this.openGallery(page);
-      await page.locator(SELECTORS.exampleCard).nth(item.index).click();
+      await this.openExampleCard(page, item.index);
     } else await page.locator(SELECTORS.nextExample).click();
     await page.locator(SELECTORS.exampleStage).waitFor({ timeout: 25_000 });
   }
@@ -208,7 +196,7 @@ export class ShellAdapter {
   }
 
   async setTheme(page, theme) {
-    await page.locator(SELECTORS.themeButton, { hasText: new RegExp(`^${theme}$`, 'i') }).click();
+    await page.locator(`${SELECTORS.themeButton}[data-item-id="${theme}"]`).click();
   }
 
   async setShellDark(page, dark) {

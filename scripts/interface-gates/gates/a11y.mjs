@@ -9,23 +9,23 @@ const WIDTHS = [1440, 390];
 
 /** Các màn hình đại diện của khung app. */
 const SCREENS = {
-  overview: (page, adapter) => adapter.navigate(page, 'Tổng quan'),
+  overview: (page, adapter) => adapter.navigate(page, 'overview'),
   examples: (page, adapter) => adapter.openGallery(page),
   'example-detail': async (page, adapter) => {
     await adapter.openGallery(page);
-    await page.locator(SELECTORS.exampleCard).first().click();
+    await adapter.openExampleCard(page, 0);
     await page.locator(SELECTORS.exampleStage).waitFor();
   },
   template: (page, adapter) => adapter.openTemplate(page, 4),
   domains: (page, adapter) => adapter.openSlot(page, 'domain'),
   'domain-stage': async (page, adapter) => {
     await adapter.openSlot(page, 'domain');
-    await page.locator(SELECTORS.card).first().click();
+    await adapter.openCard(page, 0);
   },
   primitives: (page, adapter) => adapter.openSlot(page, 'primitive'),
   layouts: (page, adapter) => adapter.openSlot(page, 'layout'),
   core: (page, adapter) => adapter.openSlot(page, 'core'),
-  lab: async (page, adapter) => adapter.navigate(page, (await adapter.list(page, 'lab'))[0].label),
+  lab: (page) => page.locator(SELECTORS.labRow).first().click(),
 };
 
 /** APP-4: axe WCAG 2 A và AA, khung sáng và tối, bề rộng 1440 và 390. */

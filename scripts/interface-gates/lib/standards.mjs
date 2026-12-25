@@ -2,14 +2,6 @@
 
 export const THEMES = ['editorial', 'modern', 'blueprint', 'chalkboard'];
 
-/** Mục 4.3: bảng màu gốc, bản màn hình. Khi gói T1 có nguồn duy nhất, đối chiếu lại bảng này với nguồn đó. */
-export const PALETTE = {
-  editorial: { background: '#f7f2e6', surface: '#fffdf8', raised: '#f2ead8', ink: '#2a231a', muted: '#635648', accent: '#8a2a1f', accent2: '#1e4d3b', highlight: '#b45309' },
-  modern: { background: '#09090b', surface: '#141418', raised: '#1e1e24', ink: '#f4f4f5', muted: '#a1a1aa', accent: '#38bdf8', accent2: '#a78bfa', highlight: '#f59e0b' },
-  blueprint: { background: '#0a1628', surface: '#11223d', raised: '#172e52', ink: '#f8fafc', muted: '#94a3b8', accent: '#38bdf8', accent2: '#60a5fa', highlight: '#fbbf24' },
-  chalkboard: { background: '#14261c', surface: '#1b3326', raised: '#234231', ink: '#f7f4e9', muted: '#a6bfb0', accent: '#facc15', accent2: '#86efac', highlight: '#fda4af' },
-};
-
 /** Mục 4.4: cỡ chữ nhỏ nhất ở kích thước thiết kế, theo px. */
 export const MIN_FONT = {
   remotion: { body: 24, caption: 18, label: 16 },
