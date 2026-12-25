@@ -68,6 +68,7 @@ export const StatDiscretePMFChart: React.FC<StatDiscretePMFChartProps> = ({
         height={height}
         theme={theme.id}
         medium="video"
+        latexMode="svg-foreign-object"
         progress={progress}
       />
     </div>

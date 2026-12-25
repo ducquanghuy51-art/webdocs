@@ -16,5 +16,5 @@ export const VideoPhaseDiagramPT: React.FC<VideoPhaseDiagramPTProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BasePhaseDiagramPTView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BasePhaseDiagramPTView {...ctx} {...rest} />;
 };

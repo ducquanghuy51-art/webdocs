@@ -16,5 +16,5 @@ export const VideoNumberLine: React.FC<VideoNumberLineProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseNumberLineView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseNumberLineView {...ctx} {...rest} />;
 };

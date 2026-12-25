@@ -6,8 +6,7 @@ import {
   type ForceVectorViewProps as BaseForceVectorViewProps,
 } from '@webdocs/domain-visuals/physics';
 import {
-  useSlideDomainTheme,
-  useSlideDomainProgress,
+  useSlideDomainContext,
   type SlideDomainBaseProps,
 } from '../shared/theme';
 
@@ -19,13 +18,6 @@ export const SlideForceVector: React.FC<SlideForceVectorProps> = ({
   step,
   ...rest
 }) => {
-  const progress = useSlideDomainProgress(animateOnStep, step);
-  const visualTheme = useSlideDomainTheme(theme);
-  return (
-    <BaseForceVectorView
-      theme={visualTheme}
-      progress={progress}
-      {...rest}
-    />
-  );
+  const context = useSlideDomainContext(theme, animateOnStep, step);
+  return <BaseForceVectorView {...context} {...rest} />;
 };

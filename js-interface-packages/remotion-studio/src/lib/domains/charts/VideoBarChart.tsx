@@ -16,5 +16,5 @@ export const VideoBarChart: React.FC<VideoBarChartProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseBarChartView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseBarChartView {...ctx} {...rest} />;
 };

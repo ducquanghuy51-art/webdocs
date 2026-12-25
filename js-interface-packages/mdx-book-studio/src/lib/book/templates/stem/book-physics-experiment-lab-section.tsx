@@ -50,7 +50,7 @@ export function BookPhysicsExperimentLabSection(props: BookPhysicsExperimentLabS
           period={PAYLOAD.period ?? 2}
           massLabel={PAYLOAD.massLabel ?? "m = 0.5 kg"}
           springConstantLabel={PAYLOAD.springConstantLabel ?? "k = 5 N/m"}
-          width={560}
+          width={500}
           height={230}
         />
       </div>

@@ -16,5 +16,5 @@ export const VideoBohrAtom: React.FC<VideoBohrAtomProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseBohrAtomView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseBohrAtomView {...ctx} {...rest} />;
 };

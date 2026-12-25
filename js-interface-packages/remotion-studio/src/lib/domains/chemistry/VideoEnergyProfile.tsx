@@ -16,5 +16,5 @@ export const VideoEnergyProfile: React.FC<VideoEnergyProfileProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseEnergyProfileView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseEnergyProfileView {...ctx} {...rest} />;
 };

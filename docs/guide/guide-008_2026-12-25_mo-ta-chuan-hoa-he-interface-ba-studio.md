@@ -121,7 +121,7 @@ Không component nào viết mã màu. Component hỏi theo **vai trò** ("chữ
 
 ### 4.3. Bảng màu gốc
 
-Lấy từ design-003. Cột tương phản là mức thấp nhất tôi tính được trên ba lớp nền của theme; chuẩn cho chữ là 4,5.
+Bản màn hình, chép theo nguồn duy nhất `js-interface-packages/scene-renderer/src/theme/sources/`; khi lệch thì nguồn đúng. Số trong ngoặc là tương phản thấp nhất trên ba lớp nền (nền, thẻ, thẻ nổi); chuẩn cho chữ là 4,5.
 
 | Vai trò | Editorial | Modern | Blueprint | Chalkboard |
 | --- | --- | --- | --- | --- |
@@ -129,14 +129,19 @@ Lấy từ design-003. Cột tương phản là mức thấp nhất tôi tính �
 | Nền | `#f7f2e6` | `#09090b` | `#0a1628` | `#14261c` |
 | Thẻ | `#fffdf8` | `#141418` | `#11223d` | `#1b3326` |
 | Thẻ nổi | `#f2ead8` | `#1e1e24` | `#172e52` | `#234231` |
-| Chữ chính (tương phản) | `#2a231a` (12,9) | `#f4f4f5` (15,1) | `#f8fafc` (13,0) | `#f7f4e9` (10,1) |
-| Chữ phụ | `#635648` (5,9) | `#a1a1aa` (6,5) | `#94a3b8` (5,3) | `#a6bfb0` (5,7) |
+| Chữ chính (tương phản) | `#2a231a` (13,0) | `#f4f4f5` (15,1) | `#f8fafc` (13,0) | `#f7f4e9` (10,1) |
+| Chữ phụ | `#635648` (5,9) | `#a1a1aa` (6,5) | `#94a3b8` (5,3) | `#a6bfb0` (5,6) |
 | Nhấn chính | `#8a2a1f` (7,2) | `#38bdf8` (7,7) | `#38bdf8` (6,3) | `#facc15` (7,2) |
-| Nhấn phụ | `#1e4d3b` (8,0) | `#a78bfa` (6,1) | `#60a5fa` (5,3) | `#86efac` (7,9) |
-| Nổi bật | `#b45309` (**4,2**) | `#f59e0b` (7,7) | `#fbbf24` (8,1) | `#fda4af` (5,9) |
+| Nhấn phụ | `#22605b` (6,1) | `#9e84ff` (5,7) | `#c7cfff` (8,9) | `#68fa8b` (8,3) |
+| Nổi bật | `#84660d` (4,5) | `#f59e0b` (7,7) | `#fcb700` (7,7) | `#ff77d1` (4,6) |
+| Trạng thái trung tính | `#574c40` (7,0) | `#c4c4cc` (9,6) | `#b6c4d6` (7,7) | `#cfd9cf` (7,6) |
+| Thông tin | `#1a578a` (6,3) | `#9dc2ff` (9,2) | `#b0b6f9` (7,0) | `#a3cffd` (6,8) |
+| Thành công | `#033f00` (10,2) | `#2fde85` (9,4) | `#50e5aa` (8,5) | `#8fbf4b` (5,1) |
+| Cảnh báo | `#351300` (14,1) | `#fcdd49` (12,3) | `#f5f29f` (11,7) | `#ffe9cc` (9,4) |
+| Nguy hiểm | `#ba006b` (5,3) | `#f76c7f` (5,8) | `#f78485` (5,5) | `#f9a598` (5,7) |
 
-Hai điểm cần xử lý khi áp dụng:
-- `#b45309` của Editorial không đủ cho chữ nhỏ trên thẻ nổi: chỉ dùng cho nét và chữ lớn, hoặc làm đậm hơn.
+Hai điểm cần lưu ý:
+- Cảnh báo của Editorial đang gần nâu đen. Chủ dự án đã duyệt đổi sang hổ phách đậm, nhưng chưa đổi được: phép kiểm màu đòi cảnh báo cách nhấn chính và nổi bật ít nhất 15 (OKLab × 100), và trên nền sáng không màu hổ phách nào đạt cả điều đó lẫn tương phản 4,5.
 - Modern và Blueprint có **cùng màu nhấn**, nên ô chọn theme trông giống hệt nhau. Ô chọn phải thể hiện cả nền lẫn màu nhấn.
 
 **Mỗi theme có hai bản:** *bản màn hình* (bảng trên) và *bản giấy* (nền sáng, để in và đọc lâu). Bản giấy của Modern, Blueprint và Chalkboard phải giữ cùng tông nhấn, phông và kiểu nét, để vẫn nhận ra là theme đó. Cả hai bản nằm trong nguồn duy nhất.

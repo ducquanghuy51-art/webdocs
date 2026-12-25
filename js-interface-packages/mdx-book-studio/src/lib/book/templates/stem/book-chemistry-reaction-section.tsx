@@ -50,7 +50,7 @@ export function BookChemistryReactionSection(props: BookChemistryReactionSection
           reactantsLabel="Chất đầu"
           productsLabel="Sản phẩm"
           deltaHLabel="ΔH < 0"
-          width={520}
+          width={500}
           height={230}
         />
       </div>

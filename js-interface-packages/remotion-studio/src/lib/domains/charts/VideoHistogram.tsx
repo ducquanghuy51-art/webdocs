@@ -16,5 +16,5 @@ export const VideoHistogram: React.FC<VideoHistogramProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseHistogramView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseHistogramView {...ctx} {...rest} />;
 };
