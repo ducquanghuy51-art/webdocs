@@ -38,7 +38,7 @@ import { reactionKineticsPlotSchema } from '../chemistry/reaction-kinetics-plot/
 import { codeWindowSchema } from '../code/code-window/schema.js';
 import { codeDiffSchema } from '../code/code-diff/schema.js';
 import { traceTableSchema } from '../code/trace-table/schema.js';
-import { probabilityTreeSchema } from '../math/probability-tree/schema.js';
+import { PROBABILITY_TREE_FIELDS } from '../math/probability-tree/schema.js';
 import { vennProbabilitySchema } from '../math/venn-probability/schema.js';
 import { phasorDiagramSchema } from '../physics/phasor-diagram/schema.js';
 import { nuclearDecayCurveSchema } from '../physics/nuclear-decay-curve/schema.js';
@@ -110,7 +110,7 @@ export const DOMAIN_VISUAL_SCHEMAS: Readonly<Record<string, readonly DomainField
   CodeDiffView: codeDiffSchema,
   TraceTableView: traceTableSchema,
   // Wave 4 — Math (+2), Physics (+2), Chemistry (+1), Charts (+3)
-  ProbabilityTreeView: probabilityTreeSchema,
+  ProbabilityTreeView: PROBABILITY_TREE_FIELDS,
   VennProbabilityView: vennProbabilitySchema,
   PhasorDiagramView: phasorDiagramSchema,
   NuclearDecayCurveView: nuclearDecayCurveSchema,

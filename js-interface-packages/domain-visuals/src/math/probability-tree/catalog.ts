@@ -1,38 +1,85 @@
-import type { DomainCatalogItem } from '../../catalog.js';
+import type { DomainVisualProfile } from '../../contracts/domain-visual.js';
+import { catalogItemOf, figureUsage } from '../shared/profile-parts.js';
+import { describeProbabilityTree } from './describe.js';
+import { MAX_DEPTH, MAX_LEAVES, probabilityTreeRules, validateProbabilityTree } from './schema.js';
+import type { ProbabilityTreeData } from './types.js';
 
-export const probabilityTreeCatalog: DomainCatalogItem = {
-  id: 'ProbabilityTreeView',
-  baseName: 'ProbabilityTree',
-  domain: 'math',
-  domainLabelVi: 'Toán học',
-  titleVi: 'Cây xác suất phân nhánh',
-  descriptionVi: 'Biểu diễn không gian mẫu nhiều giai đoạn với xác suất điều kiện trên từng nhánh.',
-  computePackages: ['faststats'],
-  defaultProps: {
+const TYPICAL: ProbabilityTreeData = {
+  root: {
+    id: 'root',
+    label: 'Ω',
+    children: [
+      {
+        id: 'A',
+        label: 'A',
+        probability: '0.6',
+        children: [
+          { id: 'AB', label: 'P(A∩B)=0.42', probability: '0.7', emphasis: true },
+          { id: 'ABc', label: '0.18', probability: '0.3' },
+        ],
+      },
+      {
+        id: 'Ac',
+        label: 'Ā',
+        probability: '0.4',
+        children: [
+          { id: 'AcB', label: '0.08', probability: '0.2' },
+          { id: 'AcBc', label: '0.32', probability: '0.8' },
+        ],
+      },
+    ],
+  },
+};
+const PARTS = ['node', 'node-label', 'branch', 'probability'];
+
+export const probabilityTreeProfile: DomainVisualProfile<ProbabilityTreeData> = {
+  identity: {
+    id: 'ProbabilityTreeView',
+    nameVi: 'Sơ đồ cây xác suất',
+    subject: 'math',
+    topicVi: 'Xác suất có điều kiện và công thức nhân',
+    purposeVi: 'Đi theo từng nhánh để thấy xác suất đồng thời bằng tích các xác suất có điều kiện.',
+  },
+  props: {
     root: {
-      id: 'root',
-      label: 'Ω',
-      children: [
-        {
-          id: 'A',
-          label: 'A',
-          probability: '0.6',
-          children: [
-            { id: 'AB', label: 'P(A∩B)=0.42', probability: '0.7', highlight: true },
-            { id: 'ABc', label: '0.18', probability: '0.3' },
-          ],
-        },
-        {
-          id: 'Ac',
-          label: 'Ā',
-          probability: '0.4',
-          children: [
-            { id: 'AcB', label: '0.08', probability: '0.2' },
-            { id: 'AcBc', label: '0.32', probability: '0.8' },
-          ],
-        },
-      ],
+      descriptionVi: 'Nút gốc của cây.',
+      validVi: `Tối đa ${MAX_DEPTH} tầng nhánh và ${MAX_LEAVES} kết cục.`,
+      type: 'cây',
+      required: true,
+      fields: {
+        id: { descriptionVi: 'Mã riêng của nút.', validVi: 'Không trùng trong cây.', type: 'chữ', required: true },
+        label: { descriptionVi: 'Tên biến cố, hoặc xác suất đồng thời ở lá.', validVi: 'Ví dụ "A", "Đạt chuẩn", "P(A∩B)=0.42".', type: 'công thức', required: true },
+        probability: { descriptionVi: 'Xác suất có điều kiện của nhánh đi vào nút.', validVi: '"0.6", "1/3", "60%" hoặc theo tham số "p"; các nhánh cùng gốc cộng lại bằng 1.', type: 'chữ', required: false },
+        children: { descriptionVi: 'Các nút con.', validVi: 'Tối đa 8 nhánh.', type: 'danh sách nút', required: false, fields: 'recursive' },
+        emphasis: { descriptionVi: 'Nhấn mạnh nút và nhánh đi vào.', validVi: 'true hoặc false.', type: 'đúng/sai', required: false },
+      },
+    },
+    orientation: { descriptionVi: 'Hướng cây.', validVi: '"horizontal" (mặc định) hoặc "vertical".', type: 'lựa chọn', required: false },
+  },
+  validate: validateProbabilityTree,
+  rules: probabilityTreeRules,
+  compute: { packages: ['faststats'], noteVi: 'Người soạn nhập xác suất có điều kiện; hình kiểm tổng từng nút và tích trên từng đường đi.' },
+  samples: {
+    typical: TYPICAL,
+    edge: {
+      orientation: 'vertical',
+      root: {
+        id: 'r',
+        label: 'Ω',
+        children: [
+          { id: 's', label: 'Sấp', probability: '1/2' },
+          { id: 'n', label: 'Ngửa', probability: '1/2', emphasis: true },
+        ],
+      },
+    },
+    invalid: {
+      input: { root: { id: 'r', label: 'Ω', children: [{ id: 'a', label: 'A', probability: '0.6' }, { id: 'b', label: 'B', probability: '0.5' }] } },
+      expectedPaths: ['root.children'],
     },
   },
-  props: [{ name: 'root', type: 'ProbabilityTreeNode', required: true, description: 'Nút gốc của cây xác suất.' }],
+  reveal: { 0: ['node', 'node-label'], 25: PARTS, 75: PARTS, 100: PARTS },
+  describe: describeProbabilityTree,
+  usage: figureUsage('ProbabilityTreeView', TYPICAL, 'Cây xác suất hai giai đoạn với biến cố A và B'),
 };
+
+export const probabilityTreeCatalog = catalogItemOf(probabilityTreeProfile);
