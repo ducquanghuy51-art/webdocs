@@ -1,2 +1,3 @@
 export { ScatterRegressionView } from './view.js';
-export type { ScatterPoint, ScatterRegressionViewProps } from './types.js';
+export { scatterRegressionProfile } from './catalog.js';
+export type { ScatterPoint, ScatterRegressionData, ScatterRegressionViewProps } from './types.js';
