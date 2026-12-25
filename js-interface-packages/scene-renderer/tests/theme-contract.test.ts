@@ -60,13 +60,13 @@ const SOURCE: ThemeSource = {
   id: 'editorial',
   labelVi: 'Thử',
   spiritVi: 'Bảng thử',
-  fonts: { display: 'serif', body: 'sans-serif', mono: 'monospace' },
+  fonts: { display: 'serif', displayWeight: 600, body: 'sans-serif', mono: 'monospace' },
   letterSpacing: { display: '0em', heading: '0em', body: '0em', code: '0em' },
   radius: { sm: 2, md: 4, lg: 8 },
   stroke: { grid: 1, axis: 1.75, primary: 3, emphasis: 4, cap: 'round', borderStyle: 'solid' },
   texture: 'none',
   editions: { screen: { mode: 'light', colors: COLORS }, paper: { mode: 'light', colors: COLORS } },
-  readingVariants: { sepia: { base: 'paper', colors: {} }, night: { base: 'screen', colors: {} } },
+  readingVariants: { sepia: { base: 'paper', mode: 'light', colors: {} }, night: { base: 'screen', mode: 'dark', colors: {} } },
 };
 
 const sizes = (body: number, caption: number, figureLabel: number) => ({
@@ -120,7 +120,7 @@ test('Bảng màu đúng thì không có lỗi; màu nhạt, sai dạng hoặc l
   const badTone: Record<Tone, (typeof COLORS.tones)[Tone]> = { ...COLORS.tones, info: tone('#8fb8ff') };
   assert.ok(paths(validateThemeColors({ ...COLORS, tones: badTone })).includes('colors.tones.info.ink'));
 
-  const badNight = { ...SOURCE.readingVariants, night: { base: 'screen', colors: { background: '#101010' } } } as const;
+  const badNight = { ...SOURCE.readingVariants, night: { base: 'screen', mode: 'dark', colors: { background: '#101010' } } } as const;
   const nightIssues = validateThemeSource({ ...SOURCE, readingVariants: badNight });
   assert.ok(nightIssues.length > 0);
   assert.ok(nightIssues.every((issue) => issue.path.startsWith('editorial.night')));
