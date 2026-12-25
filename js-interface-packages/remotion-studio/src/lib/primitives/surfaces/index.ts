@@ -1,10 +1,6 @@
-export {GlassSurface} from './GlassSurface';
-export type {
-  GlassSurfaceProps,
-  GlassElevation,
-  GlassSurfaceVariant,
-} from './GlassSurface';
-export {ShimmerSheen} from './ShimmerSheen';
-export type {ShimmerSheenProps, ShimmerSheenMode} from './ShimmerSheen';
-export {TiltCard3D} from './TiltCard3D';
-export type {TiltCard3DProps, TiltCardMode} from './TiltCard3D';
+export {VideoSurfaceCard} from './VideoSurfaceCard';
+export type {VideoSurfaceCardProps, VideoSurfaceElevation} from './VideoSurfaceCard';
+export {VideoShimmerSheen} from './VideoShimmerSheen';
+export type {VideoShimmerSheenProps, VideoShimmerSheenMode} from './VideoShimmerSheen';
+export {VideoTiltCard3D} from './VideoTiltCard3D';
+export type {VideoTiltCard3DProps, TiltCardMode} from './VideoTiltCard3D';

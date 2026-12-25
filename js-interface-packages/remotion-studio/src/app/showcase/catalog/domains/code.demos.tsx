@@ -234,8 +234,8 @@ export const PseudocodeBlockDemo: React.FC = () => (
     <CodePseudocodeBlock
       algorithmNumber="Thuật toán 1"
       title="Tìm kiếm nhị phân (Binary Search)"
-      inputLatex="\\text{Mảng tăng } A[0..n-1], \\; \\text{giá trị cần tìm } x"
-      outputLatex="\\text{Chỉ số } k \\text{ sao cho } A[k] = x \\text{ hoặc } -1"
+      inputLatex="\text{Mảng tăng } A[0..n-1], \; \text{giá trị cần tìm } x"
+      outputLatex="\text{Chỉ số } k \text{ sao cho } A[k] = x \text{ hoặc } -1"
       width={1200}
       lines={[
         {text: 'Set $l \\leftarrow 0, \\; r \\leftarrow n - 1$',
@@ -550,7 +550,7 @@ export const NotebookCodeCellDemo: React.FC = () => (
   'print(f"T = {T_exact:.4f} s, omega = {omega:.3f} rad/s")',
   ]}
       outputText="T = 2.0061 s, omega = 3.132 rad/s"
-      outputLatex="T = 2\\pi\\sqrt{\\frac{L}{g}} \\approx 2.0061\\text{ s}, \\quad \\omega = \\sqrt{\\frac{g}{L}} \\approx 3.132\\text{ rad/s}"
+      outputLatex="T = 2\pi\sqrt{\frac{L}{g}} \approx 2.0061\text{ s}, \quad \omega = \sqrt{\frac{g}{L}} \approx 3.132\text{ rad/s}"
       outputTable={{
         columns: ['t (s)',
   'theta (rad)',

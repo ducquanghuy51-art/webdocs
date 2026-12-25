@@ -21,9 +21,15 @@ const CORE_REMOTION_LAYOUT_NAMES = new Set([
 ]);
 
 const SYNCED_REMOTION_PRIMITIVE_NAMES = new Set([
-  'RichMathText',
-  'ScientificNumber',
-  'AnnotatedEquation',
+  'VideoRichMathText',
+  'VideoScientificNumber',
+  'VideoAnnotatedEquation',
+  'VideoEquationDerivation',
+  'VideoQuoteBlock',
+  'VideoBeforeAfterCompare',
+  'VideoCodeBlock',
+  'VideoMediaFrame',
+  'VideoSurfaceCard',
   'VideoCallout',
   'SectionHeader',
 ]);
@@ -33,11 +39,11 @@ const layoutCat = (name: string) =>
 
 const primShortCat = (name: string, label: string) => {
   if (/Backdrop|ParticleField|FilmGrainOverlay|AtmosphericVignette/i.test(name)) return 'Backdrops';
-  if (/GlassSurface|ShimmerSheen|TiltCard3D|DepthParallaxStack|FocusInsetFrame/i.test(name)) return 'Surfaces';
+  if (/VideoSurfaceCard|VideoCodeBlock|VideoMediaFrame|VideoBeforeAfterCompare|VideoShimmerSheen|VideoTiltCard3D|DepthParallaxStack|FocusInsetFrame/i.test(name)) return 'Surfaces';
   if (/StrokeDraw|MotionChoreography|MotionBlurTrail|PulseWave|PrismSplitReveal|SpotlightMask|HighlighterSweep/i.test(name)) return 'Motion';
   if (/Callout|SectionHeader|FloatingNotice|SpeechBubble/i.test(name)) return 'Overlays';
   const lower = label.toLowerCase();
-  if (lower.includes('văn bản') || lower.includes('chữ') || lower.includes('số liệu') || /Equation|Latex|Text|Number|Caption|List/i.test(name)) return 'Typography';
+  if (lower.includes('văn bản') || lower.includes('chữ') || lower.includes('số liệu') || /Equation|Latex|Text|Number|Caption|List|Quote|Heading|Kicker|Body/i.test(name)) return 'Typography';
   if (lower.includes('hộp') || lower.includes('ghi chú')) return 'Overlays';
   return 'Motion';
 };
@@ -153,16 +159,8 @@ export function renderComponentLibraryWorkbench(app: StudioApp) {
                 ? 'synced-100'
                 : mapCompatibilityToSyncTier(it.compatibilityTier),
           syncNote: isPrimSlot && SYNCED_REMOTION_PRIMITIVE_NAMES.has(it.name)
-            ? `Thành phần học thuật lõi đồng bộ 3 studio (canonical tương ứng: ${
-                it.name === 'RichMathText'
-                  ? 'VideoRichMathText'
-                  : it.name === 'ScientificNumber'
-                    ? 'VideoScientificNumber'
-                    : it.name === 'AnnotatedEquation'
-                      ? 'VideoAnnotatedEquation'
-                      : it.name
-              }).`
-            : isPrimSlot && it.name === 'EquationSweep'
+            ? 'Khối lõi dùng cùng tên gốc và thuộc tính ở ba studio.'
+            : isPrimSlot && it.name === 'VideoEquationSweep'
               ? 'Biến thể quét hiệu ứng video — bản chuẩn đa studio là VideoEquationDerivation.'
               : isPrimSlot && it.name === 'TitleCard'
                 ? 'Thẻ mở đầu video — xem mẫu đầy đủ trong Templates → Lesson Intro.'

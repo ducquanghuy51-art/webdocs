@@ -15,8 +15,8 @@ import {
 } from '@lib/core';
 import {CompositeBackdrop} from '../effects';
 import {type BackdropQuietLevel, type BackdropStagePreset} from '../effects';
-import {GlassSurface} from '../surfaces';
-import {KineticText} from '../typography';
+import {VideoSurfaceCard} from '../surfaces';
+import {VideoKineticText} from '../typography';
 import {
   STAGE_Z_LAYERS,
   useStageContext,
@@ -170,7 +170,7 @@ export const TitleCard: React.FC<TitleCardProps> = ({
 
     if (motionPreset === 'kinetic' && isPlainString) {
       return (
-        <KineticText
+        <VideoKineticText
           text={node}
           preset={kineticPreset}
           splitBy={tag === 'h1' ? 'word' : 'line'}
@@ -417,24 +417,22 @@ export const TitleCard: React.FC<TitleCardProps> = ({
     );
   } else if (variant === 'glass-card') {
     cardContent = (
-      <GlassSurface
+      <VideoSurfaceCard
         elevation="lg"
         rimLight
         sheen={!capabilities.reducedMotion}
         sheenMode="impulse"
         delayFrames={resolvedDelay}
-        borderRadius={Math.round(theme.radius.lg * 1.4)}
+        radius="lg"
+        animate={false}
         padding={Math.round(44 * uiScale)}
-        borderColor={
-          accentColor ? toRgba(accentColor, 0.34) : undefined
-        }
         style={{
           maxWidth: measureMaxWidth,
           width: 'fit-content',
         }}
       >
         {mainTextColumn}
-      </GlassSurface>
+      </VideoSurfaceCard>
     );
   }
 

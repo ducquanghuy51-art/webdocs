@@ -444,8 +444,8 @@ export const Example = () => (
 export const Example = () => (
   <StatScatterRegression
     title="Khảo sát T² theo chiều dài ℓ"
-    xLabelLatex="\\\\ell\\\\;(\\\\text{m})"
-    yLabelLatex="T^2\\\\;(\\\\text{s}^2)"
+    xLabelLatex="\\ell\\;(\\text{m})"
+    yLabelLatex="T^2\\;(\\text{s}^2)"
     regression="linear"
     showConfidenceBand
     points={[
