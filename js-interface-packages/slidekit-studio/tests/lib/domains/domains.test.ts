@@ -154,7 +154,7 @@ test('all 26 Slide* domain components render cleanly via SSR renderToStaticMarku
         xMax: 2,
         yMin: -1,
         yMax: 4,
-        curves: [{ points: [{ x: -1, y: 1 }, { x: 1, y: 1 }] }],
+        curves: [{ kind: 'data', points: [{ x: -1, y: 1 }, { x: 1, y: 1 }] }],
       }),
     ],
     [

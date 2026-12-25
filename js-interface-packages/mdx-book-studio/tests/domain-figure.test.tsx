@@ -137,7 +137,7 @@ describe("Wave 2 @webdocs/domain-visuals trong mdx-book-studio", () => {
         kind: "domain-figure",
         domain: "math",
         component: "CoordinatePlaneView",
-        data: { xMin: -2, xMax: 2, yMin: -1, yMax: 4, curves: [{ points: [{ x: -1, y: 1 }, { x: 1, y: 1 }] }] },
+        data: { xMin: -2, xMax: 2, yMin: -1, yMax: 4, curves: [{ kind: "data", points: [{ x: -1, y: 1 }, { x: 1, y: 1 }] }] },
         alt: "CoordinatePlane",
       },
       {
@@ -252,7 +252,7 @@ describe("Kiểm tra schema từng component của <DomainFigure>", () => {
       ["BookVariationTable", <BookVariationTable key="1" xValues={["-∞", "0", "+∞"]} derivativeSigns={["-", "+"]} yValues={["+∞", "0", "+∞"]} />],
       ["BookSignTable", <BookSignTable key="2" xValues={["-∞", "1", "+∞"]} rows={[{ label: "x - 1", signs: ["-", "+"], boundaries: ["0"] }]} />],
       ["BookNumberLine", <BookNumberLine key="3" min={-4} max={4} intervals={[{ start: -2, end: 3, startInclusive: true, endInclusive: false }]} />],
-      ["BookCoordinatePlane", <BookCoordinatePlane key="4" xMin={-2} xMax={2} yMin={-1} yMax={4} curves={[{ points: [{ x: -1, y: 1 }, { x: 1, y: 1 }] }]} />],
+      ["BookCoordinatePlane", <BookCoordinatePlane key="4" xMin={-2} xMax={2} yMin={-1} yMax={4} curves={[{ kind: "data", points: [{ x: -1, y: 1 }, { x: 1, y: 1 }] }]} />],
       ["BookGeometryCanvas", <BookGeometryCanvas key="5" points={[{ id: "A", x: 50, y: 50 }]} />],
       ["BookGraphCanvas", <BookGraphCanvas key="6" nodes={[{ id: "A", x: 50, y: 50 }]} edges={[]} />],
       ["BookForceVector", <BookForceVector key="7" vectors={[{ label: "F", angleDeg: 0, magnitude: 10 }]} />],
