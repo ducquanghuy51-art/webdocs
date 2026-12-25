@@ -29,7 +29,7 @@ import { contingencyTableSchema } from '../charts/contingency-table/schema.js';
 import { UNIT_CIRCLE_FIELDS } from '../math/unit-circle/schema.js';
 import { RIEMANN_SUM_FIELDS } from '../math/riemann-sum/schema.js';
 import { STEP_DERIVATION_BOARD_FIELDS } from '../math/step-derivation-board/schema.js';
-import { vectorField2DSchema } from '../math/vector-field-2d/schema.js';
+import { VECTOR_FIELD_2D_FIELDS } from '../math/vector-field-2d/schema.js';
 import { waveInterferenceSchema } from '../physics/wave-interference/schema.js';
 import { springOscillatorSchema } from '../physics/spring-oscillator/schema.js';
 import { collisionTrackSchema } from '../physics/collision-track/schema.js';
@@ -97,7 +97,7 @@ export const DOMAIN_VISUAL_SCHEMAS: Readonly<Record<string, readonly DomainField
   UnitCircleView: UNIT_CIRCLE_FIELDS,
   RiemannSumView: RIEMANN_SUM_FIELDS,
   StepDerivationBoardView: STEP_DERIVATION_BOARD_FIELDS,
-  VectorField2DView: vectorField2DSchema,
+  VectorField2DView: VECTOR_FIELD_2D_FIELDS,
   // Wave 3 — Physics (+3)
   WaveInterferenceView: waveInterferenceSchema,
   SpringOscillatorView: springOscillatorSchema,
