@@ -5,12 +5,13 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
-import type { PrimitiveSurface, ScatterPoint } from '../../../primitives/shared/types';
+import type { PrimitiveSurface } from '../../../primitives/shared/types';
+import type { ScatterPoint } from '../../../primitives/shared/charts/types';
 import {
   computeLinearRegression,
   computeNiceTicks,
   formatMetricValue,
-} from '../../../primitives/shared/utils';
+} from '../../../primitives/shared/charts/utils';
 
 export interface ScatterPlotMatrixProps {
   /** 2D coordinate points with optional bubble size, group, and highlight callout label. */

@@ -1,7 +1,8 @@
 'use client';
 
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { FootnoteReferenceItem, PrimitiveSurface } from '../shared/types';
+import type { FootnoteReferenceItem } from './types';
+import type { PrimitiveSurface } from '../shared/types';
 
 export interface FootnoteReferenceBarProps {
   /** Numbered academic or technical citations anchored to the slide bottom edge. */

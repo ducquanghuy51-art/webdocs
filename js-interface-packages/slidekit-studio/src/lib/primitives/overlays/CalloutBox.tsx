@@ -4,7 +4,8 @@ import type { ReactNode } from 'react';
 import { AlertTriangle, BookOpen, Compass, FileText, Lightbulb } from 'lucide-react';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { CalloutSemanticKind, PrimitiveSurface } from '../shared/types';
+import type { CalloutSemanticKind } from './types';
+import type { PrimitiveSurface } from '../shared/types';
 
 export interface CalloutBoxProps {
   /** Semantic callout role (`definition` | `intuition` | `warning` | `insight` | `note`). Defaults to `'insight'`. */

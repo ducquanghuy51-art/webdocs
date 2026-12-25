@@ -14,28 +14,36 @@ import {
 } from '../../../src/lib/primitives/shared/tokens';
 import {
   buildAreaPath,
-  buildBracePath,
-  buildConnectorCurve,
   buildLinearPath,
   buildMonotoneSplinePath,
-  buildSumiInkPath,
-  computeCodeDiffLines,
   computeLinearRegression,
   computeNiceTicks,
+  formatMetricValue,
+} from '../../../src/lib/primitives/shared/charts/utils';
+import {
+  buildBracePath,
+  buildConnectorCurve,
   computeRadialNodes,
   computeVennLayout,
-  describeSvgArc,
-  formatMetricValue,
-  layoutArchitectureDag,
   layoutHierarchyTree,
+} from '../../../src/lib/primitives/diagrams/utils';
+import { buildSumiInkPath } from '../../../src/lib/primitives/overlays/utils';
+import {
+  computeCodeDiffLines,
   parseHighlightLines,
-  renderKatexToHtml,
-  resolveAspectRatioValue,
-  resolveBentoCellSpans,
-  resolveSpotlightCallout,
   resolveStepHighlightLines,
   tokenizeCodeLine,
+} from '../../../src/lib/primitives/code/utils';
+import {
+  describeSvgArc,
+  renderKatexToHtml,
+  resolveAspectRatioValue,
 } from '../../../src/lib/primitives/shared/utils';
+import {
+  layoutArchitectureDag,
+  resolveBentoCellSpans,
+} from '../../../src/lib/primitives/signatures/utils';
+import { resolveSpotlightCallout } from '../../../src/lib/primitives/effects/utils';
 
 test('parseHighlightLines parses ranges, single numbers, and arrays', () => {
   assert.deepEqual([...parseHighlightLines('1, 3-5, 8')].sort((a, b) => a - b), [1, 3, 4, 5, 8]);

@@ -5,8 +5,10 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { CycleStageItem, PrimitiveSurface } from '../shared/types';
-import { computeRadialNodes, describeSvgArc, polarToCartesian } from '../shared/utils';
+import type { CycleStageItem } from './types';
+import type { PrimitiveSurface } from '../shared/types';
+import { computeRadialNodes } from './utils';
+import { describeSvgArc, polarToCartesian } from '../shared/utils';
 
 export interface CycleRadialDiagramProps {
   /** 3–6 sequential stages arranged clockwise in a geometric loop. */

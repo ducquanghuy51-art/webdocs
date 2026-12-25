@@ -66,6 +66,10 @@
       "types": "./dist/templates/index.d.ts",
       "default": "./dist/templates/index.js"
     },
+    "./contracts": {
+      "types": "./dist/contracts/index.d.ts",
+      "default": "./dist/contracts/index.js"
+    },
     "./styles/dv-katex.css": "./dist/styles/dv-katex.css"
   },
   "scripts": {

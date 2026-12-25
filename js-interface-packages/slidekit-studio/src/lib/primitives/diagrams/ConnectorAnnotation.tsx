@@ -5,8 +5,9 @@ import { useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SvgPathDraw } from '../../primitives/animation/SvgPathDraw';
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { ConnectorAnnotationItem, PrimitiveSurface } from '../shared/types';
-import { buildConnectorCurve } from '../shared/utils';
+import type { ConnectorAnnotationItem } from './types';
+import type { PrimitiveSurface } from '../shared/types';
+import { buildConnectorCurve } from './utils';
 
 export interface ConnectorAnnotationProps {
   /** Vector callout arrows, orthogonal connectors, or curly braces `{}` defined in `viewBox` coordinates. */

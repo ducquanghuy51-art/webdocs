@@ -6,8 +6,9 @@ import { useSlideStep } from '../../core/state/StepContext';
 import { SvgPathDraw } from '../../primitives/animation/SvgPathDraw';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { HierarchyTreeNode, PrimitiveSurface } from '../shared/types';
-import { layoutHierarchyTree } from '../shared/utils';
+import type { HierarchyTreeNode } from './types';
+import type { PrimitiveSurface } from '../shared/types';
+import { layoutHierarchyTree } from './utils';
 
 export interface HierarchyTreeGraphProps {
   /** Root node of the hierarchy tree (org chart, AST, taxonomy, or decision tree). */

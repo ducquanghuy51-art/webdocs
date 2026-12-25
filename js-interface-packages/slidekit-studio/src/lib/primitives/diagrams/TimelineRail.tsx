@@ -5,7 +5,8 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface, TimelineMilestoneItem } from '../shared/types';
+import type { PrimitiveSurface } from '../shared/types';
+import type { TimelineMilestoneItem } from './types';
 
 export interface TimelineRailProps {
   /** Chronological milestones along the rail. */
