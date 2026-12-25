@@ -3,10 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { DOMAIN_CATALOG_METADATA } from "@webdocs/domain-visuals/catalog";
 import { BookCoreRendererShell } from "../src/lib/index.ts";
 import { BookStyleProvider } from "../src/lib/core/runtime/book-style-context.tsx";
-import {
-  BookComponentShowcase,
-  buildDomainFigureMdxSnippet,
-} from "../src/app/components/book-component-showcase.tsx";
+import { BookComponentShowcase } from "../src/app/components/book-component-showcase.tsx";
+import { buildDomainFigureMdxSnippet } from "../src/app/lib/domain-snippet.ts";
 import { BookStudioApp } from "../src/app/BookStudioApp.tsx";
 
 it("BookComponentShowcase renders SSR cleanly and generates valid <DomainFigure> MDX snippets", () => {

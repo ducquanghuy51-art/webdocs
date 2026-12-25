@@ -1,29 +1,36 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, EB_Garamond, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { cookies } from "next/headers";
 import Script from "next/script";
 import { MockRoleSwitcherHost } from "@/components/dev/MockRoleSwitcherHost";
 import "./globals.css";
 
-// Self-hosted Google fonts via next/font / Nạp phông chữ chuẩn Editorial Spark
-const ebGaramond = EB_Garamond({
-  subsets: ["latin", "vietnamese"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
+// Fonts live in the repo so builds do not depend on Google's font URLs
+// Phông nằm trong kho để bản build không phụ thuộc đường dẫn phông của Google
+const ebGaramond = localFont({
+  src: [
+    { path: "./fonts/eb-garamond.woff2", weight: "500 700", style: "normal" },
+    { path: "./fonts/eb-garamond-italic.woff2", weight: "500 700", style: "italic" },
+  ],
   variable: "--font-serif",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const beVietnamPro = Be_Vietnam_Pro({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
+const beVietnamPro = localFont({
+  src: [
+    { path: "./fonts/be-vietnam-pro-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/be-vietnam-pro-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/be-vietnam-pro-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/be-vietnam-pro-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-sans",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "600"],
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono.woff2",
+  weight: "400 600",
   variable: "--font-mono",
   display: "swap",
   preload: false,

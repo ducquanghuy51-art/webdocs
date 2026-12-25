@@ -1,0 +1,59 @@
+import { useEffect, useState } from "react";
+import type { BookDocument, LessonDocument } from "../../schema/document";
+import type { LockedLessonPage } from "../../lib/book/stage/view/book-locked-lesson";
+import type { RouteState } from "./studio-route";
+
+export interface LibrarySummaryItem {
+  folder: string;
+  ok: boolean;
+  book?: BookDocument;
+  warnings?: string[];
+  problem?: { message: string; file?: string };
+}
+
+/** Danh sách sách mẫu, cùng sách và bài đang mở theo địa chỉ hiện tại. */
+export function useLibrary(route: RouteState) {
+  const [entries, setEntries] = useState<LibrarySummaryItem[]>([]);
+  const [activeBook, setActiveBook] = useState<BookDocument | undefined>(undefined);
+  const [activeLesson, setActiveLesson] = useState<LessonDocument | undefined>(undefined);
+  /** Có giá trị khi máy chủ báo bài thuộc phần khóa; chỉ gồm tên bài và chương. */
+  const [lockedPage, setLockedPage] = useState<LockedLessonPage | undefined>(undefined);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof fetch !== "function") return;
+    fetch("/api/library")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((data: { entries: LibrarySummaryItem[] }) => {
+        setEntries(data.entries ?? []);
+        setError(null);
+      })
+      .catch((err) => setError(err instanceof Error ? err.message : "Không tải được thư viện sách"));
+  }, []);
+
+  useEffect(() => {
+    setLockedPage(undefined);
+    if (route.kind === "home" || route.kind === "templates" || route.kind === "catalog") {
+      setActiveBook(undefined);
+      setActiveLesson(undefined);
+      return;
+    }
+    if (route.kind === "book") {
+      const found = entries.find((e) => e.folder === route.book);
+      setActiveBook(found?.book);
+      setActiveLesson(undefined);
+      return;
+    }
+    if (typeof fetch !== "function") return;
+    fetch(`/api/lesson?book=${encodeURIComponent(route.book)}&lesson=${encodeURIComponent(route.lesson)}`)
+      .then((r) => (r.ok || r.status === 403 ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((data: { book?: BookDocument; lesson?: LessonDocument; page?: LockedLessonPage }) => {
+        setLockedPage(data.page);
+        setActiveBook(data.book);
+        setActiveLesson(data.lesson);
+      })
+      .catch((err) => setError(err instanceof Error ? err.message : "Không tải được bài học"));
+  }, [route, entries]);
+
+  return { entries, activeBook, activeLesson, lockedPage, error };
+}

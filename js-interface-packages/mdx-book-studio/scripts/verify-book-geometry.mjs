@@ -1,6 +1,8 @@
-import { spawn, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { loadPlaywright, startPreview } from "./lib/preview-browser.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,8 +22,9 @@ export const BOOK_MAX_MEASURE_CH = 72;
 /**
  * Evaluates horizontal overflow, SVG clipping, measureMaxCh, and NaN/undefined leaks
  * for all `[data-audit-item]` containers inside BookGeometryAuditHarness.
+ * Nhận **một** đối tượng vì `page.evaluate` chỉ chuyển đúng một đối số.
  */
-export function evaluateBookAuditGeometry(minFontPx = 11, maxMeasureCh = 72) {
+export function evaluateBookAuditGeometry({ minFontPx = 11, maxMeasureCh = 72 } = {}) {
   const containers = Array.from(document.querySelectorAll("[data-audit-item]"));
   return containers.map((box) => {
     const id = box.getAttribute("data-audit-item") || "unknown";
@@ -111,23 +114,12 @@ async function runStaticFallbackGate() {
 }
 
 async function runPlaywrightGate(playwright) {
-  let serverProc = null;
-  let baseUrl = process.env.AUDIT_URL || "";
-
-  if (!baseUrl) {
-    const port = 4181;
-    baseUrl = `http://127.0.0.1:${port}`;
-    const npmBin = process.platform === "win32" ? "npm.cmd" : "npm";
-    serverProc = spawn(npmBin, ["run", "preview", "--", "--host", "127.0.0.1", "--port", String(port)], {
-      cwd: STUDIO_ROOT,
-      stdio: "ignore",
-      shell: process.platform === "win32",
-    });
-    await new Promise((r) => setTimeout(r, 2500));
-  }
+  const server = process.env.AUDIT_URL ? null : await startPreview();
+  const baseUrl = process.env.AUDIT_URL || server.url;
 
   const browser = await playwright.chromium.launch();
   const failures = [];
+  let total = 0;
   try {
     const page = await browser.newPage();
     for (const cfg of BOOK_AUDIT_CONFIGS) {
@@ -137,23 +129,34 @@ async function runPlaywrightGate(playwright) {
         for (const scope of BOOK_AUDIT_SCOPES) {
           const url = `${baseUrl}/?audit=geometry&scope=${scope}&theme=${theme}&mode=${cfg.mode}`;
           await page.goto(url, { waitUntil: "networkidle" });
-          const results = await page.evaluate(evaluateBookAuditGeometry, BOOK_MIN_FONT_PX, BOOK_MAX_MEASURE_CH);
+          const results = await page.evaluate(evaluateBookAuditGeometry, {
+            minFontPx: BOOK_MIN_FONT_PX,
+            maxMeasureCh: BOOK_MAX_MEASURE_CH,
+          });
+          total += results.length;
+          // Trang trắng không có mục nào để đo: đó là hỏng, không phải đạt.
+          if (results.length === 0) failures.push({ config: cfg.id, theme, scope, id: "(trang không có mục nào)" });
           for (const r of results) {
             if (!r.passed) {
               failures.push({ config: cfg.id, theme, scope, ...r });
             }
           }
-          console.log(`✔ ${cfg.id} (${cfg.w}x${cfg.h}) · ${theme} · ${scope}: ${results.filter((r) => r.passed).length}/${results.length} PASS`);
+          const ok = results.length > 0 && results.every((r) => r.passed);
+          console.log(`${ok ? "✔" : "✖"} ${cfg.id} (${cfg.w}x${cfg.h}) · ${theme} · ${scope}: ${results.filter((r) => r.passed).length}/${results.length} PASS`);
         }
       }
     }
   } finally {
     await browser.close();
-    if (serverProc) serverProc.kill();
+    await server?.close();
   }
 
+  console.log(`Đã đo ${total} lượt mục: ${total - failures.filter((f) => f.passed === false).length} đạt, ${failures.length} hỏng.`);
   if (failures.length > 0) {
     console.error(`✖ Phat hien ${failures.length} vi pham reading/print geometry:`);
+    for (const [id, items] of Map.groupBy(failures, (f) => f.id)) {
+      console.error(`  ${id}: ${items.length} lần, ở ${[...new Set(items.map((f) => f.config))].join(", ")}`);
+    }
     console.error(JSON.stringify(failures.slice(0, 10), null, 2));
     process.exit(1);
   }
@@ -162,12 +165,7 @@ async function runPlaywrightGate(playwright) {
 
 async function main() {
   const requireBrowser = process.argv.includes("--require-browser");
-  let pw = null;
-  try {
-    pw = await import("playwright");
-  } catch {
-    pw = null;
-  }
+  const pw = loadPlaywright();
 
   if (!pw) {
     if (requireBrowser) {

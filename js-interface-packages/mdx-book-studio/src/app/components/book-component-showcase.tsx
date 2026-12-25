@@ -1,31 +1,14 @@
-import { useMemo, useState, type ReactElement } from "react";
-import { DOMAIN_CATALOG_METADATA, type DomainCatalogItem } from "@webdocs/domain-visuals/catalog";
+import { useMemo, useState } from "react";
+import { DOMAIN_CATALOG_METADATA } from "@webdocs/domain-visuals/catalog";
 import type { CoreRendererDomain } from "@webdocs/domain-visuals/renderers";
 import { COMPUTE_VISUAL_CONTRACT } from "@webdocs/domain-visuals/schemas";
-import {
-  BOOK_TEMPLATE_REGISTRY,
-  BookAnnotatedEquation,
-  BookBeforeAfterCompare,
-  BookCallout,
-  BookConnectorAnnotation,
-  BookCoreRendererShell,
-  BookCycleRadialDiagram,
-  BookEquationDerivation,
-  BookFootnoteBar,
-  BookHierarchyTreeGraph,
-  BookMatrixQuadrant2x2,
-  BookProcessChevronFlow,
-  BookQuotePullBlock,
-  BookRichMathText,
-  BookScientificNumber,
-  BookSectionHeader,
-  BookSurfaceCard,
-  BookTimelineRail,
-  BookTopicPillBar,
-  BookVennOverlapDiagram,
-} from "../../lib/index.ts";
+import { BOOK_TEMPLATE_REGISTRY } from "../../lib/book/templates/registry.ts";
+import { BookCoreRendererShell } from "../../lib/domains/dispatcher/domain-figure-view.tsx";
 import { BookStyleProvider } from "../../lib/core/runtime/book-style-context.tsx";
 import type { BookThemeId } from "../../schema/document.ts";
+import { PRIMITIVE_CATALOG } from "../catalog/primitives/index.ts";
+import { buildDomainFigureMdxSnippet } from "../lib/domain-snippet.ts";
+import { PRIMITIVE_DEMOS } from "../screens/components/primitives/index.ts";
 
 const BOOK_THEMES: ReadonlyArray<BookThemeId> = ["editorial", "modern", "blueprint", "chalkboard"];
 
@@ -38,39 +21,7 @@ const SUBJECT_FILTERS: ReadonlyArray<{ readonly id: "all" | CoreRendererDomain; 
   { id: "code", label: `Mã nguồn (${DOMAIN_CATALOG_METADATA.filter((d) => d.domain === "code").length})` },
 ];
 
-const PRIMITIVE_SHOWCASE_ITEMS: ReadonlyArray<{
-  readonly id: string;
-  readonly category: string;
-  readonly render: () => ReactElement;
-}> = [
-  { id: "BookRichMathText", category: "Typography", render: () => <BookRichMathText content="Định lý **Pythagore**: $a^2 + b^2 = c^2$." /> },
-  { id: "BookScientificNumber", category: "Typography", render: () => <BookScientificNumber label="Số Avogadro" value="6.022" exponent={23} unit="mol⁻¹" /> },
-  { id: "BookAnnotatedEquation", category: "Typography", render: () => <BookAnnotatedEquation title="Hệ thức Einstein" latex="E = mc^2" annotations={[{ symbol: "E", meaning: "Năng lượng" }, { symbol: "m", meaning: "Khối lượng" }]} /> },
-  { id: "BookEquationDerivation", category: "Typography", render: () => <BookEquationDerivation title="Giải phương trình" steps={[{ latex: "2x + 4 = 10", reason: "Đề bài" }, { latex: "x = 3", reason: "Kết quả", highlight: true }]} /> },
-  { id: "BookSectionHeader", category: "Overlays", render: () => <BookSectionHeader stepBadge="01" kicker="Chương 1" title="Định luật bảo toàn" subtitle="Nền tảng cơ học cổ điển" /> },
-  { id: "BookFootnoteBar", category: "Overlays", render: () => <BookFootnoteBar items={[{ marker: "1", text: "Nguồn: SGK Vật lý 10." }]} /> },
-  { id: "BookQuotePullBlock", category: "Overlays", render: () => <BookQuotePullBlock quote="Toán học là ngôn ngữ của tự nhiên." author="Galileo Galilei" /> },
-  { id: "BookTopicPillBar", category: "Overlays", render: () => <BookTopicPillBar items={[{ label: "Giải tích", highlighted: true }, { label: "Hình học" }]} /> },
-  { id: "BookBeforeAfterCompare", category: "Media", render: () => <BookBeforeAfterCompare before="Chưa chuẩn hóa" after="Đã chuẩn hóa NFC" caption="So sánh" /> },
-  { id: "BookCallout", category: "Overlays", render: () => <BookCallout tone="important" title="Định lý">Mọi hàm khả vi đều liên tục.</BookCallout> },
-  { id: "BookSurfaceCard", category: "Surfaces", render: () => <BookSurfaceCard>Nội dung thẻ bề mặt sách.</BookSurfaceCard> },
-  { id: "BookTimelineRail", category: "Diagrams", render: () => <BookTimelineRail items={[{ time: "2024", title: "Mốc 1", highlighted: true }]} /> },
-  { id: "BookProcessChevronFlow", category: "Diagrams", render: () => <BookProcessChevronFlow steps={[{ label: "Bước 1", active: true }, { label: "Bước 2" }]} /> },
-  { id: "BookCycleRadialDiagram", category: "Diagrams", render: () => <BookCycleRadialDiagram centerLabel="Chu trình" nodes={[{ label: "A" }, { label: "B" }]} /> },
-  { id: "BookHierarchyTreeGraph", category: "Diagrams", render: () => <BookHierarchyTreeGraph root={{ id: "r", label: "Gốc", children: [{ id: "c1", label: "Nhánh 1" }] }} /> },
-  { id: "BookMatrixQuadrant2x2", category: "Diagrams", render: () => <BookMatrixQuadrant2x2 quadrants={[{ title: "Q1", highlighted: true }, { title: "Q2" }, { title: "Q3" }, { title: "Q4" }]} /> },
-  { id: "BookVennOverlapDiagram", category: "Diagrams", render: () => <BookVennOverlapDiagram sets={[{ label: "Tập A" }, { label: "Tập B" }]} intersectionLabel="A ∩ B" /> },
-  { id: "BookConnectorAnnotation", category: "Diagrams", render: () => <BookConnectorAnnotation from={{ x: 40, y: 40 }} to={{ x: 200, y: 120 }} label="Điểm cực trị" /> },
-];
-
-export function buildDomainFigureMdxSnippet(item: DomainCatalogItem): string {
-  const safeJson = JSON.stringify(
-    item.defaultProps,
-    (_key, value) => (typeof value === "function" ? "<fn>" : value),
-    2,
-  );
-  return `<DomainFigure\n  domain="${item.domain}"\n  component="${item.id}"\n  alt="${item.titleVi}"\n  data={${safeJson}}\n/>`;
-}
+const PRIMITIVE_SHOWCASE_ITEMS = PRIMITIVE_CATALOG.filter((item) => item.audited);
 
 export function BookComponentShowcase() {
   const [tab, setTab] = useState<"domains" | "primitives" | "templates">("domains");
@@ -231,7 +182,7 @@ export function BookComponentShowcase() {
                 <div style={{ fontSize: 12, fontFamily: "monospace", marginBottom: 8 }}>
                   {item.id} · {item.category}
                 </div>
-                {item.render()}
+                {PRIMITIVE_DEMOS[item.id]()}
               </div>
             ))}
           </div>

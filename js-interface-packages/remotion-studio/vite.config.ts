@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {getModuleAliases, toViteAliases} from './scripts/module-aliases.mjs';
 
 export default defineConfig(() => {
   return {
@@ -30,56 +31,7 @@ export default defineConfig(() => {
     ],
     resolve: {
       dedupe: ['react', 'react-dom'],
-      alias: [
-        {
-          find: '@',
-          replacement: path.resolve(import.meta.dirname, '.'),
-        },
-        {
-          find: '@lib/core/katex.css',
-          replacement: path.resolve(import.meta.dirname, 'src/lib/core/katex.css'),
-        },
-        {
-          find: /^@lib\/core\/(tokens|utils|runtime|timeline|motion|types)$/,
-          replacement: path.resolve(import.meta.dirname, 'src/lib/core/$1/index.ts'),
-        },
-        {
-          find: '@lib/core',
-          replacement: path.resolve(import.meta.dirname, 'src/lib/core/index.ts'),
-        },
-        {
-          find: '@lib/primitives',
-          replacement: path.resolve(import.meta.dirname, 'src/lib/primitives/index.ts'),
-        },
-        {
-          find: '@lib/video',
-          replacement: path.resolve(import.meta.dirname, 'src/lib/video/index.ts'),
-        },
-        {
-          find: '@lib/general',
-          replacement: path.resolve(import.meta.dirname, 'src/lib/layouts/index.ts'),
-        },
-        {
-          find: /^@lib\/(math|physics|chemistry|charts|code)$/,
-          replacement: path.resolve(import.meta.dirname, 'src/lib/domains/$1/index.ts'),
-        },
-        {
-          find: /^fast(calc|geo|graph|stats|mechanicdynamics|thermodynamics|electromagnetics|nuclearquantum|generalchemistry|inorganicchemistry|organicchemistry|appliedchemistry)\/ir$/,
-          replacement: path.resolve(import.meta.dirname, '../../js-compute-packages/fast$1/dist/ir/index.js'),
-        },
-        {
-          find: /^fast(calc|geo|graph|stats|mechanicdynamics|thermodynamics|electromagnetics|nuclearquantum|generalchemistry|inorganicchemistry|organicchemistry|appliedchemistry)\/(svg|canvas)$/,
-          replacement: path.resolve(import.meta.dirname, '../../js-compute-packages/fast$1/dist/drivers/$2/index.js'),
-        },
-        {
-          find: /^fast(calc|geo|graph|stats|mechanicdynamics|thermodynamics|electromagnetics|nuclearquantum|generalchemistry|inorganicchemistry|organicchemistry|appliedchemistry)\/(themes|errors|serialization|types)$/,
-          replacement: path.resolve(import.meta.dirname, '../../js-compute-packages/fast$1/dist/$2/index.js'),
-        },
-        {
-          find: /^fast(calc|geo|graph|stats|mechanicdynamics|thermodynamics|electromagnetics|nuclearquantum|generalchemistry|inorganicchemistry|organicchemistry|appliedchemistry)$/,
-          replacement: path.resolve(import.meta.dirname, '../../js-compute-packages/fast$1/dist/index.js'),
-        },
-      ],
+      alias: toViteAliases(getModuleAliases(import.meta.dirname)),
     },
     server: {
       host: '0.0.0.0',
