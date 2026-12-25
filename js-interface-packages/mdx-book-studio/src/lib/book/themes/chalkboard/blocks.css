@@ -1,4 +1,4 @@
-/* Khối của theme "modern", theo hướng nhìn M-A "Phẳng": phân biệt bằng vạch màu, dấu nhỏ và
+/* Khối của theme "chalkboard": phân biệt bằng vạch màu, dấu nhỏ và
    khoảng trắng. Mô phỏng, âm thanh, video thuộc M7 nhóm 4. */
 
 [data-style="chalkboard"] [data-block] > [data-part="head"] {
@@ -18,24 +18,24 @@
 }
 
 [data-style="chalkboard"] [data-block="lead"] {
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font-size: 1.1em;
 }
 
 /* ---------- Định nghĩa, định lý, bổ đề, hệ quả, ví dụ: vạch màu bên trái ---------- */
 
 [data-style="chalkboard"] :is([data-block="definition"], [data-block="theorem"], [data-block="lemma"], [data-block="corollary"], [data-block="example"]) {
-  --tone: var(--accent);
+  --tone: var(--theme-accent);
   padding: 0.15em 0 0.15em 1.1em;
   border-left: 3px solid var(--tone);
 }
 
 [data-style="chalkboard"] :is([data-block="theorem"], [data-block="lemma"], [data-block="corollary"]) {
-  --tone: var(--accent-2);
+  --tone: var(--theme-secondary);
 }
 
 [data-style="chalkboard"] [data-block="example"] {
-  --tone: var(--accent-3);
+  --tone: var(--theme-tone-success-ink);
 }
 
 [data-style="chalkboard"]
@@ -62,14 +62,14 @@
 
 [data-style="chalkboard"] [data-block="equation"] > [data-part="number"] {
   flex: none;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
 }
 
 /* ---------- Hình ---------- */
 
 [data-style="chalkboard"] [data-block="figure"] > [data-part="art"] {
   margin: 0 auto;
-  color: var(--text);
+  color: var(--theme-text-primary);
 }
 
 [data-style="chalkboard"] [data-block="figure"] > [data-part="art"] > svg {
@@ -80,18 +80,18 @@
 
 /* Chữ trong hình dùng phông của bài; CSS thắng thuộc tính khai trong SVG. */
 [data-style="chalkboard"] [data-block="figure"] > [data-part="art"] svg text {
-  font-family: var(--font-body);
+  font-family: var(--theme-font-body);
 }
 
 [data-style="chalkboard"] [data-block="figure"] > [data-part="caption"] {
   margin-top: 0.7em;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font-size: 0.88em;
   text-align: center;
 }
 
 [data-style="chalkboard"] [data-block="figure"] > [data-part="caption"] > [data-part="label"] {
-  color: var(--text);
+  color: var(--theme-text-primary);
   font-weight: 600;
 }
 
@@ -106,9 +106,9 @@
 }
 
 [data-style="chalkboard"] [data-part="level"] {
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font-size: 0.82em;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* ---------- Chứng minh, gợi ý, lời giải: dòng đóng mở ---------- */
@@ -135,7 +135,7 @@
 [data-style="chalkboard"] :is([data-block="proof"], [data-block="hint"], [data-block="solution"]) > [data-part="summary"]::before {
   content: "+" / "";
   width: 1em;
-  color: var(--accent);
+  color: var(--theme-accent);
   font-size: 1.15em;
   text-align: center;
 }
@@ -148,7 +148,7 @@
 
 [data-style="chalkboard"] [data-block="proof"] > [data-part="summary"] {
   width: fit-content;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
 }
 
 [data-style="chalkboard"] [data-block="proof"] > [data-part="body"] {
@@ -160,13 +160,13 @@
   content: "∎" / "Hết chứng minh";
   float: right;
   margin-left: 0.8em;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
 }
 
 [data-style="chalkboard"] [data-block="proof"] > [data-part="body"]:not(:has(> p:last-child))::after {
   content: "∎" / "Hết chứng minh";
   display: block;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   text-align: right;
 }
 
@@ -178,19 +178,19 @@
     [data-block="keyidea"], [data-block="analysis"], [data-block="note"], [data-block="remark"],
     [data-block="pitfall"], [data-block="edgecase"], [data-block="counterexample"]
   ) {
-  --tone: var(--accent);
+  --tone: var(--theme-accent);
 }
 
 [data-style="chalkboard"] :is([data-block="intuition"], [data-block="keyidea"], [data-block="analysis"]) {
-  --tone: var(--accent-3);
+  --tone: var(--theme-tone-success-ink);
 }
 
 [data-style="chalkboard"] :is([data-block="note"], [data-block="remark"]) {
-  --tone: var(--muted);
+  --tone: var(--theme-text-secondary);
 }
 
 [data-style="chalkboard"] :is([data-block="pitfall"], [data-block="edgecase"], [data-block="counterexample"]) {
-  --tone: var(--warn);
+  --tone: var(--theme-tone-warning-ink);
 }
 
 [data-style="chalkboard"]
@@ -250,7 +250,7 @@
 [data-style="chalkboard"] :is([data-block="objectives"], [data-block="summary"]):not([data-block="chapter"]) {
   padding: 0.9em 0;
   border-top: 2px solid var(--tone);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--theme-border);
 }
 
 /* ---------- Lời đề từ, đoạn dẫn nhập ---------- */
@@ -258,7 +258,7 @@
 [data-style="chalkboard"] [data-block="epigraph"]:not([data-block="chapter"]) {
   margin: 0 0 2em auto;
   max-width: 26em;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font-style: italic;
   text-align: right;
 }
@@ -286,7 +286,7 @@
 }
 
 [data-style="chalkboard"] [data-part="lesson"] li::marker {
-  color: var(--accent);
+  color: var(--theme-accent);
   font-weight: 600;
 }
 
@@ -315,7 +315,7 @@
   flex-wrap: wrap;
   gap: 0 1.3em;
   margin-bottom: 0.8em;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--theme-border);
 }
 
 [data-style="chalkboard"] [data-part="tab"] {
@@ -325,17 +325,17 @@
   border: 0;
   border-bottom: 3px solid transparent;
   background: none;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font: inherit;
   font-size: 0.92em;
-  font-weight: 500;
+  font-weight: 600;
   text-align: left;
   cursor: pointer;
 }
 
 [data-style="chalkboard"] [data-part="tab"][aria-selected="true"] {
-  border-bottom-color: var(--accent);
-  color: var(--accent);
+  border-bottom-color: var(--theme-accent);
+  color: var(--theme-accent);
   font-weight: 600;
 }
 
@@ -349,7 +349,7 @@
 }
 
 [data-style="chalkboard"] [data-part="way-title"] {
-  color: var(--accent);
+  color: var(--theme-accent);
   font-weight: 600;
 }
 
@@ -358,12 +358,12 @@
 [data-style="chalkboard"] [data-block="exercise"]:not([data-block="chapter"]) {
   margin: 2.4em 0;
   padding-top: 0.9em;
-  border-top: 2px solid var(--accent);
-  border-bottom: 1px solid var(--line);
+  border-top: 2px solid var(--theme-accent);
+  border-bottom: 1px solid var(--theme-border);
 }
 
 [data-style="chalkboard"] [data-block="exercise"] > [data-part="head"] > [data-part="label"] {
-  color: var(--accent);
+  color: var(--theme-accent);
 }
 
 [data-style="chalkboard"] [data-block="exercise"] > [data-part="body"] {
@@ -372,7 +372,7 @@
 
 [data-style="chalkboard"] :is([data-block="hint"], [data-block="solution"]):not([data-block="chapter"]) {
   margin: 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--theme-border);
 }
 
 [data-style="chalkboard"] [data-part="reveal"] > :is([data-block="hint"], [data-block="solution"]) > [data-part="body"] {
@@ -389,7 +389,7 @@
 [data-style="chalkboard"] table {
   width: 100%;
   border-collapse: collapse;
-  border-bottom: 1px solid var(--muted);
+  border-bottom: 1px solid var(--theme-text-secondary);
   font-size: 0.9em;
   font-variant-numeric: tabular-nums;
   line-height: 1.5;
@@ -397,12 +397,12 @@
 
 [data-style="chalkboard"] :is(th, td) {
   padding: 0.45em 0.7em;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--theme-border);
   text-align: left;
 }
 
 [data-style="chalkboard"] table thead th {
-  border-bottom: 2px solid var(--muted);
+  border-bottom: 2px solid var(--theme-text-secondary);
   vertical-align: bottom;
 }
 
@@ -412,7 +412,7 @@
 }
 
 [data-style="chalkboard"] [data-block="table"] > [data-part="head"] > [data-part="label"] {
-  color: var(--accent);
+  color: var(--theme-accent);
 }
 
 [data-style="chalkboard"] [data-block="table"] [data-part="table-scroll"] {
@@ -425,8 +425,8 @@
   margin: 0;
   padding: 14px 16px;
   overflow-x: auto;
-  border-radius: 8px;
-  background: var(--code-bg);
+  border-radius: var(--theme-radius-sm);
+  background: var(--theme-code-background);
   font-size: calc(var(--font-size) * 0.78);
   line-height: 1.65;
 }
@@ -437,21 +437,21 @@
 }
 
 [data-style="chalkboard"] [data-tok="string"] {
-  color: var(--accent-3);
+  color: var(--theme-tone-success-ink);
 }
 
 [data-style="chalkboard"] [data-tok="number"] {
-  color: var(--accent-2);
+  color: var(--theme-tone-warning-ink);
 }
 
 [data-style="chalkboard"] [data-tok="function"] {
-  color: var(--accent);
+  color: var(--theme-tone-info-ink);
 }
 
 /* ---------- Dẫn chiếu, tài liệu tham khảo ---------- */
 
 [data-style="chalkboard"] [data-part="ref"] {
-  font-weight: 500;
+  font-weight: 600;
 }
 
 [data-style="chalkboard"] a[data-part="ref"] {
@@ -467,7 +467,7 @@
 }
 
 [data-style="chalkboard"] [data-block="reference"] > [data-part="number"] {
-  color: var(--accent);
+  color: var(--theme-accent);
   font-weight: 600;
 }
 
@@ -480,11 +480,10 @@
 [data-style="chalkboard"] [data-block="ref-preview"]:not([data-block="chapter"]) {
   box-sizing: border-box;
   padding: 0 1.1em 0.9em;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg);
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.22);
-  color: var(--text);
+  border: 1px solid var(--theme-border-strong);
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-background);
+  color: var(--theme-text-primary);
   font-size: calc(var(--font-size) * 0.9);
   line-height: 1.6;
   text-align: left;
@@ -512,7 +511,7 @@
     width: 100vw;
     max-height: 70vh;
     border-width: 1px 0 0;
-    border-radius: 14px 14px 0 0;
+    border-radius: var(--theme-radius-lg) var(--theme-radius-lg) 0 0;
   }
 }
 
@@ -526,8 +525,8 @@
   justify-content: space-between;
   gap: 0 1em;
   margin-bottom: 0.7em;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
+  border-bottom: 1px solid var(--theme-border);
+  background: var(--theme-background);
 }
 
 [data-style="chalkboard"] [data-block="ref-preview"] > [data-part="actions"] > button {
@@ -535,7 +534,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--accent);
+  color: var(--theme-accent);
   font: inherit;
   font-size: 0.85em;
   font-weight: 600;
@@ -568,7 +567,7 @@
 }
 
 [data-style="chalkboard"] [data-block="ref-preview"] :is([data-part="notice"], [data-part="chapter-line"]) {
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font-size: 0.85em;
 }
 
@@ -588,12 +587,12 @@
     [data-part="summary"], [data-part="tab"], [data-block="way"], [data-part="table-scroll"],
     [data-block="code"] > [data-part="body"], [data-part="ref"]
   ):focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--theme-accent);
   outline-offset: 2px;
 }
 
 [data-style="chalkboard"] :is([data-block="ref-preview"]:focus-visible, [data-block="ref-preview"] button:focus-visible) {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--theme-accent);
   outline-offset: -2px;
 }
 
@@ -604,10 +603,10 @@
   margin: 1.6em 0;
   border-style: dashed;
   border-width: 1.5px;
-  border-radius: 10px;
+  border-radius: var(--theme-radius-md);
 }
 
 [data-style="chalkboard"] [data-block="book-section"] [data-part="section-title"] {
-  font-family: var(--font-heading);
-  font-weight: 700;
+  font-family: var(--theme-font-display);
+  font-weight: var(--theme-font-display-weight);
 }

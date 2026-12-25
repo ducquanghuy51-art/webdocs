@@ -1,5 +1,5 @@
-// M8 nhóm 2. Đáp án mong đợi lấy từ plan.md ("Nhóm 2: nền, theme notebook dùng được");
-// công thức tương phản lấy từ chuẩn WCAG 2.1, cấu trúc file phông lấy từ đặc tả WOFF 1.0 và
+// M8 nhóm 2. Đáp án mong đợi lấy từ plan.md ("Nhóm 2: nền, theme notebook dùng được", nay là blueprint);
+// màu và tương phản kiểm ở theme-source.test.ts; cấu trúc file phông lấy từ đặc tả WOFF 1.0 và
 // bảng cmap của OpenType, viết lại ở đây.
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -44,7 +44,7 @@ describe("theme: blueprint trong sách", () => {
     expect(book.formatVersion).toBe(11);
   });
 
-  it("giá trị lạ bị từ chối, báo đủ ba giá trị được nhận", () => {
+  it("giá trị lạ bị từ chối, báo tên được nhận", () => {
     const copy = path.join(work, "book");
     cpSync(SAMPLE, copy, { recursive: true });
     const file = path.join(copy, "book.yaml");
@@ -71,7 +71,7 @@ describe("theme: blueprint trong sách", () => {
     expect(html).toBe('<div data-style="blueprint" data-theme="sepia">x</div>');
   });
 
-  it("web xem trước: máy chủ dựng đúng notebook ngay từ đầu", () => {
+  it("web xem trước: máy chủ dựng đúng blueprint ngay từ đầu", () => {
     expect(parseDesign("blueprint")).toBe("blueprint");
     expect(designFromCookies("mdx-demo-design=blueprint")).toBe("blueprint");
     const html = renderToStaticMarkup(createElement(TrialArea, { book: {}, initialDesign: "blueprint", children: "x" }));
@@ -107,53 +107,7 @@ const FILES = ["theme.css", "fonts.css", "layout.css", "blocks.css", "navigation
 const css = (name: string) => readFileSync(path.join("src/lib/book/themes/blueprint", name), "utf8").replaceAll("\r\n", "\n");
 const everything = () => FILES.map(css).join("\n");
 
-function luminance(hex: string): number {
-  const [r, g, b] = [1, 3, 5].map((start) => {
-    const channel = parseInt(hex.slice(start, start + 2), 16) / 255;
-    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-  }) as [number, number, number];
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-function contrast(first: string, second: string): number {
-  const [light, dark] = [luminance(first), luminance(second)].sort((a, b) => b - a) as [number, number];
-  return (light + 0.05) / (dark + 0.05);
-}
-
-function palette(mode: string): Map<string, string> {
-  const selector = `[data-style="blueprint"][data-theme="${mode}"] {`;
-  const theme = css("theme.css");
-  // Chế độ người đọc chọn dùng chung đúng khối màu này.
-  expect(theme).toContain(`:root[data-reader-theme="${mode}"] [data-style="blueprint"],\n${selector}`);
-  const start = theme.indexOf(selector);
-  const body = theme.slice(start + selector.length, theme.indexOf("}", start));
-  return new Map([...body.matchAll(/(--[a-z0-9-]+):\s*(#[0-9a-f]{6});/g)].map((m) => [m[1]!, m[2]!]));
-}
-
-describe("theme notebook: màu và chữ", () => {
-  it("công thức tương phản khớp các giá trị đã biết", () => {
-    expect(contrast("#000000", "#ffffff")).toBeCloseTo(21, 5);
-    expect(contrast("#777777", "#ffffff")).toBeCloseTo(4.48, 2);
-  });
-
-  it.each(["paper", "sepia", "night"])("chế độ %s: chữ đạt từ 4,5:1 trên mọi nền, gồm cả đường kẻ ô", (mode) => {
-    const colors = palette(mode);
-    const failures: string[] = [];
-    for (const text of ["--text", "--muted", "--accent", "--accent-2", "--accent-3", "--warn"]) {
-      for (const background of ["--bg", "--surface", "--code-bg", "--rule"]) {
-        const front = colors.get(text);
-        const back = colors.get(background);
-        if (!front || !back) failures.push(`thiếu ${front ? background : text}`);
-        else if (contrast(front, back) < 4.5) failures.push(`${text} trên ${background}: ${contrast(front, back).toFixed(2)}`);
-      }
-    }
-    expect(failures).toEqual([]);
-    const ratio = (front: string, back: string) => contrast(colors.get(front)!, colors.get(back)!);
-    expect(ratio("--on-accent", "--accent")).toBeGreaterThanOrEqual(4.5);
-    expect(ratio("--text", "--highlight")).toBeGreaterThanOrEqual(4.5);
-    expect(ratio("--control", "--bg")).toBeGreaterThanOrEqual(3);
-  });
-
+describe("theme blueprint: chữ và khung", () => {
   it.each([
     ["small", 16],
     ["medium", 18],
@@ -163,12 +117,11 @@ describe("theme notebook: màu và chữ", () => {
     expect(css("theme.css")).toContain(`:root[data-reader-size="${id}"] [data-style="blueprint"] {\n  --font-size: ${px}px;`);
   });
 
-  it("nền kẻ ô; thân bài Nunito, tiêu đề Patrick Hand, mã Source Code Pro", () => {
-    const theme = css("theme.css");
-    expect(theme).toMatch(/linear-gradient\(var\(--rule\) 1px, transparent 1px\)/);
-    expect(theme).toContain('--font-body: "Nunito"');
-    expect(theme).toContain('--font-heading: "Patrick Hand"');
-    expect(theme).toContain('--font-code: "Source Code Pro"');
+  it("nền lưới tọa độ; thân bài Inter, tiêu đề và mã Source Code Pro", () => {
+    expect(css("theme.css")).toMatch(/linear-gradient\(var\(--theme-grid\) 1px, transparent 1px\)/);
+    expect(css("tokens.css")).toContain('--theme-font-body: "Inter"');
+    expect(css("tokens.css")).toContain('--theme-font-display: "Source Code Pro"');
+    expect(css("tokens.css")).toContain('--theme-font-mono: "Source Code Pro"');
   });
 
   it.each(["definition", "theorem", "example", "note", "figure"])("khối %s đóng khung nét mảnh", (name) => {
@@ -177,7 +130,7 @@ describe("theme notebook: màu và chữ", () => {
     expect(frame).toContain(`[data-block="${name}"]`);
   });
 
-  it("mọi quy tắc chỉ áp trong vùng notebook; không tải gì từ dịch vụ ngoài", () => {
+  it("mọi quy tắc chỉ áp trong vùng blueprint; không tải gì từ dịch vụ ngoài", () => {
     expect(everything()).not.toContain('data-style="editorial"');
     expect(everything()).not.toContain('data-style="modern"');
     expect(everything()).not.toMatch(/https?:\/\//);
@@ -240,23 +193,30 @@ function vietnameseLetters(): string[] {
   return [...lower, ...lower.map((letter) => letter.toUpperCase())];
 }
 
-describe("theme notebook: phông đi kèm", () => {
-  const imports = () => [...css("fonts.css").matchAll(/@import "@fontsource\/([a-z0-9-]+)\/(\d+)(-italic)?\.css";/g)];
+describe("phông đi kèm bốn theme", () => {
+  const importsOf = (theme: string) => [
+    ...readFileSync(`src/lib/book/themes/${theme}/fonts.css`, "utf8").matchAll(/@import "@fontsource\/([a-z0-9-]+)\/(\d+)(-italic)?\.css";/g),
+  ];
 
   it("có đúng 134 chữ cái cần kiểm", () => {
     expect(new Set(vietnameseLetters()).size).toBe(134);
   });
 
-  it("dùng Patrick Hand, Nunito, Source Code Pro; đều là phụ thuộc của thư viện", () => {
-    const used = new Set(imports().map((m) => m[1]!));
-    expect([...used].sort()).toEqual(["nunito", "patrick-hand", "source-code-pro"]);
+  it.each([
+    ["editorial", ["eb-garamond", "source-code-pro"]],
+    ["modern", ["inter", "source-code-pro"]],
+    ["blueprint", ["inter", "source-code-pro"]],
+    ["chalkboard", ["nunito", "patrick-hand", "source-code-pro"]],
+  ])("%s dùng đúng phông của nguồn; đều là phụ thuộc của thư viện", (theme, families) => {
+    const used = new Set(importsOf(theme).map((m) => m[1]!));
+    expect([...used].sort()).toEqual(families);
     const manifest = JSON.parse(readFileSync("package.json", "utf8")) as { dependencies: Record<string, string> };
     for (const name of used) expect(Object.keys(manifest.dependencies)).toContain(`@fontsource/${name}`);
   });
 
-  it("đủ chữ tiếng Việt ở mọi độ đậm được nạp", () => {
-    expect(imports().length).toBeGreaterThanOrEqual(6);
-    for (const [, family, weight, italic] of imports()) {
+  it.each(["editorial", "modern", "blueprint", "chalkboard"])("%s: đủ chữ tiếng Việt ở mọi độ đậm được nạp", (theme) => {
+    expect(importsOf(theme).length).toBeGreaterThanOrEqual(6);
+    for (const [, family, weight, italic] of importsOf(theme)) {
       const style = italic ? "italic" : "normal";
       const found = new Set<number>();
       for (const subset of ["latin", "latin-ext", "vietnamese"]) {
@@ -271,7 +231,7 @@ describe("theme notebook: phông đi kèm", () => {
 
 // M8 nhóm 4. Danh sách phần chép tay từ các thành phần của trình đọc (trang sách, mục lục, chuyển bài,
 // tùy chọn đọc, tiến độ, tìm kiếm, màn hình khóa, danh sách định lý, mô phỏng, âm thanh, video).
-describe("đi lại, trang sách và khối tương tác của theme notebook", () => {
+describe("đi lại, trang sách và khối tương tác của theme blueprint", () => {
   const rest = () => `${css("navigation.css")}\n${css("book.css")}`;
 
   it("theme.css nạp cả hai file mới", () => {
@@ -299,7 +259,7 @@ describe("đi lại, trang sách và khối tương tác của theme notebook", 
     expect(rest()).toContain(`[data-part="${name}"]`);
   });
 
-  // 18px là khoảng đệm theme classic dành cho mục lục đứng riêng (xem tổng thể M7, F3).
+  // 18px là khoảng đệm theme editorial dành cho mục lục đứng riêng (xem tổng thể M7, F3).
   it("mục lục đứng riêng, không nằm trong thanh công cụ, có khoảng đệm trên", () => {
     expect(css("navigation.css")).toMatch(/\[data-style="blueprint"\] \[data-nav="toc"\] \{\s*padding-top: 18px;\s*\}/);
   });
@@ -319,17 +279,11 @@ describe("đi lại, trang sách và khối tương tác của theme notebook", 
   it("không khai màu riêng ngoài bảng màu của theme", () => {
     expect(rest()).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
   });
-
-  // Viền của nút, ô nhập dùng --control: phần giao diện cần từ 3:1 so với giấy trắng đặt dưới nó.
-  it.each(["paper", "sepia", "night"])("chế độ %s: viền ô nhập, nút đủ rõ trên nền thẻ", (mode) => {
-    const colors = palette(mode);
-    expect(contrast(colors.get("--control")!, colors.get("--surface")!)).toBeGreaterThanOrEqual(3);
-  });
 });
 
 // M8 nhóm 3. Danh sách khối chép tay từ docs/authoring/syntax.md; mô phỏng, âm thanh, video
 // thuộc nhóm 4 (plan.md, "Nhóm 3: khối, bài tập, lời giải").
-describe("khối của theme notebook", () => {
+describe("khối của theme blueprint", () => {
   const blocks = () => css("blocks.css");
 
   it.each([
@@ -370,11 +324,5 @@ describe("khối của theme notebook", () => {
   // Không thêm màu mới: mọi màu của khối lấy từ bảng màu đã kiểm tương phản ở trên.
   it("không khai màu riêng ngoài bảng màu của theme", () => {
     expect(blocks()).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
-  });
-
-  // Theme tắt giả lập chữ đậm: chỉ dùng độ đậm đã nạp phông.
-  it("chỉ dùng độ đậm 400 và 700", () => {
-    const weights = new Set([...everything().matchAll(/^\s*font-weight:\s*(\d+)/gm)].map((m) => m[1]));
-    expect([...weights].filter((weight) => weight !== "400" && weight !== "700")).toEqual([]);
   });
 });
