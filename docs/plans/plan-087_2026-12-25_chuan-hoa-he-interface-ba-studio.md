@@ -1,6 +1,6 @@
 # Kế hoạch `plan-087`: Chuẩn hóa hệ Interface ba studio, chạy song song tối đa
 
-- **Trạng thái:** 🟡 Chờ chủ dự án cho phép bắt đầu và chốt 3 điểm ở mục 7. Chưa sửa dòng mã nào
+- **Trạng thái:** 🔵 Đang làm Giai đoạn 1. Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
 - **Ngày tạo:** 2026-12-25
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · `studio-shell` · `scene-renderer` · `domain-visuals` · `fastdocs` (chỉ gói `mdx-books` và lockfile) · `scripts/`, `.github/`, `docs/` ở gốc
 - **Tiền nhiệm (Trước đó):** [guide-008 — Mô tả chuẩn hóa](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) (đã duyệt) · [rev-118 — Kiểm toán ba studio](../reviews/rev-118_2026-12-25_kiem-toan-toan-dien-ba-studio.md) · [plan-086](plan-086_2026-12-25_xu-ly-rev-118-ba-studio.md) (đã đóng, nhập vào kế hoạch này)
@@ -65,7 +65,7 @@ Chuỗi việc bắt buộc nối tiếp dài 8 lượt, nên dù có bao nhiêu
 
 Giai đoạn để theo dõi và nghiệm thu. Thứ tự chạy thật theo cột "Chờ gói".
 
-### Giai đoạn 1 — Mở khóa — ⬜ Chưa làm
+### Giai đoạn 1 — Mở khóa — 🔵 Đang làm
 
 Khôi phục phần đang hỏng, chốt hợp đồng và **tách các tệp mà nhiều việc cùng chạm vào**. Mọi gói đều độc lập, chạy hết công suất ngay từ đầu.
 

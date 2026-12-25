@@ -28,8 +28,8 @@
     "@webdocs/studio-shell": "file:../studio-shell",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
-    "fastcalc": "file:../../js-compute-packages/fastcalc",
     "fastappliedchemistry": "file:../../js-compute-packages/fastappliedchemistry",
+    "fastcalc": "file:../../js-compute-packages/fastcalc",
     "fastelectromagnetics": "file:../../js-compute-packages/fastelectromagnetics",
     "fastgeneralchemistry": "file:../../js-compute-packages/fastgeneralchemistry",
     "fastgeo": "file:../../js-compute-packages/fastgeo",
@@ -49,6 +49,7 @@
     "vite": "^8.3.0"
   },
   "devDependencies": {
+    "@remotion/cli": "4.0.548",
     "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
