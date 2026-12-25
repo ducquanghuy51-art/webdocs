@@ -26,7 +26,7 @@ import { hypothesisTestStageSchema } from '../charts/hypothesis-test-stage/schem
 import { discretePMFChartSchema } from '../charts/discrete-pmf-chart/schema.js';
 import { summaryStatsPanelSchema } from '../charts/summary-stats-panel/schema.js';
 import { contingencyTableSchema } from '../charts/contingency-table/schema.js';
-import { unitCircleSchema } from '../math/unit-circle/schema.js';
+import { UNIT_CIRCLE_FIELDS } from '../math/unit-circle/schema.js';
 import { riemannSumSchema } from '../math/riemann-sum/schema.js';
 import { stepDerivationBoardSchema } from '../math/step-derivation-board/schema.js';
 import { vectorField2DSchema } from '../math/vector-field-2d/schema.js';
@@ -94,7 +94,7 @@ export const DOMAIN_VISUAL_SCHEMAS: Readonly<Record<string, readonly DomainField
   SummaryStatsPanelView: summaryStatsPanelSchema,
   ContingencyTableView: contingencyTableSchema,
   // Wave 3 — Math (+4)
-  UnitCircleView: unitCircleSchema,
+  UnitCircleView: UNIT_CIRCLE_FIELDS,
   RiemannSumView: riemannSumSchema,
   StepDerivationBoardView: stepDerivationBoardSchema,
   VectorField2DView: vectorField2DSchema,
