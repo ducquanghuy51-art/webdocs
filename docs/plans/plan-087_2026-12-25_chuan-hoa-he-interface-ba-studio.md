@@ -71,18 +71,19 @@ Khôi phục phần đang hỏng, chốt hợp đồng và **tách các tệp m�
 
 | Gói | Sở hữu | Việc | Chờ gói | Đóng |
 | --- | --- | --- | --- | --- |
-| N1 | `scene-renderer/src/theme/`, tệp kiểu ở `domain-visuals/src/contracts/` | Viết hợp đồng dạng mã: kiểu theme và vai trò màu, hồ sơ hình, kiểu gốc 3 bộ template, vùng layout, 18 primitives lõi, từ điển tên thuộc tính, danh mục tên hiển thị | – | mọi mã |
+| ✅ N1 | `scene-renderer/src/theme/`, tệp kiểu ở `domain-visuals/src/contracts/` | Viết hợp đồng dạng mã: kiểu theme và vai trò màu, hồ sơ hình, kiểu gốc 3 bộ template, vùng layout, 18 primitives lõi, từ điển tên thuộc tính, danh mục tên hiển thị | – | mọi mã |
 | N2 | `scripts/interface-gates/` (mới) | Bộ đo trên trình duyệt thật: so khung app, đo màu theo vai trò, hình học, dữ liệu sai, lỗi cài thử; script tạo bản làm việc và hàng đợi việc nặng | – | F-04 |
 | ✅ N3 | `scene-renderer`, `domain-visuals` | Import có đuôi tệp để Node và Webpack đọc được; tách mỗi hình một thư mục (hiện 9 tệp chứa 48 hình), tách danh mục và kiểu theo hình | – | F-02 |
 | ✅ N4 | `mdx-book-studio`: cấu hình Vite, `scripts/` | Bản build hết trắng trang; ảnh và mô phỏng hiện đủ; `preview:lan` đọc được sách | – | F-01, F-07 |
 | ✅ N5 | `remotion-studio`: `remotion.config.js`, tài liệu xuất | Xuất video theo đúng tài liệu, đủ 12 gói tính toán | – | F-02 |
-| N6 | `remotion-studio/src/app` | Tách `registry.tsx` (20.470 dòng) và `App.tsx` theo nhóm, tải theo nhu cầu | – | F-18 |
-| N7 | `slidekit-studio`: `src/app`, `templates/registry.ts`, `primitives/shared` | Tách hai registry (3.234 và 1.508 dòng) về cạnh từng thành phần; tách `CatalogApp` | – | F-18 |
+| ✅ N6 | `remotion-studio/src/app` | Tách `registry.tsx` (20.470 dòng) và `App.tsx` theo nhóm, tải theo nhu cầu | – | F-18 |
+| ✅ N7 | `slidekit-studio`: `src/app`, `templates/registry.ts`, `primitives/shared` | Tách hai registry (3.234 và 1.508 dòng) về cạnh từng thành phần; tách `CatalogApp` | – | F-18 |
 | ✅ N8 | `mdx-book-studio/src/app` | Tách `BookStudioApp` theo màn hình | – | F-18 |
 | ✅ N9 | `fastdocs` lockfile, `scripts/sync-mdx-books.mjs` | Cài đặt sạch chạy được; đồng bộ gói và lockfile cùng lúc | – | F-06 |
 
-**Tiến độ (25/12/2026):** ✅ là gói đã được điều phối kiểm lại và ghép. Đang làm: N1, N2, N6, N7.
-- `verify-interface-symmetry.mjs` đang đỏ 12 mục vì tìm chuỗi trong tệp cũ (N3, N8 đã tách tệp). Gói C2 sửa cổng.
+**Tiến độ (25/12/2026):** ✅ là gói đã được điều phối kiểm lại và ghép. Đang làm: N2, T2, T3, T4, T5, A1, D1, D7. **Hợp đồng N1 đã khóa**: người phản biện độc lập nêu 9 điểm rồi 5 điểm nhỏ, tất cả đã sửa kèm test.
+- `interface:check` xanh, nghĩa là **không có lỗi mới**. Danh sách lỗi cũ còn 5.756 chỗ (màu viết cứng 4.106); chỉ được ngắn đi và phải rỗng trước Giai đoạn 8.
+- Năm demo Remotion hỏng sẵn, gồm `charts-continuous-dist-explorer` mới phát hiện (D3/P1).
 - Bộ hình học của MDX-Book nay chạy thật: 1.096/1.128 đạt. 32 mục hỏng thuộc `worked-example`, `closing-qa` (dòng quá dài; B4) và `BohrAtomView`, `PeriodicTableHighlightView` (chữ quá nhỏ; D7).
 - Từ N5: chữ chú giải của `ThermoCarnotCycle` tối trên nền tối; `VerticalPythagoreShorts` bỏ trống nửa dưới và nhãn A đè ký hiệu góc vuông (nhóm V).
 - Qua `preview:lan`, máy khác trong mạng chỉ đọc được phần đọc thử (15/46 bài).
@@ -99,7 +100,7 @@ Một nguồn màu, một khung app.
 
 | Gói | Sở hữu | Việc | Chờ gói | Đóng |
 | --- | --- | --- | --- | --- |
-| T1 | `scene-renderer/src/theme/` | Nguồn màu duy nhất: 4 theme × 2 bản (màn hình, giấy), phông, nét, giới hạn tinh chỉnh; bảng dữ liệu đọc từ nguồn này | N1, N3 | THM-1 |
+| ✅ T1 | `scene-renderer/src/theme/` | Nguồn màu duy nhất: 4 theme × 2 bản (màn hình, giấy), phông, nét, giới hạn tinh chỉnh; bảng dữ liệu đọc từ nguồn này | N1, N3 | THM-1 |
 | T2 | `remotion-studio`: `core/tokens`, `video/themes` | Xóa bảng màu chép tay, đọc từ nguồn; khai báo tinh chỉnh video | T1 | THM-2, 3 |
 | T3 | `slidekit-studio`: `core/tokens`, `slide/themes`, `primitives/shared/tokens.ts` | Xóa bảng màu chép tay và bản Blueprint nền sáng; xóa thuộc tính `surface` | T1, N7 | F-08, F-09 |
 | T4 | `mdx-book-studio`: `core/tokens`, `book/themes`, `compute/theme` | Sách mở nền tối đúng theme (D1), nút chuyển giấy, in bằng bản giấy; bỏ bảng `classic`, `notebook` | T1, N4 | F-16, THM-4 |
@@ -202,7 +203,7 @@ C1, C2 chạy sớm ngay khi có bộ đo. E1–E3 đổi import khắp studio n
 | Gói | Sở hữu | Việc | Chờ gói | Đóng |
 | --- | --- | --- | --- | --- |
 | C1 | `.github/workflows`, `scripts/` | CI ba studio chạy song song; danh sách lỗi còn mở chỉ được ngắn đi | N2, N4, N5, N9 | F-05 |
-| C2 | `scripts/verify-*` | Cổng đối xứng phân tích cú pháp; bỏ nhánh dự phòng tĩnh; bắt đủ 9 lỗi cài thử cũ | N1, N2 | F-04 |
+| ✅ C2 | `scripts/verify-*` | Cổng đối xứng phân tích cú pháp; bỏ nhánh dự phòng tĩnh; bắt đủ 9 lỗi cài thử cũ | N1, N2 | F-04 |
 | E1 | `remotion-studio/src/lib` | Gỡ chu trình 144 tệp; gỡ thư viện thừa; làm rõ 101 và 97 | R1–R5, V1–V4, A2 | F-17, F-21, F-23 |
 | E2 | `slidekit-studio/src/lib` | Gỡ 32 import ngược; gỡ thư viện thừa | S1–S5, V5, A3 | F-17, F-21 |
 | E3 | `mdx-book-studio` | Lệnh chết, cảnh báo KaTeX, màu viết cứng còn lại | B1–B5, V6, A4 | F-19, F-20, F-24 |

@@ -80,7 +80,7 @@ function emitDeclarations() {
 async function buildLibrary(libName) {
   const pkgDir = LIB_DIRS[libName];
   const entryFile = path.join(pkgDir, 'index.ts');
-  // Outside src/lib, next to the declarations: verify:interface-symmetry forbids dist there.
+  // Outside src/lib, next to the declarations: interface:check forbids dist there.
   const distDir = path.join(OUT_DIR, path.relative(LIB_ROOT, pkgDir));
 
   fs.mkdirSync(distDir, {recursive: true});
