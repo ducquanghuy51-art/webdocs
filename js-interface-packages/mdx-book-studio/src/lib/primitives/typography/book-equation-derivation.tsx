@@ -58,7 +58,7 @@ export function BookEquationDerivation({ steps, title, caption, className, style
                 ) : (
                   math("step-whole", step.latex)
                 )}
-                {step.detail ? <span data-part="step-detail">{step.detail.normalize("NFC")}</span> : null}
+                {step.detail ? <span data-part="step-detail" data-text-role="caption">{step.detail.normalize("NFC")}</span> : null}
               </li>
             );
           })}
