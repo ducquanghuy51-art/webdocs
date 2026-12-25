@@ -1,0 +1,51 @@
+import type { SummaryMeasure, SummaryStatItem, SummaryStatsPanelData } from './types.js';
+
+export const MEASURES: readonly SummaryMeasure[] = ['count', 'mean', 'median', 'stdDev', 'variance', 'min', 'max'];
+
+const KNOWN_NAMES: Readonly<Record<string, SummaryMeasure>> = {
+  n: 'count',
+  'cỡ mẫu': 'count',
+  'trung bình': 'mean',
+  'trung vị': 'median',
+  'độ lệch chuẩn': 'stdDev',
+  'phương sai': 'variance',
+  min: 'min',
+  'nhỏ nhất': 'min',
+  max: 'max',
+  'lớn nhất': 'max',
+};
+
+export const measureOf = ({ label, measure }: SummaryStatItem): SummaryMeasure | undefined =>
+  measure ?? KNOWN_NAMES[label.normalize('NFC').trim().toLowerCase()];
+
+export const hasSpread = ({ stats }: SummaryStatsPanelData) =>
+  stats.some((item) => measureOf(item) === 'stdDev' || measureOf(item) === 'variance');
+
+/** Giá trị đúng của đại lượng tính từ số liệu gốc. */
+export function computeMeasure(measure: SummaryMeasure, data: readonly number[], divisor: 'n' | 'n-1' = 'n'): number {
+  const n = data.length;
+  const sorted = [...data].sort((a, b) => a - b);
+  const mean = data.reduce((sum, value) => sum + value, 0) / n;
+  const variance = () => data.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (divisor === 'n' ? n : n - 1);
+  switch (measure) {
+    case 'count':
+      return n;
+    case 'mean':
+      return mean;
+    case 'median':
+      return (sorted[Math.floor((n - 1) / 2)] + sorted[Math.floor(n / 2)]) / 2;
+    case 'stdDev':
+      return Math.sqrt(variance());
+    case 'variance':
+      return variance();
+    case 'min':
+      return sorted[0];
+    case 'max':
+      return sorted[n - 1];
+  }
+}
+
+export const DIVISOR_NOTE = {
+  n: 'Phương sai, độ lệch chuẩn chia cho n.',
+  'n-1': 'Phương sai, độ lệch chuẩn chia cho n − 1 (mẫu hiệu chỉnh).',
+} as const;

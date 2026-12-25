@@ -151,7 +151,6 @@ export type {
   DiscussionQuestionItem,
   FunctionKeyPoint,
   FunctionPlotSpec,
-  NotationItem,
   ObjectiveItem,
   PhysicsForceVector,
   PhysicsQuantityItem,

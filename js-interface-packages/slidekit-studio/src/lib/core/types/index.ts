@@ -42,7 +42,6 @@ export {
   type SlideFlowStage,
   type SlideSubjectPreset,
   type ObjectiveItem,
-  type NotationItem,
   type ComparisonRow,
   type VisualAnnotation,
   type DerivationStep,

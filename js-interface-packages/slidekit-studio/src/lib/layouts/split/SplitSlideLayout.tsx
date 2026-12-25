@@ -1,51 +1,41 @@
-import type { CSSProperties, ReactNode } from 'react';
+'use client';
 
-export type SplitSlideRatio = '50-50' | '60-40' | '40-60' | '65-35';
+import type { CSSProperties } from 'react';
+import type { SplitLayoutProps } from '@webdocs/domain-visuals/contracts';
+import { useSlideTheme } from '../../core/tokens';
 
-const RATIO_TO_TEMPLATE: Record<SplitSlideRatio, string> = {
-  '50-50': '1fr 1fr',
-  '60-40': '1.5fr 1fr',
-  '40-60': '1fr 1.5fr',
-  '65-35': '1.85fr 1fr',
-};
-
-export interface SplitSlideLayoutProps {
-  left: ReactNode;
-  right: ReactNode;
-  ratio?: SplitSlideRatio;
-  gap?: number | string;
-  align?: CSSProperties['alignItems'];
-  className?: string;
-  style?: CSSProperties;
+export interface SplitSlideLayoutProps extends SplitLayoutProps {
+  readonly align?: CSSProperties['alignItems'];
 }
 
-/**
- * Two-column proportional slide layout for pairing narrative and visual content.
- */
+/** Hai vùng cạnh nhau, chia theo `ratio`. */
 export function SplitSlideLayout({
-  left,
-  right,
-  ratio = '50-50',
+  primary,
+  secondary,
+  ratio = [1, 1],
   gap = 32,
   align = 'stretch',
   className,
   style,
 }: SplitSlideLayoutProps) {
+  const { spacing } = useSlideTheme();
   return (
     <div
       className={className}
+      data-layout="split"
       style={{
         display: 'grid',
-        gridTemplateColumns: RATIO_TO_TEMPLATE[ratio],
-        gap,
+        gridTemplateColumns: `minmax(0, ${ratio[0]}fr) minmax(0, ${ratio[1]}fr)`,
+        alignContent: 'safe center',
+        gap: spacing[gap],
         alignItems: align,
         width: '100%',
         height: '100%',
         ...style,
       }}
     >
-      <div style={{ minWidth: 0 }}>{left}</div>
-      <div style={{ minWidth: 0 }}>{right}</div>
+      <div style={{ minWidth: 0, minHeight: 0 }}>{primary}</div>
+      <div style={{ minWidth: 0, minHeight: 0 }}>{secondary}</div>
     </div>
   );
 }

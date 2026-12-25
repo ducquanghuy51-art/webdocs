@@ -3,7 +3,7 @@ import { expectKnownKeys, expectNumber, expectRecord, expectText, type ContractI
 import type { ScienceRule } from '../../contracts/domain-visual.js';
 import type { EnergyProfileData } from './types.js';
 
-export const energyProfileFieldSpecs: readonly DomainFieldSpec[] = [
+export const energyProfileSchema: readonly DomainFieldSpec[] = [
   { name: 'reactantsEnergy', kind: 'number', required: true },
   { name: 'activationEnergy', kind: 'number', required: true },
   { name: 'productsEnergy', kind: 'number', required: true },

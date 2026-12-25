@@ -3,7 +3,6 @@ import {
   getAnimationGroups,
   type AnimationName,
   type BentoLayoutPreset,
-  type CalloutSemanticKind,
   type MediaMaskShape,
   type PrimitiveRegistryEntry,
   type SumiInkVariant,
@@ -337,19 +336,19 @@ export function PrimitiveControlsPanel({
         {entry.id === 'callout-box' && (
           <div className="space-y-1">
             <label htmlFor="studio-prop-callout" className="block text-[11.5px] font-medium text-zinc-700">
-              Ngữ nghĩa (kind)
+              Sắc thái (tone)
             </label>
             <select
               id="studio-prop-callout"
-              value={String(effective.kind ?? 'definition')}
-              onChange={(e) => onPropChange('kind', e.target.value as CalloutSemanticKind)}
+              value={String(effective.tone ?? 'info')}
+              onChange={(e) => onPropChange('tone', e.target.value)}
               className="w-full h-8 px-2 rounded-md border border-zinc-200 bg-white text-[12px] text-zinc-800"
             >
-              <option value="definition">Definition</option>
-              <option value="intuition">Intuition</option>
-              <option value="insight">Insight</option>
-              <option value="warning">Warning</option>
-              <option value="note">Note</option>
+              <option value="neutral">Ghi chú (neutral)</option>
+              <option value="info">Cần nhớ (info)</option>
+              <option value="success">Mẹo (success)</option>
+              <option value="warning">Lưu ý (warning)</option>
+              <option value="danger">Sai lầm thường gặp (danger)</option>
             </select>
           </div>
         )}

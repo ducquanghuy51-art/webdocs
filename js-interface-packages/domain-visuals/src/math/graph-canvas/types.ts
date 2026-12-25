@@ -4,8 +4,9 @@ export interface GraphNodeItem {
   readonly id: string;
   readonly x: number;
   readonly y: number;
+  /** Tên ghi trong đỉnh; bỏ trống thì ghi `id`. */
   readonly label?: string;
-  readonly highlight?: boolean;
+  readonly emphasis?: boolean;
 }
 
 export interface GraphEdgeItem {
@@ -13,10 +14,12 @@ export interface GraphEdgeItem {
   readonly to: string;
   readonly weight?: string | number;
   readonly directed?: boolean;
-  readonly highlight?: boolean;
+  readonly emphasis?: boolean;
 }
 
-export interface GraphCanvasViewProps extends DomainVisualBaseProps {
+export interface GraphCanvasData {
   readonly nodes: readonly GraphNodeItem[];
   readonly edges: readonly GraphEdgeItem[];
 }
+
+export interface GraphCanvasViewProps extends DomainVisualBaseProps, GraphCanvasData {}

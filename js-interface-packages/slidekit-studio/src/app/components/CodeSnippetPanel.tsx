@@ -13,9 +13,8 @@ const SAMPLE_MULTI_SLIDE_MDX = `<LessonIntroEditorial
 ---
 
 <ConceptDefinitionEditorial
-  term="Định nghĩa"
   title="Hàm số liên tục"
-  definition="Hàm số y = f(x) liên tục tại x₀ nếu lim(x→x₀) f(x) = f(x₀)."
+  statement="Hàm số y = f(x) liên tục tại x₀ nếu giới hạn của f(x) khi x tiến đến x₀ bằng f(x₀)."
 />`;
 
 export interface CodeSnippetPanelProps {

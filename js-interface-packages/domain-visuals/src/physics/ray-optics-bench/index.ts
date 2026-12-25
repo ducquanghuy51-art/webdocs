@@ -1,2 +1,3 @@
 export { RayOpticsBenchView } from './view.js';
-export type { RayOpticsBenchViewProps } from './types.js';
+export { rayOpticsBenchProfile } from './catalog.js';
+export type { RayOpticsBenchData, RayOpticsBenchViewProps } from './types.js';
