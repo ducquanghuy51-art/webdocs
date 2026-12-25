@@ -1,6 +1,6 @@
 # Kế hoạch `plan-087`: Chuẩn hóa hệ Interface ba studio, chạy song song tối đa
 
-- **Trạng thái:** 🔵 Đang làm Giai đoạn 1. Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
+- **Trạng thái:** 🔵 Đang làm Giai đoạn 1, 2 và 4 song song (14 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
 - **Ngày tạo:** 2026-12-25
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · `studio-shell` · `scene-renderer` · `domain-visuals` · `fastdocs` (chỉ gói `mdx-books` và lockfile) · `scripts/`, `.github/`, `docs/` ở gốc
 - **Tiền nhiệm (Trước đó):** [guide-008 — Mô tả chuẩn hóa](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) (đã duyệt) · [rev-118 — Kiểm toán ba studio](../reviews/rev-118_2026-12-25_kiem-toan-toan-dien-ba-studio.md) · [plan-086](plan-086_2026-12-25_xu-ly-rev-118-ba-studio.md) (đã đóng, nhập vào kế hoạch này)
@@ -81,8 +81,8 @@ Khôi phục phần đang hỏng, chốt hợp đồng và **tách các tệp m�
 | ✅ N8 | `mdx-book-studio/src/app` | Tách `BookStudioApp` theo màn hình | – | F-18 |
 | ✅ N9 | `fastdocs` lockfile, `scripts/sync-mdx-books.mjs` | Cài đặt sạch chạy được; đồng bộ gói và lockfile cùng lúc | – | F-06 |
 
-**Tiến độ (25/12/2026):** ✅ là gói đã được điều phối kiểm lại và ghép. Đang làm: N2, T2, T3, T4, T5, A1, D1, D7. **Hợp đồng N1 đã khóa**: người phản biện độc lập nêu 9 điểm rồi 5 điểm nhỏ, tất cả đã sửa kèm test.
-- `interface:check` xanh, nghĩa là **không có lỗi mới**. Danh sách lỗi cũ còn 5.756 chỗ (màu viết cứng 4.106); chỉ được ngắn đi và phải rỗng trước Giai đoạn 8.
+**Tiến độ (25/12/2026):** ✅ là gói đã được điều phối kiểm lại và ghép. Đang làm: N2, T5, D1, D3, D5, D7, D8, và T2b (Remotion đổi hết sang tên vai trò màu chuẩn). Chờ suất: T4b (bỏ lớp tên biến CSS cũ của sách). **Hợp đồng N1 đã khóa**: người phản biện độc lập nêu 9 điểm rồi 5 điểm nhỏ, tất cả đã sửa kèm test.
+- `interface:check` xanh, nghĩa là **không có lỗi mới**. Danh sách lỗi cũ còn 4.868 chỗ (ban đầu 5.801); chỉ được ngắn đi và phải rỗng trước Giai đoạn 8.
 - Năm demo Remotion hỏng sẵn, gồm `charts-continuous-dist-explorer` mới phát hiện (D3/P1).
 - Bộ hình học của MDX-Book nay chạy thật: 1.096/1.128 đạt. 32 mục hỏng thuộc `worked-example`, `closing-qa` (dòng quá dài; B4) và `BohrAtomView`, `PeriodicTableHighlightView` (chữ quá nhỏ; D7).
 - Từ N5: chữ chú giải của `ThermoCarnotCycle` tối trên nền tối; `VerticalPythagoreShorts` bỏ trống nửa dưới và nhãn A đè ký hiệu góc vuông (nhóm V).
@@ -94,18 +94,18 @@ Khôi phục phần đang hỏng, chốt hợp đồng và **tách các tệp m�
 - [ ] Ảnh chụp trước và sau khi tách tệp giống hệt nhau (N3, N6, N7, N8 không được đổi hành vi).
 - [ ] Hợp đồng N1 được một agent khác phản biện trước khi khóa.
 
-### Giai đoạn 2 — Theme và khung app — ⬜ Chưa làm
+### Giai đoạn 2 — Theme và khung app — 🔵 Đang làm
 
 Một nguồn màu, một khung app.
 
 | Gói | Sở hữu | Việc | Chờ gói | Đóng |
 | --- | --- | --- | --- | --- |
 | ✅ T1 | `scene-renderer/src/theme/` | Nguồn màu duy nhất: 4 theme × 2 bản (màn hình, giấy), phông, nét, giới hạn tinh chỉnh; bảng dữ liệu đọc từ nguồn này | N1, N3 | THM-1 |
-| T2 | `remotion-studio`: `core/tokens`, `video/themes` | Xóa bảng màu chép tay, đọc từ nguồn; khai báo tinh chỉnh video | T1 | THM-2, 3 |
-| T3 | `slidekit-studio`: `core/tokens`, `slide/themes`, `primitives/shared/tokens.ts` | Xóa bảng màu chép tay và bản Blueprint nền sáng; xóa thuộc tính `surface` | T1, N7 | F-08, F-09 |
-| T4 | `mdx-book-studio`: `core/tokens`, `book/themes`, `compute/theme` | Sách mở nền tối đúng theme (D1), nút chuyển giấy, in bằng bản giấy; bỏ bảng `classic`, `notebook` | T1, N4 | F-16, THM-4 |
+| ✅ T2 | `remotion-studio`: `core/tokens`, `video/themes` | Xóa bảng màu chép tay, đọc từ nguồn; khai báo tinh chỉnh video | T1 | THM-2, 3 |
+| ✅ T3 | `slidekit-studio`: `core/tokens`, `slide/themes`, `primitives/shared/tokens.ts` | Xóa bảng màu chép tay và bản Blueprint nền sáng; xóa thuộc tính `surface` | T1, N7 | F-08, F-09 |
+| ✅ T4 | `mdx-book-studio`: `core/tokens`, `book/themes`, `compute/theme` | Sách mở nền tối đúng theme (D1), nút chuyển giấy, in bằng bản giấy; bỏ bảng `classic`, `notebook` | T1, N4 | F-16, THM-4 |
 | T5 | `domain-visuals/src/theme.ts`, khung SVG | Đọc từ nguồn duy nhất, theo bảng màu design-003 | T1 | THM-1, 3 |
-| A1 | `studio-shell` | Giải phẫu khung, danh mục tên chung, bộ lọc, ô chọn theme, trạng thái lỗi, tương phản, màn hẹp | T1 | F-14, F-25, APP-3, 4 |
+| ✅ A1 | `studio-shell` | Giải phẫu khung, danh mục tên chung, bộ lọc, ô chọn theme, trạng thái lỗi, tương phản, màn hẹp | T1 | F-14, F-25, APP-3, 4 |
 | A2 | `remotion-studio/src/app` | Áp khung chung, tên từ danh mục, số đếm thật, mở bằng Editorial | A1, N6 | APP-1, 2, 5 |
 | A3 | `slidekit-studio/src/app` | Áp khung chung, tên từ danh mục, số đếm thật, mở bằng Editorial | A1, N7 | APP-1, 2, 5 |
 | A4 | `mdx-book-studio/src/app` | Áp khung chung, tên từ danh mục, số đếm thật, mở bằng Editorial, chọn template cuộn đúng chỗ | A1, N8 | APP-1, 2, 5, F-13 |
@@ -127,7 +127,7 @@ Làm trọn vẹn **một** template, **một** primitive và một hình ở ch
 **Nghiệm thu**
 - [ ] Chủ dự án duyệt bảng ảnh: Định nghĩa khái niệm × 3 studio × 4 theme, Callout và bảng biến thiên.
 
-### Giai đoạn 4 — 48 hình chuyên ngành — ⬜ Chưa làm
+### Giai đoạn 4 — 48 hình chuyên ngành — 🔵 Đang làm
 
 Chín gói theo môn, không chung tệp. Người kiểm khoa học không phải người sửa.
 
