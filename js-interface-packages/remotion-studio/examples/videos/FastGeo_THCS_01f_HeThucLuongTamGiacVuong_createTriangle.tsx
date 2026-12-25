@@ -32,7 +32,7 @@ export const THCS_RIGHT_TRIANGLE_METRICS_DURATION_FRAMES = 240;
 
 const ThcsRightTriangleMetricsScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const A = createPoint('A', 0, 0);
@@ -102,7 +102,7 @@ const ThcsRightTriangleMetricsScene: React.FC = () => {
           >
             <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={2.8} delayFrames={4} durationFrames={24} />
             <GeoSegment from={model.A} to={model.H} color={palette[1]} strokeWidth={2.6} delayFrames={20} durationFrames={22} />
-            <GeoAngle vertex={model.A} rayA={model.B} rayB={model.C} color={theme.colors.textMuted} isRightAngle delayFrames={14} />
+            <GeoAngle vertex={model.A} rayA={model.B} rayB={model.C} color={theme.colors.textSecondary} isRightAngle delayFrames={14} />
             <GeoAngle vertex={model.H} rayA={model.A} rayB={model.C} color={palette[1]} isRightAngle delayFrames={28} />
 
             <GeoPoint at={model.A} label="A" color={theme.colors.textPrimary} radius={6} delayFrames={8} />
@@ -116,9 +116,9 @@ const ThcsRightTriangleMetricsScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={24} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={120} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học THCS · 1.1 Hệ thức lượng trong tam giác vuông (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>
+              <strong style={{color: theme.colors.tones.success.ink}}>
                 h = {model.h.toFixed(2)}, c&apos; = BH = {model.cPrime.toFixed(2)}, b&apos; = CH = {model.bPrime.toFixed(2)}
               </strong>
             </div>

@@ -98,8 +98,8 @@ export const StatHistogram: React.FC<StatHistogramProps> = ({
   const {fps} = useSafeVideoConfig();
 
   const barBaseColor = defaultColor ?? theme.colors.accent;
-  const resolvedPolygonColor = polygonColor ?? theme.colors.warning;
-  const resolvedOgiveColor = ogiveColor ?? theme.colors.success;
+  const resolvedPolygonColor = polygonColor ?? theme.colors.tones.warning.ink;
+  const resolvedOgiveColor = ogiveColor ?? theme.colors.tones.success.ink;
 
   const computedBins: ComputedHistogramBin[] = useMemo(() => {
     const source =
@@ -226,18 +226,19 @@ export const StatHistogram: React.FC<StatHistogramProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
       {/* Title */}
       {title && (
         <text
+          fontFamily={theme.fonts.display}
           x={width / 2}
           y={34}
           fill={theme.colors.textPrimary}
           fontSize={26}
-          fontWeight={700}
+          fontWeight={theme.fonts.displayWeight}
           textAnchor="middle"
         >
           {title}
@@ -310,7 +311,7 @@ export const StatHistogram: React.FC<StatHistogramProps> = ({
             <text
               x={padLeft - 12}
               y={y + 6}
-              fill={theme.colors.textMuted}
+              fill={theme.colors.textSecondary}
               fontSize={18}
               textAnchor="end"
               style={{fontVariantNumeric: 'tabular-nums'}}
@@ -401,7 +402,7 @@ export const StatHistogram: React.FC<StatHistogramProps> = ({
               <text
                 x={(x1 + x2) / 2}
                 y={barY - 10}
-                fill={isHighlighted ? theme.colors.textPrimary : theme.colors.textMuted}
+                fill={isHighlighted ? theme.colors.textPrimary : theme.colors.textSecondary}
                 fontSize={18}
                 fontWeight={600}
                 textAnchor="middle"
@@ -416,7 +417,7 @@ export const StatHistogram: React.FC<StatHistogramProps> = ({
               <text
                 x={(x1 + x2) / 2}
                 y={padTop + plotH + 30}
-                fill={theme.colors.textMuted}
+                fill={theme.colors.textSecondary}
                 fontSize={16}
                 textAnchor="middle"
                 style={{fontVariantNumeric: 'tabular-nums'}}
@@ -525,7 +526,7 @@ export const StatHistogram: React.FC<StatHistogramProps> = ({
               <text
                 x={x}
                 y={padTop + plotH + 28}
-                fill={theme.colors.textMuted}
+                fill={theme.colors.textSecondary}
                 fontSize={18}
                 textAnchor="middle"
                 style={{fontVariantNumeric: 'tabular-nums'}}

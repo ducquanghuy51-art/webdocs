@@ -129,7 +129,7 @@ function SubjectContent({
     return (
       <div style={style} className="text-center space-y-2 max-w-md">
         <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-sky-300">Chuyên đề Giải tích 12</div>
-        <div className="text-2xl font-extrabold tracking-tight text-white leading-tight">
+        <div className="text-2xl font-semibold tracking-tight text-white leading-tight">
           Đạo hàm &amp; Khảo sát hàm số
         </div>
         <div className="text-xs text-slate-300">
@@ -193,7 +193,7 @@ function SubjectContent({
   return (
     <div style={style} className="w-full max-w-md rounded-xl border border-white/15 bg-gradient-to-br from-blue-600/80 to-indigo-950/90 p-5 text-white space-y-2">
       <div className="text-[10px] font-mono text-sky-200">VIDEO BEAT · {preset.componentName}</div>
-      <div className="text-lg font-bold">{preset.labelVi}</div>
+      <div className="text-lg font-semibold">{preset.labelVi}</div>
       <div className="text-xs text-blue-100/90">{preset.descriptionVi}</div>
     </div>
   );
@@ -468,7 +468,7 @@ export function VideoAnimationsLab() {
                 return (
                   <div key={layer.id} className="space-y-1">
                     <div className="flex justify-between text-[11px]">
-                      <span className={active ? 'font-bold text-slate-900' : 'text-slate-600'}>{layer.label}</span>
+                      <span className={active ? 'font-semibold text-slate-900' : 'text-slate-600'}>{layer.label}</span>
                       <span className="font-mono text-slate-400">{layer.start}f–{layer.start + layer.dur}f</span>
                     </div>
                     <div className="relative h-2.5 rounded-full bg-slate-200 overflow-hidden">

@@ -43,7 +43,7 @@ export const SplitFrameDemo: React.FC = () => {
   justifyContent: 'space-between'}}>
             <VideoStepBadge step={1} label="Khung chia ngăn SplitFrame v2" />
             <span style={{fontSize: 22,
-  color: theme.colors.textMuted}}>
+  color: theme.colors.textSecondary}}>
               {isPortrait ? 'Xếp dọc 9:16 (intrinsic)' : 'Chia đôi ngang 16:9'}
             </span>
           </div>
@@ -53,8 +53,8 @@ export const SplitFrameDemo: React.FC = () => {
             style={{
               width: '100%',
   height: isPortrait ? 320 : 380,
-  borderRadius: theme.layout.radiusMd,
-  border: `${theme.layout.strokeThin}px solid ${theme.colors.border}`,
+  borderRadius: theme.radius.md,
+  border: `${theme.stroke.axis}px solid ${theme.colors.border}`,
   backgroundColor: theme.colors.surfaceElevated,
   display: 'flex',
   alignItems: 'center',
@@ -62,7 +62,7 @@ export const SplitFrameDemo: React.FC = () => {
   flexDirection: 'column',
   gap: 12,
   fontSize: 32,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.accent,
   }}
           >
@@ -76,13 +76,13 @@ export const SplitFrameDemo: React.FC = () => {
   flexDirection: 'column',
   gap: 16}}>
             <div style={{fontSize: 40,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
               Adaptive SplitFrame v2
             </div>
             <div style={{fontSize: 26,
   color: theme.colors.textSecondary,
-  lineHeight: theme.typography.lineHeights.body}}>
+  lineHeight: theme.lineHeights.body}}>
               Hỗ trợ header/footer,
   đường chia gradient,
   bề mặt glass/card,
@@ -134,7 +134,7 @@ export const SlideFrameDemo: React.FC = () => {
           <div
             style={{
               flex: isPortrait ? '0 0 auto' : 1.2,
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   border: `1px solid ${theme.colors.border}`,
   backgroundColor: theme.colors.surfaceOverlay,
   padding: 32,
@@ -146,7 +146,7 @@ export const SlideFrameDemo: React.FC = () => {
   }}
           >
             <span style={{fontSize: 22,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.accent}}>
               CÔNG THỨC NEWTON – LEIBNIZ
             </span>
@@ -156,7 +156,7 @@ export const SlideFrameDemo: React.FC = () => {
           <div
             style={{
               flex: isPortrait ? '0 0 auto' : 1,
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   border: `1px solid ${theme.colors.borderSubtle}`,
   backgroundColor: theme.colors.surfaceElevated,
   padding: 32,
@@ -166,7 +166,7 @@ export const SlideFrameDemo: React.FC = () => {
   gap: 12,
   fontSize: isPortrait ? 22 : 26,
   color: theme.colors.textSecondary,
-  lineHeight: theme.typography.lineHeights.body,
+  lineHeight: theme.lineHeights.body,
   }}
           >
             <strong style={{color: theme.colors.textPrimary}}>Tự động lo trọn bộ khung slide:</strong>
@@ -232,21 +232,21 @@ export const BentoGridFrameDemo: React.FC = () => {
               id: 'bento-power',
   eyebrow: 'LŨY THỪA',
   title: 'Hàm đa thức',
-  accentColor: theme.colors.success,
+  accentColor: theme.colors.tones.success.ink,
   surface: 'card',
   content: <Latex latex="\int x^n\,
   dx = \frac{x^{n+1}}{n+1} + C" fontSize={30} />, footer: 'Điều kiện: n ≠ -1', }, {
               id: 'bento-exp',
   eyebrow: 'MŨ TỰ NHIÊN',
   title: 'Bất biến đạo hàm',
-  accentColor: theme.colors.warning,
+  accentColor: theme.colors.tones.warning.ink,
   surface: 'muted',
   content: <Latex latex="\int e^x\,
   dx = e^x + C" fontSize={30} />, }, {
               id: 'bento-trig',
   eyebrow: 'LƯỢNG GIÁC',
   title: 'Dao động điều hòa',
-  accentColor: theme.colors.danger,
+  accentColor: theme.colors.tones.danger.ink,
   surface: 'outline',
   content: <Latex latex="\int \sin x\,
   dx = -\cos x + C" fontSize={28} />, }, {
@@ -294,7 +294,7 @@ export const ComparisonFrameDemo: React.FC = () => {
   \Delta x" fontSize={isPortrait ? 26 : 34} />
                   <span style={{fontSize: isPortrait ? 20 : 24,
   color: theme.colors.textSecondary,
-  lineHeight: theme.typography.lineHeights.body}}>
+  lineHeight: theme.lineHeights.body}}>
                     Cần dựng đường phụ và chỉ xấp xỉ được với đường cong phi tuyến.
                   </span>
                 </div>
@@ -314,7 +314,7 @@ export const ComparisonFrameDemo: React.FC = () => {
   dx" fontSize={isPortrait ? 26 : 34} />
                   <span style={{fontSize: isPortrait ? 20 : 24,
   color: theme.colors.textSecondary,
-  lineHeight: theme.typography.lineHeights.body}}>
+  lineHeight: theme.lineHeights.body}}>
                     Tính chính xác tuyệt đối chỉ qua hai giá trị nguyên hàm tại cận.
                   </span>
                 </div>

@@ -170,7 +170,7 @@ export const CalcSignTable: React.FC<CalcSignTableProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         fontVariantNumeric: 'tabular-nums',
         ...style,
       }}
@@ -188,7 +188,7 @@ export const CalcSignTable: React.FC<CalcSignTableProps> = ({
             y1={0}
             x2={0}
             y2={10}
-            stroke={theme.colors.textMuted}
+            stroke={theme.colors.textSecondary}
             strokeWidth={2}
             strokeOpacity={0.35}
           />
@@ -368,8 +368,8 @@ export const CalcSignTable: React.FC<CalcSignTableProps> = ({
               }
               const signColor = colorSigns
                 ? s === '+'
-                  ? theme.colors.success
-                  : theme.colors.danger
+                  ? theme.colors.tones.success.ink
+                  : theme.colors.tones.danger.ink
                 : theme.colors.textPrimary;
               return (
                 <SvgLatex

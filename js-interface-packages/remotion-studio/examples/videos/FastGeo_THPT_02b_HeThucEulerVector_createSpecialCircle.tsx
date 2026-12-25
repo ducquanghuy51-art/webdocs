@@ -32,7 +32,7 @@ export const THPT_EULER_VECTOR_DURATION_FRAMES = 230;
 
 const ThptEulerVectorScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const A = createPoint('A', -0.9, 2.3);
@@ -86,7 +86,7 @@ const ThptEulerVectorScene: React.FC = () => {
             height={720}
             ariaLabel="Minh họa hệ thức Euler vector OH = OA + OB + OC = 3OG bằng fastgeo"
           >
-            <GeoCircle circle={model.circum} stroke={theme.colors.textMuted} dashed strokeWidth={1.8} delayFrames={4} durationFrames={24} label="(O)" />
+            <GeoCircle circle={model.circum} stroke={theme.colors.textSecondary} dashed strokeWidth={1.8} delayFrames={4} durationFrames={24} label="(O)" />
             <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={8} durationFrames={24} />
             <GeoVector vector={model.vOA} color={palette[0]} strokeWidth={2} delayFrames={16} durationFrames={20} />
             <GeoVector vector={model.vOB} color={palette[0]} strokeWidth={2} delayFrames={18} durationFrames={20} />
@@ -104,9 +104,9 @@ const ThptEulerVectorScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học THPT · 2.2 Hệ thức Euler vector (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>
+              <strong style={{color: theme.colors.tones.success.ink}}>
                 OH = ({model.vOH.dx.toFixed(2)}, {model.vOH.dy.toFixed(2)}) = 3·OG = ({(3 * model.vOG.dx).toFixed(2)}, {(3 * model.vOG.dy).toFixed(2)})
               </strong>
             </div>

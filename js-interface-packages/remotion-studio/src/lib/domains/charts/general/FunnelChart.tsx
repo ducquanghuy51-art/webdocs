@@ -60,9 +60,9 @@ export const FunnelChart: React.FC<FunnelChartProps> = ({
   const {fps} = useSafeVideoConfig();
 
   const palette =
-    theme.colors.seriesPalette.length > 0
-      ? theme.colors.seriesPalette
-      : [theme.colors.accent, theme.colors.success, theme.colors.warning];
+    theme.colors.series.length > 0
+      ? theme.colors.series
+      : [theme.colors.accent, theme.colors.tones.success.ink, theme.colors.tones.warning.ink];
 
   const resolvedStages = useMemo(() => {
     const topValue = Math.max(1e-6, stages[0]?.value ?? 1);
@@ -108,17 +108,18 @@ export const FunnelChart: React.FC<FunnelChartProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
       {title && (
         <text
+          fontFamily={theme.fonts.display}
           x={width / 2}
           y={36}
           fill={theme.colors.textPrimary}
           fontSize={26}
-          fontWeight={700}
+          fontWeight={theme.fonts.displayWeight}
           textAnchor="middle"
         >
           {title}
@@ -150,7 +151,7 @@ export const FunnelChart: React.FC<FunnelChartProps> = ({
               y={stage.sublabel ? cy - 4 : cy + 6}
               fill={theme.colors.textPrimary}
               fontSize={20}
-              fontWeight={700}
+              fontWeight={600}
               textAnchor="end"
             >
               {stage.label}
@@ -159,7 +160,7 @@ export const FunnelChart: React.FC<FunnelChartProps> = ({
               <text
                 x={padLeft - 24}
                 y={cy + 20}
-                fill={theme.colors.textMuted}
+                fill={theme.colors.textSecondary}
                 fontSize={15}
                 textAnchor="end"
               >
@@ -200,7 +201,7 @@ export const FunnelChart: React.FC<FunnelChartProps> = ({
                     : theme.colors.textOnAccent
               }
               fontSize={22}
-              fontWeight={800}
+              fontWeight={600}
               textAnchor="middle"
               style={{fontVariantNumeric: 'tabular-nums'}}
             >
@@ -216,7 +217,7 @@ export const FunnelChart: React.FC<FunnelChartProps> = ({
                   y={showStepConversion && idx > 0 ? cy - 2 : cy + 6}
                   fill={theme.colors.textPrimary}
                   fontSize={20}
-                  fontWeight={700}
+                  fontWeight={600}
                   textAnchor="start"
                 >
                   {stage.overallPct.toFixed(1)}% tổng
@@ -225,7 +226,7 @@ export const FunnelChart: React.FC<FunnelChartProps> = ({
                   <text
                     x={padLeft + funnelW + 24}
                     y={cy + 20}
-                    fill={stage.stepPct >= 50 ? theme.colors.success : theme.colors.warning}
+                    fill={stage.stepPct >= 50 ? theme.colors.tones.success.ink : theme.colors.tones.warning.ink}
                     fontSize={15}
                     fontWeight={600}
                     textAnchor="start"

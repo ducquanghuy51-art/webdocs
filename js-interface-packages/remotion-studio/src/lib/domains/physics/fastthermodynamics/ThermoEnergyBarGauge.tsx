@@ -76,8 +76,8 @@ export const ThermoEnergyBarGauge: React.FC<ThermoEnergyBarGaugeProps> = ({
   const gap = (innerW - barW * 3) / 2;
 
   const bars = [
-    {key: 'ke', value: kinetic, label: kineticLabel, color: theme.colors.success},
-    {key: 'pe', value: potential, label: potentialLabel, color: theme.colors.warning},
+    {key: 'ke', value: kinetic, label: kineticLabel, color: theme.colors.tones.success.ink},
+    {key: 'pe', value: potential, label: potentialLabel, color: theme.colors.tones.warning.ink},
     {key: 'tot', value: total, label: totalLabel, color: theme.colors.accent},
   ];
 
@@ -101,8 +101,8 @@ export const ThermoEnergyBarGauge: React.FC<ThermoEnergyBarGaugeProps> = ({
           textAnchor="middle"
           fill={theme.colors.textSecondary}
           fontSize={16}
-          fontWeight={600}
-          fontFamily={theme.typography.fontFamily}
+          fontWeight={theme.fonts.displayWeight}
+          fontFamily={theme.fonts.display}
         >
           {title}
         </text>
@@ -172,7 +172,7 @@ export const ThermoEnergyBarGauge: React.FC<ThermoEnergyBarGaugeProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >

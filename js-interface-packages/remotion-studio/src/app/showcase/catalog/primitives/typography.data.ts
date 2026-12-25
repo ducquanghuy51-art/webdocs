@@ -38,10 +38,10 @@ export const Example = () => (
     props: [
       {name: 'latex', type: 'string', defaultValue: 'required', description: 'Standard LaTeX math expression.'},
       {name: 'displayMode', type: 'boolean', defaultValue: 'false', description: 'Render block-level display math.'},
-      {name: 'fontSize', type: "number | 'inherit'", defaultValue: 'theme.typography.bodySize', description: 'Base math font size in pixels or inherit from parent text.'},
+      {name: 'fontSize', type: "number | 'inherit'", defaultValue: 'theme.textSizes.body', description: 'Base math font size in pixels or inherit from parent text.'},
       {name: 'inlineScale', type: 'number', defaultValue: '0.85', description: 'Inline height multiplier compensating KaTeX 1.21em magnification when displayMode is false.'},
       {name: 'color', type: 'string', defaultValue: 'theme.colors.textPrimary', description: 'Default rendered glyph color.'},
-      {name: 'colorMap', type: 'Record<string, string | number>', defaultValue: 'undefined', description: 'Maps LaTeX sub-terms to theme seriesPalette indices (0, 1, "series:2"), semantic keys ("accent", "success", "warning", "danger"), or hex/rgb colors via colorizeLatex().'},
+      {name: 'colorMap', type: 'Record<string, string | number>', defaultValue: 'undefined', description: 'Maps LaTeX sub-terms to theme series indices (0, 1, "series:2"), semantic keys ("accent", "success", "warning", "danger"), or hex/rgb colors via colorizeLatex().'},
       {name: 'spokenLabel', type: 'string', defaultValue: 'latex', description: 'Natural-language aria-label announced by screen readers (paired with role="math" / role="img").'},
       {name: 'backend', type: 'MathRenderBackend', defaultValue: 'useMathBackend()', description: 'Optional per-instance math renderer backend override (e.g. pure-SVG MathJax/Typst backend).'},
     ],
@@ -70,7 +70,7 @@ export const Example = () => (
       splitBy="grapheme"
       preset="mask-up"
       totalRevealFrames={28}
-      style={{fontSize: 56, fontWeight: 700}}
+      style={{fontSize: 56, fontWeight: 600}}
     />
   </VideoStageLayout>
 );`,
@@ -101,7 +101,7 @@ import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout>
-    <AnimatedNumber from={0} to={2847} mode="odometer" durationFrames={42} style={{fontSize: 72, fontWeight: 700}} />
+    <AnimatedNumber from={0} to={2847} mode="odometer" durationFrames={42} style={{fontSize: 72, fontWeight: 600}} />
     <AnimatedNumber from={0} to={2.667} formatLatex={(v) => \`S \\\\approx \${v.toFixed(3)}\`} />
   </VideoStageLayout>
 );`,

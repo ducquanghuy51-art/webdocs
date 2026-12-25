@@ -34,7 +34,7 @@ function projectIso(p: PointEntity): PointEntity {
 
 const ThptParallelIntersectionScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const A = createPoint('A', -1.8, 1.4, 0);
@@ -93,11 +93,11 @@ const ThptParallelIntersectionScene: React.FC = () => {
             ariaLabel="Minh họa định lý giao tuyến song song trong không gian 3D"
           >
             <GeoSegment from={model.pA} to={model.pB} color={palette[0]} strokeWidth={2.6} dashed delayFrames={6} durationFrames={20} />
-            <GeoSegment from={model.pD} to={model.pA} color={theme.colors.textMuted} dashed strokeWidth={1.8} delayFrames={8} durationFrames={20} />
+            <GeoSegment from={model.pD} to={model.pA} color={theme.colors.textSecondary} dashed strokeWidth={1.8} delayFrames={8} durationFrames={20} />
             <GeoSegment from={model.pB} to={model.pC} color={theme.colors.textPrimary} strokeWidth={2.4} delayFrames={10} durationFrames={20} />
             <GeoSegment from={model.pC} to={model.pD} color={palette[0]} strokeWidth={2.8} delayFrames={12} durationFrames={20} />
 
-            <GeoSegment from={model.pS} to={model.pA} color={theme.colors.textMuted} dashed strokeWidth={1.8} delayFrames={18} durationFrames={20} />
+            <GeoSegment from={model.pS} to={model.pA} color={theme.colors.textSecondary} dashed strokeWidth={1.8} delayFrames={18} durationFrames={20} />
             <GeoSegment from={model.pS} to={model.pB} color={theme.colors.textPrimary} strokeWidth={2.4} delayFrames={20} durationFrames={20} />
             <GeoSegment from={model.pS} to={model.pC} color={theme.colors.textPrimary} strokeWidth={2.4} delayFrames={22} durationFrames={20} />
             <GeoSegment from={model.pS} to={model.pD} color={theme.colors.textPrimary} strokeWidth={2.4} delayFrames={24} durationFrames={20} />
@@ -105,7 +105,7 @@ const ThptParallelIntersectionScene: React.FC = () => {
 
             <GeoPoint at={model.pS} label="S" color={palette[1]} radius={6} delayFrames={16} />
             <GeoPoint at={model.pX} label="x" color={palette[1]} radius={4} delayFrames={62} />
-            <GeoPoint at={model.pA} label="A" color={theme.colors.textMuted} radius={5} delayFrames={8} />
+            <GeoPoint at={model.pA} label="A" color={theme.colors.textSecondary} radius={5} delayFrames={8} />
             <GeoPoint at={model.pB} label="B" color={theme.colors.textPrimary} radius={5} delayFrames={10} />
             <GeoPoint at={model.pC} label="C" color={theme.colors.textPrimary} radius={5} delayFrames={12} />
             <GeoPoint at={model.pD} label="D" color={theme.colors.textPrimary} radius={5} delayFrames={14} />
@@ -116,9 +116,9 @@ const ThptParallelIntersectionScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học THPT · 2.3 Định lý giao tuyến song song (3D fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>Sx ∥ AB ∥ CD (|[AB, Sx]| = {model.crossNorm.toExponential(1)})</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>Sx ∥ AB ∥ CD (|[AB, Sx]| = {model.crossNorm.toExponential(1)})</strong>
             </div>
           </Fade>
         </div>

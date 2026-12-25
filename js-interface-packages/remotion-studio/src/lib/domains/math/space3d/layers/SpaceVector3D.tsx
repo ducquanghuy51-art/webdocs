@@ -96,7 +96,7 @@ export const SpaceVector3D: React.FC<SpaceVector3DProps> = ({
 
       {showProjections && progress > 0.5 && (
         <g
-          stroke={theme.colors.textMuted}
+          stroke={theme.colors.textSecondary}
           strokeWidth={1.4}
           strokeDasharray="4 4"
           opacity={Math.min(0.85, (progress - 0.5) * 2)}
@@ -104,7 +104,7 @@ export const SpaceVector3D: React.FC<SpaceVector3DProps> = ({
           <line x1={s2.x} y1={s2.y} x2={footXY.x} y2={footXY.y} />
           <line x1={footXY.x} y1={footXY.y} x2={footX.x} y2={footX.y} />
           <line x1={footXY.x} y1={footXY.y} x2={footY.x} y2={footY.y} />
-          <circle cx={footXY.x} cy={footXY.y} r={2.5} fill={theme.colors.textMuted} />
+          <circle cx={footXY.x} cy={footXY.y} r={2.5} fill={theme.colors.textSecondary} />
         </g>
       )}
 

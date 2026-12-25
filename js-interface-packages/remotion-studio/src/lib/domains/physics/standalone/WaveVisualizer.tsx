@@ -87,7 +87,7 @@ export const WaveVisualizer: React.FC<WaveVisualizerProps> = ({
       />
       <path d={wavePath} fill="none" stroke={resolvedColor} strokeWidth={4} strokeLinecap="round" />
       {particles.map((pt, idx) => (
-        <circle key={`wp-${idx}`} cx={pt.x} cy={pt.y} r={6} fill={theme.colors.warning} />
+        <circle key={`wp-${idx}`} cx={pt.x} cy={pt.y} r={6} fill={theme.colors.tones.warning.ink} />
       ))}
       {label && (
         <SvgLatex

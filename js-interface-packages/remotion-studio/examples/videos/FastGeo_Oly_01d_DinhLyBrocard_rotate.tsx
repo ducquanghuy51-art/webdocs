@@ -34,7 +34,7 @@ export const OLY_BROCARD_DURATION_FRAMES = 230;
 
 const OlyBrocardScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const O = createPoint('O', 0, 0);
@@ -89,13 +89,13 @@ const OlyBrocardScene: React.FC = () => {
             <GeoCircle circle={model.circle} stroke={theme.colors.textPrimary} strokeWidth={2.4} delayFrames={4} durationFrames={22} label="(O)" />
             <GeoSegment from={model.A} to={model.C} color={palette[0]} dashed strokeWidth={1.6} delayFrames={14} durationFrames={20} />
             <GeoSegment from={model.B} to={model.D} color={palette[0]} dashed strokeWidth={1.6} delayFrames={16} durationFrames={20} />
-            <GeoSegment from={model.F} to={model.A} color={theme.colors.textMuted} strokeWidth={1.6} delayFrames={18} durationFrames={20} />
-            <GeoSegment from={model.F} to={model.D} color={theme.colors.textMuted} strokeWidth={1.6} delayFrames={20} durationFrames={20} />
-            <GeoSegment from={model.G} to={model.A} color={theme.colors.textMuted} strokeWidth={1.6} delayFrames={22} durationFrames={20} />
-            <GeoSegment from={model.G} to={model.B} color={theme.colors.textMuted} strokeWidth={1.6} delayFrames={24} durationFrames={20} />
+            <GeoSegment from={model.F} to={model.A} color={theme.colors.textSecondary} strokeWidth={1.6} delayFrames={18} durationFrames={20} />
+            <GeoSegment from={model.F} to={model.D} color={theme.colors.textSecondary} strokeWidth={1.6} delayFrames={20} durationFrames={20} />
+            <GeoSegment from={model.G} to={model.A} color={theme.colors.textSecondary} strokeWidth={1.6} delayFrames={22} durationFrames={20} />
+            <GeoSegment from={model.G} to={model.B} color={theme.colors.textSecondary} strokeWidth={1.6} delayFrames={24} durationFrames={20} />
             <GeoPolygon triangle={model.triEFG} stroke={palette[1]} strokeWidth={2.4} delayFrames={40} durationFrames={24} />
 
-            <GeoPoint at={model.O} label="O" color={theme.colors.warning} radius={7} delayFrames={48} />
+            <GeoPoint at={model.O} label="O" color={theme.colors.tones.warning.ink} radius={7} delayFrames={48} />
             <GeoPoint at={model.E} label="E" color={palette[1]} radius={6} delayFrames={26} />
             <GeoPoint at={model.F} label="F" color={palette[1]} radius={6} delayFrames={28} />
             <GeoPoint at={model.G} label="G" color={palette[1]} radius={6} delayFrames={30} />
@@ -106,9 +106,9 @@ const OlyBrocardScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={22} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học Olympiad · 4.1 Định lý Brocard (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>O trùng trực tâm △EFG (sai số = {model.distOH.toExponential(1)})</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>O trùng trực tâm △EFG (sai số = {model.distOH.toExponential(1)})</strong>
             </div>
           </Fade>
         </div>

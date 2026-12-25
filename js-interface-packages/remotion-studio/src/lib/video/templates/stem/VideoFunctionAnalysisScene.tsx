@@ -56,7 +56,7 @@ export const VideoFunctionAnalysisScene: React.FC<VideoFunctionAnalysisSceneProp
         <div
           style={{
             padding: 12,
-            borderRadius: theme.layout.radiusMd,
+            borderRadius: theme.radius.md,
             backgroundColor: theme.colors.surfaceElevated,
             border: `1px solid ${theme.colors.border}`,
             display: 'flex',
@@ -74,34 +74,34 @@ export const VideoFunctionAnalysisScene: React.FC<VideoFunctionAnalysisSceneProp
           />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ fontWeight: 800 }}>
-            <TheoryRichText content={expression} fontSize={theme.typography.bodySize} color={theme.colors.accent} />
+          <div style={{ fontWeight: 600 }}>
+            <TheoryRichText content={expression} fontSize={theme.textSizes.body} color={theme.colors.accent} />
           </div>
-          <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textMuted }}>
-            Miền xác định: <TheoryRichText content={domain} fontSize={theme.typography.captionSize} color={theme.colors.textMuted} />
+          <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
+            Miền xác định: <TheoryRichText content={domain} fontSize={theme.textSizes.caption} color={theme.colors.textSecondary} />
           </div>
           {visibleExtrema.map((e, idx) => (
             <div
               key={idx}
               style={{
                 padding: '8px 12px',
-                borderRadius: theme.layout.radiusSm,
+                borderRadius: theme.radius.sm,
                 backgroundColor: theme.colors.surfaceElevated,
                 border: `1px solid ${theme.colors.border}`,
                 display: 'flex',
                 justifyContent: 'space-between',
                 gap: 8,
-                fontSize: theme.typography.captionSize,
+                fontSize: theme.textSizes.caption,
               }}
             >
               <span style={{ color: theme.colors.textSecondary }}>{e.label}</span>
               <strong style={{ fontVariantNumeric: 'tabular-nums' }}>
-                <TheoryRichText content={e.value} fontSize={theme.typography.captionSize} color={theme.colors.textPrimary} />
+                <TheoryRichText content={e.value} fontSize={theme.textSizes.caption} color={theme.colors.textPrimary} />
               </strong>
             </div>
           ))}
           {overflowCount > 0 ? (
-            <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textMuted }}>
+            <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
               +{overflowCount} điểm khác
             </div>
           ) : null}

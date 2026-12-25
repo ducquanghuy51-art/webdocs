@@ -25,7 +25,7 @@ export const OLY_PAPPUS_DURATION_FRAMES = 230;
 
 const OlyPappusScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     // 3 điểm A, B, C trên d1: y = 0.25x + 1.5
@@ -82,8 +82,8 @@ const OlyPappusScene: React.FC = () => {
             <GeoSegment from={model.A1} to={model.B} color={palette[0]} strokeWidth={1.7} delayFrames={16} durationFrames={18} />
             <GeoSegment from={model.B} to={model.C1} color={palette[2]} strokeWidth={1.7} delayFrames={20} durationFrames={18} />
             <GeoSegment from={model.B1} to={model.C} color={palette[2]} strokeWidth={1.7} delayFrames={22} durationFrames={18} />
-            <GeoSegment from={model.C} to={model.A1} color={theme.colors.textMuted} dashed strokeWidth={1.5} delayFrames={26} durationFrames={18} />
-            <GeoSegment from={model.C1} to={model.A} color={theme.colors.textMuted} dashed strokeWidth={1.5} delayFrames={28} durationFrames={18} />
+            <GeoSegment from={model.C} to={model.A1} color={theme.colors.textSecondary} dashed strokeWidth={1.5} delayFrames={26} durationFrames={18} />
+            <GeoSegment from={model.C1} to={model.A} color={theme.colors.textSecondary} dashed strokeWidth={1.5} delayFrames={28} durationFrames={18} />
             <GeoLine line={model.pappusLine} color={palette[1]} strokeWidth={2.6} delayFrames={52} durationFrames={22} label="Pappus" />
 
             <GeoPoint at={model.X} label="X" color={palette[1]} radius={6} delayFrames={40} />
@@ -96,9 +96,9 @@ const OlyPappusScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={20} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học Olympiad · 4.1 Định lý Pappus (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>X, Y, Z thẳng hàng: {String(model.collinear)}</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>X, Y, Z thẳng hàng: {String(model.collinear)}</strong>
             </div>
           </Fade>
         </div>

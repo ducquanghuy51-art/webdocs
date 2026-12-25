@@ -33,9 +33,9 @@ export function CodeSnippet({
       style={{
         backgroundColor: theme.colors.surfaceElevated,
         border: `1px solid ${theme.colors.border}`,
-        borderRadius: theme.layout.radiusMd,
+        borderRadius: theme.radius.md,
         overflow: 'hidden',
-        fontFamily: theme.typography.monoFamily,
+        fontFamily: theme.fonts.mono,
         ...style,
       }}
     >
@@ -45,8 +45,8 @@ export function CodeSnippet({
             padding: '10px 18px',
             borderBottom: `1px solid ${theme.colors.border}`,
             fontSize: Math.round(fontSize * 0.78),
-            color: theme.colors.textMuted,
-            fontFamily: theme.typography.fontFamily,
+            color: theme.colors.textSecondary,
+            fontFamily: theme.fonts.body,
             fontWeight: 600,
           }}
         >
@@ -78,7 +78,7 @@ export function CodeSnippet({
               }}
             >
               {showLineNumbers ? (
-                <span style={{ color: theme.colors.textMuted, userSelect: 'none', minWidth: 28, textAlign: 'right' }}>
+                <span style={{ color: theme.colors.textSecondary, userSelect: 'none', minWidth: 28, textAlign: 'right' }}>
                   {lineNo}
                 </span>
               ) : null}

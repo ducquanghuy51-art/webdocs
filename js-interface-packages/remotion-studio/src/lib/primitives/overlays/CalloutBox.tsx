@@ -1,5 +1,5 @@
 import React from 'react';
-import {ClipWipe, Fade, toRgba, useVideoTheme} from '@lib/core';
+import {ClipWipe, Fade, MIN_TEXT_PX, toRgba, useVideoTheme} from '@lib/core';
 import {
   CalloutToneIcon,
   resolveCalloutToneStyle,
@@ -61,24 +61,24 @@ export const CalloutBox: React.FC<CalloutBoxProps> = ({
     backgroundColor: resolvedBg,
     borderLeft:
       variant === 'accent-bar'
-        ? `${theme.layout.strokeBold}px solid ${resolvedAccent}`
+        ? `${theme.stroke.emphasis}px solid ${resolvedAccent}`
         : `1.5px solid ${toRgba(resolvedAccent, 0.45)}`,
     borderTop: `1px solid ${variant === 'subtle' ? toneStyle.border : theme.colors.border}`,
     borderRight: `1px solid ${variant === 'subtle' ? toneStyle.border : theme.colors.border}`,
     borderBottom: `1px solid ${variant === 'subtle' ? toneStyle.border : theme.colors.border}`,
-    borderRadius: theme.layout.radiusMd,
-    padding: `${Math.round(theme.layout.panelPadding * 0.85)}px ${theme.layout.panelPadding}px`,
-    fontFamily: theme.typography.fontFamily,
+    borderRadius: theme.radius.md,
+    padding: `${Math.round(theme.spacing[24] * 0.85)}px ${theme.spacing[24]}px`,
+    fontFamily: theme.fonts.body,
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.layout.spacing.s3,
+    gap: theme.spacing[12],
     boxSizing: 'border-box',
     ...style,
   };
 
   const labelStyle: React.CSSProperties = {
-    fontSize: theme.typography.labelSize,
-    fontWeight: 700,
+    fontSize: theme.textSizes.label,
+    fontWeight: 600,
     letterSpacing: '0.02em',
     color: resolvedAccent,
     display: 'flex',
@@ -88,13 +88,13 @@ export const CalloutBox: React.FC<CalloutBoxProps> = ({
 
   const bodyStyle: React.CSSProperties = {
     fontSize: Math.max(
-      theme.typography.scaleFloors.minBodyPx,
-      Math.round(theme.typography.bodySize * 1.071),
+      MIN_TEXT_PX.body,
+      Math.round(theme.textSizes.body * 1.071),
     ),
-    fontWeight: 500,
-    lineHeight: theme.typography.lineHeights.body,
+    fontWeight: 400,
+    lineHeight: theme.lineHeights.body,
     textWrap: 'pretty',
-    maxWidth: `${theme.typography.measureMaxCh}ch`,
+    maxWidth: `${theme.measureCh}ch`,
     color: theme.colors.textPrimary,
   };
 

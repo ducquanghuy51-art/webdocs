@@ -250,7 +250,7 @@ export function PlayerTimelineLab({
       alternateSlot={
         <div className="max-w-3xl mx-auto rounded-xl border border-slate-200 bg-white p-5 space-y-4 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="font-bold text-sm text-slate-900">Thông số & Tích hợp MP4 (Remotion CLI)</div>
+            <div className="font-semibold text-sm text-slate-900">Thông số & Tích hợp MP4 (Remotion CLI)</div>
             <div className="flex items-center gap-3">
               <label className="inline-flex items-center gap-1.5 text-slate-600">
                 <span>FPS:</span>
@@ -280,19 +280,19 @@ export function PlayerTimelineLab({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
             <div className="rounded-lg bg-slate-50 border border-slate-200 p-3">
               <div className="text-[10px] text-slate-400">Độ phân giải</div>
-              <div className="font-bold text-slate-900 mt-1">{spec.w}×{spec.h}</div>
+              <div className="font-semibold text-slate-900 mt-1">{spec.w}×{spec.h}</div>
             </div>
             <div className="rounded-lg bg-slate-50 border border-slate-200 p-3">
               <div className="text-[10px] text-slate-400">Tỷ lệ</div>
-              <div className="font-bold text-slate-900 mt-1">{previewAspect} ({spec.label})</div>
+              <div className="font-semibold text-slate-900 mt-1">{previewAspect} ({spec.label})</div>
             </div>
             <div className="rounded-lg bg-slate-50 border border-slate-200 p-3">
               <div className="text-[10px] text-slate-400">FPS</div>
-              <div className="font-bold text-slate-900 mt-1">{fps} fps</div>
+              <div className="font-semibold text-slate-900 mt-1">{fps} fps</div>
             </div>
             <div className="rounded-lg bg-slate-50 border border-slate-200 p-3">
               <div className="text-[10px] text-slate-400">Thời lượng</div>
-              <div className="font-bold text-slate-900 mt-1">{(durationInFrames / fps).toFixed(1)}s ({durationInFrames}f)</div>
+              <div className="font-semibold text-slate-900 mt-1">{(durationInFrames / fps).toFixed(1)}s ({durationInFrames}f)</div>
             </div>
           </div>
           <pre

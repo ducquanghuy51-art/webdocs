@@ -123,7 +123,7 @@ export const MorphContainer: React.FC<MorphContainerProps> = ({
       y: s.y,
       width: Math.max(0, s.width),
       height: Math.max(0, s.height),
-      borderRadius: s.borderRadius ?? theme.layout.radiusLg,
+      borderRadius: s.borderRadius ?? theme.radius.lg,
       rotationDeg: s.rotationDeg ?? 0,
       scale: s.scale ?? 1,
       opacity: s.opacity ?? 1,
@@ -137,7 +137,7 @@ export const MorphContainer: React.FC<MorphContainerProps> = ({
   }, [
     states,
     fps,
-    theme.layout.radiusLg,
+    theme.radius.lg,
     theme.colors.surface,
     theme.colors.border,
   ]);

@@ -33,12 +33,12 @@ const StageInfoBadge: React.FC = () => {
   paddingTop: 52,
   paddingLeft: 12}}>
       <div style={{fontSize: 48,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
         VideoStageLayout &amp; Safe-Area Context
       </div>
       <div style={{fontSize: 28,
-  color: theme.colors.textMuted}}>
+  color: theme.colors.textSecondary}}>
         orientation: {stage.orientation} · aspect: {stage.aspectRatio.toFixed(2)} · safeArea:{' '}
         {stage.safeArea} ({stage.safeInsets.left}px H / {stage.safeInsets.top}px V)
       </div>
@@ -78,7 +78,7 @@ export const SafeAreaBoxDemo: React.FC = () => {
             position: 'relative',
   width: Math.round(1920 * landscapeScale),
   height: Math.round(1080 * landscapeScale),
-  borderRadius: theme.layout.radiusLg,
+  borderRadius: theme.radius.lg,
   overflow: 'hidden',
   border: `1px solid ${theme.colors.border}`,
   flexShrink: 0,
@@ -110,7 +110,7 @@ export const SafeAreaBoxDemo: React.FC = () => {
             position: 'relative',
   width: Math.round(1080 * portraitScale),
   height: Math.round(1920 * portraitScale),
-  borderRadius: theme.layout.radiusLg + 4,
+  borderRadius: theme.radius.lg + 4,
   overflow: 'hidden',
   border: `1px solid ${theme.colors.border}`,
   flexShrink: 0,
@@ -164,7 +164,7 @@ export const LowerThirdDemo: React.FC = () => {
     <VideoStageLayout safeArea={isPortrait ? 'social-vertical' : 'broadcast-title'} showSafeGuides={isPortrait}>
       <div style={{fontSize: 42,
   fontWeight: 600,
-  color: theme.colors.textMuted}}>
+  color: theme.colors.textSecondary}}>
         Main Video Canvas
       </div>
       <VideoLowerThird
@@ -197,14 +197,14 @@ export const StepBadgeDemo: React.FC = () => {
           label="Compute the antiderivative"
           description="Apply the power rule to find F(x) = x³/3."
           delayFrames={24}
-          accentColor={theme.colors.warning}
+          accentColor={theme.colors.tones.warning.ink}
         />
         <VideoStepBadge
           step={3}
           label="Evaluate the bounds"
           description="Subtract F(0) from F(2) to obtain 8/3."
           delayFrames={44}
-          accentColor={theme.colors.success}
+          accentColor={theme.colors.tones.success.ink}
         />
       </div>
     </VideoStageLayout>

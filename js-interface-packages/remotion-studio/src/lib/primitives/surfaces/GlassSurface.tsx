@@ -101,15 +101,15 @@ export const GlassSurface: React.FC<GlassSurfaceProps> = ({
       : variant === 'solid'
         ? theme.colors.surfaceOverlay
         : isFast
-          ? theme.effects.glassFallbackBg
-          : theme.effects.glassBg);
+          ? theme.colors.surface
+          : theme.colors.surfaceOverlay);
   const resolvedBorder =
     borderColor ??
-    (variant === 'glass' ? theme.effects.glassBorder : theme.colors.border);
+    (variant === 'glass' ? theme.colors.border : theme.colors.border);
   const blurPx = variant === 'glass' ? theme.effects.glassBlurPx : 0;
 
   const clampedRim = Math.max(0, Math.min(1, rimIntensity * Math.max(0, Math.min(1, intensity))));
-  const rimTop = scaleColorAlpha(theme.effects.glassRimTopLeft, clampedRim);
+  const rimTop = scaleColorAlpha(theme.colors.border, clampedRim);
   const rimBottom = scaleColorAlpha(theme.effects.glassRimBottomRight, clampedRim);
   const rimShadow =
     rimLight && clampedRim > 0.01

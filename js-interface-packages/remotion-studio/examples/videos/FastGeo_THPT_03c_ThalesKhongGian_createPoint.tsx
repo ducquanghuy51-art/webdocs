@@ -33,7 +33,7 @@ function projectIso(p: PointEntity): PointEntity {
 
 const ThptSpaceThalesScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     // 3 mặt phẳng song song z = 0, z = 1.4, z = 3.0 cắt 2 cát tuyến AC và DF
@@ -113,9 +113,9 @@ const ThptSpaceThalesScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={25} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học THPT · 2.3 Định lý Thales trong không gian (3D fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>AB/BC = {model.r1.toFixed(3)} = DE/EF ({model.r2.toFixed(3)})</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>AB/BC = {model.r1.toFixed(3)} = DE/EF ({model.r2.toFixed(3)})</strong>
             </div>
           </Fade>
         </div>

@@ -34,7 +34,7 @@ export const OLY_STEINER_QUAD_DURATION_FRAMES = 230;
 
 const OlySteinerCompleteQuadScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const A = createPoint('A', -1.4, 1.4);
@@ -85,10 +85,10 @@ const OlySteinerCompleteQuadScene: React.FC = () => {
       left={
         <Fade inFrames={12}>
           <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa trực tâm tứ giác toàn phần (đường thẳng Steiner) bằng fastgeo">
-            <GeoSegment from={model.A} to={model.E} color={theme.colors.textMuted} strokeWidth={1.6} delayFrames={4} durationFrames={18} />
-            <GeoSegment from={model.D} to={model.E} color={theme.colors.textMuted} strokeWidth={1.6} delayFrames={6} durationFrames={18} />
-            <GeoSegment from={model.A} to={model.F} color={theme.colors.textMuted} strokeWidth={1.6} delayFrames={8} durationFrames={18} />
-            <GeoSegment from={model.B} to={model.F} color={theme.colors.textMuted} strokeWidth={1.6} delayFrames={10} durationFrames={18} />
+            <GeoSegment from={model.A} to={model.E} color={theme.colors.textSecondary} strokeWidth={1.6} delayFrames={4} durationFrames={18} />
+            <GeoSegment from={model.D} to={model.E} color={theme.colors.textSecondary} strokeWidth={1.6} delayFrames={6} durationFrames={18} />
+            <GeoSegment from={model.A} to={model.F} color={theme.colors.textSecondary} strokeWidth={1.6} delayFrames={8} durationFrames={18} />
+            <GeoSegment from={model.B} to={model.F} color={theme.colors.textSecondary} strokeWidth={1.6} delayFrames={10} durationFrames={18} />
             <GeoLine line={model.ngLine} color={palette[0]} dashed strokeWidth={1.9} delayFrames={24} durationFrames={20} label="Newton–Gauss" />
             <GeoLine line={model.steinerLine} color={palette[1]} strokeWidth={2.6} delayFrames={48} durationFrames={22} label="Steiner" />
 
@@ -103,9 +103,9 @@ const OlySteinerCompleteQuadScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={22} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học Olympiad · 4.2 Trực tâm tứ giác toàn phần (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>H₁, H₂, H₃, H₄ thẳng hàng ({String(model.collinearH)}) · ⊥ NG ({String(model.perpNG)})</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>H₁, H₂, H₃, H₄ thẳng hàng ({String(model.collinearH)}) · ⊥ NG ({String(model.perpNG)})</strong>
             </div>
           </Fade>
         </div>

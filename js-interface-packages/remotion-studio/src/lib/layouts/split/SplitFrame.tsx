@@ -129,7 +129,7 @@ export const SplitFrame: React.FC<SplitFrameProps> = ({
     gap ??
     resolveSpacing(
       theme,
-      stage.isPortrait ? 's6' : 's7',
+      stage.isPortrait ? 32 : 48,
       density,
       stage.scaleFrom1080p,
     );
@@ -146,7 +146,7 @@ export const SplitFrame: React.FC<SplitFrameProps> = ({
     respectSafeArea: effectiveRespectSafeArea,
     gap: effectiveGap,
     padding,
-    panelPadding: theme.layout.panelPadding,
+    panelPadding: theme.spacing[24],
   });
 
   const resolvedDelay = resolveTimingFrames({
@@ -176,7 +176,7 @@ export const SplitFrame: React.FC<SplitFrameProps> = ({
     paddingBottom: metrics.padding.bottom,
     paddingLeft: metrics.padding.left,
     gap: header || footer ? Math.round(metrics.gap * 0.55) : 0,
-    fontFamily: theme.typography.fontFamily,
+    fontFamily: theme.fonts.body,
     boxSizing: 'border-box',
     ...style,
   };
@@ -218,8 +218,8 @@ export const SplitFrame: React.FC<SplitFrameProps> = ({
         <GlassSurface
           elevation="md"
           rimLight
-          borderRadius={theme.layout.radiusLg}
-          padding={theme.layout.panelPadding}
+          borderRadius={theme.radius.lg}
+          padding={theme.spacing[24]}
           borderColor={accentColor ? toRgba(accentColor, 0.28) : undefined}
           style={{
             width: '100%',
@@ -241,15 +241,15 @@ export const SplitFrame: React.FC<SplitFrameProps> = ({
           style={{
             width: '100%',
             height: verticalAlign === 'stretch' && metrics.isHorizontal ? '100%' : undefined,
-            borderRadius: theme.layout.radiusLg,
+            borderRadius: theme.radius.lg,
             backgroundColor: isCard
               ? theme.colors.surface
               : theme.colors.surfaceElevated,
             border: `1px solid ${isCard ? theme.colors.border : theme.colors.borderSubtle}`,
             boxShadow: isCard ? theme.effects.elevationShadows.sm : undefined,
             padding: isCard
-              ? theme.layout.panelPadding
-              : Math.round(theme.layout.panelPadding * 0.85),
+              ? theme.spacing[24]
+              : Math.round(theme.spacing[24] * 0.85),
             display: 'flex',
             flexDirection: 'column',
             alignItems: mapFlexAlign(paneAlign),
@@ -321,14 +321,14 @@ export const SplitFrame: React.FC<SplitFrameProps> = ({
         style={
           metrics.isHorizontal
             ? {
-                width: Math.max(1, Math.round(theme.layout.strokeThin)),
+                width: Math.max(1, Math.round(theme.stroke.axis)),
                 alignSelf: 'stretch',
                 minHeight: 80,
                 background,
                 flexShrink: 0,
               }
             : {
-                height: Math.max(1, Math.round(theme.layout.strokeThin)),
+                height: Math.max(1, Math.round(theme.stroke.axis)),
                 width: '100%',
                 background,
                 flexShrink: 0,

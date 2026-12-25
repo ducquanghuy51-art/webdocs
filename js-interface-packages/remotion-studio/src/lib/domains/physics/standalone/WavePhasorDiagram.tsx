@@ -93,11 +93,11 @@ export const WavePhasorDiagram: React.FC<WavePhasorDiagramProps> = ({
 
   const palette = [
     theme.colors.accent,
-    theme.colors.warning,
-    theme.colors.success,
-    theme.colors.seriesPalette[1] ?? theme.colors.danger,
+    theme.colors.tones.warning.ink,
+    theme.colors.tones.success.ink,
+    theme.colors.series[1] ?? theme.colors.tones.danger.ink,
   ];
-  const resolvedResColor = resultantColor ?? theme.colors.danger;
+  const resolvedResColor = resultantColor ?? theme.colors.tones.danger.ink;
 
   const phasorStates = phasors.map((p, idx) => {
     const angle = p.omega * t + p.phase0;
@@ -215,7 +215,7 @@ export const WavePhasorDiagram: React.FC<WavePhasorDiagramProps> = ({
         x={resolvedCx - 16}
         y={resolvedCy + 20}
         fontSize={20}
-        color={theme.colors.textMuted}
+        color={theme.colors.textSecondary}
         halo={halo}
       />
       <SvgLatex
@@ -223,7 +223,7 @@ export const WavePhasorDiagram: React.FC<WavePhasorDiagramProps> = ({
         x={resolvedCx - radiusPx - 20}
         y={resolvedCy + 22}
         fontSize={19}
-        color={theme.colors.textMuted}
+        color={theme.colors.textSecondary}
         halo={halo}
       />
       <SvgLatex
@@ -231,7 +231,7 @@ export const WavePhasorDiagram: React.FC<WavePhasorDiagramProps> = ({
         x={resolvedCx + radiusPx + 14}
         y={resolvedCy + 22}
         fontSize={19}
-        color={theme.colors.textMuted}
+        color={theme.colors.textSecondary}
         halo={halo}
       />
       {axisLabel && (
@@ -259,7 +259,7 @@ export const WavePhasorDiagram: React.FC<WavePhasorDiagramProps> = ({
                 y1={py}
                 x2={resTipX}
                 y2={resTipY}
-                stroke={theme.colors.textMuted}
+                stroke={theme.colors.textSecondary}
                 strokeWidth={1.8}
                 strokeDasharray="6 5"
               />
@@ -375,7 +375,7 @@ export const WavePhasorDiagram: React.FC<WavePhasorDiagramProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >

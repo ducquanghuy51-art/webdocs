@@ -69,9 +69,9 @@ function AcademicSceneSurface({
         <div className={compact ? 'space-y-0.5' : 'grid grid-cols-12 gap-4 items-center'}>
           <div className={compact ? '' : 'col-span-7 space-y-2'}>
             {!compact && (
-              <div className="text-xs font-sans font-bold text-amber-800">04 · Mở đầu Bài học</div>
+              <div className="text-xs font-sans font-semibold text-amber-800">04 · Mở đầu Bài học</div>
             )}
-            <div className={compact ? 'text-[9px] font-bold leading-tight text-stone-800' : 'text-2xl font-bold leading-tight tracking-tight text-stone-900'}>
+            <div className={compact ? 'text-[9px] font-semibold leading-tight text-stone-800' : 'text-2xl font-semibold leading-tight tracking-tight text-stone-900'}>
               {compact ? '04 · Bất biến' : 'Nguyên lý Bất biến & Ứng dụng Giải thuật'}
             </div>
             {!compact && (
@@ -82,7 +82,7 @@ function AcademicSceneSurface({
           </div>
           {!compact && (
             <div className="col-span-5 rounded-lg border border-stone-300/80 bg-white/85 p-3 font-sans text-[11px] space-y-1.5 shadow-sm">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-amber-800">Mục tiêu</div>
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-amber-800">Mục tiêu</div>
               <div className="text-stone-700">01 · Nhận diện đại lượng bất biến</div>
               <div className="text-stone-700">02 · Chứng minh vòng lặp đúng</div>
               <div className="text-stone-700">03 · Hàm thế năng đảm bảo dừng</div>
@@ -116,7 +116,7 @@ function AcademicSceneSurface({
         </div>
       )}
       <div className={compact ? 'space-y-0.5' : 'space-y-3 text-center my-auto'}>
-        <div className={compact ? 'text-[9px] font-bold text-sky-200 truncate' : 'text-xl font-extrabold tracking-tight text-white'}>
+        <div className={compact ? 'text-[9px] font-semibold text-sky-200 truncate' : 'text-xl font-semibold tracking-tight text-white'}>
           {compact ? label : 'Định lý Cơ bản của Giải tích'}
         </div>
         {!compact ? (
@@ -287,7 +287,7 @@ export function VideoTransitionsLab() {
         <div className={`grid gap-3 w-full ${compareMode ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'}`}>
           <div className="space-y-1.5">
             {compareMode && (
-              <div className="text-[11px] font-mono font-bold text-blue-700">
+              <div className="text-[11px] font-mono font-semibold text-blue-700">
                 A · {activePresetA.label}
               </div>
             )}
@@ -302,7 +302,7 @@ export function VideoTransitionsLab() {
           </div>
           {compareMode && (
             <div className="space-y-1.5">
-              <div className="text-[11px] font-mono font-bold text-amber-700">
+              <div className="text-[11px] font-mono font-semibold text-amber-700">
                 B · {activePresetB.label}
               </div>
               <TransitionStageFrame
@@ -453,7 +453,7 @@ export function VideoTransitionsLab() {
                   <path d={buildEasingCurvePath(easing)} fill="none" stroke="#2563eb" strokeWidth="2.5" strokeLinecap="round" />
                 </svg>
                 <div className="space-y-0.5">
-                  <div className="font-bold text-slate-900">{activePresetA.labelVi}</div>
+                  <div className="font-semibold text-slate-900">{activePresetA.labelVi}</div>
                   <div className="text-slate-500 leading-snug">{activePresetA.descriptionVi}</div>
                 </div>
               </div>
@@ -490,7 +490,7 @@ export function VideoTransitionsLab() {
                       key={opt.id}
                       type="button"
                       onClick={() => setEasing(opt.id)}
-                      className={`px-2.5 py-1 rounded-md border font-medium ${
+                      className={`px-2.5 py-1 rounded-md border font-normal ${
                         easing === opt.id
                           ? 'bg-blue-600 text-white border-blue-600'
                           : 'bg-white text-slate-600 border-slate-200'

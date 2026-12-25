@@ -5,6 +5,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {describe, expect, it} from 'vitest';
 import {THEME_SOURCES, resolveTheme} from '@webdocs/scene-renderer/theme';
 import {
+  StaticFrameProvider,
   VIDEO_THEMES,
   VideoThemeProvider,
   getThemeFontSpecs,
@@ -12,6 +13,9 @@ import {
   waitForCoreFonts,
   type VideoTheme,
 } from '../src/lib/core';
+import {VideoFrame} from '../src/lib/layouts';
+import {SectionHeader, TitleCard, VideoHeading} from '../src/lib/primitives';
+import {VideoSceneScaffold} from '../src/lib/video/templates/shared/VideoSceneScaffold';
 import {CANONICAL_THEME_IDS} from '../src/lib/video/themes';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -41,27 +45,13 @@ describe('Theme video đọc từ nguồn chung', () => {
   });
 
   it.each(CANONICAL_THEME_IDS)('%s khớp nguồn đã áp tinh chỉnh video', (id) => {
-    const theme = VIDEO_THEMES[id];
-    const source = resolveTheme(id, 'screen', 'video');
-    expect(theme.mode).toBe(source.mode);
-    for (const role of ['background', 'surface', 'textPrimary', 'textSecondary', 'accent', 'secondary', 'highlight', 'grid', 'axis'] as const) {
-      expect(theme.colors[role], role).toBe(source.colors[role]);
-    }
-    expect(theme.colors.seriesPalette).toEqual(source.colors.series);
-    expect(theme.colors.danger).toBe(source.colors.tones.danger.ink);
-    expect(theme.typography.fontFamily).toBe(source.fonts.body);
-    expect(theme.typography.displayFamily).toBe(source.fonts.display);
-    expect(theme.typography.monoFamily).toBe(source.fonts.mono);
-    expect(theme.typography.bodySize).toBe(source.textSizes.body);
-    expect(theme.typography.lineHeights).toEqual(source.lineHeights);
-    expect(theme.typography.measureMaxCh).toBe(source.measureCh);
-    expect(theme.layout.strokeScale).toEqual({
-      grid: source.stroke.grid,
-      axis: source.stroke.axis,
-      primary: source.stroke.primary,
-      emphasis: source.stroke.emphasis,
-    });
-    expect(theme.layout.radiusLg).toBe(source.radius.lg);
+    const {motion, effects, ...shared} = VIDEO_THEMES[id];
+    const {motion: tempo, ...source} = resolveTheme(id, 'screen', 'video');
+    expect(shared).toEqual(source);
+    expect(motion).toMatchObject(tempo);
+    // Phần riêng của video không được đặt tên khác cho một màu đã có vai trò.
+    const roles = Object.values(source.colors).filter((color) => typeof color === 'string');
+    for (const value of Object.values(effects)) expect(roles).not.toContain(value);
   });
 
   it('đổi theme thì token mà component nhận được đổi theo', () => {
@@ -81,10 +71,10 @@ describe('Theme video đọc từ nguồn chung', () => {
     const pick: Array<(theme: VideoTheme) => unknown> = [
       (theme) => theme.colors.background,
       (theme) => theme.colors.textPrimary,
-      (theme) => theme.colors.seriesPalette.join(),
-      (theme) => theme.layout.strokeBase,
-      (theme) => theme.layout.radiusLg,
-      (theme) => theme.typography.displayFamily,
+      (theme) => theme.colors.series.join(),
+      (theme) => theme.stroke.primary,
+      (theme) => theme.radius.lg,
+      (theme) => theme.fonts.display,
     ];
     for (const read of pick) expect(new Set(seen.map(read)).size).toBe(4);
   });
@@ -97,6 +87,56 @@ describe('Theme video đọc từ nguồn chung', () => {
         </VideoThemeProvider>,
       ),
     ).toThrow('Không có theme "cinema"');
+  });
+});
+
+describe('Component đọc đúng tên của nguồn chung', () => {
+  const sources = [...listFiles('src'), ...listFiles('examples')].filter((file) => /\.tsx?$/.test(file));
+  const findAll = (pattern: RegExp) =>
+    sources.flatMap((file) => [...read(file).matchAll(pattern)].map(([hit]) => `${file}: ${hit}`));
+
+  it('không còn tên trường theme cũ', () => {
+    const removed = [
+      /\b(?:textMuted|surfaceCode(?:Header)?|seriesPalette|auroraPalette|glassFallbackBg|scaleFloors|measureMaxCh)\b/g,
+      /\bcolors\??\.(?:success|warning|danger)\b/g,
+      /\b(?:theme|Theme|VIDEO_THEMES\.\w+)\??\.(?:typography|layout)\b/g,
+    ];
+    expect(removed.flatMap(findAll)).toEqual([]);
+  });
+
+  it('độ đậm viết trong mã đều có trong faces', () => {
+    const real = new Set(Object.values(THEME_SOURCES).flatMap(({fonts}) => fonts.faces.map(({weight}) => weight)));
+    const written = findAll(/\bfont-?[wW]eight["']?(?:=|:)[^,;}>\n]*/g).filter((hit) =>
+      [...hit.slice(hit.indexOf(': ')).matchAll(/\b[1-9]00\b/g)].some(([weight]) => !real.has(Number(weight))),
+    );
+    expect(written).toEqual([]);
+    expect(findAll(/\bfont-(?:thin|light|medium|bold|extrabold|black)\b/g)).toEqual([]);
+  });
+
+  it.each(CANONICAL_THEME_IDS)('tiêu đề của %s dùng phông và độ đậm tiêu đề', (id) => {
+    const {display, displayWeight} = VIDEO_THEMES[id].fonts;
+    const family = display.replaceAll('"', '&quot;');
+    const titles = {
+      TitleCard: <TitleCard title="Đạo hàm" />,
+      SectionHeader: <SectionHeader title="Đạo hàm" />,
+      VideoHeading: <VideoHeading>Đạo hàm</VideoHeading>,
+      VideoFrame: <VideoFrame title="Đạo hàm">nội dung</VideoFrame>,
+      VideoSceneScaffold: (
+        <VideoSceneScaffold purpose="concept-definition" title="Đạo hàm" defaultTitle="" defaultEyebrow="" groupTag="">
+          nội dung
+        </VideoSceneScaffold>
+      ),
+    };
+    for (const [name, title] of Object.entries(titles)) {
+      const html = renderToStaticMarkup(
+        <StaticFrameProvider frame={120}>
+          <VideoThemeProvider theme={id}>{title}</VideoThemeProvider>
+        </StaticFrameProvider>,
+      );
+      const style = [...html.matchAll(/style="([^"]*)"/g)].map((match) => match[1]);
+      const found = style.some((css) => css.includes(`font-family:${family}`) && css.includes(`font-weight:${displayWeight}`));
+      expect(found, name).toBe(true);
+    }
   });
 });
 

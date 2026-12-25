@@ -59,14 +59,14 @@ const TangentThroughScene: React.FC = () => {
                   derivativeFn={data.deriv}
                   x0={t.contactPoint[0]}
                   span={5.2}
-                  color={idx === 0 ? theme.colors.warning : theme.colors.success}
+                  color={idx === 0 ? theme.colors.tones.warning.ink : theme.colors.tones.success.ink}
                   delayFrames={36 + idx * 14}
                   durationFrames={30}
                 />
                 <CalcPointMarker
                   at={t.contactPoint}
                   label={`M_${idx + 1}(${Number(t.contactPoint[0].toFixed(2))}, ${Number(t.contactPoint[1].toFixed(2))})`}
-                  color={idx === 0 ? theme.colors.warning : theme.colors.success}
+                  color={idx === 0 ? theme.colors.tones.warning.ink : theme.colors.tones.success.ink}
                   delayFrames={32 + idx * 14}
                 />
               </React.Fragment>
@@ -78,7 +78,7 @@ const TangentThroughScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 18, paddingRight: 24}}>
           <Latex latex="y = x^2 \quad \text{qua } A(1, -3)" mathStyle="display" fontSize={34} color={theme.colors.textPrimary} />
           <div style={{padding: '14px 18px', borderRadius: 14, border: `1px solid ${theme.colors.border}`, background: theme.colors.surface}}>
-            <div style={{color: theme.colors.textMuted, fontSize: 18, marginBottom: 8}}>Số tiếp tuyến tìm được · fastcalc</div>
+            <div style={{color: theme.colors.textSecondary, fontSize: 18, marginBottom: 8}}>Số tiếp tuyến tìm được · fastcalc</div>
             <Latex
               latex={`\\text{Số tiếp tuyến: } ${data.res.count} \\quad (x_0 \\in \\{-1, 3\\})`}
               mathStyle="display"
@@ -100,7 +100,7 @@ const TangentThroughScene: React.FC = () => {
                 latex={t.latex}
                 mathStyle="display"
                 fontSize={28}
-                color={idx === 0 ? theme.colors.warning : theme.colors.success}
+                color={idx === 0 ? theme.colors.tones.warning.ink : theme.colors.tones.success.ink}
               />
             </div>
           ))}

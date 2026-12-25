@@ -54,12 +54,12 @@ export const DepthParallaxStackDemo: React.FC = () => {
   gap: 16,
   width: 760}}>
                 <div style={{fontSize: 22,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.accent}}>
                   Focal Plane · z = 0px
                 </div>
                 <div style={{fontSize: 42,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
                   DepthParallaxStack &amp; ParallaxLayer
                 </div>
@@ -91,7 +91,7 @@ export const DepthParallaxStackDemo: React.FC = () => {
                 borderColor={theme.colors.accent}
               >
                 <div style={{fontSize: 22,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
                   Foreground Layer · z = +190px
                 </div>
@@ -103,7 +103,7 @@ export const DepthParallaxStackDemo: React.FC = () => {
               <GlassSurface elevation="md" padding={18} borderRadius={14}>
                 <div style={{fontSize: 20,
   fontWeight: 600,
-  color: theme.colors.success}}>
+  color: theme.colors.tones.success.ink}}>
                   preserveSize=true · 0px static distortion
                 </div>
               </GlassSurface>
@@ -165,7 +165,7 @@ export const CameraRigDemo: React.FC = () => {
   top: 140}}>
                 <GlassSurface elevation="md" padding={28} borderRadius={18}>
                   <div style={{fontSize: 30,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary}}>
                     CameraRig · Pan,
   Zoom &amp; Impact Shake
@@ -185,7 +185,7 @@ export const CameraRigDemo: React.FC = () => {
   flexDirection: 'column',
   gap: 10}}>
                     <div style={{fontSize: 22,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.accent}}>
                       Focus Target A · t = 1.5s (1.75×)
                     </div>
@@ -200,14 +200,14 @@ export const CameraRigDemo: React.FC = () => {
                   elevation="lg"
                   padding={32}
                   borderRadius={20}
-                  borderColor={theme.colors.success}
+                  borderColor={theme.colors.tones.success.ink}
                 >
                   <div style={{display: 'flex',
   flexDirection: 'column',
   gap: 10}}>
                     <div style={{fontSize: 22,
-  fontWeight: 700,
-  color: theme.colors.success}}>
+  fontWeight: 600,
+  color: theme.colors.tones.success.ink}}>
                       Focus Target B · t = 3.5s (1.55×)
                     </div>
                     <Latex latex="\\Delta p = \\int_{t_1}^{t_2} F(t)\\, dt" fontSize={36} />
@@ -266,7 +266,7 @@ export const MotionBlurTrailDemo: React.FC = () => {
           position: 'absolute',
   top: 72,
   fontSize: 34,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.colors.textPrimary,
   zIndex: 5,
   }}

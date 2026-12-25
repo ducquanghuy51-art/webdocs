@@ -72,26 +72,26 @@ export const StatOutlierFencePlot: React.FC<StatOutlierFencePlotProps> = ({
         display: 'flex',
         flexDirection: 'column',
         gap: 10,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
       <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-        <span style={{fontSize: 17, fontWeight: 700, color: theme.colors.textPrimary}}>
+        <span style={{fontFamily: theme.fonts.display, fontSize: 17, fontWeight: theme.fonts.displayWeight, color: theme.colors.textPrimary}}>
           {title}
         </span>
         <span
           style={{
             fontSize: 14,
-            fontFamily: theme.typography.monoFamily,
-            fontWeight: 700,
+            fontFamily: theme.fonts.mono,
+            fontWeight: 600,
             padding: '3px 10px',
             borderRadius: 999,
             background: toRgba(
-              outliers.length > 0 ? theme.colors.warning : theme.colors.success,
+              outliers.length > 0 ? theme.colors.tones.warning.ink : theme.colors.tones.success.ink,
               0.16,
             ),
-            color: outliers.length > 0 ? theme.colors.warning : theme.colors.success,
+            color: outliers.length > 0 ? theme.colors.tones.warning.ink : theme.colors.tones.success.ink,
           }}
         >
           {outliers.length} ngoại lai
@@ -120,7 +120,7 @@ export const StatOutlierFencePlot: React.FC<StatOutlierFencePlotProps> = ({
           y1={cy - 44}
           x2={toX(lowerFence)}
           y2={cy + 44}
-          stroke={theme.colors.warning}
+          stroke={theme.colors.tones.warning.ink}
           strokeWidth={2}
           strokeDasharray="5 4"
           opacity={progress}
@@ -130,7 +130,7 @@ export const StatOutlierFencePlot: React.FC<StatOutlierFencePlotProps> = ({
           y1={cy - 44}
           x2={toX(upperFence)}
           y2={cy + 44}
-          stroke={theme.colors.warning}
+          stroke={theme.colors.tones.warning.ink}
           strokeWidth={2}
           strokeDasharray="5 4"
           opacity={progress}
@@ -154,7 +154,7 @@ export const StatOutlierFencePlot: React.FC<StatOutlierFencePlotProps> = ({
           y1={cy - 26}
           x2={toX(median)}
           y2={cy + 26}
-          stroke={theme.colors.success}
+          stroke={theme.colors.tones.success.ink}
           strokeWidth={3}
           opacity={progress}
         />
@@ -168,7 +168,7 @@ export const StatOutlierFencePlot: React.FC<StatOutlierFencePlotProps> = ({
               cx={toX(v)}
               cy={cy}
               r={isOut ? 6.5 : 4.5}
-              fill={isOut ? theme.colors.warning : theme.colors.textPrimary}
+              fill={isOut ? theme.colors.tones.warning.ink : theme.colors.textPrimary}
               opacity={progress}
             />
           );
@@ -178,9 +178,9 @@ export const StatOutlierFencePlot: React.FC<StatOutlierFencePlotProps> = ({
         <text
           x={toX(lowerFence)}
           y={cy + 66}
-          fill={theme.colors.warning}
+          fill={theme.colors.tones.warning.ink}
           fontSize={14}
-          fontFamily={theme.typography.monoFamily}
+          fontFamily={theme.fonts.mono}
           textAnchor="middle"
         >
           L={lowerFence.toFixed(1)}
@@ -188,9 +188,9 @@ export const StatOutlierFencePlot: React.FC<StatOutlierFencePlotProps> = ({
         <text
           x={toX(upperFence)}
           y={cy + 66}
-          fill={theme.colors.warning}
+          fill={theme.colors.tones.warning.ink}
           fontSize={14}
-          fontFamily={theme.typography.monoFamily}
+          fontFamily={theme.fonts.mono}
           textAnchor="middle"
         >
           U={upperFence.toFixed(1)}

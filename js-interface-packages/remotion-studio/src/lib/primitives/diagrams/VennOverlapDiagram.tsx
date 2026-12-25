@@ -59,7 +59,7 @@ export const VennOverlapDiagram: React.FC<VennOverlapDiagramProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         opacity: progress,
         ...style,
       }}
@@ -68,7 +68,7 @@ export const VennOverlapDiagram: React.FC<VennOverlapDiagramProps> = ({
         const pt = centers[idx];
         const col =
           s.color ??
-          theme.colors.seriesPalette[idx % theme.colors.seriesPalette.length] ??
+          theme.colors.series[idx % theme.colors.series.length] ??
           theme.colors.accent;
         return (
           <g key={idx}>
@@ -78,7 +78,7 @@ export const VennOverlapDiagram: React.FC<VennOverlapDiagramProps> = ({
               r={105}
               fill={toRgba(col, 0.18)}
               stroke={col}
-              strokeWidth={theme.layout.strokeScale.primary}
+              strokeWidth={theme.stroke.primary}
             />
             <text
               x={pt.x + (idx === 0 ? -42 : idx === 1 ? 42 : 0)}
@@ -86,7 +86,7 @@ export const VennOverlapDiagram: React.FC<VennOverlapDiagramProps> = ({
               textAnchor="middle"
               fill={theme.colors.textPrimary}
               fontSize={20}
-              fontWeight={700}
+              fontWeight={600}
             >
               {s.label.normalize('NFC')}
             </text>
@@ -100,7 +100,7 @@ export const VennOverlapDiagram: React.FC<VennOverlapDiagramProps> = ({
           textAnchor="middle"
           fill={theme.colors.textPrimary}
           fontSize={18}
-          fontWeight={700}
+          fontWeight={600}
         >
           {intersectionLabel.normalize('NFC')}
         </text>

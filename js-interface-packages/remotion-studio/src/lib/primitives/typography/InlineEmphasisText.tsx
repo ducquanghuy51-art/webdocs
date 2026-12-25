@@ -82,9 +82,9 @@ export const InlineEmphasisText: React.FC<InlineEmphasisTextProps> = ({
   return (
     <div
       style={{
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         fontSize,
-        lineHeight: lineHeight ?? theme.typography.lineHeights.body,
+        lineHeight: lineHeight ?? theme.lineHeights.body,
         textWrap: 'pretty',
         color: baseColor,
         textAlign: align,
@@ -102,7 +102,7 @@ export const InlineEmphasisText: React.FC<InlineEmphasisTextProps> = ({
             <span
               key={i}
               style={{
-                fontWeight: 700,
+                fontWeight: 600,
                 padding: '1px 6px',
                 borderRadius: 6,
                 backgroundImage: `linear-gradient(90deg, ${toRgba(empColor, 0.28)} ${pct}%, transparent ${pct}%)`,
@@ -120,7 +120,7 @@ export const InlineEmphasisText: React.FC<InlineEmphasisTextProps> = ({
               style={{
                 position: 'relative',
                 display: 'inline-block',
-                fontWeight: 700,
+                fontWeight: 600,
                 color: empProgress > 0.2 ? empColor : baseColor,
               }}
             >
@@ -144,7 +144,7 @@ export const InlineEmphasisText: React.FC<InlineEmphasisTextProps> = ({
             <span
               key={i}
               style={{
-                fontWeight: 700,
+                fontWeight: 600,
                 color: empColor,
                 textShadow: `0 0 ${(empProgress * 16).toFixed(1)}px ${toRgba(empColor, 0.65)}`,
               }}
@@ -160,7 +160,7 @@ export const InlineEmphasisText: React.FC<InlineEmphasisTextProps> = ({
             key={i}
             style={{
               display: 'inline-block',
-              fontWeight: 700,
+              fontWeight: 600,
               color: empColor,
               transform: `scale(${scale.toFixed(3)})`,
             }}

@@ -34,7 +34,7 @@ export const OLY_BUTTERFLY_DURATION_FRAMES = 230;
 
 const OlyButterflyScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const O = createPoint('O', 0, 0);
@@ -101,7 +101,7 @@ const OlyButterflyScene: React.FC = () => {
             <GeoSegment from={model.A} to={model.D} color={palette[1]} strokeWidth={2.2} delayFrames={36} durationFrames={20} />
             <GeoSegment from={model.B} to={model.C} color={palette[1]} strokeWidth={2.2} delayFrames={38} durationFrames={20} />
 
-            <GeoPoint at={model.M} label="M" color={theme.colors.warning} radius={6} delayFrames={14} />
+            <GeoPoint at={model.M} label="M" color={theme.colors.tones.warning.ink} radius={6} delayFrames={14} />
             <GeoPoint at={model.X} label="X" color={palette[1]} radius={6} delayFrames={42} />
             <GeoPoint at={model.Y} label="Y" color={palette[1]} radius={6} delayFrames={44} />
           </GeometryCanvas>
@@ -111,9 +111,9 @@ const OlyButterflyScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học Olympiad · 4.3 Định lý Con Bướm (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>MX = {model.mx.toFixed(4)} = MY ({model.my.toFixed(4)})</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>MX = {model.mx.toFixed(4)} = MY ({model.my.toFixed(4)})</strong>
             </div>
           </Fade>
         </div>

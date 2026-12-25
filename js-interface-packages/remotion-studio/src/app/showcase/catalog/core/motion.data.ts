@@ -56,7 +56,7 @@ import {VideoStageLayout} from '@lib/video';
 export const Example = () => (
   <VideoStageLayout>
     <SpringSlide fromX={-140} fromY={24} arcHeight={-48} springPreset="bouncy" fromOpacity={0} totalFrames={90} exit="auto">
-      <div style={{fontSize: 64, fontWeight: 700}}>Spring Arc Motion</div>
+      <div style={{fontSize: 64, fontWeight: 600}}>Spring Arc Motion</div>
     </SpringSlide>
   </VideoStageLayout>
 );`,
@@ -89,7 +89,7 @@ import {VideoStageLayout} from '@lib/video';
 export const Example = () => (
   <VideoStageLayout>
     <ClipWipe direction="center-x" durationFrames={32} easing="editorialOut">
-      <div style={{fontSize: 48, fontWeight: 700}}>Symmetrical Center Wipe</div>
+      <div style={{fontSize: 48, fontWeight: 600}}>Symmetrical Center Wipe</div>
     </ClipWipe>
   </VideoStageLayout>
 );`,
@@ -510,7 +510,7 @@ export const Example = () => (
 );`,
     props: [
       {name: 'spreadPx', type: 'number', defaultValue: '22', description: 'Maximum horizontal chromatic split distance at t=0.'},
-      {name: 'prismColors', type: '[string, string]', defaultValue: 'theme.effects.prismColors', description: 'Two dispersion channel tints.'},
+      {name: 'prismColors', type: '[string, string]', defaultValue: '[accent, highlight]', description: 'Two dispersion channel tints.'},
       {name: 'springPreset / easing', type: "SpringPresetName / EasingPreset", defaultValue: "'snappy' / 'spring'", description: 'Perceptual spring preset or custom easing driving convergence.'},
       {name: 'ghostOpacity', type: 'number', defaultValue: '0.72', description: 'Peak ghost channel opacity mid-transition.'},
     ],

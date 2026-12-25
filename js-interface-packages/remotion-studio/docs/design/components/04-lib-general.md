@@ -52,8 +52,8 @@ src/libs/general/
 
 ### 7. `CalloutBox`
 - **Props**: `label?: string`, `children: React.ReactNode`, `accentColor?: string`, `delayFrames?: number`, `delaySec?: number`.
-- **Cơ chế**: Đọc `theme.layout` (`radiusMd`, `strokeBold`, `panelPadding`) và xuất hiện bằng `ClipWipe` + `Fade`.
+- **Cơ chế**: Đọc `theme.radius.md`, `theme.stroke.emphasis`, `theme.spacing[24]` và xuất hiện bằng `ClipWipe` + `Fade`.
 
 ### 8. `LowerThird`
 - **Props**: `heading: string`, `subheading?: string`, `position?: 'bottom-left' | 'bottom-right'`, `delaySec?: number`.
-- **Cơ chế**: Neo ở lớp `stage.zLayers.hud`, tôn trọng `stage.safeInsets` và dùng `theme.layout.radiusMd`.
+- **Cơ chế**: Neo ở lớp `stage.zLayers.hud`, tôn trọng `stage.safeInsets` và dùng `theme.radius.md`.

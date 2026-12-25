@@ -48,7 +48,7 @@ export const VideoAlgorithmTraceScene: React.FC<VideoAlgorithmTraceSceneProps> =
       <div
         style={{
           padding: 12,
-          borderRadius: theme.layout.radiusMd,
+          borderRadius: theme.radius.md,
           backgroundColor: theme.colors.surfaceElevated,
           border: `1px solid ${theme.colors.border}`,
           display: 'flex',
@@ -75,12 +75,12 @@ export const VideoAlgorithmTraceScene: React.FC<VideoAlgorithmTraceSceneProps> =
           justifyContent: 'space-between',
           gap: 8,
           padding: '10px 14px',
-          borderRadius: theme.layout.radiusSm,
+          borderRadius: theme.radius.sm,
           backgroundColor: theme.colors.surfaceElevated,
           border: `1px solid ${theme.colors.border}`,
-          fontFamily: theme.typography.monoFamily,
+          fontFamily: theme.fonts.mono,
           fontVariantNumeric: 'tabular-nums',
-          fontSize: theme.typography.captionSize,
+          fontSize: theme.textSizes.caption,
           color: theme.colors.accent,
         }}
       >

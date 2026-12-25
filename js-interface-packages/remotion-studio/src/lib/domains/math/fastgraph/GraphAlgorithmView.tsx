@@ -123,13 +123,13 @@ export const GraphAlgorithmView: React.FC<GraphAlgorithmViewProps> = ({
         <div
           style={{
             padding: '8px 16px',
-            borderRadius: theme.layout.radiusMd,
+            borderRadius: theme.radius.md,
             backgroundColor: toRgba(theme.colors.surfaceElevated, 0.9),
             border: `1px solid ${toRgba(theme.colors.border, 0.8)}`,
             color: theme.colors.textPrimary,
-            fontFamily: theme.typography.fontFamily,
+            fontFamily: theme.fonts.body,
             fontSize: 20,
-            fontWeight: 500,
+            fontWeight: 400,
           }}
         >
           {currentStep.caption}

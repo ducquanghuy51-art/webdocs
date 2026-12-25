@@ -41,7 +41,7 @@ function projectIso(p: PointEntity): PointEntity {
 
 const ThptOxyzScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const O = createPoint('O', 0, 0, 0);
@@ -99,9 +99,9 @@ const ThptOxyzScene: React.FC = () => {
             height={720}
             ariaLabel="Minh họa tích có hướng và tích hỗn tạp trong không gian Oxyz bằng fastgeo"
           >
-            <GeoSegment from={model.pA} to={model.pB} color={theme.colors.textMuted} dashed strokeWidth={1.6} delayFrames={12} durationFrames={20} />
-            <GeoSegment from={model.pB} to={model.pC} color={theme.colors.textMuted} dashed strokeWidth={1.6} delayFrames={14} durationFrames={20} />
-            <GeoSegment from={model.pC} to={model.pA} color={theme.colors.textMuted} dashed strokeWidth={1.6} delayFrames={16} durationFrames={20} />
+            <GeoSegment from={model.pA} to={model.pB} color={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={12} durationFrames={20} />
+            <GeoSegment from={model.pB} to={model.pC} color={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={14} durationFrames={20} />
+            <GeoSegment from={model.pC} to={model.pA} color={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={16} durationFrames={20} />
 
             <GeoVector from={model.pO} to={model.pA} color={palette[0]} strokeWidth={2.6} delayFrames={6} durationFrames={20} label="u" />
             <GeoVector from={model.pO} to={model.pB} color={palette[0]} strokeWidth={2.6} delayFrames={10} durationFrames={20} label="v" />
@@ -119,9 +119,9 @@ const ThptOxyzScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={22} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học THPT · 2.3 Giải tích không gian Oxyz (3D fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>
+              <strong style={{color: theme.colors.tones.success.ink}}>
                 |[u, v]·w| = {model.triple.toFixed(3)} · V(O.ABC) = {model.vol.toFixed(3)}
               </strong>
             </div>

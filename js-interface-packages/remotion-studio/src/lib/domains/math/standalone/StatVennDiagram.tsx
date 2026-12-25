@@ -84,7 +84,7 @@ export const StatVennDiagram: React.FC<StatVennDiagramProps> = ({
         {x: cx + r * 0.58, y: cy},
       ];
 
-  const defaultColors = [theme.colors.accent, theme.colors.warning, theme.colors.success];
+  const defaultColors = [theme.colors.accent, theme.colors.tones.warning.ink, theme.colors.tones.success.ink];
   if (sets.length === 0) {
     return null;
   }
@@ -206,7 +206,7 @@ export const StatVennDiagram: React.FC<StatVennDiagramProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -257,7 +257,7 @@ export const StatVennDiagram: React.FC<StatVennDiagramProps> = ({
           x={46}
           y={46}
           fontSize={26}
-          color={theme.colors.textMuted}
+          color={theme.colors.textSecondary}
         />
       )}
 
@@ -320,9 +320,9 @@ export const StatVennDiagram: React.FC<StatVennDiagramProps> = ({
           x={width - 16}
           y={height - 14}
           textAnchor="end"
-          fill={theme.colors.textMuted}
+          fill={theme.colors.textSecondary}
           fontSize={16}
-          fontFamily={theme.typography.fontFamily}
+          fontFamily={theme.fonts.body}
         >
           +{overflowCount} tập khác (tối đa 3 tập 2D)
         </text>

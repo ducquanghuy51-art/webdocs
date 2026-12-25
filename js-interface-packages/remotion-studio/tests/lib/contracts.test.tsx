@@ -1082,13 +1082,8 @@ describe('P0 Vietnamese THPT & HSG Math Contracts', () => {
         <VideoThemeProvider
           theme={{
             ...VIDEO_THEMES.editorial,
-            typography: {
-              ...VIDEO_THEMES.editorial.typography,
-              fontFamily: customFont,
-              titleSize: 120,
-              headingSize: 60,
-              bodySize: 40,
-            },
+            fonts: {...VIDEO_THEMES.editorial.fonts, body: customFont},
+            textSizes: {...VIDEO_THEMES.editorial.textSizes, display: 120, title: 60, body: 40},
           }}
         >
           <Latex latex="x^2 + 1" fontSize={32} />
@@ -1111,10 +1106,10 @@ describe('P0 Vietnamese THPT & HSG Math Contracts', () => {
     expect(html).toContain('font-size:0.850em');
     expect(html).toContain('font-size:50px');
     expect(html).toContain('--remotion-ui-font:&quot;Be Vietnam Pro&quot;, sans-serif');
-    // TitleCard uses titleSize=120 and lineHeight=1.18
+    // TitleCard uses textSizes.display=120 and lineHeight=1.18
     expect(html).toContain('font-size:120px');
     expect(html).toContain('line-height:1.18');
-    // CalloutBox body uses bodySize * 1.071 ~= 43px
+    // CalloutBox body uses textSizes.body * 1.071 ~= 43px
     expect(html).toContain('font-size:43px');
     // ChemEnergyProfile renders localized Vietnamese text labels via SVG text without KaTeX wrapping
     expect(html).toContain('Năng lượng thế');
@@ -1837,40 +1832,43 @@ describe('P3 Financial & Infographic Charts Contracts', () => {
 
 describe('P0 Code Walkthrough v2 & Multi-Language Contracts', () => {
   it('tokenizes Python, C++, SQL, HTML, and JS URL strings accurately without comment bleed', () => {
-    const jsTokens = tokenizeJsTs('const url = "https://example.com"; // trailing', 'dark');
+    const dark = VIDEO_THEMES.modern.colors;
+    const light = VIDEO_THEMES.editorial.colors;
+    const jsTokens = tokenizeJsTs('const url = "https://example.com"; // trailing', dark);
     const urlTok = jsTokens.find((t) => t.text.includes('https://example.com'));
     const commentTok = jsTokens.find((t) => t.text.includes('// trailing'));
-    expect(urlTok?.color).toBe('#86efac');
-    expect(commentTok?.color).toBe('#64748b');
+    expect(urlTok?.color).toBe(dark.tones.success.ink);
+    expect(commentTok?.color).toBe(dark.textSecondary);
 
-    const pyTokens = tokenizePython('def f(x): # compute', 'dark');
-    expect(pyTokens.find((t) => t.text === 'def')?.color).toBe('#38bdf8');
-    expect(pyTokens.find((t) => t.text === '# compute')?.color).toBe('#64748b');
+    const pyTokens = tokenizePython('def f(x): # compute', dark);
+    expect(pyTokens.find((t) => t.text === 'def')?.color).toBe(dark.accent);
+    expect(pyTokens.find((t) => t.text === '# compute')?.color).toBe(dark.textSecondary);
 
-    const cppTokens = tokenizeCpp('#include <vector>', 'dark');
-    expect(cppTokens.find((t) => t.text.includes('#include'))?.color).toBe('#fb7185');
-    expect(cppTokens.find((t) => t.text === '<vector>')?.color).toBe('#86efac');
+    const cppTokens = tokenizeCpp('#include <vector>', dark);
+    expect(cppTokens.find((t) => t.text.includes('#include'))?.color).toBe(dark.accent);
+    expect(cppTokens.find((t) => t.text === '<vector>')?.color).toBe(dark.tones.success.ink);
 
-    const sqlTokens = tokenizeSql('select COUNT(*) from users -- active', 'light');
-    expect(sqlTokens.find((t) => t.text === 'select')?.color).toBe('#0369a1');
-    expect(sqlTokens.find((t) => t.text === 'COUNT')?.color).toBe('#0f766e');
-    expect(sqlTokens.find((t) => t.text === '-- active')?.color).toBe('#94a3b8');
+    const sqlTokens = tokenizeSql('select COUNT(*) from users -- active', light);
+    expect(sqlTokens.find((t) => t.text === 'select')?.color).toBe(light.accent);
+    expect(sqlTokens.find((t) => t.text === 'COUNT')?.color).toBe(light.tones.info.ink);
+    expect(sqlTokens.find((t) => t.text === '-- active')?.color).toBe(light.textSecondary);
 
-    const htmlTokens = tokenizeHtml('<div class="card">Hi</div>', 'dark');
-    expect(htmlTokens.find((t) => t.text === '<div')?.color).toBe('#fb7185');
-    expect(htmlTokens.find((t) => t.text === 'class')?.color).toBe('#7dd3fc');
+    const htmlTokens = tokenizeHtml('<div class="card">Hi</div>', dark);
+    expect(htmlTokens.find((t) => t.text === '<div')?.color).toBe(dark.accent);
+    expect(htmlTokens.find((t) => t.text === 'class')?.color).toBe(dark.secondary);
 
     expect(inferCodeLanguage('solution.cpp')).toBe('cpp');
     expect(inferCodeLanguage('queries.sql')).toBe('sql');
     expect(inferCodeLanguage(undefined, 'Python 3.12')).toBe('python');
-    expect(tokenizeCodeLine('SELECT 1;', 'dark', 'sql')[0]?.color).toBe('#38bdf8');
+    expect(tokenizeCodeLine('SELECT 1;', dark, 'sql')[0]?.color).toBe(dark.accent);
   });
 
   it('preserves full-line token colors when slicing partial typewriter prefixes', () => {
-    const full = tokenizePython('print("Xin chao")', 'dark');
+    const dark = VIDEO_THEMES.modern.colors;
+    const full = tokenizePython('print("Xin chao")', dark);
     const partial = sliceTokensToLength(full, 10);
     expect(partial.map((t) => t.text).join('')).toBe('print("Xin');
-    expect(partial[partial.length - 1]?.color).toBe('#86efac');
+    expect(partial[partial.length - 1]?.color).toBe(dark.tones.success.ink);
   });
 
   it('hides CodeReveal lines cleanly before delayFrames and supports revealGroups + indent guides', () => {
@@ -2346,8 +2344,6 @@ describe('Core P0 Motion, Timeline & Attention Effects Contracts', () => {
   it('provides full VideoTheme.effects tokens and feeds them to attention effects', () => {
     expect(VIDEO_THEMES.modern.effects.glowStrength).toBeGreaterThan(0);
     expect(VIDEO_THEMES.editorial.effects.glowStrength).toBeLessThan(VIDEO_THEMES.modern.effects.glowStrength);
-    expect(VIDEO_THEMES.modern.effects.auroraPalette).toHaveLength(3);
-    expect(VIDEO_THEMES.editorial.effects.auroraPalette).toHaveLength(3);
 
     const Probe: React.FC = () => {
       const {progress} = useMotionProgress({delayFrames: 0, durationFrames: 20, easing: 'easeOutExpo'});
@@ -2362,10 +2358,7 @@ describe('Core P0 Motion, Timeline & Attention Effects Contracts', () => {
       <VideoThemeProvider
         theme={{
           ...VIDEO_THEMES.editorial,
-          effects: {
-            ...VIDEO_THEMES.editorial.effects,
-            highlightMarker: 'rgba(16, 185, 129, 0.35)',
-          },
+          colors: {...VIDEO_THEMES.editorial.colors, highlightSoft: 'rgba(16, 185, 129, 0.35)'},
         }}
       >
         <StaticFrameProvider frame={10} fps={30}>
@@ -2676,7 +2669,7 @@ describe('Core P2 Generative Backdrops, Depth & Temporal Echo Contracts', () => 
     expect(restProbes).toHaveLength(1);
   });
 
-  it('exposes Wave 1 core colorUtils, useSvgId, seriesPalette tokens, and PulseWave BaseEffectProps', () => {
+  it('exposes Wave 1 core colorUtils, useSvgId, series tokens, and PulseWave BaseEffectProps', () => {
     expect(parseHexRgb('#38bdf8')).toEqual([56, 189, 248]);
     expect(parseHexRgb('#abc')).toEqual([170, 187, 204]);
     expect(parseHexRgb('invalid')).toBeNull();
@@ -2685,8 +2678,8 @@ describe('Core P2 Generative Backdrops, Depth & Temporal Echo Contracts', () => 
     expect(lerpRgbColor('#000000', '#ffffff', 0.5)).toBe('rgb(128, 128, 128)');
     expect(isBrightColor('#f8fafc')).toBe(true);
     expect(isBrightColor('#0f172a')).toBe(false);
-    expect(VIDEO_THEMES.modern.colors.seriesPalette.length).toBeGreaterThanOrEqual(5);
-    expect(VIDEO_THEMES.editorial.colors.seriesPalette.length).toBeGreaterThanOrEqual(5);
+    expect(VIDEO_THEMES.modern.colors.series.length).toBeGreaterThanOrEqual(5);
+    expect(VIDEO_THEMES.editorial.colors.series.length).toBeGreaterThanOrEqual(5);
 
     const SvgIdProbe: React.FC = () => {
       const id = useSvgId('test-grad');
@@ -3280,16 +3273,16 @@ describe('Phase F2: Multi-Aspect StageContext, Safe Zones, Layout Tokens, Preset
     const presets = Object.values(VIDEO_THEMES);
 
     for (const preset of presets) {
-      expect(preset.layout.radiusSm).toBeGreaterThan(0);
-      expect(preset.layout.strokeBold).toBeGreaterThan(preset.layout.strokeThin);
-      expect(preset.typography.subtitleSize).toBeGreaterThan(preset.typography.bodySize);
-      expect(preset.typography.captionSize).toBeLessThan(preset.typography.bodySize);
+      expect(preset.radius.sm).toBeGreaterThan(0);
+      expect(preset.stroke.emphasis).toBeGreaterThan(preset.stroke.axis);
+      expect(preset.textSizes.subtitle).toBeGreaterThan(preset.textSizes.body);
+      expect(preset.textSizes.caption).toBeLessThan(preset.textSizes.body);
 
       // Verify WCAG AA (>= 4.5:1) for text tokens on both background and surface
       for (const fg of [
         preset.colors.textPrimary,
         preset.colors.textSecondary,
-        preset.colors.textMuted,
+        preset.colors.textSecondary,
       ]) {
         expect(getContrastRatio(fg, preset.colors.background)).toBeGreaterThanOrEqual(4.5);
         expect(getContrastRatio(fg, preset.colors.surface)).toBeGreaterThanOrEqual(4.5);
@@ -3317,14 +3310,14 @@ describe('Phase F2: Multi-Aspect StageContext, Safe Zones, Layout Tokens, Preset
         </VideoThemeProvider>
       </StaticFrameProvider>
     );
-    const {radiusMd, radiusLg, strokeBase, strokeBold} = VIDEO_THEMES.editorial.layout;
-    expect(calloutHtml).toContain(`border-radius:${radiusMd}px`);
-    expect(calloutHtml).toContain(`border-left:${strokeBold}px solid`);
-    // SpotlightMask reads radiusLg & strokeBase
-    expect(calloutHtml).toContain(`rx="${radiusLg}"`);
-    expect(calloutHtml).toContain(`stroke-width="${strokeBase}"`);
-    // HighlighterSweep reads strokeBold
-    expect(calloutHtml).toContain(`stroke-width="${strokeBold}"`);
+    const {radius, stroke} = VIDEO_THEMES.editorial;
+    expect(calloutHtml).toContain(`border-radius:${radius.md}px`);
+    expect(calloutHtml).toContain(`border-left:${stroke.emphasis}px solid`);
+    // SpotlightMask reads radius.lg & stroke.primary
+    expect(calloutHtml).toContain(`rx="${radius.lg}"`);
+    expect(calloutHtml).toContain(`stroke-width="${stroke.primary}"`);
+    // HighlighterSweep reads stroke.emphasis
+    expect(calloutHtml).toContain(`stroke-width="${stroke.emphasis}"`);
   });
 
   it('produces distinct yet reproducible seeds for sibling SeedProvider / ParticleField / HighlighterSweep instances', () => {
@@ -3373,7 +3366,7 @@ describe('Phase F2: Multi-Aspect StageContext, Safe Zones, Layout Tokens, Preset
 });
 
 describe('Phase F3: Scientific Math Backend, Colorized LaTeX, Headless Font Guard & Sub-Timeline', () => {
-  it('colorizes LaTeX safely with theme seriesPalette/semantic keys without clobbering commands or unsafe colors', () => {
+  it('colorizes LaTeX safely with theme series/semantic keys without clobbering commands or unsafe colors', () => {
     const out = colorizeLatex(
       '\\text{max} + \\exp(x) + x^2 + \\textcolor{#111}{y} + x',
       {
@@ -3385,7 +3378,7 @@ describe('Phase F3: Scientific Math Backend, Colorized LaTeX, Headless Font Guar
       VIDEO_THEMES.modern
     );
 
-    expect(out).toContain(`\\textcolor{${VIDEO_THEMES.modern.colors.seriesPalette[0]}}{x^2}`);
+    expect(out).toContain(`\\textcolor{${VIDEO_THEMES.modern.colors.series[0]}}{x^2}`);
     expect(out).toContain(`\\textcolor{${VIDEO_THEMES.modern.colors.accent}}{x}`);
     // Existing \textcolor must stay intact and not be re-wrapped
     expect(out).toContain('\\textcolor{#111}{y}');
@@ -3396,7 +3389,7 @@ describe('Phase F3: Scientific Math Backend, Colorized LaTeX, Headless Font Guar
 
     const seriesIndexed = colorizeLatex('a + b', {a: 'series:1', b: 'success'}, VIDEO_THEMES.editorial);
     expect(seriesIndexed).toBe(
-      `\\textcolor{${VIDEO_THEMES.editorial.colors.seriesPalette[1]}}{a} + \\textcolor{${VIDEO_THEMES.editorial.colors.success}}{b}`
+      `\\textcolor{${VIDEO_THEMES.editorial.colors.series[1]}}{a} + \\textcolor{${VIDEO_THEMES.editorial.colors.tones.success.ink}}{b}`
     );
 
     const html = renderToStaticMarkup(
@@ -3411,8 +3404,8 @@ describe('Phase F3: Scientific Math Backend, Colorized LaTeX, Headless Font Guar
     expect(html).toContain('role="math"');
     expect(html).toContain('aria-label="Integral of x squared from 0 to 2"');
     expect(html).toContain('data-math-backend="katex-dom"');
-    expect(html).toContain(`color:${VIDEO_THEMES.modern.colors.seriesPalette[0]}`);
-    expect(html).toContain(`color:${VIDEO_THEMES.modern.colors.success}`);
+    expect(html).toContain(`color:${VIDEO_THEMES.modern.colors.series[0]}`);
+    expect(html).toContain(`color:${VIDEO_THEMES.modern.colors.tones.success.ink}`);
   });
 
   it('supports pluggable pure-SVG MathRenderBackend via MathBackendProvider without <foreignObject>', () => {
@@ -4063,16 +4056,15 @@ describe('Phase M3: KineticText, AnimatedNumber, MorphContainer & MotionChoreogr
 });
 
 describe('Phase E1: Optical Tokens, OpticsMath, Upgraded Attention & LeaderCallout / EquationSweep', () => {
-  it('defines WCAG-compliant glassFallbackBg and elevationShadows across all 4 themes', () => {
+  it('defines WCAG-compliant glass surface and elevationShadows across all 4 themes', () => {
     for (const theme of Object.values(VIDEO_THEMES)) {
       expect(theme.effects.elevationShadows.sm).toBeTruthy();
       expect(theme.effects.elevationShadows.md).toBeTruthy();
       expect(theme.effects.elevationShadows.lg).toBeTruthy();
       expect(theme.effects.elevationShadows.floating).toBeTruthy();
-      expect(theme.effects.calloutLineColor).toBeTruthy();
-      expect(theme.effects.prismColors.length).toBe(2);
+      expect(theme.colors.axis).toBeTruthy();
       expect(
-        getContrastRatio(theme.colors.textPrimary, theme.effects.glassFallbackBg)
+        getContrastRatio(theme.colors.textPrimary, theme.colors.surface)
       ).toBeGreaterThanOrEqual(4.5);
     }
   });
@@ -4276,7 +4268,7 @@ describe('Phase E2: Liquid Glass, ShimmerSheen, TiltCard3D v2, DepthParallaxStac
   it('implements E2 GlassSurface contrast-safe fast fallback across all 4 themes and quality-gates frostNoiseOpacity', () => {
     const themes = Object.values(VIDEO_THEMES);
     for (const t of themes) {
-      expect(getContrastRatio(t.colors.textPrimary, t.effects.glassFallbackBg)).toBeGreaterThanOrEqual(4.5);
+      expect(getContrastRatio(t.colors.textPrimary, t.colors.surface)).toBeGreaterThanOrEqual(4.5);
     }
 
     const balancedHtml = renderToStaticMarkup(
@@ -4303,7 +4295,7 @@ describe('Phase E2: Liquid Glass, ShimmerSheen, TiltCard3D v2, DepthParallaxStac
     );
     expect(fastHtml).not.toContain('backdrop-filter');
     expect(fastHtml).not.toContain('feTurbulence');
-    expect(fastHtml).toContain(`background-color:${VIDEO_THEMES.modern.effects.glassFallbackBg}`);
+    expect(fastHtml).toContain(`background-color:${VIDEO_THEMES.modern.colors.surface}`);
 
     const highHtml = renderToStaticMarkup(
       <VideoThemeProvider theme={VIDEO_THEMES.modern}>

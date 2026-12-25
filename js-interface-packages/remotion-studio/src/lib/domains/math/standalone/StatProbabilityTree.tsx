@@ -232,7 +232,7 @@ export const StatProbabilityTree: React.FC<StatProbabilityTreeProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >

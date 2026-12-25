@@ -258,7 +258,7 @@ export const SpotlightMask: React.FC<SpotlightMaskProps> = ({
     return null;
   }
 
-  const defaultRectRadius = theme.layout.radiusLg;
+  const defaultRectRadius = theme.radius.lg;
 
   // Group multi-target simultaneous cuts by explicit `group` or matching resolved timestamp
   const stepMap = new Map<string, ResolvedTargetStep>();
@@ -383,10 +383,10 @@ export const SpotlightMask: React.FC<SpotlightMaskProps> = ({
       : featherPx / 2;
 
   const resolvedDimColor =
-    dimColor ?? theme.effects?.spotlightBackdrop ?? 'rgba(2, 6, 23, 0.76)';
+    dimColor ?? theme.effects.spotlightBackdrop;
   const resolvedRingColor =
-    ringColor ?? theme.effects?.spotlightRing ?? theme.colors.accent;
-  const resolvedRingWidth = ringWidth ?? theme.layout.strokeBase;
+    ringColor ?? theme.colors.accent;
+  const resolvedRingWidth = ringWidth ?? theme.stroke.primary;
   const clampedIntensity = clamp01(intensity);
   const labeledBoxes = activeBoxes.filter((b) => Boolean(b.label));
 
@@ -572,12 +572,12 @@ export const SpotlightMask: React.FC<SpotlightMaskProps> = ({
                   : 'translate(-50%, -100%)',
               backgroundColor: badgeBg,
               color: badgeText,
-              borderRadius: theme.layout.radiusMd,
+              borderRadius: theme.radius.md,
               padding: '8px 16px',
-              fontSize: label.fontSize ?? theme.typography.labelSize,
+              fontSize: label.fontSize ?? theme.textSizes.label,
               fontWeight: 600,
-              fontFamily: theme.typography.fontFamily,
-              boxShadow: theme.effects?.elevationShadows?.sm,
+              fontFamily: theme.fonts.body,
+              boxShadow: theme.effects.elevationShadows.sm,
               whiteSpace: 'nowrap',
               display: 'inline-flex',
               alignItems: 'center',
@@ -589,7 +589,7 @@ export const SpotlightMask: React.FC<SpotlightMaskProps> = ({
               <Latex
                 latex={label.latex}
                 color={badgeText}
-                fontSize={label.fontSize ?? theme.typography.labelSize}
+                fontSize={label.fontSize ?? theme.textSizes.label}
               />
             )}
           </div>

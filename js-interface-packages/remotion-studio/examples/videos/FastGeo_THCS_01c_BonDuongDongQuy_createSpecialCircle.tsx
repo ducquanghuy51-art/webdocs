@@ -34,7 +34,7 @@ export const THCS_CENTERS_DURATION_FRAMES = 240;
 
 const ThcsFourCentersScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const A = createPoint('A', -1.2, 2.5);
@@ -125,7 +125,7 @@ const ThcsFourCentersScene: React.FC = () => {
             ariaLabel="Minh họa bốn điểm đồng quy cơ bản G, H, O, I trong tam giác bằng fastgeo"
           >
             <GeoCircle circle={model.circumcircle} stroke={palette[2]} dashed strokeWidth={1.8} delayFrames={74} durationFrames={26} label="(O)" />
-            <GeoCircle circle={model.incircle} stroke={theme.colors.success} strokeWidth={2.1} delayFrames={108} durationFrames={26} label="(I)" />
+            <GeoCircle circle={model.incircle} stroke={theme.colors.tones.success.ink} strokeWidth={2.1} delayFrames={108} durationFrames={26} label="(I)" />
             <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={2.8} delayFrames={4} durationFrames={24} />
 
             {/* Trung tuyến -> G */}
@@ -141,7 +141,7 @@ const ThcsFourCentersScene: React.FC = () => {
             <GeoPoint at={model.G} label="G" color={palette[0]} radius={7} delayFrames={22} />
             <GeoPoint at={model.H} label="H" color={palette[1]} radius={7} delayFrames={52} />
             <GeoPoint at={model.O} label="O" color={palette[2]} radius={7} delayFrames={84} />
-            <GeoPoint at={model.I} label="I" color={theme.colors.success} radius={7} delayFrames={116} />
+            <GeoPoint at={model.I} label="I" color={theme.colors.tones.success.ink} radius={7} delayFrames={116} />
           </GeometryCanvas>
         </Fade>
       }
@@ -149,9 +149,9 @@ const ThcsFourCentersScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={120} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học THCS · 1.1 Bốn đường đồng quy cơ bản (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>
+              <strong style={{color: theme.colors.tones.success.ink}}>
                 G({model.G.x.toFixed(2)}, {model.G.y.toFixed(2)}) · H({model.H.x.toFixed(2)}, {model.H.y.toFixed(2)}) · O({model.O.x.toFixed(2)}, {model.O.y.toFixed(2)}) · I({model.I.x.toFixed(2)}, {model.I.y.toFixed(2)})
               </strong>
             </div>

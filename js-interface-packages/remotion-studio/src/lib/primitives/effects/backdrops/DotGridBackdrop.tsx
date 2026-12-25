@@ -155,7 +155,7 @@ export const DotGridBackdrop: React.FC<DotGridBackdropProps> = ({
   const resolvedBaseColor =
     color ??
     (theme.mode === 'dark'
-      ? toRgba(theme.colors.textMuted, 0.26)
+      ? toRgba(theme.colors.textSecondary, 0.26)
       : toRgba(theme.colors.textPrimary, 0.14));
   const resolvedAccent = accentColor ?? theme.colors.accent;
   const clampedIntensity = Math.max(0, Math.min(1, intensity));

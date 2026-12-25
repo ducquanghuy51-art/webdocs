@@ -30,7 +30,7 @@ export const THCS_MIDSEGMENT_DURATION_FRAMES = 230;
 
 const ThcsMidsegmentScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     // Hình thang ABCD có đáy nhỏ AB // đáy lớn CD
@@ -98,7 +98,7 @@ const ThcsMidsegmentScene: React.FC = () => {
             <GeoSegment from={model.B} to={model.C} color={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={6} durationFrames={20} />
             <GeoSegment from={model.C} to={model.D} color={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={8} durationFrames={20} />
             <GeoSegment from={model.D} to={model.A} color={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={10} durationFrames={20} />
-            <GeoSegment from={model.A} to={model.C} color={theme.colors.textMuted} dashed strokeWidth={1.6} delayFrames={16} durationFrames={20} />
+            <GeoSegment from={model.A} to={model.C} color={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={16} durationFrames={20} />
 
             <GeoSegment from={model.M} to={model.P} color={palette[0]} strokeWidth={2.8} delayFrames={24} durationFrames={22} />
             <GeoSegment from={model.P} to={model.N} color={palette[2]} strokeWidth={2.8} delayFrames={36} durationFrames={22} />
@@ -117,9 +117,9 @@ const ThcsMidsegmentScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={24} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={96} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học THCS · 1.1 Đường trung bình tam giác &amp; hình thang (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>
+              <strong style={{color: theme.colors.tones.success.ink}}>
                 AB = {model.ab.toFixed(2)}, CD = {model.cd.toFixed(2)} · MN = {model.mn.toFixed(2)}
               </strong>
             </div>

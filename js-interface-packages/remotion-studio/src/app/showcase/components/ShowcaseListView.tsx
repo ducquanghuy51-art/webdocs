@@ -95,7 +95,7 @@ export function ShowcaseListView({
                       {group.subtitle}
                     </span>
                   )}
-                  <h2 className="text-sm font-bold text-slate-900 truncate">
+                  <h2 className="text-sm font-semibold text-slate-900 truncate">
                     {group.title}
                   </h2>
                 </div>

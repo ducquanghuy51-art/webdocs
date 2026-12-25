@@ -32,7 +32,7 @@ export const HSG_GERGONNE_DURATION_FRAMES = 230;
 
 const HsgGergonneScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const A = createPoint('A', -0.6, 2.5);
@@ -86,7 +86,7 @@ const HsgGergonneScene: React.FC = () => {
             <GeoPoint at={model.A} label="A" color={theme.colors.textPrimary} radius={5} delayFrames={8} />
             <GeoPoint at={model.B} label="B" color={theme.colors.textPrimary} radius={5} delayFrames={10} />
             <GeoPoint at={model.C} label="C" color={theme.colors.textPrimary} radius={5} delayFrames={12} />
-            <GeoPoint at={model.P} label="P" color={theme.colors.warning} radius={7} delayFrames={28} />
+            <GeoPoint at={model.P} label="P" color={theme.colors.tones.warning.ink} radius={7} delayFrames={28} />
           </GeometryCanvas>
         </Fade>
       }
@@ -94,9 +94,9 @@ const HsgGergonneScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học HSG · 3.1 Định lý Gergonne (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>PD/AD + PE/BE + PF/CF = {model.sum.toFixed(6)}</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>PD/AD + PE/BE + PF/CF = {model.sum.toFixed(6)}</strong>
             </div>
           </Fade>
         </div>

@@ -178,16 +178,16 @@ export const EmElectricCircuit: React.FC<EmElectricCircuitProps> = ({
                   <line x1={-halfGap} y1={0} x2={-8} y2={0} stroke={wireColor} strokeWidth={3} />
                   <line x1={8} y1={0} x2={halfGap} y2={0} stroke={wireColor} strokeWidth={3} />
                   {/* Positive long thin plate */}
-                  <line x1={-8} y1={-22} x2={-8} y2={22} stroke={theme.colors.danger} strokeWidth={3} />
+                  <line x1={-8} y1={-22} x2={-8} y2={22} stroke={theme.colors.tones.danger.ink} strokeWidth={3} />
                   {/* Negative short thick plate */}
                   <line x1={8} y1={-12} x2={8} y2={12} stroke={wireColor} strokeWidth={5.5} />
                   <text
                     x={-18}
                     y={-15}
                     textAnchor="middle"
-                    fill={theme.colors.danger}
+                    fill={theme.colors.tones.danger.ink}
                     fontSize={14}
-                    fontWeight={700}
+                    fontWeight={600}
                   >
                     +
                   </text>
@@ -264,7 +264,7 @@ export const EmElectricCircuit: React.FC<EmElectricCircuitProps> = ({
                     cy={0}
                     r={21}
                     fill={theme.colors.background}
-                    stroke={b.type === 'ammeter' ? theme.colors.success : theme.colors.warning}
+                    stroke={b.type === 'ammeter' ? theme.colors.tones.success.ink : theme.colors.tones.warning.ink}
                     strokeWidth={3}
                   />
                   <g transform={`rotate(${-angleDeg})`}>
@@ -272,10 +272,10 @@ export const EmElectricCircuit: React.FC<EmElectricCircuitProps> = ({
                       x={0}
                       y={6}
                       textAnchor="middle"
-                      fill={b.type === 'ammeter' ? theme.colors.success : theme.colors.warning}
+                      fill={b.type === 'ammeter' ? theme.colors.tones.success.ink : theme.colors.tones.warning.ink}
                       fontSize={20}
-                      fontWeight={700}
-                      fontFamily={theme.typography.fontFamily}
+                      fontWeight={600}
+                      fontFamily={theme.fonts.body}
                     >
                       {b.type === 'ammeter' ? 'A' : 'V'}
                     </text>
@@ -291,7 +291,7 @@ export const EmElectricCircuit: React.FC<EmElectricCircuitProps> = ({
                       cx={0}
                       cy={0}
                       r={32}
-                      fill={theme.colors.warning}
+                      fill={theme.colors.tones.warning.ink}
                       fillOpacity={0.28 * glow}
                     />
                   )}
@@ -299,7 +299,7 @@ export const EmElectricCircuit: React.FC<EmElectricCircuitProps> = ({
                     cx={0}
                     cy={0}
                     r={20}
-                    fill={glow > 0.1 ? theme.colors.warning : theme.colors.background}
+                    fill={glow > 0.1 ? theme.colors.tones.warning.ink : theme.colors.background}
                     fillOpacity={glow > 0.1 ? 0.2 + 0.55 * glow : 1}
                     stroke={wireColor}
                     strokeWidth={3}
@@ -319,7 +319,7 @@ export const EmElectricCircuit: React.FC<EmElectricCircuitProps> = ({
                     y1={0}
                     x2={isClosed ? 20 : 16}
                     y2={isClosed ? 0 : -20}
-                    stroke={isClosed ? theme.colors.success : theme.colors.danger}
+                    stroke={isClosed ? theme.colors.tones.success.ink : theme.colors.tones.danger.ink}
                     strokeWidth={3.5}
                     strokeLinecap="round"
                   />
@@ -415,7 +415,7 @@ export const EmElectricCircuit: React.FC<EmElectricCircuitProps> = ({
                 fill={theme.colors.accent}
                 fontSize={16}
                 fontWeight={600}
-                fontFamily={theme.typography.monoFamily}
+                fontFamily={theme.fonts.mono}
               >
                 {b.meterReading}
               </text>
@@ -452,7 +452,7 @@ export const EmElectricCircuit: React.FC<EmElectricCircuitProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >

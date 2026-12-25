@@ -201,7 +201,7 @@ export const WaveStanding: React.FC<WaveStandingProps> = ({
             y1={toSvgY(oy + amplitude) - 26}
             x2={endX}
             y2={toSvgY(oy - amplitude) + 26}
-            stroke={theme.colors.textMuted}
+            stroke={theme.colors.textSecondary}
             strokeWidth={2.5}
           />
           <circle
@@ -209,7 +209,7 @@ export const WaveStanding: React.FC<WaveStandingProps> = ({
             cy={freeEndY}
             r={8}
             fill={theme.colors.background}
-            stroke={theme.colors.warning}
+            stroke={theme.colors.tones.warning.ink}
             strokeWidth={3.5}
           />
         </g>
@@ -228,19 +228,19 @@ export const WaveStanding: React.FC<WaveStandingProps> = ({
                 y1={toSvgY(oy - amplitude)}
                 x2={ax}
                 y2={ayTop}
-                stroke={theme.colors.warning}
+                stroke={theme.colors.tones.warning.ink}
                 strokeOpacity={0.32}
                 strokeWidth={1.6}
                 strokeDasharray="4 4"
               />
-              <circle cx={ax} cy={ayCur} r={6.5} fill={theme.colors.warning} />
+              <circle cx={ax} cy={ayCur} r={6.5} fill={theme.colors.tones.warning.ink} />
               {idx === 0 && (
                 <SvgLatex
                   latex="B"
                   x={ax}
                   y={ayTop - 22}
                   fontSize={20}
-                  color={theme.colors.warning}
+                  color={theme.colors.tones.warning.ink}
                   halo={halo}
                 />
               )}
@@ -259,7 +259,7 @@ export const WaveStanding: React.FC<WaveStandingProps> = ({
                 cy={baseY}
                 r={6.5}
                 fill={theme.colors.background}
-                stroke={theme.colors.danger}
+                stroke={theme.colors.tones.danger.ink}
                 strokeWidth={3}
               />
               {idx > 0 && idx < nodes.length && (
@@ -268,7 +268,7 @@ export const WaveStanding: React.FC<WaveStandingProps> = ({
                   x={nx}
                   y={baseY + 24}
                   fontSize={18}
-                  color={theme.colors.danger}
+                  color={theme.colors.tones.danger.ink}
                   halo={halo}
                 />
               )}
@@ -378,7 +378,7 @@ export const WaveStanding: React.FC<WaveStandingProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >

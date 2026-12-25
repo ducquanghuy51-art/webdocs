@@ -51,7 +51,7 @@ export function SourceCodeDialog({
               type="button"
               onClick={onCopySource}
               disabled={!sourceCode}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-50 rounded-md"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-normal text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-50 rounded-md"
             >
               {sourceCopied ? <Check size={14} /> : <Copy size={14} />}
               {sourceCopied ? 'Đã chép' : 'Chép mã nguồn'}

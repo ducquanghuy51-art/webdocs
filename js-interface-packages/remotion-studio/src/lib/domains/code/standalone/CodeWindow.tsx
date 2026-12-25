@@ -99,10 +99,10 @@ export const CodeWindow: React.FC<CodeWindowProps> = ({
   const windowStyle: React.CSSProperties = {
     width,
     maxWidth: '100%',
-    backgroundColor: theme.colors.surfaceCode,
+    backgroundColor: theme.colors.codeBackground,
     border: `1px solid ${theme.colors.border}`,
     borderRadius: 14,
-    fontFamily: theme.typography.monoFamily,
+    fontFamily: theme.fonts.mono,
     fontSize,
     lineHeight: `${lineHeight}px`,
     boxSizing: 'border-box',
@@ -117,11 +117,11 @@ export const CodeWindow: React.FC<CodeWindowProps> = ({
     gap: 16,
     padding: tabs && tabs.length > 0 ? '0 22px 0 18px' : '14px 22px',
     minHeight: 50,
-    backgroundColor: theme.colors.surfaceCodeHeader,
+    backgroundColor: theme.colors.surfaceElevated,
     borderTopLeftRadius: 13,
     borderTopRightRadius: 13,
     borderBottom: `1px solid ${theme.colors.borderSubtle}`,
-    fontFamily: theme.typography.fontFamily,
+    fontFamily: theme.fonts.body,
     boxSizing: 'border-box',
   };
 
@@ -189,7 +189,7 @@ export const CodeWindow: React.FC<CodeWindowProps> = ({
                   width: 12,
                   height: 12,
                   borderRadius: '50%',
-                  backgroundColor: theme.colors.danger,
+                  backgroundColor: theme.colors.tones.danger.ink,
                   opacity: 0.85,
                 }}
               />
@@ -198,7 +198,7 @@ export const CodeWindow: React.FC<CodeWindowProps> = ({
                   width: 12,
                   height: 12,
                   borderRadius: '50%',
-                  backgroundColor: theme.colors.warning,
+                  backgroundColor: theme.colors.tones.warning.ink,
                   opacity: 0.85,
                 }}
               />
@@ -207,7 +207,7 @@ export const CodeWindow: React.FC<CodeWindowProps> = ({
                   width: 12,
                   height: 12,
                   borderRadius: '50%',
-                  backgroundColor: theme.colors.success,
+                  backgroundColor: theme.colors.tones.success.ink,
                   opacity: 0.85,
                 }}
               />
@@ -236,9 +236,9 @@ export const CodeWindow: React.FC<CodeWindowProps> = ({
                       gap: 8,
                       padding: '13px 16px',
                       fontSize: 16,
-                      fontWeight: isActive ? 600 : 500,
-                      color: isActive ? theme.colors.textPrimary : theme.colors.textMuted,
-                      backgroundColor: isActive ? theme.colors.surfaceCode : 'transparent',
+                      fontWeight: isActive ? 600 : 400,
+                      color: isActive ? theme.colors.textPrimary : theme.colors.textSecondary,
+                      backgroundColor: isActive ? theme.colors.codeBackground : 'transparent',
                       borderBottom: isActive
                         ? `2px solid ${theme.colors.accent}`
                         : '2px solid transparent',
@@ -252,7 +252,7 @@ export const CodeWindow: React.FC<CodeWindowProps> = ({
                           width: 7,
                           height: 7,
                           borderRadius: '50%',
-                          backgroundColor: theme.colors.warning,
+                          backgroundColor: theme.colors.tones.warning.ink,
                         }}
                       />
                     )}
@@ -279,7 +279,7 @@ export const CodeWindow: React.FC<CodeWindowProps> = ({
         <span
           style={{
             fontSize: 15,
-            color: theme.colors.textMuted,
+            color: theme.colors.textSecondary,
             flexShrink: 0,
             whiteSpace: 'nowrap',
           }}
@@ -310,11 +310,11 @@ export const CodeWindow: React.FC<CodeWindowProps> = ({
         <div
           style={{
             padding: '10px 22px',
-            backgroundColor: theme.colors.surfaceCodeHeader,
+            backgroundColor: theme.colors.surfaceElevated,
             borderTop: `1px solid ${theme.colors.borderSubtle}`,
             borderBottomLeftRadius: 13,
             borderBottomRightRadius: 13,
-            fontFamily: theme.typography.fontFamily,
+            fontFamily: theme.fonts.body,
             fontSize: 15,
             color: theme.colors.textSecondary,
             display: 'flex',

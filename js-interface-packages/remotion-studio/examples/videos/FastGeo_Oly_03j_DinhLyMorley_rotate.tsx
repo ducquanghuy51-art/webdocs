@@ -33,7 +33,7 @@ export const OLY_MORLEY_DURATION_FRAMES = 230;
 
 const OlyMorleyScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const A = createPoint('A', -0.7, 2.3);
@@ -93,12 +93,12 @@ const OlyMorleyScene: React.FC = () => {
         <Fade inFrames={12}>
           <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa định lý Morley bằng fastgeo">
             <GeoPolygon triangle={model.triABC} stroke={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={4} durationFrames={22} />
-            <GeoSegment from={model.B} to={model.P} color={theme.colors.textMuted} dashed strokeWidth={1.4} delayFrames={14} durationFrames={18} />
-            <GeoSegment from={model.C} to={model.P} color={theme.colors.textMuted} dashed strokeWidth={1.4} delayFrames={16} durationFrames={18} />
-            <GeoSegment from={model.C} to={model.Q} color={theme.colors.textMuted} dashed strokeWidth={1.4} delayFrames={18} durationFrames={18} />
-            <GeoSegment from={model.A} to={model.Q} color={theme.colors.textMuted} dashed strokeWidth={1.4} delayFrames={20} durationFrames={18} />
-            <GeoSegment from={model.A} to={model.R} color={theme.colors.textMuted} dashed strokeWidth={1.4} delayFrames={22} durationFrames={18} />
-            <GeoSegment from={model.B} to={model.R} color={theme.colors.textMuted} dashed strokeWidth={1.4} delayFrames={24} durationFrames={18} />
+            <GeoSegment from={model.B} to={model.P} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={14} durationFrames={18} />
+            <GeoSegment from={model.C} to={model.P} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={16} durationFrames={18} />
+            <GeoSegment from={model.C} to={model.Q} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={18} durationFrames={18} />
+            <GeoSegment from={model.A} to={model.Q} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={20} durationFrames={18} />
+            <GeoSegment from={model.A} to={model.R} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={22} durationFrames={18} />
+            <GeoSegment from={model.B} to={model.R} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={24} durationFrames={18} />
 
             <GeoPolygon triangle={model.triMorley} stroke={palette[1]} strokeWidth={3.0} delayFrames={40} durationFrames={22} />
             <GeoPoint at={model.P} label="P" color={palette[1]} radius={5} delayFrames={36} />
@@ -111,9 +111,9 @@ const OlyMorleyScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học Olympiad · 4.3 Định lý Morley (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>PQ = QR = RP = {model.pq.toFixed(3)}</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>PQ = QR = RP = {model.pq.toFixed(3)}</strong>
             </div>
           </Fade>
         </div>
