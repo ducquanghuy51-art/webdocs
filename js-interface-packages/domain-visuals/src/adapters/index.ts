@@ -158,6 +158,7 @@ export interface ElectronConfigLike {
   readonly symbol: string;
   readonly atomicNumber: number;
   readonly shells: readonly number[];
+  readonly charge?: number;
   readonly condensedNotation?: string;
 }
 
@@ -172,6 +173,7 @@ export function adaptBohrConfigToProps(
     symbol: config.symbol,
     atomicNumber: config.atomicNumber,
     shells: config.shells,
+    charge: config.charge,
     condensedNotation: config.condensedNotation,
     ...overrides,
   };
@@ -428,7 +430,7 @@ export function adaptInorganicComplexToMoleculeProps(
   const cx = 240;
   const cy = 140;
   const atoms: MoleculeAtomNode[] = [
-    { id: 'metal', element: complex.centralMetal, x: cx, y: cy, highlight: true },
+    { id: 'metal', element: complex.centralMetal, x: cx, y: cy, emphasis: true },
   ];
   const bonds: MoleculeBondEdge[] = [];
 
@@ -439,9 +441,12 @@ export function adaptInorganicComplexToMoleculeProps(
   ligandLabels.forEach((label, idx) => {
     const angle = (2 * Math.PI * idx) / total - Math.PI / 2;
     const id = `lig-${idx}`;
+    // `Cl-`, `SO₄²⁻`: phần điện tích đứng riêng ở góc trên của phối tử.
+    const [, formula, charge] = label.normalize('NFKC').match(/^(.+?)\^?(\d?[+\-−])?$/) ?? [label, label];
     atoms.push({
       id,
-      element: label,
+      element: formula,
+      charge,
       x: Math.round(cx + Math.cos(angle) * 86),
       y: Math.round(cy + Math.sin(angle) * 86),
     });

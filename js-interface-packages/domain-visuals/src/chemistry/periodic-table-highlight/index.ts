@@ -1,2 +1,3 @@
 export { PeriodicTableHighlightView } from './view.js';
-export type { PeriodicHighlightElement, PeriodicTableHighlightViewProps } from './types.js';
+export { periodicTableHighlightProfile } from './catalog.js';
+export type { PeriodicHighlightElement, PeriodicTableHighlightData, PeriodicTableHighlightViewProps } from './types.js';

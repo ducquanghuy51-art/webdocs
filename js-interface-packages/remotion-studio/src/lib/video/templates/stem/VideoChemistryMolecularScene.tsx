@@ -65,7 +65,7 @@ export const VideoChemistryMolecularScene: React.FC<VideoChemistryMolecularScene
           <VideoMoleculeDiagram
             atoms={[
               { id: 'o1', element: 'O', x: 140, y: 120 },
-              { id: 'c1', element: 'C', x: 240, y: 120, highlight: true },
+              { id: 'c1', element: 'C', x: 240, y: 120, emphasis: true },
               { id: 'o2', element: 'O', x: 340, y: 120 },
             ]}
             bonds={[

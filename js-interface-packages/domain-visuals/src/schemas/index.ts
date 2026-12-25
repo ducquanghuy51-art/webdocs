@@ -9,11 +9,11 @@ import { electricCircuitSchema } from '../physics/electric-circuit/schema.js';
 import { energyLevelSchema } from '../physics/energy-level/schema.js';
 import { rayOpticsBenchSchema } from '../physics/ray-optics-bench/schema.js';
 import { thermoCycleDiagramSchema } from '../physics/thermo-cycle-diagram/schema.js';
-import { bohrAtomSchema } from '../chemistry/bohr-atom/schema.js';
-import { orbitalBoxSchema } from '../chemistry/orbital-box/schema.js';
-import { energyProfileSchema } from '../chemistry/energy-profile/schema.js';
-import { periodicTableHighlightSchema } from '../chemistry/periodic-table-highlight/schema.js';
-import { moleculeDiagramSchema } from '../chemistry/molecule-diagram/schema.js';
+import { bohrAtomFieldSpecs } from '../chemistry/bohr-atom/schema.js';
+import { orbitalBoxFieldSpecs } from '../chemistry/orbital-box/schema.js';
+import { energyProfileFieldSpecs } from '../chemistry/energy-profile/schema.js';
+import { periodicTableHighlightFieldSpecs } from '../chemistry/periodic-table-highlight/schema.js';
+import { moleculeDiagramFieldSpecs } from '../chemistry/molecule-diagram/schema.js';
 import { titrationBenchSchema } from '../chemistry/titration-bench/schema.js';
 import { electrochemicalCellSchema } from '../chemistry/electrochemical-cell/schema.js';
 import { boxPlotSchema } from '../charts/box-plot/schema.js';
@@ -74,11 +74,11 @@ export const DOMAIN_VISUAL_SCHEMAS: Readonly<Record<string, readonly DomainField
   RayOpticsBenchView: rayOpticsBenchSchema,
   ThermoCycleDiagramView: thermoCycleDiagramSchema,
   // Chemistry (7)
-  BohrAtomView: bohrAtomSchema,
-  OrbitalBoxView: orbitalBoxSchema,
-  EnergyProfileView: energyProfileSchema,
-  PeriodicTableHighlightView: periodicTableHighlightSchema,
-  MoleculeDiagramView: moleculeDiagramSchema,
+  BohrAtomView: bohrAtomFieldSpecs,
+  OrbitalBoxView: orbitalBoxFieldSpecs,
+  EnergyProfileView: energyProfileFieldSpecs,
+  PeriodicTableHighlightView: periodicTableHighlightFieldSpecs,
+  MoleculeDiagramView: moleculeDiagramFieldSpecs,
   TitrationBenchView: titrationBenchSchema,
   ElectrochemicalCellView: electrochemicalCellSchema,
   // Charts (5)
