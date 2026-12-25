@@ -4,6 +4,7 @@ import { isFile, walk } from '../lib/code.mjs';
 
 /** Thẻ của studio-shell mà mỗi app phải dựng, kèm số màn hình ít nhất dùng nó. */
 const SHELL_PARTS = {
+  StudioOverview: [1, 'màn hình Tổng quan'],
   StudioComponentWorkbench: [1, 'ngăn Components'],
   StudioTemplateWorkbench: [1, 'màn hình Templates'],
   StudioLabWorkbench: [2, 'hai phòng thử nghiệm'],
@@ -11,8 +12,6 @@ const SHELL_PARTS = {
 };
 /** Số đếm đủ kiểu "48/48"; không nhầm lớp Tailwind `bg-indigo-50/50`. */
 const TALLY = /(?<![\w-])([1-9]\d+)\/\1(?![\w/])/g;
-/** Thẻ Tổng quan: app đã chuyển sang khung chung (plan-087 A3, A4) dùng StudioOverview; A2 xong thì xóa bảng này. */
-const OVERVIEW = { 'slidekit-studio': 'StudioOverview', 'mdx-book-studio': 'StudioOverview' };
 const MIN_LAB_ITEMS = 3;
 const MIN_VIDEO_TRANSITIONS = 16;
 
@@ -35,8 +34,7 @@ export const app = {
 
       const elements = screens.filter((file) => file.endsWith('x')).flatMap((file) => code.jsx(file));
       const fromShell = (name) => elements.filter((element) => element.name === name && code.imports(element.file).some((link) => link.specifier === '@webdocs/studio-shell' && link.names.includes(name)));
-      const overview = OVERVIEW[path.basename(studio.dir)] ?? 'StudioSyncSummaryCard';
-      for (const [name, [least, purpose]] of Object.entries({ ...SHELL_PARTS, [overview]: [1, 'màn hình Tổng quan'] })) {
+      for (const [name, [least, purpose]] of Object.entries(SHELL_PARTS)) {
         const used = new Set(fromShell(name).map((element) => element.file));
         if (used.size < least) report.fail(entry, `${purpose} phải dùng <${name}> của studio-shell: cần ${least} tệp mà app nạp tới, đang có ${used.size}`);
       }

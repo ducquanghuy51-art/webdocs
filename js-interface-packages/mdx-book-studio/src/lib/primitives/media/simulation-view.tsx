@@ -11,7 +11,7 @@ import { plainText } from "../../core/text/plain-text.ts";
 /** Chuỗi `sandbox` duy nhất được dùng. Thêm bất kỳ token nào (nhất là `allow-same-origin`) là phá cách ly. */
 export const SIMULATION_SANDBOX = "allow-scripts";
 
-interface SimulationViewProps {
+interface BookSimulationViewProps {
   block: ContentBlock;
   title: ReactNode;
   /** Chú thích. */
@@ -19,7 +19,7 @@ interface SimulationViewProps {
   simulationUrl?: SimulationUrl;
 }
 
-export function SimulationView({ block, title, children, simulationUrl }: SimulationViewProps) {
+export function BookSimulationView({ block, title, children, simulationUrl }: BookSimulationViewProps) {
   const simulation = block.simulation!;
   const name = plainText(block.title) || "Mô phỏng";
   return (

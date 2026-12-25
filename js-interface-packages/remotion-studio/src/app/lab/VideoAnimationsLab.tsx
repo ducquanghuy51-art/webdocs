@@ -277,7 +277,7 @@ export function VideoAnimationsLab() {
 
   return (
     <StudioLabWorkbench
-      title="Video Motion Lab"
+      title="Chuyển động"
       countLabel={`${VIDEO_MOTION_PRESETS.length} presets`}
       filtersSlot={
         <>

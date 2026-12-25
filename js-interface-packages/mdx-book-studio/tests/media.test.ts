@@ -26,7 +26,7 @@ import { FORMAT_VERSION, type ContentBlock } from "../src/schema/document";
 import { collectIds } from "../src/schema/published";
 import { buildSearchIndex } from "../src/schema/search";
 import { BookLessonView } from "../src/lib/book/stage/view/book-lesson-view";
-import { VIDEO_SANDBOX, VideoPlayer } from "../src/lib/primitives/media/video-player";
+import { VIDEO_SANDBOX, BookVideoPlayer } from "../src/lib/primitives/media/video-player";
 import { createReaderGate, publishBook, PublishError } from "../src/server/index";
 
 let work = "";
@@ -281,7 +281,7 @@ describe("hiển thị", () => {
   it("Video: khi mở thì khung có đúng sandbox, địa chỉ và các thuộc tính hạn chế", () => {
     expect(VIDEO_SANDBOX).toBe("allow-scripts allow-same-origin allow-presentation");
     const html = renderToStaticMarkup(
-      createElement(VideoPlayer, { embedUrl: videoEmbedUrl({ provider: "youtube", video: "WUvTyaaNkzM", start: 75 }), name: "Giải tích", summary: "Xem", defaultOpen: true }),
+      createElement(BookVideoPlayer, { embedUrl: videoEmbedUrl({ provider: "youtube", video: "WUvTyaaNkzM", start: 75 }), name: "Giải tích", summary: "Xem", defaultOpen: true }),
     );
     const iframe = /<iframe [^>]*>/.exec(html)![0];
     expect(iframe).toContain('src="https://www.youtube-nocookie.com/embed/WUvTyaaNkzM?rel=0&amp;start=75"');

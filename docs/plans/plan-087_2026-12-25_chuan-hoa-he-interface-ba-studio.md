@@ -1,6 +1,6 @@
 # Kế hoạch `plan-087`: Chuẩn hóa hệ Interface ba studio, chạy song song tối đa
 
-- **Trạng thái:** 🔵 Đang làm Giai đoạn 1, 2 và 4 song song (34 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
+- **Trạng thái:** 🔵 Đang làm Giai đoạn 1, 2 và 4 song song (36 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
 - **Ngày tạo:** 2026-12-25
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · `studio-shell` · `scene-renderer` · `domain-visuals` · `fastdocs` (chỉ gói `mdx-books` và lockfile) · `scripts/`, `.github/`, `docs/` ở gốc
 - **Tiền nhiệm (Trước đó):** [guide-008 — Mô tả chuẩn hóa](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) (đã duyệt) · [rev-118 — Kiểm toán ba studio](../reviews/rev-118_2026-12-25_kiem-toan-toan-dien-ba-studio.md) · [plan-086](plan-086_2026-12-25_xu-ly-rev-118-ba-studio.md) (đã đóng, nhập vào kế hoạch này)
@@ -106,7 +106,7 @@ Một nguồn màu, một khung app.
 | ✅ T4 | `mdx-book-studio`: `core/tokens`, `book/themes`, `compute/theme` | Sách mở nền tối đúng theme (D1), nút chuyển giấy, in bằng bản giấy; bỏ bảng `classic`, `notebook` | T1, N4 | F-16, THM-4 |
 | ✅ T5 | `domain-visuals/src/theme.ts`, khung SVG | Đọc từ nguồn duy nhất, theo bảng màu design-003 | T1 | THM-1, 3 |
 | ✅ A1 | `studio-shell` | Giải phẫu khung, danh mục tên chung, bộ lọc, ô chọn theme, trạng thái lỗi, tương phản, màn hẹp | T1 | F-14, F-25, APP-3, 4 |
-| A2 | `remotion-studio/src/app` | Áp khung chung, tên từ danh mục, số đếm thật, mở bằng Editorial | A1, N6 | APP-1, 2, 5 |
+| ✅ A2 | `remotion-studio/src/app` | Áp khung chung, tên từ danh mục, số đếm thật, mở bằng Editorial | A1, N6 | APP-1, 2, 5 |
 | ✅ A3 | `slidekit-studio/src/app` | Áp khung chung, tên từ danh mục, số đếm thật, mở bằng Editorial | A1, N7 | APP-1, 2, 5 |
 | ✅ A4 | `mdx-book-studio/src/app` | Áp khung chung, tên từ danh mục, số đếm thật, mở bằng Editorial, chọn template cuộn đúng chỗ | A1, N8 | APP-1, 2, 5, F-13 |
 
@@ -158,7 +158,7 @@ Sáu gói, mỗi studio hai. Bắt đầu khi mẫu vàng được duyệt.
 | P2 | `remotion-studio`: `primitives/diagrams`, `overlays`, phần đặc thù | 7 sơ đồ và nhóm nhấn mạnh; thêm khối còn thiếu | G1, **duyệt mẫu vàng** | PRI-1 đến 4 |
 | ✅ P3 | `slidekit-studio`: `primitives/typography`, `code`, `media`, `surfaces` | Khối lõi về chữ, công thức, vật chứa; đổi tên theo hợp đồng | G2, **duyệt mẫu vàng** | PRI-1 đến 4 |
 | P4 | `slidekit-studio`: `primitives/diagrams`, `overlays`, phần đặc thù | 7 sơ đồ và nhóm nhấn mạnh; thêm khối còn thiếu | G2, **duyệt mẫu vàng** | PRI-1 đến 4 |
-| P5 | `mdx-book-studio`: `primitives/typography`, `code`, `media`, `surfaces` | Khối lõi về chữ, công thức, vật chứa; đổi tên theo hợp đồng | G3, **duyệt mẫu vàng** | PRI-1 đến 4 |
+| ✅ P5 | `mdx-book-studio`: `primitives/typography`, `code`, `media`, `surfaces` | Khối lõi về chữ, công thức, vật chứa; đổi tên theo hợp đồng | G3, **duyệt mẫu vàng** | PRI-1 đến 4 |
 | P6 | `mdx-book-studio`: `primitives/diagrams`, `overlays`, phần đặc thù | 7 sơ đồ và nhóm nhấn mạnh; thêm khối còn thiếu | G3, **duyệt mẫu vàng** | PRI-1 đến 4 |
 
 **Nghiệm thu**
@@ -313,3 +313,5 @@ Chủ dự án đồng ý cả mười đề xuất.
 10. Cặp dicromat: mẫu giữ 1,33 V, phép kiểm nhận cả 1,33 V và 1,36 V.
 
 Giai đoạn sau mẫu vàng được bắt đầu.
+
+**Bổ sung (25/12/2026): tứ phân vị trong `faststats`.** Chủ dự án đồng ý sửa `js-compute-packages/faststats`; đã sửa và ghép (`statSummary`, `statIQR`, `statOutliers`, biểu đồ hộp của `faststats/ir`). `statQuantile` (phân vị bất kì) giữ nội suy. Việc còn lại: bỏ đoạn tự tính thay thế trong `remotion-studio/src/lib/compute/engines/math/faststats.ts` (làm ở E1); hai bản cùng định nghĩa ở `remotion-studio` và `domain-visuals` chưa gộp về `faststats`.

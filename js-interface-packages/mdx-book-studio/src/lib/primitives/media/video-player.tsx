@@ -12,7 +12,7 @@ import { useState, type ReactNode } from "react";
  */
 export const VIDEO_SANDBOX = "allow-scripts allow-same-origin allow-presentation";
 
-interface VideoPlayerProps {
+interface BookVideoPlayerProps {
   /** Địa chỉ khung (do `videoEmbedUrl` dựng; chỉ tới youtube-nocookie.com hoặc player.vimeo.com). */
   embedUrl: string;
   /** Tên video, làm `title` của khung. */
@@ -23,7 +23,7 @@ interface VideoPlayerProps {
   defaultOpen?: boolean;
 }
 
-export function VideoPlayer({ embedUrl, name, summary, defaultOpen = false }: VideoPlayerProps) {
+export function BookVideoPlayer({ embedUrl, name, summary, defaultOpen = false }: BookVideoPlayerProps) {
   const [open, setOpen] = useState(defaultOpen);
   return (
     <details data-part="player" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>

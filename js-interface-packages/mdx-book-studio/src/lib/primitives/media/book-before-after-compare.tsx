@@ -1,40 +1,25 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { BeforeAfterCompareProps } from "@webdocs/domain-visuals/contracts";
 
-export interface BookBeforeAfterCompareProps {
-  beforeLabel?: string;
-  afterLabel?: string;
-  before: ReactNode;
-  after: ReactNode;
-  caption?: ReactNode;
-  className?: string;
-  style?: CSSProperties;
-}
+import { BookPrimitiveFrame } from "../surfaces/book-primitive-frame.tsx";
+
+export type BookBeforeAfterCompareProps = BeforeAfterCompareProps;
 
 export function BookBeforeAfterCompare({
   beforeLabel = "Trước",
   afterLabel = "Sau",
   before,
   after,
+  title,
   caption,
   className,
   style,
 }: BookBeforeAfterCompareProps) {
   return (
-    <figure
-      className={className}
-      data-block="book-before-after-compare"
-      style={{
-        margin: 0,
-        display: "flex",
-        flexDirection: "column",
-        gap: "var(--theme-space-12)",
-        ...style,
-      }}
-    >
+    <BookPrimitiveFrame block="book-before-after-compare" title={title} caption={caption} className={className} style={style}>
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))",
           gap: "var(--theme-space-16)",
         }}
       >
@@ -42,7 +27,8 @@ export function BookBeforeAfterCompare({
           data-part="before"
           style={{
             padding: "var(--theme-space-16)",
-            borderRadius: "0.5rem",
+            borderRadius: "var(--theme-radius-md)",
+            minWidth: 0,
             background: "var(--theme-surface)",
             border: "1px solid var(--theme-border)",
           }}
@@ -50,7 +36,7 @@ export function BookBeforeAfterCompare({
           <div
             style={{
               fontWeight: 700,
-              fontSize: "0.88em",
+              fontSize: "max(0.88em, 12px)",
               color: "var(--theme-text-secondary)",
               marginBottom: "var(--theme-space-8)",
             }}
@@ -63,7 +49,8 @@ export function BookBeforeAfterCompare({
           data-part="after"
           style={{
             padding: "var(--theme-space-16)",
-            borderRadius: "0.5rem",
+            borderRadius: "var(--theme-radius-md)",
+            minWidth: 0,
             background: "var(--theme-surface-elevated)",
             border: "1px solid var(--theme-accent)",
           }}
@@ -71,7 +58,7 @@ export function BookBeforeAfterCompare({
           <div
             style={{
               fontWeight: 700,
-              fontSize: "0.88em",
+              fontSize: "max(0.88em, 12px)",
               color: "var(--theme-accent)",
               marginBottom: "var(--theme-space-8)",
             }}
@@ -81,18 +68,6 @@ export function BookBeforeAfterCompare({
           <div>{after}</div>
         </div>
       </div>
-      {caption ? (
-        <figcaption
-          data-part="caption"
-          style={{
-            color: "var(--theme-text-secondary)",
-            fontSize: "0.9em",
-            textAlign: "center",
-          }}
-        >
-          {caption}
-        </figcaption>
-      ) : null}
-    </figure>
+    </BookPrimitiveFrame>
   );
 }

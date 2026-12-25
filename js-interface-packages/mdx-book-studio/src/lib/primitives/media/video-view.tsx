@@ -6,23 +6,23 @@ import type { ReactNode } from "react";
 import { videoEmbedUrl, videoWatchUrl } from "../../../schema/assets.ts";
 import type { ContentBlock } from "../../../schema/document.ts";
 import { plainText } from "../../core/text/plain-text.ts";
-import { VideoPlayer } from "./video-player.tsx";
+import { BookVideoPlayer } from "./video-player.tsx";
 
 const PROVIDER_NAME = { youtube: "YouTube", vimeo: "Vimeo" } as const;
 
-interface VideoViewProps {
+interface BookVideoViewProps {
   block: ContentBlock;
   title: ReactNode;
   /** Chú thích. */
   children: ReactNode;
 }
 
-export function VideoView({ block, title, children }: VideoViewProps) {
+export function BookVideoView({ block, title, children }: BookVideoViewProps) {
   const video = block.video!;
   const name = plainText(block.title) || "Video";
   return (
     <figure id={block.id} data-block="video">
-      <VideoPlayer
+      <BookVideoPlayer
         embedUrl={videoEmbedUrl(video)}
         name={name}
         summary={

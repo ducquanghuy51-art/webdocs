@@ -2,7 +2,7 @@ import { it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { BookGeometryAuditView } from "../src/app/audit/BookGeometryAuditView.tsx";
 
-it("BookGeometryAuditView renders 28 templates + 48 domains + 18 primitives/diagrams cleanly in read and print modes", () => {
+it("BookGeometryAuditView renders 28 templates + 48 domains + 20 primitives/diagrams cleanly in read and print modes", () => {
   for (const mode of ["read", "print"] as const) {
     const html = renderToStaticMarkup(
       <BookGeometryAuditView scope="all" theme="editorial" mode={mode} />,
@@ -12,7 +12,7 @@ it("BookGeometryAuditView renders 28 templates + 48 domains + 18 primitives/diag
     expect(html).toContain(`data-audit-mode="${mode}"`);
 
     const items = html.match(/data-audit-item="/g) ?? [];
-    expect(items.length).toBe(94);
+    expect(items.length).toBe(96);
     expect(html).not.toContain("NaN");
     expect(html).not.toContain("undefined");
   }
