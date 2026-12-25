@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookVariationTableProps = Omit<BaseVariationTableViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookVariationTable: FC<BookVariationTableProps> = ({ bookTheme, ...rest }) => {
-  return <BaseVariationTableView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseVariationTableView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

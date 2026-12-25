@@ -1,93 +1,156 @@
-import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTheme } from '../../theme.js';
-import { SvgMathLabel } from '../../math-label.js';
-import { SvgFrame } from '../../svg-frame.js';
-import { formatScientificText } from '../../geometry-utils.js';
-import type { ElectrochemicalCellViewProps } from './types.js';
+import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
+import { estimateTextWidth } from '../../label-layout.js';
+import { ArrowMarker, SvgFrame, useSvgId } from '../../svg-frame.js';
+import { formulaRuns, type TextRuns } from '../shared/chem-notation.js';
+import { ChemLabel, runsWidth } from '../shared/chem-text.js';
+import { labelInk } from '../shared/label-ink.js';
+import { formatNumber, parenthesizeNegative } from '../shared/number.js';
+import { wrapText } from '../shared/text-lines.js';
+import { electrochemicalCellProfile } from './catalog.js';
+import { cellPotential } from './model.js';
+import type { ElectrochemicalCellData } from './types.js';
 
-/**
- * Pure SVG galvanic electrochemical cell schematic with salt bridge and voltmeter.
- */
-export const ElectrochemicalCellView: FC<ElectrochemicalCellViewProps> = ({
-  anodeLabel,
-  cathodeLabel,
-  electrolyteLeft = 'Anode',
-  electrolyteRight = 'Cathode',
-  cellPotentialV,
-  saltBridgeLabel = 'Salt Bridge',
+/** Khung gốc của bản vẽ: mọi tọa độ bên dưới tính theo khung này rồi giãn theo cỡ hình. */
+const BASE = { width: 560, height: 246 };
+
+/** Pin Galvani: hai ngăn điện cực, cầu muối, vôn kế và chiều electron ở mạch ngoài. */
+function DrawElectrochemicalCell({
   theme,
-  edition,
   progress,
-  width = 560,
-  height = 280,
+  width,
+  height,
   title,
   className,
   idPrefix,
-  medium,
-  latexMode = 'none',
-}) => {
-  const t = resolveVisualTheme({ theme, edition, medium });
-  const p = clampProgress(progress);
-  const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const arrowId = `${idPrefix ?? 'ecell'}-arrow-${reactId}`;
+  latexMode,
+  description,
+  ...data
+}: ElectrochemicalCellData & DomainVisualDrawProps) {
+  const { colors, textSizes, stroke } = theme;
+  const unit = theme.medium === 'video' ? 1.5 : 1;
+  const { figureLabel: small, label: large } = textSizes;
+  const { anodePotentialV, cathodePotentialV } = data;
+  const hasFormula = anodePotentialV !== undefined && cathodePotentialV !== undefined;
+  const top = title ? 34 * unit : 0;
+  const captionHeight = large * 1.4 + small * 1.4 + (hasFormula ? small * 1.7 : 0) + 8;
+  const w = width ?? BASE.width * unit;
+  const h = height ?? top + BASE.height * unit + captionHeight;
+  const X = (x: number) => (x / BASE.width) * w;
+  const Y = (y: number) => top + (y / BASE.height) * (h - top - captionHeight);
+  const r = 6 * unit;
+  const arrowId = useSvgId('electron-arrow', idPrefix);
+
+  const potential = cellPotential(data);
+  const reading = potential === undefined ? 'V' : `${formatNumber(potential, 2, true)} V`;
+  const wireY = Y(50);
+  const meter = Math.min(wireY - top - 6, Math.max(22 * unit, estimateTextWidth(reading, small) / 2 + 7));
+  const electronInk = labelInk(theme, colors.highlight);
+
+  const fits = (runs: TextRuns, size: number, room: number) => Math.max(small, Math.min(size, (size * room) / runsWidth(theme, runs, size)));
+  const sides = [
+    { side: 'anode', x: 134, plate: 123, role: 'cực âm (anot)', sign: '−', signX: 100, label: data.anodeLabel, solution: data.electrolyteLeft, fill: colors.secondary },
+    { side: 'cathode', x: 426, plate: 437, role: 'cực dương (catot)', sign: '+', signX: 460, label: data.cathodeLabel, solution: data.electrolyteRight, fill: colors.accent },
+  ] as const;
+  const bridge = `M ${X(184)} ${Y(158)} L ${X(184)} ${Y(98)} L ${X(376)} ${Y(98)} L ${X(376)} ${Y(158)}`;
+  const bridgeWidth = 15 * unit;
+  const captionY = Y(BASE.height) + large * 0.7;
+  const wire = { stroke: colors.highlight, strokeWidth: stroke.primary, opacity: progress };
+  const flowMargin = 14 * unit;
+  const flows = [
+    [X(123) + flowMargin, X(280) - meter - flowMargin],
+    [X(280) + meter + flowMargin, X(437) - flowMargin],
+  ] as const;
 
   return (
-    <SvgFrame
-      theme={t}
-      width={width}
-      height={height}
-      title={title}
-      ariaLabel="Electrochemical cell"
-      className={className}
-    >
+    <SvgFrame theme={theme} width={w} height={h} title={title} ariaLabel={description} className={className}>
       <defs>
-        <marker id={arrowId} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.colors.highlight} />
-        </marker>
+        <ArrowMarker id={arrowId} />
       </defs>
-      {/* Left & Right beakers with translucent electrolyte solution */}
-      <rect x={64} y={142} width={140} height={96} rx={6} fill={t.colors.secondary} fillOpacity={0.14} stroke="none" />
-      <rect x={356} y={142} width={140} height={96} rx={6} fill={t.colors.accent} fillOpacity={0.14} stroke="none" />
-      <path d="M 64 118 L 64 234 Q 64 240 70 240 L 198 240 Q 204 240 204 234 L 204 118" fill="none" stroke={t.colors.axis} strokeWidth={2} />
-      <path d="M 356 118 L 356 234 Q 356 240 362 240 L 490 240 Q 496 240 496 234 L 496 118" fill="none" stroke={t.colors.axis} strokeWidth={2} />
-      {/* Electrodes */}
-      <rect x={112} y={92} width={22} height={116} rx={3} fill={t.colors.secondary} opacity={0.92} />
-      <rect x={426} y={92} width={22} height={116} rx={3} fill={t.colors.accent} opacity={0.92} />
-      {/* Hollow U-shaped salt bridge */}
-      <path d="M 184 156 L 184 96 L 376 96 L 376 156" fill="none" stroke={t.colors.axis} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" opacity={0.45} />
-      <path d="M 184 156 L 184 96 L 376 96 L 376 156" fill="none" stroke={t.colors.background} strokeWidth={11} strokeLinecap="round" strokeLinejoin="round" />
-      {/* External wire + electron flow arrows + voltmeter */}
-      <polyline points="123,92 123,54 437,54 437,92" fill="none" stroke={t.colors.highlight} strokeWidth={2.4} opacity={p} />
-      <line x1={170} y1={54} x2={212} y2={54} stroke={t.colors.highlight} strokeWidth={2.2} markerEnd={`url(#${arrowId})`} opacity={p} />
-      <line x1={348} y1={54} x2={390} y2={54} stroke={t.colors.highlight} strokeWidth={2.2} markerEnd={`url(#${arrowId})`} opacity={p} />
-      <SvgMathLabel x={190} y={36} text={'e^-'} fill={t.colors.highlight} fontSize={12} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} haloColor={t.colors.background} />
-      <circle cx={280} cy={54} r={22} fill={t.colors.background} stroke={t.colors.highlight} strokeWidth={2} />
-      <text x={280} y={58} textAnchor="middle" fill={t.colors.textPrimary} fontSize={11.5} fontWeight={700} fontFamily={t.fonts.mono}>
-        {cellPotentialV !== undefined ? formatScientificText(`${cellPotentialV}V`) : 'V'}
+      {sides.map(({ side, x, plate, fill, solution }) => {
+        const [left, right, base] = [X(x - 70), X(x + 70), Y(240)];
+        const runs = solution ? formulaRuns(solution) : undefined;
+        return (
+          <g key={side}>
+            <path
+              data-part="solution"
+              d={`M ${left} ${Y(142)} L ${right} ${Y(142)} L ${right} ${base - r} Q ${right} ${base} ${right - r} ${base} L ${left + r} ${base} Q ${left} ${base} ${left} ${base - r} Z`}
+              fill={fill}
+              fillOpacity={0.14}
+            />
+            <line x1={left} y1={Y(142)} x2={right} y2={Y(142)} stroke={colors.axis} strokeWidth={stroke.grid} />
+            <path
+              d={`M ${left} ${Y(118)} L ${left} ${base - r} Q ${left} ${base} ${left + r} ${base} L ${right - r} ${base} Q ${right} ${base} ${right} ${base - r} L ${right} ${Y(118)}`}
+              fill="none"
+              stroke={colors.axis}
+              strokeWidth={stroke.axis}
+              strokeLinecap="round"
+            />
+            <rect data-part={side} x={X(plate) - 11 * unit} y={Y(88)} width={22 * unit} height={Y(204) - Y(88)} rx={3 * unit} fill={fill} />
+            {runs ? (
+              <ChemLabel theme={theme} part="solution-label" x={X(x)} y={(Y(204) + base) / 2} runs={runs} fill={colors.textPrimary} fontSize={fits(runs, small, right - left - 10)} latexMode={latexMode} />
+            ) : null}
+          </g>
+        );
+      })}
+
+      {/* Ống chữ U rỗng nối hai ngăn */}
+      <path data-part="salt-bridge" d={bridge} fill="none" stroke={colors.borderStrong} strokeWidth={bridgeWidth} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={bridge} fill="none" stroke={colors.surfaceElevated} strokeWidth={bridgeWidth - 2 * stroke.axis} strokeLinecap="round" strokeLinejoin="round" />
+      {wrapText(data.saltBridgeLabel ?? 'Cầu muối', small, X(142)).map((line, i) => (
+        <ChemLabel key={i} theme={theme} part="salt-bridge-label" x={X(280)} y={Y(98) + bridgeWidth / 2 + small * (0.95 + i * 1.3)} runs={formulaRuns(line)} fill={colors.textSecondary} fontSize={small} />
+      ))}
+
+      {progress > 0 ? (
+        <g>
+          <polyline data-part="wire" points={`${X(123)},${Y(88)} ${X(123)},${wireY} ${X(437)},${wireY} ${X(437)},${Y(88)}`} fill="none" strokeLinejoin="round" {...wire} />
+          {flows.map(([from, to]) => (
+            <g key={from}>
+              <line data-part="electron-flow" x1={from} y1={wireY} x2={from + (to - from) * 0.62} y2={wireY} {...wire} markerEnd={`url(#${arrowId})`} />
+              <g opacity={progress}>
+                <ChemLabel theme={theme} part="electron-label" x={(from + to) / 2} y={wireY - small * 0.95} runs={[{ text: 'e' }, { text: '−', script: 'sup' }]} fill={electronInk} fontSize={small} latexMode={latexMode} />
+              </g>
+            </g>
+          ))}
+        </g>
+      ) : null}
+      <circle data-part="voltmeter" cx={X(280)} cy={wireY} r={meter} fill={colors.surface} stroke={colors.highlight} strokeWidth={stroke.axis} />
+      <text data-part="voltmeter-reading" x={X(280)} y={wireY + small * 0.34} textAnchor="middle" fill={colors.textPrimary} fontSize={small} fontWeight={600}>
+        {reading}
       </text>
-      <SvgMathLabel
-        x={134}
-        y={260}
-        text={`${anodeLabel}\\;(${electrolyteLeft})`}
-        fill={t.colors.textPrimary}
-        fontSize={12}
-        fontWeight={700}
-        dominantBaseline="middle"
-        latexMode={latexMode === 'svg-foreign-object' && /[\\^_{}]/.test(anodeLabel) ? latexMode : 'none'}
-      />
-      <SvgMathLabel
-        x={426}
-        y={260}
-        text={`${cathodeLabel}\\;(${electrolyteRight})`}
-        fill={t.colors.textPrimary}
-        fontSize={12}
-        fontWeight={700}
-        dominantBaseline="middle"
-        latexMode={latexMode === 'svg-foreign-object' && /[\\^_{}]/.test(cathodeLabel) ? latexMode : 'none'}
-      />
-      <text x={280} y={118} textAnchor="middle" fill={t.colors.textSecondary} fontSize={11} fontWeight={600}>
-        {saltBridgeLabel}
-      </text>
+
+      {sides.map(({ side, x, role, sign, signX, label }) => {
+        const runs = formulaRuns(label);
+        return (
+          <g key={side}>
+            <text data-part={`${side}-sign`} x={X(signX)} y={Y(96) + large * 0.34} textAnchor="middle" fill={colors.textPrimary} fontSize={large * 1.25} fontWeight={600}>
+              {sign}
+            </text>
+            <ChemLabel theme={theme} part={`${side}-label`} x={X(x)} y={captionY} runs={runs} fill={colors.textPrimary} fontSize={fits(runs, large, X(134) * 2 - 16)} latexMode={latexMode} />
+            <text x={X(x)} y={captionY + large * 0.7 + small * 0.95} textAnchor="middle" fill={colors.textSecondary} fontSize={small}>
+              {role}
+            </text>
+          </g>
+        );
+      })}
+      {hasFormula ? (
+        <ChemLabel
+          theme={theme}
+          part="formula"
+          x={X(280)}
+          y={h - 6 - small * 0.8}
+          runs={[
+            { text: 'E', italic: true },
+            { text: '°' },
+            { text: 'pin', script: 'sub' },
+            { text: ` = ${formatNumber(cathodePotentialV, 2, true)} − ${parenthesizeNegative(formatNumber(anodePotentialV, 2, true))} = ${formatNumber(cathodePotentialV - anodePotentialV, 2, true)} V` },
+          ]}
+          fill={colors.textPrimary}
+          fontSize={small}
+          latexMode={latexMode}
+        />
+      ) : null}
     </SvgFrame>
   );
-};
+}
+
+export const ElectrochemicalCellView = defineDomainVisualView(electrochemicalCellProfile, DrawElectrochemicalCell);

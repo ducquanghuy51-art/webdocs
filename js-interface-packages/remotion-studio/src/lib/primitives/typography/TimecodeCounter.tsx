@@ -104,12 +104,12 @@ export const TimecodeCounter: React.FC<TimecodeCounterProps> = ({
       {label ? (
         <div
           style={{
-            fontFamily: theme.typography.fontFamily,
+            fontFamily: theme.fonts.body,
             fontSize: 14,
             fontWeight: 600,
             textTransform: 'uppercase',
             letterSpacing: '0.07em',
-            color: theme.colors.textMuted,
+            color: theme.colors.textSecondary,
           }}
         >
           {label}
@@ -117,9 +117,9 @@ export const TimecodeCounter: React.FC<TimecodeCounterProps> = ({
       ) : null}
       <div
         style={{
-          fontFamily: theme.typography.monoFamily,
+          fontFamily: theme.fonts.mono,
           fontSize,
-          fontWeight: 700,
+          fontWeight: 600,
           fontVariantNumeric: 'tabular-nums',
           color: theme.colors.textPrimary,
           lineHeight: 1.1,

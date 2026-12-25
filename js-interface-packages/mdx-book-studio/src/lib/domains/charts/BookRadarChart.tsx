@@ -11,5 +11,5 @@ export type BookRadarChartProps = Omit<BaseRadarChartViewProps, "theme"> &
   BookDomainBaseProps;
 
 export const BookRadarChart: FC<BookRadarChartProps> = ({ bookTheme, ...rest }) => {
-  return <BaseRadarChartView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseRadarChartView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

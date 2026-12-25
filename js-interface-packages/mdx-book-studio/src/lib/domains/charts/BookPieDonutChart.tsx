@@ -11,5 +11,5 @@ export type BookPieDonutChartProps = Omit<BasePieDonutChartViewProps, "theme"> &
   BookDomainBaseProps;
 
 export const BookPieDonutChart: FC<BookPieDonutChartProps> = ({ bookTheme, ...rest }) => {
-  return <BasePieDonutChartView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BasePieDonutChartView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

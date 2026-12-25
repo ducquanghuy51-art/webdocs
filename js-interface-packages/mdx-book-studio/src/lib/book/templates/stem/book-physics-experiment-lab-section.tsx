@@ -40,7 +40,7 @@ export function BookPhysicsExperimentLabSection(props: BookPhysicsExperimentLabS
           padding: "8px 14px",
           borderRadius: 8,
           backgroundColor: theme.accentSoft,
-          border: `1px solid var(--line, ${theme.border})`,
+          border: `1px solid ${theme.border}`,
         }}
       >
         <BookRichMathText content={`$$${SAMPLE.formulaLatex ?? ""}$$`} align="center" />
@@ -56,7 +56,7 @@ export function BookPhysicsExperimentLabSection(props: BookPhysicsExperimentLabS
         />
       </div>
       {props.measurement ? (
-        <div style={{ fontSize: 13, fontWeight: 600, color: `var(--accent, ${theme.accent})` }}>
+        <div style={{ fontSize: 13, fontWeight: 600, color: theme.accent }}>
           {props.measurement}
         </div>
       ) : null}

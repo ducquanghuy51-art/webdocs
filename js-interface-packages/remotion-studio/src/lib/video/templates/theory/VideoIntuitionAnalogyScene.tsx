@@ -40,29 +40,29 @@ export const VideoIntuitionAnalogyScene: React.FC<VideoIntuitionAnalogySceneProp
         <div
           style={{
             padding: 16,
-            borderRadius: theme.layout.radiusMd,
+            borderRadius: theme.radius.md,
             backgroundColor: theme.colors.surfaceElevated,
             border: `1px solid ${theme.colors.border}`,
           }}
         >
-          <div style={{fontFamily: theme.typography.monoFamily, fontSize: theme.typography.captionSize, fontWeight: 700, color: theme.colors.accent, marginBottom: 6}}>
+          <div style={{fontFamily: theme.fonts.mono, fontSize: theme.textSizes.caption, fontWeight: 600, color: theme.colors.accent, marginBottom: 6}}>
             TRỰC GIÁC
           </div>
-          <TheoryRichText content={analogy} color={theme.colors.textSecondary} fontSize={theme.typography.bodySize} />
+          <TheoryRichText content={analogy} color={theme.colors.textSecondary} fontSize={theme.textSizes.body} />
         </div>
         <div
           style={{
             padding: 16,
-            borderRadius: theme.layout.radiusMd,
+            borderRadius: theme.radius.md,
             backgroundColor: theme.colors.accentSoft,
             border: `1px solid ${theme.colors.border}`,
           }}
         >
-          <div style={{fontFamily: theme.typography.monoFamily, fontSize: theme.typography.captionSize, fontWeight: 700, color: theme.colors.textPrimary, marginBottom: 6}}>
+          <div style={{fontFamily: theme.fonts.mono, fontSize: theme.textSizes.caption, fontWeight: 600, color: theme.colors.textPrimary, marginBottom: 6}}>
             HÌNH THỨC
           </div>
-          <div style={{fontWeight: 700}}>
-            <TheoryRichText content={formalModel} color={theme.colors.textPrimary} fontSize={theme.typography.bodySize} />
+          <div style={{fontWeight: 600}}>
+            <TheoryRichText content={formalModel} color={theme.colors.textPrimary} fontSize={theme.textSizes.body} />
           </div>
         </div>
       </div>
@@ -75,7 +75,7 @@ export const VideoIntuitionAnalogyScene: React.FC<VideoIntuitionAnalogySceneProp
                 key={idx}
                 style={{
                   padding: '10px 14px',
-                  borderRadius: theme.layout.radiusSm,
+                  borderRadius: theme.radius.sm,
                   backgroundColor: theme.colors.surfaceElevated,
                   border: `1px solid ${theme.colors.border}`,
                   display: 'flex',
@@ -86,10 +86,10 @@ export const VideoIntuitionAnalogyScene: React.FC<VideoIntuitionAnalogySceneProp
                   transform: `translateY(${reveal.translateY}px)`,
                 }}
               >
-                <TheoryRichText content={m.intuition} color={theme.colors.textSecondary} fontSize={theme.typography.captionSize} />
-                <span style={{color: theme.colors.accent, fontWeight: 800}}>→</span>
-                <span style={{fontWeight: 700}}>
-                  <TheoryRichText content={m.formal} color={theme.colors.textPrimary} fontSize={theme.typography.captionSize} />
+                <TheoryRichText content={m.intuition} color={theme.colors.textSecondary} fontSize={theme.textSizes.caption} />
+                <span style={{color: theme.colors.accent, fontWeight: 600}}>→</span>
+                <span style={{fontWeight: 600}}>
+                  <TheoryRichText content={m.formal} color={theme.colors.textPrimary} fontSize={theme.textSizes.caption} />
                 </span>
               </div>
             );

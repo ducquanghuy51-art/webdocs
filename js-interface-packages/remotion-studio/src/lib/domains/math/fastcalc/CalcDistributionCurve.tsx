@@ -134,7 +134,7 @@ export const CalcDistributionCurve: React.FC<CalcDistributionCurveProps> = ({
                 y1={yZero}
                 x2={toSvgX(m.x)}
                 y2={toSvgY(evalPdf(m.x))}
-                stroke={theme.colors.textMuted}
+                stroke={theme.colors.textSecondary}
                 strokeWidth={1.5}
                 strokeDasharray="4 4"
               />

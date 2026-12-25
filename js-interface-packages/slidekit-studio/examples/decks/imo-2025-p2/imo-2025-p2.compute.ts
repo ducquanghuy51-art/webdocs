@@ -74,7 +74,7 @@ export function computeImo2025P2DeckData(): Imo2025P2RuntimeOutput {
   const lineMN = createLine('MN', C, D);
   const triBEF = createTriangle('BEF', B, E, F);
 
-  const theme = resolveFastThemeId('academic-editorial');
+  const theme = resolveFastThemeId('editorial');
   const bounds = { x: [-4.5, 8.2] as const, y: [-5.6, 5.2] as const };
   const entities = [
     Omega,

@@ -61,7 +61,7 @@ const SignRationalScene: React.FC = () => {
             latex={`S = (-\\infty, -3) \\cup (-2, 1) \\cup \\left(2, ${fracRoot}\\right)`}
             mathStyle="display"
             fontSize={28}
-            color={theme.colors.success}
+            color={theme.colors.tones.success.ink}
           />
         </Fade>
       </div>

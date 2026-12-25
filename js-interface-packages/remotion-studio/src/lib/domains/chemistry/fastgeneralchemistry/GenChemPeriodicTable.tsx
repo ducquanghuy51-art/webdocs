@@ -150,7 +150,7 @@ export const GenChemPeriodicTable: React.FC<GenChemPeriodicTableProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -176,7 +176,7 @@ export const GenChemPeriodicTable: React.FC<GenChemPeriodicTableProps> = ({
             fill={theme.colors.accent}
             fontSize={16}
             fontWeight={600}
-            fontFamily={theme.typography.fontFamily}
+            fontFamily={theme.fonts.body}
           >
             {trendText.row}
           </text>
@@ -186,12 +186,12 @@ export const GenChemPeriodicTable: React.FC<GenChemPeriodicTableProps> = ({
             y1={tableTop + 12}
             x2={tableLeft - 24}
             y2={tableTop + maxPeriod * (cellH + cellGap) - 10}
-            stroke={theme.colors.warning}
+            stroke={theme.colors.tones.warning.ink}
             strokeWidth={2.5}
           />
           <polygon
             points={`${tableLeft - 24},${tableTop + maxPeriod * (cellH + cellGap)} ${tableLeft - 30},${tableTop + maxPeriod * (cellH + cellGap) - 12} ${tableLeft - 18},${tableTop + maxPeriod * (cellH + cellGap) - 12}`}
-            fill={theme.colors.warning}
+            fill={theme.colors.tones.warning.ink}
           />
         </g>
       )}
@@ -208,7 +208,7 @@ export const GenChemPeriodicTable: React.FC<GenChemPeriodicTableProps> = ({
             ? theme.colors.accentSoft
             : theme.colors.surfaceElevated;
         const strokeCol = isZoomed
-          ? theme.colors.warning
+          ? theme.colors.tones.warning.ink
           : hl
             ? hl.color ?? theme.colors.accent
             : theme.colors.borderSubtle;
@@ -230,8 +230,8 @@ export const GenChemPeriodicTable: React.FC<GenChemPeriodicTableProps> = ({
               y={cy + 14}
               fontSize={12}
               fontWeight={600}
-              fill={theme.colors.textMuted}
-              fontFamily={theme.typography.fontFamily}
+              fill={theme.colors.textSecondary}
+              fontFamily={theme.fonts.body}
             >
               {el.z}
             </text>
@@ -240,9 +240,9 @@ export const GenChemPeriodicTable: React.FC<GenChemPeriodicTableProps> = ({
               y={cy + cellH * 0.62}
               textAnchor="middle"
               fontSize={18}
-              fontWeight={700}
+              fontWeight={600}
               fill={theme.colors.textPrimary}
-              fontFamily={theme.typography.fontFamily}
+              fontFamily={theme.fonts.body}
             >
               {el.symbol}
             </text>
@@ -252,9 +252,9 @@ export const GenChemPeriodicTable: React.FC<GenChemPeriodicTableProps> = ({
                 y={cy + 13}
                 textAnchor="end"
                 fontSize={12}
-                fontWeight={700}
-                fill={theme.colors.warning}
-                fontFamily={theme.typography.fontFamily}
+                fontWeight={600}
+                fill={theme.colors.tones.warning.ink}
+                fontFamily={theme.fonts.body}
               >
                 {hl.badge}
               </text>
@@ -274,7 +274,7 @@ export const GenChemPeriodicTable: React.FC<GenChemPeriodicTableProps> = ({
           height={zoomBoxH}
           rx={14}
           fill={theme.colors.surfaceOverlay}
-          stroke={theme.colors.warning}
+          stroke={theme.colors.tones.warning.ink}
           strokeWidth={2.2}
         />
         <rect
@@ -291,9 +291,9 @@ export const GenChemPeriodicTable: React.FC<GenChemPeriodicTableProps> = ({
           x={22}
           y={33}
           fontSize={14}
-          fontWeight={700}
+          fontWeight={600}
           fill={theme.colors.accent}
-          fontFamily={theme.typography.fontFamily}
+          fontFamily={theme.fonts.body}
         >
           Z = {zoomed.z}
         </text>
@@ -302,9 +302,9 @@ export const GenChemPeriodicTable: React.FC<GenChemPeriodicTableProps> = ({
           y={74}
           textAnchor="middle"
           fontSize={34}
-          fontWeight={800}
+          fontWeight={600}
           fill={theme.colors.textPrimary}
-          fontFamily={theme.typography.fontFamily}
+          fontFamily={theme.fonts.body}
         >
           {zoomed.symbol}
         </text>
@@ -313,8 +313,8 @@ export const GenChemPeriodicTable: React.FC<GenChemPeriodicTableProps> = ({
           y={94}
           textAnchor="middle"
           fontSize={12}
-          fill={theme.colors.textMuted}
-          fontFamily={theme.typography.fontFamily}
+          fill={theme.colors.textSecondary}
+          fontFamily={theme.fonts.body}
         >
           M = {zoomed.mass}
         </text>
@@ -323,9 +323,9 @@ export const GenChemPeriodicTable: React.FC<GenChemPeriodicTableProps> = ({
           x={122}
           y={36}
           fontSize={20}
-          fontWeight={700}
+          fontWeight={600}
           fill={theme.colors.textPrimary}
-          fontFamily={theme.typography.fontFamily}
+          fontFamily={theme.fonts.body}
         >
           {zoomed.name} (Chu kỳ {zoomed.period}, Nhóm {zoomed.group})
         </text>
@@ -341,7 +341,7 @@ export const GenChemPeriodicTable: React.FC<GenChemPeriodicTableProps> = ({
           x={260}
           y={94}
           fontSize={18}
-          color={theme.colors.warning}
+          color={theme.colors.tones.warning.ink}
         />
       </g>
     </svg>

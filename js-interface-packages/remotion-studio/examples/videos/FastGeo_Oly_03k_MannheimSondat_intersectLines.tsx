@@ -36,7 +36,7 @@ export const OLY_MANNHEIM_SONDAT_DURATION_FRAMES = 240;
 
 const OlyMannheimSondatScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     const A = createPoint('A', -0.9, 2.3);
@@ -133,9 +133,9 @@ const OlyMannheimSondatScene: React.FC = () => {
             <GeoPolygon triangle={model.triABC} stroke={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={4} durationFrames={22} />
             <GeoPolygon triangle={model.triOrthic} stroke={palette[0]} strokeWidth={2.2} delayFrames={16} durationFrames={22} />
 
-            <GeoSegment from={model.A} to={model.Ha} color={theme.colors.textMuted} dashed strokeWidth={1.4} delayFrames={18} durationFrames={18} />
-            <GeoSegment from={model.B} to={model.Hb} color={theme.colors.textMuted} dashed strokeWidth={1.4} delayFrames={20} durationFrames={18} />
-            <GeoSegment from={model.C} to={model.Hc} color={theme.colors.textMuted} dashed strokeWidth={1.4} delayFrames={22} durationFrames={18} />
+            <GeoSegment from={model.A} to={model.Ha} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={18} durationFrames={18} />
+            <GeoSegment from={model.B} to={model.Hb} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={20} durationFrames={18} />
+            <GeoSegment from={model.C} to={model.Hc} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={22} durationFrames={18} />
             <GeoSegment from={model.O} to={model.A} color={palette[2]} dashed strokeWidth={1.6} delayFrames={44} durationFrames={18} />
 
             <GeoLine line={model.delta} color={palette[0]} strokeWidth={2.4} delayFrames={32} durationFrames={22} label="Δ" />
@@ -149,7 +149,7 @@ const OlyMannheimSondatScene: React.FC = () => {
             <GeoPoint at={model.Hb} label="H_b" color={palette[0]} radius={4} delayFrames={20} />
             <GeoPoint at={model.Hc} label="H_c" color={palette[0]} radius={4} delayFrames={22} />
             <GeoPoint at={model.O} label="O" color={palette[2]} radius={6} delayFrames={46} />
-            <GeoPoint at={model.H} label="H" color={theme.colors.warning} radius={6} delayFrames={26} />
+            <GeoPoint at={model.H} label="H" color={theme.colors.tones.warning.ink} radius={6} delayFrames={26} />
             <GeoPoint at={model.X} label="X" color={palette[0]} radius={5} delayFrames={32} />
             <GeoPoint at={model.Y} label="Y" color={palette[0]} radius={5} delayFrames={34} />
             <GeoPoint at={model.Z} label="Z" color={palette[0]} radius={5} delayFrames={36} />
@@ -160,9 +160,9 @@ const OlyMannheimSondatScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={21} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={104} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học Olympiad · 4.3 Định lý Sondat &amp; Mannheim (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>
+              <strong style={{color: theme.colors.tones.success.ink}}>
                 X, Y, Z ∈ Δ ({String(model.collinearXYZ)}) · OH ⊥ Δ ({String(model.perpSondat)})
               </strong>
             </div>

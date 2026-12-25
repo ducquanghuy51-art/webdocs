@@ -38,7 +38,7 @@ export function BookTheoremProofSection(props: BookTheoremProofSectionProps) {
         ) : null}
       </div>
       <details open>
-        <summary style={{ cursor: "pointer", fontWeight: 700, color: `var(--accent, ${theme.accent})`, marginBottom: 8 }}>
+        <summary style={{ cursor: "pointer", fontWeight: 700, color: theme.accent, marginBottom: 8 }}>
           {props.proofSummary ?? "Chứng minh chi tiết"}
         </summary>
         {customSteps && customSteps.length > 0 ? (
@@ -53,14 +53,14 @@ export function BookTheoremProofSection(props: BookTheoremProofSectionProps) {
           <BookEquationDerivation
             steps={SAMPLE.steps ?? []}
             style={{
-              background: `var(--code-bg, ${theme.surfaceElevated})`,
-              borderColor: `var(--line, ${theme.border})`,
+              background: theme.codeBackground,
+              borderColor: theme.border,
             }}
           />
         )}
       </details>
       {SAMPLE.conditions && SAMPLE.conditions.length > 0 ? (
-        <div style={{ fontSize: 13, color: `var(--muted, ${theme.textMuted})` }}>
+        <div style={{ fontSize: 13, color: theme.textSecondary }}>
           <BookRichMathText content={SAMPLE.conditions[0]} />
         </div>
       ) : null}

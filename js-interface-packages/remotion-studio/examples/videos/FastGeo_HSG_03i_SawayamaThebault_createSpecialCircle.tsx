@@ -37,7 +37,7 @@ export const HSG_SAWAYAMA_THEBAULT_DURATION_FRAMES = 230;
 
 const HsgSawayamaThebaultScene: React.FC = () => {
   const theme = useVideoTheme();
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
 
   const model = useMemo(() => {
     // Với △ABC, dựng D trên BC, xét hai tâm nội tiếp I1 của △ABD và I2 của △ACD.
@@ -98,7 +98,7 @@ const HsgSawayamaThebaultScene: React.FC = () => {
       left={
         <Fade inFrames={12}>
           <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa bổ đề Sawayama-Thebault bằng fastgeo">
-            <GeoCircle circle={model.circum} stroke={theme.colors.textMuted} dashed strokeWidth={1.6} delayFrames={4} durationFrames={22} label="(O)" />
+            <GeoCircle circle={model.circum} stroke={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={4} durationFrames={22} label="(O)" />
             <GeoCircle circle={model.incircle} stroke={palette[1]} strokeWidth={2.2} delayFrames={16} durationFrames={22} label="(I)" />
             <GeoPolygon triangle={model.triABC} stroke={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={8} durationFrames={22} />
             <GeoSegment from={model.A} to={model.D} color={palette[0]} strokeWidth={2.4} delayFrames={20} durationFrames={20} />
@@ -118,9 +118,9 @@ const HsgSawayamaThebaultScene: React.FC = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={22} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textMuted, fontFamily: theme.typography.fontFamily, fontSize: 16, lineHeight: 1.65}}>
+            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
               <div>Hình học HSG · 3.3 Bổ đề Sawayama–Thebault (100% fastgeo)</div>
-              <strong style={{color: theme.colors.success}}>I₁, M, I₂ thẳng hàng: {String(model.collinearI)}</strong>
+              <strong style={{color: theme.colors.tones.success.ink}}>I₁, M, I₂ thẳng hàng: {String(model.collinearI)}</strong>
             </div>
           </Fade>
         </div>

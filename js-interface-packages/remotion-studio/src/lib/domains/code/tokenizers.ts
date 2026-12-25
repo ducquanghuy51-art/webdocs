@@ -1,11 +1,12 @@
-import {LIGHT_THEME} from '@lib/core';
+import {resolveSyntaxColor, type SyntaxToken, type ThemeColors} from '@webdocs/scene-renderer/theme';
 
 export interface CodeToken {
   text: string;
   color: string;
 }
 
-export type CodeTokenizer = (line: string, mode?: 'dark' | 'light') => CodeToken[];
+/** Tách một dòng mã thành các mẩu, tô bằng vai trò màu của theme đang dùng. */
+export type CodeTokenizer = (line: string, colors: ThemeColors) => CodeToken[];
 
 export type CodeLanguage =
   | 'ts'
@@ -15,46 +16,6 @@ export type CodeLanguage =
   | 'sql'
   | 'html'
   | 'plain';
-
-export interface SyntaxPalette {
-  plain: string;
-  string: string;
-  number: string;
-  keyword: string;
-  type: string;
-  builtin: string;
-  punctuation: string;
-  comment: string;
-  tag: string;
-  attr: string;
-}
-
-export const getSyntaxPalette = (mode: 'dark' | 'light' = 'dark'): SyntaxPalette =>
-  mode === 'light'
-    ? {
-        plain: LIGHT_THEME.colors.textPrimary,
-        string: '#15803d',
-        number: '#b45309',
-        keyword: '#0369a1',
-        type: '#6d28d9',
-        builtin: '#0f766e',
-        punctuation: '#64748b',
-        comment: '#94a3b8',
-        tag: '#be123c',
-        attr: '#0369a1',
-      }
-    : {
-        plain: '#e2e8f0',
-        string: '#86efac',
-        number: '#fbbf24',
-        keyword: '#38bdf8',
-        type: '#c4b5fd',
-        builtin: '#5eead4',
-        punctuation: '#94a3b8',
-        comment: '#64748b',
-        tag: '#fb7185',
-        attr: '#7dd3fc',
-      };
 
 const JS_TS_KEYWORDS = new Set([
   'import', 'from', 'export', 'default', 'const', 'let', 'var', 'return',
@@ -118,31 +79,31 @@ const SQL_BUILTINS = new Set([
 /**
  * Scanner for JS / TS properly handling strings containing "//" and inline /* ... *\/ comments.
  */
-export const tokenizeJsTs: CodeTokenizer = (line, mode = 'dark') => {
-  const pal = getSyntaxPalette(mode);
+export const tokenizeJsTs: CodeTokenizer = (line, colors) => {
+  const colorOf = (token: SyntaxToken) => resolveSyntaxColor(colors, token);
   const tokens: CodeToken[] = [];
   const regex =
     /(\/\/.*$|\/\*.*?\*\/|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`|\b\d+(?:\.\d+)?\b|\b[A-Za-z_$][\w$]*\b|[^\s\w$'"]+|\s+)/g;
   let match: RegExpExecArray | null = regex.exec(line);
   while (match !== null) {
     const val = match[0];
-    let color = pal.plain;
+    let color = colorOf('plain');
     if (val.startsWith('//') || val.startsWith('/*')) {
-      color = pal.comment;
+      color = colorOf('comment');
     } else if (
       val.startsWith("'") ||
       val.startsWith('"') ||
       val.startsWith('`')
     ) {
-      color = pal.string;
+      color = colorOf('string');
     } else if (/^\d/.test(val)) {
-      color = pal.number;
+      color = colorOf('number');
     } else if (JS_TS_KEYWORDS.has(val)) {
-      color = pal.keyword;
+      color = colorOf('keyword');
     } else if (JS_TS_TYPES.has(val) || /^[A-Z]/.test(val)) {
-      color = pal.type;
+      color = colorOf('type');
     } else if (/^[=<>+\-*/{}()[\],.;:!&|?]+$/.test(val)) {
-      color = pal.punctuation;
+      color = colorOf('punctuation');
     }
     tokens.push({text: val, color});
     match = regex.exec(line);
@@ -153,35 +114,35 @@ export const tokenizeJsTs: CodeTokenizer = (line, mode = 'dark') => {
 /**
  * Tokenizer for Python (# comments, f-strings, triple quotes, Python keywords & builtins).
  */
-export const tokenizePython: CodeTokenizer = (line, mode = 'dark') => {
-  const pal = getSyntaxPalette(mode);
+export const tokenizePython: CodeTokenizer = (line, colors) => {
+  const colorOf = (token: SyntaxToken) => resolveSyntaxColor(colors, token);
   const tokens: CodeToken[] = [];
   const regex =
     /(#.*$|f?"""[\s\S]*?"""|f?'''[\s\S]*?'''|[frbuFRBU]?'(?:\\.|[^'\\])*'|[frbuFRBU]?"(?:\\.|[^"\\])*"|@\w+|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b|[^\s\w'"]+|\s+)/g;
   let match: RegExpExecArray | null = regex.exec(line);
   while (match !== null) {
     const val = match[0];
-    let color = pal.plain;
+    let color = colorOf('plain');
     if (val.startsWith('#')) {
-      color = pal.comment;
+      color = colorOf('comment');
     } else if (
       val.startsWith("'") ||
       val.startsWith('"') ||
       /^[frbuFRBU]+['"]/.test(val)
     ) {
-      color = pal.string;
+      color = colorOf('string');
     } else if (val.startsWith('@')) {
-      color = pal.type;
+      color = colorOf('type');
     } else if (/^\d/.test(val)) {
-      color = pal.number;
+      color = colorOf('number');
     } else if (PYTHON_KEYWORDS.has(val)) {
-      color = pal.keyword;
+      color = colorOf('keyword');
     } else if (PYTHON_BUILTINS.has(val)) {
-      color = pal.builtin;
+      color = colorOf('function');
     } else if (/^[A-Z]/.test(val)) {
-      color = pal.type;
+      color = colorOf('type');
     } else if (/^[=<>+\-*/{}()[\],.;:%!&|^~]+$/.test(val)) {
-      color = pal.punctuation;
+      color = colorOf('punctuation');
     }
     tokens.push({text: val, color});
     match = regex.exec(line);
@@ -192,33 +153,33 @@ export const tokenizePython: CodeTokenizer = (line, mode = 'dark') => {
 /**
  * Tokenizer for C / C++ (#include preprocessor directives, std types, // and /* *\/ comments).
  */
-export const tokenizeCpp: CodeTokenizer = (line, mode = 'dark') => {
-  const pal = getSyntaxPalette(mode);
+export const tokenizeCpp: CodeTokenizer = (line, colors) => {
+  const colorOf = (token: SyntaxToken) => resolveSyntaxColor(colors, token);
   const tokens: CodeToken[] = [];
   const regex =
     /(\/\/.*$|\/\*.*?\*\/|^\s*#\s*(?:include|define|ifdef|ifndef|endif|pragma)\b|<[A-Za-z0-9_./+]+>|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|\b\d+(?:\.\d+)?(?:LL|ll|ULL|ull|f|F)?\b|\b[A-Za-z_]\w*\b|[^\s\w'"]+|\s+)/g;
   let match: RegExpExecArray | null = regex.exec(line);
   while (match !== null) {
     const val = match[0];
-    let color = pal.plain;
+    let color = colorOf('plain');
     if (val.startsWith('//') || val.startsWith('/*')) {
-      color = pal.comment;
+      color = colorOf('comment');
     } else if (val.trimStart().startsWith('#')) {
-      color = pal.tag;
+      color = colorOf('keyword');
     } else if (
       (val.startsWith('<') && val.endsWith('>') && val.length > 2) ||
       val.startsWith("'") ||
       val.startsWith('"')
     ) {
-      color = pal.string;
+      color = colorOf('string');
     } else if (/^\d/.test(val)) {
-      color = pal.number;
+      color = colorOf('number');
     } else if (CPP_KEYWORDS.has(val)) {
-      color = pal.keyword;
+      color = colorOf('keyword');
     } else if (CPP_STD_TYPES.has(val) || /^[A-Z]/.test(val)) {
-      color = pal.type;
+      color = colorOf('type');
     } else if (/^[=<>+\-*/{}()[\],.;:&|!~^%]+$/.test(val)) {
-      color = pal.punctuation;
+      color = colorOf('punctuation');
     }
     tokens.push({text: val, color});
     match = regex.exec(line);
@@ -229,28 +190,28 @@ export const tokenizeCpp: CodeTokenizer = (line, mode = 'dark') => {
 /**
  * Case-insensitive SQL tokenizer (-- comments, /* *\/ comments, keywords, functions, strings).
  */
-export const tokenizeSql: CodeTokenizer = (line, mode = 'dark') => {
-  const pal = getSyntaxPalette(mode);
+export const tokenizeSql: CodeTokenizer = (line, colors) => {
+  const colorOf = (token: SyntaxToken) => resolveSyntaxColor(colors, token);
   const tokens: CodeToken[] = [];
   const regex =
     /(--.*$|\/\*.*?\*\/|'(?:''|[^'])*'|"(?:\\.|[^"\\])*"|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b|[^\s\w'"]+|\s+)/g;
   let match: RegExpExecArray | null = regex.exec(line);
   while (match !== null) {
     const val = match[0];
-    let color = pal.plain;
+    let color = colorOf('plain');
     const upper = val.toUpperCase();
     if (val.startsWith('--') || val.startsWith('/*')) {
-      color = pal.comment;
+      color = colorOf('comment');
     } else if (val.startsWith("'") || val.startsWith('"')) {
-      color = pal.string;
+      color = colorOf('string');
     } else if (/^\d/.test(val)) {
-      color = pal.number;
+      color = colorOf('number');
     } else if (SQL_KEYWORDS.has(upper)) {
-      color = pal.keyword;
+      color = colorOf('keyword');
     } else if (SQL_BUILTINS.has(upper)) {
-      color = pal.builtin;
+      color = colorOf('function');
     } else if (/^[=<>+\-*/(),.;*!]+$/.test(val)) {
-      color = pal.punctuation;
+      color = colorOf('punctuation');
     }
     tokens.push({text: val, color});
     match = regex.exec(line);
@@ -261,25 +222,25 @@ export const tokenizeSql: CodeTokenizer = (line, mode = 'dark') => {
 /**
  * Tokenizer for HTML / XML markup (comments, tags, attributes, string values).
  */
-export const tokenizeHtml: CodeTokenizer = (line, mode = 'dark') => {
-  const pal = getSyntaxPalette(mode);
+export const tokenizeHtml: CodeTokenizer = (line, colors) => {
+  const colorOf = (token: SyntaxToken) => resolveSyntaxColor(colors, token);
   const tokens: CodeToken[] = [];
   const regex =
     /(<!--.*?-->|<\/?[A-Za-z][A-Za-z0-9:-]*|\/>|>|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|\b[A-Za-z_:][A-Za-z0-9_.:-]*(?=\s*=)|\s+|[^\s<>'"]+)/g;
   let match: RegExpExecArray | null = regex.exec(line);
   while (match !== null) {
     const val = match[0];
-    let color = pal.plain;
+    let color = colorOf('plain');
     if (val.startsWith('<!--')) {
-      color = pal.comment;
+      color = colorOf('comment');
     } else if (val.startsWith('<') || val === '>' || val === '/>') {
-      color = pal.tag;
+      color = colorOf('keyword');
     } else if (val.startsWith("'") || val.startsWith('"')) {
-      color = pal.string;
+      color = colorOf('string');
     } else if (/^[A-Za-z_:]/.test(val) && line[match.index + val.length] === '=') {
-      color = pal.attr;
+      color = colorOf('type');
     } else if (val === '=') {
-      color = pal.punctuation;
+      color = colorOf('punctuation');
     }
     tokens.push({text: val, color});
     match = regex.exec(line);
@@ -287,9 +248,9 @@ export const tokenizeHtml: CodeTokenizer = (line, mode = 'dark') => {
   return tokens;
 };
 
-export const tokenizePlain: CodeTokenizer = (line, mode = 'dark') => {
+export const tokenizePlain: CodeTokenizer = (line, colors) => {
   if (!line) return [];
-  return [{text: line, color: getSyntaxPalette(mode).plain}];
+  return [{text: line, color: resolveSyntaxColor(colors, 'plain')}];
 };
 
 export const getTokenizerForLanguage = (language?: CodeLanguage): CodeTokenizer => {
@@ -351,15 +312,15 @@ export const inferCodeLanguage = (
 };
 
 /**
- * Deterministic lightweight tokenizer returning static inline token colors.
- * Defaults to JS/TS when language is omitted, preserving full backward compatibility.
+ * Deterministic lightweight tokenizer coloring tokens from the active theme.
+ * Defaults to JS/TS when language is omitted.
  */
 export const tokenizeCodeLine = (
   line: string,
-  mode: 'dark' | 'light' = 'dark',
+  colors: ThemeColors,
   language: CodeLanguage = 'ts'
 ): CodeToken[] => {
-  return getTokenizerForLanguage(language)(line, mode);
+  return getTokenizerForLanguage(language)(line, colors);
 };
 
 /**

@@ -13,20 +13,21 @@ export const DOMAIN_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
     xValues: ['-∞', '1', '3', '+∞'],
     rows: [
       { label: 'x - 1', signs: ['-', '0', '+', '+', '+'] },
-      { label: 'f(x)', signs: ['+', '0', '-', '0', '+'] },
+      { label: 'x - 3', signs: ['-', '-', '-', '0', '+'] },
+      { label: 'f(x)', signs: ['+', '0', '-', '0', '+'], role: 'result' },
     ],
   },
   NumberLineView: {
     min: -5,
     max: 5,
-    intervals: [{ start: -2, end: 3, startInclusive: true, endInclusive: false, label: '[-2, 3)' }],
+    intervals: [{ start: -2, end: 3, startInclusive: true, endInclusive: false, label: '[-2; 3)' }],
   },
   CoordinatePlaneView: {
     xMin: -3,
     xMax: 3,
     yMin: -1,
     yMax: 5,
-    curves: [{ label: 'y = x²', points: [{ x: -2, y: 4 }, { x: 0, y: 0 }, { x: 2, y: 4 }] }],
+    curves: [{ kind: 'curve', label: 'y = x²', expression: 'x^2' }],
   },
   GeometryCanvasView: {
     points: [
@@ -191,26 +192,20 @@ export const DOMAIN_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
   MoleculeDiagramView: {
     atoms: [
       { id: 'O', element: 'O', x: 240, y: 110 },
-      { id: 'H1', element: 'H', x: 170, y: 170 },
-      { id: 'H2', element: 'H', x: 310, y: 170 },
+      { id: 'H1', element: 'H', x: 157, y: 174.25 },
+      { id: 'H2', element: 'H', x: 323, y: 174.25 },
     ],
     bonds: [{ from: 'O', to: 'H1', order: 1 }, { from: 'O', to: 'H2', order: 1 }],
   },
   TitrationBenchView: {
-    points: [
-      { volumeMl: 0, ph: 1.0 },
-      { volumeMl: 12.5, ph: 2.2 },
-      { volumeMl: 25.0, ph: 7.0 },
-      { volumeMl: 35.0, ph: 12.0 },
-    ],
-    equivalencePoint: { volumeMl: 25.0, ph: 7.0 },
+    setup: { kind: 'strong-acid-strong-base', analyteVolumeMl: 25, analyteConcentrationM: 0.1, titrantConcentrationM: 0.1 },
   },
-  ElectrochemicalCellView: { anodeLabel: 'Zn | Zn²⁺', cathodeLabel: 'Cu²⁺ | Cu', cellPotentialV: 1.1 },
+  ElectrochemicalCellView: { anodeLabel: 'Zn | Zn²⁺', cathodeLabel: 'Cu²⁺ | Cu', anodePotentialV: -0.76, cathodePotentialV: 0.34 },
   PhaseDiagramPTView: {
     substance: 'H₂O',
     triplePoint: { t: 0.35, p: 0.2 },
     criticalPoint: { t: 0.85, p: 0.75 },
-    state: { t: 0.6, p: 0.5, label: 'Lỏng' },
+    state: { t: 0.6, p: 0.5, label: 'A' },
   },
   ReactionKineticsPlotView: {
     order: 1,

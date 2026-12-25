@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookTraceTableProps = Omit<BaseTraceTableViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookTraceTable: FC<BookTraceTableProps> = ({ bookTheme, ...rest }) => {
-  return <BaseTraceTableView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseTraceTableView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

@@ -58,21 +58,21 @@ export const GraphDisjointSetView: React.FC<GraphDisjointSetViewProps> = ({
         flexDirection: 'column',
         gap: 12,
         padding: 18,
-        borderRadius: theme.layout.radiusLg,
+        borderRadius: theme.radius.lg,
         backgroundColor: toRgba(theme.colors.surfaceElevated, 0.92),
         border: `1.5px solid ${toRgba(theme.colors.border, 0.85)}`,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         color: theme.colors.textPrimary,
         opacity: progress,
         ...style,
       }}
     >
-      <div style={{fontSize: 16, fontWeight: 700}}>{title}</div>
+      <div style={{fontFamily: theme.fonts.display, fontSize: 16, fontWeight: theme.fonts.displayWeight}}>{title}</div>
       <div style={{display: 'flex', flexWrap: 'wrap', gap: 12}}>
         {groups.map((grp, idx) => {
           const tone =
             grp.color ??
-            theme.colors.seriesPalette[idx % theme.colors.seriesPalette.length];
+            theme.colors.series[idx % theme.colors.series.length];
           return (
             <div
               key={`${grp.root}-${idx}`}
@@ -81,7 +81,7 @@ export const GraphDisjointSetView: React.FC<GraphDisjointSetViewProps> = ({
                 flexDirection: 'column',
                 gap: 8,
                 padding: '10px 14px',
-                borderRadius: theme.layout.radiusMd,
+                borderRadius: theme.radius.md,
                 backgroundColor: toRgba(tone, 0.1),
                 border: `1.5px solid ${toRgba(tone, 0.45)}`,
               }}
@@ -89,9 +89,9 @@ export const GraphDisjointSetView: React.FC<GraphDisjointSetViewProps> = ({
               <div
                 style={{
                   fontSize: 14,
-                  fontFamily: theme.typography.monoFamily,
+                  fontFamily: theme.fonts.mono,
                   color: tone,
-                  fontWeight: 700,
+                  fontWeight: 600,
                 }}
               >
                 root: {grp.root}
@@ -108,13 +108,13 @@ export const GraphDisjointSetView: React.FC<GraphDisjointSetViewProps> = ({
                         fontSize: 15,
                         fontWeight: 600,
                         backgroundColor: isHit
-                          ? toRgba(theme.colors.warning, 0.25)
+                          ? toRgba(theme.colors.tones.warning.ink, 0.25)
                           : toRgba(theme.colors.background, 0.75),
                         color: isHit
-                          ? theme.colors.warning
+                          ? theme.colors.tones.warning.ink
                           : theme.colors.textPrimary,
                         border: `1.5px solid ${
-                          isHit ? theme.colors.warning : toRgba(tone, 0.4)
+                          isHit ? theme.colors.tones.warning.ink : toRgba(tone, 0.4)
                         }`,
                       }}
                     >

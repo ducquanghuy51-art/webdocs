@@ -52,7 +52,7 @@ Theo quy tắc DAG bắt buộc trong [`README.md`](./README.md), `@lib/physics`
 
 ### 3.2. Chuẩn hóa Typography & Nhãn Vật lý
 - Toàn bộ ký hiệu đại lượng, đơn vị có chỉ số/phân số (`m/s^2`, `\vec{P}_x`, `\Delta \ell_0`, `\Omega`, `\mu\text{F}`) render qua `<SvgLatex halo />` của `@lib/core` để không bị lưới cắt ngang.
-- Các chữ giải thích tiếng Việt dài (như `"Vị trí cân bằng"`, `"Quá trình đẳng nhiệt"`, `"Nút sóng"`) render bằng `<text>` SVG hoặc HTML sử dụng `theme.typography.fontFamily` + `theme.typography.bodySize` (đã khắc phục ở `typography-review.md`).
+- Các chữ giải thích tiếng Việt dài (như `"Vị trí cân bằng"`, `"Quá trình đẳng nhiệt"`, `"Nút sóng"`) render bằng `<text>` SVG hoặc HTML sử dụng `theme.fonts.body` + `theme.textSizes.body` (đã khắc phục ở `typography-review.md`).
 
 ### 3.3. Cấu trúc đề xuất trong `src/libs/physics/`
 > **Lưu ý kiến trúc repo:** File component vẫn giữ phẳng trong `src/libs/physics/<ComponentName>.tsx` và export tập trung tại `src/libs/physics/index.ts` để tương thích bộ test kiểm tra DAG và cấu trúc build `scripts/build-libs.mjs` (hoặc cập nhật test scanner nếu tổ chức thư mục con).

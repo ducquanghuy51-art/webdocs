@@ -3,11 +3,10 @@ import type {
   PrimitiveCategory,
   PrimitiveOrigin,
   PrimitiveRegistryEntry,
-  ResolvedPrimitiveSurface,
 } from '../../../lib/primitives/shared/types';
+import type { CanonicalThemeId } from '@webdocs/scene-renderer/theme';
 
 export type PrimitiveOriginFilter = 'all' | PrimitiveOrigin;
-export type PrimitiveSurfaceFilter = 'all' | ResolvedPrimitiveSurface;
 export type StudioStageMode = 'single' | 'trio' | 'sandbox';
 export type StudioDatasetPresetId = 'ml-eval' | 'systems' | 'math';
 export type CompositionSandboxId =
@@ -19,7 +18,6 @@ export type CompositionSandboxId =
 export interface PrimitiveFilterCriteria {
   category: 'all' | PrimitiveCategory;
   origin: PrimitiveOriginFilter;
-  surface: PrimitiveSurfaceFilter;
   query: string;
 }
 
@@ -73,7 +71,7 @@ export interface CompositionSandboxMeta {
   id: CompositionSandboxId;
   label: string;
   shortLabel: string;
-  recommendedSurface: ResolvedPrimitiveSurface;
+  recommendedTheme: CanonicalThemeId;
   description: string;
   primitiveNames: string[];
   totalSteps: number;
@@ -84,7 +82,7 @@ export const COMPOSITION_SANDBOX_PRESETS: CompositionSandboxMeta[] = [
     id: 'math-lecture',
     label: 'Bài giảng Toán học',
     shortLabel: 'Bài giảng Toán',
-    recommendedSurface: 'editorial',
+    recommendedTheme: 'editorial',
     description: 'EditorialTheoremCard + SumiInkAnnotation + MarginaliaLayout + LineAreaChart',
     primitiveNames: ['EditorialTheoremCard', 'SumiInkAnnotation', 'MarginaliaLayout', 'LineAreaChart'],
     totalSteps: 3,
@@ -93,7 +91,7 @@ export const COMPOSITION_SANDBOX_PRESETS: CompositionSandboxMeta[] = [
     id: 'product-keynote',
     label: 'Báo cáo Sản phẩm',
     shortLabel: 'Báo cáo Sản phẩm',
-    recommendedSurface: 'kinetic',
+    recommendedTheme: 'modern',
     description: 'BentoShowcaseGrid + KpiMetricTile + DonutGaugeRing + LiquidGlassPanel',
     primitiveNames: ['BentoShowcaseGrid', 'KpiMetricTile', 'DonutGaugeRing', 'LiquidGlassPanel'],
     totalSteps: 3,
@@ -102,7 +100,7 @@ export const COMPOSITION_SANDBOX_PRESETS: CompositionSandboxMeta[] = [
     id: 'system-architecture',
     label: 'Kiến trúc Hệ thống',
     shortLabel: 'Kiến trúc Hệ thống',
-    recommendedSurface: 'blueprint',
+    recommendedTheme: 'blueprint',
     description: 'BlueprintSpecSheet + ArchitectureNodeCanvas + TerminalBlock',
     primitiveNames: ['BlueprintSpecSheet', 'ArchitectureNodeCanvas', 'TerminalBlock'],
     totalSteps: 4,
@@ -111,7 +109,7 @@ export const COMPOSITION_SANDBOX_PRESETS: CompositionSandboxMeta[] = [
     id: 'algorithm-eval',
     label: 'Đánh giá Thuật toán',
     shortLabel: 'Đánh giá Thuật toán',
-    recommendedSurface: 'editorial',
+    recommendedTheme: 'editorial',
     description: 'CodeBlock + ProgressBenchmarkBar + DataTableBlock',
     primitiveNames: ['CodeBlock', 'ProgressBenchmarkBar', 'DataTableBlock'],
     totalSteps: 4,
@@ -146,21 +144,12 @@ export function filterPrimitives(
   return entries.filter((entry) => {
     if (criteria.category !== 'all' && entry.category !== criteria.category) return false;
     if (criteria.origin !== 'all' && entry.origin !== criteria.origin) return false;
-    if (criteria.surface !== 'all' && !entry.recommendedSurfaces.includes(criteria.surface)) {
-      return false;
-    }
     if (!normalizedQuery) return true;
     const haystack = normalizeSearchText(
       [entry.id, entry.componentName, entry.title, entry.summary, entry.category, entry.origin, ...entry.tags].join(' '),
     );
     return haystack.includes(normalizedQuery);
   });
-}
-
-export function resolveRecommendedSurface(
-  entry: PrimitiveRegistryEntry<any>,
-): ResolvedPrimitiveSurface {
-  return entry.recommendedSurfaces[0] ?? 'editorial';
 }
 
 export function resolvePrimitiveStepCount(

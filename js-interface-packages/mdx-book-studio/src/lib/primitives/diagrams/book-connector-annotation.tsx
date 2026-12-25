@@ -34,11 +34,11 @@ export function BookConnectorAnnotation({
       <path
         d={`M ${from.x} ${from.y} L ${midX} ${to.y} L ${to.x} ${to.y}`}
         fill="none"
-        stroke="var(--book-accent, #1d4ed8)"
+        stroke="var(--theme-accent)"
         strokeWidth={1.75}
       />
-      <circle cx={from.x} cy={from.y} r={4} fill="var(--book-accent, #1d4ed8)" />
-      <text x={to.x + 8} y={to.y + 5} fill="var(--book-text, #1c1917)" fontSize={14} fontWeight={700}>
+      <circle cx={from.x} cy={from.y} r={4} fill="var(--theme-accent)" />
+      <text x={to.x + 8} y={to.y + 5} fill="var(--theme-text-primary)" fontSize={14} fontWeight={700}>
         {label.normalize("NFC")}
       </text>
     </svg>

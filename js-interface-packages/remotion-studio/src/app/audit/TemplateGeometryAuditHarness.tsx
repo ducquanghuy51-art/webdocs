@@ -1,7 +1,6 @@
 import React from 'react';
-import { StaticFrameProvider } from '@lib/core';
+import { StaticFrameProvider, VideoThemeProvider } from '@lib/core';
 import {
-  CanonicalVideoThemeProvider,
   VIDEO_TEMPLATE_REGISTRY,
   type CanonicalThemeId,
 } from '@lib/video';
@@ -63,9 +62,9 @@ export const TemplateGeometryAuditHarness: React.FC = () => {
               width={w}
               height={h}
             >
-              <CanonicalVideoThemeProvider theme={themeId}>
+              <VideoThemeProvider theme={themeId}>
                 <SceneComponent />
-              </CanonicalVideoThemeProvider>
+              </VideoThemeProvider>
             </StaticFrameProvider>
           </div>
         );

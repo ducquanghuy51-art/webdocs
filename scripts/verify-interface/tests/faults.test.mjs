@@ -64,7 +64,7 @@ const FAULTS = [
     replace(code.rel(file), /latexMode = 'svg-foreign-object'/, "latexMode = 'text'");
   } },
   { name: 'sách mất theme bảng phấn', check: 'theme', expect: /schema\/document\.ts.*thiếu chalkboard/, plant: () => replace(home('mdx-book-studio', 'BOOK_THEMES'), /(BOOK_THEMES = \[[^\]]*), "chalkboard"/, '$1') },
-  { name: 'thẻ JSX của khung template bị đổi thành mã khác', check: 'shell', expect: /StudioTemplateWorkbench\.tsx.*Preview · MDX · JSX/, plant: () => replace(`${PACKAGES}/studio-shell/src/components/StudioTemplateWorkbench.tsx`, /^(\s+)JSX$/m, '$1Mã') },
+  { name: 'thẻ JSX của khung template bị đổi thành mã khác', check: 'shell', expect: /StudioTemplateWorkbench\.tsx.*Preview · MDX · JSX/, plant: () => replace(`${PACKAGES}/studio-shell/src/components/StudioViews.tsx`, /label: 'JSX'/, "label: 'Mã'") },
   { name: 'màu viết cứng mới trong component', check: 'theme', expect: /SlideHistogram\.tsx.*#123abc/, plant: () => add(lib('slidekit-studio', 'domains/charts/SlideHistogram.tsx'), "\nexport const paint = { fill: '#123abc' };\n") },
   { name: 'màu lạ trong tệp ghi là tệp sinh', check: 'theme', expect: /generated\.css.*#abcdef/, plant: () => add(lib('mdx-book-studio', 'core/tokens/generated.css'), '/* Sinh từ nguồn. Không sửa tay. */\n:root { --a: #0a1628; --b: #11223d; --c: #f8fafc; --d: #abcdef; }\n') },
   { name: 'thư viện import ngược mã ứng dụng', check: 'imports', expect: /SlideLineChart\.tsx.*domains → app/, plant: () => add(lib('slidekit-studio', 'domains/charts/SlideLineChart.tsx'), "\nimport type {} from '../../../app/CatalogApp';\n") },

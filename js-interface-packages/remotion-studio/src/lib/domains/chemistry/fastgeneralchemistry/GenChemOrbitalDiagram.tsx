@@ -108,7 +108,7 @@ export const GenChemOrbitalDiagram: React.FC<GenChemOrbitalDiagramProps> = ({
 
   const renderAoShape = () => {
     const plusCol = theme.colors.accent;
-    const minusCol = theme.colors.warning;
+    const minusCol = theme.colors.tones.warning.ink;
     const axisLen = 128;
 
     return (
@@ -117,9 +117,9 @@ export const GenChemOrbitalDiagram: React.FC<GenChemOrbitalDiagramProps> = ({
         <line x1={-axisLen * 0.75} y1={axisLen * 0.45} x2={axisLen * 0.75} y2={-axisLen * 0.45} stroke={theme.colors.border} strokeWidth={1.8} />
         <line x1={-axisLen} y1={0} x2={axisLen} y2={0} stroke={theme.colors.border} strokeWidth={1.8} />
         <line x1={0} y1={axisLen} x2={0} y2={-axisLen} stroke={theme.colors.border} strokeWidth={1.8} />
-        <SvgLatex latex="z" x={12} y={-axisLen + 4} fontSize={18} color={theme.colors.textMuted} halo />
-        <SvgLatex latex="y" x={axisLen + 10} y={-8} fontSize={18} color={theme.colors.textMuted} halo />
-        <SvgLatex latex="x" x={-axisLen * 0.75 - 12} y={axisLen * 0.45 + 14} fontSize={18} color={theme.colors.textMuted} halo />
+        <SvgLatex latex="z" x={12} y={-axisLen + 4} fontSize={18} color={theme.colors.textSecondary} halo />
+        <SvgLatex latex="y" x={axisLen + 10} y={-8} fontSize={18} color={theme.colors.textSecondary} halo />
+        <SvgLatex latex="x" x={-axisLen * 0.75 - 12} y={axisLen * 0.45 + 14} fontSize={18} color={theme.colors.textSecondary} halo />
 
         <g transform={`scale(${shapeScale.toFixed(3)})`}>
           {aoShape === 's' && (
@@ -224,7 +224,7 @@ export const GenChemOrbitalDiagram: React.FC<GenChemOrbitalDiagramProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -303,7 +303,7 @@ export const GenChemOrbitalDiagram: React.FC<GenChemOrbitalDiagramProps> = ({
                           bx + (state === 'paired' ? boxSize * 0.66 : boxSize * 0.5),
                           by + boxSize / 2,
                           'down',
-                          theme.colors.warning,
+                          theme.colors.tones.warning.ink,
                           spinDownProg
                         )}
                     </g>
@@ -336,10 +336,10 @@ export const GenChemOrbitalDiagram: React.FC<GenChemOrbitalDiagramProps> = ({
                 x={210}
                 y={32}
                 textAnchor="middle"
-                fill={theme.colors.success}
+                fill={theme.colors.tones.success.ink}
                 fontSize={18}
                 fontWeight={600}
-                fontFamily={theme.typography.fontFamily}
+                fontFamily={theme.fonts.body}
               >
                 Hund & Pauli: Phân bố đều spin cùng chiều trước khi ghép đôi
               </text>

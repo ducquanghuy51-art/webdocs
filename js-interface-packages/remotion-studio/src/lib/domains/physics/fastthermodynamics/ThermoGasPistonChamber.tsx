@@ -119,7 +119,7 @@ export const ThermoGasPistonChamber: React.FC<ThermoGasPistonChamberProps> = ({
 
   // Subtle thermal background tint from cool blue (< 280 K) to warm orange (> 450 K)
   const warmth = Math.max(0, Math.min(1, (tempK - 260) / 340));
-  const gasTint = warmth > 0.55 ? theme.colors.danger : warmth > 0.3 ? theme.colors.warning : theme.colors.accent;
+  const gasTint = warmth > 0.55 ? theme.colors.tones.danger.ink : warmth > 0.3 ? theme.colors.tones.warning.ink : theme.colors.accent;
 
   const content = (
     <g transform={stageCtx ? `translate(${x}, ${y})` : undefined} style={stageCtx ? style : undefined}>
@@ -136,7 +136,7 @@ export const ThermoGasPistonChamber: React.FC<ThermoGasPistonChamberProps> = ({
             y1={0}
             x2={0}
             y2={10}
-            stroke={theme.colors.textMuted}
+            stroke={theme.colors.textSecondary}
             strokeWidth={1.6}
             strokeOpacity={0.5}
           />
@@ -163,7 +163,7 @@ export const ThermoGasPistonChamber: React.FC<ThermoGasPistonChamberProps> = ({
             cx={px}
             cy={py}
             r={molR}
-            fill={m.hot ? theme.colors.warning : theme.colors.accent}
+            fill={m.hot ? theme.colors.tones.warning.ink : theme.colors.accent}
             fillOpacity={0.92}
           />
         );
@@ -227,7 +227,7 @@ export const ThermoGasPistonChamber: React.FC<ThermoGasPistonChamberProps> = ({
         y={chamberTop - 68}
         width={24}
         height={Math.max(12, pistonBottomY - pistonThickness - (chamberTop - 68))}
-        fill={theme.colors.textMuted}
+        fill={theme.colors.textSecondary}
         fillOpacity={0.65}
         stroke={theme.colors.textSecondary}
         strokeWidth={2}
@@ -248,7 +248,7 @@ export const ThermoGasPistonChamber: React.FC<ThermoGasPistonChamberProps> = ({
             const hx = chamberLeft + chamberInnerW / 2 + dx;
             const yBase = chamberBottom + (thermalWall === 'adiabatic' ? wallW + 16 : 16);
             const isHeating = heatFlux === 'heating';
-            const arrowColor = isHeating ? theme.colors.danger : theme.colors.accent;
+            const arrowColor = isHeating ? theme.colors.tones.danger.ink : theme.colors.accent;
             const y1 = isHeating ? yBase + 34 : yBase;
             const y2 = isHeating ? yBase : yBase + 34;
             return (
@@ -278,7 +278,7 @@ export const ThermoGasPistonChamber: React.FC<ThermoGasPistonChamberProps> = ({
             x={chamberLeft + chamberInnerW / 2}
             y={chamberBottom + 74}
             fontSize={21}
-            color={heatFlux === 'heating' ? theme.colors.danger : theme.colors.accent}
+            color={heatFlux === 'heating' ? theme.colors.tones.danger.ink : theme.colors.accent}
           />
         </g>
       )}
@@ -303,7 +303,7 @@ export const ThermoGasPistonChamber: React.FC<ThermoGasPistonChamberProps> = ({
             fill={theme.colors.textSecondary}
             fontSize={18}
             fontWeight={600}
-            fontFamily={theme.typography.fontFamily}
+            fontFamily={theme.fonts.body}
           >
             Trạng thái khí lý tưởng
           </text>
@@ -321,7 +321,7 @@ export const ThermoGasPistonChamber: React.FC<ThermoGasPistonChamberProps> = ({
             x={140}
             y={86}
             fontSize={23}
-            color={theme.colors.danger}
+            color={theme.colors.tones.danger.ink}
           />
           <SvgLatex
             latex={`V = ${(volume * 10).toFixed(2)}\\,\\text{lít}`}
@@ -335,7 +335,7 @@ export const ThermoGasPistonChamber: React.FC<ThermoGasPistonChamberProps> = ({
             x={140}
             y={186}
             fontSize={23}
-            color={theme.colors.warning}
+            color={theme.colors.tones.warning.ink}
           />
         </g>
       )}
@@ -356,7 +356,7 @@ export const ThermoGasPistonChamber: React.FC<ThermoGasPistonChamberProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >

@@ -1,57 +1,50 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import type { CanonicalThemeId } from "@webdocs/scene-renderer";
 
 import { BOOK_THEMES, type BookDocument, type BookThemeId } from "../../../schema/document.ts";
-import { buildBookThemeCssVars } from "../../core/tokens/index.ts";
+import { BOOK_THEME_TOKENS, DEFAULT_READING_MODE, type ReadingMode } from "../../core/tokens/index.ts";
 import { BookStyleProvider } from "../../core/runtime/book-style-context.tsx";
-import type { ClassicThemeId } from "./editorial/theme-root.tsx";
-import { BOOK_EDITORIAL_THEME, type BookCanonicalThemeSpec } from "./editorial/editorial.ts";
-import { BOOK_MODERN_THEME } from "./modern/modern.ts";
-import { BOOK_BLUEPRINT_THEME } from "./blueprint/blueprint.ts";
-import { BOOK_CHALKBOARD_THEME } from "./chalkboard/chalkboard.ts";
+import { ReadingModeProvider } from "../../core/runtime/reading-mode-context.tsx";
 
-export const CANONICAL_THEME_IDS: readonly CanonicalThemeId[] = [
-  "editorial",
-  "modern",
-  "blueprint",
-  "chalkboard",
-] as const;
+export const CANONICAL_THEME_IDS = BOOK_THEMES;
+export type CanonicalThemeId = BookThemeId;
 
-export const BOOK_CANONICAL_THEMES: Record<CanonicalThemeId, BookCanonicalThemeSpec> = {
-  editorial: BOOK_EDITORIAL_THEME,
-  modern: BOOK_MODERN_THEME,
-  blueprint: BOOK_BLUEPRINT_THEME,
-  chalkboard: BOOK_CHALKBOARD_THEME,
+/** Theme của vùng đang vẽ. Màu và phông là tham chiếu biến CSS, đổi theo kiểu đọc. */
+export type BookCanonicalThemeSpec = { readonly id: CanonicalThemeId } & typeof BOOK_THEME_TOKENS;
+
+const specOf = (id: CanonicalThemeId): BookCanonicalThemeSpec => ({ id, ...BOOK_THEME_TOKENS });
+
+export const BOOK_CANONICAL_THEMES: Readonly<Record<CanonicalThemeId, BookCanonicalThemeSpec>> = {
+  editorial: specOf("editorial"),
+  modern: specOf("modern"),
+  blueprint: specOf("blueprint"),
+  chalkboard: specOf("chalkboard"),
 };
 
-export function resolveBookTheme(
-  input?: CanonicalThemeId | BookThemeId | string,
-): BookCanonicalThemeSpec {
-  if (input && input in BOOK_CANONICAL_THEMES) {
-    return BOOK_CANONICAL_THEMES[input as CanonicalThemeId];
-  }
-  return BOOK_EDITORIAL_THEME;
+/** Mã lạ (dữ liệu do bản mới hơn tạo ra) dùng Editorial để bài vẫn đọc được; `book.yaml` sai thì build đã báo lỗi. */
+export function resolveBookTheme(input?: string): BookCanonicalThemeSpec {
+  return BOOK_CANONICAL_THEMES[BOOK_THEMES.find((id) => id === input) ?? "editorial"];
 }
 
-const BookThemeContext = createContext<BookCanonicalThemeSpec>(BOOK_EDITORIAL_THEME);
+const BookThemeContext = createContext<BookCanonicalThemeSpec>(BOOK_CANONICAL_THEMES.editorial);
 
 export interface BookThemeProviderProps {
-  theme?: CanonicalThemeId | BookThemeId;
+  theme?: CanonicalThemeId;
+  /** Kiểu đọc khi người đọc chưa chọn. Mặc định: bản màn hình của theme. */
+  mode?: ReadingMode;
   children: ReactNode;
 }
 
-export function BookThemeProvider({ theme, children }: BookThemeProviderProps) {
+/** Vùng áp một theme. Nhớ nạp CSS của theme, ví dụ "mdx-books/themes/modern.css". */
+export function BookThemeProvider({ theme, mode = DEFAULT_READING_MODE, children }: BookThemeProviderProps) {
   const resolved = resolveBookTheme(theme);
   return (
     <BookThemeContext.Provider value={resolved}>
-      <div
-        data-style={resolved.dataStyle}
-        data-theme={resolved.colorScheme === "dark" ? "night" : "paper"}
-        style={buildBookThemeCssVars(resolved.id)}
-      >
-        <BookStyleProvider style={resolved.id}>{children}</BookStyleProvider>
+      <div data-style={resolved.id} data-theme={mode}>
+        <ReadingModeProvider mode={mode}>
+          <BookStyleProvider style={resolved.id}>{children}</BookStyleProvider>
+        </ReadingModeProvider>
       </div>
     </BookThemeContext.Provider>
   );
@@ -62,8 +55,8 @@ export function useBookTheme(): BookCanonicalThemeSpec {
 }
 
 /**
- * Vùng áp giao diện mà cuốn sách khai (`theme` trong `book.yaml`), ở chế độ màu web chọn.
- * Các giao diện dùng cùng ba chế độ màu. Nhớ nạp CSS của giao diện: "mdx-books/themes/editorial.css"
+ * Vùng áp giao diện mà cuốn sách khai (`theme` trong `book.yaml`), ở kiểu đọc web chọn.
+ * Mọi giao diện có cùng bốn kiểu đọc. Nhớ nạp CSS của giao diện: "mdx-books/themes/editorial.css"
  * và, nếu có sách dùng giao diện khác, "mdx-books/themes/modern.css", "mdx-books/themes/blueprint.css", "mdx-books/themes/chalkboard.css".
  */
 export function BookTheme({
@@ -72,18 +65,12 @@ export function BookTheme({
   children,
 }: {
   book: Pick<BookDocument, "theme">;
-  theme: ClassicThemeId;
+  theme?: ReadingMode;
   children: ReactNode;
 }) {
-  const style = BOOK_THEMES.find((id) => id === book.theme) ?? "editorial";
-  const resolved = resolveBookTheme(style);
   return (
-    <BookThemeContext.Provider value={resolved}>
-      <div data-style={style} data-theme={theme}>
-        <BookStyleProvider style={style}>{children}</BookStyleProvider>
-      </div>
-    </BookThemeContext.Provider>
+    <BookThemeProvider theme={book.theme} mode={theme}>
+      {children}
+    </BookThemeProvider>
   );
 }
-
-export type { BookCanonicalThemeSpec, CanonicalThemeId };

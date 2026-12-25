@@ -2,8 +2,8 @@
 
 import type { CSSProperties } from 'react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { FootnoteReferenceBar, MathBlock } from '../../../../primitives';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
@@ -61,61 +61,62 @@ export function buildSlidePropertyAxiomsJsx(
 }
 
 export function SlidePropertyAxiomsTemplate(props: SlidePropertyAxiomsTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const merged = { ...slidePropertyAxiomsSampleProps, ...props };
-  const surfaceKind = activeId === 'editorial' ? 'editorial' : activeId === 'blueprint' ? 'blueprint' : 'kinetic';
-  const themeVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const themeVars = themeCssVars(theme) as CSSProperties;
 
   return (
-    <section
-      style={{
-        ...themeVars,
-        backgroundColor: 'var(--slide-bg)',
-        color: 'var(--slide-text)',
-      }}
-      className="relative flex h-full w-full flex-col justify-between overflow-hidden px-12 py-10"
-    >
-      <div className="flex flex-col gap-5">
-        <div>
-          <span
-            className="font-mono text-xs font-semibold uppercase tracking-[0.16em]"
-            style={{ color: 'var(--slide-accent)' }}
-          >
-            {merged.eyebrow}
-          </span>
-          <h2 className="mt-1 text-3xl font-bold">{merged.systemName}</h2>
-        </div>
-
-        <div className="grid grid-cols-3 gap-4">
-          {merged.items.map((item, idx) => (
-            <div
-              key={idx}
-              className="flex flex-col gap-3 rounded-xl border p-5"
-              style={{
-                borderColor: 'var(--slide-border)',
-                backgroundColor: 'var(--slide-surface)',
-              }}
+    <SlideThemeProvider theme={activeId}>
+      <section
+        style={{
+          ...themeVars,
+          backgroundColor: 'var(--theme-background)',
+          color: 'var(--theme-text-primary)',
+          fontFamily: 'var(--theme-font-body)',
+        }}
+        className="relative flex h-full w-full flex-col justify-between overflow-hidden px-12 py-10"
+      >
+        <div className="flex flex-col gap-5">
+          <div>
+            <span
+              className="font-mono text-xs font-semibold uppercase tracking-[0.16em]"
+              style={{ color: 'var(--theme-accent)' }}
             >
-              <div className="text-sm font-bold" style={{ color: 'var(--slide-accent)' }}>
-                {idx + 1}. {item.name}
-              </div>
-              <MathBlock formula={item.formula} displayMode={false} surface={surfaceKind} />
-              {item.note ? (
-                <p className="text-xs leading-relaxed" style={{ color: 'var(--slide-muted)' }}>
-                  {item.note}
-                </p>
-              ) : null}
-            </div>
-          ))}
-        </div>
-      </div>
+              {merged.eyebrow}
+            </span>
+            <h2 className="mt-1 text-3xl font-bold">{merged.systemName}</h2>
+          </div>
 
-      <FootnoteReferenceBar
-        surface={surfaceKind}
-        sectionTag={merged.sectionTag}
-        references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
-      />
-    </section>
+          <div className="grid grid-cols-3 gap-4">
+            {merged.items.map((item, idx) => (
+              <div
+                key={idx}
+                className="flex flex-col gap-3 rounded-xl border p-5"
+                style={{
+                  borderColor: 'var(--theme-border)',
+                  backgroundColor: 'var(--theme-surface)',
+                }}
+              >
+                <div className="text-sm font-bold" style={{ color: 'var(--theme-accent)' }}>
+                  {idx + 1}. {item.name}
+                </div>
+                <MathBlock formula={item.formula} displayMode={false} />
+                {item.note ? (
+                  <p className="text-xs leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
+                    {item.note}
+                  </p>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <FootnoteReferenceBar
+          sectionTag={merged.sectionTag}
+          references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
+        />
+      </section>
+    </SlideThemeProvider>
   );
 }

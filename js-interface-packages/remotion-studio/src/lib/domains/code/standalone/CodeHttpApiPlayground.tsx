@@ -7,7 +7,8 @@ import {
   useVideoTheme,
   VideoTheme,
 } from '@lib/core';
-import {CodeToken, getSyntaxPalette} from '../tokenizers';
+import {resolveSyntaxColor, type SyntaxToken} from '@webdocs/scene-renderer/theme';
+import type {CodeToken} from '../tokenizers';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -49,17 +50,8 @@ const formatJsonLines = (value: unknown): string[] => {
   }
 };
 
-const tokenizeJsonLine = (line: string, theme: VideoTheme): CodeToken[] => {
-  const basePal = getSyntaxPalette(theme.mode);
-  const pal = {
-    plain: theme.colors.textPrimary || basePal.plain,
-    key: theme.colors.accent || basePal.attr,
-    string: theme.colors.success || basePal.string,
-    number: theme.colors.warning || basePal.number,
-    keyword: theme.colors.seriesPalette[1] ?? basePal.type,
-    punctuation: theme.colors.textMuted || basePal.punctuation,
-  };
-
+const tokenizeJsonLine = (line: string, colors: VideoTheme['colors']): CodeToken[] => {
+  const colorOf = (token: SyntaxToken) => resolveSyntaxColor(colors, token);
   const tokens: CodeToken[] = [];
   const regex =
     /("(?:\\.|[^"\\])*"\s*:|"(?:\\.|[^"\\])*"|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?|\s+|[{}[\],:])/g;
@@ -68,32 +60,32 @@ const tokenizeJsonLine = (line: string, theme: VideoTheme): CodeToken[] => {
 
   while (match !== null) {
     if (match.index > lastIndex) {
-      tokens.push({text: line.slice(lastIndex, match.index), color: pal.plain});
+      tokens.push({text: line.slice(lastIndex, match.index), color: colorOf('plain')});
     }
     const val = match[0];
-    let color = pal.plain;
+    let color = colorOf('plain');
     if (val.startsWith('"') && val.endsWith(':')) {
       const colonIdx = val.lastIndexOf(':');
-      tokens.push({text: val.slice(0, colonIdx), color: pal.key});
-      tokens.push({text: val.slice(colonIdx), color: pal.punctuation});
+      tokens.push({text: val.slice(0, colonIdx), color: colorOf('type')});
+      tokens.push({text: val.slice(colonIdx), color: colorOf('punctuation')});
       lastIndex = match.index + val.length;
       match = regex.exec(line);
       continue;
     } else if (val.startsWith('"')) {
-      color = pal.string;
+      color = colorOf('string');
     } else if (val === 'true' || val === 'false' || val === 'null') {
-      color = pal.keyword;
+      color = colorOf('keyword');
     } else if (/^-?\d/.test(val)) {
-      color = pal.number;
+      color = colorOf('number');
     } else if (/^[{}[\],:]+$/.test(val)) {
-      color = pal.punctuation;
+      color = colorOf('punctuation');
     }
     tokens.push({text: val, color});
     lastIndex = match.index + val.length;
     match = regex.exec(line);
   }
   if (lastIndex < line.length) {
-    tokens.push({text: line.slice(lastIndex), color: pal.plain});
+    tokens.push({text: line.slice(lastIndex), color: colorOf('plain')});
   }
   return tokens;
 };
@@ -126,21 +118,21 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
 
   const methodColor =
     method === 'GET'
-      ? theme.colors.success
+      ? theme.colors.tones.success.ink
       : method === 'POST'
         ? resolvedAccent
         : method === 'DELETE'
-          ? theme.colors.danger
-          : theme.colors.warning;
+          ? theme.colors.tones.danger.ink
+          : theme.colors.tones.warning.ink;
 
   const statusColor =
     statusCode >= 500
-      ? theme.colors.danger
+      ? theme.colors.tones.danger.ink
       : statusCode >= 400
-        ? theme.colors.warning
+        ? theme.colors.tones.warning.ink
         : statusCode >= 300
           ? resolvedAccent
-          : theme.colors.success;
+          : theme.colors.tones.success.ink;
 
   const responseStart = delayFrames + responseDelayFrames;
   const responseReady = frame >= responseStart;
@@ -154,9 +146,9 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
       style={{
         padding: '12px 14px',
         borderRadius: 10,
-        backgroundColor: theme.colors.surfaceCode,
+        backgroundColor: theme.colors.codeBackground,
         border: `1px solid ${theme.colors.borderSubtle}`,
-        fontFamily: theme.typography.monoFamily,
+        fontFamily: theme.fonts.mono,
         fontSize,
         lineHeight: `${lineHeight}px`,
       }}
@@ -164,7 +156,7 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
       {jsonLines.map((line, idx) => {
         const lineNum = idx + 1;
         const isHighlighted = isResponse && highlightSet.has(lineNum);
-        const tokens = tokenizeJsonLine(line, theme);
+        const tokens = tokenizeJsonLine(line, theme.colors);
         return (
           <div
             key={`json-${isResponse ? 'res' : 'req'}-${idx}`}
@@ -189,7 +181,7 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
                 marginRight: 14,
                 textAlign: 'right',
                 fontSize: Math.max(13, fontSize - 3),
-                color: isHighlighted ? resolvedAccent : theme.colors.textMuted,
+                color: isHighlighted ? resolvedAccent : theme.colors.textSecondary,
                 fontVariantNumeric: 'tabular-nums',
                 userSelect: 'none',
               }}
@@ -219,13 +211,13 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
         borderRadius: 8,
         backgroundColor: theme.colors.surface,
         border: `1px solid ${theme.colors.borderSubtle}`,
-        fontFamily: theme.typography.monoFamily,
+        fontFamily: theme.fonts.mono,
         fontSize: Math.max(14, fontSize - 3),
       }}
     >
       {headers.map((h) => (
         <div key={h.key} style={{display: 'flex', flexDirection: 'row', gap: 10}}>
-          <span style={{color: theme.colors.textMuted, fontWeight: 600}}>{h.key}:</span>
+          <span style={{color: theme.colors.textSecondary, fontWeight: 600}}>{h.key}:</span>
           <span style={{color: theme.colors.textPrimary}}>{h.value}</span>
         </div>
       ))}
@@ -239,10 +231,10 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
       style={{
         width,
         maxWidth: '100%',
-        backgroundColor: theme.colors.surfaceCode,
+        backgroundColor: theme.colors.codeBackground,
         border: `1px solid ${theme.colors.border}`,
         borderRadius: 14,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         boxSizing: 'border-box',
         overflow: 'hidden',
         ...style,
@@ -252,7 +244,7 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
       <div
         style={{
           padding: '14px 20px',
-          backgroundColor: theme.colors.surfaceCodeHeader,
+          backgroundColor: theme.colors.surfaceElevated,
           borderBottom: `1px solid ${theme.colors.borderSubtle}`,
           display: 'flex',
           flexDirection: 'column',
@@ -267,7 +259,7 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
             justifyContent: 'space-between',
           }}
         >
-          <span style={{fontSize: 16, fontWeight: 700, color: theme.colors.textSecondary}}>
+          <span style={{fontSize: 16, fontWeight: 600, color: theme.colors.textSecondary}}>
             {title}
           </span>
           <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 10}}>
@@ -279,10 +271,10 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
                   ? toRgba(statusColor, 0.18, theme.colors.accentSoft)
                   : theme.colors.surface,
                 border: `1px solid ${responseReady ? statusColor : theme.colors.border}`,
-                fontFamily: theme.typography.monoFamily,
+                fontFamily: theme.fonts.mono,
                 fontSize: 14,
-                fontWeight: 700,
-                color: responseReady ? statusColor : theme.colors.textMuted,
+                fontWeight: 600,
+                color: responseReady ? statusColor : theme.colors.textSecondary,
               }}
             >
               {responseReady ? `${statusCode} ${statusText}` : 'Pending...'}
@@ -293,7 +285,7 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
                   padding: '3px 9px',
                   borderRadius: 6,
                   backgroundColor: theme.colors.surface,
-                  fontFamily: theme.typography.monoFamily,
+                  fontFamily: theme.fonts.mono,
                   fontSize: 14,
                   color: theme.colors.textSecondary,
                 }}
@@ -313,7 +305,7 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
             gap: 12,
             padding: '10px 14px',
             borderRadius: 10,
-            backgroundColor: theme.colors.surfaceCode,
+            backgroundColor: theme.colors.codeBackground,
             border: `1px solid ${theme.colors.border}`,
           }}
         >
@@ -323,9 +315,9 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
               borderRadius: 6,
               backgroundColor: toRgba(methodColor, 0.2, theme.colors.accentSoft),
               color: methodColor,
-              fontFamily: theme.typography.monoFamily,
+              fontFamily: theme.fonts.mono,
               fontSize: 15,
-              fontWeight: 700,
+              fontWeight: 600,
               flexShrink: 0,
             }}
           >
@@ -333,7 +325,7 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
           </span>
           <span
             style={{
-              fontFamily: theme.typography.monoFamily,
+              fontFamily: theme.fonts.mono,
               fontSize: 18,
               color: theme.colors.textPrimary,
               overflow: 'hidden',
@@ -347,7 +339,7 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
           {queryBadge && (
             <span
               style={{
-                fontFamily: theme.typography.monoFamily,
+                fontFamily: theme.fonts.mono,
                 fontSize: 14,
                 color: theme.colors.textPrimary,
                 backgroundColor: theme.colors.accentSoft,
@@ -378,10 +370,10 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
             <span
               style={{
                 fontSize: 14,
-                fontWeight: 700,
+                fontWeight: 600,
                 letterSpacing: '0.07em',
                 textTransform: 'uppercase',
-                color: theme.colors.textMuted,
+                color: theme.colors.textSecondary,
               }}
             >
               Request
@@ -396,9 +388,9 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
                   borderRadius: 10,
                   backgroundColor: theme.colors.surface,
                   border: `1px dashed ${theme.colors.border}`,
-                  fontFamily: theme.typography.monoFamily,
+                  fontFamily: theme.fonts.mono,
                   fontSize: 15,
-                  color: theme.colors.textMuted,
+                  color: theme.colors.textSecondary,
                 }}
               >
                 No request body
@@ -422,19 +414,19 @@ export const CodeHttpApiPlayground: React.FC<CodeHttpApiPlaygroundProps> = ({
                 <span
                   style={{
                     fontSize: 14,
-                    fontWeight: 700,
+                    fontWeight: 600,
                     letterSpacing: '0.07em',
                     textTransform: 'uppercase',
-                    color: theme.colors.textMuted,
+                    color: theme.colors.textSecondary,
                   }}
                 >
                   Response
                 </span>
                 <span
                   style={{
-                    fontFamily: theme.typography.monoFamily,
+                    fontFamily: theme.fonts.mono,
                     fontSize: 14,
-                    fontWeight: 700,
+                    fontWeight: 600,
                     color: statusColor,
                   }}
                 >

@@ -41,13 +41,13 @@ export function BookLessonIntroSection(props: BookLessonIntroSectionProps) {
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          <div style={{ fontWeight: 700, color: `var(--accent, ${theme.accent})` }}>
+          <div style={{ fontWeight: 700, color: theme.accent }}>
             {props.courseLabel ?? SAMPLE.courseLabel}
           </div>
-          <p style={{ margin: 0, lineHeight: 1.6, color: `var(--muted, ${theme.textSecondary})` }}>
+          <p style={{ margin: 0, lineHeight: 1.6, color: theme.textSecondary }}>
             {props.summary ?? SAMPLE.subtitle}
           </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, fontSize: 13, color: `var(--muted, ${theme.textMuted})` }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, fontSize: 13, color: theme.textSecondary }}>
             <span>{props.instructor ?? SAMPLE.instructor}</span>
             <span>·</span>
             <span>{props.durationLabel ?? SAMPLE.durationLabel}</span>
@@ -57,11 +57,11 @@ export function BookLessonIntroSection(props: BookLessonIntroSectionProps) {
           style={{
             padding: "12px 14px",
             borderRadius: 10,
-            border: `1px solid var(--line, ${theme.border})`,
-            backgroundColor: `var(--code-bg, ${theme.surfaceElevated})`,
+            border: `1px solid ${theme.border}`,
+            backgroundColor: theme.codeBackground,
           }}
         >
-          <div style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", color: `var(--accent, ${theme.accent})`, marginBottom: 8 }}>
+          <div style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", color: theme.accent, marginBottom: 8 }}>
             Mục tiêu bài học
           </div>
           <ol style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 6, fontSize: 14 }}>

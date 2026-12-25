@@ -74,7 +74,7 @@ export const StatJointRVMatrixView: React.FC<StatJointRVMatrixViewProps> = ({
         display: 'flex',
         flexDirection: 'column',
         gap: 16,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         fontVariantNumeric: 'tabular-nums',
         ...style,
       }}
@@ -87,20 +87,20 @@ export const StatJointRVMatrixView: React.FC<StatJointRVMatrixViewProps> = ({
           gap: 12,
         }}
       >
-        <span style={{fontSize: 18, fontWeight: 700, color: theme.colors.textPrimary}}>
+        <span style={{fontFamily: theme.fonts.display, fontSize: 18, fontWeight: theme.fonts.displayWeight, color: theme.colors.textPrimary}}>
           {title}
         </span>
         <span
           style={{
             fontSize: 14,
-            fontWeight: 700,
+            fontWeight: 600,
             padding: '4px 10px',
             borderRadius: 999,
             background: toRgba(
-              isIndependent ? theme.colors.success : theme.colors.warning,
+              isIndependent ? theme.colors.tones.success.ink : theme.colors.tones.warning.ink,
               0.16,
             ),
-            color: isIndependent ? theme.colors.success : theme.colors.warning,
+            color: isIndependent ? theme.colors.tones.success.ink : theme.colors.tones.warning.ink,
           }}
         >
           {isIndependent ? 'Không tương quan (Cov ≈ 0)' : 'Có tương quan'}
@@ -112,7 +112,7 @@ export const StatJointRVMatrixView: React.FC<StatJointRVMatrixViewProps> = ({
           width: '100%',
           borderCollapse: 'collapse',
           fontSize: 14,
-          fontFamily: theme.typography.monoFamily,
+          fontFamily: theme.fonts.mono,
         }}
       >
         <thead>
@@ -122,7 +122,7 @@ export const StatJointRVMatrixView: React.FC<StatJointRVMatrixViewProps> = ({
                 padding: '8px 10px',
                 borderBottom: `1px solid ${theme.colors.border}`,
                 textAlign: 'left',
-                color: theme.colors.textMuted,
+                color: theme.colors.textSecondary,
               }}
             >
               X \ Y
@@ -159,7 +159,7 @@ export const StatJointRVMatrixView: React.FC<StatJointRVMatrixViewProps> = ({
                 style={{
                   padding: '8px 10px',
                   borderBottom: `1px solid ${toRgba(theme.colors.border, 0.5)}`,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: theme.colors.textPrimary,
                 }}
               >
@@ -187,7 +187,7 @@ export const StatJointRVMatrixView: React.FC<StatJointRVMatrixViewProps> = ({
                   padding: '8px 10px',
                   borderBottom: `1px solid ${toRgba(theme.colors.border, 0.5)}`,
                   textAlign: 'right',
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: theme.colors.accent,
                 }}
               >
@@ -199,7 +199,7 @@ export const StatJointRVMatrixView: React.FC<StatJointRVMatrixViewProps> = ({
             <td
               style={{
                 padding: '8px 10px',
-                fontWeight: 700,
+                fontWeight: 600,
                 color: theme.colors.accent,
               }}
             >
@@ -211,7 +211,7 @@ export const StatJointRVMatrixView: React.FC<StatJointRVMatrixViewProps> = ({
                 style={{
                   padding: '8px 10px',
                   textAlign: 'right',
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: theme.colors.accent,
                 }}
               >
@@ -222,8 +222,8 @@ export const StatJointRVMatrixView: React.FC<StatJointRVMatrixViewProps> = ({
               style={{
                 padding: '8px 10px',
                 textAlign: 'right',
-                fontWeight: 700,
-                color: theme.colors.success,
+                fontWeight: 600,
+                color: theme.colors.tones.success.ink,
               }}
             >
               1.000
@@ -257,12 +257,12 @@ export const StatJointRVMatrixView: React.FC<StatJointRVMatrixViewProps> = ({
               gap: 4,
             }}
           >
-            <Latex latex={item.latex} fontSize={14} color={theme.colors.textMuted} />
+            <Latex latex={item.latex} fontSize={14} color={theme.colors.textSecondary} />
             <span
               style={{
                 fontSize: 16,
-                fontWeight: 700,
-                fontFamily: theme.typography.monoFamily,
+                fontWeight: 600,
+                fontFamily: theme.fonts.mono,
                 color: theme.colors.textPrimary,
               }}
             >

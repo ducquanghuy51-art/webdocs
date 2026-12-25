@@ -50,7 +50,7 @@ export const CalcSequencePlot: React.FC<CalcSequencePlotProps> = ({
 }) => {
   const theme = useVideoTheme();
   const resolvedColor = color ?? theme.colors.accent;
-  const resolvedLimit = limitColor ?? theme.colors.warning;
+  const resolvedLimit = limitColor ?? theme.colors.tones.warning.ink;
   const frame = useSafeFrame();
   const {xDomain, plotClipId, toSvgX, toSvgY} = useCoordinateSystem();
 

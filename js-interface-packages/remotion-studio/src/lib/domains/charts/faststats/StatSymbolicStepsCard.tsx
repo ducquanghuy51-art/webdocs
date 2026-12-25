@@ -65,7 +65,7 @@ export const StatSymbolicStepsCard: React.FC<StatSymbolicStepsCardProps> = ({
         display: 'flex',
         flexDirection: 'column',
         gap: 14,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -83,7 +83,7 @@ export const StatSymbolicStepsCard: React.FC<StatSymbolicStepsCardProps> = ({
         <span
           style={{
             fontSize: 18,
-            fontWeight: 700,
+            fontWeight: 600,
             color: theme.colors.textPrimary,
           }}
         >
@@ -92,7 +92,7 @@ export const StatSymbolicStepsCard: React.FC<StatSymbolicStepsCardProps> = ({
         <span
           style={{
             fontSize: 14,
-            fontFamily: theme.typography.monoFamily,
+            fontFamily: theme.fonts.mono,
             color: theme.colors.accent,
             background: toRgba(theme.colors.accent, 0.14),
             padding: '4px 10px',
@@ -134,7 +134,7 @@ export const StatSymbolicStepsCard: React.FC<StatSymbolicStepsCardProps> = ({
                   background: toRgba(theme.colors.accent, 0.18),
                   color: theme.colors.accent,
                   fontSize: 14,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -149,7 +149,7 @@ export const StatSymbolicStepsCard: React.FC<StatSymbolicStepsCardProps> = ({
                 <span
                   style={{
                     fontSize: 15,
-                    fontFamily: theme.typography.monoFamily,
+                    fontFamily: theme.fonts.mono,
                     color: theme.colors.textPrimary,
                   }}
                 >
@@ -168,8 +168,8 @@ export const StatSymbolicStepsCard: React.FC<StatSymbolicStepsCardProps> = ({
           marginTop: 4,
           padding: '12px 16px',
           borderRadius: 12,
-          background: toRgba(theme.colors.success, 0.14),
-          border: `1px solid ${toRgba(theme.colors.success, 0.45)}`,
+          background: toRgba(theme.colors.tones.success.ink, 0.14),
+          border: `1px solid ${toRgba(theme.colors.tones.success.ink, 0.45)}`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -180,7 +180,7 @@ export const StatSymbolicStepsCard: React.FC<StatSymbolicStepsCardProps> = ({
           style={{
             fontSize: 14,
             fontWeight: 600,
-            color: theme.colors.textMuted,
+            color: theme.colors.textSecondary,
           }}
         >
           Kết quả
@@ -188,9 +188,9 @@ export const StatSymbolicStepsCard: React.FC<StatSymbolicStepsCardProps> = ({
         <span
           style={{
             fontSize: 20,
-            fontWeight: 800,
-            fontFamily: theme.typography.monoFamily,
-            color: theme.colors.success,
+            fontWeight: 600,
+            fontFamily: theme.fonts.mono,
+            color: theme.colors.tones.success.ink,
           }}
         >
           {String(result)}

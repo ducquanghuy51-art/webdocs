@@ -23,7 +23,7 @@ export function resolveCalloutToneStyle(
   theme: VideoTheme,
   tone: CalloutTone
 ): ResolvedCalloutTone {
-  const palette = theme.colors.seriesPalette;
+  const palette = theme.colors.series;
   switch (tone) {
     case 'tip': {
       const accent = palette[1] ?? theme.colors.accent;
@@ -36,23 +36,23 @@ export function resolveCalloutToneStyle(
     }
     case 'warning':
       return {
-        accent: theme.colors.warning,
-        background: toRgba(theme.colors.warning, 0.11),
-        border: toRgba(theme.colors.warning, 0.38),
+        accent: theme.colors.tones.warning.ink,
+        background: toRgba(theme.colors.tones.warning.ink, 0.11),
+        border: toRgba(theme.colors.tones.warning.ink, 0.38),
         defaultLabel: 'Lưu ý',
       };
     case 'danger':
       return {
-        accent: theme.colors.danger,
-        background: toRgba(theme.colors.danger, 0.11),
-        border: toRgba(theme.colors.danger, 0.38),
+        accent: theme.colors.tones.danger.ink,
+        background: toRgba(theme.colors.tones.danger.ink, 0.11),
+        border: toRgba(theme.colors.tones.danger.ink, 0.38),
         defaultLabel: 'Cảnh báo',
       };
     case 'success':
       return {
-        accent: theme.colors.success,
-        background: toRgba(theme.colors.success, 0.11),
-        border: toRgba(theme.colors.success, 0.38),
+        accent: theme.colors.tones.success.ink,
+        background: toRgba(theme.colors.tones.success.ink, 0.11),
+        border: toRgba(theme.colors.tones.success.ink, 0.38),
         defaultLabel: 'Kết luận',
       };
     case 'theorem': {

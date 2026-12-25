@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookCodeWindowProps = Omit<BaseCodeWindowViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookCodeWindow: FC<BookCodeWindowProps> = ({ bookTheme, ...rest }) => {
-  return <BaseCodeWindowView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseCodeWindowView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

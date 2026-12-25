@@ -6,7 +6,7 @@ import {
   type NumberLineViewProps as BaseNumberLineViewProps,
 } from '@webdocs/domain-visuals/math';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideNumberLineProps = Omit<BaseNumberLineViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideNumberLine: React.FC<SlideNumberLineProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseNumberLineView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

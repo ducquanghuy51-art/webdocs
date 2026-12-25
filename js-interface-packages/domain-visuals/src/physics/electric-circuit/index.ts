@@ -1,2 +1,3 @@
 export { ElectricCircuitView } from './view.js';
-export type { CircuitElement, ElectricCircuitViewProps } from './types.js';
+export { electricCircuitProfile } from './catalog.js';
+export type { CircuitElement, CircuitElementKind, ElectricCircuitData, ElectricCircuitViewProps } from './types.js';

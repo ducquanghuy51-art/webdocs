@@ -43,8 +43,8 @@ export const CalcLinearProgramSweep: React.FC<CalcLinearProgramSweepProps> = ({
 }) => {
   const theme = useVideoTheme();
   const resolvedRegion = regionColor ?? theme.colors.accent;
-  const resolvedSweep = sweepColor ?? theme.colors.warning;
-  const resolvedOptimal = optimalColor ?? theme.colors.success;
+  const resolvedSweep = sweepColor ?? theme.colors.tones.warning.ink;
+  const resolvedOptimal = optimalColor ?? theme.colors.tones.success.ink;
   const frame = useSafeFrame();
   const {xDomain, yDomain, plotClipId, toSvgX, toSvgY} = useCoordinateSystem();
 

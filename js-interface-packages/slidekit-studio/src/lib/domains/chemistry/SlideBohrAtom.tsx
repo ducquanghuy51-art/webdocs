@@ -6,7 +6,7 @@ import {
   type BohrAtomViewProps as BaseBohrAtomViewProps,
 } from '@webdocs/domain-visuals/chemistry';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideBohrAtomProps = Omit<BaseBohrAtomViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideBohrAtom: React.FC<SlideBohrAtomProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseBohrAtomView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

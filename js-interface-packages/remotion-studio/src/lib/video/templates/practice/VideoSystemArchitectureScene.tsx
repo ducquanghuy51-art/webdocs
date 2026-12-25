@@ -45,13 +45,13 @@ export const VideoSystemArchitectureScene: React.FC<VideoSystemArchitectureScene
               key={idx}
               style={{
                 padding: '12px 16px',
-                borderRadius: theme.layout.radiusSm,
+                borderRadius: theme.radius.sm,
                 backgroundColor: idx % 2 === 1 ? theme.colors.accentSoft : theme.colors.surfaceElevated,
                 border: `1px solid ${theme.colors.border}`,
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                fontSize: theme.typography.bodySize,
+                fontSize: theme.textSizes.body,
                 fontWeight: 600,
                 color: theme.colors.textPrimary,
                 opacity: reveal.opacity,
@@ -65,7 +65,7 @@ export const VideoSystemArchitectureScene: React.FC<VideoSystemArchitectureScene
                 {layer}
               </span>
               {slaNotes[idx] ? (
-                <span style={{ fontFamily: 'monospace', fontSize: theme.typography.captionSize, color: theme.colors.accent }}>
+                <span style={{ fontFamily: 'monospace', fontSize: theme.textSizes.caption, color: theme.colors.accent }}>
                   {slaNotes[idx]}
                 </span>
               ) : null}
@@ -73,7 +73,7 @@ export const VideoSystemArchitectureScene: React.FC<VideoSystemArchitectureScene
           );
         })}
         {overflowCount > 0 ? (
-          <div style={{ fontSize: theme.typography.captionSize, color: theme.colors.textMuted }}>
+          <div style={{ fontSize: theme.textSizes.caption, color: theme.colors.textSecondary }}>
             +{overflowCount} tầng khác
           </div>
         ) : null}

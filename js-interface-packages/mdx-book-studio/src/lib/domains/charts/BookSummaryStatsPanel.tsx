@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookSummaryStatsPanelProps = Omit<BaseSummaryStatsPanelViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookSummaryStatsPanel: FC<BookSummaryStatsPanelProps> = ({ bookTheme, ...rest }) => {
-  return <BaseSummaryStatsPanelView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseSummaryStatsPanelView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

@@ -1,4 +1,4 @@
-/* Đi lại trong sách của theme "notebook": mục lục, tùy chọn đọc, chuyển bài, đánh dấu đã học và
+/* Đi lại trong sách của theme "blueprint": mục lục, tùy chọn đọc, chuyển bài, đánh dấu đã học và
    tìm kiếm. Theo N-A "Vở ô li": thẻ đóng khung nét mảnh trên giấy trắng, đặt trên nền kẻ ô. */
 
 /* ---------- Khung: thẳng hàng với cột chữ của bài ---------- */
@@ -92,11 +92,11 @@
   width: fit-content;
   min-height: 44px;
   padding: 0 0.9em;
-  border: 1.5px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
+  border: 1.5px solid var(--theme-border);
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-surface);
   font-size: 0.85em;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   list-style: none;
@@ -109,7 +109,7 @@
 /* Dấu cộng, trừ chỉ là trang trí; trạng thái đóng mở do thẻ details báo. */
 [data-style="blueprint"] :is([data-block="toc"], [data-block="reader-options"]) [data-part="summary"]::after {
   content: "+" / "";
-  color: var(--accent);
+  color: var(--theme-accent);
   font-size: 1.15em;
 }
 
@@ -119,11 +119,11 @@
 
 [data-style="blueprint"] [data-block="book-link"] > a:hover,
 [data-style="blueprint"] :is([data-block="toc"], [data-block="reader-options"]) [data-part="summary"]:hover {
-  border-color: var(--accent);
+  border-color: var(--theme-accent);
 }
 
 [data-style="blueprint"] :is([data-block="toc"], [data-block="reader-options"]) details[open] > [data-part="summary"] {
-  border-color: var(--accent);
+  border-color: var(--theme-accent);
 }
 
 /* ---------- Mục lục ---------- */
@@ -141,9 +141,9 @@
 [data-style="blueprint"] [data-block="toc"] [data-part="chapters"] {
   margin-top: 8px;
   padding: 0.7em 0.9em 0.9em;
-  border: 1.5px solid var(--accent);
-  border-radius: 6px;
-  background: var(--surface);
+  border: 1.5px solid var(--theme-accent);
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-surface);
   font-size: 0.9em;
 }
 
@@ -153,9 +153,10 @@
 
 [data-style="blueprint"] :is([data-block="toc"], [data-part="contents"]) [data-part="chapter"] {
   display: block;
-  color: var(--accent);
-  font-family: var(--font-heading);
-  font-size: 1.15em;
+  color: var(--theme-accent);
+  font-family: var(--theme-font-display);
+  font-weight: var(--theme-font-display-weight);
+  font-size: 0.92em;
 }
 
 [data-style="blueprint"] [data-block="toc"] [data-part="chapter"] + [data-part="lessons"] {
@@ -166,19 +167,19 @@
   display: block;
   padding: 0.35em 0 0.35em 0.8em;
   border-left: 3px solid transparent;
-  color: var(--text);
+  color: var(--theme-text-primary);
   text-decoration: none;
 }
 
 [data-style="blueprint"] [data-block="toc"] [data-part="lesson-link"]:hover {
-  background: var(--code-bg);
+  background: var(--theme-code-background);
 }
 
 [data-style="blueprint"] [data-block="toc"] [data-part="lesson-link"][aria-current="page"] {
-  border-left-color: var(--accent);
-  background: var(--code-bg);
-  color: var(--accent);
-  font-weight: 700;
+  border-left-color: var(--theme-accent);
+  background: var(--theme-code-background);
+  color: var(--theme-accent);
+  font-weight: 600;
 }
 
 [data-style="blueprint"] [data-block="toc"] [data-part="sections"] {
@@ -193,7 +194,7 @@
 [data-style="blueprint"] [data-block="toc"] [data-part="sections"] a {
   display: block;
   padding: 0.25em 0;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   text-decoration: none;
 }
 
@@ -204,12 +205,12 @@
 /* Trang phụ đầu, cuối sách đứng sát lề và cách phần chương bằng đường kẻ. */
 [data-style="blueprint"] :is([data-block="toc"], [data-part="contents"]) li[data-matter="front"] {
   padding-bottom: 0.5em;
-  border-bottom: 1.5px dashed var(--line);
+  border-bottom: 1.5px dashed var(--theme-border);
 }
 
 [data-style="blueprint"] :is([data-block="toc"], [data-part="contents"]) li[data-matter="back"] {
   padding-top: 0.5em;
-  border-top: 1.5px dashed var(--line);
+  border-top: 1.5px dashed var(--theme-border);
 }
 
 /* Màn hình cảm ứng: mỗi liên kết đủ cao cho ngón tay. */
@@ -223,25 +224,25 @@
 [data-style="blueprint"] [data-part="lock-label"] {
   margin-left: 0.6em;
   padding: 0.05em 0.5em;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--code-bg);
-  color: var(--muted);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius-sm);
+  background: var(--theme-code-background);
+  color: var(--theme-text-secondary);
   font-size: 0.72em;
-  font-weight: 700;
+  font-weight: 600;
   vertical-align: 0.1em;
   white-space: nowrap;
 }
 
 [data-style="blueprint"] [data-part="done-mark"] {
   margin-left: 0.5em;
-  color: var(--accent-3);
-  font-weight: 700;
+  color: var(--theme-tone-success-ink);
+  font-weight: 600;
 }
 
 [data-style="blueprint"] [data-part="done-count"] {
   margin: 0 0 0.7em;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font-size: 0.82em;
 }
 
@@ -253,9 +254,9 @@
   gap: 0.6em 2em;
   margin-top: 8px;
   padding: 0.7em 0.9em 0.9em;
-  border: 1.5px solid var(--accent);
-  border-radius: 6px;
-  background: var(--surface);
+  border: 1.5px solid var(--theme-accent);
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-surface);
   font-size: 0.85em;
 }
 
@@ -269,19 +270,19 @@
   min-width: 44px;
   min-height: 44px;
   padding: 0 0.9em;
-  border: 1px solid var(--control);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--text);
+  border: 1px solid var(--theme-border-strong);
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-surface);
+  color: var(--theme-text-primary);
   font: inherit;
   cursor: pointer;
 }
 
 [data-style="blueprint"] [data-part="choices"] button[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 700;
+  border-color: var(--theme-accent);
+  background: var(--theme-accent);
+  color: var(--theme-text-on-accent);
+  font-weight: 600;
 }
 
 /* ---------- Đánh dấu đã học ---------- */
@@ -293,24 +294,24 @@
 [data-style="blueprint"] [data-block="lesson-done"] button {
   min-height: 44px;
   padding: 0 1.3em;
-  border: 1px solid var(--accent);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--accent);
+  border: 1px solid var(--theme-accent);
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-surface);
+  color: var(--theme-accent);
   font: inherit;
   font-size: 0.88em;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
 [data-style="blueprint"] [data-block="lesson-done"] button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--theme-accent);
+  color: var(--theme-text-on-accent);
 }
 
 [data-style="blueprint"] [data-block="lesson-done"] [data-part="status"] {
   margin: 0.4em 0 0;
-  color: var(--warn);
+  color: var(--theme-tone-warning-ink);
   font-size: 0.82em;
 }
 
@@ -340,9 +341,9 @@
   max-width: 100%;
   min-height: 44px;
   padding: 0.55em 1em;
-  border: 1.5px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
+  border: 1.5px solid var(--theme-border);
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-surface);
   text-decoration: none;
 }
 
@@ -352,17 +353,18 @@
 }
 
 [data-style="blueprint"] [data-block="lesson-nav"] [data-part="direction"] {
-  color: var(--muted);
-  font-family: var(--font-heading);
-  font-size: 1em;
+  color: var(--theme-text-secondary);
+  font-family: var(--theme-font-display);
+  font-weight: var(--theme-font-display-weight);
+  font-size: 0.85em;
 }
 
 [data-style="blueprint"] [data-block="lesson-nav"] [data-part="name"] {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 [data-style="blueprint"] [data-block="lesson-nav"] > a:hover {
-  border-color: var(--accent);
+  border-color: var(--theme-accent);
 }
 
 [data-style="blueprint"]
@@ -370,7 +372,7 @@
     [data-block="book-link"] a, [data-block="toc"] a, [data-block="toc"] summary, [data-block="reader-options"] summary,
     [data-block="reader-options"] button, [data-block="lesson-done"] button, [data-block="lesson-nav"] > a
   ):focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--theme-accent);
   outline-offset: 2px;
 }
 
@@ -396,10 +398,10 @@
   min-width: 0;
   min-height: 44px;
   padding: 0.3em 0.8em;
-  border: 1px solid var(--control);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--text);
+  border: 1px solid var(--theme-border-strong);
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-surface);
+  color: var(--theme-text-primary);
   font: inherit;
   font-size: 0.92em;
 }
@@ -408,13 +410,13 @@
   flex: none;
   min-height: 44px;
   padding: 0 1.3em;
-  border: 1px solid var(--accent);
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--on-accent);
+  border: 1px solid var(--theme-accent);
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-accent);
+  color: var(--theme-text-on-accent);
   font: inherit;
   font-size: 0.92em;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -425,7 +427,7 @@
 
 [data-style="blueprint"] :is([data-part="search-count"], [data-part="search-message"]) {
   margin: 0 0 1em;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font-size: 0.88em;
 }
 
@@ -437,9 +439,9 @@
 
 [data-style="blueprint"] :is([data-part="search-group"], [data-part="search-item"]) {
   padding: 0.8em 1em;
-  border: 1.5px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
+  border: 1.5px solid var(--theme-border);
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-surface);
 }
 
 [data-style="blueprint"] :is([data-part="search-group"], [data-part="search-item"]) + :is([data-part="search-group"], [data-part="search-item"]) {
@@ -462,7 +464,7 @@
 [data-style="blueprint"] [data-part="search-where"] {
   display: block;
   margin: 0.1em 0 0.4em;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font-size: 0.82em;
 }
 
@@ -475,8 +477,8 @@
   box-sizing: border-box;
   min-height: 44px;
   padding: 0.45em 0 0.45em 0.8em;
-  border-left: 2px dashed var(--line);
-  color: var(--text);
+  border-left: 2px dashed var(--theme-border);
+  color: var(--theme-text-primary);
   text-decoration: none;
 }
 
@@ -485,14 +487,14 @@
 }
 
 [data-style="blueprint"] [data-part="search-hit"] a:hover {
-  border-left-color: var(--accent);
+  border-left-color: var(--theme-accent);
 }
 
 [data-style="blueprint"] [data-part="search-source"] {
   display: block;
-  color: var(--accent);
+  color: var(--theme-accent);
   font-size: 0.78em;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 [data-style="blueprint"] [data-part="search-snippet"] {
@@ -501,12 +503,12 @@
 
 [data-style="blueprint"] [data-block="search-results"] mark {
   padding: 0 0.1em;
-  border-radius: 3px;
-  background: var(--highlight);
-  color: var(--text);
+  border-radius: var(--theme-radius-sm);
+  background: var(--theme-highlight-soft);
+  color: var(--theme-text-primary);
 }
 
 [data-style="blueprint"] :is([data-block="search-form"] input, [data-block="search-form"] button, [data-block="search-results"] a):focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--theme-accent);
   outline-offset: 2px;
 }

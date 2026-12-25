@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookGraphCanvasProps = Omit<BaseGraphCanvasViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookGraphCanvas: FC<BookGraphCanvasProps> = ({ bookTheme, ...rest }) => {
-  return <BaseGraphCanvasView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseGraphCanvasView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

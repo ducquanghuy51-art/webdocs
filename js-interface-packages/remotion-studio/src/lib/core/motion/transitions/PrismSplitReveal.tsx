@@ -14,7 +14,7 @@ export interface PrismSplitRevealProps extends BaseEffectProps {
   spreadPx?: number;
   /** Vertical split ratio relative to spreadPx (default 0.3). */
   verticalRatio?: number;
-  /** Custom two-channel optical dispersion tints (defaults to theme.effects.prismColors). */
+  /** Custom two-channel optical dispersion tints (defaults to the theme accent and highlight). */
   prismColors?: [string, string];
   /** Convergence easing or spring curve (default 'spring'). */
   easing?: EasingPreset;
@@ -62,7 +62,7 @@ export const PrismSplitReveal: React.FC<PrismSplitRevealProps> = ({
 
   const clampedIntensity = Math.max(0, Math.min(1, intensity));
   const clampedProgress = Math.max(0, Math.min(1, progress));
-  const [colorA, colorB] = prismColors ?? theme.effects.prismColors;
+  const [colorA, colorB] = prismColors ?? [theme.colors.accent, theme.colors.highlight];
   const blendMode: React.CSSProperties['mixBlendMode'] =
     theme.mode === 'dark' ? 'screen' : 'multiply';
 

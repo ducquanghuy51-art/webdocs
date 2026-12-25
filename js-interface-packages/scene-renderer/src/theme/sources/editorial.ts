@@ -1,6 +1,6 @@
 import type { ThemeColors, ThemeSource } from '../contract.js';
 
-/** `highlight` đậm hơn `#b45309` của design-003, vì màu đó chỉ đạt 4,2 trên thẻ nổi. */
+/** `highlight` là vàng đất thay cho `#b45309` của design-003: màu đó chỉ đạt 4,2 trên thẻ nổi và lẫn với đỏ gạch. */
 const SCREEN: ThemeColors = {
   background: '#f7f2e6',
   surface: '#fffdf8',
@@ -13,8 +13,8 @@ const SCREEN: ThemeColors = {
   textOnAccent: '#fffdf8',
   accent: '#8a2a1f',
   accentSoft: 'rgba(138, 42, 31, 0.08)',
-  secondary: '#1e4d3b',
-  highlight: '#a34a07',
+  secondary: '#22605b',
+  highlight: '#84660d',
   highlightSoft: 'rgba(233, 178, 60, 0.24)',
   border: 'rgba(42, 35, 26, 0.18)',
   borderSubtle: 'rgba(42, 35, 26, 0.09)',
@@ -24,12 +24,12 @@ const SCREEN: ThemeColors = {
   halo: '#fffdf8',
   tones: {
     neutral: { ink: '#574c40', soft: 'rgba(87, 76, 64, 0.08)', border: 'rgba(87, 76, 64, 0.4)' },
-    info: { ink: '#254d74', soft: 'rgba(37, 77, 116, 0.08)', border: 'rgba(37, 77, 116, 0.4)' },
-    success: { ink: '#316106', soft: 'rgba(49, 97, 6, 0.08)', border: 'rgba(49, 97, 6, 0.4)' },
-    warning: { ink: '#593500', soft: 'rgba(89, 53, 0, 0.08)', border: 'rgba(89, 53, 0, 0.4)' },
-    danger: { ink: '#a11c4e', soft: 'rgba(161, 28, 78, 0.08)', border: 'rgba(161, 28, 78, 0.4)' },
+    info: { ink: '#1a578a', soft: 'rgba(26, 87, 138, 0.08)', border: 'rgba(26, 87, 138, 0.4)' },
+    success: { ink: '#033f00', soft: 'rgba(3, 63, 0, 0.08)', border: 'rgba(3, 63, 0, 0.4)' },
+    warning: { ink: '#351300', soft: 'rgba(53, 19, 0, 0.08)', border: 'rgba(53, 19, 0, 0.4)' },
+    danger: { ink: '#ba006b', soft: 'rgba(186, 0, 107, 0.08)', border: 'rgba(186, 0, 107, 0.4)' },
   },
-  series: ['#8a2a1f', '#4379c0', '#9a7019', '#a15590', '#137358', '#433653'],
+  series: ['#8a2a1f', '#4376bf', '#986e18', '#a15590', '#137358', '#433653'],
 };
 
 const PAPER: ThemeColors = {
@@ -44,8 +44,8 @@ const PAPER: ThemeColors = {
   textOnAccent: '#fffdf8',
   accent: '#8a2a1f',
   accentSoft: 'rgba(138, 42, 31, 0.07)',
-  secondary: '#1e4d3b',
-  highlight: '#a34a07',
+  secondary: '#22605b',
+  highlight: '#84660d',
   highlightSoft: 'rgba(233, 178, 60, 0.24)',
   border: 'rgba(42, 35, 26, 0.22)',
   borderSubtle: 'rgba(42, 35, 26, 0.11)',
@@ -55,12 +55,12 @@ const PAPER: ThemeColors = {
   halo: '#ffffff',
   tones: {
     neutral: { ink: '#574c40', soft: 'rgba(87, 76, 64, 0.07)', border: 'rgba(87, 76, 64, 0.4)' },
-    info: { ink: '#254d74', soft: 'rgba(37, 77, 116, 0.07)', border: 'rgba(37, 77, 116, 0.4)' },
-    success: { ink: '#316106', soft: 'rgba(49, 97, 6, 0.07)', border: 'rgba(49, 97, 6, 0.4)' },
-    warning: { ink: '#593500', soft: 'rgba(89, 53, 0, 0.07)', border: 'rgba(89, 53, 0, 0.4)' },
-    danger: { ink: '#a11c4e', soft: 'rgba(161, 28, 78, 0.07)', border: 'rgba(161, 28, 78, 0.4)' },
+    info: { ink: '#1a578a', soft: 'rgba(26, 87, 138, 0.07)', border: 'rgba(26, 87, 138, 0.4)' },
+    success: { ink: '#033f00', soft: 'rgba(3, 63, 0, 0.07)', border: 'rgba(3, 63, 0, 0.4)' },
+    warning: { ink: '#351300', soft: 'rgba(53, 19, 0, 0.07)', border: 'rgba(53, 19, 0, 0.4)' },
+    danger: { ink: '#ba006b', soft: 'rgba(186, 0, 107, 0.07)', border: 'rgba(186, 0, 107, 0.4)' },
   },
-  series: ['#8a2a1f', '#4379c0', '#9a7019', '#a15590', '#137358', '#433653'],
+  series: ['#8a2a1f', '#4376bf', '#986e18', '#a15590', '#137358', '#433653'],
 };
 
 export const EDITORIAL_SOURCE: ThemeSource & { readonly id: 'editorial' } = {
@@ -101,8 +101,20 @@ export const EDITORIAL_SOURCE: ThemeSource & { readonly id: 'editorial' } = {
         codeBackground: '#eadbbb',
         textPrimary: '#2f2317',
         textSecondary: '#574630',
+        accent: '#7a0b03',
+        accentSoft: 'rgba(122, 11, 3, 0.07)',
+        secondary: '#134240',
+        highlight: '#a44801',
         borderStrong: '#7f6d56',
         halo: '#f5ead2',
+        tones: {
+          neutral: { ink: '#574c40', soft: 'rgba(87, 76, 64, 0.07)', border: 'rgba(87, 76, 64, 0.4)' },
+          info: { ink: '#28537a', soft: 'rgba(40, 83, 122, 0.07)', border: 'rgba(40, 83, 122, 0.4)' },
+          success: { ink: '#076400', soft: 'rgba(7, 100, 0, 0.07)', border: 'rgba(7, 100, 0, 0.4)' },
+          warning: { ink: '#331500', soft: 'rgba(51, 21, 0, 0.07)', border: 'rgba(51, 21, 0, 0.4)' },
+          danger: { ink: '#a6006a', soft: 'rgba(166, 0, 106, 0.07)', border: 'rgba(166, 0, 106, 0.4)' },
+        },
+        series: ['#7a0b03', '#4379c0', '#9a7019', '#a15590', '#137358', '#433654'],
       },
     },
     night: {
@@ -118,11 +130,11 @@ export const EDITORIAL_SOURCE: ThemeSource & { readonly id: 'editorial' } = {
         textPrimary: '#ddd3c1',
         textSecondary: '#b0a48f',
         textOnAccent: '#17130e',
-        accent: '#ea9282',
-        accentSoft: 'rgba(234, 146, 130, 0.1)',
-        secondary: '#8fc0a8',
-        highlight: '#e3a24c',
-        highlightSoft: 'rgba(227, 162, 76, 0.16)',
+        accent: '#f7875f',
+        accentSoft: 'rgba(247, 135, 95, 0.1)',
+        secondary: '#8ab899',
+        highlight: '#e1b908',
+        highlightSoft: 'rgba(225, 185, 8, 0.14)',
         border: 'rgba(221, 211, 193, 0.2)',
         borderSubtle: 'rgba(221, 211, 193, 0.1)',
         borderStrong: '#8c7f6c',
@@ -131,12 +143,12 @@ export const EDITORIAL_SOURCE: ThemeSource & { readonly id: 'editorial' } = {
         halo: '#1f1a14',
         tones: {
           neutral: { ink: '#c4b8a4', soft: 'rgba(196, 184, 164, 0.1)', border: 'rgba(196, 184, 164, 0.4)' },
-          info: { ink: '#90b5e5', soft: 'rgba(144, 181, 229, 0.1)', border: 'rgba(144, 181, 229, 0.4)' },
-          success: { ink: '#9dcc84', soft: 'rgba(157, 204, 132, 0.1)', border: 'rgba(157, 204, 132, 0.4)' },
-          warning: { ink: '#eab946', soft: 'rgba(234, 185, 70, 0.1)', border: 'rgba(234, 185, 70, 0.4)' },
-          danger: { ink: '#fbacbd', soft: 'rgba(251, 172, 189, 0.1)', border: 'rgba(251, 172, 189, 0.4)' },
+          info: { ink: '#8bb3eb', soft: 'rgba(139, 179, 235, 0.1)', border: 'rgba(139, 179, 235, 0.4)' },
+          success: { ink: '#8fee78', soft: 'rgba(143, 238, 120, 0.1)', border: 'rgba(143, 238, 120, 0.4)' },
+          warning: { ink: '#fae7bd', soft: 'rgba(250, 231, 189, 0.1)', border: 'rgba(250, 231, 189, 0.4)' },
+          danger: { ink: '#ffb0d2', soft: 'rgba(255, 176, 210, 0.1)', border: 'rgba(255, 176, 210, 0.4)' },
         },
-        series: ['#ea9282', '#5cbbc0', '#948e4a', '#cabafa', '#cbdaa2', '#9484c0'],
+        series: ['#f7875f', '#5cbbc0', '#968236', '#cabafa', '#cbdaa2', '#9484c0'],
       },
     },
   },

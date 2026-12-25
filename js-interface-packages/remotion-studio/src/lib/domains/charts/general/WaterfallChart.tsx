@@ -92,8 +92,8 @@ export const WaterfallChart: React.FC<WaterfallChartProps> = ({
   const {fps} = useSafeVideoConfig();
 
   const resolvedTotalColor = totalColor ?? theme.colors.accent;
-  const resolvedPosColor = positiveColor ?? theme.colors.success;
-  const resolvedNegColor = negativeColor ?? theme.colors.danger;
+  const resolvedPosColor = positiveColor ?? theme.colors.tones.success.ink;
+  const resolvedNegColor = negativeColor ?? theme.colors.tones.danger.ink;
 
   const computedBars: ComputedWaterfallBar[] = useMemo(() => {
     let running = 0;
@@ -195,17 +195,18 @@ export const WaterfallChart: React.FC<WaterfallChartProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
       {title && (
         <text
+          fontFamily={theme.fonts.display}
           x={width / 2}
           y={34}
           fill={theme.colors.textPrimary}
           fontSize={26}
-          fontWeight={700}
+          fontWeight={theme.fonts.displayWeight}
           textAnchor="middle"
         >
           {title}
@@ -230,7 +231,7 @@ export const WaterfallChart: React.FC<WaterfallChartProps> = ({
             <text
               x={padLeft - 12}
               y={y + 6}
-              fill={theme.colors.textMuted}
+              fill={theme.colors.textSecondary}
               fontSize={18}
               textAnchor="end"
               style={{fontVariantNumeric: 'tabular-nums'}}
@@ -321,7 +322,7 @@ export const WaterfallChart: React.FC<WaterfallChartProps> = ({
                 y={valTextY}
                 fill={bar.kind === 'delta' ? bar.color : theme.colors.textPrimary}
                 fontSize={19}
-                fontWeight={700}
+                fontWeight={600}
                 textAnchor="middle"
                 opacity={Math.min(1, prog * 2)}
                 style={{fontVariantNumeric: 'tabular-nums'}}
@@ -348,7 +349,7 @@ export const WaterfallChart: React.FC<WaterfallChartProps> = ({
                     : theme.colors.textSecondary
                 }
                 fontSize={18}
-                fontWeight={bar.kind === 'total' ? 700 : 500}
+                fontWeight={bar.kind === 'total' ? 600 : 400}
                 textAnchor="middle"
               >
                 {bar.label}

@@ -244,7 +244,7 @@ export const GeoConic: React.FC<GeoConicProps> = ({
             y1={toSvgY(y1)}
             x2={toSvgX(x2)}
             y2={toSvgY(y2)}
-            stroke={theme.colors.textMuted}
+            stroke={theme.colors.textSecondary}
             strokeWidth={1.6}
             strokeDasharray="6 6"
             opacity={progress * 0.8}
@@ -259,7 +259,7 @@ export const GeoConic: React.FC<GeoConicProps> = ({
             y1={toSvgY(y1)}
             x2={toSvgX(x2)}
             y2={toSvgY(y2)}
-            stroke={theme.colors.warning}
+            stroke={theme.colors.tones.warning.ink}
             strokeWidth={1.8}
             strokeDasharray="8 5"
             opacity={progress * 0.85}
@@ -287,7 +287,7 @@ export const GeoConic: React.FC<GeoConicProps> = ({
             y1={toSvgY(focalCoords[1])}
             x2={toSvgX(f.x)}
             y2={toSvgY(f.y)}
-            stroke={theme.colors.success}
+            stroke={theme.colors.tones.success.ink}
             strokeWidth={2}
             strokeDasharray="4 4"
             opacity={Math.min(1, (progress - 0.7) * 3.33)}
@@ -306,7 +306,7 @@ export const GeoConic: React.FC<GeoConicProps> = ({
                 cx={sx}
                 cy={sy}
                 r={4.5}
-                fill={theme.colors.warning}
+                fill={theme.colors.tones.warning.ink}
                 stroke={theme.colors.background}
                 strokeWidth={1.8}
               />
@@ -315,7 +315,7 @@ export const GeoConic: React.FC<GeoConicProps> = ({
                 x={sx}
                 y={sy + 20}
                 fontSize={20}
-                color={theme.colors.warning}
+                color={theme.colors.tones.warning.ink}
               />
             </g>
           );

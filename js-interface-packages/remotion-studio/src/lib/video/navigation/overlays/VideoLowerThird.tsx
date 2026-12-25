@@ -53,7 +53,7 @@ export const VideoLowerThird: React.FC<VideoLowerThirdProps> = ({
     right: !isLeft
       ? Math.max(Math.round(stage.width * 0.05), stage.safeInsets.right)
       : undefined,
-    fontFamily: theme.typography.fontFamily,
+    fontFamily: theme.fonts.body,
     zIndex: stage.zLayers.hud,
     ...style,
   };
@@ -65,13 +65,13 @@ export const VideoLowerThird: React.FC<VideoLowerThirdProps> = ({
     gap: 18,
     backgroundColor: theme.colors.surfaceOverlay,
     border: `1px solid ${theme.colors.border}`,
-    borderRadius: theme.layout.radiusMd,
-    padding: `${Math.round(theme.layout.panelPadding * 0.65)}px ${theme.layout.panelPadding}px`,
+    borderRadius: theme.radius.md,
+    padding: `${Math.round(theme.spacing[24] * 0.65)}px ${theme.spacing[24]}px`,
   };
 
   const barStyle: React.CSSProperties = {
-    width: Math.max(4, Math.round(theme.layout.strokeBold + 1)),
-    borderRadius: Math.max(2, Math.round(theme.layout.radiusSm * 0.5)),
+    width: Math.max(4, Math.round(theme.stroke.emphasis + 1)),
+    borderRadius: Math.max(2, Math.round(theme.radius.sm * 0.5)),
     backgroundColor: resolvedAccent,
     flexShrink: 0,
   };
@@ -84,16 +84,17 @@ export const VideoLowerThird: React.FC<VideoLowerThirdProps> = ({
   };
 
   const headingStyle: React.CSSProperties = {
-    fontSize: Math.round(theme.typography.headingSize * 0.607),
-    fontWeight: 700,
+    fontFamily: theme.fonts.display,
+    fontSize: Math.round(theme.textSizes.title * 0.607),
+    fontWeight: theme.fonts.displayWeight,
     color: theme.colors.textPrimary,
     lineHeight: 1.2,
   };
 
   const subheadingStyle: React.CSSProperties = {
-    fontSize: theme.typography.labelSize,
-    fontWeight: 500,
-    color: theme.colors.textMuted,
+    fontSize: theme.textSizes.label,
+    fontWeight: 400,
+    color: theme.colors.textSecondary,
     lineHeight: 1.3,
   };
 

@@ -1,5 +1,9 @@
 import { useState, type FC } from 'react';
-import type { StudioTemplateViewTab, StudioTemplateWorkbenchProps } from '../types.js';
+import { templateEntry } from '../catalog.js';
+import { CANONICAL_THEME_SWATCHES, type StudioTemplateViewTab, type StudioTemplateWorkbenchProps } from '../types.js';
+import { StudioErrorBoundary } from './StudioStates.js';
+import { useTabsId } from './StudioTabs.js';
+import { StageView, ViewTabs } from './StudioViews.js';
 
 export const StudioTemplateWorkbench: FC<StudioTemplateWorkbenchProps> = ({
   purpose,
@@ -7,126 +11,49 @@ export const StudioTemplateWorkbench: FC<StudioTemplateWorkbenchProps> = ({
   description,
   themeId,
   componentName,
-  groupTag,
   mdxSnippet,
   jsxSnippet,
   stageFooter,
   activeViewTab,
   onViewTabChange,
-  inspectorOpen = false,
-  onToggleInspector,
+  mediaControls,
   children,
 }) => {
-  const [internalTab, setInternalTab] = useState<StudioTemplateViewTab>('preview');
-  const [copied, setCopied] = useState(false);
-
-  const currentTab = activeViewTab ?? internalTab;
-  const setTab = (next: StudioTemplateViewTab) => {
-    if (onViewTabChange) {
-      onViewTabChange(next);
-    } else {
-      setInternalTab(next);
-    }
-  };
-
-  const hasSnippets = Boolean(mdxSnippet || jsxSnippet);
-  const activeSnippet =
-    currentTab === 'mdx'
-      ? (mdxSnippet ?? '// Chưa có mã MDX cho template này.')
-      : currentTab === 'jsx'
-        ? (jsxSnippet ?? '// Chưa có mã JSX cho template này.')
-        : '';
-
-  const handleCopy = () => {
-    if (!activeSnippet) return;
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      void navigator.clipboard.writeText(activeSnippet);
-    }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1400);
-  };
-
-  const primaryName = componentName ?? purpose;
-  const showInlineTitle = Boolean(title && title !== primaryName);
+  const [internalView, setInternalView] = useState<StudioTemplateViewTab>('preview');
+  const idBase = useTabsId();
+  const view = activeViewTab ?? internalView;
+  const entry = templateEntry(purpose);
+  const themeLabel = CANONICAL_THEME_SWATCHES.find((theme) => theme.id === themeId)?.label ?? themeId;
 
   return (
-    <div className="ws-workbench-stage-wrap" data-template-workbench={purpose}>
-      <div className="ws-workbench-toolbar">
-        <div className="ws-workbench-toolbar-left">
-          <div className="ws-workbench-heading">
-            {groupTag ? <span className="ws-tpl-group-badge">{groupTag}</span> : null}
-            <span className="ws-mono ws-workbench-name">{primaryName}</span>
-            <span className="ws-workbench-badge">{themeId}</span>
-          </div>
-          {showInlineTitle ? <span className="ws-workbench-title-inline">{title}</span> : null}
+    <div className="ws-workbench" data-template-workbench={purpose}>
+      <div className="ws-stage-head">
+        <div className="ws-stage-title" data-item-id={purpose} data-item-group={entry?.group.id ?? 'unknown'}>
+          <h1>{entry?.labelVi ?? title}</h1>
+          <p className="ws-stage-sub">
+            <span className="ws-mono">{componentName ?? purpose}</span>
+            <span className="ws-item-meta">{[entry?.group.labelVi, themeLabel].filter(Boolean).join(' · ')}</span>
+          </p>
         </div>
-
-        <div className="ws-workbench-toolbar-right">
-          {hasSnippets ? (
-            <div className="ws-tpl-tabs" role="tablist" aria-label="Chế độ xem Template">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={currentTab === 'preview'}
-                onClick={() => setTab('preview')}
-                className={`ws-tpl-tab ${currentTab === 'preview' ? 'ws-active' : ''}`}
-              >
-                Preview
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={currentTab === 'mdx'}
-                onClick={() => setTab('mdx')}
-                className={`ws-tpl-tab ${currentTab === 'mdx' ? 'ws-active' : ''}`}
-              >
-                MDX
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={currentTab === 'jsx'}
-                onClick={() => setTab('jsx')}
-                className={`ws-tpl-tab ${currentTab === 'jsx' ? 'ws-active' : ''}`}
-              >
-                JSX
-              </button>
-            </div>
-          ) : null}
-
-          {currentTab !== 'preview' && hasSnippets ? (
-            <button type="button" onClick={handleCopy} className="ws-btn ws-btn-outline">
-              {copied ? 'Đã sao chép ✓' : 'Sao chép'}
-            </button>
-          ) : null}
+        <div className="ws-stage-tools">
+          {mediaControls}
+          <ViewTabs idBase={idBase} view={view} onSelect={onViewTabChange ?? setInternalView} />
         </div>
       </div>
 
-      {description ? (
-        <p className="ws-workbench-desc" style={{ margin: 0 }}>
-          {description}
-        </p>
+      {description ? <p className="ws-stage-desc">{description}</p> : null}
+
+      <StageView idBase={idBase} view={view} snippets={{ mdx: mdxSnippet, jsx: jsxSnippet }}>
+        <StudioErrorBoundary label={entry?.labelVi ?? title} resetKey={`${purpose}|${themeId}`}>
+          {children}
+        </StudioErrorBoundary>
+      </StageView>
+
+      {stageFooter && view === 'preview' ? (
+        <div className="ws-stage-footer" data-ws-varies="stage-controls">
+          {stageFooter}
+        </div>
       ) : null}
-
-      <div className="ws-workbench-stage">
-        {currentTab === 'preview' ? (
-          children
-        ) : (
-          <div className="ws-tpl-code-wrap">
-            <div className="ws-tpl-code-head">
-              <span className="ws-mono" style={{ fontSize: 12, color: 'var(--ws-ink-3)' }}>
-                {currentTab === 'mdx' ? `${componentName ?? purpose}.mdx` : `${componentName ?? purpose}.tsx`}
-              </span>
-              <span className="ws-workbench-badge">{currentTab.toUpperCase()}</span>
-            </div>
-            <pre className="ws-code-box" style={{ margin: 0 }}>
-              {activeSnippet}
-            </pre>
-          </div>
-        )}
-      </div>
-
-      {stageFooter && currentTab === 'preview' ? <div className="ws-tpl-footer">{stageFooter}</div> : null}
     </div>
   );
 };

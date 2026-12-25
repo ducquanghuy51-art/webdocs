@@ -19,14 +19,15 @@ import {
 } from 'fastnuclearquantum';
 import { buildBohrEnergyScene } from 'fastnuclearquantum/ir';
 import { renderSvg as renderNuclearSvg } from 'fastnuclearquantum/svg';
-import { resolveFastThemeId, type SlideComputeStyleId } from '../theme/theme-mapper';
+import type { CanonicalThemeId } from '@webdocs/scene-renderer/theme';
+import { resolveFastThemeId } from '../theme/theme-mapper';
 export interface FastMechanicsProjectileOptions {
   v0: number;
   angleDeg: number;
   gravity?: number;
   width?: number;
   height?: number;
-  style?: SlideComputeStyleId;
+  theme?: CanonicalThemeId;
   includeBackground?: boolean;
 }
 
@@ -46,7 +47,7 @@ export function computeFastMechanicsProjectile(
     angleDeg: options.angleDeg,
     gravity: options.gravity ?? 10,
   });
-  const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
+  const theme = resolveFastThemeId(options.theme);
   const scene = buildProjectileScene(result, {
     width: options.width ?? 520,
     height: options.height ?? 300,
@@ -72,7 +73,7 @@ export interface FastThermoCarnotOptions {
   v2M3?: number;
   width?: number;
   height?: number;
-  style?: SlideComputeStyleId;
+  theme?: CanonicalThemeId;
   includeBackground?: boolean;
 }
 
@@ -93,7 +94,7 @@ export function computeFastThermoCarnot(
     V2: options.v2M3 ?? 0.01,
   });
   const carnotSol = solveThermoCycle(carnot);
-  const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
+  const theme = resolveFastThemeId(options.theme);
   const scene = buildPVDiagramScene(carnot, {
     width: options.width ?? 520,
     height: options.height ?? 300,
@@ -116,7 +117,7 @@ export interface FastEmWaveOptions {
   electricAmplitude?: number;
   width?: number;
   height?: number;
-  style?: SlideComputeStyleId;
+  theme?: CanonicalThemeId;
   includeBackground?: boolean;
 }
 
@@ -133,7 +134,7 @@ export function computeFastEmWave(options: FastEmWaveOptions = {}): FastEmWaveOu
     electricAmplitude: options.electricAmplitude ?? 50,
   });
   const analyzed = analyzeEmWave(wave);
-  const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
+  const theme = resolveFastThemeId(options.theme);
   const scene = buildEmWaveScene(analyzed, {
     width: options.width ?? 520,
     height: options.height ?? 300,
@@ -158,7 +159,7 @@ export interface FastNuclearBohrOptions {
   metalSymbol?: keyof typeof METAL_WORK_FUNCTIONS;
   width?: number;
   height?: number;
-  style?: SlideComputeStyleId;
+  theme?: CanonicalThemeId;
   includeBackground?: boolean;
 }
 
@@ -189,7 +190,7 @@ export function computeFastNuclearBohr(
   const photon = createPhoton('ph_slide', { wavelengthNm: options.wavelengthNm ?? 300 });
   const pe = computePhotoelectricEffect(cell, photon);
 
-  const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
+  const theme = resolveFastThemeId(options.theme);
   const scene = buildBohrEnergyScene({
     atomicNumberZ: z,
     maxLevelN: maxN,

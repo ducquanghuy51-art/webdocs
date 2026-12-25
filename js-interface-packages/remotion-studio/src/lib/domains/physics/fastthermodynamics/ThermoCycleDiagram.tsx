@@ -155,10 +155,10 @@ export const ThermoCycleDiagram: React.FC<ThermoCycleDiagramProps> = ({
   const stateMap = useMemo(() => new Map(states.map((s) => [s.id, s])), [states]);
 
   const palette = [
-    theme.colors.danger,
+    theme.colors.tones.danger.ink,
     theme.colors.accent,
-    theme.colors.warning,
-    theme.colors.success,
+    theme.colors.tones.warning.ink,
+    theme.colors.tones.success.ink,
   ];
 
   const {edgesData, polygonPath, centroidSvg, allTracePts} = useMemo(() => {
@@ -235,7 +235,7 @@ export const ThermoCycleDiagram: React.FC<ThermoCycleDiagramProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
@@ -275,7 +275,7 @@ export const ThermoCycleDiagram: React.FC<ThermoCycleDiagramProps> = ({
         fill={theme.colors.axis}
       />
 
-      <SvgLatex latex="O" x={ox - 16} y={oy + 22} fontSize={20} color={theme.colors.textMuted} />
+      <SvgLatex latex="O" x={ox - 16} y={oy + 22} fontSize={20} color={theme.colors.textSecondary} />
       <SvgLatex
         latex={resolvedXLabel}
         x={padLeft + plotW + 10}
@@ -302,7 +302,7 @@ export const ThermoCycleDiagram: React.FC<ThermoCycleDiagramProps> = ({
           x={toX(vx)}
           y={oy + 22}
           fontSize={17}
-          color={theme.colors.textMuted}
+          color={theme.colors.textSecondary}
         />
       ))}
       {yTicks.map((vy) => (
@@ -312,7 +312,7 @@ export const ThermoCycleDiagram: React.FC<ThermoCycleDiagramProps> = ({
           x={ox - 14}
           y={toY(vy)}
           fontSize={17}
-          color={theme.colors.textMuted}
+          color={theme.colors.textSecondary}
           anchor="end"
         />
       ))}
@@ -342,7 +342,7 @@ export const ThermoCycleDiagram: React.FC<ThermoCycleDiagramProps> = ({
             y1={toY(st.y)}
             x2={toX(st.x)}
             y2={oy}
-            stroke={theme.colors.textMuted}
+            stroke={theme.colors.textSecondary}
             strokeWidth={1.4}
             strokeDasharray="4 4"
           />
@@ -351,7 +351,7 @@ export const ThermoCycleDiagram: React.FC<ThermoCycleDiagramProps> = ({
             y1={toY(st.y)}
             x2={ox}
             y2={toY(st.y)}
-            stroke={theme.colors.textMuted}
+            stroke={theme.colors.textSecondary}
             strokeWidth={1.4}
             strokeDasharray="4 4"
           />
@@ -420,7 +420,7 @@ export const ThermoCycleDiagram: React.FC<ThermoCycleDiagramProps> = ({
           cx={tracerSvg.x}
           cy={tracerSvg.y}
           r={7.5}
-          fill={theme.colors.warning}
+          fill={theme.colors.tones.warning.ink}
           stroke={theme.colors.background}
           strokeWidth={2.5}
         />

@@ -77,7 +77,7 @@ const MiquelScene: React.FC = () => {
     {id: 'circles', left: '(BCX), (ABY), (XAD), (CDY)', relation: '\\ni', right: 'M', note: 'Bốn đường tròn ngoại tiếp các tam giác tạo bởi ba đường thẳng', accent: 'highlight', delayFrames: 60},
     {id: 'result', left: 'M', relation: '=', right: '\\text{điểm Miquel}', note: 'createMiquelPoint tính trực tiếp và kiểm tra M đồng viên trên cả bốn đường tròn', accent: 'result', delayFrames: 84},
   ];
-  const colors = theme.colors.seriesPalette;
+  const colors = theme.colors.series;
 
   return (
     <SplitFrame
@@ -107,7 +107,7 @@ const MiquelScene: React.FC = () => {
               <GeoLine
                 key={i}
                 line={line}
-                color={theme.colors.textMuted}
+                color={theme.colors.textSecondary}
                 strokeWidth={2}
                 delayFrames={4 + i * 8}
                 durationFrames={22}
@@ -120,9 +120,9 @@ const MiquelScene: React.FC = () => {
                 label={label}
                 color={
                   label === 'M'
-                    ? theme.colors.warning
+                    ? theme.colors.tones.warning.ink
                     : label === 'X' || label === 'Y'
-                      ? theme.colors.success
+                      ? theme.colors.tones.success.ink
                       : theme.colors.accent
                 }
                 radius={label === 'M' ? 8 : 5.5}
@@ -142,15 +142,15 @@ const MiquelScene: React.FC = () => {
                 borderRadius: 12,
                 border: `1px solid ${theme.colors.border}`,
                 backgroundColor: theme.colors.surface,
-                color: theme.colors.textMuted,
-                fontFamily: theme.typography.fontFamily,
+                color: theme.colors.textSecondary,
+                fontFamily: theme.fonts.body,
                 fontSize: 18,
                 lineHeight: 1.6,
               }}
             >
               fastgeo-ver-2 · createMiquelPoint(l₁,l₂,l₃,l₄)
               <br />
-              <strong style={{color: theme.colors.success}}>
+              <strong style={{color: theme.colors.tones.success.ink}}>
                 M thuộc bốn đường tròn: {String(data.circleChecks.every(Boolean))}
               </strong>
             </div>

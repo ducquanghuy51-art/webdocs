@@ -2,22 +2,9 @@ import React, { useMemo, useState } from 'react';
 import { Player } from '@remotion/player';
 import { MonitorPlay, Square } from 'lucide-react';
 import type { DomainCatalogItem } from '@webdocs/domain-visuals/catalog';
-import { StaticFrameProvider, VideoThemeProvider, type VideoTheme } from '@lib/core';
+import { StaticFrameProvider, VIDEO_THEMES, VideoThemeProvider } from '@lib/core';
 import { VideoCoreRendererShell } from '../../lib/domains/shared/VideoCoreRendererShell';
-import {
-  VIDEO_BLUEPRINT_THEME,
-  VIDEO_CHALKBOARD_THEME,
-  VIDEO_EDITORIAL_THEME,
-  VIDEO_MODERN_THEME,
-} from '../../lib/video/themes';
 import type { ShowcaseAspectId, ShowcaseThemeId } from '../showcase/components/FocusStageView';
-
-const VIDEO_THEME_BY_ID: Record<ShowcaseThemeId, VideoTheme> = {
-  editorial: VIDEO_EDITORIAL_THEME,
-  modern: VIDEO_MODERN_THEME,
-  blueprint: VIDEO_BLUEPRINT_THEME,
-  chalkboard: VIDEO_CHALKBOARD_THEME,
-};
 
 const ASPECT_DIM: Record<ShowcaseAspectId, { w: number; h: number }> = {
   '16:9': { w: 1920, h: 1080 },
@@ -47,7 +34,7 @@ export const CanonicalVideoDomainPreview: React.FC<{
   const [mode, setMode] = useState<'player' | 'static'>('player');
   const [staticFrame, setStaticFrame] = useState<number>(frame);
 
-  const theme = VIDEO_THEME_BY_ID[themeId] ?? VIDEO_EDITORIAL_THEME;
+  const theme = VIDEO_THEMES[themeId];
   const dim = ASPECT_DIM[aspect] ?? ASPECT_DIM['16:9'];
   const stageScale = STAGE_SCALE_BY_ASPECT[aspect] ?? 2.1;
 
@@ -160,7 +147,7 @@ export const CanonicalVideoDomainPreview: React.FC<{
               border: 'none',
               cursor: 'pointer',
               fontSize: 11.5,
-              fontWeight: mode === 'player' ? 600 : 500,
+              fontWeight: mode === 'player' ? 600 : 400,
               display: 'inline-flex',
               alignItems: 'center',
               gap: 5,
@@ -182,7 +169,7 @@ export const CanonicalVideoDomainPreview: React.FC<{
               border: 'none',
               cursor: 'pointer',
               fontSize: 11.5,
-              fontWeight: mode === 'static' ? 600 : 500,
+              fontWeight: mode === 'static' ? 600 : 400,
               display: 'inline-flex',
               alignItems: 'center',
               gap: 5,

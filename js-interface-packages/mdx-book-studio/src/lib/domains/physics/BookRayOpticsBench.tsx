@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookRayOpticsBenchProps = Omit<BaseRayOpticsBenchViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookRayOpticsBench: FC<BookRayOpticsBenchProps> = ({ bookTheme, ...rest }) => {
-  return <BaseRayOpticsBenchView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseRayOpticsBenchView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

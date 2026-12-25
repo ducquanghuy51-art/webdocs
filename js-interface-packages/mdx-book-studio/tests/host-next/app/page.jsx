@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ClassicTheme } from "mdx-books/reader";
+import { BookTheme } from "mdx-books/reader";
 
 import { currentUser, gate, listBooks } from "../lib/host";
 
@@ -9,7 +9,7 @@ export default async function Home() {
   const user = await currentUser();
   const books = await Promise.all((await listBooks()).map(async (id) => ({ id, catalog: await gate.catalog(id, user) })));
   return (
-    <ClassicTheme theme="paper">
+    <BookTheme book={{}}>
     <main style={{ maxWidth: 640, margin: "0 auto", padding: 24 }}>
       <h1>Sách</h1>
       <form method="post" action="/api/as">
@@ -25,6 +25,6 @@ export default async function Home() {
         ))}
       </ul>
     </main>
-    </ClassicTheme>
+    </BookTheme>
   );
 }

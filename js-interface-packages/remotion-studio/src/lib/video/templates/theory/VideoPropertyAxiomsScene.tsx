@@ -77,7 +77,7 @@ export const VideoPropertyAxiomsScene: React.FC<VideoPropertyAxiomsSceneProps> =
               key={idx}
               style={{
                 padding: '14px 18px',
-                borderRadius: theme.layout.radiusMd,
+                borderRadius: theme.radius.md,
                 backgroundColor: isActive ? toRgba(theme.colors.accent, 0.12) : theme.colors.surfaceElevated,
                 border: `1.5px solid ${isActive ? theme.colors.accent : theme.colors.border}`,
                 display: 'flex',
@@ -95,9 +95,9 @@ export const VideoPropertyAxiomsScene: React.FC<VideoPropertyAxiomsSceneProps> =
                     borderRadius: 999,
                     backgroundColor: toRgba(theme.colors.accent, 0.16),
                     color: theme.colors.accent,
-                    fontFamily: theme.typography.monoFamily,
+                    fontFamily: theme.fonts.mono,
                     fontSize: 13,
-                    fontWeight: 700,
+                    fontWeight: 600,
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -105,22 +105,22 @@ export const VideoPropertyAxiomsScene: React.FC<VideoPropertyAxiomsSceneProps> =
                 >
                   {idx + 1}
                 </span>
-                <span style={{fontWeight: 700, fontSize: theme.typography.bodySize, color: theme.colors.textPrimary}}>
+                <span style={{fontWeight: 600, fontSize: theme.textSizes.body, color: theme.colors.textPrimary}}>
                   {item.name}
                 </span>
               </div>
               <div
                 style={{
                   padding: '8px 12px',
-                  borderRadius: theme.layout.radiusSm,
+                  borderRadius: theme.radius.sm,
                   backgroundColor: theme.colors.accentSoft,
-                  fontWeight: 700,
+                  fontWeight: 600,
                 }}
               >
-                <TheoryRichText content={item.formula} color={theme.colors.textPrimary} fontSize={theme.typography.bodySize} />
+                <TheoryRichText content={item.formula} color={theme.colors.textPrimary} fontSize={theme.textSizes.body} />
               </div>
               {item.note ? (
-                <TheoryRichText content={item.note} color={theme.colors.textSecondary} fontSize={theme.typography.captionSize} />
+                <TheoryRichText content={item.note} color={theme.colors.textSecondary} fontSize={theme.textSizes.caption} />
               ) : null}
             </div>
           );

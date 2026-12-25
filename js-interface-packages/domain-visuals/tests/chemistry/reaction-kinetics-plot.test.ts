@@ -2,32 +2,83 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { ReactionKineticsPlotView } from '../../src/index.js';
+import { ReactionKineticsPlotView, reactionKineticsPlotProfile } from '../../src/chemistry/reaction-kinetics-plot/index.js';
+import type { ReactionOrder } from '../../src/chemistry/reaction-kinetics-plot/types.js';
+import { checkDomainVisualData, checkDrawnFigure, validateDomainVisualProfile } from '../../src/contracts/domain-visual.js';
+import { partCenter, partsOf, readDrawing, visibleText } from './read-drawing.js';
 
-const h = React.createElement;
+const draw = (props: React.ComponentProps<typeof ReactionKineticsPlotView>) => renderToStaticMarkup(React.createElement(ReactionKineticsPlotView, props));
+const paths = (input: unknown) => {
+  const result = checkDomainVisualData(reactionKineticsPlotProfile, input);
+  return result.ok ? [] : result.issues.map((issue) => issue.path);
+};
+/** Nồng độ viết thẳng từ định luật tốc độ với k, không dùng hàm của hình. */
+const LAWS: Readonly<Record<ReactionOrder, (c0: number, k: number, t: number) => number>> = {
+  0: (c0, k, t) => Math.max(0, c0 - k * t),
+  1: (c0, k, t) => c0 * Math.exp(-k * t),
+  2: (c0, k, t) => c0 / (1 + k * c0 * t),
+};
+const HALF_LIVES: typeof LAWS = { 0: (c0, k) => c0 / (2 * k), 1: (_, k) => Math.log(2) / k, 2: (c0, k) => 1 / (k * c0) };
+const sample = (order: ReactionOrder, c0 = 0.8, k = 0.1) => [0, 2, 4, 6, 8, 10].map((time) => ({ time, concentration: LAWS[order](c0, k, time) }));
 
-test('ReactionKineticsPlotView render SSR an toàn ở progress 0, 0.5, 1 (Wave 3)', () => {
-  for (const progress of [0, 0.5, 1]) {
-    const html = renderToStaticMarkup(
-      h(ReactionKineticsPlotView, { progress, order: 1, halfLife: 3, series: [{ label: '[A]', points: [0, 2, 4, 6, 8].map((time) => ({ time, concentration: Math.exp(-0.23 * time) })) }] }),
-    );
-    assert.match(html, /<svg/, `ReactionKineticsPlotView @${progress} phải render <svg>`);
-    assert.doesNotMatch(html, /NaN|Infinity|undefined/, `ReactionKineticsPlotView @${progress} không được chứa NaN/Infinity/undefined`);
+test('Hồ sơ đồ thị động học đủ 9 phần và khớp với chính nó', () => {
+  assert.deepEqual(validateDomainVisualProfile(reactionKineticsPlotProfile), []);
+});
+
+test('Bậc 0, 1, 2 vẽ đúng định luật tốc độ, chu kì bán hủy nằm đúng nửa nồng độ đầu', () => {
+  for (const order of [0, 1, 2] as const) {
+    const halfLife = HALF_LIVES[order](0.8, 0.1, 0);
+    const props = { order, halfLife, series: [{ label: '[A]', points: sample(order) }] };
+    const drawing = readDrawing(draw(props));
+    assert.deepEqual(checkDrawnFigure(reactionKineticsPlotProfile, props, drawing), []);
+    const area = drawing.boxes.find(({ part }) => part === 'plot-area')!;
+    const toTime = (x: number) => ((x - area.x) / area.width) * 10;
+    const toConcentration = (y: number) => ((area.y + area.height - y) / area.height) * 0.8;
+    const curve = drawing.segments.filter(({ part }) => part === 'series-reactant');
+    assert.ok(curve.length >= 120);
+    for (const { x2, y2 } of curve) {
+      assert.ok(Math.abs(toConcentration(y2) - LAWS[order](0.8, 0.1, toTime(x2))) < 0.002, `bậc ${order} lúc ${toTime(x2)}`);
+    }
+    if (halfLife <= 10) {
+      const mark = partCenter(drawing, 'half-life');
+      assert.ok(Math.abs(toTime(mark.x) - halfLife) < 1e-6 && Math.abs(toConcentration(mark.y) - 0.4) < 1e-6);
+    }
   }
 });
 
-test('Phase 5: ReactionKineticsPlotView renders cleanly in SvgFrame', () => {
-  const html = renderToStaticMarkup(
-    React.createElement(ReactionKineticsPlotView, {
-      theme: 'editorial',
-      latexMode: 'svg-foreign-object',
-      series: [{ label: '[A]', points: [{ time: 0, concentration: 1 }, { time: 10, concentration: 0.5 }, { time: 20, concentration: 0.25 }] }],
-      halfLife: 10,
-      order: 1,
-    }),
-  );
-  assert.ok(html.includes('data-design-spec="design-001-v2"'), 'ReactionKineticsPlotView must use SvgFrame');
-  assert.ok(!html.includes('NaN'), 'ReactionKineticsPlotView must not contain NaN');
-  assert.ok(!html.includes('undefined'), 'ReactionKineticsPlotView must not contain undefined');
-  assert.ok(html.includes('dv-katex'), 'ReactionKineticsPlotView must render KaTeX');
+test('Khai sai bậc, sai chu kì bán hủy hoặc sai hằng số tốc độ đều bị nêu tên', () => {
+  for (const actual of [0, 1, 2] as const) {
+    for (const declared of [0, 1, 2] as const) {
+      const found = paths({ order: declared, series: [{ label: '[A]', points: sample(actual, 1, 0.15) }] });
+      assert.equal(found.length > 0, actual !== declared, `số liệu bậc ${actual}, khai bậc ${declared}`);
+    }
+  }
+  const series = [{ label: '[A]', points: [0, 3, 6].map((time) => ({ time, concentration: 2 ** (-time / 3) })) }];
+  assert.deepEqual(paths({ series, halfLife: 3 }), []);
+  assert.deepEqual(paths({ series, halfLife: 5 }), ['halfLife']);
+  assert.deepEqual(paths({ series, halfLife: 9 }), ['halfLife']);
+  assert.deepEqual(paths({ series, order: 1, halfLife: 3, rateConstantLabel: 'k = 0,231 s⁻¹' }), []);
+  assert.deepEqual(paths({ series, order: 1, halfLife: 3, rateConstantLabel: 'k = 0,5 s⁻¹' }), ['rateConstantLabel']);
+  assert.deepEqual(paths({ series, order: 1, halfLife: 3, rateConstantLabel: 'k = 13,9 phút⁻¹' }), []);
+  assert.deepEqual(paths({ series, order: 3 }), ['order']);
+  assert.deepEqual(paths({ order: 1, series: [{ label: '[B]', points: [{ time: 0, concentration: 0 }, { time: 1, concentration: 1 }] }] }), ['order']);
+  assert.deepEqual(paths({ series: [{ label: '[A]', points: [{ time: 1, concentration: 1 }, { time: 1, concentration: -1 }] }] }), ['series[0].points[1].concentration']);
+  assert.match(draw({ series, halfLife: 5 }), /role="alert"/);
+});
+
+test('Nhiều chất khác nhau cả kiểu nét; hiện dần đúng hồ sơ; chữ sạch mã LaTeX', () => {
+  const { typical, edge } = reactionKineticsPlotProfile.samples;
+  const styles = [...draw(edge).matchAll(/data-part="series[^"]*"[^>]*?(?=>)/g)].map(([tag]) => tag.match(/stroke-dasharray="([^"]+)"/)?.[1] ?? 'liền');
+  assert.equal(new Set(styles).size, 3);
+  for (const milestone of [0, 25, 75, 100] as const) {
+    const parts = partsOf(draw({ ...typical, progress: milestone / 100 }));
+    for (const part of reactionKineticsPlotProfile.reveal[100]) {
+      assert.equal(parts.has(part), reactionKineticsPlotProfile.reveal[milestone].includes(part), `${part} ở mốc ${milestone}`);
+    }
+  }
+  const text = visibleText(draw(edge));
+  assert.match(text, /Phản ứng bậc 2; .*k = 0,25 L·mol/);
+  assert.match(text, /0,15/);
+  assert.doesNotMatch(text, /\\|_\{|NaN|undefined/);
+  assert.match(draw({ ...typical, latexMode: 'svg-foreign-object' }), /dv-katex/);
 });

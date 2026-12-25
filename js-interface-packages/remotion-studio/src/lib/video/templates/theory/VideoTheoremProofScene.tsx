@@ -56,13 +56,13 @@ export const VideoTheoremProofScene: React.FC<VideoTheoremProofSceneProps> = ({
       <div
         style={{
           padding: 16,
-          borderRadius: theme.layout.radiusMd,
+          borderRadius: theme.radius.md,
           backgroundColor: theme.colors.accentSoft,
           borderLeft: `4px solid ${theme.colors.accent}`,
-          fontWeight: 700,
+          fontWeight: 600,
         }}
       >
-        <TheoryRichText content={statement} fontSize={theme.typography.bodySize} />
+        <TheoryRichText content={statement} fontSize={theme.textSizes.body} />
       </div>
       <div style={{display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap'}}>
         <span
@@ -71,13 +71,13 @@ export const VideoTheoremProofScene: React.FC<VideoTheoremProofSceneProps> = ({
             borderRadius: 999,
             backgroundColor: toRgba(theme.colors.accent, 0.16),
             color: theme.colors.accent,
-            fontSize: theme.typography.captionSize,
-            fontWeight: 700,
+            fontSize: theme.textSizes.caption,
+            fontWeight: 600,
           }}
         >
           {METHOD_BADGE[proofMethod]}
         </span>
-        <TheoryRichText content={proofSummary} fontSize={theme.typography.captionSize} color={theme.colors.textMuted} />
+        <TheoryRichText content={proofSummary} fontSize={theme.textSizes.caption} color={theme.colors.textSecondary} />
       </div>
       <div style={{display: 'flex', flexDirection: 'column', gap: 8}}>
         {proofSteps.map((step, idx) => {
@@ -92,19 +92,19 @@ export const VideoTheoremProofScene: React.FC<VideoTheoremProofSceneProps> = ({
                 alignItems: 'baseline',
                 gap: 10,
                 padding: '10px 14px',
-                borderRadius: theme.layout.radiusSm,
+                borderRadius: theme.radius.sm,
                 backgroundColor: isActive ? toRgba(theme.colors.accent, 0.12) : theme.colors.surfaceElevated,
                 border: `1px solid ${isActive ? theme.colors.accent : theme.colors.border}`,
                 opacity: reveal.opacity * (isDimmed ? 0.45 : 1),
                 transform: `translateY(${reveal.translateY}px)`,
               }}
             >
-              <span style={{fontFamily: theme.typography.monoFamily, fontWeight: 800, color: theme.colors.accent}}>
+              <span style={{fontFamily: theme.fonts.mono, fontWeight: 600, color: theme.colors.accent}}>
                 {idx + 1}.
               </span>
               <TheoryRichText
                 content={step}
-                fontSize={theme.typography.bodySize}
+                fontSize={theme.textSizes.body}
                 color={isActive ? theme.colors.textPrimary : theme.colors.textSecondary}
               />
             </div>
@@ -115,24 +115,24 @@ export const VideoTheoremProofScene: React.FC<VideoTheoremProofSceneProps> = ({
         <div
           style={{
             padding: '10px 14px',
-            borderRadius: theme.layout.radiusSm,
-            backgroundColor: toRgba(theme.colors.success, 0.1),
+            borderRadius: theme.radius.sm,
+            backgroundColor: toRgba(theme.colors.tones.success.ink, 0.1),
           }}
         >
-          <strong style={{color: theme.colors.success, fontSize: theme.typography.captionSize}}>Hệ quả: </strong>
-          <TheoryRichText content={corollaries.join(' · ')} fontSize={theme.typography.captionSize} />
+          <strong style={{color: theme.colors.tones.success.ink, fontSize: theme.textSizes.caption}}>Hệ quả: </strong>
+          <TheoryRichText content={corollaries.join(' · ')} fontSize={theme.textSizes.caption} />
         </div>
       ) : null}
       {counterexample ? (
         <div
           style={{
             padding: '10px 14px',
-            borderRadius: theme.layout.radiusSm,
-            backgroundColor: toRgba(theme.colors.warning, 0.1),
+            borderRadius: theme.radius.sm,
+            backgroundColor: toRgba(theme.colors.tones.warning.ink, 0.1),
           }}
         >
-          <strong style={{color: theme.colors.warning, fontSize: theme.typography.captionSize}}>Phản ví dụ: </strong>
-          <TheoryRichText content={counterexample} fontSize={theme.typography.captionSize} />
+          <strong style={{color: theme.colors.tones.warning.ink, fontSize: theme.textSizes.caption}}>Phản ví dụ: </strong>
+          <TheoryRichText content={counterexample} fontSize={theme.textSizes.caption} />
         </div>
       ) : null}
     </div>

@@ -24,7 +24,7 @@ export const VideoSequenceFlow: React.FC<VideoSequenceFlowProps> = ({
   const frame = useSafeFrame();
   const theme = useVideoTheme();
   const { reducedMotion } = useRenderCapabilities();
-  const resolvedGap = gap ?? theme.layout.spacing.s5;
+  const resolvedGap = gap ?? theme.spacing[24];
   const items = React.Children.toArray(children);
 
   return (
@@ -37,7 +37,7 @@ export const VideoSequenceFlow: React.FC<VideoSequenceFlowProps> = ({
         padding,
         width: '100%',
         boxSizing: 'border-box',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >

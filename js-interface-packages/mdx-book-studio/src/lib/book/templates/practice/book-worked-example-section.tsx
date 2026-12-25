@@ -24,11 +24,11 @@ export function BookWorkedExampleSection(props: BookWorkedExampleSectionProps) {
       footer={footer}
       style={style}
     >
-      <div style={{ padding: 12, borderRadius: 8, backgroundColor: `var(--code-bg, ${theme.surfaceElevated})`, fontWeight: 600 }}>
+      <div style={{ padding: 12, borderRadius: 8, backgroundColor: theme.codeBackground, fontWeight: 600 }}>
         Đề bài: {props.problem ?? "Tỷ lệ mắc bệnh P(D) = 0.01, độ nhạy 99%, dương tính giả 2%. Tính P(D | +)."}
       </div>
       <details open>
-        <summary style={{ cursor: "pointer", fontWeight: 700, color: `var(--accent, ${theme.accent})` }}>
+        <summary style={{ cursor: "pointer", fontWeight: 700, color: theme.accent }}>
           Lời giải chi tiết
         </summary>
         <p style={{ margin: "8px 0 0" }}>

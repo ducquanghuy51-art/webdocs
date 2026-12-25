@@ -78,7 +78,7 @@ export const FilmGrainOverlay: React.FC<FilmGrainOverlayProps> = ({
 
   const clampedIntensity = Math.max(0, Math.min(1, intensity));
   const resolvedOpacity =
-    (opacity ?? theme.effects?.grainOpacity ?? 0.035) * clampedIntensity;
+    (opacity ?? theme.effects.grainOpacity) * clampedIntensity;
 
   if (resolvedOpacity <= 0.001) {
     return null;

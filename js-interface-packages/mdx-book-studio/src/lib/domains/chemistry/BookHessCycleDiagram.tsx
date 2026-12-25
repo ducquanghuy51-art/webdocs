@@ -11,5 +11,5 @@ export type BookHessCycleDiagramProps = Omit<BaseHessCycleDiagramViewProps, "the
   BookDomainBaseProps;
 
 export const BookHessCycleDiagram: FC<BookHessCycleDiagramProps> = ({ bookTheme, ...rest }) => {
-  return <BaseHessCycleDiagramView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseHessCycleDiagramView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

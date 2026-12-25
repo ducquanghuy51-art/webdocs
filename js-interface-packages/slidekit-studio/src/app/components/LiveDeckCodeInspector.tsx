@@ -10,7 +10,7 @@ import {
   Search,
   X,
 } from 'lucide-react';
-import { CodeBlock } from '../../lib';
+import { CodeBlock, SlideThemeProvider } from '../../lib';
 import type { DeckMdxBundle, LiveDeckExample } from '../data/live-decks';
 import {
   INSPECTOR_TABS,
@@ -234,16 +234,17 @@ export function LiveDeckCodeInspector({
 
       {/* Scrollable Code / JSON Surface */}
       <div className="flex-1 min-h-0 overflow-auto py-2">
-        <CodeBlock
-          surface="kinetic"
-          code={resolved.code}
-          language={resolved.language}
-          showLineNumbers={true}
-          highlightLines={matchingLines}
-          dimInactiveLines={matchingLines.length > 0}
-          headerClassName="hidden"
-          className="text-[12.5px] leading-[1.64] border-0 rounded-none !bg-transparent"
-        />
+        <SlideThemeProvider theme="modern">
+          <CodeBlock
+            code={resolved.code}
+            language={resolved.language}
+            showLineNumbers={true}
+            highlightLines={matchingLines}
+            dimInactiveLines={matchingLines.length > 0}
+            headerClassName="hidden"
+            className="text-[12.5px] leading-[1.64] border-0 rounded-none !bg-transparent"
+          />
+        </SlideThemeProvider>
       </div>
 
       {/* Bottom Meta Strip */}

@@ -83,9 +83,9 @@ export const RadarChart: React.FC<RadarChartProps> = ({
   const {fps} = useSafeVideoConfig();
 
   const palette =
-    theme.colors.seriesPalette.length > 0
-      ? theme.colors.seriesPalette
-      : [theme.colors.accent, theme.colors.success, theme.colors.warning];
+    theme.colors.series.length > 0
+      ? theme.colors.series
+      : [theme.colors.accent, theme.colors.tones.success.ink, theme.colors.tones.warning.ink];
 
   const resolvedSeries = useMemo(
     () =>
@@ -135,17 +135,18 @@ export const RadarChart: React.FC<RadarChartProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >
       {title && (
         <text
+          fontFamily={theme.fonts.display}
           x={width / 2}
           y={34}
           fill={theme.colors.textPrimary}
           fontSize={26}
-          fontWeight={700}
+          fontWeight={theme.fonts.displayWeight}
           textAnchor="middle"
         >
           {title}
@@ -240,7 +241,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({
               key={`rlvl-${rIdx}`}
               x={cx + 8}
               y={cy - radius * frac + 5}
-              fill={theme.colors.textMuted}
+              fill={theme.colors.textSecondary}
               fontSize={14}
               fontWeight={600}
               style={{fontVariantNumeric: 'tabular-nums'}}
@@ -309,7 +310,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({
                       y={pt.y - 8}
                       fill={s.color}
                       fontSize={14}
-                      fontWeight={700}
+                      fontWeight={600}
                       opacity={Math.min(1, prog * 1.5)}
                       style={{fontVariantNumeric: 'tabular-nums'}}
                     >

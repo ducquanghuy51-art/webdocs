@@ -1,5 +1,4 @@
-// M7 nhóm 2. Đáp án mong đợi lấy từ plan.md ("Nhóm 2: nền, theme modern dùng được", T4-A);
-// công thức tương phản lấy từ chuẩn WCAG 2.1, viết lại ở đây.
+// M7 nhóm 2. Đáp án mong đợi lấy từ plan.md ("Nhóm 2: nền, theme modern dùng được", T4-A). Màu và tương phản kiểm ở theme-source.test.ts.
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -15,7 +14,7 @@ import { BookTheme } from "../src/lib/book/themes/book-theme";
 import { createReaderGate, localStore, publishBook } from "../src/server/index";
 
 const MODERN = "examples/books/modern-sample";
-const CLASSIC = "examples/books/calculus-intro";
+const EDITORIAL = "examples/books/calculus-intro";
 
 let work = "";
 beforeEach(() => {
@@ -41,8 +40,8 @@ describe("theme trong book.yaml", () => {
     expect(book.formatVersion).toBe(11);
   });
 
-  it("sách classic không có thêm trường theme", () => {
-    expect(Object.keys(compileBook(CLASSIC).book)).not.toContain("theme");
+  it("sách editorial không có thêm trường theme", () => {
+    expect(Object.keys(compileBook(EDITORIAL).book)).not.toContain("theme");
   });
 
   it("giá trị khác bị từ chối, báo đúng file", () => {
@@ -69,8 +68,8 @@ describe("bản đăng và cổng đọc", () => {
     expect(catalog.status === "ok" && catalog.book.theme).toBe("modern");
   });
 
-  it("sách classic: không file nào có trường theme", async () => {
-    const { json } = await publish(compileBook(CLASSIC));
+  it("sách editorial: không file nào có trường theme", async () => {
+    const { json } = await publish(compileBook(EDITORIAL));
     expect(Object.keys(json<object>("manifest.json"))).not.toContain("theme");
     expect(Object.keys(json<object>("book.json"))).not.toContain("theme");
   });
@@ -80,7 +79,7 @@ describe("vùng giao diện", () => {
   it.each([
     [{ theme: "modern" as const }, "modern"],
     [{}, "editorial"],
-    // Dữ liệu do bản mới hơn tạo ra: dùng classic.
+    // Dữ liệu do bản mới hơn tạo ra: dùng editorial.
     [{ theme: "so-tay" as unknown as "modern" }, "editorial"],
   ])("%j dùng giao diện %s", (book, style) => {
     const html = renderToStaticMarkup(createElement(BookTheme, { book, theme: "night", children: "x" }));
@@ -90,49 +89,9 @@ describe("vùng giao diện", () => {
 
 const css = (name: string) => readFileSync(path.join("src/lib/book/themes/modern", name), "utf8").replaceAll("\r\n", "\n");
 
-function luminance(hex: string): number {
-  const [r, g, b] = [1, 3, 5].map((start) => {
-    const channel = parseInt(hex.slice(start, start + 2), 16) / 255;
-    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-  }) as [number, number, number];
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-function contrast(first: string, second: string): number {
-  const [light, dark] = [luminance(first), luminance(second)].sort((a, b) => b - a) as [number, number];
-  return (light + 0.05) / (dark + 0.05);
-}
-
 describe("theme modern", () => {
-  it("công thức tương phản khớp các giá trị đã biết", () => {
-    expect(contrast("#000000", "#ffffff")).toBeCloseTo(21, 5);
-    expect(contrast("#777777", "#ffffff")).toBeCloseTo(4.48, 2);
-  });
-
-  it.each(["paper", "sepia", "night"])("chế độ %s: mọi màu chữ đạt từ 4,5:1 trên mọi nền", (mode) => {
-    const selector = `[data-style="modern"][data-theme="${mode}"] {`;
-    const theme = css("theme.css");
-    const start = theme.indexOf(selector);
-    expect(start).toBeGreaterThan(0);
-    // Chế độ người đọc chọn dùng chung đúng khối màu này.
-    expect(theme).toContain(`:root[data-reader-theme="${mode}"] [data-style="modern"],\n${selector}`);
-    const body = theme.slice(start + selector.length, theme.indexOf("}", start));
-    const colors = new Map([...body.matchAll(/(--[a-z0-9-]+):\s*(#[0-9a-f]{6});/g)].map((m) => [m[1]!, m[2]!]));
-    const failures: string[] = [];
-    for (const text of ["--text", "--muted", "--accent", "--accent-2", "--accent-3", "--warn"]) {
-      for (const background of ["--bg", "--surface", "--code-bg"]) {
-        const front = colors.get(text);
-        const back = colors.get(background);
-        if (!front || !back) failures.push(`thiếu ${front ? background : text}`);
-        else if (contrast(front, back) < 4.5) failures.push(`${text} trên ${background}: ${contrast(front, back).toFixed(2)}`);
-      }
-    }
-    expect(failures).toEqual([]);
-  });
-
   it.each([
     ["small", 16],
-    ["medium", 18],
     ["large", 21],
     ["x-large", 24],
   ])("cỡ chữ %s là %ipx", (id, px) => {
@@ -148,7 +107,7 @@ describe("theme modern", () => {
     for (const name of used) expect(Object.keys(manifest.dependencies)).toContain(name);
   });
 
-  it("mọi quy tắc chỉ áp trong vùng modern, không đụng classic", () => {
+  it("mọi quy tắc chỉ áp trong vùng modern, không đụng editorial", () => {
     const all = ["theme.css", "fonts.css", "layout.css", "blocks.css", "navigation.css", "book.css"].map(css).join("\n");
     expect(all).not.toContain('data-style="editorial"');
   });
@@ -219,7 +178,7 @@ ${css("book.css")}`;
     expect(rest()).toContain(`[data-part="${name}"]`);
   });
 
-  // 18px là khoảng đệm theme classic dành cho mục lục đứng riêng (xem tổng thể M7, F3).
+  // 18px là khoảng đệm theme editorial dành cho mục lục đứng riêng (xem tổng thể M7, F3).
   it("mục lục đứng riêng, không nằm trong thanh công cụ, có khoảng đệm trên", () => {
     expect(css("navigation.css")).toMatch(/\[data-style="modern"\] \[data-nav="toc"\] \{\s*padding-top: 18px;\s*\}/);
   });
@@ -229,18 +188,5 @@ ${css("book.css")}`;
     expect(css("book.css").match(/min-height: 44px/g)?.length ?? 0).toBeGreaterThanOrEqual(6);
     expect(css("navigation.css")).toContain(":focus-visible");
     expect(css("book.css")).toContain(":focus-visible");
-  });
-
-  it.each(["paper", "sepia", "night"])("chế độ %s: chữ trên nút nhấn, trên nền tô sáng và viền ô nhập đủ rõ", (mode) => {
-    const theme = css("theme.css");
-    const selector = `[data-style="modern"][data-theme="${mode}"] {`;
-    const start = theme.indexOf(selector);
-    const body = theme.slice(start + selector.length, theme.indexOf("}", start));
-    const colors = new Map([...body.matchAll(/(--[a-z0-9-]+):\s*(#[0-9a-f]{6});/g)].map((m) => [m[1]!, m[2]!]));
-    const ratio = (front: string, back: string) => contrast(colors.get(front)!, colors.get(back)!);
-    expect(ratio("--on-accent", "--accent")).toBeGreaterThanOrEqual(4.5);
-    expect(ratio("--text", "--highlight")).toBeGreaterThanOrEqual(4.5);
-    // Viền của điều khiển: WCAG 1.4.11, từ 3:1.
-    expect(ratio("--control", "--bg")).toBeGreaterThanOrEqual(3);
   });
 });

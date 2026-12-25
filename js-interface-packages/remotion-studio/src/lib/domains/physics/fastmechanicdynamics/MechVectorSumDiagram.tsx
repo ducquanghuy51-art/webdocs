@@ -115,11 +115,11 @@ export const MechVectorSumDiagram: React.FC<MechVectorSumDiagramProps> = ({
 
   const defaultPalette = [
     theme.colors.accent,
-    theme.colors.warning,
-    theme.colors.success,
-    theme.colors.seriesPalette[1] ?? theme.colors.danger,
+    theme.colors.tones.warning.ink,
+    theme.colors.tones.success.ink,
+    theme.colors.series[1] ?? theme.colors.tones.danger.ink,
   ];
-  const resolvedResultantColor = resultantColor ?? theme.colors.danger;
+  const resolvedResultantColor = resultantColor ?? theme.colors.tones.danger.ink;
 
   const totalFx = vectors.reduce((acc, v) => acc + v.fx, 0);
   const totalFy = vectors.reduce((acc, v) => acc + v.fy, 0);
@@ -165,7 +165,7 @@ export const MechVectorSumDiagram: React.FC<MechVectorSumDiagramProps> = ({
             y1={oy}
             x2={resCurX}
             y2={oy}
-            stroke={theme.colors.textMuted}
+            stroke={theme.colors.textSecondary}
             strokeWidth={2}
             strokeDasharray="6 5"
           />
@@ -174,7 +174,7 @@ export const MechVectorSumDiagram: React.FC<MechVectorSumDiagramProps> = ({
             y1={oy}
             x2={resCurX}
             y2={resCurY}
-            stroke={theme.colors.textMuted}
+            stroke={theme.colors.textSecondary}
             strokeWidth={2}
             strokeDasharray="6 5"
           />
@@ -196,7 +196,7 @@ export const MechVectorSumDiagram: React.FC<MechVectorSumDiagramProps> = ({
                 y1={tipY}
                 x2={gx2}
                 y2={gy2}
-                stroke={theme.colors.textMuted}
+                stroke={theme.colors.textSecondary}
                 strokeWidth={2.2}
                 strokeDasharray="7 6"
               />
@@ -293,7 +293,7 @@ export const MechVectorSumDiagram: React.FC<MechVectorSumDiagramProps> = ({
         display: 'block',
         maxWidth: '100%',
         height: 'auto',
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         ...style,
       }}
     >

@@ -2,6 +2,18 @@
 
 Mỗi bản của gói một mục, mới nhất ở trên. Mục nào có thay đổi **phá vỡ** thì đầu mục ghi "Phá vỡ:" kèm cách chuyển. Quy ước số: [versioning.md](versioning.md). Các bản trước 0.19.0 chưa được ghi ở đây (xem nhật ký trong `docs/project/progress.md`).
 
+## Chưa đóng gói: một nguồn màu cho bốn theme, kiểu đọc "Màn hình" (plan-087 T4)
+- **Phá vỡ:** bỏ `ClassicTheme`, `CLASSIC_THEMES`, `isClassicThemeId`, `ClassicThemeId`. Cách chuyển: `BookTheme` (`book={{}}` cho trang không thuộc cuốn nào), `BOOK_READING_MODES`, `isReadingMode`, `ReadingMode`.
+- **Phá vỡ:** bỏ `BOOK_TO_DOMAIN_THEME`; hình chuyên ngành nhận thẳng tên theme của sách.
+- **Phá vỡ:** `BookThemeProvider` không còn đặt biến `--book-*` trong `style`; nhận `mode` là kiểu đọc. `resolveBookTheme` trả về tham chiếu biến CSS, không còn mã màu.
+- **Đổi hiển thị:** `modern`, `blueprint`, `chalkboard` mở nền tối; `BookTheme` không khai `theme` thì dùng `screen`. Bản in luôn là bản giấy. `paper` của `editorial` đổi nền từ ngà sang trắng ấm; nền ngà nay là `screen`.
+- **Phá vỡ:** bỏ hẳn các biến CSS `--book-*` và biến ngắn (`--surface`, `--code-bg`…). Cách chuyển: dùng `--theme-*`. Chỉ giữ sáu tên `--text`, `--muted`, `--line`, `--accent`, `--accent-2`, `--bg` vì hình SVG trong sách đã đăng gọi chúng (`themes/published-figure-colors.css`).
+- **Phá vỡ:** `BOOK_THEME_TOKENS` bỏ `textMuted` (dùng `textSecondary`), thêm `codeBackground`; `TEXT_SIZES` không còn `px`, cỡ chữ thân bài khai ở `tuning.ts` của scene-renderer.
+- **Đổi hiển thị:** khung mẫu của `chalkboard` và lưới của `blueprint` lấy màu của theme, không còn bảng màu riêng.
+- App studio: in trang sách chỉ ra ruột sách, đủ các trang.
+- Màu, phông sinh từ `@webdocs/scene-renderer/theme` (`npm run themes:css`).
+- Không đổi: `FORMAT_VERSION` 11, dữ liệu sách, quyền đọc, khóa lưu lựa chọn của người đọc.
+
 ## 0.34.1: lật trang ăn khớp với liên kết, phím và bài khóa (M10 nhóm 2)
 - Không phá vỡ: `FORMAT_VERSION` giữ 11; không đổi cú pháp, dữ liệu, quyền đọc. Chế độ cuộn không đổi.
 - Bấm liên kết nội bộ (hình, bảng, mục trong "Mục lục" của bài, nút "Đi tới" của ô xem nhanh) hoặc mở bài bằng địa chỉ có `#đích` (kết quả tìm kiếm) thì sang đúng trang chứa đích. Bấm Tab tới phần tử ở trang khác thì trang đổi theo; trình duyệt tự cuộn làm lệch thì kéo về ranh giới trang gần nhất.

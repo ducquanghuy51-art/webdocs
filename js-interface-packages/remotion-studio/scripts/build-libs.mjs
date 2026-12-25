@@ -38,6 +38,7 @@ const EXTERNAL_DEPS = [
   '@lib/video',
   '@lib/general',
   '@webdocs/scene-renderer',
+  '@webdocs/scene-renderer/theme',
   '@webdocs/domain-visuals',
   '@webdocs/domain-visuals/math',
   '@webdocs/domain-visuals/physics',
@@ -113,9 +114,11 @@ async function buildLibrary(libName) {
     logLevel: 'silent',
   });
 
-  const katexCssSrc = path.join(pkgDir, 'katex.css');
-  if (fs.existsSync(katexCssSrc)) {
-    fs.copyFileSync(katexCssSrc, path.join(distDir, 'katex.css'));
+  for (const cssFile of ['katex.css', 'tokens/fonts.css']) {
+    const cssSrc = path.join(pkgDir, cssFile);
+    if (fs.existsSync(cssSrc)) {
+      fs.copyFileSync(cssSrc, path.join(distDir, cssFile));
+    }
   }
   console.log(`Built @lib/${libName} -> ${path.relative(ROOT_DIR, distDir).replace(/\\/g, '/')}/index.js`);
 }

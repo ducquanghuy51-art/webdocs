@@ -96,11 +96,11 @@ export const CodeTerminalConsole: React.FC<CodeTerminalConsoleProps> = ({
 
   const cursorBlinkOn = showCursor && Math.floor(Math.max(0, frame) / 15) % 2 === 0;
   const stderrBg = toRgba(
-    theme.colors.danger,
+    theme.colors.tones.danger.ink,
     theme.mode === 'light' ? 0.1 : 0.14,
   );
   const stdinBg = toRgba(
-    theme.colors.warning,
+    theme.colors.tones.warning.ink,
     theme.mode === 'light' ? 0.1 : 0.12,
   );
 
@@ -116,10 +116,10 @@ export const CodeTerminalConsole: React.FC<CodeTerminalConsoleProps> = ({
       style={{
         width,
         maxWidth: '100%',
-        backgroundColor: theme.colors.surfaceCode,
+        backgroundColor: theme.colors.codeBackground,
         border: `1px solid ${theme.colors.border}`,
         borderRadius: 14,
-        fontFamily: theme.typography.monoFamily,
+        fontFamily: theme.fonts.mono,
         fontSize,
         lineHeight: `${lineHeight}px`,
         boxSizing: 'border-box',
@@ -135,9 +135,9 @@ export const CodeTerminalConsole: React.FC<CodeTerminalConsoleProps> = ({
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '12px 20px',
-          backgroundColor: theme.colors.surfaceCodeHeader,
+          backgroundColor: theme.colors.surfaceElevated,
           borderBottom: `1px solid ${theme.colors.borderSubtle}`,
-          fontFamily: theme.typography.fontFamily,
+          fontFamily: theme.fonts.body,
         }}
       >
         <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 12}}>
@@ -151,7 +151,7 @@ export const CodeTerminalConsole: React.FC<CodeTerminalConsoleProps> = ({
                   width: 11,
                   height: 11,
                   borderRadius: '50%',
-                  backgroundColor: theme.colors.danger,
+                  backgroundColor: theme.colors.tones.danger.ink,
                   opacity: 0.85,
                 }}
               />
@@ -160,7 +160,7 @@ export const CodeTerminalConsole: React.FC<CodeTerminalConsoleProps> = ({
                   width: 11,
                   height: 11,
                   borderRadius: '50%',
-                  backgroundColor: theme.colors.warning,
+                  backgroundColor: theme.colors.tones.warning.ink,
                   opacity: 0.85,
                 }}
               />
@@ -169,7 +169,7 @@ export const CodeTerminalConsole: React.FC<CodeTerminalConsoleProps> = ({
                   width: 11,
                   height: 11,
                   borderRadius: '50%',
-                  backgroundColor: theme.colors.success,
+                  backgroundColor: theme.colors.tones.success.ink,
                   opacity: 0.85,
                 }}
               />
@@ -199,7 +199,7 @@ export const CodeTerminalConsole: React.FC<CodeTerminalConsoleProps> = ({
           </span>
         </div>
 
-        <span style={{fontSize: 14, color: theme.colors.textMuted}}>{shellLabel}</span>
+        <span style={{fontSize: 14, color: theme.colors.textSecondary}}>{shellLabel}</span>
       </div>
 
       {/* Console viewport */}
@@ -252,15 +252,15 @@ export const CodeTerminalConsole: React.FC<CodeTerminalConsoleProps> = ({
             let promptColor = theme.colors.accent;
 
             if (kind === 'stderr') {
-              textColor = theme.colors.danger;
+              textColor = theme.colors.tones.danger.ink;
               rowBg = stderrBg;
             } else if (kind === 'success') {
-              textColor = theme.colors.success;
+              textColor = theme.colors.tones.success.ink;
             } else if (kind === 'info') {
-              textColor = theme.colors.textMuted;
+              textColor = theme.colors.textSecondary;
             } else if (kind === 'stdin') {
               promptColor = theme.colors.textSecondary;
-              textColor = theme.colors.warning;
+              textColor = theme.colors.tones.warning.ink;
               rowBg = stdinBg;
             } else if (kind === 'stdout') {
               textColor = theme.colors.textSecondary;
@@ -303,7 +303,7 @@ export const CodeTerminalConsole: React.FC<CodeTerminalConsoleProps> = ({
                       <span
                         style={{
                           color: promptColor,
-                          fontWeight: kind === 'command' ? 700 : 500,
+                          fontWeight: kind === 'command' ? 600 : 400,
                         }}
                       >
                         {promptText}
@@ -325,11 +325,11 @@ export const CodeTerminalConsole: React.FC<CodeTerminalConsoleProps> = ({
                           padding: '1px 7px',
                           borderRadius: 5,
                           backgroundColor: toRgba(
-                            theme.colors.warning,
+                            theme.colors.tones.warning.ink,
                             0.2,
                           ),
-                          color: theme.colors.warning,
-                          fontFamily: theme.typography.fontFamily,
+                          color: theme.colors.tones.warning.ink,
+                          fontFamily: theme.fonts.body,
                           fontWeight: 600,
                         }}
                       >
@@ -360,9 +360,9 @@ export const CodeTerminalConsole: React.FC<CodeTerminalConsoleProps> = ({
         <div
           style={{
             padding: '10px 20px',
-            backgroundColor: theme.colors.surfaceCodeHeader,
+            backgroundColor: theme.colors.surfaceElevated,
             borderTop: `1px solid ${theme.colors.borderSubtle}`,
-            fontFamily: theme.typography.fontFamily,
+            fontFamily: theme.fonts.body,
             fontSize: 14,
             color: theme.colors.textSecondary,
             display: 'flex',

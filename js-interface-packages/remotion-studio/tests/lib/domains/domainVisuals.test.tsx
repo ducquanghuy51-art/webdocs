@@ -1,7 +1,9 @@
 import React from 'react';
 import {describe, expect, it} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {resolveVisualTokens} from '@webdocs/domain-visuals/theme';
+import {CANONICAL_THEME_IDS} from '@webdocs/scene-renderer/theme';
+import {VideoThemeProvider} from '@lib/core';
+import {useResolvedVideoDomainContext} from '../../../src/lib/domains/shared/theme';
 import {buildVariationModel, createFunction} from 'fastcalc';
 import {createBivariate, createRaw} from 'faststats';
 import {
@@ -31,7 +33,6 @@ import {
   VideoElectrochemicalCell,
   VideoBarChart,
   VideoLineChart,
-  resolveVideoDomainTheme,
 } from '../../../src/lib/domains';
 import {
   fromFastGeneralBohrConfig,
@@ -42,13 +43,18 @@ import {
 } from '../../../src/lib/compute';
 
 describe('@webdocs/domain-visuals integration in remotion-studio', () => {
-  it('resolveVideoDomainTheme maps Remotion themes to WCAG AA compliant tokens', () => {
-    for (const name of ['dark', 'light', 'paper', 'chalkboard', 'contrast']) {
-      const themeInput = resolveVideoDomainTheme(name);
-      const tokens = resolveVisualTokens(themeInput);
-      expect(tokens.passesWcagAa).toBe(true);
-      expect(tokens.contrastRatio).toBeGreaterThanOrEqual(4.5);
-    }
+  it.each(CANONICAL_THEME_IDS)('hình chuyên ngành nhận đúng theme %s của video', (id) => {
+    let received = '';
+    const Probe: React.FC = () => {
+      received = useResolvedVideoDomainContext({}).theme;
+      return null;
+    };
+    renderToStaticMarkup(
+      <VideoThemeProvider theme={id}>
+        <Probe />
+      </VideoThemeProvider>
+    );
+    expect(received).toBe(id);
   });
 
   it('renders all 26 Video* Remotion wrappers safely via SSR renderToStaticMarkup', () => {
@@ -80,7 +86,10 @@ describe('@webdocs/domain-visuals integration in remotion-studio', () => {
       [
         'VideoElectricCircuit',
         <VideoElectricCircuit
-          elements={[{id: 'v', kind: 'source', label: 'E', value: '12V'}]}
+          elements={[
+            {id: 'v', kind: 'source', label: 'E', value: '12V'},
+            {id: 'r', kind: 'resistor', label: 'R', value: '6Ω'},
+          ]}
           progress={0.5}
         />,
       ],
@@ -137,7 +146,7 @@ describe('@webdocs/domain-visuals integration in remotion-studio', () => {
           xMax={2}
           yMin={-1}
           yMax={4}
-          curves={[{points: [{x: -1, y: 1}, {x: 1, y: 1}]}]}
+          curves={[{kind: 'data', points: [{x: -1, y: 1}, {x: 1, y: 1}]}]}
         />,
       ],
       [
@@ -154,7 +163,13 @@ describe('@webdocs/domain-visuals integration in remotion-studio', () => {
       ],
       [
         'VideoThermoCycleDiagram',
-        <VideoThermoCycleDiagram states={[{label: '1', volume: 2, pressure: 4}]} />,
+        <VideoThermoCycleDiagram
+          states={[
+            {label: '1', volume: 2, pressure: 4},
+            {label: '2', volume: 6, pressure: 4},
+            {label: '3', volume: 6, pressure: 1},
+          ]}
+        />,
       ],
       [
         'VideoPeriodicTableHighlight',
@@ -197,7 +212,7 @@ describe('@webdocs/domain-visuals integration in remotion-studio', () => {
 
     const levelProps = fromFastNuclearBohrLevels(1, 4);
     expect(levelProps.levels.length).toBe(4);
-    expect(renderToStaticMarkup(<VideoEnergyLevel {...levelProps} />)).toContain('−13.6');
+    expect(renderToStaticMarkup(<VideoEnergyLevel {...levelProps} />)).toContain('−13,6');
 
     const model = buildVariationModel(createFunction('x^2 - 4', {id: 'q'}), [-3, 3]);
     const varProps = fromFastCalcVariationToDomain(model);

@@ -230,14 +230,14 @@ export const CalcIntervalSetVisualizer: React.FC<CalcIntervalSetVisualizerProps>
     >
       {renderTrack(yA, labelALatex, intervalsA, theme.colors.accent, pInput)}
       {!isComplement &&
-        renderTrack(yB, labelBLatex, intervalsB, theme.colors.warning, pInput)}
+        renderTrack(yB, labelBLatex, intervalsB, theme.colors.tones.warning.ink, pInput)}
 
       {/* Vertical projection guides from result endpoints */}
       {pResult > 0.01 &&
         resultIntervals.map((iv, idx) => (
           <g
             key={`guide-${idx}`}
-            stroke={theme.colors.success}
+            stroke={theme.colors.tones.success.ink}
             strokeWidth={1.4}
             strokeDasharray="4 4"
             opacity={pResult * 0.7}
@@ -265,7 +265,7 @@ export const CalcIntervalSetVisualizer: React.FC<CalcIntervalSetVisualizerProps>
         yRes,
         resLabel,
         resultIntervals,
-        theme.colors.success,
+        theme.colors.tones.success.ink,
         pResult,
       )}
     </svg>

@@ -88,11 +88,11 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
         display: 'inline-block',
         maxWidth,
         padding: '14px 20px',
-        borderRadius: theme.layout.radiusMd,
+        borderRadius: theme.radius.md,
         backgroundColor: bg,
         border: `1.5px solid ${borderCol}`,
         boxShadow: theme.effects.elevationShadows.md,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         opacity: progress,
         transform: `scale(${(0.92 + 0.08 * progress).toFixed(3)})`,
         ...style,
@@ -103,7 +103,7 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
         <div
           style={{
             fontSize: 15,
-            fontWeight: 700,
+            fontWeight: 600,
             color: accent,
             textTransform: 'uppercase',
             letterSpacing: '0.06em',

@@ -116,8 +116,8 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
   const cellGap = 8;
 
   const accentGlowBg = toRgba(resolvedAccent, theme.mode === 'light' ? 0.14 : 0.2, theme.colors.accentSoft);
-  const successGlowBg = toRgba(theme.colors.success, theme.mode === 'light' ? 0.14 : 0.18);
-  const warningGlowBg = toRgba(theme.colors.warning, theme.mode === 'light' ? 0.16 : 0.2);
+  const successGlowBg = toRgba(theme.colors.tones.success.ink, theme.mode === 'light' ? 0.14 : 0.18);
+  const warningGlowBg = toRgba(theme.colors.tones.warning.ink, theme.mode === 'light' ? 0.16 : 0.2);
 
   return (
     <div
@@ -126,10 +126,10 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
       style={{
         width,
         maxWidth: '100%',
-        backgroundColor: theme.colors.surfaceCode,
+        backgroundColor: theme.colors.codeBackground,
         border: `1px solid ${theme.colors.border}`,
         borderRadius: 14,
-        fontFamily: theme.typography.fontFamily,
+        fontFamily: theme.fonts.body,
         boxSizing: 'border-box',
         overflow: 'hidden',
         ...style,
@@ -143,7 +143,7 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '12px 20px',
-          backgroundColor: theme.colors.surfaceCodeHeader,
+          backgroundColor: theme.colors.surfaceElevated,
           borderBottom: `1px solid ${theme.colors.borderSubtle}`,
         }}
       >
@@ -156,7 +156,7 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
               backgroundColor: resolvedAccent,
             }}
           />
-          <span style={{fontSize: 17, fontWeight: 700, color: theme.colors.textPrimary}}>
+          <span style={{fontSize: 17, fontWeight: 600, color: theme.colors.textPrimary}}>
             {title}
           </span>
         </div>
@@ -167,7 +167,7 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
               style={{
                 fontSize: 14,
                 fontWeight: 600,
-                fontFamily: theme.typography.monoFamily,
+                fontFamily: theme.fonts.mono,
                 padding: '2px 8px',
                 borderRadius: 6,
                 backgroundColor: accentGlowBg,
@@ -178,7 +178,7 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
             </span>
           )}
           {activeSnapshot?.label && (
-            <span style={{fontSize: 14, color: theme.colors.textSecondary, fontWeight: 500}}>
+            <span style={{fontSize: 14, color: theme.colors.textSecondary, fontWeight: 400}}>
               {activeSnapshot.label}
             </span>
           )}
@@ -192,10 +192,10 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
             <span
               style={{
                 fontSize: 14,
-                fontWeight: 700,
+                fontWeight: 600,
                 letterSpacing: '0.06em',
                 textTransform: 'uppercase',
-                color: theme.colors.textMuted,
+                color: theme.colors.textSecondary,
               }}
             >
               Variables
@@ -224,7 +224,7 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
                       borderRadius: 10,
                       backgroundColor: isChanged ? warningGlowBg : theme.colors.surface,
                       border: `1.5px solid ${
-                        isChanged ? theme.colors.warning : theme.colors.borderSubtle
+                        isChanged ? theme.colors.tones.warning.ink : theme.colors.borderSubtle
                       }`,
                       display: 'flex',
                       flexDirection: 'row',
@@ -244,7 +244,7 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
                       ) : (
                         <span
                           style={{
-                            fontFamily: theme.typography.monoFamily,
+                            fontFamily: theme.fonts.mono,
                             fontSize: 16,
                             fontWeight: 600,
                             color: theme.colors.textSecondary,
@@ -257,8 +257,8 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
                         <span
                           style={{
                             fontSize: 14,
-                            fontFamily: theme.typography.monoFamily,
-                            color: theme.colors.textMuted,
+                            fontFamily: theme.fonts.mono,
+                            color: theme.colors.textSecondary,
                           }}
                         >
                           {v.type}
@@ -267,10 +267,10 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
                     </div>
                     <span
                       style={{
-                        fontFamily: theme.typography.monoFamily,
+                        fontFamily: theme.fonts.mono,
                         fontSize: 19,
-                        fontWeight: 700,
-                        color: isChanged ? theme.colors.warning : theme.colors.textPrimary,
+                        fontWeight: 600,
+                        color: isChanged ? theme.colors.tones.warning.ink : theme.colors.textPrimary,
                         fontVariantNumeric: 'tabular-nums',
                       }}
                     >
@@ -289,10 +289,10 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
             <span
               style={{
                 fontSize: 14,
-                fontWeight: 700,
+                fontWeight: 600,
                 letterSpacing: '0.06em',
                 textTransform: 'uppercase',
-                color: theme.colors.textMuted,
+                color: theme.colors.textSecondary,
               }}
             >
               {resolvedArray.name ? `Array: ${resolvedArray.name}` : 'Array'}
@@ -340,9 +340,9 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
                           borderRadius: 5,
                           backgroundColor: ptrColor,
                           color: theme.colors.textOnAccent,
-                          fontFamily: theme.typography.monoFamily,
+                          fontFamily: theme.fonts.mono,
                           fontSize: 14,
-                          fontWeight: 700,
+                          fontWeight: 600,
                           lineHeight: '18px',
                         }}
                       >
@@ -366,7 +366,7 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
                       ? accentGlowBg
                       : theme.colors.surface;
                   const borderColor = isSorted
-                    ? theme.colors.success
+                    ? theme.colors.tones.success.ink
                     : isHighlighted
                       ? resolvedAccent
                       : theme.colors.border;
@@ -384,9 +384,9 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        fontFamily: theme.typography.monoFamily,
+                        fontFamily: theme.fonts.mono,
                         fontSize: 19,
-                        fontWeight: 700,
+                        fontWeight: 600,
                         color: theme.colors.textPrimary,
                         fontVariantNumeric: 'tabular-nums',
                         boxSizing: 'border-box',
@@ -399,8 +399,8 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
                           position: 'absolute',
                           bottom: -21,
                           fontSize: 14,
-                          fontWeight: 500,
-                          color: theme.colors.textMuted,
+                          fontWeight: 400,
+                          color: theme.colors.textSecondary,
                         }}
                       >
                         [{idx}]
@@ -419,10 +419,10 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
             <span
               style={{
                 fontSize: 14,
-                fontWeight: 700,
+                fontWeight: 600,
                 letterSpacing: '0.06em',
                 textTransform: 'uppercase',
-                color: theme.colors.textMuted,
+                color: theme.colors.textSecondary,
               }}
             >
               Call Stack
@@ -433,7 +433,7 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
                 const frameState = sf.state ?? (isTop ? 'active' : 'waiting');
                 const isReturning = frameState === 'returning';
                 const frameBorder = isReturning
-                  ? theme.colors.success
+                  ? theme.colors.tones.success.ink
                   : frameState === 'active'
                     ? resolvedAccent
                     : theme.colors.borderSubtle;
@@ -460,7 +460,7 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
                       flexDirection: 'row',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      fontFamily: theme.typography.monoFamily,
+                      fontFamily: theme.fonts.mono,
                       fontSize: 16,
                       transform: `translateY(${slideY}px)`,
                       opacity: frameState === 'waiting' ? 0.72 : 1,
@@ -469,7 +469,7 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
                     <span
                       style={{
                         color: theme.colors.textPrimary,
-                        fontWeight: frameState === 'waiting' ? 500 : 700,
+                        fontWeight: frameState === 'waiting' ? 400 : 600,
                       }}
                     >
                       {sf.fn}({sf.args ?? ''})
@@ -477,12 +477,12 @@ export const CodeExecutionWatchPanel: React.FC<CodeExecutionWatchPanelProps> = (
                     <span
                       style={{
                         fontSize: 14,
-                        fontWeight: 700,
+                        fontWeight: 600,
                         color: isReturning
-                          ? theme.colors.success
+                          ? theme.colors.tones.success.ink
                           : frameState === 'active'
                             ? resolvedAccent
-                            : theme.colors.textMuted,
+                            : theme.colors.textSecondary,
                       }}
                     >
                       {isReturning && sf.returnValue !== undefined

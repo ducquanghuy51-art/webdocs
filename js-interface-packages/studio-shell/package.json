@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Vỏ Web App Workbench 3 vùng dùng chung cho remotion-studio, slidekit-studio và mdx-book-studio (scoped .ws-*, zero global reset).",
+  "description": "Khung app dùng chung cho remotion-studio, slidekit-studio và mdx-book-studio (scoped .ws-*, zero global reset).",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
@@ -18,8 +18,10 @@
   },
   "scripts": {
     "lint": "tsc --noEmit",
-    "build": "tsc -p tsconfig.build.json && node -e \"const fs=require('fs');fs.mkdirSync('dist/styles',{recursive:true});fs.copyFileSync('src/styles/studio-shell.css','dist/styles/studio-shell.css')\"",
-    "test": "node --import tsx --test tests/*.test.ts"
+    "sync": "node --import tsx scripts/sync-sources.mjs",
+    "build": "tsc -p tsconfig.build.json && node scripts/build-styles.mjs",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:browser": "node tests/browser/run.mjs"
   },
   "peerDependencies": {
     "react": "^19.0.0"

@@ -34,15 +34,15 @@ export function BookSplitComparisonSection(props: BookSplitComparisonSectionProp
     >
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
         <thead>
-          <tr style={{ borderBottom: `2px solid var(--line, ${theme.border})` }}>
+          <tr style={{ borderBottom: `2px solid ${theme.border}` }}>
             <th style={{ textAlign: "left", padding: "8px 10px" }}>Tiêu chí</th>
-            <th style={{ textAlign: "left", padding: "8px 10px", color: `var(--accent, ${theme.accent})` }}>{leftLabel}</th>
+            <th style={{ textAlign: "left", padding: "8px 10px", color: theme.accent }}>{leftLabel}</th>
             <th style={{ textAlign: "left", padding: "8px 10px" }}>{rightLabel}</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((r, idx) => (
-            <tr key={idx} style={{ borderBottom: `1px solid var(--line, ${theme.border})` }}>
+            <tr key={idx} style={{ borderBottom: `1px solid ${theme.border}` }}>
               <td style={{ padding: "8px 10px", fontWeight: 600 }}>{r.criterion}</td>
               <td style={{ padding: "8px 10px" }}>{r.left}</td>
               <td style={{ padding: "8px 10px" }}>{r.right}</td>

@@ -30,13 +30,13 @@ export function BookSectionDividerSection(props: BookSectionDividerSectionProps)
           style={{
             fontSize: 36,
             fontWeight: 900,
-            fontFamily: `var(--font-code, ${theme.fontMono})`,
-            color: `var(--accent, ${theme.accent})`,
+            fontFamily: theme.fontMono,
+            color: theme.accent,
           }}
         >
           {num}
         </span>
-        <p style={{ margin: 0, color: `var(--muted, ${theme.textSecondary})` }}>
+        <p style={{ margin: 0, color: theme.textSecondary }}>
           {props.lead ?? "Chuyển từ quan sát trực giác sang mô hình toán học chặt chẽ để chứng minh tính đúng đắn cho mọi đầu vào."}
         </p>
       </div>

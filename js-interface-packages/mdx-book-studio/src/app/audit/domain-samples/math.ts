@@ -8,20 +8,21 @@ export const MATH_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknown>
     xValues: ["-∞", "1", "3", "+∞"],
     rows: [
       { label: "x - 1", signs: ["-", "0", "+", "+", "+"] },
-      { label: "f(x)", signs: ["+", "0", "-", "0", "+"] },
+      { label: "x - 3", signs: ["-", "-", "-", "0", "+"] },
+      { label: "f(x)", signs: ["+", "0", "-", "0", "+"], role: "result" },
     ],
   },
   NumberLineView: {
     min: -5,
     max: 5,
-    intervals: [{ start: -2, end: 3, startInclusive: true, endInclusive: false, label: "[-2, 3)" }],
+    intervals: [{ start: -2, end: 3, startInclusive: true, endInclusive: false, label: "[-2; 3)" }],
   },
   CoordinatePlaneView: {
     xMin: -3,
     xMax: 3,
     yMin: -1,
     yMax: 5,
-    curves: [{ label: "y = x²", points: [{ x: -2, y: 4 }, { x: 0, y: 0 }, { x: 2, y: 4 }] }],
+    curves: [{ kind: "curve", label: "y = x²", expression: "x^2" }],
   },
   GeometryCanvasView: {
     points: [

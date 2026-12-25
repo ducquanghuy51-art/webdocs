@@ -6,7 +6,7 @@ import {
   type ContingencyTableViewProps as BaseContingencyTableViewProps,
 } from '@webdocs/domain-visuals/charts';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideContingencyTableProps = Omit<BaseContingencyTableViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideContingencyTable: React.FC<SlideContingencyTableProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseContingencyTableView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

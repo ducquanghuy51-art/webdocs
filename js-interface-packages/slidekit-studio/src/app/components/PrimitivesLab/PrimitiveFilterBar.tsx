@@ -2,7 +2,6 @@ import { Search, X } from 'lucide-react';
 import {
   PRIMITIVE_ORIGIN_LABELS,
   type PrimitiveOriginFilter,
-  type PrimitiveSurfaceFilter,
 } from './labUtils';
 
 export interface PrimitiveFilterBarProps {
@@ -10,25 +9,15 @@ export interface PrimitiveFilterBarProps {
   onQueryChange: (value: string) => void;
   origin: PrimitiveOriginFilter;
   onOriginChange: (value: PrimitiveOriginFilter) => void;
-  surfaceFilter: PrimitiveSurfaceFilter;
-  onSurfaceFilterChange: (value: PrimitiveSurfaceFilter) => void;
 }
 
 const ORIGIN_OPTIONS: PrimitiveOriginFilter[] = ['all', 'powerpoint', 'keynote', 'academic', 'signature'];
-const SURFACE_OPTIONS: Array<{ id: PrimitiveSurfaceFilter; label: string }> = [
-  { id: 'all', label: 'Mọi bề mặt' },
-  { id: 'editorial', label: 'Editorial' },
-  { id: 'kinetic', label: 'Kinetic' },
-  { id: 'blueprint', label: 'Blueprint' },
-];
 
 export function PrimitiveFilterBar({
   query,
   onQueryChange,
   origin,
   onOriginChange,
-  surfaceFilter,
-  onSurfaceFilterChange,
 }: PrimitiveFilterBarProps) {
   return (
     <div className="space-y-2">
@@ -63,18 +52,6 @@ export function PrimitiveFilterBar({
           {ORIGIN_OPTIONS.map((opt) => (
             <option key={opt} value={opt}>
               {PRIMITIVE_ORIGIN_LABELS[opt]}
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label="Lọc theo bề mặt tương thích"
-          value={surfaceFilter}
-          onChange={(e) => onSurfaceFilterChange(e.target.value as PrimitiveSurfaceFilter)}
-          className="h-7 px-2 rounded-md border border-zinc-200 bg-white text-[11.5px] text-zinc-700 focus:outline-none focus:border-zinc-900"
-        >
-          {SURFACE_OPTIONS.map((opt) => (
-            <option key={opt.id} value={opt.id}>
-              {opt.label}
             </option>
           ))}
         </select>

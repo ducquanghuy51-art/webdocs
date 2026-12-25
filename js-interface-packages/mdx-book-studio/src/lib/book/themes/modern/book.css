@@ -7,14 +7,14 @@
   max-width: 100%;
   height: auto;
   margin: 0 auto;
-  border-radius: 8px;
+  border-radius: var(--theme-radius-sm);
 }
 
 [data-style="modern"] [data-part="missing-image"] {
   padding: 1em;
-  border: 1px dashed var(--control);
-  border-radius: 8px;
-  color: var(--muted);
+  border: 1px dashed var(--theme-border-strong);
+  border-radius: var(--theme-radius-sm);
+  color: var(--theme-text-secondary);
   font-size: 0.85em;
   text-align: center;
 }
@@ -52,7 +52,7 @@
 
 [data-style="modern"] [data-block="book-page"] [data-part="subtitle"] {
   margin: 0.4em 0 0;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font-size: 1.1em;
 }
 
@@ -68,9 +68,9 @@
   min-height: 44px;
   margin-top: 1.2em;
   padding: 0 1.5em;
-  border-radius: 8px;
-  background: var(--accent);
-  color: var(--on-accent);
+  border-radius: var(--theme-radius-sm);
+  background: var(--theme-accent);
+  color: var(--theme-text-on-accent);
   font-weight: 600;
   text-decoration: none;
 }
@@ -93,7 +93,7 @@
 [data-style="modern"] [data-part="contents"] h2 {
   margin: 0 0 0.5em;
   padding-bottom: 0.4em;
-  border-bottom: 2px solid var(--accent);
+  border-bottom: 2px solid var(--theme-accent);
   font-size: 1.15em;
 }
 
@@ -108,17 +108,17 @@
   box-sizing: border-box;
   min-height: 44px;
   padding: 0.4em 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--text);
+  border-bottom: 1px solid var(--theme-border);
+  color: var(--theme-text-primary);
   text-decoration: none;
 }
 
 [data-style="modern"] [data-part="contents"] [data-part="lesson-link"]:hover {
-  color: var(--accent);
+  color: var(--theme-accent);
 }
 
 [data-style="modern"] [data-part="contents"] [data-part="lesson-link"][data-locked="true"] {
-  color: var(--muted);
+  color: var(--theme-text-secondary);
 }
 
 [data-style="modern"] [data-part="contents"] li[data-matter] [data-part="lesson-link"] {
@@ -126,7 +126,7 @@
 }
 
 [data-style="modern"] :is([data-block="book-page"] [data-part="start"], [data-part="contents"] [data-part="lesson-link"]):focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--theme-accent);
   outline-offset: 2px;
 }
 
@@ -144,8 +144,8 @@
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius-sm);
 }
 
 /* Bìa chữ: nền màu nhấn, chữ canh trái. */
@@ -155,14 +155,15 @@
   gap: 0.6em;
   aspect-ratio: 2 / 3;
   padding: 1.2em 1em;
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--on-accent);
+  border-radius: var(--theme-radius-sm);
+  background: var(--theme-accent);
+  color: var(--theme-text-on-accent);
 }
 
 [data-style="modern"] [data-part="cover-title"] {
   font-size: 1.35em;
-  font-weight: 600;
+  font-family: var(--theme-font-display);
+  font-weight: var(--theme-font-display-weight);
   line-height: 1.25;
 }
 
@@ -232,14 +233,14 @@
   box-sizing: border-box;
   min-height: 44px;
   padding: 0.55em 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--text);
+  border-bottom: 1px solid var(--theme-border);
+  color: var(--theme-text-primary);
   overflow-wrap: break-word;
   text-decoration: none;
 }
 
 [data-style="modern"] [data-part="statements"] [data-part="statement"] > [data-part="label"] {
-  color: var(--accent);
+  color: var(--theme-accent);
   font-weight: 600;
 }
 
@@ -252,7 +253,7 @@
 }
 
 [data-style="modern"] [data-part="statements"] a[data-part="statement"]:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--theme-accent);
   outline-offset: 2px;
 }
 
@@ -262,7 +263,7 @@
   box-sizing: border-box;
   margin: 2em 0 3em;
   padding: 0.2em 0 0.2em 1.2em;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--theme-accent);
   overflow-wrap: break-word;
 }
 
@@ -274,7 +275,7 @@
 
 [data-style="modern"] [data-part="lesson"] [data-part="lock-text"] {
   margin: 0.5em 0 0;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
 }
 
 [data-style="modern"] [data-part="lock-action"] {
@@ -291,7 +292,7 @@
 }
 
 [data-style="modern"] [data-part="lock-back"]:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--theme-accent);
   outline-offset: 3px;
 }
 
@@ -306,8 +307,8 @@
 [data-style="modern"] [data-part="lock-line"] {
   display: block;
   height: 0.7em;
-  border-radius: 4px;
-  background: var(--line);
+  border-radius: var(--theme-radius-sm);
+  background: var(--theme-border);
 }
 
 [data-style="modern"] [data-part="lock-line"]:nth-child(3n) {
@@ -326,7 +327,7 @@
   position: relative;
   margin-top: -5em;
   padding: 1em 1.2em;
-  background: var(--bg);
+  background: var(--theme-background);
 }
 
 /* ---------- Mô phỏng, âm thanh, video ---------- */
@@ -341,7 +342,7 @@
 }
 
 [data-style="modern"] :is([data-block="simulation"], [data-block="audio"], [data-block="video"]) [data-part="head"] > [data-part="label"] {
-  color: var(--accent);
+  color: var(--theme-accent);
   font-size: 0.85em;
   font-weight: 600;
 }
@@ -355,25 +356,25 @@
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius-sm);
+  background: var(--theme-surface);
 }
 
 [data-style="modern"] [data-part="unavailable"],
 [data-style="modern"] [data-part="needs-script"] {
   margin: 0;
   padding: 1em;
-  border: 1px dashed var(--control);
-  border-radius: 8px;
-  color: var(--muted);
+  border: 1px dashed var(--theme-border-strong);
+  border-radius: var(--theme-radius-sm);
+  color: var(--theme-text-secondary);
   font-size: 0.85em;
   text-align: center;
 }
 
 [data-style="modern"] :is([data-block="simulation"], [data-block="audio"], [data-block="video"]) > [data-part="description"] {
   margin: 0.6em 0 0;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font-size: 0.86em;
 }
 
@@ -397,15 +398,15 @@
   box-sizing: border-box;
   min-height: 44px;
   align-content: center;
-  color: var(--accent);
+  color: var(--theme-accent);
   font-weight: 600;
   cursor: pointer;
 }
 
 /* Video: một hàng bấm để xem; khung chỉ có sau khi bấm. */
 [data-style="modern"] [data-block="video"] > [data-part="player"] {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--theme-border);
+  border-bottom: 1px solid var(--theme-border);
 }
 
 [data-style="modern"] [data-block="video"] summary[data-part="head"] {
@@ -417,7 +418,7 @@
 
 [data-style="modern"] [data-block="video"] [data-part="action"] {
   margin-left: auto;
-  color: var(--accent);
+  color: var(--theme-accent);
   font-size: 0.88em;
   font-weight: 600;
 }
@@ -429,8 +430,8 @@
   aspect-ratio: 16 / 9;
   margin: 0.4em 0 0.8em;
   border: 0;
-  border-radius: 8px;
-  background: var(--surface);
+  border-radius: var(--theme-radius-sm);
+  background: var(--theme-surface);
 }
 
 [data-style="modern"] [data-block="video"] > [data-part="watch"] {
@@ -445,6 +446,6 @@
 }
 
 [data-style="modern"] :is([data-block="video"] summary, [data-block="audio"] summary, [data-block="video"] [data-part="watch"] a):focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--theme-accent);
   outline-offset: 2px;
 }

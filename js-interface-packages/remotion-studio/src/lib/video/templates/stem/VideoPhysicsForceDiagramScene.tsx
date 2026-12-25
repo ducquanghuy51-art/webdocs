@@ -22,7 +22,7 @@ export interface VideoPhysicsForceDiagramSceneProps extends VideoSceneTemplateBa
 const SAMPLE = CANONICAL_TEMPLATE_SAMPLES['physics-force-diagram'];
 const PAYLOAD = (SAMPLE.domainPayload ?? {}) as {
   objectLabel?: string;
-  vectors?: readonly { label: string; angleDeg: number; magnitude: number; color?: string }[];
+  vectors?: readonly { label: string; angleDeg: number; magnitude: number }[];
 };
 
 export const VideoPhysicsForceDiagramScene: React.FC<VideoPhysicsForceDiagramSceneProps> = ({
@@ -65,7 +65,7 @@ export const VideoPhysicsForceDiagramScene: React.FC<VideoPhysicsForceDiagramSce
         <div
           style={{
             padding: 12,
-            borderRadius: theme.layout.radiusMd,
+            borderRadius: theme.radius.md,
             backgroundColor: theme.colors.surfaceElevated,
             border: `1px solid ${theme.colors.border}`,
             display: 'flex',
@@ -96,13 +96,13 @@ export const VideoPhysicsForceDiagramScene: React.FC<VideoPhysicsForceDiagramSce
                 key={idx}
                 style={{
                   padding: '10px 14px',
-                  borderRadius: theme.layout.radiusSm,
+                  borderRadius: theme.radius.sm,
                   backgroundColor: theme.colors.surfaceElevated,
                   border: `1px solid ${theme.colors.border}`,
-                  fontFamily: theme.typography.monoFamily,
+                  fontFamily: theme.fonts.mono,
                   fontVariantNumeric: 'tabular-nums',
-                  fontSize: theme.typography.captionSize,
-                  fontWeight: 700,
+                  fontSize: theme.textSizes.caption,
+                  fontWeight: 600,
                   color: theme.colors.textPrimary,
                   opacity: reveal.opacity,
                   transform: `translateY(${reveal.translateY}px)`,
@@ -115,8 +115,8 @@ export const VideoPhysicsForceDiagramScene: React.FC<VideoPhysicsForceDiagramSce
           {overflowCount > 0 ? (
             <div
               style={{
-                fontSize: theme.typography.captionSize,
-                color: theme.colors.textMuted,
+                fontSize: theme.textSizes.caption,
+                color: theme.colors.textSecondary,
               }}
             >
               +{overflowCount} lực khác

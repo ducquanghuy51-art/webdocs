@@ -9,7 +9,7 @@ import {
   useSafeFrame,
   useSafeVideoConfig,
 } from '@lib/core';
-import {getRelativeLuminance, toRgba} from '@lib/core';
+import {getAccentPalette, getRelativeLuminance, toRgba} from '@lib/core';
 import {BaseEffectProps} from '@lib/core';
 
 export type AuroraMeshVariant = 'orbs' | 'ribbons' | 'spotlight-wash';
@@ -87,7 +87,7 @@ export const AuroraMeshBackdrop: React.FC<AuroraMeshBackdropProps> = ({
   const colors =
     palette && palette.length > 0
       ? palette
-      : theme.effects?.auroraPalette ?? theme.colors.seriesPalette.slice(0, 3);
+      : getAccentPalette(theme.colors);
 
   const clampedIntensity = Math.max(0, Math.min(1, intensity));
   const bgLuminance = getRelativeLuminance(theme.colors.background);

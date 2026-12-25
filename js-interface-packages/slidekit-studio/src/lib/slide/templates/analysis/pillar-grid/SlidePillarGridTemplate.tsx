@@ -3,8 +3,8 @@
 import type { CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import type { PillarItem } from '../../../../core/types';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
@@ -68,8 +68,8 @@ export function buildSlidePillarGridJsx(props: SlidePillarGridTemplateProps): st
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function SlidePillarGridTemplate(props: SlidePillarGridTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReducedMotion = useReducedMotion();
 
   const merged = { ...slidePillarGridSampleProps, ...props };
@@ -78,98 +78,101 @@ export function SlidePillarGridTemplate(props: SlidePillarGridTemplateProps) {
   const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
   const isChalkboard = activeId === 'chalkboard';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={`Slide các trụ cột: ${merged.title}`}
-      style={{
-        ...cssVars,
-        backgroundColor: 'var(--slide-bg)',
-        color: 'var(--slide-text)',
-      }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[46px] pb-[38px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <div
-        className="absolute top-0 left-0 right-0 h-[3px]"
-        style={{ backgroundColor: 'var(--slide-accent)' }}
-        aria-hidden="true"
-      />
-
-      <motion.header
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.32, ease: EASE }}
-        className="pb-5 border-b"
-        style={{ borderColor: 'var(--slide-border)' }}
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={`Slide các trụ cột: ${merged.title}`}
+        style={{
+          ...cssVars,
+          backgroundColor: 'var(--theme-background)',
+          color: 'var(--theme-text-primary)',
+          fontFamily: 'var(--theme-font-body)',
+        }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[46px] pb-[38px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
       >
-        <p className="text-[12.5px] font-medium" style={{ color: 'var(--slide-accent)' }}>
-          {merged.kicker}
-        </p>
-        <h1
-          className={`mt-1.5 ${isEditorial ? 'font-serif' : 'font-sans'} text-[38px] leading-[1.14] font-semibold tracking-[-0.02em] max-w-[920px] [text-wrap:balance]`}
-          style={{ color: 'var(--slide-text)' }}
+        <div
+          className="absolute top-0 left-0 right-0 h-[3px]"
+          style={{ backgroundColor: 'var(--theme-accent)' }}
+          aria-hidden="true"
+        />
+
+        <motion.header
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.32, ease: EASE }}
+          className="pb-5 border-b"
+          style={{ borderColor: 'var(--theme-border)' }}
         >
-          {merged.title}
-        </h1>
-        <p className="mt-2.5 text-[16px] leading-[1.55] max-w-[820px]" style={{ color: 'var(--slide-muted)' }}>
-          {merged.subtitle}
-        </p>
-      </motion.header>
-
-      <div className={`flex-1 min-h-0 grid ${gridColsClass} items-stretch py-7`}>
-        {visiblePillars.map((pillar, idx) => (
-          <motion.article
-            key={pillar.id || idx}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: prefersReducedMotion ? 0 : 0.05 + idx * 0.05, ease: EASE }}
-            className={`border rounded-lg p-6 flex flex-col justify-between ${
-              isChalkboard ? 'border-dashed' : ''
-            }`}
-            style={{
-              backgroundColor: 'var(--slide-surface)',
-              borderColor: 'var(--slide-border)',
-            }}
+          <p className="text-[12.5px] font-medium" style={{ color: 'var(--theme-accent)' }}>
+            {merged.kicker}
+          </p>
+          <h1
+            className="mt-1.5 font-display text-[38px] leading-[1.14] font-semibold tracking-[-0.02em] max-w-[920px] [text-wrap:balance]"
+            style={{ color: 'var(--theme-text-primary)' }}
           >
-            <div>
-              <span
-                className={`${isEditorial ? 'font-serif' : 'font-mono'} text-[34px] leading-none font-semibold tabular-nums`}
-                style={{ color: 'var(--slide-accent)' }}
-              >
-                {pillar.index}
-              </span>
-              <h2
-                className={`mt-4 ${isEditorial ? 'font-serif' : 'font-sans'} text-[21px] leading-[1.26] font-semibold`}
-                style={{ color: 'var(--slide-text)' }}
-              >
-                {pillar.title}
-              </h2>
-              <p className="mt-3 text-[15px] leading-[1.6]" style={{ color: 'var(--slide-muted)' }}>
-                {pillar.description}
-              </p>
-            </div>
+            {merged.title}
+          </h1>
+          <p className="mt-2.5 text-[16px] leading-[1.55] max-w-[820px]" style={{ color: 'var(--theme-text-secondary)' }}>
+            {merged.subtitle}
+          </p>
+        </motion.header>
 
-            <div
-              className="pt-4 mt-5 border-t font-mono text-[12.5px] font-medium tabular-nums"
-              style={{ borderColor: 'var(--slide-border)', color: 'var(--slide-text)' }}
+        <div className={`flex-1 min-h-0 grid ${gridColsClass} items-stretch py-7`}>
+          {visiblePillars.map((pillar, idx) => (
+            <motion.article
+              key={pillar.id || idx}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: prefersReducedMotion ? 0 : 0.05 + idx * 0.05, ease: EASE }}
+              className={`border rounded-lg p-6 flex flex-col justify-between ${
+                isChalkboard ? 'border-dashed' : ''
+              }`}
+              style={{
+                backgroundColor: 'var(--theme-surface)',
+                borderColor: 'var(--theme-border)',
+              }}
             >
-              {pillar.metric}
-            </div>
-          </motion.article>
-        ))}
-      </div>
+              <div>
+                <span
+                  className={`${isEditorial ? 'font-display' : 'font-mono'} text-[34px] leading-none font-semibold tabular-nums`}
+                  style={{ color: 'var(--theme-accent)' }}
+                >
+                  {pillar.index}
+                </span>
+                <h2
+                  className="mt-4 font-display text-[21px] leading-[1.26] font-semibold"
+                  style={{ color: 'var(--theme-text-primary)' }}
+                >
+                  {pillar.title}
+                </h2>
+                <p className="mt-3 text-[15px] leading-[1.6]" style={{ color: 'var(--theme-text-secondary)' }}>
+                  {pillar.description}
+                </p>
+              </div>
 
-      <footer
-        className="pt-3 border-t flex items-center justify-between text-[12.5px]"
-        style={{ borderColor: 'var(--slide-border)', color: 'var(--slide-muted)' }}
-      >
-        <span>{merged.footerNote}</span>
-        <span className="font-mono tabular-nums">{visiblePillars.length} trụ cột</span>
-      </footer>
-    </section>
+              <div
+                className="pt-4 mt-5 border-t font-mono text-[12.5px] font-medium tabular-nums"
+                style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-primary)' }}
+              >
+                {pillar.metric}
+              </div>
+            </motion.article>
+          ))}
+        </div>
+
+        <footer
+          className="pt-3 border-t flex items-center justify-between text-[12.5px]"
+          style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-secondary)' }}
+        >
+          <span>{merged.footerNote}</span>
+          <span className="font-mono tabular-nums">{visiblePillars.length} trụ cột</span>
+        </footer>
+      </section>
+    </SlideThemeProvider>
   );
 }

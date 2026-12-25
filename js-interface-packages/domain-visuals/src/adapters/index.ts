@@ -31,30 +31,46 @@ export interface VariationModelLike {
   readonly xValues: readonly string[];
   readonly derivativeSigns: readonly string[];
   readonly yValues: readonly string[];
+  /** Cột của `buildVariationModel`: cho biết ký hiệu đạo hàm tại từng mốc. */
+  readonly columns?: readonly { readonly derivativeSign: string }[];
 }
 
-function normalizeVariationSign(sign: string): VariationSign {
-  if (sign === '+' || sign === '-' || sign === '0' || sign === '||') {
-    return sign;
-  }
-  return sign.includes('+') ? '+' : sign.includes('-') ? '-' : '0';
+/** fastcalc ghi `undef` cho khoảng hoặc phía mà hàm số không xác định. */
+function readIntervalSign(sign: string): VariationSign {
+  if (sign === '+' || sign === '-' || sign === '0') return sign;
+  return '||';
+}
+
+function readVariationValue(value: string, x: string, index: number, last: number): string {
+  const text = value.replace(/undef/g, '').trim();
+  if (text === '') return '||';
+  const infinite = (label: string) => /^[+\-−](?:∞|\\infty)$/.test(label);
+  // Giá trị vô cực ở mút hữu hạn là giới hạn một bên.
+  if (!infinite(text) || infinite(x)) return text;
+  return index === 0 ? `|| ${text}` : index === last ? `${text} ||` : text;
 }
 
 /**
  * Adapt a fastcalc VariationModel into VariationTableViewProps.
  */
 export function adaptVariationModelToProps(
-  model: VariationModelLike,
+  { xValues, derivativeSigns, yValues, columns }: VariationModelLike,
   overrides: Partial<DomainVisualBaseProps> & {
     readonly variableLabel?: string;
     readonly derivativeLabel?: string;
     readonly functionLabel?: string;
   } = {},
 ): VariationTableViewProps {
+  const intervals = derivativeSigns.map(readIntervalSign);
+  const last = xValues.length - 1;
+  const signAtPoint = (index: number): VariationSign => (columns?.[index].derivativeSign.includes('|') ? '||' : '0');
   return {
-    xValues: model.xValues,
-    derivativeSigns: model.derivativeSigns.map(normalizeVariationSign),
-    yValues: model.yValues,
+    xValues,
+    derivativeSigns:
+      columns && intervals.length === last
+        ? intervals.flatMap((sign, index) => (index === 0 ? [sign] : [signAtPoint(index), sign]))
+        : intervals,
+    yValues: yValues.map((value, index) => readVariationValue(value, xValues[index], index, last)),
     ...overrides,
   };
 }
@@ -82,25 +98,23 @@ export function adaptDomainToNumberLineProps(
   domain: DomainLike,
   overrides: Partial<DomainVisualBaseProps> = {},
 ): NumberLineViewProps {
-  const rawIntervals = domain.intervals ?? [];
-  const intervals: NumberLineInterval[] = rawIntervals.map((iv) => ({
-    start: iv.start ?? iv.min ?? -5,
-    end: iv.end ?? iv.max ?? 5,
-    startInclusive: iv.startInclusive ?? true,
-    endInclusive: iv.endInclusive ?? true,
-    label: iv.label,
-  }));
-
-  const min =
-    domain.min ??
-    (intervals.length ? Math.min(...intervals.map((i) => i.start)) - 1 : -5);
-  const max =
-    domain.max ??
-    (intervals.length ? Math.max(...intervals.map((i) => i.end)) + 1 : 5);
+  const finite = (value: number | undefined) => (Number.isFinite(value) ? value : undefined);
+  const intervals: NumberLineInterval[] = (domain.intervals ?? []).map((iv) => {
+    // fastcalc ghi `±Infinity` cho phía kéo dài mãi; trục số để trống đầu mút đó.
+    const start = finite(iv.start ?? iv.min);
+    const end = finite(iv.end ?? iv.max);
+    return {
+      ...(start === undefined ? {} : { start, startInclusive: iv.startInclusive ?? true }),
+      ...(end === undefined ? {} : { end, endInclusive: iv.endInclusive ?? true }),
+      ...(iv.label === undefined ? {} : { label: iv.label }),
+    };
+  });
+  const ends = intervals.flatMap(({ start, end }) => [start, end].filter((value) => value !== undefined));
+  const margin = ends.length > 1 ? 1 : 5;
 
   return {
-    min,
-    max,
+    min: finite(domain.min) ?? (ends.length ? Math.min(...ends) - margin : -5),
+    max: finite(domain.max) ?? (ends.length ? Math.max(...ends) + margin : 5),
     intervals,
     ...overrides,
   };
@@ -158,6 +172,7 @@ export interface ElectronConfigLike {
   readonly symbol: string;
   readonly atomicNumber: number;
   readonly shells: readonly number[];
+  readonly charge?: number;
   readonly condensedNotation?: string;
 }
 
@@ -172,6 +187,7 @@ export function adaptBohrConfigToProps(
     symbol: config.symbol,
     atomicNumber: config.atomicNumber,
     shells: config.shells,
+    charge: config.charge,
     condensedNotation: config.condensedNotation,
     ...overrides,
   };
@@ -249,6 +265,7 @@ import type {
   ForceVectorItem,
   ForceVectorViewProps,
   ThermoCycleDiagramViewProps,
+  ThermoProcessKind,
   ThermoStatePoint,
 } from '../physics/index.js';
 import type {
@@ -351,11 +368,14 @@ export interface ThermoCycleLike {
     readonly volume?: number;
     readonly pressure?: number;
   }[];
+  /** Quá trình thứ i đi từ trạng thái thứ i sang trạng thái kế tiếp. */
+  readonly processes?: readonly { readonly processType: ThermoProcessKind }[];
   readonly label?: string;
 }
 
 /**
  * Adapt fastthermodynamics Carnot/Otto cycle into ThermoCycleDiagramViewProps.
+ * Trạng thái thiếu số liệu thành `NaN` để hình báo lỗi thay vì vẽ số bịa.
  */
 export function adaptThermoCycleToProps(
   cycle: ThermoCycleLike,
@@ -363,13 +383,16 @@ export function adaptThermoCycleToProps(
 ): ThermoCycleDiagramViewProps {
   const states: ThermoStatePoint[] = (cycle.states ?? []).map((st, idx) => ({
     label: st.label ?? `${idx + 1}`,
-    volume: st.volume ?? st.V ?? idx + 1,
-    pressure: st.pressure ?? st.p ?? 1,
+    volume: st.volume ?? st.V ?? Number.NaN,
+    pressure: st.pressure ?? st.p ?? Number.NaN,
+    nextProcess: cycle.processes?.[idx]?.processType,
   }));
 
   return {
     states,
     cycleLabel: cycle.label,
+    // Gói tính toán trả về đơn vị SI.
+    ...(cycle.processes ? { pressureUnit: 'Pa', volumeUnit: 'm³' } : {}),
     ...overrides,
   };
 }
@@ -396,13 +419,13 @@ export function adaptEmCircuitToProps(
             id: 'src',
             kind: 'source',
             label: 'U',
-            value: input.voltageV !== undefined ? `${input.voltageV}V` : '12V',
+            value: input.voltageV === undefined ? undefined : `${input.voltageV} V`,
           },
           {
             id: 'res',
             kind: 'resistor',
             label: 'R',
-            value: input.resistanceOhm !== undefined ? `${input.resistanceOhm}Ω` : '6Ω',
+            value: input.resistanceOhm === undefined ? undefined : `${input.resistanceOhm} Ω`,
           },
         ];
 
@@ -428,7 +451,7 @@ export function adaptInorganicComplexToMoleculeProps(
   const cx = 240;
   const cy = 140;
   const atoms: MoleculeAtomNode[] = [
-    { id: 'metal', element: complex.centralMetal, x: cx, y: cy, highlight: true },
+    { id: 'metal', element: complex.centralMetal, x: cx, y: cy, emphasis: true },
   ];
   const bonds: MoleculeBondEdge[] = [];
 
@@ -439,9 +462,12 @@ export function adaptInorganicComplexToMoleculeProps(
   ligandLabels.forEach((label, idx) => {
     const angle = (2 * Math.PI * idx) / total - Math.PI / 2;
     const id = `lig-${idx}`;
+    // `Cl-`, `SO₄²⁻`: phần điện tích đứng riêng ở góc trên của phối tử.
+    const [, formula, charge] = label.normalize('NFKC').match(/^(.+?)\^?(\d?[+\-−])?$/) ?? [label, label];
     atoms.push({
       id,
-      element: label,
+      element: formula,
+      charge,
       x: Math.round(cx + Math.cos(angle) * 86),
       y: Math.round(cy + Math.sin(angle) * 86),
     });

@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookVectorField2DProps = Omit<BaseVectorField2DViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookVectorField2D: FC<BookVectorField2DProps> = ({ bookTheme, ...rest }) => {
-  return <BaseVectorField2DView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseVectorField2DView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

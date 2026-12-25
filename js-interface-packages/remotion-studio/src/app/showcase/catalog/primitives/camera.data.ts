@@ -105,7 +105,7 @@ export const Example = () => (
       {name: 'ghostCount', type: 'number', defaultValue: '4', description: 'Number of trailing historical frames (capped by quality tier).'},
       {name: 'stepFrames / stepSec', type: 'number', defaultValue: '2', description: 'Interval between trailing historical ghosts in frames or seconds.'},
       {name: 'activeStartFrame / activeEndFrame', type: 'number', defaultValue: 'undefined', description: 'Emits 0 ghost clones outside the active motion window.'},
-      {name: 'tintMode', type: "'neutral' | 'chromatic' | 'accent'", defaultValue: "'neutral'", description: 'Echo tinting mode across theme prismColors or accent.'},
+      {name: 'tintMode', type: "'neutral' | 'chromatic' | 'accent'", defaultValue: "'neutral'", description: 'Echo tinting mode across theme accent and highlight or accent.'},
     ],
   },
 ];

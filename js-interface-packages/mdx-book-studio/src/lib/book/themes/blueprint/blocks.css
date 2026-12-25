@@ -1,4 +1,4 @@
-/* Khối của theme "notebook", theo hướng nhìn N-A "Vở ô li": kết quả chính đóng khung nét liền,
+/* Khối của theme "blueprint": kết quả chính đóng khung nét liền,
    khối bổ trợ khung nét đứt, bài tập là một phiếu. Mô phỏng, âm thanh, video ở book.css. */
 
 [data-style="blueprint"] [data-block] > [data-part="head"] {
@@ -10,7 +10,7 @@
 }
 
 [data-style="blueprint"] [data-block] > [data-part="head"] > [data-part="title"] {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 [data-style="blueprint"] [data-block] > [data-part="body"] > :last-child {
@@ -18,30 +18,30 @@
 }
 
 [data-style="blueprint"] [data-block="lead"] {
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font-size: 1.05em;
 }
 
 /* ---------- Khung nét mảnh ---------- */
 
 [data-style="blueprint"] :is([data-block="definition"], [data-block="theorem"], [data-block="lemma"], [data-block="corollary"], [data-block="example"], [data-block="note"], [data-block="figure"]) {
-  --tone: var(--accent);
+  --tone: var(--theme-accent);
   padding: 12px 18px 14px;
   border: 1.5px solid var(--tone);
-  border-radius: 6px;
-  background: var(--surface);
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-surface);
 }
 
 [data-style="blueprint"] :is([data-block="theorem"], [data-block="lemma"], [data-block="corollary"]) {
-  --tone: var(--accent-2);
+  --tone: var(--theme-secondary);
 }
 
 [data-style="blueprint"] [data-block="example"] {
-  --tone: var(--accent-3);
+  --tone: var(--theme-tone-success-ink);
 }
 
 [data-style="blueprint"] [data-block="note"] {
-  --tone: var(--warn);
+  --tone: var(--theme-tone-warning-ink);
 }
 
 [data-style="blueprint"]
@@ -49,8 +49,9 @@
   > [data-part="head"]
   > [data-part="label"] {
   color: var(--tone);
-  font-family: var(--font-heading);
-  font-size: 1.15em;
+  font-family: var(--theme-font-display);
+  font-weight: var(--theme-font-display-weight);
+  font-size: 0.92em;
 }
 
 /* ---------- Công thức được đánh số ---------- */
@@ -68,20 +69,21 @@
 
 [data-style="blueprint"] [data-block="equation"] > [data-part="number"] {
   flex: none;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
 }
 
 /* ---------- Hình ---------- */
 
 [data-style="blueprint"] [data-block="figure"] {
-  --tone: var(--line);
+  --tone: var(--theme-border);
 }
 
 /* Nét "nền" trong hình vẽ bằng mã phải trùng màu khung, không phải màu giấy ngoài khung. */
 [data-style="blueprint"] [data-block="figure"] > [data-part="art"] {
-  --bg: var(--surface);
+  --theme-background: var(--theme-surface);
+  --bg: var(--theme-surface);
   margin: 0 auto;
-  color: var(--text);
+  color: var(--theme-text-primary);
 }
 
 [data-style="blueprint"] [data-block="figure"] > [data-part="art"] > svg {
@@ -92,19 +94,19 @@
 
 /* Chữ trong hình dùng phông của bài; CSS thắng thuộc tính khai trong SVG. */
 [data-style="blueprint"] [data-block="figure"] > [data-part="art"] svg text {
-  font-family: var(--font-body);
+  font-family: var(--theme-font-body);
 }
 
 [data-style="blueprint"] [data-block="figure"] > [data-part="caption"] {
   margin-top: 0.6em;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font-size: 0.88em;
   text-align: center;
 }
 
 [data-style="blueprint"] [data-block="figure"] > [data-part="caption"] > [data-part="label"] {
-  color: var(--text);
-  font-weight: 700;
+  color: var(--theme-text-primary);
+  font-weight: 600;
 }
 
 [data-style="blueprint"] [data-block="figure"] > [data-part="caption"] > [data-part="body"] > p {
@@ -113,12 +115,13 @@
 
 /* Nhãn của mọi khối có đầu khối: chữ viết tay. */
 [data-style="blueprint"] [data-block] > [data-part="head"] > [data-part="label"] {
-  font-family: var(--font-heading);
-  font-size: 1.15em;
+  font-family: var(--theme-font-display);
+  font-weight: var(--theme-font-display-weight);
+  font-size: 0.92em;
 }
 
 [data-style="blueprint"] [data-part="level"] {
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font-size: 0.85em;
 }
 
@@ -132,7 +135,7 @@
   box-sizing: border-box;
   min-height: 44px;
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 600;
   list-style: none;
 }
 
@@ -146,7 +149,7 @@
 [data-style="blueprint"] :is([data-block="proof"], [data-block="hint"], [data-block="solution"]) > [data-part="summary"]::before {
   content: "+" / "";
   width: 1em;
-  color: var(--accent);
+  color: var(--theme-accent);
   font-size: 1.15em;
   text-align: center;
 }
@@ -159,7 +162,7 @@
 
 [data-style="blueprint"] [data-block="proof"] > [data-part="summary"] {
   width: fit-content;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
 }
 
 [data-style="blueprint"] [data-block="proof"] > [data-part="body"] {
@@ -171,13 +174,13 @@
   content: "∎" / "Hết chứng minh";
   float: right;
   margin-left: 0.8em;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
 }
 
 [data-style="blueprint"] [data-block="proof"] > [data-part="body"]:not(:has(> p:last-child))::after {
   content: "∎" / "Hết chứng minh";
   display: block;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   text-align: right;
 }
 
@@ -189,19 +192,19 @@
     [data-block="keyidea"], [data-block="analysis"], [data-block="remark"],
     [data-block="pitfall"], [data-block="edgecase"], [data-block="counterexample"]
   ) {
-  --tone: var(--accent);
+  --tone: var(--theme-accent);
 }
 
 [data-style="blueprint"] :is([data-block="intuition"], [data-block="keyidea"], [data-block="analysis"]) {
-  --tone: var(--accent-3);
+  --tone: var(--theme-tone-success-ink);
 }
 
 [data-style="blueprint"] [data-block="remark"] {
-  --tone: var(--muted);
+  --tone: var(--theme-text-secondary);
 }
 
 [data-style="blueprint"] :is([data-block="pitfall"], [data-block="edgecase"], [data-block="counterexample"]) {
-  --tone: var(--warn);
+  --tone: var(--theme-tone-warning-ink);
 }
 
 [data-style="blueprint"]
@@ -265,8 +268,8 @@
   ):not([data-block="chapter"]) {
   padding: 10px 18px 14px;
   border: 2px dashed var(--tone);
-  border-radius: 6px;
-  background: var(--surface);
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-surface);
 }
 
 /* Mục tiêu và tổng kết mở, đóng bài: nét đứt đậm hơn. */
@@ -279,7 +282,7 @@
 [data-style="blueprint"] [data-block="epigraph"]:not([data-block="chapter"]) {
   margin: 0 0 2em auto;
   max-width: 26em;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font-style: italic;
   text-align: right;
 }
@@ -292,7 +295,7 @@
   margin: 0;
   font-size: 0.82em;
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* ---------- Danh sách ---------- */
@@ -307,8 +310,8 @@
 }
 
 [data-style="blueprint"] [data-part="lesson"] li::marker {
-  color: var(--accent);
-  font-weight: 700;
+  color: var(--theme-accent);
+  font-weight: 600;
 }
 
 [data-style="blueprint"] [data-part="lesson"] li > p {
@@ -336,7 +339,7 @@
   flex-wrap: wrap;
   gap: 0 1.3em;
   margin-bottom: 0.8em;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--theme-border);
 }
 
 [data-style="blueprint"] [data-part="tab"] {
@@ -346,7 +349,7 @@
   border: 0;
   border-bottom: 3px solid transparent;
   background: none;
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font: inherit;
   font-size: 0.92em;
   font-weight: 400;
@@ -355,9 +358,9 @@
 }
 
 [data-style="blueprint"] [data-part="tab"][aria-selected="true"] {
-  border-bottom-color: var(--accent);
-  color: var(--accent);
-  font-weight: 700;
+  border-bottom-color: var(--theme-accent);
+  color: var(--theme-accent);
+  font-weight: 600;
 }
 
 [data-style="blueprint"] [data-block="way"]:not([data-block="chapter"]) {
@@ -370,8 +373,8 @@
 }
 
 [data-style="blueprint"] [data-part="way-title"] {
-  color: var(--accent);
-  font-weight: 700;
+  color: var(--theme-accent);
+  font-weight: 600;
 }
 
 /* ---------- Bài tập: một phiếu đóng khung, nhãn trên dải đầu phiếu; gợi ý và lời giải là các hàng đóng mở ---------- */
@@ -379,20 +382,20 @@
 [data-style="blueprint"] [data-block="exercise"]:not([data-block="chapter"]) {
   margin: 2.2em 0;
   padding: 0 18px 6px;
-  border: 2px solid var(--accent);
-  border-radius: 6px;
-  background: var(--surface);
+  border: 2px solid var(--theme-accent);
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-surface);
 }
 
 [data-style="blueprint"] [data-block="exercise"] > [data-part="head"] {
   margin: 0 -18px 12px;
   padding: 6px 18px;
-  border-bottom: 2px solid var(--accent);
-  background: var(--code-bg);
+  border-bottom: 2px solid var(--theme-accent);
+  background: var(--theme-code-background);
 }
 
 [data-style="blueprint"] [data-block="exercise"] > [data-part="head"] > [data-part="label"] {
-  color: var(--accent);
+  color: var(--theme-accent);
 }
 
 [data-style="blueprint"] [data-block="exercise"] > [data-part="body"] {
@@ -401,7 +404,7 @@
 
 [data-style="blueprint"] :is([data-block="hint"], [data-block="solution"]):not([data-block="chapter"]) {
   margin: 0;
-  border-top: 1.5px dashed var(--line);
+  border-top: 1.5px dashed var(--theme-border);
 }
 
 [data-style="blueprint"] [data-part="reveal"] > :is([data-block="hint"], [data-block="solution"]) > [data-part="body"] {
@@ -418,7 +421,7 @@
 [data-style="blueprint"] table {
   width: 100%;
   border-collapse: collapse;
-  background: var(--surface);
+  background: var(--theme-surface);
   font-size: 0.9em;
   font-variant-numeric: tabular-nums;
   line-height: 1.5;
@@ -426,12 +429,12 @@
 
 [data-style="blueprint"] :is(th, td) {
   padding: 0.45em 0.7em;
-  border: 1px solid var(--line);
+  border: 1px solid var(--theme-border);
   text-align: left;
 }
 
 [data-style="blueprint"] table thead th {
-  background: var(--code-bg);
+  background: var(--theme-code-background);
   vertical-align: bottom;
 }
 
@@ -441,7 +444,7 @@
 }
 
 [data-style="blueprint"] [data-block="table"] > [data-part="head"] > [data-part="label"] {
-  color: var(--accent);
+  color: var(--theme-accent);
 }
 
 [data-style="blueprint"] [data-block="table"] [data-part="table-scroll"] {
@@ -454,9 +457,9 @@
   margin: 0;
   padding: 14px 16px;
   overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--code-bg);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-code-background);
   font-size: calc(var(--font-size) * 0.78);
   line-height: 1.65;
 }
@@ -467,15 +470,15 @@
 }
 
 [data-style="blueprint"] [data-tok="string"] {
-  color: var(--accent-3);
+  color: var(--theme-tone-success-ink);
 }
 
 [data-style="blueprint"] [data-tok="number"] {
-  color: var(--accent-2);
+  color: var(--theme-tone-warning-ink);
 }
 
 [data-style="blueprint"] [data-tok="function"] {
-  color: var(--accent);
+  color: var(--theme-tone-info-ink);
 }
 
 /* ---------- Dẫn chiếu, tài liệu tham khảo ---------- */
@@ -497,8 +500,8 @@
 }
 
 [data-style="blueprint"] [data-block="reference"] > [data-part="number"] {
-  color: var(--accent);
-  font-weight: 700;
+  color: var(--theme-accent);
+  font-weight: 600;
 }
 
 [data-style="blueprint"] [data-block="reference"] > [data-part="body"] p {
@@ -510,11 +513,10 @@
 [data-style="blueprint"] [data-block="ref-preview"]:not([data-block="chapter"]) {
   box-sizing: border-box;
   padding: 0 1.1em 0.9em;
-  border: 2px solid var(--accent);
-  border-radius: 6px;
-  background: var(--surface);
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.22);
-  color: var(--text);
+  border: 2px solid var(--theme-accent);
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-surface);
+  color: var(--theme-text-primary);
   font-size: calc(var(--font-size) * 0.9);
   line-height: 1.6;
   text-align: left;
@@ -542,7 +544,7 @@
     width: 100vw;
     max-height: 70vh;
     border-width: 2px 0 0;
-    border-radius: 10px 10px 0 0;
+    border-radius: var(--theme-radius-lg) var(--theme-radius-lg) 0 0;
   }
 }
 
@@ -556,8 +558,8 @@
   justify-content: space-between;
   gap: 0 1em;
   margin-bottom: 0.7em;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  border-bottom: 1px solid var(--theme-border);
+  background: var(--theme-surface);
 }
 
 [data-style="blueprint"] [data-block="ref-preview"] > [data-part="actions"] > button {
@@ -565,10 +567,10 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--accent);
+  color: var(--theme-accent);
   font: inherit;
   font-size: 0.85em;
-  font-weight: 700;
+  font-weight: 600;
   text-align: left;
   cursor: pointer;
 }
@@ -598,13 +600,14 @@
 }
 
 [data-style="blueprint"] [data-block="ref-preview"] :is([data-part="notice"], [data-part="chapter-line"]) {
-  color: var(--muted);
+  color: var(--theme-text-secondary);
   font-size: 0.85em;
 }
 
 [data-style="blueprint"] [data-block="ref-preview"] [data-part="lesson-name"] {
-  font-family: var(--font-heading);
-  font-size: 1.3em;
+  font-family: var(--theme-font-display);
+  font-weight: var(--theme-font-display-weight);
+  font-size: 1.05em;
 }
 
 [data-style="blueprint"] [data-block="ref-preview"]:focus {
@@ -618,12 +621,12 @@
     [data-part="summary"], [data-part="tab"], [data-block="way"], [data-part="table-scroll"],
     [data-block="code"] > [data-part="body"], [data-part="ref"]
   ):focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--theme-accent);
   outline-offset: 2px;
 }
 
 [data-style="blueprint"] :is([data-block="ref-preview"]:focus-visible, [data-block="ref-preview"] button:focus-visible) {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--theme-accent);
   outline-offset: -2px;
 }
 
@@ -632,11 +635,11 @@
 
 [data-style="blueprint"] [data-block="book-section"] {
   margin: 1.6em 0;
-  border: 1.5px solid var(--accent);
-  border-radius: 6px;
+  border: 1.5px solid var(--theme-accent);
+  border-radius: var(--theme-radius-md);
 }
 
 [data-style="blueprint"] [data-block="book-section"] [data-part="section-title"] {
-  font-family: var(--font-heading);
-  font-weight: 700;
+  font-family: var(--theme-font-display);
+  font-weight: var(--theme-font-display-weight);
 }
