@@ -45,6 +45,10 @@ export class RemotionAdapter extends ShellAdapter {
     }
   }
 
+  async freeze(page) {
+    for await (const moment of this.moments(page)) void moment;
+  }
+
   // Trang đo của studio này chỉ có template; phần còn lại đo trong app.
   appScopes = ['domain', 'primitive', 'layout', 'example'];
 }

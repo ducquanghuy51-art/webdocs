@@ -235,6 +235,9 @@ export class ShellAdapter {
     yield 'tĩnh';
   }
 
+  /** Giữ nội dung đứng yên ở trạng thái đã hiện đủ, cho phép đo không phụ thuộc lúc chụp. */
+  async freeze() {}
+
   /** Lỗi thao tác sau khi mở (ví dụ mở sai mục). Trả về mô tả hoặc null. */
   async misplaced() {
     return null;
