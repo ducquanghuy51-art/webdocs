@@ -1,6 +1,6 @@
 # Kế hoạch `plan-087`: Chuẩn hóa hệ Interface ba studio, chạy song song tối đa
 
-- **Trạng thái:** 🔵 Đang làm Giai đoạn 1, 2 và 4 song song (36 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
+- **Trạng thái:** 🔵 Đang làm Giai đoạn 1, 2 và 4 song song (37 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
 - **Ngày tạo:** 2026-12-25
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · `studio-shell` · `scene-renderer` · `domain-visuals` · `fastdocs` (chỉ gói `mdx-books` và lockfile) · `scripts/`, `.github/`, `docs/` ở gốc
 - **Tiền nhiệm (Trước đó):** [guide-008 — Mô tả chuẩn hóa](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) (đã duyệt) · [rev-118 — Kiểm toán ba studio](../reviews/rev-118_2026-12-25_kiem-toan-toan-dien-ba-studio.md) · [plan-086](plan-086_2026-12-25_xu-ly-rev-118-ba-studio.md) (đã đóng, nhập vào kế hoạch này)
@@ -159,7 +159,7 @@ Sáu gói, mỗi studio hai. Bắt đầu khi mẫu vàng được duyệt.
 | ✅ P3 | `slidekit-studio`: `primitives/typography`, `code`, `media`, `surfaces` | Khối lõi về chữ, công thức, vật chứa; đổi tên theo hợp đồng | G2, **duyệt mẫu vàng** | PRI-1 đến 4 |
 | P4 | `slidekit-studio`: `primitives/diagrams`, `overlays`, phần đặc thù | 7 sơ đồ và nhóm nhấn mạnh; thêm khối còn thiếu | G2, **duyệt mẫu vàng** | PRI-1 đến 4 |
 | ✅ P5 | `mdx-book-studio`: `primitives/typography`, `code`, `media`, `surfaces` | Khối lõi về chữ, công thức, vật chứa; đổi tên theo hợp đồng | G3, **duyệt mẫu vàng** | PRI-1 đến 4 |
-| P6 | `mdx-book-studio`: `primitives/diagrams`, `overlays`, phần đặc thù | 7 sơ đồ và nhóm nhấn mạnh; thêm khối còn thiếu | G3, **duyệt mẫu vàng** | PRI-1 đến 4 |
+| ✅ P6 | `mdx-book-studio`: `primitives/diagrams`, `overlays`, phần đặc thù | 7 sơ đồ và nhóm nhấn mạnh; thêm khối còn thiếu | G3, **duyệt mẫu vàng** | PRI-1 đến 4 |
 
 **Nghiệm thu**
 - [ ] PRI-1 đến PRI-4 đạt, 18/18 khối lõi ở ba studio.
