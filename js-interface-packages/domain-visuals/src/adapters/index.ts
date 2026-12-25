@@ -1,3 +1,4 @@
+import { boxGroupOf } from '../charts/box-plot/model.js';
 import type {
   VariationSign,
   VariationTableViewProps,
@@ -120,32 +121,17 @@ export function adaptDomainToNumberLineProps(
   };
 }
 
-export interface StatsSummaryLike {
-  readonly min: number;
-  readonly q1: number;
-  readonly median: number;
-  readonly q3: number;
-  readonly max: number;
-  /** Điểm ngoại lai; khi có thì `min`, `max` là đầu râu chứ không phải cực trị của mẫu. */
-  readonly outliers?: readonly number[];
+export interface StatsDatasetLike {
+  /** Số liệu gốc, ví dụ `RawDataset` của faststats. */
+  readonly values: readonly number[];
 }
 
 /**
- * Adapt a faststats summary into a BoxPlotGroup.
+ * Dựng một nhóm của biểu đồ hộp từ số liệu gốc. Tứ phân vị tính theo trung vị của hai nửa như sách giáo khoa,
+ * không lấy phân vị nội suy của gói tính toán.
  */
-export function adaptStatsSummaryToBoxGroup(
-  label: string,
-  summary: StatsSummaryLike,
-): BoxPlotGroup {
-  return {
-    label,
-    min: summary.min,
-    q1: summary.q1,
-    median: summary.median,
-    q3: summary.q3,
-    max: summary.max,
-    ...(summary.outliers?.length ? { outliers: summary.outliers } : {}),
-  };
+export function adaptDatasetToBoxGroup(label: string, { values }: StatsDatasetLike): BoxPlotGroup {
+  return boxGroupOf(label, values);
 }
 
 export interface StatsRegressionLike {
@@ -738,6 +724,7 @@ export interface AppliedKineticsLike {
   readonly concentrations: readonly number[];
   readonly order?: 0 | 1 | 2;
   readonly halfLife?: number;
+  readonly reactantCoefficient?: number;
 }
 
 /**
@@ -760,6 +747,7 @@ export function adaptKineticsToPlotProps(
     ],
     ...(data.order !== undefined ? { order: data.order } : {}),
     ...(typeof data.halfLife === 'number' ? { halfLife: data.halfLife } : {}),
+    ...(data.reactantCoefficient !== undefined ? { reactantCoefficient: data.reactantCoefficient } : {}),
     ...overrides,
   };
 }

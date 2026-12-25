@@ -27,7 +27,7 @@ import {
   adaptAppliedTitrationToProps,
   adaptAppliedCellToProps,
   adaptDomainToNumberLineProps,
-  adaptStatsSummaryToBoxGroup,
+  adaptDatasetToBoxGroup,
   adaptStatsRegressionToScatterProps,
   adaptBohrConfigToProps,
   adaptBohrLevelsToEnergyProps,
@@ -59,13 +59,7 @@ test('compute adapters work with real fastgeneralchemistry and fastcalc outputs'
   const nlProps = adaptDomainToNumberLineProps({ intervals: [{ start: -2, end: 2 }] });
   assert.equal(nlProps.intervals?.length, 1);
 
-  const boxGroup = adaptStatsSummaryToBoxGroup('S', {
-    min: 1,
-    q1: 2,
-    median: 3,
-    q3: 4,
-    max: 5,
-  });
+  const boxGroup = adaptDatasetToBoxGroup('S', { values: [1, 2, 3, 4, 5] });
   assert.equal(boxGroup.median, 3);
 
   const scatterProps = adaptStatsRegressionToScatterProps(
