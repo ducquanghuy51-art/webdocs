@@ -86,15 +86,34 @@ const checkDistinct: ScienceRule<GeometryCanvasData>['check'] = ({ points }) =>
 
 const valueAfterEquals = (label: string | undefined) => (label === undefined ? undefined : parseMathValue(label.slice(label.lastIndexOf('=') + 1)));
 
-/** Độ dài ghi trên các đoạn phải cùng tỉ lệ với hình. */
+/** Đơn vị độ dài và số mét của nó. `m`, `đơn vị` viết tách khỏi số để không lẫn với tham số `2m`. */
+const UNITS: Readonly<Record<string, number>> = { mm: 0.001, cm: 0.01, dm: 0.1, m: 1, km: 1000 };
+const UNIT = /(?:\s*(mm|cm|dm|km)|(?:\s+|(?<=\})\s*)(m)|\s*(đơn vị(?: độ dài)?|đvđd|đvdd))\s*$/u;
+
+/** `AB = 5\\,\\text{cm}` → 5 kèm đơn vị cm. `undefined` khi nhãn không phải một độ dài bằng số. */
+function readLength(label: string | undefined): { readonly value: number; readonly unit?: string } | undefined {
+  if (label === undefined) return undefined;
+  const bare = label
+    .normalize('NFC')
+    .replace(/\\[,;: !]|~/g, ' ')
+    .replace(/\\(?:text|mathrm)\s*\{\s*([^{}]*?)\s*\}/g, ' $1');
+  const unit = UNIT.exec(bare);
+  const value = valueAfterEquals(unit ? bare.slice(0, unit.index) : bare);
+  return value === undefined ? undefined : { value, unit: unit?.[1] ?? unit?.[2] };
+}
+
+/** Độ dài ghi trên các đoạn phải cùng tỉ lệ với hình, sau khi đổi về cùng đơn vị. */
 const checkLengths: ScienceRule<GeometryCanvasData>['check'] = ({ points, segments = [] }) => {
   const byId = pointsById(points);
-  const scales = segments.flatMap(({ from, to, label }, index) => {
-    const value = valueAfterEquals(label);
-    if (value === undefined) return [];
+  const read = segments.flatMap(({ from, to, label }, index) => {
+    const found = readLength(label);
+    if (!found) return [];
     const [a, b] = [byId.get(from)!, byId.get(to)!];
-    return [{ index, label: label!, length: Math.hypot(b.x - a.x, b.y - a.y), value }];
+    return [{ index, label: label!, length: Math.hypot(b.x - a.x, b.y - a.y), ...found }];
   });
+  // Số không ghi đơn vị được hiểu theo đơn vị ghi đầu tiên trên hình.
+  const common = read.find(({ unit }) => unit)?.unit;
+  const scales = read.map((item) => ({ ...item, value: common ? (item.value * UNITS[item.unit ?? common]) / UNITS[common] : item.value }));
   const [first] = scales;
   return scales.flatMap(({ index, label, length, value }) => {
     const expected = (first.value / first.length) * length;
@@ -103,7 +122,7 @@ const checkLengths: ScienceRule<GeometryCanvasData>['check'] = ({ points, segmen
       : [
           {
             path: `segments[${index}].label`,
-            message: `Đoạn này ghi ${toPlainMath(label)}, nhưng theo tỉ lệ của hình phải là ${formatNumberVi(expected, 3)}.`,
+            message: `Đoạn này ghi ${toPlainMath(label)}, nhưng theo tỉ lệ của hình phải là ${formatNumberVi(expected, 3)}${common ? ` ${common}` : ''}.`,
           },
         ];
   });

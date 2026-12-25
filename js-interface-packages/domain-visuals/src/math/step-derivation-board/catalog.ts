@@ -29,15 +29,16 @@ export const stepDerivationBoardProfile: DomainVisualProfile<StepDerivationBoard
       type: 'danh sách bước',
       required: true,
       fields: {
-        expression: { descriptionVi: 'Biểu thức của bước.', validVi: 'LaTeX hoặc Unicode; đẳng thức số và nghiệm được kiểm lại.', type: 'công thức', required: true },
-        reason: { descriptionVi: 'Lý do biến đổi.', validVi: 'Một câu ngắn.', type: 'chữ', required: false },
+        expression: { descriptionVi: 'Biểu thức của bước.', validVi:
+          'LaTeX hoặc Unicode. Được thử số: hệ thức số, phương trình và bất phương trình một biến giữa hai bước, biểu thức sau dấu "=", khai triển thiếu hạng tử. Bước khác (hai biến trở lên, ký hiệu chưa hỗ trợ) không kiểm được và được nêu trong mô tả trợ năng.', type: 'công thức', required: true },
+        reason: { descriptionVi: 'Lý do biến đổi.', validVi: 'Một câu ngắn. Biến đổi làm đổi tập nghiệm phải nêu rõ: "bình phương hai vế", "loại …", "điều kiện …", "trường hợp …".', type: 'chữ', required: false },
       },
     },
     activeStep: { descriptionVi: 'Bước đang nhấn mạnh.', validVi: 'Số nguyên đếm từ 0, nhỏ hơn số bước.', type: 'số', required: false },
   },
   validate: validateStepDerivationBoard,
   rules: stepDerivationBoardRules,
-  compute: { packages: ['fastcalc'], noteVi: 'Người soạn nhập từng bước (có thể lấy từ fastcalc); hình kiểm lại đẳng thức số và nghiệm cuối.' },
+  compute: { packages: ['fastcalc'], noteVi: 'Người soạn nhập từng bước (có thể lấy từ fastcalc); hình thử số các bước kiểm được và nêu rõ bước không kiểm được.' },
   samples: {
     typical: TYPICAL,
     edge: {

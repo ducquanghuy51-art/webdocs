@@ -1,13 +1,15 @@
 import type { DomainVisualProfile } from '../../contracts/domain-visual.js';
 import { catalogItemOf, physicsUsage } from '../shared/profile-parts.js';
 import { describeCollisionTrack } from './describe.js';
-import { MAX_BODY_LABEL } from './model.js';
+import { MAX_BODY_LABEL, MAX_UNIT } from './model.js';
 import { collisionTrackRules } from './rules.js';
 import { validateCollisionTrack } from './schema.js';
 import type { CollisionTrackData } from './types.js';
 
 const TYPICAL: CollisionTrackData = {
   elastic: true,
+  massUnit: 'kg',
+  velocityUnit: 'm/s',
   bodies: [
     { label: 'A', mass: 2, velocityBefore: 3, velocityAfter: 0 },
     { label: 'B', mass: 2, velocityBefore: 0, velocityAfter: 3 },
@@ -16,6 +18,8 @@ const TYPICAL: CollisionTrackData = {
 /** Va chạm mềm ngược chiều: p = 3500·4 − 1500·16 = −10000 = 5000·(−2). */
 const EDGE: CollisionTrackData = {
   elastic: false,
+  massUnit: 'kg',
+  velocityUnit: 'm/s',
   showMomentumBar: true,
   bodies: [
     { label: 'Tải', mass: 3500, velocityBefore: 4, velocityAfter: -2 },
@@ -53,6 +57,8 @@ export const collisionTrackProfile: DomainVisualProfile<CollisionTrackData> = {
       type: 'đúng/sai',
       required: false,
     },
+    massUnit: { descriptionVi: 'Đơn vị khối lượng.', validVi: `Không quá ${MAX_UNIT} chữ, ví dụ "kg". Bỏ trống thì không ghi đơn vị.`, type: 'chữ', required: false },
+    velocityUnit: { descriptionVi: 'Đơn vị vận tốc.', validVi: `Không quá ${MAX_UNIT} chữ, ví dụ "m/s". Bỏ trống thì không ghi đơn vị.`, type: 'chữ', required: false },
     showMomentumBar: { descriptionVi: 'Vẽ hai thanh tổng động lượng trước và sau.', validVi: 'true hoặc false.', type: 'đúng/sai', required: false },
   },
   validate: validateCollisionTrack,

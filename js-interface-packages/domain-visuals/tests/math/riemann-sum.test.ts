@@ -76,3 +76,14 @@ test('Vẽ sạch ở mọi mốc, 4 theme và 3 phương tiện', () => {
     }
   }
 });
+
+test('rev-120 K1-23: không lộ dấu * và số lớn được tách nhóm', () => {
+  for (const latexMode of ['none', 'svg-foreign-object'] as const) {
+    const data = { fn: '1000*x^3', a: 0, b: 10, n: 4, rule: 'right' as const };
+    const svg = markup(RiemannSumView, { ...data, latexMode });
+    assert.doesNotMatch(svg.replace(/<annotation[\s\S]*?<\/annotation>/g, ''), /\*|∗/, latexMode);
+    assert.doesNotMatch(riemannSumProfile.describe(data), /\*/);
+  }
+  const plain = markup(RiemannSumView, { fn: '1000*x^3', a: 0, b: 10, n: 4, rule: 'right' });
+  assert.ok(plain.includes('3\u202f906\u202f250'), 'tổng S₄ phải tách nhóm ba chữ số');
+});

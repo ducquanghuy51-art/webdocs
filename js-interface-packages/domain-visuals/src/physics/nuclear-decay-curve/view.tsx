@@ -2,7 +2,6 @@ import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain
 import { ArrowMarker, SvgFrame, useSvgId } from '../../svg-frame.js';
 import { Arrow } from '../shared/arrow.js';
 import { QuantityLabel, measureLabel } from '../shared/quantity-label.js';
-import { formatNumberVi } from '../shared/quantity-text.js';
 import { nuclearDecayCurveProfile } from './catalog.js';
 import { readable, remainingRatio, settingsOf } from './model.js';
 import type { NuclearDecayCurveData } from './types.js';
@@ -52,7 +51,7 @@ function NuclearDecayDrawing({
 
   // `{T}` để `2T` là hai lần chu kì, không phải 2 tesla.
   const names = levels.map((_, k) => (k === 1 ? 'T' : `${k}{T}`));
-  const values = levels.map((_, k) => formatNumberVi(k * halfLife));
+  const values = levels.map((_, k) => readable(k * halfLife));
   const widest = Math.max(...names.map(widthOf), ...values.map(widthOf));
   const every = Math.max(1, Math.ceil((widest + 12) / ((right - left) / maxHalfLives)));
 
@@ -66,7 +65,7 @@ function NuclearDecayDrawing({
   const head = fontSize * 0.6;
   const guide = { stroke: colors.textSecondary, strokeWidth: stroke.grid, strokeDasharray: '4 4' };
   const reached = (k: number) => (p >= k / maxHalfLives ? 1 : 0.3);
-  const header = `T = ${formatNumberVi(halfLife)}${timeUnit ? ` ${timeUnit}` : ''}`;
+  const header = `T = ${readable(halfLife)}${timeUnit ? ` ${timeUnit}` : ''}`;
 
   return (
     <SvgFrame theme={theme} width={width} height={height} title={title} ariaLabel={description} className={className}>

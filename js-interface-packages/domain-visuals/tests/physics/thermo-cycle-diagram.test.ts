@@ -110,3 +110,19 @@ test('Vạch chia tròn số, dấu phẩy thập phân, lũy thừa 10 nằm �
   assert.match(thermoCycleDiagramProfile.describe(typical), /1 sang 2 đẳng áp.*khí sinh công/);
   assert.match(thermoCycleDiagramProfile.describe(REVERSED), /khí nhận công/);
 });
+
+test('K2-17: một khối khí chỉ có một γ; tên chu trình phải đúng các quá trình', () => {
+  const twoGamma = {
+    states: [
+      { label: 'A', volume: 1, pressure: 8, nextProcess: 'adiabatic' },
+      { label: 'B', volume: 2, pressure: 8 / 2 ** 1.67, nextProcess: 'isochoric' },
+      { label: 'C', volume: 2, pressure: 1, nextProcess: 'adiabatic' },
+      { label: 'D', volume: 1, pressure: 2 ** 1.1 },
+    ],
+    cycleLabel: 'Chu trình Otto',
+  };
+  assert.deepEqual(rejected(twoGamma), ['states[2].nextProcess']);
+  assert.deepEqual(rejected({ ...typical, cycleLabel: 'Chu trình Carnot' }), ['cycleLabel']);
+  assert.deepEqual(rejected({ ...edge, cycleLabel: 'Chu trình Otto' }), ['cycleLabel']);
+  assert.deepEqual(rejected(edge), []);
+});

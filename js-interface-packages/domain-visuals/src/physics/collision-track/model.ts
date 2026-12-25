@@ -2,6 +2,7 @@
 import type { CollisionBody, CollisionTrackData } from './types.js';
 
 export const MAX_BODY_LABEL = 8;
+export const MAX_UNIT = 6;
 /** Số liệu thường đã làm tròn. */
 export const TOLERANCE = 0.01;
 
@@ -20,7 +21,22 @@ export function totalsOf({ bodies }: CollisionTrackData) {
   };
 }
 
-export function kindText({ elastic }: CollisionTrackData): string {
-  if (elastic === undefined) return '';
-  return elastic ? 'đàn hồi' : 'không đàn hồi';
+/** Đơn vị của động lượng và động năng suy từ đơn vị khối lượng, vận tốc; thiếu một trong hai thì bỏ trống. */
+export function unitsOf({ massUnit, velocityUnit }: CollisionTrackData) {
+  if (!massUnit || !velocityUnit) return { momentum: '', energy: '' };
+  const squared = /[/·]/.test(velocityUnit) ? `(${velocityUnit})²` : `${velocityUnit}²`;
+  return {
+    momentum: `${massUnit}·${velocityUnit}`,
+    energy: massUnit === 'kg' && velocityUnit === 'm/s' ? 'J' : `${massUnit}·${squared}`,
+  };
+}
+
+/** Sau va chạm hai vật cùng vận tốc (dính nhau) mà động năng giảm là va chạm mềm. */
+export function kindText(data: CollisionTrackData): string {
+  const [left, right] = data.bodies;
+  const { kBefore, kAfter } = totalsOf(data);
+  const together = Math.abs(left.velocityAfter - right.velocityAfter) <= TOLERANCE * Math.abs(left.velocityBefore - right.velocityBefore);
+  if (together && kBefore - kAfter > TOLERANCE * kBefore) return 'mềm';
+  if (data.elastic === undefined) return '';
+  return data.elastic ? 'đàn hồi' : 'không đàn hồi';
 }

@@ -4,7 +4,7 @@ import type { ResolvedTheme } from '../../theme.js';
 import { Arrow } from '../shared/arrow.js';
 import { QuantityLabel, measureLabel } from '../shared/quantity-label.js';
 import { electricCircuitProfile } from './catalog.js';
-import { HALF_WIDTH, MAX_SCALE, isOpen, isSource, sidesOf } from './model.js';
+import { HALF_WIDTH, MAX_SCALE, isInstantaneous, isOpen, isSource, sidesOf, unsteadyCause } from './model.js';
 import type { CircuitElement, ElectricCircuitData } from './types.js';
 
 const PLATE = 18;
@@ -85,7 +85,7 @@ function CircuitSymbol({ element: { kind, state }, theme, cx, cy, scale: s, colo
 /** Mạch điện nối tiếp một vòng; dòng điện chạy cùng chiều kim đồng hồ. */
 function ElectricCircuitDrawing({
   elements,
-  currentLabel = 'I',
+  currentLabel: written,
   theme,
   progress: p,
   width = 560,
@@ -146,6 +146,10 @@ function ElectricCircuitDrawing({
   const arrowWidth = wire + 0.8;
   const head = fontSize * 0.95;
   const closed = !isOpen({ elements });
+  // Không có dòng ổn định thì không vẽ mũi tên; nhãn "I = 0" vẫn hiện nếu người soạn ghi.
+  const circuit = { elements, currentLabel: written };
+  const flowing = closed && (!unsteadyCause(circuit) || isInstantaneous(circuit));
+  const currentLabel = written ?? 'I';
 
   return (
     <SvgFrame theme={theme} width={width} height={height} title={title} ariaLabel={description} className={className}>
@@ -180,28 +184,28 @@ function ElectricCircuitDrawing({
         );
       })}
 
-      {closed ? (
-        <g>
-          <Arrow
-            part="current"
-            from={{ x: left, y: middle + head * 0.9 }}
-            to={{ x: left, y: middle - head * 0.9 }}
-            stroke={colors.accent}
-            strokeWidth={arrowWidth}
-            markerId={arrowId}
-            head={head}
-          />
-          <QuantityLabel
-            theme={theme}
-            x={left + head * 0.6 + 6}
-            y={middle}
-            text={currentLabel}
-            textAnchor="start"
-            fill={colors.accent}
-            part="current-label"
-            latexMode={latexMode}
-          />
-        </g>
+      {flowing ? (
+        <Arrow
+          part="current"
+          from={{ x: left, y: middle + head * 0.9 }}
+          to={{ x: left, y: middle - head * 0.9 }}
+          stroke={colors.accent}
+          strokeWidth={arrowWidth}
+          markerId={arrowId}
+          head={head}
+        />
+      ) : null}
+      {flowing || (closed && written) ? (
+        <QuantityLabel
+          theme={theme}
+          x={left + head * 0.6 + 6}
+          y={middle}
+          text={currentLabel}
+          textAnchor="start"
+          fill={colors.accent}
+          part="current-label"
+          latexMode={latexMode}
+        />
       ) : null}
     </SvgFrame>
   );

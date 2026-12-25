@@ -1,7 +1,7 @@
 import type { ContractIssue } from '../../contracts/checks.js';
 import type { ScienceRule } from '../../contracts/domain-visual.js';
 import { formatNumberVi, readMeasure } from '../shared/quantity-text.js';
-import { HC, isEmission, photonEnergy } from './model.js';
+import { HC, PLANCK, isEmission, photonEnergy } from './model.js';
 import type { EnergyLevelData } from './types.js';
 
 type Rule = ScienceRule<EnergyLevelData>;
@@ -26,6 +26,11 @@ const checkPhoton: Rule['check'] = (data) =>
     const stated = readMeasure(label, ['eV']);
     if (stated && differs(stated, energy)) {
       return [{ path, message: `Năng lượng photon bằng hiệu hai mức là ${formatNumberVi(energy, 3)} eV, đang ghi ${formatNumberVi(stated.value, 3)} eV.` }];
+    }
+    const frequency = readMeasure(label, ['Hz']);
+    if (frequency && differs(frequency, energy / PLANCK)) {
+      const peta = (hertz: number) => formatNumberVi(hertz / 1e15, 3);
+      return [{ path, message: `Tần số f = ΔE/h là ${peta(energy / PLANCK)}·10¹⁵ Hz, đang ghi ${peta(frequency.value)}·10¹⁵ Hz.` }];
     }
     const wavelength = readMeasure(label, ['m']);
     if (wavelength && differs(wavelength, HC / energy)) {
@@ -73,7 +78,7 @@ export const energyLevelRules: readonly Rule[] = [
   { id: 'distinct-levels', statementVi: 'Mỗi vạch ứng với một năng lượng khác nhau.', check: checkDistinct },
   {
     id: 'photon-energy',
-    statementVi: 'Năng lượng photon bằng hiệu năng lượng hai mức; bước sóng λ = hc/ΔE.',
+    statementVi: 'Năng lượng photon bằng hiệu năng lượng hai mức; tần số f = ΔE/h, bước sóng λ = hc/ΔE.',
     check: checkPhoton,
     checkDrawing: checkArrows,
   },

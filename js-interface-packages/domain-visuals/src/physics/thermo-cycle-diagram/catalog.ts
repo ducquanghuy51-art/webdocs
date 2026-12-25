@@ -64,7 +64,7 @@ export const thermoCycleDiagramProfile: DomainVisualProfile<ThermoCycleDiagramDa
     },
     cycleLabel: {
       descriptionVi: 'Tên chu trình ở góc trên bên phải.',
-      validVi: `Không quá ${MAX_CYCLE_LABEL} chữ.`,
+      validVi: `Không quá ${MAX_CYCLE_LABEL} chữ. Tên Carnot, Otto, Diesel, Stirling, Ericsson, Brayton phải đúng với các quá trình.`,
       type: 'chữ',
       required: false,
     },

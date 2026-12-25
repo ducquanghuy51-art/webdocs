@@ -48,7 +48,7 @@ export const phasorDiagramProfile: DomainVisualProfile<PhasorDiagramData> = {
         magnitude: { descriptionVi: 'Độ lớn.', validVi: 'Số không âm.', type: 'số', required: true },
         angleDeg: {
           descriptionVi: 'Góc so với trục chuẩn, ngược chiều kim đồng hồ là dương.',
-          validVi: 'Từ −360 đến 360. Trong mạch nối tiếp U_R là 0, U_L là 90, U_C là −90.',
+          validVi: 'Từ −360 đến 360. Đại lượng trên R, L, C phải đúng pha: trục i thì U_R là 0, U_L là 90, U_C là −90; trục u (song song) thì I_R là 0, I_L là −90, I_C là 90.',
           type: 'số',
           unit: '°',
           required: true,
@@ -56,7 +56,7 @@ export const phasorDiagramProfile: DomainVisualProfile<PhasorDiagramData> = {
         dashed: { descriptionVi: 'Vẽ nét chấm cho đại lượng phụ.', validVi: 'true hoặc false.', type: 'đúng/sai', required: false },
         resultant: {
           descriptionVi: 'Vectơ này là tổng của các vectơ còn lại.',
-          validVi: 'true chỉ cho một vectơ; độ lớn và góc phải đúng bằng tổng. Vectơ "U" bên cạnh U_R, U_L, U_C tự được coi là tổng.',
+          validVi: 'true chỉ cho một vectơ; độ lớn và góc phải đúng bằng tổng. Vectơ "U" bên cạnh U_R, U_L, U_C (hoặc "I" bên cạnh I_R, I_L, I_C) tự được coi là tổng.',
           type: 'đúng/sai',
           required: false,
         },

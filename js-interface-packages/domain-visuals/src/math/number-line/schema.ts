@@ -96,26 +96,59 @@ export function intervalNotation({ start, end, startInclusive, endInclusive }: N
 
 const close = (a: number, b: number) => a === b || Math.abs(a - b) <= 5e-3 * Math.max(1, Math.abs(a));
 
-/** Nhãn viết ở dạng khoảng phải nói đúng khoảng được tô. */
+type Ends = Pick<NumberLineInterval, 'start' | 'end' | 'startInclusive' | 'endInclusive'>;
+
+/** `[a; b)`, `(−∞; 1)`; `undefined` khi nhãn không phải ký hiệu khoảng bằng số. */
+function readBrackets(text: string): Ends | undefined {
+  const match = /^([[(])([^;]+);([^;]+)([\])])$/.exec(text);
+  if (!match) return undefined;
+  const [start, end] = [parseMathValue(match[2]), parseMathValue(match[3])];
+  return start === undefined || end === undefined ? undefined : { start, end, startInclusive: match[1] === '[', endInclusive: match[4] === ']' };
+}
+
+/** `x ≥ a`, `b > x`, `a ≤ x < b`; `undefined` khi nhãn không phải bất đẳng thức của x với số. */
+function readInequality(text: string): Ends | undefined {
+  const parts = text.replace(/⩽/g, '≤').replace(/⩾/g, '≥').replace(/<=/g, '≤').replace(/>=/g, '≥').split(/([<>≤≥])/);
+  const sides = parts.filter((_, i) => i % 2 === 0).map((side) => side.trim());
+  const signs = parts.filter((_, i) => i % 2 === 1);
+  if (signs.length < 1 || signs.length > 2 || sides.filter((side) => side === 'x').length !== 1) return undefined;
+  const at = sides.indexOf('x');
+  if (signs.length === 2 && at !== 1) return undefined;
+  let ends: Ends = {};
+  for (const [i, sign] of signs.entries()) {
+    const value = parseMathValue(sides[i === at ? i + 1 : i]);
+    if (value === undefined) return undefined;
+    // Dấu đọc từ trái sang: `a < x` chặn dưới, `x < a` chặn trên.
+    const lower = (sign === '<' || sign === '≤') === (i + 1 === at);
+    const inclusive = sign === '≤' || sign === '≥';
+    ends = lower ? { ...ends, start: value, startInclusive: inclusive } : { ...ends, end: value, endInclusive: inclusive };
+  }
+  return signs.length === 2 && (ends.start === undefined || ends.end === undefined) ? undefined : ends;
+}
+
+const sameEnds = (said: Ends, drawn: Ends) =>
+  close(said.start ?? -Infinity, drawn.start ?? -Infinity) &&
+  close(said.end ?? Infinity, drawn.end ?? Infinity) &&
+  Boolean(said.startInclusive) === Boolean(drawn.startInclusive) &&
+  Boolean(said.endInclusive) === Boolean(drawn.endInclusive);
+
+/** Nhãn viết ở dạng khoảng hoặc bất đẳng thức phải nói đúng khoảng được tô. */
 const checkIntervalLabels: ScienceRule<NumberLineData>['check'] = ({ intervals = [] }) =>
   intervals.flatMap((interval, index) => {
-    const text = toPlainMath(interval.label ?? '').trim();
-    const match = /^([[(])(.+)([\])])$/.exec(text);
-    if (!match) return [];
+    // Bỏ tên đứng trước: `S =`, `A:`, `x ∈`.
+    const text = toPlainMath(interval.label ?? '')
+      .trim()
+      .replace(/^(?:\p{Lu}\p{L}*\s*[=:]|x\s*∈)\s*/u, '')
+      .replace(/^x\s*∈\s*/, '');
     const path = `intervals[${index}].label`;
-    const [, open, inner, closing] = match;
-    const sides = inner.split(';');
-    if (sides.length !== 2) {
-      return /[,;]/.test(inner) ? [{ path, message: 'Hai đầu mút ngăn bằng dấu chấm phẩy, ví dụ "[-2; 3)".' }] : [];
+    const bracketed = /^[[(](.+)[\])]$/.exec(text);
+    if (bracketed && bracketed[1].split(';').length !== 2) {
+      return /[,;]/.test(bracketed[1]) ? [{ path, message: 'Hai đầu mút ngăn bằng dấu chấm phẩy, ví dụ "[-2; 3)".' }] : [];
     }
-    const [from, to] = sides.map((side) => parseMathValue(side));
-    if (from === undefined || to === undefined) return [];
-    const same =
-      close(from, interval.start ?? -Infinity) &&
-      close(to, interval.end ?? Infinity) &&
-      (open === '[') === Boolean(interval.startInclusive) &&
-      (closing === ']') === Boolean(interval.endInclusive);
-    return same ? [] : [{ path, message: `Nhãn ghi "${text}" nhưng khoảng được tô là ${intervalNotation(interval)}.` }];
+    const said = readBrackets(text) ?? readInequality(text);
+    return !said || sameEnds(said, interval)
+      ? []
+      : [{ path, message: `Nhãn ghi "${toPlainMath(interval.label!)}" nhưng khoảng được tô là ${intervalNotation(interval)}.` }];
   });
 
 /** Nhãn điểm là một số thì phải bằng chính giá trị của điểm. */
@@ -153,7 +186,7 @@ const checkScale: ScienceRule<NumberLineData>['checkDrawing'] = ({ segments, box
 };
 
 export const numberLineRules: readonly ScienceRule<NumberLineData>[] = [
-  { id: 'interval-label', statementVi: 'Nhãn của khoảng ghi đúng hai đầu mút và đúng ngoặc của khoảng được tô.', check: checkIntervalLabels },
+  { id: 'interval-label', statementVi: 'Nhãn của khoảng, viết bằng ngoặc hay bất đẳng thức, ghi đúng hai đầu mút và đúng chấm đặc, rỗng.', check: checkIntervalLabels },
   { id: 'point-label', statementVi: 'Nhãn số của điểm bằng giá trị của điểm.', check: checkPointLabels },
   {
     id: 'linear-scale',

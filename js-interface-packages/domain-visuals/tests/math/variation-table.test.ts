@@ -173,7 +173,7 @@ test('Giá trị viết bằng chữ được đọc thành số và viết lạ
     else assert.ok(parsed === value || Math.abs(parsed! - value) < 1e-12, `${text} → ${parsed}`);
   }
   assert.deepEqual(['m', '1/', ')', '\\sqrt{-1}', '∞-∞'].map(parseMathValue), Array(5).fill(undefined));
-  assert.equal(toPlainMath("-\\frac{1}{2}f'(x) + 1.5"), '−1/2f′(x) + 1,5');
+  assert.equal(toPlainMath("-\\frac{1}{2}f'(x) + 1.5"), '−(1/2)f′(x) + 1,5');
   assert.equal(toPlainMath('\\frac{-1+\\sqrt{5}}{2}'), '(−1+√5)/2');
   assert.equal(toLatexMath('-7/3'), '-\\dfrac{7}{3}');
   assert.equal(toLatexMath('1.5'), '1{,}5');

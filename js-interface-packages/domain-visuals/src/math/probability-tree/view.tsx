@@ -69,7 +69,13 @@ function DrawProbabilityTree({
 
   const columns = Array.from({ length: depths + 1 }, (_, depth) => nodes.filter((item) => item.depth === depth));
   const columnW = columns.map((column) => Math.max(0, ...column.map((item) => (isLeaf(item) ? dot * 2 : pillW(item)))));
-  const leafLabelW = Math.max(0, ...nodes.filter(isLeaf).map((item) => textWidth(item.node.label)));
+  const outcomeGap = size * 0.9;
+  const hasOutcome = nodes.some((item) => isLeaf(item) && item.node.outcome);
+  const nameW = Math.max(0, ...nodes.filter(isLeaf).map((item) => textWidth(item.node.label)));
+  const outcomeW = Math.max(0, ...nodes.filter(isLeaf).map((item) => (item.node.outcome ? textWidth(item.node.outcome) : 0)));
+  // Hướng ngang ghi kết cục sau tên biến cố; hướng dọc ghi ngay dưới tên.
+  const leafLabelW = flat ? nameW + (hasOutcome ? outcomeGap + outcomeW : 0) : Math.max(nameW, outcomeW);
+  const outcomeRow = !flat && hasOutcome ? size * 1.6 : 0;
 
   let w: number;
   let h: number;
@@ -90,9 +96,9 @@ function DrawProbabilityTree({
     const column = Math.max(probabilityW * 1.5, leafLabelW + 14, ...nodes.map((item) => (isLeaf(item) ? 0 : pillW(item) + 10)));
     w = Math.max(width ?? 560 * unit, column * leafCount + pad * 2);
     const level = probabilityH * 2 + pillH + 12;
-    const needH = top + pillH + level * depths + size * 2.4;
+    const needH = top + pillH + level * depths + size * 2.4 + outcomeRow;
     h = Math.max(height ?? 0, needH);
-    const gap = (h - top - pillH - size * 2.4) / depths;
+    const gap = (h - top - pillH - size * 2.4 - outcomeRow) / depths;
     const span = (w - pad * 2) / leafCount;
     position = (item) => ({ x: pad + span * (item.order + 0.5), y: top + pillH / 2 + gap * item.depth });
   }
@@ -153,6 +159,19 @@ function DrawProbabilityTree({
                 fontWeight={emphasis ? 800 : 600}
                 latexMode={latexMode}
               />
+              {item.node.outcome ? (
+                <MathTextLabel
+                  part="outcome"
+                  x={flat ? x + dot + 6 + nameW + outcomeGap : x}
+                  y={flat ? y : y + dot + size + outcomeRow}
+                  text={item.node.outcome}
+                  textAnchor={flat ? 'start' : 'middle'}
+                  fill={emphasis ? readableInk(theme, colors.highlight) : colors.textSecondary}
+                  fontSize={size}
+                  fontWeight={emphasis ? 800 : 600}
+                  latexMode={latexMode}
+                />
+              ) : null}
             </g>
           );
         }

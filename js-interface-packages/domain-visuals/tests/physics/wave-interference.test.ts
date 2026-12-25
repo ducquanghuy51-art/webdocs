@@ -39,3 +39,8 @@ test('chữ đủ cỡ, không đè, không tràn ở cả bốn theme và mọi
   for (const data of [profile.samples.typical, profile.samples.edge]) assertCleanFigure(WaveInterferenceView, profile, data);
   assertCleanFigure(WaveInterferenceView, profile, { phaseShift: Math.PI }, { title: 'Giao thoa triệt tiêu của hai sóng cùng biên độ' });
 });
+
+test('K2-22: khác bước sóng thì độ lệch pha ghi rõ là giá trị ban đầu', () => {
+  assert.match(textOf(profile.samples.edge), /Δφ0 = −2\srad/);
+  assert.doesNotMatch(textOf(profile.samples.typical), /Δφ0/);
+});

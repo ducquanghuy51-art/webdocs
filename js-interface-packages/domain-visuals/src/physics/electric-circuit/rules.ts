@@ -7,12 +7,16 @@ import {
   KIND_UNITS,
   MAX_SCALE,
   MAX_SIDE_CHARS,
+  UNSTEADY_TEXT,
+  alternatingLimit,
+  isInstantaneous,
   isOpen,
   isSource,
   measureOf,
   seriesCurrent,
   sidesOf,
   statedCurrent,
+  unsteadyCause,
 } from './model.js';
 import type { ElectricCircuitData } from './types.js';
 
@@ -45,16 +49,26 @@ const checkUnits: Rule['check'] = ({ elements }) =>
 /** Định luật Ohm cho toàn mạch, nguồn mắc nối tiếp cùng chiều. */
 const checkCurrent: Rule['check'] = (data) => {
   const stated = statedCurrent(data);
-  if (!stated) return [];
   const wrong = (message: string): readonly ContractIssue[] => [{ path: 'currentLabel', message }];
+  const cause = unsteadyCause(data);
+  if (cause && data.currentLabel !== undefined && !isInstantaneous(data) && !(cause === 'capacitor' && stated?.value === 0)) {
+    return wrong(`${UNSTEADY_TEXT[cause]} Bỏ currentLabel, hoặc ghi "i" cho dòng tức thời.`);
+  }
+  if (!stated) return [];
   if (isOpen(data)) return stated.value === 0 ? [] : wrong('Khóa đang mở nên mạch không có dòng điện.');
-  if (data.elements.some(({ kind }) => kind === 'capacitor') && !data.elements.some(({ kind }) => kind === 'ac-source')) {
-    return stated.value === 0 ? [] : wrong('Tụ điện không cho dòng một chiều không đổi đi qua: khi đã nạp xong, I = 0.');
+  const slack = (value: number) => Math.max(stated.rounding * 1.001, value * 0.005);
+  const written = () => plainText(parseQuantity(data.currentLabel!));
+  const limit = alternatingLimit(data);
+  if (limit) {
+    const over = stated.value - limit.value > slack(limit.value);
+    return over || (limit.exact && limit.value - stated.value > slack(limit.value))
+      ? wrong(`Mạch xoay chiều có ${limit.exact ? 'I = U : R' : 'I không vượt U : R'} = ${formatNumberVi(limit.value, 3)} A, đang ghi "${written()}".`)
+      : [];
   }
   const current = seriesCurrent(data);
-  if (!current || Math.abs(stated.value - current.value) <= Math.max(stated.rounding * 1.001, current.value * 0.005)) return [];
+  if (cause || !current || Math.abs(stated.value - current.value) <= slack(current.value)) return [];
   const [value, voltage, resistance] = [current.value, current.voltage, current.resistance].map((item) => formatNumberVi(item, 3));
-  return wrong(`Theo định luật Ohm, I = ${voltage} V : ${resistance} Ω = ${value} A, đang ghi "${plainText(parseQuantity(data.currentLabel!))}".`);
+  return wrong(`Theo định luật Ohm, I = ${voltage} V : ${resistance} Ω = ${value} A, đang ghi "${written()}".`);
 };
 
 const checkRoom: Rule['check'] = ({ elements }) =>
@@ -91,6 +105,9 @@ const checkPolarity: Rule['checkDrawing'] = ({ segments }, data) => {
     return [{ path: 'plate-plus', message: `Cần ${sources} cặp cực nguồn, hình có ${plus.length} cực dương và ${minus.length} cực âm.` }];
   }
   if (isOpen(data)) return current ? [{ path: 'current', message: 'Khóa mở mà hình vẫn vẽ dòng điện.' }] : [];
+  if (unsteadyCause(data) && !isInstantaneous(data)) {
+    return current ? [{ path: 'current', message: 'Mạch không có dòng ổn định mà hình vẫn vẽ dòng điện.' }] : [];
+  }
   if (!current) return [{ path: 'current', message: 'Thiếu mũi tên chiều dòng điện.' }];
   // Mũi tên ở cạnh trái đi lên nghĩa là dòng chạy cùng chiều kim đồng hồ: sang phải ở cạnh trên, sang trái ở cạnh dưới.
   const clockwise = current.y2 < current.y1 ? 1 : -1;
@@ -111,7 +128,7 @@ export const electricCircuitRules: readonly Rule[] = [
     checkDrawing: checkClosedLoop,
   },
   { id: 'unit-of-kind', statementVi: 'Nguồn tính bằng V, điện trở bằng Ω, tụ điện bằng F, cuộn cảm bằng H.', check: checkUnits },
-  { id: 'ohm-kirchhoff', statementVi: 'Mạch nối tiếp một chiều: I = ΣE : ΣR.', check: checkCurrent },
+  { id: 'ohm-kirchhoff', statementVi: 'Mạch nối tiếp một chiều: I = ΣE : ΣR, qua tụ thì I = 0; xoay chiều: I không vượt U : R.', check: checkCurrent },
   { id: 'current-direction', statementVi: 'Dòng điện ở mạch ngoài đi từ cực dương sang cực âm của nguồn.', checkDrawing: checkPolarity },
   { id: 'label-room', statementVi: 'Nhãn các phần tử trên một cạnh không chạm nhau.', check: checkRoom },
 ];

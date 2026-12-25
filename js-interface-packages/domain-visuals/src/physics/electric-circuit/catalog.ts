@@ -71,7 +71,7 @@ export const electricCircuitProfile: DomainVisualProfile<ElectricCircuitData> = 
     },
     currentLabel: {
       descriptionVi: 'Nhãn cạnh mũi tên chỉ chiều dòng điện.',
-      validVi: 'Ví dụ "I" (mặc định) hoặc "I = 2 A". Có số thì phải đúng bằng tổng suất điện động chia tổng điện trở.',
+      validVi: 'Ví dụ "I" (mặc định) hoặc "I = 2 A". Có số thì phải đúng: một chiều bằng tổng suất điện động chia tổng điện trở; xoay chiều không vượt U : R. Nguồn một chiều với tụ điện (hoặc chỉ có cuộn cảm) không có dòng ổn định: bỏ trống, hoặc ghi "i" cho dòng tức thời.',
       type: 'chữ',
       required: false,
     },

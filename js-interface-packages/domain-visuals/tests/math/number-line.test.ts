@@ -123,3 +123,30 @@ test('Mô tả trợ năng nêu khoảng và điểm', () => {
     'Trục số từ −4 đến 5. Tô (−∞; −√2] và [1; √2] và (3; +∞). Đánh dấu điểm x = 0 (không lấy).',
   );
 });
+
+test('rev-120 K1-08: nhãn bất đẳng thức phải khớp dấu chấm đặc, rỗng', () => {
+  const one = (interval: object) => ({ min: -5, max: 5, intervals: [interval] });
+  const closed = { start: -2, end: 3, startInclusive: true, endInclusive: true };
+  const wrong = [
+    one({ start: -2, startInclusive: false, label: 'x ≥ −2' }),
+    one({ ...closed, label: '−2 < x < 3' }),
+    one({ ...closed, label: '-2 \\le x \\le 4' }),
+    one({ end: 1, endInclusive: true, label: 'x < 1' }),
+    one({ start: 1, label: 'x < 1' }),
+    one({ ...closed, label: 'S: -2 \\le x < 3' }),
+    one({ ...closed, label: 'x \\in (-2; 3]' }),
+    one({ ...closed, label: '3 > x > -2' }),
+  ];
+  for (const data of wrong) assert.deepEqual(pathsOf(data), ['intervals[0].label'], data.intervals[0] && JSON.stringify(data.intervals[0]));
+  const right = [
+    one({ start: -2, startInclusive: true, label: 'x ≥ −2' }),
+    one({ start: -2, startInclusive: true, label: '-2 \\le x' }),
+    one({ ...closed, label: '−2 ≤ x ≤ 3' }),
+    one({ end: 1, label: 'S = (−∞; 1)' }),
+    one({ ...closed, label: 'x \\in [-2; 3]' }),
+    one({ end: 1, label: '1 > x' }),
+    one({ ...closed, label: 'x ≥ m' }),
+    one({ ...closed, label: 'Tập A' }),
+  ];
+  for (const data of right) assert.deepEqual(pathsOf(data), [], JSON.stringify(data.intervals[0]));
+});
