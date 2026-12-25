@@ -41,7 +41,9 @@ export class RemotionAdapter extends ShellAdapter {
     if (await pause.count()) await pause.dispatchEvent('click');
     for (const at of part === 'example' ? [0.35, 0.65, 0.97] : [0.97]) {
       await page.mouse.click(box.x + 14 + (box.width - 28) * at, box.y + box.height - 16);
-      await page.waitForTimeout(120);
+      // Rời khung để thanh điều khiển ẩn đi: lớp phủ tối của nó làm sai tương phản.
+      await page.mouse.move(1, 1);
+      await page.waitForTimeout(150);
       yield `${at * 100}%`;
     }
   }
