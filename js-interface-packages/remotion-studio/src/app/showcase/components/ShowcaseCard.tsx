@@ -1,4 +1,4 @@
-import {DARK_THEME, StaticFrameProvider, VideoThemeProvider} from '@lib/core';
+import {StaticFrameProvider, VideoThemeProvider} from '@lib/core';
 import React, {Component, useEffect, useRef, useState} from 'react';
 import {
   getItemAspectLabel,
@@ -97,7 +97,7 @@ function LazyThumbnail({item}: {item: ShowcaseItem}) {
         fallback
       ) : (
         <ThumbnailErrorBoundary fallback={fallback}>
-          <VideoThemeProvider theme={DARK_THEME}>
+          <VideoThemeProvider theme="modern">
             <StaticFrameProvider
               frame={previewFrame}
               width={targetWidth}

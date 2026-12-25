@@ -50,112 +50,23 @@ const baseTextStyle: React.CSSProperties = {
 
 ## 4. Theme & Token Contract (`@lib/core/tokens`)
 
-Mọi thư viện dùng chung một bộ token chuẩn (có thể override qua prop `theme` hoặc `<VideoThemeProvider>`), đi kèm 4 preset sẵn có: `DARK_THEME`, `LIGHT_THEME`, `ACADEMIC_PAPER_THEME`, `HIGH_CONTRAST_THEME`.
-
-```ts
-export interface VideoTheme {
-  mode: 'dark' | 'light';
-  colors: {
-    background: string;
-    surface: string;
-    textPrimary: string;
-    textSecondary: string;
-    textMuted: string;
-    textOnAccent: string;
-    accent: string;
-    accentSoft: string;
-    grid: string;
-    axis: string;
-    seriesPalette: string[];
-  };
-  typography: {
-    fontFamily: string;
-    monoFamily: string;
-    titleSize: number;
-    headingSize: number;
-    subtitleSize: number;
-    bodySize: number;
-    labelSize: number;
-    captionSize: number;
-    codeSize: number;
-    lineHeightRatio: number;
-    mathScale?: number;
-  };
-  layout: {
-    radiusSm: number;
-    radiusMd: number;
-    radiusLg: number;
-    strokeThin: number;
-    strokeBase: number;
-    strokeBold: number;
-    panelPadding: number;
-  };
-  motion: {
-    defaultDamping: number;
-    defaultStiffness: number;
-  };
-}
-```
-
-### Tùy biến & Tải Font Bất Kỳ (Không FOUT khi render Video / SSR)
-
-- **Cân chỉnh tỷ lệ công thức toán (`inlineScale` & `mathScale`)**: Mặc định KaTeX nhân cỡ chữ lên `1.21em`. Component `<Latex>` tự động áp dụng `inlineScale = 0.85` khi `!displayMode` (và hỗ trợ `fontSize="inherit"`) để công thức inline khớp chiều cao văn bản xung quanh, đồng thời nhân theo `theme.typography.mathScale` (mặc định `1`).
-- **Đồng bộ tiếng Việt trong `\text{...}`**: Biến CSS `--remotion-ui-font` do `<Latex>` gắn tự động giúp `@lib/core/katex.css` đồng bộ font chữ tiếng Việt bên trong `\text{...}` theo `theme.typography.fontFamily`. Tuy vậy, nên tách riêng văn bản giải thích tiếng Việt ra HTML/SVG `<text>` và chỉ dùng KaTeX cho ký hiệu toán học.
-- **Tích hợp trong Remotion Video (tránh FOUT với `@remotion/google-fonts`)**:
+Bốn theme (`editorial`, `modern`, `blueprint`, `chalkboard`) chỉ được khai báo ở `@webdocs/scene-renderer/theme`. `core/tokens/videoThemes.ts` lấy bản màn hình đã tinh chỉnh cho video và đưa về các trường của `VideoTheme`; không có mã màu, tên phông hay số đo nào được viết lại ở studio này. Muốn đổi bản sắc thì sửa nguồn, muốn đổi cỡ chữ, nét, mật độ, bóng, hạt thì sửa `VIDEO_TUNING` kèm lý do.
 
 ```tsx
-import {loadFont as loadBeVietnam} from '@remotion/google-fonts/BeVietnamPro';
-import {loadFont as loadJetBrains} from '@remotion/google-fonts/JetBrainsMono';
-import {VideoThemeProvider, DARK_THEME} from '@lib/core';
-import '@lib/core/katex.css';
+import {VIDEO_THEMES, VideoThemeProvider, useVideoTheme} from '@lib/core';
 
-const {fontFamily: uiFont} = loadBeVietnam('normal', {weights: ['400', '500', '600', '700'], subsets: ['vietnamese']});
-const {fontFamily: monoFont} = loadJetBrains('normal', {weights: ['400', '500', '600', '700'], subsets: ['vietnamese']});
-
-export const AppVideo = () => (
-  <VideoThemeProvider
-    theme={{
-      ...DARK_THEME,
-      typography: {
-        fontFamily: uiFont,
-        monoFamily: monoFont,
-        mathScale: 1,
-      },
-    }}
-  >
-    {/* Các Composition sử dụng @lib/* */}
-  </VideoThemeProvider>
-);
+<VideoThemeProvider theme="blueprint">…</VideoThemeProvider>
 ```
 
-- **Tích hợp trong Next.js / Web (`next/font`)**:
+- `<VideoThemeProvider>` nhận mã theme hoặc theme lấy từ `useVideoTheme()`. Không có ghi đè từng phần; mã lạ là lỗi.
+- Component đứng ngoài provider dùng theme mặc định của hệ (`DEFAULT_THEME_ID`).
+- Tiêu đề dùng `typography.displayFamily` cùng `typography.displayWeight`; thân bài dùng `fontFamily`. Chỉ dùng độ đậm có trong `typography.fontFaces`.
 
-```tsx
-import {Be_Vietnam_Pro, JetBrains_Mono} from 'next/font/google';
-import '@lib/core/katex.css';
-import {LIGHT_THEME, StaticFrameProvider, VideoThemeProvider} from '@lib/core';
+### Phông
 
-const uiFont = Be_Vietnam_Pro({subsets: ['vietnamese'], weight: ['400', '500', '600', '700']});
-const monoFont = JetBrains_Mono({subsets: ['vietnamese'], weight: ['400', '500', '600', '700']});
-
-export function MathWidget({children}: {children: React.ReactNode}) {
-  return (
-    <VideoThemeProvider
-      theme={{
-        ...LIGHT_THEME,
-        typography: {
-          fontFamily: uiFont.style.fontFamily,
-          monoFamily: monoFont.style.fontFamily,
-          bodySize: 24,
-          mathScale: 0.95,
-        },
-      }}
-    >
-      <StaticFrameProvider frame={120}>{children}</StaticFrameProvider>
-    </VideoThemeProvider>
-  );
-}
-```
+- `@lib/core/fonts.css` khai báo mọi kiểu chữ của bốn theme từ gói `@fontsource` trong kho. `src/main.tsx` và `src/index.ts` cùng nạp tệp này, không gọi Google Fonts.
+- `holdRenderForThemeFonts()` trong `src/index.ts` giữ việc xuất hình tới khi phông nạp xong; thiếu phông thì dừng và báo tên phông.
+- Trong `\text{...}`, biến `--remotion-ui-font` do `<Latex>` gắn giúp KaTeX dùng đúng phông thân bài. Công thức trong dòng dùng `inlineScale = 0.85`, chỉnh được qua prop.
 
 ## 5. Responsive Stage, Safe Zones & Seed Contract (`StageContext` & `SeedContext`)
 
@@ -180,7 +91,7 @@ export function MathWidget({children}: {children: React.ReactNode}) {
 
 ## 8. Motion Grammar, Perceptual Springs & Closed-Form Motion Math (`Giai đoạn M1`)
 
-- **Motion Personality Tokens (`VideoTheme.motion`)**: Ngoài `defaultDamping`/`defaultStiffness`, mỗi theme preset (`DARK_THEME`, `LIGHT_THEME`, `ACADEMIC_PAPER_THEME`, `HIGH_CONTRAST_THEME`) định nghĩa `exitSpeedMultiplier` và 6 perceptual spring presets (`spatial`, `effects`, `snappy`, `gentle`, `bouncy`, `editorial`) qua `{ durationSec, bounce }`, hỗ trợ deep-merge qua `<VideoThemeProvider>`.
+- **Motion Personality Tokens (`VideoTheme.motion`)**: Ngoài `defaultDamping`/`defaultStiffness`, mỗi theme có (trong `core/timeline/themeMotion.ts`) `exitSpeedMultiplier` và 6 perceptual spring presets (`spatial`, `effects`, `snappy`, `gentle`, `bouncy`, `editorial`) qua `{ durationSec, bounce }`.
 - **Closed-Form Motion Math (`motionMath.ts` & `geometry.ts`)**:
   - `resolvePerceptualSpring()` & `evaluateAnalyticalSpring()`: Quy đổi `durationSec`/`bounce` sang lò xo vật lý và tính nghiệm giải tích đóng $O(1)$ kèm vận tốc tức thời `velocity`.
   - `cubicBezier()`, `EASING_PRESETS` (`editorialOut`, `emphasizedDecelerate`, `emphasizedAccelerate`, `easeOutBack`, `anticipate`) & `RATE_FUNCTIONS` phi-đơn-điệu (`thereAndBack`, `thereAndBackWithPause`, `wiggle`, `runningStart`, `doubleSmooth`, `lingering`).

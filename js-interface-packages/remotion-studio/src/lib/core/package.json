@@ -42,7 +42,8 @@
       "import": "./types/index.ts",
       "default": "./types/index.ts"
     },
-    "./katex.css": "./katex.css"
+    "./katex.css": "./katex.css",
+    "./fonts.css": "./fonts.css"
   },
   "files": [
     "dist"

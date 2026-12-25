@@ -9,12 +9,12 @@ import {
   TimelineRail,
   VennOverlapDiagram,
 } from '../src/lib/primitives';
-import { CanonicalVideoThemeProvider } from '../src/lib/video';
+import { VideoThemeProvider } from '../src/lib/video';
 
 describe('plan-052 7 primitives/diagrams in remotion-studio', () => {
   it('renders all 7 diagram primitives cleanly via SSR', () => {
     const html = renderToStaticMarkup(
-      <CanonicalVideoThemeProvider theme="modern">
+      <VideoThemeProvider theme="modern">
         <TimelineRail items={[{ time: '2024', title: 'Mốc 1', highlighted: true }]} />
         <ProcessChevronFlow steps={[{ label: 'Bước 1', active: true }, { label: 'Bước 2' }]} />
         <CycleRadialDiagram centerLabel="Chu trình" nodes={[{ label: 'A' }, { label: 'B' }, { label: 'C' }]} />
@@ -29,7 +29,7 @@ describe('plan-052 7 primitives/diagrams in remotion-studio', () => {
         />
         <VennOverlapDiagram sets={[{ label: 'Tập A' }, { label: 'Tập B' }]} intersectionLabel="A ∩ B" />
         <ConnectorAnnotation from={{ x: 40, y: 40 }} to={{ x: 200, y: 120 }} label="Điểm cực trị" />
-      </CanonicalVideoThemeProvider>,
+      </VideoThemeProvider>,
     );
     expect(html).toContain('Mốc 1');
     expect(html).toContain('Bước 1');
