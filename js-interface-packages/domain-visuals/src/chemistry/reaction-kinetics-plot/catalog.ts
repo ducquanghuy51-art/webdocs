@@ -63,7 +63,7 @@ export const reactionKineticsPlotProfile: DomainVisualProfile<ReactionKineticsPl
       descriptionVi: 'Chu kì bán hủy; hình đánh dấu lúc nồng độ còn một nửa.',
       validVi: 'lớn hơn 0, khớp với số liệu',
     },
-    rateConstantLabel: { type: 'chữ', required: false, descriptionVi: 'Hằng số tốc độ ghi trên đồ thị.', validVi: 'ví dụ "k = 0,231 s⁻¹"; số phải khớp chu kì bán hủy' },
+    rateConstantLabel: { type: 'chữ', required: false, descriptionVi: 'Hằng số tốc độ ghi trên đồ thị.', validVi: 'ví dụ "k = 0,231 s⁻¹"; đơn vị đúng bậc, số khớp chu kì bán hủy hoặc số liệu' },
     timeUnit: { type: 'chữ', required: false, descriptionVi: 'Đơn vị thời gian, mặc định là giây.', validVi: 'ví dụ "s", "phút"' },
   },
   validate: validateReactionKineticsPlot,

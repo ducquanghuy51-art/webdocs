@@ -62,3 +62,10 @@ test('PeriodicTableHighlight từ chối vị trí sai và nguyên tố lặp', 
   assert.deepEqual(rejectedPaths(periodicTableHighlightProfile, { highlighted: [{ ...elementOf(26), group: 7 }] }), ['highlighted[0].group']);
   assert.deepEqual(rejectedPaths(periodicTableHighlightProfile, { highlighted: [elementOf(6), elementOf(6)] }), ['highlighted[1]']);
 });
+
+test('K2-13: chú thích nói khối f xếp riêng thì hai hàng f phải có mặt, đủ 118 ô', () => {
+  const { typical } = periodicTableHighlightProfile.samples;
+  const html = renderToStaticMarkup(React.createElement(PeriodicTableHighlightView, typical));
+  assert.equal([...html.matchAll(/data-part="(?:highlighted-)?cell"/g)].length, 118);
+  for (const symbol of ['Ce', 'Lu', 'Th', 'Lr']) assert.match(html, new RegExp(`>${symbol}</text>`), symbol);
+});
