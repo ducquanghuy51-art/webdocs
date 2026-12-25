@@ -42,7 +42,7 @@ import { probabilityTreeSchema } from '../math/probability-tree/schema.js';
 import { vennProbabilitySchema } from '../math/venn-probability/schema.js';
 import { phasorDiagramSchema } from '../physics/phasor-diagram/schema.js';
 import { nuclearDecayCurveSchema } from '../physics/nuclear-decay-curve/schema.js';
-import { hessCycleDiagramSchema } from '../chemistry/hess-cycle-diagram/schema.js';
+import { hessCycleDiagramFieldSpecs } from '../chemistry/hess-cycle-diagram/schema.js';
 import { heatmapMatrixSchema } from '../charts/heatmap-matrix/schema.js';
 import { radarChartSchema } from '../charts/radar-chart/schema.js';
 import { pieDonutChartSchema } from '../charts/pie-donut-chart/schema.js';
@@ -114,7 +114,7 @@ export const DOMAIN_VISUAL_SCHEMAS: Readonly<Record<string, readonly DomainField
   VennProbabilityView: vennProbabilitySchema,
   PhasorDiagramView: phasorDiagramSchema,
   NuclearDecayCurveView: nuclearDecayCurveSchema,
-  HessCycleDiagramView: hessCycleDiagramSchema,
+  HessCycleDiagramView: hessCycleDiagramFieldSpecs,
   HeatmapMatrixView: heatmapMatrixSchema,
   RadarChartView: radarChartSchema,
   PieDonutChartView: pieDonutChartSchema,
