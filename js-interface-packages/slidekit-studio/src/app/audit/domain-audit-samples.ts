@@ -20,7 +20,7 @@ export const DOMAIN_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
   NumberLineView: {
     min: -5,
     max: 5,
-    intervals: [{ start: -2, end: 3, startInclusive: true, endInclusive: false, label: '[-2, 3)' }],
+    intervals: [{ start: -2, end: 3, startInclusive: true, endInclusive: false, label: '[-2; 3)' }],
   },
   CoordinatePlaneView: {
     xMin: -3,

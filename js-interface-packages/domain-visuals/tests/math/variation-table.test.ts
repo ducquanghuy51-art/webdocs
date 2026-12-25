@@ -10,7 +10,7 @@ import {
   type VariationTableViewProps,
 } from '../../src/index.js';
 import { formatNumberVi, parseMathValue, toLatexMath, toPlainMath } from '../../src/math/shared/math-text.js';
-import { MEDIA, THEMES, markup, readFigure, visibleParts } from './read-figure.js';
+import { assertCleanText, MEDIA, THEMES, markup, readFigure, visibleParts } from './read-figure.js';
 
 const { typical, edge } = variationTableProfile.samples;
 const render = (props: VariationTableViewProps) => markup(VariationTableView, { latexMode: 'svg-foreign-object', ...props });
@@ -92,19 +92,9 @@ test('Phép kiểm hình bắt được mũi tên vẽ ngược và mũi tên c�
 });
 
 test('Chữ không đè nhau và không dưới cỡ nhỏ nhất, kể cả bảng dài nhất ở khung hẹp', () => {
-  const floors = { slide: 12, book: 11, video: 16 };
   for (const theme of THEMES) {
     for (const frame of MEDIA) {
-      const svg = render({ ...LONGEST, ...frame, theme, width: 560, height: 210 });
-      for (const [, size] of svg.matchAll(/font-size:([\d.]+)px/g)) assert.ok(+size >= floors[frame.medium], `${size}px`);
-      const { boxes } = readFigure(svg);
-      boxes.forEach((a, i) =>
-        boxes.slice(i + 1).forEach((b) => {
-          const x = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
-          const y = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
-          assert.ok(x <= 0.5 || y <= 0.5, `${theme}/${frame.medium}: "${a.text}" đè "${b.text}"`);
-        }),
-      );
+      assertCleanText(render({ ...LONGEST, ...frame, theme, width: 560, height: 210 }), frame.medium, `${theme}/${frame.medium}`);
     }
   }
 });

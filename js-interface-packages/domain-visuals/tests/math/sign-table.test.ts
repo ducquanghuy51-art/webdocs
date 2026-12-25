@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkDomainVisualData, checkDrawnFigure, validateDomainVisualProfile } from '../../src/contracts/index.js';
 import { SignTableView, signTableProfile, type SignTableData, type SignTableViewProps } from '../../src/index.js';
-import { MEDIA, THEMES, markup, readFigure, visibleParts } from './read-figure.js';
+import { assertCleanText, MEDIA, THEMES, markup, readFigure, visibleParts } from './read-figure.js';
 
 const { typical, edge } = signTableProfile.samples;
 const render = (props: SignTableViewProps) => markup(SignTableView, { latexMode: 'svg-foreign-object', ...props });
@@ -79,7 +79,6 @@ test('Nghiệm vô tỉ, căn thức và hàm lượng giác được tính lạ
 });
 
 test('Hình đã vẽ: dấu đứng giữa khoảng, số 0 đúng mốc, chữ không đè và không dưới cỡ nhỏ nhất', () => {
-  const floors = { slide: 12, book: 11, video: 16 };
   for (const [name, data] of Object.entries(SAMPLES)) {
     for (const theme of THEMES) {
       for (const frame of MEDIA) {
@@ -87,14 +86,7 @@ test('Hình đã vẽ: dấu đứng giữa khoảng, số 0 đúng mốc, chữ
         const where = `${name}/${theme}/${frame.medium}`;
         const drawing = readFigure(svg);
         assert.deepEqual(checkDrawnFigure(signTableProfile, data, drawing), [], where);
-        for (const [, size] of svg.matchAll(/font-size:([\d.]+)px/g)) assert.ok(+size >= floors[frame.medium], `${where}: ${size}px`);
-        drawing.boxes.forEach((a, i) =>
-          drawing.boxes.slice(i + 1).forEach((b) => {
-            const x = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
-            const y = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
-            assert.ok(x <= 0.5 || y <= 0.5, `${where}: "${a.text}" đè "${b.text}"`);
-          }),
-        );
+        assertCleanText(svg, frame.medium, where);
       }
     }
   }

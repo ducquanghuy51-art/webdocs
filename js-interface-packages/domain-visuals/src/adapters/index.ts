@@ -98,25 +98,23 @@ export function adaptDomainToNumberLineProps(
   domain: DomainLike,
   overrides: Partial<DomainVisualBaseProps> = {},
 ): NumberLineViewProps {
-  const rawIntervals = domain.intervals ?? [];
-  const intervals: NumberLineInterval[] = rawIntervals.map((iv) => ({
-    start: iv.start ?? iv.min ?? -5,
-    end: iv.end ?? iv.max ?? 5,
-    startInclusive: iv.startInclusive ?? true,
-    endInclusive: iv.endInclusive ?? true,
-    label: iv.label,
-  }));
-
-  const min =
-    domain.min ??
-    (intervals.length ? Math.min(...intervals.map((i) => i.start)) - 1 : -5);
-  const max =
-    domain.max ??
-    (intervals.length ? Math.max(...intervals.map((i) => i.end)) + 1 : 5);
+  const finite = (value: number | undefined) => (Number.isFinite(value) ? value : undefined);
+  const intervals: NumberLineInterval[] = (domain.intervals ?? []).map((iv) => {
+    // fastcalc ghi `±Infinity` cho phía kéo dài mãi; trục số để trống đầu mút đó.
+    const start = finite(iv.start ?? iv.min);
+    const end = finite(iv.end ?? iv.max);
+    return {
+      ...(start === undefined ? {} : { start, startInclusive: iv.startInclusive ?? true }),
+      ...(end === undefined ? {} : { end, endInclusive: iv.endInclusive ?? true }),
+      ...(iv.label === undefined ? {} : { label: iv.label }),
+    };
+  });
+  const ends = intervals.flatMap(({ start, end }) => [start, end].filter((value) => value !== undefined));
+  const margin = ends.length > 1 ? 1 : 5;
 
   return {
-    min,
-    max,
+    min: finite(domain.min) ?? (ends.length ? Math.min(...ends) - margin : -5),
+    max: finite(domain.max) ?? (ends.length ? Math.max(...ends) + margin : 5),
     intervals,
     ...overrides,
   };

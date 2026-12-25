@@ -1,4 +1,5 @@
 /** Đọc số đo từ SVG đã vẽ (KaTeX), để kiểm hình bằng số mà không cần trình duyệt. */
+import assert from 'node:assert/strict';
 import React, { type FC } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { DrawnFigure } from '../../src/contracts/index.js';
@@ -44,3 +45,19 @@ export const MEDIA = [
   { medium: 'book', edition: 'paper' },
   { medium: 'video', edition: 'screen' },
 ] as const;
+
+const FLOORS = { slide: 12, book: 11, video: 16 };
+
+/** Chữ không dưới cỡ nhỏ nhất, không đè nhau và nằm trọn trong khung. */
+export function assertCleanText(svg: string, medium: keyof typeof FLOORS, where: string): void {
+  for (const [, size] of svg.matchAll(/font-size:([\d.]+)px/g)) assert.ok(+size >= FLOORS[medium], `${where}: chữ ${size}px`);
+  const { boxes, width, height } = readFigure(svg);
+  boxes.forEach((a, i) => {
+    assert.ok(a.x >= -0.5 && a.y >= -0.5 && a.x + a.width <= width + 0.5 && a.y + a.height <= height + 0.5, `${where}: "${a.text}" ra ngoài khung`);
+    for (const b of boxes.slice(i + 1)) {
+      const x = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+      const y = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
+      assert.ok(x <= 0.5 || y <= 0.5, `${where}: "${a.text}" đè "${b.text}"`);
+    }
+  });
+}

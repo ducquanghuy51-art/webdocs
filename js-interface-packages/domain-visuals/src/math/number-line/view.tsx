@@ -1,137 +1,187 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTheme } from '../../theme.js';
-import { SvgMathLabel } from '../../math-label.js';
-import { formatScientificText } from '../../geometry-utils.js';
-import { SvgFrame } from '../../svg-frame.js';
-import type { NumberLineViewProps } from './types.js';
+import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
+import { inkFromColor } from '../../figure-colors.js';
+import { SvgFrame, niceTicks } from '../../svg-frame.js';
+import type { ResolvedTheme } from '../../theme.js';
+import { MathTextLabel } from '../shared/math-text-label.js';
+import { formatNumberVi, measureMath } from '../shared/math-text.js';
+import { numberLineProfile } from './catalog.js';
+import type { NumberLineData, NumberLineViewProps } from './types.js';
 
-/**
- * Pure SVG real number line with intervals and highlighted points.
- */
-export const NumberLineView: FC<NumberLineViewProps> = ({
-  min,
-  max,
-  ticks,
-  intervals = [],
-  points = [],
-  theme,
-  edition,
-  progress,
-  width = 680,
-  height = 140,
-  title,
-  className,
-  medium,
-  latexMode = 'none',
-}) => {
-  const t = resolveVisualTheme({ theme, edition, medium });
-  const p = clampProgress(progress);
+/** Phần trục thò ra ngoài hai số đầu cuối; khoảng vô hạn được tô hết phần này. */
+const OVERHANG = 18;
+const DOT = 6;
 
-  const padX = 42;
-  const lineY = title ? 86 : 70;
-  const span = max - min || 1;
-  const toX = (val: number) => padX + ((val - min) / span) * (width - padX * 2);
-  const resolvedTicks =
-    ticks ??
-    Array.from({ length: 7 }, (_, i) => Number((min + (span * i) / 6).toFixed(2)));
+interface LayoutInput {
+  readonly data: NumberLineData;
+  readonly theme: ResolvedTheme;
+  readonly width: number;
+  readonly latex: boolean;
+}
+
+function layoutNumberLine({ data, theme, width: requested, latex }: LayoutInput) {
+  const { min, max, ticks: chosen, intervals = [], points = [] } = data;
+  const tickSize = theme.textSizes.figureLabel;
+  const labelSize = theme.textSizes.label;
+  const padX = OVERHANG + 14 + Math.max(...[min, max].map((value) => measureMath(formatNumberVi(value, 3), tickSize, latex).width / 2));
+
+  const tickWidth = (value: number) => measureMath(formatNumberVi(value, 3), tickSize, latex).width + tickSize * 0.8;
+  const fits = (values: readonly number[], width: number) =>
+    values.every((value, i) => i === 0 || ((value - values[i - 1]) / (max - min)) * (width - padX * 2) >= (tickWidth(value) + tickWidth(values[i - 1])) / 2);
+  let width = requested;
+  let ticks = chosen ?? [];
+  if (chosen) {
+    // Vạch do người soạn chọn thì giữ đủ; thiếu chỗ thì hình rộng ra.
+    while (!fits(ticks, width)) width += 20;
+  } else {
+    ticks = [12, 9, 6, 4, 2, 1].map((target) => niceTicks(min, max, target)).find((values) => fits(values, width)) ?? [];
+  }
+  const toX = (value: number) => padX + ((value - min) / (max - min)) * (width - padX * 2);
+
+  // Khoảng chồng lên khoảng khác thì nằm ở tầng trên; hai khoảng chung một đầu mút vẫn cùng tầng.
+  const lanes: number[] = [];
+  const bands = intervals.map((interval) => {
+    const { start = -Infinity, end = Infinity } = interval;
+    let lane = 0;
+    while (intervals.some((other, j) => lanes[j] === lane && start < (other.end ?? Infinity) && end > (other.start ?? -Infinity))) lane += 1;
+    lanes.push(lane);
+    return {
+      interval,
+      lane,
+      x1: interval.start === undefined ? toX(min) - OVERHANG : toX(interval.start),
+      x2: interval.end === undefined ? toX(max) + OVERHANG - 8 : toX(interval.end),
+    };
+  });
+
+  // Nhãn xếp thành hàng từ dưới lên; điểm được chọn chỗ trước vì cần đứng sát chấm của nó.
+  const rows: { readonly from: number; readonly to: number }[][] = [];
+  const rowHeights: number[] = [];
+  const place = (text: string, center: number) => {
+    const box = measureMath(text, labelSize, latex);
+    const half = box.width / 2 + labelSize * 0.35;
+    const x = Math.min(width - half, Math.max(half, center));
+    let row = 0;
+    while (rows[row]?.some((box) => x - half < box.to && x + half > box.from)) row += 1;
+    (rows[row] ??= []).push({ from: x - half, to: x + half });
+    rowHeights[row] = Math.max(rowHeights[row] ?? 0, box.height + labelSize * 0.4);
+    return { x, row };
+  };
+  const pointLabels = points.map(({ value, label }) => {
+    if (!label) return undefined;
+    // Nhường chỗ cho đường dóng của điểm ngay cạnh, nếu nhãn vẫn còn ở trên điểm của nó.
+    const x = toX(value);
+    const half = measureMath(label, labelSize, latex).width / 2 + labelSize * 0.35;
+    const others = points.map((other) => toX(other.value)).filter((other) => other !== x);
+    const right = Math.min(...others.filter((other) => other > x)) - half;
+    const left = Math.max(...others.filter((other) => other < x)) + half;
+    const shifted = left <= right ? Math.min(right, Math.max(left, x)) : x;
+    return place(label, Math.abs(shifted - x) <= half ? shifted : x);
+  });
+  const bandLabels = bands.map(({ interval, x1, x2 }) => (interval.label ? place(interval.label, (x1 + x2) / 2) : undefined));
+
+  return {
+    width,
+    ticks,
+    toX,
+    bands,
+    pointLabels,
+    bandLabels,
+    tickSize,
+    labelSize,
+    laneHeight: DOT * 2 + 10,
+    laneCount: Math.max(0, ...lanes),
+    rowHeights,
+  };
+}
+
+const Draw: FC<NumberLineData & DomainVisualDrawProps> = (props) => {
+  const { theme, progress, width: requested = 680, height, title, className, latexMode, description, min, max, points = [] } = props;
+  const { colors, stroke } = theme;
+  const layout = layoutNumberLine({ data: props, theme, width: requested, latex: latexMode === 'svg-foreign-object' });
+  const { width, ticks, toX, bands, tickSize, labelSize, laneHeight, laneCount, rowHeights } = layout;
+  const above = (title ? 44 : 16) + rowHeights.reduce((sum, row) => sum + row, 0) + laneCount * laneHeight + DOT + 8;
+  const below = 12 + tickSize + 18;
+  const spare = Math.max(0, (height ?? 0) - above - below);
+  const lineY = above + spare / 2;
+  const rowBottom = (row: number) => lineY - laneCount * laneHeight - DOT - 4 - rowHeights.slice(0, row).reduce((sum, item) => sum + item, 0);
+  const labelY = (row: number) => rowBottom(row) - rowHeights[row] / 2;
+  const line = { stroke: colors.axis, strokeWidth: stroke.axis };
+  const tip = toX(max) + OVERHANG;
+  const label = { fontSize: labelSize, latexMode, fontWeight: 700 };
+  const pointInk = inkFromColor(theme, colors.highlight);
+  const dot = (solid: boolean | undefined, color: string) => ({
+    r: DOT,
+    fill: solid ? color : colors.background,
+    stroke: color,
+    strokeWidth: stroke.primary,
+  });
 
   return (
-    <SvgFrame
-      theme={t}
-      width={width}
-      height={height}
-      title={title}
-      ariaLabel="Number line"
-      className={className}
-    >
-      <line x1={padX - 14} y1={lineY} x2={width - padX + 14} y2={lineY} stroke={t.colors.axis} strokeWidth={2} />
-      <polygon
-        points={`${width - padX + 18},${lineY} ${width - padX + 10},${lineY - 5} ${width - padX + 10},${lineY + 5}`}
-        fill={t.colors.axis}
-      />
+    <SvgFrame theme={theme} width={width} height={above + below + spare} title={title} ariaLabel={description} className={className}>
+      <g data-part="axis">
+        <line {...line} x1={toX(min) - OVERHANG} y1={lineY} x2={tip - 6} y2={lineY} />
+        <polygon points={`${tip},${lineY} ${tip - 10},${lineY - 5} ${tip - 10},${lineY + 5}`} fill={colors.axis} />
+      </g>
+      <line {...line} data-part="scale" x1={toX(min)} y1={lineY} x2={toX(max)} y2={lineY} />
+      {ticks.map((tick) => (
+        <g key={tick}>
+          <line {...line} x1={toX(tick)} y1={lineY - 6} x2={toX(tick)} y2={lineY + 6} />
+          <MathTextLabel
+            part="tick-label"
+            x={toX(tick)}
+            y={lineY + 12 + tickSize * 0.6}
+            text={formatNumberVi(tick, 3)}
+            fill={colors.textSecondary}
+            fontSize={tickSize}
+            latexMode={latexMode}
+          />
+        </g>
+      ))}
 
-      {resolvedTicks.map((tick, idx) => {
-        const cx = toX(tick);
+      {bands.map(({ interval, lane, x1, x2 }, index) => {
+        const y = lineY - lane * laneHeight;
+        const reached = x1 + (x2 - x1) * progress;
+        const ends = [
+          { value: interval.start, x: x1, inclusive: interval.startInclusive, shown: true },
+          { value: interval.end, x: reached, inclusive: interval.endInclusive, shown: progress > 0.2 },
+        ].filter((end) => end.shown && end.value !== undefined);
+        const placed = layout.bandLabels[index];
         return (
-          <g key={`tick-${idx}`}>
-            <line x1={cx} y1={lineY - 6} x2={cx} y2={lineY + 6} stroke={t.colors.axis} strokeWidth={1.5} />
-            <text x={cx} y={lineY + 24} textAnchor="middle" fill={t.colors.textSecondary} fontSize={12}>
-              {formatScientificText(String(tick))}
-            </text>
-          </g>
-        );
-      })}
-
-      {intervals.map((iv, idx) => {
-        const x1 = toX(Math.max(min, iv.start));
-        const x2 = toX(Math.min(max, iv.end));
-        const curX2 = x1 + (x2 - x1) * p;
-        return (
-          <g key={`iv-${idx}`}>
-            <line x1={x1} y1={lineY} x2={curX2} y2={lineY} stroke={t.colors.accent} strokeWidth={6} strokeLinecap="round" />
-            <circle
-              cx={x1}
-              cy={lineY}
-              r={6}
-              fill={iv.startInclusive ? t.colors.accent : t.colors.background}
-              stroke={t.colors.accent}
-              strokeWidth={2.5}
-            />
-            {p > 0.2 ? (
-              <circle
-                cx={curX2}
-                cy={lineY}
-                r={6}
-                fill={iv.endInclusive ? t.colors.accent : t.colors.background}
-                stroke={t.colors.accent}
-                strokeWidth={2.5}
-              />
-            ) : null}
-            {iv.label ? (
-              <SvgMathLabel
-                x={(x1 + curX2) / 2}
-                y={lineY - 22}
-                text={iv.label}
-                fill={t.colors.accent}
-                fontSize={12.5}
-                fontWeight={700}
-                dominantBaseline="middle"
-                latexMode={latexMode}
-                haloColor={t.colors.background}
-              />
+          <g key={index}>
+            {progress > 0 ? <line data-part="interval" x1={x1} y1={y} x2={reached} y2={y} stroke={colors.accent} strokeWidth={6} /> : null}
+            {ends.map(({ x, inclusive }) => (
+              <g key={x} data-part="endpoint">
+                {lane > 0 ? <line x1={x} y1={y} x2={x} y2={lineY} stroke={colors.accent} strokeWidth={stroke.grid} strokeDasharray="3 3" /> : null}
+                <circle cx={x} cy={y} {...dot(inclusive, colors.accent)} />
+              </g>
+            ))}
+            {interval.label && placed ? (
+              <MathTextLabel {...label} part="interval-label" x={placed.x} y={labelY(placed.row)} text={interval.label} fill={colors.accent} />
             ) : null}
           </g>
         );
       })}
 
-      {points.map((pt, idx) => {
-        const cx = toX(pt.value);
-        return (
-          <g key={`pt-${idx}`} opacity={p > 0.1 ? 1 : 0}>
-            <circle
-              cx={cx}
-              cy={lineY}
-              r={6.5}
-              fill={pt.hollow ? t.colors.background : t.colors.highlight}
-              stroke={t.colors.highlight}
-              strokeWidth={2.5}
-            />
-            {pt.label ? (
-              <SvgMathLabel
-                x={cx}
-                y={lineY - 22}
-                text={pt.label}
-                fill={t.colors.highlight}
-                fontSize={12.5}
-                fontWeight={700}
-                dominantBaseline="middle"
-                latexMode={latexMode}
-                haloColor={t.colors.background}
-              />
-            ) : null}
-          </g>
-        );
-      })}
+      {progress > 0.1
+        ? points.map((point, index) => {
+            const x = toX(point.value);
+            const placed = layout.pointLabels[index];
+            return (
+              <g key={index}>
+                {placed && placed.row > 0 ? (
+                  <line x1={x} y1={lineY} x2={x} y2={rowBottom(placed.row) - 2} stroke={colors.highlight} strokeWidth={stroke.grid} />
+                ) : null}
+                <circle data-part="point" cx={x} cy={lineY} {...dot(!point.hollow, colors.highlight)} />
+                {point.label && placed ? (
+                  <MathTextLabel {...label} part="point-label" x={placed.x} y={labelY(placed.row)} text={point.label} fill={pointInk} />
+                ) : null}
+              </g>
+            );
+          })
+        : null}
     </SvgFrame>
   );
 };
+
+/** Trục số với khoảng, đoạn, nửa khoảng và điểm đánh dấu. */
+export const NumberLineView: FC<NumberLineViewProps> = defineDomainVisualView(numberLineProfile, Draw);
